@@ -7961,6 +7961,85 @@ export const zh_TW: EnTranslations = {
       "chosen": "已接取每週任務：{category}",
       "progress": "{label}：{count}/{required}",
       "done": "每週任務完成：{category}"
+    },
+    "standardHeraldry": {
+      "title": "旗幟紋章",
+      "subtitle": "你插下的每一面軍旗都會飄揚這些色彩。",
+      "previewLabel": "旗幟預覽",
+      "applyButton": "套用",
+      "cancelButton": "取消",
+      "randomizeButton": "隨機",
+      "resetButton": "重設",
+      "itemHint": "右鍵點擊你插下的軍旗以變更其紋章。",
+      "sections": {
+        "shape": "形狀",
+        "field": "底色",
+        "pattern": "分割",
+        "accent": "分割顏色",
+        "emblem": "徽記",
+        "emblemColor": "徽記顏色",
+        "finial": "旗頂飾"
+      },
+      "shapes": {
+        "swallowtail": "燕尾旗",
+        "banner": "垂掛旗",
+        "pennon": "三角長旗",
+        "gonfalon": "鋸齒垂旗",
+        "shield": "盾形垂旗",
+        "flame": "火焰旗"
+      },
+      "tinctures": {
+        "gold": "Gold",
+        "silver": "銀色",
+        "crimson": "緋紅",
+        "azure": "天藍",
+        "verdant": "翠綠",
+        "sable": "漆黑",
+        "violet": "紫羅蘭",
+        "ember": "餘燼橙",
+        "tidewater": "潮水青",
+        "rose": "Rose",
+        "bronze": "青銅",
+        "frost": "霜藍"
+      },
+      "patterns": {
+        "plain": "純色",
+        "perPale": "豎分",
+        "perFess": "橫分",
+        "quarterly": "四分",
+        "perBend": "斜分",
+        "chevron": "人字紋",
+        "saltire": "斜十字",
+        "cross": "十字",
+        "pale": "Pale",
+        "bordure": "鑲邊",
+        "chequy": "棋格",
+        "sunburst": "日芒"
+      },
+      "emblems": {
+        "none": "None",
+        "sun": "Sun",
+        "moon": "Moon",
+        "star": "Star",
+        "crown": "王冠",
+        "swords": "交叉雙劍",
+        "tower": "塔樓",
+        "skull": "骷髏",
+        "tree": "Tree",
+        "flame": "火焰",
+        "rose": "Rose",
+        "anchor": "船錨",
+        "eye": "Eye",
+        "hammer": "戰錘",
+        "wings": "雙翼",
+        "antlers": "鹿角"
+      },
+      "finials": {
+        "spear": "長矛",
+        "sunDisc": "Sun Disc",
+        "crescent": "新月",
+        "orb": "Orb"
+      }
     }
   },
   "gatherEvent": {

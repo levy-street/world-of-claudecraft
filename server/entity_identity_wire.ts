@@ -23,6 +23,9 @@ export function identityFields(e: Entity): Record<string, unknown> {
   if (e.offhandItemId) out.oh = e.offhandItemId; // equipped offhand → held weapon model (render-only)
   if (e.weaponSkinId) out.wsk = e.weaponSkinId; // active weapon-skin cosmetic (render-only, like mh)
   if (e.mountSkinId) out.msk = e.mountSkinId; // worn mount-skin cosmetic (render-only, like wsk)
+  // A planted Dawn Battle Standard's packed heraldry (render-only; objects only,
+  // so a player's saved design never rides every peer record).
+  if (e.kind === 'object' && e.standardDesign !== undefined) out.sdn = e.standardDesign;
   // Full worn set, for the inspect-another-player window. Players only and only
   // when something is equipped; rides the identity record (first appearance +
   // on change), never the per-tick dynamic fields. Render-only, like `mh`.

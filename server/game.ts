@@ -198,6 +198,7 @@ import {
   consumeCosmeticOpToken,
   createCosmeticOpGuard,
 } from './cosmetic_op_guard';
+import { dispatchCosmeticPreferenceCommand } from './cosmetic_preference_commands';
 import * as courierWire from './courier_wire';
 import { stampCuratorStanding } from './curator_standing';
 import { dailyRewardService } from './daily_rewards';
@@ -6705,12 +6706,12 @@ export class GameServer {
       case 'stow_weapon':
         sim.toggleWeaponStow(pid);
         break;
-      // Paperdoll eye toggle: cosmetic helmet-visibility preference. Explicit
-      // boolean (not a toggle) so it is idempotent: the client sends the state
-      // its paperdoll is showing. Persistence is the character save's job
-      // (CharacterState.helmHidden), never a client-side store.
+      // Standing cosmetic preferences: bodies in cosmetic_preference_commands.ts.
       case 'set_helm':
-        sim.setHelmHidden(msg.hidden === true, pid);
+      case 'set_standard_design':
+        dispatchCosmeticPreferenceCommand(sim, command, msg, pid, () =>
+          this.consumeCosmeticOp(session, receivedAtMs / 1000),
+        );
         break;
       // Per-character action-bar layout upload (untrusted client input). The
       // store validates + bounds the payload (a malformed one is dropped, never

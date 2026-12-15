@@ -46,6 +46,8 @@ export const CHROME_GUARDED_PANELS: readonly string[] = [
   // The shared corpse-harvest preference picker (Intentional Gathering PR3):
   // the same non-modal overlay family as the two farming windows above.
   '#harvest-preference-window',
+  // Banner Heraldry (hud/heraldry/): the same non-modal overlay family.
+  '#standard-heraldry-window',
   '#side-buttons',
 ];
 

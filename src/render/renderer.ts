@@ -298,6 +298,7 @@ import {
   type CharacterLodBands,
   characterLodBandsInto,
 } from './crowd_lod';
+import { buildDawnStandard } from './dawn_standard';
 import { buildDawnholdFeatures, type DawnholdFeaturesView } from './dawnhold_features';
 import { currentDayNightPhase, currentLunarPhase, dayNightPhaseOverride } from './day_night_clock';
 import {
@@ -7941,19 +7942,18 @@ export class Renderer {
       e.kind === 'object' &&
       (e.templateId?.startsWith('bg_') || e.templateId === 'dawn_battle_standard')
     ) {
-      // Battleground flags/runes and Dawn Battle Standard: stateful (team color, carrier), so skip the
-      // object pool (the delve_ precedent) and build the dedicated body. No
-      // loot sparkle: the flag pennant / rune glow is the beacon.
+      // Battleground flags/runes and the Dawn Battle Standard (owner heraldry,
+      // dawn_standard.ts; no bg refs): stateful, so skip the object pool (the
+      // delve_ precedent). No loot sparkle: the pennant / rune glow is the beacon.
       objectPoolKey = null;
-      const template = e.templateId === 'dawn_battle_standard' ? 'bg_flag' : e.templateId;
-      const flagColor = e.templateId === 'dawn_battle_standard' ? (e.color ?? 0xffd700) : e.color;
-      const built = buildBattlegroundObject(template, flagColor, this.lowGfx);
+      const built =
+        e.templateId === 'dawn_battle_standard'
+          ? buildDawnStandard(e.standardDesign, this.lowGfx)
+          : buildBattlegroundObject(e.templateId, e.color, this.lowGfx);
       body = built.group;
       height = built.height;
       objectMesh = body;
-      if (e.templateId !== 'dawn_battle_standard') {
-        group.userData.bg = built.group.userData.bg;
-      }
+      group.userData.bg = built.group.userData.bg;
     } else if (e.kind === 'object') {
       // Pool MISS keeps its pool key (mirrors the character-visual pool's
       // "Pool MISS: build a fresh visual but KEEP its pool key" above): see

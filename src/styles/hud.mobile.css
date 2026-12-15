@@ -4974,6 +4974,44 @@
     max-height: none;
     overflow: hidden;
   }
+  /* Banner Heraldry: stack the preview above the sections inside the safe
+     viewport; the option tiles already clear the 40px touch floor. */
+  body.mobile-touch #standard-heraldry-window {
+    left: calc(max(10px, env(safe-area-inset-left)) / var(--window-scale, 1));
+    right: calc(max(10px, env(safe-area-inset-right)) / var(--window-scale, 1));
+    top: calc(max(10px, env(safe-area-inset-top)) / var(--window-scale, 1));
+    width: auto;
+    max-width: none;
+    max-height: calc(
+      var(--app-vh, 100dvh) /
+      var(--window-scale, 1) -
+      (max(10px, env(safe-area-inset-top)) / var(--window-scale, 1)) -
+      (max(10px, env(safe-area-inset-bottom)) / var(--window-scale, 1))
+    );
+    transform: none;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  body.mobile-touch .std-heraldry-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  body.mobile-touch .std-heraldry-preview-col {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: flex-end;
+  }
+  body.mobile-touch .std-heraldry-preview {
+    width: 120px;
+    height: 160px;
+  }
+  body.mobile-touch .std-heraldry-tools {
+    flex-direction: column;
+    flex: 1;
+  }
+  body.mobile-touch .std-heraldry-sections {
+    overflow: visible;
+  }
   /* Keep the picker inside the safe viewport at every window scale. */
   body.mobile-touch #harvest-preference-window {
     left: calc(max(10px, env(safe-area-inset-left)) / var(--window-scale, 1));

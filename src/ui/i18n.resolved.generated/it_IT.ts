@@ -7961,6 +7961,85 @@ export const it_IT: EnTranslations = {
       "chosen": "Missione settimanale presa: {category}",
       "progress": "{label}: {count}/{required}",
       "done": "Missione settimanale completata: {category}"
+    },
+    "standardHeraldry": {
+      "title": "Banner Heraldry",
+      "subtitle": "Every standard you plant flies these colors.",
+      "previewLabel": "Banner preview",
+      "applyButton": "Apply",
+      "cancelButton": "Cancel",
+      "randomizeButton": "Randomize",
+      "resetButton": "Reset",
+      "itemHint": "Right-click your planted standard to change its heraldry.",
+      "sections": {
+        "shape": "Shape",
+        "field": "Field",
+        "pattern": "Division",
+        "accent": "Division Color",
+        "emblem": "Emblem",
+        "emblemColor": "Emblem Color",
+        "finial": "Finial"
+      },
+      "shapes": {
+        "swallowtail": "Swallowtail",
+        "banner": "Hanging Banner",
+        "pennon": "Pennon",
+        "gonfalon": "Gonfalon",
+        "shield": "Shield Banner",
+        "flame": "Flame Pennant"
+      },
+      "tinctures": {
+        "gold": "Gold",
+        "silver": "Silver",
+        "crimson": "Crimson",
+        "azure": "Azure",
+        "verdant": "Verdant",
+        "sable": "Sable",
+        "violet": "Violet",
+        "ember": "Ember",
+        "tidewater": "Tidewater",
+        "rose": "Rose",
+        "bronze": "Bronze",
+        "frost": "Frost"
+      },
+      "patterns": {
+        "plain": "Plain",
+        "perPale": "Split",
+        "perFess": "Halved",
+        "quarterly": "Quartered",
+        "perBend": "Diagonal",
+        "chevron": "Chevron",
+        "saltire": "Saltire",
+        "cross": "Cross",
+        "pale": "Pale",
+        "bordure": "Border",
+        "chequy": "Checkered",
+        "sunburst": "Sunburst"
+      },
+      "emblems": {
+        "none": "None",
+        "sun": "Sun",
+        "moon": "Moon",
+        "star": "Star",
+        "crown": "Crown",
+        "swords": "Crossed Swords",
+        "tower": "Tower",
+        "skull": "Skull",
+        "tree": "Tree",
+        "flame": "Flame",
+        "rose": "Rose",
+        "anchor": "Anchor",
+        "eye": "Eye",
+        "hammer": "Hammer",
+        "wings": "Wings",
+        "antlers": "Antlers"
+      },
+      "finials": {
+        "spear": "Spear",
+        "sunDisc": "Sun Disc",
+        "crescent": "Crescent",
+        "orb": "Orb"
+      }
     }
   },
   "gatherEvent": {
