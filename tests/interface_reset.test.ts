@@ -72,8 +72,10 @@ describe('the Interface panel Reset to Defaults restores the layout too', () => 
     expect(body).toContain(': interfaceControlsForTab(controls, tab)');
     expect(body).toContain('this.settingsViewFooter(shownControls,');
     expect(body).toContain('interfaceResetKeys(tab, this.frameOptionsId, keys)');
+    // The same reset also forgets every remembered window layout
+    // (window_layout_memory.ts), so the windows return to their stock spots too.
     expect(body).toContain(
-      `if (tab === 'frames' && !this.frameOptionsId) this.deps.resetUnitFrames()`,
+      `if (tab === 'frames' && !this.frameOptionsId) {\n        this.deps.resetUnitFrames();\n        resetWindowLayouts();\n      }`,
     );
   });
 });

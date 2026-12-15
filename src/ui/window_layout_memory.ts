@@ -19,9 +19,10 @@
 // (full-screen sheets sized by src/styles/hud.mobile.css), and the docking
 // pairs for their members (components.css `body.bank-open #bags`,
 // `body.market-open #market-window`, `body.weekly-vault-open #bank-window`
-// and the rest). Those rules carry no !important, so a restored inline box
-// would otherwise beat them. On entering one the window's inline box is
-// released; on leaving the last one its saved layout is applied again.
+// and the rest, plus bootcamp's bc-coach-up drop of #quest-dialog in hud.css).
+// Those rules carry no !important, so a restored inline box would otherwise
+// beat them. On entering one the window's inline box is released; on leaving
+// the last one its saved layout is applied again.
 
 import { getUiScale } from './ui_scale';
 import {
@@ -64,6 +65,8 @@ const DOCKED_WINDOW_CLASSES: Readonly<Record<string, readonly string[]>> = {
   bags: ['bank-open', 'market-open'],
   'bank-window': ['bank-open', 'weekly-vault-open'],
   'market-window': ['market-open'],
+  // Bootcamp drops NPC dialogue below its coach card (hud.css bc-coach-up).
+  'quest-dialog': ['bc-coach-up'],
 };
 
 /** Every body class under which another layout owns this window's box. */
@@ -77,6 +80,7 @@ export function remembersWindowLayout(el: HTMLElement): boolean {
 }
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
+type ResetStorageLike = Pick<Storage, 'removeItem'>;
 
 /** The live memory's registration hook (installWindowLayoutMemory sets it):
  *  a window that gains a saved layout after boot joins the suspend tracking. */
@@ -86,7 +90,7 @@ let trackWindow: ((el: HTMLElement) => void) | null = null;
  *  observer hook never re-reads storage or re-applies over an in-session move. */
 const restoredWindows = new WeakSet<HTMLElement>();
 
-function defaultStorage(): StorageLike | null {
+function defaultStorage(): (StorageLike & ResetStorageLike) | null {
   try {
     return typeof localStorage === 'undefined' ? null : localStorage;
   } catch {
@@ -221,6 +225,30 @@ export function releaseWindowLayout(el: HTMLElement): void {
   delete el.dataset.windowMoved;
   delete el.dataset.layoutSavedWidth;
   delete el.dataset.layoutSavedHeight;
+}
+
+export interface ResetWindowLayoutsOptions {
+  doc?: Document | null;
+  storage?: ResetStorageLike | null;
+}
+
+/** Forget every remembered window layout and hand each window's box back to
+ *  its stylesheet (the Frames tab's Reset to Defaults, which restores the whole
+ *  stock layout). An open window snaps to its default spot at once; the next
+ *  drag or resize starts remembering again. */
+export function resetWindowLayouts(opts: ResetWindowLayoutsOptions = {}): void {
+  const doc = opts.doc === undefined ? (globalThis.document ?? null) : opts.doc;
+  const storage = opts.storage === undefined ? defaultStorage() : opts.storage;
+  if (!doc) return;
+  for (const el of doc.querySelectorAll<HTMLElement>('.window.panel')) {
+    if (!remembersWindowLayout(el)) continue;
+    try {
+      storage?.removeItem(windowLayoutKey(el.id));
+    } catch {
+      /* blocked storage: nothing was persisted to forget */
+    }
+    releaseWindowLayout(el);
+  }
 }
 
 function isOpenDefault(el: HTMLElement): boolean {

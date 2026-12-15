@@ -78,7 +78,7 @@ export function installWindowDrag(deps: WindowDragDeps): WindowDragController {
         drag.current.top * drag.scale,
         finalRect,
       );
-      // The bag window keeps this spot across a reload (window_layout_memory.ts).
+      // Every remembered window keeps this spot across a reload (window_layout_memory.ts).
       saveWindowLayout(drag.el);
     }
     drag.el.style.transform = 'none';

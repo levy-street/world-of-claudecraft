@@ -7,6 +7,7 @@ import {
   installWindowLayoutMemory,
   releaseWindowLayout,
   remembersWindowLayout,
+  resetWindowLayouts,
   restoreLateWindowLayout,
   restoreWindowLayout,
   saveWindowLayout,
@@ -187,6 +188,7 @@ describe('which windows remember, and what suspends them', () => {
       'weekly-vault-open',
     ]);
     expect(windowLayoutSuspendClasses('market-window')).toEqual(['mobile-touch', 'market-open']);
+    expect(windowLayoutSuspendClasses('quest-dialog')).toEqual(['mobile-touch', 'bc-coach-up']);
     // Inherited Object keys never count as a docking entry.
     expect(windowLayoutSuspendClasses('constructor')).toEqual(['mobile-touch']);
   });
@@ -398,6 +400,42 @@ describe('releaseWindowLayout', () => {
     });
     expect(el.classList.contains('window-sized')).toBe(false);
     expect(el.dataset).toEqual({ reqLeft: '1', reqTop: '2', reqVw: '3', reqVh: '4' });
+  });
+});
+
+describe('resetWindowLayouts', () => {
+  it('forgets every remembered layout and snaps the windows back to their defaults', () => {
+    const { doc, makeEl } = fakeDoc();
+    const quest = makeEl('quest-log-window', ['window-sized']);
+    quest.dataset = { ...STAMP, windowMoved: '1' };
+    Object.assign(quest.style, { left: '900px', top: '140px', width: '520px', height: '600px' });
+    const options = makeEl('options-menu');
+    options.dataset = { windowMoved: '1' };
+    options.style.left = '300px';
+    const stored = new Map([
+      ['woc_window_layout_quest-log-window', SAVED_FULL],
+      ['woc_window_layout_bags', SAVED_SPOT],
+      ['woc_unrelated', 'x'],
+    ]);
+    makeEl('bags');
+    resetWindowLayouts({ doc, storage: { removeItem: (k: string) => stored.delete(k) } });
+    expect([...stored.keys()]).toEqual(['woc_unrelated']);
+    expect(quest.dataset.windowMoved).toBeUndefined();
+    expect(quest.style.left).toBe('');
+    expect(quest.style.width).toBe('');
+    expect(quest.classList.contains('window-sized')).toBe(false);
+    // The options menu places itself: the reset leaves it where it is.
+    expect(options.dataset.windowMoved).toBe('1');
+    expect(options.style.left).toBe('300px');
+  });
+
+  it('still releases the windows when storage is unavailable', () => {
+    const { doc, makeEl } = fakeDoc();
+    const quest = makeEl('quest-log-window');
+    quest.dataset = { windowMoved: '1' };
+    resetWindowLayouts({ doc, storage: null });
+    expect(quest.dataset.windowMoved).toBeUndefined();
+    expect(() => resetWindowLayouts({ doc: null })).not.toThrow();
   });
 });
 

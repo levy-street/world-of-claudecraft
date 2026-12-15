@@ -4,7 +4,7 @@
 // own resize handler already give the unit frames and the chat box (leaving
 // fullscreen must never permanently strand a window at its shrink-time
 // clamp). A generic window has no localStorage slot of its own (its position
-// never survives a reload; the opt-in exceptions, today the bag window, persist
+// never survives a reload; every remembered window also persists
 // through window_layout_memory.ts), so the requested spot rides the window's own
 // `dataset.req*` attributes instead of a storage key: the viewport-stamped
 // {left, top} the player last explicitly pinned/dragged/resized it to.
@@ -73,7 +73,7 @@ export interface WindowReflowDeps {
  * Returns a teardown (for tests).
  */
 export function installWindowReflow(deps: WindowReflowDeps): () => void {
-  // The opted-in windows (the bag window) get back the spot and size saved by
+  // Every remembered window gets back the spot and size saved by
   // window_layout_memory.ts before any of them opens: the open path then places
   // them from the restored stamp, the same way it does after an in-session drag.
   const stopLayoutMemory = installWindowLayoutMemory({
