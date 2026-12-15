@@ -229,7 +229,7 @@ describe('action bar: greys a slot while its secondary cast requirement is unmet
   it('keeps the Ember Form exit lit in combat, as the gate lets it toggle off', () => {
     const ember = ABILITIES.fireball_form;
     expect(ember.requiresOutOfCombat).toBe(true);
-    expect(ember.requiresOutsideInstance).toBe(true);
+    expect(ember.requiresOutsideInstance).toBeUndefined();
     expect(usableOnBar(ember, world({ inCombat: true }))).toBe(false);
     const wearing = world({
       inCombat: true,

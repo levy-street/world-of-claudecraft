@@ -202,6 +202,11 @@ import {
   isMassResurrectionAbility,
 } from './mass_resurrection';
 import {
+  type MountRuleRestriction,
+  mountRuleRestriction,
+  mountRuleRestrictionMessage,
+} from './mount_rule_forms';
+import {
   hasActiveOssuaryMark,
   necromancyCastError,
   OSSUARY_MARK_ABILITY_ID,
@@ -393,7 +398,7 @@ function hasAbilityCharge(
   return !!state && state.charges > 0;
 }
 
-type ActiveCastRestriction = 'combat' | 'instance';
+type ActiveCastRestriction = 'combat' | 'instance' | MountRuleRestriction;
 
 function activeCastRestriction(
   ctx: SimContext,
@@ -406,7 +411,7 @@ function activeCastRestriction(
   if (ability.requiresOutsideInstance && instanceInfoAt(ctx, player.pos)) {
     return 'instance';
   }
-  return null;
+  return mountRuleRestriction(ctx, player, ability);
 }
 
 function emitActiveCastRestrictionError(
@@ -416,8 +421,10 @@ function emitActiveCastRestrictionError(
 ): void {
   if (restriction === 'combat') {
     ctx.error(playerId, "You can't do that while in combat.");
-  } else {
+  } else if (restriction === 'instance') {
     ctx.error(playerId, 'Leave the dungeon first.');
+  } else {
+    ctx.error(playerId, mountRuleRestrictionMessage(restriction));
   }
 }
 

@@ -381,6 +381,10 @@ const baseEnTable = {
   // Its other refusals reuse existing rows (dead, in combat, "Can't move!", busy, too far).
   'error.seatTaken': 'Someone is already sitting there.',
   'error.cantWhileSwimming': "You can't do that while swimming.",
+  // The mount rule for Ember Form (src/sim/combat/mount_rule_forms.ts).
+  'error.cantInBattleground': "You can't do that in a battleground.",
+  'error.cantAboardShip': "You can't do that aboard a ship.",
+  'error.cantCarryingFreight': "You can't do that while carrying freight.",
   'error.shellskinPreventsAttacks': 'Shellskin prevents attacks.',
   'error.tithefiendNeedsDirge': 'Your Tithefiend needs an enemy affected by Dirge of Decay.',
   'error.alreadyEating': 'You are already eating.',

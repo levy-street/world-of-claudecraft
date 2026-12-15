@@ -89,11 +89,34 @@ describe('Mage Fireball Form', () => {
   it.each([
     ['a dungeon', 'hollow_crypt'],
     ['a raid', 'nythraxis_crypt'],
-  ] as const)('cannot be activated inside %s instance', (_label, dungeonId) => {
+  ] as const)(
+    'can be activated and kept up inside %s instance, like a mount',
+    (_label, dungeonId) => {
+      const sim = mageWithSpec('fire');
+      expect(sim.enterDungeon(dungeonId)).toBe(true);
+      expect(sim.instanceInfoAt(sim.player.pos)?.dungeonId).toBe(dungeonId);
+      sim.drainEvents();
+
+      activate(sim);
+      for (let tick = 0; tick < 200; tick++) sim.tick();
+
+      expect(sim.instanceInfoAt(sim.player.pos)?.dungeonId).toBe(dungeonId);
+      expect(sim.player.auras.some((aura) => aura.kind === 'form_fireball')).toBe(true);
+      expect(sim.moveSpeedMult(sim.player)).toBeCloseTo(1.4, 5);
+      expect(sim.drainEvents()).not.toContainEqual(
+        expect.objectContaining({ type: 'error', text: 'Leave the dungeon first.' }),
+      );
+    },
+  );
+
+  it.each([
+    ['a dungeon', 'hollow_crypt'],
+    ['a raid', 'nythraxis_crypt'],
+  ] as const)('is still refused in combat inside %s, like a mount', (_label, dungeonId) => {
     const sim = mageWithSpec('fire');
     const resourceBefore = sim.player.resource;
     expect(sim.enterDungeon(dungeonId)).toBe(true);
-    expect(sim.instanceInfoAt(sim.player.pos)?.dungeonId).toBe(dungeonId);
+    sim.player.inCombat = true;
     sim.drainEvents();
 
     sim.castAbility(FORM_ID);
@@ -101,10 +124,29 @@ describe('Mage Fireball Form', () => {
     expect(sim.player.castingAbility).toBeNull();
     expect(sim.player.auras.some((aura) => aura.kind === 'form_fireball')).toBe(false);
     expect(sim.player.resource).toBe(resourceBefore);
-    expect(sim.player.cooldowns.has(FORM_ID)).toBe(false);
     expect(sim.drainEvents()).toContainEqual(
-      expect.objectContaining({ type: 'error', text: 'Leave the dungeon first.' }),
+      expect.objectContaining({ type: 'error', text: "You can't do that while in combat." }),
     );
+  });
+
+  it('keeps the dungeon gate working for any ability that still carries the flag', () => {
+    const def = ABILITIES[FORM_ID];
+    expect(def.requiresOutsideInstance).toBeUndefined();
+    def.requiresOutsideInstance = true;
+    try {
+      const sim = mageWithSpec('fire');
+      expect(sim.enterDungeon('hollow_crypt')).toBe(true);
+      sim.drainEvents();
+
+      sim.castAbility(FORM_ID);
+
+      expect(sim.player.castingAbility).toBeNull();
+      expect(sim.drainEvents()).toContainEqual(
+        expect.objectContaining({ type: 'error', text: 'Leave the dungeon first.' }),
+      );
+    } finally {
+      delete def.requiresOutsideInstance;
+    }
   });
 
   it('cancels its running cast when combat starts before the transformation completes', () => {
@@ -133,31 +175,27 @@ describe('Mage Fireball Form', () => {
     ['a dungeon', 'hollow_crypt'],
     ['a raid', 'nythraxis_crypt'],
   ] as const)(
-    'cancels its running cast when the Mage enters %s before completion',
+    'finishes its running cast when the Mage enters %s before completion',
     (_label, dungeonId) => {
       const sim = mageWithSpec('fire');
-      const resourceBefore = sim.player.resource;
       sim.castAbility(FORM_ID);
       expect(sim.player.castingAbility).toBe(FORM_ID);
       sim.drainEvents();
 
       expect(sim.enterDungeon(dungeonId)).toBe(true);
-      const events = sim.tick();
+      for (let tick = 0; tick < 40; tick++) sim.tick();
 
+      expect(sim.instanceInfoAt(sim.player.pos)?.dungeonId).toBe(dungeonId);
       expect(sim.player.castingAbility).toBeNull();
-      expect(sim.player.auras.some((aura) => aura.kind === 'form_fireball')).toBe(false);
-      expect(sim.player.resource).toBe(resourceBefore);
-      expect(sim.player.cooldowns.has(FORM_ID)).toBe(false);
-      expect(events).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({ type: 'castStop', entityId: sim.player.id, success: false }),
-          expect.objectContaining({ type: 'error', text: 'Leave the dungeon first.' }),
-        ]),
+      expect(sim.player.auras.some((aura) => aura.kind === 'form_fireball')).toBe(true);
+      expect(sim.player.cooldowns.has(FORM_ID)).toBe(true);
+      expect(sim.drainEvents()).not.toContainEqual(
+        expect.objectContaining({ type: 'error', text: 'Leave the dungeon first.' }),
       );
     },
   );
 
-  it('cannot be activated in the wide wings after the Nythraxis boss despawns', () => {
+  it('can be activated in the wide wings after the Nythraxis boss despawns', () => {
     const sim = mageWithSpec('fire', true);
     expect(enterDungeon(sim.ctx, 'nythraxis_boss_arena', sim.player.id, true)).toBe(true);
     const boss = [...sim.entities.values()].find(
@@ -171,12 +209,10 @@ describe('Mage Fireball Form', () => {
     sim.player.prevPos = { ...sim.player.pos };
     sim.drainEvents();
 
-    sim.castAbility(FORM_ID);
+    activate(sim);
 
     expect(sim.instanceInfoAt(sim.player.pos)?.dungeonId).toBe('nythraxis_boss_arena');
-    expect(sim.player.castingAbility).toBeNull();
-    expect(sim.player.auras.some((aura) => aura.kind === 'form_fireball')).toBe(false);
-    expect(sim.drainEvents()).toContainEqual(
+    expect(sim.drainEvents()).not.toContainEqual(
       expect.objectContaining({ type: 'error', text: 'Leave the dungeon first.' }),
     );
   });

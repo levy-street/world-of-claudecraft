@@ -48,6 +48,7 @@ import type { Collider } from './colliders';
 import { setColliderGateOpen } from './colliders';
 import { SHARED_FEAR_AURA_ID } from './combat/cc';
 import { finishChargeArrival } from './combat/charge_route';
+import { dropMountRuleAuras } from './combat/mount_rule_forms';
 import { cancelValkyrsCalling } from './combat/paladin_valkyrs_calling';
 import { TRANSPORT_ROUTES, TRANSPORT_SHIP_HULLS } from './content/transport_ships';
 import { isBuiltinWorldActive } from './data';
@@ -114,6 +115,8 @@ function setDown(ctx: SimContext, p: Entity, landing: { x: number; z: number; fa
 function startRide(ctx: SimContext, route: TransportRouteDef, p: Entity, from: number): void {
   p.ferryRide = { route: route.id, from, to: 1 - from, ship: { ...poseNow } };
   forceDismount(ctx, p);
+  // Ember Form follows the mount rule: no travel form under way either.
+  dropMountRuleAuras(ctx, p, 'ship');
   if (petOf(ctx, p.id, true)) parkPet(ctx, p);
 }
 
