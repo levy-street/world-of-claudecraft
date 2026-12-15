@@ -69,6 +69,13 @@ function info(slots: InvSlot[]): GuildBankInfo {
     purchasedSlots: 24,
     nextExpansionPrice: 25_000,
     canEdit: true,
+    generalCapacity: 24,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketPrice: null,
   };
 }
 

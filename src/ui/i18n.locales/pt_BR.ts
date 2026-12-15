@@ -769,8 +769,6 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Chat de Oficiais',
   'hudChrome.guildRanks.perm.promote': 'Promover',
   'hudChrome.guildRanks.perm.remove': 'Remover',
-  'hudChrome.guildRanks.permHint.bank':
-    'Depositar e retirar cobre e itens do banco da guilda. Todo membro pode visualizá-lo.',
   'hudChrome.guildRanks.permHint.events': 'Adicionar e remover eventos do calendário da guilda.',
   'hudChrome.guildRanks.permHint.invite':
     'Convidar jogadores para a guilda e responder aos seus pedidos de entrada.',
@@ -4990,8 +4988,6 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'JcJ (Campos de Thornhollow e Arenas)',
   'hudChrome.auraEffect.carriedFlag':
     'Você está carregando a bandeira inimiga. Cancele este benefício para soltá-la.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Somente oficiais da guilda podem fazer alterações no banco da guilda.',
   'hudChrome.bank.guildUnopenedNote': 'O banco da guilda ainda não foi aberto.',
   'hudChrome.bank.logUnavailable': 'O registro do banco da guilda não pode ser lido no momento.',
   'hudChrome.bg.azure': 'Azul',

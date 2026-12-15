@@ -144,6 +144,8 @@ function replayDelta(delta: SerializedBankLedgerGuildDelta): GuildBankOpDelta {
     // makes this replay move the exact units the command moved, including a
     // count-0 re-attribution whose unit total nets to nothing.
     materialSources: delta.materialSources,
+    // A socket op's compare-and-swap witness, absent on every other op.
+    ...(typeof delta.socketIndex === 'number' ? { socketIndex: delta.socketIndex } : {}),
   };
 }
 

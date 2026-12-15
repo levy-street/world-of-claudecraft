@@ -3,10 +3,10 @@
 // guildBankLog() mirror. DOM/Three/i18n-free, so every rule below is unit
 // tested in Node (tests/guild_bank_log_view.test.ts).
 //
-// WHY THE HISTORY EXISTS AT ALL: the guild bank is officer-only, so any officer
+// WHY THE HISTORY EXISTS AT ALL: a rank may hold withdraw rights, so any holder
 // can quietly drain shared property. The server has always recorded every op;
 // this view is what lets the guild SEE it, which is the social check that
-// makes officer-only withdrawals defensible.
+// makes rank-gated withdrawals defensible.
 //
 // The core decides the pane STATE (loading / refused / empty / rows), which
 // SENTENCE each row is, the raw values that sentence needs, which filter chip
@@ -51,7 +51,13 @@ export type GuildBankLogRowKind =
   /** An operator removed a stuck (pipe-refused) item. Rendered with NO actor
    *  ever: the underlying ledger row's character is the escrow carrier, a
    *  bystander, so naming anybody would accuse the wrong person. */
-  | 'adminPurge';
+  | 'adminPurge'
+  /** A treasury-paid bag socket unlock (money). */
+  | 'unlockSocket'
+  /** A bag went into a guild bank bag socket (one bag). */
+  | 'socketBag'
+  /** A bag came out of a guild bank bag socket (one bag). */
+  | 'unsocketBag';
 
 /** The op-to-sentence map. Exhaustive over GuildBankLogOp by construction (the
  *  Record type), so a new visible op cannot be added to the wire without a
@@ -65,6 +71,9 @@ const ROW_KIND: Record<GuildBankLogOp, GuildBankLogRowKind> = {
   open_bank: 'openBank',
   create_fee: 'charterFee',
   admin_purge: 'adminPurge',
+  unlock_socket: 'unlockSocket',
+  socket_bag: 'socketBag',
+  unsocket_bag: 'unsocketBag',
 };
 
 /** Row kinds that carry an item (and therefore require an itemId + count). */
@@ -72,6 +81,8 @@ const ITEM_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKind
   'depositItem',
   'withdrawItem',
   'adminPurge',
+  'socketBag',
+  'unsocketBag',
 ]);
 
 /** Row kinds that carry money (and therefore require a positive copper). */
@@ -81,6 +92,7 @@ const MONEY_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKin
   'buySlots',
   'openBank',
   'charterFee',
+  'unlockSocket',
 ]);
 
 /** Kinds that NEVER name an actor, whatever the entry claimed. */

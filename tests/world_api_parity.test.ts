@@ -429,6 +429,9 @@ export const IWORLD_MEMBERS = [
   { name: 'guildBankDeposit', kind: 'method' },
   { name: 'guildBankWithdraw', kind: 'method' },
   { name: 'guildBankBuySlots', kind: 'method' },
+  { name: 'guildBankUnlockSocket', kind: 'method' },
+  { name: 'guildBankSocketBag', kind: 'method' },
+  { name: 'guildBankUnsocketBag', kind: 'method' },
   { name: 'guildBankLog', kind: 'method' },
   { name: 'guildBankLogOlder', kind: 'method' },
   // --- dungeons + delves commands and reads ---
@@ -1031,9 +1034,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // The guild bank bag sockets add three methods (unlock, socket, unsocket):
+    // 474/140/334.
+    expect(IWORLD_MEMBERS.length).toBe(474);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(334);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1228,6 +1233,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'guildBankInfo',
       'guildBankLog',
       'guildBankLogOlder',
+      'guildBankSocketBag',
+      'guildBankUnlockSocket',
+      'guildBankUnsocketBag',
       'guildBankWithdraw',
       'guildBankWithdrawGold',
       'guildBuyRosterPage',
@@ -1786,6 +1794,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'guildBankDepositGold',
       'guildBankLog',
       'guildBankLogOlder',
+      'guildBankSocketBag',
+      'guildBankUnlockSocket',
+      'guildBankUnsocketBag',
       'guildBankWithdraw',
       'guildBankWithdrawGold',
       'guildBuyRosterPage',
@@ -2500,6 +2511,9 @@ const FACET_GUILD_BANK = [
   'guildBankBuySlots',
   'guildBankLog',
   'guildBankLogOlder',
+  'guildBankUnlockSocket',
+  'guildBankSocketBag',
+  'guildBankUnsocketBag',
 ] as const satisfies readonly (keyof IWorldGuildBank)[];
 type _ExhaustGuildBank = AssertNever<
   Exclude<keyof IWorldGuildBank, (typeof FACET_GUILD_BANK)[number]>
@@ -2886,9 +2900,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // the dungeon objectives tracker's dungeonRun (one data member); the tavern
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
-    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // ranks method (PR 4390), unappliedDungeonDifficulty (PR 4625), and the guild
+    // bank bag sockets (three methods).
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(474);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(474);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

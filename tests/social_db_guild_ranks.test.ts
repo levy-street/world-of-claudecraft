@@ -16,6 +16,7 @@ vi.mock('../server/admin_guilds_read', () => ({
 }));
 
 import { PgSocialDb, SOCIAL_SCHEMA } from '../server/social_db';
+import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
 import { defaultGuildRankLadder, type GuildRankDef } from '../src/sim/guild_ranks';
 
 function harness() {
@@ -28,9 +29,9 @@ const LADDER: GuildRankDef[] = [
   {
     id: 'leader',
     name: '',
-    perms: ['invite', 'remove', 'promote', 'bank', 'officerChat', 'motd', 'events'],
+    perms: ['invite', 'remove', 'promote', ...GUILD_BANK_RIGHTS, 'officerChat', 'motd', 'events'],
   },
-  { id: 'r1', name: 'Veteran', perms: ['bank'] },
+  { id: 'r1', name: 'Veteran', perms: [...GUILD_BANK_RIGHTS] },
   { id: 'member', name: '', perms: [] },
 ];
 
@@ -80,13 +81,36 @@ describe('PgSocialDb guild custom ranks', () => {
     expect(sql[1]).toMatch(/UPDATE guilds SET ranks = \$2::jsonb/);
     // The leadership compare-and-set lives IN the statement, never a prior read.
     expect(sql[1]).toMatch(/character_id = \$3 AND rank = 'leader'/);
-    expect(client.query.mock.calls[1][1]).toEqual([4, JSON.stringify(LADDER), 8]);
+    // A rank holding every bank right also keeps the old single permission, so
+    // a server rolled back to the previous version still reads it.
+    const stored = LADDER.map((r) => ({
+      ...r,
+      perms: r.id === 'member' ? [] : [...r.perms, 'bank'],
+    }));
+    expect(client.query.mock.calls[1][1]).toEqual([4, JSON.stringify(stored), 8]);
     expect(sql[2]).toMatch(/UPDATE guild_members SET rank = 'member'/);
     expect(sql[2]).toMatch(/NOT \(rank = ANY\(\$2::text\[\]\)\)/);
     expect(client.query.mock.calls[2][1]).toEqual([4, ['leader', 'r1', 'member']]);
     expect(sql[3]).toBe('COMMIT');
     expect(client.release).toHaveBeenCalledTimes(1);
     expect(mocks.bustGuildList).toHaveBeenCalledTimes(1);
+  });
+
+  it('a rank holding only some bank rights is stored without the old permission, and reads back exactly', async () => {
+    const { client, pool, db } = harness();
+    client.query.mockResolvedValue({ rows: [], rowCount: 1 });
+    const partial: GuildRankDef[] = [
+      LADDER[0],
+      { id: 'r1', name: 'Banker', perms: ['bankDepositGold', 'bankDepositItems'] },
+      // One short of all six: the old permission would hand back the missing one.
+      { id: 'r2', name: 'Steward', perms: GUILD_BANK_RIGHTS.slice(0, -1) },
+      { id: 'member', name: '', perms: [] },
+    ];
+    await db.setGuildRankLadder(4, 8, partial);
+    const stored = JSON.parse(client.query.mock.calls[1][1][1]) as { perms: string[] }[];
+    expect(stored.map((r) => r.perms.includes('bank'))).toEqual([true, false, false, false]);
+    pool.query.mockResolvedValueOnce({ rows: [{ ranks: stored }] });
+    expect(await db.guildRanks(4)).toEqual(partial);
   });
 
   it('a lost leadership race rolls back and writes nothing else', async () => {

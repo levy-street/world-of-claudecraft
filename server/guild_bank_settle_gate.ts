@@ -48,7 +48,17 @@ import {
 /** The ops the gate judges. Deposits are never gated: a deposit replays onto
  *  any base. The operator purge is not gated either: it removes only a
  *  DORMANT copy the deposit pipe refuses, which can only be durable. */
-export const GUILD_BANK_GATED_OPS = ['withdraw', 'withdraw_gold', 'buy_slots'] as const;
+export const GUILD_BANK_GATED_OPS = [
+  'withdraw',
+  'withdraw_gold',
+  'buy_slots',
+  // The socket ops: each replays only onto the exact socket state its witness
+  // names (src/sim/guild_bank_socket_replay.ts), so a socket op stacked on
+  // another session's unsettled one could never apply first, the ladder rule.
+  'unlock_socket',
+  'socket_bag',
+  'unsocket_bag',
+] as const;
 export type GuildBankGatedOp = (typeof GUILD_BANK_GATED_OPS)[number];
 
 export function isGuildBankGatedOp(op: string): op is GuildBankGatedOp {
@@ -65,6 +75,9 @@ export interface GuildBankOpRequest {
   readonly count?: number;
   readonly amount?: number;
   readonly selection?: MaterialSourceTransferSelection;
+  /** The socket a socket_bag / unsocket_bag names (omitted on socket_bag
+   *  means the first empty unlocked socket, the sim's own default). */
+  readonly socket?: number;
 }
 
 /** One holder's contribution to a book's unsettled value: its OWN net per
@@ -92,6 +105,12 @@ export interface GuildBookContribution {
    *  ladder position its witness names, so a rung bought on top of an
    *  unsettled one can never apply first. */
   readonly ladder: boolean;
+  /** True while any socket op (unlock, socket, unsocket) is outstanding: like
+   *  a rung, each replays only onto the exact socket state its witness names.
+   *  Coarse on purpose (any outstanding socket op blocks every other
+   *  session's socket op): sockets change a handful of times in a guild's
+   *  life, so one "try again in a moment" is the whole cost. */
+  readonly sockets: boolean;
 }
 
 /** The sum of the OTHER holders' contributions on one guild's book. */
@@ -102,13 +121,21 @@ export const SETTLED_BOOK: UnsettledGuildBook = {
   sourceUnits: new Map(),
   copper: 0,
   ladder: false,
+  sockets: false,
 };
 
 export function holderContribution(log: readonly GuildBankOpDelta[]): GuildBookContribution {
   const own = new Map<string, number>();
   let copper = 0;
   let ladder = false;
+  let sockets = false;
   for (const d of log) {
+    if (d.op === 'unlock_socket' || d.op === 'socket_bag' || d.op === 'unsocket_bag') {
+      sockets = true;
+      // The unlock's charge left the TREASURY (the buy_slots rule).
+      if (d.op === 'unlock_socket') copper += Number(d.copperDelta) || 0;
+      continue;
+    }
     if (d.op === 'open_bank' || d.op === 'buy_slots') {
       ladder = true;
       if (d.op === 'buy_slots') copper += Number(d.copperDelta) || 0;
@@ -131,6 +158,7 @@ export function holderContribution(log: readonly GuildBankOpDelta[]): GuildBookC
     sourceUnits: guildBankMaterialSourceContribution(log),
     copper: Math.max(0, copper),
     ladder,
+    sockets,
   };
 }
 
@@ -141,13 +169,15 @@ export function sumContributions(
   const sourceUnits = new Map<string, number>();
   let copper = 0;
   let ladder = false;
+  let sockets = false;
   for (const c of contributions) {
     for (const [key, net] of c.items) items.set(key, (items.get(key) ?? 0) + net);
     for (const [key, net] of c.sourceUnits) sourceUnits.set(key, (sourceUnits.get(key) ?? 0) + net);
     copper += c.copper;
     ladder = ladder || c.ladder;
+    sockets = sockets || c.sockets;
   }
-  return { items, sourceUnits, copper, ladder };
+  return { items, sourceUnits, copper, ladder, sockets };
 }
 
 /** Convenience for callers holding raw logs (tests, the unit pins). */
@@ -168,7 +198,8 @@ export type GuildBookDependency =
   | { readonly kind: 'source_units'; readonly key: string }
   | { readonly kind: 'items_of'; readonly itemId: string }
   | { readonly kind: 'copper' }
-  | { readonly kind: 'ladder' };
+  | { readonly kind: 'ladder' }
+  | { readonly kind: 'sockets' };
 
 export function contributesTo(c: GuildBookContribution, dep: GuildBookDependency): boolean {
   switch (dep.kind) {
@@ -186,6 +217,8 @@ export function contributesTo(c: GuildBookContribution, dep: GuildBookDependency
       return c.copper > 0;
     case 'ladder':
       return c.ladder;
+    case 'sockets':
+      return c.sockets;
   }
 }
 
@@ -205,6 +238,8 @@ export function deficitDependency(
     case 'source_unreadable':
       // A malformed source journal identifies no trustworthy dependency.
       return null;
+    case 'socket_conflict':
+      return { kind: 'sockets' };
   }
 }
 
@@ -218,8 +253,8 @@ function slotIdentityKey(slot: InvSlot): string {
 }
 
 /** The dependency the op must be refused for, or null when it may run.
- *  `live` is the acting player's EDITABLE book snapshot (guildBankInfoFor with
- *  canEdit; the host never calls this for a read-only view); `unsettled` sums
+ *  `live` is the acting player's book snapshot (guildBankInfoFor; the host
+ *  never calls this for an op whose right the player lacks); `unsettled` sums
  *  every OTHER holder's contribution for the same guild.
  *
  *  Every shape the sim refuses on its own passes through unjudged: the same
@@ -270,6 +305,9 @@ export function guildBankUnsettledRefusal(
     if (amount > live.treasury || unsettled.copper <= 0) return null;
     return amount > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
   }
+  if (op === 'unlock_socket' || op === 'socket_bag' || op === 'unsocket_bag') {
+    return socketOpRefusal(op, request, live, unsettled);
+  }
   // buy_slots: the ladder is strictly ordered, so ANY outstanding rung blocks
   // the next; rung 0 (open_bank) is purse-paid and moves no treasury copper,
   // rungs 1+ charge the treasury the table price and answer to the copper rule.
@@ -279,4 +317,47 @@ export function guildBankUnsettledRefusal(
   if (guildBankRungsBought(live.purchasedSlots) === 0) return null;
   if (price > live.treasury || unsettled.copper <= 0) return null;
   return price > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
+}
+
+/** The socket arm of guildBankUnsettledRefusal. Mirrors the sim's own
+ *  admissibility (src/sim/guild_bank_sockets.ts) so a request the sim refuses
+ *  anyway passes through unjudged: an unlock needs an opened bank, a table
+ *  price and a treasury that covers it; a socket_bag needs an unlocked empty
+ *  target socket; an unsocket_bag needs a bag in the named socket. Any
+ *  outstanding socket op of another holder then blocks (the `sockets` rule),
+ *  and an unlock also answers to the ladder rule (it replays only onto an
+ *  opened bank) and to the treasury copper rule buy_slots uses. */
+function socketOpRefusal(
+  op: 'unlock_socket' | 'socket_bag' | 'unsocket_bag',
+  request: GuildBankOpRequest,
+  live: GuildBankInfo,
+  unsettled: UnsettledGuildBook,
+): GuildBookDependency | null {
+  if (op === 'unlock_socket') {
+    const price = live.nextSocketPrice;
+    if (price === null || guildBankRungsBought(live.purchasedSlots) === 0) return null;
+    if (price > live.treasury) return null;
+    if (unsettled.sockets) return { kind: 'sockets' };
+    // The unlock replays only onto an opened bank (guild_bank_socket_replay.ts),
+    // so another holder's outstanding opening or expansion blocks it, exactly as
+    // it blocks the next rung.
+    if (unsettled.ladder) return { kind: 'ladder' };
+    if (unsettled.copper <= 0) return null;
+    return price > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
+  }
+  const socket = request.socket;
+  if (op === 'unsocket_bag') {
+    if (!Number.isInteger(socket) || !live.socketBags[socket as number]) return null;
+  } else if (socket === undefined) {
+    const open = live.socketBags.some((id, i) => i < live.socketsUnlocked && id === null);
+    if (!open) return null;
+  } else if (
+    !Number.isInteger(socket) ||
+    socket < 0 ||
+    socket >= live.socketsUnlocked ||
+    live.socketBags[socket] !== null
+  ) {
+    return null;
+  }
+  return unsettled.sockets ? { kind: 'sockets' } : null;
 }

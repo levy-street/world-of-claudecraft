@@ -403,7 +403,35 @@ const GUILD_BANK_DELTA_OPS = new Set<GuildBankOpDelta['op']>([
   'buy_slots',
   'open_bank',
   'admin_purge',
+  'unlock_socket',
+  'socket_bag',
+  'unsocket_bag',
 ]);
+
+const GUILD_SOCKET_DELTA_OPS = new Set<GuildBankOpDelta['op']>([
+  'unlock_socket',
+  'socket_bag',
+  'unsocket_bag',
+]);
+
+/** A socket delta MUST carry its compare-and-swap witness and every other delta
+ *  must NOT (src/sim/guild_bank_socket_replay.ts): a receipt that replays a
+ *  socket op without knowing which socket it touched cannot be replayed
+ *  honestly, and a stray index on an item delta would hash a shape no writer
+ *  produces. Returns the index to spread, or undefined for a non-socket op. */
+function serializeGuildDeltaSocketIndex(delta: GuildBankOpDelta): number | undefined {
+  const index = delta.socketIndex;
+  if (!GUILD_SOCKET_DELTA_OPS.has(delta.op)) {
+    if (index !== undefined && index !== null) {
+      throw new TypeError(`bank ledger guild ${delta.op} delta carries a socketIndex`);
+    }
+    return undefined;
+  }
+  if (typeof index !== 'number' || !Number.isSafeInteger(index) || index < 0) {
+    throw new RangeError(`bank ledger guild ${delta.op} delta needs a non-negative socketIndex`);
+  }
+  return index;
+}
 
 const GUILD_LEDGER_ONLY_OPS = new Set(['create_fee', 'escrow_deficit', 'counterparty_orphan']);
 
@@ -465,6 +493,7 @@ function serializeGuildDelta(delta: GuildBankOpDelta): SerializedBankLedgerGuild
   assertNonNegativeInteger(delta.purchasedSlotsBefore, 'guild delta.purchasedSlotsBefore');
   assertNonNegativeInteger(delta.purchasedSlotsAfter, 'guild delta.purchasedSlotsAfter');
   const materialSources = serializeGuildDeltaSources(delta.materialSources);
+  const socketIndex = serializeGuildDeltaSocketIndex(delta);
   return Object.freeze({
     op: delta.op,
     itemId: delta.itemId,
@@ -478,6 +507,8 @@ function serializeGuildDelta(delta: GuildBankOpDelta): SerializedBankLedgerGuild
     // still an OWN key, and while JSON.stringify skips it, Object.keys and every
     // structural comparison would see a legacy delta grow a field it never had.
     ...(materialSources === undefined ? {} : { materialSources }),
+    // The same absent-not-null rule: only a socket delta grows the key.
+    ...(socketIndex === undefined ? {} : { socketIndex }),
   });
 }
 
@@ -510,6 +541,7 @@ export function serializeBankLedgerGuildEffect(
           // (or a durable row read back) goes through the SAME adapter as a
           // fresh delta, so one shape can never hash two ways.
           materialSources: serialized.materialSources,
+          socketIndex: serialized.socketIndex,
         });
       }
       return serializeGuildDelta(delta as GuildBankOpDelta);

@@ -108,7 +108,7 @@ function memberRow(id: number, rank = 'member'): RawMemberRow {
   };
 }
 
-// A minimal `Pool`-shaped double: the guild_members JOIN, the RETURNING guild_id
+// A minimal `Pool`-shaped double: the guild_members JOIN, the guild-scoped
 // delete a kick/leave uses, and the rank UPDATE. Everything else answers empty,
 // which is fine (bustAdminGuildListReads and the invite/rename statements this
 // suite never exercises do not touch it).
@@ -120,16 +120,12 @@ function fakePool(rowsByGuild: Map<number, RawMemberRow[]>) {
       selectCalls.push(guildId);
       return { rows: rowsByGuild.get(guildId) ?? [] };
     }
-    if (text.startsWith('DELETE FROM guild_members WHERE character_id = $1 RETURNING guild_id')) {
-      const charId = Number((values ?? [])[0]);
-      for (const [guildId, rows] of rowsByGuild) {
-        const idx = rows.findIndex((r) => r.id === charId);
-        if (idx >= 0) {
-          rows.splice(idx, 1);
-          return { rows: [{ guild_id: guildId }] };
-        }
-      }
-      return { rows: [] };
+    if (text === 'DELETE FROM guild_members WHERE character_id = $1 AND guild_id = $2') {
+      const [charId, guildId] = (values ?? []).map(Number);
+      const rows = rowsByGuild.get(guildId) ?? [];
+      const idx = rows.findIndex((r) => r.id === charId);
+      if (idx >= 0) rows.splice(idx, 1);
+      return { rows: [], rowCount: idx >= 0 ? 1 : 0 };
     }
     if (text.startsWith('UPDATE guild_members SET rank = $2')) {
       return { rowCount: 1 };
@@ -172,7 +168,7 @@ describe('PgSocialDb.guildMembers caching', () => {
     expect(before.map((m) => m.id)).toEqual([1, 2]);
     expect(selectCalls).toEqual([5]);
 
-    await db.removeGuildMember(2); // a kick or a leave
+    expect(await db.removeGuildMember(2, 5)).toBe(true); // a kick or a leave
 
     const after = await db.guildMembers(5);
     // Busted: a REAL second query, not the stale cached array, reflecting the
@@ -180,6 +176,20 @@ describe('PgSocialDb.guildMembers caching', () => {
     expect(selectCalls).toEqual([5, 5]);
     expect(after).not.toBe(before);
     expect(after.map((m) => m.id)).toEqual([1]);
+  });
+
+  it('removeGuildMember leaves a member of ANOTHER guild alone and busts nothing', async () => {
+    const rowsByGuild = new Map([
+      [5, [memberRow(1, 'leader')]],
+      [6, [memberRow(2, 'leader')]],
+    ]);
+    const { pool, selectCalls } = fakePool(rowsByGuild);
+    const db = new PgSocialDb(pool as never);
+    await db.guildMembers(5);
+    expect(await db.removeGuildMember(2, 5)).toBe(false);
+    expect(rowsByGuild.get(6)).toHaveLength(1);
+    await db.guildMembers(5);
+    expect(selectCalls).toEqual([5]);
   });
 
   it('setGuildRank busts on an actual row move; a refused write busts nothing', async () => {

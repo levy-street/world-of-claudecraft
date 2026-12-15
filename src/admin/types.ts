@@ -504,6 +504,8 @@ export interface GuildBankStateData {
   usedSlots: number;
   dormantSlots: number;
   slots: GuildBankSlot[];
+  /** Bag id per guild bank bag socket, null = empty (blocks disband like a slot). */
+  socketBags: (string | null)[];
 }
 
 export interface IpAssociationsData {

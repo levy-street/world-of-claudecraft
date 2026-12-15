@@ -75,6 +75,14 @@ export const BANK_SOCKET_PRICES: readonly number[];
 // Nth price of any of them is honest too (a pre-retune purchase keeps its price).
 export const BANK_SOCKET_RETIRED_PRICES: readonly (readonly number[])[];
 
+// The GUILD bag-socket price ladder (treasury-paid), mirrored from
+// GUILD_BANK_SOCKET_PRICES in src/sim/guild_bank.ts and pinned in lockstep the
+// same way; a legitimate per-guild unlock history is a PREFIX of this list.
+export const GUILD_BANK_SOCKET_PRICES: readonly number[];
+
+// Guild socket ladders live before a compiled retune (the personal rule).
+export const GUILD_BANK_SOCKET_RETIRED_PRICES: readonly (readonly number[])[];
+
 // Every container the reconciliation passes actually replay, mirrored from the
 // BankLedgerRow.container union in server/db.ts (same dependency-free rule as
 // the ladder above); tests/bank_audit.test.ts pins the two in lockstep.

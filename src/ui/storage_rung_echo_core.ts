@@ -85,9 +85,16 @@ export interface StorageRungRefusalTargets {
 // sets silently unmatched (which would latch the buy button for the full
 // lost-echo timeout); the literal pins in tests/storage_rung_echo_core.test.ts
 // still red on a reword so the change is reviewed, not silent.
+// The guild pane owns TWO latches (the slot rung and the bag-socket unlock)
+// behind one routing target: its socket refusals ride this set too, and the
+// pane releases whichever latch is in flight (GuildBankTab
+// onDefinitivePurchaseRefusal), so BankWindow needs no second guild route.
 const GUILD_REFUSALS = new Set([
   DICT.en['error.guildBankCannotAfford'],
   DICT.en['error.guildBankMaxSlots'],
+  DICT.en['error.guildBankSocketCannotAfford'],
+  DICT.en['error.guildBankSocketMax'],
+  DICT.en['error.guildBankSocketUnopened'],
 ]);
 const VAULT_REFUSALS = new Set([
   DICT.en['error.vaultCannotAfford'],

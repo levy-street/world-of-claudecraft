@@ -722,8 +722,6 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Czat oficerów',
   'hudChrome.guildRanks.perm.promote': 'Awans',
   'hudChrome.guildRanks.perm.remove': 'Usunięcie',
-  'hudChrome.guildRanks.permHint.bank':
-    'Wpłacaj i wypłacaj miedź oraz przedmioty z banku gildii. Każdy członek może go przeglądać.',
   'hudChrome.guildRanks.permHint.events': 'Dodawaj i usuwaj wydarzenia z kalendarza gildii.',
   'hudChrome.guildRanks.permHint.invite':
     'Zapraszaj graczy do gildii i odpowiadaj na ich przysięgi.',
@@ -4926,8 +4924,6 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Pola Ciernistej Kotliny i areny)',
   'hudChrome.auraEffect.carriedFlag':
     'Niesiesz wrogą flagę. Anuluj to wzmocnienie, aby ją upuścić.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Tylko oficerowie gildii mogą wprowadzać zmiany w banku gildii.',
   'hudChrome.bank.guildUnopenedNote': 'Bank gildii nie został jeszcze otwarty.',
   'hudChrome.bank.logUnavailable': 'Nie można teraz odczytać dziennika banku gildii.',
   'hudChrome.bg.azure': 'Lazur',

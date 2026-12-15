@@ -21,6 +21,13 @@
 // officer chat, the billboard and the calendar; only the Guild Master changes
 // ranks). Existing member rows ('leader' | 'officer' | 'member') are already
 // valid rank ids, so the feature needs no data migration.
+//
+// The guild bank is six permissions (guild_bank_rights.ts). Ladders saved
+// before the split carry one 'bank' permission instead, which loads as all six;
+// encodeGuildRankLadder writes it back beside a full set so an older binary
+// still opens the bank for those ranks after a rollback.
+
+import { GUILD_BANK_RIGHTS, type GuildBankRight } from './guild_bank_rights';
 
 /** Every permission a rank can carry, in display order. The Guild Master holds
  *  all of them implicitly (never stored, never editable). Append-only: a new
@@ -29,11 +36,21 @@ export const GUILD_RANK_PERMISSIONS = [
   'invite',
   'remove',
   'promote',
-  'bank',
+  ...GUILD_BANK_RIGHTS,
   'officerChat',
   'motd',
   'events',
 ] as const;
+
+/** The single permission that covered the whole guild bank before the six
+ *  rights. Read from stored ladders, never offered or granted on its own. */
+export const LEGACY_GUILD_BANK_PERMISSION = 'bank';
+
+/** The permission vocabulary a rank save was built against, sent with the save.
+ *  A client from before the six rights sends none: it dropped the rights it did
+ *  not know, so accepting its ladder would silently wipe them. Bump this when a
+ *  permission is added. */
+export const GUILD_RANK_LADDER_VERSION = 2;
 
 export type GuildRankPermission = (typeof GUILD_RANK_PERMISSIONS)[number];
 
@@ -68,7 +85,7 @@ export interface GuildRankDef {
 export const DEFAULT_OFFICER_PERMISSIONS: readonly GuildRankPermission[] = [
   'invite',
   'remove',
-  'bank',
+  ...GUILD_BANK_RIGHTS,
   'officerChat',
   'motd',
   'events',
@@ -106,10 +123,11 @@ export function sanitizeGuildRankName(raw: unknown): string | null {
 
 /** Known permissions only, de-duplicated, in canonical order. Unknown entries
  *  are dropped (fail closed: a permission this binary cannot gate is never
- *  granted). */
+ *  granted), and the legacy 'bank' permission reads as every bank right. */
 function sanitizePerms(raw: unknown): GuildRankPermission[] | null {
   if (!Array.isArray(raw)) return null;
   const held = new Set(raw.filter((p): p is string => typeof p === 'string'));
+  if (held.has(LEGACY_GUILD_BANK_PERMISSION)) for (const r of GUILD_BANK_RIGHTS) held.add(r);
   return GUILD_RANK_PERMISSIONS.filter((p) => held.has(p));
 }
 
@@ -155,6 +173,32 @@ export function sanitizeGuildRankLadder(raw: unknown): GuildRankDef[] | null {
  *  resolves to the default ladder, never to an empty or half-parsed one. */
 export function resolveGuildRankLadder(stored: unknown): GuildRankDef[] {
   return sanitizeGuildRankLadder(stored) ?? defaultGuildRankLadder();
+}
+
+/** The ladder as it is STORED: a rank holding every bank right also carries the
+ *  legacy 'bank' permission, so a rolled-back binary keeps its access. A rank
+ *  holding only some of them does not, because an older binary would read
+ *  'bank' as full access. */
+export function encodeGuildRankLadder(
+  ladder: readonly GuildRankDef[],
+): { id: GuildRankId; name: string; perms: string[] }[] {
+  return ladder.map((rank) => ({
+    id: rank.id,
+    name: rank.name,
+    perms: GUILD_BANK_RIGHTS.every((right) => rank.perms.includes(right))
+      ? [...rank.perms, LEGACY_GUILD_BANK_PERMISSION]
+      : [...rank.perms],
+  }));
+}
+
+/** What a client sends to save its ladder. Encoded like the stored form: an older
+ *  server drops the permissions it does not know, and without the legacy one a
+ *  mere rename there would strip every rank of its bank access. */
+export function guildRankSaveFields(ladder: readonly GuildRankDef[]): {
+  ranks: ReturnType<typeof encodeGuildRankLadder>;
+  v: number;
+} {
+  return { ranks: encodeGuildRankLadder(ladder), v: GUILD_RANK_LADDER_VERSION };
 }
 
 /** A rank id's seniority index; an id the ladder does not know sits at the
@@ -238,18 +282,19 @@ export function guildStepDownRankId(ladder: readonly GuildRankDef[]): GuildRankI
   return ladder[1]?.id ?? GUILD_RANK_MEMBER_ID;
 }
 
-/** The built-in tier the live sim's guild bank stamp understands (src/sim/
- *  guild_bank.ts GUILD_RANKS, whose edit gate is a positive allowlist of
- *  leader and officer): the Guild Master stamps 'leader', a rank holding the
- *  'bank' permission stamps 'officer', every other rank stamps 'member' (the
- *  read-only vault view). The sim never learns rank names, only authority. */
-export function guildBankStampRank(
+/** The authority a member's rank stamps onto the live sim's guild bank
+ *  (src/sim/guild_bank.ts GuildMembership): the bank rights the rank holds,
+ *  plus the built-in tier they amount to (the Guild Master 'leader', any rank
+ *  holding a bank right 'officer', every other rank the read-only 'member').
+ *  The sim never learns rank names, only authority. */
+export function guildBankStamp(
   ladder: readonly GuildRankDef[],
   id: GuildRankId,
-): 'leader' | 'officer' | 'member' {
-  const index = guildRankIndex(ladder, id);
-  if (index === 0) return 'leader';
-  return ladder[index]?.perms.includes('bank') ? 'officer' : 'member';
+): { rank: 'leader' | 'officer' | 'member'; bankRights: GuildBankRight[] } {
+  const bankRights = GUILD_BANK_RIGHTS.filter((right) => guildRankCan(ladder, id, right));
+  const rank =
+    guildRankIndex(ladder, id) === 0 ? 'leader' : bankRights.length > 0 ? 'officer' : 'member';
+  return { rank, bankRights };
 }
 
 /** The ids present in `before` but gone from `after`: the ranks a ladder save

@@ -441,7 +441,7 @@ describe('the counterparty side, end to end through the dispatch observer', () =
       ['withdraw_gold', -15_000, 15_000],
       ['deposit', 0, 0],
       ['withdraw', 0, 0],
-      ['buy_slots', -25_000, 0],
+      ['buy_slots', -625, 0],
     ]);
     expect(ledgerRows().map((r) => [r.op, r.count, r.counterparty_count])).toEqual([
       ['deposit_gold', null, 0],

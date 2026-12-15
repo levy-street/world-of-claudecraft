@@ -435,7 +435,7 @@ export function emitGuildAndWeeklySelfKeys(
   // guild bank info follows the same pattern with a stricter gate: null
   // unless the player is alive, at a banker, AND stamped into a guild whose
   // book is loaded (sim guildBankInfoFor; ANY rank sees it, the snapshot's
-  // canEdit flag marks officer-plus), so the guildless and walked-away/dead/
+  // `rights` say what the viewer may do), so the guildless and walked-away/dead/
   // departed members all read null. Not heavy-gated for the same reason as
   // bank: it can change from OTHER members' deposits, not just this
   // session's own commands.

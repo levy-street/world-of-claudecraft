@@ -1,8 +1,8 @@
 // The guildStampSeq fence (server/game.ts): sendSocialSnapshot's async DB read
 // must never re-apply a STALE guild membership over a fresher SYNCHRONOUS stamp
 // from a committed mutation (onGuildMembershipChanged). A stale officer stamp
-// is privilege-escalation-shaped: the guild bank's officer-plus gate reads it
-// (src/sim/guild_bank.ts requireOfficerBook), so a demote must win against any
+// is privilege-escalation-shaped: the guild bank's rights gate reads it
+// (src/sim/guild_bank.ts requireGuildBankRight), so a demote must win against any
 // in-flight snapshot whose read started before the commit. This suite drives
 // the REAL GameServer + Sim with a controllable deferred social.snapshot.
 import { describe, expect, it, vi } from 'vitest';
@@ -20,7 +20,8 @@ vi.mock('../server/db', () => ({
 }));
 
 import { type ClientSession, GameServer } from '../server/game';
-import { guildStampRankOf, type SocialSnapshot } from '../server/social';
+import { guildBankStampOf, type SocialSnapshot } from '../server/social';
+import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
 import { defaultGuildRankLadder } from '../src/sim/guild_ranks';
 
 function fakeWs(): { sent: unknown[]; ws: unknown } {
@@ -76,8 +77,13 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
       guildId: 7,
       guildName: 'Iron Vanguard',
       rank: 'officer',
+      bankRights: [...GUILD_BANK_RIGHTS],
     });
-    expect(sim.players.get(session.pid)?.guildMembership).toEqual({ guildId: 7, rank: 'officer' });
+    expect(sim.players.get(session.pid)?.guildMembership).toEqual({
+      guildId: 7,
+      rank: 'officer',
+      bankRights: [...GUILD_BANK_RIGHTS],
+    });
 
     // An in-flight snapshot whose DB read STARTED before the demote resolves
     // with the stale officer rank.
@@ -93,13 +99,22 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
       guildId: 7,
       guildName: 'Iron Vanguard',
       rank: 'member',
+      bankRights: [],
     });
-    expect(sim.players.get(session.pid)?.guildMembership).toEqual({ guildId: 7, rank: 'member' });
+    expect(sim.players.get(session.pid)?.guildMembership).toEqual({
+      guildId: 7,
+      rank: 'member',
+      bankRights: [],
+    });
 
     // The stale read resolves AFTER the commit: the fence must discard it.
     resolveSnap?.(guildSnap('officer'));
     await inflight;
-    expect(sim.players.get(session.pid)?.guildMembership).toEqual({ guildId: 7, rank: 'member' });
+    expect(sim.players.get(session.pid)?.guildMembership).toEqual({
+      guildId: 7,
+      rank: 'member',
+      bankRights: [],
+    });
     // And so the guild bank officer gate stays closed.
     expect(sim.guildBankInfoFor(session.pid)).toBeNull();
   });
@@ -112,6 +127,7 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
       guildId: 7,
       guildName: 'Iron Vanguard',
       rank: 'officer',
+      bankRights: [...GUILD_BANK_RIGHTS],
     });
     let resolveSnap: ((snap: SocialSnapshot) => void) | undefined;
     priv(server).social.snapshot = () =>
@@ -227,12 +243,17 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
       guildId: 7,
       guildName: 'Iron Vanguard',
       rank: 'member',
+      bankRights: [],
     });
     expect(session.guildStampSeq).toBeGreaterThan(0); // the fence value is already non-zero
     // A LATER snapshot (its read started after that stamp) must be applied.
     priv(server).social.snapshot = async () => guildSnap('officer');
     await priv(server).sendSocialSnapshot(4);
-    expect(sim.players.get(session.pid)?.guildMembership).toEqual({ guildId: 7, rank: 'officer' });
+    expect(sim.players.get(session.pid)?.guildMembership).toEqual({
+      guildId: 7,
+      rank: 'officer',
+      bankRights: [...GUILD_BANK_RIGHTS],
+    });
   });
 
   it('an offline character id stamps nothing and never throws', async () => {
@@ -244,6 +265,7 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
         guildId: 7,
         guildName: 'Iron Vanguard',
         rank: 'officer',
+        bankRights: [...GUILD_BANK_RIGHTS],
       }),
     ).not.toThrow();
     expect(() => priv(server).social.tx.onGuildMembershipChanged(999999, null)).not.toThrow();
@@ -258,7 +280,11 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
     const sim = server.sim;
     priv(server).social.snapshot = async () => guildSnap('officer');
     await priv(server).sendSocialSnapshot(3);
-    expect(sim.players.get(session.pid)?.guildMembership).toEqual({ guildId: 7, rank: 'officer' });
+    expect(sim.players.get(session.pid)?.guildMembership).toEqual({
+      guildId: 7,
+      rank: 'officer',
+      bankRights: [...GUILD_BANK_RIGHTS],
+    });
     expect(sim.entities.get(session.pid)?.guild).toBe('Iron Vanguard');
     // And back to guildless when a later push reads no guild.
     priv(server).social.snapshot = async (): Promise<SocialSnapshot> => ({
@@ -274,28 +300,32 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
   });
 });
 
-describe('guildStampRankOf (the snapshot chokepoint stamp, guild custom ranks)', () => {
+describe('guildBankStampOf (the snapshot chokepoint stamp, guild custom ranks)', () => {
   const ranks = [
     { id: 'leader', name: '', perms: [] },
     { id: 'officer', name: '', perms: ['invite' as const] },
-    { id: 'r1', name: 'Quartermaster', perms: ['bank' as const] },
+    {
+      id: 'r1',
+      name: 'Quartermaster',
+      perms: ['bankDepositGold' as const, 'bankDepositMaterials' as const],
+    },
     { id: 'member', name: '', perms: [] },
   ];
 
   it('collapses a ladder rank to the built-in tier the bank gate reads', () => {
-    expect(guildStampRankOf({ rank: 'leader', ranks })).toBe('leader');
-    expect(guildStampRankOf({ rank: 'r1', ranks })).toBe('officer'); // holds the bank
-    expect(guildStampRankOf({ rank: 'officer', ranks })).toBe('member'); // bank revoked
-    expect(guildStampRankOf({ rank: 'r9', ranks })).toBe('member'); // unknown: fail closed
+    expect(guildBankStampOf({ rank: 'leader', ranks }).rank).toBe('leader');
+    expect(guildBankStampOf({ rank: 'r1', ranks }).rank).toBe('officer'); // holds the bank
+    expect(guildBankStampOf({ rank: 'officer', ranks }).rank).toBe('member'); // bank revoked
+    expect(guildBankStampOf({ rank: 'r9', ranks }).rank).toBe('member'); // unknown: fail closed
   });
 
   it('a snapshot without a ladder stamps the pre-ladder tiers unchanged', () => {
     for (const rank of ['leader', 'officer', 'member'] as const) {
-      expect(guildStampRankOf({ rank })).toBe(rank);
+      expect(guildBankStampOf({ rank }).rank).toBe(rank);
     }
   });
 
-  it('the join-time snapshot stamps a custom bank rank with officer vault access', async () => {
+  it('the join-time snapshot stamps a custom bank rank with exactly its bank rights', async () => {
     const server = new GameServer();
     const session = joinServer(server, 1, 'Quar');
     const snap = guildSnap('member');
@@ -305,6 +335,7 @@ describe('guildStampRankOf (the snapshot chokepoint stamp, guild custom ranks)',
     expect(server.sim.players.get(session.pid)?.guildMembership).toEqual({
       guildId: 7,
       rank: 'officer',
+      bankRights: ['bankDepositGold', 'bankDepositMaterials'],
     });
   });
 });

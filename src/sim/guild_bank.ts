@@ -10,8 +10,8 @@
 // guild, so the map stays empty and every IWorld guild-bank member is inert.
 //
 // Every op follows the bank/vendor validation order (state.md): resolve, dead
-// check, banker proximity, shape, policy (officer-plus rank via the session
-// stamp, then the anonymous-pipe item policy: quest, soulbound, noMarketList,
+// check, banker proximity, shape, policy (the bank right the op needs, via the
+// session stamp, then the anonymous-pipe item policy: quest, soulbound, noMarketList,
 // per-copy transfer locks; see guildBankPipeRefusal), price from the table,
 // affordability, capacity (inside moveBetweenContainers' all-or-nothing fit
 // check), then the atomic mutation, then emits. NO refusal path mutates
@@ -22,8 +22,8 @@
 // `src/sim`-pure: no DOM/Three/render-ui-game-net imports, no Math.random/
 // Date.now (enforced by tests/architecture.test.ts). This module draws NO rng.
 
-import type { GuildBankInfo } from '../world_api';
-import { generalOnlyPools } from './bag_pools';
+import type { GuildBankInfo, GuildBankLogEntry, GuildBankLogView } from '../world_api';
+import { type PoolCapacity, poolCapacityOf, poolOccupancyOf } from './bag_pools';
 import { addStacked, bagPools, bagsFullError, instancedCountCap } from './bags';
 import { moveBetweenContainers, nearBanker } from './bank';
 import { ITEMS } from './data';
@@ -34,6 +34,17 @@ import {
   guildMaterialMoveFor,
   revertGuildMaterialMove,
 } from './guild_bank_material';
+import { guildBankItemRight } from './guild_bank_op_rights';
+import {
+  GUILD_BANK_RIGHTS,
+  type GuildBankRight,
+  sanitizeGuildBankRights,
+} from './guild_bank_rights';
+import {
+  applyGuildBankSocketDelta,
+  isGuildBankSocketOp,
+  revertGuildBankSocketDelta,
+} from './guild_bank_socket_replay';
 import {
   boundCraftedRecipeIdOnLoad,
   sanitizeItemInstancePayloadOnLoad,
@@ -43,7 +54,7 @@ import { isTransferLockedInstance, publicInstanceView } from './item_instance_tr
 import { isItemLocked } from './item_lock_flag';
 import { publicProvenanceView } from './item_provenance';
 import { recordTrackedWithdrawal } from './item_tracking';
-import { materialItemIds } from './material_ids';
+import { isMaterialItemId, materialItemIds } from './material_ids';
 import type { MaterialPayloadIdentity } from './material_payload_identity';
 import {
   normalizeLoadedMaterialSlot,
@@ -60,41 +71,76 @@ import type { SimContext } from './sim_context';
 import { stackProvenanceItemIds } from './stack_provenance_ids';
 import { cloneInvSlot, type InvSlot } from './types';
 
+/** The offline arm of the guild bank activity log (Sim.guildBankLog): offline
+ *  play has no guild and no bank_ledger, so the log is EMPTY and READY, never
+ *  'loading' (nothing is ever in flight) and never 'refused'. One shared
+ *  frozen instance, so a caller can never mutate the inert facet arm into a
+ *  per-Sim divergence. */
+export const OFFLINE_GUILD_BANK_LOG: GuildBankLogView = Object.freeze({
+  state: 'ready' as const,
+  kind: 'all' as const,
+  entries: Object.freeze([]) as readonly GuildBankLogEntry[],
+  more: false,
+  olderPending: false,
+});
+
 /** One-time fee the founder pays when a guild is created (1 gold).
  *  The server deducts it at the head of the founder's character-save FIFO and
  *  persists that exact post-charge purse in the same transaction as the new
  *  guild, leader, empty bank, and create_fee receipt. */
 export const GUILD_CREATION_FEE_COPPER = 10_000;
 
-/** Slots one treasury-bought expansion (ladder rungs 1 and up) adds. */
+/** Slots one treasury-bought expansion (ladder rungs 1 and up) adds: the
+ *  personal bank's step (bank.ts BANK_EXPANSION_SLOTS), so both ladders grow
+ *  in the same increments. */
 export const GUILD_BANK_EXPANSION_SLOTS = 6;
+
+/** How many treasury-bought expansions follow the opening rung: the personal
+ *  bank's twelve (bank.ts BANK_EXPANSION_PRICES.length), mirrored rather than
+ *  imported so a personal retune can never silently reprice the guild ladder
+ *  (tests/guild_bank.test.ts pins the two in lockstep). */
+const GUILD_BANK_EXPANSION_COUNT = 12;
 
 /** The slot grant of every ladder rung. A new guild starts with a bank of
  *  ZERO item slots (treasury gold ops work from day one; only the item store
  *  is gated): rung 0 OPENS the bank and grants the 24 base slots, paid from
  *  the CLICKING OFFICER'S OWN PURSE (the one-click classic first-tab
  *  precedent), never the treasury; rungs 1 and up are the treasury-paid
- *  6-slot expansions. */
+ *  6-slot expansions, the personal bank's twelve steps. */
 export const GUILD_BANK_RUNG_SLOTS: readonly number[] = [
   24,
-  GUILD_BANK_EXPANSION_SLOTS,
-  GUILD_BANK_EXPANSION_SLOTS,
-  GUILD_BANK_EXPANSION_SLOTS,
-  GUILD_BANK_EXPANSION_SLOTS,
-  GUILD_BANK_EXPANSION_SLOTS,
-  GUILD_BANK_EXPANSION_SLOTS,
+  ...Array<number>(GUILD_BANK_EXPANSION_COUNT).fill(GUILD_BANK_EXPANSION_SLOTS),
 ];
 
 /** Copper price of each ladder rung, ALWAYS looked up by bought-rung count
  *  (never client-supplied). Rung 0 (9g, opens the bank) is PURSE-paid; rungs
- *  1..6 (2g50s, 5g, 10g, 25g, 50g, 100g; 192g50s total) are TREASURY-paid.
- *  Max 60 slots (24 on opening + 6 expansions of 6). */
+ *  1..12 are TREASURY-paid and cost the personal bank's matching expansion
+ *  price plus 25% (bank.ts BANK_EXPANSION_PRICES x 1.25: 6s25c up to 150g,
+ *  301g12s50c in total). Max 96 slots (24 on opening + 12 expansions of 6).
+ *  Compiled-only, deliberately outside the storage_prices.ts override seam.
+ *
+ *  A guild that bought rungs under the older six-rung table (2g50s up to
+ *  100g) keeps its slots: every old ladder position (0, 24, 30, ..., 60) is
+ *  still a position of this ladder, so the load path floors nothing away. */
 export const GUILD_BANK_RUNG_PRICES: readonly number[] = [
-  90_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000,
+  90_000, 625, 1_250, 3_125, 6_250, 12_500, 25_000, 50_000, 100_000, 187_500, 375_000, 750_000,
+  1_500_000,
+];
+
+/** Bag sockets a guild bank can unlock: the personal bank's four
+ *  (bank.ts BANK_BAG_SOCKETS), declared separately on the BAG_SOCKETS
+ *  precedent so the two counts may diverge in a future tuning. */
+export const GUILD_BANK_BAG_SOCKETS = 4;
+
+/** Copper price of each successive guild socket unlock, cheapest first,
+ *  TREASURY-paid: the personal socket prices plus 25% (bank.ts
+ *  BANK_SOCKET_PRICES x 1.25: 93g75s, 125g, 156g25s, 187g50s). */
+export const GUILD_BANK_SOCKET_PRICES: readonly number[] = [
+  937_500, 1_250_000, 1_562_500, 1_875_000,
 ];
 
 /** Every VALID purchasedSlots value: the cumulative slot total after each
- *  bought rung ([0, 24, 30, 36, 42, 48, 54, 60]). sanitizeGuildBankState
+ *  bought rung ([0, 24, 30, 36, ..., 96]). sanitizeGuildBankState
  *  floors onto this table so price indexing stays coherent even on a
  *  tampered save. */
 export const GUILD_BANK_LADDER_POSITIONS: readonly number[] = GUILD_BANK_RUNG_SLOTS.reduce<
@@ -129,12 +175,16 @@ export type GuildRank = (typeof GUILD_RANKS)[number];
 
 /** The session-only membership stamp the server writes onto PlayerMeta (see
  *  Sim.setPlayerGuildMembership): the authorization input the guild bank's
- *  officer-plus gate reads in Phase 2. Never persisted; guilds live in the
+ *  rights gate reads. Never persisted; guilds live in the
  *  server social DB and the stamp is re-applied at join and on every
  *  membership or rank change. */
 export interface GuildMembership {
   guildId: number;
   rank: GuildRank;
+  /** Exactly what this member may do in the guild bank. The server always
+   *  sends it (its stamp type requires it); omitted, the tier's own set applies:
+   *  every right for leader and officer, none for member. */
+  bankRights?: readonly GuildBankRight[];
 }
 
 export interface GuildBankState {
@@ -146,6 +196,14 @@ export interface GuildBankState {
    *  GUILD_BANK_LADDER_POSITIONS: 0 while the bank is UNOPENED, 24 once rung 0
    *  opened it, then +6 per treasury expansion. */
   purchasedSlots: number;
+  /** Bag sockets bought from the treasury, in order, cheapest first, within
+   *  [0, GUILD_BANK_BAG_SOCKETS]. */
+  unlockedSockets: number;
+  /** The bare bag item id in each socket (null = empty), always exactly
+   *  GUILD_BANK_BAG_SOCKETS entries after load, and never a bag in a socket
+   *  past `unlockedSockets`. A socketed bag's slots join the book's two-pool
+   *  budget (guildBankPools), the personal bank's bankPools model. */
+  socketBags: (string | null)[];
 }
 
 /** The bank's current slot budget: the sum of granted slots across bought
@@ -156,6 +214,21 @@ export function guildBankCapacity(bank: GuildBankState): number {
   return GUILD_BANK_LADDER_POSITIONS[guildBankRungsBought(bank.purchasedSlots)];
 }
 
+/** The book's two-pool slot budget: the ladder capacity above is the
+ *  general-pool base and every socketed bag adds its slots to the pool its
+ *  kind feeds, exactly like the personal bank (bank.ts bankPools) and the
+ *  carried bags (bag_pools.ts owns the split). Every guild fit gate takes this
+ *  split, never the flat ladder number. */
+export function guildBankPools(bank: GuildBankState): PoolCapacity {
+  return poolCapacityOf(guildBankCapacity(bank), bank.socketBags);
+}
+
+/** Copper price of the NEXT socket unlock (table lookup, treasury-paid), or
+ *  null once every socket is unlocked. */
+export function guildBankNextSocketPrice(bank: GuildBankState): number | null {
+  return GUILD_BANK_SOCKET_PRICES[bank.unlockedSockets] ?? null;
+}
+
 /** Copper price of the NEXT ladder rung (a table lookup indexed by
  *  bought-rung count: rung 0 opens the bank, purse-paid; rungs 1+ expand it,
  *  treasury-paid), or null once every rung is bought. */
@@ -164,7 +237,42 @@ export function guildBankNextExpansionPrice(bank: GuildBankState): number | null
 }
 
 export function createEmptyGuildBankState(): GuildBankState {
-  return { treasury: 0, inventory: [], purchasedSlots: 0 };
+  return {
+    treasury: 0,
+    inventory: [],
+    purchasedSlots: 0,
+    unlockedSockets: 0,
+    socketBags: Array<string | null>(GUILD_BANK_BAG_SOCKETS).fill(null),
+  };
+}
+
+/** The socket half of the load path: unlockedSockets clamps into
+ *  [0, GUILD_BANK_BAG_SOCKETS]; a socket entry survives only when it is a real
+ *  bag id sitting in an UNLOCKED socket. A bag past the unlock count (or a
+ *  non-bag id) would be unpaid capacity, so it does NOT load as a socket, but
+ *  the copy itself is never destroyed: it is returned to the inventory as an
+ *  ordinary bare-id item, so the book keeps every item it held. */
+function sanitizeGuildBankSockets(
+  r: { unlockedSockets?: unknown; socketBags?: unknown },
+  inventory: InvSlot[],
+): { unlockedSockets: number; socketBags: (string | null)[] } {
+  const unlockedSockets = Math.max(
+    0,
+    Math.min(GUILD_BANK_BAG_SOCKETS, Math.floor(Number(r.unlockedSockets)) || 0),
+  );
+  const socketBags = Array<string | null>(GUILD_BANK_BAG_SOCKETS).fill(null);
+  const raw = Array.isArray(r.socketBags) ? r.socketBags : [];
+  for (let i = 0; i < raw.length; i++) {
+    const id = raw[i];
+    if (typeof id !== 'string' || id === '') continue;
+    if (i < unlockedSockets && ITEMS[id]?.kind === 'bag') {
+      socketBags[i] = id;
+      continue;
+    }
+    // Not a legal socket entry: keep the copy as an ordinary book item.
+    addStacked(inventory, id, 1);
+  }
+  return { unlockedSockets, socketBags };
 }
 
 /** The ONE load path for persisted guild bank state (the sanitizeBankState
@@ -172,7 +280,7 @@ export function createEmptyGuildBankState(): GuildBankState {
  *  unknown-but-string itemId stays as dormant recoverable data, the mail
  *  precedent); over-capacity inventories are tolerated (never truncated).
  *  treasury clamps into [0, GUILD_BANK_TREASURY_CAP]; purchasedSlots clamps
- *  into range and floors to a VALID ladder position (0, 24, 30, ..., 60) so
+ *  into range and floors to a VALID ladder position (0, 24, 30, ..., 96) so
  *  price indexing stays coherent.
  *
  *  Every row takes the SHARED load-side bounds (src/sim/item_instance_load.ts),
@@ -206,7 +314,13 @@ export function createEmptyGuildBankState(): GuildBankState {
  *  books (the boot load); a sink-less call logs one aggregate line per CALL. */
 export function sanitizeGuildBankState(raw: unknown, droppedSink?: string[]): GuildBankState {
   if (!raw || typeof raw !== 'object') return createEmptyGuildBankState();
-  const r = raw as { treasury?: unknown; inventory?: unknown; purchasedSlots?: unknown };
+  const r = raw as {
+    treasury?: unknown;
+    inventory?: unknown;
+    purchasedSlots?: unknown;
+    unlockedSockets?: unknown;
+    socketBags?: unknown;
+  };
   const inventory: InvSlot[] = [];
   const localDrops: string[] = droppedSink ?? [];
   if (Array.isArray(r.inventory)) {
@@ -285,7 +399,8 @@ export function sanitizeGuildBankState(raw: unknown, droppedSink?: string[]): Gu
     0,
     Math.min(GUILD_BANK_TREASURY_CAP, Math.floor(Number(r.treasury)) || 0),
   );
-  return { treasury, inventory, purchasedSlots };
+  const sockets = sanitizeGuildBankSockets(r, inventory);
+  return { treasury, inventory, purchasedSlots, ...sockets };
 }
 
 /** Install a guild's book through the ONE load path. Pure shape-in: the server
@@ -307,14 +422,36 @@ export function loadGuildBank(ctx: SimContext, guildId: number, raw: unknown): v
  *  instance payloads. Pure shape-out: the server owns the SQL (Phase 3).
  *  Null means the guild has NO loaded book: the persistence caller must SKIP
  *  the write entirely, never persist an empty book over a real row. */
-export function serializeGuildBank(ctx: SimContext, guildId: number): GuildBankState | null {
+export function serializeGuildBank(ctx: SimContext, guildId: number): SavedGuildBankState | null {
   const book = ctx.guildBanks.get(guildId);
   if (!book) return null;
-  return {
+  return savedGuildBankState(book);
+}
+
+/** The persisted JSONB shape of a book: the socket fields are OPTIONAL and
+ *  omitted while at their defaults (nothing unlocked, nothing socketed), so a
+ *  book that never touched a socket keeps the exact bytes it had before
+ *  sockets existed (the personal bank's SavedBankState rule). The load path
+ *  reads an absent field as its default. */
+export interface SavedGuildBankState {
+  treasury: number;
+  inventory: InvSlot[];
+  purchasedSlots: number;
+  unlockedSockets?: number;
+  socketBags?: (string | null)[];
+}
+
+/** Deep-clone a book into its persisted shape (cloneInvSlot, never a shallow
+ *  spread, so a save never aliases a live instance payload). */
+export function savedGuildBankState(book: GuildBankState): SavedGuildBankState {
+  const saved: SavedGuildBankState = {
     treasury: book.treasury,
     inventory: book.inventory.map(cloneInvSlot),
     purchasedSlots: book.purchasedSlots,
   };
+  if (book.unlockedSockets > 0) saved.unlockedSockets = book.unlockedSockets;
+  if (book.socketBags.some((id) => id !== null)) saved.socketBags = [...book.socketBags];
+  return saved;
 }
 
 /** The SANCTIONED evict: drop a guild's book from the live map. Called by the
@@ -338,7 +475,10 @@ export function guildBankHoldings(
 ): { copper: number; items: number } | null {
   const book = ctx.guildBanks.get(guildId);
   if (!book) return null;
-  return { copper: book.treasury, items: book.inventory.length };
+  // A socketed bag is an item the guild owns: the cascade delete would destroy
+  // it just like a slot copy, so it counts toward the disband guard.
+  const socketed = book.socketBags.filter((id) => id !== null).length;
+  return { copper: book.treasury, items: book.inventory.length + socketed };
 }
 
 /** Deduct the guild creation fee from the acting player's purse, returning the
@@ -403,7 +543,10 @@ export interface GuildBankOpDelta {
     | 'withdraw'
     | 'buy_slots'
     | 'open_bank'
-    | 'admin_purge';
+    | 'admin_purge'
+    | 'unlock_socket'
+    | 'socket_bag'
+    | 'unsocket_bag';
   itemId: string | null;
   count: number | null;
   instance: InvSlot['instance'] | null;
@@ -436,6 +579,13 @@ export interface GuildBankOpDelta {
    *  MOVED, while the identity a book groups under stays the item id, the
    *  crafted marker and the payload (see guildBankDeltaIdentityKey). */
   materialSources?: readonly MaterialSourceDelta[] | null;
+  /** The ONE socket a socket op touched, recorded ABSOLUTELY like the ladder
+   *  witness above (guild_bank_socket_replay.ts): unlock_socket names the
+   *  socket it unlocked (the book's unlock count before the op), socket_bag
+   *  and unsocket_bag the socket whose bag changed. Present only on the three
+   *  socket ops and optional/additive: every other delta omits it, so a legacy
+   *  delta's bytes are unchanged. */
+  socketIndex?: number | null;
 }
 
 /** Why a session's own deltas could NOT be replayed forward onto durable
@@ -456,7 +606,12 @@ export interface GuildBankDeltaDeficit {
      *  own count, a legacy signer beside explicit legs). NOT a shortfall: it
      *  refuses the write the same way, because replaying a move whose
      *  provenance is unreadable would either erase attribution or invent it. */
-    | 'source_unreadable';
+    | 'source_unreadable'
+    /** A socket delta's compare-and-swap witness does not match the base
+     *  (guild_bank_socket_replay.ts): the socket is not at the unlock count,
+     *  locked, occupied, or holds a different bag than the op recorded. Like
+     *  ladder_behind, it means another session's socket op has not committed. */
+    | 'socket_conflict';
   op: GuildBankOpDelta['op'];
   itemId: string | null;
   /** How much of the delta the base could not satisfy: copper for the two
@@ -625,6 +780,11 @@ export function applyGuildBankDeltasTo(
   deltas: readonly GuildBankOpDelta[],
 ): GuildBankDeltaDeficit | null {
   for (const d of deltas) {
+    if (isGuildBankSocketOp(d.op)) {
+      const deficit = applyGuildBankSocketDelta(book, d, GUILD_BANK_TREASURY_CAP);
+      if (deficit) return deficit;
+      continue;
+    }
     if (d.op === 'open_bank' || d.op === 'buy_slots') {
       // ABSOLUTE, never relative: the op moved the ladder from `before` to
       // `after`, and it replays only onto a base standing EXACTLY at `before`.
@@ -745,6 +905,10 @@ export function revertGuildBankDeltasTo(
 ): void {
   for (let i = deltas.length - 1; i >= 0; i--) {
     const d = deltas[i];
+    if (isGuildBankSocketOp(d.op)) {
+      revertGuildBankSocketDelta(book, d, GUILD_BANK_TREASURY_CAP);
+      continue;
+    }
     if (d.op === 'open_bank' || d.op === 'buy_slots') {
       // COMPARE-AND-SWAP on the delta's own before/after witness: undo the
       // ladder step only while the book still stands exactly where this op
@@ -846,6 +1010,15 @@ export function netGuildBankOpLogForReplay(log: readonly GuildBankOpDelta[]): Gu
   // delta with nonzero legs rather than vanishing at `net === 0`.
   const materials = new Map<string, MaterialNetEntry>();
   for (const d of log) {
+    if (isGuildBankSocketOp(d.op)) {
+      // Socket ops keep their order and their absolute witness, exactly like
+      // the ladder rungs below; an unlock's TREASURY charge is lifted into the
+      // net the way a buy_slots charge is, so a treasury that dipped between
+      // ops never stalls the netted replay. Bag moves carry no copper.
+      if (d.op === 'unlock_socket') copper += Number(d.copperDelta) || 0;
+      out.push({ ...d, copperDelta: 0 });
+      continue;
+    }
     if (d.op === 'open_bank' || d.op === 'buy_slots') {
       // buy_slots spent TREASURY copper, so its charge is lifted into the net;
       // open_bank spent the acting officer's PURSE, which the book never held.
@@ -978,7 +1151,14 @@ function normalizeGuildMembership(m: GuildMembership | null): GuildMembership | 
   if (!m || typeof m !== 'object') return null;
   if (!Number.isInteger(m.guildId) || m.guildId <= 0) return null;
   if (!GUILD_RANKS.includes(m.rank)) return null;
-  return { guildId: m.guildId, rank: m.rank };
+  // A supplied list is the whole answer, malformed included (no rights).
+  const bankRights =
+    m.bankRights !== undefined
+      ? sanitizeGuildBankRights(m.bankRights)
+      : m.rank === 'member'
+        ? []
+        : [...GUILD_BANK_RIGHTS];
+  return { guildId: m.guildId, rank: m.rank, bankRights };
 }
 
 // ---------------------------------------------------------------------------
@@ -988,43 +1168,35 @@ function normalizeGuildMembership(m: GuildMembership | null): GuildMembership | 
 // stays inert forever (offline play never has a guild).
 // ---------------------------------------------------------------------------
 
-/** The ranks that may EDIT the guild bank, as a POSITIVE allowlist: the op
- *  gate (requireOfficerBook) refuses everything outside it, and the info read
- *  (guildBankInfoFor) stamps it onto the snapshot as `canEdit` so the client
- *  renders a member's view read-only from the same fact that refuses their
- *  ops. Exactly leader and officer: a rank ever added to GUILD_RANKS (an
- *  initiate tier, say) is DENIED here until this set is deliberately
- *  revisited, because a shared treasury must fail closed, never open. The
- *  VIEW gate is deliberately wider (any stamped member: seeing the pooled
- *  goods and their history is how the guild audits its officers), and
- *  tests/guild_bank.test.ts sweeps every rank through both gates and pins
- *  each passing set. */
-const GUILD_BANK_EDIT_RANKS: ReadonlySet<GuildRank> = new Set(['leader', 'officer']);
-
 /** Resolve the REQUIRED acting pid, refusing a non-integer at runtime. The
  *  facade types pid as required, but Sim.resolve falls back to the primary
  *  (local) player when handed undefined, and an economy op must never fail
  *  open into acting for the wrong player, so the module guards the claim
  *  itself instead of leaning on the type checker alone. */
-function resolveActor(ctx: SimContext, pid: number): ReturnType<SimContext['resolve']> {
+export function resolveActor(ctx: SimContext, pid: number): ReturnType<SimContext['resolve']> {
   return Number.isInteger(pid) ? ctx.resolve(pid) : null;
 }
 
-/** The shared officer-plus authorization step every op runs AFTER the shape
- *  check: resolves the acting player's stamped membership and the guild's live
- *  book. A missing stamp and a rank outside GUILD_BANK_EDIT_RANKS each REFUSE
- *  with a player line; a stamped guild whose book is not loaded returns silently,
- *  because that is a host wiring state (Phase 3 boot-loads every book before
- *  players join), not a condition the player caused or can act on. Never
- *  mutates. */
-function requireOfficerBook(ctx: SimContext, meta: PlayerMeta): GuildBankState | null {
+/** The shared authorization step every op runs AFTER the shape check: resolves
+ *  the acting player's stamped membership and the guild's live book. A missing
+ *  stamp, and a member holding NONE of the `anyOf` rights, each REFUSE with a
+ *  player line; a stamped guild whose book is not loaded returns silently,
+ *  because that is a host wiring state, not a condition the player caused or
+ *  can act on. The VIEW gate is deliberately wider (any stamped member: seeing
+ *  the pooled goods and their history is how the guild audits who moves them).
+ *  Never mutates. */
+export function requireGuildBankRight(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  ...anyOf: readonly GuildBankRight[]
+): GuildBankState | null {
   const m = meta.guildMembership;
   if (!m) {
     ctx.error(meta.entityId, 'You must be in a guild to use the guild bank.');
     return null;
   }
-  if (!GUILD_BANK_EDIT_RANKS.has(m.rank)) {
-    ctx.error(meta.entityId, 'Only guild officers may use the guild bank.');
+  if (!anyOf.some((right) => m.bankRights?.includes(right))) {
+    ctx.error(meta.entityId, 'Your guild rank does not allow that in the guild bank.');
     return null;
   }
   return ctx.guildBanks.get(m.guildId) ?? null;
@@ -1086,7 +1258,7 @@ export function guildBankDepositGold(ctx: SimContext, amount: number, pid: numbe
   }
   // Shape: malformed input (cheat/desync), no player line, the bank.ts idiom.
   if (!Number.isSafeInteger(amount) || amount <= 0) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankDepositGold');
   if (!book) return;
   if (meta.copper < amount) {
     ctx.error(meta.entityId, 'Not enough money.');
@@ -1115,7 +1287,7 @@ export function guildBankWithdrawGold(ctx: SimContext, amount: number, pid: numb
   }
   // Shape: malformed input (cheat/desync), no player line, the bank.ts idiom.
   if (!Number.isSafeInteger(amount) || amount <= 0) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
   if (!book) return;
   if (book.treasury < amount) {
     ctx.error(meta.entityId, 'The guild treasury does not hold that much.');
@@ -1154,9 +1326,9 @@ export function guildBankDeposit(
     return;
   }
   if (!Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= meta.inventory.length) return;
-  const book = requireOfficerBook(ctx, meta);
-  if (!book) return;
   const slot = meta.inventory[slotIndex];
+  const book = requireGuildBankRight(ctx, meta, guildBankItemRight('deposit', slot.itemId));
+  if (!book) return;
   const refusal = guildBankPipeRefusal(slot);
   if (refusal !== null) {
     ctx.error(meta.entityId, refusal);
@@ -1185,7 +1357,7 @@ export function guildBankDeposit(
     slotIndex,
     count,
     book.inventory,
-    generalOnlyPools(guildBankCapacity(book)),
+    guildBankPools(book),
     selectedSources,
   );
   if (result.refusal === 'no_fit') {
@@ -1229,11 +1401,14 @@ export function guildBankWithdraw(
     return;
   }
   // The primitive half of the shape check; the bounds half needs the book,
-  // which the rank gate resolves below.
+  // which the rights gate resolves below.
   if (!Number.isInteger(slotIndex) || slotIndex < 0) return;
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawItems', 'bankWithdrawMaterials');
   if (!book) return;
   if (slotIndex >= book.inventory.length) return;
+  // Which of the two rights this move needs depends on what the slot holds.
+  const needed = guildBankItemRight('withdraw', book.inventory[slotIndex].itemId);
+  if (!requireGuildBankRight(ctx, meta, needed)) return;
   // The pipe policy holds on the way OUT too: a tampered or legacy Phase 3 row
   // holding a locked/soulbound copy must never complete a cross-character
   // transfer; it stays dormant in the book (items are never destroyed). The
@@ -1299,7 +1474,7 @@ export function guildBankBuySlots(ctx: SimContext, pid: number): void {
     ctx.error(meta.entityId, 'You are too far from the banker.');
     return;
   }
-  const book = requireOfficerBook(ctx, meta);
+  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
   if (!book) return;
   const rung = guildBankRungsBought(book.purchasedSlots);
   const price = GUILD_BANK_RUNG_PRICES[rung] ?? null;
@@ -1378,10 +1553,10 @@ export function guildBankMemberWireView(info: GuildBankInfo | null): GuildBankIn
 /** The proximity + membership gated guild bank snapshot the server's
  *  maybe('guildBank') stream reads (the bankInfoFor pattern): null unless the
  *  player is alive, within reach of a banker NPC, stamped into a guild (ANY
- *  rank: the view is guild-wide, only editing is officer-plus), and their
+ *  rank: the view is guild-wide, only acting needs a right), and their
  *  guild's book is loaded; else a boundary-cloned view whose `canEdit` flag
- *  carries the GUILD_BANK_EDIT_RANKS verdict for the client's read-only
- *  rendering. The DEAD gate is stricter than the personal bank's on purpose:
+ *  and `rights` carry the same authority the op gates check, for the client's
+ *  disabled controls. The DEAD gate is stricter than the personal bank's on purpose:
  *  the stream must go null on death, leave, kick, and walk-away (each pinned
  *  in tests/guild_bank.test.ts; a demotion to member keeps the stream and
  *  drops only canEdit). A pure read: it draws NO rng and never hands out live
@@ -1403,25 +1578,39 @@ export function guildBankInfoFor(ctx: SimContext, pid: number): GuildBankInfo | 
   if (!m) return null;
   const book = ctx.guildBanks.get(m.guildId);
   if (!book) return null;
-  return bookSnapshot(book, guildBankSlotView, GUILD_BANK_EDIT_RANKS.has(m.rank));
+  return bookSnapshot(book, guildBankSlotView, m.bankRights ?? []);
 }
 
 /** The one snapshot shape both reads hand back, parameterized ONLY by how a
- *  slot is viewed and by the viewer's edit verdict. Sharing the body keeps the
+ *  slot is viewed and by the viewer's rights. Sharing the body keeps the
  *  player read and the operator read from drifting in capacity / price /
- *  ordering; the slot view and canEdit are the two deliberate differences. */
+ *  ordering; the slot view and the rights are the two deliberate differences. */
 function bookSnapshot(
   book: GuildBankState,
   view: (slot: InvSlot) => InvSlot,
-  canEdit: boolean,
+  rights: readonly GuildBankRight[],
 ): GuildBankInfo {
+  const pools = guildBankPools(book);
+  // The same taxonomy predicate the deposit gate binds (moveBetweenContainers
+  // via freePoolSlots), so the meter and the refusal can never disagree.
+  const occupancy = poolOccupancyOf(book.inventory, pools, isMaterialItemId);
   return {
     treasury: book.treasury,
     slots: book.inventory.map(view),
-    capacity: guildBankCapacity(book),
+    // Both pools summed for display, written out (the bank.ts readout's
+    // pool-collapse needle rule); never a fit answer.
+    capacity: pools.general + pools.materials,
+    generalCapacity: pools.general,
+    materialsCapacity: pools.materials,
+    generalUsed: occupancy.generalUsed,
+    materialsUsed: occupancy.materialsUsed,
     purchasedSlots: book.purchasedSlots,
     nextExpansionPrice: guildBankNextExpansionPrice(book),
-    canEdit,
+    socketsUnlocked: book.unlockedSockets,
+    socketBags: [...book.socketBags],
+    nextSocketPrice: guildBankNextSocketPrice(book),
+    canEdit: rights.length > 0,
+    rights: [...rights],
   };
 }
 
@@ -1440,9 +1629,9 @@ function bookSnapshot(
 export function guildBankInfoForGuild(ctx: SimContext, guildId: number): GuildBankInfo | null {
   const book = ctx.guildBanks.get(guildId);
   if (!book) return null;
-  // canEdit true: there is no acting player to rank-gate, and the operator
-  // consumers (the admin projection, the op-diff ledger) never read the flag.
-  return bookSnapshot(book, cloneInvSlot, true);
+  // Every right: there is no acting player to gate, and the operator consumers
+  // (the admin projection, the op-diff ledger) never read them.
+  return bookSnapshot(book, cloneInvSlot, GUILD_BANK_RIGHTS);
 }
 
 /** The operator escape hatch for a DORMANT guild bank slot: remove exactly one

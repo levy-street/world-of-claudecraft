@@ -1,10 +1,14 @@
-// The guild bank COMMAND DISPATCH: the wire-shape checks for the five
-// officer-plus book mutations (`guild_bank_deposit_gold`, `_withdraw_gold`,
-// `_deposit`, `_withdraw`, `_buy_slots`), extracted from GameServer's message
-// switch the way server/vault_wire.ts took the Materials Vault cases.
+// The guild bank COMMAND DISPATCH: the wire-shape checks for the rights-gated
+// book mutations (`guild_bank_deposit_gold`, `_withdraw_gold`, `_deposit`,
+// `_withdraw`, `_buy_slots`) and the three bag-socket commands
+// (`guild_bank_unlock_socket`, `_socket_bag`, `_unsocket_bag`), extracted from
+// GameServer's message switch the way server/vault_wire.ts took the Materials
+// Vault cases. The socket commands call the sim's socket module directly over
+// the Sim's ctx (src/sim/guild_bank_sockets.ts), the server/bank_wire.ts
+// precedent, rather than through new Sim facade delegates.
 //
 // Shape-only checks here (the bank_* idiom): the Sim owns every gameplay rule
-// (banker proximity, officer-plus rank via the session membership stamp,
+// (banker proximity, the rank's bank right via the session membership stamp,
 // quest-bind, treasury cap, table price, capacity). `slot` is a container
 // index, `count` optional (omit = whole stack), `amount` copper. Every op runs
 // through the host's runGuildBankOp (server/guild_bank_op_coordinator.ts): the
@@ -16,7 +20,13 @@
 // The guard token (`consume`) is drawn by the HOST before the shape check, once
 // per message, malformed or not: a flooder pays for every frame it sends.
 
+import {
+  guildBankSocketBag,
+  guildBankUnlockSocket,
+  guildBankUnsocketBag,
+} from '../src/sim/guild_bank_sockets';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
+import type { SimContext } from '../src/sim/sim_context';
 import type { GuildBankLedgerOp } from './bank_ledger';
 import type { GuildBankOpRequest } from './guild_bank_settle_gate';
 import { readMaterialSourceTransferWire } from './material_source_transfer_wire';
@@ -26,7 +36,10 @@ export type GuildBankCommandName =
   | 'guild_bank_withdraw_gold'
   | 'guild_bank_deposit'
   | 'guild_bank_withdraw'
-  | 'guild_bank_buy_slots';
+  | 'guild_bank_buy_slots'
+  | 'guild_bank_unlock_socket'
+  | 'guild_bank_socket_bag'
+  | 'guild_bank_unsocket_bag';
 
 export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_deposit_gold',
@@ -34,10 +47,15 @@ export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_deposit',
   'guild_bank_withdraw',
   'guild_bank_buy_slots',
+  'guild_bank_unlock_socket',
+  'guild_bank_socket_bag',
+  'guild_bank_unsocket_bag',
 ];
 
 /** The Sim reads and mutations the dispatch needs, by pid. */
 export interface GuildBankWireSim {
+  /** The socket commands run over the live context (module header). */
+  readonly ctx: SimContext;
   guildBankDepositGoldFor(pid: number, amount: number): void;
   guildBankWithdrawGoldFor(pid: number, amount: number): void;
   guildBankDepositFor(
@@ -116,6 +134,29 @@ export function dispatchGuildBankCommand(
       break;
     case 'guild_bank_buy_slots':
       host.run('buy_slots', () => sim.guildBankBuySlotsFor(pid), {});
+      break;
+    case 'guild_bank_unlock_socket':
+      host.run('unlock_socket', () => guildBankUnlockSocket(sim.ctx, pid), {});
+      break;
+    case 'guild_bank_socket_bag': {
+      // The bank_socket_bag wire shape: `item` + optional integer `socket` +
+      // optional integer `slot` naming the exact carried copy.
+      if (typeof msg.item !== 'string') break;
+      const item = msg.item;
+      if (msg.socket !== undefined && !Number.isInteger(msg.socket)) break;
+      if (msg.slot !== undefined && !Number.isInteger(msg.slot)) break;
+      const socket = msg.socket as number | undefined;
+      const slot = msg.slot as number | undefined;
+      host.run('socket_bag', () => guildBankSocketBag(sim.ctx, item, socket, pid, slot), {
+        socket,
+      });
+      break;
+    }
+    case 'guild_bank_unsocket_bag':
+      if (Number.isInteger(msg.socket)) {
+        const socket = msg.socket as number;
+        host.run('unsocket_bag', () => guildBankUnsocketBag(sim.ctx, socket, pid), { socket });
+      }
       break;
   }
 }
