@@ -272,6 +272,9 @@ export interface CharacterState extends ReferralRewardState {
   // Dawn Battle Standard heraldry, packed (standard_heraldry.ts). JSONB; written
   // only while not the default design, same byte-equality contract as above.
   standardDesign?: number;
+  // Rift Feather Glider canopy heraldry, packed (glider_heraldry.ts). Same
+  // sparse JSONB contract as standardDesign.
+  gliderDesign?: number;
   skin?: number; // appearance index (JSONB; optional so pre-skin saves load as 0)
   skinCatalog?: SkinCatalog;
   // The mount skin THIS character wears over any ridden mount (JSONB; written

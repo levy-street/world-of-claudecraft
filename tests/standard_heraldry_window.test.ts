@@ -31,7 +31,7 @@ import {
 import type { Entity } from '../src/sim/types';
 import { BagItemActionMenu } from '../src/ui/bag_item_action_menu';
 import { bagItemContextActions } from '../src/ui/bag_item_context_menu';
-import { StandardHeraldryController } from '../src/ui/hud/heraldry';
+import { HeraldryWindowController } from '../src/ui/hud/heraldry';
 import {
   buildHeraldrySections,
   randomHeraldry,
@@ -218,18 +218,19 @@ describe('3D layout core', () => {
 
 describe('controller', () => {
   let root: HTMLElement;
-  let world: { setStandardDesign: ReturnType<typeof vi.fn<(d: number) => void>> };
+  type DesignSpy = ReturnType<typeof vi.fn<(d: number) => void>>;
+  let world: { setStandardDesign: DesignSpy; setGliderDesign: DesignSpy };
   let current: typeof world;
-  let controller: StandardHeraldryController;
+  let controller: HeraldryWindowController;
   let restoreFocus: ReturnType<typeof vi.fn<(target: HTMLElement | null) => void>>;
 
   beforeEach(() => {
     root = document.createElement('div');
     document.body.append(root);
-    world = { setStandardDesign: vi.fn() };
+    world = { setStandardDesign: vi.fn(), setGliderDesign: vi.fn() };
     current = world;
     restoreFocus = vi.fn();
-    controller = new StandardHeraldryController({
+    controller = new HeraldryWindowController({
       root: () => root,
       world: () => current,
       closeOthers: vi.fn(),
@@ -316,7 +317,7 @@ describe('controller', () => {
 
   it('a world swapped out under the window refuses a stale Apply', () => {
     controller.open(encodeStandardDesign(CUSTOM));
-    current = { setStandardDesign: vi.fn() };
+    current = { setStandardDesign: vi.fn(), setGliderDesign: vi.fn() };
     button('apply').click();
     expect(world.setStandardDesign).not.toHaveBeenCalled();
     expect(current.setStandardDesign).not.toHaveBeenCalled();
@@ -389,7 +390,7 @@ describe('bag menu Customize Heraldry row', () => {
     }
   });
 
-  function menuWith(openStandardHeraldry?: () => void) {
+  function menuWith(openHeraldry?: (kind: 'standard' | 'glider') => void) {
     const el = document.createElement('div');
     let activate: (act: string) => void = () => {};
     const menu = new BagItemActionMenu({
@@ -405,7 +406,7 @@ describe('bag menu Customize Heraldry row', () => {
       slotName: () => '',
       isMobileLayout: () => false,
       afterAction: () => {},
-      ...(openStandardHeraldry ? { openStandardHeraldry } : {}),
+      ...(openHeraldry ? { openHeraldry } : {}),
     });
     menu.open(
       standardDef,
@@ -423,7 +424,7 @@ describe('bag menu Customize Heraldry row', () => {
     const { el, activate } = menuWith(open);
     expect(el.innerHTML).toContain(t('hudChrome.itemMenu.customizeHeraldry'));
     activate('customizeHeraldry');
-    expect(open).toHaveBeenCalledOnce();
+    expect(open).toHaveBeenCalledExactlyOnceWith('standard');
     expect(el.style.display).toBe('none');
   });
 

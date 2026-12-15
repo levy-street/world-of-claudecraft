@@ -15,7 +15,10 @@ export function factionRewardTooltipLines(item: ItemDef, attunement?: string | n
     );
   }
   if (item.id === 'rift_feather_glider') {
-    return `<div class="tt-desc">${esc(t('hudChrome.factionRewards.riftGliderUse'))}</div>`;
+    return (
+      `<div class="tt-desc">${esc(t('hudChrome.factionRewards.riftGliderUse'))}</div>` +
+      `<div class="tt-sub">${esc(t('hudChrome.gliderHeraldry.itemHint'))}</div>`
+    );
   }
   if (item.id === 'clockwork_target_dummy') {
     return `<div class="tt-desc">${esc(t('hudChrome.factionRewards.targetDummyUse'))}</div>`;

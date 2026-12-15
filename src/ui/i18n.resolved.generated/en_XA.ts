@@ -6606,6 +6606,7 @@ export const en_XA: EnTranslations = {
     "itemMenu": {
       "use": "[Úšé]",
       "customizeHeraldry": "[Çúšţóɱížé Ĥéŕáļðŕý]",
+      "customizeGlider": "[Çúšţóɱížé Ĝļíðéŕ]",
       "equip": "[Éɋúíþ]",
       "disenchant": "[Ðíšéñçĥáñţ]",
       "salvage": "[Šáļʋáĝé]",
@@ -8040,6 +8041,32 @@ export const en_XA: EnTranslations = {
         "sunDisc": "[Šúñ Ðíšç]",
         "crescent": "[Çŕéšçéñţ]",
         "orb": "[Óŕƀ]"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "[Ĝļíðéŕ Çáñóþý]",
+      "subtitle": "[Ýóúŕ Ŕíƒţ Ƒéáţĥéŕ Ĝļíðéŕ úñƒóļðš íñ ţĥéšé çóļóŕš.]",
+      "previewLabel": "[Ĝļíðéŕ þŕéʋíéŵ]",
+      "itemHint": "[Çĥóóšé Çúšţóɱížé Ĝļíðéŕ ƒŕóɱ íţš ŕíĝĥţ-çļíçķ ɱéñú ţó çĥáñĝé íţš çáñóþý.]",
+      "sections": {
+        "shape": "[Ŵíñĝ Šĥáþé]",
+        "field": "[Çáñóþý Çóļóŕ]",
+        "frame": "[Ƒŕáɱé]"
+      },
+      "shapes": {
+        "delta": "[Ðéļţá Ŵíñĝ]",
+        "diamond": "[Ðíáɱóñð Ķíţé]",
+        "swallowtail": "[Šŵáļļóŵţáíļ]",
+        "batwing": "[Ɓáţŵíñĝ]",
+        "featherwing": "[Ƒéáţĥéŕŵíñĝ]",
+        "crescent": "[Çŕéšçéñţ Ŵíñĝ]"
+      },
+      "frames": {
+        "wood": "[Ŵóóð]",
+        "brass": "[Ɓŕášš]",
+        "silver": "[Šíļʋéŕ]",
+        "ebony": "[Éƀóñý]",
+        "bone": "[Ɓóñé]"
       }
     }
   },

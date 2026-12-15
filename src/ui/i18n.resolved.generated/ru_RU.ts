@@ -6606,6 +6606,7 @@ export const ru_RU: EnTranslations = {
     "itemMenu": {
       "use": "Использовать",
       "customizeHeraldry": "Настроить геральдику",
+      "customizeGlider": "Настроить планер",
       "equip": "Надеть",
       "disenchant": "Распылить",
       "salvage": "Разобрать",
@@ -8040,6 +8041,32 @@ export const ru_RU: EnTranslations = {
         "sunDisc": "Sun Disc",
         "crescent": "Полумесяц",
         "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "Купол планера",
+      "subtitle": "Ваш Перьевой планер Разлома раскрывается в этих цветах.",
+      "previewLabel": "Предпросмотр планера",
+      "itemHint": "Выберите «Настроить планер» в контекстном меню, чтобы изменить купол.",
+      "sections": {
+        "shape": "Форма крыла",
+        "field": "Цвет купола",
+        "frame": "Каркас"
+      },
+      "shapes": {
+        "delta": "Дельтакрыло",
+        "diamond": "Ромбовидный змей",
+        "swallowtail": "Ласточкин хвост",
+        "batwing": "Крыло летучей мыши",
+        "featherwing": "Перистое крыло",
+        "crescent": "Крыло-полумесяц"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "Латунь",
+        "silver": "Серебро",
+        "ebony": "Эбен",
+        "bone": "Bone"
       }
     }
   },

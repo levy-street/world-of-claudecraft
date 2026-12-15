@@ -23,6 +23,7 @@ import {
   STANDARD_TINCTURES,
 } from './content/standard_heraldry';
 import { createGroundObject } from './entity';
+import { createHeraldryCodec } from './heraldry_codec';
 import type { SimContext } from './sim_context';
 import type { Entity } from './types';
 
@@ -40,73 +41,46 @@ export interface StandardDesign {
 }
 
 /** Bit layout of the packed integer, low bits first. Frozen: a saved design
- *  is this integer, so widening a field means a new trailing field. */
-const LAYOUT: readonly { key: keyof StandardDesign; bits: number; count: () => number }[] = [
-  { key: 'shape', bits: 3, count: () => STANDARD_SHAPES.length },
-  { key: 'field', bits: 4, count: () => STANDARD_TINCTURES.length },
-  { key: 'accent', bits: 4, count: () => STANDARD_TINCTURES.length },
-  { key: 'pattern', bits: 4, count: () => STANDARD_PATTERNS.length },
-  { key: 'emblem', bits: 5, count: () => STANDARD_EMBLEMS.length },
-  { key: 'emblemColor', bits: 4, count: () => STANDARD_TINCTURES.length },
-  { key: 'finial', bits: 3, count: () => STANDARD_FINIALS.length },
-];
-
-const TOTAL_BITS = LAYOUT.reduce((sum, f) => sum + f.bits, 0);
+ *  is this integer, so widening a field means a new trailing field. The
+ *  default is the design every standard wore before heraldry existed, now
+ *  dressed up: a gold swallowtail with a silver border and a silver sun under
+ *  a spear. */
+const CODEC = createHeraldryCodec<StandardDesign>(
+  [
+    { key: 'shape', bits: 3, count: () => STANDARD_SHAPES.length },
+    { key: 'field', bits: 4, count: () => STANDARD_TINCTURES.length },
+    { key: 'accent', bits: 4, count: () => STANDARD_TINCTURES.length },
+    { key: 'pattern', bits: 4, count: () => STANDARD_PATTERNS.length },
+    { key: 'emblem', bits: 5, count: () => STANDARD_EMBLEMS.length },
+    { key: 'emblemColor', bits: 4, count: () => STANDARD_TINCTURES.length },
+    { key: 'finial', bits: 3, count: () => STANDARD_FINIALS.length },
+  ],
+  Object.freeze({
+    shape: 0,
+    field: 0,
+    accent: 1,
+    pattern: STANDARD_PATTERNS.indexOf('bordure'),
+    emblem: STANDARD_EMBLEMS.indexOf('sun'),
+    emblemColor: 1,
+    finial: 0,
+  }),
+);
 
 /** Each field's bit width beside its table size, so a test can pin that an
  *  appended option still fits (a table outgrowing its bits would decode as
  *  invalid, silently resetting every saved design that used it). */
-export function standardDesignCapacity(): readonly { key: string; bits: number; count: number }[] {
-  return LAYOUT.map((f) => ({ key: f.key, bits: f.bits, count: f.count() }));
-}
-
-/** The design every standard wore before heraldry existed, now dressed up: a
- *  gold swallowtail with a silver border and a silver sun under a spear. */
-export const DEFAULT_STANDARD_DESIGN: Readonly<StandardDesign> = Object.freeze({
-  shape: 0,
-  field: 0,
-  accent: 1,
-  pattern: STANDARD_PATTERNS.indexOf('bordure'),
-  emblem: STANDARD_EMBLEMS.indexOf('sun'),
-  emblemColor: 1,
-  finial: 0,
-});
-
-export function encodeStandardDesign(design: Readonly<StandardDesign>): number {
-  let packed = 0;
-  let shift = 0;
-  for (const f of LAYOUT) {
-    packed += design[f.key] * 2 ** shift;
-    shift += f.bits;
-  }
-  return packed;
-}
-
-/** Decode a packed design, or null when it is not a valid one (not a safe
- *  non-negative integer, wider than the layout, or any index out of its
- *  table). Never throws: the input is untrusted wire and save data. */
-export function decodeStandardDesign(packed: unknown): StandardDesign | null {
-  if (typeof packed !== 'number' || !Number.isSafeInteger(packed) || packed < 0) return null;
-  if (packed >= 2 ** TOTAL_BITS) return null;
-  const out = { ...DEFAULT_STANDARD_DESIGN };
-  let rest = packed;
-  for (const f of LAYOUT) {
-    const span = 2 ** f.bits;
-    const value = rest % span;
-    rest = Math.floor(rest / span);
-    if (value >= f.count()) return null;
-    out[f.key] = value;
-  }
-  return out;
-}
-
-export const DEFAULT_STANDARD_DESIGN_PACKED = encodeStandardDesign(DEFAULT_STANDARD_DESIGN);
+export const standardDesignCapacity = CODEC.capacity;
+export const DEFAULT_STANDARD_DESIGN: Readonly<StandardDesign> = CODEC.defaultDesign;
+export const encodeStandardDesign = CODEC.encode;
+/** Decode a packed design, or null when it is not a valid one (heraldry_codec.ts).
+ *  Never throws: the input is untrusted wire and save data. */
+export const decodeStandardDesign = CODEC.decode;
+export const DEFAULT_STANDARD_DESIGN_PACKED = CODEC.defaultPacked;
 
 /** The packed design a player's next standard wears: their saved choice, or
  *  the default when they never chose (or the saved value no longer decodes). */
 export function standardDesignFor(player: Pick<Entity, 'standardDesign'>): number {
-  const packed = player.standardDesign;
-  return decodeStandardDesign(packed) ? (packed as number) : DEFAULT_STANDARD_DESIGN_PACKED;
+  return CODEC.orDefault(player.standardDesign);
 }
 
 /** Restore a saved design (absent or invalid loads as "never chose"). */

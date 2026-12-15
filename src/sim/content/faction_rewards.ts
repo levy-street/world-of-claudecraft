@@ -192,7 +192,7 @@ export function useRiftFeatherGlider(ctx: SimContext, p: Entity, meta: PlayerMet
   p.cooldowns.set('rift_feather_glider', 120);
   ctx.emit({
     type: 'log',
-    text: 'You unfold the Rift Feather Glider and glide forward.',
+    text: 'You unfold the Rift Feather Glider.',
     color: '#4a7a9a',
     pid: meta.entityId,
   });

@@ -105,10 +105,25 @@ function options(
   return ids.map((id) => ({ id, labelKey: keys[id] }));
 }
 
-const TINCTURE_OPTIONS = options(
+/** The option lists every heraldry draws its colors, divisions and emblems
+ *  from (the glider canopy reuses them: one tincture, one name). */
+export const HERALDRY_TINCTURE_OPTIONS = options(
   STANDARD_TINCTURES.map((t) => t.id),
   TINCTURE_KEYS,
 );
+export const HERALDRY_PATTERN_OPTIONS = options(STANDARD_PATTERNS, PATTERN_KEYS);
+export const HERALDRY_EMBLEM_OPTIONS = options(STANDARD_EMBLEMS, EMBLEM_KEYS);
+
+/** An emblem color for a random design: drawn (with a bounded retry) until it
+ *  differs from `field`, so a random design never paints its emblem
+ *  invisible. `pick(n)` returns an index below n. */
+export function contrastingTincture(field: number, pick: (n: number) => number): number {
+  let emblemColor = pick(STANDARD_TINCTURES.length);
+  for (let i = 0; i < 4 && emblemColor === field; i++) {
+    emblemColor = pick(STANDARD_TINCTURES.length);
+  }
+  return emblemColor === field ? (field + 1) % STANDARD_TINCTURES.length : emblemColor;
+}
 
 /** The window's sections in display order, for `design`. */
 export function buildHeraldrySections(design: StandardDesign): readonly HeraldrySectionView[] {
@@ -127,35 +142,35 @@ export function buildHeraldrySections(design: StandardDesign): readonly Heraldry
       field: 'field',
       titleKey: 'hudChrome.standardHeraldry.sections.field',
       tile: 'tincture',
-      options: TINCTURE_OPTIONS,
+      options: HERALDRY_TINCTURE_OPTIONS,
       selected: design.field,
     },
     {
       field: 'pattern',
       titleKey: 'hudChrome.standardHeraldry.sections.pattern',
       tile: 'pattern',
-      options: options(STANDARD_PATTERNS, PATTERN_KEYS),
+      options: HERALDRY_PATTERN_OPTIONS,
       selected: design.pattern,
     },
     {
       field: 'accent',
       titleKey: 'hudChrome.standardHeraldry.sections.accent',
       tile: 'tincture',
-      options: TINCTURE_OPTIONS,
+      options: HERALDRY_TINCTURE_OPTIONS,
       selected: design.accent,
     },
     {
       field: 'emblem',
       titleKey: 'hudChrome.standardHeraldry.sections.emblem',
       tile: 'emblem',
-      options: options(STANDARD_EMBLEMS, EMBLEM_KEYS),
+      options: HERALDRY_EMBLEM_OPTIONS,
       selected: design.emblem,
     },
     {
       field: 'emblemColor',
       titleKey: 'hudChrome.standardHeraldry.sections.emblemColor',
       tile: 'tincture',
-      options: TINCTURE_OPTIONS,
+      options: HERALDRY_TINCTURE_OPTIONS,
       selected: design.emblemColor,
     },
     {
@@ -184,11 +199,7 @@ export function withHeraldryField(
 export function randomHeraldry(next: () => number): StandardDesign {
   const pick = (n: number): number => Math.min(n - 1, Math.floor(next() * n));
   const field = pick(STANDARD_TINCTURES.length);
-  let emblemColor = pick(STANDARD_TINCTURES.length);
-  for (let i = 0; i < 4 && emblemColor === field; i++) {
-    emblemColor = pick(STANDARD_TINCTURES.length);
-  }
-  if (emblemColor === field) emblemColor = (field + 1) % STANDARD_TINCTURES.length;
+  const emblemColor = contrastingTincture(field, pick);
   return {
     shape: pick(STANDARD_SHAPES.length),
     field,

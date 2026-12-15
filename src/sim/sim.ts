@@ -229,6 +229,10 @@ import {
 } from './content/weapon_skin_rules';
 import { WEAPON_SKINS } from './content/weapon_skins';
 import { type AbilityChargeState, applyCooldowns, serializeCooldowns } from './cooldown_persist';
+import {
+  cosmeticPreferenceSaveFragment,
+  loadCosmeticPreferences,
+} from './cosmetic_preference_persist';
 import { dailyRewardsStub } from './daily_rewards_stub';
 import type { DelveShopGate, DelveShopOffer } from './data';
 import {
@@ -297,6 +301,7 @@ import { fleeSpeed } from './flee_speed';
 import { forcedMoveGroundHeight } from './forced_move_ground';
 import { forcedStepBlocked } from './forced_move_step';
 import { formatMoney } from './format_money';
+import { setGliderDesign as setGliderDesignMod } from './glider_heraldry';
 import { gmHiddenFrom } from './gm_presence';
 import * as groundAoeReadouts from './ground_aoe_readouts';
 import type { GuildBankState, GuildMembership } from './guild_bank';
@@ -722,11 +727,7 @@ import {
   revivePlayerAt,
   spawnOverworldSpiritHealers,
 } from './spirit';
-import {
-  loadStandardDesign,
-  setStandardDesign as setStandardDesignMod,
-  standardDesignSaveFragment,
-} from './standard_heraldry';
+import { setStandardDesign as setStandardDesignMod } from './standard_heraldry';
 import { resolveStoragePrices, type StoragePrices } from './storage_prices';
 import { repairTalentLoadouts } from './talent_loadouts';
 import {
@@ -3358,10 +3359,7 @@ export class Sim {
       // The buddy collection restores beside the Book (buddies.ts): owned
       // companions and pending boss reveals.
       meta.buddies = buddiesMod.restoreBuddyCollection(s.buddies);
-      // Resume with the weapon sheathed exactly as saved (absent = drawn).
-      if (s.weaponStowed) player.weaponStowed = true;
-      if (s.helmHidden) player.helmHidden = true;
-      loadStandardDesign(player, s.standardDesign); // Dawn Battle Standard heraldry
+      loadCosmeticPreferences(player, s); // weapon stow, helm, heraldries
     }
 
     // Host-stamped bank bonus slots (see the opt doc above); applyBankBonusStamp
@@ -3926,10 +3924,7 @@ export class Sim {
             ...(meta.bgDraws ? { bgDraws: meta.bgDraws } : {}),
           }
         : {}),
-      // Absent until sheathed (back-compat + parity-stable saves).
-      ...(e.weaponStowed ? { weaponStowed: true } : {}),
-      ...(e.helmHidden ? { helmHidden: true } : {}),
-      ...standardDesignSaveFragment(e), // absent while the default heraldry
+      ...cosmeticPreferenceSaveFragment(e), // sparse: weapon stow, helm, heraldries
       // Absent until the first cup result (back-compat + parity-stable saves).
       ...(meta.vcupWins || meta.vcupLosses || meta.vcupDraws
         ? { vcupWins: meta.vcupWins, vcupLosses: meta.vcupLosses, vcupDraws: meta.vcupDraws }
@@ -4361,9 +4356,12 @@ export class Sim {
     if (!r) return;
     setHelmHiddenMod(r.e, hidden);
   }
-  /** Dawn Battle Standard heraldry (IWorld; server `set_standard_design`). */
+  /** Standard and glider heraldry (IWorld; server `set_standard_design`, `set_glider_design`). */
   setStandardDesign(design: number, pid?: number): void {
     setStandardDesignMod(this.ctx, design, pid);
+  }
+  setGliderDesign(design: number, pid?: number): void {
+    setGliderDesignMod(this.ctx, design, pid);
   }
 
   /** Set a player's guild name (online only) so it rides the entity wire and

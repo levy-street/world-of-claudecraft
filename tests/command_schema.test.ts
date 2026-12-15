@@ -199,8 +199,10 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // Main commands plus Gourdlight Eve trick-or-treat.
 // +1 send / +1 dispatch for the Dawn Battle Standard heraldry
 // (set_standard_design, sent by ClientWorld.setStandardDesign).
-const EXPECTED_SEND_COUNT = 274;
-const EXPECTED_DISPATCH_COUNT = 288;
+// +1 send / +1 dispatch for the Rift Feather Glider canopy
+// (set_glider_design, sent by ClientWorld.setGliderDesign).
+const EXPECTED_SEND_COUNT = 275;
+const EXPECTED_DISPATCH_COUNT = 289;
 const EXPECTED_DISPATCH_ONLY_COUNT = 14;
 
 // The chat sub-channel routing switch (server/game.ts `switch
@@ -337,8 +339,9 @@ describe('command schema parity (W0b)', () => {
   });
   it('appends courier dispatch as a complete client/server command pair', () => {
     // The integration adds the dungeon guide answer, then the buddy rename command; the
-    // Keep main wire tokens in place and append Gourdlight Eve, then the standard heraldry.
-    expect(COMMAND_NAMES.slice(-8)).toEqual([
+    // Keep main wire tokens in place and append Gourdlight Eve, then the standard
+    // heraldry, then the glider canopy.
+    expect(COMMAND_NAMES.slice(-9)).toEqual([
       'courier_dispatch',
       'dungeon_guide_answer',
       'buddy_rename',
@@ -347,6 +350,7 @@ describe('command schema parity (W0b)', () => {
       'guild_buy_cosmetic',
       'trick_or_treat',
       'set_standard_design',
+      'set_glider_design',
     ]);
     expect(sendSet.has('guild_buy_cosmetic')).toBe(true);
     expect(dispatchSet.has('guild_buy_cosmetic')).toBe(true);

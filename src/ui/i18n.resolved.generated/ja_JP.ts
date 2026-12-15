@@ -6606,6 +6606,7 @@ export const ja_JP: EnTranslations = {
     "itemMenu": {
       "use": "使用する",
       "customizeHeraldry": "紋章をカスタマイズ",
+      "customizeGlider": "グライダーをカスタマイズ",
       "equip": "装備する",
       "disenchant": "魔力分解",
       "salvage": "解体",
@@ -8040,6 +8041,32 @@ export const ja_JP: EnTranslations = {
         "sunDisc": "Sun Disc",
         "crescent": "三日月",
         "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "グライダーの翼布",
+      "subtitle": "リフトの羽根グライダーはこの色で広がります。",
+      "previewLabel": "グライダーのプレビュー",
+      "itemHint": "右クリックメニューの「グライダーをカスタマイズ」で翼布を変更できます。",
+      "sections": {
+        "shape": "翼の形",
+        "field": "翼布の色",
+        "frame": "骨組み"
+      },
+      "shapes": {
+        "delta": "デルタ翼",
+        "diamond": "ひし形の凧",
+        "swallowtail": "燕尾翼",
+        "batwing": "コウモリ翼",
+        "featherwing": "羽根の翼",
+        "crescent": "三日月翼"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "真鍮",
+        "silver": "銀",
+        "ebony": "黒檀",
+        "bone": "Bone"
       }
     }
   },

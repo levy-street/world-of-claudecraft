@@ -508,7 +508,7 @@ import { factionRewardTooltipLines } from './hud/faction_reward_tooltip_view';
 import { FiestaController } from './hud/fiesta/fiesta_controller';
 import { GuildBoardWindow } from './hud/guild_board';
 import { GuildHallWindow } from './hud/guild_hall';
-import { StandardHeraldryController } from './hud/heraldry';
+import { HeraldryWindowController } from './hud/heraldry';
 import { buildHillBarView, HillBar } from './hud/hill';
 import { LootRollController } from './hud/loot/loot_roll_controller';
 import { lootSettingsView } from './hud/loot/loot_settings_view';
@@ -3693,7 +3693,7 @@ export class Hud {
         this.harvestPreferenceController.close();
         break;
       case 'standard-heraldry-window':
-        this.standardHeraldry.close(); // focus returns to the opener
+        this.heraldry.close(); // focus returns to the opener
         break;
       case 'harvest-journal-window':
         // Route through the painter: focus returns (WCAG 2.2 AA), clock disposed.
@@ -5296,7 +5296,7 @@ export class Hud {
   // opens it via the openItemActionMenu dep above.
   private readonly bagItemActionMenu = new BagItemActionMenu({
     openMaterialSources: openMaterialSourcesDialog,
-    openStandardHeraldry: () => this.openStandardHeraldry(),
+    openHeraldry: (kind) => this.heraldry.openFor(kind, this.sim.player),
     world: () => this.sim,
     ctxMenu: {
       element: () => $('#ctx-menu'),
@@ -5454,11 +5454,11 @@ export class Hud {
   private readonly plantSheetWindow = new PlantSheetWindow(
     this.coldWindowDeps('#plant-sheet-window'),
   );
-  private readonly standardHeraldry = new StandardHeraldryController(
+  private readonly heraldry = new HeraldryWindowController(
     this.coldWindowDeps('#standard-heraldry-window'),
   );
   readonly openStandardHeraldry = (design?: number): void =>
-    this.standardHeraldry.open(design ?? this.sim.player.standardDesign);
+    this.heraldry.open(design ?? this.sim.player.standardDesign);
   // The Perfecting window painter (perfecting_view.ts core + its painter):
   // the apex rank track + the orange promotion (Masterwrought phase 14). It
   // mints its own #perfecting-window root; cold, self-clocked at 1 Hz behind
@@ -6795,7 +6795,7 @@ export class Hud {
     // root accessible name and row labels, preserving the uncommitted draft
     // and exact focus (Intentional Gathering PR3).
     this.harvestPreferenceController.relocalize();
-    this.standardHeraldry.relocalize(); // self-gated, keeps draft + focus
+    this.heraldry.relocalize(); // self-gated, keeps draft + focus
     this.storePromoCard?.relocalize(storePromoLabels());
     // The mount-race strip and controls gate on race id / phase / countdown
     // number, none of which move with the locale (tests/language_fanout_registry).

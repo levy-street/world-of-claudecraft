@@ -43,7 +43,8 @@ export function keylineCss(hex: number): string {
   return lum < 64 ? tinctureCss(hex, 1.55) : tinctureCss(hex, 0.42);
 }
 
-function tincture(index: number): number {
+/** A tincture's hex by table index (the first tincture for a stale index). */
+export function tincture(index: number): number {
   return (STANDARD_TINCTURES[index] ?? STANDARD_TINCTURES[0]).hex;
 }
 
@@ -69,6 +70,17 @@ function tracePolygon(ctx: Ctx, pts: readonly (readonly [number, number])[], w: 
   ctx.closePath();
 }
 
+/** What every heraldic cloth is cut to: a silhouette and an emblem spot, in
+ *  normalized cloth space. A standard's flag and a glider's canopy are both. */
+export type HeraldryClothShape = Pick<StandardShapeDef, 'outline' | 'emblem'>;
+
+/** The design fields every heraldic cloth shares (indices into the standard's
+ *  tincture, division and emblem tables). */
+export type HeraldryClothColors = Pick<
+  StandardDesign,
+  'field' | 'accent' | 'pattern' | 'emblem' | 'emblemColor'
+>;
+
 /**
  * Paint a whole cloth: field, division in the accent tincture, emblem, and a
  * keyline trim, clipped to the shape's silhouette. Everything outside the
@@ -76,7 +88,20 @@ function tracePolygon(ctx: Ctx, pts: readonly (readonly [number, number])[], w: 
  * what the 3D material's alpha test cuts the cloth's outline from.
  */
 export function paintStandardCloth(ctx: Ctx, design: StandardDesign, w: number, h: number): void {
-  const shape = shapeOf(design);
+  paintHeraldryCloth(ctx, shapeOf(design), design, w, h);
+}
+
+/** {@link paintStandardCloth} for any silhouette. `fold` is the soft shading
+ *  that darkens toward the fly (x 1): right for a flag flown from its hoist,
+ *  wrong for a symmetric glider canopy, which passes false. */
+export function paintHeraldryCloth(
+  ctx: Ctx,
+  shape: HeraldryClothShape,
+  design: HeraldryClothColors,
+  w: number,
+  h: number,
+  fold = true,
+): void {
   const field = tincture(design.field);
   const accent = tincture(design.accent);
   const [ex, ey] = shape.emblem;
@@ -87,14 +112,16 @@ export function paintStandardCloth(ctx: Ctx, design: StandardDesign, w: number, 
   ctx.fillRect(0, 0, w, h);
   const pattern = STANDARD_PATTERNS[design.pattern] ?? 'plain';
   paintPattern(ctx, pattern, accent, shape, w, h, ex * w, ey * h);
-  // A soft fold shading, darker toward the fly, so the flat cloth reads as cloth.
-  const fold = ctx.createLinearGradient(0, 0, w, 0);
-  fold.addColorStop(0, tinctureCss(0xffffff, 1));
-  fold.addColorStop(1, tinctureCss(0x000000, 1));
-  ctx.globalAlpha = 0.12;
-  ctx.fillStyle = fold;
-  ctx.fillRect(0, 0, w, h);
-  ctx.globalAlpha = 1;
+  if (fold) {
+    // A soft fold shading, darker toward the fly, so the flat cloth reads as cloth.
+    const shade = ctx.createLinearGradient(0, 0, w, 0);
+    shade.addColorStop(0, tinctureCss(0xffffff, 1));
+    shade.addColorStop(1, tinctureCss(0x000000, 1));
+    ctx.globalAlpha = 0.12;
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = 1;
+  }
   const emblemSize = Math.min(w, h) * 0.56;
   paintEmblem(
     ctx,
@@ -116,7 +143,7 @@ function paintPattern(
   ctx: Ctx,
   pattern: string,
   accent: number,
-  shape: StandardShapeDef,
+  shape: HeraldryClothShape,
   w: number,
   h: number,
   cx: number,
@@ -234,7 +261,7 @@ export function paintEmblem(
   ctx.restore();
 }
 
-function fillStroke(ctx: Ctx): void {
+export function fillStroke(ctx: Ctx): void {
   ctx.fill();
   ctx.stroke();
 }

@@ -27,6 +27,9 @@ export function identityFields(e: Entity): Record<string, unknown> {
   // or on a player their saved choice (absent while the default), which the
   // bag menu's Customize opens on. Cosmetic and already public on the standard.
   if (e.standardDesign !== undefined) out.sdn = e.standardDesign;
+  // Rift Feather Glider canopy, packed: a player's saved choice (absent while
+  // the default), painted over them by every viewer while they glide.
+  if (e.gliderDesign !== undefined) out.gdn = e.gliderDesign;
   // Full worn set, for the inspect-another-player window. Players only and only
   // when something is equipped; rides the identity record (first appearance +
   // on change), never the per-tick dynamic fields. Render-only, like `mh`.

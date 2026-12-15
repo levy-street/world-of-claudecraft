@@ -1324,7 +1324,10 @@ const MONOLITHS: MonolithRow[] = [
     // LOWERED to 11408 by the Dawn Battle Standard heraldry: the gathering-goal save
     // and load halves moved to gathering_goal_persist.ts, paying for the heraldry
     // command and its sparse save. wc -l, exact count.
-    ceiling: 11408,
+    // LOWERED to 11406 by the Rift Feather Glider canopy: the weapon-stow, helm and
+    // both heraldries' save and load halves moved to cosmetic_preference_persist.ts,
+    // paying for setGliderDesign. wc -l, exact count.
+    ceiling: 11406,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

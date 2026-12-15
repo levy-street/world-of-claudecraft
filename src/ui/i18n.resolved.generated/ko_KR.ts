@@ -6606,6 +6606,7 @@ export const ko_KR: EnTranslations = {
     "itemMenu": {
       "use": "사용",
       "customizeHeraldry": "문장 꾸미기",
+      "customizeGlider": "글라이더 꾸미기",
       "equip": "장착",
       "disenchant": "마력 추출",
       "salvage": "분해",
@@ -8040,6 +8041,32 @@ export const ko_KR: EnTranslations = {
         "sunDisc": "Sun Disc",
         "crescent": "초승달",
         "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "글라이더 날개천",
+      "subtitle": "균열 깃털 글라이더가 이 색으로 펼쳐집니다.",
+      "previewLabel": "글라이더 미리보기",
+      "itemHint": "오른쪽 클릭 메뉴에서 글라이더 꾸미기를 선택해 날개천을 바꿉니다.",
+      "sections": {
+        "shape": "날개 모양",
+        "field": "날개천 색",
+        "frame": "골조"
+      },
+      "shapes": {
+        "delta": "델타 날개",
+        "diamond": "마름모 연",
+        "swallowtail": "제비꼬리 날개",
+        "batwing": "박쥐 날개",
+        "featherwing": "깃털 날개",
+        "crescent": "초승달 날개"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "황동",
+        "silver": "은",
+        "ebony": "흑단",
+        "bone": "Bone"
       }
     }
   },

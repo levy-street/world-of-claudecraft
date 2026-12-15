@@ -1013,6 +1013,9 @@ export const COMMAND_NAMES = [
   // design, validated in src/sim/standard_heraldry.ts). Appended at the END
   // because wire tokens are never reordered.
   'set_standard_design',
+  // Rift Feather Glider canopy heraldry (IWorldCosmetics.setGliderDesign;
+  // validated in src/sim/glider_heraldry.ts). Appended at the END.
+  'set_glider_design',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1441,4 +1444,7 @@ export const COMMAND_FACETS = {
   // IWorldCosmetics: the Dawn Battle Standard heraldry (the design itself rides
   // the planted standard's entity wire, untagged).
   set_standard_design: 'IWorldCosmetics',
+  // IWorldCosmetics: the glider canopy (the design rides the player's own
+  // identity wire, untagged).
+  set_glider_design: 'IWorldCosmetics',
 } as const satisfies Partial<Record<ClientCommand, WorldFacet>>;

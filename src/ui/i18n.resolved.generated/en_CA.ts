@@ -6606,6 +6606,7 @@ export const en_CA: EnTranslations = {
     "itemMenu": {
       "use": "Use",
       "customizeHeraldry": "Customize Heraldry",
+      "customizeGlider": "Customize Glider",
       "equip": "Equip",
       "disenchant": "Disenchant",
       "salvage": "Salvage",
@@ -8040,6 +8041,32 @@ export const en_CA: EnTranslations = {
         "sunDisc": "Sun Disc",
         "crescent": "Crescent",
         "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "Glider Canopy",
+      "subtitle": "Your Rift Feather Glider unfolds in these colors.",
+      "previewLabel": "Glider preview",
+      "itemHint": "Choose Customize Glider from its right-click menu to change its canopy.",
+      "sections": {
+        "shape": "Wing Shape",
+        "field": "Canopy Color",
+        "frame": "Frame"
+      },
+      "shapes": {
+        "delta": "Delta Wing",
+        "diamond": "Diamond Kite",
+        "swallowtail": "Swallowtail",
+        "batwing": "Batwing",
+        "featherwing": "Featherwing",
+        "crescent": "Crescent Wing"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "Brass",
+        "silver": "Silver",
+        "ebony": "Ebony",
+        "bone": "Bone"
       }
     }
   },

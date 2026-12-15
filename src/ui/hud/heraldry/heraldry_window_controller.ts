@@ -1,11 +1,13 @@
-// Banner Heraldry window CONTROLLER: opened by right-clicking your own planted
-// Dawn Battle Standard (src/game/interactions.ts). Paints a live preview of the
-// draft banner plus one radio group per design field (shape, field color,
-// division, division color, emblem, emblem color, finial); every option tile
-// is a small canvas painted through the SAME cloth painter the 3D standard
-// uses (src/ui/standard_heraldry_canvas.ts), so what the player picks is
-// exactly what the world shows. Apply sends the packed design through
-// IWorld.setStandardDesign; nothing is sent until then.
+// Heraldry window CONTROLLER: the one window both player heraldries open in.
+// The Dawn Battle Standard's banner (right-click your own planted standard,
+// src/game/interactions.ts, or its bag menu) and the Rift Feather Glider's
+// canopy (the glider's bag menu). Each open names a SPEC (heraldry_specs.ts)
+// that owns the design's sections, codec, painters and Apply call, so this
+// controller never names either item. Paints a live preview of the draft plus
+// one radio group per design field; every option tile is a small canvas
+// painted through the SAME painter the 3D world uses, so what the player picks
+// is exactly what the world shows. Apply sends the packed design through the
+// spec's IWorld call; nothing is sent until then.
 //
 // The harvest_preference_controller.ts shape: every DOM touch rides
 // `deps.root()`; no Escape/Tab listeners of its own (Hud.closeAll and the
@@ -20,13 +22,7 @@
 // and the preview). Each repaint carries the exact focused control across via
 // the shared focus-key seam.
 
-import {
-  DEFAULT_STANDARD_DESIGN,
-  decodeStandardDesign,
-  encodeStandardDesign,
-  type StandardDesign,
-} from '../../../sim/standard_heraldry';
-import type { IWorld } from '../../../world_api';
+import type { Entity } from '../../../sim/types';
 import { markDialogRoot } from '../../dialog_root';
 import {
   captureFocusKey,
@@ -36,18 +32,15 @@ import {
 } from '../../focus_restore';
 import { t } from '../../i18n';
 import { rovingTarget } from '../../roving_index';
-import { paintHeraldryTile, paintStandardPreview } from '../../standard_heraldry_canvas';
 import {
-  buildHeraldrySections,
-  defaultHeraldry,
-  type HeraldryField,
-  randomHeraldry,
-  withHeraldryField,
-} from './standard_heraldry_view';
+  GLIDER_HERALDRY_SPEC,
+  type HeraldryDraft,
+  type HeraldryWindowSpec,
+  type HeraldryWorld,
+  STANDARD_HERALDRY_SPEC,
+} from './heraldry_specs';
 
-type HeraldryWorld = Pick<IWorld, 'setStandardDesign'>;
-
-export interface StandardHeraldryControllerDeps {
+export interface HeraldryWindowControllerDeps {
   /** The dedicated root this controller owns and fully repaints. */
   root(): HTMLElement;
   world(): HeraldryWorld;
@@ -64,27 +57,52 @@ const TILE_PX = 64;
 const PREVIEW_W = 360;
 const PREVIEW_H = 480;
 
-export class StandardHeraldryController {
+export class HeraldryWindowController {
   private openState = false;
   private generation = 0;
   private openedWorld: HeraldryWorld | null = null;
-  private draft: StandardDesign = defaultHeraldry();
+  private spec: HeraldryWindowSpec = STANDARD_HERALDRY_SPEC;
+  private draft: HeraldryDraft = STANDARD_HERALDRY_SPEC.defaults();
   private opener: HTMLElement | null = null;
 
-  constructor(private readonly deps: StandardHeraldryControllerDeps) {}
+  constructor(private readonly deps: HeraldryWindowControllerDeps) {}
 
   get isOpen(): boolean {
     return this.openState;
   }
 
   /** The draft as it stands (tests and the HUD's diagnostics read it). */
-  get draftDesign(): Readonly<StandardDesign> {
+  get draftDesign(): Readonly<HeraldryDraft> {
     return this.draft;
+  }
+
+  /** Which heraldry the window is editing. */
+  get specId(): HeraldryWindowSpec['id'] {
+    return this.spec.id;
   }
 
   /** Open on the design the standard currently wears (an absent or invalid
    *  packed value opens on the default). */
   open(packed: number | undefined): void {
+    this.openWith(STANDARD_HERALDRY_SPEC, packed);
+  }
+
+  /** Open on the player's glider canopy (same fallback). */
+  openGlider(packed: number | undefined): void {
+    this.openWith(GLIDER_HERALDRY_SPEC, packed);
+  }
+
+  /** Open on the named heraldry as `player` has it saved (the bag menu's
+   *  Customize Heraldry and Customize Glider rows). */
+  openFor(
+    kind: HeraldryWindowSpec['id'],
+    player: Pick<Entity, 'standardDesign' | 'gliderDesign'>,
+  ): void {
+    if (kind === 'glider') this.openGlider(player.gliderDesign);
+    else this.open(player.standardDesign);
+  }
+
+  private openWith(spec: HeraldryWindowSpec, packed: number | undefined): void {
     const wasOpen = this.openState;
     if (!wasOpen) {
       this.deps.closeOthers();
@@ -92,7 +110,8 @@ export class StandardHeraldryController {
     }
     this.generation++;
     this.openedWorld = this.deps.world();
-    this.draft = decodeStandardDesign(packed) ?? { ...DEFAULT_STANDARD_DESIGN };
+    this.spec = spec;
+    this.draft = spec.draftFor(packed);
     this.openState = true;
     this.paint();
     this.deps.root().style.display = 'flex';
@@ -124,7 +143,7 @@ export class StandardHeraldryController {
     if (focusKey !== null) restoreFirstEnabled([findFocusKey(root, focusKey)]);
   }
 
-  private setDraft(next: StandardDesign): void {
+  private setDraft(next: HeraldryDraft): void {
     this.draft = next;
     this.repaintKeepingFocus();
   }
@@ -133,48 +152,50 @@ export class StandardHeraldryController {
     const generationAtPaint = this.generation;
     const live = (): boolean => generationAtPaint === this.generation && this.openState;
     const root = this.deps.root();
-    markDialogRoot(root, { label: t('hudChrome.standardHeraldry.title') });
+    const spec = this.spec;
+    markDialogRoot(root, { label: t(spec.titleKey) });
+    root.dataset.heraldry = spec.id;
     root.textContent = '';
 
     const wrap = el('div', 'std-heraldry');
     const header = el('div', 'std-heraldry-header ui-win-head');
     const title = el('div', 'std-heraldry-title ui-win-title');
-    title.textContent = t('hudChrome.standardHeraldry.title');
+    title.textContent = t(spec.titleKey);
     header.append(title);
     const subtitle = el('div', 'std-heraldry-subtitle');
-    subtitle.textContent = t('hudChrome.standardHeraldry.subtitle');
+    subtitle.textContent = t(spec.subtitleKey);
 
     const body = el('div', 'std-heraldry-body');
 
-    // Preview column: the whole standard, plus Randomize / Reset.
+    // Preview column: the whole standard or glider, plus Randomize / Reset.
     const previewCol = el('div', 'std-heraldry-preview-col');
     const preview = document.createElement('canvas');
     preview.className = 'std-heraldry-preview';
     preview.width = PREVIEW_W;
     preview.height = PREVIEW_H;
     preview.setAttribute('role', 'img');
-    preview.setAttribute('aria-label', t('hudChrome.standardHeraldry.previewLabel'));
+    preview.setAttribute('aria-label', t(spec.previewLabelKey));
     const pctx = preview.getContext('2d');
-    if (pctx) paintStandardPreview(pctx, this.draft, PREVIEW_W, PREVIEW_H);
+    if (pctx) spec.paintPreview(pctx, this.draft, PREVIEW_W, PREVIEW_H);
     const tools = el('div', 'std-heraldry-tools');
     const randomize = button('btn ui-btn', t('hudChrome.standardHeraldry.randomizeButton'));
     randomize.setAttribute(FOCUS_KEY_ATTR, 'randomize');
     randomize.addEventListener('click', () => {
       if (!live()) return;
-      this.setDraft(randomHeraldry(this.deps.random ?? Math.random));
+      this.setDraft(spec.random(this.deps.random ?? Math.random));
     });
     const reset = button('btn ui-btn', t('hudChrome.standardHeraldry.resetButton'));
     reset.setAttribute(FOCUS_KEY_ATTR, 'reset');
     reset.addEventListener('click', () => {
       if (!live()) return;
-      this.setDraft(defaultHeraldry());
+      this.setDraft(spec.defaults());
     });
     tools.append(randomize, reset);
     previewCol.append(preview, tools);
 
     // Option sections.
     const sectionsCol = el('div', 'std-heraldry-sections');
-    for (const section of buildHeraldrySections(this.draft)) {
+    for (const section of spec.sections(this.draft)) {
       const block = el('div', 'std-heraldry-section');
       const labelId = `std-heraldry-label-${section.field}`;
       const label = el('div', 'std-heraldry-label');
@@ -199,7 +220,7 @@ export class StandardHeraldryController {
         tile.height = TILE_PX;
         tile.setAttribute('aria-hidden', 'true');
         const tctx = tile.getContext('2d');
-        if (tctx) paintHeraldryTile(tctx, section.tile, index, this.draft, TILE_PX);
+        if (tctx) spec.paintTile(tctx, section.tile, index, this.draft, TILE_PX);
         radio.append(tile);
         radio.addEventListener('click', () => {
           if (!live()) return;
@@ -232,7 +253,7 @@ export class StandardHeraldryController {
       if (!live()) return;
       const world = this.deps.world();
       // A world swap under an open window sends to NEITHER world.
-      if (world === this.openedWorld) world.setStandardDesign(encodeStandardDesign(this.draft));
+      if (world === this.openedWorld) spec.apply(world, spec.encode(this.draft));
       if (generationAtPaint !== this.generation) return;
       this.finishVisit();
     });
@@ -244,8 +265,8 @@ export class StandardHeraldryController {
 
   /** Select option `index` of `field`, then land focus on it (the radio
    *  pattern: moving IS selecting). */
-  private select(field: HeraldryField, index: number): void {
-    this.draft = withHeraldryField(this.draft, field, index);
+  private select(field: string, index: number): void {
+    this.draft = { ...this.draft, [field]: index };
     this.paint();
     findFocusKey(this.deps.root(), `opt:${field}:${index}`)?.focus();
   }

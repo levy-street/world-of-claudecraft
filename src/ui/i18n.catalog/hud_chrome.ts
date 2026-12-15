@@ -9180,6 +9180,7 @@ export const hudChromeStrings = {
     use: 'Use',
     // The Dawn Battle Standard's row: opens the Banner Heraldry window.
     customizeHeraldry: 'Customize Heraldry',
+    customizeGlider: 'Customize Glider',
     equip: 'Equip',
     disenchant: 'Disenchant',
     salvage: 'Salvage',
@@ -11259,7 +11260,8 @@ export const hudChromeStrings = {
     cancelButton: 'Cancel',
     randomizeButton: 'Randomize',
     resetButton: 'Reset',
-    itemHint: 'Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.',
+    itemHint:
+      'Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.',
     sections: {
       shape: 'Shape',
       field: 'Field',
@@ -11328,6 +11330,36 @@ export const hudChromeStrings = {
       sunDisc: 'Sun Disc',
       crescent: 'Crescent',
       orb: 'Orb',
+    },
+  },
+  // Rift Feather Glider canopy: the same heraldry window on the glider spec
+  // (hud/heraldry/heraldry_specs.ts). Shape and frame names map 1:1 to the ids in
+  // src/sim/content/glider_heraldry.ts; colors, divisions and emblems reuse
+  // standardHeraldry.
+  gliderHeraldry: {
+    title: 'Glider Canopy',
+    subtitle: 'Your Rift Feather Glider unfolds in these colors.',
+    previewLabel: 'Glider preview',
+    itemHint: 'Choose Customize Glider from its right-click menu to change its canopy.',
+    sections: {
+      shape: 'Wing Shape',
+      field: 'Canopy Color',
+      frame: 'Frame',
+    },
+    shapes: {
+      delta: 'Delta Wing',
+      diamond: 'Diamond Kite',
+      swallowtail: 'Swallowtail',
+      batwing: 'Batwing',
+      featherwing: 'Featherwing',
+      crescent: 'Crescent Wing',
+    },
+    frames: {
+      wood: 'Wood',
+      brass: 'Brass',
+      silver: 'Silver',
+      ebony: 'Ebony',
+      bone: 'Bone',
     },
   },
 };

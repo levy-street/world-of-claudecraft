@@ -6606,6 +6606,7 @@ export const zh_CN: EnTranslations = {
     "itemMenu": {
       "use": "使用",
       "customizeHeraldry": "自定义纹章",
+      "customizeGlider": "自定义滑翔翼",
       "equip": "装备",
       "disenchant": "分解",
       "salvage": "拆解",
@@ -8040,6 +8041,32 @@ export const zh_CN: EnTranslations = {
         "sunDisc": "Sun Disc",
         "crescent": "新月",
         "orb": "Orb"
+      }
+    },
+    "gliderHeraldry": {
+      "title": "滑翔翼翼面",
+      "subtitle": "你的裂隙羽翼滑翔翼会以这些色彩展开。",
+      "previewLabel": "滑翔翼预览",
+      "itemHint": "在其右键菜单中选择“自定义滑翔翼”，即可更改其翼面。",
+      "sections": {
+        "shape": "翼形",
+        "field": "翼面颜色",
+        "frame": "骨架"
+      },
+      "shapes": {
+        "delta": "三角翼",
+        "diamond": "菱形风筝",
+        "swallowtail": "燕尾翼",
+        "batwing": "蝠翼",
+        "featherwing": "羽翼",
+        "crescent": "新月翼"
+      },
+      "frames": {
+        "wood": "Wood",
+        "brass": "黄铜",
+        "silver": "白银",
+        "ebony": "乌木",
+        "bone": "Bone"
       }
     }
   },

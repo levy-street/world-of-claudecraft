@@ -6709,6 +6709,7 @@ export class GameServer {
       // Standing cosmetic preferences: bodies in cosmetic_preference_commands.ts.
       case 'set_helm':
       case 'set_standard_design':
+      case 'set_glider_design':
         dispatchCosmeticPreferenceCommand(sim, command, msg, pid, () =>
           this.consumeCosmeticOp(session, receivedAtMs / 1000),
         );

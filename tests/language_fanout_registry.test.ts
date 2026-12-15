@@ -215,8 +215,9 @@ const FANOUT_ARMS: readonly string[] = [
   // (isOpen inside) and carries the exact focused control across via the
   // focus-key seam (Intentional Gathering PR3).
   'this.harvestPreferenceController.relocalize|',
-  // Banner Heraldry: same shape (self-gated, keeps the draft and exact focus).
-  'this.standardHeraldry.relocalize|',
+  // Heraldry window (standard + glider): same shape (self-gated, keeps the draft
+  // and exact focus).
+  'this.heraldry.relocalize|',
   // The plant sheet's relocalize gates itself (paint only while open), so the
   // arm carries no guard of its own.
   'this.plantSheetWindow.relocalize|',

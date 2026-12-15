@@ -783,6 +783,7 @@ import type { RevealGateCore } from './reveal_gate_core';
 import { type RickshawMountViewState, updateRollingMountLoop } from './rickshaw_mount';
 import { FOOT_RUN_SPEED, updateRiddenMountAudio } from './ridden_mount_audio';
 import { createRiderAnchor, syncRiderAnchor } from './rider_anchor';
+import { type RiftGliderHost, type RiftGliderVisual, syncRiftGlider } from './rift_glider';
 import { createRiftAwareGroundSampler } from './rift_ground_sample';
 import { buildRiftRankBadge } from './rift_rank';
 import { syncRigMatrixFreeze, unfreezeRigMatrices } from './rig_visibility_freeze';
@@ -1246,6 +1247,7 @@ export interface EntityView extends RickshawMountViewState, WorldQuestCarryViewS
   priestMarkersVisual: PriestMarkersVisual | null; // static Doctrine/Vigil/Effigy/Gloomtithe cues
   paladinAscensionVisual: PaladinAscensionVisual | null;
   paladinAvengingWrathVisual: PaladinAvengingWrathVisual | null;
+  riftGliderVisual: RiftGliderVisual | null; // Rift Feather Glider while gliding (rift_glider.ts)
   paladinOathChainVisual: PaladinOathChainVisual | null;
   paladinAegisVisual: PaladinAegisVisual | null;
   paladinSunVerdictVisual: PaladinSunVerdictVisual | null;
@@ -8092,6 +8094,7 @@ export class Renderer {
       priestMarkersVisual: null,
       paladinAscensionVisual: null,
       paladinAvengingWrathVisual: null,
+      riftGliderVisual: null,
       paladinOathChainVisual: null,
       paladinAegisVisual: null,
       paladinSunVerdictVisual: null,
@@ -8330,6 +8333,10 @@ export class Renderer {
     );
   }
 
+  private readonly riftGliderHost: RiftGliderHost = {
+    gateSwapOnCompile: (root) => this.gateSwapOnCompile(root),
+    lowGfx: () => this.lowGfx,
+  };
   // Sibling to gateViewOnCompile for a live material-variant swap on an
   // ALREADY-VISIBLE entity (a gear/weapon-skin prop just attached to a
   // character already on screen, see #2571 commit 2). Hiding the WHOLE
@@ -9461,6 +9468,7 @@ export class Renderer {
     v.mageBarrierVisual?.dispose();
     v.paladinAscensionVisual?.dispose();
     v.paladinAvengingWrathVisual?.dispose();
+    v.riftGliderVisual?.dispose();
     v.paladinOathChainVisual?.dispose();
     v.paladinAegisVisual?.dispose();
     v.paladinSunVerdictVisual?.dispose();
@@ -9712,6 +9720,7 @@ export class Renderer {
       let mageBarrierState: MageBarrierState | null = null;
       let sunVerdictAura: PaladinSunVerdictAuraSource | null = null;
       let hasPaladinWings = false;
+      let gliding = false;
       let oathChainSourceId: number | null = null;
       let characterEffects = 0;
       for (const a of e.auras) {
@@ -9739,6 +9748,7 @@ export class Renderer {
         mageBarrierState ??= mageBarrierStateForAura(a, this.mageBarrierStateScratch);
         sunVerdictAura = selectPaladinSunVerdictAura(sunVerdictAura, a, this.sim.playerId);
         if (isPaladinWingAura(a)) hasPaladinWings = true;
+        if (a.id === 'rift_feather_glider') gliding = true;
         if (isOathChainAura(a) && oathChainSourceId === null) oathChainSourceId = a.sourceId;
       }
       const requestedForm = requestedCharacterForm(formMask);
@@ -10108,6 +10118,7 @@ export class Renderer {
           dt,
           this.reducedMotion(),
         );
+        syncRiftGlider(v, e, gliding, this.riftGliderHost);
         const oathChainSourceEntity =
           oathChainSourceId === null ? undefined : sim.entities.get(oathChainSourceId);
         const oathChainSourceView =

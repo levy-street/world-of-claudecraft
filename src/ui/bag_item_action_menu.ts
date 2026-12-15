@@ -168,9 +168,10 @@ export interface BagItemActionMenuDeps {
   /** Open the shared source details/picker dialog. Optional until the HUD supplies
    *  the one root/focus-manager bridge; source mutation rows remain live without it. */
   openMaterialSources?: (options: MaterialSourcesDialogOptions) => void;
-  /** Open the Banner Heraldry window on the player's saved design (the Dawn
-   *  Battle Standard's Customize row). Optional: absent, the row is not offered. */
-  openStandardHeraldry?: () => void;
+  /** Open the heraldry window on the player's saved design: the Dawn Battle
+   *  Standard's banner (Customize Heraldry) or the Rift Feather Glider's canopy
+   *  (Customize Glider). Optional: absent, neither row is offered. */
+  openHeraldry?: (kind: 'standard' | 'glider') => void;
 }
 
 export class BagItemActionMenu {
@@ -221,7 +222,8 @@ export class BagItemActionMenu {
             (action) =>
               (this.deps.openMaterialSources !== undefined ||
                 (action.id !== 'viewSources' && action.id !== 'takeChosenQuantity')) &&
-              (this.deps.openStandardHeraldry !== undefined || action.id !== 'customizeHeraldry'),
+              (this.deps.openHeraldry !== undefined ||
+                (action.id !== 'customizeHeraldry' && action.id !== 'customizeGlider')),
           )
         : vendorSellContextActions(vendorSellCount);
     const rows = actions.map((action) => ({
@@ -239,9 +241,9 @@ export class BagItemActionMenu {
       else if (id === 'sellAll' && vendorSellCount !== undefined) {
         runSellAll?.();
       } else if (id === 'destroy') runDestroy?.();
-      else if (id === 'customizeHeraldry') {
+      else if (id === 'customizeHeraldry' || id === 'customizeGlider') {
         this.deps.ctxMenu.element().style.display = 'none';
-        this.deps.openStandardHeraldry?.();
+        this.deps.openHeraldry?.(id === 'customizeGlider' ? 'glider' : 'standard');
       } else if (id === 'disenchant') this.confirmDestroy('disenchant', itemId, target.index);
       else if (id === 'salvage') this.confirmDestroy('salvage', itemId, target.index);
       else if (id === 'sunder') this.confirmDestroy('sunder', itemId, target.index);

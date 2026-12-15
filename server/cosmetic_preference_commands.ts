@@ -9,9 +9,10 @@
 export interface CosmeticPreferenceSim {
   setHelmHidden(hidden: boolean, pid?: number): void;
   setStandardDesign(design: number, pid?: number): void;
+  setGliderDesign(design: number, pid?: number): void;
 }
 
-export type CosmeticPreferenceCommand = 'set_helm' | 'set_standard_design';
+export type CosmeticPreferenceCommand = 'set_helm' | 'set_standard_design' | 'set_glider_design';
 
 export function dispatchCosmeticPreferenceCommand(
   sim: CosmeticPreferenceSim,
@@ -19,8 +20,9 @@ export function dispatchCosmeticPreferenceCommand(
   msg: Readonly<Record<string, unknown>>,
   pid: number,
   /** The session's shared cosmetic-op bucket (cosmetic_op_guard.ts); false
-   *  means shed. Only the heraldry draws from it: an accepted design REPLANTS
-   *  the standard, a fresh identity record and view rebuild for every viewer
+   *  means shed. Only the heraldry draws from it: an accepted standard design
+   *  REPLANTS the standard and an accepted canopy re-sends the player's
+   *  identity record, each a fresh record (and view rebuild) for every viewer
    *  in range, so an unbounded stream would be broadcast amplification. */
   consumeCosmeticOp: () => boolean,
 ): void {
@@ -37,6 +39,11 @@ export function dispatchCosmeticPreferenceCommand(
     case 'set_standard_design':
       if (typeof msg.design !== 'number' || !consumeCosmeticOp()) return;
       sim.setStandardDesign(msg.design, pid);
+      return;
+    // Rift Feather Glider canopy: same contract (glider_heraldry.ts decodes).
+    case 'set_glider_design':
+      if (typeof msg.design !== 'number' || !consumeCosmeticOp()) return;
+      sim.setGliderDesign(msg.design, pid);
       return;
   }
 }

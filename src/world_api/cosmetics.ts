@@ -45,4 +45,8 @@ export interface IWorldCosmetics {
   // this character's planted standard wears. The server validates it, saves it
   // per character, and replants a standing standard in the new colors.
   setStandardDesign(design: number): void;
+  // Rift Feather Glider canopy heraldry: the packed design (sim
+  // glider_heraldry.ts) drawn over this character while the glider is
+  // unfolded. The server validates it and saves it per character.
+  setGliderDesign(design: number): void;
 }
