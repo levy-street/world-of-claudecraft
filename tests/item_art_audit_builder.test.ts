@@ -903,11 +903,12 @@ describe('item-art audit builder', () => {
       // + the sprite buddy's whistle render: 2186 / 2215, re-measured with --verify-only.
       // Release adds five painted owners; measured with --verify-only on the combined tree.
       // Restored feral staff and eight jewelry paintings; measured with --verify-only.
-      catalogSha256: '5ef9cee82541194673dc4768027c5f0b6f0667b11c63f251501db76473f75b58',
-      catalogBytes: 1196985,
+      // + the two Automatons Champion Precision formula icons, re-measured with --verify-only.
+      catalogSha256: '2a9b11b6cd63b7fcb3e5246dd2d6e2898f45edcf690165fdb2b7861ca5c3605c',
+      catalogBytes: 1198106,
       rendererFingerprint: '41f5404c4d6d9643c8f03b9d88a8546e44564cc03a1baabdd4a72cb9258a2da7',
-      catalogCount: 2191,
-      liveItemCount: 2220,
+      catalogCount: 2193,
+      liveItemCount: 2222,
       generatedHeroicDefinitions: 116,
       heroicDefinitionsWithOwnWebp: 86,
       heroicWeaponArtAliases: 30,
@@ -925,7 +926,7 @@ describe('item-art audit builder', () => {
         identity: 45,
       },
       sheetSetSha256: null,
-      shippingCatalogSha256: '1ce5db8bb37fa5ce649ebbe18dfc23033f71c30674578a65291856e750195d0b',
+      shippingCatalogSha256: '8340a21d822e6adf1415cbb54dc096d039de6f0b8f5171260c083017b32feff4',
       machineChecksPassed: true,
       verdict: null,
     });

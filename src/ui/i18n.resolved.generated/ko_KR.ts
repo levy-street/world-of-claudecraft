@@ -6276,6 +6276,7 @@ export const ko_KR: EnTranslations = {
       "enchant_weapon_might": "무기 새김: 위력",
       "enchant_weapon_intellect": "무기 새김: 주문력",
       "enchant_offhand_stamina": "보조장비 새김: 체력",
+      "enchant_offhand_intellect": "보조장비 새김: 지능",
       "enchant_helmet_fortitude": "투구 새김: 강건함",
       "enchant_neck_spirit": "목걸이 새김: 정신력",
       "enchant_shoulder_agility": "어깨 새김: 민첩성",
@@ -6319,18 +6320,27 @@ export const ko_KR: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "무기 새김: 광휘 주문력",
       "enchant_chest_lucent_stamina": "갑옷 새김: 광휘 체력",
       "enchant_feet_lucent_agility": "신발 새김: 광휘 민첩성",
+      "enchant_feet_lucent_agility_ii": "신발 새김: 광휘 민첩성",
+      "enchant_chest_lucent_spirit": "갑옷 새김: 광휘 정신력",
+      "enchant_ring_lucent_crit": "반지 새김: 광휘 치명타",
+      "enchant_ring_lucent_haste": "반지 새김: 광휘 가속",
+      "enchant_ring_lucent_hit": "반지 새김: 광휘 명중",
       "enchant_lucent_infusion": "광휘 주입",
       "enchant_offhand_spirit": "보조장비 각인: 정신력",
       "enchant_feet_shadowstride": "장화 각인: 그림자 걸음",
+      "enchant_feet_shadowstride_ii": "장화 각인: 그림자 걸음",
       "enchant_gloves_forged_might": "장갑 각인: 벼려진 힘",
+      "enchant_gloves_forged_might_ii": "장갑 각인: 벼려진 힘",
       "enchant_weapon_riftwalkers_grace": "균열 방랑자의 기품",
       "enchant_weapon_dawnfire_etching": "무기 새김: 여명불꽃",
       "enchant_weapon_dawns_benediction": "무기 새김: 여명의 축복",
-      "enchant_weapon_piston_drive": "무기 새김: 피스톤 구동"
+      "enchant_weapon_piston_drive": "무기 새김: 피스톤 구동",
+      "enchant_waist_precision": "허리띠 새김: 정밀",
+      "enchant_feet_precision": "신발 새김: 정밀"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "적중한 근접 공격이 15초 동안 힘 50을 부여하고 자신의 생명력을 200 회복할 수 있습니다. 치유량 보정이 적용됩니다. 타격마다 공격한 무기의 기본 속도 0.6초당 1% 확률로 발동을 판정합니다. 내부 재사용 대기시간은 없습니다. 양손이 강화 효과 하나를 공유하며, 발동할 때마다 갱신되지만 중첩되지는 않습니다. 원거리 공격은 이 효과를 발동시키지 않습니다. 표범 변신의 자동 공격은 대신 발의 공격 속도인 1초를 사용합니다. 표범 변신과 큰곰 변신의 타격 및 마무리 일격은 무기 자체의 속도를 사용합니다. 휩쓰는 발톱은 대상마다가 아니라 사용당 한 번 판정합니다.",
-      "enchant_weapon_riftwalkers_grace": "적중한 근접 공격이 15초 동안 민첩성 60과 근접 공격 속도 2% 증가를 부여할 수 있습니다. 타격마다 공격한 무기의 기본 속도 0.6초당 1% 확률로 발동을 판정합니다. 내부 재사용 대기시간은 없습니다. 양손이 강화 효과 하나를 공유하며, 발동할 때마다 갱신되지만 중첩되지는 않습니다. 원거리 공격은 이 효과를 발동시키지 않습니다. 표범 변신의 자동 공격은 대신 발의 공격 속도인 1초를 사용합니다. 표범 변신과 큰곰 변신의 타격 및 마무리 일격은 무기 자체의 속도를 사용합니다. 휩쓰는 발톱은 대상마다가 아니라 사용당 한 번 판정합니다.",
+      "enchant_weapon_riftwalkers_grace": "적중한 근접 공격과 자동 사격이 15초 동안 민첩성 60과 근접 및 원거리 공격 속도 2% 증가를 부여할 수 있습니다. 근접 타격마다 공격한 무기의 기본 속도 0.6초당 1%, 자동 사격마다 사격 속도 0.6초당 1% 확률로 발동을 판정합니다. 내부 재사용 대기시간은 없습니다. 양손이 강화 효과 하나를 공유하며, 발동할 때마다 갱신되지만 중첩되지는 않습니다. 마법봉 사격과 원거리 기술은 이 효과를 발동시키지 않습니다. 표범 변신의 자동 공격은 대신 발의 공격 속도인 1초를 사용합니다. 표범 변신과 큰곰 변신의 타격 및 마무리 일격은 무기 자체의 속도를 사용합니다. 휩쓰는 발톱은 대상마다가 아니라 사용당 한 번 판정합니다.",
       "enchant_weapon_dawnfire_etching": "무기에 주문력 18을 영구적으로 새깁니다. 주문력은 치유력에도 합산됩니다. 고정 보너스이며 다른 능력치에 따라 변하지 않습니다.",
       "enchant_weapon_dawns_benediction": "무기에 치유력 34를 영구적으로 새깁니다. 치유력은 치유량만 높이며 주문 피해는 높이지 않습니다. 고정 보너스이며 다른 능력치에 따라 변하지 않습니다.",
       "enchant_weapon_piston_drive": "양손 무기에 힘 12와 치명타 등급 25를 영구적으로 새깁니다. 한손 무기에는 적용할 수 없습니다. 고정 보너스이며 다른 능력치에 따라 변하지 않습니다."
@@ -22219,6 +22229,12 @@ export const ko_KR: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "공식: 장갑 마법부여 - 벼려진 힘"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "공식: 허리띠 마법부여 - 정밀"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "공식: 장화 마법부여 - 정밀"
       },
       "treasure_map_common": {
         "name": "낡은 보물 지도"

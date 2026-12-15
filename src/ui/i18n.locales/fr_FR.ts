@@ -696,8 +696,6 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     "Grave une arme de façon permanente avec 34 points de Puissance des soins. La Puissance des soins augmente uniquement les soins, jamais les dégâts des sorts. Un bonus fixe : il n'évolue pas.",
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     "Grave une arme à deux mains de façon permanente avec 12 points de Force et 25 de Score de critique. Ne peut pas être appliqué à une arme à une main. Un bonus fixe : il n'évolue pas.",
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Vos attaques de mêlée réussies peuvent conférer 60 Agilité et accélérer vos attaques de mêlée de 2% pendant 15 s. Chaque coup a 1% de chances par tranche de 0,6 s de la vitesse de base de l’arme qui frappe. Aucun temps de recharge interne. Les deux mains partagent un seul bonus : tout déclenchement le renouvelle, sans cumul possible. Les attaques à distance ne le déclenchent pas. En Forme de chat, les attaques automatiques utilisent plutôt la vitesse des pattes de 1 s. Les frappes et coups de grâce en Forme de chat et Forme de Bruin utilisent la vitesse de l’arme ; Griffes balayantes effectue un seul jet par utilisation, pas par cible.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': "Gravure d'arme : Feu de l'aube",
   'hudChrome.enchantName.enchant_weapon_dawns_benediction':
     "Gravure d'arme : Bénédiction de l'aube",

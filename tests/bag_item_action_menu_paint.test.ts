@@ -1519,7 +1519,9 @@ describe('BagItemActionMenu target step: unique accessible names (#2466)', () =>
   // equipment key that structurally accepts the piece (which is how both fingers
   // and both hands enter the list at once).
   it('never paints two rows of one target list with the same accessible name', () => {
-    const enchantIds = Object.keys(ENCHANTS);
+    // Live rows only: a retired def (EnchantDef.retired) is a frozen ledger
+    // row that is never listed or targeted, so it paints no target list.
+    const enchantIds = Object.keys(ENCHANTS).filter((id) => !ENCHANTS[id].retired);
     // Counted so the sweep cannot go quietly vacuous. Each counts a shape that
     // must actually occur, not merely a loop iteration: a base/heroic pair whose
     // two ids render ONE name, and two equipment keys that share ONE slot label.

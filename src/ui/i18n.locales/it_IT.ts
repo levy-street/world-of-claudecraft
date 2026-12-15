@@ -693,8 +693,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Incide permanentemente un'arma con 34 Potere di Guarigione. Il Potere di Guarigione aumenta solo le cure, mai il danno degli incantesimi. Un bonus fisso: non scala.",
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     "Incide permanentemente un'arma a due mani con 12 Forza e 25 Indice di Critico. Non può essere applicato a un'arma a una mano. Un bonus fisso: non scala.",
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'I tuoi attacchi in mischia andati a segno possono conferire 60 Agilità e attacchi in mischia più rapidi del 2% per 15 s. Ogni colpo ha una probabilità dell’1% per ogni 0,6 s della velocità base dell’arma che colpisce. Nessun recupero interno. Le due mani condividono un solo beneficio: ogni attivazione lo rinnova e non si accumula mai. Gli attacchi a distanza non lo attivano. In Forma del Gatto, gli attacchi automatici usano invece la velocità delle zampe di 1 s. Colpi e mosse finali in Forma del Gatto e Forma di Bruin usano la velocità propria dell’arma; Artigli Falcianti effettua un tiro per utilizzo, non per bersaglio.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': "Incisione dell'arma: Fuoco dell'Alba",
   'hudChrome.enchantName.enchant_weapon_dawns_benediction':
     "Incisione dell'arma: Benedizione dell'Alba",

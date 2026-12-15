@@ -206,6 +206,8 @@ export function enchantsForReagent(
 ): EnchantPickRow[] {
   const rows: EnchantPickRow[] = [];
   for (const enchant of Object.values(ENCHANTS)) {
+    // A retired enchant only lives on as the baked bonus of copies that carry it.
+    if (enchant.retired) continue;
     if (!enchant.reagents.some((reagent) => reagent.itemId === reagentItemId)) continue;
     const reagents = enchant.reagents.map((reagent) => ({
       itemId: reagent.itemId,
@@ -722,7 +724,7 @@ export function enchantTargets(
   viewer: EnchantViewerInput = GATED_VIEWER,
 ): EnchantTargetRow[] {
   const enchant = ENCHANTS[enchantId];
-  if (!enchant) return [];
+  if (!enchant || enchant.retired) return [];
   if (!skillMeetsEnchant(enchant, viewer)) return [];
   if (viewer.synced && !isEnchantKnown(enchant, viewer.knownRecipes)) return [];
   const byItem = new Map<string, number>();
@@ -854,7 +856,7 @@ export function wornEnchantTargets(
   viewer: EnchantViewerInput = GATED_VIEWER,
 ): WornEnchantTargetRow[] {
   const enchant = ENCHANTS[enchantId];
-  if (!enchant) return [];
+  if (!enchant || enchant.retired) return [];
   if (!skillMeetsEnchant(enchant, viewer)) return [];
   if (viewer.synced && !isEnchantKnown(enchant, viewer.knownRecipes)) return [];
   const rows: WornEnchantTargetRow[] = [];

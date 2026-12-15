@@ -14,7 +14,7 @@
 // src/sim-pure: reaches Sim only through SimContext (rng/emit/applyAura/dealDamage/
 // hostilesInRadius); no DOM/Three/Math.random.
 
-import { ENCHANTS } from '../content/enchants';
+import { ENCHANTS, type EnchantDef } from '../content/enchants';
 import { ITEMS } from '../data';
 import { meetsLevelRequirement } from '../item_level_req';
 import { isMembershipWeapon, membershipWeaponShape } from '../membership_weapon';
@@ -122,9 +122,44 @@ function rollMeleeEnchant(
 ): void {
   const enchantId = ctx.players.get(wielder.id)?.equipmentInstance[meleeHand]?.enchant;
   const enchant = enchantId ? ENCHANTS[enchantId] : undefined;
-  const enchantProc = enchant?.weaponProc;
-  if (!enchant || !enchantProc) return;
-  const baseSpeed = meleeEnchantRollSpeed(wielder, meleeHand, weaponSpeed, autoAttack);
+  if (!enchant?.weaponProc) return;
+  rollEnchantProc(
+    ctx,
+    wielder,
+    enchant,
+    meleeEnchantRollSpeed(wielder, meleeHand, weaponSpeed, autoAttack),
+  );
+}
+
+// A landed physical Auto Shot rolls the mainhand's proc enchant when that
+// enchant opts into ranged triggers (EnchantWeaponProc.ranged, Riftwalker's
+// Grace), at the shot's own speed. There is no ranged weapon slot: Auto Shot
+// strikes with the equipped mainhand, the same weapon the legendary weaponHit
+// procs read on this path. Every guard short-circuits BEFORE the rng draw, so
+// a shooter without a ranged proc enchant (Zeal included) draws nothing and
+// every existing stream is unchanged.
+export function rollRangedEnchant(ctx: SimContext, shooter: Entity, shotSpeed: number): void {
+  if (shooter.dead || shooter.kind !== 'player') return;
+  const meta = ctx.players.get(shooter.id);
+  const enchantId = meta?.equipmentInstance.mainhand?.enchant;
+  const enchant = enchantId ? ENCHANTS[enchantId] : undefined;
+  if (!enchant?.weaponProc?.ranged) return;
+  const id = meta?.equipment.mainhand;
+  // A dormant membership weapon cannot proc enchants (runWeaponProcs' rule).
+  if (id && isMembershipWeapon(id) && !shooter.membershipActive) return;
+  const item = id ? ITEMS[id] : undefined;
+  if (item?.kind !== 'weapon' || !meetsLevelRequirement(shooter.level, item)) return;
+  rollEnchantProc(ctx, shooter, enchant, shotSpeed);
+}
+
+function rollEnchantProc(
+  ctx: SimContext,
+  wielder: Entity,
+  enchant: EnchantDef,
+  baseSpeed: number,
+): void {
+  const enchantProc = enchant.weaponProc;
+  if (!enchantProc) return;
   const chance = Math.min(1, Math.max(0, (enchantProc.ppm * baseSpeed) / 60));
   if (!ctx.rng.chance(chance)) return;
   // ONE buff per wielder, keyed by the enchant alone: a dual-wielder with both

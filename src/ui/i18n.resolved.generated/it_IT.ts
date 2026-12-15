@@ -6276,6 +6276,7 @@ export const it_IT: EnTranslations = {
       "enchant_weapon_might": "Incisione dell’arma: Potere",
       "enchant_weapon_intellect": "Incisione dell’arma: Potere magico",
       "enchant_offhand_stamina": "Incisione della mano secondaria: Vigore",
+      "enchant_offhand_intellect": "Offhand Etching: Intellect",
       "enchant_helmet_fortitude": "Incisione dell’elmo: Tempra",
       "enchant_neck_spirit": "Incisione del collare: Spirito",
       "enchant_shoulder_agility": "Incisione delle spalle: Agilità",
@@ -6319,18 +6320,27 @@ export const it_IT: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "Incisione dell’arma: Potere magico lucente",
       "enchant_chest_lucent_stamina": "Incisione del petto: Vigore lucente",
       "enchant_feet_lucent_agility": "Incisione degli stivali: Agilità lucente",
+      "enchant_feet_lucent_agility_ii": "Boot Etching: Lucent Agility",
+      "enchant_chest_lucent_spirit": "Chest Etching: Lucent Spirit",
+      "enchant_ring_lucent_crit": "Ring Etching: Lucent Critical Strike",
+      "enchant_ring_lucent_haste": "Ring Etching: Lucent Haste",
+      "enchant_ring_lucent_hit": "Ring Etching: Lucent Hit",
       "enchant_lucent_infusion": "Infusione lucente",
       "enchant_offhand_spirit": "Incisione Arma Secondaria: Spirito",
       "enchant_feet_shadowstride": "Incisione Stivale: Falcata d'Ombra",
+      "enchant_feet_shadowstride_ii": "Boot Etching: Shadowstride",
       "enchant_gloves_forged_might": "Incisione Guanto: Potenza Forgiata",
+      "enchant_gloves_forged_might_ii": "Glove Etching: Forged Might",
       "enchant_weapon_riftwalkers_grace": "Grazia del Percorritore degli Squarci",
       "enchant_weapon_dawnfire_etching": "Incisione dell'arma: Fuoco dell'Alba",
       "enchant_weapon_dawns_benediction": "Incisione dell'arma: Benedizione dell'Alba",
-      "enchant_weapon_piston_drive": "Incisione dell'arma: Propulsione a Pistone"
+      "enchant_weapon_piston_drive": "Incisione dell'arma: Propulsione a Pistone",
+      "enchant_waist_precision": "Belt Etching: Precision",
+      "enchant_feet_precision": "Boot Etching: Precision"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "I tuoi attacchi in mischia andati a segno possono conferire 50 Forza per 15 s e curarti di 200 salute. Si applicano i modificatori alle cure. Ogni colpo ha una probabilità dell’1% per ogni 0,6 s della velocità base dell’arma che colpisce. Nessun recupero interno. Le due mani condividono un solo beneficio: ogni attivazione lo rinnova e non si accumula mai. Gli attacchi a distanza non lo attivano. In Forma del Gatto, gli attacchi automatici usano invece la velocità delle zampe di 1 s. Colpi e mosse finali in Forma del Gatto e Forma di Bruin usano la velocità propria dell’arma; Artigli Falcianti effettua un tiro per utilizzo, non per bersaglio.",
-      "enchant_weapon_riftwalkers_grace": "I tuoi attacchi in mischia andati a segno possono conferire 60 Agilità e attacchi in mischia più rapidi del 2% per 15 s. Ogni colpo ha una probabilità dell’1% per ogni 0,6 s della velocità base dell’arma che colpisce. Nessun recupero interno. Le due mani condividono un solo beneficio: ogni attivazione lo rinnova e non si accumula mai. Gli attacchi a distanza non lo attivano. In Forma del Gatto, gli attacchi automatici usano invece la velocità delle zampe di 1 s. Colpi e mosse finali in Forma del Gatto e Forma di Bruin usano la velocità propria dell’arma; Artigli Falcianti effettua un tiro per utilizzo, non per bersaglio.",
+      "enchant_weapon_riftwalkers_grace": "Your landed melee attacks and Auto Shots can grant 60 Agility and 2% faster melee and ranged attacks for 15 sec. Each melee hit rolls 1% per 0.6 sec of the striking weapon's base speed, and each Auto Shot 1% per 0.6 sec of its shot speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Wand shots and ranged abilities do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
       "enchant_weapon_dawnfire_etching": "Incide permanentemente un'arma con 18 Potere Magico. Il Potere Magico conta anche ai fini del Potere di Guarigione. Un bonus fisso: non scala.",
       "enchant_weapon_dawns_benediction": "Incide permanentemente un'arma con 34 Potere di Guarigione. Il Potere di Guarigione aumenta solo le cure, mai il danno degli incantesimi. Un bonus fisso: non scala.",
       "enchant_weapon_piston_drive": "Incide permanentemente un'arma a due mani con 12 Forza e 25 Indice di Critico. Non può essere applicato a un'arma a una mano. Un bonus fisso: non scala."
@@ -22219,6 +22229,12 @@ export const it_IT: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "Formula: Incanta Guanti - Potenza Forgiata"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "Formula: Enchant Belt - Precision"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "Formula: Enchant Boots - Precision"
       },
       "treasure_map_common": {
         "name": "Mappa del Tesoro Consumata"

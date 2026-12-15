@@ -6276,6 +6276,7 @@ export const zh_CN: EnTranslations = {
       "enchant_weapon_might": "武器蚀刻：威力",
       "enchant_weapon_intellect": "武器蚀刻：法术强度",
       "enchant_offhand_stamina": "副手蚀刻：耐力",
+      "enchant_offhand_intellect": "副手蚀刻：智力",
       "enchant_helmet_fortitude": "头盔蚀刻：坚韧",
       "enchant_neck_spirit": "项链蚀刻：精神",
       "enchant_shoulder_agility": "肩甲蚀刻：敏捷",
@@ -6319,18 +6320,27 @@ export const zh_CN: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "武器蚀刻：莹光法术强度",
       "enchant_chest_lucent_stamina": "胸甲蚀刻：莹光耐力",
       "enchant_feet_lucent_agility": "长靴蚀刻：莹光敏捷",
+      "enchant_feet_lucent_agility_ii": "长靴蚀刻：莹光敏捷",
+      "enchant_chest_lucent_spirit": "胸甲蚀刻：莹光精神",
+      "enchant_ring_lucent_crit": "戒指蚀刻：莹光暴击",
+      "enchant_ring_lucent_haste": "戒指蚀刻：莹光急速",
+      "enchant_ring_lucent_hit": "戒指蚀刻：莹光命中",
       "enchant_lucent_infusion": "莹光灌注",
       "enchant_offhand_spirit": "副手蚀刻：精神",
       "enchant_feet_shadowstride": "靴子蚀刻：影行",
+      "enchant_feet_shadowstride_ii": "靴子蚀刻：影行",
       "enchant_gloves_forged_might": "手套蚀刻：锻造之力",
+      "enchant_gloves_forged_might_ii": "手套蚀刻：锻造之力",
       "enchant_weapon_riftwalkers_grace": "裂隙行者之优雅",
       "enchant_weapon_dawnfire_etching": "武器蚀刻：黎明之火",
       "enchant_weapon_dawns_benediction": "武器蚀刻：黎明祝福",
-      "enchant_weapon_piston_drive": "武器蚀刻：活塞驱动"
+      "enchant_weapon_piston_drive": "武器蚀刻：活塞驱动",
+      "enchant_waist_precision": "腰带蚀刻：精准",
+      "enchant_feet_precision": "长靴蚀刻：精准"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "你的近战攻击命中后，有几率使力量提高50点，持续15秒，并为你恢复200点生命值。受到治疗修正效果影响。 每次命中按攻击武器的基础速度判定：每0.6秒提供1%触发几率。没有内置冷却。双手共用一个增益；每次触发都会刷新，不能叠加。远程攻击不会触发此效果。豹形态的自动攻击改用1秒的爪击速度判定。豹形态和巨熊形态的打击及终结技按武器自身速度判定；横扫利爪每次施放只判定一次，而非每个目标一次。",
-      "enchant_weapon_riftwalkers_grace": "你的近战攻击命中后，有几率使敏捷提高60点，近战攻击速度提高2%，持续15秒。 每次命中按攻击武器的基础速度判定：每0.6秒提供1%触发几率。没有内置冷却。双手共用一个增益；每次触发都会刷新，不能叠加。远程攻击不会触发此效果。豹形态的自动攻击改用1秒的爪击速度判定。豹形态和巨熊形态的打击及终结技按武器自身速度判定；横扫利爪每次施放只判定一次，而非每个目标一次。",
+      "enchant_weapon_riftwalkers_grace": "你的近战攻击和自动射击命中后，有几率使敏捷提高60点，近战和远程攻击速度提高2%，持续15秒。每次近战命中按攻击武器的基础速度判定：每0.6秒提供1%触发几率；每次自动射击按其射击速度判定：每0.6秒提供1%触发几率。没有内置冷却。双手共用一个增益；每次触发都会刷新，不能叠加。魔杖射击和远程技能不会触发此效果。豹形态的自动攻击改用1秒的爪击速度判定。豹形态和巨熊形态的打击及终结技按武器自身速度判定；横扫利爪每次施放只判定一次，而非每个目标一次。",
       "enchant_weapon_dawnfire_etching": "为一把武器永久蚀刻18点法术强度。法术强度同样计入治疗强度。固定加成，不会随任何属性缩放。",
       "enchant_weapon_dawns_benediction": "为一把武器永久蚀刻34点治疗强度。治疗强度只提高治疗效果，从不提高法术伤害。固定加成，不会随任何属性缩放。",
       "enchant_weapon_piston_drive": "为一把双手武器永久蚀刻12点力量和25点暴击等级。无法施加于单手武器。固定加成，不会随任何属性缩放。"
@@ -22219,6 +22229,12 @@ export const zh_CN: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "配方：附魔手套 - 锻造之力"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "配方：附魔腰带 - 精准"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "配方：附魔靴子 - 精准"
       },
       "treasure_map_common": {
         "name": "风化的藏宝图"

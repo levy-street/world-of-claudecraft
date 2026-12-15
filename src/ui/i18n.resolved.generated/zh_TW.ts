@@ -6276,6 +6276,7 @@ export const zh_TW: EnTranslations = {
       "enchant_weapon_might": "武器蝕刻：威力",
       "enchant_weapon_intellect": "武器蝕刻：法術強度",
       "enchant_offhand_stamina": "副手蝕刻：耐力",
+      "enchant_offhand_intellect": "副手蝕刻：智力",
       "enchant_helmet_fortitude": "頭部蝕刻：堅韌",
       "enchant_neck_spirit": "頸部蝕刻：精神",
       "enchant_shoulder_agility": "肩部蝕刻：敏捷",
@@ -6319,18 +6320,27 @@ export const zh_TW: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "武器蝕刻：瑩光法術強度",
       "enchant_chest_lucent_stamina": "胸部蝕刻：瑩光耐力",
       "enchant_feet_lucent_agility": "腳部蝕刻：瑩光敏捷",
+      "enchant_feet_lucent_agility_ii": "腳部蝕刻：瑩光敏捷",
+      "enchant_chest_lucent_spirit": "胸部蝕刻：瑩光精神",
+      "enchant_ring_lucent_crit": "手指蝕刻：瑩光暴擊",
+      "enchant_ring_lucent_haste": "手指蝕刻：瑩光急速",
+      "enchant_ring_lucent_hit": "手指蝕刻：瑩光命中",
       "enchant_lucent_infusion": "瑩光灌注",
       "enchant_offhand_spirit": "副手蝕刻：精神",
       "enchant_feet_shadowstride": "靴子蝕刻：影行",
+      "enchant_feet_shadowstride_ii": "靴子蝕刻：影行",
       "enchant_gloves_forged_might": "手套蝕刻：鍛造之力",
+      "enchant_gloves_forged_might_ii": "手套蝕刻：鍛造之力",
       "enchant_weapon_riftwalkers_grace": "裂隙行者之優雅",
       "enchant_weapon_dawnfire_etching": "武器蝕刻：黎明之火",
       "enchant_weapon_dawns_benediction": "武器蝕刻：黎明祝福",
-      "enchant_weapon_piston_drive": "武器蝕刻：活塞驅動"
+      "enchant_weapon_piston_drive": "武器蝕刻：活塞驅動",
+      "enchant_waist_precision": "腰部蝕刻：精準",
+      "enchant_feet_precision": "腳部蝕刻：精準"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "你的近戰攻擊命中後，有機率使力量提高50點，持續15秒，並為你恢復200點生命值。受到治療修正效果影響。 每次命中依攻擊武器的基礎速度判定：每0.6秒提供1%觸發機率。沒有內置冷卻。雙手共用一個增益；每次觸發都會更新，不能堆疊。遠程攻擊不會觸發此效果。貓形態的自動攻擊改用1秒的爪擊速度判定。貓形態和巨熊形態的打擊及終結技依武器自身速度判定；橫掃利爪每次施放只判定一次，而非每個目標一次。",
-      "enchant_weapon_riftwalkers_grace": "你的近戰攻擊命中後，有機率使敏捷提高60點，近戰攻擊速度提高2%，持續15秒。 每次命中依攻擊武器的基礎速度判定：每0.6秒提供1%觸發機率。沒有內置冷卻。雙手共用一個增益；每次觸發都會更新，不能堆疊。遠程攻擊不會觸發此效果。貓形態的自動攻擊改用1秒的爪擊速度判定。貓形態和巨熊形態的打擊及終結技依武器自身速度判定；橫掃利爪每次施放只判定一次，而非每個目標一次。",
+      "enchant_weapon_riftwalkers_grace": "你的近戰攻擊和自動射擊命中後，有機率使敏捷提高60點，近戰和遠程攻擊速度提高2%，持續15秒。每次近戰命中依攻擊武器的基礎速度判定：每0.6秒提供1%觸發機率；每次自動射擊依其射擊速度判定：每0.6秒提供1%觸發機率。沒有內置冷卻。雙手共用一個增益；每次觸發都會更新，不能堆疊。魔杖射擊和遠程技能不會觸發此效果。貓形態的自動攻擊改用1秒的爪擊速度判定。貓形態和巨熊形態的打擊及終結技依武器自身速度判定；橫掃利爪每次施放只判定一次，而非每個目標一次。",
       "enchant_weapon_dawnfire_etching": "為一把武器永久蝕刻18點法術強度。法術強度同樣計入治療強度。固定加成，不會隨任何屬性縮放。",
       "enchant_weapon_dawns_benediction": "為一把武器永久蝕刻34點治療強度。治療強度只提高治療效果，從不提高法術傷害。固定加成，不會隨任何屬性縮放。",
       "enchant_weapon_piston_drive": "為一把雙手武器永久蝕刻12點力量和25點暴擊等級。無法施加於單手武器。固定加成，不會隨任何屬性縮放。"
@@ -22219,6 +22229,12 @@ export const zh_TW: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "配方：附魔手套 - 鍛造之力"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "配方：附魔腰帶 - 精準"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "配方：附魔靴子 - 精準"
       },
       "treasure_map_common": {
         "name": "風化的藏寶圖"

@@ -6276,6 +6276,7 @@ export const pl_PL: EnTranslations = {
       "enchant_weapon_might": "Grawerunek na broni: Moc",
       "enchant_weapon_intellect": "Grawerunek na broni: Moc zaklęć",
       "enchant_offhand_stamina": "Grawerunek na drugiej ręce: Wytrzymałość",
+      "enchant_offhand_intellect": "Offhand Etching: Intellect",
       "enchant_helmet_fortitude": "Grawerunek na hełmie: Hart",
       "enchant_neck_spirit": "Grawerunek na naszyjniku: Duch",
       "enchant_shoulder_agility": "Grawerunek na ramionach: Zręczność",
@@ -6319,18 +6320,27 @@ export const pl_PL: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "Grawerunek na broni: Świetlista Moc zaklęć",
       "enchant_chest_lucent_stamina": "Grawerunek na piersi: Świetlista Wytrzymałość",
       "enchant_feet_lucent_agility": "Grawerunek na butach: Świetlista Zręczność",
+      "enchant_feet_lucent_agility_ii": "Boot Etching: Lucent Agility",
+      "enchant_chest_lucent_spirit": "Chest Etching: Lucent Spirit",
+      "enchant_ring_lucent_crit": "Ring Etching: Lucent Critical Strike",
+      "enchant_ring_lucent_haste": "Ring Etching: Lucent Haste",
+      "enchant_ring_lucent_hit": "Ring Etching: Lucent Hit",
       "enchant_lucent_infusion": "Świetlisty Wlew",
       "enchant_offhand_spirit": "Grawerowanie tarczy: Duch",
       "enchant_feet_shadowstride": "Grawerowanie buta: Cień",
+      "enchant_feet_shadowstride_ii": "Boot Etching: Shadowstride",
       "enchant_gloves_forged_might": "Grawerowanie rękawic: Wykuta moc",
+      "enchant_gloves_forged_might_ii": "Glove Etching: Forged Might",
       "enchant_weapon_riftwalkers_grace": "Łaska Wędrownika Szczelin",
       "enchant_weapon_dawnfire_etching": "Grawer na broni: Światło Świtu",
       "enchant_weapon_dawns_benediction": "Grawer na broni: Błogosławieństwo Świtu",
-      "enchant_weapon_piston_drive": "Grawer na broni: Napęd Tłokowy"
+      "enchant_weapon_piston_drive": "Grawer na broni: Napęd Tłokowy",
+      "enchant_waist_precision": "Belt Etching: Precision",
+      "enchant_feet_precision": "Boot Etching: Precision"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "Twoje celne ataki wręcz mogą zapewnić 50 Siły na 15 s i przywrócić ci 200 zdrowia. Działają modyfikatory leczenia. Każde trafienie ma 1% szansy na każde 0,6 s bazowej szybkości uderzającej broni. Bez wewnętrznego czasu odnowienia. Obie ręce współdzielą jedno wzmocnienie; każde wyzwolenie je odnawia i nigdy się nie kumuluje. Ataki dystansowe nie wyzwalają efektu. W Postaci kota ataki automatyczne używają zamiast tego szybkości łap wynoszącej 1 s. Ciosy i ataki kończące w Postaci kota i Postaci Bruina używają szybkości samej broni; Zamaszyste pazury wykonują jeden rzut na użycie, nie na cel.",
-      "enchant_weapon_riftwalkers_grace": "Twoje celne ataki wręcz mogą zapewnić 60 Zręczności i przyspieszyć ataki wręcz o 2% na 15 s. Każde trafienie ma 1% szansy na każde 0,6 s bazowej szybkości uderzającej broni. Bez wewnętrznego czasu odnowienia. Obie ręce współdzielą jedno wzmocnienie; każde wyzwolenie je odnawia i nigdy się nie kumuluje. Ataki dystansowe nie wyzwalają efektu. W Postaci kota ataki automatyczne używają zamiast tego szybkości łap wynoszącej 1 s. Ciosy i ataki kończące w Postaci kota i Postaci Bruina używają szybkości samej broni; Zamaszyste pazury wykonują jeden rzut na użycie, nie na cel.",
+      "enchant_weapon_riftwalkers_grace": "Your landed melee attacks and Auto Shots can grant 60 Agility and 2% faster melee and ranged attacks for 15 sec. Each melee hit rolls 1% per 0.6 sec of the striking weapon's base speed, and each Auto Shot 1% per 0.6 sec of its shot speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Wand shots and ranged abilities do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
       "enchant_weapon_dawnfire_etching": "Na stałe graweruje broń z 18 Siłą Zaklęcia. Siła Zaklęcia liczy się też jako Siła Uzdrawiania. Stały bonus, nie skaluje się.",
       "enchant_weapon_dawns_benediction": "Na stałe graweruje broń z 34 Siłą Uzdrawiania. Siła Uzdrawiania zwiększa tylko uzdrawianie, nigdy obrażenia zaklęć. Stały bonus, nie skaluje się.",
       "enchant_weapon_piston_drive": "Na stałe graweruje broń dwuręczną z 12 Siłą i 25 Oceną Trafienia Krytycznego. Nie można zastosować na broni jednooręcznej. Stały bonus, nie skaluje się."
@@ -22219,6 +22229,12 @@ export const pl_PL: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "Formula: Zaczaruj Rękawice - Ukuta Moc"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "Formula: Enchant Belt - Precision"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "Formula: Enchant Boots - Precision"
       },
       "treasure_map_common": {
         "name": "Zniszczona Mapa Skarbu"

@@ -648,8 +648,6 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     'Bir silahı kalıcı olarak 34 İyileştirme Gücü ile oyar. İyileştirme Gücü yalnızca iyileştirmeleri yükseltir, asla büyü hasarını değil. Sabit bonus; ölçeklendirilmez.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'İki elli bir silahı kalıcı olarak 12 Güç ve 25 Kritik Vuruş Derecelendirmesi ile oyar. Tek elli silaha uygulanamaz. Sabit bonus; ölçeklendirilmez.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'İsabet eden yakın dövüş saldırıların 15 sn. boyunca 60 Çeviklik ve %2 daha hızlı yakın dövüş saldırıları verebilir. Her isabet, vuran silahın temel hızının her 0,6 saniyesi için %1 şansla sınanır. İç bekleme süresi yoktur. İki el tek bir güçlendirmeyi paylaşır; her tetikleme onu yeniler, asla birikmez. Menzilli saldırılar bu etkiyi tetiklemez. Kedi Formunda otomatik saldırılar bunun yerine 1 sn. pençe hızını kullanır. Kedi Formu ve Bruin Formundaki vuruşlar ve bitiriciler silahın kendi hızını kullanır; Süpüren Pençeler hedef başına değil, kullanım başına bir kez sınanır.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Silah Oyması: Şafak Ateşi',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Silah Oyması: Şafağın Kutsama',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Silah Oyması: Piston Sürüşü',

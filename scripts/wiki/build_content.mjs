@@ -1250,24 +1250,26 @@ const profEnchanting = {
   // and the page can print a real Skill column beside the recipe table's).
   // perfectedOnly mirrors EnchantDef.requiresPerfected: the Lucent Infusion
   // takes hold only on a Perfected copy, a fact the prose alone used to carry.
-  enchants: Object.values(ENCHANTS).map((e) => ({
-    id: e.id,
-    slot: e.itemSlot,
-    tier: enchantTier(e),
-    skillReq: e.skillReq ?? 0,
-    perfectedOnly: e.requiresPerfected === true,
-    requiresFormula: e.acquisition === 'drop',
-    hasDescription: typeof e.description === 'string',
-    // Same shape and the same reason as a recipe's `materials` above: the
-    // enchant table rides the craft page's one materials cell, so the id is
-    // what the page localizes through.
-    reagents: e.reagents.map((g) => ({
-      itemId: g.itemId,
-      name: itemName(g.itemId),
-      count: g.count,
+  enchants: Object.values(ENCHANTS)
+    .filter((e) => !e.retired)
+    .map((e) => ({
+      id: e.id,
+      slot: e.itemSlot,
+      tier: enchantTier(e),
+      skillReq: e.skillReq ?? 0,
+      perfectedOnly: e.requiresPerfected === true,
+      requiresFormula: e.acquisition === 'drop',
+      hasDescription: typeof e.description === 'string',
+      // Same shape and the same reason as a recipe's `materials` above: the
+      // enchant table rides the craft page's one materials cell, so the id is
+      // what the page localizes through.
+      reagents: e.reagents.map((g) => ({
+        itemId: g.itemId,
+        name: itemName(g.itemId),
+        count: g.count,
+      })),
+      bonus: Object.entries(e.statBonus).map(([stat, value]) => ({ stat, value })),
     })),
-    bonus: Object.entries(e.statBonus).map(([stat, value]) => ({ stat, value })),
-  })),
   salvageByQuality: Object.entries(SALVAGE_MATERIAL_BY_QUALITY).map(([quality, m]) => ({
     quality,
     material: itemName(m),

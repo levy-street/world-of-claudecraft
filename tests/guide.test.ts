@@ -3504,7 +3504,15 @@ describe('Guide professions gathering accuracy', () => {
 describe('Guide professions enchanting and economy accuracy', () => {
   it('mirrors the enchant table, tiered structurally from the reagents', () => {
     const e = GUIDE_PROF_ENCHANTING;
-    expect(e.enchants.map((row) => row.id).sort()).toEqual(Object.keys(ENCHANTS).sort());
+    // Retired defs stay in the table only so worn copies peel exactly; nobody
+    // can learn or apply them, so the guide omits them.
+    expect(e.enchants.map((row) => row.id).sort()).toEqual(
+      Object.values(ENCHANTS)
+        .filter((def) => !def.retired)
+        .map((def) => def.id)
+        .sort(),
+    );
+    expect(e.enchants.some((row) => row.id === 'enchant_gloves_forged_might')).toBe(false);
     for (const row of e.enchants) {
       const def = ENCHANTS[row.id];
       expect(row).not.toHaveProperty('name');
@@ -3549,8 +3557,9 @@ describe('Guide professions enchanting and economy accuracy', () => {
       6,
     );
     // 7 with Zeal; 11 with the four learned faction formulas
-    // (content/faction_vendors.ts), shard-derived and formula-gated like Zeal.
-    expect(e.enchants.filter((row) => row.tier === 'greater')).toHaveLength(11);
+    // (content/faction_vendors.ts), shard-derived and formula-gated like Zeal;
+    // 13 with the two Automaton Champion Precision formulas.
+    expect(e.enchants.filter((row) => row.tier === 'greater')).toHaveLength(13);
     expect(
       e.enchants.filter((row) => row.tier === 'greater' && row.requiresFormula).map((r) => r.id),
     ).toEqual([
@@ -3559,6 +3568,8 @@ describe('Guide professions enchanting and economy accuracy', () => {
       'enchant_weapon_dawnfire_etching',
       'enchant_weapon_dawns_benediction',
       'enchant_weapon_piston_drive',
+      'enchant_waist_precision',
+      'enchant_feet_precision',
     ]);
     // The five Lucent (apex) enchants: the phase 10 quartet plus the weapon
     // int twin the phase 10 QA D10-D1 ruling added at the head of phase 11.
@@ -3568,9 +3579,15 @@ describe('Guide professions enchanting and economy accuracy', () => {
         .map((row) => row.id)
         .sort(),
     ).toEqual([
+      // + the chest Spirit and three ring rating rungs of the 2026-12 review;
+      // the +3 boots is retired (filtered) for its +5 successor.
+      'enchant_chest_lucent_spirit',
       'enchant_chest_lucent_stamina',
-      'enchant_feet_lucent_agility',
+      'enchant_feet_lucent_agility_ii',
       'enchant_lucent_infusion',
+      'enchant_ring_lucent_crit',
+      'enchant_ring_lucent_haste',
+      'enchant_ring_lucent_hit',
       'enchant_weapon_lucent_might',
       'enchant_weapon_lucent_spellpower',
     ]);

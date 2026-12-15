@@ -63,7 +63,7 @@ import { blindMissBonus, isDisarmed, isInStasis, isStunned } from './cc';
 import { druidEngineOnLandedStrike } from './druid_engines';
 import { naturesBoonOnAutoAttack } from './druid_natures_boon';
 import { consumeNextAttackCrit } from './empower_next';
-import { runWeaponProcs } from './equip_procs';
+import { rollRangedEnchant, runWeaponProcs } from './equip_procs';
 import { meleeReachActor } from './feral_reach';
 import {
   baseSwingSpeed,
@@ -519,6 +519,9 @@ export function rangedSwing(
     // swing the mainhand, so casters never roll it. No-op (no rng draw) unless the
     // shooter wields a proc weapon with a weaponHit proc.
     if (!ranged.wand) runWeaponProcs(ctx, atk, tgt, 'weaponHit');
+    // A ranged-capable proc enchant on the mainhand (Riftwalker's Grace) rolls
+    // after the weapon's own procs; no draw for any other shooter.
+    if (!ranged.wand) rollRangedEnchant(ctx, atk, ranged.speed);
   });
 }
 

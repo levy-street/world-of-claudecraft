@@ -3175,6 +3175,8 @@ const ITEM_ENTITY_IDS = [
   'plans_dense_sharpening_stone',
   'dense_sharpening_stone',
   'formula_enchant_gloves_forged_might',
+  'formula_enchant_waist_precision',
+  'formula_enchant_feet_precision',
   // Treasure maps and the ink that redraws them (content/items.ts)
   'treasure_map_common',
   'treasure_map_rare',
@@ -4710,6 +4712,8 @@ const APPENDED_ITEM_NAMES: Partial<Record<ItemEntityId, string>> = {
   plans_dense_sharpening_stone: 'Plans: Dense Sharpening Stone',
   dense_sharpening_stone: 'Dense Sharpening Stone',
   formula_enchant_gloves_forged_might: 'Formula: Enchant Gloves - Forged Might',
+  formula_enchant_waist_precision: 'Formula: Enchant Belt - Precision',
+  formula_enchant_feet_precision: 'Formula: Enchant Boots - Precision',
   // Treasure maps and the ink that redraws them (content/items.ts)
   treasure_map_common: 'Weathered Treasure Map',
   treasure_map_rare: 'Inked Treasure Map',

@@ -6276,6 +6276,7 @@ export const nl_NL: EnTranslations = {
       "enchant_weapon_might": "Wapeninscriptie: Macht",
       "enchant_weapon_intellect": "Wapeninscriptie: Spreukkracht",
       "enchant_offhand_stamina": "Off-handinscriptie: Uithouding",
+      "enchant_offhand_intellect": "Offhand Etching: Intellect",
       "enchant_helmet_fortitude": "Helminscriptie: Standvastigheid",
       "enchant_neck_spirit": "Halskettinginscriptie: Geest",
       "enchant_shoulder_agility": "Schouderinscriptie: Behendigheid",
@@ -6319,18 +6320,27 @@ export const nl_NL: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "Wapeninscriptie: Lichtende Spreukkracht",
       "enchant_chest_lucent_stamina": "Borstinscriptie: Lichtende Uithouding",
       "enchant_feet_lucent_agility": "Schoeninscriptie: Lichtende Behendigheid",
+      "enchant_feet_lucent_agility_ii": "Boot Etching: Lucent Agility",
+      "enchant_chest_lucent_spirit": "Chest Etching: Lucent Spirit",
+      "enchant_ring_lucent_crit": "Ring Etching: Lucent Critical Strike",
+      "enchant_ring_lucent_haste": "Ring Etching: Lucent Haste",
+      "enchant_ring_lucent_hit": "Ring Etching: Lucent Hit",
       "enchant_lucent_infusion": "Lichtende infusie",
       "enchant_offhand_spirit": "Offhand-graving: Geest",
       "enchant_feet_shadowstride": "Laarsgraving: Schaduwstap",
+      "enchant_feet_shadowstride_ii": "Boot Etching: Shadowstride",
       "enchant_gloves_forged_might": "Handschoenengraving: Gesmeed Kracht",
+      "enchant_gloves_forged_might_ii": "Glove Etching: Forged Might",
       "enchant_weapon_riftwalkers_grace": "Riftwandelaar's Genade",
       "enchant_weapon_dawnfire_etching": "Wapengravure: Dageraadvuur",
       "enchant_weapon_dawns_benediction": "Wapengravure: Dageraadzegen",
-      "enchant_weapon_piston_drive": "Wapengravure: Zuigerstuwing"
+      "enchant_weapon_piston_drive": "Wapengravure: Zuigerstuwing",
+      "enchant_waist_precision": "Belt Etching: Precision",
+      "enchant_feet_precision": "Boot Etching: Precision"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "Je rake meleeaanvallen kunnen 15 sec. lang 50 Kracht geven en je voor 200 gezondheid genezen. Genezingsmodificatoren gelden. Elke treffer heeft 1% kans per 0,6 sec. van de basissnelheid van het treffende wapen. Geen interne afkoeltijd. Beide handen delen één versterking; elke activering vernieuwt die, zonder stapeling. Afstandsaanvallen activeren dit effect niet. In Katgedaante gebruiken automatische aanvallen de pootsnelheid van 1 sec. Slagen en afmakers in Katgedaante en Bruingedaante gebruiken de eigen wapensnelheid; Vegende Klauwen werpt eenmaal per gebruik, niet per doelwit.",
-      "enchant_weapon_riftwalkers_grace": "Je rake meleeaanvallen kunnen 15 sec. lang 60 Behendigheid en 2% snellere meleeaanvallen geven. Elke treffer heeft 1% kans per 0,6 sec. van de basissnelheid van het treffende wapen. Geen interne afkoeltijd. Beide handen delen één versterking; elke activering vernieuwt die, zonder stapeling. Afstandsaanvallen activeren dit effect niet. In Katgedaante gebruiken automatische aanvallen de pootsnelheid van 1 sec. Slagen en afmakers in Katgedaante en Bruingedaante gebruiken de eigen wapensnelheid; Vegende Klauwen werpt eenmaal per gebruik, niet per doelwit.",
+      "enchant_weapon_riftwalkers_grace": "Your landed melee attacks and Auto Shots can grant 60 Agility and 2% faster melee and ranged attacks for 15 sec. Each melee hit rolls 1% per 0.6 sec of the striking weapon's base speed, and each Auto Shot 1% per 0.6 sec of its shot speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Wand shots and ranged abilities do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
       "enchant_weapon_dawnfire_etching": "Graveer permanent een wapen met 18 Spreukenkracht. Vervaar op een wapen.",
       "enchant_weapon_dawns_benediction": "Graveer permanent een wapen met 34 Genezingskracht. Vervaar op een wapen.",
       "enchant_weapon_piston_drive": "Graveer permanent een tweehandig wapen met 12 Kracht. Vervaar op een tweehandig wapen."
@@ -22219,6 +22229,12 @@ export const nl_NL: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "Formule: Handschoenen Betoveren - Gesmeed Macht"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "Formula: Enchant Belt - Precision"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "Formula: Enchant Boots - Precision"
       },
       "treasure_map_common": {
         "name": "Verweerd Schatkaart"

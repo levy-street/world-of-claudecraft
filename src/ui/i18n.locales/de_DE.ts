@@ -688,8 +688,6 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Ätzt eine Waffe dauerhaft mit 34 Heilkraft. Heilkraft erhöht nur Heilung, niemals Zauberschaden. Ein fester Bonus, der nicht skaliert.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Ätzt eine zweihändige Waffe dauerhaft mit 12 Stärke und 25 kritischer Trefferwertung. Kann nicht auf eine einhändige Waffe angewendet werden. Ein fester Bonus, der nicht skaliert.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Deine erfolgreichen Nahkampfangriffe können dir 15 Sek. lang 60 Beweglichkeit und 2% schnellere Nahkampfangriffe gewähren. Jeder Treffer würfelt mit 1% Chance pro 0,6 Sek. Grundtempo der treffenden Waffe. Keine interne Abklingzeit. Beide Hände teilen sich einen Stärkungseffekt; jede Auslösung erneuert ihn, er ist nicht stapelbar. Fernkampfangriffe lösen ihn nicht aus. In Katzengestalt würfeln automatische Angriffe stattdessen mit dem Pfotentempo von 1 Sek. Schläge und Finisher in Katzen- und Bruin-Gestalt würfeln mit dem Tempo der Waffe; Fegende Klauen würfelt einmal pro Einsatz, nicht pro Ziel.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Waffenätzung: Morgenfeuer',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Waffenätzung: Segen der Morgenröte',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Waffenätzung: Kolbenantrieb',

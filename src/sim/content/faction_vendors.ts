@@ -143,6 +143,10 @@ export const FACTION_VENDOR_GATES: Readonly<Record<string, FactionVendorGate>> =
   forgemasters_sabatons: gate('automatons', 'proven'),
   formula_piston_drive: gate('automatons', 'proven', FORMULA_MARKS),
   formula_enchant_gloves_forged_might: gate('automatons', 'proven', FORMULA_MARKS),
+  // The Champion hit-rating formulas: the standing gate is the barrier, the
+  // price is the flat formula figure every faction formula shares.
+  formula_enchant_waist_precision: gate('automatons', 'champion', FORMULA_MARKS),
+  formula_enchant_feet_precision: gate('automatons', 'champion', FORMULA_MARKS),
   schematic_clockwork_shock_bomb: gate('automatons', 'proven', FORMULA_MARKS),
   plans_dense_sharpening_stone: gate('automatons', 'proven', FORMULA_MARKS),
   forgemaster_crag_cleaver: gate('automatons', 'vanguard'),
@@ -189,7 +193,7 @@ const PRICE: Readonly<Record<StandingTier, number>> = Object.freeze({
 });
 const sell = (tier: StandingTier) => PRICE[tier] / 4;
 
-/** The faction vendor stock authored HERE (32 rows: 28 equipment and bag rows + 4
+/** The faction vendor stock authored HERE (34 rows: 28 equipment and bag rows + 6
  *  formulas); the Rift Watch ladder also sells the Valestrider reins from
  *  content/items.ts. */
 export const FACTION_VENDOR_ITEMS: Record<string, ItemDef> = {
@@ -712,8 +716,9 @@ export const FACTION_VENDOR_ITEMS: Record<string, ItemDef> = {
     name: 'Formula: Enchant Boots - Shadowstride',
     kind: 'recipe',
     quality: 'uncommon',
-    teachesRecipeId: 'enchant_feet_shadowstride',
-    teachesEnchantId: 'enchant_feet_shadowstride',
+    // Teaches the Haste Rating successor; the item id (and the +2 def) stay frozen.
+    teachesRecipeId: 'enchant_feet_shadowstride_ii',
+    teachesEnchantId: 'enchant_feet_shadowstride_ii',
     sellValue: 0,
     buyValue: 0,
   },
@@ -847,10 +852,33 @@ export const FACTION_VENDOR_ITEMS: Record<string, ItemDef> = {
     name: 'Formula: Enchant Gloves - Forged Might',
     kind: 'recipe',
     quality: 'uncommon',
-    teachesRecipeId: 'enchant_gloves_forged_might',
-    teachesEnchantId: 'enchant_gloves_forged_might',
+    // Teaches the +6 successor; the item id (and the +3 def) stay frozen.
+    teachesRecipeId: 'enchant_gloves_forged_might_ii',
+    teachesEnchantId: 'enchant_gloves_forged_might_ii',
     sellValue: 0,
     buyValue: 0,
+  },
+  formula_enchant_waist_precision: {
+    id: 'formula_enchant_waist_precision',
+    name: 'Formula: Enchant Belt - Precision',
+    kind: 'recipe',
+    quality: 'epic',
+    teachesRecipeId: 'enchant_waist_precision',
+    teachesEnchantId: 'enchant_waist_precision',
+    sellValue: 0,
+    buyValue: 0,
+    noVendorSell: true,
+  },
+  formula_enchant_feet_precision: {
+    id: 'formula_enchant_feet_precision',
+    name: 'Formula: Enchant Boots - Precision',
+    kind: 'recipe',
+    quality: 'epic',
+    teachesRecipeId: 'enchant_feet_precision',
+    teachesEnchantId: 'enchant_feet_precision',
+    sellValue: 0,
+    buyValue: 0,
+    noVendorSell: true,
   },
   allied_hearthstone: {
     id: 'allied_hearthstone',
@@ -937,6 +965,8 @@ export const FACTION_VENDOR_STOCK: Readonly<Record<FactionId, readonly string[]>
     'allied_vanguard_duffel',
     'champion_forged_loop',
     'forgewall_gorget',
+    'formula_enchant_waist_precision',
+    'formula_enchant_feet_precision',
   ]),
 });
 

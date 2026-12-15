@@ -668,8 +668,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Graveer permanent een wapen met 34 Genezingskracht. Vervaar op een wapen.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Graveer permanent een tweehandig wapen met 12 Kracht. Vervaar op een tweehandig wapen.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Je rake meleeaanvallen kunnen 15 sec. lang 60 Behendigheid en 2% snellere meleeaanvallen geven. Elke treffer heeft 1% kans per 0,6 sec. van de basissnelheid van het treffende wapen. Geen interne afkoeltijd. Beide handen delen één versterking; elke activering vernieuwt die, zonder stapeling. Afstandsaanvallen activeren dit effect niet. In Katgedaante gebruiken automatische aanvallen de pootsnelheid van 1 sec. Slagen en afmakers in Katgedaante en Bruingedaante gebruiken de eigen wapensnelheid; Vegende Klauwen werpt eenmaal per gebruik, niet per doelwit.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Wapengravure: Dageraadvuur',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Wapengravure: Dageraadzegen',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Wapengravure: Zuigerstuwing',
