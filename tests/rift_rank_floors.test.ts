@@ -4,6 +4,7 @@ import {
   RIFT_RANK_FLOORS,
   type RiftRankFloor,
 } from '../src/sim/content/rift/rank_floors';
+import { loadRiftWorldState, serializeRiftWorldState } from '../src/sim/rift/persistence';
 import {
   closeNaturalRiftPortal,
   eligibleRiftZones,
@@ -11,6 +12,7 @@ import {
   RIFT_PORTAL_FIRST_AT,
   RIFT_TIER_INFO,
   sealNaturalRiftPortalForRecovery,
+  spawnNaturalRiftPortal,
   updateRiftPortals,
 } from '../src/sim/rift/portals';
 import { planRiftRankFloorSpawn, riftZoneRollsTier } from '../src/sim/rift/rank_floors';
@@ -147,6 +149,40 @@ describe('rift rank floors: pure planner', () => {
       tier: 'B',
     });
   });
+
+  it('displaces only an untouched surplus portal, and only when no zone is empty', () => {
+    const floors: RiftRankFloor[] = [
+      { zoneIds: 'all', tier: 'B', min: 1 },
+      { zoneIds: 'all', tier: 'A', min: 1 },
+    ];
+    // b and c (the only B hosts) hold A and S, d holds the other A: b's A is
+    // surplus (d still carries an A) and untouched, so b is taken over.
+    const open = [
+      { zoneId: 'a', tier: 'C' as const },
+      { zoneId: 'b', tier: 'A' as const, untouched: true },
+      { zoneId: 'c', tier: 'S' as const },
+      { zoneId: 'd', tier: 'A' as const },
+    ];
+    expect(planRiftRankFloorSpawn(floors, open, zones, 0)).toEqual({
+      zoneId: 'b',
+      tier: 'B',
+      displace: true,
+    });
+    // An entered (touched) resident is never displaced.
+    const entered = open.map((p) => (p.zoneId === 'b' ? { ...p, untouched: false } : p));
+    expect(planRiftRankFloorSpawn(floors, entered, zones, 0)).toBeNull();
+    // A resident another floor still needs is never displaced: without d's A,
+    // b holds the world's only A (d sits empty but cannot roll B).
+    const needed = open.filter((p) => p.zoneId !== 'd');
+    expect(planRiftRankFloorSpawn(floors, needed, zones, 0)).toBeNull();
+    expect(
+      planRiftRankFloorSpawn([floors[0]], needed, zones, 0),
+      'with no A floor, the same untouched A is surplus and is displaced',
+    ).toEqual({ zoneId: 'b', tier: 'B', displace: true });
+    expect(
+      planRiftRankFloorSpawn(floors, [...needed, { zoneId: 'd', tier: 'S' as const }], zones, 0),
+    ).toBeNull();
+  });
 });
 
 describe('rift rank floors: the shipped table', () => {
@@ -213,11 +249,62 @@ describe('rift rank floors: the live scheduler', () => {
     expect(floorShortfalls(sim)).toEqual([]);
   });
 
-  it('opens nothing before the first-spawn warmup', () => {
+  it('opens nothing before the first-spawn warmup on a fresh world', () => {
     const sim = makeSim();
     sim.time = RIFT_PORTAL_FIRST_AT - 5;
     pump(sim, 3);
     expect(sim.naturalRiftPortals).toHaveLength(0);
+  });
+
+  it('after a restart (restored history, sim time near zero) a missing floor rift opens at once', () => {
+    const source = makeSim();
+    fill(source);
+    const farshore = admitting(source).find((portal) => portal.zoneId === 'farshore_isle')!;
+    sealCleared(source, farshore);
+    const nowMs = 1_800_000_000_000;
+    const saved = serializeRiftWorldState(source.ctx, nowMs);
+
+    const target = makeSim();
+    loadRiftWorldState(target.ctx, saved, nowMs);
+    expect(tierIn(target, 'farshore_isle')).toBeUndefined();
+    target.riftPortalNextAt = 0; // the load's short backoff is its own concern
+    target.time = 5; // far inside the fresh-world warmup
+    // Cadence alone would hold every zone here: the first-boundary warmup has
+    // not passed and no zone's hourly boundary is due, so only the floor
+    // pass can open this portal.
+    pump(target, 1);
+    expect(tierIn(target, 'farshore_isle')).toBe('C');
+  });
+
+  it('a floor with no empty zone displaces an untouched surplus portal, never an entered one', () => {
+    const sim = makeSim();
+    fill(sim);
+    // Recreate the first boot after the retune: every B-capable zone holds a
+    // restored A or S portal and the world has no B at all.
+    const bCapable = eligibleRiftZones().filter((z) => riftZoneRollsTier(z, 'B'));
+    for (const z of bCapable) {
+      const resident = admitting(sim).find((portal) => portal.zoneId === z.id);
+      if (resident) closeNaturalRiftPortal(sim.ctx, resident.id, 'collapsed');
+      expect(
+        spawnNaturalRiftPortal(sim.ctx, sim.riftPortalSpawnCount++, { zoneId: z.id, tier: 'A' }),
+      ).toBe(true);
+    }
+    // Mark all but the last one entered: only that one may be displaced.
+    const residents = bCapable.map((z) => admitting(sim).find((portal) => portal.zoneId === z.id)!);
+    for (const portal of residents.slice(0, -1)) {
+      sim.riftEvents.find((event) => event.eventId === portal.eventId)!.status = 'active';
+    }
+    const spare = residents[residents.length - 1];
+    expect(admitting(sim).some((portal) => portal.tier === 'B')).toBe(false);
+
+    pump(sim, 1);
+    const b = admitting(sim).find((portal) => portal.tier === 'B');
+    expect(b?.zoneId).toBe(spare.zoneId);
+    expect(sim.entities.has(spare.id), 'the untouched surplus portal was closed').toBe(false);
+    for (const portal of residents.slice(0, -1)) {
+      expect(sim.entities.has(portal.id), `entered ${portal.zoneId} kept`).toBe(true);
+    }
+    expect(floorShortfalls(sim)).toEqual([]);
   });
 
   it('a sealed Farshore C is replaced by a fresh C there on the very next pass', () => {
@@ -288,7 +375,10 @@ describe('rift rank floors: the live scheduler', () => {
       } else {
         sim.time += 3600; // an hour passes: lifetimes, graces, and boundaries roll over
       }
-      pump(sim);
+      // One closed portal is refilled by the VERY NEXT pass (one spawn mends
+      // every floor it broke); only the hour jump can close several at once,
+      // and each needs its own pass.
+      pump(sim, roll < 0.9 ? 1 : eligibleRiftZones().length);
       expect(floorShortfalls(sim), `round ${round}`).toEqual([]);
       const zoneIds = admitting(sim).map((portal) => portal.zoneId);
       expect(new Set(zoneIds).size, `round ${round}: one admitting portal per zone`).toBe(

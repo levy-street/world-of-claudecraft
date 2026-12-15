@@ -273,8 +273,14 @@ A scheduler opens ranked portals automatically. Tuning is `RIFT_TIER_INFO` plus 
   with its rank forced, in an empty zone of the floor's scope whose weights can
   roll that rank (host chosen by spawn ordinal, rng-free); only then does the
   hourly roll run. A won portal standing for its loot-recovery grace does not
-  count toward a floor. Floors start at the first-spawn warmup and share the
-  one-spawn-per-pass budget. Pinned by `tests/rift_rank_floors.test.ts`,
+  count toward a floor. Floors share the one-spawn-per-pass budget and start at
+  the first-spawn warmup on a fresh world, but at once after a restart (when
+  event history was restored). A floor spawn whose placement fails burns its
+  ordinal, so the retry draws fresh positions instead of failing identically.
+  Only when no unmet floor has an empty zone may a floor DISPLACE an untouched
+  (never entered) surplus portal, spawning the floor rift first and then
+  collapsing the one it replaces; that covers the first boot after a retune,
+  when every B-capable zone can hold a restored A or S. Pinned by `tests/rift_rank_floors.test.ts`,
   including a seal/collapse soak that never leaves a floor unmet.
 - **Lifecycle:** a portal ANNOUNCES world-visibly on open, stays until its rift's
   final boss dies (SEALED) or `RIFT_PORTAL_LIFETIME` (2 h) passes uncleared

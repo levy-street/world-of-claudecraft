@@ -326,13 +326,16 @@ describe('rift portals: one-per-zone rotation scheduler', () => {
   it('replaces a naturally expired portal in the same pass (collapse lands on a boundary)', () => {
     const sim = makeSim();
     spawnDuePortal(sim);
+    // The first-opened portal, judged with NO floors: the boundary arithmetic
+    // alone must open its replacement (with floors on, a floor-held zone would
+    // refill regardless, so the floors would mask a broken boundary).
     const p = sim.naturalRiftPortals[0];
     // At the REAL expiry (openedAt + lifetime, an exact multiple of the cycle,
     // so itself a boundary), one pass both collapses the old portal and opens
     // the zone's next event.
     sim.time = p.openedAt + RIFT_PORTAL_LIFETIME + 0.2;
     sim.tickCount += (10 - (sim.tickCount % 20) + 20) % 20;
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(sim.entities.has(p.id)).toBe(false);
     const replacement = sim.naturalRiftPortals.find((q) => q.zoneId === p.zoneId);
     expect(replacement).toBeDefined();
