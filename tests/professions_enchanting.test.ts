@@ -994,11 +994,12 @@ describe('ENCHANTS table integrity', () => {
     'spi',
     'armor',
     // The learned faction formulas' axes (content/enchants.ts EnchantStatAxis);
-    // recalcPlayerStats reads all four from a copy's rolled stats.
+    // recalcPlayerStats reads all five from a copy's rolled stats.
     'spellPower',
     'healingPower',
     'critRating',
     'hasteRating',
+    'hitRating',
   ]);
 
   it('every enchant is well-formed: id matches its key, a valid slot, real reagents, a real bonus', () => {
@@ -1018,9 +1019,20 @@ describe('ENCHANTS table integrity', () => {
         expect(keys).toContain('duration');
         expect(keys.filter((k) => k === 'strength' || k === 'agility')).toHaveLength(1);
         for (const key of keys) {
-          expect(['agility', 'duration', 'hasteMult', 'heal', 'ppm', 'strength']).toContain(key);
+          expect([
+            'agility',
+            'duration',
+            'hasteMult',
+            'heal',
+            'ppm',
+            'ranged',
+            'strength',
+          ]).toContain(key);
         }
-        for (const value of Object.values(e.weaponProc)) {
+        // `ranged` is a flag (also rolls on Auto Shot), the one non-numeric knob.
+        if (e.weaponProc.ranged !== undefined) expect(e.weaponProc.ranged).toBe(true);
+        for (const [key, value] of Object.entries(e.weaponProc)) {
+          if (key === 'ranged') continue;
           expect(Number.isFinite(value)).toBe(true);
           expect(value).toBeGreaterThan(0);
         }

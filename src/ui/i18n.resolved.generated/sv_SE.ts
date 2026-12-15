@@ -6276,6 +6276,7 @@ export const sv_SE: EnTranslations = {
       "enchant_weapon_might": "Vapenetsning: Kraft",
       "enchant_weapon_intellect": "Vapenetsning: Magikraft",
       "enchant_offhand_stamina": "Bihandsetsning: Uthållighet",
+      "enchant_offhand_intellect": "Offhand Etching: Intellect",
       "enchant_helmet_fortitude": "Hjälmetsning: Härdighet",
       "enchant_neck_spirit": "Halsbandsetsning: Ande",
       "enchant_shoulder_agility": "Axelsetsning: Smidighet",
@@ -6319,18 +6320,27 @@ export const sv_SE: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "Vapenetsning: Lysande magikraft",
       "enchant_chest_lucent_stamina": "Bröstetsning: Lysande uthållighet",
       "enchant_feet_lucent_agility": "Stövletsning: Lysande smidighet",
+      "enchant_feet_lucent_agility_ii": "Boot Etching: Lucent Agility",
+      "enchant_chest_lucent_spirit": "Chest Etching: Lucent Spirit",
+      "enchant_ring_lucent_crit": "Ring Etching: Lucent Critical Strike",
+      "enchant_ring_lucent_haste": "Ring Etching: Lucent Haste",
+      "enchant_ring_lucent_hit": "Ring Etching: Lucent Hit",
       "enchant_lucent_infusion": "Lysande infusion",
       "enchant_offhand_spirit": "Bihandsetsning: Ande",
       "enchant_feet_shadowstride": "Stöveletsning: Skugghäl",
+      "enchant_feet_shadowstride_ii": "Boot Etching: Shadowstride",
       "enchant_gloves_forged_might": "Handsketsning: Smidesmakt",
+      "enchant_gloves_forged_might_ii": "Glove Etching: Forged Might",
       "enchant_weapon_riftwalkers_grace": "Riftvandrares nåd",
       "enchant_weapon_dawnfire_etching": "Vapen Etching: Gryningeld",
       "enchant_weapon_dawns_benediction": "Vapen Etching: Gryningens välsignelse",
-      "enchant_weapon_piston_drive": "Vapen Etching: Kolvdrift"
+      "enchant_weapon_piston_drive": "Vapen Etching: Kolvdrift",
+      "enchant_waist_precision": "Belt Etching: Precision",
+      "enchant_feet_precision": "Boot Etching: Precision"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "Dina närstridsattacker som träffar kan ge 50 Styrka i 15 sek. och hela dig för 200 hälsa. Modifieringar av helande gäller. Varje träff har 1% chans per 0,6 sek. av det träffande vapnets grundhastighet. Ingen intern nedkylning. Båda händerna delar en förstärkning; varje utlösning förnyar den och den kan inte staplas. Avståndsattacker utlöser inte effekten. I Kattform använder automatiska attacker tassarnas hastighet på 1 sek. Slag och avslutare i Kattform och Bruinform använder vapnets egen hastighet; Svepande klor gör en chanskontroll per användning, inte per mål.",
-      "enchant_weapon_riftwalkers_grace": "Dina närstridsattacker som träffar kan ge 60 Smidighet och 2% snabbare närstridsattacker i 15 sek. Varje träff har 1% chans per 0,6 sek. av det träffande vapnets grundhastighet. Ingen intern nedkylning. Båda händerna delar en förstärkning; varje utlösning förnyar den och den kan inte staplas. Avståndsattacker utlöser inte effekten. I Kattform använder automatiska attacker tassarnas hastighet på 1 sek. Slag och avslutare i Kattform och Bruinform använder vapnets egen hastighet; Svepande klor gör en chanskontroll per användning, inte per mål.",
+      "enchant_weapon_riftwalkers_grace": "Your landed melee attacks and Auto Shots can grant 60 Agility and 2% faster melee and ranged attacks for 15 sec. Each melee hit rolls 1% per 0.6 sec of the striking weapon's base speed, and each Auto Shot 1% per 0.6 sec of its shot speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Wand shots and ranged abilities do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
       "enchant_weapon_dawnfire_etching": "Märker permanent ett vapen med 18 spellkraft. Spellkraft räknas också mot läkningskraft. En platt bonus; den skalas inte.",
       "enchant_weapon_dawns_benediction": "Märker permanent ett vapen med 34 läkningskraft. Läkningskraft ökar endast helande, aldrig spellskada. En platt bonus; den skalas inte.",
       "enchant_weapon_piston_drive": "Märker permanent ett tvåhandsvapen med 12 styrka och 25 kritiska slag. Kan inte tillämpas på ett enhandsväpen. En platt bonus; den skalas inte."
@@ -22219,6 +22229,12 @@ export const sv_SE: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "Formel: Förtrollning på vantar - Smidekraft"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "Formula: Enchant Belt - Precision"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "Formula: Enchant Boots - Precision"
       },
       "treasure_map_common": {
         "name": "Vittrande skatkarta"

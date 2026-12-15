@@ -536,9 +536,11 @@ describe('chip reachability census: the All-only set, pinned', () => {
     // Formula scrolls follow the existing bag-side kind-'recipe' ruling.
     'formula_dawnfire_etching',
     'formula_dawns_benediction',
+    'formula_enchant_feet_precision',
     'formula_enchant_feet_shadowstride',
     'formula_enchant_gloves_forged_might',
     'formula_enchant_offhand_spirit',
+    'formula_enchant_waist_precision',
     'formula_lastflame_zeal',
     'formula_piston_drive',
     'formula_riftwalkers_grace',

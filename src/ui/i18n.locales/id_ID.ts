@@ -653,8 +653,6 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Mengukir permanen senjata dengan 34 Kekuatan Penyembuhan. Kekuatan Penyembuhan meningkatkan penyembuhan saja, tidak pernah kerusakan mantra. Bonus datar; tidak terskalakan.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Mengukir permanen senjata dua tangan dengan 12 Kekuatan dan 25 Peringkat Serangan Kritis. Tidak dapat diterapkan pada senjata satu tangan. Bonus datar; tidak terskalakan.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Serangan jarak dekatmu yang mengenai sasaran dapat memberikan 60 Kelincahan dan serangan jarak dekat 2% lebih cepat selama 15 dtk. Setiap hantaman memiliki peluang 1% per 0,6 dtk kecepatan dasar senjata yang menghantam. Tanpa jeda internal. Kedua tangan berbagi satu penguat; setiap pemicuan memperbaruinya dan efeknya tidak bertumpuk. Serangan jarak jauh tidak memicunya. Dalam Wujud Kucing, serangan otomatis memakai kecepatan cakar 1 dtk. Hantaman dan jurus penyelesai dalam Wujud Kucing dan Wujud Bruin memakai kecepatan senjata itu sendiri; Cakar Menyapu mengundi sekali per penggunaan, bukan per sasaran.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Ukiran Senjata: Dawnfire',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Ukiran Senjata: Berkah Fajar',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Ukiran Senjata: Dorongan Piston',

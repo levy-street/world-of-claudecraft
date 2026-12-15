@@ -643,8 +643,6 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Ridser permanent et våben med 34 Helbredelsestyrke. Helbredelsestyrke øger kun helbredelser, aldrig besværgelsesskade. En fast bonus; den skalerer ikke.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Ridser permanent et tohånds våben med 12 Styrke og 25 Kritisk Slagchance. Kan ikke påføres et énhånds våben. En fast bonus; den skalerer ikke.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Dine nærkampsangreb, der rammer, kan give 60 Smidighed og 2% hurtigere nærkampsangreb i 15 sek. Hvert træf har 1% chance pr. 0,6 sek. af grundhastigheden på det våben, der rammer. Ingen intern nedkøling. Begge hænder deler én forstærkning; hver udløsning fornyer den, og den kan ikke stables. Afstandsangreb udløser ikke effekten. I Katteform bruger automatiske angreb i stedet poternes hastighed på 1 sek. Slag og afslutninger i Katteform og Bruin-form bruger våbnets egen hastighed; Fejende Kløer foretager ét chancekast pr. brug, ikke pr. mål.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Våbenridning: Daggryild',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Våbenridning: Daggryets Velsignelse',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Våbenridning: Stempelkraft',

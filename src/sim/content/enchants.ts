@@ -67,6 +67,13 @@
 // budgets. tests/enchants_magnitude_invariants.test.ts records the same caveat
 // beside the pin it belongs to.
 //
+// The 2026-12 enchant catalog review stays INSIDE the band: the trainer-known
+// offhand Intellect (+3) takes best-per-slot Intellect to 28 of 120 (about 23
+// percent), the re-ranked Lucent boots (+5) take Agility to 28 of 130, and the
+// Lucent chest Spirit (+15) takes Spirit to 22 of 93, just under its ceiling.
+// The Lucent rings carry RATINGS, which sit outside this primary-stat band
+// entirely (see EnchantStatAxis for the one static tier allowed them).
+//
 // Post-launch drift is tuned via reagent costs, never by re-touching these
 // magnitudes. The reason is mechanical: enchantedPayloadFor bakes statBonus
 // into the item instance's rolled.stats and the server persists that, so a
@@ -92,9 +99,12 @@ import type { ItemSlot } from '../types';
 
 /** Every axis an enchant may bake into a copy's rolled stats. The six
  *  classic axes are the static tier ladder (content/enchants.ts header); the
- *  four rating and power axes belong to the LEARNED faction formulas only
- *  (world-quest reputation, docs/design/factions.md) and never join a static
- *  tier: recalcPlayerStats (../entity.ts) reads all ten from the instance.
+ *  five rating and power axes belong to the LEARNED faction formulas
+ *  (world-quest reputation, docs/design/factions.md), with ONE narrow
+ *  exception: the skill-gated Lucent tier may carry the three combat ratings
+ *  (crit, haste, hit) on its ring rungs. No other static tier ever takes a
+ *  rating or a power axis. recalcPlayerStats (../entity.ts) reads all eleven
+ *  from the instance.
  *  Healing power is spelled `healingPower` on an INSTANCE (the key the
  *  permanent loot quality core bakes, loot_quality/core.ts), against the item
  *  definition's `healPower`; the tooltips label both. */
@@ -108,7 +118,8 @@ export type EnchantStatAxis =
   | 'spellPower'
   | 'healingPower'
   | 'critRating'
-  | 'hasteRating';
+  | 'hasteRating'
+  | 'hitRating';
 
 export interface EnchantReagent {
   itemId: string;
@@ -127,6 +138,10 @@ export interface EnchantWeaponProc {
   agility?: number;
   hasteMult?: number;
   heal?: number;
+  /** The proc also rolls on a landed physical Auto Shot (never a wand bolt),
+   *  at the shot's own speed. Absent means melee-only, as on Last Flame's
+   *  Zeal. combat/equip_procs.ts rollRangedEnchant owns the roll. */
+  ranged?: true;
 }
 
 export interface EnchantDef {
@@ -156,6 +171,15 @@ export interface EnchantDef {
   requiresPerfected?: true;
   /** Absent means the existing always-known tier. Drop formulas teach this id. */
   acquisition?: 'drop';
+  /** A SHIPPED enchant replaced by a new id. The def stays so every copy that
+   *  already carries it keeps its baked bonus and still peels exactly on a
+   *  re-enchant (replacedEnchantPayloadFor subtracts the CURRENT statBonus, so
+   *  the magnitude here must never move), but nobody can learn or apply it
+   *  again: isEnchantKnown answers false and the picker and the wiki skip it. */
+  retired?: true;
+  /** The retired drop formula this one replaces. A character who learned the
+   *  old id knows this one too, so nobody has to buy the formula twice. */
+  supersedes?: string;
   description?: string;
   /** Melee proc rolled per hand (chance uses the striking weapon's unmodified
    *  speed) that feeds ONE shared buff: a second trigger from either hand
@@ -210,6 +234,16 @@ export const ENCHANTS: Record<string, EnchantDef> = {
     itemSlot: 'offhand',
     reagents: [{ itemId: 'arcane_dust', count: 5 }],
     statBonus: { sta: 3 },
+  },
+  // The caster twin of Offhand Etching: Stamina, so a held caster offhand has
+  // a free primary-stat option instead of only the Church Order's paid Spirit
+  // formula. Same value and bill as the stamina sibling.
+  enchant_offhand_intellect: {
+    id: 'enchant_offhand_intellect',
+    name: 'Offhand Etching: Intellect',
+    itemSlot: 'offhand',
+    reagents: [{ itemId: 'arcane_dust', count: 5 }],
+    statBonus: { int: 3 },
   },
   enchant_helmet_fortitude: {
     id: 'enchant_helmet_fortitude',
@@ -650,6 +684,10 @@ export const ENCHANTS: Record<string, EnchantDef> = {
     statBonus: { sta: 10 },
     skillReq: 100,
   },
+  // RETIRED: shipped at +3 Agility, the small base-to-runed step over the +2
+  // base boots line, which left the apex boots rung barely above the free
+  // base etching. Kept (see EnchantDef.retired) so boots already carrying it
+  // keep and peel their +3; the live rung is enchant_feet_lucent_agility_ii.
   enchant_feet_lucent_agility: {
     id: 'enchant_feet_lucent_agility',
     name: 'Boot Etching: Lucent Agility',
@@ -661,6 +699,74 @@ export const ENCHANTS: Record<string, EnchantDef> = {
       { itemId: 'arcane_dust', count: 4 },
     ],
     statBonus: { agi: 3 },
+    skillReq: 100,
+    retired: true,
+  },
+  // The live apex boots rung: base +2 plus the +3 step every other slot's
+  // upper rung takes (the 2026-12 enchant review), on the same dust-line bill.
+  enchant_feet_lucent_agility_ii: {
+    id: 'enchant_feet_lucent_agility_ii',
+    name: 'Boot Etching: Lucent Agility',
+    itemSlot: 'feet',
+    reagents: [
+      { itemId: 'lucent_reagent', count: 1 },
+      { itemId: 'arcane_dust', count: 4 },
+    ],
+    statBonus: { agi: 5 },
+    skillReq: 100,
+  },
+  // The caster chest rung: Spirit, the least-served axis (it rides only neck,
+  // chest and rings, so its stack sat far below the band). +15 over the Runed
+  // Runeweave's +5 keeps the spirit stack at 22, inside its 23 band ceiling;
+  // the double lucent_reagent pays for the double-sized step.
+  enchant_chest_lucent_spirit: {
+    id: 'enchant_chest_lucent_spirit',
+    name: 'Chest Etching: Lucent Spirit',
+    itemSlot: 'chest',
+    reagents: [
+      { itemId: 'lucent_reagent', count: 2 },
+      { itemId: 'arcane_shard', count: 1 },
+      { itemId: 'arcane_essence', count: 3 },
+    ],
+    statBonus: { spi: 15 },
+    skillReq: 100,
+  },
+  // Rings: the Lucent tier's rating rungs, the ONE static place a rating
+  // axis may appear (see EnchantStatAxis). 12 is about half the raid jewel's
+  // 25-rating line per ring; worn twice, 24 rating is 1.2% crit or haste, or
+  // 2.4% hit. Billed like the dust-line apex boots: one lucent_reagent plus
+  // one step of dust over the base ring bill.
+  enchant_ring_lucent_crit: {
+    id: 'enchant_ring_lucent_crit',
+    name: 'Ring Etching: Lucent Critical Strike',
+    itemSlot: 'ring',
+    reagents: [
+      { itemId: 'lucent_reagent', count: 1 },
+      { itemId: 'arcane_dust', count: 4 },
+    ],
+    statBonus: { critRating: 12 },
+    skillReq: 100,
+  },
+  enchant_ring_lucent_haste: {
+    id: 'enchant_ring_lucent_haste',
+    name: 'Ring Etching: Lucent Haste',
+    itemSlot: 'ring',
+    reagents: [
+      { itemId: 'lucent_reagent', count: 1 },
+      { itemId: 'arcane_dust', count: 4 },
+    ],
+    statBonus: { hasteRating: 12 },
+    skillReq: 100,
+  },
+  enchant_ring_lucent_hit: {
+    id: 'enchant_ring_lucent_hit',
+    name: 'Ring Etching: Lucent Hit',
+    itemSlot: 'ring',
+    reagents: [
+      { itemId: 'lucent_reagent', count: 1 },
+      { itemId: 'arcane_dust', count: 4 },
+    ],
+    statBonus: { hitRating: 12 },
     skillReq: 100,
   },
   // The capstone, and the one requiresPerfected def in the table. Its name is
@@ -698,6 +804,10 @@ export const ENCHANTS: Record<string, EnchantDef> = {
     ],
     statBonus: { spi: 3 },
   },
+  // RETIRED: shipped at +2 Agility, the exact value of the free base Boot
+  // Etching: Agility, so the Rift Watch sold a duplicate. Kept (see
+  // EnchantDef.retired) so boots already carrying it keep and peel their +2;
+  // the Rift Watch formula now teaches enchant_feet_shadowstride_ii.
   enchant_feet_shadowstride: {
     id: 'enchant_feet_shadowstride',
     name: 'Boot Etching: Shadowstride',
@@ -709,18 +819,56 @@ export const ENCHANTS: Record<string, EnchantDef> = {
       { itemId: 'arcane_essence', count: 1 },
     ],
     statBonus: { agi: 2 },
+    retired: true,
   },
+  // A rating instead of a primary stat, so it duplicates nothing a trainer
+  // sells: 15 Haste Rating (0.75% faster attacks), under the Champion
+  // Precision boots' 20 Hit Rating on the same slot, as the Proven tier should be.
+  enchant_feet_shadowstride_ii: {
+    id: 'enchant_feet_shadowstride_ii',
+    name: 'Boot Etching: Shadowstride',
+    itemSlot: 'feet',
+    acquisition: 'drop',
+    supersedes: 'enchant_feet_shadowstride',
+    skillReq: 40,
+    reagents: [
+      { itemId: 'arcane_dust', count: 2 },
+      { itemId: 'arcane_essence', count: 1 },
+    ],
+    statBonus: { hasteRating: 15 },
+  },
+  // RETIRED: shipped at +3 Strength, the exact value of the free base Glove
+  // Etching: Strength, so the Automatons sold a duplicate. Kept (see
+  // EnchantDef.retired) so gloves already carrying it keep and peel their +3;
+  // the Automatons formula now teaches enchant_gloves_forged_might_ii.
   enchant_gloves_forged_might: {
     id: 'enchant_gloves_forged_might',
     name: 'Glove Etching: Forged Might',
     itemSlot: 'gloves',
     acquisition: 'drop',
+    retired: true,
     skillReq: 40,
     reagents: [
       { itemId: 'arcane_dust', count: 3 },
       { itemId: 'arcane_essence', count: 1 },
     ],
     statBonus: { str: 3 },
+  },
+  // The Automatons glove formula as a real upgrade: +6 Strength, the Greater
+  // glove rung's value (Greater Agility is +6), on the same bill and skill as
+  // the retired +3 row. Knowing the retired id counts as knowing this one.
+  enchant_gloves_forged_might_ii: {
+    id: 'enchant_gloves_forged_might_ii',
+    name: 'Glove Etching: Forged Might',
+    itemSlot: 'gloves',
+    acquisition: 'drop',
+    supersedes: 'enchant_gloves_forged_might',
+    skillReq: 40,
+    reagents: [
+      { itemId: 'arcane_dust', count: 3 },
+      { itemId: 'arcane_essence', count: 1 },
+    ],
+    statBonus: { str: 6 },
   },
 
   // --- Faction formulas (world-quest reputation, docs/design/factions.md). ---
@@ -753,9 +901,9 @@ export const ENCHANTS: Record<string, EnchantDef> = {
       { itemId: 'arcane_essence', count: 4 },
     ],
     statBonus: {},
-    weaponProc: { ppm: 1, agility: 60, hasteMult: 1.02, duration: 15 },
+    weaponProc: { ppm: 1, agility: 60, hasteMult: 1.02, duration: 15, ranged: true },
     description:
-      "Your landed melee attacks can grant 60 Agility and 2% faster melee attacks for 15 sec. Each hit rolls 1% per 0.6 sec of the striking weapon's base speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Ranged attacks do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
+      "Your landed melee attacks and Auto Shots can grant 60 Agility and 2% faster melee and ranged attacks for 15 sec. Each melee hit rolls 1% per 0.6 sec of the striking weapon's base speed, and each Auto Shot 1% per 0.6 sec of its shot speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Wand shots and ranged abilities do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
   },
   enchant_weapon_dawnfire_etching: {
     id: 'enchant_weapon_dawnfire_etching',
@@ -799,5 +947,33 @@ export const ENCHANTS: Record<string, EnchantDef> = {
     statBonus: { str: 12, critRating: 25 },
     description:
       'Permanently etches a two-handed weapon with 12 Strength and 25 Critical Strike Rating. Cannot be applied to a one-handed weapon. A flat bonus; it does not scale.',
+  },
+  // The Automatons' Champion formulas: 20 Hit Rating (2% hit) on each of the
+  // two thin armor slots the faction already dresses at Proven, a step under
+  // the raid jewel's 25-rating line so the pair (4%) stays well inside the
+  // classic hit cap, on the faction-formula bill (2 shards, 4 essence) and skill.
+  enchant_waist_precision: {
+    id: 'enchant_waist_precision',
+    name: 'Belt Etching: Precision',
+    itemSlot: 'waist',
+    skillReq: 100,
+    acquisition: 'drop',
+    reagents: [
+      { itemId: 'arcane_shard', count: 2 },
+      { itemId: 'arcane_essence', count: 4 },
+    ],
+    statBonus: { hitRating: 20 },
+  },
+  enchant_feet_precision: {
+    id: 'enchant_feet_precision',
+    name: 'Boot Etching: Precision',
+    itemSlot: 'feet',
+    skillReq: 100,
+    acquisition: 'drop',
+    reagents: [
+      { itemId: 'arcane_shard', count: 2 },
+      { itemId: 'arcane_essence', count: 4 },
+    ],
+    statBonus: { hitRating: 20 },
   },
 };

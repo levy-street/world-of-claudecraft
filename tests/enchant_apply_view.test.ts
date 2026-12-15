@@ -131,6 +131,31 @@ describe('enchant_apply_view: enchantsForReagent', () => {
   it('returns nothing for an id no enchant consumes', () => {
     expect(enchantsForReagent([{ itemId: 'arcane_dust', count: 9 }], 'bone_fragments')).toEqual([]);
   });
+
+  it('never lists or targets a retired enchant, even for a character who learned it', () => {
+    // enchant_gloves_forged_might (+3) is retired; its +6 successor is the
+    // live row, and a learner of the old id is shown the successor.
+    const viewer: EnchantViewerInput = {
+      synced: true,
+      enchantingSkill: 100,
+      knownRecipes: ['enchant_gloves_forged_might'],
+    };
+    const inventory: InvSlot[] = [
+      { itemId: 'arcane_dust', count: 9 },
+      { itemId: 'arcane_essence', count: 9 },
+      { itemId: 'mistveil_grips', count: 1 },
+    ];
+    const ids = enchantsForReagent(inventory, 'arcane_dust', viewer).map((r) => r.enchantId);
+    expect(ids).not.toContain('enchant_gloves_forged_might');
+    expect(ids).toContain('enchant_gloves_forged_might_ii');
+    expect(enchantTargets(inventory, 'enchant_gloves_forged_might', [], viewer)).toEqual([]);
+    expect(
+      enchantTargets(inventory, 'enchant_gloves_forged_might_ii', [], viewer).map((r) => r.itemId),
+    ).toEqual(['mistveil_grips']);
+    expect(
+      wornEnchantTargets({ gloves: 'mistveil_grips' }, {}, 'enchant_gloves_forged_might', viewer),
+    ).toEqual([]);
+  });
 });
 
 describe('enchant_apply_view: effect facts on the pick row', () => {

@@ -62,12 +62,12 @@ describe('Faction Vendors & Reroll NPC content', () => {
     expect(Object.keys(FACTION_VENDOR_NPCS)).toHaveLength(4);
   });
 
-  it('the stock lists and the gate table name the same 47 rows, all priced in marks but the reins', () => {
+  it('the stock lists and the gate table name the same 49 rows, all priced in marks but the reins', () => {
     const stockIds = FACTION_IDS.flatMap((f) => [...FACTION_VENDOR_STOCK[f]]);
     const unique = new Set(stockIds);
     // The three allied rows stand on every ladder; every other row on one.
-    expect(stockIds).toHaveLength(53);
-    expect(unique.size).toBe(47);
+    expect(stockIds).toHaveLength(55);
+    expect(unique.size).toBe(49);
     expect([...unique].sort()).toEqual(Object.keys(FACTION_VENDOR_GATES).sort());
     // The Valestrider reins sit with the other reins and the Ink with the quest
     // items (content/items.ts); the item table also authors what the sold

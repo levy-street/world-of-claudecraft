@@ -6,15 +6,17 @@
 // figures themselves are pinned in tests/enchants_magnitude_invariants.test.ts.
 
 import { describe, expect, it, vi } from 'vitest';
-import { runWeaponProcs } from '../src/sim/combat/equip_procs';
+import { rangedSwing } from '../src/sim/combat/auto_attack';
+import { rollRangedEnchant, runWeaponProcs } from '../src/sim/combat/equip_procs';
 import { ENCHANTS } from '../src/sim/content/enchants';
-import { ITEMS } from '../src/sim/data';
-import { createPlayer, recalcPlayerStats } from '../src/sim/entity';
+import { ITEMS, MOBS } from '../src/sim/data';
+import { createMob, createPlayer, recalcPlayerStats } from '../src/sim/entity';
 import {
   enchantAdmitsWeaponHand,
   evaluateApplyEnchantAdmission,
   resolveApplyEnchant,
 } from '../src/sim/professions/enchanting';
+import { advancePendingProjectiles } from '../src/sim/projectile_travel';
 import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
 import type { Aura } from '../src/sim/types';
@@ -116,6 +118,120 @@ describe("Riftwalker's Grace: the Agility proc through the shared enchant hub", 
       false,
       false,
     );
+  });
+});
+
+// The ranged arm (weaponProc.ranged): a hunter's Auto Shot fires with the
+// mainhand, so Grace on that weapon rolls on a landed physical Auto Shot at the
+// shot's own speed. Zeal stays melee-only; wand bolts and ranged abilities
+// never roll; a shooter without a ranged-capable enchant draws no rng.
+function rangedHarness(enchantId: string | undefined, opts: { kind?: 'player' | 'mob' } = {}) {
+  const shooter = createPlayer(1, 'hunter', { x: 0, y: 0, z: 0 }, 'Shooter');
+  shooter.level = 20;
+  shooter.auras = [];
+  if (opts.kind === 'mob') shooter.kind = 'mob';
+  const equipment = { mainhand: 'duskforged_warblade' };
+  const equipmentInstance = { mainhand: enchantId ? { enchant: enchantId } : {} };
+  const applied: Aura[] = [];
+  const raw = {
+    rng: { chance: vi.fn(() => true) },
+    players: new Map([[shooter.id, { equipment, equipmentInstance }]]),
+    applyAura: (_target: unknown, aura: Aura) => {
+      applied.push(aura);
+      shooter.auras = shooter.auras.filter((active) => active.id !== aura.id);
+      shooter.auras.push(aura);
+    },
+    applyHeal: vi.fn(),
+    emit: vi.fn(),
+  };
+  return { shooter, raw, applied, ctx: raw as unknown as SimContext };
+}
+
+describe("Riftwalker's Grace on Auto Shot (weaponProc.ranged)", () => {
+  it('rolls once at the shot speed and grants the Agility buff plus the haste sibling', () => {
+    const { ctx, raw, shooter, applied } = rangedHarness(GRACE);
+    rollRangedEnchant(ctx, shooter, 2.8);
+    expect(raw.rng.chance).toHaveBeenCalledExactlyOnceWith(2.8 / 60);
+    const proc = ENCHANTS[GRACE].weaponProc!;
+    expect(applied.map((a) => [a.id, a.kind, a.value, a.duration])).toEqual([
+      [GRACE, 'buff_agi', proc.agility, proc.duration],
+      [`${GRACE}_haste`, 'buff_haste', proc.hasteMult, proc.duration],
+    ]);
+    expect(raw.applyHeal).not.toHaveBeenCalled();
+  });
+
+  it('draws no rng for Zeal, an unenchanted weapon, a mob shooter, or a dead shooter', () => {
+    for (const [label, harness] of [
+      ['zeal', rangedHarness(ZEAL)],
+      ['none', rangedHarness(undefined)],
+      ['mob', rangedHarness(GRACE, { kind: 'mob' })],
+      ['dead', rangedHarness(GRACE)],
+    ] as const) {
+      if (label === 'dead') harness.shooter.dead = true;
+      rollRangedEnchant(harness.ctx, harness.shooter, 2.8);
+      expect(harness.raw.rng.chance, label).not.toHaveBeenCalled();
+      expect(harness.applied, label).toEqual([]);
+    }
+  });
+
+  function hunterSim(enchantId: string) {
+    const sim = new Sim({ seed: 44, playerClass: 'hunter', autoEquip: false });
+    sim.setPlayerLevel(20);
+    const source = sim.player;
+    const ctx = sim.ctx;
+    const meta = sim.players.get(source.id)!;
+    meta.equipment.mainhand = 'ridgebreaker';
+    meta.equipmentInstance.mainhand = { enchant: enchantId };
+    recalcPlayerStats(source, 'hunter', meta.equipment, meta.talentMods, meta.equipmentInstance);
+    const target = createMob(9500, MOBS.training_dummy, 20, {
+      ...source.pos,
+      z: source.pos.z + 8,
+    });
+    target.maxHp = target.hp = 100_000;
+    target.hostile = true;
+    sim.entities.set(target.id, target);
+    return { sim, source, ctx, target };
+  }
+
+  it('a real landed Auto Shot procs Grace on the mainhand; a wand bolt never does', () => {
+    const shot = hunterSim(GRACE);
+    // Hit, no crit, and only the Grace roll (shot speed / 60) succeeds.
+    const chance = vi
+      .spyOn(shot.ctx.rng, 'chance')
+      .mockImplementation((p: number) => p === 3.4 / 60);
+    rangedSwing(shot.ctx, shot.source, shot.target, { min: 10, max: 10, speed: 3.4 });
+    for (let tick = 0; tick < 20; tick++) advancePendingProjectiles(shot.ctx);
+    expect(shot.target.hp).toBeLessThan(shot.target.maxHp);
+    expect(chance.mock.calls.filter(([p]) => p === 3.4 / 60)).toHaveLength(1);
+    expect(shot.source.auras.some((a) => a.id === GRACE && a.kind === 'buff_agi')).toBe(true);
+    expect(shot.source.auras.some((a) => a.id === `${GRACE}_haste`)).toBe(true);
+    chance.mockRestore();
+
+    const wand = hunterSim(GRACE);
+    const wandChance = vi.spyOn(wand.ctx.rng, 'chance').mockReturnValue(false);
+    rangedSwing(wand.ctx, wand.source, wand.target, {
+      min: 10,
+      max: 10,
+      speed: 3.4,
+      wand: true,
+      school: 'arcane',
+    });
+    for (let tick = 0; tick < 20; tick++) advancePendingProjectiles(wand.ctx);
+    expect(wand.target.hp).toBeLessThan(wand.target.maxHp);
+    expect(wandChance.mock.calls.some(([p]) => p === 3.4 / 60)).toBe(false);
+    expect(wand.source.auras.some((a) => a.id === GRACE)).toBe(false);
+    wandChance.mockRestore();
+  });
+
+  it('a missed Auto Shot rolls nothing', () => {
+    const shot = hunterSim(GRACE);
+    const chance = vi.spyOn(shot.ctx.rng, 'chance').mockReturnValue(true); // the miss roll hits
+    rangedSwing(shot.ctx, shot.source, shot.target, { min: 10, max: 10, speed: 3.4 });
+    for (let tick = 0; tick < 20; tick++) advancePendingProjectiles(shot.ctx);
+    expect(shot.target.hp).toBe(shot.target.maxHp);
+    expect(chance.mock.calls.some(([p]) => p === 3.4 / 60)).toBe(false);
+    expect(shot.source.auras.some((a) => a.id === GRACE)).toBe(false);
+    chance.mockRestore();
   });
 });
 

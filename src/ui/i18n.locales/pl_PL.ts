@@ -650,8 +650,6 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Na stałe graweruje broń z 34 Siłą Uzdrawiania. Siła Uzdrawiania zwiększa tylko uzdrawianie, nigdy obrażenia zaklęć. Stały bonus, nie skaluje się.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Na stałe graweruje broń dwuręczną z 12 Siłą i 25 Oceną Trafienia Krytycznego. Nie można zastosować na broni jednooręcznej. Stały bonus, nie skaluje się.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Twoje celne ataki wręcz mogą zapewnić 60 Zręczności i przyspieszyć ataki wręcz o 2% na 15 s. Każde trafienie ma 1% szansy na każde 0,6 s bazowej szybkości uderzającej broni. Bez wewnętrznego czasu odnowienia. Obie ręce współdzielą jedno wzmocnienie; każde wyzwolenie je odnawia i nigdy się nie kumuluje. Ataki dystansowe nie wyzwalają efektu. W Postaci kota ataki automatyczne używają zamiast tego szybkości łap wynoszącej 1 s. Ciosy i ataki kończące w Postaci kota i Postaci Bruina używają szybkości samej broni; Zamaszyste pazury wykonują jeden rzut na użycie, nie na cel.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Grawer na broni: Światło Świtu',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction':
     'Grawer na broni: Błogosławieństwo Świtu',

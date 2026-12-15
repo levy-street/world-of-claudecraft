@@ -135,6 +135,12 @@ const HOARD_QUARTERMASTER_RECIPE_ITEM_IDS = [
   'recipe_potion_of_invisibility',
   'schematic_clockwork_shock_bomb',
 ];
+// The Automatons' two Champion formulas (Precision, +25 Hit Rating on belt and
+// boots), on the same reputation-channel terms as the formulas above.
+const CHAMPION_FORMULA_ITEM_IDS = [
+  'formula_enchant_feet_precision',
+  'formula_enchant_waist_precision',
+];
 const FARM_RAID_GROUP = 'nythraxis_farm';
 const FARM_HEROIC_GROUP = FARM_HEROIC_PATTERN_GROUP;
 const SANCTIONED_MOB_LOOT_GROUPS = new Set([RAID_GROUP, FARM_RAID_GROUP]);
@@ -558,6 +564,7 @@ describe('the no-fourth-channel sweep (masterwrought R8: three pillars, no fourt
       'formula_piston_drive',
       'formula_riftwalkers_grace',
       ...HOARD_QUARTERMASTER_RECIPE_ITEM_IDS,
+      ...CHAMPION_FORMULA_ITEM_IDS,
     ]);
     const factionQuartermasters = new Set(
       Object.values(FACTION_VENDOR_NPCS)
@@ -582,8 +589,9 @@ describe('the no-fourth-channel sweep (masterwrought R8: three pillars, no fourt
     }
     expect(idsWalked).toBeGreaterThanOrEqual(205);
     // 12 since the Buried Hoards merge: the four faction formulas plus the
-    // eight quartermaster recipes and formulas, one quartermaster each.
-    expect(formulasWalked).toBe(12);
+    // eight quartermaster recipes and formulas, one quartermaster each; 14 with
+    // the Automatons' two Champion Precision formulas.
+    expect(formulasWalked).toBe(14);
     expect(leaks).toEqual([]);
   });
 
@@ -769,8 +777,9 @@ describe('the phase 02 sweep floor', () => {
     // 64 at the 2026-09-28 release/v0.44.0 merge into feature/buried-hoards:
     // the eight quartermaster items (three enchant formulas plus five recipes
     // teaching the FACTION_REWARD_RECIPES rows).
-    expect(recipeDefs).toHaveLength(64);
-    expect(recipeDefs.filter((def) => !CRUCIBLE_SCROLL_IDS.includes(def.id))).toHaveLength(52);
+    // 66 with the Automatons' two Champion Precision formulas.
+    expect(recipeDefs).toHaveLength(66);
+    expect(recipeDefs.filter((def) => !CRUCIBLE_SCROLL_IDS.includes(def.id))).toHaveLength(54);
     const ENCHANT_FORMULAS: Record<string, string> = {
       formula_lastflame_zeal: 'enchant_weapon_lastflame_zeal',
       formula_riftwalkers_grace: 'enchant_weapon_riftwalkers_grace',
@@ -778,9 +787,13 @@ describe('the phase 02 sweep floor', () => {
       formula_dawns_benediction: 'enchant_weapon_dawns_benediction',
       formula_piston_drive: 'enchant_weapon_piston_drive',
       // The Buried Hoards quartermaster formulas (learned, acquisition 'drop').
-      formula_enchant_feet_shadowstride: 'enchant_feet_shadowstride',
-      formula_enchant_gloves_forged_might: 'enchant_gloves_forged_might',
+      // Re-pointed at the Haste Rating successor; the +2 Agility def is retired.
+      formula_enchant_feet_shadowstride: 'enchant_feet_shadowstride_ii',
+      // Re-pointed at the +6 successor; the +3 def is retired, not deleted.
+      formula_enchant_gloves_forged_might: 'enchant_gloves_forged_might_ii',
       formula_enchant_offhand_spirit: 'enchant_offhand_spirit',
+      formula_enchant_waist_precision: 'enchant_waist_precision',
+      formula_enchant_feet_precision: 'enchant_feet_precision',
     };
     let recipesTaught = 0;
     let enchantsTaught = 0;
@@ -802,9 +815,10 @@ describe('the phase 02 sweep floor', () => {
       }
     }
     // 78 / 8 since the Buried Hoards merge: five quartermaster recipes and
-    // three quartermaster enchant formulas.
+    // three quartermaster enchant formulas; 10 enchants with the two Champion
+    // Precision formulas.
     expect(recipesTaught).toBe(78);
-    expect(enchantsTaught).toBe(8);
+    expect(enchantsTaught).toBe(10);
   });
 });
 

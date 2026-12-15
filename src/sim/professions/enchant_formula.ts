@@ -5,13 +5,18 @@ import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type { RecipeItemDef } from '../types';
 
-/** Ordinary enchants keep their free discovery; drop formulas require knowledge. */
+/** Ordinary enchants keep their free discovery; drop formulas require
+ *  knowledge, which a superseded (retired) formula's id also grants. A retired
+ *  enchant is known to nobody: it can no longer be applied. */
 export function isEnchantKnown(
   enchant: EnchantDef,
   known: ReadonlySet<string> | readonly string[] | undefined,
 ): boolean {
+  if (enchant.retired) return false;
   if (enchant.acquisition !== 'drop') return true;
-  return !!known && ('has' in known ? known.has(enchant.id) : known.includes(enchant.id));
+  if (!known) return false;
+  const has = (id: string) => ('has' in known ? known.has(id) : known.includes(id));
+  return has(enchant.id) || (enchant.supersedes !== undefined && has(enchant.supersedes));
 }
 
 /** A physical formula teaches an enchant, never a craftable surrogate item. */

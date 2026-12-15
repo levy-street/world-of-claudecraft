@@ -928,7 +928,9 @@ describe('the professions blob growth bound (phase 16)', () => {
     expect(new Set(ALL_RECIPES.map((recipe) => recipe.id)).size).toBe(209);
     // 209 with the four learned faction formulas (content/enchants.ts), each
     // a retained `acquisition: 'drop'` enchant id like Zeal.
-    expect(RETAINABLE_KNOWN_IDS.size).toBe(217);
+    // +4 with the 2026-12 enchant review's learned successors and Champion
+    // formulas (forged_might_ii, shadowstride_ii, waist and feet precision).
+    expect(RETAINABLE_KNOWN_IDS.size).toBe(221);
     expect(RETAINABLE_KNOWN_IDS.size).toBeLessThan(MAX_KNOWN_RECIPE_IDS);
     expect(s2.knownRecipes).toContain('enchant_weapon_lastflame_zeal');
     // Derived from the refusal policy so a profession becoming slottable
@@ -1218,8 +1220,10 @@ describe('the professions blob growth bound (phase 16)', () => {
     // One quest recipe adds exactly 30 UTF-8 bytes to retained knowledge.
     // +247 at the faction quartermasters (Buried Hoards merge, measured exactly):
     // the five vendor recipe ids and three vendor enchant ids in knownRecipes.
-    expect(bytes).toBeGreaterThan(18842);
-    expect(bytes).toBeLessThan(19223);
+    // 2026-12 enchant review: 19,381 measured (four learned enchant ids join
+    // retained knowledge). Edge measurement plus one, floor measurement minus 380.
+    expect(bytes).toBeGreaterThan(19001);
+    expect(bytes).toBeLessThan(19382);
     // Strictly dominated by the band's upper edge while the band holds:
     // kept as documentation that the structural ceiling also bounds this
     // state, never the live guard.
@@ -2048,10 +2052,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // +226 with the 2026-12 enchant review (two formula ids discovered, four
+    // learned enchant ids retained).
+    expect(baselineBytes).toBe(261706);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    expect(bytes).toBe(269990);
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2090,8 +2096,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // professions arm pins, so the two measurements can never describe
     // different fixtures.
     const professions = professionsBytes(s2);
-    expect(professions).toBeGreaterThan(18842);
-    expect(professions).toBeLessThan(19223);
+    expect(professions).toBeGreaterThan(19001);
+    expect(professions).toBeLessThan(19382);
 
     // Every container really reached its ceiling through the load (the
     // `field in state` and non-empty pins above are the pattern): a load clamp
@@ -2441,7 +2447,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // (`"membership_staff",`, +19, PR 4281), isolated with membership below.
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(beforeReferralBytes).toBe(250915);
+    // +226 with the 2026-12 enchant review: two new formula ids in the discovered
+    // set and four learned enchant ids in retained knowledge.
+    expect(beforeReferralBytes).toBe(251141);
     expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
     expect(
       fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),
@@ -2467,7 +2475,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(membershipIds.size).toBe(9);
     const beforeMembershipBytes = Buffer.byteLength(JSON.stringify(withoutMembership), 'utf8');
     // 249,810 -> 249,832 with Wobbles the Slime's reins (+22, kept).
-    expect(beforeMembershipBytes).toBe(250741);
+    // +226 with the 2026-12 enchant review (formula discoveries plus learned ids).
+    expect(beforeMembershipBytes).toBe(250967);
     expect(beforeReferralBytes - beforeMembershipBytes).toBe(174);
     expect(
       fieldBytes(withoutReferral, 'deedStats') - fieldBytes(withoutMembership, 'deedStats'),
@@ -2556,7 +2565,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // first trinket a warrior can wear, bastion_sigil): 115 to 141.
     expect(fixtureDelta).toEqual({
       equipment: 141,
-      equipmentInstance: -6,
+      // -6 + 44: the worn copies' widest legal enchant markers lengthen with
+      // the 2026-12 review's `_ii` successor ids.
+      equipmentInstance: 38,
       inventory: 16400,
       bank: 36080,
       vendorBuyback: 756,
@@ -2564,7 +2575,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // knownRecipes (content/enchants.ts, the faction ladder rework).
       // 196 + 247: the faction quartermasters' five recipe ids and three enchant
       // ids in knownRecipes (itemized at the professions band above).
-      knownRecipes: 443,
+      // 443 + 115: the review's four learned enchant ids (forged_might_ii,
+      // shadowstride_ii, waist and feet precision) in knownRecipes.
+      knownRecipes: 558,
     });
     // field_kit (below) is the ONE Field Kit deedStats entry inside this same
     // settled state; the fixture-repair deltas above are Crucible-only and
@@ -2915,6 +2928,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         // Plus 154 at the fourth release/v0.44.0 base merge (the ferry deed and
         // its four visit marks, attributed above).
         154 +
+        // Plus 67 at the 2026-12 enchant review: the two Champion Precision
+        // formula ids in deedStats.itemsDiscovered (31 + 30 characters of ids
+        // plus 2 x 3). Its other movers (knownRecipes +115, equipmentInstance
+        // +44) are already inside fixtureDelta above.
+        67 +
         // Plus 533 at the faction currency stock (Buried Hoards merge): the 19 new
         // faction quartermaster item ids (recipes, formulas, their crafted goods,
         // cartographers_ink, the allied conveniences) in deedStats.itemsDiscovered.
@@ -3032,7 +3050,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // item ids and the 17 trinket Reliquary pages (+324 and +812 of the
       // +1,136 above).
       questsDone: 100,
-      knownRecipes: 411,
+      // 411 + 115 at the 2026-12 enchant review (four learned enchant ids).
+      knownRecipes: 526,
       // deeds 672 -> 708 and deedStats 5,861 -> 5,979 at the fourth
       // release/v0.44.0 base merge: the ferry deed and its four visit marks
       // (the +154 above).
@@ -3055,7 +3074,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // Then -> 21,354: the 36 legacy buddy item ids add 706 discovery bytes.
       // Then -> 21,373 with the Staff of Changing's discovery id (+19, PR 4281).
       // +18 for the sprite buddy's whistle id in itemsDiscovered: 21373 -> 21436.
-      deedStats: 21080,
+      // +67 at the 2026-12 enchant review: the two Precision formula ids.
+      deedStats: 21147,
       reliquary: 14565,
     });
     // Removing field_kit AND the Bramblehide release content reproduces the
@@ -3105,7 +3125,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (247,136, PR 4281).
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
-    ).toBe(248045);
+      // The 2026-12 enchant review adds 226 (248,271): two Precision formula ids
+      // discovered (+67), four learned enchant ids (+115) and the wider worn
+      // enchant markers (+44), all attributed above and kept here.
+    ).toBe(248271);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3147,7 +3170,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (249,946, PR 4281); reins_nightwing_chimera adds 26 (249,972).
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
-    ).toBe(250903);
+      // +226 at the 2026-12 enchant review (the same three terms as above).
+    ).toBe(251129);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3296,8 +3320,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED for the 2026-12 enchant review: 251,263 bytes, +226 (the two
+    // Precision formula discoveries +67, four learned enchant ids +115, wider
+    // worn enchant markers +44, all attributed above). Floor at measurement
+    // minus 380, edge at measurement plus one: 250883..251264.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250883);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251264);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

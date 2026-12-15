@@ -6276,6 +6276,7 @@ export const en: EnTranslations = {
       "enchant_weapon_might": "Weapon Etching: Might",
       "enchant_weapon_intellect": "Weapon Etching: Spellpower",
       "enchant_offhand_stamina": "Offhand Etching: Stamina",
+      "enchant_offhand_intellect": "Offhand Etching: Intellect",
       "enchant_helmet_fortitude": "Helmet Etching: Fortitude",
       "enchant_neck_spirit": "Necklace Etching: Spirit",
       "enchant_shoulder_agility": "Shoulder Etching: Agility",
@@ -6319,18 +6320,27 @@ export const en: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "Weapon Etching: Lucent Spellpower",
       "enchant_chest_lucent_stamina": "Chest Etching: Lucent Stamina",
       "enchant_feet_lucent_agility": "Boot Etching: Lucent Agility",
+      "enchant_feet_lucent_agility_ii": "Boot Etching: Lucent Agility",
+      "enchant_chest_lucent_spirit": "Chest Etching: Lucent Spirit",
+      "enchant_ring_lucent_crit": "Ring Etching: Lucent Critical Strike",
+      "enchant_ring_lucent_haste": "Ring Etching: Lucent Haste",
+      "enchant_ring_lucent_hit": "Ring Etching: Lucent Hit",
       "enchant_lucent_infusion": "Lucent Infusion",
       "enchant_offhand_spirit": "Offhand Etching: Spirit",
       "enchant_feet_shadowstride": "Boot Etching: Shadowstride",
+      "enchant_feet_shadowstride_ii": "Boot Etching: Shadowstride",
       "enchant_gloves_forged_might": "Glove Etching: Forged Might",
+      "enchant_gloves_forged_might_ii": "Glove Etching: Forged Might",
       "enchant_weapon_riftwalkers_grace": "Riftwalker's Grace",
       "enchant_weapon_dawnfire_etching": "Weapon Etching: Dawnfire",
       "enchant_weapon_dawns_benediction": "Weapon Etching: Dawn's Benediction",
-      "enchant_weapon_piston_drive": "Weapon Etching: Piston Drive"
+      "enchant_weapon_piston_drive": "Weapon Etching: Piston Drive",
+      "enchant_waist_precision": "Belt Etching: Precision",
+      "enchant_feet_precision": "Boot Etching: Precision"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "Your landed melee attacks can grant 50 Strength for 15 sec and heal you for 200 health. Healing modifiers apply. Each hit rolls 1% per 0.6 sec of the striking weapon's base speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Ranged attacks do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
-      "enchant_weapon_riftwalkers_grace": "Your landed melee attacks can grant 60 Agility and 2% faster melee attacks for 15 sec. Each hit rolls 1% per 0.6 sec of the striking weapon's base speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Ranged attacks do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
+      "enchant_weapon_riftwalkers_grace": "Your landed melee attacks and Auto Shots can grant 60 Agility and 2% faster melee and ranged attacks for 15 sec. Each melee hit rolls 1% per 0.6 sec of the striking weapon's base speed, and each Auto Shot 1% per 0.6 sec of its shot speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Wand shots and ranged abilities do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
       "enchant_weapon_dawnfire_etching": "Permanently etches a weapon with 18 Spell Power. Spell Power also counts toward Healing Power. A flat bonus; it does not scale.",
       "enchant_weapon_dawns_benediction": "Permanently etches a weapon with 34 Healing Power. Healing Power raises heals only, never spell damage. A flat bonus; it does not scale.",
       "enchant_weapon_piston_drive": "Permanently etches a two-handed weapon with 12 Strength and 25 Critical Strike Rating. Cannot be applied to a one-handed weapon. A flat bonus; it does not scale."
@@ -22219,6 +22229,12 @@ export const en: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "Formula: Enchant Gloves - Forged Might"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "Formula: Enchant Belt - Precision"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "Formula: Enchant Boots - Precision"
       },
       "treasure_map_common": {
         "name": "Weathered Treasure Map"

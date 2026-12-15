@@ -25,15 +25,32 @@ const LEARNED_ENCHANT_IDS = [
   PROC_ENCHANT_ID,
   // The three quartermaster formulas (Buried Hoards / World Quest marks).
   'enchant_offhand_spirit',
+  // Retired at +2 Agility (it duplicated the base Boot Agility line); the
+  // Haste Rating rank below supersedes it.
   'enchant_feet_shadowstride',
+  'enchant_feet_shadowstride_ii',
+  // Retired at +3 (it duplicated the base Glove Strength line) and kept only
+  // so a worn copy still peels exactly; the +6 rank below supersedes it.
   'enchant_gloves_forged_might',
+  'enchant_gloves_forged_might_ii',
   'enchant_weapon_riftwalkers_grace',
   'enchant_weapon_dawnfire_etching',
   'enchant_weapon_dawns_benediction',
   'enchant_weapon_piston_drive',
+  // The two Automaton Champion hit-rating formulas.
+  'enchant_waist_precision',
+  'enchant_feet_precision',
 ] as const;
 const isLearnedEnchant = (enchant: EnchantDef) => enchant.acquisition === 'drop';
-const isStaticEnchant = (enchant: EnchantDef) => !isLearnedEnchant(enchant);
+// Retired defs are frozen ledger rows kept only so worn copies peel exactly
+// (EnchantDef.retired); nobody can apply them, so the static tier and stack
+// sweeps read LIVE rows only. The frozen-magnitude ledger below still pins them.
+const isStaticEnchant = (enchant: EnchantDef) => !isLearnedEnchant(enchant) && !enchant.retired;
+// The three combat ratings the Lucent ring rungs carry (EnchantStatAxis): the
+// one static place a rating may appear, outside the primary-stat band.
+const LUCENT_RATING_AXES = ['critRating', 'hasteRating', 'hitRating'] as const;
+const ratingAxisOf = (e: EnchantDef) =>
+  LUCENT_RATING_AXES.filter((a) => (e.statBonus[a] ?? 0) !== 0);
 
 // Tier identity is derived from the reagent contract, exactly the doctrine the
 // table's section comments state: Lucent (the apex tier) consumes
@@ -113,13 +130,15 @@ function bestValue(slot: string, axis: Axis, include: (e: EnchantDef) => boolean
 describe('enchant table magnitude invariants', () => {
   it('every static enchant grants exactly one stat axis (the tier and stack sweeps below rely on it)', () => {
     const statics = Object.values(ENCHANTS).filter(isStaticEnchant);
-    expect(statics).toHaveLength(47);
+    expect(statics).toHaveLength(52);
     for (const e of statics) {
       // Nonzero, not positive: a negative side axis would slip past the
-      // positive-only filters in axisOf and bestPerSlotTotal unseen.
-      const axes = AXES.filter((a) => (e.statBonus[a] ?? 0) !== 0);
+      // positive-only filters in axisOf and bestPerSlotTotal unseen. A Lucent
+      // ring rating row counts its one rating axis instead of a primary one.
+      const axes = [...AXES.filter((a) => (e.statBonus[a] ?? 0) !== 0), ...ratingAxisOf(e)];
       expect(axes, e.id).toHaveLength(1);
       expect(e.statBonus[axes[0]] ?? 0, e.id).toBeGreaterThan(0);
+      expect(Object.keys(e.statBonus), `${e.id}: no unlisted axis`).toEqual(axes);
     }
   });
 
@@ -166,19 +185,26 @@ describe('enchant table magnitude invariants', () => {
     // their pre-phase values.
     // The percentages below still name the level-20 BiS budgets, so the sta
     // line reads high by design; phase 15 owns the envelope verification.
-    expect(bestPerSlotTotal('int')).toBe(25); // 24 before the Lucent weapon int twin
+    // The 2026-12 enchant review stays inside the band: the trainer-known
+    // offhand Intellect (+3) moves int 25 to 28 (23 percent of 120), the
+    // re-ranked Lucent boots (+5 over the retired +3) move agi 26 to 28, and
+    // the Lucent chest Spirit (+15 over Runeweave's 5) moves spi 12 to 22,
+    // just under its 23 ceiling. The Lucent rings carry ratings, off this band.
+    // NOTE: the budgets above predate the trinket slot, the raid and
+    // five-dungeon loot and Warfare Season 2; a best-per-slot recount over the
+    // current tables runs well above them, so they likely need re-deriving.
+    expect(bestPerSlotTotal('int')).toBe(28); // 25 before the offhand int line
     // 27 before the Lucent tier (24 plus offhand's enchant_offhand_stamina,
     // #2825: the offhand slot had no base enchant at all before that fix).
     // The HP pin below covers the x10 conversion, over its own fixed 5-slot
     // gear list that includes neither offhand nor a Lucent enchant, so it is
     // unaffected by this stack.
     expect(bestPerSlotTotal('sta')).toBe(33);
-    expect(bestPerSlotTotal('agi')).toBe(26); // 25 before the Lucent boots step
-    expect(bestPerSlotTotal('str')).toBe(20); // 19 before the Lucent weapon step
-    // Spirit rides only neck, chest, and the two rings, so its stack sits
-    // below the band by construction; accepted and recorded rather than
-    // padded with new enchants.
-    expect(bestPerSlotTotal('spi')).toBe(12); // 13 percent of the 93 spi budget
+    expect(bestPerSlotTotal('agi')).toBe(28); // 26 before the Lucent boots re-rank (3 to 5)
+    expect(bestPerSlotTotal('str')).toBe(20);
+    // Spirit rides only neck, chest, and the two rings; it sat at 12 (13
+    // percent) until the Lucent chest Spirit rung gave it a real apex step.
+    expect(bestPerSlotTotal('spi')).toBe(22); // 24 percent of the 93 spi budget
     expect(bestPerSlotTotal('armor')).toBe(35); // helmet 15 plus chest 20, the halved reinforcement pair
   });
 
@@ -201,7 +227,7 @@ describe('enchant table magnitude invariants', () => {
       );
     }
     expect(loadoutStack('str', 'dualWield')).toBe(26);
-    expect(loadoutStack('agi', 'dualWield')).toBe(28);
+    expect(loadoutStack('agi', 'dualWield')).toBe(30);
     expect(loadoutStack('int', 'dualWield')).toBe(31);
     expect(loadoutStack('sta', 'dualWield')).toBe(30);
     // The per-axis dual-wield lead, pinned as LITERALS (the Phase 15 QA,
@@ -215,7 +241,9 @@ describe('enchant table magnitude invariants', () => {
       loadoutStack(axis, 'dualWield') - loadoutStack(axis, 'shieldOrHeld');
     expect(dwLead('str')).toBe(6);
     expect(dwLead('agi')).toBe(2);
-    expect(dwLead('int')).toBe(6);
+    // 3, not 6: the dual-wielder trades enchant_offhand_intellect (+3) away
+    // for the second weapon rung (+6).
+    expect(dwLead('int')).toBe(3);
     expect(dwLead('sta')).toBe(-3);
     // The sta lead's two DIRECT def welds, bypassing the shared helper: the
     // forfeited line is exactly enchant_offhand_stamina's own magnitude, and
@@ -273,15 +301,37 @@ describe('enchant table magnitude invariants', () => {
   });
 
   it('every Lucent enchant stands strictly above every lower tier on its slot and axis', () => {
-    const apex = Object.values(ENCHANTS).filter(isApex);
+    // Live rungs only: the retired +3 boots def is a frozen ledger row.
+    const apex = Object.values(ENCHANTS).filter((e) => isApex(e) && !e.retired);
     expect(apex.map((e) => e.id).sort()).toEqual([
+      'enchant_chest_lucent_spirit',
       'enchant_chest_lucent_stamina',
-      'enchant_feet_lucent_agility',
+      'enchant_feet_lucent_agility_ii',
       'enchant_lucent_infusion',
+      'enchant_ring_lucent_crit',
+      'enchant_ring_lucent_haste',
+      'enchant_ring_lucent_hit',
       'enchant_weapon_lucent_might',
       'enchant_weapon_lucent_spellpower',
     ]);
+    // The three Lucent ring RATING rows have no lower tier at all (ratings
+    // are otherwise learned-formula-only), so the relational sweep below cannot
+    // see them regress. Pin their magnitudes as literals instead.
+    const NO_LOWER_SIBLING = [
+      'enchant_ring_lucent_crit',
+      'enchant_ring_lucent_haste',
+      'enchant_ring_lucent_hit',
+    ];
+    expect(NO_LOWER_SIBLING.map((id) => ENCHANTS[id].statBonus)).toEqual([
+      { critRating: 12 },
+      { hasteRating: 12 },
+      { hitRating: 12 },
+    ]);
     for (const a of apex) {
+      if (NO_LOWER_SIBLING.includes(a.id)) {
+        expect(a.itemSlot, a.id).toBe('ring');
+        continue;
+      }
       const axis = axisOf(a);
       // The previous top on this slot and axis is the best of the three
       // non-apex tiers, whichever of them the slot happens to have (the boots
@@ -320,6 +370,11 @@ describe('enchant table magnitude invariants', () => {
     expect(ENCHANTS.enchant_weapon_lucent_spellpower.skillReq).toBe(100);
     expect(ENCHANTS.enchant_chest_lucent_stamina.skillReq).toBe(100);
     expect(ENCHANTS.enchant_feet_lucent_agility.skillReq).toBe(100);
+    expect(ENCHANTS.enchant_feet_lucent_agility_ii.skillReq).toBe(100);
+    expect(ENCHANTS.enchant_chest_lucent_spirit.skillReq).toBe(100);
+    expect(ENCHANTS.enchant_ring_lucent_crit.skillReq).toBe(100);
+    expect(ENCHANTS.enchant_ring_lucent_haste.skillReq).toBe(100);
+    expect(ENCHANTS.enchant_ring_lucent_hit.skillReq).toBe(100);
     expect(ENCHANTS.enchant_lucent_infusion.skillReq).toBe(125);
   });
 });
@@ -399,6 +454,7 @@ describe('frozen enchant magnitudes (the #2415 replace-exactness premise)', () =
       enchant_weapon_might: { str: 2 },
       enchant_weapon_intellect: { int: 2 },
       enchant_offhand_stamina: { sta: 3 },
+      enchant_offhand_intellect: { int: 3 },
       enchant_helmet_fortitude: { sta: 3 },
       enchant_neck_spirit: { spi: 3 },
       enchant_shoulder_agility: { agi: 2 },
@@ -442,10 +498,19 @@ describe('frozen enchant magnitudes (the #2415 replace-exactness premise)', () =
       enchant_weapon_lucent_spellpower: { int: 6 },
       enchant_chest_lucent_stamina: { sta: 10 },
       enchant_feet_lucent_agility: { agi: 3 },
+      enchant_feet_lucent_agility_ii: { agi: 5 },
+      enchant_chest_lucent_spirit: { spi: 15 },
+      enchant_ring_lucent_crit: { critRating: 12 },
+      enchant_ring_lucent_haste: { hasteRating: 12 },
+      enchant_ring_lucent_hit: { hitRating: 12 },
       enchant_lucent_infusion: { sta: 13 },
       enchant_offhand_spirit: { spi: 3 },
       enchant_feet_shadowstride: { agi: 2 },
+      enchant_feet_shadowstride_ii: { hasteRating: 15 },
       enchant_gloves_forged_might: { str: 3 },
+      enchant_gloves_forged_might_ii: { str: 6 },
+      enchant_waist_precision: { hitRating: 20 },
+      enchant_feet_precision: { hitRating: 20 },
     });
   });
 });
@@ -462,11 +527,15 @@ describe('ordinary EnchantDef rows stay stat-only, with one explicit Crucible pr
     'statBonus',
     'skillReq',
     'requiresPerfected',
+    // A shipped static rung superseded by a re-ranked one (the Lucent boots).
+    'retired',
   ] as const;
   const ZEAL_KEYS = [...ALLOWED_ENCHANT_KEYS, 'acquisition', 'weaponProc', 'description'];
   // The faction formulas add the two-hander gate; a flat learned row still
   // has no proc, and no learned row gets movement or on-use either.
-  const LEARNED_KEYS = [...ZEAL_KEYS, 'weaponHand'];
+  // A superseded rank keeps its def (retired) so worn copies peel exactly,
+  // and its successor names it (supersedes) so learners keep the recipe.
+  const LEARNED_KEYS = [...ZEAL_KEYS, 'weaponHand', 'retired', 'supersedes'];
 
   it('every row carries only allowlisted keys, and the required ones', () => {
     const rows = Object.values(ENCHANTS);
@@ -520,14 +589,39 @@ describe('the learned faction formulas (world-quest reputation)', () => {
 
   it('the three quartermaster formulas are skill-40 learned etchings, one small stat each', () => {
     expect(
-      ['enchant_offhand_spirit', 'enchant_feet_shadowstride', 'enchant_gloves_forged_might'].map(
-        (id) => [id, ENCHANTS[id].acquisition, ENCHANTS[id].skillReq, ENCHANTS[id].itemSlot],
-      ),
+      [
+        'enchant_offhand_spirit',
+        'enchant_feet_shadowstride',
+        'enchant_feet_shadowstride_ii',
+        'enchant_gloves_forged_might',
+        'enchant_gloves_forged_might_ii',
+      ].map((id) => [id, ENCHANTS[id].acquisition, ENCHANTS[id].skillReq, ENCHANTS[id].itemSlot]),
     ).toEqual([
       ['enchant_offhand_spirit', 'drop', 40, 'offhand'],
       ['enchant_feet_shadowstride', 'drop', 40, 'feet'],
+      ['enchant_feet_shadowstride_ii', 'drop', 40, 'feet'],
       ['enchant_gloves_forged_might', 'drop', 40, 'gloves'],
+      ['enchant_gloves_forged_might_ii', 'drop', 40, 'gloves'],
     ]);
+    // The +3 rank duplicated the base Glove Strength line; it is retired (no
+    // one can learn or apply it) and the +6 rank supersedes it.
+    expect(ENCHANTS.enchant_gloves_forged_might.retired).toBe(true);
+    expect(ENCHANTS.enchant_gloves_forged_might_ii.supersedes).toBe('enchant_gloves_forged_might');
+    expect(
+      Object.values(ENCHANTS)
+        .filter((e) => e.retired)
+        .map((e) => e.id),
+    ).toEqual([
+      'enchant_feet_lucent_agility',
+      'enchant_feet_shadowstride',
+      'enchant_gloves_forged_might',
+    ]);
+    // Shadowstride's +2 Agility duplicated the base Boot Agility line; its
+    // successor is a rating no trainer etching carries.
+    expect(ENCHANTS.enchant_feet_shadowstride_ii.supersedes).toBe('enchant_feet_shadowstride');
+    expect(ENCHANTS.enchant_feet_shadowstride_ii.statBonus).toEqual({ hasteRating: 15 });
+    // The Lucent boots re-rank is trainer-known, so it needs no supersedes link.
+    expect(ENCHANTS.enchant_feet_lucent_agility_ii.supersedes).toBeUndefined();
   });
 
   it('every faction formula shares the learned contract: drop-acquired, skill 100, weapon slot, shard reagents', () => {
@@ -546,7 +640,15 @@ describe('the learned faction formulas (world-quest reputation)', () => {
 
   it("Riftwalker's Grace is Zeal's Agility sibling at the classic Mongoose ratio, with haste and no heal", () => {
     expect(GRACE.statBonus).toEqual({});
-    expect(GRACE.weaponProc).toEqual({ ppm: 1, agility: 60, hasteMult: 1.02, duration: 15 });
+    expect(GRACE.weaponProc).toEqual({
+      ppm: 1,
+      agility: 60,
+      hasteMult: 1.02,
+      duration: 15,
+      ranged: true,
+    });
+    // Zeal stays melee-only: only Grace rolls on Auto Shot.
+    expect(ZEAL.weaponProc?.ranged).toBeUndefined();
     expect(GRACE.weaponProc?.agility).toBe((ZEAL.weaponProc?.strength ?? 0) * 1.2);
     expect(GRACE.weaponProc?.ppm).toBe(ZEAL.weaponProc?.ppm);
     expect(GRACE.weaponProc?.duration).toBe(ZEAL.weaponProc?.duration);
@@ -574,11 +676,33 @@ describe('the learned faction formulas (world-quest reputation)', () => {
     );
   });
 
+  it('the two Champion Precision etchings are flat 20 hit rating on belt and boots', () => {
+    for (const id of ['enchant_waist_precision', 'enchant_feet_precision']) {
+      const e = ENCHANTS[id];
+      expect(e.statBonus, id).toEqual({ hitRating: 20 });
+      expect(e.acquisition, id).toBe('drop');
+      expect(e.skillReq, id).toBe(100);
+      expect(e.weaponProc, id).toBeUndefined();
+      expect(e.reagents, id).toEqual([
+        { itemId: 'arcane_shard', count: 2 },
+        { itemId: 'arcane_essence', count: 4 },
+      ]);
+    }
+    expect(ENCHANTS.enchant_waist_precision.itemSlot).toBe('waist');
+    expect(ENCHANTS.enchant_feet_precision.itemSlot).toBe('feet');
+  });
+
   it('no static enchant carries a learned-only axis or the two-hander gate', () => {
     for (const e of Object.values(ENCHANTS).filter(isStaticEnchant)) {
       expect(e.weaponHand, e.id).toBeUndefined();
-      for (const axis of ['spellPower', 'healingPower', 'critRating', 'hasteRating'] as const) {
+      // The narrow exception (EnchantStatAxis): a Lucent RING rung may carry
+      // one combat rating. No other static row, and never a power axis.
+      const ratingAllowed = isApex(e) && e.itemSlot === 'ring';
+      for (const axis of ['spellPower', 'healingPower'] as const) {
         expect(e.statBonus[axis], `${e.id} ${axis}`).toBeUndefined();
+      }
+      for (const axis of LUCENT_RATING_AXES) {
+        if (!ratingAllowed) expect(e.statBonus[axis], `${e.id} ${axis}`).toBeUndefined();
       }
     }
   });

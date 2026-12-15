@@ -8602,6 +8602,22 @@
         "gurglegreen_cauldron"
       ],
       "commonPrompt": "Not a text-to-image prompt: a 512px Eevee render of the modelled subject, then scripts/convert_item_icons_webp.mjs to the 128px WebP."
+    },
+    {
+      "batchId": "automatons-precision-formula-icons-2026-12-15",
+      "source": "Derived in-repo from public/ui/items/formula_enchant_gloves_forged_might.webp, forgemasters_girdle.webp and forgemasters_sabatons.webp by compositing with sharp (scripts/derive_precision_formula_icons.mjs); no new generation",
+      "owner": "World of ClaudeCraft",
+      "license": "World of ClaudeCraft project-generated art, project asset, rights reserved",
+      "styleContract": {
+        "id": "woc-item-icon-v1",
+        "document": "docs/design/item-icon-art-style.md"
+      },
+      "styleReference": "The Automatons' Forged Might formula scroll it derives from, so the faction's three enchanting formulas read as one family, with the faction's own Proven waist and feet paintings as the subject on the sheet.",
+      "commonPrompt": "Derived variants: the Forged Might formula scroll with its gauntlet emblem papered over and the Forgemaster's Girdle (belt) or Forgemaster's Sabatons (boots) set on the sheet under a warm glow. Interim art pending a dedicated painting.",
+      "itemIds": [
+        "formula_enchant_waist_precision",
+        "formula_enchant_feet_precision"
+      ]
     }
   ]
 }

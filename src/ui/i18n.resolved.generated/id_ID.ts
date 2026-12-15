@@ -6276,6 +6276,7 @@ export const id_ID: EnTranslations = {
       "enchant_weapon_might": "Ukiran Senjata: Daya",
       "enchant_weapon_intellect": "Ukiran Senjata: Kekuatan Mantra",
       "enchant_offhand_stamina": "Ukiran Tangan Sekunder: Stamina",
+      "enchant_offhand_intellect": "Offhand Etching: Intellect",
       "enchant_helmet_fortitude": "Ukiran Helm: Ketabahan",
       "enchant_neck_spirit": "Ukiran Kalung: Roh",
       "enchant_shoulder_agility": "Ukiran Bahu: Kelincahan",
@@ -6319,18 +6320,27 @@ export const id_ID: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "Ukiran Senjata: Kekuatan Mantra Bercahaya",
       "enchant_chest_lucent_stamina": "Ukiran Dada: Stamina Bercahaya",
       "enchant_feet_lucent_agility": "Ukiran Sepatu: Kelincahan Bercahaya",
+      "enchant_feet_lucent_agility_ii": "Boot Etching: Lucent Agility",
+      "enchant_chest_lucent_spirit": "Chest Etching: Lucent Spirit",
+      "enchant_ring_lucent_crit": "Ring Etching: Lucent Critical Strike",
+      "enchant_ring_lucent_haste": "Ring Etching: Lucent Haste",
+      "enchant_ring_lucent_hit": "Ring Etching: Lucent Hit",
       "enchant_lucent_infusion": "Infusi Bercahaya",
       "enchant_offhand_spirit": "Pengukiran Tangan Tidak Utama: Roh",
       "enchant_feet_shadowstride": "Pengukiran Sepatu: Langkah Bayang",
+      "enchant_feet_shadowstride_ii": "Boot Etching: Shadowstride",
       "enchant_gloves_forged_might": "Pengukiran Sarung Tangan: Kekuatan Tempa",
+      "enchant_gloves_forged_might_ii": "Glove Etching: Forged Might",
       "enchant_weapon_riftwalkers_grace": "Karunia Pejalan Celah",
       "enchant_weapon_dawnfire_etching": "Ukiran Senjata: Dawnfire",
       "enchant_weapon_dawns_benediction": "Ukiran Senjata: Berkah Fajar",
-      "enchant_weapon_piston_drive": "Ukiran Senjata: Dorongan Piston"
+      "enchant_weapon_piston_drive": "Ukiran Senjata: Dorongan Piston",
+      "enchant_waist_precision": "Belt Etching: Precision",
+      "enchant_feet_precision": "Boot Etching: Precision"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "Serangan jarak dekatmu yang mengenai sasaran dapat memberikan 50 Kekuatan selama 15 dtk dan memulihkan 200 kesehatanmu. Pengubah penyembuhan berlaku. Setiap hantaman memiliki peluang 1% per 0,6 dtk kecepatan dasar senjata yang menghantam. Tanpa jeda internal. Kedua tangan berbagi satu penguat; setiap pemicuan memperbaruinya dan efeknya tidak bertumpuk. Serangan jarak jauh tidak memicunya. Dalam Wujud Kucing, serangan otomatis memakai kecepatan cakar 1 dtk. Hantaman dan jurus penyelesai dalam Wujud Kucing dan Wujud Bruin memakai kecepatan senjata itu sendiri; Cakar Menyapu mengundi sekali per penggunaan, bukan per sasaran.",
-      "enchant_weapon_riftwalkers_grace": "Serangan jarak dekatmu yang mengenai sasaran dapat memberikan 60 Kelincahan dan serangan jarak dekat 2% lebih cepat selama 15 dtk. Setiap hantaman memiliki peluang 1% per 0,6 dtk kecepatan dasar senjata yang menghantam. Tanpa jeda internal. Kedua tangan berbagi satu penguat; setiap pemicuan memperbaruinya dan efeknya tidak bertumpuk. Serangan jarak jauh tidak memicunya. Dalam Wujud Kucing, serangan otomatis memakai kecepatan cakar 1 dtk. Hantaman dan jurus penyelesai dalam Wujud Kucing dan Wujud Bruin memakai kecepatan senjata itu sendiri; Cakar Menyapu mengundi sekali per penggunaan, bukan per sasaran.",
+      "enchant_weapon_riftwalkers_grace": "Your landed melee attacks and Auto Shots can grant 60 Agility and 2% faster melee and ranged attacks for 15 sec. Each melee hit rolls 1% per 0.6 sec of the striking weapon's base speed, and each Auto Shot 1% per 0.6 sec of its shot speed. No internal cooldown. Both hands share one buff; any trigger refreshes it, and it never stacks. Wand shots and ranged abilities do not trigger this effect. In Cat Form, auto attacks roll at the 1 sec paw speed instead. Cat Form and Bruin Form strikes and finishers roll at the weapon's own speed; Sweeping Claws rolls once per cast, not once per target.",
       "enchant_weapon_dawnfire_etching": "Mengukir permanen senjata dengan 18 Kekuatan Mantra. Kekuatan Mantra juga dihitung ke arah Kekuatan Penyembuhan. Bonus datar; tidak terskalakan.",
       "enchant_weapon_dawns_benediction": "Mengukir permanen senjata dengan 34 Kekuatan Penyembuhan. Kekuatan Penyembuhan meningkatkan penyembuhan saja, tidak pernah kerusakan mantra. Bonus datar; tidak terskalakan.",
       "enchant_weapon_piston_drive": "Mengukir permanen senjata dua tangan dengan 12 Kekuatan dan 25 Peringkat Serangan Kritis. Tidak dapat diterapkan pada senjata satu tangan. Bonus datar; tidak terskalakan."
@@ -22219,6 +22229,12 @@ export const id_ID: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "Formula: Pesona Sarung Tangan - Kekuatan Tekap"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "Formula: Enchant Belt - Precision"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "Formula: Enchant Boots - Precision"
       },
       "treasure_map_common": {
         "name": "Peta Harta Terhapus"

@@ -696,8 +696,6 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Grava permanentemente uma arma com 34 de poder de cura. O poder de cura aumenta apenas curas, nunca dano de feitiço. Um bônus fixo, que não escala.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Grava permanentemente uma arma de duas mãos com 12 de Força e 25 de índice de crítico. Não pode ser aplicado a uma arma de uma mão. Um bônus fixo, que não escala.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Seus ataques corpo a corpo que acertam podem conceder 60 de Agilidade e ataques corpo a corpo 2% mais rápidos por 15 s. Cada acerto tem 1% de chance por 0,6 s da velocidade básica da arma que golpeia. Sem recarga interna. As duas mãos compartilham um único benefício: cada ativação o renova, sem acumular. Ataques à distância não ativam o efeito. Na Forma de Gato, ataques automáticos usam a velocidade das patas de 1 s. Golpes e finalizações na Forma de Gato e na Forma de Bruin usam a velocidade da própria arma; Garras Varredoras faz uma rolagem por uso, não por alvo.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Gravura de arma: Fogo da Alvorada',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Gravura de arma: Bênção da Alvorada',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Gravura de arma: Impulso de Pistão',

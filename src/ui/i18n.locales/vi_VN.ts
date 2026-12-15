@@ -632,8 +632,6 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Khắc vĩnh viễn một vũ khí với 34 Sức Mạnh Chữa Lành. Sức Mạnh Chữa Lành chỉ tăng chữa lành, không bao giờ tăng sát thương phép. Một tấn công cố định; nó không tăng theo cấp độ.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Khắc vĩnh viễn một vũ khí hai tay với 12 Sức Mạnh và 25 Chỉ Số Đòn Chí Mạng. Không thể áp dụng cho vũ khí một tay. Một tấn công cố định; nó không tăng theo cấp độ.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Các đòn cận chiến đánh trúng của bạn có thể tăng 60 Nhanh nhẹn và tăng tốc độ tấn công cận chiến 2% trong 15 giây. Mỗi lần trúng đòn có xác suất 1% cho mỗi 0,6 giây tốc độ cơ bản của vũ khí ra đòn. Không có hồi chiêu nội bộ. Hai tay dùng chung một hiệu ứng; mỗi lần kích hoạt sẽ làm mới và hiệu ứng không cộng dồn. Đòn đánh tầm xa không kích hoạt hiệu ứng này. Trong Hình Mèo, đòn đánh tự động dùng tốc độ chân 1 giây. Đòn đánh và đòn kết liễu trong Hình Mèo và Hình Bruin dùng tốc độ của chính vũ khí; Vuốt Quét Ngang chỉ xét một lần mỗi lần dùng, không phải mỗi mục tiêu.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Khắc Vũ Khí: Lửa Bình Minh',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Khắc Vũ Khí: Phước Lành Bình Minh',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Khắc Vũ Khí: Ổ Piston',

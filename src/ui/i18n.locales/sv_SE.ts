@@ -659,8 +659,6 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Märker permanent ett vapen med 34 läkningskraft. Läkningskraft ökar endast helande, aldrig spellskada. En platt bonus; den skalas inte.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Märker permanent ett tvåhandsvapen med 12 styrka och 25 kritiska slag. Kan inte tillämpas på ett enhandsväpen. En platt bonus; den skalas inte.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Dina närstridsattacker som träffar kan ge 60 Smidighet och 2% snabbare närstridsattacker i 15 sek. Varje träff har 1% chans per 0,6 sek. av det träffande vapnets grundhastighet. Ingen intern nedkylning. Båda händerna delar en förstärkning; varje utlösning förnyar den och den kan inte staplas. Avståndsattacker utlöser inte effekten. I Kattform använder automatiska attacker tassarnas hastighet på 1 sek. Slag och avslutare i Kattform och Bruinform använder vapnets egen hastighet; Svepande klor gör en chanskontroll per användning, inte per mål.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Vapen Etching: Gryningeld',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Vapen Etching: Gryningens välsignelse',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Vapen Etching: Kolvdrift',

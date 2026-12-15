@@ -6276,6 +6276,7 @@ export const ja_JP: EnTranslations = {
       "enchant_weapon_might": "武器銘刻：剛力",
       "enchant_weapon_intellect": "武器銘刻：呪文威力",
       "enchant_offhand_stamina": "オフハンド銘刻：スタミナ",
+      "enchant_offhand_intellect": "オフハンド銘刻：知力",
       "enchant_helmet_fortitude": "頭銘刻：堅牢",
       "enchant_neck_spirit": "首銘刻：精神力",
       "enchant_shoulder_agility": "肩銘刻：敏捷性",
@@ -6319,18 +6320,27 @@ export const ja_JP: EnTranslations = {
       "enchant_weapon_lucent_spellpower": "武器銘刻：光輝の呪文威力",
       "enchant_chest_lucent_stamina": "胸銘刻：光輝のスタミナ",
       "enchant_feet_lucent_agility": "足銘刻：光輝の敏捷性",
+      "enchant_feet_lucent_agility_ii": "足銘刻：光輝の敏捷性",
+      "enchant_chest_lucent_spirit": "胸銘刻：光輝の精神力",
+      "enchant_ring_lucent_crit": "指銘刻：光輝のクリティカル",
+      "enchant_ring_lucent_haste": "指銘刻：光輝のヘイスト",
+      "enchant_ring_lucent_hit": "指銘刻：光輝の命中",
       "enchant_lucent_infusion": "光輝の注入",
       "enchant_offhand_spirit": "オフハンドの刻印：精神",
       "enchant_feet_shadowstride": "ブーツの刻印：影歩き",
+      "enchant_feet_shadowstride_ii": "ブーツの刻印：影歩き",
       "enchant_gloves_forged_might": "グローブの刻印：鍛えられた力",
+      "enchant_gloves_forged_might_ii": "グローブの刻印：鍛えられた力",
       "enchant_weapon_riftwalkers_grace": "裂け目歩きの優雅",
       "enchant_weapon_dawnfire_etching": "武器銘刻：暁火",
       "enchant_weapon_dawns_benediction": "武器銘刻：暁の祝福",
-      "enchant_weapon_piston_drive": "武器銘刻：ピストン駆動"
+      "enchant_weapon_piston_drive": "武器銘刻：ピストン駆動",
+      "enchant_waist_precision": "腰銘刻：精密",
+      "enchant_feet_precision": "足銘刻：精密"
     },
     "enchantDescription": {
       "enchant_weapon_lastflame_zeal": "命中した近接攻撃で、15秒間筋力が50上昇し、自身の体力が200回復することがあります。回復量の補正が適用されます。 命中ごとに、攻撃した武器の基本速度0.6秒につき1%の確率で判定します。内部クールダウンはありません。両手で一つの強化を共有し、発動するたびに更新されますが重複しません。遠隔攻撃では発動しません。キャットフォームの自動攻撃は代わりに1秒の足の速度で判定します。キャットフォームとブルーインフォームの打撃およびフィニッシャーは武器自体の速度を使い、薙ぎ払う爪は対象ごとではなく使用1回につき1回判定します。",
-      "enchant_weapon_riftwalkers_grace": "命中した近接攻撃で、15秒間敏捷性が60上昇し、近接攻撃速度が2%上昇することがあります。 命中ごとに、攻撃した武器の基本速度0.6秒につき1%の確率で判定します。内部クールダウンはありません。両手で一つの強化を共有し、発動するたびに更新されますが重複しません。遠隔攻撃では発動しません。キャットフォームの自動攻撃は代わりに1秒の足の速度で判定します。キャットフォームとブルーインフォームの打撃およびフィニッシャーは武器自体の速度を使い、薙ぎ払う爪は対象ごとではなく使用1回につき1回判定します。",
+      "enchant_weapon_riftwalkers_grace": "命中した近接攻撃と自動射撃で、15秒間敏捷性が60上昇し、近接攻撃と遠隔攻撃の速度が2%上昇することがあります。近接攻撃は命中ごとに、攻撃した武器の基本速度0.6秒につき1%の確率で判定し、自動射撃は射撃速度0.6秒につき1%の確率で判定します。内部クールダウンはありません。両手で一つの強化を共有し、発動するたびに更新されますが重複しません。ワンドの射撃と遠隔アビリティでは発動しません。キャットフォームの自動攻撃は代わりに1秒の足の速度で判定します。キャットフォームとブルーインフォームの打撃およびフィニッシャーは武器自体の速度を使い、薙ぎ払う爪は対象ごとではなく使用1回につき1回判定します。",
       "enchant_weapon_dawnfire_etching": "武器に呪文威力18を永続的に銘刻する。呪文威力は治癒力にも加算される。固定値のボーナスで、他の能力値によって増減しない。",
       "enchant_weapon_dawns_benediction": "武器に治癒力34を永続的に銘刻する。治癒力は回復のみを高め、呪文ダメージは高めない。固定値のボーナスで、他の能力値によって増減しない。",
       "enchant_weapon_piston_drive": "両手武器に筋力12とクリティカルレーティング25を永続的に銘刻する。片手武器には施せない。固定値のボーナスで、他の能力値によって増減しない。"
@@ -22219,6 +22229,12 @@ export const ja_JP: EnTranslations = {
       },
       "formula_enchant_gloves_forged_might": {
         "name": "製法書：グローブエンチャント - 鍛えられた力"
+      },
+      "formula_enchant_waist_precision": {
+        "name": "製法書：ベルトエンチャント - 精密"
+      },
+      "formula_enchant_feet_precision": {
+        "name": "製法書：ブーツエンチャント - 精密"
       },
       "treasure_map_common": {
         "name": "風化した宝の地図"

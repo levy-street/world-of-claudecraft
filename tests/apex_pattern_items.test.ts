@@ -96,6 +96,9 @@ const FACTION_FORMULA_IDS = [
   'recipe_elixir_of_mana_regeneration',
   'recipe_potion_of_invisibility',
   'schematic_clockwork_shock_bomb',
+  // The Automatons' two Champion Precision formulas, same terms.
+  'formula_enchant_feet_precision',
+  'formula_enchant_waist_precision',
 ];
 
 describe('apex pattern defs (the drop-taught pattern universe)', () => {
@@ -131,9 +134,10 @@ describe('apex pattern defs (the drop-taught pattern universe)', () => {
       .map((def) => def.id)
       .sort();
     // 12 since the Buried Hoards merge: the four faction formulas plus the
-    // eight quartermaster recipes and formulas.
+    // eight quartermaster recipes and formulas; 14 with the two Champion
+    // Precision formulas.
     expect(Object.values(ITEMS).filter((def) => FACTION_FORMULA_IDS.includes(def.id))).toHaveLength(
-      12,
+      14,
     );
     expect(shippedRecipeKind).toEqual([...EVERY_PATTERN_ID, ...CRUCIBLE_SCROLL_IDS].sort());
     expect(EVERY_PATTERN_ID).toHaveLength(40);

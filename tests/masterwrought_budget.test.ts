@@ -2319,8 +2319,9 @@ describe('the phase 10 apex rungs step exactly one rung off the shipped ladders'
     expect(statBonus('enchant_lucent_infusion', 'sta')).toBe(13);
 
     // Boots have no Greater rung by design (R7 keeps the boots enchant a stat
-    // line only), so the apex takes the SMALL base-to-runed sized step the
-    // weapon line spells out, deliberately not the Greater-sized one.
+    // line only). The apex first took the SMALL base-to-runed step (+3, now
+    // retired and frozen); the 2026-12 enchant review re-ranked it to +5, the
+    // +3 step over base the other slots' upper rungs take.
     const baseToRunedStep =
       statBonus('enchant_weapon_runed_edge', 'str') - statBonus('enchant_weapon_might', 'str');
     expect(baseToRunedStep).toBe(1);
@@ -2329,11 +2330,18 @@ describe('the phase 10 apex rungs step exactly one rung off the shipped ladders'
       statBonus('enchant_feet_agility', 'agi') + baseToRunedStep,
     );
     expect(statBonus('enchant_feet_lucent_agility', 'agi')).toBe(3);
+    expect(ENCHANTS.enchant_feet_lucent_agility.retired).toBe(true);
+    expect(statBonus('enchant_feet_lucent_agility_ii', 'agi')).toBe(5);
     // No Greater boots rung exists to step off: pinned so a future one forces
     // this derivation to be re-read rather than silently orphaning it.
     expect(
       Object.values(ENCHANTS).filter(
-        (e) => e.itemSlot === 'feet' && e.reagents.some((r) => r.itemId === 'arcane_shard'),
+        // Static rows only: the learned Champion Precision formula also bills
+        // shards, but it is a hit-rating line off the stat ladders entirely.
+        (e) =>
+          e.itemSlot === 'feet' &&
+          e.acquisition !== 'drop' &&
+          e.reagents.some((r) => r.itemId === 'arcane_shard'),
       ),
     ).toEqual([]);
   });

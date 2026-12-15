@@ -20462,6 +20462,28 @@ export const GUIDE_PROF_ENCHANTING: GuideProfEnchanting = {
       ]
     },
     {
+      "id": "enchant_offhand_intellect",
+      "slot": "offhand",
+      "tier": "base",
+      "skillReq": 0,
+      "perfectedOnly": false,
+      "requiresFormula": false,
+      "hasDescription": false,
+      "reagents": [
+        {
+          "itemId": "arcane_dust",
+          "name": "Chime Dust",
+          "count": 5
+        }
+      ],
+      "bonus": [
+        {
+          "stat": "int",
+          "value": 3
+        }
+      ]
+    },
+    {
       "id": "enchant_helmet_fortitude",
       "slot": "helmet",
       "tier": "base",
@@ -21506,7 +21528,7 @@ export const GUIDE_PROF_ENCHANTING: GuideProfEnchanting = {
       ]
     },
     {
-      "id": "enchant_feet_lucent_agility",
+      "id": "enchant_feet_lucent_agility_ii",
       "slot": "feet",
       "tier": "lucent",
       "skillReq": 100,
@@ -21528,7 +21550,120 @@ export const GUIDE_PROF_ENCHANTING: GuideProfEnchanting = {
       "bonus": [
         {
           "stat": "agi",
-          "value": 3
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "enchant_chest_lucent_spirit",
+      "slot": "chest",
+      "tier": "lucent",
+      "skillReq": 100,
+      "perfectedOnly": false,
+      "requiresFormula": false,
+      "hasDescription": false,
+      "reagents": [
+        {
+          "itemId": "lucent_reagent",
+          "name": "Lucent Reagent",
+          "count": 2
+        },
+        {
+          "itemId": "arcane_shard",
+          "name": "Chime Shard",
+          "count": 1
+        },
+        {
+          "itemId": "arcane_essence",
+          "name": "Chime Essence",
+          "count": 3
+        }
+      ],
+      "bonus": [
+        {
+          "stat": "spi",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "enchant_ring_lucent_crit",
+      "slot": "ring",
+      "tier": "lucent",
+      "skillReq": 100,
+      "perfectedOnly": false,
+      "requiresFormula": false,
+      "hasDescription": false,
+      "reagents": [
+        {
+          "itemId": "lucent_reagent",
+          "name": "Lucent Reagent",
+          "count": 1
+        },
+        {
+          "itemId": "arcane_dust",
+          "name": "Chime Dust",
+          "count": 4
+        }
+      ],
+      "bonus": [
+        {
+          "stat": "critRating",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "enchant_ring_lucent_haste",
+      "slot": "ring",
+      "tier": "lucent",
+      "skillReq": 100,
+      "perfectedOnly": false,
+      "requiresFormula": false,
+      "hasDescription": false,
+      "reagents": [
+        {
+          "itemId": "lucent_reagent",
+          "name": "Lucent Reagent",
+          "count": 1
+        },
+        {
+          "itemId": "arcane_dust",
+          "name": "Chime Dust",
+          "count": 4
+        }
+      ],
+      "bonus": [
+        {
+          "stat": "hasteRating",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "enchant_ring_lucent_hit",
+      "slot": "ring",
+      "tier": "lucent",
+      "skillReq": 100,
+      "perfectedOnly": false,
+      "requiresFormula": false,
+      "hasDescription": false,
+      "reagents": [
+        {
+          "itemId": "lucent_reagent",
+          "name": "Lucent Reagent",
+          "count": 1
+        },
+        {
+          "itemId": "arcane_dust",
+          "name": "Chime Dust",
+          "count": 4
+        }
+      ],
+      "bonus": [
+        {
+          "stat": "hitRating",
+          "value": 12
         }
       ]
     },
@@ -21587,7 +21722,7 @@ export const GUIDE_PROF_ENCHANTING: GuideProfEnchanting = {
       ]
     },
     {
-      "id": "enchant_feet_shadowstride",
+      "id": "enchant_feet_shadowstride_ii",
       "slot": "feet",
       "tier": "base",
       "skillReq": 40,
@@ -21608,13 +21743,13 @@ export const GUIDE_PROF_ENCHANTING: GuideProfEnchanting = {
       ],
       "bonus": [
         {
-          "stat": "agi",
-          "value": 2
+          "stat": "hasteRating",
+          "value": 15
         }
       ]
     },
     {
-      "id": "enchant_gloves_forged_might",
+      "id": "enchant_gloves_forged_might_ii",
       "slot": "gloves",
       "tier": "base",
       "skillReq": 40,
@@ -21636,7 +21771,7 @@ export const GUIDE_PROF_ENCHANTING: GuideProfEnchanting = {
       "bonus": [
         {
           "stat": "str",
-          "value": 3
+          "value": 6
         }
       ]
     },
@@ -21744,6 +21879,60 @@ export const GUIDE_PROF_ENCHANTING: GuideProfEnchanting = {
         {
           "stat": "critRating",
           "value": 25
+        }
+      ]
+    },
+    {
+      "id": "enchant_waist_precision",
+      "slot": "waist",
+      "tier": "greater",
+      "skillReq": 100,
+      "perfectedOnly": false,
+      "requiresFormula": true,
+      "hasDescription": false,
+      "reagents": [
+        {
+          "itemId": "arcane_shard",
+          "name": "Chime Shard",
+          "count": 2
+        },
+        {
+          "itemId": "arcane_essence",
+          "name": "Chime Essence",
+          "count": 4
+        }
+      ],
+      "bonus": [
+        {
+          "stat": "hitRating",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "enchant_feet_precision",
+      "slot": "feet",
+      "tier": "greater",
+      "skillReq": 100,
+      "perfectedOnly": false,
+      "requiresFormula": true,
+      "hasDescription": false,
+      "reagents": [
+        {
+          "itemId": "arcane_shard",
+          "name": "Chime Shard",
+          "count": 2
+        },
+        {
+          "itemId": "arcane_essence",
+          "name": "Chime Essence",
+          "count": 4
+        }
+      ],
+      "bonus": [
+        {
+          "stat": "hitRating",
+          "value": 20
         }
       ]
     }

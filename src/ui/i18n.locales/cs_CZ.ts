@@ -659,8 +659,6 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Natrvalo vyryje do zbraně 34 síly léčení. Síla léčení zvyšuje jen léčení, nikdy poškození kouzel. Pevný bonus, neškáluje se.',
   'hudChrome.enchantDescription.enchant_weapon_piston_drive':
     'Natrvalo vyryje do obouruční zbraně 12 síly a 25 hodnocení kritického zásahu. Nelze použít na jednoruční zbraň. Pevný bonus, neškáluje se.',
-  'hudChrome.enchantDescription.enchant_weapon_riftwalkers_grace':
-    'Tvé úspěšné útoky zblízka mohou na 15 s přidat 60 obratnosti a zrychlit útoky zblízka o 2%. Každý zásah má šanci 1% za každých 0,6 s základní rychlosti útočící zbraně. Bez vnitřní doby obnovy. Obě ruce sdílejí jeden účinek; každé spuštění jej obnoví a účinek se nesčítá. Útoky na dálku jej nespouštějí. V Kočičí podobě se automatické útoky místo toho vyhodnocují s rychlostí tlap 1 s. Údery a zakončovací útoky v Kočičí i Medvědí podobě se vyhodnocují podle rychlosti samotné zbraně; Rozmáchlé drápy mají jeden hod na použití, nikoli na každý cíl.',
   'hudChrome.enchantName.enchant_weapon_dawnfire_etching': 'Rytina na zbrani: Plamen úsvitu',
   'hudChrome.enchantName.enchant_weapon_dawns_benediction': 'Rytina na zbrani: Požehnání úsvitu',
   'hudChrome.enchantName.enchant_weapon_piston_drive': 'Rytina na zbrani: Pohon pístu',
