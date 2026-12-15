@@ -53,6 +53,12 @@ command + interaction click paths.
   `RIFT_MIN_LEVEL` (20) with a localized denial line, in EVERY zone (the Eastbrook
   portal exists for low levels to see, but turns them away). The gate is applied on
   the portal path only; a direct programmatic `enterRift` (tests) is not gated.
+- **No entry mid-PvP.** `enterRift` also refuses a living player who is in an
+  open-world PvP fight (hit an enemy player or was hit by one inside
+  `WORLD_PVP_ASSIST_WINDOW`, `isInWorldPvpFight` in `src/sim/pvp/world_pvp_engaged.ts`),
+  so a rift is never an escape hatch from the free-for-all northern row. Portal
+  path only, like the level gate; a ghost on a corpse run is not fighting and is
+  never blocked by it. Pinned by `tests/rift_pvp_entry_gate.test.ts`.
 - **Descend:** clear the floor (kill the trash AND solve its puzzle: light the
   pylons, slide onto the frost sigil, socket the boulders, or step the sequence) to
   open the descent; walk onto it to regenerate the next floor in place and teleport
@@ -249,13 +255,27 @@ A scheduler opens ranked portals automatically. Tuning is `RIFT_TIER_INFO` plus 
   DEDICATED `Rng` derived from `(worldSeed, spawnOrdinal)`, never the shared
   stream, so adding the scheduler shifts no existing draw order. Which zones are
   due is itself rng-free: pure arithmetic over each zone's own event history.
-- **Zone to rank pool** (`riftTierForZone`): eligible regions are The Evergarden,
-  The Farshore, The Galecrest, The Nightbloom, The Palmreach, The Veiled
-  Hollow, The Willowfen, and The Wraithwood. The northern row (The Amberfall,
-  The Frostveil Reach, The Drakelands) never opens a natural rift
-  (maintainer decision). Each region owns its C/B/A/S weights. The rank sets the
+- **Zone to rank pool** (`riftTierForZone`): every overworld region outside the
+  three starter zones is eligible, and each owns its C/B/A/S weights in its
+  content file (`riftTierWeights`, maintainer tuning): The Farshore and The
+  Willowfen roll only C; The Veiled Hollow, The Evergarden, and The Palmreach
+  roll B 55 / A 35 / S 10; The Wraithwood and The Nightbloom roll B 10 / A 55 /
+  S 35; The Galecrest rolls A 40 / S 60; the northern row (The Amberfall, The
+  Frostveil Reach, The Drakelands) rolls only A and S. The rank sets the
   generated dungeon's `baseLevel` (C=20 up to S=28, so B+ runs above the level
   cap) and the reward.
+- **Rank floors** (`src/sim/content/rift/rank_floors.ts`, planned by the pure
+  `planRiftRankFloorSpawn` in `src/sim/rift/rank_floors.ts`): minimum open rifts
+  per rank the world always holds. A C rift in The Farshore and in The Willowfen
+  (the Riftforged Band chain opens on a C-rank race win), two S and one A across
+  the northern row (so exactly S, S, A there), and at least one rift of every
+  rank world-wide. Every scheduler pass fills an unmet floor FIRST, at once and
+  with its rank forced, in an empty zone of the floor's scope whose weights can
+  roll that rank (host chosen by spawn ordinal, rng-free); only then does the
+  hourly roll run. A won portal standing for its loot-recovery grace does not
+  count toward a floor. Floors start at the first-spawn warmup and share the
+  one-spawn-per-pass budget. Pinned by `tests/rift_rank_floors.test.ts`,
+  including a seal/collapse soak that never leaves a floor unmet.
 - **Lifecycle:** a portal ANNOUNCES world-visibly on open, stays until its rift's
   final boss dies (SEALED) or `RIFT_PORTAL_LIFETIME` (2 h) passes uncleared
   (COLLAPSED), each with its own world announcement. The close time feeding the
@@ -302,7 +322,11 @@ A scheduler opens ranked portals automatically. Tuning is `RIFT_TIER_INFO` plus 
   0:45 respawns at 1:00; one that is never cleared collapses at
   `RIFT_PORTAL_LIFETIME` (2 h), which, being an exact multiple of the cycle, is
   itself a boundary, so the replacement spawns immediately. A first-cleared
-  (sealed) zone can never be immediately refarmed. The cadence derives from the
+  (sealed) zone is never immediately refarmed UNLESS a rank floor holds it: a
+  floor-held rift (the Farshore and Willowfen C, the northern row, the world's
+  only rift of a rank) is replaced the moment it closes, by design. A saved open
+  portal whose rank its zone can no longer roll is retired (collapsed, closing
+  at load) on the next boot, so retuned weights apply at once. The cadence derives from the
   persisted event history (latest event per zone: its opening plus its close),
   so restarts preserve it without extra saved state. The former
   `COMMUNITY_TEST_RIFTS` public-test flag is gone: this is the one policy on

@@ -67,6 +67,7 @@ import {
   noticeWorldPvpBountyLapsed,
 } from './world_pvp_bounty';
 import { worldPvpBountyHolderMultiplier, worldPvpKillHonorPool } from './world_pvp_bounty_rules';
+import { isInWorldPvpFight } from './world_pvp_engaged';
 import {
   loadWorldPvpPayouts,
   payDueWorldPvpPayouts,
@@ -652,21 +653,6 @@ function noteRecent(
   }
 }
 
-/** Is this player in a world fight right now: hit by an enemy inside the
- *  window, or the one doing the hitting? Bounded by the rosters of the
- *  players trading blows in the last window. */
-function isEngagedInWorldPvp(ctx: SimContext, e: Entity): boolean {
-  const books = ctx.worldPvpBooks;
-  const fresh = (at: number) => ctx.time - at <= WORLD_PVP_ASSIST_WINDOW;
-  const hits = books.recentDamage.get(e.id);
-  if (hits) for (const at of hits.values()) if (fresh(at)) return true;
-  for (const roster of books.recentDamage.values()) {
-    const at = roster.get(e.id);
-    if (at !== undefined && fresh(at)) return true;
-  }
-  return false;
-}
-
 /**
  * Damage hook (combat/damage.ts): a world-hostile hit on a player is
  * remembered so the kill it leads to can pay the people who worked for it.
@@ -736,7 +722,7 @@ export function worldPvpOnPlayerAided(ctx: SimContext, target: Entity, source: E
   )
     return;
   if (!helper.pvpFlag) {
-    if (inInstancedPvp(ctx, target.id) || !isEngagedInWorldPvp(ctx, target)) return;
+    if (inInstancedPvp(ctx, target.id) || !isInWorldPvpFight(ctx, target)) return;
     const meta = autoRaiseTarget(ctx, helper);
     if (!meta) return;
     raiseFlag(ctx, helper, meta, WORLD_PVP_AIDED_LINE);

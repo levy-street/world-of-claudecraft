@@ -17,11 +17,20 @@
 // zone's next rift is never delayed by a lingering, already-decided entrance,
 // even though that entity is still physically standing in the world.
 //
+// Rank floors (content/rift/rank_floors.ts) sit on top of that cadence: before
+// the hourly roll, every scheduler pass checks the minimum open rifts per rank
+// (a C rift always in The Farshore and The Willowfen, S, S, A across the
+// northern row, at least one of every rank world-wide) and opens any missing
+// one AT ONCE with its rank forced, in an empty zone that can roll it. So a
+// floor-held rift is replaced the moment it is sealed or collapses; the
+// no-instant-refarm rule above applies only to rifts no floor is holding.
+//
 // Determinism: portal placement uses streams derived only from the realm seed
 // and spawn ordinal. They never consume ctx.rng, so enabling Rifts cannot
 // perturb combat, loot, or any other pre-existing simulation stream.
 
 import { isBlocked } from '../colliders';
+import { RIFT_RANK_FLOORS, type RiftRankFloor } from '../content/rift/rank_floors';
 import { STRIP_MAX_X, STRIP_MIN_X, WORLD_MAX_X, WORLD_MIN_X, ZONES, zoneAt } from '../data';
 import { createGroundObject } from '../entity';
 import { Rng } from '../rng';
@@ -30,6 +39,7 @@ import { RIFT_TIER_COLORS, type RiftTier, type ZoneDef } from '../types';
 import { inWispMazeFootprint } from '../wisp_maze_ground';
 import { groundHeight, inGardenMaze, terrainSteepnessAt, WATER_LEVEL } from '../world';
 import { riftFx } from './fx';
+import { planRiftRankFloorSpawn } from './rank_floors';
 import { RIFT_RANK_BASE_LEVEL } from './ranks';
 import { generateRiftPlan } from './rift_gen';
 import type { RiftEvent } from './types';
@@ -124,6 +134,9 @@ export interface NaturalRiftPortal {
 interface RiftPortalSpawnOptions {
   /** Force the target zone (the per-zone scheduler); omitted picks by rng. */
   readonly zoneId?: string;
+  /** Force the rank (a rank floor); omitted rolls the zone's weights. The roll
+   * is still drawn, so a forced rank leaves the rest of the stream unchanged. */
+  readonly tier?: RiftTier;
   readonly lifetime?: number;
 }
 
@@ -260,7 +273,8 @@ export function spawnNaturalRiftPortal(
       ? (eligible.find((candidate) => candidate.id === options.zoneId) ?? null)
       : eligible[rng.int(0, eligible.length - 1)];
   if (zone === null) return false;
-  const tier = riftTierForZone(zone, rng.next());
+  const rolledTier = riftTierForZone(zone, rng.next());
+  const tier = options?.tier ?? rolledTier;
   const info = RIFT_TIER_INFO[tier];
   const xMin = Math.max(WORLD_MIN_X, zone.xMin ?? STRIP_MIN_X) + 25;
   const xMax = Math.min(WORLD_MAX_X, zone.xMax ?? STRIP_MAX_X) - 25;
@@ -409,10 +423,39 @@ export function sealNaturalRiftPortalForRecovery(ctx: SimContext, portalId: numb
   return true;
 }
 
+/** Portals still admitting entrants: a won portal standing only for its
+ * loot-recovery grace is excluded from zone occupancy AND from the rank floors. */
+function admittingRiftPortals(ctx: SimContext): NaturalRiftPortal[] {
+  return ctx.naturalRiftPortals.filter((portal) => !portal.recoveryOnly);
+}
+
 function activeRiftZoneIds(ctx: SimContext): Set<string> {
-  return new Set(
-    ctx.naturalRiftPortals.filter((portal) => !portal.recoveryOnly).map((portal) => portal.zoneId),
-  );
+  return new Set(admittingRiftPortals(ctx).map((portal) => portal.zoneId));
+}
+
+/** Open the next rift a rank floor is owed, ignoring zone cadence. Returns true
+ * when one spawned (the pass's one spawn is spent). A zone whose placement
+ * fails is skipped for the rest of this pass and arms the retry backoff, the
+ * same as a failed cadence spawn. */
+function spawnRankFloorPortal(ctx: SimContext, floors: readonly RiftRankFloor[]): boolean {
+  if (floors.length === 0) return false;
+  const zones = eligibleRiftZones();
+  const open = admittingRiftPortals(ctx);
+  const failed = new Set<string>();
+  for (;;) {
+    const plan = planRiftRankFloorSpawn(floors, open, zones, ctx.riftPortalSpawnCount, failed);
+    if (plan === null) return false;
+    const spawned = spawnNaturalRiftPortal(ctx, ctx.riftPortalSpawnCount, {
+      zoneId: plan.zoneId,
+      tier: plan.tier,
+    });
+    if (spawned) {
+      ctx.riftPortalSpawnCount += 1;
+      return true;
+    }
+    failed.add(plan.zoneId);
+    ctx.riftPortalNextAt = ctx.time + RIFT_PORTAL_RETRY_DELAY;
+  }
 }
 
 /** Once-per-second scheduler: each eligible zone is judged against its OWN
@@ -424,8 +467,16 @@ function activeRiftZoneIds(ctx: SimContext): Set<string> {
  * rift plan plus its upgrade draft (~20 ms), so when many zones fall due in the
  * same second (fresh world, the shared hourly boundary, post-downtime restore)
  * the fill spreads over consecutive seconds instead of blowing the 50 ms tick
- * budget in one go. A failed zone does NOT consume the pass. */
-export function updateRiftPortals(ctx: SimContext): void {
+ * budget in one go. A failed zone does NOT consume the pass.
+ *
+ * The rank floors go first and share that one-spawn budget: an unmet floor is
+ * filled before any cadence roll, from the world's first-spawn warmup on.
+ * `floors` defaults to the shipped table; a cadence test passes [] to judge
+ * the hourly schedule in isolation. */
+export function updateRiftPortals(
+  ctx: SimContext,
+  floors: readonly RiftRankFloor[] = RIFT_RANK_FLOORS,
+): void {
   if (ctx.tickCount % 20 !== 10) return;
 
   for (let i = ctx.naturalRiftPortals.length - 1; i >= 0; i--) {
@@ -434,6 +485,7 @@ export function updateRiftPortals(ctx: SimContext): void {
   }
 
   if (ctx.time < ctx.riftPortalNextAt) return;
+  if (ctx.time >= RIFT_PORTAL_FIRST_AT && spawnRankFloorPortal(ctx, floors)) return;
   const openZoneIds = activeRiftZoneIds(ctx);
   for (const zone of eligibleRiftZones()) {
     if (openZoneIds.has(zone.id)) continue;

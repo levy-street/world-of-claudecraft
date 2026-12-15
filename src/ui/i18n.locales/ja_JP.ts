@@ -12479,6 +12479,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.deadEntry': '死亡した状態では裂け目に入れない。',
   'sim.rift.deadEntryCombat': 'パーティーはまだ戦闘中だ。戦いが終われば、死者も再び入れる。',
   'sim.rift.iceGoalLit': '霜の紋章が燃え上がる。道が動き出す。',
+  'sim.rift.pvpCombatEntry': '他のプレイヤーと戦っている間は裂け目に入れない。',
   'sim.rift.levelGate': 'この裂け目に入れるのはレベル{level}以上の冒険者だけだ。',
   'sim.rift.portalCollapses': '{zone}の{tier}ランクの裂け目が崩れ落ちた。',
   'sim.rift.portalOpens': '{zone}に{tier}ランクの裂け目が裂け開いた！',

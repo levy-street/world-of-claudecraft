@@ -23,8 +23,10 @@ import { FORGE_WORKSHOP_DRESSING } from './forge_workshop_dressing';
 export const DRAKELANDS_ZONE: ZoneDef = {
   id: 'drakelands',
   name: 'The Drakelands',
-  // No natural Rift portals in the northern row (Amberfall, Frostveil,
-  // Drakelands): maintainer decision, pinned in tests/rift_portals.test.ts.
+  // The northern row (Amberfall, Frostveil, Drakelands) opens only A and S
+  // rifts; the rank floors (content/rift/rank_floors.ts) keep it at S, S, A.
+  riftPortalEligible: true,
+  riftTierWeights: { A: 0.35, S: 0.65 },
   zMin: 1820,
   zMax: 2420,
   xMin: 180,

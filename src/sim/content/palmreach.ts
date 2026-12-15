@@ -27,7 +27,7 @@ export const PALMREACH_ZONE: ZoneDef = {
   id: 'palmreach',
   name: 'The Palmreach',
   riftPortalEligible: true,
-  riftTierWeights: { A: 0.4, S: 0.6 },
+  riftTierWeights: { B: 0.55, A: 0.35, S: 0.1 },
   zMin: 700,
   zMax: 1260,
   xMin: -540,

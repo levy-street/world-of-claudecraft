@@ -92,7 +92,7 @@ describe('rift population boot and persistence (one-per-zone rotation)', () => {
 
     fillPopulation(server.sim);
     const zoneCount = eligibleRiftZones().length;
-    expect(zoneCount).toBe(8);
+    expect(zoneCount).toBe(11);
     // Literal cadence pins: the tuning itself is load-bearing (an uncleared
     // collapse replaces immediately only while the lifetime stays an exact
     // multiple of the cycle, so the collapse lands on a boundary).
@@ -108,6 +108,17 @@ describe('rift population boot and persistence (one-per-zone rotation)', () => {
       expect(portal.expiresAt - portal.openedAt).toBe(RIFT_PORTAL_LIFETIME);
     }
     expect(server.sim.riftPortalSpawnCount).toBe(zoneCount);
+    // The rank floors hold from the very first fill on the live host: a C rift
+    // in The Farshore and The Willowfen, S, S, A across the northern row, and
+    // at least one rift of every rank world-wide.
+    const tierIn = (zoneId: string) =>
+      server.sim.naturalRiftPortals.find((portal) => portal.zoneId === zoneId)?.tier;
+    expect(tierIn('farshore_isle')).toBe('C');
+    expect(tierIn('willowfen')).toBe('C');
+    expect(['amberfall', 'frostveil', 'drakelands'].map(tierIn).sort()).toEqual(['A', 'S', 'S']);
+    for (const tier of ['C', 'B', 'A', 'S'] as const) {
+      expect(server.sim.naturalRiftPortals.some((portal) => portal.tier === tier)).toBe(true);
+    }
 
     await server.saveRifts();
     expect(riftDb.save).toHaveBeenCalledTimes(1);
@@ -129,7 +140,10 @@ describe('rift population boot and persistence (one-per-zone rotation)', () => {
       riftPortals: true,
     });
     fillPopulation(source);
-    const sealed = source.naturalRiftPortals[0];
+    // A zone no rank floor holds (The Galecrest rolls only A and S, and the
+    // northern row always carries both), so its cadence is the hourly one;
+    // a floor-held zone would refill at once by design.
+    const sealed = source.naturalRiftPortals.find((portal) => portal.zoneId === 'galecrest')!;
     const sealedZoneId = sealed.zoneId;
     const sealedOpenedAt = sealed.openedAt;
     source.time = sealedOpenedAt + 600;

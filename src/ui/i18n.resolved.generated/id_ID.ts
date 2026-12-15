@@ -14658,6 +14658,7 @@ export const id_ID: EnTranslations = {
       "portalCollapses": "Rift peringkat {tier} di {zone} runtuh.",
       "lootRecoveryNotice": "Pintu masuk rift itu akan tetap terbuka sebentar lagi: jika party-mu tumbang, kamu masih bisa berjalan kembali untuk mengambil apa yang sudah kamu peroleh.",
       "levelGate": "Hanya petualang level {level} ke atas yang boleh memasuki rift ini.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "Kamu tidak dapat memasuki rift saat tewas.",
       "deadEntryCombat": "Party-mu masih dalam pertempuran. Yang tewas dapat masuk kembali begitu pertarungan berhenti.",
       "iceGoalLit": "Sigil es menyala. Jalan pun bergerak.",

@@ -6,6 +6,7 @@ import { ZONES, zoneAt } from '../data';
 import type { SimContext } from '../sim_context';
 import type { RiftTier } from '../types';
 import { RIFT_PORTAL_RETRY_DELAY, RIFT_TIER_INFO, restoreNaturalRiftPortal } from './portals';
+import { riftZoneRollsTier } from './rank_floors';
 import { generateRiftPlan } from './rift_gen';
 import type {
   RiftAssetPipelineState,
@@ -151,7 +152,18 @@ export function loadRiftWorldState(ctx: SimContext, input: unknown, nowMs: numbe
       : null;
     const expired = finite(raw.expiresAtMs) <= nowMs;
     let status = raw.status;
-    if ((status === 'open' || status === 'active') && expired) status = 'collapsed';
+    // A still-open event whose rank its zone can no longer roll (the zone's
+    // riftTierWeights were retuned since the save) is retired quietly at boot,
+    // closing now, so the rank floors and the zone's new weights take over at
+    // once instead of after the old portal's remaining lifetime. Nobody is
+    // inside after a restart (instances are never saved), so no run is cut.
+    const savedZone = ZONES.find((candidate) => candidate.id === raw.zoneId);
+    const retired =
+      (status === 'open' || status === 'active') &&
+      !expired &&
+      savedZone !== undefined &&
+      !riftZoneRollsTier(savedZone, raw.tier);
+    if ((status === 'open' || status === 'active') && (expired || retired)) status = 'collapsed';
     else if (status === 'active') status = 'open';
     const tier = raw.tier;
     const upgradeHash = validatedUpgrade ? riftUpgradeHash(validatedUpgrade) : null;
@@ -167,7 +179,9 @@ export function loadRiftWorldState(ctx: SimContext, input: unknown, nowMs: numbe
       seed: Math.max(1, Math.round(raw.seed)) >>> 0,
       baseLevel: RIFT_TIER_INFO[tier].baseLevel,
       openedAt: ctx.time - Math.max(0, nowMs - finite(raw.openedAtMs, nowMs)) / 1000,
-      expiresAt: ctx.time + Math.max(0, finite(raw.expiresAtMs, nowMs) - nowMs) / 1000,
+      expiresAt: retired
+        ? ctx.time
+        : ctx.time + Math.max(0, finite(raw.expiresAtMs, nowMs) - nowMs) / 1000,
       position: { x: raw.position.x, z: raw.position.z },
       contentId:
         validatedUpgrade && upgradeHash

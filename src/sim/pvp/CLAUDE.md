@@ -159,6 +159,9 @@ ratings.
   flagged contributor's streak) and its disarm pass (the flag dropping ends
   it). Numbers: `docs/design/warfare.md`, "World PvP bounties"; tests:
   `tests/world_pvp_bounty.test.ts`.
+- `world_pvp_engaged.ts` owns `isInWorldPvpFight`, the "in a world fight right now"
+  read over the assist window, as a leaf module so callers outside PvP (the rift
+  entry gate in `rift/runs.ts`) never import the whole `world_pvp.ts` graph.
 - `world_pvp_forfeit.ts` owns the departure forfeit: `worldPvpFightOpponent`
   (the most recent live, world-hostile enemy who hit the player inside the
   assist window, else the one they hit) and `forfeitWorldPvpFightOnDeparture`,

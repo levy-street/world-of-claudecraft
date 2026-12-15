@@ -14658,6 +14658,7 @@ export const fr_CA: EnTranslations = {
       "portalCollapses": "La faille de rang {tier} dans {zone} s'effondre.",
       "lootRecoveryNotice": "L'entrée de la faille tiendra encore un moment : si votre groupe venait à tomber, vous pourrez toujours revenir à pied chercher ce que vous avez gagné.",
       "levelGate": "Seuls les aventuriers de niveau {level} ou plus peuvent entrer dans cette faille.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "Vous ne pouvez pas entrer dans une faille tant que vous êtes mort.",
       "deadEntryCombat": "Votre groupe est encore en combat. Les morts peuvent entrer à nouveau une fois le combat terminé.",
       "iceGoalLit": "Le sceau de givre s'embrase. Le passage frémit.",

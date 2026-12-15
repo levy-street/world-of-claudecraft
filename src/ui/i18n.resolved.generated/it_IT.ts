@@ -14658,6 +14658,7 @@ export const it_IT: EnTranslations = {
       "portalCollapses": "Lo squarcio di rango {tier} in {zone} collassa.",
       "lootRecoveryNotice": "L'ingresso dello squarcio resterà aperto ancora per un po': se il tuo gruppo dovesse cadere, potrai comunque tornare a piedi per recuperare ciò che hai guadagnato.",
       "levelGate": "Solo gli avventurieri di livello {level} o superiore possono entrare in questo squarcio.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "Non puoi entrare in uno squarcio mentre sei morto.",
       "deadEntryCombat": "Il tuo gruppo è ancora in combattimento. I morti potranno rientrare quando la battaglia sarà finita.",
       "iceGoalLit": "Il sigillo di gelo si accende. La via si scuote.",

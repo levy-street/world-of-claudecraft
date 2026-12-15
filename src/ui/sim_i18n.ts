@@ -30523,6 +30523,10 @@ const RULES: Rule[] = [
     build: (m) => t('sim.rift.levelGate', { level: m[1] }),
   },
   {
+    re: /^You cannot enter a rift while fighting other players\.$/,
+    build: () => t('sim.rift.pvpCombatEntry'),
+  },
+  {
     re: /^You cannot enter a rift while dead\.$/,
     build: () => t('sim.rift.deadEntry'),
   },
