@@ -27,6 +27,7 @@ import { nythraxisGravebreakerOnMobSwing } from '../encounters/nythraxis';
 import { HOARD_WEB_CASTERS } from '../rift/hoard_add_casts';
 import { buriedHoardOf, deferHoardControlAura } from '../rift/hoard_control_casts';
 import { suppressHoardStormShove } from '../rift/hoard_storm_static';
+import { riftKitShoveSuppressed } from '../rift/rift_boss_kit';
 import type { SimContext } from '../sim_context';
 import {
   type Aura,
@@ -566,7 +567,8 @@ export function runMobSwingAffixes(
     !suppressHoardStormShove(ctx, mob) &&
     // A ranked-rift kit boss never shoves with his melee: his kit owns the
     // movement mechanics (playtest: Ixavor's Thunder Slam threw players around).
-    !mob.riftKitBoss &&
+    // Also on his engage tick, before the kit tick sets riftKitBoss.
+    !riftKitShoveSuppressed(ctx, mob) &&
     // escape window: roll drawn, shove skipped (see ensnare above)
     !riftControlSuppressed(ctx, mob)
   ) {
