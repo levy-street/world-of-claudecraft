@@ -209,7 +209,7 @@ export function installWindowResize(deps: WindowResizeDeps): () => void {
       deps.pinWindow(session.el, session.el.getBoundingClientRect());
     }
     // The bag window keeps its new size and spot across a reload.
-    if (session.engaged) saveWindowLayout(session.el);
+    if (session.engaged) saveWindowLayout(session.el, { resized: true });
     document.removeEventListener('touchmove', touchGuard);
     session = null;
   };

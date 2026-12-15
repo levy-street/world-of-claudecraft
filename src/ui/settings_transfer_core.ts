@@ -48,8 +48,6 @@ const FRAME_KEYS = [
   // rides the woc_hud_frame_ prefix, but the doom row keeps its pre-registry
   // storage key, so its _hidden sibling is spelled out here.
   'woc_warlock_doom_frame_pos_hidden',
-  // The bag window's dragged spot and resized box (window_layout_memory.ts).
-  'woc_bags_window_layout',
 ] as const;
 
 /** The extra families the ALL-SETTINGS code carries on top of the layout:

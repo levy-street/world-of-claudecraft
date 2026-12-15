@@ -4,7 +4,8 @@
 // own resize handler already give the unit frames and the chat box (leaving
 // fullscreen must never permanently strand a window at its shrink-time
 // clamp). A generic window has no localStorage slot of its own (its position
-// never survives a reload), so the requested spot rides the window's own
+// never survives a reload; the opt-in exceptions, today the bag window, persist
+// through window_layout_memory.ts), so the requested spot rides the window's own
 // `dataset.req*` attributes instead of a storage key: the viewport-stamped
 // {left, top} the player last explicitly pinned/dragged/resized it to.
 // hud.ts's setWindowPixelPosition stays a thin caller: placeWindow
@@ -12,7 +13,7 @@
 // explicit write, and installWindowReflow's resize listener re-derives from
 // that stamp (never the last render) on a viewport change.
 
-import { restoreWindowLayouts } from './window_layout_memory';
+import { installWindowLayoutMemory } from './window_layout_memory';
 import { anchoredRequestedPos } from './window_reflow_core';
 
 /** Delay for the trailing post-resize re-derive, long enough for a
@@ -75,7 +76,13 @@ export function installWindowReflow(deps: WindowReflowDeps): () => void {
   // The opted-in windows (the bag window) get back the spot and size saved by
   // window_layout_memory.ts before any of them opens: the open path then places
   // them from the restored stamp, the same way it does after an in-session drag.
-  restoreWindowLayouts();
+  const stopLayoutMemory = installWindowLayoutMemory({
+    place: (el) => {
+      const rect = el.getBoundingClientRect();
+      const requested = requestedWindowPos(el, rect);
+      deps.reflow(el, requested.left, requested.top, rect);
+    },
+  });
   const reflowAll = () => {
     for (const el of deps.movedWindows()) {
       // A resize firing mid-drag/mid-resize (window_drag.ts / window_resize.ts
@@ -102,5 +109,6 @@ export function installWindowReflow(deps: WindowReflowDeps): () => void {
   return () => {
     clearTimeout(settleTimer);
     window.removeEventListener('resize', onResize);
+    stopLayoutMemory();
   };
 }
