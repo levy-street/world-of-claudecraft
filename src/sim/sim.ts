@@ -556,9 +556,9 @@ import {
   trackGatheringRecipe as trackGatheringRecipeImpl,
 } from './professions/gathering_goal_actions';
 import {
-  loadGatheringGoal,
+  gatheringGoalSaveFragment,
+  restoreGatheringGoal,
   type SavedGatheringGoal,
-  saveGatheringGoal,
 } from './professions/gathering_goal_persist';
 import {
   forgetGatheringGoalProjection,
@@ -722,6 +722,11 @@ import {
   revivePlayerAt,
   spawnOverworldSpiritHealers,
 } from './spirit';
+import {
+  loadStandardDesign,
+  setStandardDesign as setStandardDesignMod,
+  standardDesignSaveFragment,
+} from './standard_heraldry';
 import { resolveStoragePrices, type StoragePrices } from './storage_prices';
 import { repairTalentLoadouts } from './talent_loadouts';
 import {
@@ -3329,13 +3334,7 @@ export class Sim {
       meta.delveClears = { ...(s.delveClears ?? {}) };
       meta.companionUpgrades = { ...(s.companionUpgrades ?? {}) };
       loadGatheringSettings(meta, s, this.time);
-      // Intentional Gathering PR4: absent/undefined stays absent (no goal); a
-      // valid saved goal is restored verbatim; a malformed one loads the
-      // 'invalid' sentinel rather than silently becoming no goal. Never
-      // restores gatheringGoalOrder: a commission binding requires an
-      // explicit re-Track every load (see PlayerMeta.gatheringGoalOrder).
-      const loadedGatheringGoal = loadGatheringGoal(s.gatheringGoal);
-      if (loadedGatheringGoal !== undefined) meta.gatheringGoal = loadedGatheringGoal;
+      restoreGatheringGoal(meta, s.gatheringGoal); // gathering_goal_persist.ts
       if (s.delveLoreUnlocked) for (const id of s.delveLoreUnlocked) meta.delveLoreUnlocked.add(id);
       // Load hardening (migration review) for the daily/weekly gate state,
       // the delve and heroic daily fragments included since Phase 18 (their
@@ -3362,6 +3361,7 @@ export class Sim {
       // Resume with the weapon sheathed exactly as saved (absent = drawn).
       if (s.weaponStowed) player.weaponStowed = true;
       if (s.helmHidden) player.helmHidden = true;
+      loadStandardDesign(player, s.standardDesign); // Dawn Battle Standard heraldry
     }
 
     // Host-stamped bank bonus slots (see the opt doc above); applyBankBonusStamp
@@ -3929,6 +3929,7 @@ export class Sim {
       // Absent until sheathed (back-compat + parity-stable saves).
       ...(e.weaponStowed ? { weaponStowed: true } : {}),
       ...(e.helmHidden ? { helmHidden: true } : {}),
+      ...standardDesignSaveFragment(e), // absent while the default heraldry
       // Absent until the first cup result (back-compat + parity-stable saves).
       ...(meta.vcupWins || meta.vcupLosses || meta.vcupDraws
         ? { vcupWins: meta.vcupWins, vcupLosses: meta.vcupLosses, vcupDraws: meta.vcupDraws }
@@ -4025,13 +4026,7 @@ export class Sim {
       ...farmPlotsSaveFragment(meta.farmPlots),
       ...(meta.tutorialGreetingSent ? { tutorialGreetingSent: true } : {}),
       ...serializeGatheringSettings(meta, this.time),
-      // Intentional Gathering PR4: sparse (absent while no goal is tracked).
-      // Never serializes the derived projection/cache or the live order
-      // binding (gatheringGoalOrder), only the compact selection.
-      ...(() => {
-        const saved = saveGatheringGoal(meta.gatheringGoal);
-        return saved === undefined ? {} : { gatheringGoal: saved };
-      })(),
+      ...gatheringGoalSaveFragment(meta.gatheringGoal), // sparse; gathering_goal_persist.ts
       // World-boss lockouts serialize via raidLockouts (above), not a separate field.
       ...savedBookOfDeeds(meta),
       // Reliquary: absent while empty (zero-default omission), same contract as
@@ -4365,6 +4360,10 @@ export class Sim {
     const r = this.resolve(pid);
     if (!r) return;
     setHelmHiddenMod(r.e, hidden);
+  }
+  /** Dawn Battle Standard heraldry (IWorld; server `set_standard_design`). */
+  setStandardDesign(design: number, pid?: number): void {
+    setStandardDesignMod(this.ctx, design, pid);
   }
 
   /** Set a player's guild name (online only) so it rides the entity wire and

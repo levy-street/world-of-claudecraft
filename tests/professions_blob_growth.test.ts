@@ -252,6 +252,7 @@ const NON_PROFESSIONS_BLOB_FIELDS = [
   'bgCaptures',
   'weaponStowed',
   'helmHidden',
+  'standardDesign',
   'vcupWins',
   'vcupLosses',
   'vcupDraws',
@@ -853,6 +854,9 @@ function armNonProfessionsFields(sim: Sim): void {
   // Entity-side appearance toggles.
   e.weaponStowed = true;
   e.helmHidden = true;
+  // The LARGEST valid packed heraldry (every field at its last option), so the
+  // envelope below is conservative; absent from a save while the default.
+  e.standardDesign = 62381533;
 }
 
 describe('the professions blob growth bound (phase 16)', () => {
@@ -1265,6 +1269,7 @@ describe('the professions blob growth bound (phase 16)', () => {
       'emberWeekAnchor',
       'weaponStowed',
       'helmHidden',
+      'standardDesign',
     ]) {
       expect(key in state, `the fixture must arm "${key}" through a real load`).toBe(true);
     }
@@ -2048,10 +2053,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // Dawn Battle Standard heraldry adds the sparse standardDesign scalar at its
+    // widest value ("standardDesign":62381533, = +26).
+    expect(baselineBytes).toBe(261506);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
+    expect(bytes).toBe(269790); // +26 standardDesign heraldry at its widest
     // Keep the warning threshold unchanged: saves above it remain whole.
     expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
@@ -2441,7 +2448,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // (`"membership_staff",`, +19, PR 4281), isolated with membership below.
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(beforeReferralBytes).toBe(250915);
+    // The sparse standardDesign heraldry scalar at its widest value (+26).
+    expect(beforeReferralBytes).toBe(250941);
     expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
     expect(
       fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),
@@ -2467,7 +2475,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(membershipIds.size).toBe(9);
     const beforeMembershipBytes = Buffer.byteLength(JSON.stringify(withoutMembership), 'utf8');
     // 249,810 -> 249,832 with Wobbles the Slime's reins (+22, kept).
-    expect(beforeMembershipBytes).toBe(250741);
+    expect(beforeMembershipBytes).toBe(250767); // +26 standardDesign heraldry
     expect(beforeReferralBytes - beforeMembershipBytes).toBe(174);
     expect(
       fieldBytes(withoutReferral, 'deedStats') - fieldBytes(withoutMembership, 'deedStats'),
@@ -2993,7 +3001,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         // rewards carry no Reliquary page, so no firstFind row. MEASURED.
         68 +
         // Advanced riding adds the sparse scalar ,"ridingTier":2 (15 bytes).
-        15,
+        15 +
+        // Dawn Battle Standard heraldry: the sparse scalar ,"standardDesign":62381533
+        // at its widest valid value (26 bytes).
+        26,
     );
     const forgeBaseline = {
       questsDone: 4606,
@@ -3105,7 +3116,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (247,136, PR 4281).
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
-    ).toBe(248045);
+      // The standardDesign heraldry scalar at its widest adds 26.
+    ).toBe(248071);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3147,7 +3159,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (249,946, PR 4281); reins_nightwing_chimera adds 26 (249,972).
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
-    ).toBe(250903);
+      // The standardDesign heraldry scalar at its widest adds 26.
+    ).toBe(250929);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3296,8 +3309,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED for the Dawn Battle Standard heraldry: 251,063 bytes, exactly +26
+    // from the sparse standardDesign scalar at its widest value. Same 381-byte band.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250683);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251064);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

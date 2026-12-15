@@ -208,6 +208,8 @@ describe('live graphics profile architecture', () => {
 // import), so it is registered here even though it lives in src/game. Paths are
 // repo-relative for the failure messages.
 const UI_PURE_CORES = [
+  // Banner Heraldry sections, labels and randomize (Dawn Battle Standard).
+  'src/ui/hud/heraldry/standard_heraldry_view.ts',
   'src/ui/hud/referral_cards/referral_reward_core.ts',
   'src/ui/hud/courier/courier_core.ts',
   'src/ui/hud/referral_cards/referral_cards_view.ts',
@@ -907,6 +909,8 @@ const DOM_GLOBAL_VALUE_ALLOWLIST = new Set([join(repoRoot, 'src/ui/safe_local_st
 // post_bloom_shader_core is the host-agnostic GLSL source patch for the
 // identity tint terms in UnrealBloom's composite shader.
 const RENDER_PURE_CORES = [
+  // the planted Dawn Battle Standard's scale, cloth anchor and ripple (dawn_standard.ts)
+  'src/render/dawn_standard_core.ts',
   'src/render/courier_visual_core.ts',
   // the lantern horse's ember rates and hoof-strike weight (mount_embers.ts)
   'src/render/mount_embers_core.ts',
@@ -3257,6 +3261,8 @@ const UI_DOM_MODULES = [
   'src/ui/guild_bank_window.ts',
   'src/ui/hud/professions/harvest_journal_window.ts',
   'src/ui/hud/professions/harvest_preference_picker.ts',
+  // Banner Heraldry: mints its own canvases and draws Randomize from Math.random.
+  'src/ui/hud/heraldry/standard_heraldry_controller.ts',
   'src/ui/hud/professions/perfecting_window.ts',
   'src/ui/hud/professions/perfecting_swap_controller.ts',
   'src/ui/hud/professions/legendary_naming_controller.ts',

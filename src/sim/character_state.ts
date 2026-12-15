@@ -269,6 +269,9 @@ export interface CharacterState extends ReferralRewardState {
   // Paperdoll helmet-visibility preference (JSONB; written only while hidden, same
   // pre-feature byte-equality contract as weaponStowed).
   helmHidden?: boolean;
+  // Dawn Battle Standard heraldry, packed (standard_heraldry.ts). JSONB; written
+  // only while not the default design, same byte-equality contract as above.
+  standardDesign?: number;
   skin?: number; // appearance index (JSONB; optional so pre-skin saves load as 0)
   skinCatalog?: SkinCatalog;
   // The mount skin THIS character wears over any ridden mount (JSONB; written

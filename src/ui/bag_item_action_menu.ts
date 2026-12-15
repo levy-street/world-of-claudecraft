@@ -168,6 +168,9 @@ export interface BagItemActionMenuDeps {
   /** Open the shared source details/picker dialog. Optional until the HUD supplies
    *  the one root/focus-manager bridge; source mutation rows remain live without it. */
   openMaterialSources?: (options: MaterialSourcesDialogOptions) => void;
+  /** Open the Banner Heraldry window on the player's saved design (the Dawn
+   *  Battle Standard's Customize row). Optional: absent, the row is not offered. */
+  openStandardHeraldry?: () => void;
 }
 
 export class BagItemActionMenu {
@@ -216,8 +219,9 @@ export class BagItemActionMenu {
             runDestroy !== undefined,
           ).filter(
             (action) =>
-              this.deps.openMaterialSources !== undefined ||
-              (action.id !== 'viewSources' && action.id !== 'takeChosenQuantity'),
+              (this.deps.openMaterialSources !== undefined ||
+                (action.id !== 'viewSources' && action.id !== 'takeChosenQuantity')) &&
+              (this.deps.openStandardHeraldry !== undefined || action.id !== 'customizeHeraldry'),
           )
         : vendorSellContextActions(vendorSellCount);
     const rows = actions.map((action) => ({
@@ -235,7 +239,10 @@ export class BagItemActionMenu {
       else if (id === 'sellAll' && vendorSellCount !== undefined) {
         runSellAll?.();
       } else if (id === 'destroy') runDestroy?.();
-      else if (id === 'disenchant') this.confirmDestroy('disenchant', itemId, target.index);
+      else if (id === 'customizeHeraldry') {
+        this.deps.ctxMenu.element().style.display = 'none';
+        this.deps.openStandardHeraldry?.();
+      } else if (id === 'disenchant') this.confirmDestroy('disenchant', itemId, target.index);
       else if (id === 'salvage') this.confirmDestroy('salvage', itemId, target.index);
       else if (id === 'sunder') this.confirmDestroy('sunder', itemId, target.index);
       else if (id === 'applyEnchant') this.openEnchantPicker(itemId, x, y);

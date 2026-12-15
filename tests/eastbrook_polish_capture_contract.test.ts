@@ -740,7 +740,9 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'f79dd14b173b432d7056d797f2184116e645d03474c03ef9d8000cdeb5dd80b9';
+  // Re-minted for the Dawn Battle Standard's own builder route in renderer.ts.
+  // No capture was retaken.
+  '79972cee6efedc95cf257db27f30b94d4d9b5f5f42c95ccb61ab209aeb3c039e';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

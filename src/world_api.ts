@@ -1009,6 +1009,10 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // Dawn Battle Standard heraldry (IWorldCosmetics.setStandardDesign; the packed
+  // design, validated in src/sim/standard_heraldry.ts). Appended at the END
+  // because wire tokens are never reordered.
+  'set_standard_design',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1434,4 +1438,7 @@ export const COMMAND_FACETS = {
   // IWorldSeasonal: the trick-or-treat knock (the event and the day's knocks are
   // the `season` / `tot` self-delta mirrors, untagged).
   trick_or_treat: 'IWorldSeasonal',
+  // IWorldCosmetics: the Dawn Battle Standard heraldry (the design itself rides
+  // the planted standard's entity wire, untagged).
+  set_standard_design: 'IWorldCosmetics',
 } as const satisfies Partial<Record<ClientCommand, WorldFacet>>;

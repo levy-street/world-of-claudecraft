@@ -68,3 +68,28 @@ export function saveGatheringGoal(
 ): SavedGatheringGoal | undefined {
   return loadGatheringGoal(goal);
 }
+
+/** The sim.ts addPlayer half, moved off the coordinator (monolith ratchet).
+ *  Intentional Gathering PR4: absent/undefined stays absent (no goal); a
+ *  valid saved goal is restored verbatim; a malformed one loads the
+ *  'invalid' sentinel rather than silently becoming no goal. Never
+ *  restores gatheringGoalOrder: a commission binding requires an
+ *  explicit re-Track every load (see PlayerMeta.gatheringGoalOrder). */
+export function restoreGatheringGoal(
+  meta: { gatheringGoal?: SavedGatheringGoal },
+  raw: unknown,
+): void {
+  const loaded = loadGatheringGoal(raw);
+  if (loaded !== undefined) meta.gatheringGoal = loaded;
+}
+
+/** The sim.ts serializeCharacter half. Intentional Gathering PR4: sparse
+ *  (absent while no goal is tracked). Never serializes the derived
+ *  projection/cache or the live order binding (gatheringGoalOrder), only the
+ *  compact selection. */
+export function gatheringGoalSaveFragment(goal: SavedGatheringGoal | undefined): {
+  gatheringGoal?: SavedGatheringGoal;
+} {
+  const saved = saveGatheringGoal(goal);
+  return saved === undefined ? {} : { gatheringGoal: saved };
+}

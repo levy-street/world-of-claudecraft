@@ -508,6 +508,7 @@ import { factionRewardTooltipLines } from './hud/faction_reward_tooltip_view';
 import { FiestaController } from './hud/fiesta/fiesta_controller';
 import { GuildBoardWindow } from './hud/guild_board';
 import { GuildHallWindow } from './hud/guild_hall';
+import { StandardHeraldryController } from './hud/heraldry';
 import { buildHillBarView, HillBar } from './hud/hill';
 import { LootRollController } from './hud/loot/loot_roll_controller';
 import { lootSettingsView } from './hud/loot/loot_settings_view';
@@ -3691,6 +3692,9 @@ export class Hud {
         // (WCAG 2.2 AA) and the visit is invalidated (Intentional Gathering PR3).
         this.harvestPreferenceController.close();
         break;
+      case 'standard-heraldry-window':
+        this.standardHeraldry.close(); // focus returns to the opener
+        break;
       case 'harvest-journal-window':
         // Route through the painter: focus returns (WCAG 2.2 AA), clock disposed.
         this.harvestJournalWindow.close();
@@ -5292,6 +5296,7 @@ export class Hud {
   // opens it via the openItemActionMenu dep above.
   private readonly bagItemActionMenu = new BagItemActionMenu({
     openMaterialSources: openMaterialSourcesDialog,
+    openStandardHeraldry: () => this.openStandardHeraldry(),
     world: () => this.sim,
     ctxMenu: {
       element: () => $('#ctx-menu'),
@@ -5435,32 +5440,25 @@ export class Hud {
   // the SAME controller the Field Kit's use and this window's own entry
   // button both open, always general (no body context; the corpse Change
   // entrance is the popup's own future caller, out of scope here).
-  private readonly harvestPreferenceController = new HarvestPreferenceController({
-    root: () => $('#harvest-preference-window'),
-    world: () => this.sim,
-    closeOthers: () => this.closeOtherWindows('#harvest-preference-window'),
-    ...this.windowFocus('#harvest-preference-window'),
-    onVisibilityChange: () => this.syncAnyWindowOpenState(),
-  });
+  private readonly harvestPreferenceController = new HarvestPreferenceController(
+    this.coldWindowDeps('#harvest-preference-window'),
+  );
   // The Harvest Journal painter (harvest_journal_view.ts core +
   // harvest_journal_window.ts painter): the read-only plot list over
   // IWorldFarming. Self-driven (its own 1 Hz clock), so Hud only relocalizes it.
-  private readonly harvestJournalWindow = new HarvestJournalWindow({
-    root: () => $('#harvest-journal-window'),
-    world: () => this.sim,
-    closeOthers: () => this.closeOtherWindows('#harvest-journal-window'),
-    ...this.windowFocus('#harvest-journal-window'),
-    onVisibilityChange: () => this.syncAnyWindowOpenState(),
-  });
+  private readonly harvestJournalWindow = new HarvestJournalWindow(
+    this.coldWindowDeps('#harvest-journal-window'),
+  );
   // The plant sheet painter (farming_plant_sheet_view.ts core + its painter):
   // the bed-verbs plant window. Cold, paint-on-open; farm events feed it.
-  private readonly plantSheetWindow = new PlantSheetWindow({
-    root: () => $('#plant-sheet-window'),
-    world: () => this.sim,
-    closeOthers: () => this.closeOtherWindows('#plant-sheet-window'),
-    ...this.windowFocus('#plant-sheet-window'),
-    onVisibilityChange: () => this.syncAnyWindowOpenState(),
-  });
+  private readonly plantSheetWindow = new PlantSheetWindow(
+    this.coldWindowDeps('#plant-sheet-window'),
+  );
+  private readonly standardHeraldry = new StandardHeraldryController(
+    this.coldWindowDeps('#standard-heraldry-window'),
+  );
+  readonly openStandardHeraldry = (design?: number): void =>
+    this.standardHeraldry.open(design ?? this.sim.player.standardDesign);
   // The Perfecting window painter (perfecting_view.ts core + its painter):
   // the apex rank track + the orange promotion (Masterwrought phase 14). It
   // mints its own #perfecting-window root; cold, self-clocked at 1 Hz behind
@@ -6734,6 +6732,17 @@ export class Hud {
   // ONE implementation; this thin wrapper binds it to the shared focus manager
   // and the window root. Escape is handled by the existing unified
   // dispatcher (main.ts game input -> hud.closeAll()), not by the trap.
+  /** Shared deps of the cold paint-on-open windows (harvest, plant, heraldry). */
+  private coldWindowDeps(rootSel: string) {
+    return {
+      root: () => $(rootSel),
+      world: () => this.sim,
+      closeOthers: () => this.closeOtherWindows(rootSel),
+      ...this.windowFocus(rootSel),
+      onVisibilityChange: () => this.syncAnyWindowOpenState(),
+    };
+  }
+
   private windowFocus(rootSel: string): {
     captureFocus: () => HTMLElement | null;
     restoreFocus: (target: HTMLElement | null) => void;
@@ -6786,6 +6795,7 @@ export class Hud {
     // root accessible name and row labels, preserving the uncommitted draft
     // and exact focus (Intentional Gathering PR3).
     this.harvestPreferenceController.relocalize();
+    this.standardHeraldry.relocalize(); // self-gated, keeps draft + focus
     this.storePromoCard?.relocalize(storePromoLabels());
     // The mount-race strip and controls gate on race id / phase / countdown
     // number, none of which move with the locale (tests/language_fanout_registry).

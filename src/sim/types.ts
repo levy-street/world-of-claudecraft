@@ -8312,6 +8312,10 @@ export interface Entity extends ClientMirroredEntityFields {
   // An unconditional lifetime countdown. Unlike despawnTimer, combat, retargeting,
   // and evade transitions never clear this timer.
   hardDespawnTimer?: number;
+  // Dawn Battle Standard heraldry, packed (standard_heraldry.ts). On a player:
+  // their saved design (persisted sparsely). On a planted standard object: the
+  // design it wears, riding the identity wire (`sdn`). Cosmetic only.
+  standardDesign?: number;
   // Summoned quest add (e.g. a Broodmother-egg hatchling): seconds it survives out
   // of combat before despawning. updateMob starts the despawnTimer countdown when
   // the add leashes home and cancels it while the add is back in combat.
