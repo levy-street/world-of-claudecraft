@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  RIFT_FLOOR_CLEAR_HOLD,
   RIFT_NORTHERN_ROW_ZONE_IDS,
   RIFT_RANK_FLOORS,
   type RiftRankFloor,
@@ -19,7 +20,11 @@ import {
   spawnRankFloorPortal,
   updateRiftPortals,
 } from '../src/sim/rift/portals';
-import { planRiftRankFloorSpawn, riftZoneRollsTier } from '../src/sim/rift/rank_floors';
+import {
+  planRiftRankFloorSpawn,
+  riftFloorsAfterRecentClears,
+  riftZoneRollsTier,
+} from '../src/sim/rift/rank_floors';
 import { Rng } from '../src/sim/rng';
 import { Sim } from '../src/sim/sim';
 import type { RiftTier, ZoneDef } from '../src/sim/types';
@@ -60,10 +65,19 @@ function tierIn(sim: Sim, zoneId: string): RiftTier | undefined {
   return admitting(sim).find((portal) => portal.zoneId === zoneId)?.tier;
 }
 
+/** The floors as the scheduler judges them right now: each rift won inside
+ *  RIFT_FLOOR_CLEAR_HOLD excuses one unit of its rank's floors. */
+function heldFloors(sim: Sim): readonly RiftRankFloor[] {
+  const clears = sim.riftEvents
+    .filter((e) => e.firstClear && sim.time - e.firstClear.clearedAt < RIFT_FLOOR_CLEAR_HOLD)
+    .map((e) => ({ zoneId: e.zoneId, tier: e.tier }));
+  return riftFloorsAfterRecentClears(RIFT_RANK_FLOORS, clears);
+}
+
 function floorShortfalls(sim: Sim): string[] {
   const open = admitting(sim);
   const out: string[] = [];
-  for (const floor of RIFT_RANK_FLOORS) {
+  for (const floor of heldFloors(sim)) {
     const count = open.filter(
       (portal) =>
         portal.tier === floor.tier &&
@@ -77,8 +91,8 @@ function floorShortfalls(sim: Sim): string[] {
   return out;
 }
 
-/** A first clear exactly as production stamps it, then the plain seal. */
-function sealCleared(sim: Sim, portal: NaturalRiftPortal): void {
+/** Stamp a first clear on a portal's event exactly as production does. */
+function stampWin(sim: Sim, portal: NaturalRiftPortal): void {
   const event = sim.riftEvents.find((candidate) => candidate.eventId === portal.eventId)!;
   event.status = 'cleared';
   event.firstClear = {
@@ -88,7 +102,17 @@ function sealCleared(sim: Sim, portal: NaturalRiftPortal): void {
     duration: 60,
     clearedAt: sim.time,
   };
+}
+
+/** A first clear, then the plain seal. */
+function sealCleared(sim: Sim, portal: NaturalRiftPortal): void {
+  stampWin(sim, portal);
   closeNaturalRiftPortal(sim.ctx, portal.id, 'sealed');
+}
+
+/** Nobody won: the portal times out. */
+function collapse(sim: Sim, portal: NaturalRiftPortal): void {
+  closeNaturalRiftPortal(sim.ctx, portal.id, 'collapsed');
 }
 
 function zone(id: string, weights: ZoneDef['riftTierWeights']): ZoneDef {
@@ -189,6 +213,31 @@ describe('rift rank floors: pure planner', () => {
   });
 });
 
+describe('rift rank floors: the clear hold', () => {
+  it('each recent win excuses one unit of every floor of its rank whose scope holds it', () => {
+    const floors: RiftRankFloor[] = [
+      { zoneIds: ['n1', 'n2', 'n3'], tier: 'S', min: 2 },
+      { zoneIds: 'all', tier: 'S', min: 1 },
+      { zoneIds: 'all', tier: 'B', min: 1 },
+    ];
+    expect(riftFloorsAfterRecentClears(floors, [])).toBe(floors);
+    expect(riftFloorsAfterRecentClears(floors, [{ zoneId: 'n2', tier: 'S' }])).toEqual([
+      { zoneIds: ['n1', 'n2', 'n3'], tier: 'S', min: 1 },
+      { zoneIds: 'all', tier: 'S', min: 0 },
+      { zoneIds: 'all', tier: 'B', min: 1 },
+    ]);
+    // Outside the scoped floor's zones, only the world-wide floor is excused.
+    expect(riftFloorsAfterRecentClears(floors, [{ zoneId: 'x', tier: 'S' }])[0].min).toBe(2);
+    // Never below zero.
+    const many = Array.from({ length: 5 }, () => ({ zoneId: 'n1', tier: 'S' as const }));
+    expect(riftFloorsAfterRecentClears(floors, many).map((f) => f.min)).toEqual([0, 0, 1]);
+  });
+
+  it('ships a 30-minute hold', () => {
+    expect(RIFT_FLOOR_CLEAR_HOLD).toBe(1800);
+  });
+});
+
 describe('rift rank floors: the shipped table', () => {
   it('pins the maintainer floors literally', () => {
     expect(RIFT_NORTHERN_ROW_ZONE_IDS).toEqual(['amberfall', 'frostveil', 'drakelands']);
@@ -264,7 +313,7 @@ describe('rift rank floors: the live scheduler', () => {
     const source = makeSim();
     fill(source);
     const farshore = admitting(source).find((portal) => portal.zoneId === 'farshore_isle')!;
-    sealCleared(source, farshore);
+    collapse(source, farshore);
     const nowMs = 1_800_000_000_000;
     const saved = serializeRiftWorldState(source.ctx, nowMs);
 
@@ -278,6 +327,24 @@ describe('rift rank floors: the live scheduler', () => {
     // pass can open this portal.
     pump(target, 1);
     expect(tierIn(target, 'farshore_isle')).toBe('C');
+  });
+
+  it('a win holds its floor across a restart until the 30-minute hold lapses', () => {
+    const source = makeSim();
+    fill(source);
+    const farshore = admitting(source).find((portal) => portal.zoneId === 'farshore_isle')!;
+    sealCleared(source, farshore);
+    const nowMs = 1_800_000_000_000;
+    const saved = serializeRiftWorldState(source.ctx, nowMs);
+    const target = makeSim();
+    loadRiftWorldState(target.ctx, saved, nowMs + 60_000); // back up a minute later
+    target.riftPortalNextAt = 0;
+    target.time = 5;
+    pump(target, 1);
+    expect(tierIn(target, 'farshore_isle'), 'still held after the restart').toBeUndefined();
+    target.time += RIFT_FLOOR_CLEAR_HOLD - 60;
+    pump(target, 1);
+    expect(tierIn(target, 'farshore_isle'), 'the hold lapsed').toBe('C');
   });
 
   it('a floor with no empty zone displaces an untouched surplus portal, never an entered one', () => {
@@ -311,17 +378,49 @@ describe('rift rank floors: the live scheduler', () => {
     expect(floorShortfalls(sim)).toEqual([]);
   });
 
-  it('a sealed Farshore C is replaced by a fresh C there on the very next pass', () => {
+  it('a won Farshore C is held for 30 minutes, then a fresh C opens there', () => {
     const sim = makeSim();
     fill(sim);
     const old = admitting(sim).find((portal) => portal.zoneId === 'farshore_isle')!;
     sim.time += 600; // well short of any hourly boundary
     sealCleared(sim, old);
+    pump(sim, 1);
+    expect(tierIn(sim, 'farshore_isle'), 'no instant refill after a win').toBeUndefined();
+    sim.time += RIFT_FLOOR_CLEAR_HOLD - 120; // still inside the hold
+    pump(sim, 1);
     expect(tierIn(sim, 'farshore_isle')).toBeUndefined();
+    sim.time += 120;
     pump(sim, 1);
     const fresh = admitting(sim).find((portal) => portal.zoneId === 'farshore_isle');
     expect(fresh?.tier).toBe('C');
     expect(fresh?.eventId).not.toBe(old.eventId);
+  });
+
+  it('a collapsed Farshore C (nobody won) is replaced on the very next pass', () => {
+    const sim = makeSim();
+    fill(sim);
+    const old = admitting(sim).find((portal) => portal.zoneId === 'farshore_isle')!;
+    sim.time += 600;
+    collapse(sim, old);
+    pump(sim, 1);
+    const fresh = admitting(sim).find((portal) => portal.zoneId === 'farshore_isle');
+    expect(fresh?.tier).toBe('C');
+    expect(fresh?.eventId).not.toBe(old.eventId);
+  });
+
+  it('a won northern S is held: the row reads S, A for the hold, then S, S, A again', () => {
+    const sim = makeSim();
+    fill(sim);
+    const northS = admitting(sim).find(
+      (portal) => RIFT_NORTHERN_ROW_ZONE_IDS.includes(portal.zoneId) && portal.tier === 'S',
+    )!;
+    sealCleared(sim, northS);
+    pump(sim, 1);
+    expect(tierIn(sim, northS.zoneId), 'no S chain: the cleared zone stays empty').toBeUndefined();
+    expect(floorShortfalls(sim)).toEqual([]);
+    sim.time += RIFT_FLOOR_CLEAR_HOLD;
+    pump(sim, 1);
+    expect(tierIn(sim, northS.zoneId)).toBe('S');
   });
 
   it('a won (recovery-only) portal does not count: its floor refills while it still stands', () => {
@@ -341,7 +440,7 @@ describe('rift rank floors: the live scheduler', () => {
     const sim = makeSim();
     fill(sim);
     const bees = admitting(sim).filter((portal) => portal.tier === 'B');
-    for (const portal of bees) sealCleared(sim, portal);
+    for (const portal of bees) collapse(sim, portal);
     expect(admitting(sim).some((portal) => portal.tier === 'B')).toBe(false);
     pump(sim, 1);
     expect(admitting(sim).some((portal) => portal.tier === 'B')).toBe(true);
@@ -349,30 +448,31 @@ describe('rift rank floors: the live scheduler', () => {
     const northA = admitting(sim).find(
       (portal) => RIFT_NORTHERN_ROW_ZONE_IDS.includes(portal.zoneId) && portal.tier === 'A',
     )!;
-    sealCleared(sim, northA);
+    collapse(sim, northA);
     pump(sim, 1);
     expect(tierIn(sim, northA.zoneId)).toBe('A');
     const northS = admitting(sim).find(
       (portal) => RIFT_NORTHERN_ROW_ZONE_IDS.includes(portal.zoneId) && portal.tier === 'S',
     )!;
-    sealCleared(sim, northS);
+    collapse(sim, northS);
     pump(sim, 1);
     expect(tierIn(sim, northS.zoneId)).toBe('S');
   });
 
-  it('soak: no sequence of seals, wins, and collapses ever leaves a floor unmet', () => {
+  it('soak: no sequence of seals, wins, and collapses ever leaves an unheld floor unmet', () => {
     const sim = makeSim(20061);
     fill(sim);
     const rng = new Rng(4242);
     for (let round = 0; round < 120; round++) {
       const open = admitting(sim);
       const target = open[rng.int(0, open.length - 1)];
-      const roll = rng.next();
+      // With every survivor won and held, the map can briefly run dry: let
+      // the clock carry it to the next boundary.
+      const roll = target ? rng.next() : 1;
       if (roll < 0.4) {
         sealCleared(sim, target);
       } else if (roll < 0.7) {
-        const event = sim.riftEvents.find((candidate) => candidate.eventId === target.eventId)!;
-        event.status = 'cleared';
+        stampWin(sim, target);
         sealNaturalRiftPortalForRecovery(sim.ctx, target.id);
       } else if (roll < 0.9) {
         target.expiresAt = sim.time; // collapses on the next pass
@@ -506,7 +606,7 @@ describe('rift rank floors: placement failures, untouched, and history', () => {
     for (let round = 0; round < RIFT_EVENT_HISTORY_LIMIT + 10; round++) {
       const farshore = admitting(sim).find((p) => p.zoneId === 'farshore_isle')!;
       sim.time += 5;
-      sealCleared(sim, farshore);
+      collapse(sim, farshore);
       pump(sim, 1);
     }
     expect(sim.riftEvents.length).toBeGreaterThan(64);

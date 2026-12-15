@@ -24,3 +24,20 @@ export function isInWorldPvpFight(ctx: SimContext, e: Entity): boolean {
   }
   return false;
 }
+
+/** The rift entry gate's wider test: in a world PvP fight, OR healed or
+ * supported (the recentSupport book) someone who is in one inside the window.
+ * Kept apart from isInWorldPvpFight, which the auto-flag rule reads: two
+ * flagged friends healing each other with no enemy around are not fighting.
+ * Bounded like isInWorldPvpFight, plus one fight check per supported target. */
+export function isInOrAidingWorldPvpFight(ctx: SimContext, e: Entity): boolean {
+  if (isInWorldPvpFight(ctx, e)) return true;
+  const fresh = (at: number) => ctx.time - at <= WORLD_PVP_ASSIST_WINDOW;
+  for (const [targetId, roster] of ctx.worldPvpBooks.recentSupport) {
+    const at = roster.get(e.id);
+    if (at === undefined || !fresh(at)) continue;
+    const target = ctx.entities.get(targetId);
+    if (target && isInWorldPvpFight(ctx, target)) return true;
+  }
+  return false;
+}

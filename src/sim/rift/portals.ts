@@ -30,7 +30,11 @@
 // perturb combat, loot, or any other pre-existing simulation stream.
 
 import { isBlocked } from '../colliders';
-import { RIFT_RANK_FLOORS, type RiftRankFloor } from '../content/rift/rank_floors';
+import {
+  RIFT_FLOOR_CLEAR_HOLD,
+  RIFT_RANK_FLOORS,
+  type RiftRankFloor,
+} from '../content/rift/rank_floors';
 import { STRIP_MAX_X, STRIP_MIN_X, WORLD_MAX_X, WORLD_MIN_X, ZONES, zoneAt } from '../data';
 import { createGroundObject } from '../entity';
 import { Rng } from '../rng';
@@ -39,7 +43,11 @@ import { RIFT_TIER_COLORS, type RiftTier, type ZoneDef } from '../types';
 import { inWispMazeFootprint } from '../wisp_maze_ground';
 import { groundHeight, inGardenMaze, terrainSteepnessAt, WATER_LEVEL } from '../world';
 import { riftFx } from './fx';
-import { planRiftRankFloorSpawn } from './rank_floors';
+import {
+  planRiftRankFloorSpawn,
+  type RiftRecentClear,
+  riftFloorsAfterRecentClears,
+} from './rank_floors';
 import { RIFT_RANK_BASE_LEVEL } from './ranks';
 import { generateRiftPlan } from './rift_gen';
 import type { RiftEvent } from './types';
@@ -220,6 +228,20 @@ export function newestRiftEventPerZone(events: readonly RiftEvent[]): Set<RiftEv
     if (!prior || event.openedAt > prior.openedAt) newest.set(event.zoneId, event);
   }
   return new Set(newest.values());
+}
+
+/** Rifts won inside the floor clear hold, read from the event history (each
+ * won event carries its firstClear stamp; a restart rebases it). Bounded by
+ * the trimmed history. */
+function recentRiftClears(ctx: SimContext): RiftRecentClear[] {
+  const out: RiftRecentClear[] = [];
+  for (const event of ctx.riftEvents) {
+    const at = event.firstClear?.clearedAt;
+    if (at !== undefined && ctx.time - at < RIFT_FLOOR_CLEAR_HOLD) {
+      out.push({ zoneId: event.zoneId, tier: event.tier });
+    }
+  }
+  return out;
 }
 
 function trimEventHistory(ctx: SimContext): void {
@@ -478,6 +500,7 @@ export function spawnRankFloorPortal(
   spawn: typeof spawnNaturalRiftPortal = spawnNaturalRiftPortal,
 ): RiftFloorPassResult {
   if (floors.length === 0) return 'idle';
+  const held = riftFloorsAfterRecentClears(floors, recentRiftClears(ctx));
   const zones = eligibleRiftZones();
   const admitting = admittingRiftPortals(ctx);
   const open = admitting.map((portal) => {
@@ -494,7 +517,7 @@ export function spawnRankFloorPortal(
   const failed = new Set<string>();
   const backoffBefore = ctx.riftPortalNextAt;
   for (;;) {
-    const plan = planRiftRankFloorSpawn(floors, open, zones, ctx.riftPortalSpawnCount, failed);
+    const plan = planRiftRankFloorSpawn(held, open, zones, ctx.riftPortalSpawnCount, failed);
     if (plan === null) return failed.size > 0 ? 'failed' : 'idle';
     const resident = plan.displace
       ? admitting.find((portal) => portal.zoneId === plan.zoneId)

@@ -34,7 +34,7 @@ import {
   grantRiftClearEmbers,
 } from '../professions/masterwrought_materials';
 import { cancelProfessionSessionOnDisplacement } from '../professions/session_teardown';
-import { isInWorldPvpFight } from '../pvp/world_pvp_engaged';
+import { isInOrAidingWorldPvpFight } from '../pvp/world_pvp_engaged';
 import { shadowActionsLocked } from '../shadow_action_lock';
 import type { SimContext } from '../sim_context';
 import {
@@ -711,10 +711,10 @@ export function enterRift(
     }
     return;
   }
-  // No stepping out of a world PvP fight through a rift (the northern row is
-  // free-for-all ground and now hosts rifts). Portal path only, like the level
-  // gate; a ghost is not fighting, so a corpse run is never blocked here.
-  if (portal && !r.e.dead && isInWorldPvpFight(ctx, r.e)) {
+  // No stepping out of a world PvP fight through a rift, and no healer of one
+  // either (maintainer decision). Portal path only, like the level gate; a
+  // ghost is not fighting, so a corpse run is never blocked here.
+  if (portal && !r.e.dead && isInOrAidingWorldPvpFight(ctx, r.e)) {
     if (ctx.time >= (r.e.riftDeniedAt ?? -Infinity) + 4) {
       r.e.riftDeniedAt = ctx.time;
       ctx.error(r.meta.entityId, 'You cannot enter a rift while fighting other players.');

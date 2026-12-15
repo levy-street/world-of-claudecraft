@@ -17,8 +17,18 @@
 // before a world-wide floor looks for room. A floor only ever opens a rank its
 // host zone's riftTierWeights can roll, so it never paints a rank onto a zone
 // that does not carry it.
+//
+// A CLEAR holds a floor for RIFT_FLOOR_CLEAR_HOLD seconds (maintainer decision):
+// each rift of a rank won inside the hold excuses one unit of every floor of
+// that rank whose scope holds it, so a sealed S does not reopen the moment it
+// is won. Rift epics and legendaries are gated by portal cadence, not a per-
+// player lockout (rift/progression.ts), and an instant refill would make that
+// gate a chain. A collapse (nobody won) refills at once.
 
 import type { RiftTier } from '../../types';
+
+/** Seconds a won rift keeps its floor from refilling (30 minutes). */
+export const RIFT_FLOOR_CLEAR_HOLD = 30 * 60;
 
 export interface RiftRankFloor {
   /** Zone ids this floor counts and spawns in; 'all' is every eligible zone. */

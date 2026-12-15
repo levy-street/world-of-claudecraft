@@ -161,7 +161,9 @@ ratings.
   `tests/world_pvp_bounty.test.ts`.
 - `world_pvp_engaged.ts` owns `isInWorldPvpFight`, the "in a world fight right now"
   read over the assist window, as a leaf module so callers outside PvP (the rift
-  entry gate in `rift/runs.ts`) never import the whole `world_pvp.ts` graph.
+  entry gate in `rift/runs.ts`) never import the whole `world_pvp.ts` graph. Its
+  `isInOrAidingWorldPvpFight` widens that to a healer of a fighter for the rift gate
+  only; the auto-flag rule keeps the narrow read.
 - `world_pvp_forfeit.ts` owns the departure forfeit: `worldPvpFightOpponent`
   (the most recent live, world-hostile enemy who hit the player inside the
   assist window, else the one they hit) and `forfeitWorldPvpFightOnDeparture`,

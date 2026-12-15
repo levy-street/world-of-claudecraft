@@ -28,6 +28,29 @@ export interface RiftFloorSpawn {
   readonly displace?: true;
 }
 
+/** A rift won inside the clear hold (RIFT_FLOOR_CLEAR_HOLD). */
+export interface RiftRecentClear {
+  readonly zoneId: string;
+  readonly tier: RiftTier;
+}
+
+/** The floors with each recent clear excusing one unit of every floor of its
+ * rank whose scope holds its zone (never below zero), so a won rift does not
+ * reopen until its hold lapses. Returns the input unchanged with no clears. */
+export function riftFloorsAfterRecentClears(
+  floors: readonly RiftRankFloor[],
+  clears: readonly RiftRecentClear[],
+): readonly RiftRankFloor[] {
+  if (clears.length === 0) return floors;
+  return floors.map((floor) => {
+    let excused = 0;
+    for (const clear of clears) {
+      if (clear.tier === floor.tier && inScope(floor, clear.zoneId)) excused += 1;
+    }
+    return excused === 0 ? floor : { ...floor, min: Math.max(0, floor.min - excused) };
+  });
+}
+
 /** Whether a zone's content-authored weights can ever roll `tier`. */
 export function riftZoneRollsTier(zone: ZoneDef, tier: RiftTier): boolean {
   return (zone.riftTierWeights?.[tier] ?? 0) > 0;
@@ -59,9 +82,10 @@ function countInScope(
  * Displacement arm: only when NO unmet floor has an empty zone, an unmet floor
  * may take over a zone whose portal is untouched (nobody has entered it) and
  * surplus (closing it leaves every floor that portal counts toward still met).
- * Steady state never needs it, since a closed floor-held rift frees its own
- * zone; it covers a restored population that predates the floors (the first
- * boot after a retune, when every B-capable zone may hold a saved A or S).
+ * A closed floor-held rift frees its own zone, so it is rare: it covers a
+ * restored population (a restart or the first boot after a retune, when every
+ * B-capable zone may hold a saved A or S) and a zone whose hourly roll filled
+ * it with another rank while a won rift held its floor.
  */
 export function planRiftRankFloorSpawn(
   floors: readonly RiftRankFloor[],

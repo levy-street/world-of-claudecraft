@@ -54,9 +54,10 @@ command + interaction click paths.
   portal exists for low levels to see, but turns them away). The gate is applied on
   the portal path only; a direct programmatic `enterRift` (tests) is not gated.
 - **No entry mid-PvP.** `enterRift` also refuses a living player who is in an
-  open-world PvP fight (hit an enemy player or was hit by one inside
-  `WORLD_PVP_ASSIST_WINDOW`, `isInWorldPvpFight` in `src/sim/pvp/world_pvp_engaged.ts`),
-  so a rift is never an escape hatch from the free-for-all northern row. Portal
+  open-world PvP fight, or healing or supporting someone who is (hit an enemy
+  player, was hit by one, or aided a fighter inside `WORLD_PVP_ASSIST_WINDOW`;
+  `isInOrAidingWorldPvpFight` in `src/sim/pvp/world_pvp_engaged.ts`), so a rift is
+  never an escape hatch from a world PvP fight. Portal
   path only, like the level gate; a ghost on a corpse run is not fighting and is
   never blocked by it. Pinned by `tests/rift_pvp_entry_gate.test.ts`.
 - **Descend:** clear the floor (kill the trash AND solve its puzzle: light the
@@ -269,7 +270,12 @@ A scheduler opens ranked portals automatically. Tuning is `RIFT_TIER_INFO` plus 
   per rank the world always holds. A C rift in The Farshore and in The Willowfen
   (the Riftforged Band chain opens on a C-rank race win), two S and one A across
   the northern row (so exactly S, S, A there), and at least one rift of every
-  rank world-wide. Every scheduler pass fills an unmet floor FIRST, at once and
+  rank world-wide. A WIN holds its floor for `RIFT_FLOOR_CLEAR_HOLD` (30 min,
+  maintainer decision): each rift won inside the hold excuses one unit of every
+  floor of its rank whose scope holds it (`riftFloorsAfterRecentClears`), because
+  rift epics and legendaries are gated by portal cadence rather than a per-player
+  lockout and an instant refill would turn a sealed S into a chain. A collapse
+  (nobody won) is not held. Every scheduler pass fills an unmet floor FIRST, at once and
   with its rank forced, in an empty zone of the floor's scope whose weights can
   roll that rank (host chosen by spawn ordinal, rng-free); only then does the
   hourly roll run. A won portal standing for its loot-recovery grace does not
@@ -285,9 +291,10 @@ A scheduler opens ranked portals automatically. Tuning is `RIFT_TIER_INFO` plus 
   refills can pile up completions far faster than the old hourly cadence.
   Only when no unmet floor has an empty zone may a floor DISPLACE an untouched
   (never entered) surplus portal, spawning the floor rift first and then
-  collapsing the one it replaces; that covers the first boot after a retune,
-  when every B-capable zone can hold a restored A or S. Pinned by `tests/rift_rank_floors.test.ts`,
-  including a seal/collapse soak that never leaves a floor unmet.
+  collapsing the one it replaces; that covers the first boot after a retune or
+  any restart, when every B-capable zone can hold a restored A or S, and a held
+  northern zone whose hourly roll came back the wrong rank. Pinned by `tests/rift_rank_floors.test.ts`,
+  including a seal/collapse soak that never leaves an unheld floor unmet.
 - **Lifecycle:** a portal ANNOUNCES world-visibly on open, stays until its rift's
   final boss dies (SEALED) or `RIFT_PORTAL_LIFETIME` (2 h) passes uncleared
   (COLLAPSED), each with its own world announcement. The close time feeding the
