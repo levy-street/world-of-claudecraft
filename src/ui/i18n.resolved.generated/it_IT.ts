@@ -6605,6 +6605,7 @@ export const it_IT: EnTranslations = {
     },
     "itemMenu": {
       "use": "Usa",
+      "customizeHeraldry": "Customize Heraldry",
       "equip": "Equipaggia",
       "disenchant": "Disincanta",
       "salvage": "Smantella",
@@ -7970,7 +7971,7 @@ export const it_IT: EnTranslations = {
       "cancelButton": "Cancel",
       "randomizeButton": "Randomize",
       "resetButton": "Reset",
-      "itemHint": "Right-click your planted standard to change its heraldry.",
+      "itemHint": "Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.",
       "sections": {
         "shape": "Shape",
         "field": "Field",

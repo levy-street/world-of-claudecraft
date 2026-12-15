@@ -6605,6 +6605,7 @@ export const ja_JP: EnTranslations = {
     },
     "itemMenu": {
       "use": "使用する",
+      "customizeHeraldry": "紋章をカスタマイズ",
       "equip": "装備する",
       "disenchant": "魔力分解",
       "salvage": "解体",
@@ -7970,7 +7971,7 @@ export const ja_JP: EnTranslations = {
       "cancelButton": "キャンセル",
       "randomizeButton": "ランダム",
       "resetButton": "リセット",
-      "itemHint": "立てた自分の軍旗を右クリックすると紋章を変更できます。",
+      "itemHint": "右クリックメニューの「紋章をカスタマイズ」を選ぶか、立てた自分の軍旗を右クリックすると紋章を変更できます。",
       "sections": {
         "shape": "形",
         "field": "地色",

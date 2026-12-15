@@ -40,6 +40,7 @@ export function isEnchantReagentItem(itemId: string): boolean {
 }
 
 export type BagItemNewActionId =
+  | 'customizeHeraldry'
   | 'disenchant'
   | 'salvage'
   | 'sunder'
@@ -62,6 +63,7 @@ export interface BagItemContextAction {
 }
 
 const NEW_ACTION_LABEL_KEY: Record<BagItemNewActionId, TranslationKey> = {
+  customizeHeraldry: 'hudChrome.itemMenu.customizeHeraldry',
   disenchant: 'hudChrome.itemMenu.disenchant',
   salvage: 'hudChrome.itemMenu.salvage',
   sunder: 'hudChrome.itemMenu.sunder',
@@ -104,6 +106,9 @@ export function bagItemNewActions(
   includeMaterialActions = false,
 ): BagItemNewActionId[] {
   const out: BagItemNewActionId[] = [];
+  // The Dawn Battle Standard's Banner Heraldry window, right under Use, so the
+  // design can change without planting the standard first.
+  if (itemId === 'dawn_battle_standard') out.push('customizeHeraldry');
   if (isDisenchantable(def)) out.push('disenchant');
   if (isSalvageable(def) && !isItemLocked(instance)) out.push('salvage');
   if (isSunderable(def)) out.push('sunder');

@@ -10,6 +10,7 @@
 
 export const pending: Record<string, readonly string[]> = {
   "es": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -77,6 +78,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "es_ES": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -144,6 +146,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "fr_FR": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -211,6 +214,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "fr_CA": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -279,6 +283,7 @@ export const pending: Record<string, readonly string[]> = {
   ],
   "en_CA": [],
   "it_IT": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -346,6 +351,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "de_DE": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -469,6 +475,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.tinctures.rose"
   ],
   "pt_BR": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -550,6 +557,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.tinctures.rose"
   ],
   "cs_CZ": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -617,6 +625,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "nl_NL": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -684,6 +693,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "pl_PL": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -751,6 +761,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "id_ID": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -818,6 +829,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "tr_TR": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -885,6 +897,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "sv_SE": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -952,6 +965,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "vi_VN": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",
@@ -1019,6 +1033,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.standardHeraldry.title"
   ],
   "da_DK": [
+    "hudChrome.itemMenu.customizeHeraldry",
     "hudChrome.standardHeraldry.applyButton",
     "hudChrome.standardHeraldry.cancelButton",
     "hudChrome.standardHeraldry.emblems.anchor",

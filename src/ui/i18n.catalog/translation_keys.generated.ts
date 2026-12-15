@@ -15614,6 +15614,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.itemMasterwrought'
   | 'hudChrome.itemMenu.applyEnchant'
   | 'hudChrome.itemMenu.combine'
+  | 'hudChrome.itemMenu.customizeHeraldry'
   | 'hudChrome.itemMenu.disenchant'
   | 'hudChrome.itemMenu.equip'
   | 'hudChrome.itemMenu.itemHistory'

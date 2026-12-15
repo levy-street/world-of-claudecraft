@@ -5296,6 +5296,7 @@ export class Hud {
   // opens it via the openItemActionMenu dep above.
   private readonly bagItemActionMenu = new BagItemActionMenu({
     openMaterialSources: openMaterialSourcesDialog,
+    openStandardHeraldry: () => this.openStandardHeraldry(),
     world: () => this.sim,
     ctxMenu: {
       element: () => $('#ctx-menu'),
@@ -5456,6 +5457,8 @@ export class Hud {
   private readonly standardHeraldry = new StandardHeraldryController(
     this.coldWindowDeps('#standard-heraldry-window'),
   );
+  readonly openStandardHeraldry = (design?: number): void =>
+    this.standardHeraldry.open(design ?? this.sim.player.standardDesign);
   // The Perfecting window painter (perfecting_view.ts core + its painter):
   // the apex rank track + the orange promotion (Masterwrought phase 14). It
   // mints its own #perfecting-window root; cold, self-clocked at 1 Hz behind
@@ -15382,10 +15385,6 @@ export class Hud {
 
   openMailbox(): void {
     this.mailboxWindow.open();
-  }
-
-  openStandardHeraldry(design: number | undefined): void {
-    this.standardHeraldry.open(design);
   }
 
   closeMailbox(): void {

@@ -21,6 +21,7 @@ import {
   STANDARD_SHAPES,
   STANDARD_TINCTURES,
 } from '../src/sim/content/standard_heraldry';
+import { ITEMS } from '../src/sim/data';
 import {
   DEFAULT_STANDARD_DESIGN,
   decodeStandardDesign,
@@ -28,6 +29,8 @@ import {
   type StandardDesign,
 } from '../src/sim/standard_heraldry';
 import type { Entity } from '../src/sim/types';
+import { BagItemActionMenu } from '../src/ui/bag_item_action_menu';
+import { bagItemContextActions } from '../src/ui/bag_item_context_menu';
 import { StandardHeraldryController } from '../src/ui/hud/heraldry';
 import {
   buildHeraldrySections,
@@ -41,6 +44,7 @@ import {
   paintStandardCloth,
   paintStandardPreview,
 } from '../src/ui/standard_heraldry_canvas';
+import type { IWorld } from '../src/world_api';
 
 /** A 2D context that records every call and accepts every property. */
 function recordingCtx(): { ctx: CanvasRenderingContext2D; calls: string[] } {
@@ -368,5 +372,63 @@ describe('right-click entry', () => {
     expect(outcome).toBe(false);
     expect(hud.openStandardHeraldry).not.toHaveBeenCalled();
     expect(pickUpObject).not.toHaveBeenCalled();
+  });
+});
+
+describe('bag menu Customize Heraldry row', () => {
+  const standardDef = ITEMS.dawn_battle_standard;
+
+  it('the standard offers it right under Use; nothing else does', () => {
+    const rows = bagItemContextActions(standardDef, 'dawn_battle_standard').map((r) => r.id);
+    expect(rows.slice(0, 2)).toEqual(['default', 'customizeHeraldry']);
+    expect(t('hudChrome.itemMenu.customizeHeraldry')).toBeTruthy();
+    for (const id of ['clockwork_target_dummy', 'allied_hearthstone']) {
+      expect(bagItemContextActions(ITEMS[id], id).map((r) => r.id)).not.toContain(
+        'customizeHeraldry',
+      );
+    }
+  });
+
+  function menuWith(openStandardHeraldry?: () => void) {
+    const el = document.createElement('div');
+    let activate: (act: string) => void = () => {};
+    const menu = new BagItemActionMenu({
+      world: () => ({ inventory: [] }) as unknown as IWorld,
+      ctxMenu: {
+        element: () => el,
+        place: () => {},
+        bind: (onActivate) => {
+          activate = onActivate;
+        },
+      },
+      confirmDialog: () => {},
+      slotName: () => '',
+      isMobileLayout: () => false,
+      afterAction: () => {},
+      ...(openStandardHeraldry ? { openStandardHeraldry } : {}),
+    });
+    menu.open(
+      standardDef,
+      'dawn_battle_standard',
+      { index: -1, refuseNotHeld: () => {} },
+      0,
+      0,
+      () => {},
+    );
+    return { el, activate: (act: string) => activate(act) };
+  }
+
+  it('opens the window and closes the menu', () => {
+    const open = vi.fn();
+    const { el, activate } = menuWith(open);
+    expect(el.innerHTML).toContain(t('hudChrome.itemMenu.customizeHeraldry'));
+    activate('customizeHeraldry');
+    expect(open).toHaveBeenCalledOnce();
+    expect(el.style.display).toBe('none');
+  });
+
+  it('is not offered where no window can be opened', () => {
+    const { el } = menuWith(undefined);
+    expect(el.innerHTML).not.toContain(t('hudChrome.itemMenu.customizeHeraldry'));
   });
 });

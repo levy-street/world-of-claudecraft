@@ -6605,6 +6605,7 @@ export const sv_SE: EnTranslations = {
     },
     "itemMenu": {
       "use": "Använd",
+      "customizeHeraldry": "Customize Heraldry",
       "equip": "Utrusta",
       "disenchant": "Avförtrylla",
       "salvage": "Bärga",
@@ -7970,7 +7971,7 @@ export const sv_SE: EnTranslations = {
       "cancelButton": "Cancel",
       "randomizeButton": "Randomize",
       "resetButton": "Reset",
-      "itemHint": "Right-click your planted standard to change its heraldry.",
+      "itemHint": "Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.",
       "sections": {
         "shape": "Shape",
         "field": "Field",

@@ -6605,6 +6605,7 @@ export const vi_VN: EnTranslations = {
     },
     "itemMenu": {
       "use": "Sử Dụng",
+      "customizeHeraldry": "Customize Heraldry",
       "equip": "Trang Bị",
       "disenchant": "Hủy Pháp Khắc",
       "salvage": "Tháo Dỡ",
@@ -7970,7 +7971,7 @@ export const vi_VN: EnTranslations = {
       "cancelButton": "Cancel",
       "randomizeButton": "Randomize",
       "resetButton": "Reset",
-      "itemHint": "Right-click your planted standard to change its heraldry.",
+      "itemHint": "Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.",
       "sections": {
         "shape": "Shape",
         "field": "Field",

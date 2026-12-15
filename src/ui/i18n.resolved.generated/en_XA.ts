@@ -6605,6 +6605,7 @@ export const en_XA: EnTranslations = {
     },
     "itemMenu": {
       "use": "[Úšé]",
+      "customizeHeraldry": "[Çúšţóɱížé Ĥéŕáļðŕý]",
       "equip": "[Éɋúíþ]",
       "disenchant": "[Ðíšéñçĥáñţ]",
       "salvage": "[Šáļʋáĝé]",
@@ -7970,7 +7971,7 @@ export const en_XA: EnTranslations = {
       "cancelButton": "[Çáñçéļ]",
       "randomizeButton": "[Ŕáñðóɱížé]",
       "resetButton": "[Ŕéšéţ]",
-      "itemHint": "[Ŕíĝĥţ-çļíçķ ýóúŕ þļáñţéð šţáñðáŕð ţó çĥáñĝé íţš ĥéŕáļðŕý.]",
+      "itemHint": "[Çĥóóšé Çúšţóɱížé Ĥéŕáļðŕý ƒŕóɱ íţš ŕíĝĥţ-çļíçķ ɱéñú, óŕ ŕíĝĥţ-çļíçķ ýóúŕ þļáñţéð šţáñðáŕð, ţó çĥáñĝé íţš ĥéŕáļðŕý.]",
       "sections": {
         "shape": "[Šĥáþé]",
         "field": "[Ƒíéļð]",

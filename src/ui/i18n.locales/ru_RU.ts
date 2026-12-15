@@ -26151,7 +26151,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.cancelButton': 'Отмена',
   'hudChrome.standardHeraldry.randomizeButton': 'Случайно',
   'hudChrome.standardHeraldry.resetButton': 'Сбросить',
-  'hudChrome.standardHeraldry.itemHint': 'Щёлкните правой кнопкой по своему установленному штандарту, чтобы изменить его геральдику.',
+  'hudChrome.standardHeraldry.itemHint': 'Выберите «Настроить геральдику» в меню правой кнопки или щёлкните правой кнопкой по своему установленному штандарту, чтобы изменить его геральдику.',
   'hudChrome.standardHeraldry.sections.shape': 'Форма',
   'hudChrome.standardHeraldry.sections.field': 'Поле',
   'hudChrome.standardHeraldry.sections.pattern': 'Деление',
@@ -26197,4 +26197,5 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.emblems.antlers': 'Рога',
   'hudChrome.standardHeraldry.finials.spear': 'Копьё',
   'hudChrome.standardHeraldry.finials.crescent': 'Полумесяц',
+  'hudChrome.itemMenu.customizeHeraldry': 'Настроить геральдику',
 };

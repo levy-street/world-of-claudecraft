@@ -554,7 +554,10 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // LOWERED to 17735 by the Dawn Battle Standard's bag-menu Customize row: the
+    // heraldry opener became a two-line arrow property (it defaults to the saved
+    // design), paying for the menu wiring with a line to spare. wc -l, exact count.
+    ceiling: 17735,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {

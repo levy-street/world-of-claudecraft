@@ -9178,6 +9178,8 @@ export const hudChromeStrings = {
   // the rest are the eligible enchanting actions.
   itemMenu: {
     use: 'Use',
+    // The Dawn Battle Standard's row: opens the Banner Heraldry window.
+    customizeHeraldry: 'Customize Heraldry',
     equip: 'Equip',
     disenchant: 'Disenchant',
     salvage: 'Salvage',
@@ -11257,7 +11259,7 @@ export const hudChromeStrings = {
     cancelButton: 'Cancel',
     randomizeButton: 'Randomize',
     resetButton: 'Reset',
-    itemHint: 'Right-click your planted standard to change its heraldry.',
+    itemHint: 'Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.',
     sections: {
       shape: 'Shape',
       field: 'Field',

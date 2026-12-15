@@ -25684,7 +25684,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.cancelButton': '취소',
   'hudChrome.standardHeraldry.randomizeButton': '무작위',
   'hudChrome.standardHeraldry.resetButton': '초기화',
-  'hudChrome.standardHeraldry.itemHint': '꽂아 둔 자신의 군기를 우클릭하면 문장을 바꿀 수 있습니다.',
+  'hudChrome.standardHeraldry.itemHint': '우클릭 메뉴에서 문장 꾸미기를 고르거나 꽂아 둔 자신의 군기를 우클릭하면 문장을 바꿀 수 있습니다.',
   'hudChrome.standardHeraldry.sections.shape': '모양',
   'hudChrome.standardHeraldry.sections.field': '바탕색',
   'hudChrome.standardHeraldry.sections.pattern': '분할',
@@ -25730,4 +25730,5 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.emblems.antlers': '뿔',
   'hudChrome.standardHeraldry.finials.spear': '창',
   'hudChrome.standardHeraldry.finials.crescent': '초승달',
+  'hudChrome.itemMenu.customizeHeraldry': '문장 꾸미기',
 };

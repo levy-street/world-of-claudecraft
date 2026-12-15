@@ -24376,7 +24376,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.cancelButton': '取消',
   'hudChrome.standardHeraldry.randomizeButton': '隨機',
   'hudChrome.standardHeraldry.resetButton': '重設',
-  'hudChrome.standardHeraldry.itemHint': '右鍵點擊你插下的軍旗以變更其紋章。',
+  'hudChrome.standardHeraldry.itemHint': '在其右鍵選單中選擇「自訂紋章」，或右鍵點擊你插下的軍旗，即可變更其紋章。',
   'hudChrome.standardHeraldry.sections.shape': '形狀',
   'hudChrome.standardHeraldry.sections.field': '底色',
   'hudChrome.standardHeraldry.sections.pattern': '分割',
@@ -24422,4 +24422,5 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.emblems.antlers': '鹿角',
   'hudChrome.standardHeraldry.finials.spear': '長矛',
   'hudChrome.standardHeraldry.finials.crescent': '新月',
+  'hudChrome.itemMenu.customizeHeraldry': '自訂紋章',
 };

@@ -6605,6 +6605,7 @@ export const ko_KR: EnTranslations = {
     },
     "itemMenu": {
       "use": "사용",
+      "customizeHeraldry": "문장 꾸미기",
       "equip": "장착",
       "disenchant": "마력 추출",
       "salvage": "분해",
@@ -7970,7 +7971,7 @@ export const ko_KR: EnTranslations = {
       "cancelButton": "취소",
       "randomizeButton": "무작위",
       "resetButton": "초기화",
-      "itemHint": "꽂아 둔 자신의 군기를 우클릭하면 문장을 바꿀 수 있습니다.",
+      "itemHint": "우클릭 메뉴에서 문장 꾸미기를 고르거나 꽂아 둔 자신의 군기를 우클릭하면 문장을 바꿀 수 있습니다.",
       "sections": {
         "shape": "모양",
         "field": "바탕색",

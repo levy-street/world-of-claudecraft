@@ -25684,7 +25684,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.cancelButton': 'キャンセル',
   'hudChrome.standardHeraldry.randomizeButton': 'ランダム',
   'hudChrome.standardHeraldry.resetButton': 'リセット',
-  'hudChrome.standardHeraldry.itemHint': '立てた自分の軍旗を右クリックすると紋章を変更できます。',
+  'hudChrome.standardHeraldry.itemHint': '右クリックメニューの「紋章をカスタマイズ」を選ぶか、立てた自分の軍旗を右クリックすると紋章を変更できます。',
   'hudChrome.standardHeraldry.sections.shape': '形',
   'hudChrome.standardHeraldry.sections.field': '地色',
   'hudChrome.standardHeraldry.sections.pattern': '分割',
@@ -25730,4 +25730,5 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.standardHeraldry.emblems.antlers': '角',
   'hudChrome.standardHeraldry.finials.spear': '槍',
   'hudChrome.standardHeraldry.finials.crescent': '三日月',
+  'hudChrome.itemMenu.customizeHeraldry': '紋章をカスタマイズ',
 };

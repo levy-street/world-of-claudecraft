@@ -6605,6 +6605,7 @@ export const nl_NL: EnTranslations = {
     },
     "itemMenu": {
       "use": "Gebruiken",
+      "customizeHeraldry": "Customize Heraldry",
       "equip": "Uitrusten",
       "disenchant": "Onbetoveren",
       "salvage": "Salvagen",
@@ -7970,7 +7971,7 @@ export const nl_NL: EnTranslations = {
       "cancelButton": "Cancel",
       "randomizeButton": "Randomize",
       "resetButton": "Reset",
-      "itemHint": "Right-click your planted standard to change its heraldry.",
+      "itemHint": "Choose Customize Heraldry from its right-click menu, or right-click your planted standard, to change its heraldry.",
       "sections": {
         "shape": "Shape",
         "field": "Field",

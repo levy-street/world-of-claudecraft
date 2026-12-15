@@ -223,11 +223,28 @@ describe('JSONB persistence', () => {
 });
 
 describe('standard heraldry over the wire', () => {
-  it('wireEntity carries sdn on a standard and never on a player', () => {
+  it('wireEntity carries sdn on a standard, and on a player only once they chose', () => {
     const sim = planted(15);
+    expect('sdn' in wireEntity(sim.player)).toBe(false); // never chose: absent
     sim.setStandardDesign(CUSTOM_PACKED);
     expect(wireEntity(standards(sim)[0]).sdn).toBe(CUSTOM_PACKED);
-    expect('sdn' in wireEntity(sim.player)).toBe(false);
+    expect(wireEntity(sim.player).sdn).toBe(CUSTOM_PACKED);
+  });
+
+  it("the player's own saved design reaches their client with no standard planted", () => {
+    const server = new GameServer();
+    const fc = fakeWs();
+    const session = joinServer(server, fc, 1, 'Herald', 'priest');
+    server.handleMessage(
+      session,
+      JSON.stringify({ t: 'cmd', cmd: 'set_standard_design', design: CUSTOM_PACKED }),
+    );
+    (server as any).broadcastSnapshots();
+    const snap = lastSnap(fc.sent);
+    expect(snap.self.sdn).toBe(CUSTOM_PACKED);
+    const client = bareClient(session.pid);
+    (client as any).applySnapshot(snap);
+    expect(client.player.standardDesign).toBe(CUSTOM_PACKED);
   });
 
   it('set_standard_design dispatch -> replant -> snapshot -> ClientWorld', () => {

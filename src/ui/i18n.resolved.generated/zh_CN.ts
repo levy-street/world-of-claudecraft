@@ -6605,6 +6605,7 @@ export const zh_CN: EnTranslations = {
     },
     "itemMenu": {
       "use": "使用",
+      "customizeHeraldry": "自定义纹章",
       "equip": "装备",
       "disenchant": "分解",
       "salvage": "拆解",
@@ -7970,7 +7971,7 @@ export const zh_CN: EnTranslations = {
       "cancelButton": "取消",
       "randomizeButton": "随机",
       "resetButton": "重置",
-      "itemHint": "右键点击你插下的军旗以更改其纹章。",
+      "itemHint": "在其右键菜单中选择“自定义纹章”，或右键点击你插下的军旗，即可更改其纹章。",
       "sections": {
         "shape": "形状",
         "field": "底色",
