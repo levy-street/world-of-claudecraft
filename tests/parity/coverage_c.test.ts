@@ -2065,8 +2065,8 @@ describe('coverage: each scenario fires its subsystem', { timeout: 90_000 }, () 
     const rec = run('rift_first_clear_race');
     const sim = rec.sim;
     const tier = rec.notes.tier as RiftTier;
-    // The seed was hunted for an S portal: every gem row (the S-only rows
-    // included) is reachable, and the rank is the discriminator below.
+    // The scenario pins an S portal: every gem row (the S-only rows included)
+    // is reachable, and the rank is the discriminator below.
     expect(tier).toBe('S');
     const inst = sim.riftInstances.find((i) => i.partyKey !== null);
     expect(inst, 'the rift instance disappeared before the clear').toBeTruthy();

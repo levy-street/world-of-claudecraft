@@ -20810,6 +20810,7 @@ export type TranslationKeyFlat =
   | 'sim.rift.portalCollapses'
   | 'sim.rift.portalOpens'
   | 'sim.rift.portalSealed'
+  | 'sim.rift.pvpCombatEntry'
   | 'sim.rift.pylonLit'
   | 'sim.rift.raceLost'
   | 'sim.rift.raceLostBanner'

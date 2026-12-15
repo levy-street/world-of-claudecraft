@@ -14658,6 +14658,7 @@ export const en_CA: EnTranslations = {
       "portalCollapses": "The {tier}-rank rift in {zone} collapses.",
       "lootRecoveryNotice": "The rift's entrance will hold a while yet: should your party fall, you may still walk back for what you earned.",
       "levelGate": "Only adventurers of level {level} or higher may enter this rift.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "You cannot enter a rift while dead.",
       "deadEntryCombat": "Your party is still in combat. The dead may re-enter once the fighting stops.",
       "iceGoalLit": "The frost sigil blazes. The way stirs.",

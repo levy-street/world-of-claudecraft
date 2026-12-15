@@ -14658,6 +14658,7 @@ export const ja_JP: EnTranslations = {
       "portalCollapses": "{zone}の{tier}ランクの裂け目が崩れ落ちた。",
       "lootRecoveryNotice": "裂け目の入口はまだしばらく保たれます。パーティーが倒れても、得たものを取り戻しに歩いて戻れます。",
       "levelGate": "この裂け目に入れるのはレベル{level}以上の冒険者だけだ。",
+      "pvpCombatEntry": "他のプレイヤーと戦っている間は裂け目に入れない。",
       "deadEntry": "死亡した状態では裂け目に入れない。",
       "deadEntryCombat": "パーティーはまだ戦闘中だ。戦いが終われば、死者も再び入れる。",
       "iceGoalLit": "霜の紋章が燃え上がる。道が動き出す。",

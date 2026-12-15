@@ -14658,6 +14658,7 @@ export const es_ES: EnTranslations = {
       "portalCollapses": "La brecha de rango {tier} en {zone} colapsa.",
       "lootRecoveryNotice": "La entrada de la brecha se mantendrá abierta un rato más: si tu grupo cae, aún podrás volver caminando por lo que ganaste.",
       "levelGate": "Solo aventureros de nivel {level} o superior pueden entrar en esta brecha.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "No puedes entrar en una brecha estando muerto.",
       "deadEntryCombat": "Tu grupo sigue en combate. Los caídos pueden volver a entrar cuando termine la lucha.",
       "iceGoalLit": "El sigilo de escarcha resplandece. El camino se agita.",

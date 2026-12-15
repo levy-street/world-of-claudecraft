@@ -14458,6 +14458,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'sim.rift.deadEntryCombat':
     'Ваша группа все еще в бою. Мертвые смогут вернуться, когда бой закончится.',
   'sim.rift.iceGoalLit': 'Морозная печать вспыхивает. Путь пробуждается.',
+  'sim.rift.pvpCombatEntry': 'Нельзя войти в разлом во время боя с другими игроками.',
   'sim.rift.levelGate':
     'Войти в этот разлом могут лишь искатели приключений уровня {level} и выше.',
   'sim.rift.portalCollapses': 'Разлом ранга {tier} в {zone} обрушился.',

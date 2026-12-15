@@ -12438,6 +12438,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.deadEntryCombat':
     '파티가 아직 전투 중입니다. 전투가 끝나면 죽은 자도 다시 들어갈 수 있습니다.',
   'sim.rift.iceGoalLit': '서리 문양이 타오릅니다. 길이 꿈틀거립니다.',
+  'sim.rift.pvpCombatEntry': '다른 플레이어와 전투 중에는 균열에 들어갈 수 없습니다.',
   'sim.rift.levelGate': '레벨 {level} 이상의 모험가만 이 균열에 들어갈 수 있습니다.',
   'sim.rift.portalCollapses': '{zone}의 {tier}등급 균열이 무너졌습니다.',
   'sim.rift.portalOpens': '{zone}에 {tier}등급 균열이 찢어져 열렸습니다!',

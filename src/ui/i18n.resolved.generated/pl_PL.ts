@@ -14658,6 +14658,7 @@ export const pl_PL: EnTranslations = {
       "portalCollapses": "Szczelina rangi {tier} w {zone} zapada się.",
       "lootRecoveryNotice": "Wejście do Szczeliny wytrzyma jeszcze chwilę: jeśli twoja drużyna polegnie, wciąż możesz wrócić po to, na co zasłużyłeś.",
       "levelGate": "Tylko poszukiwacze przygód na poziomie {level} lub wyższym mogą wejść do tej Szczeliny.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "Nie możesz wejść do Szczeliny, gdy jesteś martwy.",
       "deadEntryCombat": "Twoja drużyna wciąż jest w walce. Martwi mogą wrócić, gdy walka się zakończy.",
       "iceGoalLit": "Mroźny symbol rozbłyska. Droga porusza się.",

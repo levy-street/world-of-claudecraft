@@ -14658,6 +14658,7 @@ export const zh_CN: EnTranslations = {
       "portalCollapses": "{zone}的{tier}级裂隙坍塌了。",
       "lootRecoveryNotice": "裂隙入口还会维持一段时间：如果你的队伍倒下，仍可返回取回已获得的东西。",
       "levelGate": "只有等级达到{level}级或以上的冒险者才能进入这道裂隙。",
+      "pvpCombatEntry": "与其他玩家交战时无法进入裂隙。",
       "deadEntry": "死亡状态下无法进入裂隙。",
       "deadEntryCombat": "你的队伍仍在战斗中。战斗结束后，死者方可重新进入。",
       "iceGoalLit": "霜之印记熊熊燃起。去路随之震动。",

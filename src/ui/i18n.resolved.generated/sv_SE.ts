@@ -14658,6 +14658,7 @@ export const sv_SE: EnTranslations = {
       "portalCollapses": "Revan av grad {tier} i {zone} kollapsar.",
       "lootRecoveryNotice": "Revans ingång håller sig öppen ett tag till: om din grupp faller kan du fortfarande gå tillbaka för det du tjänat.",
       "levelGate": "Endast äventyrare på nivå {level} eller högre får gå in i denna reva.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "Du kan inte gå in i en reva medan du är död.",
       "deadEntryCombat": "Din grupp är fortfarande i strid. De döda kan gå in igen när striden upphör.",
       "iceGoalLit": "Frostsigillet flammar upp. Vägen rör sig.",

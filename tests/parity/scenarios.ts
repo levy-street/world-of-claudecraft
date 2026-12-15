@@ -8037,16 +8037,17 @@ function mobCastSightRoute(): Scenario {
 // rollHoardBossDrop draws on a hit) and the quality roll on the new slots.
 // The portal comes from spawnNaturalRiftPortal, whose rank and rift seed roll
 // on the portal's OWN sub-stream (portalRng), so the shared stream sees only
-// the kills and the payout. Seed 207 was HUNTED (seeds 1 to 233) for the one
-// run that lands every arm at once: an S portal (every gem row reachable), a
-// gem hit on an S-only row (rift_gem_ivory_sss), the pattern partition AND the
-// vault-gear chance both hitting (so the golden pins the pattern pick and the
-// two rollHoardBossDrop draws, not only misses), and at least one trash corpse
-// dropping essence at the S chance. Only three of the 230 seeds hit all of
-// that. The winner, the boss and every killed floor mob are sampled, so the
+// the kills and the payout. The portal is pinned to The Galecrest at S rank
+// (every gem row reachable, and immune to rank-weight retunes), and seed 247
+// was HUNTED (seeds 1 to 247, after the rank-floor retune) for the first run
+// that lands every other arm at once: a gem hit on an S-only row (an _sss
+// gem), the pattern partition AND the vault-gear chance both hitting (so the
+// golden pins the pattern pick and the two rollHoardBossDrop draws, not only
+// misses), and at least one trash corpse dropping essence at the S chance.
+// The winner, the boss and every killed floor mob are sampled, so the
 // essence outcomes and the delivered rewards sit in the state digest beside
 // the draw digest.
-const RIFT_FIRST_CLEAR_RACE_SEED = 207;
+const RIFT_FIRST_CLEAR_RACE_SEED = 247;
 function riftFirstClearRace(seed = RIFT_FIRST_CLEAR_RACE_SEED): Scenario {
   return {
     name: 'rift_first_clear_race',
@@ -8064,7 +8065,11 @@ function riftFirstClearRace(seed = RIFT_FIRST_CLEAR_RACE_SEED): Scenario {
       const p = sim.player as AnyEntity;
       beef(p);
       p.gm = true; // survive floor hazards while the run is walked, auras still apply
-      if (!spawnNaturalRiftPortal(sim.ctx, 0)) throw new Error('rift_first_clear_race: no portal');
+      // Zone and rank pinned, so retuning the natural rank weights or the
+      // eligible-zone list can never move this scenario off its S portal.
+      if (!spawnNaturalRiftPortal(sim.ctx, 0, { zoneId: 'galecrest', tier: 'S' })) {
+        throw new Error('rift_first_clear_race: no portal');
+      }
       const portalInfo = requireValue(sim.naturalRiftPortals[0], 'natural rift portal');
       const portal = requireEntity(sim, portalInfo.id, 'natural rift portal entity');
       sim.enterRift(

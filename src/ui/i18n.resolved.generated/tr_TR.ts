@@ -14658,6 +14658,7 @@ export const tr_TR: EnTranslations = {
       "portalCollapses": "{zone} bölgesindeki {tier} dereceli Yarık çöküyor.",
       "lootRecoveryNotice": "Yarığın girişi bir süre daha açık kalacak: grubun düşerse bile, kazandığın için geri yürüyebilirsin.",
       "levelGate": "Bu Yarığa yalnızca {level} seviyesinde veya üzerindeki maceracılar girebilir.",
+      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
       "deadEntry": "Ölüyken bir Yarığa giremezsin.",
       "deadEntryCombat": "Grubun hala savaşta. Ölüler, dövüş bittiğinde tekrar girebilir.",
       "iceGoalLit": "Kırağı sembolü parlıyor. Yol harekete geçiyor.",

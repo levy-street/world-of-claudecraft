@@ -13564,6 +13564,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'sim.rift.deadEntry': '死亡状态下无法进入裂隙。',
   'sim.rift.deadEntryCombat': '你的队伍仍在战斗中。战斗结束后，死者方可重新进入。',
   'sim.rift.iceGoalLit': '霜之印记熊熊燃起。去路随之震动。',
+  'sim.rift.pvpCombatEntry': '与其他玩家交战时无法进入裂隙。',
   'sim.rift.levelGate': '只有等级达到{level}级或以上的冒险者才能进入这道裂隙。',
   'sim.rift.portalCollapses': '{zone}的{tier}级裂隙坍塌了。',
   'sim.rift.portalOpens': '一道{tier}级裂隙在{zone}撕裂而开！',
