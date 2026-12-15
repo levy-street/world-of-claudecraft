@@ -152,6 +152,7 @@ export const en_XA: EnTranslations = {
       "spawns": "[Šþáŵñš]",
       "inventory": "[Íñʋéñţóŕý]",
       "progress": "[Þŕóĝŕéšš]",
+      "professions": "[Þŕóƒéššíóñš]",
       "travel": "[Ţŕáʋéļ]",
       "scenarios": "[Šçéñáŕíóš]"
     },
@@ -179,6 +180,8 @@ export const en_XA: EnTranslations = {
       "quest": "[Ɋúéšţ]",
       "profession": "[Þŕóƒéššíóñ]",
       "amount": "[Áɱóúñţ]",
+      "skill": "[Šķíļļ]",
+      "grade": "[Ĝŕáðé]",
       "x": "[Ẋ]",
       "z": "[Ž]",
       "dungeon": "[Ðúñĝéóñ]",
@@ -268,6 +271,22 @@ export const en_XA: EnTranslations = {
       "attune": {
         "label": "[Úñļóçķ áţţúñéɱéñţš]",
         "description": "[Ɱáŕķ áļļ áţţúñéɱéñţ ŕéɋúíŕéɱéñţš çóɱþļéţé.]"
+      },
+      "profession": {
+        "label": "[Šéţ þŕóƒéššíóñ šķíļļ]",
+        "description": "[Šéţ óñé þŕóƒéššíóñ ţó áñ éẋáçţ šķíļļ ʋáļúé.]"
+      },
+      "professionmax": {
+        "label": "[Ɱáẋ áļļ þŕóƒéššíóñš]",
+        "description": "[Šéţ éʋéŕý çŕáƒţ áñð ĝáţĥéŕíñĝ šķíļļ ţó íţš ɱáẋíɱúɱ.]"
+      },
+      "recipes": {
+        "label": "[Ļéáŕñ áļļ ŕéçíþéš]",
+        "description": "[Ļéáŕñ éʋéŕý ŕéçíþé áñð éñçĥáñţ ƒóŕɱúļá.]"
+      },
+      "rift": {
+        "label": "[Óþéñ ŕíƒţ]",
+        "description": "[Óþéñ áñ úñŕáñķéð ŕíƒţ óƒ ţĥé çĥóšéñ ĝŕáðé íñ ƒŕóñţ óƒ ýóú.]"
       },
       "gather": {
         "label": "[Ĝŕáñţ ĝáţĥéŕíñĝ šķíļļ]",

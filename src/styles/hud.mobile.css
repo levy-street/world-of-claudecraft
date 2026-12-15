@@ -4972,6 +4972,7 @@
   body.mobile-touch #dev-command-window {
     height: calc(var(--app-vh) / var(--ui-scale, 1) - 20px);
     max-height: none;
+    padding-bottom: env(safe-area-inset-bottom);
     overflow: hidden;
   }
   /* Keep the picker inside the safe viewport at every window scale. */
@@ -5386,39 +5387,78 @@
     min-height: 40px;
   }
   body.mobile-touch .dev-command-header {
-    padding: 10px 54px 9px 12px;
+    align-items: center;
+    padding: 5px 10px 5px 12px;
   }
   body.mobile-touch .dev-command-header h2 {
-    font-size: 20px;
+    margin: 0;
+    font-size: 18px;
   }
+  body.mobile-touch .dev-command-kicker,
   body.mobile-touch .dev-command-header p {
     display: none;
   }
   body.mobile-touch .dev-command-toolbar {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 24%);
     gap: 8px;
-    padding: 8px 10px;
+    padding: 4px 10px;
   }
+  /* The padding keeps the focus ring inside the horizontal scroller. */
   body.mobile-touch .dev-command-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
+    padding: 4px;
+  }
+  body.mobile-touch .dev-command-tabs button {
+    flex: none;
+    scroll-margin-inline: 4px;
   }
   body.mobile-touch .dev-command-tabs button,
   body.mobile-touch .dev-command-run {
     min-height: 40px;
   }
+  body.mobile-touch .dev-command-search {
+    align-self: center;
+  }
+  body.mobile-touch .dev-command-search input,
+  body.mobile-touch .dev-command-field input,
+  body.mobile-touch .dev-command-field select {
+    width: 100%;
+    height: 40px;
+  }
+  /* The placeholder and the input's aria-label name the field. */
+  body.mobile-touch .dev-command-search > span {
+    display: none;
+  }
   body.mobile-touch .dev-command-grid {
-    grid-template-columns: 1fr;
     padding: 9px 10px;
   }
   body.mobile-touch .dev-command-card {
-    min-height: 78px;
+    min-height: 0;
     padding: 10px;
   }
+  body.mobile-touch .dev-item-suggest {
+    max-height: 168px;
+  }
+  body.mobile-touch .dev-item-opt {
+    min-height: 40px;
+    box-sizing: border-box;
+  }
+  /* The last-command notice shares the title row, so the list keeps the height. */
   body.mobile-touch .dev-command-footer {
-    justify-content: flex-end;
-    min-height: 34px;
-    padding: 7px 10px;
+    position: absolute;
+    top: 0;
+    right: 62px;
+    max-width: 50%;
+    min-height: 0;
+    padding: 17px 0 0;
+    border: 0;
+    pointer-events: none;
+  }
+  body.mobile-touch .dev-command-footer output {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   body.mobile-touch .dev-command-footer > span {
     display: none;

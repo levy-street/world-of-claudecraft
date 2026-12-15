@@ -152,6 +152,7 @@ export const tr_TR: EnTranslations = {
       "spawns": "Oluşturulanlar",
       "inventory": "Envanter",
       "progress": "İlerleme",
+      "professions": "Professions",
       "travel": "Seyahat",
       "scenarios": "Senaryolar"
     },
@@ -179,6 +180,8 @@ export const tr_TR: EnTranslations = {
       "quest": "Görev",
       "profession": "Meslek",
       "amount": "Miktar",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Zindan",
@@ -268,6 +271,22 @@ export const tr_TR: EnTranslations = {
       "attune": {
         "label": "Uyumlanmaları aç",
         "description": "Tüm uyumlanma gereksinimlerini tamamlanmış olarak işaretle."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Toplama becerisi ver",

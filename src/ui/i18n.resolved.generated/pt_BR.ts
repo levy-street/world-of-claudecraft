@@ -152,6 +152,7 @@ export const pt_BR: EnTranslations = {
       "spawns": "Entidades geradas",
       "inventory": "Inventário",
       "progress": "Progresso",
+      "professions": "Professions",
       "travel": "Viagem",
       "scenarios": "Cenários"
     },
@@ -179,6 +180,8 @@ export const pt_BR: EnTranslations = {
       "quest": "Missão",
       "profession": "Profissão",
       "amount": "Quantidade",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Masmorra",
@@ -268,6 +271,22 @@ export const pt_BR: EnTranslations = {
       "attune": {
         "label": "Desbloquear sintonias",
         "description": "Marque todos os requisitos de sintonia como concluídos."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Conceder habilidade de coleta",

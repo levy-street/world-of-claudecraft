@@ -8227,7 +8227,7 @@ export interface Entity extends ClientMirroredEntityFields {
   /** Encounter adds that must pursue their assigned player throughout an arena
    * can opt out of a template's ordinary open-world hard tether. */
   ignoreHardLeash?: boolean;
-  /** Owner of a mob created by /dev spawn. Server-private and never persisted. */
+  /** Owner of a mob or rift portal opened by a dev command. Server-private and never persisted. */
   devSpawnOwnerId?: number;
   /** Dev/test healer target: friendly-selectable inert dummy instance. */
   friendlyPracticeTarget?: boolean;

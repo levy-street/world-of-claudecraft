@@ -152,6 +152,7 @@ export const ja_JP: EnTranslations = {
       "spawns": "出現物",
       "inventory": "インベントリ",
       "progress": "進行",
+      "professions": "専門職",
       "travel": "移動",
       "scenarios": "シナリオ"
     },
@@ -179,6 +180,8 @@ export const ja_JP: EnTranslations = {
       "quest": "クエスト",
       "profession": "専門職",
       "amount": "数量",
+      "skill": "スキル",
+      "grade": "グレード",
       "x": "X",
       "z": "Z",
       "dungeon": "ダンジョン",
@@ -268,6 +271,22 @@ export const ja_JP: EnTranslations = {
       "attune": {
         "label": "前提条件を解除",
         "description": "すべての前提条件を完了済みにします。"
+      },
+      "profession": {
+        "label": "専門職スキルを設定",
+        "description": "専門職ひとつのスキルを指定した値にします。"
+      },
+      "professionmax": {
+        "label": "全専門職を最大にする",
+        "description": "すべての製作・採集スキルを上限にします。"
+      },
+      "recipes": {
+        "label": "全レシピを習得",
+        "description": "すべてのレシピとエンチャントの製法を習得します。"
+      },
+      "rift": {
+        "label": "リフトを開く",
+        "description": "選んだグレードのランク対象外リフトを目の前に開きます。"
       },
       "gather": {
         "label": "採集スキルを付与",

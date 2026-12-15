@@ -6,6 +6,7 @@ export type DevCommandCategory =
   | 'spawns'
   | 'inventory'
   | 'progress'
+  | 'professions'
   | 'travel'
   | 'scenarios';
 
@@ -200,8 +201,35 @@ export const DEV_COMMAND_ACTIONS: readonly DevCommandAction[] = [
     command: fixed('/dev attune'),
   },
   {
+    id: 'profession',
+    category: 'professions',
+    labelKey: 'devCommand.actions.profession.label',
+    descriptionKey: 'devCommand.actions.profession.description',
+    // Only the shape is checked here: the cap differs per profession, and the
+    // sim refuses a value above it by name.
+    command: (values) => {
+      const profession = token(values, 'skillProfession');
+      const skill = String(values.skill ?? '').trim();
+      return profession && /^\d+$/.test(skill) ? `/dev profession ${profession} ${skill}` : null;
+    },
+  },
+  {
+    id: 'professionmax',
+    category: 'professions',
+    labelKey: 'devCommand.actions.professionmax.label',
+    descriptionKey: 'devCommand.actions.professionmax.description',
+    command: fixed('/dev profession max'),
+  },
+  {
+    id: 'recipes',
+    category: 'professions',
+    labelKey: 'devCommand.actions.recipes.label',
+    descriptionKey: 'devCommand.actions.recipes.description',
+    command: fixed('/dev recipes'),
+  },
+  {
     id: 'gather',
-    category: 'progress',
+    category: 'professions',
     labelKey: 'devCommand.actions.gather.label',
     descriptionKey: 'devCommand.actions.gather.description',
     command: (values) => {
@@ -213,7 +241,7 @@ export const DEV_COMMAND_ACTIONS: readonly DevCommandAction[] = [
   },
   {
     id: 'farmgrow',
-    category: 'progress',
+    category: 'professions',
     labelKey: 'devCommand.actions.farmgrow.label',
     descriptionKey: 'devCommand.actions.farmgrow.description',
     // The bed is OPTIONAL, the one shape /dev farmgrow already accepts: with
@@ -275,6 +303,16 @@ export const DEV_COMMAND_ACTIONS: readonly DevCommandAction[] = [
     labelKey: 'devCommand.actions.raidreset.label',
     descriptionKey: 'devCommand.actions.raidreset.description',
     command: fixed('/dev raid reset'),
+  },
+  {
+    id: 'rift',
+    category: 'travel',
+    labelKey: 'devCommand.actions.rift.label',
+    descriptionKey: 'devCommand.actions.rift.description',
+    command: (values) => {
+      const grade = String(values.riftGrade ?? '');
+      return /^[CBAS]$/.test(grade) ? `/dev rift ${grade}` : null;
+    },
   },
   {
     id: 'bot',

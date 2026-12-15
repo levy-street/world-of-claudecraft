@@ -1,7 +1,8 @@
 import { DEV_KIT_ROLES } from '../sim/content/dev_kit_roles';
-import { GATHERING_PROFESSIONS } from '../sim/content/professions';
+import { CRAFT_RING, GATHERING_PROFESSIONS } from '../sim/content/professions';
 import { DUNGEONS, getActiveWorldContent, ITEMS, MOBS, QUESTS } from '../sim/data';
 import { devTownTargets } from '../sim/dev/town_teleport';
+import { RIFT_RANK_BASE_LEVEL } from '../sim/rift/ranks';
 import { ALL_CLASSES, MAX_LEVEL } from '../sim/types';
 import type { IWorld } from '../world_api';
 import {
@@ -20,6 +21,7 @@ import {
 import { markDialogRoot } from './dialog_root';
 import { classDisplayName, tEntity } from './entity_i18n';
 import { esc } from './esc';
+import { craftNameText } from './hud/professions/craft_name_view';
 import { getLanguage, type SupportedLanguage, type TranslationKey, t } from './i18n';
 import { svgIcon } from './ui_icons';
 
@@ -56,6 +58,7 @@ const CATEGORIES: readonly { id: DevCommandCategory; labelKey: TranslationKey }[
   { id: 'spawns', labelKey: 'devCommand.categories.spawns' },
   { id: 'inventory', labelKey: 'devCommand.categories.inventory' },
   { id: 'progress', labelKey: 'devCommand.categories.progress' },
+  { id: 'professions', labelKey: 'devCommand.categories.professions' },
   { id: 'travel', labelKey: 'devCommand.categories.travel' },
   { id: 'scenarios', labelKey: 'devCommand.categories.scenarios' },
 ];
@@ -116,6 +119,10 @@ function itemPickerField(): string {
   </label>`;
 }
 
+function gatheringNameText(id: string): string {
+  return t(`hudChrome.gathering.${id}` as TranslationKey);
+}
+
 function actionFields(actionId: string): string {
   switch (actionId) {
     case 'level':
@@ -161,10 +168,24 @@ function actionFields(actionId: string): string {
       return `${selectField(
         'devCommand.fields.profession',
         'profession',
-        optionsHtml(Object.values(GATHERING_PROFESSIONS), (profession) =>
-          t(`hudChrome.gathering.${profession.id}` as TranslationKey),
-        ),
+        optionsHtml(Object.values(GATHERING_PROFESSIONS), ({ id }) => gatheringNameText(id)),
       )}${textField('devCommand.fields.amount', 'gatherAmount', '10', 'number')}`;
+    case 'profession':
+      return `${selectField(
+        'devCommand.fields.profession',
+        'skillProfession',
+        optionsHtml([...Object.values(GATHERING_PROFESSIONS), ...CRAFT_RING], ({ id }) =>
+          id in GATHERING_PROFESSIONS ? gatheringNameText(id) : craftNameText(id),
+        ),
+      )}${textField('devCommand.fields.skill', 'skill', '100', 'number')}`;
+    case 'rift':
+      return selectField(
+        'devCommand.fields.grade',
+        'riftGrade',
+        Object.keys(RIFT_RANK_BASE_LEVEL)
+          .map((grade) => `<option value="${esc(grade)}">${esc(grade)}</option>`)
+          .join(''),
+      );
     case 'teleport':
       return `${textField('devCommand.fields.x', 'x', '0', 'number')}${textField('devCommand.fields.z', 'z', '0', 'number')}`;
     case 'town':
@@ -205,7 +226,7 @@ function actionFields(actionId: string): string {
 
 function actionHtml(action: DevCommandAction): string {
   const fields = actionFields(action.id);
-  return `<article class="dev-command-card" data-dev-action="${esc(action.id)}">
+  return `<article class="dev-command-card${fields ? ' has-fields' : ''}" data-dev-action="${esc(action.id)}">
     <div class="dev-command-card-copy"><h3>${esc(t(action.labelKey))}</h3><p>${esc(t(action.descriptionKey))}</p></div>
     ${fields ? `<div class="dev-command-fields">${fields}</div>` : ''}
     <button type="button" class="dev-command-run" data-dev-run="${esc(action.id)}">${esc(t('devCommand.run'))}</button>
@@ -430,6 +451,13 @@ export class DevCommandWindow {
 
   private render(focusSelector?: string): void {
     const root = this.root();
+    // The innerHTML rewrite below would reset every field and the list position,
+    // so a repaint of the same list carries both across.
+    const carried = this.values();
+    const listKey = `${this.category}:${this.query}`;
+    const oldGrid = root.querySelector<HTMLElement>('.dev-command-grid');
+    const scrollTop = oldGrid?.dataset.devList === listKey ? oldGrid.scrollTop : 0;
+    const tabsLeft = root.querySelector('.dev-command-tabs')?.scrollLeft ?? 0;
     // Staff-only tabs (Spawns) are dropped for non-admin accounts; if the active
     // tab just became invisible (an admin advert can land after open), fall back.
     const accountAdmin = this.deps.world().accountAdmin;
@@ -448,9 +476,9 @@ export class DevCommandWindow {
             `<button type="button" data-dev-category="${category.id}" aria-pressed="${category.id === this.category}">${esc(t(category.labelKey))}</button>`,
         )
         .join('')}</nav>
-      <label class="dev-command-search"><span>${esc(t('devCommand.filterLabel'))}</span><input type="search" data-dev-search value="${esc(this.query)}" placeholder="${esc(t('devCommand.filterPlaceholder'))}"></label>
+      <label class="dev-command-search"><span>${esc(t('devCommand.filterLabel'))}</span><input type="search" data-dev-search aria-label="${esc(t('devCommand.filterLabel'))}" value="${esc(this.query)}" placeholder="${esc(t('devCommand.filterPlaceholder'))}"></label>
     </div>
-    <div class="dev-command-grid">${actions.length ? actions.map(actionHtml).join('') : `<div class="dev-command-empty">${esc(t('devCommand.noMatches'))}</div>`}</div>
+    <div class="dev-command-grid" data-dev-list="${esc(listKey)}">${actions.length ? actions.map(actionHtml).join('') : `<div class="dev-command-empty">${esc(t('devCommand.noMatches'))}</div>`}</div>
     <footer class="dev-command-footer"><span>${esc(t('devCommand.serverRequirement'))}</span><output aria-live="polite">${esc(this.notice)}</output></footer>`;
 
     root.querySelector('[data-dev-close]')?.addEventListener('click', () => this.close());
@@ -476,6 +504,21 @@ export class DevCommandWindow {
     this.itemMatches = [];
     this.itemIndex = -1;
     this.wireItemPicker(root);
+    for (const field of root.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+      '[data-dev-field]',
+    )) {
+      const value = carried[field.dataset.devField ?? ''];
+      if (value !== undefined) field.value = value;
+    }
+    const itemInput = root.querySelector<HTMLInputElement>('[data-dev-item-search]');
+    if (itemInput) this.updateItemStatus(itemInput);
+    const grid = root.querySelector('.dev-command-grid');
+    if (grid) grid.scrollTop = scrollTop;
+    const tabs = root.querySelector('.dev-command-tabs');
+    if (tabs) tabs.scrollLeft = tabsLeft;
+    root
+      .querySelector('[data-dev-category][aria-pressed="true"]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (focusSelector) root.querySelector<HTMLElement>(focusSelector)?.focus();
   }
 }

@@ -152,6 +152,7 @@ export const en: EnTranslations = {
       "spawns": "Spawns",
       "inventory": "Inventory",
       "progress": "Progress",
+      "professions": "Professions",
       "travel": "Travel",
       "scenarios": "Scenarios"
     },
@@ -179,6 +180,8 @@ export const en: EnTranslations = {
       "quest": "Quest",
       "profession": "Profession",
       "amount": "Amount",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Dungeon",
@@ -268,6 +271,22 @@ export const en: EnTranslations = {
       "attune": {
         "label": "Unlock attunements",
         "description": "Mark all attunement requirements complete."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Grant gathering skill",

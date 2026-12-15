@@ -152,6 +152,7 @@ export const da_DK: EnTranslations = {
       "spawns": "Oprettede væsner",
       "inventory": "Inventar",
       "progress": "Fremskridt",
+      "professions": "Professions",
       "travel": "Rejser",
       "scenarios": "Scenarier"
     },
@@ -179,6 +180,8 @@ export const da_DK: EnTranslations = {
       "quest": "Opgave",
       "profession": "Fag",
       "amount": "Mængde",
+      "skill": "Skill",
+      "grade": "Grade",
       "x": "X",
       "z": "Z",
       "dungeon": "Fangekælder",
@@ -268,6 +271,22 @@ export const da_DK: EnTranslations = {
       "attune": {
         "label": "Lås indstillinger op",
         "description": "Markér alle indstillingskrav som fuldførte."
+      },
+      "profession": {
+        "label": "Set profession skill",
+        "description": "Set one profession to an exact skill value."
+      },
+      "professionmax": {
+        "label": "Max all professions",
+        "description": "Set every craft and gathering skill to its maximum."
+      },
+      "recipes": {
+        "label": "Learn all recipes",
+        "description": "Learn every recipe and enchant formula."
+      },
+      "rift": {
+        "label": "Open rift",
+        "description": "Open an unranked rift of the chosen grade in front of you."
       },
       "gather": {
         "label": "Giv indsamlingsfærdighed",
