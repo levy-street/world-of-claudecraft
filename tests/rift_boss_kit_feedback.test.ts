@@ -10,7 +10,9 @@ import {
   RIFT_KIT_NAMES,
   RIFT_KIT_TUNING,
 } from '../src/sim/content/rift/rift_boss_kit_tuning';
+import { MOBS } from '../src/sim/data';
 import { EXTRA_ACTION_SLOT_ABILITY_IDS } from '../src/sim/extra_action';
+import { riftKitShoveSuppressed } from '../src/sim/rift/rift_boss_kit';
 import {
   chargeLane,
   type FloorProbe,
@@ -486,6 +488,34 @@ describe('Ixavor: Skyfall and no melee knockback', () => {
       (e) => e.type === 'spellfx' && e.sourceId === boss.id && e.fx === 'nova',
     ).length;
     expect(shoves).toBe(0);
+  });
+
+  it('his engage-tick swing never shoves either, before the kit tick marks him', () => {
+    const { sim, boss } = bossFloor('rift_boss_storm', 'C', { gm: false });
+    // bossFloor engages him between ticks: the kit tick has not run yet.
+    expect(boss.riftKitBoss).toBeUndefined();
+    expect(riftKitShoveSuppressed(sim.ctx, boss)).toBe(true);
+    // A player is never a kit boss.
+    expect(riftKitShoveSuppressed(sim.ctx, sim.player)).toBe(false);
+    // Make every swing roll Thunder Slam, then let his first swing land.
+    const tpl = MOBS.rift_boss_storm;
+    const saved = tpl.knockback;
+    if (!saved) throw new Error('Ixavor lost his Thunder Slam');
+    tpl.knockback = { ...saved, chance: 1 };
+    try {
+      sim.player.pos = { ...sim.player.pos, x: boss.pos.x, z: boss.pos.z + 2 };
+      const events = hold(sim, 3, [sim.player]);
+      const swings = events.filter(
+        (e) => e.type === 'damage' && e.sourceId === boss.id && e.ability === null,
+      ).length;
+      expect(swings).toBeGreaterThan(0);
+      const shoves = events.filter(
+        (e) => e.type === 'spellfx' && e.sourceId === boss.id && e.fx === 'nova',
+      ).length;
+      expect(shoves).toBe(0);
+    } finally {
+      tpl.knockback = saved;
+    }
   });
 
   it('rank B: telegraphed circles land a dodgeable bolt; rank C has none', () => {

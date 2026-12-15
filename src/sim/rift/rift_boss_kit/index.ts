@@ -7,6 +7,7 @@ export {
   RIFT_KIT_MECHANICS,
   riftBossKitViewFor,
   riftKitFor,
+  riftKitShoveSuppressed,
   tickRiftBossKits,
 } from './kit';
 export * from './rules';

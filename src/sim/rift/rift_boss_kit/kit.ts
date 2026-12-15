@@ -310,6 +310,18 @@ export function riftKitFor(inst: RiftInstance, boss: Entity): RiftKitBoss | null
   return riftKitBossFor(boss.templateId);
 }
 
+/** Whether a ranked-rift kit boss's melee shove is off: a boss his active
+ * rift gives a kit never shoves with his melee, whether or not the kit is
+ * running yet (mob/mob_swing.ts). The `riftKitBoss` flag alone is not
+ * enough: tickRiftBossKits sets it after the mob swings each tick, so on the
+ * tick he engages it is still unset. */
+export function riftKitShoveSuppressed(ctx: SimContext, mob: Entity): boolean {
+  if (mob.riftKitBoss) return true;
+  return ctx.riftInstances.some(
+    (inst) => inst.partyKey !== null && inst.bossId === mob.id && riftKitFor(inst, mob) !== null,
+  );
+}
+
 function emitView(ctx: SimContext, inst: RiftInstance, view: RiftBossKitView | null): void {
   for (const pid of [...inst.memberIds].sort((a, b) => a - b)) {
     if (!ctx.players.has(pid)) continue;
