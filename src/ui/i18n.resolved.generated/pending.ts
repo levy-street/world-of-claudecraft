@@ -9,55 +9,25 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "es_ES": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "fr_FR": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "fr_CA": [
-    "sim.rift.pvpCombatEntry"
-  ],
+  "es": [],
+  "es_ES": [],
+  "fr_FR": [],
+  "fr_CA": [],
   "en_CA": [],
-  "it_IT": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "de_DE": [
-    "sim.rift.pvpCombatEntry"
-  ],
+  "it_IT": [],
+  "de_DE": [],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [
-    "sim.rift.pvpCombatEntry"
-  ],
+  "pt_BR": [],
   "ru_RU": [],
-  "cs_CZ": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "nl_NL": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "pl_PL": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "id_ID": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "tr_TR": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "sv_SE": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "vi_VN": [
-    "sim.rift.pvpCombatEntry"
-  ],
-  "da_DK": [
-    "sim.rift.pvpCombatEntry"
-  ]
+  "cs_CZ": [],
+  "nl_NL": [],
+  "pl_PL": [],
+  "id_ID": [],
+  "tr_TR": [],
+  "sv_SE": [],
+  "vi_VN": [],
+  "da_DK": []
 };

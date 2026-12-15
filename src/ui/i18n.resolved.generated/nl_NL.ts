@@ -14658,7 +14658,7 @@ export const nl_NL: EnTranslations = {
       "portalCollapses": "De {tier}-rangs rift in {zone} stort in.",
       "lootRecoveryNotice": "De ingang van de rift blijft nog een tijdje toegankelijk: mocht je groep sneuvelen, dan kun je nog terug lopen voor wat je hebt verdiend.",
       "levelGate": "Alleen avonturiers van niveau {level} of hoger mogen deze rift betreden.",
-      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
+      "pvpCombatEntry": "Je kunt geen rift betreden terwijl je tegen andere spelers vecht.",
       "deadEntry": "Je kunt geen rift betreden terwijl je dood bent.",
       "deadEntryCombat": "Je groep is nog in gevecht. De doden kunnen opnieuw binnengaan zodra het gevecht stopt.",
       "iceGoalLit": "Het vorstteken vlamt op. De weg beweegt.",

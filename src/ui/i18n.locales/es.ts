@@ -250,6 +250,8 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'auth.wocBuilder.cat.skinTone': 'Tono de piel',
   'auth.wocBuilder.section.eyes': 'Forma de ojos',
   'auth.wocBuilder.slider.eyeSize': 'Tamaño de ojos',
+  'sim.rift.pvpCombatEntry':
+    'No puedes entrar en una brecha mientras luchas contra otros jugadores.',
   'sim.rift.riftOccupancyFull': 'Esta brecha solo admite cinco aventureros a la vez.',
   'sim.rift.bandForged': 'Anillo de la Brecha forjado: {name}.',
   'sim.rift.bandGemInserted': 'Gema de la Brecha engarzada en {name}: {gem}.',

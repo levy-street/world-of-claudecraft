@@ -14658,7 +14658,7 @@ export const pt_BR: EnTranslations = {
       "portalCollapses": "A fenda de nível {tier} em {zone} entra em colapso.",
       "lootRecoveryNotice": "A entrada da fenda ainda vai resistir por um tempo: se seu grupo cair, você ainda pode voltar a pé para pegar o que ganhou.",
       "levelGate": "Somente aventureiros de nível {level} ou superior podem entrar nesta fenda.",
-      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
+      "pvpCombatEntry": "Você não pode entrar em uma fenda enquanto estiver lutando contra outros jogadores.",
       "deadEntry": "Você não pode entrar em uma fenda enquanto estiver morto.",
       "deadEntryCombat": "Seu grupo ainda está em combate. Os mortos poderão reentrar quando a luta terminar.",
       "iceGoalLit": "O selo de gelo se acende. O caminho se agita.",

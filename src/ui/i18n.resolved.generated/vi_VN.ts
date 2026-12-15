@@ -14658,7 +14658,7 @@ export const vi_VN: EnTranslations = {
       "portalCollapses": "Rạn Nứt hạng {tier} tại {zone} sụp đổ.",
       "lootRecoveryNotice": "Cổng vào vết rạn sẽ còn giữ mở thêm một lúc nữa: nếu tổ đội của bạn gục ngã, bạn vẫn có thể đi bộ trở lại để lấy những gì mình đã kiếm được.",
       "levelGate": "Chỉ những nhà thám hiểm cấp độ {level} trở lên mới có thể vào Rạn Nứt này.",
-      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
+      "pvpCombatEntry": "Bạn không thể vào Rạn Nứt khi đang giao chiến với người chơi khác.",
       "deadEntry": "Bạn không thể vào Rạn Nứt khi đang chết.",
       "deadEntryCombat": "Nhóm của bạn vẫn đang trong giao tranh. Người đã chết có thể vào lại khi trận chiến kết thúc.",
       "iceGoalLit": "Ấn băng bùng cháy. Con đường lay động.",

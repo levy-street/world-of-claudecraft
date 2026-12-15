@@ -14658,7 +14658,7 @@ export const de_DE: EnTranslations = {
       "portalCollapses": "Der Riss vom Rang {tier} in {zone} bricht zusammen.",
       "lootRecoveryNotice": "Der Zugang zum Riss bleibt noch eine Weile offen: Fällt deine Gruppe, kannst du trotzdem zurückgehen, um dir zu holen, was du dir verdient hast.",
       "levelGate": "Nur Abenteurer der Stufe {level} oder höher dürfen diesen Riss betreten.",
-      "pvpCombatEntry": "You cannot enter a rift while fighting other players.",
+      "pvpCombatEntry": "Du kannst keinen Riss betreten, während du gegen andere Spieler kämpfst.",
       "deadEntry": "Du kannst keinen Riss betreten, während du tot bist.",
       "deadEntryCombat": "Deine Gruppe befindet sich noch im Kampf. Die Toten können erneut eintreten, sobald der Kampf endet.",
       "iceGoalLit": "Das Frostsiegel entflammt. Der Weg regt sich.",

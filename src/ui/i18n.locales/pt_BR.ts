@@ -12733,6 +12733,8 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'A Marca da Mãe da Ninhada detona!',
   'sim.rift.detonateCoreMeltdown': 'Fusão do Núcleo detona!',
   'sim.rift.detonateCrushingDepth': 'Profundeza Esmagadora esmaga!',
+  'sim.rift.pvpCombatEntry':
+    'Você não pode entrar em uma fenda enquanto estiver lutando contra outros jogadores.',
   'sim.rift.yell.mushroomEngage': 'Os esporos vão te pegar.',
   'sim.rift.yell.mushroomSummon': 'Cresçam, meus pequenos!',
   'sim.rift.yell.moleEngage': 'O chão é meu.',

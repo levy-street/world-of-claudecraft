@@ -400,6 +400,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'sim.factionVendor.currencyRequired': 'Bạn cần {amount} {currency} để mua cái đó.',
   'sim.rift.hoardEnter': 'Bạn trèo xuống vào {name}.',
   'sim.rift.hoardEntrantsFull': 'Kho báu này đã tiếp nhận năm nhà mạo hiểm.',
+  'sim.rift.pvpCombatEntry': 'Bạn không thể vào Rạn Nứt khi đang giao chiến với người chơi khác.',
   'sim.rift.riftOccupancyFull': 'Rạn Nứt này chỉ chứa được năm nhà mạo hiểm cùng lúc.',
   'sim.rift.hoardExitOpens': 'Kho báu là của bạn. Quay lại lối vào để trèo ra.',
   'sim.rift.hoardNotYours': 'Kho báu này đã được đào lên bởi một nhóm khác.',

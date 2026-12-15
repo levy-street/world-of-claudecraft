@@ -12581,6 +12581,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Znamię Matki Roju eksploduje!',
   'sim.rift.detonateCoreMeltdown': 'Stopienie Rdzenia eksploduje!',
   'sim.rift.detonateCrushingDepth': 'Miażdżąca Głębia miażdży!',
+  'sim.rift.pvpCombatEntry': 'Nie możesz wejść do Szczeliny, gdy walczysz z innymi graczami.',
   'sim.rift.yell.mushroomEngage': 'Zarodniki cię dopadną.',
   'sim.rift.yell.mushroomSummon': 'Rośnijcie, moje maleństwa!',
   'sim.rift.yell.moleEngage': 'Ziemia jest moja.',

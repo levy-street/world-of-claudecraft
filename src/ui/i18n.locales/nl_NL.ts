@@ -16163,6 +16163,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Merkteken van de Broedmoeder ontploft!',
   'sim.rift.detonateCoreMeltdown': 'Kernsmelting ontploft!',
   'sim.rift.detonateCrushingDepth': 'Verpletterende Diepte verplettert!',
+  'sim.rift.pvpCombatEntry': 'Je kunt geen rift betreden terwijl je tegen andere spelers vecht.',
   'sim.rift.yell.mushroomEngage': 'De sporen krijgen jullie wel.',
   'sim.rift.yell.mushroomSummon': 'Groei, mijn kleintjes!',
   'sim.rift.yell.moleEngage': 'De grond is van mij.',

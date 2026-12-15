@@ -12368,6 +12368,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Kullmoderns märke detonerar!',
   'sim.rift.detonateCoreMeltdown': 'Kärnsmältan detonerar!',
   'sim.rift.detonateCrushingDepth': 'Krossande djup krossar!',
+  'sim.rift.pvpCombatEntry': 'Du kan inte gå in i en reva medan du strider mot andra spelare.',
   'sim.rift.yell.mushroomEngage': 'Sporerna ska ta er.',
   'sim.rift.yell.mushroomSummon': 'Väx, mina små!',
   'sim.rift.yell.moleEngage': 'Marken är min.',

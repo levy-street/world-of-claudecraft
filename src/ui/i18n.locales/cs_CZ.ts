@@ -8155,6 +8155,7 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Znamení Matky plodu detonuje!',
   'sim.rift.detonateCoreMeltdown': 'Tavení jádra detonuje!',
   'sim.rift.detonateCrushingDepth': 'Drtivá hlubina drtí!',
+  'sim.rift.pvpCombatEntry': 'Nemůžeš vstoupit do trhliny, když bojuješ s jinými hráči.',
   'sim.rift.yell.mushroomEngage': 'Výtrusy si vás vezmou.',
   'sim.rift.yell.mushroomSummon': 'Rostěte, mé maličké!',
   'sim.rift.yell.moleEngage': 'Země patří mně.',
