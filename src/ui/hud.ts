@@ -5615,6 +5615,7 @@ export class Hud {
     showOnMap: (x, z) => this.showFinderOnMap(x, z),
     hasBossGuide: RaidBossGuideWindow.hasJournal,
     openBossGuide: (d, m, diff) => this.raidBossGuideWindow.openJournal(d, m, diff),
+    openGuildContracts: () => this.guildHallWindow.open('contracts', { boardOnly: true }),
     openFinder: () => this.toggleDungeonFinder(),
     maskPlayerText: (note) => this.maskChat(note),
     // An applicant in view gets the live card; anyone else their finder snapshot.

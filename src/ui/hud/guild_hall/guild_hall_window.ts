@@ -68,6 +68,8 @@ export class GuildHallWindow {
   private lastSig = '';
   private lastMinute = -1;
   private openerFocus: HTMLElement | null = null;
+  /** Opened away from the hall (the finder's Contracts button): the board alone. */
+  private boardOnly = false;
   /** The selected horse's or appearance's live 3D stage (kept across rebuilds). */
   private readonly stage: GuildOfferStage;
 
@@ -82,8 +84,10 @@ export class GuildHallWindow {
     return this.opened;
   }
 
-  /** A resident's talk event: open (or repaint) the window on that resident's tab. */
-  open(tab: GuildHallTab = 'contracts'): void {
+  /** A resident's talk event: open (or repaint) the window on that resident's tab. With
+   *  `boardOnly` (the dungeon finder's Contracts button, away from the hall) it shows the
+   *  contract board alone: no tab strip, so no quartermaster's counter. */
+  open(tab: GuildHallTab = 'contracts', opts: { boardOnly?: boolean } = {}): void {
     if (!this.opened) {
       this.deps.closeOthers();
       this.openerFocus = this.deps.captureFocus();
@@ -91,7 +95,8 @@ export class GuildHallWindow {
       this.selectedOffer = null;
       audio.bagOpen();
     }
-    this.tab = tab;
+    this.boardOnly = opts.boardOnly === true;
+    this.tab = this.boardOnly ? 'contracts' : tab;
     this.lastSig = this.sig();
     this.render('open');
     this.deps.root().style.display = 'flex';
@@ -200,8 +205,11 @@ export class GuildHallWindow {
     root.innerHTML =
       `<div class="panel-title gh-title"><span id="guild-hall-title">${esc(view.title)}</span>` +
       `<button type="button" class="x-btn" data-close aria-label="${esc(t('hudChrome.guildHall.close'))}">${svgIcon('close')}</button></div>` +
-      `<div class="gh-tabs" role="tablist" aria-label="${esc(t('hudChrome.guildHall.tabsLabel'))}">${tabs}</div>` +
-      `<div class="gh-panel" role="tabpanel" id="${PANEL_ID}" aria-labelledby="guild-hall-tab-${esc(this.tab)}">` +
+      // board only: no tablist, so the lone panel is a plain region under the window's name
+      (this.boardOnly
+        ? `<div class="gh-panel" id="${PANEL_ID}">`
+        : `<div class="gh-tabs" role="tablist" aria-label="${esc(t('hudChrome.guildHall.tabsLabel'))}">${tabs}</div>` +
+          `<div class="gh-panel" role="tabpanel" id="${PANEL_ID}" aria-labelledby="guild-hall-tab-${esc(this.tab)}">`) +
       `<div class="gh-sub"><button type="button" class="gh-seals" data-gh-seals aria-describedby="gh-seals-tip">${this.sealIcon('gh-seal-icon')}<span>${esc(view.sealsText)}</span></button>` +
       `<span class="visually-hidden" id="gh-seals-tip">${esc(view.sealsTip)}</span>` +
       `<span class="gh-reset">${esc(view.resetText)}</span></div>` +

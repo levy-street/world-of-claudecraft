@@ -12,7 +12,7 @@ function control<T extends HTMLElement>(root: HTMLElement, selector: string): T 
   return element;
 }
 
-function setup() {
+function setup(openGuildContracts?: () => void) {
   const root = document.createElement('div');
   root.id = 'dungeon-finder-window';
   document.body.append(root);
@@ -53,6 +53,7 @@ function setup() {
     itemTooltip: () => '',
     moneyHtml: () => '',
     attachTooltip: vi.fn(),
+    openGuildContracts,
   });
   window.open();
   const click = (selector: string) => control<HTMLButtonElement>(root, selector).click();
@@ -111,6 +112,29 @@ describe('simplified group navigation', () => {
     expect(open).not.toHaveBeenCalled();
     expect(focus).not.toHaveBeenCalled();
     window.close();
+  });
+
+  it('opens the Lantern Hall contract board from every finder screen but the create form', () => {
+    const openContracts = vi.fn();
+    const { root, window, click } = setup(openContracts);
+    const actions = root.querySelector('.df-navigation-actions');
+    expect(actions?.lastElementChild?.matches('[data-open-contracts]')).toBe(true);
+    expect(actions?.querySelector('[data-open-contracts]')?.textContent).toBe('Contracts');
+    click('[data-open-contracts]');
+    expect(openContracts).toHaveBeenCalledOnce();
+    window.open('catalogue');
+    expect(root.querySelector('[data-open-contracts]')).not.toBeNull();
+    click('[data-tab="vault"]');
+    expect(root.querySelector('[data-open-contracts]')).not.toBeNull();
+    click('[data-tab="board"]');
+    click('[data-start-create]');
+    expect(root.querySelector('[data-open-contracts]')).toBeNull();
+  });
+
+  it('draws no Contracts button when the host wires no contract board', () => {
+    const { root } = setup();
+    expect(root.querySelector('[data-open-contracts]')).toBeNull();
+    expect(root.querySelector('[data-tab="vault"]')).not.toBeNull();
   });
 
   it('opens groups without tabs or a creation form and returns from its secondary guide', () => {
