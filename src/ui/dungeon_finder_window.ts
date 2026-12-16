@@ -103,6 +103,9 @@ export interface DungeonFinderWindowDeps extends PainterHostPresentation {
   // Open Player Info for a group applicant: the live card when they are in
   // view, else the applicant snapshot (class, spec, worn gear).
   inspectPlayer?(pid: number, profile: InspectRemoteProfile): void;
+  // Lantern Hall's weekly contract board (guild_hall_window.ts, board only), so a group
+  // can track the week's contracts mid-run. Absent: no Contracts button.
+  openGuildContracts?(): void;
 }
 
 export class DungeonFinderWindow {
@@ -486,6 +489,10 @@ export class DungeonFinderWindow {
       el.querySelector<HTMLElement>('[data-start-create]')?.focus();
     });
     el.querySelector('[data-close]')?.addEventListener('click', () => this.close());
+    el.querySelector('[data-open-contracts]')?.addEventListener('click', () => {
+      audio.click();
+      this.deps.openGuildContracts?.();
+    });
     el.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.tab = (btn as HTMLElement).dataset.tab as FinderTab;
@@ -758,6 +765,7 @@ export class DungeonFinderWindow {
         view.board.canCreate &&
         view.board.createOptions.length > 0,
       !this.creatingGroup,
+      !this.creatingGroup && !!this.deps.openGuildContracts,
     );
     const proposal = view.queue.proposal ? this.proposalHtml(view.queue) : '';
     const body =

@@ -20,6 +20,7 @@ interface FinderSurfaceHost {
   inspectPlayer(pid: number, profile: InspectRemoteProfile): void;
   hasBossGuide?(dungeonId: string, mobId: string): boolean;
   openBossGuide?(dungeonId: string, mobId: string, difficulty: DungeonDifficulty): void;
+  openGuildContracts?(): void;
   presentation: PainterHostPresentation;
   writers: PainterHostWriters;
 }
@@ -37,6 +38,7 @@ export function createFinderSurfaces(host: FinderSurfaceHost) {
     inspectPlayer: host.inspectPlayer,
     hasBossGuide: host.hasBossGuide,
     openBossGuide: host.openBossGuide,
+    openGuildContracts: host.openGuildContracts,
     ...host.focus('#dungeon-finder-window'),
   });
   return {

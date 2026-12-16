@@ -504,6 +504,25 @@ describe('the guild window painter', () => {
     expect(root.style.display).toBe('none');
   });
 
+  it('opens board only from afar: the contracts with no tab strip and no counter', () => {
+    const w = world(GUILD_QUARTERMASTER_STOCK[0].seals);
+    const { root, win } = mount(w);
+    win.open('quartermaster', { boardOnly: true });
+    expect(root.querySelectorAll('[data-gh-card]').length).toBe(3);
+    expect(root.querySelector('[role="tablist"]')).toBeNull();
+    expect(root.querySelector('[data-gh-tab]')).toBeNull();
+    expect(root.querySelector('[data-gh-offer]')).toBeNull();
+    expect(root.querySelector('[data-gh-buy]')).toBeNull();
+    const panel = root.querySelector('[id="guild-hall-panel"]');
+    expect(panel).not.toBeNull();
+    expect(panel?.hasAttribute('role')).toBe(false);
+    // a resident's talk later still opens the full window on its own tab
+    win.open('quartermaster');
+    expect(root.querySelector('[role="tablist"]')).not.toBeNull();
+    expect(root.querySelectorAll('[data-gh-offer]').length).toBe(GUILD_QUARTERMASTER_STOCK.length);
+    win.close();
+  });
+
   it('is a keyboard tablist: roving tabindex, arrows switch, focus follows, a tabpanel below', () => {
     const { root, win } = mount(world(0));
     win.open('contracts');
