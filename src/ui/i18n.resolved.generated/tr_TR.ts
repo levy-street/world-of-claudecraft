@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const tr_TR: EnTranslations = {
+  "riftwalk": {
+    "name": "Yarık Yürüyüşü",
+    "description": "Uzak Kıyı'daki Nöbet Çayırı'nda bulunan Yarık Demirhanesi'ne dönmek için Yarık Yürüyüşü'nü kullan. Halkayı kuşanılı tut ve savaştan uzak dur. 10 sn döküm. 15 dk bekleme süresi."
+  },
   "referralCards": {
     "title": "Arkadaş Davet Et",
     "subtitle": "Birlikte maceraya atılın. Damgalarınızı kazanın.",
@@ -294,8 +298,8 @@ export const tr_TR: EnTranslations = {
         "description": "Doğrudan Nythraxis arenasına gir."
       },
       "raidreset": {
-        "label": "Akın kilidini sıfırla",
-        "description": "Mevcut akın kilitlerini temizle."
+        "label": "Akın ganimet kilitlerini sıfırla",
+        "description": "Mevcut akın ganimet kilitlerini temizle."
       },
       "bot": {
         "label": "Sosyal bot oluştur",
@@ -524,7 +528,7 @@ export const tr_TR: EnTranslations = {
       "delve": "Mağara Seferi",
       "delveTravel": "Mağara seferi girişinden gir. Yerel panoda kademeni seç; otomatik eşleştirme kullanılamaz.",
       "dungeonTravel": "Aşağıdaki karşılaşmaları incele, ardından bir grup seç veya girişe seyahat et.",
-      "raidTravel": "Baskın grubunu topla, karşılaşmaları incele ve girmeden önce kilit durumunu kontrol et.",
+      "raidTravel": "Baskın grubunu topla, karşılaşmaları incele ve girmeden önce ganimet kilidini kontrol et.",
       "soloTravel": "Tek kişilik bir macera. Başlamak için girişe seyahat et.",
       "browseOnly": "Girişe seyahat et",
       "findGroup": "Grup bul",
@@ -851,7 +855,7 @@ export const tr_TR: EnTranslations = {
       "seals": "Fener Mühürleri: {count}",
       "resetIn": "Yeni sözleşmelere kalan süre: {time}",
       "resetSoon": "Yeni sözleşmeler bir sonraki haftalık sıfırlamada",
-      "contractsIntro": "Haftada üç sözleşme, diyardaki her maceracı için aynı. İmza gerekmez: birini bitir, mühürleri haftada bir kez doğrudan çantalarına gelsin.",
+      "contractsIntro": "Haftada üç sözleşme, diyardaki her maceracı için aynı. İmza gerekmez: birini bitir, mühürleri haftada bir kez doğrudan sana ödensin.",
       "kinds": {
         "boss": "Baş Ödülü",
         "heroic": "Kahramanca Tamamlama",
@@ -900,7 +904,7 @@ export const tr_TR: EnTranslations = {
         "cardProgress": "Bu hafta {done}/{total}",
         "rewardLine": "Ödül: {reward}",
         "stamp": "Mühürlendi",
-        "sealsTip": "Fener Mühürleri, Fener Salonunun haftalık sözleşmeleri için verilir ve yalnızca levazım subayı Garrick Holt'ta harcanır. Sana bağlıdırlar."
+        "sealsTip": "Fener Mühürleri, Fener Salonunun haftalık sözleşmeleri için verilir ve yalnızca levazım subayı Garrick Holt'ta harcanır. Sana bağlı bir para birimidir ve çanta alanı kaplamaz."
       },
       "shop": {
         "stockLabel": "Garrick Holt'un malları",
@@ -990,6 +994,32 @@ export const tr_TR: EnTranslations = {
       "promptStrikeLantern": "Şimdi FENERE VUR, {seconds} sn",
       "promptLanternOut": "Fener söndü, {seconds} sn: kendi silahınla vur",
       "promptCloserEffigy": "Saman Ustabaşının erişimine gir, {yards} yarda uzakta"
+    },
+    "extraAction": {
+      "label": "Ekstra Eylem",
+      "tooltip": {
+        "rift_purify": "Uçurum Yozlaşması çubuğunu boşaltmak için dilediğin an {seconds} sn kanalize et (en az {purifyMin} gerekir). Arınan yozlaşma durduğun yerde {poolSec} sn boyunca gölcük olur ve içindeki herkese zarar verip onları yozlaştırır, bu yüzden yerini iyi seç. Kanalize ederken saldıramaz ya da büyü yapamazsın; hareket etmek ya da sersemlemek onu bozar. Çubuk dövüş boyunca kendiliğinden dolar, gölcükte daha hızlı; dolduğunda dolu kalır ve sen Arındırana kadar her {rupturePulse} sn'de bir içinde yırtılır.",
+        "rift_heart_pass": "Donmuş Kalp'i {passRange} yarda içindeki hedeflediğin müttefike, hedefin müttefik değilse en yakın müttefike fırlat. Menzilde müttefik yoksa en yakın Donmuş Yankı'yı parçalar (ikisi de kırılır); yankı da yoksa onu Kaelvyr'e savurursun: {hurlStun} sn sersemler, azami canının %{hurlPct} kadarını kaybeder ve kalp {lodgeSec} sn sonra sana geri döner. Sana ulaştıktan sonraki ilk {passLock} sn içinde fırlatılamaz. Her aktarım onu kalıcı olarak daha da soğutur ve çok uzun tutulan bir kalp herkesin üzerinde parçalanır.",
+        "rift_bone_claw": "{clawRange} yarda içindeki diriltilmiş bir yardımcıyı (hedefini, yoksa en yakınını) azami canının %{clawPct} kadarıyla pençele. Ossenth hedefindeyse ya da menzilde yardımcı yoksa onun yerine Ossenth'i azami canının %{clawBossPct} kadarıyla pençeler. {cooldown} sn bekleme süresi. Bir iskeletin diğer saldırıları hasar vermez.",
+        "rift_bone_wall": "{wallRange} yarda içindeki hedeflediğin müttefikin ya da en yaralı olanın etrafında bir kemik duvarı yükselt: {wallSec} sn boyunca o müttefikin azami canının %{wallPct} kadar hasarı emer. {cooldown} sn bekleme süresi.",
+        "rift_bone_burst": "Kendi kemiklerini parçala ve her yerden anında canlı haline dön. Mezarçağıran {burstRange} yarda içindeyse patlama ayrıca onun azami canının %{burstPct} kadarı hasar verir; daha uzaktaysa yalnızca laneti kırar.",
+        "rift_heat_discharge": "Tüm Ocak Isını tek bir ateş patlaması olarak Gözetmen'e boşalt: tam ısıda yaklaşık {heatSec} sn'lik kendi hasarın kadar vurur, daha düşük ısıda daha az. En az {heatMin} ısı gerekir. Isı sen dövüştükçe yükselir ve hasarına %{heatPct} kadar ekler; {heatMax} ısıda seni her saniye azami canının %{burnPct} kadarıyla yakar."
+      }
+    },
+    "boneForm": {
+      "title": "İskelet Formu",
+      "remaining": "Etin {seconds} sn sonra geri döner"
+    },
+    "riftDuel": {
+      "countdown": "Dövüş {seconds} içinde",
+      "fight": "Dövüş!",
+      "timer": "{seconds} sn",
+      "winner": "Kazanan: {name}!",
+      "winnerYou": "Kazandın!",
+      "draw": "Berabere!",
+      "thrown": "Bırakılan düello! İkiniz de Aşağılandınız",
+      "hint": "Düelloyu kazan ya da {seconds} sn içinde rakibinden fazla hasar ver ve yeteneklerini kullanmaya devam et: ikinizden biri boş durursa ikiniz de Aşağılanırsınız ve Durgan güçlenir. Kazanan Şampiyonun Öfkesi'ni alır. Bittiğinde ikiniz de %{heal} iyileşirsiniz.",
+      "staminaAria": "{name}: {value} / {max} dayanıklılık"
     },
     "vehicle": {
       "title": "Kuzey İzlemelik Topu",
@@ -1947,7 +1977,8 @@ export const tr_TR: EnTranslations = {
       "nextTipsTitle": "Sonraki nereye",
       "nextTipQuestLog": "Yakındaki bir sonraki görevinizi bulmak için Görev Günlüğünüzü ({key}) açın.",
       "nextTipMap": "Görevlerin sizi nerede beklediğini görmek için Dünya Haritasını ({key}) kontrol edin.",
-      "nextTipSocial": "Daha zorlu dövüşler için bir grup bulmak üzere Sosyal ({key}) dosyasını açın."
+      "nextTipSocial": "Daha zorlu dövüşler için bir grup bulmak üzere Sosyal ({key}) dosyasını açın.",
+      "nextTipChat": "Sohbet etmek için {key} tuşuna bas. Grubun için mesajı /p, Genel için /general ile başlat."
     },
     "bootcamp": {
       "title": "İlk Adımlar",
@@ -2234,7 +2265,7 @@ export const tr_TR: EnTranslations = {
       "demoteTo": "{name} konumunun {rank} düşür"
     },
     "raidLockout": {
-      "title": "Akın Kilitleri",
+      "title": "Akın Ganimet Kilitleri",
       "allReady": "Tüm akınlar hazır",
       "daysHours": "{d}g {h}s",
       "hoursMinutes": "{h}s {m}d",
@@ -2242,7 +2273,8 @@ export const tr_TR: EnTranslations = {
       "lessThanMinute": "<1d",
       "lockedToast": "{raid} akınına kilitlisin. {time} içinde açılır.",
       "heroicName": "Kahramanca {name}",
-      "heroicLocked": "Kahramanca {name} akınına kilitlisin."
+      "heroicLocked": "Kahramanca {name} akınına kilitlisin.",
+      "helperEntry": "Bu koşunun ganimet kilidine zaten sahipsin: yardım edip altını paylaşabilirsin, ancak eşyalar için zar atamazsın."
     },
     "practiceDps": {
       "title": "Pratik Kuklası",
@@ -2543,6 +2575,9 @@ export const tr_TR: EnTranslations = {
       "targetPrev": "Hedefler Arasında Geri Geç",
       "discord": "Discord",
       "bgFlag": "Savaş Alanı Sancak Eylemi",
+      "extraAction": "Ekstra Eylem Düğmesi",
+      "extraAction2": "Ekstra Eylem Düğmesi 2",
+      "extraAction3": "Ekstra Eylem Düğmesi 3",
       "friendlyNameplates": "Dost İsim Levhalarını Aç/Kapat",
       "sheathe": "Silahı Kın'a Tak / Çıkar",
       "hideInterface": "Arayüzü Gizle",
@@ -3616,12 +3651,23 @@ export const tr_TR: EnTranslations = {
       "hint": "Haritanın gösterdiği yeri bul, X'in üzerinde dur ve haritayı tekrar kullan kazmak için. Bir gizli hazine sende ve takımında açılır.",
       "upgradeNote": "Bir {rarity} harita olarak yeniden çizmek {inks} Haritacı Mürekkebi gerektirir (sahip olduğun: {held}). Faktiyonun ihtiyaç memurları bunu satarlar.",
       "upgradeMaxed": "Hiçbir haritacı bu haritayı daha iyi çizemez.",
+      "followed": "Bu haritayı takip ediyorsun. X işareti şu bölgede: {zone}.",
+      "setAside": "Bu haritayı kenara koydun. X işareti hâlâ şu bölgede: {zone}.",
+      "switchWait": "{time} sonra başka bir hazine haritasına geçebilirsin.",
+      "restWait": "Başka bir hazine avına çıkmadan önce {time} dinlenmen gerekiyor.",
+      "hoardOpenRefusal": "Son gömülü hazinen hâlâ açık. Başka bir haritayı takip etmeden önce onu temizle ya da kapanması için {time} bekle.",
+      "openHoardWait": "Son gömülü hazinen hâlâ açık. {time} içinde kapanır.",
       "inkPickerTitle": "Haritacının Mürekkebini hangi haritada kullanacaksın?",
       "inkPickerHeld": "{held} Haritacının Mürekkebi taşıyorsun.",
       "inkPickerRead": "Takip ediliyor: X işareti {zone} bölgesinde. X işareti yer değiştirmez.",
       "inkPickerUnread": "Okunmamış ({count} adet taşınıyor)",
+      "inkPickerSetAside": "Kenara konmuş ({count} adet taşınıyor). Yeniden çizilen harita bu X işaretini korumaz.",
       "inkPickerCost": "{rarity} olarak yeniden çiz: {inks} mürekkep",
       "inkPickerCancel": "İptal",
+      "inkMapGone": "Artık o hazine haritasına sahip değilsin.",
+      "inkNoMapRead": "Önce yeniden çizmek istediğin hazine haritasını oku.",
+      "inkMapMaxed": "Bu harita daha fazla iyileştirilemez.",
+      "inkShort": "Bu haritayı yeniden çizmek {inks} {item} gerektirir.",
       "rarity": {
         "common": "Yaygın",
         "rare": "Nadir",
@@ -3637,6 +3683,7 @@ export const tr_TR: EnTranslations = {
       "delveMark": "Delve İşareti",
       "wocToken": "WoC Token",
       "heroicMarkNote": "Kahramanlık zindanları . Kahramanlık idarecisinden harca",
+      "lanternSealNote": "Fener Salonunun haftalık sözleşmeleri . lonca levazım subayında harca",
       "honorNote": "Savaş alanları, arena ve dünya görevleri",
       "delveMarkNote": "Tamamlanan Delve'ler",
       "wocTokenNote": "Bağlı cüzdan bakiyesi",
@@ -3807,6 +3854,17 @@ export const tr_TR: EnTranslations = {
     "tips": {
       "joinChannels": "İpucu: Dünya genelindeki oyuncularla sohbet etmek için /join world ya da /join lfg yaz."
     },
+    "chatHints": {
+      "joinedParty": "Bir gruba katıldın. Grubunla konuşmak için mesajı /p ile başlat ya da Grup sohbet sekmesini kullan.",
+      "joinedGuild": "Bir loncaya katıldın. Loncanla konuşmak için mesajı /gu ile başlat.",
+      "firstSay": "İpucu: düz mesajlar yalnızca yakındaki oyuncuların gördüğü Söyle kanalına gider. Genel'de konuşmak için /general, grubunla konuşmak için /p ile başla. Tam liste için /channels yaz.",
+      "switched": "Artık şu kanalda konuşuyorsun: {channel}. Söyle kanalına dönmek için /s yaz.",
+      "switchedSay": "Artık Söyle kanalında konuşuyorsun (yalnızca yakındaki oyuncular).",
+      "channelsTitle": "Sohbet kanalları: mesajı komutla başlat ya da bir sohbet sekmesi seç.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, ardından {command}",
+      "cannotSwitch": "Şu anda {channel} sohbetinde konuşamazsın."
+    },
     "itemHeroicTag": "[KAHRAMANCA]",
     "itemHeroicLabel": "Heroik",
     "itemSoulbound": "Ruha Bağlı",
@@ -3825,6 +3883,8 @@ export const tr_TR: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Lütfun Yankısı",
+      "echo": "{name}, savaşta yenilediğin sağlığın %{percent} kadarını en fazla {cap} puana kadar depolar. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir. Kullanılmayan şifa saklanır. Bu iyileştirme kritik olamaz ve başka etkileri tetikleyemez. Savaştan çıktığında, öldüğünde veya topuzu çıkardığında depo boşalır.",
       "onMeleeHit": "Vuruşta şans (%{chance}): {effect}",
       "onSpellDamage": "Hasar veren büyülerinde şans (%{chance}): {effect}",
       "onHeal": "İyileştirmelerinde şans (%{chance}): {effect}",
@@ -4371,7 +4431,7 @@ export const tr_TR: EnTranslations = {
       "resetSameDifficulty": "Bu örnekleri sıfırlamadan önce zindan zorluğunu değiştir. Boş örnekler 5 dakika sonra kendiliğinden sıfırlanır.",
       "resetLoot": "İçeride ganimet kaldığı sürece örnekleri sıfırlayamazsın.",
       "resetConfirmTitle": "Tüm Örnekler Sıfırlansın mı?",
-      "resetConfirmBody": "Bu işlem boş örneklerinden vazgeçerek sonraki seferi seçtiğin zorlukta baştan başlatır. Kilitler değişmez. İçeride kalan biri veya alınmamış ganimet sıfırlamayı engeller.",
+      "resetConfirmBody": "Bu işlem boş örneklerinden vazgeçerek sonraki seferi seçtiğin zorlukta baştan başlatır. Ganimet kilitleri değişmez. İçeride kalan biri veya alınmamış ganimet sıfırlamayı engeller.",
       "resetConfirm": "Örnekleri Sıfırla",
       "resetCooldown": "Örnekler yalnızca 5 dakikada bir sıfırlanabilir.",
       "resetAlreadyFresh": "Zindanların zaten sıfırlanmış durumda. Son sıfırlamadan beri kimse girmedi.",
@@ -4698,6 +4758,7 @@ export const tr_TR: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Depolanan şifa: {value}/{cap}. Her {interval} saniyede bir, sen de dahil olmak üzere {range} metre içindeki grup veya baskın üyelerinden sağlık yüzdesi en düşük olanı iyileştirir.",
       "gourdlight": {
         "thatchbound": "Yaşlı Sırıtan Saman iplerini çekiyor. Hareket edemezsin: en yakın müttefikine yürütülür ve her {every} sn. bir ona {min} ila {max} hasar verirsin ({level}. seviye bir müttefiğe karşı {mult} katına kadar). Azami sağlığının %{pct} kadarına eşit hasar aldığında veya bir müttefikin etkisini kaldırdığında (Büyü) erken sona erer."
       },
@@ -4723,6 +4784,21 @@ export const tr_TR: EnTranslations = {
         "scoreWard": "Partisyonu söylüyor: bitene kadar hasar almaz. Dize bitmeden ay karolarına çaldıkları sırayla basarak sesini kır. Sırayla yap: bir nota çaldıktan sonra başka bir oyuncunun sonraki doğru notayı çalmasını bekle. Hayatta kalan tek kişi yalnız tamamlayabilir. Dize önce biterse Uyumsuzluk avludaki herkese {min} ile {max} Don hasarı (Kahramanlıkta {heroicMin} ile {heroicMax}) verir.",
         "brokenVoice": "Sesi kırıldı: bu etki bitene kadar {pct}% daha fazla hasar alır.",
         "spentVoice": "Başka bir oyuncu sonraki doğru notayı çalana kadar başka bir ay karosu çalamazsın. Bu etki sürerken karoya basmak yanıtı sıfırlamaz veya sana zarar vermez. Giderilemez. Kendi örneğindeki tek yaşayan oyuncu olduğunda veya Partisyon bittiğinde kalkar."
+      },
+      "riftKit": {
+        "corruption": "Çubuk dolduğunda içinde yırtılır ve dolu kalır; arınana dek her {pulse} sn'de bir seni parçalar. Ekstra Eylem Düğmesi'ndeki Arındır'a bas ve onu temizlemek için {channel} sn kıpırdamadan dur.",
+        "tether": "Yıldırım seni başka bir hedefe bağlıyor: %{pct} daha yavaş hareket edersin. Bağı koparmak için en az {yards} yarda uzaklaş, yoksa sona erdiğinde aşırı yüklenir ve ikinize de çarpar.",
+        "champion": "Meydan okumayı kazandın: yarık patronuna verdiğin hasar %{pct} artar.",
+        "humbled": "Meydan okuma bırakıldı: Durgan'ın sana verdiği hasar {seconds} sn boyunca %{pct} artar.",
+        "scorn": "Bırakılan bir düello onun küçümsemesini besledi: Durgan'ın verdiği tüm hasar dövüşün geri kalanında %{pct} artar. Bırakılan her düello %{per} ekler, en fazla %{max}.",
+        "riftFury": "Yarık efendisini besliyor: verdiği tüm hasar %{pct} artar. Her {every} sn'de bir %{per} daha kazanır.",
+        "riftFuryMax": "Yarık efendisini besliyor: verdiği tüm hasar %{pct} artar, bu onun tam gücüdür.",
+        "frozenHeart": "Bir Donmuş Kalp seni her saniye dondurur. Onu Ekstra Eylem Düğmesi ile {range} yarda içindeki bir müttefike aktar (sana ulaştıktan sonraki ilk {lock} sn içinde olmaz). {hold} sn'den uzun tutarsan herkesin üzerinde parçalanır.",
+        "skeleton": "{seconds} sn boyunca kemiksin: büyülerin ve saldırıların gider, yalnızca kemik çubuğu çalışır. Diriltilmiş yardımcıları Pençele, bir müttefike duvar ör ya da her yerden anında bitirmek için Patlat (Mezarçağıran menzildeyse ona da isabet eder).",
+        "skeletonDivide": "Odanın senin yarın {seconds} sn boyunca kemik: Mezar Gölgelerine yalnızca sen zarar verebilirsin ve Mezarçağıran'a zarar veremezsin. Yarılar yer değiştirmeden önce gölgeleri Pençele, yoksa geride kalan her biri onu iyileştirir.",
+        "boneWall": "Bir kemik duvarı aldığın hasarı emer.",
+        "silkSnare": "İpek üzerine yapışıyor: {seconds} sn boyunca %{pct} daha yavaş hareket edersin. Zhyra ipliklerine dokunan herkesin üzerine atılır, bu yüzden üzerlerinden dikkatle geç.",
+        "heat": "Ocak Isısı {heat} / {max}: hasarın %{pct} artar. Onu Ekstra Eylem Düğmesi ile boşalt. {max} ısıda seni her saniye azami canının %{burn} kadarıyla yakar."
       },
       "bastion": {
         "brineColumn": "Deniz suyu sütununda köklüsün: en fazla {seconds} sn boyunca her {tick} sn'de {min} ile {max} arası Doğa hasarı alırsın. Kırmak için Gelgite Bağlı Müridi kes veya sersemlet.",
@@ -5182,6 +5258,7 @@ export const tr_TR: EnTranslations = {
         "minimap": "Mini Harita",
         "stanceBar": "Duruş Çubuğu",
         "shardpikeBar": "Kıymık Kargısı Çubuğu",
+        "extraAction": "Ekstra Eylem Düğmesi",
         "xpBar": "XP Çubuğu",
         "chat": "Sohbet",
         "actionBarGroup": "Eylem Çubukları",
@@ -5311,9 +5388,9 @@ export const tr_TR: EnTranslations = {
     },
     "riftForge": {
       "title": "Yarık Demirhanesi",
-      "subtitle": "Rift bağlı bantlar",
+      "subtitle": "Yarık Bağlı halkalar",
       "currency": "{name}: {count}",
-      "empty": "Çantalarınızda Riftbound bant yok. Dereceli bir Rift ilk olarak naneli şekeri temizler.",
+      "empty": "Çantanda Yarık Bağlı halka yok. Dereceli bir yarığın ilk temizliği bir tane verir.",
       "wornHint": "Aşınmış. Onu dövmek için donatmayın.",
       "upgradeBtn": "{level} ({cost} özü) öğe seviyesine yükseltme",
       "upgradeMax": "Tamamen yükseltildi",
@@ -5325,9 +5402,9 @@ export const tr_TR: EnTranslations = {
       "noGems": "Çantalarınızda Rift mücevherleri yok",
       "refused": "Demirci bunu reddetti. Riftwright'ta durun ve tekrar deneyin.",
       "reason": {
-        "notFound": "O grup çantanda değil.",
-        "notRiftGear": "Yalnızca Riftbound bandı oluşturulabilir.",
-        "maxUpgrade": "Bu grup tamamen yükseltildi.",
+        "notFound": "O halka çantanda değil.",
+        "notRiftGear": "Yalnızca Yarık Bağlı bir halka dövülebilir.",
+        "maxUpgrade": "Bu halka tamamen yükseltildi.",
         "insufficientEssence": "Yeterli Rift Özü yok.",
         "invalidGem": "Böyle bir Rift mücevheriniz yok.",
         "dead": "Ölüyken bunu yapamazsın.",
@@ -5337,6 +5414,92 @@ export const tr_TR: EnTranslations = {
         "upgrade": "{name} yükseltildi.",
         "socket": "{name}'a bir mücevher yerleştirildi.",
         "socketReplaced": "{name}'a bir mücevher yerleştirildi; {gem} yok edildi."
+      },
+      "band": {
+        "heading": "Yarıkta Dövülmüş Halka",
+        "forgeIntro": "Bir Yarık Çekirdeği ve bir Halka Çerçevesinden Yarıkta Dövülmüş Halka döv.",
+        "coreReady": "Yarık Çekirdeği: hazır",
+        "coreMissing": "Yarık Çekirdeği: eksik. Görevin hakkında Maelis'e sor.",
+        "frameMissing": "Halka Çerçevesi: eksik. Kuyumcular üretir.",
+        "frameOption": "{name}, çanta yuvası {slot}",
+        "frameOptionMasterwork": "{name}, çanta yuvası {slot}, şaheser",
+        "framePickAria": "Kullanılacak Halka Çerçevesi",
+        "forgeBtn": "Halkayı döv",
+        "recover": "{rank} derecesini {core}, bir Halka Çerçevesi ve {fee} Yarık Özü ile geri getir.",
+        "reframeHeading": "Çerçeveyi Değiştir",
+        "markedFrame": "{quality} şaheser (+{amount} Dayanıklılık)",
+        "plainFrame": "{quality} (+{amount} Dayanıklılık)",
+        "frameCompare": "Mevcut Çerçeve: {old}. Yerine gelecek: {next}.",
+        "frameKeeps": "Derecen, mücevherlerin ve büyün halkada kalır.",
+        "loseMark": "Şaheser bonusunu kaybedeceksin.",
+        "loseQuality": "Yeni çerçevenin kalitesi daha düşük.",
+        "replace": "Çerçeveyi Değiştir ({fee} öz)",
+        "rank": "Derece {rank}",
+        "gemCap": "{cap} derecesine kadar mücevher tutar",
+        "consumablesHint": "Her yerleştirme bir Kaş Tokası, her çıkarma bir Çözülme Mührü harcar.",
+        "socketMain": "Ana yuva",
+        "socketSecondary": "İkincil yuva",
+        "socketEmpty": "Boş",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} öz",
+        "insertPickAria": "Yerleştirilecek mücevher",
+        "insertBtn": "Yerleştir",
+        "noFittingGems": "Çantalarında uygun mücevher yok",
+        "removeBtn": "Çıkar ({fee} öz)",
+        "rankUpLine": "{rank} derecesine yükselt: {core} ve {setting} gerekir. {cap} derecesine kadar mücevher tutar.",
+        "rankUpBtn": "Derece yükselt",
+        "rankMax": "En yüksek dereceye ulaşıldı",
+        "transmuteHeading": "Bir mücevheri dönüştür",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Dönüştürülecek mücevher",
+        "transmuteColourAria": "Dönüştürülecek renk",
+        "transmuteColourUnknown": "{colour} (desen öğrenilmedi)",
+        "transmuteFee": "{fee} öz",
+        "transmuteBtn": "Dönüştür",
+        "transmuteNone": "Çantalarında dönüştürülecek Yarık mücevheri yok.",
+        "shopHeading": "Dönüştürme desenleri",
+        "patternPrice": "{price} öz",
+        "patternKnown": "Öğrenildi",
+        "buyBtn": "Satın Al",
+        "colour": {
+          "amber": "Kehribar",
+          "ivory": "Fildişi",
+          "violet": "Mor",
+          "golden": "Altın",
+          "onyx": "Oniks",
+          "crimson": "Kızıl",
+          "azure": "Gök Mavisi",
+          "verdant": "Yeşil"
+        },
+        "reason": {
+          "notFound": "O eşya çantalarında değil.",
+          "invalid": "Demirhane bunu yapamaz.",
+          "noBand": "Yarıkta Dövülmüş Halkan çantalarında olmalı.",
+          "hasBand": "Zaten bir Yarıkta Dövülmüş Halkan var.",
+          "noCore": "Bir Yarık Çekirdeğine ihtiyacın var.",
+          "noFrame": "Bir Halka Çerçevesine ihtiyacın var.",
+          "socketFull": "O yuvada zaten bir mücevher var.",
+          "socketEmpty": "O yuva boş.",
+          "wrongSocket": "O mücevher o yuvaya uymaz.",
+          "gemRankCap": "Halkan henüz o derecede bir mücevher tutamaz.",
+          "noGem": "Böyle bir mücevherin yok.",
+          "noClasp": "Bir Kaş Tokasına ihtiyacın var.",
+          "noSigil": "Bir Çözülme Mührüne ihtiyacın var.",
+          "noSetting": "Bir sonraki derece için Yarık Montürüne ihtiyacın var.",
+          "maxRank": "Halkan zaten en yüksek derecesinde.",
+          "badTransmute": "O mücevher o renge dönüşemez.",
+          "patternUnknown": "O dönüştürme desenini öğrenmedin.",
+          "bagsFull": "Çantaların dolu."
+        },
+        "done": {
+          "forge": "Yarıkta Dövülmüş Halkanı dövdün.",
+          "reframe": "Halka Çerçeven değiştirildi.",
+          "insert": "Yerleştirildi: {gem}.",
+          "remove": "Çıkarıldı: {gem}. Çantalarına geri döndü.",
+          "rankUp": "Halkan artık {rank} derecesinde.",
+          "transmute": "Dönüştürüldü: {gem} ögesi {result} oldu.",
+          "buyPattern": "Satın alındı: {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5353,7 +5516,37 @@ export const tr_TR: EnTranslations = {
       "riftTier": "{tier} dereceli Yarık eşyası",
       "riftUpgrade": "Yarık yükseltmesi {level}/{max}",
       "riftSockets": "Yarık mücevherleri {used}/{total}",
-      "riftGemSocket": "Riftbound grubu için soket bonusu",
+      "riftGemSocket": "Yarık Bağlı halka için yuva bonusu",
+      "bandOfTranscendence": "Aşkınlık Yüzüğü",
+      "riftforgedRank": "{rank} dereceli Yarıkta Dövülmüş Halka",
+      "riftforgedGemCap": "{rank} derecesine kadar mücevher tutar",
+      "riftforgedSocketEmptyMain": "Boş ana yuva",
+      "riftforgedSocketEmptySecondary": "Boş ikincil yuva",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "{rank} dereceli Yarık mücevheri",
+      "riftforgedGemMainSocket": "Bir ana yuvaya takılır",
+      "riftforgedGemSecondarySocket": "Bir ikincil yuvaya takılır",
+      "riftforgedGemBandMin": "Yarık Demirhanesi'nde {rank} ya da daha yüksek dereceli bir Yarıkta Dövülmüş Halkaya yerleştirilir",
+      "riftforgedGemBandOnlyS": "Yarık Demirhanesi'nde S dereceli bir Yarıkta Dövülmüş Halkaya yerleştirilir",
+      "riftforgedGemLegacyBand": "Aynı bonus için Yarık Bağlı bir halkaya da takılır",
+      "riftforgedOnePerCharacter": "Karakter başına bir tane",
+      "riftforgedCoreUse": "{rank} dereceli bir Yarıkta Dövülmüş Halka yapmak için Yarık Demirhanesi'nde bir Halka Çerçevesi ile birlikte döv",
+      "riftforgedCoreSource": "Bu Çekirdeği kazanmak için Maelis'in {rank} dereceli Yarık yarışı görevini tamamla.",
+      "riftforgedUpgradeCore": "Halkanı {rank} derecesine yükseltmek için Yarık Demirhanesi'nde şununla birleştir: {setting}.",
+      "riftforgedRecovery": "Kaybolan {rank} dereceli bir halkayı geri getirmek için bu Çekirdeği, bir Halka Çerçevesini ve {fee} Yarık Özünü Demirhaneye getir.",
+      "riftforgedReplace": "Mevcut bir halkanın Çerçevesini {fee} Yarık Özü karşılığında değiştir. Hem kalite hem şaheser damgası yeni Çerçeveden gelir.",
+      "riftforgedNeedsCore": "Ayrıca Yarık Ustası'nın görevinden gelen şu eşyayı tüketir: {core}.",
+      "riftforgedFrameUse": "{rank} dereceli bir Yarıkta Dövülmüş Halka yapmak için Yarık Demirhanesi'nde bir Yarık Çekirdeği ile birlikte döv",
+      "riftforgedFrameCarry": "Halka bu Çerçevenin şaheser damgasını ve kalitesini korur. Şaheser damgası {value} Dayanıklılık ekler.",
+      "riftforgedSettingUse": "Yarık Demirhanesi'nde Yarıkta Dövülmüş Halkanı {from} derecesinden {to} derecesine yükseltir",
+      "riftforgedSettingResult": "Halka {value} Dayanıklılık kazanır, {cap} derecesine kadar mücevher tutar ve yerleştirilmiş mücevherlerini korur",
+      "riftforgedClaspUse": "Yarık Demirhanesi'nde Yarıkta Dövülmüş Halkana bir mücevher yerleştirmek için harcanır",
+      "riftforgedSigilUse": "Yarık Demirhanesi'nde Yarıkta Dövülmüş Halkandan bir mücevheri çıkarmak için harcanır. Mücevher çantalarına geri döner.",
+      "riftforgedEssenceFee": "Her kullanım ayrıca mücevherin derecesine göre {min} ile {max} arası Yarık Özü tutar",
+      "riftforgedPatternUse": "Kullan: Yarık Demirhanesi'nde bir Yarık mücevherini aynı derecede {colour} bir mücevhere dönüştürmeyi öğretir",
+      "riftforgedPatternRequires": "Öğrenmek için Mücevher İşleme gerekir. Bir kez öğrenildiğinde sonsuza dek çalışır.",
+      "riftforgedPatternNoLowRank": "D ve C dereceli mücevherler şuna dönüşemez: {colour}",
+      "riftforgedTransmuteFee": "Her dönüştürme, mücevherin derecesine göre {min} ile {max} arası Yarık Özü tutar",
       "statEnchanted": "+{value} {stat} (Büyülü)",
       "enchantedFallback": "Büyülü",
       "partyTradeWindow": "Bu eşyayı, düşüşünü paylaşan oyunculara önümüzdeki {time} boyunca takas edebilirsin. Kuşanmak takas penceresini sona erdirir.",
@@ -6446,6 +6639,7 @@ export const tr_TR: EnTranslations = {
       "toolEffectRechargeFull": "{effect} zaten tam şarjlı.",
       "toolEffectRechargeToolCapped": "{effect} etkisini daha fazla şarj etmek için daha iyi bir {profession} aleti taşıyın.",
       "toolEffectRechargeMaterials": "{effect} şarjı için {material} x{count} gerekir.",
+      "toolEffectRechargeLocked": "{effect} yeniden doldurmak için {material} x{count} gerekir, ancak kopyaların kilitli. Çantalarında kilitlerini aç.",
       "craftingProgress": "Üretim yapıyorsun: {total}sn üzerinden {remaining}sn kaldı.",
       "disenchantingProgress": "Büyü bozuyorsun: {total}sn üzerinden {remaining}sn kaldı.",
       "enchantingProgress": "Büyülüyorsun: {total}sn üzerinden {remaining}sn kaldı.",
@@ -6701,7 +6895,7 @@ export const tr_TR: EnTranslations = {
       "sameEnchant": "O eşyada zaten bu büyü var.",
       "notPerfected": "Bu büyüyü yalnızca Kusursuzlaştırılmış bir eşya taşıyabilir.",
       "enchantSkillTooLow": "Büyüleme becerin bu büyü için çok düşük.",
-      "riftGear": "Riftbound grupları efsunları değil, Rift mücevherlerini alır.",
+      "riftGear": "Yarık Bağlı halkalar efsun değil, Yarık mücevheri alır.",
       "replaceTag": "{enchant} yerine geçer",
       "sameEnchantTag": "Zaten uygulandı",
       "plainTag": "Büyüsüz",
@@ -6921,10 +7115,10 @@ export const tr_TR: EnTranslations = {
       "roleHealer": "İyileştirici",
       "roleDps": "Hasar",
       "freeRoles": "Her rol kabul edilir",
-      "lockoutDaily": "Son canavarla günlük kilitlenme",
-      "lockoutWeekly": "Her boss için haftalık lokavt",
-      "lockoutNone": "Kilitlenme yok",
-      "lockedFor": "Yaklaşık {minutes} dakika kilitli",
+      "lockoutDaily": "Son patronda günlük ganimet kilidi",
+      "lockoutWeekly": "Her patronda haftalık ganimet kilidi",
+      "lockoutNone": "Ganimet kilidi yok",
+      "lockedFor": "Yaklaşık {minutes} dakika ganimet kilitli",
       "attunement": "Uyum gerektirir: {quest}",
       "heroicMarks": "Heroik İşaretler: oyuncu başına {count}",
       "entrance": "Giriş: {zone}",
@@ -9690,6 +9884,7 @@ export const tr_TR: EnTranslations = {
       "frameGroups": "{trackers} görevleri, işleri, riftleri, delveleri, toplama hedeflerini ve Hazine izlemesini birleştirebilir. {auras} Hedef noktalarını ve altı aura izini birleştirebilir. Her grubu Çerçeveler Ayarları'nda etkinleştirin ya da her çerçeveyi ayrı olarak taşımak için kapalı bırakın. {tot} kaynağı çubuğu içerir. {focus} üç bağımsız taşınabilir hedef içerir: Shift+F1 ile Shift+F3 tayin; Ctrl+F1 ile Ctrl+F3 seçin. Hasar ya da tehdit ölçüsünü düğmelerinin dışında herhangi bir yere sürükleyin ve taşınması için kenarlarını sürükleyin, çerçeveler kilitli iken de olsa. Çerçeveler kilitli değilken, Çerçeveleri Göster ya da Gizle kendi gruplanmış menüsü vardır. Kilitli olmayan çerçeve için sağ tıkla Sıfırla boyutu ya da Çerçeve Seçenekleri. Arabirim > Çerçeveler da Çerçeveler Ayarları ve daraltılabilir Puan Çerçevesi Seçenekleri içerir. Hedefin Hedefini Hedefe Kilitle, bu çerçeveleri birlikte tutar. Hedefin Hedefini ayrı olarak taşıyacak şekilde kapatın; geri açmak daha sonra için ayrı konumu saklar. Atanmış odak çerçeveleri kurulum denetimleri saklar; sağ tıkla ve Odak Ayarı'nı seç düzeltmek için. Mouseover dökme da odak çerçevelerde çalışır.",
       "framesGovernedTalkingHead": "Çerçeveleri Düzenle, NPC görüş alanınızın dışındayken bir NPC'nin konuşulan hattını taşıyan Diyalog panelini de gevşetir; gevşekken isim çipini takar.",
       "framesGovernedShardpike": "Çerçeveleri Düzenle, Kıymık Kargısı çubuğunu da serbest bırakır. Bu, yalnızca kargıyı taşırken eylem çubuklarının yanında görünen kısa görev aracı eylem sırasıdır. Serbestken ad etiketini taşır; böylece savaş sırasında değil, öncesinde yerleştirebilirsin.",
+      "framesGovernedExtraAction": "Çerçeveleri Düzenle, Ekstra Eylem Düğmesi'ni de gevşetir: bir patron dövüşünün sana tek bir iş için verebileceği o büyük düğme (ölümcül bir laneti temizlemek gibi). Yalnızca dövüş onu verdiği sürece döküm çubuğunun üzerinde görünür ve gevşekken isim çipini taşır, böylece çekişten önce onu ellerinin zaten olduğu yere yerleştirebilirsin.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Çerçeveleri Düzenle, Gölge rahibinin Kasvet Öşrü ve Öşür Bombası madalyonunu da taşımana izin verir.",
       "framesGovernedResourceAndHill": "Çerçeveler sekmesinde Kaynak Çubuğunu Ayır seçeneğini açtığında Çerçeveleri Düzenle, kaynak çubuğunun kilidini de açar. Böylece mana, enerji veya öfke çubuğunu bağımsız olarak istediğin yere yerleştirebilirsin. Aynı sekmedeki Kaynak Çubuğu Genişliği ve Kaynak Çubuğu Yüksekliği boyutunu ayarlar. Çerçeveleri Düzenle, Tepede Kral çubuğunun kilidini de açar. Bu sekmedeki Tepede Kral Arka Plan Opaklığı, yazı net kalırken paneli saydamlaştırır.",
@@ -9908,8 +10103,8 @@ export const tr_TR: EnTranslations = {
       "renownDef": "Yiğitliklerinin topladığı ömür boyu puan. Yalnızca yükselir ve diyar, sıralamalarını Lider Tablosu'nda tutar.",
       "heroicTerm": "Kahramanca",
       "heroicDef": "Bir zindanın ya da akının daha zorlu sürümü; donanımlı son oyun grupları için ayarlanmış. Kahramanca şefler yükseltilmiş ganimet düşürür ve son şef Kahramanca Nişanları öder.",
-      "lockoutTerm": "Kilitlenme",
-      "lockoutDef": "En büyük tekrarlanabilir ödüllere konan günlük bir sınır. Her kahramanca zindan günde bir temizleme öder, akın normali ve kahramancayı ayrı ayrı izler ve bir dünya şefini yağmalamak seninkini başlatır. Temizlenmiş beş oyunculu bir sefer kendi grubuna açık kalır; kilitli akın kapısı sıfırlanmaya dek yeniden açılmaz.",
+      "lockoutTerm": "Ganimet kilidi",
+      "lockoutDef": "En büyük tekrarlanabilir ödüllerin sana ne sıklıkla düştüğüne konan bir sınır. Her kahramanca zindan sana günde bir ganimetli temizlik verir, her akın normali ve kahramancayı ayrı ayrı izler ve bir dünya şefini yağmalamak seninkini başlatır. Ganimet kilidi kapıyı asla kapatmaz: bir sefere yine de yardımcı olarak katılıp hiçbir eşya için zar atmadan öldürme hakkı kazanabilirsin ve o öldürüşte hâlâ ganimet alabilen biri olduğunda son patronun altınını da paylaşırsın.",
       "restedTerm": "Dinlenmiş",
       "restedDef": "Karakterinin bir handa, dövüş dışında dinlenirken biriktirdiği bonus tecrübe. Havuz tükenene dek sonraki öldürmelerin ekstra tecrübe kazanır.",
       "petBarTerm": "Evcil çubuğu",
@@ -10462,7 +10657,7 @@ export const tr_TR: EnTranslations = {
       "heroicHowBody": "Grubun instance'ı üstlenmeden önce zorluğu seç: /dungeon heroic yaz ya da kendi portre menünden Zindan Zorluğunu Ayarla'yı seç. Tek başınayken onu sen ayarlarsın; grupta bunu yalnızca lider yapabilir ve seçim herkesi kapsar ve kapıda kilitlenir, böylece bir sefer neyle üstlenildiyse o olarak kalır.",
       "heroicRewardsTitle": "Kahramanca Nişanları ve yükseltilmiş ganimetler",
       "heroicRewardsBody": "Kahramanca patronlar bildiğin ganimeti düşürür, yükseltilmiş ve ipucunda Kahramanca olarak işaretli, ve her seferin son patronu başka hiçbir yerde bulunmayan epikler ekler. O son öldürüş ayrıca her katılımcıya Kahramanca Nişan bırakır: Highwatch'ta levazımcı Vex'te harcanan bir para birimi; onun tezgâhı, kahramanca derinliklerin kanıtından başka hiçbir şeyin satın alamayacağı yüzükler ve kolye uçlarıyla dolu bir raftır.",
-      "heroicLockoutBody": "Normal zindanlar gün boyu gezilebilir. Kahramanca sabır ister: son patronun ölümü seferdeki herkesi o zindanın günde tek bir kahramanca temizliğiyle sınırlar ve akın her zorluk için ayrı bir günlük kilit tutar. Canlı bir diyarda tüm günlük kilitler diyarın kendi gecelik sıfırlama saatinde birlikte düşer, dolayısıyla o saatten hemen önce alınan bir temizlik ile hemen sonra alınan biri iki ayrı güne düşer; bunun yerine tarayıcında çevrimdışı oyna, kilit basitçe kendi öldürüşünden bir gün sonra sona erer. Halihazırda temizlenmiş beş kişilik bir sefer, kendi grubuna ceset koşuları ve ganimet için açık kalır, böylece kimse orada kazandığından mahrum kalmaz. Akın daha katıdır: öldürüşü seni bir kez kilitledi mi kapı sıfırlamaya dek kapalı kalır ve içeri dönmenin tek yolu, tam da kendisini kilitleyen o seferde düşmüş birinin ceset koşusudur, dolayısıyla dışarı çıkan canlı bir akıncı o gün için dışarı çıkmıştır. Arenayı terk etmeden önce ganimetini topla. Bu kilitlerin her biri onu kazanan karaktere aittir, dolayısıyla ana karakterindeki bir temizlik diğer karakterlerini serbest bırakır.",
+      "heroicLockoutBody": "Normal zindanlar gün boyu gezilebilir. Kahramanca sabır ister: son patronun ölümü seferdeki herkese o kahramanca zindan için o güne ait bir ganimet kilidi verir ve her akın, akına göre günlük ya da haftalık olmak üzere, her zorluk için ayrı bir ganimet kilidi tutar. Canlı bir diyarda tüm günlük ganimet kilitleri diyarın kendi gecelik sıfırlama saatinde birlikte düşer, dolayısıyla o saatten hemen önce alınan bir temizlik ile hemen sonra alınan biri iki ayrı güne düşer; bunun yerine tarayıcında çevrimdışı oyna, ganimet kilidi basitçe kendi öldürüşünden bir gün sonra sona erer. Ganimet kilidi kapıyı asla kapatmaz. Herhangi bir grupla yardımcı olarak yeniden içeri gir; onların yanında savaşır ve öldürme hakkı kazanırsın, ancak kilidin kalkana dek hiçbir eşya için zar atamazsın. Hâlâ ganimet alabilen bir oyuncunun seferi son patrona kadar tamamlamasına yardım edersen o öldürüşün altınını da paylaşırsın; yalnızca yardımcılardan oluşan bir grup öldürüşten hiçbir şey kazanmaz ve düşen eşyalar, onlar için hâlâ zar atabilen oyunculara göre ayarlanır. Bu ganimet kilitlerinin her biri onu kazanan karaktere aittir, dolayısıyla ana karakterindeki bir temizlik diğer karakterlerini serbest bırakır.",
       "resetTitle": "Örneklerini sıfırlama",
       "resetBody": "Sahiplenilmiş boş örnekler kendiliğinden bırakılmadan önce bir süre kalır. Grup lideri bunları hemen bırakabilir: kendi portre menüsünde Tüm Instance'ları Sıfırla seçeneğini seç veya /dungeon reset yaz; sonraki sefer mevcut zorlukta baştan başlar. Zorluğu değiştirmek de eski zorluktaki örnekleri bırakır. Sıfırlama yalnızca içeride canlı ya da düşmüş kimse kalmadığında ve her ceset tamamen yağmalandığında çalışır. Kilidi asla kısaltmaz: kilitli Kahramanlık örneği veya akın kendi sıfırlamasına kadar kilitli kalır ve sıfırlamalar arasında kısa bir bekleme süresi vardır. Kapıya yanlış zorlukta gelirsen oyun sefer başlamadan bildirir. Akın da aynı şekilde sıfırlanır; kendi kilit ve cesede dönüş kuralları geçerlidir. Akın zorluğu değiştirilirken bekleme süresi atlanır: yanlış zorluk seçildiyse veya Kahramanlık aşılamadıysa hemen geri dönülebilir, çünkü tekrarları kendi kilidi sınırlar.",
       "templeLoreTitle": "Boğulmuş Tapınak, biraz daha derinde",
@@ -10496,9 +10691,9 @@ export const tr_TR: EnTranslations = {
       "raceHeading": "İlk temizlik için yarış",
       "raceBody": "Diyardaki her grup aynı Yarığa aynı anda saldırabilir, her biri kendi kopyasında, ve yalnızca diptekini ilk deviren onu mühürler. Bir grup kazandığında diyar onların adlarını ve sürelerini duyar, ve giriş yolu ardlarından kapanır. Yarışı kaybetmek koşunu bitirmez: kopyan açık kalır, diptekini yine de sen devirirsin ve yine de kendi gücünle dışarı yürürsün. Sana mal olan şey, onu temizlemenin ödeyeceği her şeydir. Patron, ikinci gelen grup için hiçbir şey bırakmaz, bu yüzden eve taşıdığın şey yalnızca inişte canavarlardan düşenlerdir, ondan fazlası değil. Yiğitlikler Kitabı temizliği yine de sayar, çünkü diptekini gerçekten sen devirdin. Bu, seni yenen insanların yüzünü hiç görmeden kaybedebileceğin oyundaki tek yarıştır.",
       "rewardsHeading": "Dışarı ne çıkarırsın",
-      "rewardsBody": "Ödeyen şey bir Yarığı yalnızca atlatmak değil, onu mühürlemektir. Yarığı ilk sen devirirsen, derecesinin yanında durduğu kopya alanlı içerik gibi öder, bu yüzden daha zor dereceler daha zor koşuya değer. Mühürlemek ayrıca orada bulunan herkesin eline, sınıfının rolüne göre kesilmiş ve sana özel bir Yarık Bağlı halka koyar, çantalarına da üstüne Yarık Özü bırakır, daha zor derecelerde bunun üstüne Yarık Mücevherleri de eklenir. Eve giden yolun yanı sıra, diptekinin bıraktığı mühürlü bir zulayı grubun, mağara sandıklarından bildiğin aynı Maşa Yolu kilit açma yöntemiyle ekstra ganimet için açabilir, bu yüzden temiz ve sabırlı bir iş, acele edilmiş birinden daha iyi öder. Bunların hiçbiri ikinci gelen bir gruba ulaşmaz: kaybedilen bir yarış sana yalnızca inişte canavarlardan düşenleri bırakır. Yiğitlikler Kitabı bir istisnadır ve temizliğini her hâlükârda sayar; ilk Yarığını kapatman için bir yiğitlik, bir S dereceli olanı devirmen için bir başkası vardır.",
+      "rewardsBody": "Ödeyen şey bir Yarığı yalnızca atlatmak değil, onu mühürlemektir. Yarığı ilk sen devirirsen, derecesinin yanında durduğu kopya alanlı içerik gibi öder, bu yüzden daha zor dereceler daha zor koşuya değer. Her kazanan Yarık Özü ve yarık mücevherleri için bir şans elde eder. Patron bazen cesedinde bir dönüşüm deseni ya da hazinesinden bir parça bırakır. Eve giden yolun yanı sıra, diptekinin bıraktığı mühürlü bir zulayı grubun, mağara sandıklarından bildiğin aynı Maşa Yolu kilit açma yöntemiyle ekstra ganimet için açabilir, bu yüzden temiz ve sabırlı bir iş, acele edilmiş birinden daha iyi öder. Bunların hiçbiri ikinci gelen bir gruba ulaşmaz: kaybedilen bir yarış sana yalnızca inişte canavarlardan düşenleri bırakır. Yiğitlikler Kitabı bir istisnadır ve temizliğini her hâlükârda sayar; ilk Yarığını kapatman için bir yiğitlik, bir S dereceli olanı devirmen için bir başkası vardır.",
       "forgeHeading": "Rift Demirhanesi",
-      "forgeBody": "İlk sırada yer alan açık naneli grup, onu aldığınızda bitmemiş demektir. Gullhaven kıyısında, Breach Scholar'ın yanında, Farshore'deki Watch Meadow'da bir demir ocağı tutan Riftwright Maelis, eşya seviyesini her seferinde bir adım yükseltecek ve yarıkların bıraktığı renkli mücevherleri, her biri bir savaş puanı olan yuvalarına yerleştirecek. Tam bir grup, en eskisinin yerine yeni bir mücevher alır, böylece onu daha sonra yeniden ayarlayabilirsiniz. Bunların tümü, Rift Essence ve Rift gemleri ile ödenir; bu, Rift boss'larından düşen ve serbestçe ticareti yapılan dövme para birimidir, böylece bir arkadaşınız size eksik olduğunuz özü verebilir. Ona götürmeden önce bandı çıkarın: Çantanızda ne varsa çalışıyor ve siz onun demirhanesinin önünde durmadığınız sürece hiçbir şey yapmıyor.",
+      "forgeBody": "20. seviyede, Uzak Kıyı'da, Gullhaven'dan kıyı boyunca yukarıdaki Nöbet Çayırı'nda Yarık yazarı Maelis ile konuş. Görevini al, C dereceli bir yarık yarışını kazan ve bir Yarık Çekirdeği için geri dön. Yarıkta Dövülmüş Halkanı dövmek için bir kuyumcudan Halka Çerçevesi getir. Her yükseltme, bir sonraki yarış görevinden bir Çekirdek ve bir hattattan uygun bir Yarık Montürü gerektirir. Efsanevi Aşkınlık Yüzüğü, seni Demirhaneye geri götüren Yarık Yürüyüşü'nü verir. Maelis Çerçeveni değiştirebilir ya da kaybettiğin bir halkayı eski derecesinde geri kazanmana yardım edebilir. Her halkanın dört yuvası vardır: ikisi ana nitelik mücevherleri, ikisi savaş puanı mücevherleri için. Yarık mücevherleri yarık yarışlarını kazanarak elde edilir, dereceleri Çatlak'tan Aşkın'a kadar uzanır ve serbestçe takas edilir. Bir mücevher yerleştirmek bir Kaş Tokası, geri çıkarmak bir Çözülme Mührü harcar; buna mücevherin derecesine bağlı bir Yarık Özü ücreti eklenir. Bir dönüşüm desenini öğrendiğinde bir mücevheri o desenin rengine dönüştürebilir. Halka yalnızca senindir, karakter başına bir tane. Eski Yarık Bağlı halkalar hâlâ çalışır ve hâlâ üç özgün mücevheri alır. Halkayı ona götürmeden önce çıkar: o çantanda olanla çalışır ve sen onun demirhanesinin önünde durmadıkça hiçbir şey yapmaz.",
       "trackerHeading": "Ekranındaki takipçi",
       "trackerBody": "İçerideyken, ekranındaki küçük bir şerit seni yönlendirir: kaç kattan hangisinde olduğunu ve canlı bir geri sayımı gösterir. O geri sayımı dikkatle oku, çünkü tükenen şey koşun değildir. Tükenen, dünyadaki dönüş girişidir. Bir kez içeri girdikten sonra, grubun Yarığı ne kadar sürerse sürsün kendi hızında oynar, ama o saat sıfıra ulaştığında giriş yolu herkes için kaybolur, bu yüzden süre bitimine yakın dışarı adım atmayı iki kez düşün."
     },
@@ -10816,7 +11011,7 @@ export const tr_TR: EnTranslations = {
       "uniqueTitle": "Eşsiz Kuşanım: türünden yalnızca bir efsanevi",
       "uniqueBody": "Efsanevi eşyalar eşsiz kuşanımdır: karakterin, belirli bir efsanevi eşyanın aynı anda yalnızca bir kopyasını kuşanabilir ve onun kahramanca sürümü de aynı eşya sayılır. İkinci bir kopya çantalarında, bankada ya da pazarda durabilir, ama ikisini birden kuşanmaya çalışmak reddedilir; eşyanın bilgi kutusunda da altın renkli bir Eşsiz Kuşanım etiketi bulunur, böylece ikisi etrafında bir yapı kurmadan önce kuralı görebilirsin.",
       "masterwroughtTitle": "Usta İşçilik: üretilmiş zirve",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "En iyi üretilmiş teçhizat, ipucu kutusunda altın renkli Benzersiz Kuşanılmış: Usta İşçilik etiketini taşır. Bu parçalar üretim mesleklerinin zirvesidir; usta zanaatkârlar tarafından nadir malzemelerden yapılır, açık piyasada serbestçe alınıp satılır ve en derin zindanların hazinelerinin yanında yer alır. Etiket ortak tek bir aile kuralıdır: bir karakter, hangi zanaattan gelirse gelsin aynı anda en fazla iki Usta İşçilik parçası kuşanabilir, bu yüzden yapına en iyi hizmet edecekleri iki yuvayı seç.",
       "masterwroughtBodyLegendary": "En iyi üretilmiş teçhizat, araç ipucunda altın renkli Benzersiz Kuşanılmış: Usta İşçilik etiketi taşır. Bu parçalar zanaat mesleklerinin zirvesidir; usta zanaatkârlar tarafından nadir malzemelerden yapılır, açık pazarda serbestçe alınıp satılır ve en derin zindanların hazinelerinin yanında durur. Etiket tek bir ortak aile kuralını gösterir: bir karakter, hangi zanaattan geldiklerine bakılmaksızın aynı anda en fazla iki Usta İşçilik parçası giyebilir. Bu yüzden yapınıza en iyi hizmet eden iki yuvayı seçin. Kural, ailenin en üstünde bir sınır daha koyar: bir Usta İşçilik parçasını Kusursuzlaştırmış olan kişi onu kendi seçtiği adla efsaneviye yükseltebilir. Meslekler sayfası bu zinciri bütünüyle anlatır ve karakter iki parçası arasında en fazla bir efsanevi Usta İşçilik taşıyabilir.",
       "setsTitle": "Takımlar ve takım bonusları",
       "setsBody": "Bazı zırhlar eşleşen ailelerle gelir; tek bir bütün gibi görünmek ve dövüşmek üzere biçilmiş birkaç parça. Bir ailenin yeterince parçasını aynı anda giy, set uyanır ve her parçanın kendi değerlerinin üstüne bonuslar verir, ne kadar çok parça giyersen o kadar güçlenir. Böyle ailelerden birkaçı sen seviye atlarken imrenilen ganimet olarak ortaya çıkar, en büyükleri ise seviye tavanına yakın en çetin grup içeriğinden gelir, dolayısıyla tam bir setin peşine düşmek klasik bir oyun sonu hedefidir. Diğer oyunculara karşı dövüşün kendi eşleşen aileleri vardır, Onur ile parça parça satın alınır; ganimet ailelerinden farklı parça sayılarında uyanırlar ve bonusları yalnızca düşman başka bir oyuncuyken karşılık verir.",
@@ -10840,7 +11035,7 @@ export const tr_TR: EnTranslations = {
       "bagsSort": "Çıkın dağıldığında, çanta penceresindeki Sırala düğmesi onu tek basışta toparlar. Aynı şeyin yarım yığınları birleştirilir ve her şey okunabilir bir düzende yeniden dizilir: önce silahlar ve zırhlar, sonra çantalar, sarf malzemeleri, aletler ve binekler, ardından her ince kademenin sade versiyonunun yanına oturduğu üretim malzemeleri, sonra görev eşyaları, en sonda ise ne satacağınızı bir bakışta görebilmeniz için gri hurdalar. Hiçbir şey asla yaratılmaz ya da kaybolmaz, yalnızca yeniden düzenlenir, bu yüzden basmak her zaman güvenlidir.",
       "requiredLevelBody": "Bazı parçalar ayrıca ipucu kutusunda gösterilen bir gerekli seviye taşır. Böyle bir parçayı herhangi bir seviyede yağmalayabilir, satın alabilir ya da elinize verilebilir, ama oraya ulaşana kadar kuşanamazsınız. Gereklilik yalnızca rengine değil, parçanın nereden geldiğine bağlıdır, bu yüzden kendi seviyenizde kazandığınız bir ender parça genellikle hemen kuşanılabilirken, çok daha yukarıdan gelen bir armağan siz yetişene kadar çantalarınızda bekler.",
       "sourcesHonor": "Onur, diğer oyuncularla dövüşmenin karşılığıdır ve onur levazımcıları, Doğudere'deki ÖFKE ile Highwatch'taki Savaş Mareşali Draven Kole, yalnızca Onur'un satın alabildiği Harp mağazalarını tutar: hiçbir para tüccarının taşımadığı bütün zırh aileleri, takılar ve silahlar. Onurun kendisinin nasıl kazanıldığını Arena sayfası anlatır.",
-      "sourcesRifts": "Seviye sınırına ulaştığınızda yarıklar bir kaynak daha ekler ve bir yarık bir yarıştır: onu ilk temizleyen grup ödüllerini kazanır. O ilk temizlik, koşunun geride bıraktığı her şeyin üzerine, sınıf rolünüze göre kesilmiş bir Yarık Bağlı halka, dünyada başka hiçbir yerde bulamayacağınız bir yüzük dahil, teçhizat da öder. İkinci biten bir grup yine de kendi koşusunu bitirir ve temizliğin hakkını korur; kaybettiği yalnızca ilk temizlik ödülleridir. Yarışın kendisini Yarıklar sayfası anlatır.",
+      "sourcesRifts": "Seviye sınırına ulaştığınızda yarıklar bir kaynak daha ekler ve bir yarık bir yarıştır: onu ilk temizleyen grup ödüllerini kazanır. Yarıştan önce Yarık yazarı Maelis'ten bir sınav kabul edin. Gereken derecede kazanın ve Yarıkta Dövülmüş Halkanızı dövmek ya da yükseltmek için bir Çekirdek almak üzere ona dönün. İkinci biten bir grup yine de kendi koşusunu bitirir ve temizliğin hakkını korur; kaybettiği yalnızca ilk temizlik ödülleridir. Yarışın kendisini Yarıklar sayfası anlatır.",
       "bindOnTradeBody": "Aynı fikrin daha yumuşak bir hali de vardır: bazı şeyler takasla bağlanır, yani tam olarak bir kez el değiştirebilir ve sonra onu alan kişiye ait olur. Komisyonla yapılmış üretilmiş bir parça, üretici onu teslim ettiğinde bağlanır. Bu kurala tabi bir kopya asla pazara ya da postaya, yani anonim olan yerlere binmez; yalnızca yüz yüze geçer ya da hiç geçmez, ve bir kez geçtiğinde bağlanmış olur. İpucu kutusu bir parçanın hangi kuralı izlediğini söyler, bu yüzden yeniden satmayı planlamadan önce kontrol edin.",
       "cosmeticsWeapons": "Silah görünümleri üçüncü bir hattır ve neyi taşıdığınızı değiştirir, onu kim taşıdığını değil. Bir görünüm bir silah türünü yeniden boyar, böylece görünüm kuşandığınız kılıç, asa ya da yay hangisiyse onu izler ve silahın niteliklerine, menziline ya da hızına asla dokunmaz. Görünümler tek bir karakter yerine tüm hesabınız için açılır ve her şey gibi kendi enderlik kademeleriyle gelen koleksiyonlar hâlinde bulunur. Dünyada bulunmak yerine Cephanelik'in sezonluk koleksiyonlarında sunulurlar ve onları görünüş satırından değil, yine silah türü başına bir tane olmak üzere Cephanelik'ten ayarlarsınız. Yanınızda duran herkes kuşandığınız görünümü görür.",
       "soulboundBodyBound": "Birkaç özel ödül ruha bağlıdır, onları kazandığınız andan itibaren karakterinize bağlanır. Ruha bağlı bir eşya takas edilemez, postalanamaz, bir satıcıya satılamaz ya da pazara ilan edilemez; yalnızca ve yalnızca sizindir. Bu, Kahramanca Nişanları gibi ödül jetonlarını korur ve Onur ile satın alınan her Harp teçhizatı parçasını kapsar, bu yüzden oyuncuya karşı oyuncu bir kit yalnızca onu kazanan karakter tarafından giyilir. Dünyadan kazandığınız teçhizatın çoğu ise hâlâ serbestçe takas etmeniz, satmanız ya da paylaşmanız için sizindir."
@@ -10881,9 +11076,9 @@ export const tr_TR: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Zinciri üç ortak malzeme besler. Wyrmfall Çekirdeği takas edilebilir katalizördür: en derin son oyunun her son zaferi, kaynak başına günde bir kez, ödülü kendisine yazılan karaktere 1 ile 3 çekirdek verir; en yüksek yarık geçişleri aynı günlük saatte kendi sabit sayısını öder ve Kahramanlık Levazım Sorumlusu kötü şansı telafi etmek için birini 12 Kahramanlık Markına satar. Çekirdekler serbestçe takas edilir. Yarılmış Öz ruh bağlıdır ve tek kaynağı parçalamadır: herhangi bir karakter, meslek gerekmeksizin, herhangi bir baskından ve iki zorluktan birinden kazanılmış destansı bir teçhizat parçasını parçalayabilir; işlem, teçhizatın kendisini bedel olarak harcayıp tam bir öz verir. Ustanın Koru da ruh bağlıdır ve zincirin saatidir: karakter başına haftada bir kez, haftanın uygun ilk son oyun tamamlanmasında verilir. Kaçırılan hafta kaybolmaz; korlar birikir ve sonraki tamamlamada ödenir.",
       "perfectingHeading": "Kusursuzlaştırma ve turuncu terfi",
-      "crucibleCollectionsBody": "On bir Pota koleksiyonunun her biri kendi doğal zırh ve rol profilinde göğüs, bel ve ayak parçası sunar. Herhangi iki parça, Kusursuzlaştırmadan önce bile tek set bonusunu etkinleştirir; üç parça bonusu yoktur. Her eşya 35 eşya seviyesinde başlar ve 3 Son Alev Çekirdeği ile sıradan yüksek kalite toplama malzemelerine mal olur; bir çift, isteğe bağlı kılavuz alımından önce altı çekirdek ister. Temel üretimde Wyrmfall Çekirdeği, günlük ara üretim veya Ustanın Koru gerekmez. Dördüncü kademede Kusursuzlaştırma ana istatistik bütçesini eşya seviyesi 38’e çıkarır; Kusursuzlaştırma, temel ekipmanı edinmek ve giymekten bağımsız kendi haftalık Koru ilerlemesini izler.\n\nUygun üretim istasyonunda, beceri 125 ile, canlı, boşta ve savaş dışında aynı koleksiyondan iki kopya arasındaki Kusursuzlaştırma kademelerini değiştirebilirsiniz. Kademeler kopyalanmaz, takas edilir ve her yuva kendi Kusursuzlaştırılmış istatistik bonusunu uygular. Değişimin malzeme maliyeti veya bekleme süresi yoktur. İki kopya da size bağlanır; kendi adları, büyüleri ve üretici işaretleri ilk eşyalarında kalır.",
+      "crucibleCollectionsBody": "On bir Pota koleksiyonunun her biri kendi doğal zırh ve rol profilinde göğüs, bel ve ayak parçası sunar. Herhangi iki parça, Kusursuzlaştırmadan önce bile tek set bonusunu etkinleştirir; üç parça bonusu yoktur. Her eşya 35 eşya seviyesinde başlar ve 3 Son Alev Çekirdeği ile sıradan yüksek kalite toplama malzemelerine mal olur; bir çift, isteğe bağlı kılavuz alımından önce altı çekirdek ister. Temel üretimde Wyrmfall Çekirdeği, günlük ara üretim veya Ustanın Koru gerekmez. Dördüncü kademede Kusursuzlaştırma parçanın tamamını eşya seviyesi 41’e çıkarır: ana istatistikleri, puanları, zırhı ve Büyü Gücü ya da İyileştirme Gücü o eşya seviyesine yükselir. Kusursuzlaştırma, temel ekipmanı edinmek ve giymekten bağımsız kendi haftalık Koru ilerlemesini izler.\n\nUygun üretim istasyonunda, beceri 125 ile, canlı, boşta ve savaş dışında aynı koleksiyondan iki kopya arasındaki Kusursuzlaştırma kademelerini değiştirebilirsiniz. Kademeler kopyalanmaz, takas edilir ve her yuva kendi Kusursuzlaştırılmış istatistik bonusunu uygular. Değişimin malzeme maliyeti veya bekleme süresi yoktur. İki kopya da size bağlanır; kendi adları, büyüleri ve üretici işaretleri ilk eşyalarında kalır.",
       "perfectingBody": "Bitmiş bir zirve parçası hikâyesinin sonu değildir. Onu yapan meslekte 125 becerisi olan sahibi, parçayı Kusursuzlaştırmanın dört kademesi boyunca yükseltebilir. Her deneme bir Ustanın Koru, bir Yarılmış Öz ve bir Prizma Camı Yuvası harcar; beşte dört başarı şansı vardır. Başarısızlık malzemeleri harcar, başka hiçbir şey yapmaz; parça asla zarar görmez veya geriye düşmez. İlk deneme parçayı kusursuzlaştıran kişiye bağlar; satılacak kopya işe başlamadan önce satılmalıdır. Kusursuzlaştırılmış parça tabanının üzerinde istatistik bonusu taşır ve Kusursuzlaştırılmış, Işıltılı Aşının beklediği tam koşuldur: Büyüleme sayfasının yalnızca Kusursuzlaştırılmış olarak işaretlediği büyü daha düşüğe inmez.\n\nYol bir kademe içeriden başlayabilir. Zirve üretimindeki şaheser tetiklenmesi, zirve zaten merdivenin tepesi olduğundan parçayı daha ince kaliteye taşıyamaz; bunun yerine başlangıç verir: parça tezgahtan Kusursuzlaştırmanın ilk kademesinde çıkar ve dört yerine üç kademe yürünür. Bu, her meslek sayfasındaki Şaheserler bölümünün yayımladığı aynı atış ve aynı olasılıktır; kalite yerine kademeye harcanır.",
-      "promotionBody": "Son adım turuncu terfidir ve Üretim Senedinin tüm amacı budur. Bir Kusursuzlaştırılmış parça ile 125 becerili bir hattatın yazdığı Üretim Senedini getirin; kopya, kendi seçtiğiniz adı taşıyan efsanevi parçaya yükseltilir. Atış yoktur: terfi belirleyicidir, istatistikler hiç değişmez, değişen yalnızca ad ve renktir. Senet takas edilebilir; hattat ile giyen kişi aynı olmak zorunda değildir. Aile sınırı da bir ek kural koyar: karakter iki parçası arasında en fazla bir efsanevi Usta İşçilik parçası giyer.",
+      "promotionBody": "Son adım turuncu terfidir ve Üretim Senedinin tüm amacı budur. Bir Kusursuzlaştırılmış parça ile 125 becerili bir hattatın yazdığı Üretim Senedini getirin; kopya, kendi seçtiğiniz adı taşıyan efsanevi parçaya yükseltilir. Atış yoktur: terfi belirleyicidir, istatistikler hiç değişmez, değişen yalnızca ad ve renktir. Senet takas edilebilir; hattat ile giyen kişi aynı olmak zorunda değildir ve bir karakterin iki Usta İşi parçasının ikisi de adı konmuş efsane olabilir.",
       "stationsHeading": "İstasyonlar ve üç merkez",
       "stationsBody": "Altı tür istasyon, dokuz istasyona bağlı mesleğe hizmet eder ve üç kasaba merkezine yayılır. Doğudere’de demirhane (Silah Yapımı, Zırh Yapımı ve Mücevher İşleme bunu paylaşır), mutfak, dokuma tezgâhı ve alet atölyesi bulunur; Fenbridge’de tabakhane, Yükseknöbet’te ise Simya ile Hat Sanatının paylaştığı Eczacı vardır. Her istasyonun yanında tarif öğreten, iş emri veren ve bağ çözme hizmeti sunan bir usta bulunur.\n\nÇalışma yarıçapı 20 yarddır, yaklaşık istasyonun kendi avlusu kadardır; bu yüzden kasabanın öbür ucundan değil örsün başında üretim yaparsınız. Yalnızca Büyüleme istasyonsuzdur ve tasarımı gereği her yerde çalışır.",
       "deedsHeading": "Yolculuğu hatırlayan yiğitlikler",
@@ -14457,11 +14652,13 @@ export const tr_TR: EnTranslations = {
       "hoardStepBack": "Hazine girişi üzerinden çıkıyorsun.",
       "hoardNotYours": "Bu hazine başka bir ekip tarafından kazıldı.",
       "hoardEntrantsFull": "Bu hazine zaten beş maceracıyı kabul etti.",
+      "riftOccupancyFull": "Bu yarık aynı anda yalnızca beş maceracı alabilir.",
       "portalOpens": "{zone} bölgesinde {tier} dereceli bir Yarık açılıyor!",
       "portalSealed": "{zone} bölgesindeki {tier} dereceli Yarık mühürlendi.",
       "portalCollapses": "{zone} bölgesindeki {tier} dereceli Yarık çöküyor.",
       "lootRecoveryNotice": "Yarığın girişi bir süre daha açık kalacak: grubun düşerse bile, kazandığın için geri yürüyebilirsin.",
       "levelGate": "Bu Yarığa yalnızca {level} seviyesinde veya üzerindeki maceracılar girebilir.",
+      "pvpCombatEntry": "Diğer oyuncularla savaşırken bir Yarığa giremezsin.",
       "deadEntry": "Ölüyken bir Yarığa giremezsin.",
       "deadEntryCombat": "Grubun hala savaşta. Ölüler, dövüş bittiğinde tekrar girebilir.",
       "iceGoalLit": "Kırağı sembolü parlıyor. Yol harekete geçiyor.",
@@ -14481,6 +14678,14 @@ export const tr_TR: EnTranslations = {
       "forgeEnchanted": "{name} için Yarık büyüsü tamamlandı.",
       "forgeSocketed": "{name} için Yarık mücevheri yuvalandı.",
       "forgeGemReplaced": "{name} için yarık taşı değiştirildi: {gem} yok edildi.",
+      "bandForged": "Yarık halkası dövüldü: {name}.",
+      "bandGemInserted": "Yarık mücevheri yerleştirildi ({name}): {gem}.",
+      "bandGemRemoved": "Yarık mücevheri çıkarıldı ({name}): {gem}.",
+      "bandRankUp": "Yarık halkasının derecesi yükseldi: {name} artık {rank} derecesinde.",
+      "bandGemTransmuted": "Yarık mücevheri dönüştürüldü: {gem}, {result} oldu.",
+      "bandPatternBought": "Yarık deseni satın alındı: {name}.",
+      "bandPatternLearned": "Yarık dönüştürme deseni öğrenildi: {name}.",
+      "spoilsMailed": "Çantaların doluydu, bu yüzden kuzgunlar yarık ganimetlerini posta kutuna taşıdı.",
       "detonateGlacialGrave": "Buzul Mezarı patlıyor!",
       "detonateAbsoluteZero": "Mutlak Sıfır patlıyor!",
       "detonateMagmaWell": "Magma Kuyusu patlıyor!",
@@ -14641,6 +14846,87 @@ export const tr_TR: EnTranslations = {
           "sanctum": "Mabet",
           "rift": "Yarık"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Benliğin Aynası",
+          "reflectionCollapse": "Çöken Yansıma",
+          "reflectionBlow": "Yansıyan Darbe",
+          "voidShards": "Hiçlik Kıymıkları",
+          "tether": "Yıldırım Bağı",
+          "tetherOverload": "Bağ Aşırı Yüklenmesi",
+          "undertowWave": "Kırılan Dalga",
+          "corruption": "Uçurum Yozlaşması",
+          "corruptionDetonate": "Uçurum Yırtılması",
+          "purify": "Arındır",
+          "duel": "Yarıkyaran'ın Meydan Okuması",
+          "champion": "Şampiyonun Öfkesi",
+          "humbled": "Aşağılanmış",
+          "scorn": "Durgan'ın Küçümsemesi",
+          "softEnrage": "Yarık Öfkesi",
+          "heart": "Donmuş Kalp",
+          "heartShatter": "Kalp Parçalanması",
+          "heartPass": "Kalbi Aktar",
+          "rimeBreath": "Kırağı Nefesi",
+          "rimeNova": "Kırağı Novası",
+          "echo": "Donmuş Yankı",
+          "ambush": "Tavan Pususu",
+          "ambushSplash": "Zehir Sıçraması",
+          "threads": "İpek Tuzak",
+          "pounce": "İpek Atılışı",
+          "skeleton": "İskelet Laneti",
+          "boneClaw": "Pençe",
+          "boneWall": "Kemik Duvarı",
+          "boneBurst": "Patlama",
+          "divide": "Mezar Bölünmesi",
+          "divideSkeleton": "Huzursuz Kemikler",
+          "heat": "Ocak Isısı",
+          "discharge": "Isı Boşalması",
+          "overheat": "Aşırı Isınmış",
+          "eruption": "Ocak Patlaması",
+          "emberRain": "Cüruf Dolusu",
+          "forgeBlast": "Ocak Alevi",
+          "charge": "Yarıkyaran Hücumu",
+          "dazed": "Sersemlemiş",
+          "skyStrike": "Gökten Düşüş",
+          "corruptionPool": "Yozlaşmış Gölcük",
+          "tentacle": "Uçurum Kırbacı",
+          "heartHurl": "Savrulan Kalp"
+        },
+        "yell": {
+          "tideUndertow": "Derinlik seni evine çekiyor!",
+          "tideCorruption": "Uçurum içinde irinleniyor.",
+          "stormTether": "Fırtınaya bağlandınız!",
+          "arcaneReflections": "İçindeki hiçlikle yüzleş.",
+          "bruteDuel": "Siz ikiniz! Beni eğlendirmek için dövüşün!",
+          "bruteChampion": "Ha! Değerli bir şampiyon. Gel o halde!",
+          "frostHeart": "Soğuğa dayanabilirsen kalbimi taşı.",
+          "venomAmbush": "Yukarı bakın, küçük sinekler.",
+          "venomThreads": "İpeğe dikkat edin.",
+          "necroSkeleton": "Şu bezdirici eti üzerinden at.",
+          "necroDivide": "Yarınız zaten bana ait.",
+          "emberEruption": "Ocağın zemini kırılıyor!",
+          "bruteCharge": "Kaçacak yer yok!",
+          "bruteDazed": "Graah! Kafam!",
+          "bruteSolo": "Yalnızca bir kişi mi? Seni karşısına çıkaracak kimse yok. Yazık.",
+          "emberRain": "Sığınağa girin, yoksa yanın!",
+          "bruteScorn": "Korkaklar! Vaktimi boşa harcıyorsunuz."
+        },
+        "log": {
+          "corruptionMarked": "Uçurum Yozlaşması içine sızıyor. Yırtılmadan önce onu Arındır!",
+          "reflectionGroup": "Yansıman hiçlikten çıkıp yanına adım atıyor. Senden yarı hasar alır: müttefiklerinle hedef değiş!",
+          "reflectionSolo": "Yansıman hiçlikten çıkıp yanına adım atıyor. İçine çökmeden önce onu yere ser!",
+          "duelDraw": "Meydan okuma berabere bitti.",
+          "duelWon": "Meydan okumayı kazandın! Şampiyonun Öfkesi içinde yanıyor.",
+          "softEnrage": "Yarık efendisini besliyor. Yarık Öfkesi büyüyor!",
+          "heartCarried": "Göğsünde bir Donmuş Kalp atıyor. Parçalanmadan önce onu aktar!",
+          "skeletonCursed": "Etin dökülüyor. Kemik çubuğunu kullan: yardımcıları Pençele, bir müttefike duvar ör ya da ona Patlama uygula.",
+          "shadesMend": "Mezar Gölgeleri Ossenth'in içine çöküp kemiklerini onarıyor.",
+          "corruptionRupture": "Uçurum içinde yırtılıyor! Hemen Arındır, yoksa seni parçalamaya devam edecek.",
+          "duelSolo": "Yarıkyaran'ın Meydan Okuması için odada iki oyuncu gerekir. Tek başına olduğundan düellodan muafsın.",
+          "duelThrown": "Bırakılan bir düello! İkiniz de Aşağılandınız ve Durgan küçümsemeyle doluyor."
+        },
+        "reflectionOf": "Yansıma: {name}"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const tr_TR: EnTranslations = {
       "dungeons": "İpucu: normal zorluk için fazla güçlü hale geldiğinde, daha çetin ve daha ödüllendirici bir mücadele için zindanı kahramanca zorlukta dene.",
       "market": "İpucu: Dünya Pazarı, dünya genelindeki oyuncularla alım satım yapmanı sağlar.",
       "guilds": "İpucu: bir loncaya katılmak sana özel bir sohbet kanalı ve lonca arkadaşlarınla ortak bir üye listesi verir.",
+      "chat": "İpucu: sohbet mesajını grubun için /p, Genel için /general ya da loncan için /gu ile başlat. Tam liste için /channels yaz.",
       "professions": "İpucu: toplama ve üretim mesleklerini savaş sınıfının yanında geliştirebilirsin.",
       "loadouts": "İpucu: puanları iki kez harcamadan farklı dizilimler arasında geçmek için birden fazla yetenek düzeni kaydet.",
       "pvp": "İpucu: dizilimini sınamak için başka bir oyuncuya dostça düello teklif et veya Kül Koliseumu arenası sırasına gir.",
@@ -15434,7 +15721,7 @@ export const tr_TR: EnTranslations = {
     "takeOver": "Devral",
     "inWorldHint": "Zaten dünyada. Başka yerden çıkış yap ya da devral.",
     "currentLocation": "Mevcut konum: {zone}",
-    "lockouts": "Kilitler ({count})",
+    "lockouts": "Ganimet kilitleri ({count})",
     "lockoutRaids": "Raidler",
     "lockoutDungeons": "Dungeonlar",
     "lockoutWorldBosses": "Dünya patronları",
@@ -17071,6 +17358,7 @@ export const tr_TR: EnTranslations = {
       "treasureMapLost": "Günün tüm dünya görevleri tamamlanmıştır, ancak çantanızda hazine haritası için yer yok.",
       "worldQuestRewardMailed": "Çantaların dolu. Ödülün posta kutuna gönderildi: {items}.",
       "treasureMapRead": "{map} haritasını inceliyor. X {zone} içinde bir yerde.",
+      "treasureMapSwitched": "Diğer haritanı kenara koydun ve şunu takip ediyorsun: {map}. X işareti {zone} bölgesinde bir yerde. {time} sonra yeniden harita değiştirebilirsin.",
       "treasureMapUpgraded": "Harita daha güzel mürekkeple yeniden çizilmiştir: şimdi bir {map}.",
       "treasureVaultOpened": "Zemin çöküyor. Gizli bir hazine açık halde seni karşılıyor.",
       "treasureVaultLooted": "Hazine {money} ve {items} içerir.",
@@ -17754,7 +18042,7 @@ export const tr_TR: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Kırağı İğnesi",
-        "description": "Devasa bir buz dikeni çağırarak 5 Buz Parçası tüketir, {damage} Don hasarı verir ve hedefi 4 saniye olduğu yere dondurur. (Don)"
+        "description": "Bir buz dikeni çağırarak 5 Buz Parçası tüketir, {damage} Don hasarı verir, hedefi 4 saniye olduğu yere dondurur ve ona 5 saniyeliğine Winter's Chill uygular: sonraki 2 uyumlu büyü, dondurma tutmasa bile hedefi donmuş sayar. (Don)"
       },
       "glacial_front": {
         "name": "Buzul Cephesi",
@@ -20598,7 +20886,7 @@ export const tr_TR: EnTranslations = {
         "name": "Yarığın Kalbi"
       },
       "voidsong_dirk": {
-        "name": "Hiçlik Şarkısı, Yırtık Perdenin Hançeri"
+        "name": "Hiçlik Şarkısı, Yırtık Perdenin Lütfu"
       },
       "wildheart_tuskblade": {
         "name": "Yaban Yürek Diş Bıçağı"
@@ -24539,6 +24827,204 @@ export const tr_TR: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Kabak Işığı Karga Tüyü"
       },
+      "riftforged_band": {
+        "name": "Yarıkta Dövülmüş Halka"
+      },
+      "rift_core": {
+        "name": "Yarık Çekirdeği"
+      },
+      "condensed_rift_core": {
+        "name": "Yoğunlaşmış Yarık Çekirdeği"
+      },
+      "resonating_rift_core": {
+        "name": "Yankılanan Yarık Çekirdeği"
+      },
+      "prismatic_rift_core": {
+        "name": "Prizmatik Yarık Çekirdeği"
+      },
+      "riftforged_band_frame": {
+        "name": "Halka Çerçevesi"
+      },
+      "rift_setting_b": {
+        "name": "Yarık Montürü: B Derecesi"
+      },
+      "rift_setting_a": {
+        "name": "Yarık Montürü: A Derecesi"
+      },
+      "rift_setting_s": {
+        "name": "Yarık Montürü: S Derecesi"
+      },
+      "bezel_clasp": {
+        "name": "Kaş Tokası"
+      },
+      "releasing_sigil": {
+        "name": "Çözülme Mührü"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Desen: Kehribara Dönüştür"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Desen: Fildişine Dönüştür"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Desen: Mora Dönüştür"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Desen: Altına Dönüştür"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Desen: Oniksa Dönüştür"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Desen: Kızıla Dönüştür"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Desen: Gök Mavisine Dönüştür"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Desen: Yeşile Dönüştür"
+      },
+      "rift_gem_amber_d": {
+        "name": "Çatlak Kehribar Yarık Mücevheri"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Çatlak Fildişi Yarık Mücevheri"
+      },
+      "rift_gem_violet_d": {
+        "name": "Çatlak Mor Yarık Mücevheri"
+      },
+      "rift_gem_golden_d": {
+        "name": "Çatlak Altın Yarık Mücevheri"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Çatlak Oniks Yarık Mücevheri"
+      },
+      "rift_gem_amber_c": {
+        "name": "Bulanık Kehribar Yarık Mücevheri"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Bulanık Fildişi Yarık Mücevheri"
+      },
+      "rift_gem_violet_c": {
+        "name": "Bulanık Mor Yarık Mücevheri"
+      },
+      "rift_gem_golden_c": {
+        "name": "Bulanık Altın Yarık Mücevheri"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Bulanık Oniks Yarık Mücevheri"
+      },
+      "rift_gem_amber_b": {
+        "name": "Kesilmemiş Kehribar Yarık Mücevheri"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Kesilmemiş Fildişi Yarık Mücevheri"
+      },
+      "rift_gem_violet_b": {
+        "name": "Kesilmemiş Mor Yarık Mücevheri"
+      },
+      "rift_gem_golden_b": {
+        "name": "Kesilmemiş Altın Yarık Mücevheri"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Kesilmemiş Oniks Yarık Mücevheri"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Kesilmemiş Kızıl Yarık Mücevheri"
+      },
+      "rift_gem_azure_b": {
+        "name": "Kesilmemiş Gök Mavisi Yarık Mücevheri"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Kesilmemiş Yeşil Yarık Mücevheri"
+      },
+      "rift_gem_amber": {
+        "name": "Kehribar Yarık Mücevheri"
+      },
+      "rift_gem_ivory": {
+        "name": "Fildişi Yarık Mücevheri"
+      },
+      "rift_gem_violet": {
+        "name": "Mor Yarık Mücevheri"
+      },
+      "rift_gem_golden": {
+        "name": "Altın Yarık Mücevheri"
+      },
+      "rift_gem_onyx": {
+        "name": "Oniks Yarık Mücevheri"
+      },
+      "rift_gem_amber_s": {
+        "name": "İstisnai Kehribar Yarık Mücevheri"
+      },
+      "rift_gem_ivory_s": {
+        "name": "İstisnai Fildişi Yarık Mücevheri"
+      },
+      "rift_gem_violet_s": {
+        "name": "İstisnai Mor Yarık Mücevheri"
+      },
+      "rift_gem_golden_s": {
+        "name": "İstisnai Altın Yarık Mücevheri"
+      },
+      "rift_gem_onyx_s": {
+        "name": "İstisnai Oniks Yarık Mücevheri"
+      },
+      "rift_gem_crimson_s": {
+        "name": "İstisnai Kızıl Yarık Mücevheri"
+      },
+      "rift_gem_azure_s": {
+        "name": "İstisnai Gök Mavisi Yarık Mücevheri"
+      },
+      "rift_gem_verdant_s": {
+        "name": "İstisnai Yeşil Yarık Mücevheri"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Muhteşem Kehribar Yarık Mücevheri"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Muhteşem Fildişi Yarık Mücevheri"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Muhteşem Mor Yarık Mücevheri"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Muhteşem Altın Yarık Mücevheri"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Muhteşem Oniks Yarık Mücevheri"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Muhteşem Kızıl Yarık Mücevheri"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Muhteşem Gök Mavisi Yarık Mücevheri"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Muhteşem Yeşil Yarık Mücevheri"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Aşkın Kehribar Yarık Mücevheri"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Aşkın Fildişi Yarık Mücevheri"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Aşkın Mor Yarık Mücevheri"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Aşkın Altın Yarık Mücevheri"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Aşkın Oniks Yarık Mücevheri"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Aşkın Kızıl Yarık Mücevheri"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Aşkın Gök Mavisi Yarık Mücevheri"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Aşkın Yeşil Yarık Mücevheri"
+      },
       "membership_staff": {
         "name": "Değişim Asası"
       },
@@ -25500,7 +25986,7 @@ export const tr_TR: EnTranslations = {
         "name": "Yarık Muhafızının Boş Bıçağı"
       },
       "champion_rift_band": {
-        "name": "Şampiyonun Yarık Bandı"
+        "name": "Şampiyonun Yarık Halkası"
       },
       "order_prayer_beads": {
         "name": "Emrin Dua Boncukları"
@@ -26161,6 +26647,9 @@ export const tr_TR: EnTranslations = {
       "rift_bonewalker": {
         "name": "Dirilmiş Kemik Yürüyücü"
       },
+      "rift_grave_shade": {
+        "name": "Mezar Gölgesi"
+      },
       "rift_frost_revenant": {
         "name": "Kırağıya Bağlı Hayalet"
       },
@@ -26232,6 +26721,60 @@ export const tr_TR: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Uçurum Ağzı"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Hiçlik Yansıması"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Hiçlik Yansıması"
       },
       "glimmerwisp": {
         "name": "Parıldayan Işık Cini"
@@ -27362,7 +27905,7 @@ export const tr_TR: EnTranslations = {
       "riftwright_maelis": {
         "name": "Yarık yazarı Maelis",
         "title": "Yarık Demirci Ustası",
-        "greeting": "Bir Riftbound grubu, onu yaratan kırılma noktasını hatırlıyor: {className}. Bana grubu ve molaların döktüğü özü getirin, ben de ona daha fazlasını hatırlamayı öğreteyim."
+        "greeting": "Gedikler ardında yıkımdan fazlasını bırakır, {className}. 20. seviyede sınavlarıma girebilirsin. Her derecede yarışı kazan ve o derecenin Çekirdeği için geri dön. İşe bir kuyumcudan alacağın bir Halka Çerçevesi ile başla. Her yükseltme bir Çekirdek ve bir hattattan alınacak bir Yarık Montürü gerektirir. Kayıp bir Çekirdeği geri almak için Demirhaneyi aç. Ben çalışırken halkayı çantanda tut."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Çeyiz Hakkanı Vaelen",
@@ -29607,6 +30150,86 @@ export const tr_TR: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "Gerçeklikte Bir Çatlak",
+        "text": "Elini örsün üzerinde tut, {playerName}. Çekimi hissediyor musun? Bir gedik mühürlenirken ardında kendinden biraz bırakır. C dereceli bir Yarığı kapatma yarışını kazan, o son kıvılcımı senin için burada, Nöbet Çayırı'nda yakalayayım.",
+        "completion": "İşte, hâlâ sıcak. Bir kuyumcu sana bir Halka Çerçevesi yapabilir. Onu ve bu Yarık Çekirdeğini Demirhaneme getir, o kıvılcıma bir yuva verelim.",
+        "objectives": {
+          "0": {
+            "label": "C dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Yarıkta Tavlanmış",
+        "text": "Metaldeki kıl gibi çatlağı görüyor musun? Daha güçlü bir çekirdek o kenarları birbirine çekebilir. B dereceli bir Yarık yarışı kazan, sonra örs hâlâ uğuldarken geri gel.",
+        "completion": "Temiz bir mühür, {playerName}. Bu Yoğunlaşmış Yarık Çekirdeğini bir yazıcıdan alacağın B Derecesi Yarık Montürü ile halkana yerleştir. Mücevherlerin oldukları yerde kalabilir.",
+        "objectives": {
+          "0": {
+            "label": "B dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Perdenin Ötesinde",
+        "text": "Eskiden her gedikte Gullhaven'ın çanlarını duyardım. Şimdi hiç görmediğim yerlerden gelen çanlar duyuyorum. A dereceli bir Yarığı mühürleyen ilk kişi ol. O sesi Nöbet Çayırı'na geri getir.",
+        "completion": "Sen de mi duydun onları? Bu Yankılanan Yarık Çekirdeği onların yankısını taşıyor. Bir yazıcıdan A Derecesi Yarık Montürü ve halkanı Demirhaneye getir.",
+        "objectives": {
+          "0": {
+            "label": "A dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "Yarığın Kalbi",
+        "text": "Sana öğretebileceğim son bir hüner var. Mühürlediğin her gedik eve giden yolu hatırlar. S dereceli bir Yarık yarışı kazan, sana o yolu nasıl izleyeceğini göstereyim.",
+        "completion": "Bu Prizmatik Yarık Çekirdeğinin içine bak. Oradaki bizim çayırımız. Onu bir yazıcıdan alacağın S Derecesi Yarık Montürü ile halkana döv. Nereye gidersen git, Yarık Yürüyüşü seni bize geri getirecek.",
+        "objectives": {
+          "0": {
+            "label": "S dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "Kaybedilen",
+        "text": "Örs senin için dövdüğüm halkayı hatırlıyor, {playerName}. Çekirdeğini yeniden alevlendirmek için C dereceli bir Yarık yarışı daha kazan. Demirhaneme yeni bir Halka Çerçevesi ve 5 Yarık Özü getir. Yeni halkan boş yuvalı ve büyüsüz, C dereceli olacak.",
+        "completion": "Çekirdeğin hazır. Yeni bir Halka Çerçevesini dikkatle seç. O Çerçevenin kalitesi ve işçiliği yeni halkana aktarılacak. Demirhane 5 Yarık Özü isteyecek.",
+        "objectives": {
+          "0": {
+            "label": "C dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "Kaybedilen",
+        "text": "Örs senin için dövdüğüm halkayı hatırlıyor, {playerName}. Çekirdeğini yeniden alevlendirmek için B dereceli bir Yarık yarışı daha kazan. Demirhaneme yeni bir Halka Çerçevesi ve 10 Yarık Özü getir. Yeni halkan boş yuvalı ve büyüsüz, B dereceli olacak.",
+        "completion": "Çekirdeğin hazır. Yeni bir Halka Çerçevesini dikkatle seç. O Çerçevenin kalitesi ve işçiliği yeni halkana aktarılacak. Demirhane 10 Yarık Özü isteyecek.",
+        "objectives": {
+          "0": {
+            "label": "B dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "Kaybedilen",
+        "text": "Örs senin için dövdüğüm halkayı hatırlıyor, {playerName}. Çekirdeğini yeniden alevlendirmek için A dereceli bir Yarık yarışı daha kazan. Demirhaneme yeni bir Halka Çerçevesi ve 15 Yarık Özü getir. Yeni halkan boş yuvalı ve büyüsüz, A dereceli olacak.",
+        "completion": "Çekirdeğin hazır. Yeni bir Halka Çerçevesini dikkatle seç. O Çerçevenin kalitesi ve işçiliği yeni halkana aktarılacak. Demirhane 15 Yarık Özü isteyecek.",
+        "objectives": {
+          "0": {
+            "label": "A dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "Kaybedilen",
+        "text": "Örs senin için dövdüğüm halkayı hatırlıyor, {playerName}. Çekirdeğini yeniden alevlendirmek için S dereceli bir Yarık yarışı daha kazan. Demirhaneme yeni bir Halka Çerçevesi ve 20 Yarık Özü getir. Yeni halkan boş yuvalı ve büyüsüz, S dereceli olacak.",
+        "completion": "Çekirdeğin hazır. Yeni bir Halka Çerçevesini dikkatle seç. O Çerçevenin kalitesi ve işçiliği yeni halkana aktarılacak. Demirhane 20 Yarık Özü isteyecek.",
+        "objectives": {
+          "0": {
+            "label": "S dereceli bir Yarık yarışı kazan"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Parkuru Koş",
         "text": "Vadi'nin saygı duyduğu her çift bacak önce bu şeritleri koşmuştur, {playerName}. İlk şeridi batıya, bayrağına kadar yürü, kendini etrafında döndür, güney şeridini ikinci bayrağa kadar yürü, sonra son şeridi kırmızı bayrağa doğru yana kayarak geç. Bayrakları sırayla geç, ve ekranının üstündeki kart, ilerledikçe sana her düğmeyi gösterecek. Gözetmen Pell, her koşuyu uzak uçtan kronometreliyor: kırmızı bayrak arkanda kaldığında, onu karşılamak için tam orada duruyor.",
@@ -30746,6 +31369,16 @@ export const tr_TR: EnTranslations = {
         "sender": "Kuzgun Postası",
         "subject": "Dünya görevi ödülün",
         "body": "Bu dünya görevi ödülünü kazandığında çantaların doluydu, bu yüzden kuzgunlar ödülü buraya getirdi. Yer açıp herhangi bir kuzgun sütunundan alabilirsin.\n\n- Kuzgun Postası"
+      },
+      "rift_spoils": {
+        "sender": "Kuzgun Postası",
+        "subject": "Yarığın Ganimetleri",
+        "body": "Grubun yarığı ele geçirdiğinde çantaların doluydu, bu yüzden kuzgunlar ganimetlerini buraya getirdi. Biraz yer aç ve onları herhangi bir kuzgun sütunundan al.\n\n- Kuzgun Postası"
+      },
+      "rift_gems_returned": {
+        "sender": "Kuzgun Postası",
+        "subject": "Yarık Mücevherlerin",
+        "body": "Yarıkta Dövülmüş Halkandan ayrıldığında çantaların doluydu, bu yüzden kuzgunlar mücevherlerini buraya getirdi. Biraz yer aç ve onları herhangi bir kuzgun sütunundan al.\n\n- Kuzgun Postası"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const tr_TR: EnTranslations = {
     "noticeboardName": "İlan Tahtası",
     "farmPatchName": "Bahçe Yatakları",
     "realmBuilderMonumentName": "Bölge Oluşturucu Anıtı",
-    "musterRackName": "Toplanma Silah Rafı"
+    "musterRackName": "Toplanma Silah Rafı",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, Kırağıya Bağlı",
+      "rift_boss_ember": "Mavrok, Cüruf Gözetmeni",
+      "rift_boss_venom": "Zhyra, İpek Ana",
+      "rift_boss_necro": "Ossenth, Mezarçağıran",
+      "rift_boss_brute": "Durgan Yarıkyaran",
+      "rift_boss_arcane": "Tholaris, Hiçlik Kâhini",
+      "rift_boss_storm": "Ixavor, Fırtınaçağıran",
+      "rift_boss_tide": "Krellun, Derinlik Ağzı",
+      "hoard_abyssal_tentacle": "Derinlik Ağzı Dokunacı"
+    }
   }
 };

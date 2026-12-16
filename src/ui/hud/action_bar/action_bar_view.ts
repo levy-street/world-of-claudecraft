@@ -75,6 +75,7 @@ import { leavingRestrictedToggle } from '../../../sim/combat/toggle_buff';
 import { getItemCooldownDuration } from '../../../sim/content/item_cooldowns';
 import { countRawInSlots } from '../../../sim/item_lock';
 import { isAscensionEmpoweredAbility } from '../../../sim/paladin_devotion';
+import { RIFTFORGED_BAND_ITEM_ID, wornRiftwalkBand } from '../../../sim/rift/riftforged_band';
 import {
   type AbilityDef,
   type AbilityEffect,
@@ -83,6 +84,7 @@ import {
   type EquipSlot,
   GCD,
   type ItemDef,
+  type ItemInstancePayload,
   type PlayerClass,
   POTION_COOLDOWN,
   type ResourceType,
@@ -90,6 +92,7 @@ import {
 } from '../../../sim/types';
 import type { PetCommand } from '../../../world_api/pet';
 import type { InterpolationValues, TranslationKey } from '../../i18n';
+import { RIFTWALK_ICON_ID } from '../../rift_band_art';
 import {
   type PetSlotPet,
   petSlotActive,
@@ -279,6 +282,7 @@ export interface ActionBarPlayerInput {
    *  dagger requirements read the worn gear, never the sim-only weapon stat. */
   level?: number;
   equippedItems?: Partial<Record<EquipSlot, string>>;
+  equippedInstances?: Partial<Record<EquipSlot, ItemInstancePayload>>;
   membershipActive?: boolean;
   /** The player's worn auras: the free-cost proc read (Battle Trance /
    *  next_cast_free) that drives the slot glow and usable state, the kill-window
@@ -746,6 +750,7 @@ export function createActionBarView(
         }
 
         if (item !== null) {
+          const riftwalk = item.id === RIFTFORGED_BAND_ITEM_ID;
           const count = countRawInSlots(world.inventory, item.id);
           // A trinket is used where it is worn: its slot reads the equipment and
           // its own use cooldown instead of the bag count (trinket_slot_core.ts).
@@ -767,7 +772,7 @@ export function createActionBarView(
           slot.abilityId = null;
           slot.itemId = item.id;
           slot.petCommand = null;
-          slot.iconKey = `${ITEM_ICON_PREFIX}${item.id}`;
+          slot.iconKey = `${ITEM_ICON_PREFIX}${riftwalk ? RIFTWALK_ICON_ID : item.id}`;
           slot.cooldownRemaining = itemCd;
           slot.cooldownTotal = itemCd > 0 ? itemCdTotal : 0;
           slot.cooldownPercent =
@@ -786,12 +791,17 @@ export function createActionBarView(
                 : deps.formatCount(Math.ceil(itemCd))
               : '';
           // The worn trinket shows no bag count (a "0" would read as "none left").
-          slot.count = trinket?.worn ? '' : deps.formatCount(count);
+          slot.count = trinket?.worn || riftwalk ? '' : deps.formatCount(count);
           slot.isCharges = false;
           slot.rechargePercent = 0;
-          slot.usable = trinket
-            ? trinket.worn && !player.dead
-            : !(count <= 0 || player.dead || itemCd > 0);
+          slot.usable = riftwalk
+            ? !player.dead &&
+              !player.inCombat &&
+              itemCd <= 0 &&
+              !!wornRiftwalkBand(player.equippedItems, player.equippedInstances)
+            : trinket
+              ? trinket.worn && !player.dead
+              : !(count <= 0 || player.dead || itemCd > 0);
           slot.outOfRange = false;
           slot.queued = false;
           slot.procGlow = false;
@@ -803,7 +813,7 @@ export function createActionBarView(
           slot.fateSentenceReady = false;
           slot.ariaLabel = deps.t(SLOT_ARIA_KEY, {
             slot: slotLabel,
-            ability: deps.itemName(item),
+            ability: riftwalk ? deps.t('riftwalk.name') : deps.itemName(item),
           });
           slot.ariaDescription = '';
           slot.keybindLabel = sd.keybindLabel();

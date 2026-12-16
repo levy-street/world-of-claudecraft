@@ -2,6 +2,9 @@
 import type { TranslationKey } from '../i18n.catalog';
 
 export const vi_VN: Partial<Record<TranslationKey, string>> = {
+  'riftwalk.name': 'Bước Rạn Nứt',
+  'riftwalk.description':
+    'Thi triển Bước Rạn Nứt để trở về Lò Rèn Rạn Nứt ở Đồng Cỏ Canh Gác trên Farshore. Giữ chiếc nhẫn được trang bị và tránh xa giao tranh. Thi triển 10 giây. Hồi chiêu 15 phút.',
   'auth.wocBuilder.cat.eyeColor': 'Màu mắt',
   'auth.wocBuilder.cat.hairColor': 'Màu tóc',
   'auth.wocBuilder.cat.skinTone': 'Màu da',
@@ -194,6 +197,16 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.rarity.legendary': 'Huyền Thoại',
   'hudChrome.treasureMap.rarity.rare': 'Hiếm',
   'hudChrome.treasureMap.upgradeMaxed': 'Nâng Cấp Tối Đa',
+  'hudChrome.treasureMap.followed': 'Bạn đang đi theo tấm bản đồ này. Dấu X của nó nằm ở {zone}.',
+  'hudChrome.treasureMap.setAside':
+    'Bạn đã cất tấm bản đồ này sang một bên. Dấu X của nó vẫn nằm ở {zone}.',
+  'hudChrome.treasureMap.switchWait':
+    'Bạn có thể chuyển sang một tấm bản đồ kho báu khác sau {time}.',
+  'hudChrome.treasureMap.restWait': 'Bạn cần nghỉ ngơi {time} trước khi đi săn kho báu lần nữa.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    'Kho báu chôn giấu gần nhất của bạn vẫn đang mở. Hãy dọn sạch nó, hoặc đợi {time} cho nó đóng lại, trước khi đi theo một tấm bản đồ khác.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Kho báu chôn giấu gần nhất của bạn vẫn đang mở. Nó sẽ đóng trong vòng {time}.',
   'hudChrome.treasureMap.upgradeNote':
     'Vẽ Lại Thành Bản Đồ {rarity} Cần {inks} Mực Của Nhà Địa Lý (Bạn Có {held}). Những Người Quản Lý Phái Bộ Bán Nó.',
   'hudChrome.treasureMap.zone': 'Ở Đâu Đó Trong {zone}',
@@ -212,6 +225,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Mọi nhiệm vụ thế giới hôm nay đã xong: bạn đã tìm thấy một {map}.',
   'questUi.logs.treasureMapLost': 'Bạn đã mất một bản đồ kho.',
   'questUi.logs.treasureMapRead': 'Bạn nghiên cứu {map}. X nằm ở đâu đó trong {zone}.',
+  'questUi.logs.treasureMapSwitched':
+    'Bạn cất tấm bản đồ kia sang một bên và đi theo {map}. Dấu X nằm đâu đó trong {zone}. Bạn có thể đổi bản đồ lần nữa sau {time}.',
   'questUi.logs.treasureMapUpgraded': 'Bản đồ được vẽ lại bằng mực tốt hơn: nó hiện là một {map}.',
   'questUi.logs.treasureVaultCapped': 'Bạn đã đạt giới hạn kho.',
   'questUi.logs.treasureVaultLooted': 'Kho chứa {money} và {items}.',
@@ -385,6 +400,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'sim.factionVendor.currencyRequired': 'Bạn cần {amount} {currency} để mua cái đó.',
   'sim.rift.hoardEnter': 'Bạn trèo xuống vào {name}.',
   'sim.rift.hoardEntrantsFull': 'Kho báu này đã tiếp nhận năm nhà mạo hiểm.',
+  'sim.rift.pvpCombatEntry': 'Bạn không thể vào Rạn Nứt khi đang giao chiến với người chơi khác.',
+  'sim.rift.riftOccupancyFull': 'Rạn Nứt này chỉ chứa được năm nhà mạo hiểm cùng lúc.',
   'sim.rift.hoardExitOpens': 'Kho báu là của bạn. Quay lại lối vào để trèo ra.',
   'sim.rift.hoardNotYours': 'Kho báu này đã được đào lên bởi một nhóm khác.',
   'sim.rift.hoardStepBack': 'Bạn trèo quay trở lại qua lối vào kho báu.',
@@ -399,7 +416,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Hầm Ngục',
   'character.lockoutRaids': 'Cuộc Đột Kích',
   'character.lockoutWorldBosses': 'Giám Hộ Thế Giới',
-  'character.lockouts': 'Khóa ({count})',
+  'character.lockouts': 'Khóa chiến lợi phẩm ({count})',
   'hud.core.deathRecap': 'Tóm Tắt',
   'hud.core.deathRecapClose': 'Đóng',
   'hud.core.deathRecapCrit': 'Chí Mạng',
@@ -439,6 +456,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Hàng Đầu: {name}',
   'hud.system.respawnKeeperToll':
     'Người Gìn Giữ Nhợt Nhạt đã hồi sinh bạn, nhưng bạn yếu đi vì nó: Phí Người Gìn Giữ làm suy giảm chỉ số của bạn cho đến khi nó biến mất.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Lượng máu đã tích trữ: {value}/{cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn.',
   'hudChrome.auraEffect.benisonPrayers':
     'Choirmend tiếp theo của bạn chữa lành thêm {pct}% và tiêu hủy tất cả chồng.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -607,6 +626,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Chiến Trường, Đấu Trường và Nhiệm Vụ Thế Giới',
   'hudChrome.currencies.intro':
     'Không có cái nào chiếm chỗ túi. Tiền xu vẫn ở túi của bạn như mọi khi.',
+  'hudChrome.currencies.lanternSealNote':
+    'Hợp đồng hằng tuần của Sảnh Đèn Lồng . tiêu tại quân nhu bang hội',
   'hudChrome.currencies.lifetime': 'Trọn Đời {amount}',
   'hudChrome.currencies.walletNotLinked': 'Không có ví nào được liên kết',
   'hudChrome.currencies.wocPreview': 'Xem trước số dư, chưa được xác minh',
@@ -2108,7 +2129,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Dấu Hiệu Thành Lũy',
   'entities.items.champion_dawn_medallion.name': 'Huy Chương Bình Minh Của Nhà Vô Địch',
   'entities.items.champion_forged_loop.name': 'Vòng Rèn Của Nhà Vô Địch',
-  'entities.items.champion_rift_band.name': 'Vòng Nứt Của Nhà Vô Địch',
+  'entities.items.champion_rift_band.name': 'Nhẫn Rạn Nứt Của Nhà Vô Địch',
   'entities.items.champions_dawn_loop.name': 'Vòng Bình Minh Của Nhà Vô Địch',
   'entities.items.clockwork_tinkers_pack.name': 'Bộ Đồ Thợ Máy Bánh Răng',
   'entities.items.clue_scroll.name': 'Cuộn Chỉ Gợi Ý',
@@ -3902,7 +3923,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Danh dự là thứ mà chiến đấu với người chơi khác trả cho bạn, và các quân nhu trưởng danh dự, NỘ KHÍ tại Eastbrook và Chiến Thống Chế Draven Kole tại Highwatch, giữ những cửa hàng Chiến Tranh mà chỉ Danh dự mới mua được: cả những dòng giáp trọn bộ, trang sức, và vũ khí mà không thương nhân bán tiền vàng nào có. Trang Đấu Trường có đầy đủ chi tiết về cách chính Danh dự được kiếm ra.',
   'guide.gear.sourcesRifts':
-    'Rạn Nứt thêm một nguồn nữa một khi bạn đã đạt giới hạn cấp, và một Rạn Nứt là một cuộc đua: nhóm nào dọn sạch nó đầu tiên sẽ giành phần thưởng của nó. Lần dọn sạch đầu tiên đó trả trang bị bên trên mọi thứ khác mà lượt chạy để lại, bao gồm một chiếc nhẫn Rạn Nứt cắt riêng theo vai trò lớp của bạn, một chiếc nhẫn bạn sẽ không tìm thấy ở bất cứ nơi nào khác trong thế giới. Một nhóm về đích thứ hai vẫn hoàn thành lượt chạy của chính mình và vẫn giữ công trạng cho lần dọn sạch đó; thứ họ mất đi là phần thưởng dành cho lần dọn sạch đầu tiên. Trang Rạn Nứt có đầy đủ chi tiết về chính cuộc đua đó.',
+    'Rạn Nứt thêm một nguồn nữa một khi bạn đã đạt giới hạn cấp, và một Rạn Nứt là một cuộc đua: nhóm nào dọn sạch nó đầu tiên sẽ giành phần thưởng của nó. Hãy nhận một thử thách từ Thợ Rèn Rạn Nứt Maelis trước cuộc đua. Thắng ở hạng được yêu cầu rồi quay lại gặp cô ấy để nhận một Lõi dùng để rèn hoặc nâng cấp Nhẫn Rèn Rạn Nứt của bạn. Một nhóm về đích thứ hai vẫn hoàn thành lượt chạy của chính mình và vẫn giữ công trạng cho lần dọn sạch đó; thứ họ mất đi là phần thưởng dành cho lần dọn sạch đầu tiên. Trang Rạn Nứt có đầy đủ chi tiết về chính cuộc đua đó.',
   'guide.glossary.chronicleDef':
     'Bộ sưu tập kỳ công riêng của một vùng đất, được một vị Sử Quan địa phương tập hợp thành từng chương. Bạn có thể hoàn thành các chương theo bất kỳ thứ tự nào phù hợp với mình.',
   'guide.glossary.chronicleTerm': 'Biên Niên Sử',
@@ -4206,7 +4227,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Mọi Rạn Nứt đều được xếp hạng C, B, A, hoặc S, và hạng đó đi kèm trong thông báo, nên bạn biết mình sắp đối mặt với điều gì trước khi rời thị trấn. C là hạng dễ chịu nhất, B và A leo thang dần lên từ đó, và S là mức khắc nghiệt nhất một Rạn Nứt có thể có. Hạng chính là núm vặn quyết định các tầng khắc nghiệt đến đâu, và các hạng khó hơn trả công tương xứng, nên hãy chọn hạng mà nhóm bạn thực sự trụ nổi.',
   'guide.riftsPage.ranksHeading': 'Bốn hạng',
   'guide.riftsPage.rewardsBody':
-    'Niêm phong một Rạn Nứt, chứ không chỉ sống sót qua nó, mới là thứ trả công. Hạ Rạn Nứt trước tiên và nó trả công như nội dung instance cùng hạng với nó, nên các hạng khó hơn xứng đáng với lượt chạy khó hơn. Niêm phong cũng đặt một chiếc nhẫn Rạn Nứt vào tay mọi người có mặt ở đó, cắt riêng theo vai trò lớp nhân vật của bạn và là của riêng bạn, đồng thời để lại Tinh Chất Rạn Nứt trong túi đồ, cùng với Đá Quý Rạn Nứt ở các hạng khó hơn. Bên cạnh lối về, thứ dưới đáy còn để lại một chiếc rương niêm phong mà nhóm bạn có thể cạy mở để lấy thêm chiến lợi phẩm, bằng đúng trò cạy khóa Lối Của Ổ Khóa mà bạn đã quen thuộc từ những chiếc rương hang sâu, nên một lần cạy khóa gọn gàng, kiên nhẫn sẽ trả công hậu hĩnh hơn một lần vội vàng. Không điều nào trong số đó đến được với nhóm về nhì: thua cuộc đua chỉ để lại cho bạn những gì rơi ra từ lũ quái trên đường xuống. Sách Kỳ Công là ngoại lệ, nó vẫn tính lượt dọn sạch của bạn dù thắng hay thua cuộc đua, với một kỳ công cho lần niêm phong Rạn Nứt đầu tiên và một kỳ công khác cho việc hạ gục một Rạn Nứt hạng S.',
+    'Niêm phong một Rạn Nứt, chứ không chỉ sống sót qua nó, mới là thứ trả công. Hạ Rạn Nứt trước tiên và nó trả công như nội dung instance cùng hạng với nó, nên các hạng khó hơn xứng đáng với lượt chạy khó hơn. Mỗi người thắng nhận được Tinh Chất Rạn Nứt và cơ hội nhận Đá Quý Rạn Nứt. Trùm đôi khi để lại trên xác một mẫu biến đổi hoặc một món trong kho báu của nó. Bên cạnh lối về, thứ dưới đáy còn để lại một chiếc rương niêm phong mà nhóm bạn có thể cạy mở để lấy thêm chiến lợi phẩm, bằng đúng trò cạy khóa Lối Của Ổ Khóa mà bạn đã quen thuộc từ những chiếc rương hang sâu, nên một lần cạy khóa gọn gàng, kiên nhẫn sẽ trả công hậu hĩnh hơn một lần vội vàng. Không điều nào trong số đó đến được với nhóm về nhì: thua cuộc đua chỉ để lại cho bạn những gì rơi ra từ lũ quái trên đường xuống. Sách Kỳ Công là ngoại lệ, nó vẫn tính lượt dọn sạch của bạn dù thắng hay thua cuộc đua, với một kỳ công cho lần niêm phong Rạn Nứt đầu tiên và một kỳ công khác cho việc hạ gục một Rạn Nứt hạng S.',
   'guide.riftsPage.rewardsHeading': 'Những gì bạn mang ra',
   'guide.riftsPage.trackerBody':
     'Trong khi bạn ở bên trong, một dải nhỏ trên màn hình giúp bạn định hướng: bạn đang ở tầng nào trên tổng số bao nhiêu tầng, cùng một bộ đếm ngược đang chạy. Hãy đọc kỹ bộ đếm ngược đó, vì nó không phải là thời gian lượt chạy của bạn sắp hết. Đó là lối vào trở lại thế giới đang đóng lại. Một khi đã vào trong, nhóm bạn chơi hết Rạn Nứt theo tốc độ của riêng mình, dù mất bao lâu cũng được, nhưng khi đồng hồ đó về không thì lối vào biến mất với tất cả mọi người, nên hãy suy nghĩ kỹ trước khi bước ra ngoài gần lúc đó.',
@@ -5062,6 +5083,9 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.earlyReelLine': 'Bạn giật cần quá sớm. Chưa có gì cắn mồi.',
   'hudChrome.itemUniqueEquipped': 'Độc Nhất Khi Trang Bị',
   'hudChrome.keybinds.bgFlag': 'Hành Động Cờ Chiến Trường',
+  'hudChrome.keybinds.extraAction': 'Nút Hành Động Phụ',
+  'hudChrome.keybinds.extraAction2': 'Nút Hành Động Phụ 2',
+  'hudChrome.keybinds.extraAction3': 'Nút Hành Động Phụ 3',
   'hudChrome.keybinds.dive': 'Lặn Xuống',
   'hudChrome.materialHint.usedBy': 'Được dùng bởi {crafts}.',
   'hudChrome.meters.threatFallback':
@@ -5316,6 +5340,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.professions.toolEffectRechargeToolCapped':
     'Hãy mang công cụ {profession} tốt hơn để nạp thêm cho {effect}.',
   'hudChrome.professions.toolEffectRechargeMaterials': 'Nạp lại {effect} cần {material} x{count}.',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Nạp lại {effect} cần {material} x{count}, nhưng các bản bạn có đang bị khóa. Hãy mở khóa chúng trong túi.',
   'hudChrome.crafting.reagentFineSub': '(tiêu tốn {count} hảo hạng)',
   'hudChrome.crafting.identity.allCrafts': 'Tất cả kỹ nghệ',
   'hudChrome.crafting.identity.skillListAria': 'Danh sách kỹ năng kỹ nghệ',
@@ -5799,7 +5825,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Giữ để tích tụ màn băng giá ngày càng rộng, rồi thả ra thành hình nón. Tích tụ lâu hơn sẽ đạt xa hơn và gây nhiều sát thương hơn. Tất cả kẻ thù bị trúng sẽ bị làm chậm 50% trong 4 giây; tích tụ tối đa còn cố định chúng trong 1 giây. (Băng)',
   'entities.abilities.glacial_front.name': 'Tiền Tuyến Băng Hà',
   'entities.abilities.glacial_spike.description':
-    'Triệu hồi một gai băng khổng lồ, tiêu hao 5 Băng Nhọn để gây {damage} sát thương Băng và đóng băng mục tiêu tại chỗ trong 4 giây. (Băng)',
+    "Triệu hồi một gai băng, tiêu hao 5 Băng Nhọn để gây {damage} sát thương Băng, đóng băng mục tiêu tại chỗ trong 4 giây và đặt Winter's Chill lên mục tiêu trong 5 giây: 2 phép thuật tương thích tiếp theo sẽ coi mục tiêu như bị đóng băng, kể cả khi hiệu ứng đóng băng không trúng. (Băng)",
   'entities.abilities.ice_lance.description':
     'Phóng một mảnh băng gây {damage} sát thương Băng, nhân ba lần với mục tiêu đang đóng băng. Tiêu hao Fingers of Frost hoặc một điện tích Cơn Lạnh Mùa Đông để coi mục tiêu như đang đóng băng. (Băng)',
   'entities.abilities.ice_lance.name': 'Thương Băng',
@@ -6109,9 +6135,9 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Cấp {level} {className}',
   'hudChrome.finder.levelOne': 'Cấp độ {level}',
   'hudChrome.finder.levels': 'Cấp độ {min} đến {max}',
-  'hudChrome.finder.lockedFor': 'Bị khóa khoảng {minutes} phút',
-  'hudChrome.finder.lockoutDaily': 'Khóa hàng ngày trên trùm cuối',
-  'hudChrome.finder.lockoutNone': 'Không có khóa',
+  'hudChrome.finder.lockedFor': 'Khóa chiến lợi phẩm khoảng {minutes} phút',
+  'hudChrome.finder.lockoutDaily': 'Khóa chiến lợi phẩm hằng ngày ở trùm cuối',
+  'hudChrome.finder.lockoutNone': 'Không có khóa chiến lợi phẩm',
   'hudChrome.finder.lootChance': 'Cơ hội rơi thêm:',
   'hudChrome.finder.lootGuaranteed': 'Luôn rơi một trong số này:',
   'hudChrome.finder.lootHeroic': 'Thưởng anh hùng, luôn rơi một trong số này:',
@@ -6406,6 +6432,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Mẹo: khi trang bị đã vượt mức thường, hãy thử hầm ngục ở độ khó anh hùng để có trận chiến khó hơn và phần thưởng hậu hĩnh hơn.',
   'loading.tips.guilds':
     'Mẹo: gia nhập bang hội cho bạn một kênh trò chuyện riêng và danh sách chung các thành viên trong bang.',
+  'loading.tips.chat':
+    'Mẹo: bắt đầu tin nhắn bằng /p cho tổ đội, /general cho kênh Chung hoặc /gu cho bang hội. Gõ /channels để xem danh sách đầy đủ.',
   'loading.tips.loadouts':
     'Mẹo: lưu nhiều hơn một bộ tài năng để chuyển đổi giữa các lối xây dựng mà không phải dùng điểm hai lần.',
   'loading.tips.market':
@@ -6671,13 +6699,16 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Bạn không thể đặt lại phụ bản khi vẫn còn chiến lợi phẩm bên trong.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Đặt Lại Tất Cả Phụ Bản?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Thao tác này từ bỏ các phụ bản trống để lượt tiếp theo bắt đầu lại từ đầu ở độ khó đã chọn. Khóa lượt không thay đổi. Có người còn ở trong hoặc chiến lợi phẩm chưa nhận sẽ ngăn đặt lại.',
+    'Thao tác này từ bỏ các phụ bản trống để lượt tiếp theo bắt đầu lại từ đầu ở độ khó đã chọn. Khóa chiến lợi phẩm không thay đổi. Có người còn ở trong hoặc chiến lợi phẩm chưa nhận sẽ ngăn đặt lại.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Đặt Lại Phụ Bản',
   'hudChrome.dungeonDifficulty.resetCooldown': 'Chỉ có thể đặt lại phụ bản một lần mỗi 5 phút.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
     'Phụ bản này được đặt ở độ khó Thường. Dùng Đặt Lại Tất Cả Phụ Bản để bắt đầu một lượt Anh Hùng mới.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Phụ bản này được đặt ở độ khó Anh Hùng. Dùng Đặt Lại Tất Cả Phụ Bản để bắt đầu một lượt Thường mới.',
+  'hudChrome.itemProc.echoName': 'Dư Âm Ân Sủng',
+  'hudChrome.itemProc.echo':
+    '{name} tích trữ {percent}% lượng máu bạn thực sự hồi trong giao tranh, tối đa {cap}. Cứ mỗi {interval} giây, hồi máu cho thành viên có tỉ lệ máu thấp nhất trong tổ đội hoặc đoàn đột kích trong phạm vi {range} thước, kể cả bạn. Lượng máu chưa dùng vẫn được giữ lại. Lần hồi máu này không thể chí mạng hay kích hoạt hiệu ứng khác. Lượng tích trữ mất đi khi bạn rời giao tranh, chết hoặc tháo chùy.',
   'hudChrome.itemProc.attackSlow':
     'và làm chậm tốc độ tấn công của mục tiêu thêm {pct}% trong {duration} giây',
   'hudChrome.itemProc.chainArc':
@@ -6692,6 +6723,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Cơ hội khi phép của bạn gây sát thương ({chance}%): {effect}',
   'hudChrome.options.version': 'phiên bản {version} ({build})',
   'hudChrome.raidLockout.heroicLocked': 'Bạn đang bị khóa với {name} Anh Hùng.',
+  'hudChrome.raidLockout.helperEntry':
+    'Bạn đã bị khóa chiến lợi phẩm của lượt này: bạn có thể giúp đỡ và chia vàng, nhưng sẽ không được tung xúc xắc vật phẩm.',
   'hudChrome.raidLockout.heroicName': '{name} Anh Hùng',
   'hudChrome.statInfo.desc.critRating':
     'Chỉ số chí mạng từ trang bị và phần thưởng bộ trang bị của bạn, nâng tỉ lệ chí mạng của bạn. Khoảng 10 điểm chỉ số ban 1% chí mạng.',
@@ -9685,6 +9718,54 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Ollun đã báo trước: tiếng hát đã ngừng. Cả thị trấn tôi đều nghe thấy sự im lặng đó, {playerName}, và một nửa trong số họ đã khóc trước âm thanh của sự im ắng hoàn toàn. Hãy khoác lên tấm áo choàng này. Farshore không quên ai đã giữ vững bờ biển của nó.',
   'entities.quests.q_fs_the_great_break.objectives.0.label':
     'Kẻ Kinh Hoàng Bị Xé Toạc bị tiêu diệt',
+  'entities.quests.q_band_fracture.title': 'Một Vết Nứt Trong Thực Tại',
+  'entities.quests.q_band_fracture.text':
+    'Đặt tay lên trên chiếc đe đi, {playerName}. Cảm thấy lực hút không? Một vết rạn để lại chút gì đó của chính nó khi được phong ấn. Hãy thắng cuộc đua đóng một Rạn Nứt hạng C và ta sẽ bắt lấy tia lửa cuối cùng ấy cho ngươi ngay tại Đồng Cỏ Canh Gác này.',
+  'entities.quests.q_band_fracture.completion':
+    'Đây rồi, vẫn còn ấm. Một thợ chế tác trang sức có thể làm cho ngươi một Khung Nhẫn. Mang nó cùng Lõi Rạn Nứt này đến Lò Rèn của ta và chúng ta sẽ cho tia lửa ấy một mái nhà.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng C',
+  'entities.quests.q_band_tempered.title': 'Tôi Luyện Bởi Rạn Nứt',
+  'entities.quests.q_band_tempered.text':
+    'Thấy vết nứt mảnh như sợi tóc trên kim loại chứ? Một lõi mạnh hơn có thể kéo những mép ấy liền lại. Hãy thắng một cuộc đua Rạn Nứt hạng B, rồi quay lại khi chiếc đe vẫn còn ngân vang.',
+  'entities.quests.q_band_tempered.completion':
+    'Một lần phong ấn gọn gàng, {playerName}. Hãy gắn Lõi Rạn Nứt Cô Đặc này vào chiếc nhẫn của ngươi cùng một Đế Khảm Rạn Nứt Hạng B của thầy ký lục. Các viên đá quý của ngươi có thể giữ nguyên chỗ.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng B',
+  'entities.quests.q_band_beyond.title': 'Bên Kia Bức Màn',
+  'entities.quests.q_band_beyond.text':
+    'Ta từng nghe tiếng chuông Gullhaven trong mỗi vết rạn. Giờ ta nghe tiếng chuông từ những nơi ta chưa từng thấy. Hãy là người đầu tiên phong ấn một Rạn Nứt hạng A. Mang âm thanh ấy về Đồng Cỏ Canh Gác.',
+  'entities.quests.q_band_beyond.completion':
+    'Ngươi cũng nghe thấy chúng sao? Lõi Rạn Nứt Cộng Hưởng này mang tiếng vọng của chúng. Hãy mang một Đế Khảm Rạn Nứt Hạng A của thầy ký lục cùng chiếc nhẫn của ngươi đến Lò Rèn.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng A',
+  'entities.quests.q_band_heart.title': 'Trái Tim Của Rạn Nứt',
+  'entities.quests.q_band_heart.text':
+    'Còn một mẹo cuối cùng ta có thể dạy ngươi. Mọi vết rạn ngươi đã phong ấn đều nhớ đường về nhà. Hãy thắng một cuộc đua Rạn Nứt hạng S và ta sẽ chỉ cho ngươi cách lần theo nó.',
+  'entities.quests.q_band_heart.completion':
+    'Hãy nhìn vào Lõi Rạn Nứt Lăng Kính này. Đồng cỏ của chúng ta ở trong đó đấy. Rèn nó vào chiếc nhẫn của ngươi cùng một Đế Khảm Rạn Nứt Hạng S của thầy ký lục. Dù ngươi đi đâu, Bước Rạn Nứt cũng sẽ đưa ngươi về với chúng ta.',
+  'entities.quests.q_band_heart.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng S',
+  'entities.quests.q_band_recover_c.title': 'Những Gì Đã Mất',
+  'entities.quests.q_band_recover_c.text':
+    'Chiếc đe vẫn nhớ chiếc nhẫn ta đã rèn cho ngươi, {playerName}. Hãy thắng thêm một cuộc đua Rạn Nứt hạng C để nhóm lại lõi của nó. Mang một Khung Nhẫn mới và 5 Tinh Chất Rạn Nứt đến Lò Rèn của ta. Chiếc nhẫn thay thế sẽ ở hạng C, với các ổ trống và không có phù phép.',
+  'entities.quests.q_band_recover_c.completion':
+    'Lõi của bạn đã sẵn sàng. Hãy chọn một Khung Nhẫn mới thật cẩn thận. Phẩm chất và tay nghề của Khung đó sẽ được truyền sang chiếc nhẫn thay thế. Lò Rèn sẽ cần 5 Tinh Chất Rạn Nứt.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng C',
+  'entities.quests.q_band_recover_b.title': 'Những Gì Đã Mất',
+  'entities.quests.q_band_recover_b.text':
+    'Chiếc đe vẫn nhớ chiếc nhẫn ta đã rèn cho ngươi, {playerName}. Hãy thắng thêm một cuộc đua Rạn Nứt hạng B để nhóm lại lõi của nó. Mang một Khung Nhẫn mới và 10 Tinh Chất Rạn Nứt đến Lò Rèn của ta. Chiếc nhẫn thay thế sẽ ở hạng B, với các ổ trống và không có phù phép.',
+  'entities.quests.q_band_recover_b.completion':
+    'Lõi của bạn đã sẵn sàng. Hãy chọn một Khung Nhẫn mới thật cẩn thận. Phẩm chất và tay nghề của Khung đó sẽ được truyền sang chiếc nhẫn thay thế. Lò Rèn sẽ cần 10 Tinh Chất Rạn Nứt.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng B',
+  'entities.quests.q_band_recover_a.title': 'Những Gì Đã Mất',
+  'entities.quests.q_band_recover_a.text':
+    'Chiếc đe vẫn nhớ chiếc nhẫn ta đã rèn cho ngươi, {playerName}. Hãy thắng thêm một cuộc đua Rạn Nứt hạng A để nhóm lại lõi của nó. Mang một Khung Nhẫn mới và 15 Tinh Chất Rạn Nứt đến Lò Rèn của ta. Chiếc nhẫn thay thế sẽ ở hạng A, với các ổ trống và không có phù phép.',
+  'entities.quests.q_band_recover_a.completion':
+    'Lõi của bạn đã sẵn sàng. Hãy chọn một Khung Nhẫn mới thật cẩn thận. Phẩm chất và tay nghề của Khung đó sẽ được truyền sang chiếc nhẫn thay thế. Lò Rèn sẽ cần 15 Tinh Chất Rạn Nứt.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng A',
+  'entities.quests.q_band_recover_s.title': 'Những Gì Đã Mất',
+  'entities.quests.q_band_recover_s.text':
+    'Chiếc đe vẫn nhớ chiếc nhẫn ta đã rèn cho ngươi, {playerName}. Hãy thắng thêm một cuộc đua Rạn Nứt hạng S để nhóm lại lõi của nó. Mang một Khung Nhẫn mới và 20 Tinh Chất Rạn Nứt đến Lò Rèn của ta. Chiếc nhẫn thay thế sẽ ở hạng S, với các ổ trống và không có phù phép.',
+  'entities.quests.q_band_recover_s.completion':
+    'Lõi của bạn đã sẵn sàng. Hãy chọn một Khung Nhẫn mới thật cẩn thận. Phẩm chất và tay nghề của Khung đó sẽ được truyền sang chiếc nhẫn thay thế. Lò Rèn sẽ cần 20 Tinh Chất Rạn Nứt.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Thắng một cuộc đua Rạn Nứt hạng S',
   'entities.quests.q_fs_the_great_break.text':
     'Mỗi bài ca hòn đảo này hát đều kết thúc trên cùng một nốt trầm, và nó phát ra từ Vách Đá Vỡ Nát. Có thứ gì đó đã đến qua vết rạn vĩ đại ở đó, {playerName}, thứ mà chính những vách đá đã nứt ra để cho vào, và nó vẫn đang lớn lên. Nếu nó đi về phía bắc, không tiếng chuông nào còn quan trọng nữa. Rủ theo một người bạn, rủ theo hai người, và kết liễu nó. Rồi nói với Coalfast rằng giai điệu đã thay đổi.',
   'entities.quests.q_fs_the_great_break.title': 'Vết Rạn Vĩ Đại',
@@ -12526,7 +12607,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1p',
   'hudChrome.raidLockout.lockedToast': 'Bạn đang bị khóa với {raid}. Mở khóa sau {time}.',
   'hudChrome.raidLockout.minutes': '{m}p',
-  'hudChrome.raidLockout.title': 'Khóa Raid',
+  'hudChrome.raidLockout.title': 'Khóa Chiến Lợi Phẩm Raid',
   'hudChrome.rest.resting': 'Đang Nghỉ Ngơi',
   'hudChrome.skipLinks.chat': 'Chuyển tới Trò Chuyện',
   'hudChrome.skipLinks.mainHud': 'Chuyển tới HUD Chính',
@@ -12591,6 +12672,19 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.theme.reset': 'Đặt Lại',
   'hudChrome.tips.joinChannels':
     'Mẹo: gõ /join world hoặc /join lfg để trò chuyện với người chơi khắp thế giới.',
+  'hudChrome.chatHints.joinedParty':
+    'Bạn đã gia nhập một tổ đội. Bắt đầu tin nhắn bằng /p, hoặc dùng thẻ trò chuyện Tổ Đội, để nói với nhóm của bạn.',
+  'hudChrome.chatHints.joinedGuild':
+    'Bạn đã gia nhập một bang hội. Bắt đầu tin nhắn bằng /gu để nói với bang hội của bạn.',
+  'hudChrome.chatHints.firstSay':
+    'Mẹo: tin nhắn thường sẽ vào kênh Nói, chỉ người chơi ở gần mới thấy. Bắt đầu bằng /general để nói trong kênh Chung hoặc /p để nói với tổ đội. Gõ /channels để xem danh sách đầy đủ.',
+  'hudChrome.chatHints.switched': 'Đang trò chuyện trong {channel}. Gõ /s để quay lại kênh Nói.',
+  'hudChrome.chatHints.switchedSay': 'Đang trò chuyện trong kênh Nói (chỉ người chơi ở gần).',
+  'hudChrome.chatHints.channelsTitle':
+    'Kênh trò chuyện: bắt đầu tin nhắn bằng lệnh, hoặc chọn một thẻ trò chuyện.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, rồi {command}',
+  'hudChrome.chatHints.cannotSwitch': 'Bạn không thể trò chuyện trong kênh {channel} lúc này.',
   'hudChrome.tutorial.doneBodyTouch':
     'Bạn đã nắm cơ bản rồi, {name}. Thung Lũng giờ là của bạn để khám phá. Chạm Thêm, rồi Nhiệm Vụ, để xem lại nhật ký nhiệm vụ bất cứ lúc nào. Săn lùng vui vẻ.',
   'hudChrome.tutorial.moveBodyTouch':
@@ -14073,7 +14167,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Hãy chọn độ khó trước khi nhóm của bạn nhận thực thể: gõ /dungeon heroic, hoặc chọn Đặt Độ Khó Hầm Ngục trong trình đơn chân dung của chính bạn. Khi đi một mình bạn tự đặt; trong nhóm chỉ nhóm trưởng mới đặt được, và lựa chọn ấy áp cho tất cả và khóa lại ở cửa, nên một lượt chạy vẫn đúng là thứ nó đã được nhận.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Hầm ngục thường có thể chạy cả ngày. Anh hùng đòi kiên nhẫn: cú hạ trùm cuối giới hạn mọi người trong lượt chạy chỉ được một lần dọn sạch anh hùng hầm ngục đó mỗi ngày, và trận đột kích giữ một khóa hằng ngày cho từng độ khó. Trên một máy chủ trực tuyến, mọi khóa hằng ngày đều rơi cùng nhau vào giờ đặt lại ban đêm của chính máy chủ ấy, nên một lượt dọn sạch lấy ngay trước giờ đó và một lượt lấy ngay sau đó rơi vào hai ngày khác nhau; còn nếu chơi ngoại tuyến trong trình duyệt thì một khóa đơn giản hết hạn một ngày sau cú hạ trùm của chính bạn. Một lượt chạy năm người đã dọn xong vẫn mở cho chính nhóm ấy để chạy xác và lấy đồ, nên không ai bị khóa khỏi thứ mình đã giành được ở đó. Trận đột kích khắt khe hơn: một khi cú hạ của nó đã khóa bạn, cánh cửa đóng lại cho tới lần đặt lại, và lối duy nhất trở vào là một lượt chạy xác của người đã ngã xuống đúng trong lượt chạy đã khóa họ, nên một người đột kích còn sống mà bước ra là đã bước ra cho cả ngày. Hãy nhặt hết chiến lợi phẩm trước khi rời đấu trường. Mỗi khóa trong số này thuộc về nhân vật đã giành được nó, nên một lượt dọn sạch trên nhân vật chính để các nhân vật khác của bạn được tự do.',
+    'Hầm ngục thường có thể chạy cả ngày. Anh hùng đòi kiên nhẫn: cú hạ trùm cuối trao cho mọi người trong lượt chạy một khóa chiến lợi phẩm ở hầm ngục anh hùng đó cho tới hết ngày, và mỗi trận đột kích giữ một khóa chiến lợi phẩm cho từng độ khó, hằng ngày hoặc hằng tuần tùy theo trận đột kích. Trên một máy chủ trực tuyến, mọi khóa chiến lợi phẩm hằng ngày đều được gỡ cùng nhau vào giờ đặt lại ban đêm của chính máy chủ ấy, nên một lượt dọn sạch lấy ngay trước giờ đó và một lượt lấy ngay sau đó rơi vào hai ngày khác nhau; còn nếu chơi ngoại tuyến trong trình duyệt thì một khóa chiến lợi phẩm đơn giản hết hạn một ngày sau cú hạ trùm của chính bạn. Khóa chiến lợi phẩm không bao giờ đóng cửa. Hãy quay vào cùng bất kỳ nhóm nào với tư cách người trợ giúp, bạn sẽ chiến đấu bên cạnh họ và nhận công trạng hạ gục, nhưng bạn không được gieo xúc xắc cho món đồ nào cho tới khi khóa của bạn được gỡ. Giúp một người chơi vẫn còn nhặt được đồ đi qua trùm cuối của lượt chạy và bạn cũng được chia vàng từ cú hạ đó; một nhóm chỉ gồm toàn người trợ giúp không nhận được gì từ cú hạ, và số món đồ rơi ra được điều chỉnh theo những người chơi vẫn còn gieo xúc xắc được. Mỗi khóa chiến lợi phẩm trong số này thuộc về nhân vật đã giành được nó, nên một lượt dọn sạch trên nhân vật chính để các nhân vật khác của bạn được tự do.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Trùm anh hùng rơi ra chiến lợi phẩm bạn đã biết, được nâng cấp và ghi Anh Hùng trên chú giải, còn trùm cuối của mỗi lượt chạy thêm vào những món sử thi không tìm được ở đâu khác. Cú hạ cuối cùng ấy cũng để lại Huy Hiệu Anh Hùng cho mọi người tham gia: một loại tiền tiêu ở chỗ Quản Nhu Vex tại Highwatch, mà quầy của ông ta là một giá đầy nhẫn và mặt dây chuyền mà không gì ngoài bằng chứng từ những tầng sâu anh hùng mua nổi.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Dấu Ấn Anh Hùng và chiến lợi phẩm nâng cấp',
@@ -14105,8 +14199,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Một bố cục thiên phú đã lưu, tối đa mười cái. Mỗi cái nhớ các lựa chọn theo hàng và thanh kỹ năng của nó, và cũng có thể nhớ trang bị bạn đang mặc, nên đổi lối xây dựng chỉ là một cú nhấp thay vì làm lại từng hàng.',
   'guide.glossary.loadoutTerm': 'Bố Cục',
   'guide.glossary.lockoutDef':
-    'Một giới hạn hằng ngày cho những phần thưởng lặp lại lớn nhất. Mỗi hầm ngục Anh Hùng trả một lần dọn sạch mỗi ngày, raid theo dõi thường và Anh Hùng riêng biệt, và việc nhặt đồ từ một trùm thế giới bắt đầu khóa lượt của bạn. Một lượt chạy năm người đã dọn xong vẫn mở cho chính tổ đội của nó; cánh cửa raid đã khóa không mở lại cho tới lần đặt lại.',
-  'guide.glossary.lockoutTerm': 'Khóa Lượt',
+    'Giới hạn tần suất những phần thưởng lặp lại lớn nhất rơi cho bạn. Mỗi hầm ngục Anh Hùng cho bạn một lượt dọn sạch có nhặt đồ mỗi ngày, mỗi raid theo dõi thường và Anh Hùng riêng biệt, và việc nhặt đồ từ một trùm thế giới bắt đầu khóa của bạn. Khóa chiến lợi phẩm không bao giờ chặn cửa: bạn vẫn có thể tham gia một lượt chạy với tư cách người trợ giúp và nhận công trạng hạ gục mà không gieo xúc xắc cho món đồ nào, và bạn được chia vàng của trùm cuối bất cứ khi nào có người trong cú hạ đó vẫn còn nhặt được đồ.',
+  'guide.glossary.lockoutTerm': 'Khóa chiến lợi phẩm',
   'guide.glossary.metersDef':
     'Cửa sổ bảng điểm tổ đội cho trận đấu hiện tại: sát thương gây ra, hồi máu đã làm, và ai đang giữ nhiều đe dọa nhất, lưu theo từng trận. Mở nó bằng phím gán của nó (mặc định là Shift+H).',
   'guide.glossary.metersTerm': 'Bảng Sát Thương',
@@ -14378,6 +14472,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Mở Nhật ký nhiệm vụ ({key}) của bạn để tìm nhiệm vụ tiếp theo ở gần.',
   'hudChrome.tutorial.nextTipSocial':
     'Mở Xã Hội ({key}) để tìm nhóm có những trận chiến khó khăn hơn.',
+  'hudChrome.tutorial.nextTipChat':
+    'Nhấn {key} để trò chuyện. Bắt đầu tin nhắn bằng /p cho tổ đội hoặc /general cho kênh Chung.',
   'hudChrome.tutorial.nextTipsTitle': 'Tiếp theo sẽ ở đâu',
   'hudChrome.tutorial.slayTargetHint':
     'Mới tham gia chiến đấu? Nhấn {targetKey} hoặc nhấp vào một con sói để nhắm mục tiêu vào nó, sau đó sử dụng khả năng trên thanh hành động để tấn công nó.',
@@ -14757,6 +14853,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.mobs.pale_huntsman.name': 'Thợ Săn Nhợt Nhạt',
   'entities.mobs.rift_boneclad.name': 'Chiến Binh Bọc Xương',
   'entities.mobs.rift_bonewalker.name': 'Kẻ Đi Xương Hồi Sinh',
+  'entities.mobs.rift_grave_shade.name': 'Bóng Ma Mồ',
   'entities.mobs.rift_boss_arcane.name': 'Đại Pháp Quan Nyxaris',
   'entities.mobs.rift_boss_brute.name': 'Lãnh Chúa Chiến Tranh Grask',
   'entities.mobs.rift_boss_ember.name': 'Bạo Chúa Lò Than Hồng',
@@ -14766,6 +14863,24 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.mobs.rift_boss_ritualist.name': "Pháp Sư Vel'Kor, Kẻ Bị Khế Ước Trói Buộc",
   'entities.mobs.rift_boss_storm.name': 'Cuồng Phong Vharok',
   'entities.mobs.rift_boss_tide.name': 'Hàm Vực Thẳm',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_priest.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_mage.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_druid.name': 'Bóng Phản Chiếu Hư Không',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Bóng Phản Chiếu Hư Không',
   'entities.mobs.rift_boss_venom.name': 'Mẹ Bầy Vysska',
   'entities.mobs.rift_deep_lurker.name': 'Kẻ Rình Vực Sâu',
   'entities.mobs.rift_dread_stalker.name': 'Kẻ Rình Rập Kinh Hoàng',
@@ -14858,8 +14973,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Hoàn thành nhiệm vụ đang làm',
   'devCommand.actions.raid.description': 'Vào thẳng đấu trường Nythraxis.',
   'devCommand.actions.raid.label': 'Vào raid',
-  'devCommand.actions.raidreset.description': 'Xóa các khóa raid hiện tại.',
-  'devCommand.actions.raidreset.label': 'Đặt lại khóa raid',
+  'devCommand.actions.raidreset.description': 'Xóa các khóa chiến lợi phẩm raid hiện tại.',
+  'devCommand.actions.raidreset.label': 'Đặt lại khóa chiến lợi phẩm raid',
   'devCommand.actions.resource.description': 'Hồi đầy mana, nộ khí hoặc năng lượng.',
   'devCommand.actions.resource.label': 'Hồi phục tài nguyên',
   'devCommand.actions.revive.description': 'Hồi sinh qua quy trình hồi sinh thông thường.',
@@ -15178,7 +15293,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Da Lông Mùa Đông Dày',
   'entities.items.vigil_star_chart.name': 'Bản Đồ Sao Canh Thức',
   'entities.items.voidscar_handwraps.name': 'Quấn Tay Voidscar',
-  'entities.items.voidsong_dirk.name': 'Khúc Ca Hư Không, Dao Găm Của Bức Màn Bị Xé Rách',
+  'entities.items.voidsong_dirk.name': 'Khúc Ca Hư Không, Ân Sủng Của Bức Màn Bị Xé Rách',
   'entities.items.voidweave_mantle.name': 'Áo Choàng Dệt Hư Không',
   'entities.items.wickspun_treads.name': 'Giày Sợi Bấc',
   'entities.items.widowsilk_skein.name': 'Cuộn Tơ Góa Phụ',
@@ -16379,6 +16494,87 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'sim.rift.place.suffix.warren': 'Ổ Hang',
   'sim.rift.place.suffix.sanctum': 'Thánh Điện',
   'sim.rift.place.suffix.rift': 'Khe Nứt',
+  'sim.rift.kit.name.selfMirror': 'Tấm Gương Bản Ngã',
+  'sim.rift.kit.name.reflectionCollapse': 'Bóng Phản Chiếu Sụp Đổ',
+  'sim.rift.kit.name.reflectionBlow': 'Đòn Phản Chiếu',
+  'sim.rift.kit.name.voidShards': 'Mảnh Vỡ Hư Không',
+  'sim.rift.kit.name.tether': 'Xích Sét',
+  'sim.rift.kit.name.tetherOverload': 'Xích Sét Quá Tải',
+  'sim.rift.kit.name.undertowWave': 'Sóng Vỡ',
+  'sim.rift.kit.name.corruption': 'Ô Uế Vực Thẳm',
+  'sim.rift.kit.name.corruptionDetonate': 'Vực Thẳm Vỡ Toác',
+  'sim.rift.kit.name.purify': 'Thanh Tẩy',
+  'sim.rift.kit.name.duel': 'Lời Thách Đấu Của Kẻ Xé Rạn',
+  'sim.rift.kit.name.champion': 'Cuồng Nộ Nhà Vô Địch',
+  'sim.rift.kit.name.humbled': 'Hạ Nhục',
+  'sim.rift.kit.name.scorn': 'Sự Khinh Miệt Của Durgan',
+  'sim.rift.kit.name.softEnrage': 'Cuồng Nộ Rạn Nứt',
+  'sim.rift.kit.name.heart': 'Trái Tim Băng Giá',
+  'sim.rift.kit.name.heartShatter': 'Trái Tim Vỡ Tan',
+  'sim.rift.kit.name.heartPass': 'Chuyền Trái Tim',
+  'sim.rift.kit.name.rimeBreath': 'Hơi Thở Sương Giá',
+  'sim.rift.kit.name.rimeNova': 'Vụ Nổ Sương Giá',
+  'sim.rift.kit.name.echo': 'Tiếng Vọng Băng Giá',
+  'sim.rift.kit.name.ambush': 'Phục Kích Từ Trần',
+  'sim.rift.kit.name.ambushSplash': 'Nọc Độc Văng Tóe',
+  'sim.rift.kit.name.threads': 'Bẫy Tơ',
+  'sim.rift.kit.name.pounce': 'Vồ Tơ',
+  'sim.rift.kit.name.skeleton': 'Lời Nguyền Bộ Xương',
+  'sim.rift.kit.name.boneClaw': 'Cào',
+  'sim.rift.kit.name.boneWall': 'Tường Xương',
+  'sim.rift.kit.name.boneBurst': 'Bùng Nổ',
+  'sim.rift.kit.name.divide': 'Phân Chia Nấm Mồ',
+  'sim.rift.kit.name.divideSkeleton': 'Xương Cốt Bất An',
+  'sim.rift.kit.name.heat': 'Nhiệt Lò Rèn',
+  'sim.rift.kit.name.discharge': 'Xả Nhiệt',
+  'sim.rift.kit.name.overheat': 'Quá Nhiệt',
+  'sim.rift.kit.name.eruption': 'Lò Rèn Phun Trào',
+  'sim.rift.kit.name.emberRain': 'Mưa Tro Lửa',
+  'sim.rift.kit.name.forgeBlast': 'Luồng Nổ Lò Rèn',
+  'sim.rift.kit.name.charge': 'Xung Phong Xé Rạn',
+  'sim.rift.kit.name.dazed': 'Choáng Váng',
+  'sim.rift.kit.name.skyStrike': 'Trời Giáng',
+  'sim.rift.kit.name.corruptionPool': 'Vũng Ô Uế',
+  'sim.rift.kit.name.tentacle': 'Roi Quất Vực Thẳm',
+  'sim.rift.kit.name.heartHurl': 'Trái Tim Bị Ném',
+  'sim.rift.kit.yell.tideUndertow': 'Biển sâu kéo các ngươi về nhà!',
+  'sim.rift.kit.yell.tideCorruption': 'Vực thẳm mưng mủ trong các ngươi.',
+  'sim.rift.kit.yell.stormTether': 'Bị cơn bão trói buộc!',
+  'sim.rift.kit.yell.arcaneReflections': 'Hãy đối mặt với hư không bên trong các ngươi.',
+  'sim.rift.kit.yell.bruteDuel': 'Hai đứa bay! Đánh nhau cho ta mua vui!',
+  'sim.rift.kit.yell.bruteChampion': 'Ha! Một nhà vô địch xứng tầm. Lại đây nào!',
+  'sim.rift.kit.yell.frostHeart': 'Hãy mang trái tim ta, nếu các ngươi chịu nổi cái lạnh.',
+  'sim.rift.kit.yell.venomAmbush': 'Nhìn lên đi, lũ ruồi nhỏ.',
+  'sim.rift.kit.yell.venomThreads': 'Coi chừng tơ.',
+  'sim.rift.kit.yell.necroSkeleton': 'Rũ bỏ lớp thịt phiền phức ấy đi.',
+  'sim.rift.kit.yell.necroDivide': 'Một nửa các ngươi đã thuộc về ta rồi.',
+  'sim.rift.kit.yell.emberEruption': 'Nền lò rèn vỡ toác!',
+  'sim.rift.kit.yell.bruteCharge': 'Không còn chỗ nào để chạy!',
+  'sim.rift.kit.yell.bruteDazed': 'Gràaa! Đầu ta!',
+  'sim.rift.kit.yell.bruteSolo': 'Chỉ có một đứa? Chẳng có ai để bắt ngươi đọ sức. Tiếc thật.',
+  'sim.rift.kit.yell.emberRain': 'Vào chỗ trú, hoặc cháy thành tro!',
+  'sim.rift.kit.yell.bruteScorn': 'Lũ hèn nhát! Các ngươi làm phí thời gian của ta.',
+  'sim.rift.kit.log.corruptionMarked':
+    'Ô Uế Vực Thẳm thấm vào người bạn. Hãy thanh tẩy nó trước khi nó vỡ toác!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Bóng phản chiếu của bạn bước ra từ hư không ngay bên cạnh. Nó chỉ chịu một nửa sát thương từ bạn: hãy đổi mục tiêu với đồng minh!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Bóng phản chiếu của bạn bước ra từ hư không ngay bên cạnh. Hạ gục nó trước khi nó sụp đổ vào bạn!',
+  'sim.rift.kit.log.duelDraw': 'Lời thách đấu kết thúc với kết quả hòa.',
+  'sim.rift.kit.log.duelWon': 'Bạn thắng lời thách đấu! Cuồng Nộ Nhà Vô Địch bùng cháy trong bạn.',
+  'sim.rift.kit.log.softEnrage': 'Rạn Nứt tiếp sức cho chủ nhân của nó. Cuồng Nộ Rạn Nứt tăng lên!',
+  'sim.rift.kit.log.heartCarried':
+    'Một Trái Tim Băng Giá đập trong lồng ngực bạn. Hãy chuyền nó đi trước khi nó vỡ tan!',
+  'sim.rift.kit.log.skeletonCursed':
+    'Thịt da bạn rơi rụng. Dùng thanh xương của bạn: Cào lũ quái, dựng tường cho đồng minh, hoặc Bùng Nổ vào hắn.',
+  'sim.rift.kit.log.shadesMend': 'Lũ Bóng Ma Mồ chìm vào Ossenth và hàn gắn xương cốt của hắn.',
+  'sim.rift.kit.log.corruptionRupture':
+    'Vực thẳm vỡ toác bên trong bạn! Thanh tẩy ngay, nếu không nó sẽ tiếp tục xé rách bạn.',
+  'sim.rift.kit.log.duelSolo':
+    'Lời Thách Đấu Của Kẻ Xé Rạn cần hai người chơi trong phòng. Chỉ có một mình, bạn được miễn trận đấu tay đôi.',
+  'sim.rift.kit.log.duelThrown':
+    'Trận đấu bị bỏ dở! Cả hai bạn đều bị Hạ Nhục, và Durgan càng thêm khinh miệt.',
+  'sim.rift.kit.reflectionOf': 'Bóng Phản Chiếu Của {name}',
   'sim.rift.detonateDeathSentence': 'Án Tử sập xuống!',
   'sim.rift.detonateEarthshatter': 'Đại Địa Chấn phát nổ!',
   'sim.rift.detonateFinalJudgment': 'Phán Quyết Cuối Cùng giáng xuống!',
@@ -18114,11 +18310,11 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Chìa khóa đánh lửa: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Khóa khởi động: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Một ban nhạc Riftbound ghi nhớ sự phá vỡ đã tạo nên nó, {className}. Hãy mang cho tôi chiếc ban nhạc và bản chất của những khoảng nghỉ, tôi sẽ dạy nó nhớ nhiều hơn.',
-  'entities.npcs.riftwright_maelis.name': 'Maelis, thợ dệt Khe nứt',
+    'Những vết rạn để lại nhiều thứ hơn là đổ nát, {className}. Đạt cấp 20, ngươi có thể nhận các thử thách của ta. Hãy thắng cuộc đua ở mỗi hạng rồi quay lại nhận Lõi của hạng đó. Bắt đầu với một Khung Nhẫn từ thợ chế tác trang sức. Mỗi lần nâng cấp cần một Lõi và một Đế Khảm Rạn Nứt từ thợ minh văn. Mở Lò Rèn để lấy lại Lõi bị thiếu. Hãy giữ chiếc nhẫn trong túi khi ta làm việc.',
+  'entities.npcs.riftwright_maelis.name': 'Thợ Rèn Rạn Nứt Maelis',
   'entities.npcs.riftwright_maelis.title': 'Bậc thầy Lò rèn Khe nứt',
   'guide.riftsPage.forgeBody':
-    'Ban nhạc được xếp hạng bạc hà rõ ràng đầu tiên vẫn chưa kết thúc khi bạn nhận được nó. Riftwright Maelis, người quản lý một lò rèn ở Watch Meadow trên Farshore, ở trên bờ biển từ Gullhaven bên cạnh Breach Scholar, sẽ nâng cấp vật phẩm của mình lên từng bước một và đặt những viên ngọc màu mà súng trường thả vào ổ cắm của nó, mỗi màu một xếp hạng chiến đấu. Một ban nhạc đầy đủ sẽ lấy một viên ngọc mới thay cho viên ngọc cũ nhất để bạn có thể điều chỉnh lại viên ngọc đó sau. Tất cả số tiền đó được thanh toán bằng Rift Essence và đá quý Rift, loại tiền giả mạo rơi ra từ các ông chủ rạn nứt và giao dịch tự do, vì vậy một người bạn có thể trao cho bạn số tinh chất mà bạn đang thiếu. Hãy tháo dây đeo ra trước khi bạn mang nó đến cho cô ấy: cô ấy làm việc với những gì có trong túi của bạn và cô ấy không làm gì cả trừ khi bạn đang đứng trước lò rèn của cô ấy.',
+    'Khi đạt cấp 20, hãy gặp Thợ Rèn Rạn Nứt Maelis tại Đồng Cỏ Canh Gác trên Farshore, ngược lên bờ biển từ Gullhaven. Nhận nhiệm vụ của cô ấy, thắng một cuộc đua Rạn Nứt hạng C rồi quay lại nhận Lõi Rạn Nứt. Mang theo một Khung Nhẫn từ thợ chế tác trang sức để rèn Nhẫn Rèn Rạn Nứt của bạn. Mỗi lần nâng cấp cần một Lõi từ nhiệm vụ đua tiếp theo và một Đế Khảm Rạn Nứt tương ứng từ thợ minh văn. Nhẫn Siêu Việt Huyền Thoại ban cho Bước Rạn Nứt, đưa bạn trở về Lò Rèn. Maelis có thể thay Khung của bạn hoặc giúp bạn khôi phục chiếc nhẫn đã mất ở hạng trước đây của nó. Mỗi chiếc nhẫn có bốn ổ, hai ổ cho đá quý thuộc tính chính và hai ổ cho đá quý chỉ số chiến đấu. Đá quý Rạn Nứt có được từ việc thắng các cuộc đua Rạn Nứt, với các hạng từ Nứt Vỡ đến Siêu Việt, và có thể giao dịch tự do. Khảm một viên đá quý tốn một Chốt Ổ Ngọc và tháo nó ra tốn một Ấn Phóng Thích, kèm một khoản phí Tinh Chất Rạn Nứt tùy theo hạng của viên đá quý. Khi bạn đã học một mẫu biến đổi, cô ấy có thể biến một viên đá quý thành màu của mẫu đó. Chiếc nhẫn chỉ thuộc về riêng bạn, mỗi nhân vật một chiếc. Các nhẫn Rạn Nứt cũ hơn vẫn dùng được và vẫn nhận ba loại đá quý ban đầu. Hãy tháo chiếc nhẫn ra trước khi mang đến cho cô ấy: cô ấy làm việc với những gì có trong túi của bạn, và cô ấy không làm gì cả trừ khi bạn đang đứng trước lò rèn của cô ấy.',
   'guide.riftsPage.forgeHeading': 'Lò rèn Rift',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Di chuyển hàng hiệu ứng có lợi xuống dưới khung đơn vị của bạn thay vì phía trên. Chỉ có tác dụng khi hiệu ứng có lợi đang nằm trên khung người chơi.',
@@ -18143,9 +18339,59 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Bản đồ sơ thẩm',
   'hudChrome.discord.queuePingsLabel':
     'Gửi cho tôi tin nhắn trực tiếp Discord khi hàng đợi chiến trường hoặc đấu trường của tôi xuất hiện (cần tài khoản Discord được liên kết)',
-  'hudChrome.enchanting.riftGear': 'Các ban nhạc Riftbound lấy đá quý Rift, không phải bùa mê.',
+  'hudChrome.enchanting.riftGear': 'Nhẫn Rạn Nứt nhận đá quý Rạn Nứt, không nhận phù phép.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Điểm mục tiêu',
-  'hudChrome.itemTooltip.riftGemSocket': 'Phần thưởng ổ cắm cho ban nhạc Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Thưởng ổ khảm cho nhẫn Rạn Nứt',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Nhẫn Siêu Việt',
+  'hudChrome.itemTooltip.riftforgedRank': 'Nhẫn Rèn Rạn Nứt hạng {rank}',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Chứa được đá quý tối đa hạng {rank}',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Ổ chính trống',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Ổ phụ trống',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Đá quý Rạn Nứt hạng {rank}',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Vừa với ổ chính',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Vừa với ổ phụ',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'Khảm vào Nhẫn Rèn Rạn Nứt hạng {rank} trở lên tại Lò Rèn Rạn Nứt',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'Khảm vào Nhẫn Rèn Rạn Nứt hạng S tại Lò Rèn Rạn Nứt',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'Cũng vừa với nhẫn Rạn Nứt và cho cùng phần thưởng',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Mỗi nhân vật một chiếc',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'Rèn cùng một Khung Nhẫn tại Lò Rèn Rạn Nứt để tạo một Nhẫn Rèn Rạn Nứt hạng {rank}',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Hoàn thành nhiệm vụ đua Rạn Nứt hạng {rank} cho Maelis để nhận Lõi này.',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Kết hợp với {setting} tại Lò Rèn Rạn Nứt để nâng chiếc nhẫn của bạn lên hạng {rank}.',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    'Để khôi phục một chiếc nhẫn hạng {rank} đã mất, hãy mang Lõi này, một Khung Nhẫn và {fee} Tinh Chất Rạn Nứt đến Lò Rèn.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Thay Khung của một chiếc nhẫn hiện có với giá {fee} Tinh Chất Rạn Nứt. Cả phẩm chất lẫn dấu kiệt tác đều lấy từ Khung mới.',
+  'hudChrome.itemTooltip.riftforgedNeedsCore':
+    'Cũng tiêu tốn {core} từ nhiệm vụ của Thợ Rèn Rạn Nứt.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Rèn cùng một Lõi Rạn Nứt tại Lò Rèn Rạn Nứt để tạo một Nhẫn Rèn Rạn Nứt hạng {rank}',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    'Chiếc nhẫn giữ dấu kiệt tác và phẩm chất của Khung này. Dấu kiệt tác cộng thêm {value} Thể Lực.',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Nâng Nhẫn Rèn Rạn Nứt của bạn từ hạng {from} lên hạng {to} tại Lò Rèn Rạn Nứt',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    'Chiếc nhẫn nhận thêm {value} Thể Lực, chứa được đá quý tối đa hạng {cap}, và giữ nguyên các viên đá quý đã khảm',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Dùng để khảm một viên đá quý vào Nhẫn Rèn Rạn Nứt của bạn tại Lò Rèn Rạn Nứt',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Dùng để tháo một viên đá quý khỏi Nhẫn Rèn Rạn Nứt của bạn tại Lò Rèn Rạn Nứt. Viên đá quý trở về túi của bạn.',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Mỗi lần dùng cũng tốn {min} đến {max} Tinh Chất Rạn Nứt, tùy theo hạng của viên đá quý',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Sử dụng: Dạy bạn biến đổi một viên đá quý Rạn Nứt thành đá quý {colour} cùng hạng tại Lò Rèn Rạn Nứt',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Cần Chế Tác Trang Sức để học. Một khi đã học, nó dùng được mãi mãi.',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Đá quý hạng D và hạng C không thể biến thành {colour}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Mỗi lần biến đổi tốn {min} đến {max} Tinh Chất Rạn Nứt, tùy theo hạng của viên đá quý',
   'hudChrome.lootExplorer.category.delve': 'Hang sâu',
   'hudChrome.lootExplorer.category.dungeon': 'ngục tối',
   'hudChrome.lootExplorer.category.ground_object': 'Đối tượng thế giới',
@@ -18215,27 +18461,112 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.currency': '{name}: {count}',
   'hudChrome.riftForge.done.socket': 'Đã gắn một viên đá quý vào {name}.',
   'hudChrome.riftForge.done.socketReplaced': 'Gắn một viên đá quý vào {name}; {gem} đã bị phá hủy.',
+  'hudChrome.riftForge.band.heading': 'Nhẫn Rèn Rạn Nứt',
+  'hudChrome.riftForge.band.forgeIntro':
+    'Rèn một Nhẫn Rèn Rạn Nứt từ một Lõi Rạn Nứt và một Khung Nhẫn.',
+  'hudChrome.riftForge.band.coreReady': 'Lõi Rạn Nứt: sẵn sàng',
+  'hudChrome.riftForge.band.coreMissing':
+    'Lõi Rạn Nứt: còn thiếu. Hãy hỏi Maelis về nhiệm vụ của bạn.',
+  'hudChrome.riftForge.band.frameMissing':
+    'Khung Nhẫn: còn thiếu. Thợ Chế Tác Trang Sức chế tạo nó.',
+  'hudChrome.riftForge.band.frameOption': '{name}, ô túi {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, ô túi {slot}, kiệt tác',
+  'hudChrome.riftForge.band.framePickAria': 'Khung Nhẫn sẽ dùng',
+  'hudChrome.riftForge.band.forgeBtn': 'Rèn nhẫn',
+  'hudChrome.riftForge.band.recover':
+    'Khôi phục hạng {rank} với {core}, một Khung Nhẫn và {fee} Tinh Chất Rạn Nứt.',
+  'hudChrome.riftForge.band.reframeHeading': 'Thay Khung',
+  'hudChrome.riftForge.band.markedFrame': '{quality} kiệt tác (+{amount} Thể Lực)',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} Thể Lực)',
+  'hudChrome.riftForge.band.frameCompare': 'Khung hiện tại: {old}. Khung thay thế: {next}.',
+  'hudChrome.riftForge.band.frameKeeps':
+    'Hạng, đá quý và phù phép của bạn vẫn ở lại trên chiếc nhẫn.',
+  'hudChrome.riftForge.band.loseMark': 'Bạn sẽ mất phần thưởng kiệt tác.',
+  'hudChrome.riftForge.band.loseQuality': 'Khung thay thế có phẩm chất thấp hơn.',
+  'hudChrome.riftForge.band.replace': 'Thay Khung ({fee} tinh chất)',
+  'hudChrome.riftForge.band.rank': 'Hạng {rank}',
+  'hudChrome.riftForge.band.gemCap': 'Chứa được đá quý tối đa hạng {cap}',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Mỗi lần khảm tốn một Chốt Ổ Ngọc, mỗi lần tháo tốn một Ấn Phóng Thích.',
+  'hudChrome.riftForge.band.socketMain': 'Ổ chính',
+  'hudChrome.riftForge.band.socketSecondary': 'Ổ phụ',
+  'hudChrome.riftForge.band.socketEmpty': 'Trống',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} tinh chất',
+  'hudChrome.riftForge.band.insertPickAria': 'Đá quý để khảm',
+  'hudChrome.riftForge.band.insertBtn': 'Khảm',
+  'hudChrome.riftForge.band.noFittingGems': 'Không có đá quý phù hợp trong túi của bạn',
+  'hudChrome.riftForge.band.removeBtn': 'Tháo ({fee} tinh chất)',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Thăng lên hạng {rank}: cần {core} và {setting}. Chứa được đá quý tối đa hạng {cap}.',
+  'hudChrome.riftForge.band.rankUpBtn': 'Thăng hạng',
+  'hudChrome.riftForge.band.rankMax': 'Đã đạt hạng cao nhất',
+  'hudChrome.riftForge.band.transmuteHeading': 'Biến đổi một viên đá quý',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Đá quý để biến đổi',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Màu muốn biến đổi thành',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (chưa học mẫu)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} tinh chất',
+  'hudChrome.riftForge.band.transmuteBtn': 'Biến đổi',
+  'hudChrome.riftForge.band.transmuteNone': 'Không có đá quý Rạn Nứt nào trong túi để biến đổi.',
+  'hudChrome.riftForge.band.shopHeading': 'Mẫu biến đổi',
+  'hudChrome.riftForge.band.patternPrice': '{price} tinh chất',
+  'hudChrome.riftForge.band.patternKnown': 'Đã học',
+  'hudChrome.riftForge.band.buyBtn': 'Mua',
+  'hudChrome.riftForge.band.colour.amber': 'Hổ Phách',
+  'hudChrome.riftForge.band.colour.ivory': 'Ngà',
+  'hudChrome.riftForge.band.colour.violet': 'Tím',
+  'hudChrome.riftForge.band.colour.golden': 'Hoàng Kim',
+  'hudChrome.riftForge.band.colour.onyx': 'Mã Não Đen',
+  'hudChrome.riftForge.band.colour.crimson': 'Đỏ Thẫm',
+  'hudChrome.riftForge.band.colour.azure': 'Xanh Lam',
+  'hudChrome.riftForge.band.colour.verdant': 'Xanh Lục',
+  'hudChrome.riftForge.band.reason.notFound': 'Vật phẩm đó không có trong túi của bạn.',
+  'hudChrome.riftForge.band.reason.invalid': 'Lò rèn không thể làm điều đó.',
+  'hudChrome.riftForge.band.reason.noBand': 'Nhẫn Rèn Rạn Nứt của bạn phải ở trong túi.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Bạn đã sở hữu một Nhẫn Rèn Rạn Nứt.',
+  'hudChrome.riftForge.band.reason.noCore': 'Bạn cần một Lõi Rạn Nứt.',
+  'hudChrome.riftForge.band.reason.noFrame': 'Bạn cần một Khung Nhẫn.',
+  'hudChrome.riftForge.band.reason.socketFull': 'Ổ đó đã có đá quý.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Ổ đó đang trống.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Viên đá quý đó không vừa với ổ đó.',
+  'hudChrome.riftForge.band.reason.gemRankCap': 'Chiếc nhẫn của bạn chưa thể chứa đá quý hạng đó.',
+  'hudChrome.riftForge.band.reason.noGem': 'Bạn không có viên đá quý như vậy.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Bạn cần một Chốt Ổ Ngọc.',
+  'hudChrome.riftForge.band.reason.noSigil': 'Bạn cần một Ấn Phóng Thích.',
+  'hudChrome.riftForge.band.reason.noSetting': 'Bạn cần Đế Khảm Rạn Nứt cho hạng tiếp theo.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Chiếc nhẫn của bạn đã ở hạng cao nhất.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Viên đá quý đó không thể biến thành màu đó.',
+  'hudChrome.riftForge.band.reason.patternUnknown': 'Bạn chưa học mẫu biến đổi đó.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Túi của bạn đã đầy.',
+  'hudChrome.riftForge.band.done.forge': 'Đã rèn Nhẫn Rèn Rạn Nứt của bạn.',
+  'hudChrome.riftForge.band.done.reframe': 'Đã thay Khung Nhẫn của bạn.',
+  'hudChrome.riftForge.band.done.insert': 'Đã khảm {gem}.',
+  'hudChrome.riftForge.band.done.remove': 'Đã tháo {gem}. Nó đã trở về túi của bạn.',
+  'hudChrome.riftForge.band.done.rankUp': 'Chiếc nhẫn của bạn giờ đạt hạng {rank}.',
+  'hudChrome.riftForge.band.done.transmute': 'Đã biến đổi {gem} thành {result}.',
+  'hudChrome.riftForge.band.done.buyPattern': 'Đã mua {name}.',
   'hudChrome.riftForge.done.upgrade': 'Đã nâng cấp {name}.',
   'hudChrome.riftForge.empty':
-    'Không có dải Riftbound trong túi của bạn. Một Rift được xếp hạng đầu tiên rõ ràng một.',
+    'Không có nhẫn Rạn Nứt nào trong túi của bạn. Lần dọn sạch đầu tiên một Rạn Nứt có hạng sẽ tạo ra một chiếc.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Đá quý vào ổ cắm',
-  'hudChrome.riftForge.noGems': 'Không có đá quý Rift trong túi của bạn',
+  'hudChrome.riftForge.noGems': 'Không có đá quý Rạn Nứt trong túi của bạn',
   'hudChrome.riftForge.reason.dead': 'Bạn không thể làm điều đó khi đã chết.',
-  'hudChrome.riftForge.reason.insufficientEssence': 'Không đủ Tinh chất Rift.',
-  'hudChrome.riftForge.reason.invalidGem': 'Bạn không có viên ngọc Rift như vậy.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Ban nhạc đó đã được nâng cấp đầy đủ.',
-  'hudChrome.riftForge.reason.notFound': 'Ban nhạc đó không có trong túi của bạn.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Chỉ có thể giả mạo dải Riftbound.',
-  'hudChrome.riftForge.reason.tooFar': 'Bạn ở quá xa Rift Forge.',
-  'hudChrome.riftForge.refused': 'Lò rèn đã từ chối. Đứng ở Riftwright và thử lại.',
+  'hudChrome.riftForge.reason.insufficientEssence': 'Không đủ Tinh Chất Rạn Nứt.',
+  'hudChrome.riftForge.reason.invalidGem': 'Bạn không có viên đá quý Rạn Nứt như vậy.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Chiếc nhẫn đó đã được nâng cấp tối đa.',
+  'hudChrome.riftForge.reason.notFound': 'Chiếc nhẫn đó không có trong túi của bạn.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Chỉ có thể rèn nhẫn Rạn Nứt.',
+  'hudChrome.riftForge.reason.tooFar': 'Bạn ở quá xa Lò Rèn Rạn Nứt.',
+  'hudChrome.riftForge.refused': 'Lò rèn đã từ chối. Hãy đứng cạnh Thợ Rèn Rạn Nứt và thử lại.',
   'hudChrome.riftForge.socketBtn': 'Ổ cắm',
   'hudChrome.riftForge.socketReplaceHint':
     'Ổ cắm đầy: viên ngọc tiếp theo thay thế viên cũ nhất, {gem}.',
   'hudChrome.riftForge.socketsNone': 'không có đá quý',
-  'hudChrome.riftForge.subtitle': 'Các dải rift',
+  'hudChrome.riftForge.subtitle': 'Nhẫn Rạn Nứt',
   'hudChrome.riftForge.title': 'Lò rèn rạn nứt',
-  'hudChrome.riftForge.upgradeBtn': 'Nâng cấp lên cấp độ vật phẩm {level} (Bản chất {cost})',
+  'hudChrome.riftForge.upgradeBtn': 'Nâng cấp lên cấp vật phẩm {level} ({cost} tinh chất)',
   'hudChrome.riftForge.upgradeMax': 'Nâng cấp đầy đủ',
   'hudChrome.riftForge.wornHint': 'Mặc. Tháo nó ra để rèn.',
   'hudChrome.social.roster.confirm':
@@ -18263,6 +18594,15 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'loading.rendererContextLost':
     'Bộ kết xuất 3D đã mất ngữ cảnh đồ họa và không thể khôi phục. Hãy tải lại.',
   'sim.rift.forgeGemReplaced': 'Đá quý rạn nứt được thay thế cho {name}: {gem} bị phá hủy.',
+  'sim.rift.bandForged': 'Đã rèn nhẫn Rạn Nứt: {name}.',
+  'sim.rift.bandGemInserted': 'Đã khảm đá quý Rạn Nứt vào {name}: {gem}.',
+  'sim.rift.bandGemRemoved': 'Đã tháo đá quý Rạn Nứt khỏi {name}: {gem}.',
+  'sim.rift.bandRankUp': 'Nhẫn Rạn Nứt đã thăng hạng: {name} giờ đạt hạng {rank}.',
+  'sim.rift.bandGemTransmuted': 'Đã biến đổi đá quý Rạn Nứt: {gem} thành {result}.',
+  'sim.rift.bandPatternBought': 'Đã mua mẫu Rạn Nứt: {name}.',
+  'sim.rift.bandPatternLearned': 'Đã học mẫu biến đổi Rạn Nứt: {name}.',
+  'sim.rift.spoilsMailed':
+    'Túi của bạn đã đầy, nên bầy quạ đã mang chiến lợi phẩm Rạn Nứt đến hộp thư của bạn.',
   'worldContent.realmBuilderMonumentName': 'Đài tưởng niệm người xây dựng vương quốc',
   'entities.abilities.arcane_shot.specNote_marksmanship':
     'Lĩnh Hội Mắt Lạnh từ một lần Kéo Cung Cuồng Nhiệt hoàn tất khiến Đòn Bắn Sa Ngã tiếp theo của bạn gây thêm 75% sát thương. Bắn phát đó sẽ tiêu hao Lĩnh Hội.',
@@ -19509,6 +19849,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'guide.gear.masterwroughtBodyLegendary':
     'Trang bị chế tác tinh xảo nhất có nhãn vàng Độc nhất: Đúc Bậc Thầy trên chú giải. Đây là đỉnh cao của các nghề chế tác, do thợ bậc thầy làm từ nguyên liệu hiếm và tự do mua bán trên thị trường, sánh ngang báu vật từ những phó bản sâu nhất. Nhãn này là một quy tắc chung cho cả nhóm: nhân vật chỉ được mặc tối đa hai món Đúc Bậc Thầy cùng lúc, bất kể được làm từ nghề nào, nên hãy chọn hai ô phù hợp nhất với lối xây dựng nhân vật. Nhóm này còn một giới hạn ở đỉnh cao nhất: người mặc đã Hoàn Thiện món Đúc Bậc Thầy có thể nâng nó thành đồ huyền thoại và tự đặt tên, theo chuỗi được giải thích đầy đủ ở trang Nghề Nghiệp. Trong hai món được mặc, nhân vật chỉ được có tối đa một món Đúc Bậc Thầy huyền thoại.',
   'guide.gear.masterwroughtTitle': 'Đúc Bậc Thầy: đỉnh cao chế tác',
+  'guide.gear.masterwroughtBody':
+    'Trang bị chế tác tốt nhất mang nhãn vàng Độc Nhất Khi Trang Bị: Đúc Bậc Thầy trên chú giải. Những món này là đỉnh cao của các nghề chế tác, được các bậc thầy chế tác làm từ nguyên liệu hiếm và giao dịch tự do trên chợ mở, và chúng sánh ngang với báu vật của những hầm ngục sâu nhất. Nhãn này là một quy tắc chung của cả dòng: một nhân vật chỉ được mặc tối đa hai món Đúc Bậc Thầy cùng lúc, bất kể chúng đến từ nghề chế tác nào, nên hãy chọn hai ô nơi chúng phục vụ lối chơi của bạn tốt nhất.',
   'guide.interfacePage.framesGovernedAuraTracks':
     'Chỉnh Khung cũng mở khóa sáu thanh hào quang tùy chọn sau khi bạn bật chúng trong thẻ Chiến Đấu của cùng cửa sổ tùy chọn Giao Diện: Bùa Lợi Của Tôi, Hồi Chiêu Phòng Thủ, Lá Chắn Của Tôi, Hồi Chiêu Tấn Công, Di Chuyển Và Tàng Hình, và Bùa Lợi Của Tôi Trên Đồng Minh. Mặc định mọi thanh đều tắt; mỗi thanh hiện nhãn tên riêng khi được mở khóa.',
   'guide.interfacePage.framesGovernedExtra':
@@ -19694,7 +20036,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Công thức huấn luyện viên đến từ các bậc thầy thường trú, dạy tại trạm. Quy tắc chỉ một dòng: bậc thầy dạy khi bậc nghề của bạn đạt bậc riêng của công thức, không gì khác chặn, không cấp độ và không bản sắc. Thang giáp và vật tiêu hao có bậc kỹ năng 0, 25 và 50, mỗi nghề thêm một bậc trung gian 75 tại trạm, như Chất Dẫn Quang của Phù Phép cạnh hai lá bùa ở bậc 25; hai bài học cần câu của Cơ Khí tiếp tục ở 75 và 125, nên bậc mới mở khi bạn lên nghề.\n\nPhí trả một lần và cố định theo bậc: bậc đầu miễn phí, bậc kỹ năng 25 tốn {tier1} mỗi công thức, bậc 50 tốn {tier2}, bậc 75 và 125 có phí riêng ghi cạnh từng công thức trong bảng. Bạn phải đứng tại trạm thật của bậc thầy để học, trạm di động không tính. Công thức dã ngoại phổ thông và sáu công thức công cụ trên cạn không cần học, ai cũng biết từ đầu.',
   'guide.professions.crucibleCollectionsBody':
-    'Mỗi bộ trong mười một bộ sưu tập Lò Luyện có món ngực, eo và bàn chân theo loại giáp và vai trò riêng. Hai món bất kỳ kích hoạt bonus bộ duy nhất, kể cả trước Hoàn Thiện; không có bonus ba món. Mỗi món bắt đầu ở cấp vật phẩm 35 và tốn 3 Lõi Ngọn Lửa Cuối Cùng cùng nguyên liệu thu thập phẩm cao thường, nên một cặp tốn sáu lõi trước khi mua sổ tùy chọn. Chế tác cơ bản không cần Lõi Wyrmfall, vật trung gian hằng ngày hay Than Hồng Của Thợ Chế Tác. Ở bậc 4, Hoàn Thiện nâng ngân sách chỉ số chính lên cấp vật phẩm 38. Hoàn Thiện vẫn theo tiến trình Than Hồng hằng tuần riêng, không phụ thuộc việc lấy hay mặc đồ cơ bản.\n\nCó thể đổi bậc Hoàn Thiện giữa hai bản sao cùng bộ ở trạm chế tác đúng, với kỹ năng 125, khi còn sống, đứng yên và ngoài giao tranh. Bậc được đổi chứ không nhân đôi, mỗi ô áp bonus chỉ số Hoàn Thiện riêng. Đổi không tốn nguyên liệu và không có hồi chiêu. Cả hai bản sao ràng buộc với bạn; tên riêng, bùa phép và dấu người làm giữ trên món gốc.',
+    'Mỗi bộ trong mười một bộ sưu tập Lò Luyện có món ngực, eo và bàn chân theo loại giáp và vai trò riêng. Hai món bất kỳ kích hoạt bonus bộ duy nhất, kể cả trước Hoàn Thiện; không có bonus ba món. Mỗi món bắt đầu ở cấp vật phẩm 35 và tốn 3 Lõi Ngọn Lửa Cuối Cùng cùng nguyên liệu thu thập phẩm cao thường, nên một cặp tốn sáu lõi trước khi mua sổ tùy chọn. Chế tác cơ bản không cần Lõi Wyrmfall, vật trung gian hằng ngày hay Than Hồng Của Thợ Chế Tác. Ở bậc 4, Hoàn Thiện nâng toàn bộ món đồ lên cấp vật phẩm 41: chỉ số chính, các chỉ số xếp hạng, giáp, và Sức Mạnh Phép Thuật hoặc Sức Mạnh Trị Liệu đều tăng theo cấp vật phẩm đó. Hoàn Thiện vẫn theo tiến trình Than Hồng hằng tuần riêng, không phụ thuộc việc lấy hay mặc đồ cơ bản.\n\nCó thể đổi bậc Hoàn Thiện giữa hai bản sao cùng bộ ở trạm chế tác đúng, với kỹ năng 125, khi còn sống, đứng yên và ngoài giao tranh. Bậc được đổi chứ không nhân đôi, mỗi ô áp bonus chỉ số Hoàn Thiện riêng. Đổi không tốn nguyên liệu và không có hồi chiêu. Cả hai bản sao ràng buộc với bạn; tên riêng, bùa phép và dấu người làm giữ trên món gốc.',
   'guide.professions.curveBodyRetunedFishing':
     'Điểm kỹ năng tuân một quy tắc ở mọi nơi, Đường Cong Tinh Thông bốn trạng thái. Mỗi {step} điểm kỹ năng là một bậc, công thức được chấm theo vị trí so với bậc của bạn: ngang hoặc cao hơn nhận đủ, thấp hơn một bậc nhận một nửa, thấp hơn hai nhận một phần tư, thấp hơn từ ba bậc không nhận gì.\n\nCửa sổ chế tác vẽ thẳng quy tắc đó lên danh sách bằng màu cổ điển: cam đủ điểm, vàng giảm, xanh lá nhỏ giọt, xám không điểm. Điểm là tất định chứ không phải lượt gieo tăng kỹ năng, nên cùng công thức cùng bậc luôn tăng đúng lượng, và công thức chuyển vàng là dấu hiệu học bậc tiếp.\n\nThu thập dùng cùng đường cong và cùng bước bậc, chấm theo nút thay vì công thức: nút dễ chuyển xám khi vượt qua, nút giàu ở vùng sau hoàn tất chặng đường. Câu Cá có lịch riêng: 0,08 điểm mỗi lần bắt dưới 50, 0,05 tới 100, 0,04 tới 150 và 0,03 tới 200, cá rác không dạy từ 100.',
   'guide.professions.deedsBody':
@@ -19710,7 +20052,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Món đỉnh hoàn thiện chưa phải kết thúc. Chủ nhân có kỹ năng 125 ở nghề tạo món có thể đưa nó qua bốn bậc Hoàn Thiện. Mỗi lần thử tốn một Than Hồng Của Thợ Chế Tác, một Tinh Chất Vỡ và một Đế Kính Lăng Kính, thành công bốn trên năm; trượt mất nguyên liệu nhưng không mất gì khác, món không hỏng hay lùi bậc. Lần đầu ràng buộc món với người Hoàn Thiện, nên bản định bán phải bán trước khi làm. Món Hoàn Thiện có bonus chỉ số trên nền và chính trạng thái Hoàn Thiện là điều Truyền Lực Quang chờ: bùa duy nhất trang Phù Phép đánh dấu Chỉ Hoàn Thiện không bám được vào món kém hơn.\n\nCó thể bắt đầu hành trình ở bậc một. Proc Kiệt tác ở món đỉnh không thể hoàn thiện món lên phẩm cao hơn vì đỉnh đã ở đầu thang, nên nó cho bước khởi đầu: món rời bàn ở bậc Hoàn Thiện đầu, còn ba bậc phải đi thay vì bốn. Vẫn là lượt gieo và xác suất mà phần Kiệt tác trên mọi trang nghề công bố, chỉ tiêu cho bậc thay vì phẩm chất.',
   'guide.professions.perfectingHeading': 'Hoàn Thiện và nâng màu cam',
   'guide.professions.promotionBody':
-    'Bước cuối là nâng màu cam, cũng là mục đích của Chứng Thư Khắc Chữ. Mang một món Hoàn Thiện và một Chứng Thư Khắc Chữ, chứng thư kỹ năng 125 của thợ minh văn, bản sao được nâng thành huyền thoại với tên bạn chọn. Không có lượt gieo: việc nâng tất định, chỉ số không đổi, chỉ tên và màu thay đổi. Chứng thư giao dịch được nên thợ viết và người mặc không cần là cùng một người, còn giới hạn nhóm giữ dòng phụ: nhân vật chỉ mặc tối đa một món Đúc Bậc Thầy huyền thoại trong hai món của mình.',
+    'Bước cuối là nâng màu cam, cũng là mục đích của Chứng Thư Khắc Chữ. Mang một món Hoàn Thiện và một Chứng Thư Khắc Chữ, chứng thư kỹ năng 125 của thợ minh văn, bản sao được nâng thành huyền thoại với tên bạn chọn. Không có lượt gieo: việc nâng tất định, chỉ số không đổi, chỉ tên và màu thay đổi. Chứng thư giao dịch được nên thợ viết và người mặc không cần là cùng một người, và cả hai món Rèn Bởi Danh Sư của một nhân vật đều có thể trở thành huyền thoại mang tên riêng.',
   'guide.professions.ringBody':
     'Mọi nghề trên vòng có giới hạn kỹ năng 125: Rèn Vũ Khí, Rèn Giáp, Chế Tác Trang Sức, Minh Văn, May Vá, Thuộc Da, Nấu Ăn, Giả Kim, Cơ Khí và Phù Phép. Ở giới hạn, nghề vẫn làm việc, thu hoạch vẫn trả đồ, chế tác vẫn hoàn tất và Kiệt tác vẫn có thể xảy ra; chỉ con số ngừng tăng. Chọn thẻ bên dưới để xem toàn bộ bảng công thức và số liệu của nghề.',
   'guide.professions.ringWaveNote':
@@ -19752,7 +20094,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Nghề nghiệp của bạn tạo thành một bánh xe. Tập trung vào một cặp liền kề và hai nghề thủ công đó trở thành những chuyên ngành chưa được khai phá, một nghề thủ công trên bánh xe trở thành một sở thích hiếm có, và phần còn lại nằm im: kiến thức của họ được lưu giữ, nhưng được giới hạn chung cho đến khi bạn tiếp nhận chúng một lần nữa.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Một nghề thủ công đạt đến cấp độ đầu tiên với kỹ năng {skill} và mỗi cấp độ cải thiện những gì nó có thể tạo ra. Nhưng một nghề thủ công chỉ vượt qua công việc hiếm hoi một khi nó là một trong hai chuyên ngành của bạn.',
-  'hudChrome.finder.lockoutWeekly': 'Khóa cửa hàng tuần đối với mỗi ông chủ',
+  'hudChrome.finder.lockoutWeekly': 'Khóa chiến lợi phẩm hằng tuần ở mỗi trùm',
   'hudChrome.finder.mech.ancestral_sap': 'Sap tổ tiên (chữa lành các đồng minh của nó)',
   'hudChrome.finder.mech.anvils_decree':
     'Nghị định của Anvil (ba cuộc tấn công búa toàn diện, chữa lành)',
@@ -20072,12 +20414,18 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.skullBag.total': 'Đầu lâu: {count}',
   'hudChrome.skullBag.unrecorded': 'Đầu Lâu Chiến Lợi Phẩm',
   'hudChrome.treasureMap.inkPickerCancel': 'Hủy',
+  'hudChrome.treasureMap.inkMapGone': 'Bạn không còn giữ tấm bản đồ kho báu đó.',
+  'hudChrome.treasureMap.inkNoMapRead': 'Hãy đọc tấm bản đồ kho báu bạn muốn vẽ lại trước.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Tấm bản đồ này không thể cải thiện thêm nữa.',
+  'hudChrome.treasureMap.inkShort': 'Vẽ lại tấm bản đồ này cần {inks} {item}.',
   'hudChrome.treasureMap.inkPickerCost': 'Vẽ lại thành {rarity}: {inks} mực',
   'hudChrome.treasureMap.inkPickerHeld': 'Bạn có {held} Mực Người Vẽ Bản Đồ.',
   'hudChrome.treasureMap.inkPickerRead':
     'Đang lần theo: dấu X nằm tại {zone}. Dấu X giữ nguyên vị trí.',
   'hudChrome.treasureMap.inkPickerTitle': 'Dùng Mực Người Vẽ Bản Đồ lên bản đồ nào?',
   'hudChrome.treasureMap.inkPickerUnread': 'Chưa đọc (đang có {count})',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Đã cất sang một bên (đang có {count}). Bản đồ vẽ lại không giữ dấu X này.',
   'hudChrome.warfare.reasons.worldQuest': 'nhiệm vụ thế giới',
   'hudChrome.warfareShop.goods': 'Hàng hóa',
   'hudChrome.weeklyRewards.allClassGear': 'Trang bị mọi lớp',
@@ -20147,6 +20495,14 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.items.pvp_trophy_skull.name': 'Đầu Lâu Chiến Lợi Phẩm',
   'entities.letters.world_quest_reward.body':
     'Túi đã đầy khi bạn nhận phần thưởng nhiệm vụ thế giới này, nên đàn quạ mang nó đến đây. Dọn chỗ và nhận phần thưởng tại bất kỳ trụ quạ nào.\n\n- Bưu Điện Quạ',
+  'entities.letters.rift_spoils.sender': 'Bưu Quạ',
+  'entities.letters.rift_spoils.subject': 'Chiến Lợi Phẩm Của Rạn Nứt',
+  'entities.letters.rift_spoils.body':
+    'Túi của bạn đã đầy khi tổ đội chinh phục Rạn Nứt, nên bầy quạ đã mang chiến lợi phẩm của bạn đến đây thay vào đó. Hãy dọn chỗ và nhận chúng từ bất kỳ trụ quạ nào.\n\n- Bưu Quạ',
+  'entities.letters.rift_gems_returned.sender': 'Bưu Quạ',
+  'entities.letters.rift_gems_returned.subject': 'Đá Quý Rạn Nứt Của Bạn',
+  'entities.letters.rift_gems_returned.body':
+    'Túi của bạn đã đầy khi bạn chia tay Nhẫn Rèn Rạn Nứt, nên bầy quạ đã mang các viên đá quý của nó đến đây thay vào đó. Hãy dọn chỗ và nhận chúng từ bất kỳ trụ quạ nào.\n\n- Bưu Quạ',
   'entities.letters.world_quest_reward.sender': 'Bưu Điện Quạ',
   'entities.letters.world_quest_reward.subject': 'Phần thưởng nhiệm vụ thế giới của bạn',
   'guide.classPage.formLine.form_sporemender':
@@ -22261,7 +22617,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Trang bị dùng được có chỉ số hợp chuyên hệ đã chọn. Phần thưởng chung vẫn hiện. Tỷ lệ rơi dùng toàn bộ bảng chiến lợi phẩm.',
   'hudChrome.adventureGuide.lootSpec': 'Chuyên Hệ',
   'hudChrome.adventureGuide.raidTravel':
-    'Tập hợp đoàn, xem các trận và kiểm tra khóa lượt trước khi vào.',
+    'Tập hợp đoàn, xem các trận và kiểm tra khóa chiến lợi phẩm trước khi vào.',
   'hudChrome.adventureGuide.raids': 'Đột Kích',
   'hudChrome.adventureGuide.reset': 'Xóa Bộ Lọc',
   'hudChrome.adventureGuide.search': 'Tìm Chuyến Phiêu Lưu',
@@ -22828,7 +23184,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Hợp Đồng Tuần Này',
   'hudChrome.guildHall.board.rewardLine': 'Phần thưởng: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Ấn Đèn Lồng được trả cho hợp đồng hằng tuần của Sảnh Đèn Lồng, chỉ tiêu tại quân nhu Garrick Holt. Chúng gắn với bạn.',
+    'Ấn Đèn Lồng được trả cho hợp đồng hằng tuần của Sảnh Đèn Lồng, chỉ tiêu tại quân nhu Garrick Holt. Chúng là tiền tệ gắn với bạn và không chiếm chỗ túi.',
   'hudChrome.guildHall.board.stamp': 'Đã Đóng Ấn',
   'hudChrome.guildHall.board.weekProgress': 'Tuần này: hoàn thành {done}/{total} hợp đồng',
   'hudChrome.guildHall.board.weekProgressAria': 'Hợp Đồng Hoàn Thành Tuần Này',
@@ -22846,7 +23202,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Hoàn thành hợp đồng: {contract}. Bạn nhận {count} Ấn Đèn Lồng.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Ba hợp đồng mỗi tuần, giống nhau cho mọi nhà thám hiểm trên máy chủ. Không cần ký: hoàn thành một hợp đồng, ấn sẽ vào thẳng túi, mỗi hợp đồng một lần mỗi tuần.',
+    'Ba hợp đồng mỗi tuần, giống nhau cho mọi nhà thám hiểm trên máy chủ. Không cần ký: hoàn thành một hợp đồng, ấn sẽ được trả thẳng cho bạn, mỗi hợp đồng một lần mỗi tuần.',
   'hudChrome.guildHall.emptyBoard': 'Bảng đang được viết lại. Quay lại sau khi đặt lại tuần.',
   'hudChrome.guildHall.goals.boss': 'Hạ {boss} trong {dungeon}, ở bất kỳ độ khó nào.',
   'hudChrome.guildHall.goals.heroic':
@@ -22909,6 +23265,7 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.titlePreview': 'Hiện Dưới Dạng {preview}',
   'hudChrome.interfaceUnlock.frameNames.dungeonTracker': 'Theo Dõi Hầm Ngục',
   'hudChrome.interfaceUnlock.frameNames.shardpikeBar': 'Thanh Thương Mảnh Vỡ',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Nút Hành Động Phụ',
   'hudChrome.kitUse.relightAria': 'Thắp Lại {name}',
   'hudChrome.kitUse.relightClick': 'Nhấp vào đây để thắp lại {name}',
   'hudChrome.kitUse.relightFar': 'Đến trong {range} thước Anh để thắp lại',
@@ -23034,6 +23391,31 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.shardpike.promptCloser': 'Đến trong tầm Đốc Công, đang cách {yards} thước Anh',
   'hudChrome.shardpike.promptCloserEffigy':
     'Đến trong tầm Đốc Công Rơm, đang cách {yards} thước Anh',
+  'hudChrome.extraAction.label': 'Hành Động Phụ',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Vận phép trong {seconds} giây để làm trống thanh Ô Uế Vực Thẳm, vào bất cứ lúc nào bạn muốn (cần ít nhất {purifyMin}). Ô uế bị gột ra đọng thành vũng nơi bạn đứng trong {poolSec} giây, gây hại và làm ô uế bất kỳ ai đứng trong đó, nên hãy chọn chỗ cẩn thận. Trong khi vận phép bạn không thể tấn công hay thi triển phép, và di chuyển hoặc bị choáng sẽ ngắt nó. Thanh tự đầy dần suốt trận, nhanh hơn khi đứng trong vũng; một khi đã đầy, nó giữ nguyên và vỡ toác bên trong bạn mỗi {rupturePulse} giây cho đến khi bạn Thanh Tẩy.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    'Ném Trái Tim Băng Giá cho đồng minh bạn đang nhắm trong vòng {passRange} thước, hoặc cho đồng minh gần nhất nếu mục tiêu của bạn không phải đồng minh. Nếu không có đồng minh nào trong tầm, nó đập vỡ Tiếng Vọng Băng Giá gần nhất (cả hai cùng vỡ), và nếu cũng không có tiếng vọng nào, bạn ném nó vào Kaelvyr: hắn bị choáng {hurlStun} giây, chịu sát thương bằng {hurlPct}% máu tối đa, và trái tim quay về với bạn {lodgeSec} giây sau đó. Không thể ném trong {passLock} giây đầu sau khi nó đến tay bạn. Mỗi lần chuyền làm nó lạnh hơn vĩnh viễn, và một trái tim bị giữ quá lâu sẽ vỡ tan lên tất cả mọi người.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Cào một con quái được hồi sinh trong vòng {clawRange} thước (mục tiêu của bạn, hoặc con gần nhất) gây sát thương bằng {clawPct}% máu tối đa của nó. Khi đang nhắm Ossenth, hoặc không có con quái nào trong tầm, nó cào hắn thay vào đó, gây {clawBossPct}% máu tối đa của hắn. Hồi chiêu {cooldown} giây. Các đòn đánh khác của bộ xương không gây sát thương.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    'Dựng một bức tường xương quanh đồng minh bạn đang nhắm trong vòng {wallRange} thước, hoặc đồng minh bị thương nặng nhất: nó hấp thụ sát thương bằng {wallPct}% máu tối đa của đồng minh đó trong {wallSec} giây. Hồi chiêu {cooldown} giây.',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    'Đập vỡ bộ xương của chính bạn và trở lại hình dạng sống ngay lập tức, từ bất kỳ đâu. Nếu Kẻ Gọi Mồ ở trong vòng {burstRange} thước, cú bùng nổ còn gây sát thương bằng {burstPct}% máu tối đa của hắn; ở xa hơn thì nó chỉ phá giải lời nguyền.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    'Dồn toàn bộ Nhiệt Lò Rèn của bạn vào Đốc Công thành một luồng lửa bùng nổ: ở mức nhiệt tối đa nó gây khoảng {heatSec} giây sát thương của chính bạn, ít hơn khi nhiệt thấp hơn. Cần ít nhất {heatMin} nhiệt. Nhiệt tăng khi bạn chiến đấu và cộng thêm tối đa {heatPct}% sát thương; khi đạt {heatMax}, nó thiêu đốt bạn {burnPct}% máu tối đa mỗi giây.',
+  'hudChrome.boneForm.title': 'Hình Dạng Bộ Xương',
+  'hudChrome.boneForm.remaining': 'Thân xác trở lại sau {seconds} giây',
+  'hudChrome.riftDuel.countdown': 'Giao chiến sau {seconds}',
+  'hudChrome.riftDuel.fight': 'Chiến!',
+  'hudChrome.riftDuel.timer': '{seconds} giây',
+  'hudChrome.riftDuel.winner': '{name} chiến thắng!',
+  'hudChrome.riftDuel.winnerYou': 'Bạn chiến thắng!',
+  'hudChrome.riftDuel.draw': 'Hòa!',
+  'hudChrome.riftDuel.thrown': 'Trận đấu bị bỏ dở! Cả hai bị Hạ Nhục',
+  'hudChrome.riftDuel.hint':
+    'Thắng trận đấu hoặc gây nhiều sát thương hơn đối thủ trong {seconds} giây, và liên tục dùng kỹ năng: nếu một trong hai người đứng yên, cả hai đều bị Hạ Nhục và Durgan mạnh lên. Người thắng nhận Cuồng Nộ Nhà Vô Địch. Cả hai hồi {heal}% khi trận đấu kết thúc.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} trên {max} sức bền',
   'hudChrome.shardpike.promptEyeOut': 'Mắt đã bị chọc mù, {seconds} giây: đánh hắn bằng mọi thứ',
   'hudChrome.shardpike.promptFindBoss': 'Thương Mảnh Vỡ Của Skerrit: dùng nó chọc mù mắt Đốc Công',
   'hudChrome.shardpike.promptFindBossMuster':
@@ -25211,6 +25593,8 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Trong hầm ngục nhóm, bảng theo dõi hầm ngục lên đầu chồng: tấm ghi tên hầm, đánh dấu Anh Hùng ở lượt Anh Hùng, thanh đầy dần theo tiến trình; bên dưới là mọi trùm theo thứ tự tuyến gặp, mỗi trùm tính 0 / 1 tới khi gục. Trùm có màn hai vẫn chưa hoàn tất tới khi cả trận xong, nên danh sách chỉ xong khi lượt xong. Bảng rời khi bạn ra; Sửa Khung mở khóa nó như các bảng khác, với nhãn tên riêng.',
   'guide.interfacePage.framesGovernedShardpike':
     'Sửa Khung cũng mở khóa thanh Thương Mảnh Vỡ, hàng ngắn gồm thao tác công cụ nhiệm vụ cạnh thanh hành động chỉ khi bạn mang thương. Khi mở khóa nó có nhãn tên, để bạn đặt trước trận thay vì trong trận.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    'Chỉnh Sửa Khung cũng nới lỏng Nút Hành Động Phụ, nút lớn duy nhất mà một trận đánh trùm có thể trao cho bạn cho một nhiệm vụ riêng (chẳng hạn gột sạch một lời nguyền chết người); nó chỉ xuất hiện phía trên thanh niệm chú của bạn khi trận đánh cấp nó và mang chip tên khi được nới lỏng, để bạn có thể đặt nó ở nơi tay bạn vốn đã quen trước khi kéo quái.',
   'referralCards.bankBonus': 'Thẻ Tem Hoàn Thành',
   'referralCards.bankBonusHelp':
     'Giúp hai bạn gắn kết hoàn thành thẻ tem để mở vĩnh viễn 20 ô ngân hàng.',
@@ -25329,6 +25713,15 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'referralCards.waiting': 'Đang chờ bạn gắn kết chấp nhận.',
   'referralCards.yourCard': 'Thẻ Tem Của {name}',
   'worldContent.musterRackName': 'Giá Vũ Khí Tập Kết',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, Kẻ Bị Sương Giá Trói Buộc',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Đốc Công Tro Lửa',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, Mẹ Tơ',
+  'worldContent.riftBossAliases.rift_boss_necro': 'Ossenth, Kẻ Gọi Mồ',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Kẻ Xé Rạn',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, Kẻ Nhìn Thấu Hư Không',
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Kẻ Gọi Bão',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, Hàm Vực Sâu',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Xúc Tu Hàm Vực Sâu',
   'abilityUi.cast.kituse_wildheart_pull_spear': 'Rút Giáo',
   'abilityUi.cast.temple_score': 'Bản Nhạc',
   'abilityUi.cast.temple_score_answer': 'Đáp Lại Bản Nhạc',
@@ -25380,6 +25773,31 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Đang hát Bản Nhạc: cô ta không nhận sát thương đến khi kết thúc. Bước lên các ô trăng theo thứ tự chúng đã vang trước khi câu hát kết thúc để phá giọng cô ta. Thay phiên nhau: sau khi phát một nốt, đợi người khác phát nốt đúng tiếp theo. Người sống sót duy nhất có thể hoàn thành một mình. Nếu câu hát kết thúc trước, Nghịch Âm gây {min} đến {max} sát thương Băng ({heroicMin} đến {heroicMax} ở Anh Hùng) cho mọi người trong sân.',
   'hudChrome.auraEffect.temple.spentVoice':
     'Bạn không thể phát tiếng ô trăng khác cho đến khi người khác phát nốt đúng tiếp theo. Bước lên ô trong thời gian này không đặt lại câu trả lời hay gây hại cho bạn. Không thể giải trừ. Bị xóa khi bạn là người chơi còn sống duy nhất trong phụ bản hoặc Bản Nhạc kết thúc.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'Khi thanh đầy, nó vỡ toác bên trong bạn và giữ nguyên trạng thái đầy, xé rách bạn mỗi {pulse} giây cho đến khi bạn được thanh tẩy. Nhấn Thanh Tẩy trên Nút Hành Động Phụ và đứng yên {channel} giây để gột sạch nó.',
+  'hudChrome.auraEffect.riftKit.tether':
+    'Tia sét nối bạn với một mục tiêu khác: bạn di chuyển chậm hơn {pct}%. Hãy cách xa nhau ít nhất {yards} thước để cắt đứt mối nối, nếu không khi nó kết thúc nó sẽ quá tải và đánh trúng cả hai người.',
+  'hudChrome.auraEffect.riftKit.champion':
+    'Bạn đã thắng lời thách đấu: sát thương của bạn lên trùm Rạn Nứt tăng {pct}%.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'Lời thách đấu đã bị bỏ dở: sát thương Durgan gây lên bạn tăng {pct}% trong {seconds} giây.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'Một trận đấu bị bỏ dở đã nuôi sự khinh miệt của hắn: mọi sát thương Durgan gây ra tăng {pct}% cho đến hết trận. Mỗi trận đấu bị bỏ dở cộng thêm {per}%, tối đa {max}%.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'Rạn Nứt tiếp sức cho chủ nhân của nó: mọi sát thương nó gây ra tăng {pct}%. Nó tăng thêm {per}% mỗi {every} giây.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'Rạn Nứt tiếp sức cho chủ nhân của nó: mọi sát thương nó gây ra tăng {pct}%, sức mạnh tối đa.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Một Trái Tim Băng Giá làm bạn tê buốt mỗi giây. Chuyển nó cho một đồng minh trong vòng {range} thước bằng Nút Hành Động Phụ (không được trong {lock} giây đầu sau khi nó đến tay bạn). Giữ nó lâu hơn {hold} giây thì nó vỡ tan lên tất cả mọi người.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    'Bạn chỉ còn là bộ xương trong {seconds} giây: phép và đòn đánh của bạn biến mất, chỉ thanh xương còn hoạt động. Cào lũ quái bị hồi sinh, dựng tường cho đồng minh, hoặc dùng Bùng Nổ để kết thúc ngay lập tức từ bất kỳ đâu (nó cũng đánh trúng Kẻ Gọi Mồ khi hắn ở trong tầm).',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    'Nửa căn phòng của bạn hóa xương trong {seconds} giây: chỉ bạn mới gây hại được cho Bóng Ma Mồ, và bạn không thể gây hại cho Kẻ Gọi Mồ. Cào lũ bóng ma trước khi hai nửa đổi chỗ, nếu không mỗi con còn sót lại sẽ chữa lành cho hắn.',
+  'hudChrome.auraEffect.riftKit.boneWall': 'Một bức tường xương hấp thụ sát thương bạn phải nhận.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'Tơ bám chặt lấy bạn: bạn di chuyển chậm hơn {pct}% trong {seconds} giây. Zhyra vồ lấy bất kỳ ai chạm vào sợi tơ của ả, nên hãy bước qua chúng thật cẩn thận.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Nhiệt Lò Rèn {heat} trên {max}: sát thương của bạn tăng {pct}%. Xả nó ra bằng Nút Hành Động Phụ. Khi đạt {max} nhiệt, nó thiêu đốt bạn {burn}% máu tối đa mỗi giây.',
   'hudChrome.auraEffect.wildheart.idolAwake':
     'Báo đốm đá đã thức giấc. Mỗi {every} giây nó thở lên một nửa sân thượng, rồi nửa kia, sau cảnh báo sàn {warning} giây: gây {min} đến {max} sát thương Thiên Nhiên ({heroicMin} đến {heroicMax} ở Anh Hùng) cho mọi người ở nửa đó. Zulgar giữ dạng Hóa Thân Báo Đốm đến khi chết và chọn Con Mồi mới mỗi {seconds} giây ({heroicSeconds} giây ở Anh Hùng).',
   'hudChrome.auraEffect.wildheart.pinned':
@@ -25635,6 +26053,72 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'entities.items.cursed_candle_stub.name': 'Mẩu Nến Nguyền Rủa',
   'entities.items.emberwoven_sheaf.name': 'Bó Lúa Dệt Than Hồng',
   'entities.items.gourdlight_crow_feather.name': 'Lông Quạ Đèn Bí Ngô',
+  'entities.items.riftforged_band.name': 'Nhẫn Rèn Rạn Nứt',
+  'entities.items.rift_core.name': 'Lõi Rạn Nứt',
+  'entities.items.condensed_rift_core.name': 'Lõi Rạn Nứt Cô Đặc',
+  'entities.items.resonating_rift_core.name': 'Lõi Rạn Nứt Cộng Hưởng',
+  'entities.items.prismatic_rift_core.name': 'Lõi Rạn Nứt Lăng Kính',
+  'entities.items.riftforged_band_frame.name': 'Khung Nhẫn',
+  'entities.items.rift_setting_b.name': 'Đế Khảm Rạn Nứt: Hạng B',
+  'entities.items.rift_setting_a.name': 'Đế Khảm Rạn Nứt: Hạng A',
+  'entities.items.rift_setting_s.name': 'Đế Khảm Rạn Nứt: Hạng S',
+  'entities.items.bezel_clasp.name': 'Chốt Ổ Ngọc',
+  'entities.items.releasing_sigil.name': 'Ấn Phóng Thích',
+  'entities.items.pattern_rift_transmute_amber.name': 'Mẫu: Biến Đổi Thành Hổ Phách',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Mẫu: Biến Đổi Thành Ngà',
+  'entities.items.pattern_rift_transmute_violet.name': 'Mẫu: Biến Đổi Thành Tím',
+  'entities.items.pattern_rift_transmute_golden.name': 'Mẫu: Biến Đổi Thành Hoàng Kim',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Mẫu: Biến Đổi Thành Mã Não Đen',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Mẫu: Biến Đổi Thành Đỏ Thẫm',
+  'entities.items.pattern_rift_transmute_azure.name': 'Mẫu: Biến Đổi Thành Xanh Lam',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Mẫu: Biến Đổi Thành Xanh Lục',
+  'entities.items.rift_gem_amber_d.name': 'Đá Quý Rạn Nứt Hổ Phách Nứt Vỡ',
+  'entities.items.rift_gem_ivory_d.name': 'Đá Quý Rạn Nứt Ngà Nứt Vỡ',
+  'entities.items.rift_gem_violet_d.name': 'Đá Quý Rạn Nứt Tím Nứt Vỡ',
+  'entities.items.rift_gem_golden_d.name': 'Đá Quý Rạn Nứt Hoàng Kim Nứt Vỡ',
+  'entities.items.rift_gem_onyx_d.name': 'Đá Quý Rạn Nứt Mã Não Đen Nứt Vỡ',
+  'entities.items.rift_gem_amber_c.name': 'Đá Quý Rạn Nứt Hổ Phách Đục',
+  'entities.items.rift_gem_ivory_c.name': 'Đá Quý Rạn Nứt Ngà Đục',
+  'entities.items.rift_gem_violet_c.name': 'Đá Quý Rạn Nứt Tím Đục',
+  'entities.items.rift_gem_golden_c.name': 'Đá Quý Rạn Nứt Hoàng Kim Đục',
+  'entities.items.rift_gem_onyx_c.name': 'Đá Quý Rạn Nứt Mã Não Đen Đục',
+  'entities.items.rift_gem_amber_b.name': 'Đá Quý Rạn Nứt Hổ Phách Thô',
+  'entities.items.rift_gem_ivory_b.name': 'Đá Quý Rạn Nứt Ngà Thô',
+  'entities.items.rift_gem_violet_b.name': 'Đá Quý Rạn Nứt Tím Thô',
+  'entities.items.rift_gem_golden_b.name': 'Đá Quý Rạn Nứt Hoàng Kim Thô',
+  'entities.items.rift_gem_onyx_b.name': 'Đá Quý Rạn Nứt Mã Não Đen Thô',
+  'entities.items.rift_gem_crimson_b.name': 'Đá Quý Rạn Nứt Đỏ Thẫm Thô',
+  'entities.items.rift_gem_azure_b.name': 'Đá Quý Rạn Nứt Xanh Lam Thô',
+  'entities.items.rift_gem_verdant_b.name': 'Đá Quý Rạn Nứt Xanh Lục Thô',
+  'entities.items.rift_gem_amber.name': 'Đá Quý Rạn Nứt Hổ Phách',
+  'entities.items.rift_gem_ivory.name': 'Đá Quý Rạn Nứt Ngà',
+  'entities.items.rift_gem_violet.name': 'Đá Quý Rạn Nứt Tím',
+  'entities.items.rift_gem_golden.name': 'Đá Quý Rạn Nứt Hoàng Kim',
+  'entities.items.rift_gem_onyx.name': 'Đá Quý Rạn Nứt Mã Não Đen',
+  'entities.items.rift_gem_amber_s.name': 'Đá Quý Rạn Nứt Hổ Phách Xuất Sắc',
+  'entities.items.rift_gem_ivory_s.name': 'Đá Quý Rạn Nứt Ngà Xuất Sắc',
+  'entities.items.rift_gem_violet_s.name': 'Đá Quý Rạn Nứt Tím Xuất Sắc',
+  'entities.items.rift_gem_golden_s.name': 'Đá Quý Rạn Nứt Hoàng Kim Xuất Sắc',
+  'entities.items.rift_gem_onyx_s.name': 'Đá Quý Rạn Nứt Mã Não Đen Xuất Sắc',
+  'entities.items.rift_gem_crimson_s.name': 'Đá Quý Rạn Nứt Đỏ Thẫm Xuất Sắc',
+  'entities.items.rift_gem_azure_s.name': 'Đá Quý Rạn Nứt Xanh Lam Xuất Sắc',
+  'entities.items.rift_gem_verdant_s.name': 'Đá Quý Rạn Nứt Xanh Lục Xuất Sắc',
+  'entities.items.rift_gem_amber_ss.name': 'Đá Quý Rạn Nứt Hổ Phách Lộng Lẫy',
+  'entities.items.rift_gem_ivory_ss.name': 'Đá Quý Rạn Nứt Ngà Lộng Lẫy',
+  'entities.items.rift_gem_violet_ss.name': 'Đá Quý Rạn Nứt Tím Lộng Lẫy',
+  'entities.items.rift_gem_golden_ss.name': 'Đá Quý Rạn Nứt Hoàng Kim Lộng Lẫy',
+  'entities.items.rift_gem_onyx_ss.name': 'Đá Quý Rạn Nứt Mã Não Đen Lộng Lẫy',
+  'entities.items.rift_gem_crimson_ss.name': 'Đá Quý Rạn Nứt Đỏ Thẫm Lộng Lẫy',
+  'entities.items.rift_gem_azure_ss.name': 'Đá Quý Rạn Nứt Xanh Lam Lộng Lẫy',
+  'entities.items.rift_gem_verdant_ss.name': 'Đá Quý Rạn Nứt Xanh Lục Lộng Lẫy',
+  'entities.items.rift_gem_amber_sss.name': 'Đá Quý Rạn Nứt Hổ Phách Siêu Việt',
+  'entities.items.rift_gem_ivory_sss.name': 'Đá Quý Rạn Nứt Ngà Siêu Việt',
+  'entities.items.rift_gem_violet_sss.name': 'Đá Quý Rạn Nứt Tím Siêu Việt',
+  'entities.items.rift_gem_golden_sss.name': 'Đá Quý Rạn Nứt Hoàng Kim Siêu Việt',
+  'entities.items.rift_gem_onyx_sss.name': 'Đá Quý Rạn Nứt Mã Não Đen Siêu Việt',
+  'entities.items.rift_gem_crimson_sss.name': 'Đá Quý Rạn Nứt Đỏ Thẫm Siêu Việt',
+  'entities.items.rift_gem_azure_sss.name': 'Đá Quý Rạn Nứt Xanh Lam Siêu Việt',
+  'entities.items.rift_gem_verdant_sss.name': 'Đá Quý Rạn Nứt Xanh Lục Siêu Việt',
   'entities.items.gourdlight_sweet.name': 'Kẹo Đèn Bí Ngô',
   'entities.items.gourdlight_treat_pouch.name': 'Túi Kẹo Đèn Bí Ngô',
   'entities.items.gourdseed_brittle.name': 'Kẹo Giòn Hạt Bí',

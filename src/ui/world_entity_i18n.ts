@@ -1,4 +1,5 @@
 import { authoredLettersById } from '../sim/content/letters';
+import { RIFT_BOSS_ALIASES, type RiftBossAliasId } from '../sim/content/rift/rift_boss_aliases';
 import { DELVES, DUNGEONS, MOBS, NPCS, QUESTS, ZONES } from '../sim/data';
 import { STUDIO_CONTENT } from '../sim/studio_content';
 
@@ -269,6 +270,7 @@ const MOB_IDS = [
   'hoard_bat_swarmling',
   'rift_spawnling',
   'rift_bonewalker',
+  'rift_grave_shade',
   'rift_frost_revenant',
   'rift_rime_elemental',
   'rift_ember_fiend',
@@ -293,6 +295,26 @@ const MOB_IDS = [
   'rift_boss_arcane',
   'rift_boss_storm',
   'rift_boss_tide',
+  // Tholaris's void reflections (one per class body; the live name is
+  // "Reflection of <player>", ui/rift_boss_alias_name.ts)
+  'rift_void_reflection_warrior',
+  'rift_void_reflection_warrior_female',
+  'rift_void_reflection_paladin',
+  'rift_void_reflection_paladin_female',
+  'rift_void_reflection_hunter',
+  'rift_void_reflection_hunter_female',
+  'rift_void_reflection_rogue',
+  'rift_void_reflection_rogue_female',
+  'rift_void_reflection_priest',
+  'rift_void_reflection_priest_female',
+  'rift_void_reflection_shaman',
+  'rift_void_reflection_shaman_female',
+  'rift_void_reflection_mage',
+  'rift_void_reflection_mage_female',
+  'rift_void_reflection_warlock',
+  'rift_void_reflection_warlock_female',
+  'rift_void_reflection_druid',
+  'rift_void_reflection_druid_female',
   // the Veiled Hollow
   'glimmerwisp',
   'duskwisp',
@@ -836,6 +858,14 @@ const QUEST_IDS = [
   'q_fs_bram_come_home',
   'q_fs_stalkers_off_the_light',
   'q_fs_the_great_break',
+  'q_band_fracture',
+  'q_band_tempered',
+  'q_band_beyond',
+  'q_band_heart',
+  'q_band_recover_c',
+  'q_band_recover_b',
+  'q_band_recover_a',
+  'q_band_recover_s',
   // the Proving Shore (tutorial island)
   'q_ps_the_gauntlet',
   'q_ps_strike_true',
@@ -965,6 +995,12 @@ const LETTER_IDS = [
   // The full-bags world quest reward delivery (WORLD_QUEST_REWARD_LETTER in
   // src/sim/content/letters.ts).
   'world_quest_reward',
+  // The full-bags Rift first-clear spoils delivery (RIFT_SPOILS_LETTER in
+  // src/sim/content/letters.ts).
+  'rift_spoils',
+  // The full-bags Riftforged Band gem return (RIFT_GEMS_RETURNED_LETTER in
+  // src/sim/content/letters.ts).
+  'rift_gems_returned',
 ] as const;
 
 type MobId = (typeof MOB_IDS)[number];
@@ -1019,6 +1055,8 @@ type WorldEntityTranslations = {
     farmPatchName: string;
     realmBuilderMonumentName: string;
     musterRackName: string;
+    /** Ranked-rift-only boss names, keyed by template id (rift_boss_alias_name.ts). */
+    riftBossAliases: Record<RiftBossAliasId, string>;
   };
   entities: {
     mobs: MobTranslations;
@@ -1157,6 +1195,10 @@ function makeEnglishWorldEntities(): WorldEntityTranslations {
       farmPatchName: 'Garden Beds',
       realmBuilderMonumentName: 'Realm Builder Monument',
       musterRackName: 'Muster Weapon Rack',
+      // The rift-only boss names (src/sim/content/rift/rift_boss_aliases.ts is the ONE
+      // English source; a ranked rift stamps them onto the boss's wire name, and
+      // src/ui/rift_boss_alias_name.ts re-localizes them through these keys).
+      riftBossAliases: { ...RIFT_BOSS_ALIASES },
     },
     entities: { mobs, npcs, quests, zones, dungeons, delves, letters },
   };

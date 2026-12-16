@@ -216,6 +216,7 @@ describe('station content', () => {
     }
     expect(foreignBound.sort()).toEqual([
       'recipe_artisans_eye:toolworks',
+      'recipe_bezel_clasp:forge',
       'recipe_burnished_thorium_amulet:forge',
       'recipe_coiled_copper_torc:forge',
       'recipe_deed_of_making:apothecary',
@@ -230,6 +231,13 @@ describe('station content', () => {
       'recipe_polished_copper_loop:forge',
       'recipe_prismglass_loop:forge',
       'recipe_prismglass_setting:forge',
+      // The Riftforged Band rows (content/rift/band_recipes.ts): jewelcrafting
+      // at the forge, inscription at the apothecary, enchanting at the toolworks.
+      'recipe_releasing_sigil:toolworks',
+      'recipe_rift_setting_a:apothecary',
+      'recipe_rift_setting_b:apothecary',
+      'recipe_rift_setting_s:apothecary',
+      'recipe_riftforged_band_frame:forge',
       'recipe_riveted_iron_signet:forge',
       'recipe_sablewax_vellum:apothecary',
       'recipe_silverleaf_primer:apothecary',

@@ -76,6 +76,7 @@ import type { PainterHostPresentation } from './painter_host';
 import { hydratePortraits, type ModularLook, portraitChipHtml } from './portrait_chip';
 import { qualityGlowShadow } from './quality_glow';
 import { curatorRankNameKey } from './reliquary_view';
+import { itemWithBandIcon } from './rift_band_art';
 import { tTalent } from './talent_i18n';
 import { svgIcon } from './ui_icons';
 import { wornItemCellParts } from './worn_item_cell_view';
@@ -481,7 +482,7 @@ export class InspectWindow {
     const wornName = parts ? parts.name : null;
     const qColor = parts ? parts.color : '';
     const icon = item
-      ? this.deps.itemIcon(item, parts?.quality)
+      ? this.deps.itemIcon(itemWithBandIcon(item, instance), parts?.quality)
       : `<img class="item-icon" src="${iconDataUrl('item', 'slot_empty')}" alt="" draggable="false">`;
     row.innerHTML = `<span class="equip-quality-socket">${icon}${parts?.qualityBadgeLabelled ?? ''}</span><div><div class="slot-name">${esc(this.deps.slotName(slot))}</div><div class="slot-item"${item ? ` style="color:${qColor}"` : ''}>${wornName !== null ? esc(wornName) : esc(t('itemUi.equipment.empty'))}</div></div>`;
     if (item) {

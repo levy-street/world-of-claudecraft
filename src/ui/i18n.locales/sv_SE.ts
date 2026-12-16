@@ -427,7 +427,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Fängelser',
   'character.lockoutRaids': 'Räder',
   'character.lockoutWorldBosses': 'Världsbossar',
-  'character.lockouts': 'Låsningar ({count})',
+  'character.lockouts': 'Bytesspärrar ({count})',
   'hud.core.deathRecap': 'Sammanfattning',
   'hud.core.deathRecapClose': 'Stäng',
   'hud.core.deathRecapCrit': 'Kritisk',
@@ -467,6 +467,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Topp: {name}',
   'hud.system.respawnKeeperToll':
     'Den bleka väktaren har återupplivat dig, men du är svagare för det: väktarens avgift dränerar dina attribut tills det försvinner.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Lagrad läkning: {value} av {cap}. Var {interval}:e sekund läks den i din grupp eller räd som har lägst andel hälsa kvar inom {range} yards. Det kan även vara du själv.',
   'hudChrome.auraEffect.benisonPrayers':
     'Din nästa Körläkning läker för {pct}% mer och förbrukar alla stackar.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -634,6 +636,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Slagfält, arena och världsuppdrag',
   'hudChrome.currencies.intro':
     'Ingen av dessa tar upp väskeutrymme. Mynt stannar i din väska som vanligt.',
+  'hudChrome.currencies.lanternSealNote':
+    'Lykthallens veckokontrakt . spenderas hos gillets kvartermästare',
   'hudChrome.currencies.lifetime': 'Livstid {amount}',
   'hudChrome.currencies.walletNotLinked': 'Ingen ansluten plånbok',
   'hudChrome.currencies.wocPreview': 'Förhandsvisning av saldo, ännu ej verifierat',
@@ -2128,7 +2132,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Bastionens sigill',
   'entities.items.champion_dawn_medallion.name': 'Mästares gryningsmedalj',
   'entities.items.champion_forged_loop.name': 'Mästares smidda ring',
-  'entities.items.champion_rift_band.name': 'Mästares klyfta band',
+  'entities.items.champion_rift_band.name': 'Mästarens revring',
   'entities.items.champions_dawn_loop.name': 'Mästares gryningsring',
   'entities.items.clockwork_tinkers_pack.name': 'Urmakares verktygspaket',
   'entities.items.clue_scroll.name': 'Ledtrådsrull',
@@ -3902,7 +3906,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Heder är vad striden mot andra spelare betalar ut, och hederskvartermästarna, RASERI i Eastbrook och Krigsmarskalk Draven Kole i Highwatch, håller Krigföringsförråden som bara Heder kan köpa: hela rustningsfamiljer, smycken och vapen som ingen mynthandlare bär. Sidan om Arena och PvP tar upp hur Heder i sig tjänas in.',
   'guide.gear.sourcesRifts':
-    'Revor lägger till ännu en källa så snart du är vid nivåtaket, och en reva är ett lopp: gruppen som rensar en först vinner dess belöningar. Den första rensningen betalar ut utrustning utöver allt annat genomgången lämnar efter sig, inklusive en Revbunden ring skuren för din klassroll, en ring du inte hittar någon annanstans i världen. En grupp som kommer tvåa fullbordar ändå sin egen genomgång och behåller äran för rensningen; det den går miste om är belöningarna för den första rensningen. Sidan om revor tar upp själva loppet.',
+    'Revor lägger till ännu en källa så snart du är vid nivåtaket, och en reva är ett lopp: gruppen som rensar en först vinner dess belöningar. Anta ett prov från Riftsmed Maelis före loppet. Vinn på den grad som krävs och återvänd till henne efter en kärna för att smida eller uppgradera ditt revsmidda band. En grupp som kommer tvåa fullbordar ändå sin egen genomgång och behåller äran för rensningen; det den går miste om är belöningarna för den första rensningen. Sidan om revor tar upp själva loppet.',
   'guide.glossary.chronicleDef':
     'En zons egen samling bedrifter, sammanställd i kapitel av en lokal krönikör. Du får beta av kapitlen i den ordning som passar dig.',
   'guide.glossary.chronicleTerm': 'Krönika',
@@ -4206,7 +4210,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Varje reva har en grad: C, B, A eller S, och graden följer med i kungörelsen, så ni vet vad ni går mot innan ni lämnar staden. C är den mildaste, B och A stiger därifrån, och S är det hårdaste en reva kan bli. Graden är ratten som avgör hur elaka våningarna är, och de hårdare graderna betalar därefter, så ta den ni faktiskt klarar av att hålla.',
   'guide.riftsPage.ranksHeading': 'De fyra graderna',
   'guide.riftsPage.rewardsBody':
-    'Det är att försegla en reva, inte bara att överleva en, som lönar sig. Fäller ni revan först betalar den som det instansinnehåll dess grad står bredvid, så de hårdare graderna är värda den hårdare körningen. Att försegla lägger också en Revbunden ring i händerna på alla som var där, var och en skuren efter den egna klassens roll och personlig för den spelaren, och lämnar Revessens i era väskor därtill, med revstenar ovanpå det på de hårdare graderna. Vid sidan av vägen hem lämnar det som väntar längst ner ett förseglat förråd er grupp kan dyrka upp för extra byte, med samma Tappens väg-dyrkning ni känner från delve-kistor, så ett rent, tålmodigt arbete lönar sig bättre än ett hastigt. Inget av detta når en grupp som kom tvåa: en förlorad kapplöpning lämnar er bara det som föll från fienderna på vägen ner. Bedrifternas bok är undantaget, och den räknar er rensning oavsett, med en bedrift för att försegla er första reva och en till för att fälla en av grad S.',
+    'Det är att försegla en reva, inte bara att överleva en, som lönar sig. Fäller ni revan först betalar den som det instansinnehåll dess grad står bredvid, så de hårdare graderna är värda den hårdare körningen. Varje vinnare får revessens och en chans till revstenar. Bossen lämnar ibland ett omvandlingsmönster eller en del av bossens skatt på kroppen. Vid sidan av vägen hem lämnar det som väntar längst ner ett förseglat förråd er grupp kan dyrka upp för extra byte, med samma Tappens väg-dyrkning ni känner från delve-kistor, så ett rent, tålmodigt arbete lönar sig bättre än ett hastigt. Inget av detta når en grupp som kom tvåa: en förlorad kapplöpning lämnar er bara det som föll från fienderna på vägen ner. Bedrifternas bok är undantaget, och den räknar er rensning oavsett, med en bedrift för att försegla er första reva och en till för att fälla en av grad S.',
   'guide.riftsPage.rewardsHeading': 'Vad ni bär ut',
   'guide.riftsPage.trackerBody':
     'Medan ni är därinne håller en liten rad på skärmen er orienterade: vilken våning ni är på av hur många, och en levande nedräkning. Läs den nedräkningen noga, för det är inte er kopia som rinner ut. Det är ingången tillbaka ut i världen som stängs. När ni väl är igenom spelar er grupp ut revan i sin egen takt, hur lång tid det än tar, men när klockan når noll är vägen in borta för alla, så tänk er för innan ni kliver ut nära slutet av den.',
@@ -5791,7 +5795,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Håll intryckt för att samla en vidgande frostfront, släpp sedan för en kon. Längre laddningar når längre och gör mer skada. Alla träffade fiender saktas ner med 50% i 4 sek; maximal laddning rotar dem också i 1 sek. (Frost)',
   'entities.abilities.glacial_front.name': 'Glaciärfront',
   'entities.abilities.glacial_spike.description':
-    'Frammanar en massiv istagge och förbrukar 5 Istappar för att orsaka {damage} Frost-skada och frysa målet på plats i 4 sek. (Frost)',
+    'Frammanar en istagg och förbrukar 5 Istappar för att orsaka {damage} frostskada, frysa målet på plats i 4 sek. och lägga Vinterkyla på det i 5 sek.: de nästa 2 kompatibla besvärjelserna mot det behandlar det som fruset, även om frysningen inte biter. (Frost)',
   'entities.abilities.ice_lance.description':
     'Kastar en isbit som orsakar {damage} Frost-skada, trefaldigt mot ett fryst mål. Förbrukar Fingers of Frost, eller en laddning av Vinterkyla, för att behandla målet som fryst. (Frost)',
   'entities.abilities.ice_lance.name': 'Islans',
@@ -6147,9 +6151,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Nv {level} {className}',
   'hudChrome.finder.levelOne': 'Nivå {level}',
   'hudChrome.finder.levels': 'Nivåerna {min} till {max}',
-  'hudChrome.finder.lockedFor': 'Låst i ungefär {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Daglig spärr på slutbossen',
-  'hudChrome.finder.lockoutNone': 'Ingen spärr',
+  'hudChrome.finder.lockedFor': 'Byte låst i ungefär {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Daglig bytesspärr på slutbossen',
+  'hudChrome.finder.lockoutNone': 'Ingen bytesspärr',
   'hudChrome.finder.lootChance': 'Extra chans till föremål:',
   'hudChrome.finder.lootGuaranteed': 'Ett av dessa faller alltid:',
   'hudChrome.finder.lootHeroic': 'Heroisk bonus, ett av dessa faller alltid:',
@@ -6540,7 +6544,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Du kan inte återställa instanser medan byte finns kvar inuti.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Återställ alla instanser?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Detta överger dina tomma instanser så att nästa runda börjar om på vald svårighetsgrad. Spärrar ändras inte. Någon som är kvar inne eller outhämtat byte förhindrar återställningen.',
+    'Detta överger dina tomma instanser så att nästa runda börjar om på vald svårighetsgrad. Bytesspärrar ändras inte. Någon som är kvar inne eller outhämtat byte förhindrar återställningen.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Återställ instanser',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Instanser kan bara återställas en gång var 5:e minut.',
@@ -6548,6 +6552,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Den här instansen är inställd på Normal svårighetsgrad. Använd Återställ alla instanser för att starta en ny Heroisk omgång.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Den här instansen är inställd på Heroisk svårighetsgrad. Använd Återställ alla instanser för att starta en ny Normal omgång.',
+  'hudChrome.itemProc.echoName': 'Nådens eko',
+  'hudChrome.itemProc.echo':
+    '{name} lagrar {percent} % av den hälsa du återställer i strid, upp till {cap}. Var {interval}:e sekund läks den i din grupp eller räd som har lägst andel hälsa kvar inom {range} yards. Det kan även vara du själv. Oanvänd läkning sparas. Läkningen kan inte bli kritisk eller utlösa andra effekter. Reserven töms när du lämnar striden, dör eller lägger undan stridsklubban.',
   'hudChrome.itemProc.attackSlow': 'och saktar målets attackhastighet med {pct}% i {duration} sek',
   'hudChrome.itemProc.chainArc':
     'träffar målet med en {school} {name} ({damage}) som hoppar till {jumps} närliggande fiender med avtagande skada',
@@ -11727,7 +11734,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1m',
   'hudChrome.raidLockout.lockedToast': 'Du är låst till {raid}. Låses upp om {time}.',
   'hudChrome.raidLockout.minutes': '{m}m',
-  'hudChrome.raidLockout.title': 'Raidlåsningar',
+  'hudChrome.raidLockout.title': 'Bytesspärrar i raider',
   'hudChrome.rest.resting': 'Vilar',
   'hudChrome.skipLinks.chat': 'Hoppa till chatt',
   'hudChrome.skipLinks.mainHud': 'Hoppa till huvud-HUD',
@@ -12361,6 +12368,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Kullmoderns märke detonerar!',
   'sim.rift.detonateCoreMeltdown': 'Kärnsmältan detonerar!',
   'sim.rift.detonateCrushingDepth': 'Krossande djup krossar!',
+  'sim.rift.pvpCombatEntry': 'Du kan inte gå in i en reva medan du strider mot andra spelare.',
   'sim.rift.yell.mushroomEngage': 'Sporerna ska ta er.',
   'sim.rift.yell.mushroomSummon': 'Väx, mina små!',
   'sim.rift.yell.moleEngage': 'Marken är min.',
@@ -14204,7 +14212,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Välj svårighetsgrad innan din grupp gör anspråk på instansen: skriv /dungeon heroic, eller välj Ställ in fängelsehålans svårighet i menyn för ditt eget porträtt. På egen hand ställer du in den själv; i grupp kan bara ledaren göra det, och valet gäller alla och låses vid dörren, så en vända förblir det den gjordes anspråk på som.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Vanliga fängelsehålor går att löpa hela dagen. Heroiskt kräver tålamod: slutbossens fall begränsar alla i vändan till en enda heroisk genomgång av den fängelsehålan per dag, och raiden håller en daglig spärr för varje svårighetsgrad. På ett aktivt rike släpper alla dagliga spärrar tillsammans vid rikets egen nattliga återställningstimme, så en genomgång tagen strax före den timmen och en tagen strax efter hamnar på två olika dagar; spela i stället offline i din webbläsare och en spärr löper helt enkelt ut ett dygn efter ditt eget bossfall. En redan klarad vända för fem spelare står kvar öppen för den egna gruppen för likvandringar och byte, så ingen låses ute från det den förtjänat där. Raiden är strängare: när dess seger väl har spärrat dig står dörren stängd till återställningen, och enda vägen tillbaka in är en likvandring av någon som föll i just den vända som spärrade dem, så en levande raidare som går ut har gått ut för dagen. Samla ihop dina byten innan du lämnar arenan. Var och en av dessa spärrar tillhör den rollperson som förtjänade den, så en genomgång på din huvudperson lämnar dina andra rollpersoner fria.',
+    'Vanliga fängelsehålor går att löpa hela dagen. Heroiskt kräver tålamod: slutbossens fall ger alla i vändan en bytesspärr på den heroiska fängelsehålan för dagen, och varje raid håller en bytesspärr för varje svårighetsgrad, daglig eller veckovis beroende på raiden. På ett aktivt rike släpper alla dagliga bytesspärrar tillsammans vid rikets egen nattliga återställningstimme, så en genomgång tagen strax före den timmen och en tagen strax efter hamnar på två olika dagar; spela i stället offline i din webbläsare och en bytesspärr löper helt enkelt ut ett dygn efter ditt eget bossfall. En bytesspärr stänger aldrig dörren. Gå in igen med vilken grupp som helst som hjälpare så strider du vid deras sida och får äran för fällningen, men du slår inte om något föremål förrän din spärr har släppt. Hjälp en spelare som fortfarande kan plundra vändan hela vägen genom slutbossen så delar du även på det fallets guld; en grupp som bara består av hjälpare tjänar ingenting på fallet, och föremålen som faller anpassas efter de spelare som fortfarande kan slå om dem. Var och en av dessa bytesspärrar tillhör den rollperson som förtjänade den, så en genomgång på din huvudperson lämnar dina andra rollpersoner fria.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroiska bossar tappar bytet du känner till, uppgraderat och märkt Heroiskt i informationsrutan, och slutbossen i varje vända lägger till episka föremål som inte finns någon annanstans. Den sista segern lämnar också Heroiska märken till varje deltagare: en valuta som spenderas hos kvartermästare Vex i Highwatch, vars disk är en hylla med ringar och hängen som ingenting utom beviset från de heroiska djupen kan köpa.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Heroiska märken och uppgraderat byte',
@@ -14236,8 +14244,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'En sparad talanguppsättning, upp till tio stycken. Var och en minns sina radval och sin handlingsrad, och kan även minnas utrustningen du bar, så att byta bygge är ett klick i stället för att göra om varje rad.',
   'guide.glossary.loadoutTerm': 'Uppsättning',
   'guide.glossary.lockoutDef':
-    'Ett dagligt tak på de största upprepbara belöningarna. Varje heroisk fängelsehåla betalar ut en rensning per dag, raiden håller reda på normalt och heroiskt var för sig, och att plundra en världsboss startar din. Ett rensat pass för fem spelare förblir öppet för den egna gruppen; den låsta raiddörren öppnas inte igen förrän återställningen.',
-  'guide.glossary.lockoutTerm': 'Spärr',
+    'Ett tak för hur ofta de största upprepbara belöningarna faller för dig. Varje heroisk fängelsehåla ger dig en rensning med byte per dag, varje raid håller reda på normalt och heroiskt var för sig, och att plundra en världsboss startar din. En bytesspärr stänger aldrig dörren: du kan fortfarande gå med i en genomgång som hjälpare och få äran för fällningen utan att slå om något föremål, och du delar slutbossens guld så fort någon i den fällningen fortfarande kan plundra den.',
+  'guide.glossary.lockoutTerm': 'Bytesspärr',
   'guide.glossary.metersDef':
     'Gruppens resultattavla för den pågående striden: skada given, läkning utförd och vem som håller mest hot, sparat per drabbning. Öppna den med dess tangentbindning (Shift+H som standard).',
   'guide.glossary.metersTerm': 'Skademätare',
@@ -14976,8 +14984,8 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Slutför aktiva uppdrag',
   'devCommand.actions.raid.description': 'Gå direkt in i Nythraxis arena.',
   'devCommand.actions.raid.label': 'Gå in i raid',
-  'devCommand.actions.raidreset.description': 'Rensa de aktuella raidlåsningarna.',
-  'devCommand.actions.raidreset.label': 'Återställ raidlåsning',
+  'devCommand.actions.raidreset.description': 'Rensa de aktuella bytesspärrarna för raider.',
+  'devCommand.actions.raidreset.label': 'Återställ bytesspärrar för raider',
   'devCommand.actions.resource.description': 'Fyll på mana, raseri eller energi.',
   'devCommand.actions.resource.label': 'Återställ resurs',
   'devCommand.actions.revive.description': 'Återuppliva genom den vanliga återuppståndelsevägen.',
@@ -15245,7 +15253,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Tjock vinterpäls',
   'entities.items.vigil_star_chart.name': 'Vakans stjärnkarta',
   'entities.items.voidscar_handwraps.name': 'Tomrumsärrshandlindor',
-  'entities.items.voidsong_dirk.name': 'Tomrumssång, Den splittrade slöjans dolk',
+  'entities.items.voidsong_dirk.name': 'Tomrumssång, Den splittrade slöjans nåd',
   'entities.items.voidweave_mantle.name': 'Tomrumsvävd mantel',
   'entities.items.wickspun_treads.name': 'Vekspunna stövlar',
   'entities.items.widowsilk_skein.name': 'Änkesidenhärva',
@@ -18042,11 +18050,11 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Tändningsnyckel: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Tändningsnyckel: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Ett Riftbound-band minns pausen som gjorde det, {className}. Ta med mig bandet och essensen som rasterna fäller, så ska jag lära det att komma ihåg mer.',
+    'Bräscherna lämnar mer än ruiner efter sig, {className}. På nivå 20 kan du ta mina prov. Vinn loppet på varje grad och kom tillbaka efter dess kärna. Börja med en bandram från en juvelerare. Varje uppgradering kräver en kärna och en revinfattning från en skrivare. Öppna Smedjan för att återfå en saknad kärna. Ha bandet i väskorna medan jag arbetar.',
   'entities.npcs.riftwright_maelis.name': 'Riftsmed Maelis',
   'entities.npcs.riftwright_maelis.title': 'Riftsmedmästare',
   'guide.riftsPage.forgeBody':
-    'Bandet en rankad första klara mints är inte färdig när du får den. Riftwright Maelis, som håller en smedja i Watch Meadow på Farshore, upp längs stranden från Gullhaven bredvid Breach Scholar, kommer att höja sin objektnivå ett steg i taget och sätta de färgade ädelstenarna som klyftorna faller i sina hylsor, varje färg ett stridsbetyg. Ett helt band tar en ny pärla i stället för sin äldsta, så du kan stämma om den senare. Allt detta betalas i Rift Essence och Rift gems, smidesvalutan som faller från riftbossarna och handlar fritt, så en vän kan ge dig essensen som du är kort. Ta av bandet innan du tar med det till henne: hon jobbar med det som finns i dina väskor, och hon gör ingenting alls om du inte står vid hennes smedja.',
+    'På nivå 20 talar du med Riftsmed Maelis på Vaktängen på Fjärrkusten, uppför stranden från Måshamn. Ta hennes uppdrag, vinn ett revlopp av grad C och återvänd efter en revkärna. Ta med en bandram från en juvelerare för att smida ditt revsmidda band. Varje uppgradering kräver en kärna från nästa loppuppdrag och en matchande revinfattning från en skrivare. Den legendariska Transcendensens ring ger Revvandring, som för dig tillbaka till Smedjan. Maelis kan byta ut din ram eller hjälpa dig att återfå ett förlorat band på dess tidigare grad. Varje band har fyra uttag, två för stenar med huvudattribut och två för stenar med stridsvärden. Revstenar fås genom att vinna revlopp, i grader från Sprucken upp till Transcendent, och de kan handlas fritt. Att fatta in en sten förbrukar ett infattningsspänne och att ta ut den igen förbrukar ett frigörande sigill, plus en avgift i revessens som beror på stenens grad. När du har lärt dig ett omvandlingsmönster kan hon omvandla en sten till mönstrets färg. Ett band är bara ditt, ett per rollperson. De äldre revbundna ringarna fungerar fortfarande och tar fortfarande de tre ursprungliga stenarna. Ta av bandet innan du tar med det till henne: hon jobbar med det som finns i dina väskor, och hon gör ingenting alls om du inte står vid hennes smedja.',
   'guide.riftsPage.forgeHeading': 'Rift Forge',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Flyttar buffraden under din enhetsram i stället för ovanför den. Spelar bara roll när förstärkningar visas på spelarramen.',
@@ -18071,9 +18079,9 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Instanskarta',
   'hudChrome.discord.queuePingsLabel':
     'Skicka mig ett Discord direktmeddelande när min slagfält eller arena kö dyker upp (behöver ett länkat Discord-konto)',
-  'hudChrome.enchanting.riftGear': 'Riftbundna band tar Rift-ädelstenar, inte förtrollningar.',
+  'hudChrome.enchanting.riftGear': 'Revbundna ringar tar revstenar, inte förtrollningar.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Målprickar',
-  'hudChrome.itemTooltip.riftGemSocket': 'Socketbonus för ett Riftbound-band',
+  'hudChrome.itemTooltip.riftGemSocket': 'Uttagsbonus för en revbunden ring',
   'hudChrome.lootExplorer.category.delve': 'Fördjupa',
   'hudChrome.lootExplorer.category.dungeon': 'Instans',
   'hudChrome.lootExplorer.category.ground_object': 'Världsobjekt',
@@ -18144,7 +18152,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Socket en pärla i {name}; {gem} förstördes.',
   'hudChrome.riftForge.done.upgrade': 'Uppgraderad {name}.',
   'hudChrome.riftForge.empty':
-    'Inget Riftbound-band i dina väskor. En rankad Rift först klarar ett.',
+    'Ingen revbunden ring i dina väskor. Den första rensningen av en graderad reva ger en.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Gem till uttag',
   'hudChrome.riftForge.noGems': 'Inga Rift-ädelstenar i dina väskor',
@@ -18153,7 +18161,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.reason.invalidGem': 'Du har ingen sådan Rift-pärla.',
   'hudChrome.riftForge.reason.maxUpgrade': 'Det bandet är helt uppgraderat.',
   'hudChrome.riftForge.reason.notFound': 'Det bandet finns inte i dina väskor.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Endast ett Riftbound-band kan smidas.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Endast en revbunden ring kan smidas.',
   'hudChrome.riftForge.reason.tooFar': 'Du är för långt från Rift Forge.',
   'hudChrome.riftForge.refused': 'Smedjan vägrade. Stå vid Riftwright och försök igen.',
   'hudChrome.riftForge.socketBtn': 'Uttag',
@@ -19631,7 +19639,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Tränarrecept kommer från de bofasta mästarna och lärs ut vid deras stationer. Regeln ryms på en rad: en mästare lär dig ett recept så snart din skicklighet i hantverket har nått receptets eget färdighetssteg, och inget annat spärrar det, varken din karaktärsnivå eller din arketyp. Stegarna för utrustnings- och förbrukningsrecept har steg vid skicklighet 0, 25 och 50. Varje hantverk lägger dessutom till en mellanprodukt på steg 75 som lärs ut vid dess station (för Förtrollning är det lysande reagens, bredvid hantverkets två talismanrecept på steg 25). Ingenjörskonstens två lektioner för fiskespön fortsätter stegen vid 75 och 125, så ett nytt steg öppnas i takt med att dina färdigheter stiger.\n\nAvgifterna betalas en gång och är fasta per steg: startsteget är gratis, steget vid skicklighet 25 kostar {tier1} per recept, steget vid skicklighet 50 kostar {tier2} per recept, och stegen vid 75 och 125 ovanför dem har egna avgifter som står bredvid varje recept i tabellen. För att lära dig recepten måste du stå vid mästarens riktiga station, och en mobil station räknas aldrig. De vanliga fältrecepten och de sex recepten för tillverkade landverktyg kräver ingen undervisning alls; varje karaktär kan dem från början.',
   'guide.professions.crucibleCollectionsBody':
-    'Var och en av de elva Degel-samlingarna erbjuder bröst-, midje- och fotföremål med sin egen rustningstyp och rollprofil. Vilka två föremål som helst aktiverar dess enda setbonus, även före fulländning, och det finns ingen bonus för tre föremål. Varje föremål börjar på föremålsnivå 35 och kostar 3 Kärnor från den sista lågan plus vanliga insamlingsmaterial av hög kvalitet, så ett par kostar sex kärnor före det valfria köpet av manualen. Ingen Wyrmfall-kärna, daglig mellanliggande tillverkning eller Skaparens glöd krävs för grundhantverket. På rang fyra höjer fulländning budgeten för huvudsakliga egenskaper till föremålsnivå 38. Fulländning följer fortfarande sin egen veckovisa Glöd-progression, oberoende av att skaffa och bära grundutrustningen.\n\nDu kan byta fulländningsranger mellan två exemplar från samma samling vid rätt hantverksstation, med färdighet 125, medan du lever, står stilla och är utanför strid. Rangerna byts, de dupliceras aldrig, och varje plats använder sin egen bonus från fulländning. Bytet kostar inga material och har ingen nedkylning. Båda exemplaren binds till dig, medan deras enskilda namn, förtrollningar och skaparmärken stannar på sina ursprungliga föremål.',
+    'Var och en av de elva Degel-samlingarna erbjuder bröst-, midje- och fotföremål med sin egen rustningstyp och rollprofil. Vilka två föremål som helst aktiverar dess enda setbonus, även före fulländning, och det finns ingen bonus för tre föremål. Varje föremål börjar på föremålsnivå 35 och kostar 3 Kärnor från den sista lågan plus vanliga insamlingsmaterial av hög kvalitet, så ett par kostar sex kärnor före det valfria köpet av manualen. Ingen Wyrmfall-kärna, daglig mellanliggande tillverkning eller Skaparens glöd krävs för grundhantverket. På rang fyra höjer fulländning hela föremålet till föremålsnivå 41: dess huvudsakliga egenskaper, värden, rustning och Besvärjelsekraft eller Läkningskraft växer alla till den föremålsnivån. Fulländning följer fortfarande sin egen veckovisa Glöd-progression, oberoende av att skaffa och bära grundutrustningen.\n\nDu kan byta fulländningsranger mellan två exemplar från samma samling vid rätt hantverksstation, med färdighet 125, medan du lever, står stilla och är utanför strid. Rangerna byts, de dupliceras aldrig, och varje plats använder sin egen bonus från fulländning. Bytet kostar inga material och har ingen nedkylning. Båda exemplaren binds till dig, medan deras enskilda namn, förtrollningar och skaparmärken stannar på sina ursprungliga föremål.',
   'guide.professions.curveBodyRetunedFishing':
     'Färdighetsökning följer samma regel överallt: mästerskapskurvans fyra lägen. Varje {step} färdighetspoäng utgör ett steg, och varje recept bedöms i förhållande till ditt steg. Ett recept på eller över ditt steg ger full ökning, ett steg under ger hälften, två steg under en fjärdedel och tre eller fler steg under ingenting.\n\nTillverkningsfönstret visar detta direkt i receptlistan med de klassiska färgerna: orange för full ökning, gult för minskad, grönt för en liten ökning och grått för ingen. Ökningen är deterministisk och avgörs aldrig av ett färdighetsslag. Samma tillverkning på samma steg ökar därför alltid färdigheten med exakt lika mycket, och när ett recept blir gult är det dags att lära sig nästa steg.\n\nInsamling följer samma kurva med samma steglängd, men bedömer resursplatsen i stället för ett recept. Enkla resursplatser blir grå när du växer ifrån dem, och de rikare resursplatserna i senare zoner avslutar klättringen. Fiske har sin egen takt: 0,08 poäng per fångst under färdighet 50, 0,05 upp till 100, 0,04 upp till 150 och 0,03 upp till 200. Skräpfångster ger ingen färdighet från 100 och uppåt.',
   'guide.professions.deedsBody':
@@ -19647,7 +19655,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Ett färdigt toppföremål är inte slutet på dess historia. Dess ägare, med färdighet 125 i hantverket som skapade det, kan föra föremålet genom fyra ranger av fulländning. Varje försök förbrukar en Skaparens glöd, en Söndrad essens och en Prismglasinfattning och lyckas fyra gånger av fem. Ett misslyckande kostar materialen och inget annat, föremålet skadas aldrig och går aldrig tillbaka i rang. Det första försöket binder föremålet till den som fulländar det, så ett exemplar avsett för försäljning ska säljas innan arbetet börjar. Ett fulländat föremål har en egenskapsbonus utöver grundvärdet, och fulländad är precis vad den Lysande infusionen väntar på: den enda förtrollning som förtrollningssidan markerar som endast fulländad kan inte fästas på något sämre.\n\nArbetet kan börja en rang in. En mästerverksproc på ett topphantverk kan inte göra föremålet en kvalitet finare, eftersom toppen redan är stegens högsta nivå, utan ger försprånget i stället: föremålet lämnar bänken på den första rangen av fulländning, med tre i stället för fyra ranger kvar att arbeta igenom. Det är samma slagning och samma sannolikhet som avsnittet Mästerverk på varje hantverkssida anger, men den används på en rang i stället för en kvalitet.',
   'guide.professions.perfectingHeading': 'Fulländning och den orange befordran',
   'guide.professions.promotionBody':
-    'Det sista steget är den orange befordran, och det är Skapandets bedrifts hela syfte. Ta med ett fulländat föremål och en Skapandets bedrift, en skrivelse på färdighet 125 från en inskriptionist, så befordras exemplaret till en legendar med ett namn som du själv väljer. Ingen slagning avgör det: befordran är deterministisk, egenskaperna ändras inte alls och det som ändras är namnet och färgen. Bedriften kan handlas, så skrivaren och bäraren behöver aldrig vara samma person, och familjegränsen har sin extra rad: en karaktär kan bland sina två bära högst ett legendariskt Mästersmitt föremål.',
+    'Det sista steget är den orange befordran, och det är Skapandets bedrifts hela syfte. Ta med ett fulländat föremål och en Skapandets bedrift, en skrivelse på färdighet 125 från en inskriptionist, så befordras exemplaret till en legendar med ett namn som du själv väljer. Ingen slagning avgör det: befordran är deterministisk, egenskaperna ändras inte alls och det som ändras är namnet och färgen. Bedriften kan handlas, så skrivaren och bäraren behöver aldrig vara samma person, och båda en karaktärs två Mästersmidda föremål får vara namngivna legendarer.',
   'guide.professions.ringBody':
     'Varje hantverk på ringen har taket 125 i skicklighet: Vapensmide, Rustningssmide, Juveleringskonst, Inskription, Skrädderi, Läderhantverkeri, Matlagning, Alkemi, Ingenjörskonst och Förtrollning. Vid taket fortsätter yrket att fungera, skördar ger fortfarande utbyte, hantverk avslutas och mästerverk kan fortfarande inträffa; bara siffran slutar stiga. Välj ett kort nedan för ett hantverks fullständiga recepttabeller och siffror.',
   'guide.professions.ringWaveNote':
@@ -19701,7 +19709,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'Dina yrken bildar ett hjul. Justera till ett angränsande par och de två hantverken blir obegränsade majors, ett hantverk över hjulet blir en sällsynt begränsad hobby, och resten ligger vilande: deras kunskap hålls, men begränsas till vanligt tills du tar upp dem igen.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Ett hantverk når sin första nivå vid {skill} skicklighet, och varje nivå förbättrar vad det kan göra. Men ett hantverk klättrar bara förbi sällsynt arbete när det är en av dina två majors.',
-  'hudChrome.finder.lockoutWeekly': 'Veckovis lockout på varje chef',
+  'hudChrome.finder.lockoutWeekly': 'Veckovis bytesspärr på varje boss',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (läker sina allierade)',
   'hudChrome.finder.mech.anvils_decree':
     "Anvil's Decree (tre raid-breda hammare slår, läker igenom)",
@@ -20464,7 +20472,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Användbar utrustning med egenskaper som passar den valda specialiseringen. Allmänna belöningar visas också. Chansen att få ett föremål utgår från hela bytestabellen.',
   'hudChrome.adventureGuide.raidTravel':
-    'Samla din raidgrupp, läs om striderna och kontrollera din spärr innan ni går in.',
+    'Samla din raidgrupp, läs om striderna och kontrollera din bytesspärr innan ni går in.',
   'hudChrome.adventureGuide.reset': 'Rensa filter',
   'hudChrome.adventureGuide.search': 'Sök äventyr',
   'hudChrome.adventureGuide.soloTravel': 'Ett soloäventyr. Res till ingången för att börja.',
@@ -21045,7 +21053,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Veckans kontrakt',
   'hudChrome.guildHall.board.rewardLine': 'Belöning: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Lyktsigill betalas för Lykthallens veckokontrakt och kan bara användas hos kvartermästaren Garrick Holt. De är bundna till dig.',
+    'Lyktsigill betalas för Lykthallens veckokontrakt och kan bara användas hos kvartermästaren Garrick Holt. De är en valuta bunden till dig och tar inget väskeutrymme.',
   'hudChrome.guildHall.board.stamp': 'Förseglat',
   'hudChrome.guildHall.board.weekProgress': 'Denna vecka: {done} av {total} kontrakt slutförda',
   'hudChrome.guildHall.board.weekProgressAria': 'Kontrakt slutförda denna vecka',
@@ -21062,7 +21070,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.contractDone.other':
     'Kontrakt slutfört: {contract}. Du får {count} lyktsigill.',
   'hudChrome.guildHall.contractsIntro':
-    'Tre kontrakt i veckan, samma för varje äventyrare i riket. Du behöver inte skriva under: slutför ett så hamnar dess sigill direkt i dina väskor, en gång varje vecka.',
+    'Tre kontrakt i veckan, samma för varje äventyrare i riket. Du behöver inte skriva under: slutför ett så betalas dess sigill ut direkt till dig, en gång varje vecka.',
   'hudChrome.guildHall.done': 'Slutfört denna vecka',
   'hudChrome.guildHall.emptyBoard': 'Tavlan skrivs om. Kom tillbaka efter veckoåterställningen.',
   'hudChrome.guildHall.goals.boss': 'Besegra {boss} i {dungeon}, på valfri svårighetsgrad.',
@@ -25908,4 +25916,477 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.wocStore.subscription.tokenDescription':
     'En medlemspollett som du får i spelet. Lös in den mot 30 dagars medlemskap, eller handla med andra spelare och sälj den på auktionshuset.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Byt till 12 månader',
+  'hudChrome.auraEffect.riftKit.boneWall': 'En mur av ben absorberar skadan du tar.',
+  'hudChrome.auraEffect.riftKit.champion':
+    'Du vann utmaningen: din skada mot revans boss ökar med {pct}%.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'När mätaren fylls brister den inuti dig och förblir full, och sliter i dig var {pulse}:e sek tills du blir renad. Tryck på Rena på den extra åtgärdsknappen och stå still i {channel} sek för att tvätta bort den.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Ett fruset hjärta kyler dig varje sekund. Skicka det till en bundsförvant inom {range} yd med den extra åtgärdsknappen (inte under de första {lock} sek efter att det nått dig). Håller du det längre än {hold} sek krossas det över alla.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Smedjehetta {heat} av {max}: din skada ökar med {pct}%. Ladda ur den med den extra åtgärdsknappen. Vid {max} i hetta bränner den dig för {burn}% av din maximala hälsa varje sekund.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'Utmaningen kastades bort: skadan Durgan gör mot dig ökar med {pct}% i {seconds} sek.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'Revan föder sin mästare: all skada den gör ökar med {pct}%. Den får ytterligare {per}% var {every}:e sek.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'Revan föder sin mästare: all skada den gör ökar med {pct}%, dess fulla styrka.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'En bortkastad duell gav näring åt hans förakt: all skada Durgan gör ökar med {pct}% under resten av striden. Varje bortkastad duell lägger till {per}%, upp till {max}%.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'Silke klänger vid dig: du rör dig {pct}% långsammare i {seconds} sek. Zhyra kastar sig över den som rör vid hennes trådar, så kliv försiktigt över dem.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    'Du är ett skelett i {seconds} sek: dina besvärjelser och attacker är borta och bara benraden fungerar. Klös de väckta hantlangarna, mura in en bundsförvant, eller Spräng för att avsluta det på en gång var du än är (det träffar även Gravkallaren när han är inom räckhåll).',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    'Din halva av salen är skelett i {seconds} sek: bara du kan skada gravskuggorna, och du kan inte skada Gravkallaren. Klös skuggorna innan halvorna byter, annars helar varje kvarvarande skugga honom.',
+  'hudChrome.auraEffect.riftKit.tether':
+    'Blixtar länkar dig till ett annat mål: du rör dig {pct}% långsammare. Kom minst {yards} yd isär för att bryta länken, annars överbelastas den när den tar slut och träffar er båda.',
+  'hudChrome.boneForm.remaining': 'Köttet återvänder om {seconds} sek',
+  'hudChrome.boneForm.title': 'Skelettform',
+  'hudChrome.chatHints.cannotSwitch': 'Du kan inte prata i kanalen {channel} just nu.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, sedan {command}',
+  'hudChrome.chatHints.channelsTitle':
+    'Chattkanaler: börja ett meddelande med kommandot, eller välj en chattflik.',
+  'hudChrome.chatHints.firstSay':
+    'Tips: vanliga meddelanden går till Säg, som bara spelare i närheten ser. Börja med /general för att prata i Allmänt eller /p för att prata med din grupp. Skriv /channels för hela listan.',
+  'hudChrome.chatHints.joinedGuild':
+    'Du gick med i ett gille. Börja ett meddelande med /gu för att prata med ditt gille.',
+  'hudChrome.chatHints.joinedParty':
+    'Du gick med i en grupp. Börja ett meddelande med /p, eller använd chattfliken Grupp, för att prata med din grupp.',
+  'hudChrome.chatHints.switched': 'Pratar nu i {channel}. Skriv /s för att gå tillbaka till Säg.',
+  'hudChrome.chatHints.switchedSay': 'Pratar nu i Säg (endast spelare i närheten).',
+  'hudChrome.extraAction.label': 'Extra åtgärd',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    'Krossa dina egna ben och återvänd till din levande form på en gång, var du än är. Med Gravkallaren inom {burstRange} yd gör sprängningen även {burstPct}% av hans maximala hälsa i skada; längre bort bryter den bara förbannelsen.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Riv en väckt hantlangare inom {clawRange} yd (ditt mål, annars den närmaste) för {clawPct}% av dess maximala hälsa. Med Ossenth som mål, eller ingen hantlangare inom räckhåll, river den honom i stället för {clawBossPct}% av hans maximala hälsa. {cooldown} sek nedkylning. Ett skeletts andra attacker gör ingen skada.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    'Res en mur av ben runt din utvalda bundsförvant inom {wallRange} yd, eller den mest sårade: den absorberar skada motsvarande {wallPct}% av bundsförvantens maximala hälsa i {wallSec} sek. {cooldown} sek nedkylning.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    'Kasta det frusna hjärtat till din utvalda bundsförvant inom {passRange} yd, eller till närmaste bundsförvant om ditt mål inte är en. Utan någon bundsförvant inom räckhåll krossar det närmaste frusna eko (båda går sönder), och utan eko heller slungar du det mot Kaelvyr: han blir bedövad i {hurlStun} sek, tar {hurlPct}% av sin maximala hälsa i skada och hjärtat återvänder till dig {lodgeSec} sek senare. Det kan inte kastas under de första {passLock} sek efter att det nått dig. Varje passning gör det kallare för gott, och ett hjärta som hålls för länge krossas över alla.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    'Häll all din smedjehetta i Uppsyningsmannen som en enda eldstöt: vid full hetta gör den ungefär {heatSec} sek av din egen skada, mindre vid lägre hetta. Kräver minst {heatMin} i hetta. Hettan stiger medan du strider och lägger till upp till {heatPct}% till din skada; vid {heatMax} bränner den dig för {burnPct}% av din maximala hälsa varje sekund.',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Kanalisera i {seconds} sek för att tömma din mätare för avgrundsfördärv, när du vill (den kräver minst {purifyMin}). Det urtvättade fördärvet samlas där du står i {poolSec} sek och skadar och fördärvar alla i det, så välj din plats. Medan du kanaliserar kan du inte attackera eller kasta besvärjelser, och att röra dig eller bli bedövad bryter det. Mätaren fylls av sig själv under hela striden, snabbare i en pöl; när den är full förblir den full och brister inuti dig var {rupturePulse}:e sek tills du renar.',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Extra åtgärdsknapp',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Transcendensens ring',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Förbrukas för att sätta in en sten i ditt revsmidda band vid Spricksmedjan',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Slutför revloppsuppdraget av grad {rank} åt Maelis för att förtjäna denna kärna.',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'Smid med en bandram vid Spricksmedjan för att göra ett revsmitt band av grad {rank}',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Varje användning kostar också {min} till {max} revessens, beroende på stenens grad',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    'Bandet behåller denna rams mästerverksmärke och kvalitet. Ett mästerverksmärke ger {value} uthållighet.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Smid med en revkärna vid Spricksmedjan för att göra ett revsmitt band av grad {rank}',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'Sätts i ett revsmitt band av grad {rank} eller högre vid Spricksmedjan',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'Sätts i ett revsmitt band av grad S vid Spricksmedjan',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Rymmer stenar upp till grad {rank}',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'Passar även ett riftbundet band för samma bonus',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Passar ett huvuduttag',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Revsten av grad {rank}',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Passar ett sidouttag',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': 'Förbrukar även {core} från Riftsmedens uppdrag.',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'En per karaktär',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Stenar av grad D och C kan inte bli {colour}',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Kräver Juveleringskonst för att läras. När det väl är lärt fungerar det för alltid.',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Använd: Lär dig omvandla en revsten till en {colour} sten av samma grad vid Spricksmedjan',
+  'hudChrome.itemTooltip.riftforgedRank': 'Revsmitt band av grad {rank}',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    'För att återställa ett förlorat band av grad {rank}, ta med denna kärna, en bandram och {fee} revessens till smedjan.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Byt ut ramen på ett befintligt band för {fee} revessens. Både kvaliteten och mästerverksmärket kommer från den nya ramen.',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    'Bandet får {value} uthållighet, rymmer stenar upp till grad {cap} och behåller sina insatta stenar',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Höjer ditt revsmidda band från grad {from} till grad {to} vid Spricksmedjan',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Förbrukas för att ta ut en sten ur ditt revsmidda band vid Spricksmedjan. Stenen återvänder till dina väskor.',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Tomt huvuduttag',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Tomt sidouttag',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Varje omvandling kostar {min} till {max} revessens, beroende på stenens grad',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Kombinera med {setting} vid Spricksmedjan för att uppgradera ditt band till grad {rank}.',
+  'hudChrome.keybinds.extraAction': 'Extra åtgärdsknapp',
+  'hudChrome.keybinds.extraAction2': 'Extra åtgärdsknapp 2',
+  'hudChrome.keybinds.extraAction3': 'Extra åtgärdsknapp 3',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Att ladda om {effect} kräver {material} x{count}, men dina exemplar är låsta. Lås upp dem i dina väskor.',
+  'hudChrome.raidLockout.helperEntry':
+    'Du har redan den här rundans bytesspärr: du kan hjälpa till och dela guldet, men du slår inte om föremål.',
+  'hudChrome.riftDuel.countdown': 'Strid om {seconds}',
+  'hudChrome.riftDuel.draw': 'Oavgjort!',
+  'hudChrome.riftDuel.fight': 'Strid!',
+  'hudChrome.riftDuel.hint':
+    'Vinn duellen eller gör mer skada än din rival inom {seconds} sek, och fortsätt använda dina förmågor: om någon av er står overksam blir ni båda förödmjukade och Durgan blir starkare. Vinnaren får Mästarens raseri. Båda helas {heal}% när den tar slut.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} av {max} uthållighet',
+  'hudChrome.riftDuel.thrown': 'Bortkastad duell! Båda förödmjukade',
+  'hudChrome.riftDuel.timer': '{seconds} sek',
+  'hudChrome.riftDuel.winner': '{name} vinner!',
+  'hudChrome.riftDuel.winnerYou': 'Du vinner!',
+  'hudChrome.riftForge.band.buyBtn': 'Köp',
+  'hudChrome.riftForge.band.colour.amber': 'Bärnstensgul',
+  'hudChrome.riftForge.band.colour.azure': 'Azurblå',
+  'hudChrome.riftForge.band.colour.crimson': 'Karmosinröd',
+  'hudChrome.riftForge.band.colour.golden': 'Gyllene',
+  'hudChrome.riftForge.band.colour.ivory': 'Elfenbensvit',
+  'hudChrome.riftForge.band.colour.onyx': 'Onyxsvart',
+  'hudChrome.riftForge.band.colour.verdant': 'Grönskande',
+  'hudChrome.riftForge.band.colour.violet': 'Violett',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Varje insättning förbrukar ett infattningsspänne, varje uttagning ett frigörande sigill.',
+  'hudChrome.riftForge.band.coreMissing': 'Revkärna: saknas. Fråga Maelis om ditt uppdrag.',
+  'hudChrome.riftForge.band.coreReady': 'Revkärna: redo',
+  'hudChrome.riftForge.band.done.buyPattern': 'Köpte {name}.',
+  'hudChrome.riftForge.band.done.forge': 'Smidde ditt revsmidda band.',
+  'hudChrome.riftForge.band.done.insert': 'Satte in {gem}.',
+  'hudChrome.riftForge.band.done.rankUp': 'Ditt band har nu grad {rank}.',
+  'hudChrome.riftForge.band.done.reframe': 'Bytte ut din bandram.',
+  'hudChrome.riftForge.band.done.remove': 'Tog ut {gem}. Den ligger åter i dina väskor.',
+  'hudChrome.riftForge.band.done.transmute': 'Omvandlade {gem} till {result}.',
+  'hudChrome.riftForge.band.forgeBtn': 'Smid band',
+  'hudChrome.riftForge.band.forgeIntro': 'Smid ett revsmitt band av en revkärna och en bandram.',
+  'hudChrome.riftForge.band.frameCompare': 'Nuvarande ram: {old}. Ersättare: {next}.',
+  'hudChrome.riftForge.band.frameKeeps':
+    'Din grad, dina stenar och din förtrollning stannar kvar på bandet.',
+  'hudChrome.riftForge.band.frameMissing': 'Bandram: saknas. Juvelerare tillverkar den.',
+  'hudChrome.riftForge.band.frameOption': '{name}, väskplats {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, väskplats {slot}, mästerverk',
+  'hudChrome.riftForge.band.framePickAria': 'Bandram att använda',
+  'hudChrome.riftForge.band.gemCap': 'Rymmer stenar upp till grad {cap}',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.heading': 'Revsmitt band',
+  'hudChrome.riftForge.band.insertBtn': 'Sätt in',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} essens',
+  'hudChrome.riftForge.band.insertPickAria': 'Sten att sätta in',
+  'hudChrome.riftForge.band.loseMark': 'Du förlorar mästerverksbonusen.',
+  'hudChrome.riftForge.band.loseQuality': 'Ersättaren har lägre kvalitet.',
+  'hudChrome.riftForge.band.markedFrame': '{quality} mästerverk (+{amount} uthållighet)',
+  'hudChrome.riftForge.band.noFittingGems': 'Inga passande stenar i dina väskor',
+  'hudChrome.riftForge.band.patternKnown': 'Inlärt',
+  'hudChrome.riftForge.band.patternPrice': '{price} essens',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} uthållighet)',
+  'hudChrome.riftForge.band.rank': 'Grad {rank}',
+  'hudChrome.riftForge.band.rankMax': 'Högsta grad uppnådd',
+  'hudChrome.riftForge.band.rankUpBtn': 'Höj grad',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Höj till grad {rank}: kräver {core} och {setting}. Rymmer stenar upp till grad {cap}.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Den stenen kan inte bli den färgen.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Dina väskor är fulla.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Ditt band kan inte rymma en sten av den graden än.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Du äger redan ett revsmitt band.',
+  'hudChrome.riftForge.band.reason.invalid': 'Smedjan kan inte göra det.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Ditt band har redan sin högsta grad.',
+  'hudChrome.riftForge.band.reason.noBand': 'Ditt revsmidda band måste ligga i dina väskor.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Du behöver ett infattningsspänne.',
+  'hudChrome.riftForge.band.reason.noCore': 'Du behöver en revkärna.',
+  'hudChrome.riftForge.band.reason.noFrame': 'Du behöver en bandram.',
+  'hudChrome.riftForge.band.reason.noGem': 'Du har ingen sådan sten.',
+  'hudChrome.riftForge.band.reason.noSetting': 'Du behöver revinfattningen för nästa grad.',
+  'hudChrome.riftForge.band.reason.noSigil': 'Du behöver ett frigörande sigill.',
+  'hudChrome.riftForge.band.reason.notFound': 'Det föremålet finns inte i dina väskor.',
+  'hudChrome.riftForge.band.reason.patternUnknown': 'Du har inte lärt dig det omvandlingsmönstret.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Det uttaget är tomt.',
+  'hudChrome.riftForge.band.reason.socketFull': 'Det uttaget har redan en sten.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Den stenen passar inte i det uttaget.',
+  'hudChrome.riftForge.band.recover':
+    'Återställ grad {rank} med {core}, en bandram och {fee} revessens.',
+  'hudChrome.riftForge.band.reframeHeading': 'Byt ram',
+  'hudChrome.riftForge.band.removeBtn': 'Ta ut ({fee} essens)',
+  'hudChrome.riftForge.band.replace': 'Byt ram ({fee} essens)',
+  'hudChrome.riftForge.band.shopHeading': 'Omvandlingsmönster',
+  'hudChrome.riftForge.band.socketEmpty': 'Tomt',
+  'hudChrome.riftForge.band.socketMain': 'Huvuduttag',
+  'hudChrome.riftForge.band.socketSecondary': 'Sidouttag',
+  'hudChrome.riftForge.band.transmuteBtn': 'Omvandla',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Färg att omvandla till',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (mönstret ej inlärt)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} essens',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Sten att omvandla',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteHeading': 'Omvandla en sten',
+  'hudChrome.riftForge.band.transmuteNone': 'Inga revstenar i dina väskor att omvandla.',
+  'hudChrome.treasureMap.followed': 'Du följer den här kartan. Dess X ligger i {zone}.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    'Din senaste begravda skatt är fortfarande öppen. Töm den, eller vänta {time} tills den stängs, innan du följer en annan karta.',
+  'hudChrome.treasureMap.inkMapGone': 'Du har inte längre den skattkartan.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Den här kartan kan inte förbättras mer.',
+  'hudChrome.treasureMap.inkNoMapRead': 'Läs först skattkartan du vill rita om.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Lagd åt sidan ({count} innehavda). Den omritade kartan behåller inte detta X.',
+  'hudChrome.treasureMap.inkShort': 'Att rita om den här kartan kräver {inks} {item}.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Din senaste begravda skatt är fortfarande öppen. Den stängs inom {time}.',
+  'hudChrome.treasureMap.restWait':
+    'Du behöver vila i {time} innan du ger dig ut på en ny skattjakt.',
+  'hudChrome.treasureMap.setAside':
+    'Du lade den här kartan åt sidan. Dess X ligger fortfarande i {zone}.',
+  'hudChrome.treasureMap.switchWait': 'Du kan byta till en annan skattkarta om {time}.',
+  'hudChrome.tutorial.nextTipChat':
+    'Tryck på {key} för att chatta. Börja ett meddelande med /p för din grupp eller /general för Allmänt.',
+  'loading.tips.chat':
+    'Tips: börja ett chattmeddelande med /p för din grupp, /general för Allmänt eller /gu för ditt gille. Skriv /channels för hela listan.',
+  'questUi.logs.treasureMapSwitched':
+    'Du lägger din andra karta åt sidan och följer {map}. X:et ligger någonstans i {zone}. Du kan byta karta igen om {time}.',
+  'entities.items.bezel_clasp.name': 'Infattningsspänne',
+  'entities.items.condensed_rift_core.name': 'Förtätad revkärna',
+  'entities.items.pattern_rift_transmute_amber.name': 'Mönster: Omvandla till bärnstensgul',
+  'entities.items.pattern_rift_transmute_azure.name': 'Mönster: Omvandla till azurblå',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Mönster: Omvandla till karmosinröd',
+  'entities.items.pattern_rift_transmute_golden.name': 'Mönster: Omvandla till gyllene',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Mönster: Omvandla till elfenbensvit',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Mönster: Omvandla till onyxsvart',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Mönster: Omvandla till grönskande',
+  'entities.items.pattern_rift_transmute_violet.name': 'Mönster: Omvandla till violett',
+  'entities.items.prismatic_rift_core.name': 'Prismatisk revkärna',
+  'entities.items.releasing_sigil.name': 'Frigörande sigill',
+  'entities.items.resonating_rift_core.name': 'Resonerande revkärna',
+  'entities.items.rift_core.name': 'Revkärna',
+  'entities.items.rift_gem_amber.name': 'Bärnstensgul revsten',
+  'entities.items.rift_gem_amber_b.name': 'Oslipad bärnstensgul revsten',
+  'entities.items.rift_gem_amber_c.name': 'Grumlig bärnstensgul revsten',
+  'entities.items.rift_gem_amber_d.name': 'Sprucken bärnstensgul revsten',
+  'entities.items.rift_gem_amber_s.name': 'Exceptionell bärnstensgul revsten',
+  'entities.items.rift_gem_amber_ss.name': 'Magnifik bärnstensgul revsten',
+  'entities.items.rift_gem_amber_sss.name': 'Transcendent bärnstensgul revsten',
+  'entities.items.rift_gem_azure_b.name': 'Oslipad azurblå revsten',
+  'entities.items.rift_gem_azure_s.name': 'Exceptionell azurblå revsten',
+  'entities.items.rift_gem_azure_ss.name': 'Magnifik azurblå revsten',
+  'entities.items.rift_gem_azure_sss.name': 'Transcendent azurblå revsten',
+  'entities.items.rift_gem_crimson_b.name': 'Oslipad karmosinröd revsten',
+  'entities.items.rift_gem_crimson_s.name': 'Exceptionell karmosinröd revsten',
+  'entities.items.rift_gem_crimson_ss.name': 'Magnifik karmosinröd revsten',
+  'entities.items.rift_gem_crimson_sss.name': 'Transcendent karmosinröd revsten',
+  'entities.items.rift_gem_golden.name': 'Gyllene revsten',
+  'entities.items.rift_gem_golden_b.name': 'Oslipad gyllene revsten',
+  'entities.items.rift_gem_golden_c.name': 'Grumlig gyllene revsten',
+  'entities.items.rift_gem_golden_d.name': 'Sprucken gyllene revsten',
+  'entities.items.rift_gem_golden_s.name': 'Exceptionell gyllene revsten',
+  'entities.items.rift_gem_golden_ss.name': 'Magnifik gyllene revsten',
+  'entities.items.rift_gem_golden_sss.name': 'Transcendent gyllene revsten',
+  'entities.items.rift_gem_ivory.name': 'Elfenbensvit revsten',
+  'entities.items.rift_gem_ivory_b.name': 'Oslipad elfenbensvit revsten',
+  'entities.items.rift_gem_ivory_c.name': 'Grumlig elfenbensvit revsten',
+  'entities.items.rift_gem_ivory_d.name': 'Sprucken elfenbensvit revsten',
+  'entities.items.rift_gem_ivory_s.name': 'Exceptionell elfenbensvit revsten',
+  'entities.items.rift_gem_ivory_ss.name': 'Magnifik elfenbensvit revsten',
+  'entities.items.rift_gem_ivory_sss.name': 'Transcendent elfenbensvit revsten',
+  'entities.items.rift_gem_onyx.name': 'Onyxsvart revsten',
+  'entities.items.rift_gem_onyx_b.name': 'Oslipad onyxsvart revsten',
+  'entities.items.rift_gem_onyx_c.name': 'Grumlig onyxsvart revsten',
+  'entities.items.rift_gem_onyx_d.name': 'Sprucken onyxsvart revsten',
+  'entities.items.rift_gem_onyx_s.name': 'Exceptionell onyxsvart revsten',
+  'entities.items.rift_gem_onyx_ss.name': 'Magnifik onyxsvart revsten',
+  'entities.items.rift_gem_onyx_sss.name': 'Transcendent onyxsvart revsten',
+  'entities.items.rift_gem_verdant_b.name': 'Oslipad grönskande revsten',
+  'entities.items.rift_gem_verdant_s.name': 'Exceptionell grönskande revsten',
+  'entities.items.rift_gem_verdant_ss.name': 'Magnifik grönskande revsten',
+  'entities.items.rift_gem_verdant_sss.name': 'Transcendent grönskande revsten',
+  'entities.items.rift_gem_violet.name': 'Violett revsten',
+  'entities.items.rift_gem_violet_b.name': 'Oslipad violett revsten',
+  'entities.items.rift_gem_violet_c.name': 'Grumlig violett revsten',
+  'entities.items.rift_gem_violet_d.name': 'Sprucken violett revsten',
+  'entities.items.rift_gem_violet_s.name': 'Exceptionell violett revsten',
+  'entities.items.rift_gem_violet_ss.name': 'Magnifik violett revsten',
+  'entities.items.rift_gem_violet_sss.name': 'Transcendent violett revsten',
+  'entities.items.rift_setting_a.name': 'Revinfattning: grad A',
+  'entities.items.rift_setting_b.name': 'Revinfattning: grad B',
+  'entities.items.rift_setting_s.name': 'Revinfattning: grad S',
+  'entities.items.riftforged_band.name': 'Revsmitt band',
+  'entities.items.riftforged_band_frame.name': 'Bandram',
+  'entities.letters.rift_gems_returned.body':
+    'Dina väskor var fulla när du skilde dig från ditt revsmidda band, så korparna har fört hit dess stenar åt dig i stället. Gör plats och hämta dem vid valfri korppelare.\n\n- Korpposten',
+  'entities.letters.rift_gems_returned.sender': 'Korpposten',
+  'entities.letters.rift_gems_returned.subject': 'Dina revstenar',
+  'entities.letters.rift_spoils.body':
+    'Dina väskor var fulla när din grupp tog revan, så korparna har fört hit ditt byte åt dig i stället. Gör plats och hämta det vid valfri korppelare.\n\n- Korpposten',
+  'entities.letters.rift_spoils.sender': 'Korpposten',
+  'entities.letters.rift_spoils.subject': 'Revans byte',
+  'entities.mobs.rift_grave_shade.name': 'Gravskugga',
+  'entities.mobs.rift_void_reflection_druid.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_mage.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_priest.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Tomrumsspegling',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Tomrumsspegling',
+  'entities.quests.q_band_beyond.completion':
+    'Hörde du dem också? Denna resonerande revkärna bär deras eko. Ta med en revinfattning av grad A från en skrivare och ditt band till smedjan.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Vinn ett revlopp av grad A',
+  'entities.quests.q_band_beyond.text':
+    'Förr hörde jag Måshamns klockor i varje bräsch. Nu hör jag klockor från platser jag aldrig sett. Bli den första att försegla en reva av grad A. Ta med det ljudet tillbaka till Vaktängen.',
+  'entities.quests.q_band_beyond.title': 'Bortom slöjan',
+  'entities.quests.q_band_fracture.completion':
+    'Där, fortfarande varm. En juvelerare kan göra en bandram åt dig. Ta med den och denna revkärna till min smedja, så ger vi den gnistan ett hem.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Vinn ett revlopp av grad C',
+  'entities.quests.q_band_fracture.text':
+    'Håll handen över städet, {playerName}. Känner du dragningen? En bräsch lämnar lite av sig själv kvar när den förseglas. Vinn loppet om att stänga en reva av grad C, så fångar jag den sista gnistan åt dig här på Vaktängen.',
+  'entities.quests.q_band_fracture.title': 'En spricka i verkligheten',
+  'entities.quests.q_band_heart.completion':
+    'Se in i denna prismatiska revkärna. Det där är vår äng. Smid in den i ditt band med en revinfattning av grad S från en skrivare. Vart du än går, för Revvandring dig tillbaka till oss.',
+  'entities.quests.q_band_heart.objectives.0.label': 'Vinn ett revlopp av grad S',
+  'entities.quests.q_band_heart.text':
+    'Det finns ett sista knep jag kan lära dig. Varje bräsch du har förseglat minns vägen hem. Vinn ett revlopp av grad S så visar jag dig hur du följer den.',
+  'entities.quests.q_band_heart.title': 'Revans hjärta',
+  'entities.quests.q_band_recover_a.completion':
+    'Din kärna är redo. Välj en ny bandram med omsorg. Ramens kvalitet och hantverk följer med till din ersättare. Smedjan kommer att behöva 15 revessens.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Vinn ett revlopp av grad A',
+  'entities.quests.q_band_recover_a.text':
+    'Städet minns bandet jag smidde åt dig, {playerName}. Vinn ännu ett revlopp av grad A för att återuppväcka dess kärna. Ta med en ny bandram och 15 revessens till min smedja. Din ersättare får grad A, med tomma uttag och ingen förtrollning.',
+  'entities.quests.q_band_recover_a.title': 'Det som gick förlorat',
+  'entities.quests.q_band_recover_b.completion':
+    'Din kärna är redo. Välj en ny bandram med omsorg. Ramens kvalitet och hantverk följer med till din ersättare. Smedjan kommer att behöva 10 revessens.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Vinn ett revlopp av grad B',
+  'entities.quests.q_band_recover_b.text':
+    'Städet minns bandet jag smidde åt dig, {playerName}. Vinn ännu ett revlopp av grad B för att återuppväcka dess kärna. Ta med en ny bandram och 10 revessens till min smedja. Din ersättare får grad B, med tomma uttag och ingen förtrollning.',
+  'entities.quests.q_band_recover_b.title': 'Det som gick förlorat',
+  'entities.quests.q_band_recover_c.completion':
+    'Din kärna är redo. Välj en ny bandram med omsorg. Ramens kvalitet och hantverk följer med till din ersättare. Smedjan kommer att behöva 5 revessens.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Vinn ett revlopp av grad C',
+  'entities.quests.q_band_recover_c.text':
+    'Städet minns bandet jag smidde åt dig, {playerName}. Vinn ännu ett revlopp av grad C för att återuppväcka dess kärna. Ta med en ny bandram och 5 revessens till min smedja. Din ersättare får grad C, med tomma uttag och ingen förtrollning.',
+  'entities.quests.q_band_recover_c.title': 'Det som gick förlorat',
+  'entities.quests.q_band_recover_s.completion':
+    'Din kärna är redo. Välj en ny bandram med omsorg. Ramens kvalitet och hantverk följer med till din ersättare. Smedjan kommer att behöva 20 revessens.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Vinn ett revlopp av grad S',
+  'entities.quests.q_band_recover_s.text':
+    'Städet minns bandet jag smidde åt dig, {playerName}. Vinn ännu ett revlopp av grad S för att återuppväcka dess kärna. Ta med en ny bandram och 20 revessens till min smedja. Din ersättare får grad S, med tomma uttag och ingen förtrollning.',
+  'entities.quests.q_band_recover_s.title': 'Det som gick förlorat',
+  'entities.quests.q_band_tempered.completion':
+    'En ren försegling, {playerName}. Sätt in denna förtätade revkärna i ditt band med en revinfattning av grad B från en skrivare. Dina stenar kan sitta kvar där de är.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Vinn ett revlopp av grad B',
+  'entities.quests.q_band_tempered.text':
+    'Ser du den hårfina sprickan i metallen? En starkare kärna kan dra ihop de kanterna. Vinn ett revlopp av grad B och kom sedan tillbaka medan städet fortfarande surrar.',
+  'entities.quests.q_band_tempered.title': 'Härdad av revan',
+  'guide.gear.masterwroughtBody':
+    'Den finaste tillverkade utrustningen har en gyllene etikett, Unikt utrustad: Mästersmidd, i sin verktygstipsruta. Dessa föremål är hantverksyrkenas höjdpunkt, tillverkade av mästerhantverkare av sällsynta material och fritt handlade på den öppna marknaden, och de står sida vid sida med skatterna i de djupaste fängelsehålorna. Etiketten är en gemensam familjeregel: en karaktär kan bära högst två mästersmidda föremål samtidigt, oavsett vilka hantverk de kommer från, så välj de två platser där de gagnar din uppsättning bäst.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    'Redigera ramar frigör också den extra åtgärdsknappen, den enda stora knapp som en bosstrid kan ge dig för ett enda jobb (som att tvätta bort en dödlig förbannelse); den visas ovanför din besvärjelsemätare bara medan striden ger den och bär sitt namnchip medan den är lös, så att du kan placera den där dina händer redan är innan dragningen.',
+  'riftwalk.description':
+    'Kasta Revvandring för att återvända till Spricksmedjan på Vaktängen på Fjärrkusten. Ha bandet på dig och håll dig utanför strid. 10 sek kastid. 15 min nedkylning.',
+  'riftwalk.name': 'Revvandring',
+  'sim.rift.bandForged': 'Revband smitt: {name}.',
+  'sim.rift.bandGemInserted': 'Revsten insatt i {name}: {gem}.',
+  'sim.rift.bandGemRemoved': 'Revsten uttagen ur {name}: {gem}.',
+  'sim.rift.bandGemTransmuted': 'Revsten omvandlad: {gem} till {result}.',
+  'sim.rift.bandPatternBought': 'Revmönster köpt: {name}.',
+  'sim.rift.bandPatternLearned': 'Omvandlingsmönster för rev inlärt: {name}.',
+  'sim.rift.bandRankUp': 'Revband uppgraderat: {name} har nu grad {rank}.',
+  'sim.rift.kit.log.corruptionMarked':
+    'Avgrundsfördärv sipprar in i dig. Rena det innan det brister!',
+  'sim.rift.kit.log.corruptionRupture':
+    'Avgrunden brister inuti dig! Rena nu, annars fortsätter den att slita i dig.',
+  'sim.rift.kit.log.duelDraw': 'Utmaningen slutar oavgjort.',
+  'sim.rift.kit.log.duelSolo':
+    'Revklyvarens utmaning kräver två spelare i salen. Ensam slipper du duellen.',
+  'sim.rift.kit.log.duelThrown':
+    'En bortkastad duell! Ni är båda förödmjukade, och Durgan blir föraktfull.',
+  'sim.rift.kit.log.duelWon': 'Du vinner utmaningen! Mästarens raseri brinner i dig.',
+  'sim.rift.kit.log.heartCarried':
+    'Ett fruset hjärta slår i ditt bröst. Skicka det vidare innan det krossas!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Din spegelbild kliver ut ur tomrummet bredvid dig. Den tar halv skada från dig: byt mål med dina bundsförvanter!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Din spegelbild kliver ut ur tomrummet bredvid dig. Fäll den innan den kollapsar in i dig!',
+  'sim.rift.kit.log.shadesMend': 'Gravskuggorna sjunker in i Ossenth och lagar hans ben.',
+  'sim.rift.kit.log.skeletonCursed':
+    'Ditt kött faller bort. Använd din benrad: Klös hantlangarna, mura in en bundsförvant, eller Spräng honom.',
+  'sim.rift.kit.log.softEnrage': 'Revan föder sin mästare. Revraseriet växer!',
+  'sim.rift.kit.name.ambush': 'Bakhåll från taket',
+  'sim.rift.kit.name.ambushSplash': 'Giftstänk',
+  'sim.rift.kit.name.boneBurst': 'Spräng',
+  'sim.rift.kit.name.boneClaw': 'Klös',
+  'sim.rift.kit.name.boneWall': 'Benmur',
+  'sim.rift.kit.name.champion': 'Mästarens raseri',
+  'sim.rift.kit.name.charge': 'Revklyvarens anfall',
+  'sim.rift.kit.name.corruption': 'Avgrundsfördärv',
+  'sim.rift.kit.name.corruptionDetonate': 'Avgrundsbristning',
+  'sim.rift.kit.name.corruptionPool': 'Fördärvad pöl',
+  'sim.rift.kit.name.dazed': 'Omtöcknad',
+  'sim.rift.kit.name.discharge': 'Hettaurladdning',
+  'sim.rift.kit.name.divide': 'Gravdelning',
+  'sim.rift.kit.name.divideSkeleton': 'Rastlösa ben',
+  'sim.rift.kit.name.duel': 'Revklyvarens utmaning',
+  'sim.rift.kit.name.echo': 'Fruset eko',
+  'sim.rift.kit.name.emberRain': 'Slagghagel',
+  'sim.rift.kit.name.eruption': 'Smedjeutbrott',
+  'sim.rift.kit.name.forgeBlast': 'Smedjestöt',
+  'sim.rift.kit.name.heart': 'Fruset hjärta',
+  'sim.rift.kit.name.heartHurl': 'Slungat hjärta',
+  'sim.rift.kit.name.heartPass': 'Skicka hjärtat',
+  'sim.rift.kit.name.heartShatter': 'Hjärtkross',
+  'sim.rift.kit.name.heat': 'Smedjehetta',
+  'sim.rift.kit.name.humbled': 'Förödmjukad',
+  'sim.rift.kit.name.overheat': 'Överhettad',
+  'sim.rift.kit.name.pounce': 'Silkessprång',
+  'sim.rift.kit.name.purify': 'Rena',
+  'sim.rift.kit.name.reflectionBlow': 'Speglat slag',
+  'sim.rift.kit.name.reflectionCollapse': 'Kollapsande spegling',
+  'sim.rift.kit.name.rimeBreath': 'Rimfrostanda',
+  'sim.rift.kit.name.rimeNova': 'Rimnova',
+  'sim.rift.kit.name.scorn': 'Durgans förakt',
+  'sim.rift.kit.name.selfMirror': 'Självets spegel',
+  'sim.rift.kit.name.skeleton': 'Skelettförbannelse',
+  'sim.rift.kit.name.skyStrike': 'Himlafall',
+  'sim.rift.kit.name.softEnrage': 'Revraseri',
+  'sim.rift.kit.name.tentacle': 'Avgrundspisk',
+  'sim.rift.kit.name.tether': 'Blixtlänk',
+  'sim.rift.kit.name.tetherOverload': 'Länköverbelastning',
+  'sim.rift.kit.name.threads': 'Silkessnara',
+  'sim.rift.kit.name.undertowWave': 'Brytande våg',
+  'sim.rift.kit.name.voidShards': 'Tomrumsskärvor',
+  'sim.rift.kit.reflectionOf': 'Spegling av {name}',
+  'sim.rift.kit.yell.arcaneReflections': 'Möt tomrummet inom dig.',
+  'sim.rift.kit.yell.bruteChampion': 'Ha! En värdig mästare. Kom då!',
+  'sim.rift.kit.yell.bruteCharge': 'Ingenstans att fly!',
+  'sim.rift.kit.yell.bruteDazed': 'Graah! Mitt huvud!',
+  'sim.rift.kit.yell.bruteDuel': 'Ni två! Slåss för mitt nöjes skull!',
+  'sim.rift.kit.yell.bruteScorn': 'Fegisar! Ni slösar min tid.',
+  'sim.rift.kit.yell.bruteSolo': 'Bara en av er? Ingen att ställa dig mot. Synd.',
+  'sim.rift.kit.yell.emberEruption': 'Smedjans golv brister!',
+  'sim.rift.kit.yell.emberRain': 'In i skyddet, eller brinn!',
+  'sim.rift.kit.yell.frostHeart': 'Bär mitt hjärta, om du tål kylan.',
+  'sim.rift.kit.yell.necroDivide': 'Hälften av er tillhör mig redan.',
+  'sim.rift.kit.yell.necroSkeleton': 'Kasta av det tröttsamma köttet.',
+  'sim.rift.kit.yell.stormTether': 'Bundna av stormen!',
+  'sim.rift.kit.yell.tideCorruption': 'Avgrunden ruttnar i dig.',
+  'sim.rift.kit.yell.tideUndertow': 'Djupet drar dig hem!',
+  'sim.rift.kit.yell.venomAmbush': 'Titta upp, små flugor.',
+  'sim.rift.kit.yell.venomThreads': 'Akta silket.',
+  'sim.rift.riftOccupancyFull': 'Den här revan rymmer bara fem äventyrare åt gången.',
+  'sim.rift.spoilsMailed':
+    'Dina väskor var fulla, så korparna förde ditt revbyte till din brevlåda.',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Djupgapets tentakel',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, Tomrumsskådaren',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Revklyvare',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Slaggens uppsyningsman',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, den Rimbundne',
+  'worldContent.riftBossAliases.rift_boss_necro': 'Ossenth, Gravkallaren',
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Stormkallaren',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, Djupgapet',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, Silkesmodern',
 };

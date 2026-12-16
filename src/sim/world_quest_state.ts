@@ -23,6 +23,12 @@ import {
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
 import {
+  sanitizeTreasureMapFocus,
+  savedTreasureMapFocus,
+  type TreasureMapFocus,
+  takeSetAsideMark,
+} from './treasure_map_focus';
+import {
   sanitizeTreasureMap,
   sanitizeVaultAttempt,
   sanitizeVaultGuestPayouts,
@@ -35,12 +41,14 @@ import { sanitizeWorldQuestReplacements } from './world_quest_reroll';
 import {
   activeWorldQuestsForCycle,
   canRerollWorldQuest,
+  rerollWorldQuest,
   restoreWorldQuestClaims,
   sanitizeWorldQuestCycle,
   sanitizeWorldQuestProgress,
   worldQuestCycleForResetDay,
 } from './world_quests';
 
+export { treasureMapStatusOf } from './treasure_map_focus';
 export { nearbyWorldQuestTraces } from './world_quest_trace_public';
 
 export interface WorldQuestPlayerState {
@@ -86,6 +94,8 @@ export interface WorldQuestPlayerState {
    * compatibility with older versions; they no longer restrict rewards.
    */
   treasureMap: TreasureMapProgress | null;
+  /** The switch timer and the maps set aside; absent until the first switch. */
+  treasureMapFocus?: TreasureMapFocus;
   vaultAttempt: VaultAttempt | null;
   vaultAttemptSeq: number;
   /** This process has persisted the dug map; not serialized. */
@@ -178,6 +188,11 @@ export function restoreWorldQuestState(
   meta.clueScrollCycle = sanitizeWorldQuestCycle(saved?.clueScrollCycle);
   meta.clueCasketsOpened = sanitizeClueCasketsOpened(saved?.clueCasketsOpened);
   meta.treasureMap = sanitizeTreasureMap(saved?.treasureMap);
+  const treasureMapFocus = sanitizeTreasureMapFocus(saved?.treasureMapFocus);
+  if (treasureMapFocus) meta.treasureMapFocus = treasureMapFocus;
+  // The followed rarity is never also set aside: a damaged save holding both would
+  // hand the same site and vault seed back after the dig.
+  if (meta.treasureMap) takeSetAsideMark(meta, meta.treasureMap.rarity);
   meta.vaultAttempt = sanitizeVaultAttempt(saved?.vaultAttempt, meta.characterId);
   meta.vaultAttemptSeq = Math.max(
     meta.vaultAttempt ? Number(meta.vaultAttempt.id.split(':')[1]) : 0,
@@ -233,6 +248,7 @@ export function savedWorldQuestState(meta: PlayerMeta): {
   const gliderRecords = sanitizeGliderRecords(meta.gliderRecords);
   const hasGliderRecords = Object.keys(gliderRecords).length > 0;
   const hasTreasureMap = meta.treasureMap !== null && meta.treasureMap !== undefined;
+  const treasureMapFocus = savedTreasureMapFocus(meta);
   const hasVaultAttempt = meta.vaultAttempt !== null && meta.vaultAttempt !== undefined;
   const hasVaultAttemptSeq = meta.vaultAttemptSeq > 0;
   const hasVaultGuest = (meta.vaultGuestPayouts ?? 0) > 0 && !!meta.vaultGuestCycle;
@@ -249,6 +265,7 @@ export function savedWorldQuestState(meta: PlayerMeta): {
     !hasCaskets &&
     !hasGliderRecords &&
     !hasTreasureMap &&
+    !treasureMapFocus &&
     !hasVaultAttempt &&
     !hasVaultAttemptSeq &&
     !hasVaultGuest &&
@@ -315,6 +332,7 @@ export function savedWorldQuestState(meta: PlayerMeta): {
       ...(hasCaskets ? { clueCasketsOpened: meta.clueCasketsOpened } : {}),
       ...(guildContracts ? { guildContracts } : {}),
       ...(hasTreasureMap && meta.treasureMap ? { treasureMap: { ...meta.treasureMap } } : {}),
+      ...(treasureMapFocus ? { treasureMapFocus } : {}),
       ...(hasVaultAttempt && meta.vaultAttempt ? { vaultAttempt: { ...meta.vaultAttempt } } : {}),
       ...(hasVaultAttemptSeq ? { vaultAttemptSeq: meta.vaultAttemptSeq } : {}),
       ...(hasVaultGuest
@@ -342,13 +360,24 @@ export function worldBossActive(
 
 /** Resolve the coordinator's reroll read without owning player or rotation state. */
 export function canRerollWorldQuestForPlayer(
-  ctx: Pick<SimContext, 'entities' | 'currentWorldQuestRotation'>,
-  meta: PlayerMeta | undefined,
+  ctx: SimContext,
+  pid: number | undefined,
   questId: string,
 ): { canReroll: boolean; reason?: string } {
+  const meta = ctx.players.get(pid ?? ctx.primaryId);
   if (!meta) return { canReroll: false, reason: 'Player not found.' };
   const player = ctx.entities.get(meta.entityId);
   const level = player?.level ?? 20;
   const cycle = meta.devWorldQuestCycle ?? ctx.currentWorldQuestRotation().cycle;
   return canRerollWorldQuest(meta, questId, cycle, level);
+}
+
+/** Resolve the coordinator's reroll command the same way; false for an unknown player. */
+export function rerollWorldQuestForPlayer(
+  ctx: SimContext,
+  pid: number | undefined,
+  questId: string,
+): boolean {
+  const meta = ctx.players.get(pid ?? ctx.primaryId);
+  return !!meta && rerollWorldQuest(ctx, meta, questId);
 }

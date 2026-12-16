@@ -158,6 +158,52 @@ export const table: DeedLocaleTable = {
     name: '裂隙至尊',
     desc: '清除一個S級裂隙，裂隙傳送門所能生成的最高分級。',
   },
+  dgn_helper_helper: {
+    name: '援手',
+    desc: '在已持有本次副本戰利品鎖定的情況下，協助隊伍擊敗地城或團隊副本的最終首領10次。',
+    title: '援手',
+  },
+  dgn_helper_assistant: {
+    name: '助手',
+    desc: '在已持有本次副本戰利品鎖定的情況下，協助隊伍擊敗地城或團隊副本的最終首領25次。',
+    title: '助手',
+  },
+  dgn_helper_oathkeeper: {
+    name: '守誓者',
+    desc: '在已持有本次副本戰利品鎖定的情況下，協助隊伍擊敗地城或團隊副本的最終首領50次。',
+    title: '守誓者',
+  },
+  dgn_helper_lightbearer: {
+    name: '執光者',
+    desc: '在已持有本次副本戰利品鎖定的情況下，協助隊伍擊敗地城或團隊副本的最終首領100次。',
+    title: '執光者',
+  },
+  dgn_helper_selfless: {
+    name: '無私者',
+    desc: '在已持有本次副本戰利品鎖定的情況下，協助隊伍擊敗地城或團隊副本的最終首領250次。',
+    title: '無私者',
+  },
+  dgn_riftforged: {
+    name: '裂隙鍛造',
+    desc: '鍛造你的第一枚裂隙鍛造之戒。',
+  },
+  dgn_bound_to_the_beyond: {
+    name: '與彼岸相繫',
+    desc: '將裂隙鍛造之戒升級為傳說品質的超凡之戒。',
+  },
+  dgn_flawless_resonance: {
+    name: '完美共鳴',
+    desc: '在超凡之戒的全部四個插槽中鑲嵌SS級或更高等級的寶石。',
+  },
+  dgn_transcendence: {
+    name: '超凡',
+    desc: '在超凡之戒的全部四個插槽中鑲嵌SSS級寶石。',
+  },
+  dgn_master_of_the_rift: {
+    name: '裂隙大師',
+    desc: '達成「裂隙鍛造」「與彼岸相繫」「完美共鳴」和「超凡」。',
+    title: '裂隙大師',
+  },
   col_reliquary_rank_2: {
     name: '戰利品保管者',
     desc: '在聖物庫達到策展人等級 2（收錄 10 種不同聖物）。',

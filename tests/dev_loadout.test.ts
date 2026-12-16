@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { ITEMS } from '../src/sim/data';
 import { bestGodLoadout } from '../src/sim/dev_loadout';
-import { canEquipItem, MASTERWROUGHT_EQUIP_CAP, weaponHand } from '../src/sim/equipment_rules';
+import {
+  canEquipItem,
+  MASTERWROUGHT_EQUIP_CAP,
+  MASTERWROUGHT_LEGENDARY_CAP,
+  weaponHand,
+} from '../src/sim/equipment_rules';
 import { itemScore } from '../src/sim/item_level';
-import { ALL_CLASSES, ALL_EQUIP_SLOTS } from '../src/sim/types';
+import { ALL_CLASSES, ALL_EQUIP_SLOTS, type ArmorItemDef } from '../src/sim/types';
 
 // Every live non-ring slot, including offhand for classes allowed to use it.
 const GEAR_SLOTS = ALL_EQUIP_SLOTS.filter((s) => s !== 'ring1' && s !== 'ring2');
@@ -79,6 +84,33 @@ describe('bestGodLoadout', () => {
           `${cls} off-hand beside a two-hander`,
         ).toBe(false);
       }
+    }
+  });
+
+  it('keeps as many legendary Masterwrought picks as the legendary cap allows', () => {
+    // No authored def is a legendary Masterwrought piece today (promotion
+    // happens per copy), so plant two that outscore everything in their slot.
+    const legend = (id: string, slot: 'chest' | 'waist'): ArmorItemDef => ({
+      id,
+      name: id,
+      kind: 'armor',
+      armorType: 'cloth',
+      sellValue: 0,
+      slot,
+      quality: 'legendary',
+      stats: { sta: 5000, int: 5000 },
+      masterwrought: true,
+    });
+    const planted = [legend('test_legend_chest', 'chest'), legend('test_legend_waist', 'waist')];
+    const items = ITEMS as Record<string, ArmorItemDef>;
+    for (const def of planted) items[def.id] = def;
+    try {
+      const { slots } = bestGodLoadout('mage');
+      const legends = slots.filter((id) => planted.some((def) => def.id === id));
+      expect(legends.length).toBe(Math.min(planted.length, MASTERWROUGHT_LEGENDARY_CAP));
+      expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(2);
+    } finally {
+      for (const def of planted) delete items[def.id];
     }
   });
 

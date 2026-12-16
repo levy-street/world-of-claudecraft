@@ -132,7 +132,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.dungeonTravel':
     '아래 전투 정보를 살펴본 뒤 그룹을 선택하거나 입구로 이동하세요.',
   'hudChrome.adventureGuide.raidTravel':
-    '공격대를 모으고 전투 정보와 귀속 상태를 확인한 뒤 입장하세요.',
+    '공격대를 모으고 전투 정보와 전리품 귀속 상태를 확인한 뒤 입장하세요.',
   'hudChrome.adventureGuide.soloTravel': '혼자 즐기는 모험입니다. 입구로 이동하여 시작하세요.',
   'hudChrome.adventureGuide.browseOnly': '입구로 이동',
   'hudChrome.adventureGuide.findGroup': '그룹 찾기',
@@ -878,6 +878,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'clues.hunt_evergarden_beacon_road.reply.2':
     '방앗간이 당신을 해안 길로 보냈군. 등대에는 마지막 비밀이 하나 있지. 북서쪽, 오솔길 바로 옆에 잔디를 잘라 냈다가 다시 덮은 자리가 있어. 거기를 파게.',
   'sim.rift.hoardEntrantsFull': '이 보물 창고에는 이미 모험가 다섯 명이 입장했습니다.',
+  'sim.rift.riftOccupancyFull': '이 균열에는 한 번에 모험가 다섯 명까지만 들어갈 수 있습니다.',
   'entities.letters.hoard_vault_reward.sender': '까마귀 우편국',
   'entities.letters.hoard_vault_reward.subject': '보물 창고 보상',
   'entities.letters.hoard_vault_reward.body':
@@ -979,6 +980,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectSegment': '전투 구간 선택',
   'hud.meters.topAbility': '최다: {name}',
   'hud.options.colorblindMode': '색맹 모드',
+  'hudChrome.auraEffect.voidsong_echo':
+    '저장된 치유량은 {value}/{cap}입니다. {interval}초마다 {range}미터 내에서 자신을 포함한 파티원 또는 공격대원 중 남은 생명력 비율이 가장 낮은 한 명을 치유합니다.',
   'hudChrome.auraEffect.benisonPrayers':
     '다음 성가 치유가 {pct}% 더 강하게 치유하며 모든 중첩을 소모합니다.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -2113,7 +2116,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.professions.endgamePatternsBodyCollections':
     '기존 장비 도안은 판매하지 않고 발견으로 얻는다. 기존 소모품 도안은 영웅 군수관이 영웅 징표로 팔고, 농경 도안은 두 경로를 모두 이용한다. 반면 도가니 세트 설명서와 마지막 불꽃의 열의 공식은 도가니의 어느 우두머리에게서든, 어느 난이도에서든 드롭된다. 이들은 공통 드롭 묶음을 공유하여 우두머리마다 30% 확률로 두루마리 하나가 나오며, 열두 종류가 같은 확률로 선택된다. 도가니 군수관도 이 두루마리를 각각 핵 1개로 판매하므로 운에 기대지 않고 원하는 것을 얻을 수 있다. 각 세트 설명서는 숙련 100에서 해당 세트의 제조법 세 가지를 모두 가르친다. 일부를 이미 배웠다면 빠진 제조법만 채우고 두루마리는 하나만 소모한다. 설명서와 공식은 거래할 수 있다.',
   'guide.professions.crucibleCollectionsBody':
-    '도가니 세트 열한 종류는 각각 고유한 방어구 유형과 역할에 맞는 능력치로 가슴, 허리, 발 장비를 제공한다. 완전하게 만들기 전에도 아무 두 부위를 착용하면 유일한 세트 효과가 활성화되며, 3부위 효과는 없다. 각 기본 장비는 아이템 레벨 35이며 마지막 불꽃의 핵 3개와 일반 고등급 채집 재료가 필요하다. 따라서 두 부위에는 핵 6개가 들고, 선택적으로 구매하는 설명서 비용은 별도다. 기본 제작에는 낙룡의 핵, 일일 제한 중간 재료, 장인의 불씨가 필요 없다. 완전하게 만들기 4등급에서는 주 능력치 배분이 아이템 레벨 38 수준으로 올라간다. 완전하게 만들기는 여전히 주간 불씨 진도를 따르며, 기본 장비를 얻고 착용하는 일과는 별개다.\n\n해당 제작소에서 관련 숙련이 125이고 살아 있으며, 다른 행동을 하지 않는 비전투 상태라면 같은 세트의 두 개체 사이에서 완전하게 만들기 등급을 교환할 수 있다. 등급은 복제하지 않고 서로 맞바꾸며, 각 부위에는 그 부위의 완전 능력치 보너스가 적용된다. 재료 비용도 재사용 대기시간도 없다. 두 물건 모두 당신에게 귀속되지만, 개별 이름과 마법부여, 제작자의 표식은 원래 물건에 그대로 남는다.',
+    '도가니 세트 열한 종류는 각각 고유한 방어구 유형과 역할에 맞는 능력치로 가슴, 허리, 발 장비를 제공한다. 완전하게 만들기 전에도 아무 두 부위를 착용하면 유일한 세트 효과가 활성화되며, 3부위 효과는 없다. 각 기본 장비는 아이템 레벨 35이며 마지막 불꽃의 핵 3개와 일반 고등급 채집 재료가 필요하다. 따라서 두 부위에는 핵 6개가 들고, 선택적으로 구매하는 설명서 비용은 별도다. 기본 제작에는 낙룡의 핵, 일일 제한 중간 재료, 장인의 불씨가 필요 없다. 완전하게 만들기 4등급에서는 장비 전체가 아이템 레벨 41로 올라가며, 주 능력치, 등급, 방어도, 주문력 또는 치유력이 모두 그 아이템 레벨에 맞게 커진다. 완전하게 만들기는 여전히 주간 불씨 진도를 따르며, 기본 장비를 얻고 착용하는 일과는 별개다.\n\n해당 제작소에서 관련 숙련이 125이고 살아 있으며, 다른 행동을 하지 않는 비전투 상태라면 같은 세트의 두 개체 사이에서 완전하게 만들기 등급을 교환할 수 있다. 등급은 복제하지 않고 서로 맞바꾸며, 각 부위에는 그 부위의 완전 능력치 보너스가 적용된다. 재료 비용도 재사용 대기시간도 없다. 두 물건 모두 당신에게 귀속되지만, 개별 이름과 마법부여, 제작자의 표식은 원래 물건에 그대로 남는다.',
   'guide.profPages.masterworkBodyRaidCollections':
     '제작에 성공하면 제조법이 약속한 물건이 나오고, 때로는 그보다 더 좋은 것이 나온다. 걸작은 같은 물건의 품질을 한 단계 높이며 제작 순간 추가 능력치를 새긴다. 좋아질 뿐, 내려가지는 않는다. 일반 제작은 기존 장비 사다리를 따르고, 공격대 재료를 쓰는 도가니 세트는 현재 공격대 단계의 별도 대안이다.\n\n최상위 명장 제작품만은 예외로, 같은 걸작 발동을 다른 보상으로 받는다. 이미 제작 경로의 꼭대기에 있어 품질을 더 높일 수 없으므로, 완전하게 만들기 1등급으로 완성된다. 생산 전문직 페이지가 설명하는 4등급 여정의 첫 등급을 무료로 얻는 셈이다. 이때 능력치 자체가 추가되지는 않으며, 확률과 조건은 아래와 같다.\n\n확률은 공개되어 있다. 기본 {base}%, 숙련이 제조법보다 한 단계 높을 때마다 {perTier}%, 서명된 재료를 쓰면 {signed}%, 전문화하면 {spec}%가 더해진다. 상위 단계 재료는 1%에서 2%를 더하며 총 상한은 {cap}%다. 실제 능력치가 있는 물건만 개선될 수 있으므로 능력치 없는 일반 물건, 도구, 소모품에는 발동하지 않는다. 휴면 전문직에서는 걸작이 나오지 않으며, 취미 전문직의 걸작은 희귀 품질 상한을 넘지 못한다.\n\n좋은 작품에는 만든 이가 남는다. 희귀 이상 완성품은 모든 개체에 제작자의 서명이 붙고, 채집 재료에는 채집자의 서명이 붙는다. 걸작은 품질과 관계없이 항상 서명된다. 서명은 출처이지 잠금이 아니다. 서명된 상품도 자유롭게 거래하고 우편으로 보내고 세계 시장에 올릴 수 있다.',
   'guide.profPages.specializationBodyUndiscounted':
@@ -3484,7 +3487,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.removeAccept': '등급 제거',
   'hudChrome.guildRanks.promoteTo': '{name}님을 {rank}(으)로 승급',
   'hudChrome.guildRanks.demoteTo': '{name}님을 {rank}(으)로 강등',
-  'hudChrome.raidLockout.title': '공격대 잠금',
+  'hudChrome.raidLockout.title': '공격대 전리품 귀속',
   'hudChrome.raidLockout.allReady': '모든 공격대 준비됨',
   'hudChrome.raidLockout.daysHours': '{d}일 {h}시간',
   'hudChrome.raidLockout.hoursMinutes': '{h}시간 {m}분',
@@ -3613,7 +3616,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '안에 전리품이 남아 있으면 인스턴스를 초기화할 수 없습니다.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': '모든 인스턴스를 초기화할까요?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    '빈 인스턴스를 포기하여 다음 도전을 선택한 난이도로 새로 시작합니다. 귀속은 바뀌지 않습니다. 안에 누군가 남아 있거나 획득하지 않은 전리품이 있으면 초기화할 수 없습니다.',
+    '빈 인스턴스를 포기하여 다음 도전을 선택한 난이도로 새로 시작합니다. 전리품 귀속은 바뀌지 않습니다. 안에 누군가 남아 있거나 획득하지 않은 전리품이 있으면 초기화할 수 없습니다.',
   'hudChrome.dungeonDifficulty.resetConfirm': '인스턴스 초기화',
   'hudChrome.dungeonDifficulty.resetCooldown': '인스턴스는 5분마다 한 번만 초기화할 수 있습니다.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -4251,6 +4254,24 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.defaultBuildName': '빌드 {n}',
   'hudChrome.tips.joinChannels':
     '팁: /join world 또는 /join lfg를 입력하면 월드 전역의 플레이어와 대화할 수 있습니다.',
+  'hudChrome.chatHints.joinedParty':
+    '파티에 참가했습니다. 메시지 앞에 /p를 붙이거나 파티 채팅 탭을 사용하면 파티원과 대화할 수 있습니다.',
+  'hudChrome.chatHints.joinedGuild':
+    '길드에 가입했습니다. 메시지 앞에 /gu를 붙이면 길드원과 대화할 수 있습니다.',
+  'hudChrome.chatHints.firstSay':
+    '팁: 그냥 입력한 메시지는 일반 대화로 전송되어 근처 플레이어만 볼 수 있습니다. /general로 시작하면 일반 채널에, /p로 시작하면 파티에 말합니다. 전체 목록은 /channels를 입력하세요.',
+  'hudChrome.chatHints.switched':
+    '이제 {channel} 채널로 대화합니다. 일반 대화로 돌아가려면 /s를 입력하세요.',
+  'hudChrome.chatHints.switchedSay': '이제 일반 대화로 말합니다(근처 플레이어만).',
+  'hudChrome.chatHints.channelsTitle':
+    '채팅 채널: 메시지 앞에 명령어를 붙이거나 채팅 탭을 선택하세요.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.cannotSwitch': '지금은 {channel} 채널에서 대화할 수 없습니다.',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join} 입력 후 {command}',
+  'hudChrome.tutorial.nextTipChat':
+    '{key} 키로 채팅합니다. 메시지 앞에 /p를 붙이면 파티, /general을 붙이면 일반 채널로 보냅니다.',
+  'loading.tips.chat':
+    '팁: 채팅 메시지 앞에 /p는 파티, /general은 일반 채널, /gu는 길드입니다. 전체 목록은 /channels를 입력하세요.',
   'meta.builtOn': '{date} 빌드',
   'realmTypes.normal': '일반',
   'realmTypes.pvp': 'PvP',
@@ -4805,7 +4826,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'character.takeOver': '넘겨받기',
   'character.inWorldHint': '이미 세계에 있습니다. 다른 곳에서 로그아웃하거나 넘겨받으세요.',
   'character.currentLocation': '현재 위치: {zone}',
-  'character.lockouts': '잠금 ({count})',
+  'character.lockouts': '전리품 귀속 ({count})',
   'character.lockoutRaids': '공격대',
   'character.lockoutDungeons': '던전',
   'character.lockoutWorldBosses': '월드 보스',
@@ -7762,7 +7783,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': '균열장인 마엘리스',
   'entities.npcs.riftwright_maelis.title': '균열 화로장',
   'entities.npcs.riftwright_maelis.greeting':
-    '균열결속 반지는 자신을 만든 균열을 기억한다네, {className}. 반지와 균열이 흘린 정수를 가져오게. 더 많은 것을 기억하도록 가르쳐 주지.',
+    '균열이 남기는 것은 폐허만이 아니라네, {className}. 20레벨이 되면 내 시험에 도전할 수 있지. 각 등급의 경주에서 이기면 돌아와서 핵을 받아 가게. 우선 보석세공사에게 반지 틀을 구하고, 등급을 올릴 때마다 핵과 각인사가 만든 균열 받침을 가져오게. 핵을 잃어버리면 화로를 열어 되찾을 수 있네. 내가 작업하는 동안 반지는 가방에 넣어 두게.',
   'entities.mobs.riftspawn.name': '균열의 산물',
   'entities.mobs.breach_wretch.name': '균열의 비루한 것',
   'entities.mobs.void_stalker.name': '공허 추적자',
@@ -7966,6 +7987,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '장인의 불씨',
   'hudChrome.raidLockout.heroicName': '영웅: {name}',
   'hudChrome.raidLockout.heroicLocked': '영웅 난이도 {name}에 귀속되었습니다.',
+  'hudChrome.raidLockout.helperEntry':
+    '이 공략의 전리품 귀속이 이미 적용되어 있습니다. 도우며 골드를 나눠 받을 수 있지만 아이템 주사위에는 참여할 수 없습니다.',
   'hudChrome.practiceDps.title': '훈련용 허수아비',
   'hudChrome.practiceDps.prompt': '허수아비를 공격하여 측정을 시작하세요',
   'hudChrome.practiceDps.previous': '이전 측정',
@@ -9896,7 +9919,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicRewardsBody':
     "영웅 우두머리는 당신이 아는 전리품을 떨구되 강화되어 있고 설명에 '영웅'으로 표시되며, 각 여정의 마지막 우두머리는 다른 어디에서도 찾을 수 없는 영웅 등급 물품을 더합니다. 그 마지막 처치는 참가자 모두에게 영웅의 증표도 남깁니다. 하이워치의 병참관 벡스에게서 쓰는 화폐이며, 그의 판매대는 반지와 목걸이가 놓인 선반으로, 영웅의 심부에서 얻은 증거 말고는 무엇으로도 살 수 없습니다.",
   'guide.dungeonsPage.heroicLockoutBody':
-    '일반 던전은 하루 종일 돌 수 있습니다. 영웅은 인내를 요구합니다. 마지막 우두머리의 처치는 그 여정에 있던 모두를 그 던전의 하루 한 번 영웅 완주로 묶고, 공격대는 난이도마다 하루 단위의 잠금을 따로 지닙니다. 운영 중인 세계에서는 모든 하루 잠금이 그 세계 자체의 밤 초기화 시각에 함께 풀리므로, 그 시각 직전에 마친 여정과 직후에 마친 여정은 서로 다른 날에 놓입니다. 대신 브라우저에서 오프라인으로 플레이하면 잠금은 자신의 처치로부터 하루 뒤에 그냥 만료됩니다. 이미 완주한 5인 여정은 시신 달리기와 전리품을 위해 그 파티 자신에게는 열린 채 남으므로, 그곳에서 얻은 것에서 밀려나는 사람은 없습니다. 공격대는 더 엄격합니다. 그 처치가 한 번 당신을 묶으면 문은 초기화까지 닫힌 채이고, 안으로 돌아가는 유일한 길은 바로 그 잠근 여정에서 쓰러진 이의 시신 달리기뿐이므로, 살아서 걸어 나간 공격대원은 그날은 나간 것입니다. 투기장을 떠나기 전에 전리품을 챙기세요. 이 잠금들은 저마다 그것을 얻어낸 캐릭터의 것이므로, 주력 캐릭터에서의 완주가 다른 캐릭터를 묶지는 않습니다.',
+    '일반 던전은 하루 종일 돌 수 있습니다. 영웅은 인내를 요구합니다. 마지막 우두머리를 처치하면 그 여정에 있던 모두가 그날 하루 해당 영웅 던전의 전리품 귀속을 받고, 각 공격대는 난이도마다 전리품 귀속을 따로 지니며, 공격대에 따라 일일 또는 주간 단위입니다. 운영 중인 세계에서는 모든 일일 전리품 귀속이 그 세계 자체의 밤 초기화 시각에 함께 풀리므로, 그 시각 직전에 마친 여정과 직후에 마친 여정은 서로 다른 날에 놓입니다. 대신 브라우저에서 오프라인으로 플레이하면 전리품 귀속은 자신의 처치로부터 하루 뒤에 그냥 만료됩니다. 전리품 귀속은 결코 문을 닫지 않습니다. 어느 파티와든 조력자로 다시 들어가면 그들과 나란히 싸우고 처치 인정도 받지만, 귀속이 풀릴 때까지 어떤 아이템에도 주사위를 굴릴 수 없습니다. 아직 전리품을 얻을 수 있는 플레이어를 도와 마지막 우두머리까지 함께하면 그 처치의 골드도 나눠 받습니다. 조력자로만 이루어진 파티는 처치에서 아무것도 얻지 못하며, 떨어지는 아이템은 아직 주사위를 굴릴 수 있는 플레이어에 맞춰집니다. 이 전리품 귀속들은 저마다 그것을 얻어낸 캐릭터의 것이므로, 주력 캐릭터에서의 완주가 다른 캐릭터를 묶지는 않습니다.',
   'guide.abilityHook.arcane_intellect':
     '지능을 높여 아군의 마나량을 늘려 줍니다. 전투를 시작하기 전에 시전하세요.',
   'guide.abilityHook.arcane_shot': '원거리에서 즉시 날리는 사격으로, 빠르게 추가 피해를 줍니다.',
@@ -11584,6 +11607,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.masterwrought.tooltipLegendaryLimit':
     '전설 등급 명장 제작 장비는 {cap}개까지만 착용할 수 있습니다.',
   'hudChrome.itemSet.header': '{name} ({have}/{total})',
+  'hudChrome.itemProc.echoName': '은총의 메아리',
+  'hudChrome.itemProc.echo':
+    '{name} 효과로 전투 중 자신이 실제로 회복시킨 생명력의 {percent}%를 최대 {cap}까지 저장합니다. {interval}초마다 {range}미터 내에서 자신을 포함한 파티원 또는 공격대원 중 남은 생명력 비율이 가장 낮은 한 명을 치유합니다. 남은 치유량은 유지됩니다. 이 치유는 극대화되지 않으며 다른 효과를 발동시키지 않습니다. 전투에서 벗어나거나 죽거나 둔기를 해제하면 저장량이 초기화됩니다.',
   'hudChrome.itemProc.onMeleeHit': '적중 시 확률 ({chance}%): {effect}',
   'hudChrome.itemProc.onSpellDamage': '피해 주문 시 확률 ({chance}%): {effect}',
   'hudChrome.itemProc.onHeal': '치유 시 확률 ({chance}%): {effect}',
@@ -12412,6 +12438,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.deadEntryCombat':
     '파티가 아직 전투 중입니다. 전투가 끝나면 죽은 자도 다시 들어갈 수 있습니다.',
   'sim.rift.iceGoalLit': '서리 문양이 타오릅니다. 길이 꿈틀거립니다.',
+  'sim.rift.pvpCombatEntry': '다른 플레이어와 전투 중에는 균열에 들어갈 수 없습니다.',
   'sim.rift.levelGate': '레벨 {level} 이상의 모험가만 이 균열에 들어갈 수 있습니다.',
   'sim.rift.portalCollapses': '{zone}의 {tier}등급 균열이 무너졌습니다.',
   'sim.rift.portalOpens': '{zone}에 {tier}등급 균열이 찢어져 열렸습니다!',
@@ -14059,6 +14086,45 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced':
     '{name}에 보석을 박았습니다. {gem}은(는) 파괴되었습니다.',
   'hudChrome.itemTooltip.riftGemSocket': '균열결속 반지 소켓 보너스',
+  'hudChrome.itemTooltip.riftforgedRank': '{rank} 등급 균열 단조 반지',
+  'hudChrome.itemTooltip.riftforgedGemCap': '{rank} 등급까지의 보석 장착 가능',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': '빈 주 능력치 소켓',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': '빈 보조 능력치 소켓',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedGemRank': '{rank} 등급 균열 보석',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': '주 능력치 소켓에 장착',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': '보조 능력치 소켓에 장착',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    '균열의 화로에서 {rank} 등급 이상의 균열 단조 반지에 장착',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS': '균열의 화로에서 S 등급 균열 단조 반지에 장착',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand': '균열결속 반지에도 같은 보너스로 장착 가능',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': '캐릭터당 하나만 보유 가능',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    '균열의 화로에서 반지 틀과 함께 단조하여 {rank} 등급 균열 단조 반지를 만듭니다',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    '마엘리스의 {rank}등급 균열 경주 퀘스트를 완료하면 이 핵을 얻습니다.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    '균열의 화로에서 균열의 핵과 함께 단조하여 {rank} 등급 균열 단조 반지를 만듭니다',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    '반지는 이 틀의 걸작 표식과 품질을 이어받습니다. 걸작 표식은 체력을 {value} 올립니다.',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    '균열의 화로에서 균열 단조 반지를 {from} 등급에서 {to} 등급으로 올립니다',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    '반지의 체력이 {value} 오르고, {cap} 등급까지의 보석을 박을 수 있으며, 박힌 보석은 그대로 남습니다',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    '균열의 화로에서 균열 단조 반지에 보석을 박을 때 소모됩니다',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    '균열의 화로에서 균열 단조 반지의 보석을 뺄 때 소모됩니다. 보석은 가방으로 돌아갑니다.',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    '사용할 때마다 보석 등급에 따라 균열 정수 {min}개에서 {max}개가 추가로 듭니다',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    '사용 효과: 균열의 화로에서 균열 보석을 같은 등급의 {colour} 보석으로 변환하는 법을 배웁니다',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    '배우려면 보석세공이 필요합니다. 한 번 배우면 영구히 사용할 수 있습니다.',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'D 등급과 C 등급 보석은 {colour} 보석이 될 수 없습니다',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    '변환할 때마다 보석 등급에 따라 균열 정수 {min}개에서 {max}개가 듭니다',
   'sim.rift.alreadyCleared': '이 균열은 이미 {names} 님이 정복했습니다.',
   'sim.rift.raceLost': '이 균열은 이미 {names} 님이 정복했습니다. 도전이 종료됩니다.',
   'sim.rift.raceWorldWin': '{names} 님이 {seconds}초 만에 {tier} 등급 균열 경주에서 승리했습니다!',
@@ -14068,6 +14134,84 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.forgeEnchanted': '{name}의 균열 마법부여가 완료되었습니다.',
   'sim.rift.forgeSocketed': '{name}에 균열 보석을 장착했습니다.',
   'sim.rift.forgeGemReplaced': '{name}의 균열 보석을 교체했습니다. {gem}은(는) 파괴되었습니다.',
+  'hudChrome.riftForge.band.heading': '균열 단조 반지',
+  'hudChrome.riftForge.band.forgeIntro': '균열의 핵과 반지 틀로 균열 단조 반지를 단조합니다.',
+  'hudChrome.riftForge.band.coreReady': '균열의 핵: 준비됨',
+  'hudChrome.riftForge.band.coreMissing': '균열의 핵: 없음. 마엘리스에게 퀘스트에 대해 물어보세요.',
+  'hudChrome.riftForge.band.frameMissing': '반지 틀: 없음. 보석세공사가 제작합니다.',
+  'hudChrome.riftForge.band.frameOption': '{name}, 가방 칸 {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, 가방 칸 {slot}, 걸작',
+  'hudChrome.riftForge.band.framePickAria': '사용할 반지 틀',
+  'hudChrome.riftForge.band.forgeBtn': '반지 단조',
+  'hudChrome.riftForge.band.rank': '{rank}등급',
+  'hudChrome.riftForge.band.gemCap': '{cap}등급까지의 보석을 박을 수 있음',
+  'hudChrome.riftForge.band.consumablesHint':
+    '보석을 박을 때마다 베젤 걸쇠 하나, 뺄 때마다 해방의 인장 하나를 소모합니다.',
+  'hudChrome.riftForge.band.socketMain': '주 소켓',
+  'hudChrome.riftForge.band.socketSecondary': '보조 소켓',
+  'hudChrome.riftForge.band.socketEmpty': '비어 있음',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), 정수 {fee}',
+  'hudChrome.riftForge.band.insertPickAria': '박을 보석',
+  'hudChrome.riftForge.band.insertBtn': '박기',
+  'hudChrome.riftForge.band.noFittingGems': '가방에 맞는 보석이 없습니다',
+  'hudChrome.riftForge.band.removeBtn': '빼기 (정수 {fee})',
+  'hudChrome.riftForge.band.rankUpLine':
+    '{rank}등급으로 승급하려면 {core} 및 {setting} 필요. {cap}등급까지의 보석을 박을 수 있습니다.',
+  'hudChrome.riftForge.band.rankUpBtn': '승급',
+  'hudChrome.riftForge.band.rankMax': '최고 등급 도달',
+  'hudChrome.riftForge.band.transmuteHeading': '보석 변환',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteGemAria': '변환할 보석',
+  'hudChrome.riftForge.band.transmuteColourAria': '변환할 색',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (도안 미습득)',
+  'hudChrome.riftForge.band.transmuteFee': '정수 {fee}',
+  'hudChrome.riftForge.band.transmuteBtn': '변환',
+  'hudChrome.riftForge.band.transmuteNone': '가방에 변환할 균열 보석이 없습니다.',
+  'hudChrome.riftForge.band.shopHeading': '변환 도안',
+  'hudChrome.riftForge.band.patternPrice': '정수 {price}',
+  'hudChrome.riftForge.band.patternKnown': '습득함',
+  'hudChrome.riftForge.band.buyBtn': '구매',
+  'hudChrome.riftForge.band.colour.amber': '호박빛',
+  'hudChrome.riftForge.band.colour.ivory': '상아빛',
+  'hudChrome.riftForge.band.colour.violet': '보랏빛',
+  'hudChrome.riftForge.band.colour.golden': '황금빛',
+  'hudChrome.riftForge.band.colour.onyx': '칠흑빛',
+  'hudChrome.riftForge.band.colour.crimson': '진홍빛',
+  'hudChrome.riftForge.band.colour.azure': '푸른빛',
+  'hudChrome.riftForge.band.colour.verdant': '초록빛',
+  'hudChrome.riftForge.band.reason.notFound': '그 아이템은 가방에 없습니다.',
+  'hudChrome.riftForge.band.reason.invalid': '화로에서 그렇게 할 수 없습니다.',
+  'hudChrome.riftForge.band.reason.noBand': '균열 단조 반지가 가방에 있어야 합니다.',
+  'hudChrome.riftForge.band.reason.hasBand': '이미 균열 단조 반지를 가지고 있습니다.',
+  'hudChrome.riftForge.band.reason.noCore': '균열의 핵이 필요합니다.',
+  'hudChrome.riftForge.band.reason.noFrame': '반지 틀이 필요합니다.',
+  'hudChrome.riftForge.band.reason.socketFull': '그 소켓에는 이미 보석이 박혀 있습니다.',
+  'hudChrome.riftForge.band.reason.socketEmpty': '그 소켓은 비어 있습니다.',
+  'hudChrome.riftForge.band.reason.wrongSocket': '그 보석은 그 소켓에 맞지 않습니다.',
+  'hudChrome.riftForge.band.reason.gemRankCap': '반지에 아직 그 등급의 보석을 박을 수 없습니다.',
+  'hudChrome.riftForge.band.reason.noGem': '그런 보석이 없습니다.',
+  'hudChrome.riftForge.band.reason.noClasp': '베젤 걸쇠가 필요합니다.',
+  'hudChrome.riftForge.band.reason.noSigil': '해방의 인장이 필요합니다.',
+  'hudChrome.riftForge.band.reason.noSetting': '다음 등급의 균열 받침이 필요합니다.',
+  'hudChrome.riftForge.band.reason.maxRank': '반지가 이미 최고 등급입니다.',
+  'hudChrome.riftForge.band.reason.badTransmute': '그 보석은 그 색으로 변환할 수 없습니다.',
+  'hudChrome.riftForge.band.reason.patternUnknown': '그 변환 도안을 아직 습득하지 않았습니다.',
+  'hudChrome.riftForge.band.reason.bagsFull': '가방이 가득 찼습니다.',
+  'hudChrome.riftForge.band.done.forge': '균열 단조 반지를 단조했습니다.',
+  'hudChrome.riftForge.band.done.insert': '{gem}을(를) 박았습니다.',
+  'hudChrome.riftForge.band.done.remove': '{gem}을(를) 뺐습니다. 가방으로 돌아갔습니다.',
+  'hudChrome.riftForge.band.done.rankUp': '반지가 이제 {rank}등급입니다.',
+  'hudChrome.riftForge.band.done.transmute': '{gem}을(를) {result}(으)로 변환했습니다.',
+  'hudChrome.riftForge.band.done.buyPattern': '{name}을(를) 구매했습니다.',
+  'sim.rift.bandForged': '균열 반지를 단조했습니다: {name}.',
+  'sim.rift.bandGemInserted': '{name}에 균열 보석을 박았습니다: {gem}.',
+  'sim.rift.bandGemRemoved': '{name}에서 균열 보석을 뺐습니다: {gem}.',
+  'sim.rift.bandRankUp': '균열 반지가 승급했습니다: {name}은(는) 이제 {rank}등급입니다.',
+  'sim.rift.bandGemTransmuted': '균열 보석을 변환했습니다: {gem}에서 {result}(으)로.',
+  'sim.rift.bandPatternBought': '균열 도안을 구매했습니다: {name}.',
+  'sim.rift.bandPatternLearned': '균열 변환 도안을 습득했습니다: {name}.',
+  'sim.rift.spoilsMailed': '가방이 가득 차 있어서 까마귀가 균열 전리품을 우편함으로 배달했습니다.',
   'sim.rift.detonateGlacialGrave': '빙하의 무덤이 폭발합니다!',
   'sim.rift.detonateAbsoluteZero': '절대 영도가 폭발합니다!',
   'sim.rift.detonateMagmaWell': '마그마 우물이 분출합니다!',
@@ -14106,7 +14250,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.items.voidweave_mantle.name': '공허직조 어깨걸이',
   'entities.items.abysswrought_band.name': '심연세공 반지',
   'entities.items.heart_of_the_rift.name': '균열의 심장',
-  'entities.items.voidsong_dirk.name': '공허의 노래, 찢겨진 장막의 단검',
+  'entities.items.voidsong_dirk.name': '공허의 노래, 찢겨진 장막의 은총',
   'hudChrome.finder.title': '던전 찾기',
   'hudChrome.finder.close': '닫기',
   'hudChrome.finder.back': '뒤로',
@@ -14127,10 +14271,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.roleHealer': '치유 전담',
   'hudChrome.finder.roleDps': '공격 전담',
   'hudChrome.finder.freeRoles': '역할 제한 없음',
-  'hudChrome.finder.lockoutDaily': '최종 우두머리 일일 귀속',
-  'hudChrome.finder.lockoutWeekly': '각 우두머리 주간 귀속',
-  'hudChrome.finder.lockoutNone': '귀속 없음',
-  'hudChrome.finder.lockedFor': '약 {minutes}분 동안 귀속됨',
+  'hudChrome.finder.lockoutDaily': '최종 우두머리 일일 전리품 귀속',
+  'hudChrome.finder.lockoutWeekly': '각 우두머리 주간 전리품 귀속',
+  'hudChrome.finder.lockoutNone': '전리품 귀속 없음',
+  'hudChrome.finder.lockedFor': '약 {minutes}분 동안 전리품 귀속됨',
   'hudChrome.finder.attunement': '선행 퀘스트 필요: {quest}',
   'hudChrome.finder.heroicMarks': '영웅의 징표: 1인당 {count}개',
   'hudChrome.finder.entrance': '입구: {zone}',
@@ -14603,8 +14747,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '주워 담은 모든 것은 하나의 공용 배낭에 실리며, 가방을 장착해 그것을 넓힙니다. 가방 창에는 가방 칸이 넷 있습니다. 배낭 속 가방을 클릭하면 빈 칸에 끼울 수 있고, 걸친 가방마다 자기 공간을 더합니다. 소박한 가방은 값싼 상인 물건이고, 더 넉넉한 것은 짐승에게서 떨어지며, 가장 좋은 것은 던전 우두머리에게서 오므로, 실을 수 있는 공간은 장비와 나란히 자랍니다. 겹쳐 쌓이는 물건은 모두 한 칸에 몇 개가 들어가는지 설명에 적혀 있으니, 물약을 넉넉히 사들이면 칸 둘을 쓰게 된다는 것을 미리 알 수 있습니다.',
   'guide.gear.bagsTitle': '가방과 소지 공간',
   'guide.glossary.lockoutDef':
-    '가장 큰 반복 보상에 걸린 일일 제한입니다. 각 영웅 던전은 하루에 한 번의 공략만 보상하고, 공격대는 일반과 영웅을 따로 기록하며, 월드 보스의 전리품을 주우면 여러분의 제한이 시작됩니다. 공략을 마친 5인 던전은 해당 파티에게는 계속 열려 있지만, 잠긴 공격대의 문은 초기화 전까지 다시 열리지 않습니다.',
-  'guide.glossary.lockoutTerm': '입장 제한',
+    '가장 큰 반복 보상이 여러분에게 떨어지는 빈도의 제한입니다. 각 영웅 던전은 하루에 한 번 전리품을 얻는 공략을 주고, 각 공격대는 일반과 영웅을 따로 기록하며, 월드 보스의 전리품을 주우면 여러분의 귀속이 시작됩니다. 전리품 귀속은 결코 문을 막지 않습니다. 조력자로 공략에 참여해 아이템에 주사위를 굴리지 않고 처치 인정을 받을 수 있으며, 그 처치에 아직 전리품을 얻을 수 있는 사람이 있다면 마지막 우두머리의 골드도 나눠 받습니다.',
+  'guide.glossary.lockoutTerm': '전리품 귀속',
   'guide.glossary.metersDef':
     '현재 전투의 파티 점수판 창입니다. 가한 피해, 치유량, 그리고 누가 가장 높은 위협을 지녔는지를 전투별로 기록합니다. 지정된 단축키(기본값 Shift+H)로 엽니다.',
   'guide.glossary.metersTerm': '피해 미터기',
@@ -14824,7 +14968,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '대상 지역에 6초 동안 얼음 폭풍을 불러 매초 {damage}의 냉기 피해를 입히고 적의 이동 속도를 40% 감소시킵니다. 적 한 명에게 적중할 때마다 서리 구슬의 재사용 대기시간이 0.5초, 한 번 시전할 때 최대 3초 감소합니다. (냉기)',
   'entities.abilities.glacial_spike.name': '서리 바늘',
   'entities.abilities.glacial_spike.description':
-    '거대한 얼음 쐐기를 만들어 고드름 5개를 소모하고 {damage}의 냉기 피해를 입히며 대상을 4초 동안 제자리에 얼립니다. (냉기)',
+    '얼음 쐐기를 만들어 고드름 5개를 소모하고 {damage}의 냉기 피해를 입히며, 대상을 4초 동안 제자리에 얼리고 5초 동안 혹한의 추위를 부여합니다. 빙결이 적용되지 않더라도 다음 2회의 호환 주문은 대상을 얼어붙은 것으로 간주합니다. (냉기)',
   'entities.abilities.glacial_front.name': '빙하 전선',
   'entities.abilities.glacial_front.description':
     '길게 눌러 점점 넓어지는 냉기 전선을 모은 뒤 전방 부채꼴로 방출합니다. 오래 충전할수록 더 멀리 닿고 피해가 증가합니다. 적중한 모든 적의 이동 속도를 4초 동안 50% 감소시키며, 최대 충전 시 1초 동안 이동 불가 상태로 만듭니다. (냉기)',
@@ -14940,8 +15084,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': '진행 중인 퀘스트 완료',
   'devCommand.actions.raid.description': '니트락시스 투기장에 바로 입장합니다.',
   'devCommand.actions.raid.label': '공격대 입장',
-  'devCommand.actions.raidreset.description': '현재 공격대 잠금을 초기화합니다.',
-  'devCommand.actions.raidreset.label': '공격대 잠금 초기화',
+  'devCommand.actions.raidreset.description': '현재 공격대 전리품 귀속을 초기화합니다.',
+  'devCommand.actions.raidreset.label': '공격대 전리품 귀속 초기화',
   'devCommand.actions.resource.description': '마나, 분노 또는 기력을 가득 채웁니다.',
   'devCommand.actions.resource.label': '자원 회복',
   'devCommand.actions.revive.description': '정상적인 부활 경로로 되살아납니다.',
@@ -15711,6 +15855,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.professions.toolEffectRechargeFull': '{effect}은(는) 이미 완전히 충전되어 있습니다.',
   'hudChrome.professions.toolEffectRechargeMaterials':
     '{effect} 재충전에는 {material} x{count}이(가) 필요합니다.',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    '{effect} 재충전에는 {material} x{count}이(가) 필요하지만, 해당 아이템이 잠겨 있습니다. 가방에서 잠금을 해제하세요.',
   'hudChrome.professions.craftingProgress': '제작 중: {total}초 중 {remaining}초 남음.',
   'hudChrome.professions.disenchantingProgress': '분해 중: {total}초 중 {remaining}초 남음.',
   'hudChrome.professions.enchantingProgress': '마법부여 중: {total}초 중 {remaining}초 남음.',
@@ -18046,7 +18192,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     '명예는 다른 플레이어와 싸워서 받는 것이며, 명예 병참장교인 이스트브룩의 퓨리와 하이워치의 전쟁원수 드레이븐 콜이 오직 명예로만 살 수 있는 워페어 상점을 지킵니다. 방어구 계열 전부와 장신구, 그리고 동전 상인은 취급하지 않는 무기들이 그곳에 있습니다. 명예 자체를 어떻게 얻는지는 투기장 페이지에서 다룹니다.',
   'guide.gear.sourcesRifts':
-    '최고 레벨에 이르면 균열이 출처를 하나 더 더해 줍니다. 균열은 경주입니다. 가장 먼저 하나를 완파한 파티가 그 보상을 가져갑니다. 그 최초 완파는 공략이 남기는 다른 모든 것 위에 장비를 얹어 주며, 그중에는 여러분의 직업 역할에 맞춰 깎아 낸 균열결속 반지도 있습니다. 세계 어디에서도 찾을 수 없는 반지입니다. 두 번째로 끝낸 파티도 자기 공략은 온전히 마치고 완파 기록도 그대로 가져가며, 잃는 것은 최초 완파 보상뿐입니다. 경주 자체는 균열 페이지에서 다룹니다.',
+    '최고 레벨에 이르면 균열에서도 장비를 얻을 수 있습니다. 균열은 가장 먼저 완파한 파티가 보상을 차지하는 경주입니다. 경주 전에 균열장인 마엘리스에게 시험을 받으세요. 지정된 등급의 경주에서 승리하고 돌아가면 균열 단조 반지를 제작하거나 강화할 때 쓰는 핵을 받습니다. 두 번째로 도착한 파티도 공략을 끝까지 마치고 완파 기록을 남길 수 있지만 최초 완파 보상은 받지 못합니다. 경주에 대한 자세한 내용은 균열 페이지에서 확인하세요.',
   'guide.glossary.chronicleDef':
     '한 지역이 간직한 업적 모음으로, 그 고장의 연대기 기록관이 장으로 나누어 엮어 둡니다. 여러 장은 마음에 드는 순서대로 진행하면 됩니다.',
   'guide.glossary.chronicleTerm': '연대기',
@@ -18326,7 +18472,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     '완성된 정점 장비의 이야기는 거기서 끝나지 않는다. 그 장비를 만든 기술의 숙련 125를 지닌 소유자는 장비를 완전하게 만들기의 네 단계 위로 끌어올릴 수 있다. 시도마다 장인의 불씨 하나, 갈라진 정수 하나, 프리즘 유리 받침 하나를 쓰고, 다섯 번에 네 번 성공한다. 빗나가면 재료만 잃을 뿐, 장비는 결코 상하거나 뒤로 물러나지 않는다. 첫 시도에서 장비가 완전하게 만드는 사람에게 귀속되니, 팔 생각인 물건은 일을 시작하기 전에 팔아야 한다. 완전해진 장비는 본래 위에 능력치 보너스를 얹고, 광휘 주입이 기다리는 것이 바로 이 상태다. 마법부여 페이지에 "완전해진 아이템 전용"이라 적힌 그 하나의 마법부여는 그보다 못한 것에는 결코 내려앉지 않는다.',
   'guide.professions.promotionBody':
-    '마지막 걸음이 주황색 승격이고, 창조의 증서의 쓰임새는 이것이 전부다. 완전해진 장비와 창조의 증서 하나(각인사의 숙련 125 문서)를 가져오면, 그 사본은 소유자가 직접 이름 붙인 전설 장비로 승격된다. 여기에는 주사위가 없다. 승격은 결정적이고, 능력치는 전혀 변하지 않으며, 바뀌는 것은 이름과 색뿐이다. 증서 자체는 거래할 수 있으니 쓰는 사람과 차는 사람이 같을 필요가 없고, 가족 상한의 덧붙은 한 줄은 여기서도 유효하다. 착용하는 두 개 가운데 전설 명장 제작 장비는 동시에 최대 한 개다.',
+    '마지막 걸음이 주황색 승격이고, 창조의 증서의 쓰임새는 이것이 전부다. 완전해진 장비와 창조의 증서 하나(각인사의 숙련 125 문서)를 가져오면, 그 사본은 소유자가 직접 이름 붙인 전설 장비로 승격된다. 여기에는 주사위가 없다. 승격은 결정적이고, 능력치는 전혀 변하지 않으며, 바뀌는 것은 이름과 색뿐이다. 증서 자체는 거래할 수 있으니 쓰는 사람과 차는 사람이 같을 필요가 없고, 한 캐릭터의 명장 제작 장비 두 개 모두 이름 붙은 전설이 될 수 있다.',
   'guide.professions.harvestBodyFamilies':
     '채집은 노드에서 끝나지 않는다. 쓰러뜨린 짐승 상당수는 시체에서 곧바로 한 번씩, 선착순으로 채집할 수 있어 가죽과 송곳니, 발톱, 엄니, 뿔, 아가미, 비단실, 독, 천, 고기가 평범한 전리품과 나란히 나온다. 상호작용 키로는 전리품만 가져간다. 채집은 따로 하는 선택으로, 전리품 창의 채집 항목에서 한다. 짐승이 쓸 만한 부위를 둘 이상 지녔다면 선택은 당신 몫이다. 그 시체가 내줄 수 있는 것을 전부 가져가거나, 더 적은 부위에 집중해 실제로 얻는 것을 눈에 띄게 더 좋은 등급으로 가져가거나.\n\n표본이 나오는 계열에서 희귀 이상 판정이 뜨면 평범한 산출물 위에 서명된 완벽한 표본(Pristine Hide, Pristine Silk, Pristine Venom Gland, Pristine Claw, Prime Cut)이 하나 더 주어지고, 업적의 서에 A Perfect Specimen이 기록된다. 채집에는 훈련이 필요 없어 어떤 캐릭터든 할 수 있으며, 지니고 있는 채집 도구는 어느 전문직의 것이든 최상급 재료 판정에 반영된다.',
   'guide.professions.toolEffectsBody':
@@ -18366,13 +18512,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '모든 균열에는 C, B, A, S의 등급이 매겨지고 그 등급은 알림에 함께 실리므로, 마을을 떠나기 전에 무엇을 향해 걸어가는지 알 수 있습니다. C가 가장 순하고 B와 A로 갈수록 올라가며, S는 균열이 다다를 수 있는 가장 험한 단계입니다. 조절되는 것은 등급뿐입니다. 등급은 층이 얼마나 사나운지를 정하고 그 밖의 무엇도 바꾸지 않으므로, C 균열은 작은 균열이 아니라 손길이 가벼운 같은 모양의 공략입니다.',
   'guide.riftsPage.ranksHeading': '네 가지 등급',
   'guide.riftsPage.rewardsBody':
-    '보상을 주는 것은 균열에서 살아남는 일이 아니라 균열을 봉인하는 일입니다. 균열을 가장 먼저 무너뜨리면 그 등급에 견주는 인스턴스 콘텐츠만큼의 보상이 나오므로, 높은 등급일수록 험한 공략의 값어치를 합니다. 봉인은 또한 그 자리에 있던 모두의 손에 균열결속 반지를 쥐여 줍니다. 직업의 역할에 맞게 재단된, 당신만의 것입니다. 그 밖에 균열 정수와 균열 보석도 가방에 남습니다. 귀환의 길 옆에는 맨 아래의 존재가 봉인된 상자를 남기며, 탐굴 상자에서 익힌 것과 같은 열쇠공의 길 자물쇠 따기로 파티가 열어 추가 전리품을 챙길 수 있으니, 서두른 손보다 깔끔하고 참을성 있는 손이 더 많이 가져갑니다. 두 번째로 도착한 파티에게는 그중 무엇도 돌아가지 않습니다. 경쟁에서 지면 내려오는 길에 적들이 떨어뜨린 것만 남습니다. 업적의 서만이 예외로, 어느 쪽이든 당신의 공략을 인정하며, 첫 균열을 닫는 업적과 S등급 균열을 쓰러뜨리는 업적이 준비되어 있습니다.',
+    '균열을 가장 먼저 봉인한 파티는 등급에 걸맞은 보상을 받습니다. 승자 모두에게 균열 정수가 주어지며 균열 보석도 얻을 수 있습니다. 우두머리의 시체에는 가끔 변환 도안이나 비장해 둔 장비가 남습니다. 돌아가는 길목에 남은 봉인된 상자도 열어 보세요. 탐굴 상자에서 익힌 열쇠공의 길로 차분하게 자물쇠를 따면 추가 전리품을 얻습니다. 경주에서 진 파티는 내려오는 길에 적들이 떨어뜨린 것만 가져갈 수 있습니다. 단, 업적의 서에는 승패와 관계없이 완파가 기록됩니다. 첫 균열 봉인과 S등급 균열 완파에는 각각 업적이 있습니다.',
   'guide.riftsPage.rewardsHeading': '무엇을 들고 나오나',
   'guide.riftsPage.trackerBody':
     '안에 있는 동안 화면 한쪽의 작은 띠가 길잡이가 되어 줍니다. 전체 몇 층 가운데 지금 몇 층인지, 그리고 실시간 카운트다운이 표시됩니다. 그 카운트다운은 주의해서 읽으세요. 당신의 공략 시간이 끝나 가는 것이 아니라, 바깥 세계의 입구가 새 파티에게 닫히는 시간이니까요. 일단 들어온 뒤에는 파티가 원하는 만큼 시간을 들여 균열을 끝까지 풀어 갈 수 있습니다.',
   'guide.riftsPage.forgeHeading': '균열의 화로',
   'guide.riftsPage.forgeBody':
-    '등급 균열의 첫 완파가 만들어 내는 반지는 받은 순간에 완성된 것이 아닙니다. 파샤 해안의 감시 초원, 갈매기항에서 해안을 따라 올라간 곳의 파열 학자 곁에서 화로를 지키는 균열장인 마엘리스가 반지의 아이템 레벨을 한 단계씩 끌어올리고, 균열이 떨어뜨리는 색색의 보석을 홈에 박아 줍니다. 보석의 색은 각각 하나의 전투 능력치입니다. 홈이 가득 찬 반지는 새 보석이 가장 오래된 보석을 대체하므로 나중에 다시 조정할 수 있습니다. 그 대가는 모두 균열의 정수와 균열 보석입니다. 균열 우두머리에게서 떨어지고 자유롭게 거래되는 화로 통화이니, 모자란 정수는 친구가 건네줄 수 있습니다. 가져가기 전에 반지를 벗으세요. 그녀는 가방 안에 있는 것만 다루며, 당신이 화로 곁에 서 있지 않으면 아무것도 하지 않습니다.',
+    '20레벨이 되면 파샤 해안의 갈매기항에서 해변을 따라 올라가 감시 초원의 균열장인 마엘리스와 대화하세요. 퀘스트를 받고 C등급 균열 경주에서 승리한 뒤 돌아가면 균열의 핵을 받습니다. 보석세공사가 만든 반지 틀을 가져가면 균열 단조 반지를 만들 수 있습니다. 승급할 때마다 다음 경주 퀘스트에서 얻은 핵과 각인사가 만든 해당 등급의 균열 받침이 필요합니다. 전설 아이템인 초월의 반지를 착용하면 균열 걷기로 화로에 돌아올 수 있습니다. 마엘리스는 반지 틀을 교체하거나 잃어버린 반지를 원래 등급으로 복원해 줍니다. 반지에는 주 능력치와 전투 평점을 위한 소켓이 두 개씩 있습니다. 경주에서 승리하면 다양한 등급의 균열 보석을 얻을 수 있으며 자유롭게 거래할 수 있습니다. 보석을 박을 때는 베젤 걸쇠를, 뺄 때는 해방의 인장을 소모합니다. 균열 정수 비용은 보석 등급에 따라 다릅니다. 변환 도안을 배우면 마엘리스가 보석을 해당 색으로 바꿔 줍니다. 반지는 귀속되며 캐릭터당 하나만 소유할 수 있습니다. 기존 균열결속 반지도 계속 사용할 수 있고 원래의 세 가지 보석을 박을 수 있습니다. 작업을 맡기려면 반지를 벗어 가방에 넣고 화로 곁에 서세요.',
   'guide.riftsPage.trackerHeading': '화면의 추적기',
   'guide.riftsPage.whatBody':
     '던전은 장소입니다. 늘 있던 자리에 있고, 구석구석 알게 될 때까지 익히게 됩니다. 탐굴은 게시판에서 시작하는 짧고 사적인 하강로로, 1인이나 2인에 맞게 재단되어 있습니다. 균열은 둘 중 어느 쪽도 아닙니다. 예고 없이 세계 한복판에서 스스로 열리고, 그 안의 모든 것은 열리는 그 순간 생성됩니다. 아무도 당신에게 공략 경로를 건네줄 수 없습니다. 이 균열을 내려가 본 사람이 아직 없으니까요. 다른 둘처럼 인스턴스이므로 안에서 마주치는 것은 당신과 파티만의 것이지만, 발견되기를 기다리는 대신 당신을 찾아오는 이 게임 유일한 인스턴스 콘텐츠입니다.',
@@ -20307,6 +20453,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.delveMark': '델브 징표',
   'hudChrome.currencies.wocToken': 'WoC 토큰',
   'hudChrome.currencies.heroicMarkNote': '영웅 던전 . 영웅 보급관에게서 사용',
+  'hudChrome.currencies.lanternSealNote': '등불 회관 주간 계약 . 길드 보급관에게서 사용',
   'hudChrome.currencies.honorNote': '전장, 투기장, 전역 퀘스트',
   'hudChrome.currencies.delveMarkNote': '완료한 델브',
   'hudChrome.currencies.wocTokenNote': '연동된 지갑 잔액',
@@ -21428,6 +21575,14 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.letters.world_quest_reward.subject': '전역 퀘스트 보상',
   'entities.letters.world_quest_reward.body':
     '이 전역 퀘스트 보상을 획득했을 때 가방이 가득 차 있어서 까마귀가 이곳으로 배달했습니다. 공간을 비운 뒤 아무 까마귀 석주에서나 받으세요.\n\n- 까마귀 우편국',
+  'entities.letters.rift_spoils.sender': '까마귀 우편국',
+  'entities.letters.rift_spoils.subject': '균열의 전리품',
+  'entities.letters.rift_spoils.body':
+    '파티가 균열을 차지했을 때 가방이 가득 차 있어서 까마귀가 전리품을 이곳으로 배달했습니다. 공간을 비운 뒤 아무 까마귀 석주에서나 받으세요.\n\n- 까마귀 우편국',
+  'entities.letters.rift_gems_returned.sender': '까마귀 우편국',
+  'entities.letters.rift_gems_returned.subject': '당신의 균열 보석',
+  'entities.letters.rift_gems_returned.body':
+    '균열 단조 반지를 처분했을 때 가방이 가득 차 있어서 까마귀가 반지의 보석을 이곳으로 배달했습니다. 공간을 비운 뒤 아무 까마귀 석주에서나 받으세요.\n\n- 까마귀 우편국',
   'questUi.logs.worldQuestRewardMailed':
     '가방이 가득 찼습니다. 보상이 우편함으로 발송되었습니다: {items}.',
   'hudChrome.death.pvpResurrect': 'PvP 부활',
@@ -21455,6 +21610,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerUnread': '읽지 않음 ({count}개 보유)',
   'hudChrome.treasureMap.inkPickerCost': '{rarity}로 다시 그리기: 잉크 {inks}',
   'hudChrome.treasureMap.inkPickerCancel': '취소',
+  'hudChrome.treasureMap.inkMapGone': '그 보물 지도를 더 이상 가지고 있지 않습니다.',
+  'hudChrome.treasureMap.inkNoMapRead': '다시 그리려는 보물 지도를 먼저 읽으세요.',
+  'hudChrome.treasureMap.inkMapMaxed': '이 지도는 더 이상 개선할 수 없습니다.',
+  'hudChrome.treasureMap.inkShort': '이 지도를 다시 그리려면 {item} {inks}개가 필요합니다.',
   'hudChrome.bags.reorderLocked': '잠긴 아이템은 가방 칸에 남습니다. 이동하려면 잠금을 해제하세요.',
   'hudChrome.nameplate.bountyTag': '현상금',
   'hudChrome.keybindLayout.title': '키보드 배열',
@@ -22495,7 +22654,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '{time} 후 새 계약',
   'hudChrome.guildHall.resetSoon': '다음 주간 초기화에 새 계약',
   'hudChrome.guildHall.contractsIntro':
-    '계약은 일주일에 세 건, 왕국의 모든 모험가에게 똑같이 게시됩니다. 서명할 필요는 없습니다. 하나를 끝까지 해내면 그 인장이 매주 한 번씩 곧바로 가방에 들어옵니다.',
+    '계약은 일주일에 세 건, 왕국의 모든 모험가에게 똑같이 게시됩니다. 서명할 필요는 없습니다. 하나를 끝까지 해내면 그 인장이 매주 한 번씩 곧바로 지급됩니다.',
   'hudChrome.guildHall.kinds.boss': '현상금',
   'hudChrome.guildHall.kinds.heroic': '영웅 돌파',
   'hudChrome.guildHall.kinds.task': '수행',
@@ -22549,7 +22708,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '보상: {reward}',
   'hudChrome.guildHall.board.stamp': '봉인됨',
   'hudChrome.guildHall.board.sealsTip':
-    '등불 인장은 등불 회관 주간 계약의 보상으로 지급되며, 보급관 개릭 홀트에게서만 사용할 수 있습니다. 귀속 아이템입니다.',
+    '등불 인장은 등불 회관 주간 계약의 보상으로 지급되며, 보급관 개릭 홀트에게서만 사용할 수 있습니다. 귀속 화폐이며 가방 칸을 차지하지 않습니다.',
   'hudChrome.guildHall.shop.stockLabel': '개릭 홀트의 판매 목록',
   'hudChrome.guildHall.shop.kindMount': '탈것',
   'hudChrome.guildHall.shop.kindSword': '검 외형',
@@ -25709,4 +25868,314 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '밭에 밤이 내린다! 누가 내 밭을 걷느냐?',
   'seasonal.thatchgrin.sleepYell': '해가 떴군. 기둥으로 돌아가 다시 지켜봐야지.',
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
+  'hudChrome.treasureMap.followed': '이 지도를 추적 중입니다. X는 {zone}에 있습니다.',
+  'hudChrome.treasureMap.setAside': '이 지도는 잠시 접어 두었습니다. X는 여전히 {zone}에 있습니다.',
+  'hudChrome.treasureMap.switchWait': '{time} 후에 다른 보물 지도로 바꿀 수 있습니다.',
+  'hudChrome.treasureMap.restWait': '다음 보물찾기를 떠나려면 {time} 동안 휴식해야 합니다.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    '지난번에 연 묻힌 보물이 아직 열려 있습니다. 다른 지도를 추적하려면 그곳을 정리하거나 닫힐 때까지 {time} 기다려야 합니다.',
+  'hudChrome.treasureMap.openHoardWait':
+    '지난번에 연 묻힌 보물이 아직 열려 있습니다. {time} 이내에 닫힙니다.',
+  'questUi.logs.treasureMapSwitched':
+    '다른 지도를 접어 두고 {map}을(를) 추적합니다. X 표시는 {zone} 어딘가에 있습니다. {time} 후에 다시 지도를 바꿀 수 있습니다.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    '접어 둔 지도({count}개 보유). 다시 그린 지도는 이 X를 유지하지 않습니다.',
+  'hudChrome.extraAction.label': '추가 행동',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '원할 때 {seconds}초 동안 정신을 집중하여 심연의 부패 게이지를 비웁니다(최소 {purifyMin} 필요). 씻겨 나간 부패는 {poolSec}초 동안 발밑에 고여 그 안에 있는 모두에게 피해를 주고 부패시키니 자리를 잘 고르세요. 집중하는 동안에는 공격하거나 주문을 시전할 수 없으며, 이동하거나 기절하면 집중이 끊깁니다. 게이지는 전투 내내 저절로 차오르고 웅덩이 안에서는 더 빨리 찹니다. 가득 차면 그대로 유지되며, 정화할 때까지 {rupturePulse}초마다 몸 안에서 파열합니다.',
+  'hudChrome.riftDuel.countdown': '{seconds}초 후 결투 시작',
+  'hudChrome.riftDuel.timer': '{seconds}초',
+  'hudChrome.riftDuel.winner': '{name} 승리!',
+  'hudChrome.riftDuel.winnerYou': '승리했습니다!',
+  'hudChrome.riftDuel.draw': '무승부!',
+  'hudChrome.riftDuel.thrown': '승부 조작! 둘 다 굴욕',
+  'hudChrome.riftDuel.hint':
+    '{seconds}초 안에 결투에서 이기거나 상대보다 더 많은 피해를 주고, 능력을 계속 사용하십시오. 둘 중 하나라도 가만히 있으면 둘 다 굴욕을 받고 두르간이 강해집니다. 승자는 투사의 격노를 얻습니다. 끝나면 둘 다 생명력을 {heal}% 회복합니다.',
+  'hudChrome.riftDuel.staminaAria': '{name}: 기력 {value}/{max}',
+  'hudChrome.keybinds.extraAction': '추가 행동 버튼',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': '추가 행동 버튼',
+  'hudChrome.auraEffect.riftKit.corruption':
+    '게이지가 가득 차면 몸 안에서 파열하고 가득 찬 채로 남아, 정화될 때까지 {pulse}초마다 몸을 찢습니다. 추가 행동 버튼의 정화를 누르고 {channel}초 동안 가만히 있으면 씻어낼 수 있습니다.',
+  'hudChrome.auraEffect.riftKit.tether':
+    '번개가 당신을 다른 대상과 연결합니다: 이동 속도가 {pct}% 감소합니다. {yards}야드 이상 떨어지면 연결이 끊어지며, 끊지 못한 채 끝나면 과부하되어 두 사람 모두를 강타합니다.',
+  'hudChrome.auraEffect.riftKit.champion':
+    '도전에서 승리했습니다: 균열 우두머리에게 주는 피해가 {pct}% 증가합니다.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    '도전이 조작되었습니다: {seconds}초 동안 두르간에게 받는 피해가 {pct}% 증가합니다.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    '조작된 결투가 그의 경멸을 키웠습니다: 전투가 끝날 때까지 두르간이 주는 모든 피해가 {pct}% 증가합니다. 조작된 결투마다 {per}%씩 늘어나며, 최대 {max}%입니다.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    '균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. {every}초마다 {per}%씩 더 증가합니다.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    '균열이 주인에게 힘을 불어넣습니다: 주는 모든 피해가 {pct}% 증가합니다. 최대 위력입니다.',
+  'sim.rift.kit.name.selfMirror': '자아의 거울',
+  'sim.rift.kit.name.reflectionCollapse': '붕괴하는 분신',
+  'sim.rift.kit.name.reflectionBlow': '거울 일격',
+  'sim.rift.kit.yell.arcaneReflections': '네 안의 공허를 마주하라.',
+  'sim.rift.kit.log.reflectionGroup':
+    '당신의 분신이 곁의 공허에서 걸어 나옵니다. 당신에게서는 절반의 피해만 받습니다: 아군과 대상을 바꾸세요!',
+  'sim.rift.kit.log.reflectionSolo':
+    '당신의 분신이 곁의 공허에서 걸어 나옵니다. 당신에게 무너져 들어오기 전에 쓰러뜨리세요!',
+  'sim.rift.kit.reflectionOf': '{name}의 분신',
+  'sim.rift.kit.name.voidShards': '공허 파편',
+  'sim.rift.kit.name.tether': '번개 결속',
+  'sim.rift.kit.name.tetherOverload': '결속 과부하',
+  'sim.rift.kit.name.undertowWave': '부서지는 파도',
+  'sim.rift.kit.name.corruption': '심연의 부패',
+  'sim.rift.kit.name.corruptionDetonate': '심연 파열',
+  'sim.rift.kit.name.purify': '정화',
+  'sim.rift.kit.name.duel': '균열파괴자의 도전',
+  'sim.rift.kit.name.champion': '투사의 격노',
+  'sim.rift.kit.name.humbled': '굴욕',
+  'sim.rift.kit.name.scorn': '두르간의 경멸',
+  'sim.rift.kit.name.softEnrage': '균열의 격노',
+  'sim.rift.kit.yell.tideUndertow': '심연이 너를 고향으로 끌어당긴다!',
+  'sim.rift.kit.yell.tideCorruption': '심연이 네 안에서 곪아간다.',
+  'sim.rift.kit.yell.stormTether': '폭풍에 묶여라!',
+  'sim.rift.kit.yell.bruteDuel': '너희 둘! 나를 즐겁게 하도록 싸워라!',
+  'sim.rift.kit.yell.bruteChampion': '하! 쓸 만한 투사로군. 그럼 와라!',
+  'sim.rift.kit.log.corruptionMarked': '심연의 부패가 몸에 스며듭니다. 파열하기 전에 정화하세요!',
+  'sim.rift.kit.log.duelDraw': '도전이 무승부로 끝났습니다.',
+  'sim.rift.kit.log.duelWon': '도전에서 승리했습니다! 투사의 격노가 몸속에서 타오릅니다.',
+  'sim.rift.kit.log.softEnrage': '균열이 주인에게 힘을 불어넣습니다. 균열의 격노가 커집니다!',
+  'worldContent.riftBossAliases.rift_boss_frost': '서리에 묶인 자 카엘비르',
+  'worldContent.riftBossAliases.rift_boss_ember': '잿불 감독관 마브로크',
+  'worldContent.riftBossAliases.rift_boss_venom': '비단어미 지라',
+  'worldContent.riftBossAliases.rift_boss_necro': '무덤부름이 오센스',
+  'worldContent.riftBossAliases.rift_boss_brute': '두르간 균열파괴자',
+  'worldContent.riftBossAliases.rift_boss_arcane': '공허예언자 톨라리스',
+  'worldContent.riftBossAliases.rift_boss_storm': '폭풍부름이 익사보르',
+  'worldContent.riftBossAliases.rift_boss_tide': '심연아귀 크렐룬',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': '심연아귀 촉수',
+  'guide.interfacePage.framesGovernedExtraAction':
+    '프레임 편집은 추가 행동 버튼도 해제합니다. 추가 행동 버튼은 우두머리 전투가 한 가지 임무(치명적인 저주를 씻어내는 일 등)를 위해 건네주는 커다란 버튼으로, 전투가 부여하는 동안에만 시전 바 위에 나타나며 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투를 시작하기 전에 손이 닿기 쉬운 곳에 자리를 잡아 둘 수 있습니다.',
+  'sim.rift.kit.name.heart': '얼어붙은 심장',
+  'sim.rift.kit.name.heartShatter': '심장 파열',
+  'sim.rift.kit.name.heartPass': '심장 넘기기',
+  'sim.rift.kit.name.rimeBreath': '서리 숨결',
+  'sim.rift.kit.name.rimeNova': '서리 회오리',
+  'sim.rift.kit.name.echo': '얼어붙은 메아리',
+  'sim.rift.kit.name.ambush': '천장 기습',
+  'sim.rift.kit.name.ambushSplash': '독 튀김',
+  'sim.rift.kit.name.threads': '비단 올가미',
+  'sim.rift.kit.name.pounce': '비단 덮치기',
+  'sim.rift.kit.name.skeleton': '해골의 저주',
+  'sim.rift.kit.name.boneClaw': '할퀴기',
+  'sim.rift.kit.name.boneWall': '뼈 장벽',
+  'sim.rift.kit.name.boneBurst': '폭발',
+  'sim.rift.kit.name.divide': '무덤 분할',
+  'sim.rift.kit.name.divideSkeleton': '안식 없는 뼈',
+  'sim.rift.kit.name.heat': '용광로의 열기',
+  'sim.rift.kit.name.discharge': '열기 방출',
+  'sim.rift.kit.name.overheat': '과열',
+  'sim.rift.kit.yell.frostHeart': '내 심장을 옮겨 봐라, 그 냉기를 견딜 수 있다면.',
+  'sim.rift.kit.yell.venomAmbush': '위를 봐라, 작은 날벌레들아.',
+  'sim.rift.kit.yell.venomThreads': '비단을 조심해라.',
+  'sim.rift.kit.yell.necroSkeleton': '그 성가신 살덩이를 벗어 던져라.',
+  'sim.rift.kit.yell.necroDivide': '너희 중 절반은 이미 내 것이다.',
+  'hudChrome.boneForm.title': '해골 형상',
+  'hudChrome.boneForm.remaining': '{seconds}초 후 육신 회복',
+  'sim.rift.kit.name.eruption': '용광로 분출',
+  'sim.rift.kit.name.charge': '균열 돌진',
+  'sim.rift.kit.name.dazed': '멍해짐',
+  'sim.rift.kit.name.skyStrike': '하늘의 낙뢰',
+  'sim.rift.kit.name.corruptionPool': '부패의 웅덩이',
+  'sim.rift.kit.name.tentacle': '심연의 채찍질',
+  'sim.rift.kit.name.heartHurl': '던져진 심장',
+  'sim.rift.kit.yell.emberEruption': '용광로 바닥이 갈라진다!',
+  'sim.rift.kit.yell.bruteCharge': '도망칠 곳은 없다!',
+  'sim.rift.kit.yell.bruteDazed': '크아악! 내 머리!',
+  'sim.rift.kit.log.heartCarried': '얼어붙은 심장이 가슴속에서 뛴다. 산산조각 나기 전에 넘겨라!',
+  'sim.rift.kit.log.skeletonCursed':
+    '살이 떨어져 나간다. 뼈 바를 사용하라: 할퀴기로 하수인을 찢고, 아군에게 장벽을 세우거나, 그에게 폭발을 날려라.',
+  'sim.rift.kit.log.shadesMend': '무덤 그림자들이 오센스에게 스며들어 그의 뼈를 고친다.',
+  'sim.rift.kit.name.emberRain': '잿불 우박',
+  'sim.rift.kit.name.forgeBlast': '용광로 폭발',
+  'sim.rift.kit.yell.emberRain': '피난처로 들어가라, 아니면 불타라!',
+  'sim.rift.kit.yell.bruteScorn': '겁쟁이들! 내 시간을 낭비하는군.',
+  'sim.rift.kit.yell.bruteSolo': '혼자뿐이냐? 맞붙일 상대도 없군. 아쉽구나.',
+  'sim.rift.kit.log.corruptionRupture':
+    '심연이 몸 안에서 파열합니다! 지금 정화하지 않으면 계속 몸을 찢어발깁니다.',
+  'sim.rift.kit.log.duelSolo':
+    '균열파괴자의 도전에는 방 안에 플레이어 두 명이 필요합니다. 혼자라면 결투를 면합니다.',
+  'sim.rift.kit.log.duelThrown': '조작된 결투다! 둘 다 굴욕을 받고, 두르간의 경멸이 커집니다.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    '비단이 달라붙습니다: {seconds}초 동안 이동 속도가 {pct}% 느려집니다. 지라는 실을 건드린 자에게 덮쳐들니 조심해서 넘어가세요.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    '얼어붙은 심장을 {passRange}미터 이내의 대상으로 지정한 아군에게, 대상이 아군이 아니면 가장 가까운 아군에게 던집니다. 닿는 거리에 아군이 없으면 가장 가까운 얼어붙은 메아리를 부수고(둘 다 부서집니다), 메아리도 없으면 우두머리에게 던집니다. 우두머리는 {hurlStun}초 동안 기절하고 최대 생명력의 {hurlPct}%만큼 피해를 입으며, 심장은 {lodgeSec}초 뒤에 돌아옵니다. 심장이 도착한 뒤 처음 {passLock}초 동안은 던질 수 없습니다. 넘길 때마다 영구히 더 차가워지며, 너무 오래 쥐고 있던 심장은 모두에게 산산조각 납니다.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '{clawRange}미터 이내의 되살아난 하수인(대상, 없으면 가장 가까운 하수인)을 할퀴어 최대 생명력의 {clawPct}%만큼 피해를 줍니다. 오센스를 대상으로 잡았거나 닿는 하수인이 없으면 대신 그를 할퀴어 최대 생명력의 {clawBossPct}%만큼 피해를 줍니다. 재사용 대기시간 {cooldown}초. 해골의 다른 공격은 피해를 주지 않습니다.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    '{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    '어디서든 자신의 뼈를 터뜨려 즉시 살아 있는 모습으로 돌아옵니다. 무덤부름이가 {burstRange}미터 이내에 있으면 그의 최대 생명력의 {burstPct}%만큼 피해도 줍니다. 더 멀리 있으면 저주만 풀립니다.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    '모든 용광로의 열기를 감독관에게 한 번의 화염 폭발로 쏟아붓습니다. 열기가 가득하면 자신의 피해량 약 {heatSec}초 분량을 주며, 열기가 낮을수록 적어집니다. 최소 {heatMin}의 열기가 필요합니다. 열기는 싸우는 동안 오르며 피해량을 최대 {heatPct}%까지 높입니다. {heatMax}에 이르면 매초 최대 생명력의 {burnPct}%만큼 자신을 태웁니다.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    '얼어붙은 심장이 매초 당신을 얼립니다. 추가 행동 버튼으로 {range}미터 이내의 아군에게 넘기십시오(도착한 뒤 처음 {lock}초 동안은 불가). {hold}초보다 오래 쥐고 있으면 모두에게 산산조각 납니다.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    '{seconds}초 동안 뼈가 됩니다: 주문과 공격을 쓸 수 없고 뼈 바만 사용할 수 있습니다. 되살아난 하수인을 할퀴거나, 아군에게 벽을 세우거나, 폭발로 어디서든 즉시 끝내십시오(무덤부름이가 사거리 안에 있으면 그에게도 적중합니다).',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    '{seconds}초 동안 방의 당신 쪽 절반이 뼈가 됩니다: 무덤 그림자를 해칠 수 있는 것은 당신들뿐이며, 무덤부름이는 해칠 수 없습니다. 양쪽이 바뀌기 전에 그림자를 할퀴십시오. 남은 그림자는 모두 그를 치유합니다.',
+  'hudChrome.auraEffect.riftKit.boneWall': '뼈 장벽이 받는 피해를 흡수합니다.',
+  'hudChrome.auraEffect.riftKit.heat':
+    '용광로의 열기 {heat}/{max}: 주는 피해가 {pct}% 증가합니다. 추가 행동 버튼으로 방출하십시오. 열기가 {max}에 이르면 매초 최대 생명력의 {burn}%만큼 자신을 태웁니다.',
+  'hudChrome.keybinds.extraAction2': '추가 행동 버튼 2',
+  'hudChrome.keybinds.extraAction3': '추가 행동 버튼 3',
+  'hudChrome.riftDuel.fight': '싸워라!',
+  'entities.mobs.rift_grave_shade.name': '무덤 그림자',
+  'entities.mobs.rift_void_reflection_warrior.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_warrior_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_paladin.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_paladin_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_hunter.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_hunter_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_rogue.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_rogue_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_priest.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_priest_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_shaman.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_shaman_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_mage.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_mage_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_warlock.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_warlock_female.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_druid.name': '공허의 분신',
+  'entities.mobs.rift_void_reflection_druid_female.name': '공허의 분신',
+  'entities.items.riftforged_band.name': '균열 단조 반지',
+  'entities.items.rift_core.name': '균열의 핵',
+  'entities.items.riftforged_band_frame.name': '반지 틀',
+  'entities.items.rift_setting_b.name': '균열 받침: B등급',
+  'entities.items.rift_setting_a.name': '균열 받침: A등급',
+  'entities.items.rift_setting_s.name': '균열 받침: S등급',
+  'entities.items.bezel_clasp.name': '베젤 걸쇠',
+  'entities.items.releasing_sigil.name': '해방의 인장',
+  'entities.items.pattern_rift_transmute_amber.name': '도안: 호박빛 보석으로 변환',
+  'entities.items.pattern_rift_transmute_ivory.name': '도안: 상아빛 보석으로 변환',
+  'entities.items.pattern_rift_transmute_violet.name': '도안: 보랏빛 보석으로 변환',
+  'entities.items.pattern_rift_transmute_golden.name': '도안: 황금빛 보석으로 변환',
+  'entities.items.pattern_rift_transmute_onyx.name': '도안: 칠흑빛 보석으로 변환',
+  'entities.items.pattern_rift_transmute_crimson.name': '도안: 진홍빛 보석으로 변환',
+  'entities.items.pattern_rift_transmute_azure.name': '도안: 푸른빛 보석으로 변환',
+  'entities.items.pattern_rift_transmute_verdant.name': '도안: 초록빛 보석으로 변환',
+  'entities.items.rift_gem_amber_d.name': '금 간 호박빛 균열 보석',
+  'entities.items.rift_gem_ivory_d.name': '금 간 상아빛 균열 보석',
+  'entities.items.rift_gem_violet_d.name': '금 간 보랏빛 균열 보석',
+  'entities.items.rift_gem_golden_d.name': '금 간 황금빛 균열 보석',
+  'entities.items.rift_gem_onyx_d.name': '금 간 칠흑빛 균열 보석',
+  'entities.items.rift_gem_amber_c.name': '흐린 호박빛 균열 보석',
+  'entities.items.rift_gem_ivory_c.name': '흐린 상아빛 균열 보석',
+  'entities.items.rift_gem_violet_c.name': '흐린 보랏빛 균열 보석',
+  'entities.items.rift_gem_golden_c.name': '흐린 황금빛 균열 보석',
+  'entities.items.rift_gem_onyx_c.name': '흐린 칠흑빛 균열 보석',
+  'entities.items.rift_gem_amber_b.name': '가공되지 않은 호박빛 균열 보석',
+  'entities.items.rift_gem_ivory_b.name': '가공되지 않은 상아빛 균열 보석',
+  'entities.items.rift_gem_violet_b.name': '가공되지 않은 보랏빛 균열 보석',
+  'entities.items.rift_gem_golden_b.name': '가공되지 않은 황금빛 균열 보석',
+  'entities.items.rift_gem_onyx_b.name': '가공되지 않은 칠흑빛 균열 보석',
+  'entities.items.rift_gem_crimson_b.name': '가공되지 않은 진홍빛 균열 보석',
+  'entities.items.rift_gem_azure_b.name': '가공되지 않은 푸른빛 균열 보석',
+  'entities.items.rift_gem_verdant_b.name': '가공되지 않은 초록빛 균열 보석',
+  'entities.items.rift_gem_amber.name': '호박빛 균열 보석',
+  'entities.items.rift_gem_ivory.name': '상아빛 균열 보석',
+  'entities.items.rift_gem_violet.name': '보랏빛 균열 보석',
+  'entities.items.rift_gem_golden.name': '황금빛 균열 보석',
+  'entities.items.rift_gem_onyx.name': '칠흑빛 균열 보석',
+  'entities.items.rift_gem_amber_s.name': '비범한 호박빛 균열 보석',
+  'entities.items.rift_gem_ivory_s.name': '비범한 상아빛 균열 보석',
+  'entities.items.rift_gem_violet_s.name': '비범한 보랏빛 균열 보석',
+  'entities.items.rift_gem_golden_s.name': '비범한 황금빛 균열 보석',
+  'entities.items.rift_gem_onyx_s.name': '비범한 칠흑빛 균열 보석',
+  'entities.items.rift_gem_crimson_s.name': '비범한 진홍빛 균열 보석',
+  'entities.items.rift_gem_azure_s.name': '비범한 푸른빛 균열 보석',
+  'entities.items.rift_gem_verdant_s.name': '비범한 초록빛 균열 보석',
+  'entities.items.rift_gem_amber_ss.name': '장엄한 호박빛 균열 보석',
+  'entities.items.rift_gem_ivory_ss.name': '장엄한 상아빛 균열 보석',
+  'entities.items.rift_gem_violet_ss.name': '장엄한 보랏빛 균열 보석',
+  'entities.items.rift_gem_golden_ss.name': '장엄한 황금빛 균열 보석',
+  'entities.items.rift_gem_onyx_ss.name': '장엄한 칠흑빛 균열 보석',
+  'entities.items.rift_gem_crimson_ss.name': '장엄한 진홍빛 균열 보석',
+  'entities.items.rift_gem_azure_ss.name': '장엄한 푸른빛 균열 보석',
+  'entities.items.rift_gem_verdant_ss.name': '장엄한 초록빛 균열 보석',
+  'entities.items.rift_gem_amber_sss.name': '초월한 호박빛 균열 보석',
+  'entities.items.rift_gem_ivory_sss.name': '초월한 상아빛 균열 보석',
+  'entities.items.rift_gem_violet_sss.name': '초월한 보랏빛 균열 보석',
+  'entities.items.rift_gem_golden_sss.name': '초월한 황금빛 균열 보석',
+  'entities.items.rift_gem_onyx_sss.name': '초월한 칠흑빛 균열 보석',
+  'entities.items.rift_gem_crimson_sss.name': '초월한 진홍빛 균열 보석',
+  'entities.items.rift_gem_azure_sss.name': '초월한 푸른빛 균열 보석',
+  'entities.items.rift_gem_verdant_sss.name': '초월한 초록빛 균열 보석',
+  'riftwalk.name': '균열 걷기',
+  'riftwalk.description':
+    '균열 걷기를 시전해 파샤 해안의 감시 초원에 있는 균열의 화로로 돌아갑니다. 시전 중에는 반지를 착용한 채 전투를 피해야 합니다. 시전 시간 10초, 재사용 대기시간 15분.',
+  'hudChrome.riftForge.band.recover':
+    '{core}, 반지 틀, 균열 정수 {fee}개로 {rank}등급 반지를 복원합니다.',
+  'hudChrome.riftForge.band.reframeHeading': '반지 틀 교체',
+  'hudChrome.riftForge.band.markedFrame': '{quality} 걸작 (체력 +{amount})',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (체력 +{amount})',
+  'hudChrome.riftForge.band.frameCompare': '현재 틀: {old}. 교체할 틀: {next}.',
+  'hudChrome.riftForge.band.frameKeeps': '반지의 등급과 보석, 마법부여는 유지됩니다.',
+  'hudChrome.riftForge.band.loseMark': '걸작 보너스가 사라집니다.',
+  'hudChrome.riftForge.band.loseQuality': '교체할 틀의 품질이 더 낮습니다.',
+  'hudChrome.riftForge.band.replace': '틀 교체 (정수 {fee})',
+  'hudChrome.riftForge.band.done.reframe': '반지 틀을 교체했습니다.',
+  'hudChrome.itemTooltip.bandOfTranscendence': '초월의 반지',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    '균열의 화로에서 {setting}와(과) 결합하여 반지를 {rank}등급으로 올립니다.',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    '잃어버린 {rank}등급 반지를 복원하려면 이 핵과 반지 틀, 균열 정수 {fee}개를 화로로 가져가세요.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    '균열 정수 {fee}개를 소모하여 기존 반지의 틀을 교체합니다. 품질과 걸작 표식 모두 새 틀의 것을 따릅니다.',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': '균열장인의 퀘스트로 얻은 {core}도 소모합니다.',
+  'entities.items.condensed_rift_core.name': '응축된 균열의 핵',
+  'entities.items.resonating_rift_core.name': '공명하는 균열의 핵',
+  'entities.items.prismatic_rift_core.name': '오색 균열의 핵',
+  'entities.quests.q_band_fracture.title': '현실의 균열',
+  'entities.quests.q_band_fracture.text':
+    '모루 위에 손을 펼쳐 보게, {playerName}. 끌어당기는 힘이 느껴지나? 균열은 닫힐 때 자신의 일부를 남기지. C등급 균열을 봉인하는 경주에서 이기면 여기 감시 초원에서 마지막 불꽃을 잡아 주겠네.',
+  'entities.quests.q_band_fracture.completion':
+    '자, 아직 따뜻하지? 보석세공사에게 반지 틀을 만들어 달라고 하게. 그 틀과 이 균열의 핵을 내 화로로 가져오면 불꽃이 깃들 곳을 마련해 주겠네.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'C등급 균열 경주에서 승리',
+  'entities.quests.q_band_tempered.title': '균열의 담금질',
+  'entities.quests.q_band_tempered.text':
+    '금속에 실금이 보이나? 더 강한 핵이 있으면 벌어진 틈을 메울 수 있네. B등급 균열 경주에서 이기고 모루의 울림이 가시기 전에 돌아오게.',
+  'entities.quests.q_band_tempered.completion':
+    '깔끔한 봉인이군, {playerName}. 각인사가 만든 B등급 균열 받침으로 이 응축된 균열의 핵을 반지에 끼우게. 보석은 그대로 두어도 되네.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'B등급 균열 경주에서 승리',
+  'entities.quests.q_band_beyond.title': '장막 너머',
+  'entities.quests.q_band_beyond.text':
+    '예전에는 어느 균열에서나 갈매기항의 종소리가 들렸지. 이제는 가 본 적도 없는 곳의 종소리가 들린다네. A등급 균열을 가장 먼저 봉인하고 그 소리를 감시 초원으로 가져오게.',
+  'entities.quests.q_band_beyond.completion':
+    '자네도 들었나? 이 공명하는 균열의 핵에 그 메아리가 남아 있네. 각인사가 만든 A등급 균열 받침과 반지를 화로로 가져오게.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'A등급 균열 경주에서 승리',
+  'entities.quests.q_band_heart.title': '균열의 심장',
+  'entities.quests.q_band_heart.text':
+    '마지막으로 가르쳐 줄 재주가 하나 있네. 자네가 봉인한 균열은 모두 집으로 돌아오는 길을 기억하고 있지. S등급 균열 경주에서 이기면 그 길을 따라가는 법을 알려 주겠네.',
+  'entities.quests.q_band_heart.completion':
+    '이 오색 균열의 핵을 들여다보게. 저 안에 우리 초원이 보이지? 각인사가 만든 S등급 균열 받침과 함께 반지에 벼려 넣게. 어디로 가든 균열 걷기로 우리 곁에 돌아올 수 있을 걸세.',
+  'entities.quests.q_band_heart.objectives.0.label': 'S등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_c.title': '잃어버린 것',
+  'entities.quests.q_band_recover_c.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. C등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 5개를 내 화로로 가져오게. 새로 만든 반지는 C등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_c.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 5개가 필요하네.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'C등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_b.title': '잃어버린 것',
+  'entities.quests.q_band_recover_b.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. B등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 10개를 내 화로로 가져오게. 새로 만든 반지는 B등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_b.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 10개가 필요하네.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'B등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_a.title': '잃어버린 것',
+  'entities.quests.q_band_recover_a.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. A등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 15개를 내 화로로 가져오게. 새로 만든 반지는 A등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_a.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 15개가 필요하네.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'A등급 균열 경주에서 승리',
+  'entities.quests.q_band_recover_s.title': '잃어버린 것',
+  'entities.quests.q_band_recover_s.text':
+    '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. S등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 20개를 내 화로로 가져오게. 새로 만든 반지는 S등급이고 소켓은 비어 있으며 마법부여도 없네.',
+  'entities.quests.q_band_recover_s.completion':
+    '핵이 준비됐네. 새 반지 틀은 신중히 고르게. 새 반지는 그 틀의 품질과 솜씨를 그대로 물려받지. 화로에는 균열 정수 20개가 필요하네.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'S등급 균열 경주에서 승리',
 };

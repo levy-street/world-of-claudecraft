@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const fr_CA: EnTranslations = {
+  "riftwalk": {
+    "name": "Marche des failles",
+    "description": "Lancez Marche des failles pour retourner à la Forge de la Faille, au Pré du Guet, sur le Farshore. Gardez l'anneau équipé et restez hors de combat. Incantation de 10 s. Temps de recharge de 15 min."
+  },
   "referralCards": {
     "title": "Parrainer un ami",
     "subtitle": "Partez à l'aventure ensemble. Gagnez vos tampons.",
@@ -294,8 +298,8 @@ export const fr_CA: EnTranslations = {
         "description": "Entre directement dans l’arène de Nythraxis."
       },
       "raidreset": {
-        "label": "Réinitialiser le verrouillage de raid",
-        "description": "Efface les verrouillages de raid actuels."
+        "label": "Réinitialiser les verrouillages de butin de raid",
+        "description": "Efface les verrouillages de butin de raid actuels."
       },
       "bot": {
         "label": "Faire apparaître un bot social",
@@ -524,7 +528,7 @@ export const fr_CA: EnTranslations = {
       "delve": "Excursion",
       "delveTravel": "Entrez par l'entrée de l'excursion. Choisissez votre palier au tableau local ; la recherche automatique de groupe n'est pas disponible.",
       "dungeonTravel": "Découvrez les rencontres ci-dessous, puis choisissez un groupe ou rendez-vous à l'entrée.",
-      "raidTravel": "Rassemblez votre raid, consultez les rencontres et vérifiez votre verrouillage avant d'entrer.",
+      "raidTravel": "Rassemblez votre raid, consultez les rencontres et vérifiez votre verrouillage de butin avant d'entrer.",
       "soloTravel": "Une aventure en solo. Rendez-vous à l'entrée pour commencer.",
       "browseOnly": "Se rendre à l'entrée",
       "findGroup": "Trouver un groupe",
@@ -851,7 +855,7 @@ export const fr_CA: EnTranslations = {
       "seals": "Sceaux de lanterne : {count}",
       "resetIn": "Nouveaux contrats dans {time}",
       "resetSoon": "Nouveaux contrats à la prochaine réinitialisation hebdomadaire",
-      "contractsIntro": "Trois contrats par semaine, identiques pour chaque aventurier du royaume. Pas besoin de signer : menez-en un à terme et ses sceaux vont directement dans vos sacs, une fois par semaine.",
+      "contractsIntro": "Trois contrats par semaine, identiques pour chaque aventurier du royaume. Pas besoin de signer : menez-en un à terme et ses sceaux vous sont versés directement, une fois par semaine.",
       "kinds": {
         "boss": "Prime",
         "heroic": "Victoire héroïque",
@@ -900,7 +904,7 @@ export const fr_CA: EnTranslations = {
         "cardProgress": "{done}/{total} cette semaine",
         "rewardLine": "Récompense : {reward}",
         "stamp": "Scellé",
-        "sealsTip": "Les Sceaux de lanterne récompensent les contrats hebdomadaires du Hall de la Lanterne et ne se dépensent que chez Garrick Holt, l'intendant. Ils vous sont liés."
+        "sealsTip": "Les Sceaux de lanterne récompensent les contrats hebdomadaires du Hall de la Lanterne et ne se dépensent que chez Garrick Holt, l'intendant. Il s'agit d'une monnaie liée à vous, qui n'occupe aucune place dans vos sacs."
       },
       "shop": {
         "stockLabel": "Marchandises de Garrick Holt",
@@ -990,6 +994,32 @@ export const fr_CA: EnTranslations = {
       "promptStrikeLantern": "FRAPPEZ LA LANTERNE maintenant, {seconds}s",
       "promptLanternOut": "La lanterne est éteinte pendant {seconds}s : frappez avec votre propre arme",
       "promptCloserEffigy": "Approchez à portée du Contremaître de paille, à {yards} yards"
+    },
+    "extraAction": {
+      "label": "Action supplémentaire",
+      "tooltip": {
+        "rift_purify": "Canalisez pendant {seconds} s pour vider votre barre de Corruption abyssale, quand vous le voulez (il faut au moins {purifyMin}). La corruption lavée forme une flaque là où vous vous tenez pendant {poolSec} s et blesse et corrompt quiconque s'y trouve : choisissez donc bien votre place. Pendant la canalisation, vous ne pouvez ni attaquer ni lancer de sorts, et bouger ou être étourdi l'interrompt. La barre se remplit d'elle-même tout au long du combat, plus vite dans une flaque ; une fois pleine, elle reste pleine et se rompt en vous toutes les {rupturePulse} s jusqu'à ce que vous utilisiez Purification.",
+        "rift_heart_pass": "Lancez le Cœur gelé à l'allié ciblé à moins de {passRange} yards, ou à l'allié le plus proche si votre cible n'en est pas un. Sans allié à portée, il brise l'Écho gelé le plus proche (les deux se brisent), et sans écho non plus, vous le projetez sur Kaelvyr : il est étourdi pendant {hurlStun} s, perd {hurlPct}% de sa vie maximale, et le cœur vous revient {lodgeSec} s plus tard. Il ne peut pas être lancé durant les {passLock} premières secondes après l'avoir reçu. Chaque passe le rend plus froid pour de bon, et un cœur gardé trop longtemps se brise sur tout le monde.",
+        "rift_bone_claw": "Lacérez un renfort relevé à moins de {clawRange} yards (votre cible, sinon le plus proche) pour {clawPct}% de sa vie maximale. Si Ossenth est ciblé, ou si aucun renfort n'est à portée, c'est lui que vous lacérez pour {clawBossPct}% de sa vie maximale. Temps de recharge : {cooldown} s. Les autres attaques d'un squelette n'infligent aucun dégât.",
+        "rift_bone_wall": "Dressez un mur d'os autour de l'allié ciblé à moins de {wallRange} yards, ou du plus blessé : il absorbe des dégâts égaux à {wallPct}% de la vie maximale de cet allié pendant {wallSec} s. Temps de recharge : {cooldown} s.",
+        "rift_bone_burst": "Brisez vos propres os et retrouvez aussitôt votre forme vivante, où que vous soyez. Si l'Appeleur des tombes est à moins de {burstRange} yards, l'éclatement inflige aussi {burstPct}% de sa vie maximale ; plus loin, il ne fait que rompre la malédiction.",
+        "rift_heat_discharge": "Déversez toute votre Chaleur de la forge sur le Surveillant en une seule gerbe de feu : à pleine chaleur, elle inflige environ {heatSec} s de vos propres dégâts, moins à chaleur plus basse. Nécessite au moins {heatMin} de chaleur. La chaleur monte pendant que vous combattez et ajoute jusqu'à {heatPct}% à vos dégâts ; à {heatMax}, elle vous brûle pour {burnPct}% de votre vie maximale chaque seconde."
+      }
+    },
+    "boneForm": {
+      "title": "Forme squelettique",
+      "remaining": "La chair revient dans {seconds} s"
+    },
+    "riftDuel": {
+      "countdown": "Combat dans {seconds}",
+      "fight": "Combattez !",
+      "timer": "{seconds} s",
+      "winner": "{name} l'emporte !",
+      "winnerYou": "Vous l'emportez !",
+      "draw": "Match nul !",
+      "thrown": "Duel bâclé ! Tous deux Humiliés",
+      "hint": "Remportez le duel ou infligez plus de dégâts que votre rival en {seconds} s, et continuez d'utiliser vos techniques : si l'un de vous reste inactif, vous êtes tous deux Humiliés et Durgan devient plus fort. Le vainqueur obtient la Fureur du champion. Les deux récupèrent {heal}% de leur vie à la fin.",
+      "staminaAria": "{name} : {value} sur {max} d'endurance"
     },
     "vehicle": {
       "title": "Canon du poste de guet nord",
@@ -1947,7 +1977,8 @@ export const fr_CA: EnTranslations = {
       "nextTipsTitle": "Et maintenant ?",
       "nextTipQuestLog": "Ouvrez votre journal de quêtes ({key}) pour trouver votre prochaine tâche dans les environs.",
       "nextTipMap": "Consultez la carte du monde ({key}) pour voir où des quêtes vous attendent.",
-      "nextTipSocial": "Ouvrez la fenêtre Social ({key}) pour trouver un groupe en vue de combats plus difficiles."
+      "nextTipSocial": "Ouvrez la fenêtre Social ({key}) pour trouver un groupe en vue de combats plus difficiles.",
+      "nextTipChat": "Appuyez sur {key} pour discuter. Commencez un message par /p pour votre groupe ou par /general pour Général."
     },
     "bootcamp": {
       "title": "Premiers pas",
@@ -2234,7 +2265,7 @@ export const fr_CA: EnTranslations = {
       "demoteTo": "Rétrograder {name} à {rank}"
     },
     "raidLockout": {
-      "title": "Verrous de raid",
+      "title": "Verrouillages de butin de raid",
       "allReady": "Tous les raids prêts",
       "daysHours": "{d}j {h}h",
       "hoursMinutes": "{h}h {m}min",
@@ -2242,7 +2273,8 @@ export const fr_CA: EnTranslations = {
       "lessThanMinute": "<1min",
       "lockedToast": "Vous êtes verrouillé sur {raid}. Déverrouillage dans {time}.",
       "heroicName": "{name} héroïque",
-      "heroicLocked": "Vous êtes verrouillé sur {name} héroïque."
+      "heroicLocked": "Vous êtes verrouillé sur {name} héroïque.",
+      "helperEntry": "Vous détenez déjà le verrou de butin de cette expédition : vous pouvez aider et partager l'or, mais vous ne participerez pas aux jets pour les objets."
     },
     "practiceDps": {
       "title": "Mannequin d’entraînement",
@@ -2543,6 +2575,9 @@ export const fr_CA: EnTranslations = {
       "targetPrev": "Revenir à la cible précédente",
       "discord": "Discord",
       "bgFlag": "Champ de bataille : drapeau",
+      "extraAction": "Bouton d'action supplémentaire",
+      "extraAction2": "Bouton d'action supplémentaire 2",
+      "extraAction3": "Bouton d'action supplémentaire 3",
       "friendlyNameplates": "Basculer les plaques de nom amies",
       "sheathe": "Ranger/Dégainer l'arme",
       "hideInterface": "Masquer l'interface",
@@ -3616,12 +3651,23 @@ export const fr_CA: EnTranslations = {
       "hint": "Trouvez le terrain que cette carte montre, tenez-vous sur le X et utilisez la carte à nouveau pour creuser. Un butin enfoui s'ouvre pour vous et votre groupe.",
       "upgradeNote": "La redessiner en tant que carte {rarity} prend {inks} Encres du Cartographe (vous en tenez {held}). Les intendants des factions les vendent.",
       "upgradeMaxed": "Aucun cartographe ne pourrait mieux affiner cette carte.",
+      "followed": "Vous suivez cette carte. Son X se trouve dans {zone}.",
+      "setAside": "Vous avez mis cette carte de côté. Son X se trouve toujours dans {zone}.",
+      "switchWait": "Vous pourrez passer à une autre carte au trésor dans {time}.",
+      "restWait": "Vous devez vous reposer pendant {time} avant de partir pour une nouvelle chasse au trésor.",
+      "hoardOpenRefusal": "Votre dernier Butin enfoui est encore ouvert. Videz-le, ou attendez {time} qu'il se referme, avant de suivre une autre carte.",
+      "openHoardWait": "Votre dernier Butin enfoui est encore ouvert. Il se referme d'ici {time}.",
       "inkPickerTitle": "Sur quelle carte utiliser l'Encre de cartographe ?",
       "inkPickerHeld": "Vous possédez {held} d'Encre de cartographe.",
       "inkPickerRead": "En cours de suivi : sa croix se trouve en {zone}. La croix ne bouge pas.",
       "inkPickerUnread": "Non lue ({count} en votre possession)",
+      "inkPickerSetAside": "Mise de côté ({count} en votre possession). La carte redessinée ne conserve pas ce X.",
       "inkPickerCost": "Redessiner en {rarity} : {inks} d'encre",
       "inkPickerCancel": "Annuler",
+      "inkMapGone": "Vous ne possédez plus cette carte au trésor.",
+      "inkNoMapRead": "Lisez d'abord la carte au trésor que vous voulez redessiner.",
+      "inkMapMaxed": "Cette carte ne peut plus être améliorée.",
+      "inkShort": "Redessiner cette carte demande {inks} {item}.",
       "rarity": {
         "common": "Commun",
         "rare": "Rare",
@@ -3637,6 +3683,7 @@ export const fr_CA: EnTranslations = {
       "delveMark": "Marque de plongée",
       "wocToken": "Jeton WoC",
       "heroicMarkNote": "Donjons héroïques . à dépenser auprès de l'intendant héroïque",
+      "lanternSealNote": "Contrats hebdomadaires du Hall de la Lanterne . à dépenser auprès de l'intendant de guilde",
       "honorNote": "Champs de bataille, arène et quêtes mondiales",
       "delveMarkNote": "Plongées terminées",
       "wocTokenNote": "Solde du portefeuille lié",
@@ -3807,6 +3854,17 @@ export const fr_CA: EnTranslations = {
     "tips": {
       "joinChannels": "Conseil : tapez /join world ou /join lfg pour discuter avec les joueurs du monde entier."
     },
+    "chatHints": {
+      "joinedParty": "Vous avez rejoint un groupe. Commencez un message par /p, ou utilisez l'onglet de discussion Groupe, pour parler à votre groupe.",
+      "joinedGuild": "Vous avez rejoint une guilde. Commencez un message par /gu pour parler à votre guilde.",
+      "firstSay": "Astuce : les messages simples vont sur Dire, que seuls les joueurs proches voient. Commencez par /general pour parler sur Général ou par /p pour parler à votre groupe. Tapez /channels pour la liste complète.",
+      "switched": "Vous parlez désormais sur {channel}. Tapez /s pour revenir à Dire.",
+      "switchedSay": "Vous parlez désormais sur Dire (joueurs proches uniquement).",
+      "channelsTitle": "Canaux de discussion : commencez un message par la commande, ou choisissez un onglet de discussion.",
+      "channelsRow": "{channel} : {command}",
+      "channelsRowJoin": "{channel} : {join}, puis {command}",
+      "cannotSwitch": "Vous ne pouvez pas parler sur le canal {channel} pour le moment."
+    },
     "itemHeroicTag": "[HÉROÏQUE]",
     "itemHeroicLabel": "Héroïque",
     "itemSoulbound": "Lié à l’âme",
@@ -3825,6 +3883,8 @@ export const fr_CA: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Écho de grâce",
+      "echo": "{name} accumule {percent} % des points de vie que vous rendez en combat, jusqu’à {cap}. Toutes les {interval} s, soigne le membre du groupe ou du raid ayant le plus faible pourcentage de vie dans un rayon de {range} m, vous compris. Les soins inutilisés restent en réserve. Ce soin ne peut pas être critique ni déclencher d’autres effets. La réserve se vide quand vous quittez le combat, mourez ou retirez la masse.",
       "onMeleeHit": "Chance à l'impact ({chance}%) : {effect}",
       "onSpellDamage": "Chance sur vos sorts offensifs ({chance}%) : {effect}",
       "onHeal": "Chance sur vos soins ({chance}%) : {effect}",
@@ -4371,7 +4431,7 @@ export const fr_CA: EnTranslations = {
       "resetSameDifficulty": "Changez la difficulté du donjon avant de réinitialiser ces instances. Les instances vides se réinitialisent d'elles-mêmes après 5 minutes.",
       "resetLoot": "Vous ne pouvez pas réinitialiser les instances tant qu'il reste du butin à l'intérieur.",
       "resetConfirmTitle": "Réinitialiser toutes les instances ?",
-      "resetConfirmBody": "Cela abandonne vos instances vides pour que la prochaine partie reparte à neuf à la difficulté choisie. Les verrouillages ne changent pas. Tout joueur encore à l'intérieur ou butin non récupéré empêche la réinitialisation.",
+      "resetConfirmBody": "Cela abandonne vos instances vides pour que la prochaine partie reparte à neuf à la difficulté choisie. Les verrouillages de butin ne changent pas. Tout joueur encore à l'intérieur ou butin non récupéré empêche la réinitialisation.",
       "resetConfirm": "Réinitialiser les instances",
       "resetCooldown": "Les instances ne peuvent être réinitialisées qu’une fois toutes les 5 minutes.",
       "resetAlreadyFresh": "Vos instances sont déjà fraîches. Personne n'y est entré depuis la dernière réinitialisation.",
@@ -4698,6 +4758,7 @@ export const fr_CA: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Soins en réserve : {value} sur {cap}. Toutes les {interval} s, soigne le membre du groupe ou du raid ayant le plus faible pourcentage de vie dans un rayon de {range} m, vous compris.",
       "gourdlight": {
         "thatchbound": "Vieux Thatchgrin tire vos ficelles. Vous ne pouvez pas agir : il vous fait marcher vers votre allié le plus proche et le frapper toutes les {every} s pour {min} à {max} points de dégâts (jusqu’à {mult} fois plus contre un allié de niveau {level}). Prend fin prématurément si vous subissez des dégâts équivalents à {pct}% de votre maximum de points de vie ou si un allié dissipe cet effet (Magie)."
       },
@@ -4723,6 +4784,21 @@ export const fr_CA: EnTranslations = {
         "scoreWard": "Elle chante la partition : elle ne subit aucun dégât jusqu'à la fin. Marchez sur les dalles lunaires dans l'ordre où elles ont sonné avant la fin du couplet pour briser sa voix. Jouez à tour de rôle : après une note, attendez qu'un autre joueur joue la prochaine note juste. Un unique survivant peut terminer seul. Si le couplet se termine avant, Discordance inflige {min} à {max} dégâts de Givre ({heroicMin} à {heroicMax} en Héroïque) à tous les joueurs de la cour.",
         "brokenVoice": "Sa voix est brisée : elle subit {pct}% de dégâts supplémentaires jusqu'à la fin de cet effet.",
         "spentVoice": "Vous ne pouvez pas faire sonner une autre dalle lunaire tant qu'un autre joueur n'a pas joué la prochaine note juste. Marcher sur une dalle pendant cet effet ne réinitialise pas la réponse et ne vous blesse pas. Ne peut pas être dissipé. Prend fin quand vous êtes le seul joueur vivant de votre instance ou que la partition se termine."
+      },
+      "riftKit": {
+        "corruption": "Quand la barre se remplit, elle se rompt en vous et reste pleine, vous déchirant toutes les {pulse} s jusqu'à ce que vous soyez purifié. Appuyez sur Purification sur le bouton d'action supplémentaire et restez immobile pendant {channel} s pour vous en laver.",
+        "tether": "La foudre vous lie à une autre cible : vous vous déplacez {pct}% moins vite. Éloignez-vous d'au moins {yards} yards pour rompre le lien, sinon à son terme il entre en surcharge et vous frappe tous les deux.",
+        "champion": "Vous avez remporté le défi : vos dégâts contre le boss de la faille sont augmentés de {pct}%.",
+        "humbled": "Le défi a été bâclé : les dégâts que Durgan vous inflige sont augmentés de {pct}% pendant {seconds} s.",
+        "scorn": "Un duel bâclé a nourri son mépris : tous les dégâts infligés par Durgan sont augmentés de {pct}% jusqu'à la fin du combat. Chaque duel bâclé ajoute {per}%, jusqu'à {max}%.",
+        "riftFury": "La faille nourrit son maître : tous ses dégâts sont augmentés de {pct}%. Ils augmentent encore de {per}% toutes les {every} s.",
+        "riftFuryMax": "La faille nourrit son maître : tous ses dégâts sont augmentés de {pct}%, sa pleine puissance.",
+        "frozenHeart": "Un Cœur gelé vous glace chaque seconde. Passez-le à un allié à moins de {range} yards avec le bouton d'action supplémentaire (impossible durant les {lock} premières secondes après l'avoir reçu). Gardez-le plus de {hold} s et il se brise sur tout le monde.",
+        "skeleton": "Vous n'êtes plus qu'os pendant {seconds} s : vos sorts et attaques disparaissent et seule la barre d'os fonctionne. Griffez les renforts relevés, dressez un mur autour d'un allié, ou utilisez Éclatement pour y mettre fin aussitôt, où que vous soyez (il touche aussi l'Appeleur des tombes s'il est à portée).",
+        "skeletonDivide": "Votre moitié de la salle n'est plus qu'os pendant {seconds} s : vous seul pouvez blesser les Ombres sépulcrales, et vous ne pouvez pas blesser l'Appeleur des tombes. Griffez les ombres avant que les moitiés ne s'inversent, sinon chacune de celles qui restent le soigne.",
+        "boneWall": "Un mur d'os absorbe les dégâts que vous subissez.",
+        "silkSnare": "La soie colle à vous : vous vous déplacez {pct}% moins vite pendant {seconds} s. Zhyra bondit sur quiconque touche ses fils, alors enjambez-les avec prudence.",
+        "heat": "Chaleur de la forge {heat} sur {max} : vos dégâts sont augmentés de {pct}%. Déchargez-la avec le bouton d'action supplémentaire. À {max} de chaleur, elle vous brûle pour {burn}% de votre vie maximale chaque seconde."
       },
       "bastion": {
         "brineColumn": "Immobilisé dans une colonne d'eau de mer : vous subissez {min} à {max} points de dégâts de Nature toutes les {tick} s, pendant un maximum de {seconds} s. Interrompez ou étourdissez l'Acolyte lié aux marées pour la briser.",
@@ -5182,6 +5258,7 @@ export const fr_CA: EnTranslations = {
         "minimap": "Minicarte",
         "stanceBar": "Barre de posture",
         "shardpikeBar": "Barre de la Pique-éclat",
+        "extraAction": "Bouton d'action supplémentaire",
         "xpBar": "Barre d'XP",
         "chat": "Clavardage",
         "actionBarGroup": "Barres d'action",
@@ -5311,9 +5388,9 @@ export const fr_CA: EnTranslations = {
     },
     "riftForge": {
       "title": "Forge de la Faille",
-      "subtitle": "Bandes riftbound",
+      "subtitle": "Anneaux liés à la faille",
       "currency": "{name}: {count}",
-      "empty": "Pas de groupe Riftbound dans vos sacs. Un Rift classé en premier clair en obtient un.",
+      "empty": "Aucun anneau lié à la faille dans vos sacs. Le premier nettoyage d'une faille classée en procure un.",
       "wornHint": "Porté. Déséquipez-le pour le forger.",
       "upgradeBtn": "Mise à niveau vers le niveau d'objet {level} (essence {cost})",
       "upgradeMax": "Entièrement mis à niveau",
@@ -5325,9 +5402,9 @@ export const fr_CA: EnTranslations = {
       "noGems": "Pas de gemmes Rift dans vos sacs",
       "refused": "La forge a refusé. Placez-vous devant le Riftwright et réessayez.",
       "reason": {
-        "notFound": "Ce groupe n'est pas dans vos sacs.",
-        "notRiftGear": "Seule une bande Riftbound peut être forgée.",
-        "maxUpgrade": "Ce groupe est entièrement mis à niveau.",
+        "notFound": "Cet anneau n'est pas dans vos sacs.",
+        "notRiftGear": "Seul un anneau lié à la faille peut être forgé.",
+        "maxUpgrade": "Cet anneau est entièrement amélioré.",
         "insufficientEssence": "Pas assez d’essence du Rift.",
         "invalidGem": "Vous n'avez pas un tel joyau du Rift.",
         "dead": "Vous ne pouvez pas faire ça une fois mort.",
@@ -5337,6 +5414,92 @@ export const fr_CA: EnTranslations = {
         "upgrade": "{name} mis à niveau.",
         "socket": "J'ai inséré une gemme dans {name}.",
         "socketReplaced": "Enchâssé une gemme dans {name}; {gem} a été détruit."
+      },
+      "band": {
+        "heading": "Anneau forgé dans la faille",
+        "forgeIntro": "Forgez un Anneau forgé dans la faille à partir d'un Noyau de faille et d'une Monture d'anneau.",
+        "coreReady": "Noyau de faille : prêt",
+        "coreMissing": "Noyau de faille : manquant. Interrogez Maelis au sujet de votre quête.",
+        "frameMissing": "Monture d'anneau : manquante. Les joailliers la fabriquent.",
+        "frameOption": "{name}, emplacement de sac {slot}",
+        "frameOptionMasterwork": "{name}, emplacement de sac {slot}, chef-d'œuvre",
+        "framePickAria": "Monture d'anneau à utiliser",
+        "forgeBtn": "Forger l'anneau",
+        "recover": "Restaurez le rang {rank} avec {core}, une Monture d'anneau et {fee} Essence de faille.",
+        "reframeHeading": "Remplacer la Monture",
+        "markedFrame": "{quality}, chef-d'œuvre (+{amount} Endurance)",
+        "plainFrame": "{quality} (+{amount} Endurance)",
+        "frameCompare": "Monture actuelle : {old}. Remplacement : {next}.",
+        "frameKeeps": "Votre rang, vos gemmes et votre enchantement restent sur l'anneau.",
+        "loseMark": "Vous perdrez le bonus de chef-d'œuvre.",
+        "loseQuality": "Le remplacement est de qualité inférieure.",
+        "replace": "Remplacer la Monture ({fee} essence)",
+        "rank": "Rang {rank}",
+        "gemCap": "Accepte les gemmes jusqu'au rang {cap}",
+        "consumablesHint": "Chaque enchâssement consomme un Fermoir de chaton, chaque retrait un Sceau de libération.",
+        "socketMain": "Châsse principale",
+        "socketSecondary": "Châsse secondaire",
+        "socketEmpty": "Vide",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essence",
+        "insertPickAria": "Gemme à enchâsser",
+        "insertBtn": "Enchâsser",
+        "noFittingGems": "Aucune gemme adaptée dans vos sacs",
+        "removeBtn": "Retirer ({fee} essence)",
+        "rankUpLine": "Passer au rang {rank} : nécessite {core} et {setting}. Accepte les gemmes jusqu'au rang {cap}.",
+        "rankUpBtn": "Monter de rang",
+        "rankMax": "Rang maximal atteint",
+        "transmuteHeading": "Transmuter une gemme",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Gemme à transmuter",
+        "transmuteColourAria": "Couleur de transmutation",
+        "transmuteColourUnknown": "{colour} (patron non appris)",
+        "transmuteFee": "{fee} essence",
+        "transmuteBtn": "Transmuter",
+        "transmuteNone": "Aucune gemme de faille à transmuter dans vos sacs.",
+        "shopHeading": "Patrons de transmutation",
+        "patternPrice": "{price} essence",
+        "patternKnown": "Appris",
+        "buyBtn": "Acheter",
+        "colour": {
+          "amber": "Ambre",
+          "ivory": "Ivoire",
+          "violet": "Violet",
+          "golden": "Doré",
+          "onyx": "Onyx",
+          "crimson": "Cramoisi",
+          "azure": "Azur",
+          "verdant": "Vert"
+        },
+        "reason": {
+          "notFound": "Cet objet n'est pas dans vos sacs.",
+          "invalid": "La forge ne peut pas faire cela.",
+          "noBand": "Votre Anneau forgé dans la faille doit se trouver dans vos sacs.",
+          "hasBand": "Vous possédez déjà un Anneau forgé dans la faille.",
+          "noCore": "Il vous faut un Noyau de faille.",
+          "noFrame": "Il vous faut une Monture d'anneau.",
+          "socketFull": "Cette châsse contient déjà une gemme.",
+          "socketEmpty": "Cette châsse est vide.",
+          "wrongSocket": "Cette gemme ne convient pas à cette châsse.",
+          "gemRankCap": "Votre anneau ne peut pas encore accueillir une gemme de ce rang.",
+          "noGem": "Vous n'avez pas cette gemme.",
+          "noClasp": "Il vous faut un Fermoir de chaton.",
+          "noSigil": "Il vous faut un Sceau de libération.",
+          "noSetting": "Il vous faut la Sertissure de faille du rang suivant.",
+          "maxRank": "Votre anneau est déjà à son rang maximal.",
+          "badTransmute": "Cette gemme ne peut pas prendre cette couleur.",
+          "patternUnknown": "Vous n'avez pas appris ce patron de transmutation.",
+          "bagsFull": "Vos sacs sont pleins."
+        },
+        "done": {
+          "forge": "Vous avez forgé votre Anneau forgé dans la faille.",
+          "reframe": "Monture d'anneau remplacée.",
+          "insert": "{gem} enchâssée.",
+          "remove": "{gem} retirée. Elle est de retour dans vos sacs.",
+          "rankUp": "Votre anneau est désormais de rang {rank}.",
+          "transmute": "{gem} transmutée en {result}.",
+          "buyPattern": "{name} acheté."
+        }
       }
     },
     "lootQuality": {
@@ -5353,7 +5516,37 @@ export const fr_CA: EnTranslations = {
       "riftTier": "Objet de faille de rang {tier}",
       "riftUpgrade": "Amélioration de faille {level}/{max}",
       "riftSockets": "Gemmes de faille {used}/{total}",
-      "riftGemSocket": "Bonus de châsse pour un groupe Riftbound",
+      "riftGemSocket": "Bonus de châsse pour un anneau lié à la faille",
+      "bandOfTranscendence": "Anneau de Transcendance",
+      "riftforgedRank": "Anneau forgé dans la faille de rang {rank}",
+      "riftforgedGemCap": "Accepte les gemmes jusqu'au rang {rank}",
+      "riftforgedSocketEmptyMain": "Châsse principale vide",
+      "riftforgedSocketEmptySecondary": "Châsse secondaire vide",
+      "riftforgedSocketGem": "{gem} : {bonus}",
+      "riftforgedGemRank": "Gemme de faille de rang {rank}",
+      "riftforgedGemMainSocket": "S'adapte à une châsse principale",
+      "riftforgedGemSecondarySocket": "S'adapte à une châsse secondaire",
+      "riftforgedGemBandMin": "À enchâsser dans un Anneau forgé dans la faille de rang {rank} ou supérieur à la Forge de la Faille",
+      "riftforgedGemBandOnlyS": "À enchâsser dans un Anneau forgé dans la faille de rang S à la Forge de la Faille",
+      "riftforgedGemLegacyBand": "S'adapte aussi à un anneau lié à la faille pour le même bonus",
+      "riftforgedOnePerCharacter": "Un par personnage",
+      "riftforgedCoreUse": "À forger avec une Monture d'anneau à la Forge de la Faille pour créer un Anneau forgé dans la faille de rang {rank}",
+      "riftforgedCoreSource": "Accomplissez la quête de course de faille de rang {rank} pour Maelis afin d'obtenir ce Noyau.",
+      "riftforgedUpgradeCore": "À combiner avec {setting} à la Forge de la Faille pour élever votre anneau au rang {rank}.",
+      "riftforgedRecovery": "Pour restaurer un anneau de rang {rank} perdu, apportez ce Noyau, une Monture d'anneau et {fee} Essence de faille à la Forge.",
+      "riftforgedReplace": "Remplacez la Monture d'un anneau existant pour {fee} Essence de faille. La qualité comme la marque de chef-d'œuvre proviennent de la nouvelle Monture.",
+      "riftforgedNeedsCore": "Consomme aussi {core}, obtenu par la quête de Maelis.",
+      "riftforgedFrameUse": "À forger avec un Noyau de faille à la Forge de la Faille pour créer un Anneau forgé dans la faille de rang {rank}",
+      "riftforgedFrameCarry": "L'anneau conserve la marque de chef-d'œuvre et la qualité de cette Monture. Une marque de chef-d'œuvre ajoute {value} d'Endurance.",
+      "riftforgedSettingUse": "Élève votre Anneau forgé dans la faille du rang {from} au rang {to} à la Forge de la Faille",
+      "riftforgedSettingResult": "L'anneau gagne {value} d'Endurance, accepte les gemmes jusqu'au rang {cap} et conserve ses gemmes enchâssées",
+      "riftforgedClaspUse": "Utilisé pour enchâsser une gemme dans votre Anneau forgé dans la faille à la Forge de la Faille",
+      "riftforgedSigilUse": "Utilisé pour retirer une gemme de votre Anneau forgé dans la faille à la Forge de la Faille. La gemme retourne dans vos sacs.",
+      "riftforgedEssenceFee": "Chaque utilisation coûte aussi de {min} à {max} Essence de faille, selon le rang de la gemme",
+      "riftforgedPatternUse": "Utiliser : vous apprend à transmuter une gemme de faille en gemme de couleur {colour} du même rang à la Forge de la Faille",
+      "riftforgedPatternRequires": "Nécessite la Joaillerie pour être appris. Une fois appris, il fonctionne pour toujours.",
+      "riftforgedPatternNoLowRank": "Les gemmes de rang D et de rang C ne peuvent pas devenir {colour}",
+      "riftforgedTransmuteFee": "Chaque transmutation coûte de {min} à {max} Essence de faille, selon le rang de la gemme",
       "statEnchanted": "+{value} {stat} (Enchanté)",
       "enchantedFallback": "Enchanté",
       "partyTradeWindow": "Vous pouvez échanger cet objet aux joueurs qui ont partagé son butin pendant encore {time}. L'équiper met fin à la fenêtre d'échange.",
@@ -6446,6 +6639,7 @@ export const fr_CA: EnTranslations = {
       "toolEffectRechargeFull": "{effect} : charges déjà au maximum.",
       "toolEffectRechargeToolCapped": "Portez un meilleur outil de {profession} pour charger davantage {effect}.",
       "toolEffectRechargeMaterials": "Recharger {effect} nécessite {material} x{count}.",
+      "toolEffectRechargeLocked": "Recharger {effect} nécessite {material} x{count}, mais vos exemplaires sont verrouillés. Déverrouillez-les dans vos sacs.",
       "craftingProgress": "Vous êtes en train de fabriquer : {remaining} s sur {total} s restantes.",
       "disenchantingProgress": "Vous êtes en train de désenchanter : {remaining} s sur {total} s restantes.",
       "enchantingProgress": "Vous êtes en train d'enchanter : {remaining} s sur {total} s restantes.",
@@ -6701,7 +6895,7 @@ export const fr_CA: EnTranslations = {
       "sameEnchant": "Cet objet a déjà cet enchantement.",
       "notPerfected": "Seul un objet perfectionné peut recevoir cet enchantement.",
       "enchantSkillTooLow": "Votre compétence d’enchantement est trop faible pour cet enchantement.",
-      "riftGear": "Les groupes Riftbound prennent les gemmes Rift, pas les enchantements.",
+      "riftGear": "Les anneaux liés à la faille accueillent des gemmes de faille, pas des enchantements.",
       "replaceTag": "Remplace {enchant}",
       "sameEnchantTag": "Déjà appliqué",
       "plainTag": "Non enchanté",
@@ -6921,10 +7115,10 @@ export const fr_CA: EnTranslations = {
       "roleHealer": "Soigneur",
       "roleDps": "Dégâts",
       "freeRoles": "Tous les rôles bienvenus",
-      "lockoutDaily": "Verrouillage quotidien sur le boss final",
-      "lockoutWeekly": "Lock-out hebdomadaire sur chaque patron",
-      "lockoutNone": "Aucun verrouillage",
-      "lockedFor": "Verrouillé environ {minutes} min",
+      "lockoutDaily": "Verrouillage de butin quotidien sur le boss final",
+      "lockoutWeekly": "Verrouillage de butin hebdomadaire sur chaque boss",
+      "lockoutNone": "Aucun verrouillage de butin",
+      "lockedFor": "Butin verrouillé pendant environ {minutes} min",
       "attunement": "Harmonisation requise: {quest}",
       "heroicMarks": "Marques héroïques: {count} par joueur",
       "entrance": "Entrée: {zone}",
@@ -9690,6 +9884,7 @@ export const fr_CA: EnTranslations = {
       "frameGroups": "{trackers} peut regrouper les quêtes, les hauts faits, les failles, les plongées, les objectifs de collecte et le suivi du Reliquaire. {auras} peut regrouper les DoT de la cible et les six pistes d'auras. Activez l'un ou l'autre groupe dans les Paramètres des cadres, ou laissez-le désactivé pour déplacer chaque cadre séparément. {tot} inclut une barre de ressource. {focus} propose trois cibles déplaçables indépendamment : Maj+F1 à Maj+F3 les assignent ; Ctrl+F1 à Ctrl+F3 les sélectionnent. Faites glisser le compteur de dégâts ou de menace n'importe où en dehors de ses boutons pour le déplacer, et faites glisser ses bords pour le redimensionner, même quand les cadres sont verrouillés. Quand les cadres sont déverrouillés, Afficher ou masquer les cadres dispose de son propre menu groupé. Faites un clic droit sur un cadre déverrouillé pour Réinitialiser la taille ou accéder aux Options de cadre. Interface > Cadres contient aussi les Paramètres des cadres et les Options des cadres de groupe, repliables. Verrouiller la Cible de la cible sur la Cible garde ces cadres ensemble. Désactivez-le pour déplacer la Cible de la cible séparément ; le réactiver conserve la position séparée pour plus tard. Les cadres de focus assignés masquent leurs contrôles de configuration ; faites un clic droit et choisissez Retirer le focus pour les restaurer. L'incantation au survol fonctionne aussi sur les cadres de focus.",
       "framesGovernedTalkingHead": "Modifier les cadres desserre également le panneau de dialogue, qui diffuse la ligne parlée d'un PNJ lorsque ce PNJ est hors de votre vue; il porte sa puce nominative lorsqu'il est en vrac.",
       "framesGovernedShardpike": "Modifier les cadres déverrouille aussi la barre de la Pique-éclat, la courte rangée d'actions d'outil de quête qui apparaît près de vos barres d'action uniquement lorsque vous portez la Pique-éclat elle-même ; elle affiche son étiquette de nom quand elle est déverrouillée, pour pouvoir la placer avant le combat.",
+      "framesGovernedExtraAction": "Modifier les cadres déverrouille aussi le bouton d'action supplémentaire, ce grand bouton unique qu'un combat de boss peut vous confier pour une seule tâche (comme vous laver d'une malédiction mortelle) ; il n'apparaît au-dessus de votre barre d'incantation que tant que le combat l'accorde et porte son étiquette lorsqu'il est déverrouillé, afin que vous puissiez le placer là où vos mains se trouvent déjà avant l'engagement.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Modifier les cadres permet aussi de déplacer le médaillon de Dîme sombre et de Bombe de dîme du prêtre Ombre.",
       "framesGovernedResourceAndHill": "Activez Détacher la barre de ressource dans l’onglet Cadres pour que Modifier les cadres déverrouille aussi votre barre de ressource : votre mana, votre énergie ou votre rage peut ainsi être placé séparément, où vous le souhaitez. Largeur de la barre de ressource et Hauteur de la barre de ressource, dans ce même onglet, règlent sa taille. Modifier les cadres déverrouille aussi la barre du Roi de la colline ; Opacité du fond du Roi de la colline, dans cet onglet, estompe son panneau sans nuire à la lisibilité du texte.",
@@ -9908,8 +10103,8 @@ export const fr_CA: EnTranslations = {
       "renownDef": "Le score cumulé que totalisent vos hauts faits. Il ne fait que grimper, et le royaume en conserve les rangs sur le Classement.",
       "heroicTerm": "Héroïque",
       "heroicDef": "La version plus difficile d'un donjon ou du raid, calibrée pour les groupes de fin de partie bien équipés. Les boss héroïques lâchent un butin amélioré, et le boss final paie en Marques héroïques.",
-      "lockoutTerm": "Verrouillage",
-      "lockoutDef": "Un plafond quotidien sur les plus grosses récompenses répétables. Chaque donjon héroïque n'accorde qu'un nettoyage par jour, le raid suit le normal et l'héroïque séparément, et piller un boss de monde déclenche le vôtre. Une expédition à cinq joueurs déjà nettoyée reste ouverte à son propre groupe ; la porte verrouillée du raid ne se rouvre qu'à la réinitialisation.",
+      "lockoutTerm": "Verrouillage de butin",
+      "lockoutDef": "Un plafond sur la fréquence à laquelle les plus grosses récompenses répétables tombent pour vous. Chaque donjon héroïque vous accorde un nettoyage avec butin par jour, chaque raid suit le normal et l'héroïque séparément, et piller un boss de monde déclenche le vôtre. Un verrouillage de butin ne ferme jamais la porte : vous pouvez toujours rejoindre une sortie en tant qu'aide et obtenir le crédit de la victoire, sans lancer les dés pour aucun objet, et vous partagez l'or du boss final chaque fois que quelqu'un présent lors de cette victoire peut encore le piller.",
       "restedTerm": "Reposé",
       "restedDef": "L'expérience bonus que votre personnage met en réserve en se reposant à l'auberge, hors combat. Vos prochaines éliminations rapportent un surplus d'expérience jusqu'à épuisement de la réserve.",
       "petBarTerm": "Barre du familier",
@@ -10462,7 +10657,7 @@ export const fr_CA: EnTranslations = {
       "heroicHowBody": "Choisissez la difficulté avant que votre groupe ne réserve l'instance : tapez /dungeon heroic, ou choisissez Définir la difficulté du donjon dans le menu de votre propre portrait. Seul, vous la réglez vous-même ; en groupe, seul le chef le peut, et le choix vaut pour tout le monde et se verrouille à la porte, si bien qu'un parcours reste ce pour quoi il a été réservé.",
       "heroicRewardsTitle": "Marques héroïques et butin amélioré",
       "heroicRewardsBody": "Les boss héroïques lâchent le butin que vous connaissez, amélioré et marqué Héroïque sur l'infobulle, et le boss final de chaque parcours y ajoute des épiques introuvables ailleurs. Cette dernière victoire laisse aussi des Marques héroïques à chaque participant : une monnaie que l'on dépense chez le quartier-maître Vex à Highwatch, dont le comptoir est une étagère d'anneaux et de pendentifs que rien d'autre que la preuve des profondeurs héroïques ne peut acheter.",
-      "heroicLockoutBody": "Les donjons normaux se parcourent toute la journée. L'héroïque demande de la patience : la mort du boss final limite tous les participants à un seul passage héroïque de ce donjon par jour, et le raid tient un verrou quotidien pour chaque difficulté. Sur un royaume en ligne, tous les verrous quotidiens tombent ensemble à l'heure de réinitialisation nocturne propre au royaume, si bien qu'un passage pris juste avant cette heure et un autre juste après relèvent de deux jours différents ; jouez plutôt hors ligne dans votre navigateur et un verrou expire simplement un jour après votre propre victoire. Un parcours à cinq déjà bouclé reste ouvert à son propre groupe pour les courses de cadavre et le butin, personne n'est donc coupé de ce qu'il y a gagné. Le raid est plus strict : une fois que sa victoire vous a verrouillé, la porte reste close jusqu'à la réinitialisation, et le seul chemin de retour est une course de cadavre de quelqu'un tombé dans le passage même qui l'a verrouillé, un raideur vivant qui sort est donc sorti pour la journée. Ramassez vos prises avant de quitter l'arène. Chacun de ces verrous appartient au personnage qui l'a gagné, un passage sur votre personnage principal laisse donc vos autres personnages libres.",
+      "heroicLockoutBody": "Les donjons normaux se parcourent toute la journée. L'héroïque demande de la patience : la mort du boss final donne à tous les participants un verrouillage de butin sur ce donjon héroïque pour la journée, et chaque raid tient un verrouillage de butin pour chaque difficulté, quotidien ou hebdomadaire selon le raid. Sur un royaume en ligne, tous les verrouillages de butin quotidiens tombent ensemble à l'heure de réinitialisation nocturne propre au royaume, si bien qu'un passage pris juste avant cette heure et un autre juste après relèvent de deux jours différents ; jouez plutôt hors ligne dans votre navigateur et un verrouillage de butin expire simplement un jour après votre propre victoire. Un verrouillage de butin ne ferme jamais la porte. Retournez à l'intérieur avec n'importe quel groupe en tant qu'aide : vous combattez à ses côtés et la victoire vous est créditée, mais vous ne lancez les dés pour aucun objet tant que votre verrouillage n'est pas levé. Aidez un joueur qui peut encore piller à mener le parcours jusqu'à son boss final et vous partagez aussi l'or de cette victoire ; un groupe composé uniquement d'aides ne gagne rien à la victoire, et les objets qui tombent sont calibrés sur les joueurs qui peuvent encore lancer les dés pour les obtenir. Chacun de ces verrouillages de butin appartient au personnage qui l'a gagné, un passage sur votre personnage principal laisse donc vos autres personnages libres.",
       "resetTitle": "Réinitialiser vos instances",
       "resetBody": "Les parties réservées vides persistent un moment avant de disparaître seules. Le chef de groupe peut les abandonner immédiatement : choisissez Réinitialiser toutes les instances dans le menu de son propre portrait ou saisissez /dungeon reset. La prochaine partie repart à neuf à votre difficulté actuelle. Changer de difficulté fait de même pour les parties de l'ancienne difficulté. Une réinitialisation n'est possible que si personne, vivant ou mort, ne reste à l'intérieur et si tous les cadavres ont été entièrement pillés. Elle ne raccourcit jamais un verrouillage : un donjon héroïque ou raid verrouillé le reste jusqu'à sa remise à zéro. Un court délai sépare les réinitialisations. Si vous arrivez à la porte avec la mauvaise difficulté, le jeu vous prévient avant le début. Le raid se réinitialise de la même façon, avec ses propres règles de verrouillage et de retour au cadavre. Un raid qui change de difficulté ignore le délai : un groupe qui a choisi le mauvais palier ou échoué en Héroïque peut revenir immédiatement, puisque son verrouillage limite déjà les répétitions.",
       "templeLoreTitle": "Le Temple noyé, un peu plus profond",
@@ -10496,9 +10691,9 @@ export const fr_CA: EnTranslations = {
       "raceHeading": "La course au premier scellement",
       "raceBody": "Chaque groupe du royaume peut attaquer la même faille en même temps, chacun dans sa propre copie, et seul le premier à abattre ce qui attend au fond la scelle. Quand un groupe l'emporte, le royaume entend son nom et son temps, et le passage se referme derrière lui. Perdre la course ne met pas fin à votre parcours : votre copie reste ouverte, ce qui attend au fond tombe quand même sous vos coups, et vous ressortez toujours par vos propres moyens. Ce que cela vous coûte, c'est tout ce que le scellement aurait rapporté. Le boss ne laisse rien pour le groupe arrivé second, si bien que ce que vous ramenez chez vous se limite à ce qu'ont lâché les monstres en chemin, rien de plus. Le Livre des hauts faits compte tout de même le nettoyage, puisque vous avez bel et bien abattu la chose. C'est la seule course du jeu que vous pouvez perdre sans jamais poser les yeux sur ceux qui vous ont devancé.",
       "rewardsHeading": "Ce que vous en ramenez",
-      "rewardsBody": "Sceller une faille, et non simplement y survivre, voilà ce qui rapporte. Faites tomber la faille en premier et elle paie comme le contenu instancié auquel son rang s'apparente, si bien que les rangs plus durs valent le parcours plus dur. Sceller met aussi un anneau lié à la faille entre les mains de tous ceux qui étaient présents, taillé pour le rôle de votre classe et personnel à vous, et laisse en prime de l'Essence de faille dans vos sacs, avec des gemmes de faille par-dessus aux rangs les plus durs. En plus du chemin du retour, ce qui attend au fond laisse une cachette scellée que votre groupe peut crocheter pour un butin supplémentaire, avec la même Voie du crocheteur que vous connaissez des coffres de plongée, si bien qu'un travail propre et patient paie mieux qu'une tentative précipitée. Rien de tout cela ne revient à un groupe arrivé second : une course perdue ne laisse que ce qu'ont lâché les monstres en chemin. Le Livre des hauts faits fait exception, et il compte votre nettoyage dans tous les cas, avec un haut fait pour avoir scellé votre première faille et un autre pour avoir vaincu une faille de rang S.",
+      "rewardsBody": "Sceller une faille, et non simplement y survivre, voilà ce qui rapporte. Faites tomber la faille en premier et elle paie comme le contenu instancié auquel son rang s'apparente, si bien que les rangs plus durs valent le parcours plus dur. Chaque vainqueur obtient de l'Essence de faille et une chance d'obtenir des gemmes de faille. Le boss laisse parfois sur sa dépouille un patron de transmutation ou une pièce de son trésor. En plus du chemin du retour, ce qui attend au fond laisse une cachette scellée que votre groupe peut crocheter pour un butin supplémentaire, avec la même Voie du crocheteur que vous connaissez des coffres de plongée, si bien qu'un travail propre et patient paie mieux qu'une tentative précipitée. Rien de tout cela ne revient à un groupe arrivé second : une course perdue ne laisse que ce qu'ont lâché les monstres en chemin. Le Livre des hauts faits fait exception, et il compte votre nettoyage dans tous les cas, avec un haut fait pour avoir scellé votre première faille et un autre pour avoir vaincu une faille de rang S.",
       "forgeHeading": "La Forge de la Faille",
-      "forgeBody": "Le groupe classé premier menthe claire n'est pas terminé lorsque vous le recevez. Riftwright Maelis, qui tient une forge dans Watch Meadow sur le Farshore, sur la rive de Gullhaven à côté du Breach Scholar, augmentera son niveau d'objet étape par étape et placera les gemmes colorées que les failles déposent dans ses emplacements, chaque couleur étant d'une valeur de combat. Un groupe complet prend une nouvelle gemme à la place de la plus ancienne, afin que vous puissiez la réaccorder plus tard. Tout cela est payé en Rift Essence et en gemmes Rift, la monnaie forgée qui tombe des boss du Rift et s'échange librement, afin qu'un ami puisse vous remettre l'essence qui vous manque. Enlevez le bracelet avant de le lui apporter: elle travaille sur ce qu'il y a dans vos sacs, et elle ne fait rien du tout si vous n'êtes pas à sa forge.",
+      "forgeBody": "Dès le niveau 20, parlez à Maelis, Charpentier de faille, au Pré du Guet sur le Rivage Lointain, en remontant la côte depuis Gullhaven. Acceptez sa quête, remportez une course de faille de rang C et revenez chercher un Noyau de faille. Apportez une Monture d'anneau fabriquée par un joaillier pour forger votre Anneau forgé dans la faille. Chaque amélioration nécessite un Noyau issu de la quête de course suivante et une Sertissure de faille correspondante fabriquée par un scribe. L'Anneau de Transcendance légendaire confère Marche des failles, qui vous ramène à la Forge. Maelis peut remplacer votre Monture ou vous aider à récupérer un anneau perdu à son ancien rang. Chaque anneau possède quatre châsses, deux pour des gemmes de caractéristiques principales et deux pour des gemmes de scores de combat. Les gemmes de faille s'obtiennent en remportant des courses de faille, en rangs allant de Fêlée à Transcendante, et s'échangent librement. Enchâsser une gemme consomme un Fermoir de chaton et la retirer consomme un Sceau de libération, avec des frais en Essence de faille qui dépendent du rang de la gemme. Une fois que vous avez appris un patron de transmutation, elle peut changer une gemme en la couleur de ce patron. Un anneau n'appartient qu'à vous, un seul par personnage. Les anciens anneaux liés à la faille fonctionnent toujours et acceptent toujours les trois gemmes d'origine. Retirez l'anneau avant de le lui apporter : elle travaille sur ce qu'il y a dans vos sacs, et elle ne fait rien du tout si vous ne vous tenez pas à sa forge.",
       "trackerHeading": "Le suivi à l'écran",
       "trackerBody": "Pendant que vous êtes à l'intérieur, une petite bande sur votre écran vous garde repéré : à quel étage vous êtes, sur combien au total, et un compte à rebours en direct. Lisez ce compte à rebours avec attention, car ce n'est pas votre parcours qui s'épuise. C'est l'entrée retour vers le monde qui se referme. Une fois entré, votre groupe joue la faille à son propre rythme, aussi longtemps qu'il le faut, mais quand cette horloge atteint zéro, le passage disparaît pour tout le monde, alors réfléchissez à deux fois avant de ressortir près de la fin."
     },
@@ -10816,7 +11011,7 @@ export const fr_CA: EnTranslations = {
       "uniqueTitle": "Unique-équipé : un seul légendaire de chaque sorte",
       "uniqueBody": "Les objets légendaires sont unique-équipés : votre personnage ne peut porter qu'un seul exemplaire d'un légendaire donné à la fois, et sa version héroïque compte comme le même objet. Un second exemplaire peut voyager dans vos sacs, en banque ou sur le marché, mais tenter de porter les deux à la fois est refusé, et l'infobulle porte une étiquette dorée Unique-équipé afin que vous connaissiez la règle avant de bâtir une stratégie autour de deux exemplaires.",
       "masterwroughtTitle": "Forgé de maître : le sommet de l’artisanat",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "Le meilleur équipement fabriqué porte une étiquette dorée Équipé unique : forgé de maître dans son infobulle. Ces pièces sont le sommet des métiers d'artisanat, créées par des maîtres artisans à partir de matériaux rares et échangées librement sur le marché, et elles soutiennent la comparaison avec les trésors des donjons les plus profonds. L'étiquette est une règle commune à toute la famille : un personnage peut porter au plus deux pièces forgées de maître à la fois, quel que soit le métier dont elles proviennent, alors choisissez les deux emplacements où elles servent le mieux votre build.",
       "masterwroughtBodyLegendary": "L’équipement fabriqué le plus prestigieux porte sur son infobulle la mention dorée « Unique équipé : Forgé de maître ». Ces pièces sont le sommet des professions d’artisanat, fabriquées par des maîtres avec des matériaux rares et échangées librement sur le marché. La mention suit une règle familiale : un personnage peut porter au maximum deux pièces forgées de maître, quelles que soient leurs professions d’origine. Choisissez les deux emplacements les plus utiles à votre configuration. Au sommet de la famille, un porteur qui a perfectionné une pièce forgée de maître peut la promouvoir en légendaire et lui donner le nom de son choix ; un personnage ne peut porter qu’une seule pièce forgée de maître légendaire parmi ces deux pièces.",
       "setsTitle": "Tenues et bonus de tenue",
       "setsBody": "Certaines armures viennent en familles assorties, plusieurs pièces taillées pour paraître et combattre comme un tout. Portez assez de pièces d'une famille à la fois et l'ensemble s'éveille, accordant des bonus par-dessus les statistiques propres à chaque pièce, et plus vous en portez, plus il est fort. Quelques-unes de ces familles apparaissent comme butin convoité pendant que vous montez, et les plus grandes viennent du contenu de groupe le plus rude, près du niveau maximum, chasser un ensemble complet est donc un objectif de fin de jeu classique. Le combat entre joueurs a ses propres familles assorties, achetées pièce par pièce avec de l'Honneur ; elles s'éveillent à d'autres nombres de pièces que les familles de butin, et leurs bonus ne répondent que lorsque l'adversaire est un autre joueur.",
@@ -10840,7 +11035,7 @@ export const fr_CA: EnTranslations = {
       "bagsSort": "Quand le sac devient encombré, le bouton Trier dans la fenêtre des sacs le range en une seule pression. Les piles partielles d'un même objet sont fusionnées, et tout est réorganisé dans un ordre lisible : armes et armures d'abord, puis sacs, consommables, outils et montures, puis matériaux d'artisanat, chaque qualité fine posée à côté de sa version ordinaire, puis les objets de quête, et les rebuts de qualité Médiocre en dernier pour que vous voyiez d'un coup d'œil quoi vendre. Rien n'est jamais créé ni perdu, seulement réarrangé, alors c'est toujours sûr d'appuyer dessus.",
       "requiredLevelBody": "Certaines pièces portent aussi un niveau requis, indiqué sur l'infobulle. Vous pouvez ramasser, acheter ou vous voir remettre une telle pièce à n'importe quel niveau, mais vous ne pourrez la porter qu'une fois ce niveau atteint. L'exigence dépend de la provenance de la pièce plutôt que de sa seule couleur, si bien qu'une rare gagnée à votre propre niveau se porte généralement tout de suite, tandis qu'un legs venu de bien plus haut attend dans vos sacs que vous rattrapiez votre retard.",
       "sourcesHonor": "L'Honneur est ce que rapporte le combat contre d'autres joueurs, et les intendants de l'honneur, FURIE à Eastbrook et le Maréchal de guerre Draven Kole à Highwatch, tiennent les réserves de Guerre que l'Honneur seul permet d'acheter : des familles d'armure entières, des bijoux et des armes qu'aucun marchand ordinaire ne propose. La page Arène et JcJ détaille comment l'Honneur lui-même s'acquiert.",
-      "sourcesRifts": "Les failles ajoutent une source supplémentaire une fois au niveau plafond, et une faille est une course : le groupe qui la nettoie le premier remporte ses récompenses. Ce premier nettoyage verse de l'équipement en plus de tout ce que la sortie laisse par ailleurs, y compris un anneau lié à la faille taillé pour votre rôle de classe, un anneau que vous ne trouverez nulle part ailleurs dans le monde. Un groupe qui termine second achève quand même sa propre sortie et en garde le crédit ; ce qu'il perd, ce sont les récompenses du premier nettoyage. La page sur les failles détaille la course elle-même.",
+      "sourcesRifts": "Les failles ajoutent une source supplémentaire une fois au niveau plafond, et une faille est une course : le groupe qui la nettoie le premier remporte ses récompenses. Acceptez une épreuve de Maelis, Charpentier de faille, avant la course. Gagnez au rang requis et retournez la voir pour obtenir un Noyau qui forge ou améliore votre Anneau forgé dans la faille. Un groupe qui termine second achève quand même sa propre sortie et en garde le crédit ; ce qu'il perd, ce sont les récompenses du premier nettoyage. La page sur les failles détaille la course elle-même.",
       "bindOnTradeBody": "Une version plus douce de la même idée existe aussi : certaines choses se lient à l'échange, ce qui veut dire qu'elles ne peuvent changer de mains qu'une seule fois et appartiennent ensuite à qui les a reçues. Une pièce fabriquée sur commande se lie quand l'artisan la remet. Un exemplaire soumis à cette règle ne circule jamais sur le marché ni par la poste, qui sont tous deux anonymes ; il passe de main en main face à face ou pas du tout, et une fois qu'il est passé, il est lié. L'infobulle indique quelle règle suit une pièce, alors vérifiez avant de prévoir de la revendre.",
       "cosmeticsWeapons": "Les apparences d'armes forment une troisième catégorie, et elles changent ce que vous portez plutôt que qui le porte. Une apparence repeint un type d'arme, si bien que le look suit quelle que soit l'épée, le bâton ou l'arc que vous avez équipé, et elle ne touche jamais aux caractéristiques, à l'allonge ou à la vitesse de l'arme. Les apparences se débloquent pour tout votre compte plutôt que pour un seul personnage, et elles arrivent en collections avec des paliers de rareté comme tout le reste. Elles sont proposées dans les collections saisonnières de l'Armurerie plutôt que trouvées dans le monde, et c'est aussi dans l'Armurerie que vous les définissez, une par type d'arme, plutôt que depuis la rangée d'allure. Tous ceux qui se tiennent près de vous voient l'apparence que vous portez.",
       "soulboundBodyBound": "Quelques récompenses spéciales sont liées à l'âme, attachées à votre personnage dès l'instant où vous les gagnez. Un objet lié à l'âme ne peut être échangé, envoyé par courrier, vendu à un marchand ni mis en vente sur le marché ; il est à vous et à vous seul. Cela protège les jetons de récompense comme les Marques héroïques, et cela couvre aussi chaque pièce d'équipement de Guerre achetée avec de l'Honneur, si bien qu'un équipement de joueur contre joueur n'est porté que par le personnage qui l'a mérité. La plupart de l'équipement que vous remportez dans le monde reste libre d'être échangé, vendu ou partagé."
@@ -10881,9 +11076,9 @@ export const fr_CA: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Trois matériaux partagés alimentent la chaîne. Le cœur de la Chute-du-wyrm est échangeable : chaque victoire finale des contenus les plus profonds en donne 1 à 3 par personnage crédité, une fois par source et par jour ; les failles les plus élevées donnent leur quantité fixe et le quartier-maître héroïque en vend un pour 12 marques héroïques. L’essence fracturée est liée à l’âme et ne vient que du désassemblage d’une pièce épique gagnée en raid, qui produit exactement une essence. La braise de créateur est aussi liée à l’âme : une par semaine et par personnage, accordée à la première fin de contenu admissible de la semaine ; une semaine manquée n’est pas perdue.",
       "perfectingHeading": "Perfectionnement et promotion orange",
-      "crucibleCollectionsBody": "Chacune des onze collections du Creuset propose des pièces de torse, de taille et de pieds dans son profil d’armure et de rôle propre. Deux pièces activent leur unique bonus d’ensemble, même avant le Perfectionnement ; il n’existe aucun bonus à trois pièces. Chaque objet commence au niveau d’objet 35 et coûte 3 cœurs de la Dernière Flamme ainsi que des matériaux de récolte ordinaires de haute qualité, soit six cœurs par paire avant l’achat facultatif du manuel. Aucun cœur de la Chute-du-wyrm, intermédiaire quotidien ou braise de créateur n’est requis pour la fabrication de base. Au rang 4, le Perfectionnement augmente le budget de statistiques principales jusqu’au niveau d’objet 38. Le Perfectionnement suit toujours sa propre progression hebdomadaire de braises, indépendamment de l’obtention et du port de l’équipement de base.\n\nVous pouvez échanger les rangs de Perfectionnement entre deux exemplaires de la même collection à la station d’artisanat appropriée, avec 125 de compétence, vivant, immobile et hors combat. Les rangs sont échangés, jamais dupliqués, et chaque emplacement applique son propre bonus de statistiques perfectionné. L’échange ne coûte ni matériau ni temps de recharge. Les deux exemplaires se lient à vous ; leurs noms individuels, leurs enchantements et leurs marques d’artisan restent sur leurs objets d’origine.",
+      "crucibleCollectionsBody": "Chacune des onze collections du Creuset propose des pièces de torse, de taille et de pieds dans son profil d’armure et de rôle propre. Deux pièces activent leur unique bonus d’ensemble, même avant le Perfectionnement ; il n’existe aucun bonus à trois pièces. Chaque objet commence au niveau d’objet 35 et coûte 3 cœurs de la Dernière Flamme ainsi que des matériaux de récolte ordinaires de haute qualité, soit six cœurs par paire avant l’achat facultatif du manuel. Aucun cœur de la Chute-du-wyrm, intermédiaire quotidien ou braise de créateur n’est requis pour la fabrication de base. Au rang 4, le Perfectionnement élève la pièce entière au niveau d’objet 41 : ses statistiques principales, ses scores, son armure et sa puissance des sorts ou des soins progressent tous jusqu’à ce niveau d’objet. Le Perfectionnement suit toujours sa propre progression hebdomadaire de braises, indépendamment de l’obtention et du port de l’équipement de base.\n\nVous pouvez échanger les rangs de Perfectionnement entre deux exemplaires de la même collection à la station d’artisanat appropriée, avec 125 de compétence, vivant, immobile et hors combat. Les rangs sont échangés, jamais dupliqués, et chaque emplacement applique son propre bonus de statistiques perfectionné. L’échange ne coûte ni matériau ni temps de recharge. Les deux exemplaires se lient à vous ; leurs noms individuels, leurs enchantements et leurs marques d’artisan restent sur leurs objets d’origine.",
       "perfectingBody": "Une pièce d’apogée terminée n’a pas fini son histoire. Son propriétaire, avec 125 de compétence dans le métier qui l’a fabriquée, peut la faire monter à travers quatre rangs de Perfectionnement. Chaque tentative consomme une braise de créateur, une essence fracturée et une monture de verre prismatique, et réussit quatre fois sur cinq. Un échec coûte les matériaux et rien d’autre : la pièce n’est jamais endommagée ni rétrogradée. La première tentative lie la pièce à la personne qui la perfectionne ; une copie destinée à la vente doit donc être vendue avant le début du travail. Une pièce perfectionnée reçoit un bonus de statistiques par rapport à sa base, et le Perfectionnement est exactement ce qu’attend l’Infusion lumineuse, le seul enchantement marqué Réservé aux pièces perfectionnées sur la page Enchantement.\n\nLa progression peut commencer avec un rang déjà gagné. Un déclenchement de chef-d’œuvre sur une fabrication d’apogée ne peut pas terminer la pièce à une qualité supérieure, puisque l’apogée se trouve déjà au sommet de l’échelle. Il donne donc cette avance : la pièce quitte l’établi au premier rang de Perfectionnement, avec trois rangs à parcourir plutôt que quatre. C’est le même jet et les mêmes chances que ceux publiés dans la section Chefs-d’œuvre de chaque page de métier, dépensés pour un rang plutôt que pour une qualité.",
-      "promotionBody": "La dernière étape est la promotion orange, but de l’acte de création. Apportez une pièce perfectionnée et un acte de création, commande d’inscription à 125, pour promouvoir la copie en légendaire sous le nom de votre choix. La promotion est déterministe, les statistiques ne changent pas et seul le nom et la couleur évoluent. L’acte est échangeable ; la limite familiale autorise au maximum une pièce forgée de maître légendaire parmi les deux portées.",
+      "promotionBody": "La dernière étape est la promotion orange, but de l’acte de création. Apportez une pièce perfectionnée et un acte de création, commande d’inscription à 125, pour promouvoir la copie en légendaire sous le nom de votre choix. La promotion est déterministe, les statistiques ne changent pas et seul le nom et la couleur évoluent. L’acte est échangeable, si bien que le scribe et le porteur n’ont jamais besoin d’être la même personne, et les deux pièces forgées de maître d’un personnage peuvent toutes deux être des légendes nommées.",
       "stationsHeading": "Stations et les trois camps de base",
       "stationsBody": "Six stations spécialisées servent les neuf métiers liés à une station, répartis dans les trois villes principales. Eastbrook possède la forge, partagée par le travail des armes, l’armurerie et la joaillerie, les cuisines, le métier à tisser et les toolworks ; Fenbridge possède la tannerie ; Highwatch possède l’apothicairerie, partagée par l’alchimie et l’inscription. Chaque station a un maître résident qui enseigne les recettes, affiche les commandes et propose le service de déliaison.\n\nLe rayon de travail est de 20 mètres, approximativement la cour de la station elle-même : vous fabriquez debout à l’enclume plutôt qu’à l’autre bout de la ville. Seul l’enchantement n’a pas de station ; il fonctionne partout par conception.",
       "deedsHeading": "Les hauts faits qui gardent la mémoire du chemin",
@@ -14457,11 +14652,13 @@ export const fr_CA: EnTranslations = {
       "hoardStepBack": "Vous remontez par l'entrée du trésor.",
       "hoardNotYours": "Ce trésor a été déterré par un autre groupe.",
       "hoardEntrantsFull": "Ce trésor a déjà admis cinq aventuriers.",
+      "riftOccupancyFull": "Cette faille ne peut accueillir que cinq aventuriers à la fois.",
       "portalOpens": "Une faille de rang {tier} se déchire dans {zone} !",
       "portalSealed": "La faille de rang {tier} dans {zone} a été scellée.",
       "portalCollapses": "La faille de rang {tier} dans {zone} s'effondre.",
       "lootRecoveryNotice": "L'entrée de la faille tiendra encore un moment : si votre groupe venait à tomber, vous pourrez toujours revenir à pied chercher ce que vous avez gagné.",
       "levelGate": "Seuls les aventuriers de niveau {level} ou plus peuvent entrer dans cette faille.",
+      "pvpCombatEntry": "Vous ne pouvez pas entrer dans une faille tant que vous combattez d'autres joueurs.",
       "deadEntry": "Vous ne pouvez pas entrer dans une faille tant que vous êtes mort.",
       "deadEntryCombat": "Votre groupe est encore en combat. Les morts peuvent entrer à nouveau une fois le combat terminé.",
       "iceGoalLit": "Le sceau de givre s'embrase. Le passage frémit.",
@@ -14481,6 +14678,14 @@ export const fr_CA: EnTranslations = {
       "forgeEnchanted": "Enchantement de faille terminé pour {name}.",
       "forgeSocketed": "Gemme de faille sertie pour {name}.",
       "forgeGemReplaced": "Gemme de faille remplacée pour {name}: {gem} détruit.",
+      "bandForged": "Anneau de faille forgé : {name}.",
+      "bandGemInserted": "Gemme de faille enchâssée dans {name} : {gem}.",
+      "bandGemRemoved": "Gemme de faille retirée de {name} : {gem}.",
+      "bandRankUp": "Anneau de faille amélioré : {name} est désormais de rang {rank}.",
+      "bandGemTransmuted": "Gemme de faille transmutée : {gem} en {result}.",
+      "bandPatternBought": "Patron de faille acheté : {name}.",
+      "bandPatternLearned": "Patron de transmutation de faille appris : {name}.",
+      "spoilsMailed": "Vos sacs étaient pleins, les corbeaux ont donc porté votre butin de faille à votre boîte aux lettres.",
       "detonateGlacialGrave": "La Tombe glaciale explose !",
       "detonateAbsoluteZero": "Zéro absolu se déchaîne !",
       "detonateMagmaWell": "Le Puits de magma jaillit !",
@@ -14641,6 +14846,87 @@ export const fr_CA: EnTranslations = {
           "sanctum": "Sanctuaire",
           "rift": "Faille"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Miroir de soi",
+          "reflectionCollapse": "Effondrement du reflet",
+          "reflectionBlow": "Coup reflété",
+          "voidShards": "Éclats du Vide",
+          "tether": "Lien de foudre",
+          "tetherOverload": "Surcharge du lien",
+          "undertowWave": "Vague déferlante",
+          "corruption": "Corruption abyssale",
+          "corruptionDetonate": "Rupture abyssale",
+          "purify": "Purification",
+          "duel": "Défi de Brise-faille",
+          "champion": "Fureur du champion",
+          "humbled": "Humilié",
+          "scorn": "Mépris de Durgan",
+          "softEnrage": "Fureur de la faille",
+          "heart": "Cœur gelé",
+          "heartShatter": "Bris du cœur",
+          "heartPass": "Passer le cœur",
+          "rimeBreath": "Souffle de givre",
+          "rimeNova": "Nova de givre",
+          "echo": "Écho gelé",
+          "ambush": "Embuscade du plafond",
+          "ambushSplash": "Éclaboussure de venin",
+          "threads": "Piège de soie",
+          "pounce": "Bond soyeux",
+          "skeleton": "Malédiction squelettique",
+          "boneClaw": "Griffe",
+          "boneWall": "Mur d'os",
+          "boneBurst": "Éclatement",
+          "divide": "Fracture sépulcrale",
+          "divideSkeleton": "Os sans repos",
+          "heat": "Chaleur de la forge",
+          "discharge": "Décharge de chaleur",
+          "overheat": "Surchauffe",
+          "eruption": "Éruption de la forge",
+          "emberRain": "Grêle de cendres",
+          "forgeBlast": "Déflagration de la forge",
+          "charge": "Charge de Brise-faille",
+          "dazed": "Hébété",
+          "skyStrike": "Chute céleste",
+          "corruptionPool": "Flaque corrompue",
+          "tentacle": "Fouet abyssal",
+          "heartHurl": "Cœur projeté"
+        },
+        "yell": {
+          "tideUndertow": "Les profondeurs vous ramènent chez vous !",
+          "tideCorruption": "L'abîme suppure en vous.",
+          "stormTether": "Liés par la tempête !",
+          "arcaneReflections": "Affrontez le vide qui est en vous.",
+          "bruteDuel": "Vous deux ! Battez-vous pour mon amusement !",
+          "bruteChampion": "Ha ! Un champion digne de ce nom. Approche, alors !",
+          "frostHeart": "Portez mon cœur, si vous supportez le froid.",
+          "venomAmbush": "Levez les yeux, petites mouches.",
+          "venomThreads": "Gare à la soie.",
+          "necroSkeleton": "Débarrassez-vous de cette chair encombrante.",
+          "necroDivide": "La moitié d'entre vous m'appartient déjà.",
+          "emberEruption": "Le sol de la forge se brise !",
+          "bruteCharge": "Nulle part où fuir !",
+          "bruteDazed": "Graah ! Ma tête !",
+          "bruteSolo": "Un seul d'entre vous ? Personne à vous opposer. Dommage.",
+          "emberRain": "À l'abri, ou brûlez !",
+          "bruteScorn": "Lâches ! Vous me faites perdre mon temps."
+        },
+        "log": {
+          "corruptionMarked": "La Corruption abyssale s'infiltre en vous. Purifiez-la avant qu'elle ne se rompe !",
+          "reflectionGroup": "Votre reflet sort du Vide à vos côtés. Il ne subit que la moitié de vos dégâts : échangez vos cibles avec vos alliés !",
+          "reflectionSolo": "Votre reflet sort du Vide à vos côtés. Abattez-le avant qu'il ne s'effondre en vous !",
+          "duelDraw": "Le défi se termine sur un match nul.",
+          "duelWon": "Vous remportez le défi ! La Fureur du champion brûle en vous.",
+          "softEnrage": "La faille nourrit son maître. La Fureur de la faille grandit !",
+          "heartCarried": "Un Cœur gelé bat dans votre poitrine. Passez-le avant qu'il ne se brise !",
+          "skeletonCursed": "Votre chair se détache. Utilisez votre barre d'os : Griffe sur les renforts, Mur d'os sur un allié, ou Éclatement sur lui.",
+          "shadesMend": "Les Ombres sépulcrales s'enfoncent dans Ossenth et réparent ses os.",
+          "corruptionRupture": "L'abîme se rompt en vous ! Purifiez-vous maintenant ou il continuera de vous déchirer.",
+          "duelSolo": "Le Défi de Brise-faille nécessite deux joueurs dans la salle. Seul, vous êtes épargné par le duel.",
+          "duelThrown": "Un duel bâclé ! Vous êtes tous deux Humiliés, et le mépris de Durgan grandit."
+        },
+        "reflectionOf": "Reflet de {name}"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const fr_CA: EnTranslations = {
       "dungeons": "Conseil : tentez un donjon en difficulté héroïque lorsque votre équipement dépasse la difficulté normale afin de livrer un combat plus exigeant et plus gratifiant.",
       "market": "Conseil : le Marché mondial vous permet d’acheter et de vendre auprès des joueurs de tout le royaume.",
       "guilds": "Conseil : rejoindre une guilde vous donne accès à un canal de discussion privé et à une liste commune de ses membres.",
+      "chat": "Astuce : commencez un message par /p pour votre groupe, /general pour Général ou /gu pour votre guilde. Tapez /channels pour la liste complète.",
       "professions": "Conseil : vous pouvez apprendre des métiers de récolte et d’artisanat en parallèle de votre classe de combat.",
       "loadouts": "Conseil : enregistrez plusieurs configurations de talents pour changer de spécialisation sans dépenser vos points deux fois.",
       "pvp": "Conseil : défiez un autre joueur en duel amical ou rejoignez la file de l’arène du Colisée cendré pour mettre votre configuration à l’épreuve.",
@@ -15434,7 +15721,7 @@ export const fr_CA: EnTranslations = {
     "takeOver": "Prendre le contrôle",
     "inWorldHint": "Déjà en jeu. Déconnectez-vous ailleurs, ou prenez le contrôle.",
     "currentLocation": "Emplacement actuel : {zone}",
-    "lockouts": "Verrous ({count})",
+    "lockouts": "Verrouillages de butin ({count})",
     "lockoutRaids": "Raids",
     "lockoutDungeons": "Donjons",
     "lockoutWorldBosses": "Boss mondiaux",
@@ -17071,6 +17358,7 @@ export const fr_CA: EnTranslations = {
       "treasureMapLost": "Toutes les quêtes mondiales du jour sont complétées, mais votre inventaire n'a pas de place pour la carte au trésor.",
       "worldQuestRewardMailed": "Vos sacs sont pleins. Votre récompense a été envoyée dans votre boîte aux lettres : {items}.",
       "treasureMapRead": "Vous étudiez la {map}. Le X se trouve quelque part dans {zone}.",
+      "treasureMapSwitched": "Vous mettez votre autre carte de côté et suivez la {map}. Le X se trouve quelque part dans {zone}. Vous pourrez de nouveau changer de carte dans {time}.",
       "treasureMapUpgraded": "La carte est redessinée avec une encre plus fine : c'est désormais une {map}.",
       "treasureVaultOpened": "Le sol cède. Un butin enfoui s'ouvre devant vous.",
       "treasureVaultLooted": "Le butin contient {money} et {items}.",
@@ -17754,7 +18042,7 @@ export const fr_CA: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Aiguille de givre",
-        "description": "Conjurez un pic de glace massif en consumant 5 glaçons pour infliger {damage} points de dégâts de Givre et geler la cible sur place pendant 4 s. (Givre)"
+        "description": "Conjurez un pic de glace en consommant 5 glaçons pour infliger {damage} points de dégâts de Givre, geler la cible sur place pendant 4 s et lui appliquer Winter's Chill pendant 5 s : ses 2 prochains sorts compatibles entrants la traitent comme gelée, même si le gel ne prend pas. (Givre)"
       },
       "glacial_front": {
         "name": "Front glaciaire",
@@ -20598,7 +20886,7 @@ export const fr_CA: EnTranslations = {
         "name": "Coeur de la Faille"
       },
       "voidsong_dirk": {
-        "name": "Chant-du-Vide, dague du Voile déchiré"
+        "name": "Chant-du-Vide, grâce du Voile déchiré"
       },
       "wildheart_tuskblade": {
         "name": "Lame-défense du Wildheart"
@@ -24539,6 +24827,204 @@ export const fr_CA: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Plume de corbeau de la Veillée des courges"
       },
+      "riftforged_band": {
+        "name": "Anneau forgé dans la faille"
+      },
+      "rift_core": {
+        "name": "Noyau de faille"
+      },
+      "condensed_rift_core": {
+        "name": "Noyau de faille condensé"
+      },
+      "resonating_rift_core": {
+        "name": "Noyau de faille résonnant"
+      },
+      "prismatic_rift_core": {
+        "name": "Noyau de faille prismatique"
+      },
+      "riftforged_band_frame": {
+        "name": "Monture d'anneau"
+      },
+      "rift_setting_b": {
+        "name": "Sertissure de faille : rang B"
+      },
+      "rift_setting_a": {
+        "name": "Sertissure de faille : rang A"
+      },
+      "rift_setting_s": {
+        "name": "Sertissure de faille : rang S"
+      },
+      "bezel_clasp": {
+        "name": "Fermoir de chaton"
+      },
+      "releasing_sigil": {
+        "name": "Sceau de libération"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Patron : transmutation en ambre"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Patron : transmutation en ivoire"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Patron : transmutation en violet"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Patron : transmutation en doré"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Patron : transmutation en onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Patron : transmutation en cramoisi"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Patron : transmutation en azur"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Patron : transmutation en vert"
+      },
+      "rift_gem_amber_d": {
+        "name": "Gemme de faille ambre fêlée"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Gemme de faille ivoire fêlée"
+      },
+      "rift_gem_violet_d": {
+        "name": "Gemme de faille violette fêlée"
+      },
+      "rift_gem_golden_d": {
+        "name": "Gemme de faille dorée fêlée"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Gemme de faille onyx fêlée"
+      },
+      "rift_gem_amber_c": {
+        "name": "Gemme de faille ambre trouble"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Gemme de faille ivoire trouble"
+      },
+      "rift_gem_violet_c": {
+        "name": "Gemme de faille violette trouble"
+      },
+      "rift_gem_golden_c": {
+        "name": "Gemme de faille dorée trouble"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Gemme de faille onyx trouble"
+      },
+      "rift_gem_amber_b": {
+        "name": "Gemme de faille ambre brute"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Gemme de faille ivoire brute"
+      },
+      "rift_gem_violet_b": {
+        "name": "Gemme de faille violette brute"
+      },
+      "rift_gem_golden_b": {
+        "name": "Gemme de faille dorée brute"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Gemme de faille onyx brute"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Gemme de faille cramoisie brute"
+      },
+      "rift_gem_azure_b": {
+        "name": "Gemme de faille azur brute"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Gemme de faille verte brute"
+      },
+      "rift_gem_amber": {
+        "name": "Gemme de faille ambre"
+      },
+      "rift_gem_ivory": {
+        "name": "Gemme de faille ivoire"
+      },
+      "rift_gem_violet": {
+        "name": "Gemme de faille violette"
+      },
+      "rift_gem_golden": {
+        "name": "Gemme de faille dorée"
+      },
+      "rift_gem_onyx": {
+        "name": "Gemme de faille onyx"
+      },
+      "rift_gem_amber_s": {
+        "name": "Gemme de faille ambre exceptionnelle"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Gemme de faille ivoire exceptionnelle"
+      },
+      "rift_gem_violet_s": {
+        "name": "Gemme de faille violette exceptionnelle"
+      },
+      "rift_gem_golden_s": {
+        "name": "Gemme de faille dorée exceptionnelle"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Gemme de faille onyx exceptionnelle"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Gemme de faille cramoisie exceptionnelle"
+      },
+      "rift_gem_azure_s": {
+        "name": "Gemme de faille azur exceptionnelle"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Gemme de faille verte exceptionnelle"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Gemme de faille ambre magnifique"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Gemme de faille ivoire magnifique"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Gemme de faille violette magnifique"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Gemme de faille dorée magnifique"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Gemme de faille onyx magnifique"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Gemme de faille cramoisie magnifique"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Gemme de faille azur magnifique"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Gemme de faille verte magnifique"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Gemme de faille ambre transcendante"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Gemme de faille ivoire transcendante"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Gemme de faille violette transcendante"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Gemme de faille dorée transcendante"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Gemme de faille onyx transcendante"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Gemme de faille cramoisie transcendante"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Gemme de faille azur transcendante"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Gemme de faille verte transcendante"
+      },
       "membership_staff": {
         "name": "Bâton du changement"
       },
@@ -26161,6 +26647,9 @@ export const fr_CA: EnTranslations = {
       "rift_bonewalker": {
         "name": "Marche-os relevé"
       },
+      "rift_grave_shade": {
+        "name": "Ombre sépulcrale"
+      },
       "rift_frost_revenant": {
         "name": "Revenant lié au givre"
       },
@@ -26232,6 +26721,60 @@ export const fr_CA: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Gueule abyssale"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Reflet du Vide"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Reflet du Vide"
       },
       "glimmerwisp": {
         "name": "Feu follet scintillant"
@@ -27362,7 +27905,7 @@ export const fr_CA: EnTranslations = {
       "riftwright_maelis": {
         "name": "Charpentier de faille Maelis",
         "title": "Maître forgeron de la Faille",
-        "greeting": "Un groupe de Riftbound se souvient du break qui l'a fait, {className}. Apportez-moi le groupe et l'essence des pauses, et je lui apprendrai à se souvenir davantage."
+        "greeting": "Les brèches laissent derrière elles plus que des ruines, {className}. Dès le niveau 20, vous pouvez passer mes épreuves. Remportez la course à chaque rang et revenez chercher son Noyau. Commencez par une Monture d'anneau fabriquée par un joaillier. Chaque amélioration demande un Noyau et une Sertissure de faille fabriquée par un scribe. Ouvrez la Forge pour récupérer un Noyau manquant. Gardez l'anneau dans vos sacs pendant que je travaille."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Quartier-maître Vaelen",
@@ -29607,6 +30150,86 @@ export const fr_CA: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "Une fracture dans la réalité",
+        "text": "Tendez la main au-dessus de l'enclume, {playerName}. Vous sentez cette attraction ? Une brèche laisse un peu d'elle-même derrière elle lorsqu'elle se scelle. Remportez la course pour refermer une faille de rang C et je recueillerai pour vous cette dernière étincelle, ici, au Pré du Guet.",
+        "completion": "Voilà, encore chaude. Un joaillier peut vous fabriquer une Monture d'anneau. Apportez-la avec ce Noyau de faille à ma Forge et nous offrirons un foyer à cette étincelle.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang C"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Trempé par la faille",
+        "text": "Vous voyez cette fissure fine comme un cheveu dans le métal ? Un noyau plus puissant peut en rapprocher les bords. Remportez une course de faille de rang B, puis revenez tant que l'enclume vibre encore.",
+        "completion": "Un scellement net, {playerName}. Sertissez ce Noyau de faille condensé dans votre anneau avec une Sertissure de faille de rang B d'un scribe. Vos gemmes peuvent rester où elles sont.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang B"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Au-delà du Voile",
+        "text": "J'entendais autrefois les cloches de Gullhaven dans chaque brèche. Aujourd'hui, j'entends des cloches venues de lieux que je n'ai jamais vus. Soyez le premier à sceller une faille de rang A. Rapportez ce son jusqu'au Pré du Guet.",
+        "completion": "Vous les avez entendues, vous aussi ? Ce Noyau de faille résonnant porte leur écho. Apportez une Sertissure de faille de rang A d'un scribe ainsi que votre anneau à la Forge.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang A"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "Le Cœur de la faille",
+        "text": "Il me reste un dernier tour à vous apprendre. Chaque brèche que vous avez scellée se souvient du chemin du retour. Remportez une course de faille de rang S et je vous montrerai comment le suivre.",
+        "completion": "Regardez dans ce Noyau de faille prismatique. C'est notre pré, là-dedans. Forgez-le dans votre anneau avec une Sertissure de faille de rang S d'un scribe. Où que vous alliez, la Marche des failles vous ramènera à nous.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang S"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "Ce qui fut perdu",
+        "text": "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang C pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 5 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang C, avec des châsses vides et sans enchantement.",
+        "completion": "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 5 Essence de faille.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang C"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "Ce qui fut perdu",
+        "text": "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang B pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 10 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang B, avec des châsses vides et sans enchantement.",
+        "completion": "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 10 Essence de faille.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang B"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "Ce qui fut perdu",
+        "text": "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang A pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 15 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang A, avec des châsses vides et sans enchantement.",
+        "completion": "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 15 Essence de faille.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang A"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "Ce qui fut perdu",
+        "text": "L'enclume se souvient de l'anneau que j'ai forgé pour vous, {playerName}. Remportez une autre course de faille de rang S pour raviver son noyau. Apportez une nouvelle Monture d'anneau et 20 Essence de faille à ma Forge. Votre anneau de remplacement sera de rang S, avec des châsses vides et sans enchantement.",
+        "completion": "Votre noyau est prêt. Choisissez avec soin une nouvelle Monture d'anneau. La qualité et la facture de cette Monture se transmettront à votre anneau de remplacement. La Forge aura besoin de 20 Essence de faille.",
+        "objectives": {
+          "0": {
+            "label": "Remporter une course de faille de rang S"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Franchissez le Gantelet",
         "text": "Toutes les jambes que le val respecte ont d'abord couru ces voies, {playerName}. Parcourez la première voie à l'ouest jusqu'à son drapeau, faites demi-tour, parcourez la voie sud jusqu'au second, puis franchissez de côté la dernière voie jusqu'au drapeau rouge. Passez les drapeaux dans l'ordre, et la carte en haut de votre écran vous montrera chaque bouton au fur et à mesure. Le Surveillant Pell chronomètre chaque course depuis l'autre bout : une fois le drapeau rouge derrière vous, il se tient juste là pour le constater.",
@@ -30746,6 +31369,16 @@ export const fr_CA: EnTranslations = {
         "sender": "La Poste aux corbeaux",
         "subject": "Votre récompense de quête mondiale",
         "body": "Vos sacs étaient pleins lorsque vous avez gagné cette récompense de quête mondiale. Les corbeaux vous l'ont donc apportée ici. Faites de la place et récupérez-la à n'importe quel pilier aux corbeaux.\n\n- La Poste aux corbeaux"
+      },
+      "rift_spoils": {
+        "sender": "La Poste aux corbeaux",
+        "subject": "Butin de la faille",
+        "body": "Vos sacs étaient pleins lorsque votre groupe a remporté la faille, les corbeaux vous ont donc apporté votre butin ici. Faites de la place et récupérez-le à n'importe quel pilier aux corbeaux.\n\n- La Poste aux corbeaux"
+      },
+      "rift_gems_returned": {
+        "sender": "La Poste aux corbeaux",
+        "subject": "Vos gemmes de faille",
+        "body": "Vos sacs étaient pleins lorsque vous vous êtes séparé de votre Anneau forgé dans la faille, les corbeaux vous ont donc apporté ses gemmes ici. Faites de la place et récupérez-les à n'importe quel pilier aux corbeaux.\n\n- La Poste aux corbeaux"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const fr_CA: EnTranslations = {
     "noticeboardName": "Panneau d'affichage",
     "farmPatchName": "Parcelles de jardin",
     "realmBuilderMonumentName": "Monument du bâtisseur de royaume",
-    "musterRackName": "Râtelier d'armes du rassemblement"
+    "musterRackName": "Râtelier d'armes du rassemblement",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, le Lié au givre",
+      "rift_boss_ember": "Mavrok, Surveillant des cendres",
+      "rift_boss_venom": "Zhyra, la Mère des soies",
+      "rift_boss_necro": "Ossenth, l'Appeleur des tombes",
+      "rift_boss_brute": "Durgan Brise-faille",
+      "rift_boss_arcane": "Tholaris, le Voyant du Vide",
+      "rift_boss_storm": "Ixavor, Mande-tempête",
+      "rift_boss_tide": "Krellun, Gueule-des-profondeurs",
+      "hoard_abyssal_tentacle": "Tentacule de Gueule-des-profondeurs"
+    }
   }
 };

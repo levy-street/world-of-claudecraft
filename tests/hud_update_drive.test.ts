@@ -214,6 +214,18 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     why: 'prunes the mob-aggro and cast SFX bookkeeping sets; no DOM',
   },
   {
+    call: 'this.chatWindow.observeSocial',
+    band: 'fast',
+    gate: '',
+    surface: 'window',
+    guard: {
+      kind: 'module',
+      module: 'hud/chat/chat_window_controller.ts',
+      proof: 'if (inParty === this.lastInParty && inGuild === this.lastInGuild) return;',
+    },
+    why: 'one-shot new-player chat hints: two boolean compares per tick, and a chat-log line (plus a Party tab) only on a party/guild join or the delayed first-Say tip',
+  },
+  {
     call: 'this.sweepMobIdleBarks',
     band: 'frame',
     gate: 'now - this.lastIdleSweepAt >= MOB_IDLE_CHECK_INTERVAL_MS',
@@ -770,6 +782,13 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     gate: '',
     surface: 'chrome',
     why: "the world-boss trial's whole input surface: the three pike verbs, the balance beam, and the loud centre-screen instruction. Ungated and per-frame on purpose, because the beam moves every sim tick and the thrust window drains in real time; BOTH halves build once on the first visible paint and then only re-state, and the prompt additionally holds a signature latch so its text and classes are written only when the line actually changes rather than sixty times a second for a once-a-second countdown'",
+  },
+  {
+    call: 'this.riftKit.paint',
+    band: 'frame',
+    gate: '',
+    surface: 'chrome',
+    why: "the ranked-rift boss kit's two player surfaces (hud/rift/rift_kit_chrome.ts): the EXTRA ACTION button and Durgan Riftsunder's duel frame. Per-frame and ungated because the granting aura's countdown drains in real time, the channel fill moves every sim tick and both duel stamina bars move with every hit; outside an encounter it is two elided display writes, each half builds once on its first visible frame, and every write is facet-routed",
   },
   {
     call: 'this.renderStanceBar',
@@ -1784,6 +1803,9 @@ describe('the hidden-frame paint cut', () => {
     expect(above).toEqual([
       'this.fxTier',
       'this.reconcileSfx',
+      // The one-shot chat hints ride the fast band beside reconcileSfx: a hint
+      // owed while the window is hidden still lands in the log for its return.
+      'this.chatWindow.observeSocial',
       'this.sweepMobIdleBarks',
       'this.combatAnnouncer.flush',
       'this.chatAnnouncer.flush',
@@ -1974,7 +1996,9 @@ describe('Hud.update() drives exactly the registered set, on the registered band
       // chrome 99 -> 100: the dungeon objectives tracker's medium-band paint
       // (hud/dungeon/dungeon_tracker_painter.ts), facet-routed like the deed strip.
       // window 53 -> 54: Lantern Hall's guild window (hud/guild_hall/guild_hall_window.ts).
-    ).toEqual({ window: 55, chrome: 101, none: 21 });
+      // window 55 -> 56: the new-player chat hints observer (chatWindow.observeSocial),
+      // which logs a chat line only on a party/guild join or the first-Say tip.
+    ).toEqual({ window: 56, chrome: 102, none: 21 });
     const windows = HUD_UPDATE_DRIVES.filter((r) => r.surface === 'window');
     expect(windows.map((r) => r.call)).toContain('this.spellbookWindow.tickOpen');
     expect(windows.map((r) => r.call)).toContain('this.refreshOpenTownFocusIfChanged');
@@ -1999,7 +2023,8 @@ describe('Hud.update() drives exactly the registered set, on the registered band
       // refreshing instead of only closing.
       // The courier window owns both revision and content signature guards.
       // Lantern Hall's guild window owns its signature guard (hud/guild_hall/).
-      module: 32,
+      // The chat window's new-player hints observer latches the party/guild state.
+      module: 33,
       // Phase 20's refreshCharSheetIfChanged and its siblings. Their latches are
       // HUD fields (lastCharSheetSig et al) because the cold char_window painter
       // holds no signature of its own to diff. The release's trade row left this
@@ -2046,6 +2071,7 @@ describe('Hud.update() drives exactly the registered set, on the registered band
         'hud/referral_cards/referral_cards_controller.ts: if (this.lastRevision === revision && this.lastFriendshipInviter === inviter) return;',
         'bags_window.ts: if (!bagsMoneyRowStale(el.style.display, this.deps.world().copper, this.lastMoneyCopper)) return;',
         'bank_window.ts: if (sig === this.lastSig) return;',
+        'hud/chat/chat_window_controller.ts: if (inParty === this.lastInParty && inGuild === this.lastInGuild) return;',
         'calendar_window.ts: if (sig === this.lastSig) return;',
         'card_duel_window.ts: if (sig === this.lastSig) return;',
         'daily_rewards_window.ts: if (!this.charterFit.changedFrom(this.deps.world().bankPurchasedSlots)) return;',

@@ -107,6 +107,7 @@ describe('publicInstanceView: the display trim', () => {
       'name',
       'perfected',
       'rift',
+      'riftBand',
       'rolled',
       'signer',
     ]);
@@ -121,6 +122,7 @@ describe('publicInstanceView: the display trim', () => {
       'name',
       'perfected',
       'rift',
+      'riftBand',
       'rolled',
       'signer',
     ]);

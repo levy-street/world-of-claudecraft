@@ -43,6 +43,11 @@ Consequently, a Perfected pair gains only four primary-stat points for chest
 plus waist, or three points for either pair containing boots. Ratings, armor,
 flat Spell Power, flat Healing Power, and the two-piece signature do not improve.
 Perfecting is a marginal finishing step, not the source of the pair's usefulness.
+(Superseded 2026-12-01: Perfecting now scales the whole piece six item levels,
+primary budgets 25, 17, and 16 to 29, 20, and 19 plus proportional armor,
+ratings, and Spell or Healing Power; see the "Perfecting value retune" section
+of `crucible-professions-integration.md`. The Perfected columns below predate
+it.)
 Here armor means the item's flat armor line: additional Agility still grants its
 normal derived armor, just as Strength and Intellect still feed their usual stats.
 

@@ -134,7 +134,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.dungeonTravel':
     '以下の戦闘情報を確認してから、グループを選ぶか入口へ向かってください。',
   'hudChrome.adventureGuide.raidTravel':
-    'レイドを集め、戦闘情報と入場制限を確認してから入場してください。',
+    'レイドを集め、戦闘情報と戦利品ロックアウトを確認してから入場してください。',
   'hudChrome.adventureGuide.soloTravel': 'ソロ用の冒険です。入口へ向かって開始してください。',
   'hudChrome.adventureGuide.browseOnly': '入口へ向かう',
   'hudChrome.adventureGuide.findGroup': 'グループを探す',
@@ -888,6 +888,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'clues.hunt_evergarden_beacon_road.reply.2':
     '風車があなたを海沿いの道へ送ったか。灯台には最後の秘密がひとつある。北西、小道のすぐ脇で、芝が切られて元に戻されている。そこを掘れ。',
   'sim.rift.hoardEntrantsFull': 'この秘宝の間には、すでに5人の冒険者が入っています。',
+  'sim.rift.riftOccupancyFull': 'この裂け目に一度に入れる冒険者は5人までだ。',
   'entities.letters.hoard_vault_reward.sender': 'カラス便',
   'entities.letters.hoard_vault_reward.subject': '宝物庫の報酬',
   'entities.letters.hoard_vault_reward.body':
@@ -990,6 +991,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hud.meters.selectSegment': '戦闘区間を選択',
   'hud.meters.topAbility': 'トップ：{name}',
   'hud.options.colorblindMode': '色覚サポートモード',
+  'hudChrome.auraEffect.voidsong_echo':
+    '回復量の蓄積：{value}/{cap}。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。',
   'hudChrome.auraEffect.benisonPrayers':
     '次の聖歌の癒しの回復量が{pct}%増加し、スタックをすべて消費します。',
   'hudChrome.auraEffect.benisonWhisper':
@@ -2128,7 +2131,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.professions.endgamePatternsBodyCollections':
     '従来の装備用型紙は購入ではなくドロップで入手します。従来の消耗品用型紙はヒロイック補給官がヒロイックの印と引き換えに販売し、農業用型紙は両方の経路で手に入ります。一方、坩堝セットの手引書と最後の炎の熱情の製法書は、坩堝のどちらのボスからも、どちらの難易度でもドロップします。共通のドロップ枠はボスごとに30%の確率で発生し、十二種の巻物から一つを等確率で選びます。坩堝の補給官はこれらすべてを核1個で販売しており、運に頼らず選んで入手することもできます。各セットの手引書は技能100で三つのレシピをまとめて教えます。一部を習得済みでも、未習得のレシピだけを補い、消費する巻物は1個です。手引書と製法書は取引できます。',
   'guide.professions.crucibleCollectionsBody':
-    '十一種の坩堝セットは、それぞれ本来の防具種別と役割に合う能力値で胸、腰、足を用意しています。完全化前でも任意の2部位で唯一のセットボーナスが有効になり、3部位ボーナスはありません。各品の初期アイテムレベルは35で、最後の炎の核3個と通常の高品質な採集素材を使います。したがって2部位は核6個で、手引書を購入する場合の費用は別です。基本製作に竜墜の核、日次制限のある中間素材、匠の残り火は不要です。完全化のランク4では主要能力値の配分がアイテムレベル38相当になります。完全化は引き続き週ごとの残り火による進行であり、基本装備の入手と着用とは別です。\n\n対応する製作所で、技能125かつ生存中、ほかの行動をしておらず戦闘外なら、同じセットに属する二つの個体の完全化ランクを交換できます。ランクは複製ではなく交換され、各部位に応じた完全化の能力値ボーナスが適用されます。素材もクールダウンも不要です。両方の品があなたに帰属しますが、固有の名前、エンチャント、製作者の印はそれぞれ元の品に残ります。',
+    '十一種の坩堝セットは、それぞれ本来の防具種別と役割に合う能力値で胸、腰、足を用意しています。完全化前でも任意の2部位で唯一のセットボーナスが有効になり、3部位ボーナスはありません。各品の初期アイテムレベルは35で、最後の炎の核3個と通常の高品質な採集素材を使います。したがって2部位は核6個で、手引書を購入する場合の費用は別です。基本製作に竜墜の核、日次制限のある中間素材、匠の残り火は不要です。完全化のランク4では品全体がアイテムレベル41になり、主要能力値、レーティング、防御力、呪文威力または治癒力がすべてそのアイテムレベルに合わせて上がります。完全化は引き続き週ごとの残り火による進行であり、基本装備の入手と着用とは別です。\n\n対応する製作所で、技能125かつ生存中、ほかの行動をしておらず戦闘外なら、同じセットに属する二つの個体の完全化ランクを交換できます。ランクは複製ではなく交換され、各部位に応じた完全化の能力値ボーナスが適用されます。素材もクールダウンも不要です。両方の品があなたに帰属しますが、固有の名前、エンチャント、製作者の印はそれぞれ元の品に残ります。',
   'guide.profPages.masterworkBodyRaidCollections':
     '製作に成功すればレシピどおりの品ができ、ときにはそれ以上になります。傑作なら同じ品の品質が1段階上がり、製作時に追加能力値が付きます。向上するだけで、劣化はしません。通常製作は従来の装備進行に従い、レイド素材を使う坩堝セットは現行レイド段階での別の選択肢となります。\n\n最高位の名匠鍛造品だけは例外で、同じ傑作の発動を別の形で受け取ります。すでにその製作系統の頂点なので、品質をさらに上げる代わりに完全化ランク1で完成します。生産職ページにある4ランクの道のりの最初の1ランクを無料で得る形です。この時点で能力値そのものは追加されず、発動率と条件は以下と同じです。\n\n確率は公開されています。基礎{base}%、技能がレシピより1段階高いごとに{perTier}%、署名入り素材を使うと{signed}%、特化で{spec}%を加え、高段階の素材でさらに1%から2%増え、合計上限は{cap}%です。能力値を持つ品だけが向上するため、能力値のないコモン品、道具、消耗品では発動しません。休眠中の職から傑作は生まれず、趣味の職では傑作でもレア品質の上限を超えません。\n\n良い仕事には作り手の名が残ります。レア以上の完成品はすべて製作者の署名入りで、採集素材には採集者の署名が付きます。傑作は品質にかかわらず必ず署名されます。署名は来歴であって取引制限ではなく、取引、郵送、ワールドマーケットへの出品は自由です。',
   'guide.profPages.specializationBodyUndiscounted':
@@ -3507,7 +3510,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.removeAccept': 'ランクを削除',
   'hudChrome.guildRanks.promoteTo': '{name} を {rank} に昇格',
   'hudChrome.guildRanks.demoteTo': '{name} を {rank} に降格',
-  'hudChrome.raidLockout.title': 'レイドロックアウト',
+  'hudChrome.raidLockout.title': 'レイド戦利品ロックアウト',
   'hudChrome.raidLockout.allReady': 'すべてのレイドが利用可能',
   'hudChrome.raidLockout.daysHours': '{d}日{h}時間',
   'hudChrome.raidLockout.hoursMinutes': '{h}時間{m}分',
@@ -3636,7 +3639,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '中に戦利品が残っている間はインスタンスをリセットできません。',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'すべてのインスタンスをリセットしますか？',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    '空のインスタンスを放棄し、次の攻略を選択した難易度で最初から始めます。ロックアウトは変わりません。中に誰かが残っている場合や未取得の戦利品がある場合はリセットできません。',
+    '空のインスタンスを放棄し、次の攻略を選択した難易度で最初から始めます。戦利品ロックアウトは変わりません。中に誰かが残っている場合や未取得の戦利品がある場合はリセットできません。',
   'hudChrome.dungeonDifficulty.resetConfirm': 'インスタンスをリセット',
   'hudChrome.dungeonDifficulty.resetCooldown': 'インスタンスをリセットできるのは5分に1回だけです。',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -4276,6 +4279,23 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.defaultBuildName': 'ビルド {n}',
   'hudChrome.tips.joinChannels':
     'ヒント：/join world または /join lfg と入力すると、ワールド全体のプレイヤーとチャットできます。',
+  'hudChrome.chatHints.joinedParty':
+    'パーティに参加しました。メッセージの先頭に /p を付けるか、パーティのチャットタブを使うと、仲間と会話できます。',
+  'hudChrome.chatHints.joinedGuild':
+    'ギルドに参加しました。メッセージの先頭に /gu を付けると、ギルドで会話できます。',
+  'hudChrome.chatHints.firstSay':
+    'ヒント：そのまま入力したメッセージは「発言」になり、近くのプレイヤーにしか見えません。/general で一般チャンネル、/p でパーティに話せます。/channels で一覧を表示できます。',
+  'hudChrome.chatHints.switched': '{channel}で会話中です。/s で発言に戻ります。',
+  'hudChrome.chatHints.switchedSay': '発言で会話中です（近くのプレイヤーのみ）。',
+  'hudChrome.chatHints.channelsTitle':
+    'チャットチャンネル：メッセージの先頭にコマンドを付けるか、チャットタブを選んでください。',
+  'hudChrome.chatHints.channelsRow': '{channel}：{command}',
+  'hudChrome.chatHints.cannotSwitch': '現在、{channel}チャンネルでは発言できません。',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}：{join} の後に {command}',
+  'hudChrome.tutorial.nextTipChat':
+    '{key} でチャット。メッセージの先頭に /p でパーティ、/general で一般チャンネルに送れます。',
+  'loading.tips.chat':
+    'ヒント：チャットの先頭に /p でパーティ、/general で一般、/gu でギルドに送れます。/channels で一覧を表示できます。',
   'meta.builtOn': 'ビルド日：{date}',
   'realmTypes.normal': 'ノーマル',
   'realmTypes.pvp': 'PvP',
@@ -4843,7 +4863,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'character.takeOver': '引き継ぐ',
   'character.inWorldHint': 'すでに世界にいます。別の場所からログアウトするか、引き継いでください。',
   'character.currentLocation': '現在地: {zone}',
-  'character.lockouts': 'ロックアウト（{count}）',
+  'character.lockouts': '戦利品ロックアウト（{count}）',
   'character.lockoutRaids': 'レイド',
   'character.lockoutDungeons': 'ダンジョン',
   'character.lockoutWorldBosses': 'ワールドボス',
@@ -7806,7 +7826,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.riftwright_maelis.name': 'リフトライトのマエリス',
   'entities.npcs.riftwright_maelis.title': 'リフト鍛冶の親方',
   'entities.npcs.riftwright_maelis.greeting':
-    'リフトバウンドリングは、自分を生んだ裂け目を覚えている、{className}。リングと、裂け目が落とすエッセンスを持ってくれば、もっと多くを覚えさせてやろう。',
+    '裂け目が残すのは廃墟だけではない、{className}。レベル20になったら私の試練に挑めるぞ。各ランクの競争に勝ったら、核を受け取りに戻ってこい。まずは宝石細工師に指輪の枠を作ってもらうんだ。ランクを上げるたびに核と、銘文師が作るリフトの石座が要る。核をなくしたら炉を開けば取り戻せるぞ。作業の間、指輪はカバンに入れておくこと。',
   'entities.mobs.riftspawn.name': '裂け目の落とし子',
   'entities.mobs.breach_wretch.name': '破れの成れの果て',
   'entities.mobs.void_stalker.name': '虚無の忍び寄り',
@@ -8008,6 +8028,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.items.makers_ember.name': '匠の残り火',
   'hudChrome.raidLockout.heroicName': 'ヒロイック:{name}',
   'hudChrome.raidLockout.heroicLocked': 'ヒロイックの{name}にロックされています。',
+  'hudChrome.raidLockout.helperEntry':
+    'この攻略の戦利品ロックがかかっています。手伝ってゴールドを分け合えますが、アイテムのロールには参加できません。',
   'hudChrome.practiceDps.title': '練習用ダミー',
   'hudChrome.practiceDps.prompt': 'ダミーを攻撃して計測を開始',
   'hudChrome.practiceDps.previous': 'これまでの計測',
@@ -9932,7 +9954,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicRewardsBody':
     'ヒロイックのボスは見知った戦利品を落としますが、強化されており、ツールチップには「ヒロイック」と記されます。さらに各周回の最終ボスは、他では手に入らないエピックを加えます。その最後の一撃は参加者全員にヒロイックの刻印も残します。ハイウォッチの補給官ヴェックスのもとで使う通貨で、彼のカウンターは指輪と首飾りの棚であり、ヒロイックの深みの証以外では何も買えません。',
   'guide.dungeonsPage.heroicLockoutBody':
-    '通常のダンジョンは一日中回れます。ヒロイックは辛抱を求めます。最終ボスの討伐は、その周回にいた全員をそのダンジョンの一日一回のヒロイック攻略に縛り、レイドは難易度ごとに日次のロックアウトを持ちます。稼働中のワールドでは日次のロックアウトはすべて、そのワールド自身の夜間リセット時刻に一斉に解けるので、その時刻の直前に取った攻略と直後に取った攻略は別々の日に落ちます。代わりにブラウザでオフラインで遊べば、ロックアウトは自分の討伐から一日後に切れるだけです。攻略済みの五人周回は、亡骸への走りと戦利品のために、そのパーティ自身には開かれたままなので、そこで得たものから締め出される人はいません。レイドはより厳格です。その討伐に一度縛られると、扉はリセットまで閉じたままで、中へ戻る唯一の道は、まさにその周回で倒れた者による亡骸への走りだけです。ですから生きて外に出たレイダーは、その日は外に出たままです。アリーナを去る前に戦利品を集めてください。これらのロックアウトはいずれもそれを得たキャラクターのものなので、主力での攻略が他のキャラクターを縛ることはありません。',
+    '通常のダンジョンは一日中回れます。ヒロイックは辛抱を求めます。最終ボスを討伐すると、その周回にいた全員にそのヒロイックダンジョンの戦利品ロックアウトがその日のあいだ付き、各レイドは難易度ごとに戦利品ロックアウトを持ちます。日次か週次かはレイドによって異なります。稼働中のワールドでは日次の戦利品ロックアウトはすべて、そのワールド自身の夜間リセット時刻に一斉に解けるので、その時刻の直前に取った攻略と直後に取った攻略は別々の日に落ちます。代わりにブラウザでオフラインで遊べば、戦利品ロックアウトは自分の討伐から一日後に切れるだけです。戦利品ロックアウトが扉を閉ざすことはありません。どのグループとでも助っ人として中へ戻れば、仲間と並んで戦い討伐の功績も得られますが、ロックアウトが解けるまでどのアイテムのロールにも参加できません。まだ戦利品を得られるプレイヤーを手伝って最終ボスまで攻略すれば、その討伐のゴールドも分け合えます。助っ人だけのグループは討伐から何も得られず、ドロップするアイテムはまだロールできるプレイヤーに合わせて調整されます。これらの戦利品ロックアウトはいずれもそれを得たキャラクターのものなので、主力での攻略が他のキャラクターを縛ることはありません。',
   'guide.abilityHook.arcane_intellect':
     '知力を上げて仲間のマナ総量を増やします。プルの前に唱えておきましょう。',
   'guide.abilityHook.arcane_shot': '遠距離からの即時ショットで、手早く追加ダメージを与えます。',
@@ -11606,6 +11628,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.masterwrought.tooltipLegendaryLimit':
     '伝説の名匠鍛造の品は{cap}つまでしか装備できません。',
   'hudChrome.itemSet.header': '{name} ({have}/{total})',
+  'hudChrome.itemProc.echoName': '恩寵の残響',
+  'hudChrome.itemProc.echo':
+    '{name}は戦闘中にあなたが実際に回復したHPの{percent}%を最大{cap}まで蓄える。{interval}秒ごとに、{range}ヤード以内の自分を含むパーティまたはレイドメンバーのうち、残りHPの割合が最も低い1人を回復する。余った分は持ち越す。この回復ではクリティカルも他の効果の発動も起こらない。戦闘終了時、死亡時、またはメイスを外したときに蓄積量がリセットされる。',
   'hudChrome.itemProc.onMeleeHit': '命中時に確率（{chance}%）：{effect}',
   'hudChrome.itemProc.onSpellDamage': 'ダメージ呪文で確率（{chance}%）：{effect}',
   'hudChrome.itemProc.onHeal': '回復時に確率（{chance}%）：{effect}',
@@ -12454,6 +12479,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.deadEntry': '死亡した状態では裂け目に入れない。',
   'sim.rift.deadEntryCombat': 'パーティーはまだ戦闘中だ。戦いが終われば、死者も再び入れる。',
   'sim.rift.iceGoalLit': '霜の紋章が燃え上がる。道が動き出す。',
+  'sim.rift.pvpCombatEntry': '他のプレイヤーと戦っている間は裂け目に入れない。',
   'sim.rift.levelGate': 'この裂け目に入れるのはレベル{level}以上の冒険者だけだ。',
   'sim.rift.portalCollapses': '{zone}の{tier}ランクの裂け目が崩れ落ちた。',
   'sim.rift.portalOpens': '{zone}に{tier}ランクの裂け目が裂け開いた！',
@@ -14107,6 +14133,46 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced':
     '{name}に宝石をはめ込みました。{gem}は破壊されました。',
   'hudChrome.itemTooltip.riftGemSocket': 'リフトバウンドリングのソケット効果',
+  'hudChrome.itemTooltip.riftforgedRank': '{rank}ランクのリフト鍛造の指輪',
+  'hudChrome.itemTooltip.riftforgedGemCap': '{rank}ランクまでの宝石をはめ込める',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': '空のメインソケット',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': '空のサブソケット',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}：{bonus}',
+  'hudChrome.itemTooltip.riftforgedGemRank': '{rank}ランクのリフト宝石',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'メインソケット用',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'サブソケット用',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'リフトの炉で{rank}ランク以上のリフト鍛造の指輪にはめ込める',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'リフトの炉でSランクのリフト鍛造の指輪にはめ込める',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand': 'リフトバウンドリングにも同じ効果ではめ込める',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': '1キャラクターにつき1つまで',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'リフトの炉で指輪の枠と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'マエリスのランク{rank}のリフト競争クエストを完了すると、この核が手に入る。',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'リフトの炉でリフトの核と合わせて鍛造し、{rank}ランクのリフト鍛造の指輪を作る',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    '指輪はこの枠の傑作の印と品質を引き継ぐ。傑作の印はスタミナを{value}上昇させる。',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'リフトの炉でリフト鍛造の指輪を{from}ランクから{to}ランクに上げる',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    '指輪のスタミナが{value}上昇し、{cap}ランクまでの宝石をはめ込めるようになる。はめ込んだ宝石はそのまま残る',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'リフトの炉でリフト鍛造の指輪に宝石をはめ込むときに消費する',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'リフトの炉でリフト鍛造の指輪から宝石を取り外すときに消費する。宝石はカバンに戻る。',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    '使用するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    '使用: リフトの炉でリフト宝石を同じランクの{colour}の宝石に変成する方法を習得する',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    '習得には宝石細工が必要。一度習得すれば永久に使える。',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'DランクとCランクの宝石は{colour}に変成できない',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    '変成するたびに宝石のランクに応じてリフトエッセンスを{min}から{max}消費する',
   'sim.rift.alreadyCleared': 'このリフトはすでに {names} が攻略しました。',
   'sim.rift.raceLost': 'このリフトはすでに {names} が攻略しました。挑戦は終了します。',
   'sim.rift.raceWorldWin': '{names} が {seconds}秒で{tier}ランク・リフトレースに勝利！',
@@ -14116,6 +14182,86 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.forgeEnchanted': '{name} のリフト付与が完了しました。',
   'sim.rift.forgeSocketed': '{name} にリフトの宝石をはめ込みました。',
   'sim.rift.forgeGemReplaced': '{name} のリフトの宝石を交換しました。{gem} は破壊されました。',
+  'hudChrome.riftForge.band.heading': 'リフト鍛造の指輪',
+  'hudChrome.riftForge.band.forgeIntro': 'リフトの核と指輪の枠からリフト鍛造の指輪を鍛造します。',
+  'hudChrome.riftForge.band.coreReady': 'リフトの核：準備完了',
+  'hudChrome.riftForge.band.coreMissing':
+    'リフトの核：未所持。クエストについてマエリスに尋ねましょう。',
+  'hudChrome.riftForge.band.frameMissing': '指輪の枠：未所持。宝石細工師が製作します。',
+  'hudChrome.riftForge.band.frameOption': '{name}、カバンのスロット {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}、カバンのスロット {slot}、傑作',
+  'hudChrome.riftForge.band.framePickAria': '使用する指輪の枠',
+  'hudChrome.riftForge.band.forgeBtn': '指輪を鍛造',
+  'hudChrome.riftForge.band.rank': 'ランク{rank}',
+  'hudChrome.riftForge.band.gemCap': 'ランク{cap}までの宝石をはめ込めます',
+  'hudChrome.riftForge.band.consumablesHint':
+    'はめ込むたびに覆輪の留め金を1つ、取り外すたびに解放の印章を1つ消費します。',
+  'hudChrome.riftForge.band.socketMain': 'メインソケット',
+  'hudChrome.riftForge.band.socketSecondary': 'サブソケット',
+  'hudChrome.riftForge.band.socketEmpty': '空き',
+  'hudChrome.riftForge.band.gemLine': '{name}（{bonus}）',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus})、エッセンス {fee}',
+  'hudChrome.riftForge.band.insertPickAria': 'はめ込む宝石',
+  'hudChrome.riftForge.band.insertBtn': 'はめ込む',
+  'hudChrome.riftForge.band.noFittingGems': 'カバンに合う宝石がありません',
+  'hudChrome.riftForge.band.removeBtn': '取り外す（エッセンス {fee}）',
+  'hudChrome.riftForge.band.rankUpLine':
+    'ランク{rank}への昇格には{core}と{setting}が必要です。ランク{cap}までの宝石をはめ込めます。',
+  'hudChrome.riftForge.band.rankUpBtn': 'ランクアップ',
+  'hudChrome.riftForge.band.rankMax': '最高ランクに到達',
+  'hudChrome.riftForge.band.transmuteHeading': '宝石を変成',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name}（{count}）',
+  'hudChrome.riftForge.band.transmuteGemAria': '変成する宝石',
+  'hudChrome.riftForge.band.transmuteColourAria': '変成後の色',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour}（意匠図は未習得）',
+  'hudChrome.riftForge.band.transmuteFee': 'エッセンス {fee}',
+  'hudChrome.riftForge.band.transmuteBtn': '変成',
+  'hudChrome.riftForge.band.transmuteNone': 'カバンに変成できるリフトの宝石がありません。',
+  'hudChrome.riftForge.band.shopHeading': '変成の意匠図',
+  'hudChrome.riftForge.band.patternPrice': 'エッセンス {price}',
+  'hudChrome.riftForge.band.patternKnown': '習得済み',
+  'hudChrome.riftForge.band.buyBtn': '購入',
+  'hudChrome.riftForge.band.colour.amber': '琥珀色',
+  'hudChrome.riftForge.band.colour.ivory': '象牙色',
+  'hudChrome.riftForge.band.colour.violet': '菫色',
+  'hudChrome.riftForge.band.colour.golden': '黄金',
+  'hudChrome.riftForge.band.colour.onyx': '漆黒',
+  'hudChrome.riftForge.band.colour.crimson': '深紅',
+  'hudChrome.riftForge.band.colour.azure': '紺碧',
+  'hudChrome.riftForge.band.colour.verdant': '翠緑',
+  'hudChrome.riftForge.band.reason.notFound': 'そのアイテムはカバンにありません。',
+  'hudChrome.riftForge.band.reason.invalid': '炉ではそれはできません。',
+  'hudChrome.riftForge.band.reason.noBand': 'リフト鍛造の指輪をカバンに入れておく必要があります。',
+  'hudChrome.riftForge.band.reason.hasBand': 'リフト鍛造の指輪はすでに持っています。',
+  'hudChrome.riftForge.band.reason.noCore': 'リフトの核が必要です。',
+  'hudChrome.riftForge.band.reason.noFrame': '指輪の枠が必要です。',
+  'hudChrome.riftForge.band.reason.socketFull': 'そのソケットにはすでに宝石がはまっています。',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'そのソケットは空です。',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'その宝石はそのソケットに合いません。',
+  'hudChrome.riftForge.band.reason.gemRankCap': '指輪はまだそのランクの宝石をはめ込めません。',
+  'hudChrome.riftForge.band.reason.noGem': 'その宝石は持っていません。',
+  'hudChrome.riftForge.band.reason.noClasp': '覆輪の留め金が必要です。',
+  'hudChrome.riftForge.band.reason.noSigil': '解放の印章が必要です。',
+  'hudChrome.riftForge.band.reason.noSetting': '次のランクのリフトの石座が必要です。',
+  'hudChrome.riftForge.band.reason.maxRank': '指輪はすでに最高ランクです。',
+  'hudChrome.riftForge.band.reason.badTransmute': 'その宝石はその色に変成できません。',
+  'hudChrome.riftForge.band.reason.patternUnknown': 'その変成の意匠図はまだ習得していません。',
+  'hudChrome.riftForge.band.reason.bagsFull': 'カバンがいっぱいです。',
+  'hudChrome.riftForge.band.done.forge': 'リフト鍛造の指輪を鍛造しました。',
+  'hudChrome.riftForge.band.done.insert': '{gem}をはめ込みました。',
+  'hudChrome.riftForge.band.done.remove': '{gem}を取り外しました。カバンに戻っています。',
+  'hudChrome.riftForge.band.done.rankUp': '指輪がランク{rank}になりました。',
+  'hudChrome.riftForge.band.done.transmute': '{gem}を{result}に変成しました。',
+  'hudChrome.riftForge.band.done.buyPattern': '{name}を購入しました。',
+  'sim.rift.bandForged': 'リフトの指輪を鍛造しました：{name}。',
+  'sim.rift.bandGemInserted': '{name} にリフトの宝石をはめ込みました：{gem}。',
+  'sim.rift.bandGemRemoved': '{name} からリフトの宝石を取り外しました：{gem}。',
+  'sim.rift.bandRankUp': 'リフトの指輪がランクアップしました：{name} はランク{rank}になりました。',
+  'sim.rift.bandGemTransmuted': 'リフトの宝石を変成しました：{gem} から {result} へ。',
+  'sim.rift.bandPatternBought': 'リフトの意匠図を購入しました：{name}。',
+  'sim.rift.bandPatternLearned': 'リフトの変成の意匠図を習得しました：{name}。',
+  'sim.rift.spoilsMailed':
+    'バッグがいっぱいだったため、リフトの戦利品はカラスがメールボックスに届けました。',
   'sim.rift.detonateGlacialGrave': '氷河の墓が炸裂する！',
   'sim.rift.detonateAbsoluteZero': '絶対零度が爆発する！',
   'sim.rift.detonateMagmaWell': 'マグマの泉が噴出する！',
@@ -14154,7 +14300,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.items.voidweave_mantle.name': '虚無織りのマント',
   'entities.items.abysswrought_band.name': '深淵細工の指輪',
   'entities.items.heart_of_the_rift.name': 'リフトの心臓',
-  'entities.items.voidsong_dirk.name': 'ヴォイドソング、裂かれし帳の短剣',
+  'entities.items.voidsong_dirk.name': 'ヴォイドソング、裂かれし帳の恩寵',
   'hudChrome.finder.title': 'ダンジョンファインダー',
   'hudChrome.finder.close': '閉じる',
   'hudChrome.finder.back': '戻る',
@@ -14175,10 +14321,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.roleHealer': 'ヒーラー',
   'hudChrome.finder.roleDps': 'ダメージ',
   'hudChrome.finder.freeRoles': 'ロール自由',
-  'hudChrome.finder.lockoutDaily': '最終ボスにデイリーロックアウト',
-  'hudChrome.finder.lockoutWeekly': '各ボスに週間ロックアウト',
-  'hudChrome.finder.lockoutNone': 'ロックアウトなし',
-  'hudChrome.finder.lockedFor': '約 {minutes} 分ロック中',
+  'hudChrome.finder.lockoutDaily': '最終ボスにデイリー戦利品ロックアウト',
+  'hudChrome.finder.lockoutWeekly': '各ボスに週間戦利品ロックアウト',
+  'hudChrome.finder.lockoutNone': '戦利品ロックアウトなし',
+  'hudChrome.finder.lockedFor': '約 {minutes} 分間戦利品ロック中',
   'hudChrome.finder.attunement': '前提クエストが必要：{quest}',
   'hudChrome.finder.heroicMarks': 'ヒロイックの証：1 人 {count} 個',
   'hudChrome.finder.entrance': '入口：{zone}',
@@ -14652,8 +14798,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '拾ったものはすべて一つの共通の背嚢に入り、バッグを装備することでそれを広げます。バッグウィンドウにはバッグスロットが四つあります。背嚢の中のバッグをクリックすれば空きスロットに差し込めますし、身に着けたバッグはそれぞれ自分の収納を足します。素朴なバッグは安価な商人の品で、より広いものは獣が落とし、最上のものはダンジョンのボスから来るので、持てる量は装備と歩調を合わせて育ちます。積み重ねられる品はどれも、一つのスロットに何個入るかをツールチップに記しているので、ちょっとしたポーションの買い出しがスロット二つ分になることを前もって知ることができます。',
   'guide.gear.bagsTitle': 'バッグと収納容量',
   'guide.glossary.lockoutDef':
-    '最も大きな繰り返し報酬に設けられた一日ごとの上限です。各ヒロイックダンジョンは一日に一回分の攻略報酬を出し、レイドはノーマルとヒロイックを別々に記録し、ワールドボスをルートするとあなたのロックアウトが始まります。攻略済みの5人用ダンジョンはそのパーティに対しては開いたままですが、ロックされたレイドの扉はリセットまで再び開きません。',
-  'guide.glossary.lockoutTerm': 'ロックアウト',
+    '最も大きな繰り返し報酬があなたにドロップする頻度の上限です。各ヒロイックダンジョンでは戦利品を得られる攻略が一日一回、各レイドはノーマルとヒロイックを別々に記録し、ワールドボスをルートするとあなたのロックアウトが始まります。戦利品ロックアウトが扉を閉ざすことはありません。助っ人として周回に参加し、アイテムのロールには加わらずに討伐の功績を得ることはでき、その討伐にまだ戦利品を得られる人がいれば最終ボスのゴールドも分け合えます。',
+  'guide.glossary.lockoutTerm': '戦利品ロックアウト',
   'guide.glossary.metersDef':
     '現在の戦いのパーティ用スコアボードのウィンドウです。与えたダメージ、行った回復、そして誰が最も脅威を抱えているかを、戦闘ごとに記録します。キー割り当て（初期設定はShift+H）で開けます。',
   'guide.glossary.metersTerm': 'ダメージメーター',
@@ -14874,7 +15020,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '対象地点に6秒間吹雪を呼び、毎秒{damage}の氷ダメージを与えて敵の移動速度を40%低下させます。敵1体に命中するたび、フロストグローブのクールダウンを0.5秒、1回の発動につき最大3秒短縮します。（氷）',
   'entities.abilities.glacial_spike.name': 'リムニードル',
   'entities.abilities.glacial_spike.description':
-    '巨大な氷の槍を作り、アイシクルを5個消費して{damage}の氷ダメージを与え、対象を4秒間その場で凍結させます。（氷）',
+    '氷の槍を作り、アイシクルを5個消費して{damage}の冷気ダメージを与え、対象を4秒間その場で凍結させ、5秒間ウィンターズ・チルを付与します。凍結が効かなくても、次に命中する対応呪文2回は対象を凍結状態として扱います。（氷）',
   'entities.abilities.glacial_front.name': '氷河の前線',
   'entities.abilities.glacial_front.description':
     '長押しして広がる冷気を蓄え、円錐状に放出します。チャージが長いほど遠くまで届き、ダメージが増加します。命中したすべての敵の移動速度を4秒間50%低下させ、最大チャージ時はさらに1秒間移動不能にします。（氷）',
@@ -14990,8 +15136,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': '進行中のクエストを完了',
   'devCommand.actions.raid.description': 'ナイスラクシスのレイドアリーナへ直接入ります。',
   'devCommand.actions.raid.label': 'レイドに入る',
-  'devCommand.actions.raidreset.description': '現在のレイドロックアウトを消去します。',
-  'devCommand.actions.raidreset.label': 'レイドロックアウトをリセット',
+  'devCommand.actions.raidreset.description': '現在のレイドの戦利品ロックアウトを消去します。',
+  'devCommand.actions.raidreset.label': 'レイドの戦利品ロックアウトをリセット',
   'devCommand.actions.resource.description': 'マナ、怒り、またはエネルギーを全回復します。',
   'devCommand.actions.resource.label': 'リソースを回復',
   'devCommand.actions.revive.description': '通常の蘇生経路で復活します。',
@@ -15757,6 +15903,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.professions.toolEffectRechargeFull': '{effect}はすでに完全に充填されている。',
   'hudChrome.professions.toolEffectRechargeMaterials':
     '{effect}の再充填には{material}x{count}が必要だ。',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    '{effect}の再充填には{material}x{count}が必要だが、所持品がロックされている。バッグでロックを解除しよう。',
   'hudChrome.professions.craftingProgress': '製作中：残り{remaining}秒（全{total}秒）。',
   'hudChrome.professions.disenchantingProgress': '分解中：残り{remaining}秒（全{total}秒）。',
   'hudChrome.professions.enchantingProgress': '付与中：残り{remaining}秒（全{total}秒）。',
@@ -18092,7 +18240,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     '名誉はほかのプレイヤーと戦って得るもので、名誉の需品係、イーストブルックのFURYとハイウォッチの戦元帥ドレイヴン・コールが、名誉でしか買えないウォーフェアの品ぞろえを預かっています。防具系統がまるごと、装身具、そしてコイン商人が扱わない武器です。名誉そのものの稼ぎ方についてはアリーナのページで説明しています。',
   'guide.gear.sourcesRifts':
-    'レベル上限に達すると、リフトがもう一つの入手先になります。リフトは競争で、最初に攻略しきったグループがその報酬を得ます。この初回攻略は、ランが残すもの一切に加えて装備を払います。その中には、あなたのクラスのロールに合わせて仕立てられたリフトバウンドリング、ワールドのほかのどこにもない指輪が含まれます。2番手のグループも自分たちのランは最後まで走り抜け、攻略の記録も残ります。失うのは初回攻略の報酬だけです。競争そのものについてはリフトのページで説明しています。',
+    'レベル上限に達すると、リフトでも装備を入手できます。リフトは競争で、最初に踏破したグループが報酬を得ます。競争の前にリフトライトのマエリスから試練を受けておきましょう。指定のランクで勝利し、彼女のもとに戻ると、リフト鍛造の指輪の製作や強化に使う核が手に入ります。2番手のグループも攻略は最後まで続けられ、踏破の記録も残ります。失うのは初回踏破の報酬だけです。競争についてはリフトのページをご覧ください。',
   'guide.glossary.chronicleDef':
     'そのゾーンならではの功績を、土地の年代記官が章ごとにまとめたものです。章はどの順番で進めても構いません。',
   'guide.glossary.chronicleTerm': '年代記',
@@ -18372,7 +18520,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     '仕上がった頂点装備の物語は、そこで終わりではありません。持ち主は、その品を作ったクラフトの技能125があれば、装備を完全化の4つのランクへ歩ませられます。挑戦一回ごとに匠の残り火1個、断たれし精髄1個、プリズムガラスの石座1個を費やし、五回に四回成功します。外れても失うのは素材だけで、品が傷ついたり後戻りしたりすることはありません。最初の挑戦で品は完全化する本人にバインドされるので、売るつもりの品は仕事を始める前に売っておきましょう。完全化された品は元の性能に加えて能力値ボーナスを帯び、そして完全化こそ光輝の注入が待っているものです：エンチャントのページで「完全化品のみ」と記されたただ一つのエンチャントは、それ未満には決して宿りません。',
   'guide.professions.promotionBody':
-    '最後の一歩がオレンジへの昇格で、創造の証書の使い道はこれがすべてです。完全化された品と創造の証書1枚（銘文職の技能125の証文）を用意すれば、その品は自分で名を付けた伝説の品へと昇格します。ここに賽の目はありません：昇格は確定で、能力値はいっさい変わらず、変わるのは名前と色です。証書そのものは取引できるので、書き手と使い手が同じ人である必要はありません。そして一族の上限に加わった一行はここでも生きています：装備できる2つのうち、伝説の名匠鍛造の品は最大1つまでです。',
+    '最後の一歩がオレンジへの昇格で、創造の証書の使い道はこれがすべてです。完全化された品と創造の証書1枚（銘文職の技能125の証文）を用意すれば、その品は自分で名を付けた伝説の品へと昇格します。ここに賽の目はありません：昇格は確定で、能力値はいっさい変わらず、変わるのは名前と色です。証書そのものは取引できるので、書き手と使い手が同じ人である必要はありません。そしてキャラクターが持つ2つの名匠鍛造の品は、どちらも名を持つ伝説にできます。',
   'guide.professions.harvestBodyFamilies':
     '採集はノードで終わらない。倒した獣の多くは、通常の戦利品と並んで、死体から直接素材を採取できる：毛皮、牙、爪、大牙、角、えら、絹糸、毒、布、そして肉。各死体は早い者勝ちで一度だけ採取できる。相互作用キーで取れるのは戦利品だけで、採取は別の選択として、戦利品ウィンドウの「採取」欄から行う。加工できる素材をふたつ以上持つ獣なら、選択はあなたのものだ：その獣が差し出せるすべてを取るか、より少ない素材に集中して、実際に取る分だけはっきりと上のグレードで受け取るか。\n\n標本を宿す系統の獣でレア以上の採取を引き当てると、通常の産出に加えて署名入りの完璧な標本（極上の獣皮、極上の蜘蛛の糸、極上の毒腺、極上の爪、極上の肉のいずれか）も手に入り、功績の書に「申し分なき標本」が刻まれる。採取はどのキャラクターにもでき、訓練も要らない。手持ちの採集道具はどの職のものであれ、このレア以上の判定を後押しする。',
   'guide.professions.toolEffectsBody':
@@ -18413,13 +18561,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     'リフトにはC、B、A、Sのいずれかのランクがつき、そのランクは告知にも乗るので、町を出る前に自分が何へ向かうのかがわかります。Cが最もおだやかで、BとAはそこから登り、Sはリフトが取りうる最も厳しいものです。調整のつまみはランクだけです。フロアの厳しさを決めるのはランクであり、それ以外の何ものでもありません。ですからCランクのリフトは小さいリフトではなく、同じかたちの挑戦を軽い手つきでなぞったものなのです。',
   'guide.riftsPage.ranksHeading': '四つのランク',
   'guide.riftsPage.rewardsBody':
-    '報酬を支払うのは、リフトを生き延びることではなく封印することです。最初に沈めたなら、そのランクが並び立つインスタンス内容と同じだけの支払いがあるので、厳しいランクほど厳しい挑戦に見合います。封印すると、その場にいた全員の手にリフトバウンドリングが渡ります。あなたのクラスの役割に合わせて仕立てられた、あなただけのものです。さらにリフトエッセンスとリフト宝石も鞄に残ります。帰り道のかたわらでは、底にいたものが封印された宝庫を残していきます。デルヴの宝箱でおなじみの錠前の道を使ってグループでこじ開ければ、追加の戦利品が手に入ります。急がず丁寧に開けたほうが実入りは良くなります。以上のどれも、二番手のグループには届きません。競争に敗れた場合、手元に残るのは下りながら雑魚から落ちたものだけです。例外は功績の書で、こちらはどちらであれあなたの踏破を数えてくれます。初めてリフトを封じたことへの功績と、Sランクを沈めたことへの功績が用意されています。',
+    'リフトの封印に一番乗りしたグループは、そのランクに見合った報酬を得ます。勝者全員がリフトエッセンスを受け取り、リフト宝石も手に入ることがあります。ボスの死体からは、まれに変成の意匠図や秘蔵の装備が見つかります。帰り道には封印された宝庫も残ります。デルヴの宝箱と同じ錠前の道で、落ち着いて解錠すれば追加の戦利品が手に入ります。競争に敗れたグループが持ち帰れるのは、道中の敵が落としたものだけです。ただし功績の書には勝敗にかかわらず踏破が記録されます。初めてのリフト封印とSランクの踏破には、それぞれ功績があります。',
   'guide.riftsPage.rewardsHeading': '持ち帰れるもの',
   'guide.riftsPage.trackerBody':
     '中にいるあいだ、画面の小さな帯が現在地を教えてくれます。全体で何フロアのうちの何階にいるのか、そして進行するカウントダウンです。このカウントダウンは注意して読んでください。これはあなたの挑戦の残り時間ではありません。世界に開いた入口が、新しいパーティを受け付けなくなるまでの時間です。いったん中に入ってしまえば、あなたのグループはどれだけ時間がかかっても自分たちのペースでリフトを進められます。',
   'guide.riftsPage.forgeHeading': 'リフトの炉',
   'guide.riftsPage.forgeBody':
-    'ランク付きリフトの初回踏破で鋳造されるリングは、受け取った時点では完成していません。ファーショアのウォッチメドウ、カモメ港から岸を上った破れの学者の隣で炉を守るリフトライトのマエリスが、アイテムレベルを一段ずつ引き上げ、リフトが落とす色とりどりの宝石をソケットにはめ込んでくれます。宝石の色はそれぞれひとつの戦闘レーティングです。ソケットが埋まったリングは新しい宝石を最も古いものと入れ替えるので、あとから調整し直せます。その代価はすべてリフトのエッセンスとリフトの宝石。リフトのボスから落ち、自由に取引できる炉の通貨なので、足りないぶんは仲間から分けてもらえます。持ち込む前にリングは外しておきましょう。彼女が扱うのはカバンの中のものだけで、しかも彼女の炉のそばに立っていなければ何もしてくれません。',
+    'レベル20になったら、ファーショアのカモメ港から海岸沿いに進み、ウォッチメドウにいるリフトライトのマエリスに話しかけましょう。クエストを受けてCランクのリフト競争に勝ち、戻るとリフトの核がもらえます。宝石細工師の作る指輪の枠を持っていけば、リフト鍛造の指輪を作れます。ランクを上げるたびに、次の競争クエストの核と銘文師の作る同ランクのリフトの石座が必要です。伝説の超越の指輪を装備すると、リフト歩行で炉に戻れます。マエリスは枠を交換したり、失った指輪を元のランクで復元したりすることもできます。ソケットは主能力値用と戦闘レーティング用が2つずつあります。競争に勝つとさまざまなランクのリフト宝石が手に入り、自由に取引できます。宝石をはめるには覆輪の留め金、外すには解放の印章を消費します。リフトエッセンスの費用は宝石のランクで決まります。変成の意匠図を習得すると、マエリスがその色に宝石を変えてくれます。指輪は本人専用で、1キャラクターにつき1つです。従来のリフトバウンドリングも引き続き使え、元の3種類の宝石をはめられます。作業を頼むときは指輪を外してカバンに入れ、炉のそばに立ちましょう。',
   'guide.riftsPage.trackerHeading': '画面のトラッカー',
   'guide.riftsPage.whatBody':
     'ダンジョンは場所です。昔からそこに在り続け、隅々まで覚えるほど通うことになります。デルヴは掲示板から始める短い私的な下降で、一人か二人向けに仕立てられています。リフトはそのどちらでもありません。前触れもなく世界のただ中で自ら開き、中身は開いたその瞬間に生成されます。誰もあなたに道順を教えられません。この一本を下ったことのある者がいないからです。他の二つと同じくインスタンス化されているので、中で見つけたものはあなたとグループだけのものですが、見つけられるのを待つのではなく、あなたを探しに来る唯一のインスタンス内容でもあります。',
@@ -20356,6 +20504,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.delveMark': 'デルブの印',
   'hudChrome.currencies.wocToken': 'WoCトークン',
   'hudChrome.currencies.heroicMarkNote': 'ヒロイックダンジョン . ヒロイック補給官で使用',
+  'hudChrome.currencies.lanternSealNote': '燈火の館の週間契約 . ギルドの補給係で使用',
   'hudChrome.currencies.honorNote': '戦場、闘技場、ワールドクエスト',
   'hudChrome.currencies.delveMarkNote': '完了したデルブ',
   'hudChrome.currencies.wocTokenNote': '連携済みウォレットの残高',
@@ -21463,6 +21612,14 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.letters.world_quest_reward.subject': 'ワールドクエストの報酬',
   'entities.letters.world_quest_reward.body':
     'このワールドクエストの報酬を獲得したとき、バッグがいっぱいでした。そのため、カラスがここまで届けました。空きを作ってから、どのワタリガラスの石柱でも受け取れます。\n\n- カラス便',
+  'entities.letters.rift_spoils.sender': 'カラス便',
+  'entities.letters.rift_spoils.subject': 'リフトの戦利品',
+  'entities.letters.rift_spoils.body':
+    'パーティーがリフトを制したとき、バッグがいっぱいでした。そのため、戦利品はカラスがここまで届けました。空きを作ってから、どのワタリガラスの石柱でも受け取れます。\n\n- カラス便',
+  'entities.letters.rift_gems_returned.sender': 'カラス便',
+  'entities.letters.rift_gems_returned.subject': 'あなたのリフトの宝石',
+  'entities.letters.rift_gems_returned.body':
+    'リフト鍛造の指輪を手放したとき、バッグがいっぱいでした。そのため、はまっていた宝石はカラスがここまで届けました。空きを作ってから、どのワタリガラスの石柱でも受け取れます。\n\n- カラス便',
   'questUi.logs.worldQuestRewardMailed':
     'バッグがいっぱいです。報酬はメールボックスに送られました: {items}。',
   'hudChrome.death.pvpResurrect': 'PvP蘇生',
@@ -21490,6 +21647,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerUnread': '未読（{count}枚所持）',
   'hudChrome.treasureMap.inkPickerCost': '{rarity}へ描き直し：インク{inks}',
   'hudChrome.treasureMap.inkPickerCancel': 'キャンセル',
+  'hudChrome.treasureMap.inkMapGone': 'その宝の地図はもう持っていません。',
+  'hudChrome.treasureMap.inkNoMapRead': '先に、描き直したい宝の地図を読んでください。',
+  'hudChrome.treasureMap.inkMapMaxed': 'この地図はこれ以上良くできません。',
+  'hudChrome.treasureMap.inkShort': 'この地図を描き直すには{item}が{inks}個必要です。',
   'hudChrome.bags.reorderLocked':
     'ロックされたアイテムはバッグ枠に残ります。移動するにはロックを解除してください。',
   'hudChrome.nameplate.bountyTag': '賞金首',
@@ -22523,7 +22684,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.resetIn': '新しい契約まで{time}',
   'hudChrome.guildHall.resetSoon': '新しい契約は次の週次リセットで',
   'hudChrome.guildHall.contractsIntro':
-    '契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接バッグに届く。',
+    '契約は週に三件、王国のすべての冒険者に同じものが貼り出される。署名は不要：やり遂げれば、その印章は週に一度ずつ直接あなたに支払われる。',
   'hudChrome.guildHall.kinds.boss': '討伐依頼',
   'hudChrome.guildHall.kinds.heroic': 'ヒロイック踏破',
   'hudChrome.guildHall.kinds.task': '遂行',
@@ -22576,7 +22737,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.rewardLine': '報酬：{reward}',
   'hudChrome.guildHall.board.stamp': '封印済み',
   'hudChrome.guildHall.board.sealsTip':
-    '燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられている。',
+    '燈火の印章は燈火の館の週替わり契約で支払われ、補給係ギャリック・ホルトのもとでのみ使える。あなたに結びつけられた通貨で、バッグの枠を使わない。',
   'hudChrome.guildHall.shop.stockLabel': 'ギャリック・ホルトの品揃え',
   'hudChrome.guildHall.shop.kindMount': 'マウント',
   'hudChrome.guildHall.shop.kindSword': '剣の外見',
@@ -25708,4 +25869,314 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.wakeYell': '夜が畑に降りたぞ！ わしの畑を歩くのは誰だ？',
   'seasonal.thatchgrin.sleepYell': '日が昇った。柱に戻って、また見張りだ。',
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
+  'hudChrome.treasureMap.followed': 'この地図を追跡中です。Xは{zone}にあります。',
+  'hudChrome.treasureMap.setAside': 'この地図は脇に置いてあります。Xは今も{zone}にあります。',
+  'hudChrome.treasureMap.switchWait': 'あと{time}で別の宝の地図に切り替えられます。',
+  'hudChrome.treasureMap.restWait': '次の宝探しに出るには、あと{time}の休息が必要です。',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    '前回の埋もれた財宝がまだ開いています。別の地図を追うには、制覇するか、閉じるまで{time}待ってください。',
+  'hudChrome.treasureMap.openHoardWait':
+    '前回の埋もれた財宝がまだ開いています。{time}以内に閉じます。',
+  'questUi.logs.treasureMapSwitched':
+    '別の地図を脇に置き、{map}の追跡を始めた。X印は{zone}のどこかにある。{time}後にまた地図を切り替えられる。',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    '脇に置いた地図（{count}枚所持）。描き直した地図はこのXを引き継ぎません。',
+  'hudChrome.extraAction.label': 'エクストラアクション',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    '好きなときに{seconds}秒間詠唱し、深淵の腐敗ゲージを空にする(最低{purifyMin}必要)。洗い流された腐敗は{poolSec}秒間足元に溜まり、中にいる者を傷つけ腐敗させるので、場所を選ぶこと。詠唱中は攻撃も呪文の詠唱もできず、移動するかスタンを受けると中断される。ゲージは戦闘中ずっと自然に溜まり、溜まりの中ではさらに速く溜まる。満タンになるとそのまま残り、浄化するまで{rupturePulse}秒ごとに体内で破裂する。',
+  'hudChrome.riftDuel.countdown': '{seconds}秒後に開始',
+  'hudChrome.riftDuel.timer': '{seconds}秒',
+  'hudChrome.riftDuel.winner': '{name}の勝利！',
+  'hudChrome.riftDuel.winnerYou': 'あなたの勝利！',
+  'hudChrome.riftDuel.draw': '引き分け！',
+  'hudChrome.riftDuel.thrown': '八百長の決闘！両者とも屈辱',
+  'hudChrome.riftDuel.hint':
+    '{seconds}秒以内に決闘に勝つか相手より多くのダメージを与え、アビリティを使い続けよ。どちらかが何もせずにいれば両者とも屈辱を受け、ダーガンが強くなる。勝者はチャンピオンの憤怒を得る。終了時、両者とも体力が{heal}%回復する。',
+  'hudChrome.riftDuel.staminaAria': '{name}：スタミナ {value}/{max}',
+  'hudChrome.keybinds.extraAction': 'エクストラアクションボタン',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'エクストラアクションボタン',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'ゲージが満タンになると体内で破裂し、満タンのまま浄化されるまで{pulse}秒ごとに引き裂かれる。エクストラアクションボタンの浄化を押し、{channel}秒間動かずにいれば洗い流せる。',
+  'hudChrome.auraEffect.riftKit.tether':
+    '稲妻があなたを別の対象とつなぐ：移動速度が{pct}%低下する。{yards}ヤード以上離れればつながりが切れる。切れないまま終わると過負荷を起こし、両者を打ち据える。',
+  'hudChrome.auraEffect.riftKit.champion':
+    '挑戦に勝利した：リフトボスに与えるダメージが{pct}%増加する。',
+  'hudChrome.auraEffect.riftKit.humbled':
+    '挑戦が放棄された：ダーガンから受けるダメージが{seconds}秒間{pct}%増加する。',
+  'hudChrome.auraEffect.riftKit.scorn':
+    '八百長の決闘が彼の軽蔑を煽った：ダーガンの与えるすべてのダメージが戦闘終了まで{pct}%増加する。八百長の決闘ごとに{per}%ずつ増え、最大{max}%。',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。{every}秒ごとにさらに{per}%増加する。',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'リフトが主に力を注ぐ：与えるすべてのダメージが{pct}%増加している。これが最大の強さだ。',
+  'sim.rift.kit.name.selfMirror': '己の鏡',
+  'sim.rift.kit.name.reflectionCollapse': '崩れゆく映し身',
+  'sim.rift.kit.name.reflectionBlow': '鏡写しの一撃',
+  'sim.rift.kit.yell.arcaneReflections': '己の内なる虚空と向き合え。',
+  'sim.rift.kit.log.reflectionGroup':
+    'あなたの映し身が傍らの虚空から現れた。あなた自身からは半分のダメージしか受けない：味方と標的を交換しよう！',
+  'sim.rift.kit.log.reflectionSolo':
+    'あなたの映し身が傍らの虚空から現れた。崩れてあなたに流れ込む前に倒せ！',
+  'sim.rift.kit.reflectionOf': '{name}の映し身',
+  'sim.rift.kit.name.voidShards': '虚空の破片',
+  'sim.rift.kit.name.tether': '稲妻の鎖',
+  'sim.rift.kit.name.tetherOverload': '鎖の過負荷',
+  'sim.rift.kit.name.undertowWave': '砕ける波',
+  'sim.rift.kit.name.corruption': '深淵の腐敗',
+  'sim.rift.kit.name.corruptionDetonate': '深淵の破裂',
+  'sim.rift.kit.name.purify': '浄化',
+  'sim.rift.kit.name.duel': 'リフトサンダーの挑戦',
+  'sim.rift.kit.name.champion': 'チャンピオンの憤怒',
+  'sim.rift.kit.name.humbled': '屈辱',
+  'sim.rift.kit.name.scorn': 'ダーガンの軽蔑',
+  'sim.rift.kit.name.softEnrage': 'リフトの憤怒',
+  'sim.rift.kit.yell.tideUndertow': '深淵がお前を故郷へ引き戻す！',
+  'sim.rift.kit.yell.tideCorruption': '深淵がお前の内で膿んでいく。',
+  'sim.rift.kit.yell.stormTether': '嵐に縛られよ！',
+  'sim.rift.kit.yell.bruteDuel': 'そこの二人！我を楽しませるために戦え！',
+  'sim.rift.kit.yell.bruteChampion': 'ハッ！見事な勇者だ。ならば来い！',
+  'sim.rift.kit.log.corruptionMarked': '深淵の腐敗があなたに染み込む。破裂する前に浄化せよ！',
+  'sim.rift.kit.log.duelDraw': '挑戦は引き分けに終わった。',
+  'sim.rift.kit.log.duelWon': '挑戦に勝利した！チャンピオンの憤怒があなたの内で燃え上がる。',
+  'sim.rift.kit.log.softEnrage': 'リフトが主に力を注ぐ。リフトの憤怒が高まっていく！',
+  'worldContent.riftBossAliases.rift_boss_frost': 'ケルヴィア、凍縛の者',
+  'worldContent.riftBossAliases.rift_boss_ember': 'マヴロク、燃え殻の監督者',
+  'worldContent.riftBossAliases.rift_boss_venom': 'ジャイラ、絹の母',
+  'worldContent.riftBossAliases.rift_boss_necro': 'オセンス、墓を呼ぶ者',
+  'worldContent.riftBossAliases.rift_boss_brute': 'ダーガン・リフトサンダー',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'トラリス、虚空の見者',
+  'worldContent.riftBossAliases.rift_boss_storm': 'イクサヴォル、嵐を呼ぶ者',
+  'worldContent.riftBossAliases.rift_boss_tide': 'クレラン、深淵の顎',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': '深淵の顎の触手',
+  'guide.interfacePage.framesGovernedExtraAction':
+    '「フレームを編集」ではエクストラアクションボタンも動かせるようになります。これはボス戦がひとつの役目（命取りの呪いを洗い流すなど）のために手渡してくる大きなボタンで、戦闘がそれを与えているあいだだけ詠唱バーの上に現れ、ロック解除中は名前チップを表示します。戦闘開始前に、手の届きやすい位置へ置いておけます。',
+  'sim.rift.kit.name.heart': '凍てつく心臓',
+  'sim.rift.kit.name.heartShatter': '心臓の砕裂',
+  'sim.rift.kit.name.heartPass': '心臓を渡す',
+  'sim.rift.kit.name.rimeBreath': '霧氷の吐息',
+  'sim.rift.kit.name.rimeNova': '霧氷の新星',
+  'sim.rift.kit.name.echo': '凍てつく残響',
+  'sim.rift.kit.name.ambush': '天井からの奇襲',
+  'sim.rift.kit.name.ambushSplash': '毒のしぶき',
+  'sim.rift.kit.name.threads': '絹の罠',
+  'sim.rift.kit.name.pounce': '絹の跳びかかり',
+  'sim.rift.kit.name.skeleton': '骸骨の呪い',
+  'sim.rift.kit.name.boneClaw': '爪',
+  'sim.rift.kit.name.boneWall': '骨の壁',
+  'sim.rift.kit.name.boneBurst': '炸裂',
+  'sim.rift.kit.name.divide': '墓の分断',
+  'sim.rift.kit.name.divideSkeleton': '安らがぬ骨',
+  'sim.rift.kit.name.heat': '鍛冶場の熱',
+  'sim.rift.kit.name.discharge': '熱の放出',
+  'sim.rift.kit.name.overheat': '過熱',
+  'sim.rift.kit.yell.frostHeart': '我が心臓を運べ、その冷たさに耐えられるならな。',
+  'sim.rift.kit.yell.venomAmbush': '上を見よ、小さな羽虫ども。',
+  'sim.rift.kit.yell.venomThreads': '絹に気をつけよ。',
+  'sim.rift.kit.yell.necroSkeleton': 'その退屈な肉を脱ぎ捨てよ。',
+  'sim.rift.kit.yell.necroDivide': 'お前たちの半分はもう我がものだ。',
+  'hudChrome.boneForm.title': '骸骨の姿',
+  'hudChrome.boneForm.remaining': '肉体が戻るまで{seconds}秒',
+  'sim.rift.kit.name.eruption': '鍛冶場の噴火',
+  'sim.rift.kit.name.charge': '裂界の突進',
+  'sim.rift.kit.name.dazed': '朦朧',
+  'sim.rift.kit.name.skyStrike': '天墜の雷',
+  'sim.rift.kit.name.corruptionPool': '腐敗の溜まり',
+  'sim.rift.kit.name.tentacle': '深淵の鞭打ち',
+  'sim.rift.kit.name.heartHurl': '投げつけた心臓',
+  'sim.rift.kit.yell.emberEruption': '鍛冶場の床が裂けるぞ!',
+  'sim.rift.kit.yell.bruteCharge': '逃げ場はないぞ!',
+  'sim.rift.kit.yell.bruteDazed': 'ぐあっ!頭が!',
+  'sim.rift.kit.log.heartCarried': '凍てつく心臓があなたの胸で脈打つ。砕ける前に次へ渡せ！',
+  'sim.rift.kit.log.skeletonCursed':
+    '肉が剥がれ落ちる。骨のバーを使え：爪で手下を裂き、味方に壁を築き、あるいは奴に炸裂を叩き込め。',
+  'sim.rift.kit.log.shadesMend': '墓の影がオセンスに沈み込み、その骨を繕う。',
+  'sim.rift.kit.name.emberRain': '燃え殻の雹',
+  'sim.rift.kit.name.forgeBlast': '炉の爆風',
+  'sim.rift.kit.yell.emberRain': '避難所へ入れ、さもなくば燃え尽きろ!',
+  'sim.rift.kit.yell.bruteScorn': '臆病者どもめ！時間の無駄だ。',
+  'sim.rift.kit.yell.bruteSolo': '一人きりか? 戦わせる相手もおらんとは。残念だ。',
+  'sim.rift.kit.log.corruptionRupture':
+    '深淵が体内で破裂した!今すぐ浄化しなければ、引き裂かれ続ける。',
+  'sim.rift.kit.log.duelSolo':
+    'リフトサンダーの挑戦には部屋に二人のプレイヤーが必要だ。一人なら決闘は免れる。',
+  'sim.rift.kit.log.duelThrown': '八百長の決闘だ！両者とも屈辱を受け、ダーガンの軽蔑が募る。',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    '絹がまとわりつく:{seconds}秒間、移動速度が{pct}%低下する。ジーラは糸に触れた者に跳びかかるので、慎重にまたぐこと。',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    '凍てつく心臓を{passRange}ヤード以内のターゲットした味方に投げ渡す。ターゲットが味方でなければ最も近い味方に渡す。届く範囲に味方がいなければ最も近い凍てつく残響を砕き(両方とも砕ける)、残響もいなければボスに投げつける。ボスは{hurlStun}秒間スタンし、最大体力の{hurlPct}%のダメージを受け、心臓は{lodgeSec}秒後に戻ってくる。届いてから最初の{passLock}秒は投げられない。渡すたびに永続的に冷たさが増し、長く持ちすぎた心臓は全員の上で砕ける。',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    '{clawRange}ヤード以内の蘇った手下（ターゲット、なければ最も近いもの）を引き裂き、その最大体力の{clawPct}%を与える。オセンスをターゲットしているか、届く手下がいなければ、代わりに彼を引き裂き最大体力の{clawBossPct}%を与える。クールダウン{cooldown}秒。骸骨のそれ以外の攻撃はダメージを与えない。',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    '{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    'どこからでも自らの骨を砕き、すぐに生身の姿に戻る。墓を呼ぶ者が{burstRange}ヤード以内にいれば、その最大体力の{burstPct}%も与える。それより遠ければ呪いが解けるだけ。',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    '鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    '凍てつく心臓が毎秒あなたを凍えさせる。エクストラアクションボタンで{range}ヤード以内の味方に渡せ（届いてから最初の{lock}秒は不可）。{hold}秒より長く持つと全員の上で砕ける。',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    '{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下を爪で裂くか、味方に壁を築くか、炸裂でどこからでもすぐに終わらせよ（墓を呼ぶ者が範囲内にいれば彼にも当たる）。',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    '{seconds}秒間、部屋のあなたの側は骨になる：墓の影を傷つけられるのはあなたたちだけで、墓を呼ぶ者は傷つけられない。両側が入れ替わる前に影を爪で裂け。残った影はすべて彼を癒す。',
+  'hudChrome.auraEffect.riftKit.boneWall': '骨の壁があなたの受けるダメージを吸収する。',
+  'hudChrome.auraEffect.riftKit.heat':
+    '鍛冶場の熱 {heat}/{max}：与えるダメージが{pct}%増加している。エクストラアクションボタンで放出せよ。熱が{max}になると毎秒最大体力の{burn}%の炎で自身を焼く。',
+  'hudChrome.keybinds.extraAction2': 'エクストラアクションボタン2',
+  'hudChrome.keybinds.extraAction3': 'エクストラアクションボタン3',
+  'hudChrome.riftDuel.fight': '戦え！',
+  'entities.mobs.rift_grave_shade.name': '墓の影',
+  'entities.mobs.rift_void_reflection_warrior.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_warrior_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_paladin.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_paladin_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_hunter.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_hunter_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_rogue.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_rogue_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_priest.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_priest_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_shaman.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_shaman_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_mage.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_mage_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_warlock.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_warlock_female.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_druid.name': '虚空の映し身',
+  'entities.mobs.rift_void_reflection_druid_female.name': '虚空の映し身',
+  'entities.items.riftforged_band.name': 'リフト鍛造の指輪',
+  'entities.items.rift_core.name': 'リフトの核',
+  'entities.items.riftforged_band_frame.name': '指輪の枠',
+  'entities.items.rift_setting_b.name': 'リフトの石座：ランクB',
+  'entities.items.rift_setting_a.name': 'リフトの石座：ランクA',
+  'entities.items.rift_setting_s.name': 'リフトの石座：ランクS',
+  'entities.items.bezel_clasp.name': '覆輪の留め金',
+  'entities.items.releasing_sigil.name': '解放の印章',
+  'entities.items.pattern_rift_transmute_amber.name': '意匠図：琥珀色の宝石への変成',
+  'entities.items.pattern_rift_transmute_ivory.name': '意匠図：象牙色の宝石への変成',
+  'entities.items.pattern_rift_transmute_violet.name': '意匠図：菫色の宝石への変成',
+  'entities.items.pattern_rift_transmute_golden.name': '意匠図：黄金の宝石への変成',
+  'entities.items.pattern_rift_transmute_onyx.name': '意匠図：漆黒の宝石への変成',
+  'entities.items.pattern_rift_transmute_crimson.name': '意匠図：深紅の宝石への変成',
+  'entities.items.pattern_rift_transmute_azure.name': '意匠図：紺碧の宝石への変成',
+  'entities.items.pattern_rift_transmute_verdant.name': '意匠図：翠緑の宝石への変成',
+  'entities.items.rift_gem_amber_d.name': 'ひび割れた琥珀色のリフト宝石',
+  'entities.items.rift_gem_ivory_d.name': 'ひび割れた象牙色のリフト宝石',
+  'entities.items.rift_gem_violet_d.name': 'ひび割れた菫色のリフト宝石',
+  'entities.items.rift_gem_golden_d.name': 'ひび割れた黄金のリフト宝石',
+  'entities.items.rift_gem_onyx_d.name': 'ひび割れた漆黒のリフト宝石',
+  'entities.items.rift_gem_amber_c.name': '曇った琥珀色のリフト宝石',
+  'entities.items.rift_gem_ivory_c.name': '曇った象牙色のリフト宝石',
+  'entities.items.rift_gem_violet_c.name': '曇った菫色のリフト宝石',
+  'entities.items.rift_gem_golden_c.name': '曇った黄金のリフト宝石',
+  'entities.items.rift_gem_onyx_c.name': '曇った漆黒のリフト宝石',
+  'entities.items.rift_gem_amber_b.name': '未研磨の琥珀色のリフト宝石',
+  'entities.items.rift_gem_ivory_b.name': '未研磨の象牙色のリフト宝石',
+  'entities.items.rift_gem_violet_b.name': '未研磨の菫色のリフト宝石',
+  'entities.items.rift_gem_golden_b.name': '未研磨の黄金のリフト宝石',
+  'entities.items.rift_gem_onyx_b.name': '未研磨の漆黒のリフト宝石',
+  'entities.items.rift_gem_crimson_b.name': '未研磨の深紅のリフト宝石',
+  'entities.items.rift_gem_azure_b.name': '未研磨の紺碧のリフト宝石',
+  'entities.items.rift_gem_verdant_b.name': '未研磨の翠緑のリフト宝石',
+  'entities.items.rift_gem_amber.name': '琥珀色のリフト宝石',
+  'entities.items.rift_gem_ivory.name': '象牙色のリフト宝石',
+  'entities.items.rift_gem_violet.name': '菫色のリフト宝石',
+  'entities.items.rift_gem_golden.name': '黄金のリフト宝石',
+  'entities.items.rift_gem_onyx.name': '漆黒のリフト宝石',
+  'entities.items.rift_gem_amber_s.name': '卓越した琥珀色のリフト宝石',
+  'entities.items.rift_gem_ivory_s.name': '卓越した象牙色のリフト宝石',
+  'entities.items.rift_gem_violet_s.name': '卓越した菫色のリフト宝石',
+  'entities.items.rift_gem_golden_s.name': '卓越した黄金のリフト宝石',
+  'entities.items.rift_gem_onyx_s.name': '卓越した漆黒のリフト宝石',
+  'entities.items.rift_gem_crimson_s.name': '卓越した深紅のリフト宝石',
+  'entities.items.rift_gem_azure_s.name': '卓越した紺碧のリフト宝石',
+  'entities.items.rift_gem_verdant_s.name': '卓越した翠緑のリフト宝石',
+  'entities.items.rift_gem_amber_ss.name': '壮麗な琥珀色のリフト宝石',
+  'entities.items.rift_gem_ivory_ss.name': '壮麗な象牙色のリフト宝石',
+  'entities.items.rift_gem_violet_ss.name': '壮麗な菫色のリフト宝石',
+  'entities.items.rift_gem_golden_ss.name': '壮麗な黄金のリフト宝石',
+  'entities.items.rift_gem_onyx_ss.name': '壮麗な漆黒のリフト宝石',
+  'entities.items.rift_gem_crimson_ss.name': '壮麗な深紅のリフト宝石',
+  'entities.items.rift_gem_azure_ss.name': '壮麗な紺碧のリフト宝石',
+  'entities.items.rift_gem_verdant_ss.name': '壮麗な翠緑のリフト宝石',
+  'entities.items.rift_gem_amber_sss.name': '超越せし琥珀色のリフト宝石',
+  'entities.items.rift_gem_ivory_sss.name': '超越せし象牙色のリフト宝石',
+  'entities.items.rift_gem_violet_sss.name': '超越せし菫色のリフト宝石',
+  'entities.items.rift_gem_golden_sss.name': '超越せし黄金のリフト宝石',
+  'entities.items.rift_gem_onyx_sss.name': '超越せし漆黒のリフト宝石',
+  'entities.items.rift_gem_crimson_sss.name': '超越せし深紅のリフト宝石',
+  'entities.items.rift_gem_azure_sss.name': '超越せし紺碧のリフト宝石',
+  'entities.items.rift_gem_verdant_sss.name': '超越せし翠緑のリフト宝石',
+  'riftwalk.name': 'リフト歩行',
+  'riftwalk.description':
+    'リフト歩行を唱えると、ファーショアのウォッチメドウにあるリフトの炉に戻る。詠唱中は指輪を装備したまま戦闘を避けること。詠唱時間10秒。再使用まで15分。',
+  'hudChrome.riftForge.band.recover':
+    '{core}、指輪の枠、リフトエッセンス{fee}個でランク{rank}の指輪を復元します。',
+  'hudChrome.riftForge.band.reframeHeading': '指輪の枠を交換',
+  'hudChrome.riftForge.band.markedFrame': '{quality}の傑作（スタミナ+{amount}）',
+  'hudChrome.riftForge.band.plainFrame': '{quality}（スタミナ+{amount}）',
+  'hudChrome.riftForge.band.frameCompare': '現在の枠：{old}。交換後の枠：{next}。',
+  'hudChrome.riftForge.band.frameKeeps': '指輪のランク、宝石、付与効果はそのまま残ります。',
+  'hudChrome.riftForge.band.loseMark': '傑作ボーナスが失われます。',
+  'hudChrome.riftForge.band.loseQuality': '交換すると枠の品質が下がります。',
+  'hudChrome.riftForge.band.replace': '枠を交換（エッセンス {fee}）',
+  'hudChrome.riftForge.band.done.reframe': '指輪の枠を交換しました。',
+  'hudChrome.itemTooltip.bandOfTranscendence': '超越の指輪',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'リフトの炉で{setting}と組み合わせると、指輪がランク{rank}に上がる。',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    '失ったランク{rank}の指輪を復元するには、この核と指輪の枠、リフトエッセンス{fee}個を炉に持っていこう。',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'リフトエッセンス{fee}個で指輪の枠を交換する。品質と傑作の印はどちらも新しい枠のものになる。',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': 'リフトライトのクエストで手に入る{core}も消費する。',
+  'entities.items.condensed_rift_core.name': '凝縮したリフトの核',
+  'entities.items.resonating_rift_core.name': '共鳴するリフトの核',
+  'entities.items.prismatic_rift_core.name': '虹色のリフトの核',
+  'entities.quests.q_band_fracture.title': '現実の亀裂',
+  'entities.quests.q_band_fracture.text':
+    '金床の上に手をかざしてみろ、{playerName}。引っ張られるだろう？裂け目は閉じるとき、自分の一部を残すんだ。Cランクのリフトを封じる競争に勝てば、その最後の火花をここウォッチメドウで捕まえてやろう。',
+  'entities.quests.q_band_fracture.completion':
+    'ほら、まだ温かいぞ。宝石細工師に指輪の枠を作ってもらえ。その枠とこのリフトの核を私の炉へ持ってくれば、火花に宿る場所を与えてやろう。',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Cランクのリフト競争で勝利する',
+  'entities.quests.q_band_tempered.title': 'リフトに鍛えられて',
+  'entities.quests.q_band_tempered.text':
+    '金属に走る細いひびが見えるか？もっと強い核があれば、ひびを塞げるぞ。Bランクのリフト競争に勝ち、金床がまだ唸っているうちに戻ってこい。',
+  'entities.quests.q_band_tempered.completion':
+    '見事な封印だ、{playerName}。銘文師にBランクのリフトの石座を作ってもらい、この凝縮したリフトの核を指輪にはめるんだ。宝石は外さなくていい。',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Bランクのリフト競争で勝利する',
+  'entities.quests.q_band_beyond.title': '帳の向こうへ',
+  'entities.quests.q_band_beyond.text':
+    '昔はどの裂け目からもカモメ港の鐘が聞こえた。今は見たこともない土地の鐘が聞こえる。誰よりも早くAランクのリフトを封じて、その音をウォッチメドウに持ち帰ってくれ。',
+  'entities.quests.q_band_beyond.completion':
+    'お前にも聞こえたか？この共鳴するリフトの核に、あの鐘の音が響いている。銘文師が作ったAランクのリフトの石座と指輪を炉へ持ってこい。',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Aランクのリフト競争で勝利する',
+  'entities.quests.q_band_heart.title': 'リフトの心臓',
+  'entities.quests.q_band_heart.text':
+    '最後にもう一つ、教えてやれる技がある。お前が封じた裂け目はどれも、帰り道を覚えているんだ。Sランクのリフト競争に勝てば、その道をたどる術を教えよう。',
+  'entities.quests.q_band_heart.completion':
+    'この虹色のリフトの核をのぞいてみろ。私たちの草原が見えるだろう。銘文師が作ったSランクのリフトの石座と一緒に指輪に鍛え込むんだ。どこへ行っても、リフト歩行でここへ戻ってこられるぞ。',
+  'entities.quests.q_band_heart.objectives.0.label': 'Sランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_c.title': '失われたもの',
+  'entities.quests.q_band_recover_c.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Cランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス5個を私の炉へ持ってこい。作り直した指輪はCランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_c.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス5個が必要だ。',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Cランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_b.title': '失われたもの',
+  'entities.quests.q_band_recover_b.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Bランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス10個を私の炉へ持ってこい。作り直した指輪はBランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_b.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス10個が必要だ。',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Bランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_a.title': '失われたもの',
+  'entities.quests.q_band_recover_a.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Aランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス15個を私の炉へ持ってこい。作り直した指輪はAランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_a.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス15個が必要だ。',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Aランクのリフト競争で勝利する',
+  'entities.quests.q_band_recover_s.title': '失われたもの',
+  'entities.quests.q_band_recover_s.text':
+    '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Sランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス20個を私の炉へ持ってこい。作り直した指輪はSランクで、ソケットは空、付与効果もないぞ。',
+  'entities.quests.q_band_recover_s.completion':
+    '核は用意できたぞ。新しい指輪の枠は慎重に選べ。作り直す指輪はその枠の品質と仕上がりを引き継ぐからな。炉ではリフトエッセンス20個が必要だ。',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Sランクのリフト競争で勝利する',
 };

@@ -20,6 +20,7 @@
 import { audio } from '../game/audio';
 import { CRAFT_RING } from '../sim/content/professions';
 import { ITEMS } from '../sim/data';
+import { isBandOfTranscendence } from '../sim/rift/riftforged_band';
 import { type EquipSlot, type ItemDef, type ItemInstancePayload, isMechWearer } from '../sim/types';
 import type { IWorld } from '../world_api';
 import { STAT_PANELS } from './char_stats_view';
@@ -61,6 +62,7 @@ import {
   portraitChipHtml,
 } from './portrait_chip';
 import { qualityGlowShadow } from './quality_glow';
+import { itemWithBandIcon, RIFTWALK_ICON_ID } from './rift_band_art';
 import { tSim } from './sim_i18n';
 import type { StatId } from './stat_tooltip';
 import { focusActiveTab, wireTabStrip } from './tab_strip_painter';
@@ -155,7 +157,7 @@ export interface CharWindowDeps extends Omit<PainterHostPresentation, 'itemToolt
   unequip(slot: EquipSlot): void;
   /** Stage a drag-to-unequip: record the slot HUD-side and reveal the bags drop.
    *  `hotbarAction` is set when the worn piece is also placeable on the action
-   *  bar (a usable trinket), so the same drag can drop onto a bar slot. */
+   *  bar (a usable trinket or legendary band), so the same drag can drop onto a bar slot. */
   beginUnequipDrag(slot: EquipSlot, hotbarAction: { type: 'item'; id: string } | null): void;
   /** End a drag-to-unequip: clear the HUD slot and the bags drop-target hint. */
   endUnequipDrag(): void;
@@ -597,7 +599,8 @@ export class CharWindow {
   }
 
   private buildSlotRow(cell: PaperdollSlot): HTMLElement {
-    const { slot, item, instance } = cell;
+    const { slot, instance } = cell;
+    const item = itemWithBandIcon(cell.item, instance);
     const row = document.createElement('div');
     row.className = 'equip-slot';
     // Stable id + programmatic focusability so the corner-x rebuild can hand focus
@@ -690,6 +693,21 @@ export class CharWindow {
           : '';
         return `${this.deps.wornItemTooltip(item, instance)}${mwLine}<div class="tt-sub">${esc(t('hudChrome.paperdoll.unequipHint'))}</div>`;
       });
+      const riftwalk = isBandOfTranscendence(item.id, instance);
+      if (riftwalk) {
+        const travel = document.createElement('button');
+        travel.type = 'button';
+        travel.dataset.act = `riftwalk-${slot}`;
+        travel.className = 'ui-icon-btn equip-riftwalk';
+        travel.setAttribute('aria-label', t('riftwalk.name'));
+        travel.innerHTML = `<img src="${iconDataUrl('item', RIFTWALK_ICON_ID)}" alt="" draggable="false">`;
+        this.deps.attachTooltip(travel, () => esc(t('riftwalk.description')));
+        travel.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          this.deps.world().useItem(item.id);
+        });
+        row.querySelector('.equip-quality-socket')?.appendChild(travel);
+      }
       // Corner x: a styled glyph control (not an in-game icon), revealed on
       // hover/focus and always shown on touch where right-click is unavailable.
       const unequip = document.createElement('button');
@@ -716,11 +734,10 @@ export class CharWindow {
       row.draggable = true;
       row.addEventListener('dragstart', (e) => {
         this.unequipDragActive = true;
-        // A usable trinket also drags onto the action bar (it is used where it
+        // Usable equipment also drags onto the action bar (it is used where it
         // is worn): the bar reads the payload, the bags still take the unequip.
-        const hotbarAction = isUsableTrinketId(item.id)
-          ? { type: 'item' as const, id: item.id }
-          : null;
+        const hotbarAction =
+          riftwalk || isUsableTrinketId(item.id) ? { type: 'item' as const, id: item.id } : null;
         this.deps.beginUnequipDrag(slot, hotbarAction);
         if (hotbarAction) writeHotbarDragData(e.dataTransfer, hotbarAction);
         if (e.dataTransfer) e.dataTransfer.effectAllowed = hotbarAction ? 'copyMove' : 'move';

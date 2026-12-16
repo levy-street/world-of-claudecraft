@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Anillos de Brecha',
-    desc: 'Los anillos de Brecha personales, acuñados para cada campeón del grupo que logra la primera conquista de una Brecha clasificada. Cada personaje solo puede tener el suyo.',
+    desc: 'Los anillos de Brecha de las primeras carreras de Brecha. Estos anillos ya no se acuñan; la página honra a los campeones que los conservan.',
   },
   conquerors_ignivar: {
     name: 'Crisol de la Última Fuente',

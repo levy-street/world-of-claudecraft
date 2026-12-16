@@ -32,7 +32,7 @@ export const EVERGARDEN_ZONE: ZoneDef = {
   id: 'evergarden',
   name: 'The Evergarden',
   riftPortalEligible: true,
-  riftTierWeights: { A: 0.35, S: 0.65 },
+  riftTierWeights: { B: 0.55, A: 0.35, S: 0.1 },
   zMin: 700,
   zMax: 1260,
   xMin: 180,

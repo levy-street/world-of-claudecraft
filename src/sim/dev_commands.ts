@@ -1,6 +1,7 @@
 import { AUTHORED_TOWN_BUILDINGS } from './authored_town_registry';
 import { attachPendingBuddy, grantBuddy } from './buddies';
 import { applyCourserDaze } from './combat/hunter_shared';
+import { clearInactiveEcho } from './combat/voidsong';
 import { BUDDY_KEYS } from './content/buddies';
 import { DEV_KIT_ROLES, devKitRole } from './content/dev_kit_roles';
 import { MOUNT_SKIN_IDS } from './content/mount_skins';
@@ -29,6 +30,7 @@ import { handleGravewyrmSanctumDevChat } from './dev/gravewyrm_sanctum_dev';
 import { handleDevHoardTravel } from './dev/hoard_travel';
 import { handleHollowCryptDevChat } from './dev/hollow_crypt_dev';
 import { spawnDevPvpBot } from './dev/pvp_bot';
+import { handleRiftBossKitDevChat } from './dev/rift_boss_kit_dev';
 import { handleSunkenBastionDevChat } from './dev/sunken_bastion_dev';
 import { devTownLanding, devTownList, resolveDevTown } from './dev/town_teleport';
 import { handleTrashEngineDevChat } from './dev/trash_engine_dev';
@@ -162,6 +164,7 @@ export function resetCombatForDev(ctx: SimContext, pid: number): void {
   const player = ctx.entities.get(pid);
   if (!player) return;
   player.inCombat = false;
+  clearInactiveEcho(ctx, player);
   player.combatTimer = 99;
   player.autoAttack = false;
   player.queuedOnSwing = null;
@@ -207,6 +210,7 @@ export function handleDevChat(
     return null;
   }
   if (handleFerryDevChat(ctx, raw, pid)) return null; // /dev ferry (dev/ferry_dev.ts)
+  if (handleRiftBossKitDevChat(ctx, raw, pid)) return null; // /dev riftboss (dev/rift_boss_kit_dev.ts)
   if (handleSeasonalDevChat(ctx, raw, pid)) return null; // /dev season (seasonal/seasonal_dev.ts)
   if (handleScarecrowDevChat(ctx, raw, pid)) return null; // /dev scarecrow (seasonal/scarecrow_dev.ts)
   if (handleHollowCryptDevChat(ctx, raw, pid)) return null; // /dev crypt (dev/hollow_crypt_dev.ts)

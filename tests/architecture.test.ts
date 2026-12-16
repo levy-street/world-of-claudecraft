@@ -208,6 +208,8 @@ describe('live graphics profile architecture', () => {
 // import), so it is registered here even though it lives in src/game. Paths are
 // repo-relative for the failure messages.
 const UI_PURE_CORES = [
+  // The new-player chat channel rules: live preview, bare switch, one-shot hints.
+  'src/ui/hud/chat/chat_channel_hints_core.ts',
   'src/ui/hud/referral_cards/referral_reward_core.ts',
   'src/ui/hud/courier/courier_core.ts',
   'src/ui/hud/referral_cards/referral_cards_view.ts',
@@ -266,12 +268,14 @@ const UI_PURE_CORES = [
   'src/ui/hud/cosmetics/cosmetics_view.ts',
   'src/ui/hud/faction_reward_tooltip_view.ts',
   'src/ui/hud/treasure/treasure_map_view.ts',
+  'src/ui/hud/treasure/treasure_map_status_view.ts',
   'src/ui/hud/treasure/ink_map_picker_view.ts',
   'src/ui/hud/vehicle/vehicle_aim_core.ts',
   'src/ui/hud/vehicle/vehicle_action_bar_view.ts',
   'src/ui/hud/vehicle/glider_action_bar_view.ts',
   'src/ui/hud/vehicle/cannon_feedback_core.ts',
   'src/ui/hud/vehicle/cannon_tactics_view.ts',
+  'src/ui/hud/vehicle/bone_form_action_bar_view.ts',
   'src/ui/map_entity_disclosure_core.ts',
   'src/ui/map_navigation_landmarks_core.ts',
   'src/ui/map_marker_profile_core.ts',
@@ -403,6 +407,13 @@ const UI_PURE_CORES = [
   'src/ui/hud/shardpike/shardpike_bar_view.ts',
   'src/ui/hud/shardpike/shardpike_prompt_view.ts',
   'src/ui/hud/shardpike/shardpike_lean_view.ts',
+  'src/ui/hud/extra_action/extra_action_view.ts',
+  'src/ui/hud/rift/rift_duel_view.ts',
+  'src/ui/extra_action_name.ts',
+  'src/ui/rift_boss_alias_name.ts',
+  'src/ui/rift_boss_kit_i18n.ts',
+  'src/ui/rift_kit_aura_effect.ts',
+  'src/game/extra_action_press.ts',
   'src/ui/hud/action_bar/pet_slot_core.ts',
   'src/ui/hud/warlock/doom_meter_view.ts',
   'src/ui/hud/priest/shadow_charge_view.ts',
@@ -755,6 +766,8 @@ const UI_PURE_CORES = [
   'src/ui/hud/guild_board/guild_roster_view.ts',
   // The Rift Forge window's row/affordance core (the Riftwright's service).
   'src/ui/hud/rift_forge/rift_forge_view.ts',
+  // Its Riftforged Band section core (band card, sockets, forge, transmute, shop).
+  'src/ui/hud/rift_forge/riftforged_forge_view.ts',
   'src/ui/dev_leaderboard_view.ts',
   'src/ui/dev_command_view.ts',
   'src/ui/dev_item_picker_view.ts',
@@ -911,6 +924,7 @@ const DOM_GLOBAL_VALUE_ALLOWLIST = new Set([join(repoRoot, 'src/ui/safe_local_st
 // post_bloom_shader_core is the host-agnostic GLSL source patch for the
 // identity tint terms in UnrealBloom's composite shader.
 const RENDER_PURE_CORES = [
+  'src/render/voidsong_vfx_core.ts',
   'src/render/courier_visual_core.ts',
   // the lantern horse's ember rates and hoof-strike weight (mount_embers.ts)
   'src/render/mount_embers_core.ts',
@@ -1254,6 +1268,7 @@ const RENDER_PURE_CORES = [
   // stain lies and when it is laid, the smoke pool and its eviction).
   'src/render/characters/gloam_climb_core.ts',
   'src/render/gloam_field_core.ts',
+  'src/render/riftwalk_core.ts',
   'src/render/gloam_pool_core.ts',
   'src/render/gloam_smoke_core.ts',
   'src/render/entry_detail_horizon_core.ts',
@@ -1473,6 +1488,16 @@ const RENDER_PURE_CORES = [
   'src/render/race_line_core.ts',
   'src/render/renderer_frame_telemetry_core.ts',
   'src/render/rift_death_zone_core.ts',
+  'src/render/rift_boss_kit_fx_core.ts',
+  'src/render/rift_kit_phase2_fx_core.ts',
+  'src/render/rift_kit_lightning_core.ts',
+  'src/render/rift_kit_mechanics_fx_core.ts',
+  'src/render/rift_kit_reflection_core.ts',
+  'src/render/temple_water_palette_core.ts',
+  'src/render/rift_kit_frost_floor_core.ts',
+  'src/render/rift_kit_body_footprint_core.ts',
+  // the ranked kit boss floor's light grade (interior_light_rig.ts applyRiftLightRig)
+  'src/render/rift_boss_room_light_core.ts',
   'src/render/hill_ring_core.ts',
   'src/render/scene_census_core.ts',
   'src/render/sea_mist_core.ts',
@@ -1572,6 +1597,11 @@ const RENDER_PURE_CORES = [
 // updating this list) fails the cross-check instead of silently escaping the
 // reverse-completeness guard.
 const BARE_NAMED = [
+  'src/game/extra_action_press.ts',
+  'src/ui/extra_action_name.ts',
+  'src/ui/rift_boss_alias_name.ts',
+  'src/ui/rift_boss_kit_i18n.ts',
+  'src/ui/rift_kit_aura_effect.ts',
   'src/ui/trinket_aura_effect.ts',
   'src/ui/trinket_aura_art.ts',
   'src/ui/ability_tooltip_lines.ts',
@@ -2676,6 +2706,7 @@ function deriveBareNamedCores(uiCores: string[], renderCores: string[]): string[
 // allowlist, so a synchronized delete leaves BARE_NAMED disagreeing with THIS list
 // instead of only agreeing with itself.
 const EXPECTED_BARE_NAMED = [
+  'src/game/extra_action_press.ts',
   'src/game/glider_pitch_input.ts',
   'src/game/nameplate_view_prefs.ts',
   'src/game/presentation_gate.ts',
@@ -2709,6 +2740,7 @@ const EXPECTED_BARE_NAMED = [
   'src/ui/compass.ts',
   'src/ui/coords.ts',
   'src/ui/duration_text.ts',
+  'src/ui/extra_action_name.ts',
   'src/ui/fct_event.ts',
   'src/ui/focus_order.ts',
   'src/ui/gather_rare_event_feedback.ts',
@@ -2755,6 +2787,9 @@ const EXPECTED_BARE_NAMED = [
   'src/ui/realm_builder_name.ts',
   'src/ui/reliquary_cell_art.ts',
   'src/ui/rest_indicator.ts',
+  'src/ui/rift_boss_alias_name.ts',
+  'src/ui/rift_boss_kit_i18n.ts',
+  'src/ui/rift_kit_aura_effect.ts',
   'src/ui/roving_index.ts',
   'src/ui/safe_local_storage.ts',
   'src/ui/store_purchase_intent.ts',
@@ -3147,6 +3182,7 @@ const UI_DOM_MODULES = [
   'src/ui/hud/treasure/ink_map_picker_controller.ts',
   'src/ui/hud/vehicle/shadow_action_bar_controller.ts',
   'src/ui/hud/vehicle/forge_action_bar_controller.ts',
+  'src/ui/hud/vehicle/bone_form_action_bar_controller.ts',
   'src/ui/account_portal_dom.ts',
   'src/ui/appearance_customizer.ts',
   // The WOC face builder's painter (its rules are woc_head_builder_model.ts).
@@ -3451,6 +3487,7 @@ const UI_DOM_MODULES = [
   'src/ui/weekly_vault_reveal_controller.ts',
   'src/ui/wiki_link.ts',
   'src/ui/window_drag.ts',
+  'src/ui/window_drag_handle.ts',
   'src/ui/window_open_state.ts',
   'src/ui/window_reflow.ts',
   'src/ui/window_resize.ts',

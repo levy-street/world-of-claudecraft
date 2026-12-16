@@ -671,6 +671,28 @@ const HOT_PAINTERS: ReadonlyArray<ScannedPainter> = [
     allow: { '.className': 2, '.setAttribute': 3 },
     reflowAllow: {},
   },
+  // The EXTRA ACTION button (hud/extra_action/), built once on the first visible paint:
+  // seven className assignments (the button, its icon, the channel fill, the draining rim,
+  // the countdown, the keycap, the name line) and five aria-hidden setAttribute calls (the
+  // four decorative layers and the name, which the button's own aria-label already says).
+  // Every per-frame write (the digits, the two CSS fractions, the urgent and channelling
+  // classes, the keycap, the accessible name and shortcut) is facet-routed, and the name
+  // and icon are re-resolved only when the action or the language changes.
+  {
+    file: 'hud/extra_action/extra_action_painter.ts',
+    // +2 className and +1 aria-hidden for the meter bar and its fill (built once).
+    allow: { '.className': 9, '.setAttribute': 6 },
+    reflowAllow: {},
+  },
+  // Durgan Riftsunder's duel frame (hud/rift/), built once on the first visible paint:
+  // nine className assignments (title, row, emblem, phase, hint, and per side the column,
+  // name, bar and fill) and four setAttribute calls (the frame's group role, each meter's
+  // role and floor, the emblem's aria-hidden). Every per-frame write is facet-routed.
+  {
+    file: 'hud/rift/rift_duel_painter.ts',
+    allow: { '.className': 9, '.setAttribute': 4 },
+    reflowAllow: {},
+  },
   { file: 'party_frames_painter.ts', allow: {}, reflowAllow: {} },
   // The portrait rest badge. Cold by cadence (the caller gates it on the
   // resting flag changing, and the language fan-out clears that memo so a
@@ -1132,6 +1154,30 @@ const COLD_PAINTER_ALLOWANCES: ReadonlyArray<ColdPainter> = [
       },
     ],
   },
+  // The open parchment's wait line ("You can switch ... in 7 minutes") counts down, and
+  // online the snapshot carrying a just-read map lands after the event that opened it.
+  {
+    file: 'hud/treasure/treasure_map_window.ts',
+    reflowAllow: {},
+    driverAllow: { setInterval: 1 },
+    drivers: [
+      {
+        driver: 'setInterval',
+        everyMs: 1000,
+        why: 'the open parchment re-reads its map and wait once per second. Armed on open, cleared on close and by its own first tick after anything else hides the panel.',
+        stopsAt: {
+          render:
+            'the shared paint, which returns before any write unless the rarity, the dig site, the ink held or the whole-minute wait changed.',
+          close: 'runs once: it clears this interval.',
+        },
+        // The open guard's one read of style.display.
+        writeAllow: { '.style': 1 },
+        queryAllow: {},
+        idlAllow: {},
+        reflowAllow: {},
+      },
+    ],
+  },
   // The Ley-alignment clock updates its whole-second text only while an attempt is open.
   // Element refs are captured when the board is built, and the urgent class changes once.
   {
@@ -1374,6 +1420,22 @@ const COLD_PAINTER_ALLOWANCES: ReadonlyArray<ColdPainter> = [
   {
     file: 'hud/chat/chat_geometry_controller.ts',
     reflowAllow: { '.getBoundingClientRect': 7 },
+    driverAllow: {},
+  },
+  // The live channel badge beside the chat input reads the input's box once per
+  // repaint (its offset box to position, one rect for the flip decision; all from
+  // one layout pass, no write in between). It repaints only on a chat-input
+  // keystroke, focus or viewport resize (never per frame), after the composer's
+  // own autosize, so the badge sits on the final box.
+  {
+    file: 'hud/chat/chat_channel_badge_controller.ts',
+    reflowAllow: {
+      '.getBoundingClientRect': 1,
+      '.offsetLeft': 1,
+      '.offsetTop': 1,
+      '.offsetWidth': 1,
+      '.offsetHeight': 1,
+    },
     driverAllow: {},
   },
   {
@@ -2036,6 +2098,7 @@ describe('hud_perf_budget ARM 1: every src/ui painter holds its bucket contract 
     // over zero callbacks and reads as a pass.
     expect(sweep.scanned).toEqual([
       'gather_node_tooltip_controller.ts#0',
+      'hud/treasure/treasure_map_window.ts#0',
       'world_quest_ley_window.ts#0',
       'daily_rewards_window.ts#0',
       'daily_rewards_window.ts#1',
@@ -2067,6 +2130,10 @@ describe('hud_perf_budget ARM 1: every src/ui painter holds its bucket contract 
       // in the entry's why/stopsAt above): the tick body itself is the
       // shown guard plus one pure model rebuild.
       'gather_node_tooltip_controller.ts: paintAt',
+      // The parchment's shared paint (skipped whole when nothing shown changed) and its
+      // close, which ends the interval.
+      'hud/treasure/treasure_map_window.ts: render',
+      'hud/treasure/treasure_map_window.ts: close',
       'daily_rewards_window.ts: renderCurrent',
       // The journal's countdown tick cuts at the SAME full paint an open takes,
       // and only reaches it when the model's value signature actually moved

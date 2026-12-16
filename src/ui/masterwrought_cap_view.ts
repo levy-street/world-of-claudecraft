@@ -84,7 +84,9 @@ export function masterwroughtTooltipLines(
   // Strict equality, the equip rule's own comparison: an unrecognized quality
   // string off a hostile or future-tier wire reads non-legendary here exactly
   // as it does there, so the tooltip and the refusal can never disagree.
-  if (hoveredQuality === 'legendary') {
+  // A sub-cap that is not below the equip cap can never refuse anything, so
+  // the line would only restate the family count: shown only while it binds.
+  if (hoveredQuality === 'legendary' && MASTERWROUGHT_LEGENDARY_CAP < MASTERWROUGHT_EQUIP_CAP) {
     lines.push({
       key: 'hudChrome.masterwrought.tooltipLegendaryLimit',
       values: { cap: itemNumber(MASTERWROUGHT_LEGENDARY_CAP) },

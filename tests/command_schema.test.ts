@@ -197,8 +197,9 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // Sim.sitOnSeat) on feature/walkable-tavern-aaa: 248/262/14 on its own. Merged with
 // the v0.45.0 integration's 262/276: 263/277/14.
 // Main commands plus Gourdlight Eve trick-or-treat.
-const EXPECTED_SEND_COUNT = 273;
-const EXPECTED_DISPATCH_COUNT = 287;
+// The Riftforged Band Forge adds rift_band_forge (one send, one dispatch).
+const EXPECTED_SEND_COUNT = 274;
+const EXPECTED_DISPATCH_COUNT = 288;
 const EXPECTED_DISPATCH_ONLY_COUNT = 14;
 
 // The chat sub-channel routing switch (server/game.ts `switch
@@ -335,8 +336,9 @@ describe('command schema parity (W0b)', () => {
   });
   it('appends courier dispatch as a complete client/server command pair', () => {
     // The integration adds the dungeon guide answer, then the buddy rename command; the
-    // Keep main wire tokens in place and append Gourdlight Eve.
-    expect(COMMAND_NAMES.slice(-7)).toEqual([
+    // Keep main wire tokens in place and append Gourdlight Eve, then the
+    // Riftforged Band Forge.
+    expect(COMMAND_NAMES.slice(-8)).toEqual([
       'courier_dispatch',
       'dungeon_guide_answer',
       'buddy_rename',
@@ -344,7 +346,10 @@ describe('command schema parity (W0b)', () => {
       'sit_seat',
       'guild_buy_cosmetic',
       'trick_or_treat',
+      'rift_band_forge',
     ]);
+    expect(sendSet.has('rift_band_forge')).toBe(true);
+    expect(dispatchSet.has('rift_band_forge')).toBe(true);
     expect(sendSet.has('guild_buy_cosmetic')).toBe(true);
     expect(dispatchSet.has('guild_buy_cosmetic')).toBe(true);
     expect(sendSet.has('courier_dispatch')).toBe(true);

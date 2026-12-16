@@ -1,3 +1,4 @@
+import { clearInactiveEcho } from './combat/voidsong';
 import type { SimContext } from './sim_context';
 import { revivePlayerAt } from './spirit';
 
@@ -34,6 +35,7 @@ export function resetRaidDevBot(ctx: SimContext, botPid: number, x: number, z: n
   bot.castTargetId = null;
   bot.castAim = null;
   bot.inCombat = false;
+  clearInactiveEcho(ctx, bot);
   bot.devGod = false;
   bot.profilerInvulnerable = true;
   bot.hp = bot.maxHp;

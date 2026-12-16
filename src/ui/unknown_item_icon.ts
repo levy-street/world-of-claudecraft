@@ -41,13 +41,13 @@ export const BLANK_PIXEL =
  *  guard, so a wire-borne rolled quality can never inject a second class
  *  token (the def union is bundle-local and always passes it unchanged). */
 export function knownItemIconHtml(
-  item: { id: string; quality?: string },
+  item: { id: string; quality?: string; iconId?: string },
   effectiveQuality?: string,
 ): string {
   const q = effectiveQuality ?? item.quality ?? 'common';
   let src = BLANK_PIXEL;
   try {
-    src = iconDataUrl('item', item.id);
+    src = iconDataUrl('item', item.iconId ?? item.id);
   } catch {
     // Canvas-less host: blank art, never a throw.
   }

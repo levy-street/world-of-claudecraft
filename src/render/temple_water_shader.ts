@@ -25,6 +25,7 @@ export const TEMPLE_WATER_FRAG = /* glsl */ `
   uniform vec3 uShallow;
   uniform vec3 uDeep;
   uniform vec3 uGlow;
+  uniform float uAlpha;
   varying vec3 vWPos;
   #include <common>
   #include <fog_pars_fragment>
@@ -41,7 +42,7 @@ export const TEMPLE_WATER_FRAG = /* glsl */ `
     vec3 col = mix(uDeep, uShallow, 0.45 + 0.45 * sin(p.x * 0.18 + p.y * 0.12 + uTime * 0.3));
     col += uGlow * caust;                            // bright bioluminescent veins
     col = mix(col, uShallow * 1.35, fres * 0.55);    // glassy fresnel sheen at grazing
-    float alpha = clamp(0.72 + caust * 0.22, 0.0, 0.97);
+    float alpha = clamp(0.72 + caust * 0.22, 0.0, 0.97) * uAlpha;
     gl_FragColor = vec4(col, alpha);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

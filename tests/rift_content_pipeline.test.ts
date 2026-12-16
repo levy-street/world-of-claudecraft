@@ -194,21 +194,31 @@ describe('Rift shared-world persistence', () => {
     expect(portal.pos.z).toBeCloseTo(original.position.z);
   });
 
-  it('drops saved northern portals while retaining eligible events and spawn ordinals', () => {
+  it('restores saved northern A/S portals and retires a saved rank its zone no longer rolls', () => {
     const source = makeSim();
     expect(spawnNaturalRiftPortal(source.ctx, 0)).toBe(true);
     const now = 1_800_000_000_000;
     const save = serializeRiftWorldState(source.ctx, now);
     const eligibleEvent = save.events[0];
-    const northernEvents = ['amberfall', 'frostveil', 'drakelands'].map((id, index) => {
+    // The northern row is rift-eligible again but rolls only A and S: a saved
+    // S or A portal there restores as itself, while a saved B (a rank written
+    // under older weights) is retired at boot instead of standing out its
+    // remaining lifetime, so the rank floors take over at once.
+    const northern: Array<[string, 'S' | 'A' | 'B']> = [
+      ['amberfall', 'S'],
+      ['frostveil', 'A'],
+      ['drakelands', 'B'],
+    ];
+    const northernEvents = northern.map(([id, tier], index) => {
       const zone = ZONES.find((candidate) => candidate.id === id)!;
       const position = { x: zone.hub.x, z: zone.hub.z };
-      // Matching coordinates ensure eligibility is the only rejection reason.
+      // Matching coordinates ensure the rank is the only thing judged.
       expect(zoneAt(position.x, position.z).id).toBe(id);
       return {
         ...structuredClone(eligibleEvent),
         eventId: `rift-northern-${id}`,
         ordinal: index + 1,
+        tier,
         zoneId: id,
         zoneName: zone.name,
         position,
@@ -218,11 +228,25 @@ describe('Rift shared-world persistence', () => {
     save.spawnCount = 4;
 
     const restored = makeSim();
-    expect(loadRiftWorldState(restored.ctx, save, now + 60_000)).toBe(1);
-    expect(restored.riftEvents.map((event) => event.eventId)).toEqual([eligibleEvent.eventId]);
+    expect(loadRiftWorldState(restored.ctx, save, now + 60_000)).toBe(3);
+    expect(restored.riftEvents.map((event) => event.eventId)).toEqual([
+      eligibleEvent.eventId,
+      'rift-northern-amberfall',
+      'rift-northern-frostveil',
+      'rift-northern-drakelands',
+    ]);
     expect(restored.naturalRiftPortals.map((portal) => portal.eventId)).toEqual([
       eligibleEvent.eventId,
+      'rift-northern-amberfall',
+      'rift-northern-frostveil',
     ]);
+    const retired = restored.riftEvents.find(
+      (event) => event.eventId === 'rift-northern-drakelands',
+    )!;
+    expect(retired.status).toBe('collapsed');
+    expect(retired.portalId).toBeNull();
+    // Closed NOW (not at its saved deadline), so its zone's schedule restarts here.
+    expect(retired.expiresAt).toBe(restored.time);
     expect(restored.riftPortalSpawnCount).toBe(4);
   });
 

@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const id_ID: EnTranslations = {
+  "riftwalk": {
+    "name": "Langkah Rift",
+    "description": "Rapal Langkah Rift untuk kembali ke Tempa Rift di Padang Rumput Jaga di Pesisir Jauh. Tetap kenakan cincinnya dan jangan sedang bertarung. Rapalan 10 dtk. Cooldown 15 mnt."
+  },
   "referralCards": {
     "title": "Ajak Teman",
     "subtitle": "Berpetualang bersama. Raih capmu.",
@@ -294,8 +298,8 @@ export const id_ID: EnTranslations = {
         "description": "Masuki arena Nythraxis secara langsung."
       },
       "raidreset": {
-        "label": "Atur ulang penguncian raid",
-        "description": "Hapus penguncian raid saat ini."
+        "label": "Atur ulang penguncian jarahan raid",
+        "description": "Hapus penguncian jarahan raid saat ini."
       },
       "bot": {
         "label": "Munculkan bot sosial",
@@ -524,7 +528,7 @@ export const id_ID: EnTranslations = {
       "delve": "Penjelajahan",
       "delveTravel": "Masuk melalui pintu masuk penjelajahan. Pilih tingkat di papan setempat; pencarian kelompok otomatis tidak tersedia.",
       "dungeonTravel": "Pelajari pertempuran di bawah, lalu pilih kelompok atau pergi ke pintu masuk.",
-      "raidTravel": "Kumpulkan kelompok raid, pelajari pertempuran, dan periksa penguncianmu sebelum masuk.",
+      "raidTravel": "Kumpulkan kelompok raid, pelajari pertempuran, dan periksa penguncian jarahanmu sebelum masuk.",
       "soloTravel": "Petualangan solo. Pergi ke pintu masuk untuk memulai.",
       "browseOnly": "Pergi ke pintu masuk",
       "findGroup": "Cari kelompok",
@@ -851,7 +855,7 @@ export const id_ID: EnTranslations = {
       "seals": "Segel Lentera: {count}",
       "resetIn": "Kontrak baru dalam {time}",
       "resetSoon": "Kontrak baru pada pengaturan ulang mingguan berikutnya",
-      "contractsIntro": "Tiga kontrak per minggu, sama bagi setiap petualang di realm. Tak perlu mendaftar: selesaikan satu dan segelnya langsung masuk tasmu, sekali setiap minggu.",
+      "contractsIntro": "Tiga kontrak per minggu, sama bagi setiap petualang di realm. Tak perlu mendaftar: selesaikan satu dan segelnya langsung dibayarkan kepadamu, sekali setiap minggu.",
       "kinds": {
         "boss": "Buruan",
         "heroic": "Penyelesaian Heroik",
@@ -900,7 +904,7 @@ export const id_ID: EnTranslations = {
         "cardProgress": "{done}/{total} minggu ini",
         "rewardLine": "Hadiah: {reward}",
         "stamp": "Disegel",
-        "sealsTip": "Segel Lentera diberikan untuk kontrak mingguan Balai Lentera dan hanya dibelanjakan di Garrick Holt, pengurus perbekalan. Segel terikat padamu."
+        "sealsTip": "Segel Lentera diberikan untuk kontrak mingguan Balai Lentera dan hanya dibelanjakan di Garrick Holt, pengurus perbekalan. Segel ini adalah mata uang yang terikat padamu dan tidak memakan ruang tas."
       },
       "shop": {
         "stockLabel": "Persediaan Garrick Holt",
@@ -990,6 +994,32 @@ export const id_ID: EnTranslations = {
       "promptStrikeLantern": "TUSUK LENTERANYA sekarang, {seconds} dtk",
       "promptLanternOut": "Lentera padam, {seconds} dtk: serang dengan senjatamu sendiri",
       "promptCloserEffigy": "Dekati Mandor Jerami hingga terjangkau, jarak {yards} yard"
+    },
+    "extraAction": {
+      "label": "Aksi Ekstra",
+      "tooltip": {
+        "rift_purify": "Salurkan selama {seconds} dtk untuk mengosongkan bilah Korupsi Jurangmu, kapan pun kamu mau (membutuhkan setidaknya {purifyMin}). Korupsi yang terbasuh menggenang di tempatmu berdiri selama {poolSec} dtk dan melukai serta mengorupsi siapa pun di dalamnya, jadi pilih tempatmu. Selama menyalurkan kamu tidak bisa menyerang atau merapal, dan bergerak atau terpana akan memutusnya. Bilahnya terisi sendiri sepanjang pertarungan, lebih cepat di dalam genangan; begitu penuh ia tetap penuh dan pecah di dalam dirimu setiap {rupturePulse} dtk sampai kamu Murnikan.",
+        "rift_heart_pass": "Lemparkan Jantung Beku ke sekutu yang kamu targetkan dalam {passRange} yard, atau ke sekutu terdekat bila targetmu bukan sekutu. Bila tidak ada sekutu dalam jangkauan, ia menghancurkan Gema Beku terdekat (keduanya pecah), dan bila tidak ada gema pula, kamu melemparkannya ke Kaelvyr: ia terpana selama {hurlStun} dtk, menerima {hurlPct}% dari kesehatan maksimalnya, dan jantung itu kembali kepadamu {lodgeSec} dtk kemudian. Tidak bisa dilempar dalam {passLock} dtk pertama setelah sampai padamu. Setiap operan membuatnya semakin dingin untuk selamanya, dan jantung yang dipegang terlalu lama pecah mengenai semua orang.",
+        "rift_bone_claw": "Cakar add yang bangkit dalam {clawRange} yard (targetmu, atau yang terdekat) sebesar {clawPct}% dari kesehatan maksimalnya. Bila Ossenth menjadi target, atau tidak ada add dalam jangkauan, cakaran mengenai dirinya sebesar {clawBossPct}% dari kesehatan maksimalnya. Cooldown {cooldown} dtk. Serangan lain sebuah kerangka tidak memberikan kerusakan.",
+        "rift_bone_wall": "Bangkitkan dinding tulang di sekitar sekutu yang kamu targetkan dalam {wallRange} yard, atau yang paling terluka: dinding itu menyerap kerusakan sebesar {wallPct}% dari kesehatan maksimal sekutu itu selama {wallSec} dtk. Cooldown {cooldown} dtk.",
+        "rift_bone_burst": "Hancurkan tulangmu sendiri dan segera kembali ke wujud hidupmu, dari mana saja. Bila Pemanggil Kubur berada dalam {burstRange} yard, ledakan itu juga memberikan {burstPct}% dari kesehatan maksimalnya; lebih jauh dari itu, ledakan hanya mematahkan kutukannya.",
+        "rift_heat_discharge": "Curahkan seluruh Panas Tempa-mu ke Sang Pengawas sebagai satu semburan api: pada panas penuh ia memberikan kira-kira {heatSec} dtk kerusakanmu sendiri, lebih sedikit pada panas yang lebih rendah. Membutuhkan setidaknya {heatMin} panas. Panas naik selama kamu bertarung dan menambah hingga {heatPct}% pada kerusakanmu; pada {heatMax} ia membakarmu sebesar {burnPct}% dari kesehatan maksimalmu setiap detik."
+      }
+    },
+    "boneForm": {
+      "title": "Wujud Kerangka",
+      "remaining": "Daging kembali dalam {seconds} dtk"
+    },
+    "riftDuel": {
+      "countdown": "Bertarung dalam {seconds}",
+      "fight": "Bertarung!",
+      "timer": "{seconds} dtk",
+      "winner": "{name} menang!",
+      "winnerYou": "Kamu menang!",
+      "draw": "Seri!",
+      "thrown": "Duel dibuang! Keduanya Terhina",
+      "hint": "Menangkan duel atau ungguli kerusakan lawanmu dalam {seconds} dtk, dan terus gunakan kemampuanmu: jika salah satu dari kalian diam, kalian berdua menjadi Terhina dan Durgan bertambah kuat. Pemenang mendapat Amarah Sang Juara. Keduanya pulih {heal}% saat duel berakhir.",
+      "staminaAria": "{name}: stamina {value} dari {max}"
     },
     "vehicle": {
       "title": "Meriam Pengawasan Utara",
@@ -1947,7 +1977,8 @@ export const id_ID: EnTranslations = {
       "nextTipsTitle": "Ke mana selanjutnya",
       "nextTipQuestLog": "Buka Log Quest Anda ({key}) untuk menemukan tugas berikutnya di sekitar.",
       "nextTipMap": "Periksa Peta Dunia ({key}) untuk melihat di mana misi menunggu.",
-      "nextTipSocial": "Buka Sosial ({key}) untuk menemukan grup untuk pertarungan yang lebih sulit."
+      "nextTipSocial": "Buka Sosial ({key}) untuk menemukan grup untuk pertarungan yang lebih sulit.",
+      "nextTipChat": "Tekan {key} untuk mengobrol. Awali pesan dengan /p untuk party-mu atau /general untuk Umum."
     },
     "bootcamp": {
       "title": "Langkah Pertama",
@@ -2234,7 +2265,7 @@ export const id_ID: EnTranslations = {
       "demoteTo": "Turunkan {name} ke {rank}"
     },
     "raidLockout": {
-      "title": "Penguncian Raid",
+      "title": "Penguncian Jarahan Raid",
       "allReady": "Semua raid siap",
       "daysHours": "{d}h {h}j",
       "hoursMinutes": "{h}j {m}mnt",
@@ -2242,7 +2273,8 @@ export const id_ID: EnTranslations = {
       "lessThanMinute": "<1mnt",
       "lockedToast": "Anda terkunci pada {raid}. Terbuka dalam {time}.",
       "heroicName": "{name} Heroik",
-      "heroicLocked": "Anda terkunci pada {name} Heroik."
+      "heroicLocked": "Anda terkunci pada {name} Heroik.",
+      "helperEntry": "Kamu sudah memegang penguncian jarahan untuk perjalanan ini: kamu bisa membantu dan berbagi emas, tetapi kamu tidak akan ikut mengundi item."
     },
     "practiceDps": {
       "title": "Boneka Latihan",
@@ -2543,6 +2575,9 @@ export const id_ID: EnTranslations = {
       "targetPrev": "Putar Bidikan Mundur",
       "discord": "Discord",
       "bgFlag": "Aksi Bendera Medan Pertempuran",
+      "extraAction": "Tombol Aksi Ekstra",
+      "extraAction2": "Tombol Aksi Ekstra 2",
+      "extraAction3": "Tombol Aksi Ekstra 3",
       "friendlyNameplates": "Alihkan Papan Nama Sekutu",
       "sheathe": "Sarungkan/Cabut Senjata",
       "hideInterface": "Sembunyikan Antarmuka",
@@ -3616,12 +3651,23 @@ export const id_ID: EnTranslations = {
       "hint": "Temukan medan yang ditunjukkan peta ini, berdiri di X, dan gali. Gunakan sekop dari inventaris Anda.",
       "upgradeNote": "Menggambar ulangnya sebagai peta {rarity} memerlukan {inks} Tinta Peta dan {held} tempat di tas Anda.",
       "upgradeMaxed": "Tidak ada ahli peta yang bisa memperbaiki peta ini lebih lanjut.",
+      "followed": "Anda mengikuti peta ini. X-nya terletak di {zone}.",
+      "setAside": "Anda menyisihkan peta ini. X-nya masih terletak di {zone}.",
+      "switchWait": "Anda bisa beralih ke peta harta karun lain dalam {time}.",
+      "restWait": "Anda perlu beristirahat selama {time} sebelum memulai perburuan harta karun lainnya.",
+      "hoardOpenRefusal": "Harta karun terpendam terakhir Anda masih terbuka. Bersihkan, atau tunggu {time} hingga tertutup, sebelum mengikuti peta lain.",
+      "openHoardWait": "Harta karun terpendam terakhir Anda masih terbuka. Ia akan tertutup dalam {time}.",
       "inkPickerTitle": "Gunakan Tinta Kartografer pada peta yang mana?",
       "inkPickerHeld": "Kamu memiliki {held} Tinta Kartografer.",
       "inkPickerRead": "Sedang diikuti: tanda X-nya berada di {zone}. Tanda X tetap di tempatnya.",
       "inkPickerUnread": "Belum dibaca ({count} dimiliki)",
+      "inkPickerSetAside": "Disisihkan ({count} dipegang). Peta yang digambar ulang tidak menyimpan X ini.",
       "inkPickerCost": "Gambar ulang menjadi {rarity}: {inks} tinta",
       "inkPickerCancel": "Batal",
+      "inkMapGone": "Anda tidak lagi memegang peta harta karun itu.",
+      "inkNoMapRead": "Baca dulu peta harta karun yang ingin Anda gambar ulang.",
+      "inkMapMaxed": "Peta ini tidak bisa ditingkatkan lebih jauh lagi.",
+      "inkShort": "Menggambar ulang peta ini membutuhkan {inks} {item}.",
       "rarity": {
         "common": "Umum",
         "rare": "Langka",
@@ -3637,6 +3683,7 @@ export const id_ID: EnTranslations = {
       "delveMark": "Merek Galian",
       "wocToken": "Token WoC",
       "heroicMarkNote": "Dungeon Heroik: belanjakan di kepala perlengkapan heroik",
+      "lanternSealNote": "Kontrak mingguan Balai Lentera . belanjakan di pengurus perbekalan guild",
       "honorNote": "Medan Pertempuran, arena, dan Misi Dunia",
       "delveMarkNote": "Galian diselesaikan",
       "wocTokenNote": "Saldo dompet tertaut",
@@ -3807,6 +3854,17 @@ export const id_ID: EnTranslations = {
     "tips": {
       "joinChannels": "Tips: ketik /join world atau /join lfg untuk mengobrol dengan pemain di seluruh dunia."
     },
+    "chatHints": {
+      "joinedParty": "Kamu bergabung dengan party. Awali pesan dengan /p, atau gunakan tab obrolan Party, untuk bicara dengan kelompokmu.",
+      "joinedGuild": "Kamu bergabung dengan guild. Awali pesan dengan /gu untuk bicara dengan guild-mu.",
+      "firstSay": "Tips: pesan biasa masuk ke Ucap, yang hanya dilihat pemain di dekatmu. Awali dengan /general untuk bicara di Umum atau /p untuk bicara dengan party-mu. Ketik /channels untuk daftar lengkapnya.",
+      "switched": "Sekarang bicara di {channel}. Ketik /s untuk kembali ke Ucap.",
+      "switchedSay": "Sekarang bicara di Ucap (hanya pemain di dekatmu).",
+      "channelsTitle": "Saluran obrolan: awali pesan dengan perintahnya, atau pilih tab obrolan.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, lalu {command}",
+      "cannotSwitch": "Kamu tidak bisa bicara di obrolan {channel} saat ini."
+    },
     "itemHeroicTag": "[HEROIK]",
     "itemHeroicLabel": "Heroik",
     "itemSoulbound": "Terikat Jiwa",
@@ -3825,6 +3883,8 @@ export const id_ID: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Gema Anugerah",
+      "echo": "{name} menyimpan {percent}% dari nyawa yang kamu pulihkan dalam pertempuran, hingga {cap}. Setiap {interval} detik, menyembuhkan anggota grup atau raid dengan persentase nyawa terendah dalam jarak {range} yard, termasuk dirimu. Sisa penyembuhan tetap tersimpan. Penyembuhan ini tidak bisa menjadi kritis atau memicu efek lain. Simpanan hilang saat kamu keluar dari pertempuran, mati, atau melepas gada.",
       "onMeleeHit": "Peluang saat memukul ({chance}%): {effect}",
       "onSpellDamage": "Peluang saat mantra kerusakanmu ({chance}%): {effect}",
       "onHeal": "Peluang saat penyembuhanmu ({chance}%): {effect}",
@@ -4371,7 +4431,7 @@ export const id_ID: EnTranslations = {
       "resetSameDifficulty": "Ubah kesulitan dungeon sebelum mereset instans ini. Instans kosong akan direset otomatis setelah 5 menit.",
       "resetLoot": "Kamu tidak dapat mereset instans selama masih ada jarahan di dalamnya.",
       "resetConfirmTitle": "Reset Semua Instans?",
-      "resetConfirmBody": "Tindakan ini meninggalkan instans kosongmu agar penjelajahan berikutnya dimulai dari awal pada kesulitan pilihanmu. Penguncian tidak berubah. Siapa pun yang masih di dalam, atau jarahan yang belum diambil, akan mencegah reset.",
+      "resetConfirmBody": "Tindakan ini meninggalkan instans kosongmu agar penjelajahan berikutnya dimulai dari awal pada kesulitan pilihanmu. Penguncian jarahan tidak berubah. Siapa pun yang masih di dalam, atau jarahan yang belum diambil, akan mencegah reset.",
       "resetConfirm": "Reset Instans",
       "resetCooldown": "Instans hanya dapat direset sekali setiap 5 menit.",
       "resetAlreadyFresh": "Instance kamu sudah segar. Belum ada yang masuk sejak reset terakhir.",
@@ -4698,6 +4758,7 @@ export const id_ID: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Penyembuhan tersimpan: {value} dari {cap}. Setiap {interval} detik, menyembuhkan anggota grup atau raid dengan persentase nyawa terendah dalam jarak {range} yard, termasuk dirimu.",
       "gourdlight": {
         "thatchbound": "Si Tua Seringai Jerami mengendalikanmu seperti boneka. Kamu tidak dapat bertindak: kamu digerakkan ke sekutu terdekat dan menyerangnya setiap {every} dtk dengan {min} hingga {max} kerusakan (hingga {mult} kali lipat terhadap sekutu level {level}). Berakhir lebih awal setelah kamu menerima kerusakan setara {pct}% kesehatan maksimum, atau saat sekutu menghalaunya (Sihir)."
       },
@@ -4723,6 +4784,21 @@ export const id_ID: EnTranslations = {
         "scoreWard": "Menyanyikan Partitur: ia tidak menerima kerusakan hingga selesai. Injak ubin bulan sesuai urutan bunyinya sebelum bait berakhir untuk memecahkan suaranya. Bergiliranlah: setelah membunyikan nada, tunggu pemain lain membunyikan nada benar berikutnya. Penyintas tunggal dapat menyelesaikannya sendiri. Jika bait berakhir lebih dahulu, Ketidakselarasan menghasilkan {min} hingga {max} kerusakan Es ({heroicMin} hingga {heroicMax} pada Heroik) kepada semua orang di pelataran.",
         "brokenVoice": "Suaranya pecah: kerusakan yang diterima meningkat {pct}% sampai efek ini berakhir.",
         "spentVoice": "Kamu tidak dapat membunyikan ubin bulan lain sampai pemain lain membunyikan nada benar berikutnya. Menginjak ubin selama efek ini tidak mengulang jawaban atau melukaimu. Tidak dapat dihilangkan. Dihapus saat kamu satu-satunya pemain hidup di instansmu atau Partitur berakhir."
+      },
+      "riftKit": {
+        "corruption": "Saat bilahnya penuh, ia pecah di dalam dirimu dan tetap penuh, mengoyakmu setiap {pulse} dtk sampai kamu dimurnikan. Tekan Murnikan pada Tombol Aksi Ekstra dan diamlah selama {channel} dtk untuk membersihkannya.",
+        "tether": "Petir menautkanmu ke target lain: kamu bergerak {pct}% lebih lambat. Menjauhlah setidaknya {yards} yard untuk memutus tautan, atau saat berakhir ia kelebihan muatan dan menyambar kalian berdua.",
+        "champion": "Kamu memenangkan tantangan: kerusakanmu terhadap bos rift meningkat {pct}%.",
+        "humbled": "Tantangan dibuang: kerusakan yang diberikan Durgan kepadamu meningkat {pct}% selama {seconds} dtk.",
+        "scorn": "Duel yang dibuang memupuk penghinaannya: semua kerusakan yang diberikan Durgan meningkat {pct}% sampai akhir pertarungan. Setiap duel yang dibuang menambah {per}%, hingga {max}%.",
+        "riftFury": "Rift memberi makan tuannya: semua kerusakan yang ia berikan meningkat {pct}%. Bertambah {per}% lagi setiap {every} dtk.",
+        "riftFuryMax": "Rift memberi makan tuannya: semua kerusakan yang ia berikan meningkat {pct}%, kekuatan penuhnya.",
+        "frozenHeart": "Jantung Beku membekukanmu setiap detik. Oper ke sekutu dalam {range} yard dengan Tombol Aksi Ekstra (tidak dalam {lock} dtk pertama setelah ia sampai padamu). Pegang lebih dari {hold} dtk dan ia pecah mengenai semua orang.",
+        "skeleton": "Kamu menjadi tulang belulang selama {seconds} dtk: mantra dan seranganmu hilang dan hanya bilah tulang yang berfungsi. Cakar add yang bangkit, lindungi sekutu dengan dinding, atau Ledakkan untuk segera mengakhirinya dari mana saja (ledakan itu juga mengenai Pemanggil Kubur bila ia dalam jangkauan).",
+        "skeletonDivide": "Separuh ruanganmu menjadi tulang belulang selama {seconds} dtk: hanya kamu yang bisa melukai Bayangan Kubur, dan kamu tidak bisa melukai Pemanggil Kubur. Cakar bayangan-bayangan itu sebelum kedua separuh bertukar, atau setiap yang tersisa akan memulihkannya.",
+        "boneWall": "Dinding tulang menyerap kerusakan yang kamu terima.",
+        "silkSnare": "Sutra melekat padamu: kamu bergerak {pct}% lebih lambat selama {seconds} dtk. Zhyra menerkam siapa pun yang menyentuh benangnya, jadi langkahi benang itu dengan hati-hati.",
+        "heat": "Panas Tempa {heat} dari {max}: kerusakanmu meningkat {pct}%. Lepaskan dengan Tombol Aksi Ekstra. Pada panas {max} ia membakarmu sebesar {burn}% dari kesehatan maksimalmu setiap detik."
       },
       "bastion": {
         "brineColumn": "Terjerat dalam pilar air laut: menerima {min} hingga {max} kerusakan Alam setiap {tick} dtk selama maksimal {seconds} dtk. Interupsi atau lumpuhkan Akolit Terikat Pasang untuk mematahkannya.",
@@ -5182,6 +5258,7 @@ export const id_ID: EnTranslations = {
         "minimap": "Peta Mini",
         "stanceBar": "Bilah Kuda-kuda",
         "shardpikeBar": "Bilah Tombak Serpih",
+        "extraAction": "Tombol Aksi Ekstra",
         "xpBar": "Bilah XP",
         "chat": "Obrolan",
         "actionBarGroup": "Bilah Aksi",
@@ -5311,9 +5388,9 @@ export const id_ID: EnTranslations = {
     },
     "riftForge": {
       "title": "Penempaan Keretakan",
-      "subtitle": "Band yang terikat erat",
+      "subtitle": "Cincin Terikat Rift",
       "currency": "{name}: {count}",
-      "empty": "Tidak ada tali Riftbound di tas Anda. Mint bening pertama di Rift yang diberi peringkat.",
+      "empty": "Tidak ada Cincin Terikat Rift di tasmu. Penuntasan pertama Rift berperingkat menghasilkan satu.",
       "wornHint": "Dipakai. Lepaskan perlengkapannya untuk menempa.",
       "upgradeBtn": "Tingkatkan ke level item {level} (esensi {cost})",
       "upgradeMax": "Ditingkatkan sepenuhnya",
@@ -5323,20 +5400,106 @@ export const id_ID: EnTranslations = {
       "socketBtn": "Soket",
       "socketsNone": "tidak ada permata",
       "noGems": "Tidak ada permata Rift di tas Anda",
-      "refused": "Bengkel itu menolak. Berdirilah di Riftwright dan coba lagi.",
+      "refused": "Tempa itu menolak. Berdirilah di dekat Pandai Rift dan coba lagi.",
       "reason": {
-        "notFound": "Band itu tidak ada di tasmu.",
-        "notRiftGear": "Hanya pita Riftbound yang dapat ditempa.",
-        "maxUpgrade": "Band itu telah ditingkatkan sepenuhnya.",
-        "insufficientEssence": "Esensi Rift tidak cukup.",
+        "notFound": "Cincin itu tidak ada di tasmu.",
+        "notRiftGear": "Hanya Cincin Terikat Rift yang dapat ditempa.",
+        "maxUpgrade": "Cincin itu telah ditingkatkan sepenuhnya.",
+        "insufficientEssence": "Sari Rift tidak cukup.",
         "invalidGem": "Anda tidak memiliki permata Rift seperti itu.",
         "dead": "Anda tidak dapat melakukan itu saat mati.",
-        "tooFar": "Anda terlalu jauh dari Rift Forge."
+        "tooFar": "Kamu terlalu jauh dari Tempa Rift."
       },
       "done": {
         "upgrade": "{name} yang ditingkatkan.",
         "socket": "Memasang permata ke {name}.",
         "socketReplaced": "Memasang permata ke {name}; {gem} hancur."
+      },
+      "band": {
+        "heading": "Cincin Tempaan Rift",
+        "forgeIntro": "Tempa Cincin Tempaan Rift dari sebuah Inti Rift dan sebuah Bingkai Cincin.",
+        "coreReady": "Inti Rift: siap",
+        "coreMissing": "Inti Rift: tidak ada. Tanyakan Maelis tentang misimu.",
+        "frameMissing": "Bingkai Cincin: tidak ada. Pengrajin permata membuatnya.",
+        "frameOption": "{name}, slot tas {slot}",
+        "frameOptionMasterwork": "{name}, slot tas {slot}, mahakarya",
+        "framePickAria": "Bingkai Cincin yang dipakai",
+        "forgeBtn": "Tempa cincin",
+        "recover": "Pulihkan peringkat {rank} dengan {core}, sebuah Bingkai Cincin, dan {fee} Sari Rift.",
+        "reframeHeading": "Ganti Bingkai",
+        "markedFrame": "{quality} mahakarya (+{amount} Stamina)",
+        "plainFrame": "{quality} (+{amount} Stamina)",
+        "frameCompare": "Bingkai saat ini: {old}. Pengganti: {next}.",
+        "frameKeeps": "Peringkat, permata, dan pesonamu tetap ada pada cincin.",
+        "loseMark": "Kamu akan kehilangan bonus mahakarya.",
+        "loseQuality": "Pengganti memiliki kualitas lebih rendah.",
+        "replace": "Ganti Bingkai ({fee} sari)",
+        "rank": "Peringkat {rank}",
+        "gemCap": "Menampung permata hingga peringkat {cap}",
+        "consumablesHint": "Setiap pemasangan memakan satu Kait Bezel, setiap pelepasan satu Segel Pelepas.",
+        "socketMain": "Soket utama",
+        "socketSecondary": "Soket sekunder",
+        "socketEmpty": "Kosong",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} sari",
+        "insertPickAria": "Permata yang dipasang",
+        "insertBtn": "Pasang",
+        "noFittingGems": "Tidak ada permata yang cocok di tasmu",
+        "removeBtn": "Lepas ({fee} sari)",
+        "rankUpLine": "Naik ke peringkat {rank}: membutuhkan {core} dan {setting}. Menampung permata hingga peringkat {cap}.",
+        "rankUpBtn": "Naikkan peringkat",
+        "rankMax": "Peringkat tertinggi tercapai",
+        "transmuteHeading": "Transmutasi permata",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Permata yang ditransmutasi",
+        "transmuteColourAria": "Warna tujuan transmutasi",
+        "transmuteColourUnknown": "{colour} (pola belum dipelajari)",
+        "transmuteFee": "{fee} sari",
+        "transmuteBtn": "Transmutasi",
+        "transmuteNone": "Tidak ada permata Rift di tasmu untuk ditransmutasi.",
+        "shopHeading": "Pola transmutasi",
+        "patternPrice": "{price} sari",
+        "patternKnown": "Sudah dipelajari",
+        "buyBtn": "Beli",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Gading",
+          "violet": "Ungu",
+          "golden": "Keemasan",
+          "onyx": "Oniks",
+          "crimson": "Merah Tua",
+          "azure": "Biru Langit",
+          "verdant": "Hijau Subur"
+        },
+        "reason": {
+          "notFound": "Item itu tidak ada di tasmu.",
+          "invalid": "Tempa tidak bisa melakukan itu.",
+          "noBand": "Cincin Tempaan Rift-mu harus berada di tasmu.",
+          "hasBand": "Kamu sudah memiliki Cincin Tempaan Rift.",
+          "noCore": "Kamu membutuhkan Inti Rift.",
+          "noFrame": "Kamu membutuhkan Bingkai Cincin.",
+          "socketFull": "Soket itu sudah berisi permata.",
+          "socketEmpty": "Soket itu kosong.",
+          "wrongSocket": "Permata itu tidak cocok untuk soket tersebut.",
+          "gemRankCap": "Cincinmu belum bisa menampung permata dengan peringkat itu.",
+          "noGem": "Kamu tidak memiliki permata itu.",
+          "noClasp": "Kamu membutuhkan Kait Bezel.",
+          "noSigil": "Kamu membutuhkan Segel Pelepas.",
+          "noSetting": "Kamu membutuhkan Dudukan Rift untuk peringkat berikutnya.",
+          "maxRank": "Cincinmu sudah berada di peringkat tertingginya.",
+          "badTransmute": "Permata itu tidak bisa menjadi warna tersebut.",
+          "patternUnknown": "Kamu belum mempelajari pola transmutasi itu.",
+          "bagsFull": "Tasmu penuh."
+        },
+        "done": {
+          "forge": "Cincin Tempaan Rift-mu telah ditempa.",
+          "reframe": "Bingkai Cincinmu telah diganti.",
+          "insert": "{gem} terpasang.",
+          "remove": "{gem} dilepas. Permata itu kembali ke tasmu.",
+          "rankUp": "Cincinmu kini peringkat {rank}.",
+          "transmute": "{gem} ditransmutasi menjadi {result}.",
+          "buyPattern": "Membeli {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5353,7 +5516,37 @@ export const id_ID: EnTranslations = {
       "riftTier": "Barang Rift peringkat {tier}",
       "riftUpgrade": "Peningkatan Rift {level}/{max}",
       "riftSockets": "Permata Rift {used}/{total}",
-      "riftGemSocket": "Bonus soket untuk band Riftbound",
+      "riftGemSocket": "Bonus soket untuk Cincin Terikat Rift",
+      "bandOfTranscendence": "Cincin Transendensi",
+      "riftforgedRank": "Cincin Tempaan Rift peringkat {rank}",
+      "riftforgedGemCap": "Menampung permata hingga peringkat {rank}",
+      "riftforgedSocketEmptyMain": "Soket utama kosong",
+      "riftforgedSocketEmptySecondary": "Soket sekunder kosong",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "Permata Rift peringkat {rank}",
+      "riftforgedGemMainSocket": "Cocok untuk soket utama",
+      "riftforgedGemSecondarySocket": "Cocok untuk soket sekunder",
+      "riftforgedGemBandMin": "Pasang di Cincin Tempaan Rift peringkat {rank} atau lebih tinggi di Tempa Rift",
+      "riftforgedGemBandOnlyS": "Pasang di Cincin Tempaan Rift peringkat S di Tempa Rift",
+      "riftforgedGemLegacyBand": "Juga cocok untuk cincin Terikat Rift dengan bonus yang sama",
+      "riftforgedOnePerCharacter": "Satu per karakter",
+      "riftforgedCoreUse": "Tempa bersama Bingkai Cincin di Tempa Rift untuk membuat Cincin Tempaan Rift peringkat {rank}",
+      "riftforgedCoreSource": "Selesaikan misi balapan Rift peringkat {rank} untuk Maelis untuk mendapatkan Inti ini.",
+      "riftforgedUpgradeCore": "Gabungkan dengan {setting} di Tempa Rift untuk meningkatkan cincinmu ke peringkat {rank}.",
+      "riftforgedRecovery": "Untuk memulihkan cincin peringkat {rank} yang hilang, bawa Inti ini, sebuah Bingkai Cincin, dan {fee} Sari Rift ke Tempa.",
+      "riftforgedReplace": "Ganti Bingkai cincin yang sudah ada dengan {fee} Sari Rift. Kualitas dan tanda mahakarya sama-sama berasal dari Bingkai baru.",
+      "riftforgedNeedsCore": "Juga memakan {core} dari misi Pandai Rift.",
+      "riftforgedFrameUse": "Tempa bersama Inti Rift di Tempa Rift untuk membuat Cincin Tempaan Rift peringkat {rank}",
+      "riftforgedFrameCarry": "Cincin mempertahankan tanda mahakarya dan kualitas Bingkai ini. Tanda mahakarya menambah {value} Stamina.",
+      "riftforgedSettingUse": "Menaikkan Cincin Tempaan Rift-mu dari peringkat {from} ke peringkat {to} di Tempa Rift",
+      "riftforgedSettingResult": "Cincin mendapat {value} Stamina, menampung permata hingga peringkat {cap}, dan mempertahankan permata yang terpasang",
+      "riftforgedClaspUse": "Dipakai untuk memasang permata ke Cincin Tempaan Rift-mu di Tempa Rift",
+      "riftforgedSigilUse": "Dipakai untuk melepas permata dari Cincin Tempaan Rift-mu di Tempa Rift. Permata kembali ke tasmu.",
+      "riftforgedEssenceFee": "Setiap penggunaan juga memakan {min} hingga {max} Sari Rift, sesuai peringkat permata",
+      "riftforgedPatternUse": "Gunakan: Mengajarimu mentransmutasi permata Rift menjadi permata {colour} dengan peringkat yang sama di Tempa Rift",
+      "riftforgedPatternRequires": "Membutuhkan Kriya Permata untuk dipelajari. Setelah dipelajari, berlaku selamanya.",
+      "riftforgedPatternNoLowRank": "Permata peringkat D dan C tidak bisa menjadi {colour}",
+      "riftforgedTransmuteFee": "Setiap transmutasi memakan {min} hingga {max} Sari Rift, sesuai peringkat permata",
       "statEnchanted": "+{value} {stat} (Dimantrai)",
       "enchantedFallback": "Dimantrai",
       "partyTradeWindow": "Kamu dapat memperdagangkan barang ini kepada pemain yang berbagi jarahannya selama {time} berikutnya. Memakainya mengakhiri jendela perdagangan.",
@@ -6446,6 +6639,7 @@ export const id_ID: EnTranslations = {
       "toolEffectRechargeFull": "{effect} sudah terisi penuh.",
       "toolEffectRechargeToolCapped": "Bawa alat {profession} yang lebih baik untuk mengisi {effect} lebih jauh.",
       "toolEffectRechargeMaterials": "Mengisi ulang {effect} membutuhkan {material} x{count}.",
+      "toolEffectRechargeLocked": "Mengisi ulang {effect} membutuhkan {material} x{count}, tetapi salinanmu terkunci. Buka kuncinya di tasmu.",
       "craftingProgress": "Kamu sedang membuat: {remaining} dtk dari {total} dtk tersisa.",
       "disenchantingProgress": "Kamu sedang menghancurkan pemantraan: {remaining} dtk dari {total} dtk tersisa.",
       "enchantingProgress": "Kamu sedang memantrai: {remaining} dtk dari {total} dtk tersisa.",
@@ -6701,7 +6895,7 @@ export const id_ID: EnTranslations = {
       "sameEnchant": "Barang itu sudah memiliki mantra itu.",
       "notPerfected": "Hanya item yang Disempurnakan yang dapat memiliki enchant itu.",
       "enchantSkillTooLow": "Keahlian Enchanting-mu terlalu rendah untuk enchant itu.",
-      "riftGear": "Band Riftbound mengambil permata Rift, bukan pesona.",
+      "riftGear": "Cincin Terikat Rift menerima permata Rift, bukan pesona.",
       "replaceTag": "Menggantikan {enchant}",
       "sameEnchantTag": "Sudah diterapkan",
       "plainTag": "Belum dimantrai",
@@ -6921,10 +7115,10 @@ export const id_ID: EnTranslations = {
       "roleHealer": "Penyembuh",
       "roleDps": "Penyerang",
       "freeRoles": "Semua peran diterima",
-      "lockoutDaily": "Penguncian harian pada bos terakhir",
-      "lockoutWeekly": "Penguncian mingguan pada setiap bos",
-      "lockoutNone": "Tanpa penguncian",
-      "lockedFor": "Terkunci sekitar {minutes} menit",
+      "lockoutDaily": "Penguncian jarahan harian pada bos terakhir",
+      "lockoutWeekly": "Penguncian jarahan mingguan pada setiap bos",
+      "lockoutNone": "Tanpa penguncian jarahan",
+      "lockedFor": "Jarahan terkunci sekitar {minutes} menit",
       "attunement": "Memerlukan penyelarasan: {quest}",
       "heroicMarks": "Tanda Heroik: {count} per pemain",
       "entrance": "Pintu masuk: {zone}",
@@ -9690,6 +9884,7 @@ export const id_ID: EnTranslations = {
       "frameGroups": "{trackers} dapat menggabungkan pencarian, jasa, celah, menggali, tujuan pengumpulan, dan pelacakan Relikuari. {auras} dapat menggabungkan Target dot dan enam lagu aura. Aktifkan grup apa pun di Pengaturan Bingkai, atau biarkan tetap mati untuk memindahkan setiap bingkai secara terpisah. {tot} mencakup bilah sumber daya. {focus} memiliki tiga target yang dapat dipindahkan secara independen: Shift+F1 hingga Shift+F3 menetapkannya; Ctrl+F1 hingga Ctrl+F3 memilihnya. Seret meter kerusakan atau ancaman ke mana saja di luar tombolnya untuk memindahkannya, dan seret tepinya untuk mengubah ukurannya, bahkan saat bingkai terkunci. Saat bingkai terbuka, Tampilkan atau Sembunyikan Bingkai memiliki menu bergroupe sendiri. Klik kanan bingkai yang terbuka untuk Ukuran Reset atau Opsi Bingkai. Antarmuka > Bingkai juga berisi Pengaturan Bingkai dan Opsi Bingkai Pesta yang dapat runtuh. Kunci Target dari Target ke Target menjaga bingkai-bingkai tersebut bersama. Matikan untuk memindahkan Target dari Target secara terpisah; menyalakannya kembali menyimpan posisi terpisah untuk nanti. Bingkai fokus yang ditetapkan menyembunyikan kontrol penyiapannya; klik kanan dan pilih Batalkan Atur Fokus untuk mengembalikannya. Penyiaran mouseover juga bekerja pada bingkai fokus.",
       "framesGovernedTalkingHead": "Edit Frames juga melonggarkan panel Dialog, yang membawa kalimat lisan NPC saat NPC tersebut berada di luar pandangan Anda; ia memakai chip namanya saat longgar.",
       "framesGovernedShardpike": "Edit Bingkai juga membebaskan bilah Tombak Serpih, deretan pendek tindakan alat misi yang muncul di samping bilah aksi hanya saat kamu membawa Tombak Serpih itu sendiri; label namanya muncul saat bebas agar bisa ditempatkan sebelum pertempuran.",
+      "framesGovernedExtraAction": "Edit Bingkai juga melonggarkan Tombol Aksi Ekstra, satu tombol besar yang bisa diberikan pertarungan bos kepadamu untuk satu tugas (misalnya membasuh kutukan mematikan); tombol itu muncul di atas bilah rapalanmu hanya selama pertarungan memberikannya dan memakai label namanya selama dilonggarkan, sehingga kamu bisa menempatkannya di tempat tanganmu sudah berada sebelum pull.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Edit Bingkai juga memungkinkanmu memindahkan medali Upeti Kelam dan Bom Persepuluhan milik priest Bayangan.",
       "framesGovernedResourceAndHill": "Aktifkan Pisahkan bilah sumber daya pada tab Bingkai agar Edit Bingkai juga membuka kunci bilah sumber dayamu, sehingga mana, energi, atau amarah dapat ditempatkan sendiri di mana saja. Lebar bilah sumber daya dan Tinggi bilah sumber daya pada tab yang sama mengatur ukurannya. Edit Bingkai juga membuka kunci bilah Raja Bukit. Opasitas latar Raja Bukit pada tab itu memudarkan panelnya tanpa mengurangi kejelasan teks.",
@@ -9908,8 +10103,8 @@ export const id_ID: EnTranslations = {
       "renownDef": "Skor seumur hidup yang dijumlahkan dari jasa-jasamu. Ia hanya pernah menanjak, dan realm menyimpan peringkatnya di Papan Peringkat.",
       "heroicTerm": "Heroik",
       "heroicDef": "Versi lebih sulit dari sebuah dungeon atau raid, disetel untuk kelompok endgame yang berperlengkapan. Bos heroik menjatuhkan jarahan yang ditingkatkan, dan bos terakhir membayar Tanda Heroik.",
-      "lockoutTerm": "Lockout",
-      "lockoutDef": "Batas harian pada hadiah berulang terbesar. Tiap dungeon heroik membayar satu penuntasan per hari, raid melacak normal dan heroik secara terpisah, dan menjarah bos dunia memulai batasmu. Sesi lima pemain yang dituntaskan tetap terbuka bagi party-nya sendiri; pintu raid yang terkunci tak terbuka kembali hingga reset.",
+      "lockoutTerm": "Penguncian jarahan",
+      "lockoutDef": "Batas seberapa sering hadiah berulang terbesar jatuh untukmu. Tiap dungeon heroik memberimu satu penuntasan berjarahan per hari, tiap raid melacak normal dan heroik secara terpisah, dan menjarah bos dunia memulai penguncianmu. Penguncian jarahan tidak pernah menghalangi pintu: kamu tetap bisa bergabung dalam penjelajahan sebagai penolong dan mendapat kredit pembunuhan tanpa mengundi barang apa pun, dan kamu ikut berbagi emas bos terakhir setiap kali seseorang dalam pembunuhan itu masih bisa menjarahnya.",
       "restedTerm": "Istirahat",
       "restedDef": "Pengalaman bonus yang ditabung karaktermu saat beristirahat di penginapan, di luar pertempuran. Bunuhan berikutmu memperoleh pengalaman ekstra hingga cadangannya habis.",
       "petBarTerm": "Bilah peliharaan",
@@ -10462,7 +10657,7 @@ export const id_ID: EnTranslations = {
       "heroicHowBody": "Pilih tingkat kesulitan sebelum kelompokmu mengklaim instance: ketik /dungeon heroic, atau pilih Atur Kesulitan Dungeon di menu potretmu sendiri. Seorang diri kamu mengaturnya sendiri; dalam kelompok hanya pemimpin yang bisa, dan pilihan itu berlaku untuk semua orang dan terkunci di pintu, sehingga sebuah penjelajahan tetap menjadi apa yang diklaim.",
       "heroicRewardsTitle": "Tanda Heroik dan rampasan yang ditingkatkan",
       "heroicRewardsBody": "Bos heroik menjatuhkan jarahan yang kamu kenal, ditingkatkan dan ditandai Heroik pada keterangannya, dan bos terakhir setiap penjelajahan menambahkan epik yang tidak ditemukan di tempat lain. Kematian terakhir itu juga meninggalkan Tanda Heroik bagi setiap peserta: mata uang yang dibelanjakan pada Kepala Perbekalan Vex di Highwatch, yang meja layannya adalah rak berisi cincin dan liontin yang tak bisa dibeli oleh apa pun selain bukti dari kedalaman heroik.",
-      "heroicLockoutBody": "Dungeon biasa bisa dijelajahi sepanjang hari. Heroik menuntut kesabaran: kematian bos terakhir membatasi semua orang dalam penjelajahan itu pada satu penuntasan heroik dungeon tersebut per hari, dan raid menyimpan kunci harian untuk setiap tingkat kesulitan. Di alam daring semua kunci harian terlepas bersamaan pada jam penyetelan ulang malam milik alam itu, sehingga penuntasan yang diambil tepat sebelum jam itu dan yang diambil tepat sesudahnya jatuh pada dua hari berbeda; mainlah luring di peramban dan sebuah kunci akan berakhir begitu saja sehari setelah kematian bos versimu sendiri. Penjelajahan lima pemain yang sudah tuntas tetap terbuka bagi kelompoknya sendiri untuk lari mayat dan jarahan, sehingga tak seorang pun terkunci dari apa yang ia peroleh di sana. Raid lebih ketat: begitu kematiannya mengunci kamu, pintunya tetap tertutup sampai penyetelan ulang, dan satu-satunya jalan kembali masuk adalah lari mayat oleh seseorang yang tumbang persis dalam penjelajahan yang menguncinya, jadi seorang peraid hidup yang keluar berarti sudah keluar untuk hari itu. Kumpulkan rampasanmu sebelum meninggalkan arena. Setiap kunci ini milik karakter yang memperolehnya, jadi penuntasan pada karakter utamamu membiarkan karakter lainmu bebas.",
+      "heroicLockoutBody": "Dungeon biasa bisa dijelajahi sepanjang hari. Heroik menuntut kesabaran: kematian bos terakhir memberi semua orang dalam penjelajahan itu penguncian jarahan pada dungeon heroik tersebut untuk hari itu, dan setiap raid menyimpan penguncian jarahan untuk setiap tingkat kesulitan, harian atau mingguan tergantung raidnya. Di alam daring semua penguncian jarahan harian terlepas bersamaan pada jam penyetelan ulang malam milik alam itu, sehingga penuntasan yang diambil tepat sebelum jam itu dan yang diambil tepat sesudahnya jatuh pada dua hari berbeda; mainlah luring di peramban dan sebuah penguncian jarahan akan berakhir begitu saja sehari setelah kamu sendiri mengalahkan bosnya. Penguncian jarahan tidak pernah menutup pintu. Masuklah kembali bersama kelompok mana pun sebagai penolong dan kamu bertarung di samping mereka serta mendapat kredit pembunuhan, tetapi kamu tidak ikut mengundi barang apa pun sampai penguncianmu terlepas. Bantu pemain yang masih bisa menjarah penjelajahan itu hingga melewati bos terakhirnya dan kamu juga ikut berbagi emas dari pembunuhan itu; kelompok yang seluruhnya terdiri dari penolong tidak mendapat apa pun dari pembunuhan itu, dan jumlah barang yang jatuh disesuaikan dengan pemain yang masih bisa mengundinya. Setiap penguncian jarahan ini milik karakter yang memperolehnya, jadi penuntasan pada karakter utamamu membiarkan karakter lainmu bebas.",
       "resetTitle": "Mereset instansimu",
       "resetBody": "Instans kosong yang diklaim bertahan sejenak sebelum dilepas sendiri. Pemimpin kelompok dapat langsung melepasnya: pilih Setel Ulang Semua Instance di menu potretnya sendiri, atau ketik /dungeon reset, dan penjelajahan berikutnya dimulai dari awal pada kesulitan saat ini. Mengganti kesulitan juga melepas instans pada kesulitan lama. Reset hanya bekerja jika tidak ada siapa pun, hidup atau tumbang, di dalam, dan semua mayat telah dijarah bersih. Reset tidak pernah mempersingkat penguncian: Heroik atau raid yang terkunci tetap terkunci sampai waktu resetnya, dan ada jeda singkat antara reset. Jika datang ke pintu pada kesulitan yang salah, permainan memberi tahu sebelum penjelajahan dimulai. Raid direset dengan cara yang sama, dengan aturan penguncian dan kembali ke mayat tetap berlaku. Raid yang mengganti tingkat kesulitan melewati jeda reset: jika memilih tingkat yang salah atau gagal pada Heroik, raid dapat langsung mengganti kembali karena pengunciannya sendiri membatasi pengulangan.",
       "templeLoreTitle": "Kuil Tenggelam, sedikit lebih dalam",
@@ -10496,9 +10691,9 @@ export const id_ID: EnTranslations = {
       "raceHeading": "Balapan menuju penuntasan pertama",
       "raceBody": "Setiap kelompok di realm ini bisa menyerang rift yang sama pada saat bersamaan, masing-masing di salinannya sendiri, dan hanya kelompok pertama yang menjatuhkan sosok di dasarnya yang menyegel rift itu. Ketika sebuah kelompok menang, realm mendengar nama dan catatan waktu mereka, dan jalan masuknya tertutup di belakang mereka. Kalah dalam balapan tidak mengakhiri larimu: salinanmu tetap terbuka, sosok di dasarnya tetap akan tumbang di tanganmu, dan kamu tetap berjalan keluar dengan kekuatanmu sendiri. Yang kamu bayar adalah semua yang seharusnya dibayar oleh sebuah penyegelan. Bos itu tidak meninggalkan apa pun bagi kelompok yang datang kedua, jadi yang kamu bawa pulang hanyalah apa yang dijatuhkan mob-mob di sepanjang jalan turun, dan tidak lebih dari itu. Kitab Jasa tetap menghitung penuntasanmu, karena kamu memang menjatuhkan sosok itu. Ini satu-satunya balapan dalam permainan yang bisa kamu kalah tanpa pernah melihat wajah orang-orang yang mengalahkanmu.",
       "rewardsHeading": "Apa yang kamu bawa pulang",
-      "rewardsBody": "Menyegel sebuah rift, bukan sekadar bertahan hidup di dalamnya, adalah yang membayar. Jatuhkan rift itu lebih dulu dan ia membayar setara konten instans yang setingkat dengan peringkatnya, sehingga peringkat yang lebih berat sepadan dengan lari yang lebih berat pula. Menyegelnya juga menyerahkan sebuah Cincin Terikat Rift ke tangan setiap orang yang hadir di sana, disesuaikan dengan peran kelasmu dan pribadi untukmu, serta meninggalkan Sari Rift di dalam tasmu, ditambah permata rift di peringkat yang lebih berat. Selain jalan pulang, sosok di dasarnya juga meninggalkan sebuah peti tersegel yang bisa dibongkar kelompokmu untuk rampasan tambahan, memakai cara membobol kunci Jalur Tumbler yang sama seperti yang kamu kenal dari peti-peti delve, sehingga kerja yang bersih dan sabar membayar lebih baik daripada yang tergesa-gesa. Tak satu pun dari itu sampai ke kelompok yang datang kedua: balapan yang kalah hanya menyisakan apa yang dijatuhkan mob-mob di sepanjang jalan turun. Kitab Jasa adalah pengecualiannya, dan tetap menghitung penuntasanmu apa pun hasilnya, dengan satu jasa untuk menutup rift pertamamu dan satu lagi untuk menjatuhkan rift peringkat S.",
+      "rewardsBody": "Menyegel sebuah rift, bukan sekadar bertahan hidup di dalamnya, adalah yang membayar. Jatuhkan rift itu lebih dulu dan ia membayar setara konten instans yang setingkat dengan peringkatnya, sehingga peringkat yang lebih berat sepadan dengan lari yang lebih berat pula. Setiap pemenang mendapat Sari Rift dan peluang mendapatkan permata rift. Bos terkadang meninggalkan pola transmutasi atau sepotong timbunan harta bos itu pada mayatnya. Selain jalan pulang, sosok di dasarnya juga meninggalkan sebuah peti tersegel yang bisa dibongkar kelompokmu untuk rampasan tambahan, memakai cara membobol kunci Jalur Tumbler yang sama seperti yang kamu kenal dari peti-peti delve, sehingga kerja yang bersih dan sabar membayar lebih baik daripada yang tergesa-gesa. Tak satu pun dari itu sampai ke kelompok yang datang kedua: balapan yang kalah hanya menyisakan apa yang dijatuhkan mob-mob di sepanjang jalan turun. Kitab Jasa adalah pengecualiannya, dan tetap menghitung penuntasanmu apa pun hasilnya, dengan satu jasa untuk menutup rift pertamamu dan satu lagi untuk menjatuhkan rift peringkat S.",
       "forgeHeading": "Penempaan Keretakan",
-      "forgeBody": "Band yang menduduki peringkat pertama permen bening belum habis saat Anda menerimanya. Riftwright Maelis, yang menyimpan bengkel di Watch Meadow di Farshore, di tepi pantai Gullhaven di samping Breach Scholar, akan menaikkan level itemnya selangkah demi selangkah dan mengatur permata berwarna yang dijatuhkan oleh celah tersebut ke dalam soketnya, masing-masing memiliki satu peringkat pertempuran. Sebuah band penuh mengambil permata baru sebagai pengganti yang tertua, sehingga Anda dapat menyetelnya kembali nanti. Semua itu dibayar dalam Rift Essence dan permata Rift, mata uang palsu yang jatuh dari bos rift dan diperdagangkan secara bebas, sehingga seorang teman dapat memberikan esensi yang Anda miliki. Lepaskan talinya sebelum Anda membawanya: dia mengerjakan apa yang ada di tas Anda, dan dia tidak melakukan apa pun kecuali Anda berdiri di depan bengkelnya.",
+      "forgeBody": "Pada level 20, temui Pandai Rift Maelis di Padang Rumput Jaga di Pesisir Jauh, menyusuri pantai dari Gullhaven. Ambil misinya, menangkan balapan rift peringkat C, lalu kembalilah untuk mendapatkan Inti Rift. Bawa Bingkai Cincin dari pengrajin permata untuk menempa Cincin Tempaan Rift-mu. Setiap peningkatan membutuhkan Inti dari misi balapan berikutnya dan Dudukan Rift yang sesuai dari ahli Inskripsi. Cincin Transendensi yang Legendaris memberikan Langkah Rift, yang membawamu kembali ke Tempa. Maelis dapat mengganti Bingkaimu atau membantumu memulihkan cincin yang hilang pada peringkat sebelumnya. Setiap cincin memiliki empat soket, dua untuk permata atribut utama dan dua untuk permata rating tempur. Permata rift didapat dari memenangkan balapan rift, dalam peringkat mulai dari Retak hingga Transenden, dan dapat diperdagangkan secara bebas. Memasang permata memakan satu Kait Bezel dan melepasnya kembali memakan satu Segel Pelepas, dengan biaya Sari Rift yang bergantung pada peringkat permata. Setelah kamu mempelajari sebuah pola transmutasi, ia dapat mengubah permata menjadi warna pola tersebut. Cincin itu hanya milikmu, satu untuk setiap karakter. Cincin Terikat Rift yang lebih lama masih berfungsi dan masih menerima tiga permata aslinya. Lepaskan cincin itu sebelum kamu membawanya kepadanya: ia mengerjakan apa yang ada di tasmu, dan ia tidak melakukan apa pun kecuali kamu berdiri di depan tempanya.",
       "trackerHeading": "Pelacak di layarmu",
       "trackerBody": "Selama kamu berada di dalam, sebuah strip kecil di layarmu menjaga arahmu tetap jelas: lantai keberapa yang sedang kamu jalani dari berapa total lantainya, dan sebuah hitung mundur langsung. Bacalah hitung mundur itu baik-baik, sebab itu bukan larimu yang habis waktu. Itu adalah pintu masuk kembali di dunia luar yang sedang menutup. Begitu kamu sudah masuk, kelompokmu menjalani rift itu dengan temponya sendiri, selama apa pun itu, tetapi begitu jam itu mencapai nol, jalan masuknya lenyap bagi semua orang, jadi pikirkan dua kali sebelum melangkah keluar menjelang akhirnya."
     },
@@ -10816,7 +11011,7 @@ export const id_ID: EnTranslations = {
       "uniqueTitle": "Unik-Dipakai: satu legendaris dari tiap jenis",
       "uniqueBody": "Item legendaris bersifat unik-dipakai: karaktermu hanya bisa mengenakan satu salinan dari legendaris tertentu dalam satu waktu, dan versi heroiknya dihitung sebagai item yang sama. Salinan kedua bisa tersimpan di tasmu, di bank, atau di pasar, tetapi mencoba mengenakan keduanya sekaligus akan ditolak, dan tooltip menampilkan label emas Unik-Dipakai supaya kamu bisa melihat aturan ini sebelum merencanakan build di sekitar dua item itu.",
       "masterwroughtTitle": "Tempaan Ahli: puncak kerajinan",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "Perlengkapan buatan terbaik membawa label emas Dipakai Unik: Tempaan Ahli pada tooltip-nya. Potongan-potongan ini adalah puncak profesi kerajinan, dibuat oleh perajin ulung dari material langka dan diperdagangkan bebas di pasar terbuka, dan mereka berdiri sejajar dengan harta dari dungeon terdalam. Label ini adalah satu aturan keluarga bersama: sebuah karakter bisa mengenakan paling banyak dua potongan Tempaan Ahli sekaligus, dari kerajinan mana pun asalnya, jadi pilih dua slot tempat mereka paling melayani build-mu.",
       "masterwroughtBodyLegendary": "Perlengkapan buatan terbaik membawa label emas Dipakai Unik: Tempaan Ahli pada tooltipnya. Potongan ini adalah puncak profesi kerajinan, dibuat perajin master dari bahan langka dan diperdagangkan bebas di pasar terbuka, berdiri di samping harta dungeon terdalam. Label itu adalah satu aturan keluarga bersama: karakter hanya dapat mengenakan paling banyak dua potong Tempaan Ahli sekaligus, dari kerajinan mana pun, jadi pilih dua slot yang paling membantu buildmu. Aturan ini menyisakan satu jalur lebih tinggi untuk puncak keluarga: pemakai yang telah Menyempurnakan potongan Tempaan Ahli dapat mempromosikannya menjadi legendaris dengan nama pilihannya sendiri, rangkaian yang dijelaskan lengkap di halaman Profesi, dan karakter hanya dapat mengenakan paling banyak satu potongan Tempaan Ahli legendaris dari dua potongan tersebut.",
       "setsTitle": "Set dan bonus set",
       "setsBody": "Sebagian zirah datang dalam keluarga yang serasi, beberapa potongan yang dipotong agar tampak dan bertarung sebagai satu. Kenakan cukup banyak potongan dari satu keluarga sekaligus dan setnya terbangun, memberikan bonus di atas nilai masing-masing potongan, dan makin banyak potongan yang kamu kenakan makin kuat jadinya. Beberapa keluarga semacam itu muncul sebagai jarahan yang didambakan selagi kamu naik level, dan yang terbesar datang dari konten kelompok terberat di dekat level tertinggi, jadi memburu satu set penuh adalah tujuan akhir permainan yang klasik. Pertarungan melawan pemain lain punya keluarga serasinya sendiri, dibeli sepotong demi sepotong dengan Kehormatan; keluarga itu terbangun pada jumlah potongan yang berbeda dari keluarga jarahan, dan bonusnya hanya menjawab ketika musuhnya adalah pemain lain.",
@@ -10840,7 +11035,7 @@ export const id_ID: EnTranslations = {
       "bagsSort": "Ketika ranselmu berantakan, tombol Urutkan di jendela tas merapikannya dalam satu tekan. Tumpukan sebagian dari barang yang sama digabungkan menjadi satu, dan semuanya ditata ulang dalam urutan yang mudah dibaca: senjata dan zirah lebih dulu, lalu tas, konsumsi, perkakas, dan tunggangan, lalu bahan kerajinan dengan setiap tingkat halusnya duduk di samping versi biasanya, lalu barang misi, dengan barang remeh bermutu Buruk di posisi terakhir sehingga kamu bisa melihat sekilas apa yang harus dijual. Tak ada yang pernah dibuat atau hilang, hanya ditata ulang, jadi selalu aman untuk ditekan.",
       "requiredLevelBody": "Beberapa potongan juga membawa sebuah level yang dibutuhkan, ditampilkan pada tooltip sebagai Membutuhkan Level. Kamu bisa menjarah, membeli, atau diberi potongan semacam itu pada level berapa pun, tetapi kamu tidak bisa mengenakannya sampai kamu mencapainya. Persyaratan itu mengikuti dari mana potongan itu berasal, bukan sekadar warnanya, sehingga sebuah item langka yang kamu menangkan pada levelmu sendiri biasanya langsung bisa dikenakan, sementara sebuah warisan dari jauh di atasmu menunggu di dalam tasmu sampai kamu menyusul.",
       "sourcesHonor": "Kehormatan adalah apa yang dibayar oleh pertarungan melawan pemain lain, dan kedua kepala perbekalan Kehormatan, AMARAH di Eastbrook dan Marsekal Perang Draven Kole di Highwatch, menyimpan toko Perang yang hanya bisa dibeli dengan Kehormatan: seluruh keluarga zirah, perhiasan, dan senjata yang tak dibawa penjaja koin mana pun. Halaman Arena & PvP membahas cara Kehormatan itu sendiri diperoleh.",
-      "sourcesRifts": "Rift menambahkan satu sumber lagi begitu kamu mencapai batas level, dan sebuah rift adalah sebuah balapan: kelompok yang membersihkannya lebih dulu memenangkan hadiahnya. Pembersihan pertama itu membayar perlengkapan di atas segala yang ditinggalkan perjalanan itu, termasuk sebuah Cincin Terikat Rift yang disesuaikan dengan peran kelasmu, sebuah cincin yang tak akan kamu temukan di tempat lain mana pun di dunia. Sebuah kelompok yang menyelesaikannya kedua tetap menuntaskan perjalanannya sendiri dan tetap mendapat kredit atas pembersihan itu; yang mereka lepaskan adalah hadiah pembersihan pertama. Halaman Rift membahas balapan itu sendiri.",
+      "sourcesRifts": "Rift menambahkan satu sumber lagi begitu kamu mencapai batas level, dan sebuah rift adalah sebuah balapan: kelompok yang membersihkannya lebih dulu memenangkan hadiahnya. Terima ujian dari Pandai Rift Maelis sebelum balapan. Menangkan balapan di peringkat yang diminta dan kembalilah kepadanya untuk mendapatkan Inti guna menempa atau meningkatkan Cincin Tempaan Rift-mu. Sebuah kelompok yang menyelesaikannya kedua tetap menuntaskan perjalanannya sendiri dan tetap mendapat kredit atas pembersihan itu; yang mereka lepaskan adalah hadiah pembersihan pertama. Halaman Rift membahas balapan itu sendiri.",
       "bindOnTradeBody": "Ada juga versi yang lebih lunak dari gagasan yang sama: beberapa barang terikat saat diperdagangkan, artinya ia bisa berpindah tangan tepat satu kali dan setelah itu menjadi milik siapa pun yang menerimanya. Sebuah karya pesanan yang dibuat oleh perajin terikat begitu sang perajin menyerahkannya. Sebuah salinan di bawah aturan ini tidak pernah menumpang di Pasar Dunia atau Pos Gagak, yang keduanya anonim; ia hanya berpindah tangan langsung atau tidak sama sekali, dan begitu ia berpindah, ia pun terikat. Tooltip menyebutkan aturan mana yang diikuti sebuah potongan, jadi periksa dulu sebelum kamu berencana menjualnya kembali.",
       "cosmeticsWeapons": "Skin senjata adalah lini ketiga, dan ia mengubah apa yang kamu bawa, bukan siapa yang membawanya. Sebuah Skin mengecat ulang sebuah jenis senjata, sehingga tampilannya mengikuti pedang, tongkat, atau busur mana pun yang kamu kenakan, dan ia tidak pernah menyentuh statistik, jangkauan, atau kecepatan senjata itu. Skin terbuka untuk seluruh akunmu, bukan satu karakter saja, dan ia hadir dalam koleksi dengan tingkat kelangkaan seperti yang lainnya. Skin ditawarkan dalam koleksi musiman Gudang Senjata alih-alih ditemukan di dunia, dan Gudang Senjata juga tempat kamu mengaturnya, satu per jenis senjata, alih-alih dari baris penampilan. Semua orang yang berdiri di dekatmu melihat Skin yang kamu kenakan.",
       "soulboundBodyBound": "Beberapa hadiah istimewa bersifat soulbound, terikat pada karaktermu sejak saat kamu meraihnya. Barang soulbound tak bisa ditukar, dikirim lewat pos, dijual ke penjaja, atau didaftarkan di pasar; ia milikmu dan hanya milikmu. Perlindungan itu menjaga token hadiah seperti Tanda Heroik, dan mencakup setiap potongan perlengkapan Perang yang dibeli dengan Kehormatan, sehingga sebuah perlengkapan pemain lawan pemain hanya dikenakan oleh karakter yang meraihnya. Sebagian besar perlengkapan yang kamu menangkan dari dunia tetap bebas kamu tukar, jual, atau bagikan."
@@ -10881,9 +11076,9 @@ export const id_ID: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Tiga material bersama memberi makan rantai ini. Inti Kejatuhan Wyrm adalah katalis yang dapat diperdagangkan: setiap kemenangan akhir dari akhir permainan terdalam membayar karakter yang mendapat kredit 1 hingga 3 inti, sekali per sumber per hari, penuntasan rift tertinggi membayar jumlah tetap miliknya pada jadwal harian yang sama, dan Kepala Perbekalan Heroik menjual satu seharga 12 Tanda Heroik sebagai pengaman saat keberuntungan buruk; inti bebas diperdagangkan. Esensi Terbelah terikat jiwa, dan pemisahan adalah satu-satunya sumbernya: karakter mana pun dapat memisahkan, tanpa perlu profesi, dan rapalnya memecahkan satu potong perlengkapan epik hasil raid, dari raid dan tingkat kesulitan mana pun, menjadi tepat satu esensi, dengan perlengkapan itu sendiri sebagai harganya. Bara Pembuat juga terikat jiwa, dan menjadi jam rantai ini: satu per minggu per karakter, diberikan pada penyelesaian akhir permainan pertama yang memenuhi syarat pada minggu itu, dan minggu yang terlewat tidak pernah hilang karena bara menumpuk dan dibayarkan pada penyelesaian berikutnya.",
       "perfectingHeading": "Penyempurnaan dan promosi oranye",
-      "crucibleCollectionsBody": "Masing-masing dari sebelas koleksi Tungku menawarkan potongan dada, pinggang, dan kaki dalam profil zirah serta peran aslinya. Dua potongan apa pun mengaktifkan satu-satunya bonus setnya, bahkan sebelum Penyempurnaan; tidak ada bonus tiga potong. Setiap barang dimulai pada level barang 35 dan berharga 3 Inti Api Terakhir ditambah material pengumpulan bermutu tinggi biasa, sehingga sepasang potongan berharga enam inti sebelum pembelian manual opsional. Tidak ada Inti Kejatuhan Wyrm, kerajinan perantara harian, atau Bara Pembuat yang diperlukan untuk kerajinan dasar. Pada peringkat empat, Penyempurnaan menaikkan anggaran stat utama ke level barang 38. Penyempurnaan tetap mengikuti kemajuan Bara mingguannya sendiri, terpisah dari memperoleh dan mengenakan perlengkapan dasar.\n\nKamu dapat menukar peringkat Penyempurnaan di antara dua salinan dari koleksi yang sama pada stasiun kerajinan yang tepat, dengan keahlian 125, saat hidup, diam, dan tidak bertempur. Peringkat ditukar, tidak digandakan, dan setiap slot menerapkan bonus stat Disempurnakannya sendiri. Pertukaran tidak memiliki biaya material atau masa tunggu. Kedua salinan mengikat kepadamu; nama, mantra, dan tanda pembuat masing-masing tetap pada barang asalnya.",
+      "crucibleCollectionsBody": "Masing-masing dari sebelas koleksi Tungku menawarkan potongan dada, pinggang, dan kaki dalam profil zirah serta peran aslinya. Dua potongan apa pun mengaktifkan satu-satunya bonus setnya, bahkan sebelum Penyempurnaan; tidak ada bonus tiga potong. Setiap barang dimulai pada level barang 35 dan berharga 3 Inti Api Terakhir ditambah material pengumpulan bermutu tinggi biasa, sehingga sepasang potongan berharga enam inti sebelum pembelian manual opsional. Tidak ada Inti Kejatuhan Wyrm, kerajinan perantara harian, atau Bara Pembuat yang diperlukan untuk kerajinan dasar. Pada peringkat empat, Penyempurnaan menaikkan seluruh potongan ke level barang 41: stat utama, rating, zirah, serta Kekuatan Mantra atau Kekuatan Penyembuhan semuanya tumbuh ke level barang itu. Penyempurnaan tetap mengikuti kemajuan Bara mingguannya sendiri, terpisah dari memperoleh dan mengenakan perlengkapan dasar.\n\nKamu dapat menukar peringkat Penyempurnaan di antara dua salinan dari koleksi yang sama pada stasiun kerajinan yang tepat, dengan keahlian 125, saat hidup, diam, dan tidak bertempur. Peringkat ditukar, tidak digandakan, dan setiap slot menerapkan bonus stat Disempurnakannya sendiri. Pertukaran tidak memiliki biaya material atau masa tunggu. Kedua salinan mengikat kepadamu; nama, mantra, dan tanda pembuat masing-masing tetap pada barang asalnya.",
       "perfectingBody": "Potongan puncak yang selesai bukan akhir ceritanya. Pemiliknya, dengan keahlian 125 dalam kerajinan yang membuatnya, dapat menaikkan potongan melalui empat peringkat Penyempurnaan. Setiap percobaan menghabiskan satu Bara Pembuat, satu Esensi Terbelah, dan satu Dudukan Kaca Prisma, lalu berhasil empat dari lima kali; kegagalan menghabiskan material dan tidak ada yang lain, potongan tidak pernah rusak atau mundur. Percobaan pertama mengikat potongan kepada orang yang menyempurnakannya, jadi salinan untuk dijual harus dijual sebelum pekerjaan dimulai. Potongan Disempurnakan membawa bonus stat di atas dasarnya, dan Disempurnakan adalah tepat syarat yang ditunggu Infusi Bercahaya: satu mantra yang ditandai Disempurnakan di halaman Pemantraan tidak akan berlaku pada apa pun yang kurang.\n\nPerjalanan dapat dimulai dari satu peringkat. Proc karya master pada kerajinan puncak tidak dapat menyelesaikan potongan satu tingkat lebih halus, karena puncak sudah merupakan tingkat teratas, sehingga proc itu justru memberi awal: potongan keluar dari meja pada peringkat Penyempurnaan pertama, menyisakan tiga peringkat untuk dilalui, bukan empat. Itu adalah lemparan dan peluang yang sama dengan yang diterbitkan bagian Karya Master pada setiap halaman kerajinan, hanya digunakan untuk peringkat, bukan mutu.",
-      "promotionBody": "Langkah terakhir adalah promosi oranye, dan itulah seluruh tujuan Surat Perintah Pembuatan. Bawa satu potongan Disempurnakan dan satu Surat Perintah Pembuatan, surat yang dibuat ahli Inskripsi dengan keahlian 125, lalu salinan itu dipromosikan menjadi legendaris dengan nama pilihanmu. Tidak ada lemparan: promosi bersifat deterministik, statistik sama sekali tidak berubah, dan yang berubah adalah nama serta warnanya. Surat itu dapat diperdagangkan, sehingga penulis dan pemakai tidak harus orang yang sama, dan batas keluarga mempertahankan satu jalur tambahan: karakter mengenakan paling banyak satu potongan Tempaan Ahli legendaris dari dua potongannya.",
+      "promotionBody": "Langkah terakhir adalah promosi oranye, dan itulah seluruh tujuan Surat Perintah Pembuatan. Bawa satu potongan Disempurnakan dan satu Surat Perintah Pembuatan, surat yang dibuat ahli Inskripsi dengan keahlian 125, lalu salinan itu dipromosikan menjadi legendaris dengan nama pilihanmu. Tidak ada lemparan: promosi bersifat deterministik, statistik sama sekali tidak berubah, dan yang berubah adalah nama serta warnanya. Surat itu dapat diperdagangkan, sehingga penulis dan pemakai tidak harus orang yang sama, dan kedua potongan Tempaan Empu milik satu karakter boleh sama-sama menjadi legendaris bernama.",
       "stationsHeading": "Stasiun dan tiga hub",
       "stationsBody": "Enam stasiun bertipe melayani sembilan kerajinan terikat stasiun, tersebar di tiga pusat kota. Eastbrook memiliki tempa, yang dipakai bersama Pembuatan Senjata, Pembuatan Zirah, dan Pembuatan Perhiasan, dapur, alat tenun, serta bengkel alat; Fenbridge memiliki penyamakan, dan Highwatch memiliki apotek, tempat Alkimia serta Prasasti berbagi meja. Setiap stasiun memiliki master penghuni di sampingnya yang melatih resep, memasang pesanan kerja, dan menawarkan layanan pelepas ikatan.\n\nRadius kerja adalah 20 yard, kira-kira halaman stasiun itu sendiri, sehingga kamu membuat kerajinan sambil berdiri di landasan, bukan dari seberang kota. Pemantraan saja tidak memiliki stasiun: ia bekerja di mana saja sesuai rancangan.",
       "deedsHeading": "Jasa yang mengingat perjalanan",
@@ -14457,11 +14652,13 @@ export const id_ID: EnTranslations = {
       "hoardStepBack": "Anda naik kembali melalui pintu masuk harta karun.",
       "hoardNotYours": "Harta karun ini digali oleh pihak lain.",
       "hoardEntrantsFull": "Harta karun ini telah mengakui lima petualang.",
+      "riftOccupancyFull": "Rift ini hanya bisa menampung lima petualang sekaligus.",
       "portalOpens": "Sebuah rift peringkat {tier} terkoyak terbuka di {zone}!",
       "portalSealed": "Rift peringkat {tier} di {zone} telah tersegel.",
       "portalCollapses": "Rift peringkat {tier} di {zone} runtuh.",
       "lootRecoveryNotice": "Pintu masuk rift itu akan tetap terbuka sebentar lagi: jika party-mu tumbang, kamu masih bisa berjalan kembali untuk mengambil apa yang sudah kamu peroleh.",
       "levelGate": "Hanya petualang level {level} ke atas yang boleh memasuki rift ini.",
+      "pvpCombatEntry": "Kamu tidak dapat memasuki rift saat bertarung melawan pemain lain.",
       "deadEntry": "Kamu tidak dapat memasuki rift saat tewas.",
       "deadEntryCombat": "Party-mu masih dalam pertempuran. Yang tewas dapat masuk kembali begitu pertarungan berhenti.",
       "iceGoalLit": "Sigil es menyala. Jalan pun bergerak.",
@@ -14481,6 +14678,14 @@ export const id_ID: EnTranslations = {
       "forgeEnchanted": "Pemantraan Rift untuk {name} selesai.",
       "forgeSocketed": "Permata Rift terpasang untuk {name}.",
       "forgeGemReplaced": "Permata celah diganti untuk {name}: {gem} hancur.",
+      "bandForged": "Cincin rift ditempa: {name}.",
+      "bandGemInserted": "Permata Rift dipasang ke {name}: {gem}.",
+      "bandGemRemoved": "Permata Rift dilepas dari {name}: {gem}.",
+      "bandRankUp": "Peringkat cincin rift naik: {name} kini peringkat {rank}.",
+      "bandGemTransmuted": "Permata Rift ditransmutasi: {gem} menjadi {result}.",
+      "bandPatternBought": "Pola rift dibeli: {name}.",
+      "bandPatternLearned": "Pola transmutasi rift dipelajari: {name}.",
+      "spoilsMailed": "Tasmu penuh, jadi para gagak membawa rampasan rift-mu ke kotak suratmu.",
       "detonateGlacialGrave": "Makam Glasial meledak!",
       "detonateAbsoluteZero": "Nol Mutlak meletus!",
       "detonateMagmaWell": "Sumur Magma meletus!",
@@ -14641,6 +14846,87 @@ export const id_ID: EnTranslations = {
           "sanctum": "Sanktum",
           "rift": "Retakan"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Cermin Diri",
+          "reflectionCollapse": "Pantulan Runtuh",
+          "reflectionBlow": "Pukulan Cermin",
+          "voidShards": "Serpihan Kehampaan",
+          "tether": "Tautan Petir",
+          "tetherOverload": "Tautan Kelebihan Muatan",
+          "undertowWave": "Gelombang Pecah",
+          "corruption": "Korupsi Jurang",
+          "corruptionDetonate": "Pecahnya Jurang",
+          "purify": "Murnikan",
+          "duel": "Tantangan Riftsunder",
+          "champion": "Amarah Sang Juara",
+          "humbled": "Terhina",
+          "scorn": "Penghinaan Durgan",
+          "softEnrage": "Amarah Rift",
+          "heart": "Jantung Beku",
+          "heartShatter": "Jantung Pecah",
+          "heartPass": "Oper Jantung",
+          "rimeBreath": "Napas Embun Beku",
+          "rimeNova": "Nova Embun Beku",
+          "echo": "Gema Beku",
+          "ambush": "Sergapan Langit-langit",
+          "ambushSplash": "Cipratan Bisa",
+          "threads": "Jerat Sutra",
+          "pounce": "Terkaman Sutra",
+          "skeleton": "Kutukan Kerangka",
+          "boneClaw": "Cakar",
+          "boneWall": "Dinding Tulang",
+          "boneBurst": "Ledakkan",
+          "divide": "Pembelahan Kubur",
+          "divideSkeleton": "Tulang Gelisah",
+          "heat": "Panas Tempa",
+          "discharge": "Pelepasan Panas",
+          "overheat": "Kepanasan",
+          "eruption": "Letusan Tempa",
+          "emberRain": "Hujan Bara",
+          "forgeBlast": "Ledakan Tempa",
+          "charge": "Terjangan Riftsunder",
+          "dazed": "Linglung",
+          "skyStrike": "Jatuhan Langit",
+          "corruptionPool": "Genangan Terkorupsi",
+          "tentacle": "Cambuk Jurang",
+          "heartHurl": "Jantung Terlempar"
+        },
+        "yell": {
+          "tideUndertow": "Kedalaman menarikmu pulang!",
+          "tideCorruption": "Jurang membusuk di dalam dirimu.",
+          "stormTether": "Terikat oleh badai!",
+          "arcaneReflections": "Hadapi kehampaan di dalam dirimu.",
+          "bruteDuel": "Kalian berdua! Bertarunglah untuk menghiburku!",
+          "bruteChampion": "Ha! Juara yang layak. Ayo, maju!",
+          "frostHeart": "Bawalah jantungku, kalau kau sanggup menahan dinginnya.",
+          "venomAmbush": "Lihat ke atas, lalat-lalat kecil.",
+          "venomThreads": "Awas sutranya.",
+          "necroSkeleton": "Lepaskan daging yang merepotkan itu.",
+          "necroDivide": "Separuh dari kalian sudah menjadi milikku.",
+          "emberEruption": "Lantai tempa terbelah!",
+          "bruteCharge": "Tak ada tempat untuk lari!",
+          "bruteDazed": "Graah! Kepalaku!",
+          "bruteSolo": "Cuma satu? Tak ada yang bisa kuadu denganmu. Sayang sekali.",
+          "emberRain": "Berlindung, atau terbakar!",
+          "bruteScorn": "Pengecut! Kalian membuang waktuku."
+        },
+        "log": {
+          "corruptionMarked": "Korupsi Jurang merembes ke dalam dirimu. Murnikan sebelum ia pecah!",
+          "reflectionGroup": "Pantulanmu melangkah keluar dari kehampaan di sampingmu. Ia hanya menerima separuh kerusakan darimu: bertukar target dengan sekutumu!",
+          "reflectionSolo": "Pantulanmu melangkah keluar dari kehampaan di sampingmu. Jatuhkan ia sebelum ia runtuh ke dalam dirimu!",
+          "duelDraw": "Tantangan berakhir seri.",
+          "duelWon": "Kamu memenangkan tantangan! Amarah Sang Juara membara dalam dirimu.",
+          "softEnrage": "Rift memberi makan tuannya. Amarah Rift bertambah!",
+          "heartCarried": "Jantung Beku berdetak di dadamu. Operkan sebelum ia pecah!",
+          "skeletonCursed": "Dagingmu luruh. Gunakan bilah tulangmu: Cakar add-nya, lindungi sekutu dengan dinding, atau Ledakkan dia.",
+          "shadesMend": "Bayangan Kubur meresap ke dalam Ossenth dan memulihkan tulang-tulangnya.",
+          "corruptionRupture": "Jurang pecah di dalam dirimu! Murnikan sekarang atau ia akan terus mengoyakmu.",
+          "duelSolo": "Tantangan Riftsunder membutuhkan dua pemain di ruangan. Seorang diri, kamu terhindar dari duel.",
+          "duelThrown": "Duel dibuang! Kalian berdua Terhina, dan Durgan menjadi penuh penghinaan."
+        },
+        "reflectionOf": "Pantulan {name}"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const id_ID: EnTranslations = {
       "dungeons": "Kiat: cobalah ruang bawah tanah pada tingkat kesulitan heroik setelah perlengkapanmu melampaui tingkat normal, untuk pertarungan yang lebih sulit dan lebih menguntungkan.",
       "market": "Kiat: Pasar Dunia memungkinkanmu membeli dan menjual dengan pemain di seluruh dunia.",
       "guilds": "Kiat: bergabung dengan guild memberimu saluran obrolan pribadi dan daftar bersama anggota guildmu.",
+      "chat": "Tips: awali pesan obrolan dengan /p untuk party-mu, /general untuk Umum, atau /gu untuk guild-mu. Ketik /channels untuk daftar lengkapnya.",
       "professions": "Kiat: profesi pengumpulan dan kerajinan dapat dilatih bersamaan dengan kelas tempurmu.",
       "loadouts": "Kiat: simpan lebih dari satu set talenta agar dapat bertukar build tanpa menggunakan poin dua kali.",
       "pvp": "Kiat: tantang pemain lain untuk berduel persahabatan, atau masuk antrean arena Koloseum Abu, untuk menguji build-mu.",
@@ -15434,7 +15721,7 @@ export const id_ID: EnTranslations = {
     "takeOver": "Ambil Alih",
     "inWorldHint": "Sudah berada di dunia. Keluar di tempat lain, atau ambil alih.",
     "currentLocation": "Lokasi saat ini: {zone}",
-    "lockouts": "Penguncian ({count})",
+    "lockouts": "Penguncian jarahan ({count})",
     "lockoutRaids": "Penyerbuan",
     "lockoutDungeons": "Penggudangan",
     "lockoutWorldBosses": "Bos Dunia",
@@ -17071,6 +17358,7 @@ export const id_ID: EnTranslations = {
       "treasureMapLost": "Setiap misi dunia hari ini selesai, tetapi tas Anda penuh. Peta ini dijatuhkan.",
       "worldQuestRewardMailed": "Tasmu penuh. Hadiah dikirim ke kotak suratmu: {items}.",
       "treasureMapRead": "Anda mempelajari {map}. X terletak di suatu tempat di {zone}.",
+      "treasureMapSwitched": "Anda menyisihkan peta lain Anda dan mengikuti {map}. X-nya terletak di suatu tempat di {zone}. Anda bisa beralih peta lagi dalam {time}.",
       "treasureMapUpgraded": "Peta digambar ulang dalam tinta yang lebih halus: peta ini sekarang {map}.",
       "treasureVaultOpened": "Tanah bergerak. Harta karun yang terkubur terletak terbuka di depan Anda.",
       "treasureVaultLooted": "Harta karun menampung {money} dan {items}.",
@@ -17754,7 +18042,7 @@ export const id_ID: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Jarum Es",
-        "description": "Konjur paku es raksasa, mengonsumsi 5 Jarum Es untuk memberikan {damage} kerusakan Beku dan membekukan target di tempat selama 4 dtk. (Beku)"
+        "description": "Konjur paku es, mengonsumsi 5 Jarum Es untuk memberikan {damage} kerusakan Beku, membekukan target di tempat selama 4 dtk dan menerapkan Winter's Chill padanya selama 5 dtk: 2 mantra kompatibel berikutnya yang masuk akan memperlakukannya sebagai beku, meskipun pembekuan tidak berhasil. (Beku)"
       },
       "glacial_front": {
         "name": "Front Glasial",
@@ -20598,7 +20886,7 @@ export const id_ID: EnTranslations = {
         "name": "Jantung Rift"
       },
       "voidsong_dirk": {
-        "name": "Voidsong, Belati Selubung Terbelah"
+        "name": "Voidsong, Anugerah Selubung Terbelah"
       },
       "wildheart_tuskblade": {
         "name": "Bilah Taring Wildheart"
@@ -24539,6 +24827,204 @@ export const id_ID: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Bulu Gagak Cahaya Labu"
       },
+      "riftforged_band": {
+        "name": "Cincin Tempaan Rift"
+      },
+      "rift_core": {
+        "name": "Inti Rift"
+      },
+      "condensed_rift_core": {
+        "name": "Inti Rift Padat"
+      },
+      "resonating_rift_core": {
+        "name": "Inti Rift Beresonansi"
+      },
+      "prismatic_rift_core": {
+        "name": "Inti Rift Prismatik"
+      },
+      "riftforged_band_frame": {
+        "name": "Bingkai Cincin"
+      },
+      "rift_setting_b": {
+        "name": "Dudukan Rift: Peringkat B"
+      },
+      "rift_setting_a": {
+        "name": "Dudukan Rift: Peringkat A"
+      },
+      "rift_setting_s": {
+        "name": "Dudukan Rift: Peringkat S"
+      },
+      "bezel_clasp": {
+        "name": "Kait Bezel"
+      },
+      "releasing_sigil": {
+        "name": "Segel Pelepas"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Pola: Transmutasi ke Amber"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Pola: Transmutasi ke Gading"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Pola: Transmutasi ke Ungu"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Pola: Transmutasi ke Keemasan"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Pola: Transmutasi ke Oniks"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Pola: Transmutasi ke Merah Tua"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Pola: Transmutasi ke Biru Langit"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Pola: Transmutasi ke Hijau Subur"
+      },
+      "rift_gem_amber_d": {
+        "name": "Permata Rift Amber Retak"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Permata Rift Gading Retak"
+      },
+      "rift_gem_violet_d": {
+        "name": "Permata Rift Ungu Retak"
+      },
+      "rift_gem_golden_d": {
+        "name": "Permata Rift Keemasan Retak"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Permata Rift Oniks Retak"
+      },
+      "rift_gem_amber_c": {
+        "name": "Permata Rift Amber Keruh"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Permata Rift Gading Keruh"
+      },
+      "rift_gem_violet_c": {
+        "name": "Permata Rift Ungu Keruh"
+      },
+      "rift_gem_golden_c": {
+        "name": "Permata Rift Keemasan Keruh"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Permata Rift Oniks Keruh"
+      },
+      "rift_gem_amber_b": {
+        "name": "Permata Rift Amber Mentah"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Permata Rift Gading Mentah"
+      },
+      "rift_gem_violet_b": {
+        "name": "Permata Rift Ungu Mentah"
+      },
+      "rift_gem_golden_b": {
+        "name": "Permata Rift Keemasan Mentah"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Permata Rift Oniks Mentah"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Permata Rift Merah Tua Mentah"
+      },
+      "rift_gem_azure_b": {
+        "name": "Permata Rift Biru Langit Mentah"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Permata Rift Hijau Subur Mentah"
+      },
+      "rift_gem_amber": {
+        "name": "Permata Rift Amber"
+      },
+      "rift_gem_ivory": {
+        "name": "Permata Rift Gading"
+      },
+      "rift_gem_violet": {
+        "name": "Permata Rift Ungu"
+      },
+      "rift_gem_golden": {
+        "name": "Permata Rift Keemasan"
+      },
+      "rift_gem_onyx": {
+        "name": "Permata Rift Oniks"
+      },
+      "rift_gem_amber_s": {
+        "name": "Permata Rift Amber Istimewa"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Permata Rift Gading Istimewa"
+      },
+      "rift_gem_violet_s": {
+        "name": "Permata Rift Ungu Istimewa"
+      },
+      "rift_gem_golden_s": {
+        "name": "Permata Rift Keemasan Istimewa"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Permata Rift Oniks Istimewa"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Permata Rift Merah Tua Istimewa"
+      },
+      "rift_gem_azure_s": {
+        "name": "Permata Rift Biru Langit Istimewa"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Permata Rift Hijau Subur Istimewa"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Permata Rift Amber Megah"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Permata Rift Gading Megah"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Permata Rift Ungu Megah"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Permata Rift Keemasan Megah"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Permata Rift Oniks Megah"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Permata Rift Merah Tua Megah"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Permata Rift Biru Langit Megah"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Permata Rift Hijau Subur Megah"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Permata Rift Amber Transenden"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Permata Rift Gading Transenden"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Permata Rift Ungu Transenden"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Permata Rift Keemasan Transenden"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Permata Rift Oniks Transenden"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Permata Rift Merah Tua Transenden"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Permata Rift Biru Langit Transenden"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Permata Rift Hijau Subur Transenden"
+      },
       "membership_staff": {
         "name": "Tongkat Perubahan"
       },
@@ -25500,7 +25986,7 @@ export const id_ID: EnTranslations = {
         "name": "Pedang Kekosongan Penjaga Retak"
       },
       "champion_rift_band": {
-        "name": "Pita Celah Juara"
+        "name": "Cincin Celah Juara"
       },
       "order_prayer_beads": {
         "name": "Manik Doa Ordo"
@@ -26161,6 +26647,9 @@ export const id_ID: EnTranslations = {
       "rift_bonewalker": {
         "name": "Penjelajah Tulang yang Bangkit"
       },
+      "rift_grave_shade": {
+        "name": "Bayangan Kubur"
+      },
       "rift_frost_revenant": {
         "name": "Revenant Terikat Es"
       },
@@ -26232,6 +26721,60 @@ export const id_ID: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Rahang Jurang"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Pantulan Kehampaan"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Pantulan Kehampaan"
       },
       "glimmerwisp": {
         "name": "Api Kilau"
@@ -27360,9 +27903,9 @@ export const id_ID: EnTranslations = {
         "greeting": "Ia terbuka tepat di tempat jaring-jaring dikeringkan. Tepat di sana, tempat aku berdiri setiap pagi seumur hidupku. Aku tak lagi turun ke pantai. Aku tak lagi pergi ke mana pun sebenarnya."
       },
       "riftwright_maelis": {
-        "name": "Penulis Riftwright Maelis",
+        "name": "Pandai Rift Maelis",
         "title": "Ahli Tempa Retakan",
-        "greeting": "Sebuah band Riftbound mengingat terobosan yang membuatnya, {className}. Bawakan saya bandnya, dan inti dari jeda tersebut, dan saya akan mengajarinya untuk mengingat lebih banyak."
+        "greeting": "Celah-celah itu meninggalkan lebih dari sekadar reruntuhan, {className}. Pada level 20 kamu bisa mengambil ujian-ujianku. Menangkan balapan di setiap peringkat dan kembalilah untuk mengambil Intinya. Mulailah dengan Bingkai Cincin dari pengrajin permata. Setiap peningkatan membutuhkan satu Inti dan satu Dudukan Rift dari ahli Inskripsi. Buka Tempa untuk mengambil kembali Inti yang hilang. Simpan cincinnya di tasmu selama aku bekerja."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Kepala Perbekalan Vaelen",
@@ -29607,6 +30150,86 @@ export const id_ID: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "Retakan dalam Kenyataan",
+        "text": "Taruh tanganmu di atas landasan, {playerName}. Rasakan tarikannya? Sebuah celah meninggalkan sedikit dirinya saat tersegel. Menangkan balapan untuk menutup Rift peringkat C dan akan kutangkap percikan terakhir itu untukmu di sini, di Padang Rumput Jaga.",
+        "completion": "Nah, masih hangat. Seorang pengrajin permata bisa membuatkanmu Bingkai Cincin. Bawa bingkai itu dan Inti Rift ini ke Tempa-ku, dan kita akan memberi percikan itu sebuah rumah.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat C"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Ditempa oleh Rift",
+        "text": "Lihat retakan halus di logamnya? Inti yang lebih kuat bisa merapatkan tepi-tepi itu. Menangkan balapan Rift peringkat B, lalu kembalilah selagi landasan masih berdengung.",
+        "completion": "Segel yang bersih, {playerName}. Pasang Inti Rift Padat ini ke cincinmu bersama Dudukan Rift Peringkat B dari seorang juru tulis. Permata-permatamu bisa tetap di tempatnya.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat B"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Di Balik Tabir",
+        "text": "Dulu aku mendengar lonceng Gullhaven di setiap celah. Kini aku mendengar lonceng dari tempat-tempat yang belum pernah kulihat. Jadilah yang pertama menyegel Rift peringkat A. Bawa suara itu kembali ke Padang Rumput Jaga.",
+        "completion": "Kamu juga mendengarnya? Inti Rift Beresonansi ini membawa gema mereka. Bawa Dudukan Rift Peringkat A dari seorang juru tulis beserta cincinmu ke Tempa.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat A"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "Jantung Rift",
+        "text": "Ada satu trik terakhir yang bisa kuajarkan padamu. Setiap celah yang telah kamu segel mengingat jalan pulang. Menangkan balapan Rift peringkat S dan akan kutunjukkan cara mengikutinya.",
+        "completion": "Lihatlah ke dalam Inti Rift Prismatik ini. Itu padang rumput kita di dalamnya. Tempalah ke cincinmu bersama Dudukan Rift Peringkat S dari seorang juru tulis. Ke mana pun kamu pergi, Langkah Rift akan membawamu kembali kepada kami.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat S"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "Apa yang Telah Hilang",
+        "text": "Landasan ini mengingat cincin yang kutempa untukmu, {playerName}. Menangkan satu lagi balapan Rift peringkat C untuk menyalakan kembali intinya. Bawa Bingkai Cincin baru dan 5 Sari Rift ke Tempa-ku. Cincin penggantimu akan berperingkat C, dengan soket kosong dan tanpa pesona.",
+        "completion": "Intimu sudah siap. Pilih Bingkai Cincin baru dengan cermat. Kualitas dan keahlian Bingkai itu akan terbawa ke cincin penggantimu. Tempa akan membutuhkan 5 Sari Rift.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat C"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "Apa yang Telah Hilang",
+        "text": "Landasan ini mengingat cincin yang kutempa untukmu, {playerName}. Menangkan satu lagi balapan Rift peringkat B untuk menyalakan kembali intinya. Bawa Bingkai Cincin baru dan 10 Sari Rift ke Tempa-ku. Cincin penggantimu akan berperingkat B, dengan soket kosong dan tanpa pesona.",
+        "completion": "Intimu sudah siap. Pilih Bingkai Cincin baru dengan cermat. Kualitas dan keahlian Bingkai itu akan terbawa ke cincin penggantimu. Tempa akan membutuhkan 10 Sari Rift.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat B"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "Apa yang Telah Hilang",
+        "text": "Landasan ini mengingat cincin yang kutempa untukmu, {playerName}. Menangkan satu lagi balapan Rift peringkat A untuk menyalakan kembali intinya. Bawa Bingkai Cincin baru dan 15 Sari Rift ke Tempa-ku. Cincin penggantimu akan berperingkat A, dengan soket kosong dan tanpa pesona.",
+        "completion": "Intimu sudah siap. Pilih Bingkai Cincin baru dengan cermat. Kualitas dan keahlian Bingkai itu akan terbawa ke cincin penggantimu. Tempa akan membutuhkan 15 Sari Rift.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat A"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "Apa yang Telah Hilang",
+        "text": "Landasan ini mengingat cincin yang kutempa untukmu, {playerName}. Menangkan satu lagi balapan Rift peringkat S untuk menyalakan kembali intinya. Bawa Bingkai Cincin baru dan 20 Sari Rift ke Tempa-ku. Cincin penggantimu akan berperingkat S, dengan soket kosong dan tanpa pesona.",
+        "completion": "Intimu sudah siap. Pilih Bingkai Cincin baru dengan cermat. Kualitas dan keahlian Bingkai itu akan terbawa ke cincin penggantimu. Tempa akan membutuhkan 20 Sari Rift.",
+        "objectives": {
+          "0": {
+            "label": "Menangkan balapan Rift peringkat S"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Tempuh Jalur Rintangan",
         "text": "Setiap sepasang kaki yang dihormati lembah ini pernah menempuh lintasan ini lebih dulu, {playerName}. Berjalanlah di lintasan pertama ke barat menuju benderanya, putar tubuhmu, berjalanlah di lintasan selatan menuju bendera kedua, lalu bergeser ke lintasan terakhir menuju bendera merah. Lewati bendera-bendera itu sesuai urutan, dan pelacak misi di bagian atas layarmu akan menunjukkan setiap tombol saat kamu berjalan. Pengawas Pell mencatat waktu setiap larian dari ujung sana: begitu bendera merah ada di belakangmu, ia berdiri tepat di sana untuk mencatatnya.",
@@ -30746,6 +31369,16 @@ export const id_ID: EnTranslations = {
         "sender": "Pos Gagak",
         "subject": "Hadiah misi duniamu",
         "body": "Tasmu penuh saat memperoleh hadiah misi dunia ini, jadi para gagak mengantarkannya ke sini. Kosongkan ruang dan ambil hadiah di pilar gagak mana pun.\n\n- Pos Gagak"
+      },
+      "rift_spoils": {
+        "sender": "Pos Gagak",
+        "subject": "Rampasan Rift",
+        "body": "Tasmu penuh saat party-mu menaklukkan rift, jadi para gagak membawa rampasanmu ke sini. Kosongkan sedikit ruang dan ambil rampasan itu di pilar gagak mana pun.\n\n- Pos Gagak"
+      },
+      "rift_gems_returned": {
+        "sender": "Pos Gagak",
+        "subject": "Permata Rift-mu",
+        "body": "Tasmu penuh saat kamu berpisah dengan Cincin Tempaan Rift-mu, jadi para gagak membawa permata-permatanya ke sini. Kosongkan sedikit ruang dan ambil permata itu di pilar gagak mana pun.\n\n- Pos Gagak"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const id_ID: EnTranslations = {
     "noticeboardName": "Papan Pengumuman",
     "farmPatchName": "Petak Kebun",
     "realmBuilderMonumentName": "Monumen Pembangun Alam",
-    "musterRackName": "Rak Senjata Pasukan"
+    "musterRackName": "Rak Senjata Pasukan",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, Sang Terbelenggu Embun Beku",
+      "rift_boss_ember": "Mavrok, Pengawas Bara",
+      "rift_boss_venom": "Zhyra, Sang Induk Sutra",
+      "rift_boss_necro": "Ossenth, Sang Pemanggil Kubur",
+      "rift_boss_brute": "Durgan Riftsunder",
+      "rift_boss_arcane": "Tholaris, Sang Peramal Kehampaan",
+      "rift_boss_storm": "Ixavor, Pemanggil Badai",
+      "rift_boss_tide": "Krellun, Sang Mulut Kedalaman",
+      "hoard_abyssal_tentacle": "Tentakel Sang Mulut Kedalaman"
+    }
   }
 };

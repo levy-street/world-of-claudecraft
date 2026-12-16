@@ -8,6 +8,7 @@ import {
   wireStreamerLinks,
 } from '../src/sim/account_flair';
 import type { AccountLedger } from '../src/sim/account_ledger';
+import { clampChatText } from '../src/sim/chat_item_link';
 import { verifyChallenge } from '../src/sim/client_challenge';
 import { damageTakenWithin } from '../src/sim/combat/damage_history';
 import { wireParkedMana } from '../src/sim/combat/form_auto_unshift';
@@ -63,6 +64,7 @@ import { loadRiftWorldState, serializeRiftWorldState } from '../src/sim/rift/per
 import type { CharacterState, InstanceSlot, MailSave, PetState, PlayerMeta } from '../src/sim/sim';
 import { MAX_CHAT_MESSAGE_LEN, Sim } from '../src/sim/sim';
 import { drainBgOutcomes } from '../src/sim/social/battleground_outcomes';
+import { chatItemLinksFor } from '../src/sim/social/chat_item_links_field';
 import { RAID_MAX } from '../src/sim/social/party';
 import {
   parseTalentAllocation,
@@ -495,7 +497,7 @@ import {
   wireAura,
 } from './snapshot_timer_wire';
 import type { Presence, PresenceStatus, SocialActor, SocialTransport } from './social';
-import { SocialService } from './social';
+import { logSocialErr, SocialService } from './social';
 import { PgSocialDb } from './social_db';
 import { broadcastSocialPositions } from './social_positions';
 import { idleSpectatorBody } from './spectate_body';
@@ -540,7 +542,8 @@ import type { CharacterSaveArgs } from './woc_market';
 import { activeWorldBossIdsWireJson, writeWorldBossWireFields } from './world_boss_wire';
 import * as objectCmds from './world_object_commands';
 import {
-  forfeitWorldPvpFightOnSessionDeparture,
+  forfeitOnLeavingFrame,
+  forfeitSessionWorldFight,
   holdWorldFightSession,
   worldFightHoldsBody,
 } from './world_pvp_departure';
@@ -1410,10 +1413,6 @@ interface SnapshotAnchor {
   stableTimerWire: boolean;
 }
 
-function logSocialErr(err: unknown): void {
-  console.error('social command failed:', err);
-}
-
 export class GameServer {
   sim: Sim;
   clients = new Map<number, ClientSession>(); // by pid
@@ -2003,7 +2002,7 @@ export class GameServer {
       jail: (moderator, target, minutes) => this.jailSession(moderator, target, minutes),
       unjail: (moderator, target) => this.unjailSession(moderator, target),
       realmMotd: (actor, command) => this.realmMotd.handle(actor, command),
-      ...gmToolsHost(this.sim, this.clients, (t, c) => this.broadcastSystem(t, c)),
+      ...gmToolsHost(this.sim, this.clients, (t, c) => this.broadcastSystem(t, c), this.social),
     };
   }
 
@@ -2287,7 +2286,7 @@ export class GameServer {
       presenceSubject: (id) => this.sessionByCharacterId(id),
       locationOf: (id) => {
         const s = this.sessionByCharacterId(id);
-        return s ? this.presenceOf(s) : null;
+        return s && !s.left ? this.presenceOf(s) : null;
       },
       deliver: (id, events) => {
         const s = this.sessionByCharacterId(id);
@@ -3660,9 +3659,7 @@ export class GameServer {
     session.linkdead = true;
     session.graceUntil = Date.now() + LINKDEAD_GRACE_MS;
     this.botDetector.setTrackingConnection(session.botTrackingContext, false);
-    // Forfeit a live world fight, then stop held movement (a linkdead body can still die).
-    forfeitWorldPvpFightOnSessionDeparture(this.sim, session.pid, !session.escrowQuarantined);
-    stopDisconnectedPlayerInput(this.sim, session.pid);
+    stopDisconnectedPlayerInput(this.sim, session.pid); // no forfeit: world_pvp_departure.ts
     // Safety flush so a process crash during the grace window loses nothing.
     void this.saveCharacter(session, { withMarket: opts.withMarket ?? true }).catch((err) =>
       console.error(`linkdead save failed for ${session.name}:`, err),
@@ -3734,7 +3731,7 @@ export class GameServer {
   private async finishLeave(session: ClientSession): Promise<void> {
     if (session.left || !this.clients.has(session.pid)) return;
     const departingPresence = presence.copyPresenceSubject(session);
-    forfeitWorldPvpFightOnSessionDeparture(this.sim, session.pid, !session.escrowQuarantined);
+    forfeitSessionWorldFight(this.sim, session);
     this.sim.leaveVehicle(session.pid);
     if (session.spectating) this.exitSpectate(session, false);
     if (session.jailVisit) this.exitJailVisit(session, false);
@@ -5943,6 +5940,7 @@ export class GameServer {
       if (!holdWorldFightSession(this, session)) void this.leave(session, 'logout');
       return;
     }
+    if (msg.t === 'leaving') return void forfeitOnLeavingFrame(sim, session); // deliberate page close
     if (msg.t === 'input') {
       if (!this.consumeLane(session, 'movement', receivedAtMs / 1000)) return;
       if (session.spectating) return;
@@ -6495,9 +6493,9 @@ export class GameServer {
         // silence as any other no-op.
         break;
       case 'rift_upgrade_item':
-      case 'rift_socket_gem': {
-        // The forge pair answers the commandOutcome ack with the sim verdict
-        // (server/rift_forge_dispatch.ts): the forge window awaits it.
+      case 'rift_socket_gem':
+      case 'rift_band_forge': {
+        // The forge window awaits the sim verdict for each of these commands.
         const forged = dispatchRiftCommand(sim, msg, pid);
         if (forged) this.sendCommandOutcome(session, msg, forged.ok);
         break;
@@ -6817,23 +6815,7 @@ export class GameServer {
           if (!match) break;
           const body = match[1];
           this.rememberChatChannel(session, { channel });
-          const route = gm
-            ? this.social.guildChat(this.actorFor(session), body)
-            : this.social.officerChat(this.actorFor(session), body);
-          void route
-            .then((sent) => {
-              if (sent) {
-                gameMetricsCounters().chatMessage();
-                this.chatLog.log({
-                  accountId: session.accountId,
-                  characterId: session.characterId,
-                  characterName: session.name,
-                  channel,
-                  message: body.trim().slice(0, MAX_CHAT_MESSAGE_LEN),
-                });
-              }
-            })
-            .catch((err) => console.error(`${channel} chat failed:`, err));
+          this.sendGuildChat(session, pid, channel, body);
           break;
         }
         // /r: reply to whoever last whispered you
@@ -9266,25 +9248,7 @@ export class GameServer {
       switch (session.rememberedChat.channel) {
         case 'guild':
         case 'officer': {
-          const channel = session.rememberedChat.channel;
-          const route =
-            channel === 'guild'
-              ? this.social.guildChat(this.actorFor(session), body)
-              : this.social.officerChat(this.actorFor(session), body);
-          void route
-            .then((sent) => {
-              if (sent) {
-                gameMetricsCounters().chatMessage();
-                this.chatLog.log({
-                  accountId: session.accountId,
-                  characterId: session.characterId,
-                  characterName: session.name,
-                  channel,
-                  message: body.trim().slice(0, MAX_CHAT_MESSAGE_LEN),
-                });
-              }
-            })
-            .catch((err) => console.error(`${channel} chat failed:`, err));
+          this.sendGuildChat(session, pid, session.rememberedChat.channel, body);
           return null;
         }
         case 'whisper':
@@ -9320,6 +9284,35 @@ export class GameServer {
       }
     }
     return sent;
+  }
+
+  /** One route for /g, /o and a line sticky to either: resolve the sender's item
+   *  links (exact copies from their own bags) and log what the guild saw. */
+  private sendGuildChat(
+    session: ClientSession,
+    pid: number,
+    channel: 'guild' | 'officer',
+    body: string,
+  ): void {
+    const links = chatItemLinksFor(this.sim.meta(pid), body);
+    const actor = this.actorFor(session);
+    const route =
+      channel === 'guild'
+        ? this.social.guildChat(actor, body, links)
+        : this.social.officerChat(actor, body, links);
+    void route
+      .then((sent) => {
+        if (!sent) return;
+        gameMetricsCounters().chatMessage();
+        this.chatLog.log({
+          accountId: session.accountId,
+          characterId: session.characterId,
+          characterName: session.name,
+          channel,
+          message: clampChatText(body.trim(), MAX_CHAT_MESSAGE_LEN),
+        });
+      })
+      .catch((err) => console.error(`${channel} chat failed:`, err));
   }
 
   /** Every sticky-channel write advances the fence the async General path checks. */

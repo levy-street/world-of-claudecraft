@@ -62,6 +62,7 @@
 import { bagPools, consumeOneScratch, countFit, fitsAll, removeStacked } from '../bags';
 import { ENCHANTS, type EnchantDef } from '../content/enchants';
 import { ENCHANT_FAMILY_CAST_DURATION_SEC } from '../content/professions';
+import { RIFT_ESSENCE_ITEM_ID } from '../content/rift/items';
 import { ITEMS } from '../data';
 import { recalcPlayerStats } from '../entity';
 import { consumeSelectedInventorySlot, itemCopyPin } from '../item_copy_ref';
@@ -74,6 +75,8 @@ import {
   emitVaultCraftConsume,
 } from '../materials_vault';
 import { forceDismount } from '../mounts';
+import { RIFT_GEM_DISENCHANT_YIELD, riftGemDef } from '../rift/riftforged_band';
+import { returnRiftforgedBandGems, riftforgedGemReturnStacks } from '../rift/riftforged_disposal';
 import type { Rng } from '../rng';
 // Type-only import (the crafting.ts/commission.ts idiom): PlayerMeta is a
 // shape, never the Sim class, so this module stays host-agnostic.
@@ -175,7 +178,9 @@ export function isEnchantedInstance(instance: ItemInstancePayload): boolean {
   // them, the way rolled.masterwork explains a masterwork bake. A band is
   // enchanted exactly when it carries the marker (rift/progression.ts carries
   // the marker through every rebuild and re-adds its bonus).
-  if (instance.rift) return instance.enchant !== undefined;
+  // The Riftforged Band's rolled stats are the same kind of derived line
+  // (rift/riftforged_instance.ts), so the marker alone decides it too.
+  if (instance.rift || instance.riftBand) return instance.enchant !== undefined;
   return (
     instance.enchant !== undefined ||
     (!!instance.rolled?.stats &&
@@ -248,6 +253,26 @@ export function isDisenchantable(def: ItemDef | undefined): boolean {
     // down: the rack re-issues it free, so breaking it down would mint materials forever.
     !def.lentGear
   );
+}
+
+/** The rift gem arm of disenchant (docs/design/riftforged-band.md "Gem
+ *  disenchant"): any rift gem breaks into a FIXED count of Rift Essence by its
+ *  rank (RIFT_GEM_DISENCHANT_YIELD), with no rng draw and no secondary.
+ *  Undefined for every other item. Kept apart from isDisenchantable on
+ *  purpose: that gate also decides crafted-output stamping (crafting.ts), and
+ *  gems are never crafted. */
+export function riftGemDisenchantYield(
+  def: ItemDef | undefined,
+): { materialItemId: string; count: number } | undefined {
+  const gem = def ? riftGemDef(def.id) : undefined;
+  if (!gem) return undefined;
+  return { materialItemId: RIFT_ESSENCE_ITEM_ID, count: RIFT_GEM_DISENCHANT_YIELD[gem.rank] };
+}
+
+/** What the disenchant command accepts: equipment (isDisenchantable) or a
+ *  rift gem. The bag context menu and the yield preview read this. */
+export function canDisenchantItem(def: ItemDef | undefined): boolean {
+  return isDisenchantable(def) || riftGemDisenchantYield(def) !== undefined;
 }
 
 /** The rarity/tier-scaled base yield the rng bonus rides on: the shared term
@@ -448,6 +473,8 @@ export function resolveDisenchant(
 ): DisenchantResult {
   const def = ITEMS[itemId];
   if (!def) return { ok: false, itemId, reason: 'unknown_item' };
+  const gemYield = riftGemDisenchantYield(def);
+  if (gemYield) return resolveRiftGemDisenchant(ctx, pid, itemId, gemYield, slotIndex);
   if (!isDisenchantable(def)) return { ok: false, itemId, reason: 'not_disenchantable' };
   if (ctx.countItem(itemId, pid) < 1) return { ok: false, itemId, reason: 'not_held' };
   const meta = ctx.players.get(pid);
@@ -466,10 +493,12 @@ export function resolveDisenchant(
   // Craft Cast System Phase 4: no shared action throttle; cast duration paces.
   if (meta) {
     const scratch = meta.inventory.map((s) => ({ ...s }));
-    if (consumeSelectedInventorySlot(scratch, itemId, slotIndex) === null) {
+    const selectedScratch = consumeSelectedInventorySlot(scratch, itemId, slotIndex);
+    if (selectedScratch === null) {
       return { ok: false, itemId, reason: 'not_held' };
     }
-    if (slotIndex === undefined) consumePreferredDisenchantVictim(scratch, itemId);
+    const scratchVictim =
+      slotIndex === undefined ? consumePreferredDisenchantVictim(scratch, itemId) : selectedScratch;
     const adds: InvSlot[] = isRarePlus
       ? [{ itemId: materialItemId, count: 1 }]
       : [{ itemId: materialItemId, count: maxDisenchantYield(def) }];
@@ -480,6 +509,9 @@ export function resolveDisenchant(
         instance: { bindOnTrade: true },
       });
     }
+    // A Riftforged Band victim's socketed gems return to the bags too
+    // (riftforged_disposal.ts); empty for every other victim.
+    adds.push(...riftforgedGemReturnStacks(itemId, [scratchVictim?.instance]));
     if (!fitsAll(scratch, bagPools(meta.bags), adds)) {
       return { ok: false, itemId, reason: 'no_bag_space' };
     }
@@ -542,6 +574,9 @@ export function resolveDisenchant(
       });
     }
   }
+  // A Riftforged Band never takes its gems with it: they return after the
+  // yield (pre-fit by the capacity gate above). Draws nothing.
+  if (meta) returnRiftforgedBandGems(ctx, meta, itemId, [consumed?.instance]);
   if (meta) {
     // The item ledger's lineage row (item_tracking.ts): the disenchant ends
     // the copy, so a tracked victim writes its `consume` row, naming the
@@ -581,6 +616,8 @@ export function evaluateDisenchantAdmission(
 ): DisenchantResult | null {
   const def = ITEMS[itemId];
   if (!def) return { ok: false, itemId, reason: 'unknown_item' };
+  const gemYield = riftGemDisenchantYield(def);
+  if (gemYield) return evaluateRiftGemDisenchantAdmission(ctx, pid, itemId, gemYield, slotIndex);
   if (!isDisenchantable(def)) return { ok: false, itemId, reason: 'not_disenchantable' };
   if (ctx.countItem(itemId, pid) < 1) return { ok: false, itemId, reason: 'not_held' };
   const meta = ctx.players.get(pid);
@@ -590,10 +627,12 @@ export function evaluateDisenchantAdmission(
   const isRarePlus = quality === 'rare' || quality === 'epic' || quality === 'legendary';
   const secondaryItemId = typedSecondaryFor(def);
   const scratch = meta.inventory.map((s) => ({ ...s }));
-  if (consumeSelectedInventorySlot(scratch, itemId, slotIndex) === null) {
+  const selectedScratch = consumeSelectedInventorySlot(scratch, itemId, slotIndex);
+  if (selectedScratch === null) {
     return { ok: false, itemId, reason: 'not_held' };
   }
-  if (slotIndex === undefined) consumePreferredDisenchantVictim(scratch, itemId);
+  const scratchVictim =
+    slotIndex === undefined ? consumePreferredDisenchantVictim(scratch, itemId) : selectedScratch;
   const adds: InvSlot[] = isRarePlus
     ? [{ itemId: materialItemId, count: 1 }]
     : [{ itemId: materialItemId, count: maxDisenchantYield(def) }];
@@ -604,10 +643,61 @@ export function evaluateDisenchantAdmission(
       instance: { bindOnTrade: true },
     });
   }
+  adds.push(...riftforgedGemReturnStacks(itemId, [scratchVictim?.instance]));
   if (!fitsAll(scratch, bagPools(meta.bags), adds)) {
     return { ok: false, itemId, reason: 'no_bag_space' };
   }
   return null;
+}
+
+/** The rift gem arm's admission: held, and the fixed essence yield fits after
+ *  one gem leaves. No side effects, no rng. */
+function evaluateRiftGemDisenchantAdmission(
+  ctx: SimContext,
+  pid: number,
+  itemId: string,
+  gemYield: { materialItemId: string; count: number },
+  slotIndex?: number,
+): DisenchantResult | null {
+  if (ctx.countItem(itemId, pid) < 1) return { ok: false, itemId, reason: 'not_held' };
+  const meta = ctx.players.get(pid);
+  if (!meta) return null;
+  const scratch = meta.inventory.map((s) => ({ ...s }));
+  if (consumeSelectedInventorySlot(scratch, itemId, slotIndex) === null) {
+    return { ok: false, itemId, reason: 'not_held' };
+  }
+  if (slotIndex === undefined) consumePreferredDisenchantVictim(scratch, itemId);
+  if (
+    !fitsAll(scratch, bagPools(meta.bags), [
+      { itemId: gemYield.materialItemId, count: gemYield.count },
+    ])
+  ) {
+    return { ok: false, itemId, reason: 'no_bag_space' };
+  }
+  return null;
+}
+
+/** Resolve one rift gem disenchant: re-runs the admission, consumes one gem
+ *  and grants its fixed essence. No rng draw, no secondary, and no enchanting
+ *  skill (a fixed currency conversion, not an enchanting lesson). */
+function resolveRiftGemDisenchant(
+  ctx: SimContext,
+  pid: number,
+  itemId: string,
+  gemYield: { materialItemId: string; count: number },
+  slotIndex?: number,
+): DisenchantResult {
+  const denial = evaluateRiftGemDisenchantAdmission(ctx, pid, itemId, gemYield, slotIndex);
+  if (denial) return denial;
+  const meta = ctx.players.get(pid);
+  if (meta) {
+    const selected = consumeSelectedInventorySlot(meta.inventory, itemId, slotIndex);
+    if (selected === null) return { ok: false, itemId, reason: 'not_held' };
+    if (slotIndex === undefined) consumePreferredDisenchantVictim(meta.inventory, itemId);
+    ctx.onInventoryChangedForQuests(meta);
+  }
+  ctx.addItem(gemYield.materialItemId, gemYield.count, pid, { silent: true, callerLogs: true });
+  return { ok: true, itemId, materialItemId: gemYield.materialItemId, count: gemYield.count };
 }
 
 // Exported for professions/sundering.ts: the sunder cast rides the same

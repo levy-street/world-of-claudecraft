@@ -403,7 +403,12 @@ describe('isHarvestableCorpse', () => {
       'gourdlight_swelling_gourd',
     ])
       expect(untagged).toContain(MOBS[id]);
-    expect(untagged).toHaveLength(304);
+    // The ranked-rift boss kits' adds (the Grave Shade and Tholaris's eighteen
+    // void reflections, one per class and body) are encounter bodies with no
+    // harvest components either: 323.
+    expect(untagged).toContain(MOBS.rift_grave_shade);
+    expect(untagged).toContain(MOBS.rift_void_reflection_mage_female);
+    expect(untagged).toHaveLength(323);
     for (const m of untagged) expect(isHarvestableCorpse(m.componentTags)).toBe(false);
     // The three literals above are the load-bearing ones; this sum states that
     // they partition MOBS, so a template that fell out of all three would read

@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Revringar',
-    desc: 'De personliga revringarna, präglade åt varje mästare i gruppen som vinner första klarningen av en rankad Reva. En rollperson kan bara äga sin egen.',
+    desc: 'Revringarna från de första kapplöpningarna i Revan. Dessa ringar präglas inte längre; sidan hedrar de mästare som behållit dem.',
   },
   conquerors_ignivar: {
     name: 'Degeln vid Sistakällan',

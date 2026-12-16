@@ -23,6 +23,7 @@
 
 import { audio } from '../../../../game/audio';
 import { ABILITIES, ITEMS } from '../../../../sim/data';
+import { RIFTFORGED_BAND_ITEM_ID } from '../../../../sim/rift/riftforged_band';
 import { abilityDisplayName } from '../../../ability_display_name';
 import { markDialogRoot } from '../../../dialog_root';
 import { itemDisplayName } from '../../../entity_i18n';
@@ -30,8 +31,10 @@ import { esc } from '../../../esc';
 import { captureFocusKey, restoreFirstEnabled } from '../../../focus_restore';
 import { formatNumber, t } from '../../../i18n';
 import { iconDataUrl } from '../../../icons';
+import { RIFTWALK_ICON_ID } from '../../../rift_band_art';
 import { svgIcon } from '../../../ui_icons';
 import type { HotbarAction } from '../hotbar';
+import { riftwalkName } from '../item_bags_line_core';
 import { MOBILE_ACTION_BUTTONS } from '../mobile_action_page_view';
 import { petSlotIconId, petSlotText } from '../pet_slot_core';
 import {
@@ -69,6 +72,7 @@ export interface BarEditorWindowDeps {
   editAllowed(): boolean;
   /** Place an ability on a 1-based bar slot (the desktop drop's own path). */
   placeAbility(abilityId: string, slot: number): void;
+  riftwalk?: { equipped(): boolean; place(itemId: string, slot: number): void };
   /** Swap two 1-based bar slots (the desktop drop's own path). */
   swapSlots(slotA: number, slotB: number): void;
   /** Empty a 1-based bar slot (the desktop shift-clear's own path). */
@@ -90,6 +94,7 @@ export class BarEditorWindow {
   private selection: BarEditorSelection = BAR_EDITOR_IDLE;
   private readonly cells: CellRef[] = [];
   private caption: HTMLElement | null = null;
+  private riftwalkBtn: HTMLButtonElement | null = null;
   private clearBtn: HTMLButtonElement | null = null;
   private readonly tabs: HTMLButtonElement[] = [];
 
@@ -170,7 +175,7 @@ export class BarEditorWindow {
     el.querySelector('[data-close]')?.addEventListener('click', () => this.close());
     el.appendChild(this.buildTabs(totalSlots));
     el.appendChild(this.buildGrid(totalSlots));
-    el.appendChild(this.buildClearControl());
+    el.appendChild(this.buildActionControls());
     const caption = document.createElement('div');
     caption.className = 'bar-editor-caption';
     // The editor is the ONLY binding path on touch, so its arm / place / swap /
@@ -217,9 +222,32 @@ export class BarEditorWindow {
    *  slot; it is a MODE rather than a per-cell control because the grid's cells
    *  are already the tap surface, and a second control per cell would halve every
    *  target at the tier that needs them largest. */
-  private buildClearControl(): HTMLElement {
+  private buildActionControls(): HTMLElement {
     const row = document.createElement('div');
     row.className = 'bar-editor-actions';
+    this.riftwalkBtn = null;
+    if (this.deps.riftwalk?.equipped()) {
+      const travel = document.createElement('button');
+      travel.type = 'button';
+      travel.className = 'bar-editor-riftwalk';
+      travel.dataset.focusKey = 'bar-editor:riftwalk';
+      travel.textContent = t('riftwalk.name');
+      travel.setAttribute(
+        'aria-label',
+        t('hudChrome.spellbook.assignAria', { name: travel.textContent }),
+      );
+      travel.addEventListener('click', () => {
+        if (!this.deps.editAllowed() || !this.deps.riftwalk?.equipped()) return;
+        this.selection =
+          this.selection.kind === 'item'
+            ? BAR_EDITOR_IDLE
+            : { kind: 'item', itemId: RIFTFORGED_BAND_ITEM_ID };
+        audio.click();
+        this.paint();
+      });
+      row.appendChild(travel);
+      this.riftwalkBtn = travel;
+    }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'bar-editor-clear';
@@ -304,8 +332,11 @@ export class BarEditorWindow {
     if (!this.deps.editAllowed()) return;
     const tap = resolveBarEditorTap(this.selection, cell, this.actionForSlot(cell.slot) !== null);
     this.selection = tap.selection;
-    if (tap.kind === 'place') this.deps.placeAbility(tap.abilityId, tap.slot);
-    else if (tap.kind === 'swap') this.deps.swapSlots(tap.from, tap.to);
+    if (tap.kind === 'place') {
+      if ('itemId' in tap) {
+        if (this.deps.riftwalk?.equipped()) this.deps.riftwalk.place(tap.itemId, tap.slot);
+      } else this.deps.placeAbility(tap.abilityId, tap.slot);
+    } else if (tap.kind === 'swap') this.deps.swapSlots(tap.from, tap.to);
     else if (tap.kind === 'clear') this.deps.clearSlot(tap.slot);
     if (tap.kind !== 'idle') audio.click();
     // ONE tooltip hide for every mutation the editor makes (the desktop drop's
@@ -338,6 +369,12 @@ export class BarEditorWindow {
         }),
       );
     }
+    if (this.riftwalkBtn) {
+      const armed = this.selection.kind === 'item';
+      this.riftwalkBtn.setAttribute('aria-pressed', String(armed));
+      this.riftwalkBtn.classList.toggle('active', armed);
+      this.riftwalkBtn.disabled = !this.deps.editAllowed() || !this.deps.riftwalk?.equipped();
+    }
     const clearArmed = barEditorClearArmed(this.selection);
     if (this.clearBtn) {
       this.clearBtn.setAttribute('aria-pressed', clearArmed ? 'true' : 'false');
@@ -358,6 +395,7 @@ export class BarEditorWindow {
 
   /** The localized name the caption speaks for whatever is armed or picked up. */
   private selectionName(): string | null {
+    if (this.selection.kind === 'item') return riftwalkName(this.selection.itemId);
     if (this.selection.kind === 'ability') {
       const def = ABILITIES[this.selection.abilityId];
       return def ? abilityDisplayName(def) : null;
@@ -375,7 +413,7 @@ export class BarEditorWindow {
     if (action === null) return null;
     if (action.type === 'item') {
       const item = ITEMS[action.id];
-      return item ? itemDisplayName(item) : null;
+      return item ? (riftwalkName(item.id) ?? itemDisplayName(item)) : null;
     }
     if (action.type === 'pet') return t(petSlotText(action.id).name);
     const def = ABILITIES[action.id];
@@ -385,6 +423,8 @@ export class BarEditorWindow {
   private iconBackground(action: HotbarAction): string {
     if (action === null) return '';
     if (action.type === 'pet') return `url(${iconDataUrl('ability', petSlotIconId(action.id))})`;
+    if (action.type === 'item' && action.id === RIFTFORGED_BAND_ITEM_ID)
+      return `url(${iconDataUrl('item', RIFTWALK_ICON_ID)})`;
     return `url(${iconDataUrl(action.type === 'item' ? 'item' : 'ability', action.id)})`;
   }
 }

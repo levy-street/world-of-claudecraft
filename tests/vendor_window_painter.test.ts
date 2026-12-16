@@ -1258,9 +1258,10 @@ describe('vendor window family: hud.ts focus-management wiring (WCAG 2.4.3)', ()
     // unrelated method, and the slice is comment-stripped so a line of prose
     // quoting the call cannot stand in for the call itself. The signature
     // gained inspectedWearer with the membership account benefits
-    // (6ffc9e3e3ca, PR 4281); the guarded slot line is unchanged.
+    // (6ffc9e3e3ca, PR 4281), then ownCopy with the exact-copy chat links (PR 4893);
+    // the guarded slot line is unchanged.
     const itemTooltipStart = anchor(
-      "private itemTooltip(\n    item: ItemDef,\n    compare: boolean | 'embedded' | 'noset' = true,\n    instance?: ItemInstancePayload,\n    materialSources?: MaterialComposition,\n    inspectedWearer?: MembershipTooltipWearer,\n  ): string {",
+      "private itemTooltip(\n    item: ItemDef,\n    compare: boolean | 'embedded' | 'noset' = true,\n    instance?: ItemInstancePayload,\n    materialSources?: MaterialComposition,\n    inspectedWearer?: MembershipTooltipWearer,\n    ownCopy = true, // false for a chat link: another player's copy, no viewer map state\n  ): string {",
     );
     const itemProcBlockStart = anchor('private itemProcBlock(item: ItemDef): string {');
     expect(itemProcBlockStart).toBeGreaterThan(itemTooltipStart);

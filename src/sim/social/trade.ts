@@ -25,6 +25,7 @@ import {
   type VendorRemovedUnit,
 } from '../items';
 import { partyTradeWindowAllows } from '../loot/bop_trade_window';
+import { RIFTFORGED_BAND_ITEM_ID } from '../rift/riftforged_band';
 import type { PlayerMeta, TradeSession } from '../sim';
 import type { SimContext } from '../sim_context';
 import {
@@ -315,7 +316,15 @@ export function tradeSetOffer(
     // admits exactly the copies whose bind-on-pickup party trade window
     // covers this counterparty, and silently drops the rest (the historical
     // behavior for every windowless soulbound copy).
-    if (!def || def.kind === 'quest' || RIFT_GEAR_ITEM_ID_SET.has(slot.itemId)) {
+    // The Riftforged Band is personal gear like the legacy bands (its copy is
+    // bound to the forger), refused by id here too; it is deliberately NOT in
+    // RIFT_GEAR_ITEM_ID_SET, which means the legacy riftbound_band_of_* shells.
+    if (
+      !def ||
+      def.kind === 'quest' ||
+      RIFT_GEAR_ITEM_ID_SET.has(slot.itemId) ||
+      slot.itemId === RIFTFORGED_BAND_ITEM_ID
+    ) {
       continue;
     }
     merged.set(slot.itemId, (merged.get(slot.itemId) ?? 0) + count);

@@ -76,7 +76,7 @@ import {
   type KeyedInteriorBuild,
   keyedBuildTracker,
 } from './dungeon_keyed_builds';
-import { createTempleWaterMaterial } from './dungeon_temple_water';
+import { TempleWaterMaterials } from './dungeon_temple_water';
 import {
   dungeonFloorKind,
   dungeonFloorQuadKind,
@@ -515,7 +515,7 @@ export class DungeonInteriors {
    * for every room, never cloned per room or mesh.
    */
   private tintedMats = new Map<string, THREE.Material>();
-  private waterMat: THREE.ShaderMaterial | null = null;
+  private readonly waterMats = new TempleWaterMaterials();
   private arenaHideables: WallHideable[] = [];
   private wallPropBindings: WallPropBinding[] = [];
   // Keyed builds the world editor's dungeon mode rebuilds live (dungeon_keyed_builds.ts).
@@ -794,7 +794,7 @@ export class DungeonInteriors {
         this.placeAisleClutter(p, layout, variant);
         this.placeWallDressing(p, layout, variant, arenaWalls);
         if (variant === 'temple') {
-          this.placeFloodwater(group, layout);
+          this.placeFloodwater(group, layout, opts?.style !== undefined);
           this.placeAquaticDressing(group, layout);
         }
         if (variant === 'arena_drowned') {
@@ -958,9 +958,9 @@ export class DungeonInteriors {
   // by the walls. All deterministic; nothing here is shared with other rooms.
   // -------------------------------------------------------------------------
 
-  private templeWaterMaterial(): THREE.ShaderMaterial {
-    this.waterMat ??= createTempleWaterMaterial();
-    return this.waterMat;
+  private templeWaterMaterial(riftStyled = false): THREE.ShaderMaterial {
+    // A rift floor (an InteriorStyle re-grade) floods in the abyssal grade.
+    return this.waterMats.get(riftStyled);
   }
 
   // The Drowned Court's water: both aisles flood ankle-deep (the colonnades
@@ -988,11 +988,11 @@ export class DungeonInteriors {
     }
   }
 
-  private placeFloodwater(group: THREE.Group, layout: DungeonLayout): void {
+  private placeFloodwater(group: THREE.Group, layout: DungeonLayout, rift: boolean): void {
     const length = layout.zMax - layout.zMin;
     const geo = new THREE.PlaneGeometry(2 * (DUNGEON_WALL_X - 1), length).rotateX(-Math.PI / 2);
     geo.translate(0, 0.2, (layout.zMin + layout.zMax) / 2); // shin-deep over the floor (y=0)
-    const sheet = new THREE.Mesh(geo, this.templeWaterMaterial());
+    const sheet = new THREE.Mesh(geo, this.templeWaterMaterial(rift));
     sheet.renderOrder = 1; // floats over the floor tiles
     group.add(sheet);
     // bioluminescent pools breathed along the flooded aisle + at the altar

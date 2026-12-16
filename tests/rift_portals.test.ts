@@ -5,6 +5,7 @@ import {
   RIFT_GEAR_ITEM_IDS,
   RIFT_GEM_IDS,
 } from '../src/sim/content/rift/items';
+import type { RiftRankFloor } from '../src/sim/content/rift/rank_floors';
 import { GLIDER_QUEST_ID } from '../src/sim/content/world_quest_glider';
 import { SHADOW_QUEST_ID } from '../src/sim/content/world_quest_shadow';
 import { WISP_MAZE_QUEST_ID, WISP_MAZE_SITE } from '../src/sim/content/world_quest_wisp_maze';
@@ -30,6 +31,12 @@ import {
   spawnNaturalRiftPortal,
   updateRiftPortals,
 } from '../src/sim/rift/portals';
+import {
+  isRiftGemItem,
+  RIFT_CORE_ITEM_ID,
+  RIFT_FIRST_CLEAR_ESSENCE,
+  RIFT_TRANSMUTE_PATTERN_ITEM_IDS,
+} from '../src/sim/rift/riftforged_band';
 import { updateRiftInstances, updateRiftTriggers } from '../src/sim/rift/runs';
 import type { RiftEvent, RiftInstance } from '../src/sim/rift/types';
 import { Sim } from '../src/sim/sim';
@@ -39,6 +46,11 @@ import { inGardenMaze } from '../src/sim/world';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
 const SEED = 777;
+
+// The cadence tests below judge the hourly per-zone schedule ON ITS OWN, so
+// they run the scheduler with no rank floors (the floors refill held zones at
+// once by design; tests/rift_rank_floors.test.ts owns that behaviour).
+const NO_RANK_FLOORS: readonly RiftRankFloor[] = [];
 
 function makeSim(seed = SEED) {
   return new Sim({
@@ -128,18 +140,34 @@ describe('rift ranks: zone mapping and tuning', () => {
         ['eastbrook_vale', 'mirefen_marsh', 'thornpeak_heights'].includes(zone.id),
       ).every((zone) => !zone.riftPortalEligible),
     ).toBe(true);
-    // The northern row of the map never hosts a natural rift (maintainer
+    // The northern row hosts natural rifts again, A and S only (maintainer
     // decision): pinned by id against the scheduler's own eligibility list.
     const eligibleIds = eligibleRiftZones().map((zone) => zone.id);
     for (const id of ['amberfall', 'frostveil', 'drakelands']) {
       expect(ZONES.some((zone) => zone.id === id)).toBe(true);
-      expect(eligibleIds).not.toContain(id);
+      expect(eligibleIds).toContain(id);
+      const zone = eligible.find((candidate) => candidate.id === id)!;
+      expect(Object.keys(zone.riftTierWeights!).sort()).toEqual(['A', 'S']);
+    }
+    // Maintainer tuning, pinned literally per zone.
+    const weightsOf = (id: string) => eligible.find((zone) => zone.id === id)!.riftTierWeights;
+    expect(weightsOf('farshore_isle')).toEqual({ C: 1 });
+    expect(weightsOf('willowfen')).toEqual({ C: 1 });
+    for (const id of ['veiled_hollow', 'evergarden', 'palmreach']) {
+      expect(weightsOf(id)).toEqual({ B: 0.55, A: 0.35, S: 0.1 });
+    }
+    for (const id of ['wraithwood', 'nightbloom']) {
+      expect(weightsOf(id)).toEqual({ B: 0.1, A: 0.55, S: 0.35 });
+    }
+    expect(weightsOf('galecrest')).toEqual({ A: 0.4, S: 0.6 });
+    for (const id of ['amberfall', 'frostveil', 'drakelands']) {
+      expect(weightsOf(id)).toEqual({ A: 0.35, S: 0.65 });
     }
     const farshore = eligible.find((zone) => zone.id === 'farshore_isle')!;
     const nightbloom = eligible.find((zone) => zone.id === 'nightbloom')!;
     expect(riftTierForZone(farshore, 0)).toBe('C');
-    expect(riftTierForZone(farshore, 0.99)).toBe('B');
-    expect(riftTierForZone(nightbloom, 0)).toBe('A');
+    expect(riftTierForZone(farshore, 0.99)).toBe('C');
+    expect(riftTierForZone(nightbloom, 0)).toBe('B');
     expect(riftTierForZone(nightbloom, 0.99)).toBe('S');
   });
 
@@ -166,7 +194,7 @@ describe('rift portals: one-per-zone rotation scheduler', () => {
     const events = spawnDuePortal(sim);
     // One portal per eligible zone, all distinct zones, in a single pass.
     const zones = eligibleRiftZones();
-    expect(zones.length).toBe(8);
+    expect(zones.length).toBe(11);
     expect(sim.naturalRiftPortals.length).toBe(zones.length);
     expect(new Set(sim.naturalRiftPortals.map((q) => q.zoneId)).size).toBe(zones.length);
     for (const p of sim.naturalRiftPortals) {
@@ -249,12 +277,12 @@ describe('rift portals: one-per-zone rotation scheduler', () => {
     // Before the boundary: the zone must NOT refill.
     sim.time = firstOpenedAt + RIFT_PORTAL_ZONE_CYCLE - 5;
     sim.tickCount += (10 - (sim.tickCount % 20) + 20) % 20;
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(sim.naturalRiftPortals.some((q) => q.zoneId === first.zoneId)).toBe(false);
     // At the boundary: a FRESH event opens in the same zone.
     sim.time = firstOpenedAt + RIFT_PORTAL_ZONE_CYCLE + 1;
     sim.tickCount += 20;
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     const reopened = sim.naturalRiftPortals.find((q) => q.zoneId === first.zoneId);
     expect(reopened).toBeDefined();
     expect(reopened!.eventId).not.toBe(first.eventId);
@@ -301,13 +329,16 @@ describe('rift portals: one-per-zone rotation scheduler', () => {
   it('replaces a naturally expired portal in the same pass (collapse lands on a boundary)', () => {
     const sim = makeSim();
     spawnDuePortal(sim);
+    // The first-opened portal, judged with NO floors: the boundary arithmetic
+    // alone must open its replacement (with floors on, a floor-held zone would
+    // refill regardless, so the floors would mask a broken boundary).
     const p = sim.naturalRiftPortals[0];
     // At the REAL expiry (openedAt + lifetime, an exact multiple of the cycle,
     // so itself a boundary), one pass both collapses the old portal and opens
     // the zone's next event.
     sim.time = p.openedAt + RIFT_PORTAL_LIFETIME + 0.2;
     sim.tickCount += (10 - (sim.tickCount % 20) + 20) % 20;
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(sim.entities.has(p.id)).toBe(false);
     const replacement = sim.naturalRiftPortals.find((q) => q.zoneId === p.zoneId);
     expect(replacement).toBeDefined();
@@ -401,7 +432,7 @@ describe('rift portals: per-zone close-gated cadence (issue #2659)', () => {
     // The first hourly boundary (1:00): the portal is still standing, so
     // nothing spawns for this zone at this boundary.
     advanceToScheduledTick(sim, RIFT_PORTAL_ZONE_CYCLE + 30);
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(sim.naturalRiftPortals.filter((p) => p.zoneId === targetZoneId)).toHaveLength(1);
     expect(sim.naturalRiftPortals.find((p) => p.zoneId === targetZoneId)!.id).toBe(portal.id);
     expect(sim.riftEvents.filter((e) => e.zoneId === targetZoneId)).toHaveLength(1);
@@ -416,12 +447,12 @@ describe('rift portals: per-zone close-gated cadence (issue #2659)', () => {
 
     // Just before the second boundary (2:00): still not due.
     advanceToScheduledTick(sim, 2 * RIFT_PORTAL_ZONE_CYCLE - 120);
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(sim.naturalRiftPortals.filter((p) => p.zoneId === targetZoneId)).toHaveLength(0);
 
     // Past the second boundary: it re-evaluates and spawns there.
     advanceToScheduledTick(sim, 2 * RIFT_PORTAL_ZONE_CYCLE + 120);
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(
       sim.naturalRiftPortals.some((p) => p.zoneId === targetZoneId),
       'the zone reopens at the boundary reached once it closed, not the one it skipped',
@@ -452,7 +483,7 @@ describe('rift portals: per-zone close-gated cadence (issue #2659)', () => {
     // Way past every boundary: the zone still must not respawn while the
     // event is open.
     advanceToScheduledTick(sim, 10 * RIFT_PORTAL_ZONE_CYCLE);
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(sim.naturalRiftPortals).toHaveLength(0);
 
     // The race resolves without a clear (runs.ts flips the reaped event to
@@ -460,7 +491,7 @@ describe('rift portals: per-zone close-gated cadence (issue #2659)', () => {
     // due at once.
     racing.status = 'collapsed';
     sim.tickCount += 20;
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     expect(sim.naturalRiftPortals.some((p) => p.zoneId === targetZoneId)).toBe(true);
   });
 
@@ -481,7 +512,7 @@ describe('rift portals: per-zone close-gated cadence (issue #2659)', () => {
     sim.riftPortalSpawnCount = ordinal;
 
     advanceToScheduledTick(sim, RIFT_PORTAL_ZONE_CYCLE + 500);
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
 
     expect(sim.naturalRiftPortals).toHaveLength(1);
     expect(dueIds).toContain(sim.naturalRiftPortals[0].zoneId);
@@ -533,7 +564,7 @@ describe('rift portals: per-zone close-gated cadence (issue #2659)', () => {
     expect(target.riftPortalNextAt - target.time).toBeLessThanOrEqual(RIFT_PORTAL_RETRY_DELAY);
 
     advanceToScheduledTick(target, RIFT_PORTAL_ZONE_CYCLE + 120);
-    updateRiftPortals(target.ctx);
+    updateRiftPortals(target.ctx, NO_RANK_FLOORS);
     expect(
       target.naturalRiftPortals.length,
       'a history-free zone spawns on the first pass after reload; the stale delay does not block it',
@@ -586,7 +617,7 @@ describe('rift portals: per-zone close-gated cadence (issue #2659)', () => {
     // open" just because the recovery-only entity is physically standing.
     const boundary = riftZoneBoundaryAfterClose(0, clearedAt);
     advanceToScheduledTick(sim, boundary + 30);
-    updateRiftPortals(sim.ctx);
+    updateRiftPortals(sim.ctx, NO_RANK_FLOORS);
     const zonePortals = sim.naturalRiftPortals.filter((p) => p.zoneId === targetZoneId);
     expect(zonePortals).toHaveLength(2); // the lingering one plus the fresh one
     expect(
@@ -727,23 +758,30 @@ describe('rift portals: sealing pays Heroic Marks by rank', () => {
       rewardItems.some((item) => (RIFT_GEM_IDS as readonly string[]).includes(item.itemId)),
     ).toBe(false);
     expect(rewardItems.some((item) => item.instance?.rift !== undefined)).toBe(false);
+    // Nor the Riftforged first-clear reward: no transmute pattern on the
+    // corpse, no essence, gem or Rift Core straight into the bags.
+    expect(rewardItems.some((item) => RIFT_TRANSMUTE_PATTERN_ITEM_IDS.includes(item.itemId))).toBe(
+      false,
+    );
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, sim.player.id)).toBe(0);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, sim.player.id)).toBe(0);
+    expect(
+      sim.players.get(sim.player.id)?.inventory.some((slot) => isRiftGemItem(slot.itemId)),
+    ).toBe(false);
     expect(sim.players.get(sim.player.id)?.heroicDaily.marked.size).toBe(0);
   });
 
-  it('natural ranked first-clear: boss corpse carries a personal riftbound ring, essence, and A/S gem', () => {
-    // This is the POSITIVE pin for addRiftProgressionLoot. The dev-portal negative
-    // (above) already pins the "no progression loot on unranked runs" path. This
-    // test confirms that the first ranked clear actually deposits ring + essence +
-    // gem personalFor the winning player on the boss corpse.
+  it('natural ranked first-clear: the winner receives essence but neither a Core nor a legacy band', () => {
+    // This is the POSITIVE pin for awardRiftFirstClearRewards on the live
+    // reward sweep. The dev-portal negative (above) pins the "no first-clear
+    // reward on unranked runs" path; tests/riftforged_rewards.test.ts covers
+    // the gem, pattern and gear rolls in isolation.
     const sim = makeSim();
     sim.setPlayerLevel(RIFT_MIN_LEVEL);
     sim.utcDay = '2026-07-08';
-    // Need an A- or S-rank NATURAL portal so the gem arm triggers (a dev portal
-    // would pay no progression loot at all). The one-per-zone population always
-    // contains one: most eligible zones weight A/S heavily.
     spawnDuePortal(sim);
-    const ranked = sim.naturalRiftPortals.find((q) => q.tier === 'A' || q.tier === 'S');
-    expect(ranked, 'an A/S natural portal exists in the population').toBeDefined();
+    const ranked = sim.naturalRiftPortals[0];
+    expect(ranked, 'a ranked natural portal exists in the population').toBeDefined();
     const portalEntity = sim.entities.get(ranked!.id)!;
     sim.player.pos = { ...portalEntity.pos };
     sim.player.prevPos = { ...portalEntity.pos };
@@ -752,32 +790,21 @@ describe('rift portals: sealing pays Heroic Marks by rank', () => {
     expect(inst, 'entered a rift').toBeDefined();
 
     const boss = clearRiftToBossKill(sim, inst);
+    const pid = sim.player.id;
+    const essenceBefore = sim.countItem(RIFT_ESSENCE_ITEM_ID, pid);
     tickSeconds(sim, 1.2); // let the 1 Hz reward sweep fire
     expect(inst.rewarded, 'rift marked rewarded').toBe(true);
 
-    const pid = sim.player.id;
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, pid) - essenceBefore).toBe(
+      RIFT_FIRST_CLEAR_ESSENCE[ranked!.tier],
+    );
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, pid)).toBe(0);
     const items = boss.loot?.items ?? [];
-
-    // Personal riftbound ring: personalFor the winner.
-    const ringItem = items.find(
-      (i) =>
-        (RIFT_GEAR_ITEM_IDS as readonly string[]).includes(i.itemId) &&
-        i.personalFor?.includes(pid),
+    // The legacy band mint, its personal essence and the A/S gem are gone.
+    expect(items.some((i) => (RIFT_GEAR_ITEM_IDS as readonly string[]).includes(i.itemId))).toBe(
+      false,
     );
-    expect(ringItem, 'riftbound ring is personal to the winner').toBeDefined();
-    expect(ringItem?.instance?.rift, 'ring has a rift instance payload').toBeDefined();
-
-    // Rift Essence: at least one personal essence drop.
-    const essenceItems = items.filter(
-      (i) => i.itemId === RIFT_ESSENCE_ITEM_ID && i.personalFor?.includes(pid),
-    );
-    expect(essenceItems.length, 'at least one essence dropped').toBeGreaterThanOrEqual(1);
-
-    // A/S gem: exactly one gem from the RIFT_GEM_IDS pool, personal to the winner.
-    const gemItem = items.find(
-      (i) => (RIFT_GEM_IDS as readonly string[]).includes(i.itemId) && i.personalFor?.includes(pid),
-    );
-    expect(gemItem, 'A/S gem is personal to the winner').toBeDefined();
+    expect(items.some((i) => i.personalFor?.includes(pid))).toBe(false);
   });
 });
 

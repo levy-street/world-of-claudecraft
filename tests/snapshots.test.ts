@@ -5940,6 +5940,7 @@ const ALL_DELTA_KEYS = [
   'tfocus',
   'tfpend',
   'tmap',
+  'tmapf',
   'tot',
   'trade',
   'tslot',
@@ -6090,6 +6091,7 @@ const TERSE_TO_IWORLD: Record<string, string> = {
   tfocus: 'townFocus',
   tfpend: 'townFocusPending',
   tmap: 'treasureMap',
+  tmapf: 'treasureMapStatus',
   tot: 'trickOrTreatedToday',
   tslot: 'toolEffectSlots',
   udiff: 'unappliedDungeonDifficulty',
@@ -6267,6 +6269,10 @@ function dirtyEveryDeltaField(): {
   meta.clueHunt = { huntId: CLUE_HUNTS[0].id, step: 1 };
   meta.factionCurrencies = { rift_watch: 17, church_order: 29, automatons: 41 };
   meta.treasureMap = { rarity: 'epic', siteId: TREASURE_SITES[0].id, seed: 78123 };
+  meta.treasureMapFocus = {
+    switchReadyAtMs: FAR_FUTURE_MS,
+    setAside: { rare: { siteId: TREASURE_SITES[1].id, seed: 99321 } },
+  };
   meta.alliedHearthstoneAttunement = 'automatons';
   server.sim.worldQuestExpiresAtMs = FAR_FUTURE_MS;
   meta.worldQuestLog.set('wq_eastbrook_bandits', {
@@ -6757,6 +6763,16 @@ describe('full self-state snapshot delta fixture', () => {
     expect(client.treasureMap).toEqual({ rarity: 'epic', siteId: TREASURE_SITES[0].id });
     expect(client.alliedHearthstoneAttunement).toBe('automatons');
     expect(lastSnap(fc.sent).self.tmap).not.toHaveProperty('seed');
+    expect(client.treasureMapStatus()).toEqual({
+      switchMs: 600_000,
+      restMs: 0,
+      openHoardMs: 0,
+      setAside: { rare: TREASURE_SITES[1].id },
+    });
+    expect(lastSnap(fc.sent).self.tmapf).toEqual({
+      sw: FAR_FUTURE_MS,
+      aside: { rare: TREASURE_SITES[1].id },
+    });
 
     // --- fields that decode onto the player ENTITY (client.player), not the client ---
     expect(client.player.cooldowns.get('heroic_strike')).toBe(5); // cds -> e.cooldowns
@@ -7591,7 +7607,7 @@ describe('gather node cooldown wire round trip (ncd)', () => {
 });
 
 describe('delta-key contract pins (anti-drift)', () => {
-  it('ALL_DELTA_KEYS contains exactly 136 unique keys in sorted order', () => {
+  it('ALL_DELTA_KEYS contains exactly 137 unique keys in sorted order', () => {
     // 109 plus the release batch's pending Town Focus and Spell Crit core keys (113),
     // plus the courier's three keys and the Shardpike trial's lance, lrest and lguide (119).
     // +2: the courier's courierTravelTicks and courierLegTicks (PR 4281), for 124.
@@ -7660,8 +7676,9 @@ describe('delta-key contract pins (anti-drift)', () => {
     // +1: Lantern Hall's weekly contract board gcon (server/quest_snapshot_wire.ts), for 125.
     // Courier vault and other-character stores add one owner delta key.
     // +1: the portrait menu's unapplied claim tier udiff (server/self_scalar_wire.ts).
-    expect(ALL_DELTA_KEYS).toHaveLength(136);
-    expect(new Set(ALL_DELTA_KEYS).size).toBe(136);
+    // +1: the treasure map switch timer tmapf (server/quest_snapshot_wire.ts).
+    expect(ALL_DELTA_KEYS).toHaveLength(137);
+    expect(new Set(ALL_DELTA_KEYS).size).toBe(137);
     expect([...ALL_DELTA_KEYS]).toEqual([...ALL_DELTA_KEYS].sort());
   });
 
@@ -7842,7 +7859,8 @@ describe('delta-key contract pins (anti-drift)', () => {
     // Lantern Hall's contract board gcon (quest_snapshot_wire.ts) makes 125.
     // Courier vault and other-character stores add one owner delta key.
     // The unapplied claim tier udiff (self_scalar_wire.ts) adds one more.
-    expect(scraped.size).toBe(136);
+    // The treasure map switch timer tmapf (quest_snapshot_wire.ts) adds one more.
+    expect(scraped.size).toBe(137);
     expect([...scraped].sort()).toEqual([...ALL_DELTA_KEYS].sort());
   });
 

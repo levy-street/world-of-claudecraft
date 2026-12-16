@@ -1,7 +1,10 @@
 import * as THREE from 'three';
+import { ECHO_ID } from '../sim/voidsong';
+import type { AbilityVfxFx } from './ability_vfx';
 import { loadTexture, releaseTexture } from './assets/loader';
 import { registerDeferredPreload } from './assets/preload';
-import { tagCastVfxEngine } from './cast_vfx_family';
+import { CAST_VFX_ENGINE, tagCastVfxEngine } from './cast_vfx_family';
+import type { CastVfxReadiness } from './cast_vfx_readiness_core';
 import { registerContextRestoreReset } from './context_restore_registry';
 import {
   type DrainLifeParticleKind,
@@ -32,6 +35,7 @@ import {
   LEGENDARY_REGALIA_RATE_PER_SEC,
 } from './legendary_regalia_core';
 import { PaladinSpellVfxController, type PaladinSpellVfxSprite } from './paladin_spell_vfx';
+import { RiftwalkVfx } from './riftwalk_vfx';
 import { spellEffectsMuted } from './spell_effects_switch';
 import { SwimWakeVfx } from './swim_wake_vfx';
 import type { VfxAnchorResolver, VfxOffsetAnchorResolver } from './vfx_anchor';
@@ -41,6 +45,7 @@ import {
   pointSpriteBoundingRadius,
   spriteEarlyRejectRadiusSq,
 } from './vfx_pool_core';
+import { emitGrace, GRACE_RUNE, GRACE_SPARKS, GRACE_WAVE } from './voidsong_vfx_core';
 
 // Spell & ambience particle system. One pooled THREE.Points cloud drawn with
 // additive blending; projectiles are lightweight emitters that home on their
@@ -410,6 +415,7 @@ export class Vfx {
   /** Gloamveil's pool and dark smoke, which an additive cloud cannot draw. The
    *  renderer reports its wearers and closes its frame (gloam_field.ts). */
   readonly gloam: GloamField;
+  readonly riftwalk: RiftwalkVfx;
   /** Torched mudfin huts burning (hut_fire_fx.ts): the renderer hands it the
    *  `worldObjectBurning` events and update() ticks it. */
   readonly hutFires: HutFireFx;
@@ -635,6 +641,7 @@ export class Vfx {
       groundY,
       compileGate,
     );
+    this.riftwalk = new RiftwalkVfx(scene, anchor, groundY, compileGate);
     this.swimWakeVfx = new SwimWakeVfx(scene);
     this.hutSmoke = hutSmokeEnabled() ? buildHutSmoke() : null;
     if (this.hutSmoke) scene.add(this.hutSmoke.mesh);
@@ -816,6 +823,7 @@ export class Vfx {
     for (let i = this.bubbleBeams.length - 1; i >= 0; i--) this.removeBubbleBeam(i);
     this.drainLifeVfx.clear();
     this.gloam.clear();
+    this.riftwalk.clear();
     this.hutFires.clear();
     this.swimWakeVfx.clear();
     this.life.fill(0);
@@ -837,6 +845,7 @@ export class Vfx {
     this.disposed = true;
     this.drainLifeVfx.dispose();
     this.gloam.dispose();
+    this.riftwalk.dispose();
     this.swimWakeVfx.dispose();
     this.hutSmoke?.dispose();
     this.points.removeFromParent();
@@ -857,6 +866,7 @@ export class Vfx {
     this.cloudWarmed = false;
     this.points.visible = true;
     this.gloam.onContextRestored();
+    this.riftwalk.onContextRestored();
   }
 
   private scaledCount(count: number): number {
@@ -2253,8 +2263,56 @@ export class Vfx {
     if (!spellEffectsMuted()) this.burst(at, school, count, power);
   }
 
-  spellHealGlow(targetId: number): void {
-    if (!spellEffectsMuted(targetId)) this.healGlow(targetId);
+  spellHealGlow(
+    targetId: number,
+    abilityId?: string,
+    floor?: Pick<AbilityVfxFx, 'decalXZ' | 'groundYAt' | 'ringAt'>,
+    gate?: Pick<CastVfxReadiness, 'ready'>,
+  ): void {
+    if (spellEffectsMuted(targetId)) return;
+    if (abilityId !== ECHO_ID) {
+      this.healGlow(targetId);
+      return;
+    }
+    const at = this.anchor(targetId, 0);
+    if (!at) return;
+    const { x, z } = at;
+    // Ground pools wait for their shaders. The boot-warmed particle cloud
+    // can already show the glints on the first heal after entering a world.
+    if (floor && gate?.ready(CAST_VFX_ENGINE)) {
+      const ground = floor.groundYAt(x, z);
+      floor.decalXZ(x, z, GRACE_RUNE.radius, GRACE_RUNE.color, 'rune', GRACE_RUNE.duration);
+      floor.ringAt(
+        x,
+        ground + GRACE_WAVE.lift,
+        z,
+        GRACE_WAVE.radius,
+        GRACE_WAVE.duration,
+        GRACE_WAVE.color,
+        GRACE_WAVE.intensity,
+        false,
+      );
+    }
+    const tint = new THREE.Color();
+    emitGrace(
+      this.scaledCount(GRACE_SPARKS),
+      (sprite, color, size, life, dx, dy, dz, vx, vy, vz, gravity, rot) => {
+        this.spawn(
+          x + dx,
+          at.y + dy,
+          z + dz,
+          vx,
+          vy,
+          vz,
+          tint.setHex(color).multiplyScalar(hdr(2)),
+          size,
+          life,
+          gravity,
+          SPR[sprite],
+          rot,
+        );
+      },
+    );
   }
 
   spellBuffSwirl(targetId: number, color?: number): void {
@@ -3014,6 +3072,7 @@ export class Vfx {
 
   update(dt: number, reducedMotion = false): void {
     if (this.disposed) return;
+    this.riftwalk.update(dt, reducedMotion);
     this.drainLifeVfx.update(dt, reducedMotion);
     this.hutFires.update(dt, reducedMotion);
 

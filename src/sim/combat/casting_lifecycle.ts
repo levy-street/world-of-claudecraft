@@ -1,5 +1,7 @@
 import { BENISON_4PC_WHISPER_HEAL_BONUS } from '../content/ignivar_set_bonuses';
 import { courierSummon } from '../courier';
+import { extraActionLocksSpellbook, extraActionSlotOf, isExtraActionCast } from '../extra_action';
+import { completeExtraActionCast, useExtraAction } from '../extra_action_run';
 import { gliderActionsLocked } from '../glider_action_lock';
 import { shadowActionsLocked } from '../shadow_action_lock';
 import { BENISON_WHISPER_AURA_ID } from './priest/benison_dawnweave';
@@ -56,6 +58,7 @@ import { effectiveFishingBand, fishReelWindowSecFor } from '../professions/fishi
 import { bestOwnedGatherToolFor } from '../professions/tools';
 import { scheduleProjectile } from '../projectile_travel';
 import { isWorldPvpHostile, WORLD_PVP_AID_REFUSED_LINE } from '../pvp/world_pvp';
+import { canContinueRiftwalk, completeRiftwalk } from '../rift/riftwalk';
 import type { PlayerMeta, ResolvedAbility } from '../sim';
 import type { SimContext } from '../sim_context';
 import { primaryHealingMultiplier } from '../spec_output_tuning';
@@ -88,6 +91,7 @@ import {
   MELEE_RANGE,
   MIN_GCD,
   normAngle,
+  RIFTWALK_CAST_ID,
   SALVAGE_CAST_ID,
   SUNDER_CAST_ID,
   TOOL_RECHARGE_CAST_ID,
@@ -429,6 +433,13 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
     if (p.queuedCastAbility) fireQueuedCast(ctx, p);
     return;
   }
+  if (
+    p.castingAbility === RIFTWALK_CAST_ID &&
+    !canContinueRiftwalk(ctx, p, meta, p.castRemaining <= DT + CAST_COMPLETE_EPS)
+  ) {
+    cancelCast(ctx, p);
+    return;
+  }
   if (isStunned(p)) {
     cancelCast(ctx, p);
     return;
@@ -717,6 +728,11 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
       completeCorpseHarvestCast(ctx, p, meta);
       return;
     }
+    // An encounter extra action (extra_action_run.ts): same shape.
+    if (isExtraActionCast(castId)) {
+      completeExtraActionCast(ctx, p, castId);
+      return;
+    }
     // A trash-engine use (G3): same route-then-return shape.
     if (isKitUseCast(castId)) {
       completeKitUse(ctx, p, castId ?? '', p.castTargetId);
@@ -752,6 +768,10 @@ export function updateCasting(ctx: SimContext, p: Entity, meta: PlayerMeta): voi
     }
     if (castId === TOOL_RECHARGE_CAST_ID) {
       ctx.completeRechargeCast(p, meta);
+      return;
+    }
+    if (castId === RIFTWALK_CAST_ID) {
+      completeRiftwalk(ctx, p, meta);
       return;
     }
     if (castId === ALLIED_HEARTHSTONE_CAST_ID) {
@@ -940,6 +960,8 @@ export function cancelCast(ctx: SimContext, p: Entity): void {
 
 export function pushbackCast(p: Entity): void {
   if (hasCastShield(p)) return;
+  // An encounter extra action is a job, not a spell: hits never delay it.
+  if (isExtraActionCast(p.castingAbility)) return;
   if (p.castingAbility === 'drain_life' && hasAfflictionConsumePushbackImmunity(p)) return;
   // Item-set caster bonus scales damage-driven pushback (1 = fully immune).
   const factor = 1 - p.castPushbackReduction;
@@ -1078,6 +1100,17 @@ export function castAbility(
     gliderActionsLocked(meta.worldQuestLog)
   )
     return;
+  // The encounter EXTRA ACTION buttons (extra_action.ts) are not spellbook ids.
+  const extraSlot = extraActionSlotOf(abilityId);
+  if (extraSlot !== null) {
+    useExtraAction(ctx, p, extraSlot);
+    return;
+  }
+  // A transformed body (Ossenth's skeletons) has only its extra action bar.
+  if (extraActionLocksSpellbook(p)) {
+    ctx.error(p.id, 'You are busy.');
+    return;
+  }
   let res = ctx.resolvedAbility(abilityId, p.id);
   if (!res) {
     ctx.error(p.id, 'You do not know that ability.');

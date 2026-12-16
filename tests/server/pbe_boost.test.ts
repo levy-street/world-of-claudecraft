@@ -1309,19 +1309,37 @@ describe('fillHands: a caster weighs a two-hander against a one-hander plus its 
     expect(kit.offhand).toBeUndefined();
   });
 
-  it('the live holy kits keep their one-hander and offhand beside the healer staff', () => {
+  it('the live holy kits take Voidsong and keep their respective offhands', () => {
     const priest = bisKitForRole('priest', roleOf('priest', 'holy'));
-    expect(priest.mainhand).toBe('heroic_deathless_heartwood');
+    expect(priest.mainhand).toBe('voidsong_dirk');
     expect(priest.offhand).toBe('orb_of_the_last_spring');
     const paladin = bisKitForRole('paladin', roleOf('paladin', 'holy'));
-    expect(paladin.mainhand).toBe('heroic_deathless_heartwood');
+    expect(paladin.mainhand).toBe('voidsong_dirk');
     expect(paladin.offhand).toBe('ember_wardens_barrier');
-    // The staff now outscores the one-hander alone (its Crit is scored), which
-    // is exactly the case the loadout comparison exists for.
+    // Voidsong wins even before the offhand. The staff still beats Heartwood alone.
     const role = roleOf('priest', 'holy');
+    expect(roleItemScore(role, ITEMS.voidsong_dirk)).toBeGreaterThan(
+      roleItemScore(role, ITEMS.staff_of_the_last_spring),
+    );
     expect(roleItemScore(role, ITEMS.staff_of_the_last_spring)).toBeGreaterThan(
       roleItemScore(role, ITEMS.heroic_deathless_heartwood),
     );
+  });
+
+  it('damage casters still prefer Heartwood to Voidsong', () => {
+    for (const [cls, spec] of [
+      ['priest', 'shadow'],
+      ['shaman', 'elemental'],
+      ['mage', 'frost'],
+      ['warlock', 'demonology'],
+      ['druid', 'balance'],
+    ] as const) {
+      const role = roleOf(cls, spec);
+      expect(roleItemScore(role, ITEMS.heroic_deathless_heartwood), spec).toBeGreaterThan(
+        roleItemScore(role, ITEMS.voidsong_dirk),
+      );
+      expect(bisKitForRole(cls, role).mainhand, spec).toBe('heroic_deathless_heartwood');
+    }
   });
 });
 

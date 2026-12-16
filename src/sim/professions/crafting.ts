@@ -88,6 +88,10 @@ import {
 } from '../materials_vault';
 import { forceDismount } from '../mounts';
 import { isCataloguedRelicMark, noteReliquaryMark } from '../reliquary';
+import {
+  RIFTFORGED_BAND_FRAME_ITEM_ID,
+  RIFTFORGED_BAND_MASTERWORK_STAMINA,
+} from '../rift/riftforged_band';
 import type { PlayerMeta } from '../sim';
 import {
   reservePlannedVaultConsumption,
@@ -170,6 +174,11 @@ export function craftBonusStatsFor(
   recipe: ProfessionRecipeRecord,
 ): ReturnType<typeof masterworkBonusStats> {
   if (!def || def.masterwrought) return null;
+  // The Band Frame is slotless and statless, so the budget model below bakes
+  // it nothing; its masterwork is instead the flat Stamina mark the band it
+  // forges carries (docs/design/riftforged-band.md). Same single proc draw
+  // and effect gate as every other craft: only the bonus record differs.
+  if (def.id === RIFTFORGED_BAND_FRAME_ITEM_ID) return { sta: RIFTFORGED_BAND_MASTERWORK_STAMINA };
   return masterworkBonusStats({
     level: recipe.level,
     quality: def.quality,

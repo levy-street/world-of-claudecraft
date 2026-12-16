@@ -162,7 +162,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Anelli dello Squarcio',
-    desc: 'Gli anelli dello Squarcio personali, coniati per ogni campione del gruppo che ottiene la prima conquista di uno Squarcio classificato. Ogni personaggio può possedere solo il proprio.',
+    desc: 'Gli anelli dello Squarcio delle prime corse negli Squarci. Questi anelli non vengono più coniati; la pagina rende onore ai campioni che li conservano.',
   },
   conquerors_ignivar: {
     name: 'Crogiolo dell’Ultima Fonte',

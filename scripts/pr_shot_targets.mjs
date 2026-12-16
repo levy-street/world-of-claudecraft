@@ -5557,6 +5557,97 @@ export const TARGETS = [
     },
   },
   {
+    key: 'treasure-map-switching',
+    label: 'Treasure maps: the ink price, the map tooltip, the parchment wait and the rest refusal',
+    when: ['sim/treasure_map_focus'],
+    // Read a common map, then use a rare one (a base checkout refuses it and
+    // keeps the common map). `price` stands at a quartermaster as a Vanguard,
+    // `tooltip` hovers the followed map in the bags, `parchment` shows the open
+    // window, `rest` uses a map three minutes after a cleared hoard.
+    variants: ['price', 'tooltip', 'parchment', 'rest'].flatMap((shot) => [
+      { key: `${shot}-desktop`, shot },
+      // A touch tap opens the action menu, not the tooltip.
+      ...(shot === 'tooltip' ? [] : [{ key: `${shot}-mobile`, shot, mobile: true }]),
+    ]),
+    async capture(page, variant) {
+      for (let i = 0; i < 60; i++) {
+        const curtainUp = await page.evaluate(() =>
+          document.querySelector('#loading-screen')?.classList.contains('visible'),
+        );
+        if (!curtainUp) break;
+        await wait(500);
+      }
+      await page.evaluate((shot) => {
+        document.querySelector('.camera-prompt-confirm')?.click();
+        document.querySelector('.tut-skip')?.click();
+        document.querySelector('#gpu-notice')?.remove();
+        const { sim, hud } = window.__game;
+        const meta = sim.players.get(sim.playerId);
+        if (shot === 'price') {
+          const vendor = [...sim.entities.values()].find(
+            (e) => e.templateId === 'npc_church_order_quartermaster',
+          );
+          const p = sim.player;
+          p.pos.x = vendor.pos.x + 2;
+          p.pos.z = vendor.pos.z;
+          p.prevPos = { ...p.pos };
+          meta.factions = { ...meta.factions, church_order: 13_000 };
+          meta.factionCurrencies = { ...meta.factionCurrencies, church_order: 45 };
+          hud.openVendor(vendor.id);
+          return;
+        }
+        for (const id of ['treasure_map_common', 'treasure_map_rare']) sim.addItem(id, 3);
+        if (shot === 'rest') {
+          const now = sim.ctx.lockoutNowMs();
+          meta.vaultAttempt = {
+            id: '1:1',
+            rarity: 'common',
+            siteId: 'shot',
+            seed: 1,
+            bossKilledAtMs: now - 180_000,
+            expiresAtMs: now + 720_000,
+          };
+          sim.useItem('treasure_map_rare');
+          return;
+        }
+        sim.useItem('treasure_map_common');
+        sim.useItem('treasure_map_rare');
+      }, variant.shot);
+      if (variant.shot === 'price') {
+        if (!(await pollForSize(page, '#vendor-window'))) throw new Error('vendor did not open');
+        await page.evaluate(() => {
+          const row = [...document.querySelectorAll('#vendor-window *')].find(
+            (el) => el.childElementCount === 0 && el.textContent.includes("Cartographer's Ink"),
+          );
+          row?.scrollIntoView({ block: 'center' });
+        });
+        await wait(800);
+        return { clip: '#vendor-window' };
+      }
+      await wait(700);
+      if (variant.shot === 'parchment') {
+        // The phone window is taller than the screen: show its text, not its art.
+        await page.evaluate(() => {
+          const el = document.querySelector('#treasure-map-window');
+          for (const box of [el, ...el.querySelectorAll('*')]) box.scrollTop = box.scrollHeight;
+        });
+        await wait(300);
+        return { clip: '#treasure-map-window' };
+      }
+      if (variant.shot === 'rest') return {};
+      await page.evaluate(() => {
+        document.querySelector('#treasure-map-window [data-close]')?.click();
+        const el = document.querySelector('#bags');
+        if (el) el.style.display = 'none';
+        window.__game.hud.toggleBags();
+      });
+      await wait(700);
+      await page.hover('#bags [data-coach-item="treasure_map_rare"]');
+      await wait(600);
+      return {};
+    },
+  },
+  {
     key: 'bags-materials-pool',
     label:
       'Bags with a materials-only satchel: the general pool full, the satchel room marked, and the pool-honest refusal',
@@ -11758,6 +11849,53 @@ export const TARGETS = [
         return true;
       });
       if (!scrolled) return { skip: 'the pvp_fiesta_first_bout card is not on the PvP tab' };
+      await wait(300);
+      return { clip: '#deeds-window' };
+    },
+  },
+  {
+    key: 'deeds-helper-titles',
+    label: 'Book of Deeds: the locked-out helper title chain on the Dungeons shelf',
+    // The five dgn_helper_* deeds (loot/locked_helper_loot.ts): boss kills made
+    // as a locked-out helper, titled the Helper through the Selfless. They sit
+    // together at the tail of the Dungeons shelf; centring the middle one keeps
+    // the chain in frame.
+    when: ['sim/loot/locked_helper_loot.ts'],
+    variants: [
+      { key: 'desktop', beforeLoad: seedLowGraphicsPreset },
+      { key: 'mobile', mobile: true, beforeLoad: seedLowGraphicsPreset },
+    ],
+    async capture(page) {
+      const opened = await page.evaluate(() => {
+        document.querySelector('#gpu-notice')?.remove();
+        document.querySelector('.camera-prompt-confirm')?.click();
+        document.querySelector('.tut-skip')?.click();
+        document.querySelector('button.cd-ok[data-close]')?.click();
+        const game = window.__game;
+        if (!game?.hud) return { ok: false, reason: 'offline world is unavailable' };
+        game.hud.openDeeds('dungeon');
+        return { ok: true };
+      });
+      if (!opened.ok) return { skip: opened.reason };
+      const ready = await pollForSize(page, '#deeds-window');
+      if (!ready) return { skip: 'the deeds window never became visible' };
+      for (let i = 0; i < 6; i++) {
+        const dismissed = await page.evaluate(() => {
+          const btn = document.querySelector('button.cd-ok[data-close]');
+          if (!(btn instanceof HTMLElement)) return false;
+          btn.click();
+          return true;
+        });
+        if (dismissed) break;
+        await wait(300);
+      }
+      const scrolled = await page.evaluate(() => {
+        const card = document.querySelector('.deed-card[data-deed="dgn_helper_oathkeeper"]');
+        if (!card) return false;
+        card.scrollIntoView({ block: 'center' });
+        return true;
+      });
+      if (!scrolled) return { skip: 'the dgn_helper_oathkeeper card is not on the Dungeons tab' };
       await wait(300);
       return { clip: '#deeds-window' };
     },
@@ -21059,6 +21197,32 @@ export const TARGETS = [
           });
           sim.addItem('rift_essence', 9);
           sim.addItem('rift_gem_verdant', 1);
+        } catch {}
+        // The Riftforged Band (docs/design/riftforged-band.md), forged and
+        // socketed through the real Forge ops so its band section renders a
+        // live copy: two gems set, spare gems, a Setting and the consumables
+        // in the bags. A branch without the band (the BEFORE frame) skips this.
+        try {
+          if (typeof sim.riftBandForge === 'function') {
+            sim.players.get(sim.playerId).questsDone.add('q_band_fracture');
+            sim.addItem('rift_core', 1);
+            sim.addItem('riftforged_band_frame', 1);
+            sim.addItem('rift_essence', 60);
+            sim.addItem('bezel_clasp', 3);
+            sim.addItem('releasing_sigil', 1);
+            sim.addItem('rift_setting_b', 1);
+            sim.players.get(sim.playerId).questsDone.add('q_band_tempered');
+            sim.addItem('condensed_rift_core', 1);
+            sim.addItem('rift_gem_amber_b', 1);
+            sim.addItem('rift_gem_crimson_b', 1);
+            sim.addItem('rift_gem_onyx_c', 1);
+            sim.riftBandForge({ op: 'forge' });
+            sim.addItemInstance('riftforged_band_frame', {
+              rolled: { stats: {}, masterwork: true },
+            });
+            sim.riftBandForge({ op: 'insert', socket: 0, gemId: 'rift_gem_amber_b' });
+            sim.riftBandForge({ op: 'insert', socket: 2, gemId: 'rift_gem_crimson_b' });
+          }
         } catch {}
         game.hud.openRiftForge();
         return { ok: true, npc: !!forge };

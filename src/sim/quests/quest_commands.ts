@@ -34,6 +34,14 @@ import { armCadence, cadenceBlockedKeys } from '../professions/cadence';
 import { planGradeRemoval } from '../professions/material_grades';
 import { questFallbackGrants } from '../quest_fallback';
 import { emitReferralQuestEvidence } from '../referral_evidence';
+import type { BandProgress } from '../rift/band_quest_data';
+import {
+  alreadyHasBandReward,
+  bandQuestAllowed,
+  bandQuestAvailable,
+  bandTurnInAllowed,
+  recordBandRecovery,
+} from '../rift/band_quests';
 import { markGourdlightErrand } from '../seasonal/gourdlight_deed_marks';
 import { seasonalBlockedQuestIds } from '../seasonal/seasonal_quests';
 import { activeSeasonalEventOf } from '../seasonal/seasonal_state';
@@ -79,12 +87,14 @@ export function computeQuestState(
   // this shared decision point never reasons about tick domains itself.
   withinCadence?: ReadonlySet<string>,
   playerClass?: PlayerClass,
+  progress?: BandProgress,
 ): QuestState {
   const qp = questLog.get(questId);
   if (qp) return qp.state === 'ready' ? 'ready' : 'active';
   const quest = QUESTS[questId];
   if (!quest) return 'unavailable';
   if (questsDone.has(questId) && !quest.repeatable) return 'done';
+  if (!bandQuestAvailable(questId, progress)) return 'unavailable';
   if (quest.requiresQuest && !questsDone.has(quest.requiresQuest)) return 'unavailable';
   if (quest.minLevel && playerLevel < quest.minLevel) return 'unavailable';
   if (quest.maxLevel && playerLevel > quest.maxLevel) return 'unavailable';
@@ -151,6 +161,7 @@ export function questState(ctx: SimContext, questId: string, pid?: number): Ques
     r.meta.archetype,
     withinCadence,
     r.meta.cls,
+    r.meta,
   );
 }
 
@@ -210,6 +221,7 @@ export function finalizeQuestAccept(
   selection?: string,
 ): boolean {
   if (!validateProfessionQuestSelection(quest, meta, selection)) return false;
+  if (!bandQuestAllowed(ctx, meta, questId)) return false;
   // The riding lesson is pickable only after the 80g skill purchase at Marla.
   // Gated here so the npc, linked-share, and dev accept paths cannot drift.
   if (quest.requiresRidingTrained && !meta.ridingTrained) {
@@ -432,9 +444,11 @@ export function turnInQuest(
   // handed in, so simulate the hand-in on a scratch copy before committing.
   // The fixed reward and the chosen one are checked together (fitsAll), so two
   // one-slot items against one free slot correctly refuse.
-  const rewardItems = [questFixedReward(quest, meta.cls), choice.itemId].filter(
-    (id): id is string => id !== undefined,
-  );
+  const fixed = questFixedReward(quest, meta.cls);
+  const rewardItems = [
+    alreadyHasBandReward(ctx, meta, questId, fixed) ? undefined : fixed,
+    choice.itemId,
+  ].filter((id): id is string => id !== undefined);
   if (rewardItems.length > 0) {
     const scratch = meta.inventory.map((s) => ({ ...s }));
     for (const obj of quest.objectives) {
@@ -489,6 +503,10 @@ export function turnInQuestCore(
 ): boolean {
   const qp = meta.questLog.get(questId);
   if (!qp) return false;
+  if (!bandTurnInAllowed(ctx, meta, questId)) {
+    ctx.error(meta.entityId, 'That quest is not available.');
+    return false;
+  }
   if (!validateQuestRecipeReward(ctx, quest, meta)) return false;
   if (!applyProfessionQuestEffect(ctx, quest, qp, meta)) return false;
   for (const [index, obj] of quest.objectives.entries()) {
@@ -538,7 +556,9 @@ export function turnInQuestCore(
   const rewardItem = questFixedReward(quest, meta.cls);
   // The quest labels a tracked reward copy's provenance (item_tracking.ts).
   const rewardOpts = { source: `quest:${quest.id}` };
-  if (rewardItem) grantFreshLoot(ctx, rewardItem, 1, meta.entityId, rewardOpts);
+  if (rewardItem && !alreadyHasBandReward(ctx, meta, questId, rewardItem))
+    grantFreshLoot(ctx, rewardItem, 1, meta.entityId, rewardOpts);
+  recordBandRecovery(meta, questId);
   const chosen = rewardChoice ?? defaultRewardChoice(quest, meta.cls, meta.talents.spec);
   if (chosen) grantFreshLoot(ctx, chosen, 1, meta.entityId, rewardOpts);
   grantQuestRecipeReward(ctx, quest, meta);

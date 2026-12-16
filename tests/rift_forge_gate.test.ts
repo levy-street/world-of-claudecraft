@@ -125,8 +125,12 @@ describe('rift forge wire gate: the pure verdict', () => {
     expect(riftForgeWireEnabled({ RIFT_FORGE_ENABLED: 'closed' })).toBe(true);
   });
 
-  it('refuses exactly the two forge tokens while closed, and nothing else ever', () => {
-    expect(RIFT_FORGE_WIRE_COMMANDS).toEqual(['rift_upgrade_item', 'rift_socket_gem']);
+  it('refuses exactly the forge tokens while closed, and nothing else ever', () => {
+    expect(RIFT_FORGE_WIRE_COMMANDS).toEqual([
+      'rift_upgrade_item',
+      'rift_socket_gem',
+      'rift_band_forge',
+    ]);
     const closed = { RIFT_FORGE_ENABLED: '0' };
     for (const cmd of RIFT_FORGE_WIRE_COMMANDS) {
       expect(refusedRiftForgeCommand(cmd, closed), `${cmd} must refuse while closed`).toBe(true);
@@ -222,6 +226,11 @@ describe('rift forge wire gate: server dispatch', () => {
         rid: 13,
       }),
     );
+    // The Riftforged Band Forge token rides the same kill switch.
+    server.handleMessage(
+      session,
+      JSON.stringify({ t: 'cmd', cmd: 'rift_band_forge', op: 'rankUp', rid: 15 }),
+    );
     // The frame shape an attacker actually sends: no rid at all. It must be
     // refused identically, not slip through because there is no ack to send
     // (the gate must not be conditional on the ack).
@@ -243,9 +252,10 @@ describe('rift forge wire gate: server dispatch', () => {
     expect(fc.sent.filter((m) => m.t === 'commandOutcome')).toEqual([
       { t: 'commandOutcome', rid: 11, ok: false },
       { t: 'commandOutcome', rid: 13, ok: false },
+      { t: 'commandOutcome', rid: 15, ok: false },
     ]);
     // Every attempt books the ops counter, the rid-less one included.
-    expect(refusals.count()).toBe(3);
+    expect(refusals.count()).toBe(4);
     // Refused ABOVE the heavy-self dirty flag: a blocked frame cannot force a re-diff.
     expect(session.selfHeavyDirty).toBe(false);
   });

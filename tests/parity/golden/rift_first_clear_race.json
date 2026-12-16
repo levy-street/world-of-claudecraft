@@ -1,0 +1,4749 @@
+{
+  "scenario": "rift_first_clear_race",
+  "seed": 247,
+  "sampleEvery": 20,
+  "ticks": 67,
+  "coverage": [
+    "natural ranked portal entry (spawnNaturalRiftPortal + enterRift with the portal)",
+    "real rollLoot on every floor kill with rift_essence_drop rank-priced essence chances (trash and theme boss)",
+    "completeRiftClear race-claim arm: awardRiftFirstClearRewards after addRiftClearGearLoot",
+    "first-clear draws: per-winner gem ladder, transmute pattern next(), vault-gear chance + rollHoardBossDrop, enemy quality roll",
+    "first-clear delivery: rank essence straight into the winner bags"
+  ],
+  "draws": 484,
+  "drawDigest": "da95b7a0",
+  "frames": [
+    {
+      "tick": 0,
+      "time": 0,
+      "nextId": 1012,
+      "state": "caf53a89",
+      "events": "741638a5",
+      "rng": {
+        "draws": 0,
+        "digest": "811c9dc5"
+      },
+      "label": "init",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {},
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {},
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 46,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3600,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 99,
+          "comboUntil": -1,
+          "critChance": 0.06,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.06,
+          "fallStartY": -2,
+          "fiveSecondRule": 99,
+          "healPower": 5,
+          "hp": 100,
+          "id": 1004,
+          "kind": "player",
+          "level": 1,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 100,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 20,
+            "armor": 144,
+            "int": 10,
+            "spi": 11,
+            "sta": 23,
+            "str": 23
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 0,
+      "time": 0,
+      "nextId": 1024,
+      "state": "565df5c8",
+      "events": "b2885b84",
+      "rng": {
+        "draws": 28,
+        "digest": "add409bc"
+      },
+      "label": "entered",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {},
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {},
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "lifetimeXp": 167200,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3600,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 99,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fallStartY": -2,
+          "fiveSecondRule": 99,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -1261
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 0,
+      "time": 0,
+      "nextId": 1024,
+      "state": "97a91320",
+      "events": "2ec5973c",
+      "rng": {
+        "draws": 56,
+        "digest": "5b65dcf4"
+      },
+      "label": "floor-0-killed",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 64468,
+            "kills": 7,
+            "xpGained": 2576
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 64468,
+              "kills": 7
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "lifetimeXp": 169776,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3600,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fallStartY": -2,
+          "fiveSecondRule": 99,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -1261
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 10,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 3.141593,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1013,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108387.9,
+            "z": -1231.9
+          },
+          "level": 23,
+          "loot": {
+            "copper": 170
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 8306,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108387.9,
+            "z": -1231.9
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108387.9,
+            "z": -1231.9
+          },
+          "stats": {
+            "armor": 801
+          },
+          "tappedById": 1004,
+          "templateId": "rift_stone_ogre",
+          "weapon": {
+            "max": 3119,
+            "min": 1996,
+            "speed": 2.8
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 10,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 3.141593,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1014,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108411.9,
+            "z": -1230.2
+          },
+          "level": 23,
+          "loot": {
+            "copper": 183
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108411.9,
+            "z": -1230.2
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108411.9,
+            "z": -1230.2
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_troll",
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 10,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 3.141593,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1015,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108392.3,
+            "z": -1207.1
+          },
+          "level": 23,
+          "loot": {
+            "copper": 196
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 8306,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108392.3,
+            "z": -1207.1
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108392.3,
+            "z": -1207.1
+          },
+          "stats": {
+            "armor": 801
+          },
+          "tappedById": 1004,
+          "templateId": "rift_stone_ogre",
+          "weapon": {
+            "max": 3119,
+            "min": 1996,
+            "speed": 2.8
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 10,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 3.141593,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1016,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108412.6,
+            "z": -1205.9
+          },
+          "level": 23,
+          "loot": {
+            "copper": 116
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 8306,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108412.6,
+            "z": -1205.9
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108412.6,
+            "z": -1205.9
+          },
+          "stats": {
+            "armor": 801
+          },
+          "tappedById": 1004,
+          "templateId": "rift_stone_ogre",
+          "weapon": {
+            "max": 3119,
+            "min": 1996,
+            "speed": 2.8
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 10,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 3.141593,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1017,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108392.8,
+            "z": -1185.5
+          },
+          "level": 23,
+          "loot": {
+            "copper": 218
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108392.8,
+            "z": -1185.5
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108392.8,
+            "z": -1185.5
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_troll",
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 10,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 3.141593,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1018,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108400.3,
+            "z": -1184.4
+          },
+          "level": 23,
+          "loot": {
+            "copper": 142
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 8306,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400.3,
+            "z": -1184.4
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108400.3,
+            "z": -1184.4
+          },
+          "stats": {
+            "armor": 801
+          },
+          "tappedById": 1004,
+          "templateId": "rift_stone_ogre",
+          "weapon": {
+            "max": 3119,
+            "min": 1996,
+            "speed": 2.8
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 10,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 3.141593,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1019,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108395.4,
+            "z": -1162.9
+          },
+          "level": 23,
+          "loot": {
+            "copper": 215,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 8306,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108395.4,
+            "z": -1162.9
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108395.4,
+            "z": -1162.9
+          },
+          "stats": {
+            "armor": 801
+          },
+          "tappedById": 1004,
+          "templateId": "rift_stone_ogre",
+          "weapon": {
+            "max": 3119,
+            "min": 1996,
+            "speed": 2.8
+          }
+        }
+      ]
+    },
+    {
+      "tick": 20,
+      "time": 1,
+      "nextId": 1025,
+      "state": "455549ed",
+      "events": "7f9a97e1",
+      "rng": {
+        "draws": 56,
+        "digest": "5b65dcf4"
+      }
+    },
+    {
+      "tick": 21,
+      "time": 1.05,
+      "nextId": 1039,
+      "state": "61db9c1d",
+      "events": "d0f1c27c",
+      "rng": {
+        "draws": 134,
+        "digest": "8fc9cd95"
+      },
+      "label": "descended-to-1",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 64468,
+            "kills": 7,
+            "xpGained": 2576
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 64468,
+              "kills": 7
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "cmb_first_blood",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "lifetimeXp": 169776,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 60,
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3598.95,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 1.05,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fallStartY": 32.156591,
+          "fiveSecondRule": 100.05,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -921
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 21,
+      "time": 1.05,
+      "nextId": 1039,
+      "state": "6ae3235b",
+      "events": "ca23af52",
+      "rng": {
+        "draws": 186,
+        "digest": "6847549f"
+      },
+      "label": "floor-1-killed",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 178314,
+            "kills": 20,
+            "xpGained": 7360
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 178314,
+              "kills": 20
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "cmb_first_blood",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "lifetimeXp": 174560,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 60,
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3598.95,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fallStartY": 32.156591,
+          "fiveSecondRule": 100.05,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -921
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.814386,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1025,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108408.235867,
+            "z": -888.633766
+          },
+          "level": 23,
+          "loot": {
+            "copper": 147
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7576,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108408.235867,
+            "z": -888.633766
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108408.1,
+            "z": -888.6
+          },
+          "stats": {
+            "armor": 739
+          },
+          "tappedById": 1004,
+          "templateId": "rift_boneclad",
+          "wanderTarget": {
+            "x": 108412.662785,
+            "z": -889.733965
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2840,
+            "min": 1817,
+            "speed": 2.3
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.108431,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1026,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108401.9253,
+            "z": -889.337551
+          },
+          "level": 23,
+          "loot": {
+            "copper": 165
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108401.9253,
+            "z": -889.337551
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108401.8,
+            "z": -889.4
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_golem",
+          "wanderTarget": {
+            "x": 108407.338359,
+            "z": -886.639695
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.161473,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1027,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108396.371565,
+            "z": -890.144282
+          },
+          "level": 23,
+          "loot": {
+            "copper": 135
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7576,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108396.371565,
+            "z": -890.144282
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108396.5,
+            "z": -890.2
+          },
+          "stats": {
+            "armor": 739
+          },
+          "tappedById": 1004,
+          "templateId": "rift_boneclad",
+          "wanderTarget": {
+            "x": 108389.475011,
+            "z": -887.152371
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2840,
+            "min": 1817,
+            "speed": 2.3
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -0.395473,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1028,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108392.946066,
+            "z": -872.270806
+          },
+          "level": 23,
+          "loot": {
+            "copper": 216
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108392.946066,
+            "z": -872.270806
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108393,
+            "z": -872.4
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_golem",
+          "wanderTarget": {
+            "x": 108390.789734,
+            "z": -867.105536
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.953077,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1029,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108404.629894,
+            "z": -871.052225
+          },
+          "level": 23,
+          "loot": {
+            "copper": 84,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7576,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108404.629894,
+            "z": -871.052225
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108404.5,
+            "z": -871
+          },
+          "stats": {
+            "armor": 739
+          },
+          "tappedById": 1004,
+          "templateId": "rift_boneclad",
+          "wanderTarget": {
+            "x": 108412.351176,
+            "z": -874.156644
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2840,
+            "min": 1817,
+            "speed": 2.3
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.224401,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1030,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108406.831684,
+            "z": -869.352469
+          },
+          "level": 23,
+          "loot": {
+            "copper": 194,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108406.831684,
+            "z": -869.352469
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108406.7,
+            "z": -869.4
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_golem",
+          "wanderTarget": {
+            "x": 108409.215678,
+            "z": -868.491969
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.971548,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1031,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108395.371093,
+            "z": -853.554616
+          },
+          "level": 23,
+          "loot": {
+            "copper": 171
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7576,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108395.371093,
+            "z": -853.554616
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108395.5,
+            "z": -853.5
+          },
+          "stats": {
+            "armor": 739
+          },
+          "tappedById": 1004,
+          "templateId": "rift_boneclad",
+          "wanderTarget": {
+            "x": 108391.505447,
+            "z": -855.192412
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2840,
+            "min": 1817,
+            "speed": 2.3
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -0.536543,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1032,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108402.728436,
+            "z": -853.379673
+          },
+          "level": 23,
+          "loot": {
+            "copper": 136
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108402.728436,
+            "z": -853.379673
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108402.8,
+            "z": -853.5
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_golem",
+          "wanderTarget": {
+            "x": 108398.449433,
+            "z": -846.18493
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.178798,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1033,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108405.029381,
+            "z": -832.646515
+          },
+          "level": 23,
+          "loot": {
+            "copper": 112
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7576,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108405.029381,
+            "z": -832.646515
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108404.9,
+            "z": -832.7
+          },
+          "stats": {
+            "armor": 739
+          },
+          "tappedById": 1004,
+          "templateId": "rift_boneclad",
+          "wanderTarget": {
+            "x": 108408.547684,
+            "z": -831.192074
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2840,
+            "min": 1817,
+            "speed": 2.3
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 2.392548,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1034,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108398.995331,
+            "z": -834.302528
+          },
+          "level": 23,
+          "loot": {
+            "copper": 115
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108398.995331,
+            "z": -834.302528
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108398.9,
+            "z": -834.2
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_golem",
+          "wanderTarget": {
+            "x": 108401.878518,
+            "z": -837.403352
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.875986,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1035,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108401.533531,
+            "z": -831.942066
+          },
+          "level": 23,
+          "loot": {
+            "copper": 113
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7576,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108401.533531,
+            "z": -831.942066
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108401.4,
+            "z": -831.9
+          },
+          "stats": {
+            "armor": 739
+          },
+          "tappedById": 1004,
+          "templateId": "rift_boneclad",
+          "wanderTarget": {
+            "x": 108405.937084,
+            "z": -833.329323
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2840,
+            "min": 1817,
+            "speed": 2.3
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.120795,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1036,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108402.01687,
+            "z": -814.66102
+          },
+          "level": 23,
+          "loot": {
+            "copper": 205
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7969,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108402.01687,
+            "z": -814.66102
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108402,
+            "z": -814.8
+          },
+          "stats": {
+            "armor": 554
+          },
+          "tappedById": 1004,
+          "templateId": "rift_marrow_golem",
+          "wanderTarget": {
+            "x": 108402.573488,
+            "z": -810.075483
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2979,
+            "min": 1907,
+            "speed": 2.7
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 11.05,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.160546,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1037,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108404.12238,
+            "z": -811.6618
+          },
+          "level": 23,
+          "loot": {
+            "copper": 104,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7576,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108404.12238,
+            "z": -811.6618
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108404.1,
+            "z": -811.8
+          },
+          "stats": {
+            "armor": 739
+          },
+          "tappedById": 1004,
+          "templateId": "rift_boneclad",
+          "wanderTarget": {
+            "x": 108404.520807,
+            "z": -809.201452
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2840,
+            "min": 1817,
+            "speed": 2.3
+          }
+        }
+      ]
+    },
+    {
+      "tick": 40,
+      "time": 2,
+      "nextId": 1040,
+      "state": "7f989624",
+      "events": "5ac77028",
+      "rng": {
+        "draws": 186,
+        "digest": "6847549f"
+      }
+    },
+    {
+      "tick": 42,
+      "time": 2.1,
+      "nextId": 1048,
+      "state": "9626ecfa",
+      "events": "6808d293",
+      "rng": {
+        "draws": 246,
+        "digest": "ab73dc1b"
+      },
+      "label": "descended-to-2",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 178314,
+            "kills": 20,
+            "xpGained": 7360
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 178314,
+              "kills": 20
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "cmb_first_blood",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "lifetimeXp": 174560,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 60,
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3597.9,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 1.05,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fallStartY": 41.232809,
+          "fiveSecondRule": 101.1,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -581
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 42,
+      "time": 2.1,
+      "nextId": 1048,
+      "state": "37f687dc",
+      "events": "887fd6a5",
+      "rng": {
+        "draws": 275,
+        "digest": "d8a738da"
+      },
+      "label": "boss-killed",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 291681,
+            "kills": 27,
+            "xpGained": 9936
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 291681,
+              "kills": 27
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "worn_sword"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "cmb_first_blood",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            }
+          ],
+          "lifetimeXp": 177136,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 60,
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {}
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3597.9,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fallStartY": 41.232809,
+          "fiveSecondRule": 101.1,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -581
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.180273,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1040,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108399.170541,
+            "z": -549.446706
+          },
+          "level": 23,
+          "loot": {
+            "copper": 142
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108399.170541,
+            "z": -549.446706
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108399.3,
+            "z": -549.5
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108395.870892,
+            "z": -548.088351
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.881784,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1041,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108401.908062,
+            "z": -530.610991
+          },
+          "level": 23,
+          "loot": {
+            "copper": 172,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108401.908062,
+            "z": -530.610991
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108401.8,
+            "z": -530.7
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108406.411202,
+            "z": -526.901859
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.629079,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1042,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108404.482376,
+            "z": -511.4868
+          },
+          "level": 23,
+          "loot": {
+            "copper": 156
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108404.482376,
+            "z": -511.4868
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108404.4,
+            "z": -511.6
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108407.652793,
+            "z": -507.130065
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.046874,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1043,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108387.021221,
+            "y": 2.246101,
+            "z": -493.929961
+          },
+          "level": 23,
+          "loot": {
+            "copper": 95
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108387.021221,
+            "y": 2.246101,
+            "z": -493.929961
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108386.9,
+            "z": -494
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108390.169355,
+            "z": -492.111028
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "bigCastTimer": 14,
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 1800,
+          "critChance": 0.05,
+          "dead": true,
+          "deathZoneCastTimer": 22,
+          "deathZoneStrikeTimer": 26,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -0.065006,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1044,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108399.990906,
+            "y": 3.544116,
+            "z": -471.860296
+          },
+          "level": 23,
+          "loot": {
+            "copper": 6453,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              },
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 63941,
+          "mechanicDamageMult": 22.4,
+          "mechanicHealMult": 13.34,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108399.990906,
+            "y": 3.544116,
+            "z": -471.860296
+          },
+          "potionCooldownUntil": -1,
+          "pulseTimer": 10,
+          "respawnTimer": 25,
+          "riftMechanicLimit": 4,
+          "riftMechanicSpacing": 5,
+          "spawnPos": {
+            "x": 108400,
+            "z": -472
+          },
+          "stats": {
+            "armor": 862
+          },
+          "stompTimer": 13,
+          "tappedById": 1004,
+          "templateId": "rift_boss_ember",
+          "wanderTarget": {
+            "x": 108399.448331,
+            "z": -463.525512
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 3763,
+            "min": 2408,
+            "speed": 2.6
+          },
+          "yelledEngage": true
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -3.026419,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1045,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108393.983911,
+            "y": 3.544116,
+            "z": -478.139072
+          },
+          "level": 23,
+          "loot": {
+            "copper": 204
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108393.983911,
+            "y": 3.544116,
+            "z": -478.139072
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108394,
+            "z": -478
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108393.080436,
+            "z": -485.94884
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 60,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 2.579052,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1046,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108406.074667,
+            "y": 3.544116,
+            "z": -478.118426
+          },
+          "level": 23,
+          "loot": {
+            "copper": 166,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 60,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108406.074667,
+            "y": 3.544116,
+            "z": -478.118426
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 25,
+          "spawnPos": {
+            "x": 108406,
+            "z": -478
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108408.904951,
+            "z": -482.60742
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 60,
+      "time": 3,
+      "nextId": 1050,
+      "state": "edbdd069",
+      "events": "bf199ffb",
+      "rng": {
+        "draws": 423,
+        "digest": "c999a77f"
+      }
+    },
+    {
+      "tick": 67,
+      "time": 3.35,
+      "nextId": 1050,
+      "state": "a4789172",
+      "events": "741638a5",
+      "rng": {
+        "draws": 484,
+        "digest": "da95b7a0"
+      },
+      "label": "first-clear-paid",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 291681,
+            "kills": 27,
+            "xpGained": 9936
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 291681,
+              "kills": 27,
+              "riftClears": 1,
+              "riftSRankClears": 1
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "rift_essence",
+              "rift_gem_violet_sss",
+              "worn_sword",
+              "wyrmfall_core"
+            ],
+            "visited": [
+              "quality:epic",
+              "quality:rare"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "cmb_first_blood",
+              ""
+            ],
+            [
+              "col_first_epic",
+              ""
+            ],
+            [
+              "col_first_rare",
+              ""
+            ],
+            [
+              "dgn_rift",
+              ""
+            ],
+            [
+              "dgn_rift_s_rank",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            },
+            {
+              "count": 5,
+              "itemId": "rift_essence",
+              "materialSources": [
+                {
+                  "count": 5,
+                  "source": {}
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "itemId": "rift_gem_violet_sss",
+              "materialSources": [
+                {
+                  "count": 1,
+                  "source": {}
+                }
+              ]
+            },
+            {
+              "count": 2,
+              "itemId": "wyrmfall_core",
+              "materialSources": [
+                {
+                  "count": 2,
+                  "source": {}
+                }
+              ]
+            }
+          ],
+          "lifetimeXp": 177136,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 90,
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {
+            "sources": [
+              "rift"
+            ]
+          }
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3596.65,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 1.25,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fiveSecondRule": 102.35,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -581
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.180273,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1040,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108399.170541,
+            "z": -549.446706
+          },
+          "level": 23,
+          "loot": {
+            "copper": 142
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108399.170541,
+            "z": -549.446706
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108399.3,
+            "z": -549.5
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108395.870892,
+            "z": -548.088351
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.881784,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1041,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108401.908062,
+            "z": -530.610991
+          },
+          "level": 23,
+          "loot": {
+            "copper": 172,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108401.908062,
+            "z": -530.610991
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108401.8,
+            "z": -530.7
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108406.411202,
+            "z": -526.901859
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.629079,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1042,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108404.482376,
+            "z": -511.4868
+          },
+          "level": 23,
+          "loot": {
+            "copper": 156
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108404.482376,
+            "z": -511.4868
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108404.4,
+            "z": -511.6
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108407.652793,
+            "z": -507.130065
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.046874,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1043,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108387.021221,
+            "y": 2.246101,
+            "z": -493.929961
+          },
+          "level": 23,
+          "loot": {
+            "copper": 95
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108387.021221,
+            "y": 2.246101,
+            "z": -493.929961
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108386.9,
+            "z": -494
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108390.169355,
+            "z": -492.111028
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "bigCastTimer": 14,
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 1798.75,
+          "critChance": 0.05,
+          "dead": true,
+          "deathZoneCastTimer": 22,
+          "deathZoneStrikeTimer": 26,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -0.065006,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1044,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108399.990906,
+            "y": 3.544116,
+            "z": -471.860296
+          },
+          "level": 23,
+          "loot": {
+            "copper": 56453,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              },
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              },
+              {
+                "count": 1,
+                "itemId": "thornroot_greathelm"
+              },
+              {
+                "count": 1,
+                "itemId": "pattern_rift_transmute_crimson"
+              },
+              {
+                "count": 1,
+                "instance": {
+                  "lootQuality": {
+                    "tier": 1,
+                    "version": 1,
+                    "weights": [
+                      725,
+                      206,
+                      762,
+                      776,
+                      358
+                    ]
+                  }
+                },
+                "itemId": "legendary_molten_clinker_girdle"
+              }
+            ]
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 63941,
+          "mechanicDamageMult": 22.4,
+          "mechanicHealMult": 13.34,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108399.990906,
+            "y": 3.544116,
+            "z": -471.860296
+          },
+          "potionCooldownUntil": -1,
+          "pulseTimer": 10,
+          "respawnTimer": 23.75,
+          "riftMechanicLimit": 4,
+          "riftMechanicSpacing": 5,
+          "spawnPos": {
+            "x": 108400,
+            "z": -472
+          },
+          "stats": {
+            "armor": 862
+          },
+          "stompTimer": 13,
+          "tappedById": 1004,
+          "templateId": "rift_boss_ember",
+          "wanderTarget": {
+            "x": 108399.448331,
+            "z": -463.525512
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 3763,
+            "min": 2408,
+            "speed": 2.6
+          },
+          "yelledEngage": true
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -3.026419,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1045,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108393.983911,
+            "y": 3.544116,
+            "z": -478.139072
+          },
+          "level": 23,
+          "loot": {
+            "copper": 204
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108393.983911,
+            "y": 3.544116,
+            "z": -478.139072
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108394,
+            "z": -478
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108393.080436,
+            "z": -485.94884
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 2.579052,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1046,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108406.074667,
+            "y": 3.544116,
+            "z": -478.118426
+          },
+          "level": 23,
+          "loot": {
+            "copper": 166,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108406.074667,
+            "y": 3.544116,
+            "z": -478.118426
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108406,
+            "z": -478
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108408.904951,
+            "z": -482.60742
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        }
+      ]
+    },
+    {
+      "tick": 67,
+      "time": 3.35,
+      "nextId": 1050,
+      "state": "a4789172",
+      "events": "741638a5",
+      "rng": {
+        "draws": 484,
+        "digest": "da95b7a0"
+      },
+      "label": "final",
+      "players": [
+        {
+          "activeLoadout": -1,
+          "archetype": {},
+          "arena2v2Rating": 1500,
+          "arenaRating": 1500,
+          "autoEquip": true,
+          "bags": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "bank": {
+            "socketBags": [
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "bgRating": 1500,
+          "buddies": {
+            "names": {}
+          },
+          "cls": "warrior",
+          "companionUpgrades": {},
+          "counters": {
+            "damageDealt": 291681,
+            "kills": 27,
+            "xpGained": 9936
+          },
+          "craftDaily": {},
+          "craftSkills": {},
+          "deedStats": {
+            "counters": {
+              "damageDealt": 291681,
+              "kills": 27,
+              "riftClears": 1,
+              "riftSRankClears": 1
+            },
+            "dungeonClears": {},
+            "itemsDiscovered": [
+              "baked_bread",
+              "eastbrook_buckler",
+              "recruit_tunic",
+              "rift_essence",
+              "rift_gem_violet_sss",
+              "worn_sword",
+              "wyrmfall_core"
+            ],
+            "visited": [
+              "quality:epic",
+              "quality:rare"
+            ]
+          },
+          "deedsEarned": [
+            [
+              "cmb_first_blood",
+              ""
+            ],
+            [
+              "col_first_epic",
+              ""
+            ],
+            [
+              "col_first_rare",
+              ""
+            ],
+            [
+              "dgn_rift",
+              ""
+            ],
+            [
+              "dgn_rift_s_rank",
+              ""
+            ],
+            [
+              "feat_era_cap",
+              ""
+            ],
+            [
+              "prog_double_digits",
+              ""
+            ],
+            [
+              "prog_finding_your_feet",
+              ""
+            ],
+            [
+              "prog_first_steps",
+              ""
+            ],
+            [
+              "prog_level_cap",
+              ""
+            ],
+            [
+              "prog_the_long_middle",
+              ""
+            ]
+          ],
+          "delveClears": {},
+          "delveDaily": {},
+          "entityId": 1004,
+          "equipment": {
+            "chest": "recruit_tunic",
+            "mainhand": "worn_sword",
+            "offhand": "eastbrook_buckler"
+          },
+          "equipmentInstance": {},
+          "factionCurrencies": {},
+          "factions": {},
+          "gatheringProficiency": {},
+          "gliderRecords": {},
+          "harvestPreference": {
+            "kind": "all"
+          },
+          "heroicDaily": {},
+          "inventory": [
+            {
+              "count": 5,
+              "itemId": "baked_bread"
+            },
+            {
+              "count": 5,
+              "itemId": "rift_essence",
+              "materialSources": [
+                {
+                  "count": 5,
+                  "source": {}
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "itemId": "rift_gem_violet_sss",
+              "materialSources": [
+                {
+                  "count": 1,
+                  "source": {}
+                }
+              ]
+            },
+            {
+              "count": 2,
+              "itemId": "wyrmfall_core",
+              "materialSources": [
+                {
+                  "count": 2,
+                  "source": {}
+                }
+              ]
+            }
+          ],
+          "lifetimeXp": 177136,
+          "mailWelcomed": true,
+          "nodeHarvestReadyAt": {},
+          "recipesGrandfathered": true,
+          "reliquary": {
+            "counts": {},
+            "firstFind": {}
+          },
+          "renown": 90,
+          "talents": {
+            "rows": {}
+          },
+          "townFocus": {},
+          "vault": {
+            "stock": {}
+          },
+          "vaultAttemptDurable": true,
+          "worldQuestReplacements": {},
+          "wyrmfallDaily": {
+            "sources": [
+              "rift"
+            ]
+          }
+        }
+      ],
+      "entities": [
+        {
+          "aiState": "idle",
+          "attackPower": 122,
+          "auras": [
+            {
+              "duration": 3600,
+              "id": "battle_stance",
+              "kind": "battle_stance",
+              "name": "Battle Stance",
+              "remaining": 3596.65,
+              "school": "physical",
+              "sourceId": 1004
+            }
+          ],
+          "blockChance": 0.05,
+          "blockValue": 6,
+          "combatTimer": 1.25,
+          "comboUntil": -1,
+          "critChance": 0.0695,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.0695,
+          "fiveSecondRule": 102.35,
+          "gm": true,
+          "healPower": 5,
+          "hp": 50000,
+          "id": 1004,
+          "inCombat": true,
+          "kind": "player",
+          "level": 20,
+          "lootFfaTimer": "Infinity",
+          "maxHp": 50000,
+          "maxResource": 100,
+          "moveSpeed": 7,
+          "offhandItemId": "eastbrook_buckler",
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108400,
+            "z": -581
+          },
+          "potionCooldownUntil": -1,
+          "resourceType": "rage",
+          "spawnPos": {
+            "x": -94,
+            "y": -2,
+            "z": -58
+          },
+          "spellPower": 5,
+          "stats": {
+            "agi": 39,
+            "armor": 410,
+            "int": 10,
+            "spi": 11,
+            "sta": 61,
+            "str": 61
+          },
+          "templateId": "warrior",
+          "weapon": {
+            "max": 5,
+            "min": 2,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -1.180273,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1040,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108399.170541,
+            "z": -549.446706
+          },
+          "level": 23,
+          "loot": {
+            "copper": 142
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108399.170541,
+            "z": -549.446706
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108399.3,
+            "z": -549.5
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108395.870892,
+            "z": -548.088351
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.881784,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1041,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108401.908062,
+            "z": -530.610991
+          },
+          "level": 23,
+          "loot": {
+            "copper": 172,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108401.908062,
+            "z": -530.610991
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108401.8,
+            "z": -530.7
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108406.411202,
+            "z": -526.901859
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 0.629079,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1042,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108404.482376,
+            "z": -511.4868
+          },
+          "level": 23,
+          "loot": {
+            "copper": 156
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108404.482376,
+            "z": -511.4868
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108404.4,
+            "z": -511.6
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108407.652793,
+            "z": -507.130065
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 1.046874,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1043,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108387.021221,
+            "y": 2.246101,
+            "z": -493.929961
+          },
+          "level": 23,
+          "loot": {
+            "copper": 95
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108387.021221,
+            "y": 2.246101,
+            "z": -493.929961
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108386.9,
+            "z": -494
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108390.169355,
+            "z": -492.111028
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        },
+        {
+          "aiState": "dead",
+          "bigCastTimer": 14,
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 1798.75,
+          "critChance": 0.05,
+          "dead": true,
+          "deathZoneCastTimer": 22,
+          "deathZoneStrikeTimer": 26,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -0.065006,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1044,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108399.990906,
+            "y": 3.544116,
+            "z": -471.860296
+          },
+          "level": 23,
+          "loot": {
+            "copper": 56453,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              },
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              },
+              {
+                "count": 1,
+                "itemId": "thornroot_greathelm"
+              },
+              {
+                "count": 1,
+                "itemId": "pattern_rift_transmute_crimson"
+              },
+              {
+                "count": 1,
+                "instance": {
+                  "lootQuality": {
+                    "tier": 1,
+                    "version": 1,
+                    "weights": [
+                      725,
+                      206,
+                      762,
+                      776,
+                      358
+                    ]
+                  }
+                },
+                "itemId": "legendary_molten_clinker_girdle"
+              }
+            ]
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 63941,
+          "mechanicDamageMult": 22.4,
+          "mechanicHealMult": 13.34,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108399.990906,
+            "y": 3.544116,
+            "z": -471.860296
+          },
+          "potionCooldownUntil": -1,
+          "pulseTimer": 10,
+          "respawnTimer": 23.75,
+          "riftMechanicLimit": 4,
+          "riftMechanicSpacing": 5,
+          "spawnPos": {
+            "x": 108400,
+            "z": -472
+          },
+          "stats": {
+            "armor": 862
+          },
+          "stompTimer": 13,
+          "tappedById": 1004,
+          "templateId": "rift_boss_ember",
+          "wanderTarget": {
+            "x": 108399.448331,
+            "z": -463.525512
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 3763,
+            "min": 2408,
+            "speed": 2.6
+          },
+          "yelledEngage": true
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": -3.026419,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1045,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108393.983911,
+            "y": 3.544116,
+            "z": -478.139072
+          },
+          "level": 23,
+          "loot": {
+            "copper": 204
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 7604,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108393.983911,
+            "y": 3.544116,
+            "z": -478.139072
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108394,
+            "z": -478
+          },
+          "stats": {
+            "armor": 616
+          },
+          "tappedById": 1004,
+          "templateId": "rift_magma_brute",
+          "wanderTarget": {
+            "x": 108393.080436,
+            "z": -485.94884
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2936,
+            "min": 1879,
+            "speed": 2.6
+          }
+        },
+        {
+          "aiState": "dead",
+          "comboUntil": -1,
+          "corpseHarvestState": {
+            "priorityEndsAt": 12.1,
+            "priorityMemberKeys": [
+              "entity:1004"
+            ],
+            "token": {}
+          },
+          "corpseTimer": 58.75,
+          "critChance": 0.05,
+          "dead": true,
+          "detonateTimer": "Infinity",
+          "dodgeChance": 0.05,
+          "facing": 2.579052,
+          "fiveSecondRule": 99,
+          "hostile": true,
+          "id": 1046,
+          "inCombat": true,
+          "kind": "mob",
+          "leashAnchor": {
+            "x": 108406.074667,
+            "y": 3.544116,
+            "z": -478.118426
+          },
+          "level": 23,
+          "loot": {
+            "copper": 166,
+            "items": [
+              {
+                "count": 1,
+                "itemId": "rift_essence"
+              }
+            ]
+          },
+          "lootFfaTimer": 58.75,
+          "lootRecipientIds": [
+            1004
+          ],
+          "lootable": true,
+          "maxHp": 6538,
+          "mechanicDamageMult": 23.3,
+          "mechanicHealMult": 6.1,
+          "moveSpeed": 8,
+          "onGround": true,
+          "overpowerUntil": -1,
+          "petMode": "defensive",
+          "pos": {
+            "x": 108406.074667,
+            "y": 3.544116,
+            "z": -478.118426
+          },
+          "potionCooldownUntil": -1,
+          "respawnTimer": 23.75,
+          "spawnPos": {
+            "x": 108406,
+            "z": -478
+          },
+          "stats": {
+            "armor": 431
+          },
+          "tappedById": 1004,
+          "templateId": "rift_ember_fiend",
+          "wanderTarget": {
+            "x": 108408.904951,
+            "z": -482.60742
+          },
+          "wanderTimer": 30,
+          "weapon": {
+            "max": 2796,
+            "min": 1789,
+            "speed": 2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1482,4 +1482,50 @@ export const table: DeedLocaleTable = {
     desc: 'Completa tutta la Notte delle zucche: sconfiggi il Vecchio Thatchgrin, trova tutte le Zucche infestate, completa ogni commissione di Hester, bussa a ogni porta e spaventa un abitante in ciascuna delle tre città.',
     title: 'il Giurato delle zucche',
   },
+  dgn_helper_helper: {
+    name: 'Soccorritore',
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 10 volte mentre possiedi già il blocco del bottino di quella run.",
+    title: 'il Soccorritore',
+  },
+  dgn_helper_assistant: {
+    name: 'Assistente',
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 25 volte mentre possiedi già il blocco del bottino di quella run.",
+    title: "l'Assistente",
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Mantenitore del Giuramento',
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 50 volte mentre possiedi già il blocco del bottino di quella run.",
+    title: 'il Mantenitore del Giuramento',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Portatore di Luce',
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 100 volte mentre possiedi già il blocco del bottino di quella run.",
+    title: 'il Portatore di Luce',
+  },
+  dgn_helper_selfless: {
+    name: 'Altruista',
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 250 volte mentre possiedi già il blocco del bottino di quella run.",
+    title: "l'Altruista",
+  },
+  dgn_riftforged: {
+    name: 'Forgiato nello Squarcio',
+    desc: 'Forgia il tuo primo Anello Forgiato nello Squarcio.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: "Legato all'Aldilà",
+    desc: 'Porta il tuo Anello Forgiato nello Squarcio al leggendario Anello della Trascendenza.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Risonanza Impeccabile',
+    desc: "Riempi tutte e quattro le prese dell'Anello della Trascendenza con gemme di rango SS o superiore.",
+  },
+  dgn_transcendence: {
+    name: 'Trascendenza',
+    desc: "Riempi tutte e quattro le prese dell'Anello della Trascendenza con gemme di rango SSS.",
+  },
+  dgn_master_of_the_rift: {
+    name: 'Maestro dello Squarcio',
+    desc: "Ottieni Forgiato nello Squarcio, Legato all'Aldilà, Risonanza Impeccabile e Trascendenza.",
+    title: 'Maestro dello Squarcio',
+  },
 };

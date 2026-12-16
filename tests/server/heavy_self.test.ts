@@ -74,6 +74,7 @@ const EXPECTED_CMDS = [
   'plant_crop',
   'prestige',
   'respec',
+  'rift_band_forge',
   'rift_enchant_item',
   'rift_socket_gem',
   'rift_upgrade_item',

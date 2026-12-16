@@ -56,12 +56,7 @@ import {
   ROD_RECIPES,
   recipeById,
 } from '../src/sim/content/recipes';
-import {
-  RIFT_ESSENCE_ITEM_ID,
-  RIFT_GEAR_ITEM_IDS,
-  RIFT_GEM_IDS,
-  RIFT_LEGENDARY_ITEM_IDS,
-} from '../src/sim/content/rift/items';
+import { RIFT_ESSENCE_ITEM_ID, RIFT_LEGENDARY_ITEM_IDS } from '../src/sim/content/rift/items';
 import {
   CLASSES,
   DUNGEONS,
@@ -76,7 +71,6 @@ import { nodeMaterialFor } from '../src/sim/professions/gathering';
 import { riftHeroicClearPool, riftNormalClearPool } from '../src/sim/rift/loot_pools';
 import {
   addRiftClearGearLoot,
-  createRiftGearInstance,
   FARM_RIFT_DROP_ITEM_IDS,
   RIFT_BLUE_MOUNT_REINS,
   RIFT_EPIC_MOUNT_REINS,
@@ -84,6 +78,11 @@ import {
   RIFT_PATTERN_CHANCE,
   RIFT_PATTERN_ITEM_IDS,
 } from '../src/sim/rift/progression';
+import {
+  RIFT_TRANSMUTE_PATTERN_ITEM_IDS,
+  riftTransmutePatternColour,
+} from '../src/sim/rift/riftforged_band';
+import { rollRiftFirstClearGems } from '../src/sim/rift/riftforged_rewards';
 import { Rng } from '../src/sim/rng';
 import type { SimContext } from '../src/sim/sim_context';
 import type { Entity, PlayerClass } from '../src/sim/types';
@@ -704,19 +703,29 @@ describe('the no-fourth-channel sweep (masterwrought R8: three pillars, no fourt
     expect(leaks).toEqual([]);
   });
 
-  it('the rift first-clear personal loot mints no pattern id (rings, essence, gems)', () => {
-    // addRiftProgressionLoot is the OTHER rift grant beside the clear draw:
-    // per-winner ring + Rift Essence + an A/S gem, all from static id lists.
-    // The forge verbs (upgrade/enchant/socket) mutate an existing copy's
-    // payload and never mint an item id, so these lists are the whole surface.
-    const staticIds = [...RIFT_GEAR_ITEM_IDS, RIFT_ESSENCE_ITEM_ID, ...RIFT_GEM_IDS];
-    expect(staticIds.length).toBeGreaterThanOrEqual(7);
-    expect(staticIds.filter((id) => isPatternId(id))).toEqual([]);
-    // The live ring picker must stay inside the swept static list, so the
-    // sweep provably covers what the function grants for every class.
-    for (const cls of Object.keys(CLASSES) as PlayerClass[]) {
-      const shellId = createRiftGearInstance('sweep_probe', 'S', cls, 1).itemId;
-      expect(RIFT_GEAR_ITEM_IDS as readonly string[], `${cls} ring ${shellId}`).toContain(shellId);
+  it('the rift first-clear grants patterns only as learnable pattern_rift_transmute_* ids', () => {
+    // awardRiftFirstClearRewards (rift/riftforged_rewards.ts) is the OTHER rift
+    // grant beside the clear draw. Its per-winner personal grant (Rift
+    // Essence and the gem rolls) never carries a pattern: sweep the
+    // live gem roll over every rank, winner count and a fixed seed range.
+    const personal = new Set<string>([RIFT_ESSENCE_ITEM_ID]);
+    for (const tier of ['C', 'B', 'A', 'S'] as const) {
+      for (const winners of [1, 5]) {
+        for (let seed = 1; seed <= 400; seed++) {
+          for (const id of rollRiftFirstClearGems(new Rng(seed), tier, winners)) personal.add(id);
+        }
+      }
+    }
+    expect(personal.size).toBeGreaterThanOrEqual(20);
+    expect([...personal].filter((id) => isPatternId(id))).toEqual([]);
+    // Its one corpse pattern roll draws ONLY from the eight transmute
+    // patterns, and every one of them is a real def that teaches its colour.
+    expect(RIFT_TRANSMUTE_PATTERN_ITEM_IDS.length).toBe(8);
+    for (const id of RIFT_TRANSMUTE_PATTERN_ITEM_IDS) {
+      expect(id.startsWith('pattern_rift_transmute_'), id).toBe(true);
+      const colour = riftTransmutePatternColour(id);
+      expect(colour, id).not.toBeNull();
+      expect(ITEMS[id]?.teachesRiftTransmute, id).toBe(colour);
     }
   });
 

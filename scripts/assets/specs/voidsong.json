@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "src": "tmp/asset_src/voidsong/voidsong-final.glb",
+      "out": "models/weapons/hammer_legendary_voidsong.glb",
+      "type": "static",
+      "keepExtras": true
+    }
+  ]
+}

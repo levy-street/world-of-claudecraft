@@ -86,12 +86,14 @@ export function clampBarEditorPage(page: number, totalSlots: number): number {
  * What the next tap will do.
  *  - `none`: nothing is armed, so a tap on a bound cell picks it up.
  *  - `ability`: a spell arrived armed from the spellbook; the next tap places it.
+ *  - `item`: a worn item's action is armed for placement.
  *  - `slot`: a cell is picked up; the next tap swaps with it, or cancels when it
  *    lands back on the same cell.
  *  - `clear`: the Clear control is armed; the next tap on a bound cell empties it.
  */
 export type BarEditorSelection =
   | { readonly kind: 'none' }
+  | { readonly kind: 'item'; readonly itemId: string }
   | { readonly kind: 'ability'; readonly abilityId: string }
   | { readonly kind: 'slot'; readonly slot: number }
   | { readonly kind: 'clear' };
@@ -105,6 +107,12 @@ export type BarEditorTap =
   | {
       readonly kind: 'place';
       readonly abilityId: string;
+      readonly slot: number;
+      readonly selection: BarEditorSelection;
+    }
+  | {
+      readonly kind: 'place';
+      readonly itemId: string;
       readonly slot: number;
       readonly selection: BarEditorSelection;
     }
@@ -141,6 +149,9 @@ export function resolveBarEditorTap(
     // control itself is the way out.
     if (!cellIsBound) return { kind: 'idle', selection };
     return { kind: 'clear', slot: cell.slot, selection: BAR_EDITOR_IDLE };
+  }
+  if (selection.kind === 'item') {
+    return { kind: 'place', itemId: selection.itemId, slot: cell.slot, selection: BAR_EDITOR_IDLE };
   }
   if (selection.kind === 'ability') {
     return {
@@ -215,7 +226,7 @@ export function barEditorCaption(
   nameForSelection: string | null,
   deps: Pick<BarEditorLabelDeps, 't'>,
 ): string {
-  if (selection.kind === 'ability') {
+  if (selection.kind === 'ability' || selection.kind === 'item') {
     return deps.t('hudChrome.barEditor.armed', { name: nameForSelection ?? '' });
   }
   if (selection.kind === 'slot') {

@@ -411,7 +411,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dødninger',
   'character.lockoutRaids': 'Raids',
   'character.lockoutWorldBosses': 'Verdensbosser',
-  'character.lockouts': 'Forbud ({count})',
+  'character.lockouts': 'Byttespærringer ({count})',
   'hud.core.deathRecap': 'Sammenfatning',
   'hud.core.deathRecapClose': 'Luk',
   'hud.core.deathRecapCrit': 'Kritisk',
@@ -451,6 +451,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Top: {name}',
   'hud.system.respawnKeeperToll':
     'Den blege vogter har genoplivet dig, men du er svagere for det: vogterens livstold er reduceret.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Lagret helbredelse: {value} af {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv.',
   'hudChrome.auraEffect.benisonPrayers':
     'Din næste Korhelbredelse healer for {pct}% mere og forbruger alle stakke.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -618,6 +620,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Slagmarker, arenaen og verdensopgaver',
   'hudChrome.currencies.intro':
     'Ingen af disse tager plads i din rygsæk. Mønter bliver som altid i din rygsæk.',
+  'hudChrome.currencies.lanternSealNote':
+    'Lygtehallens ugentlige kontrakter . brug hos laugets kvartermester',
   'hudChrome.currencies.lifetime': 'Levetid {amount}',
   'hudChrome.currencies.walletNotLinked': 'Ingen pung knyttet',
   'hudChrome.currencies.wocPreview': 'Forhåndsvisning af saldo, ikke endnu bekræftet',
@@ -3879,7 +3883,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Ære er det, som kamp mod andre spillere udbetaler, og æreskvartermestrene, RASERI i Eastbrook og Krigsmarskal Draven Kole i Highwatch, holder Krigsførelseslagrene, som kun Ære kan købe: hele rustningsfamilier, smykker og våben, som ingen møntsælger fører. Arena-siden dækker, hvordan selve Æren optjenes.',
   'guide.gear.sourcesRifts':
-    'Rifter tilføjer endnu en kilde, når du først er på niveaugrænsen, og en rift er et kapløb: den gruppe, der rydder én først, vinder dens belønninger. Den første rydning udbetaler udstyr oven i alt andet, turen ellers efterlader, heriblandt et riftbundet bånd skåret til din klasserolle, en ring du ikke finder andre steder i verden. En gruppe, der bliver nummer to, gennemfører stadig sin egen tur og beholder æren for rydningen; det, den går glip af, er belønningerne for den første rydning. Rift-siden dækker selve kapløbet.',
+    'Rifter tilføjer endnu en kilde, når du først er på niveaugrænsen, og en rift er et kapløb: den gruppe, der rydder én først, vinder dens belønninger. Tag imod en prøve fra Riftbygger Maelis før kapløbet. Vind på den krævede rang, og vend tilbage til hende efter en kerne, så du kan smede eller opgradere dit Riftsmedet Bånd. En gruppe, der bliver nummer to, gennemfører stadig sin egen tur og beholder æren for rydningen; det, den går glip af, er belønningerne for den første rydning. Rift-siden dækker selve kapløbet.',
   'guide.glossary.chronicleDef':
     'En zones egen samling af bedrifter, samlet i kapitler af en lokal krønikeskriver. Du kan arbejde dig igennem kapitlerne i den rækkefølge, der passer dig.',
   'guide.glossary.chronicleTerm': 'Krønike',
@@ -4183,7 +4187,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Enhver rift er rangeret C, B, A eller S, og rangen følger med i meddelelsen, så du ved, hvad du går imod, før du forlader byen. C er den mildeste, B og A klatrer derfra, og S er det hårdeste, en rift kan være. Rang er den skive, der afgør, hvor ondskabsfulde etagerne er, og de hårdere rangeringer betaler derefter, så tag den, din gruppe rent faktisk kan holde til.',
   'guide.riftsPage.ranksHeading': 'De fire rangeringer',
   'guide.riftsPage.rewardsBody':
-    'At forsegle en rift, ikke blot at overleve den, er det, der betaler sig. Fæld riften først, og den betaler som det instansindhold, dens rang står ved siden af, så de hårdere rangeringer er den hårdere tur værd. At forsegle lægger også et Riftbundet Bånd i hænderne på alle, der var der, skåret til din klasses rolle og personligt til dig, og efterlader Rift-Essens i dine tasker oven i det, med Rift-Juveler oven i det igen ved de hårdere rangeringer. Ved siden af vejen hjem efterlader tingen på bunden en forseglet kiste, som din gruppe kan dirke op for ekstra bytte, med den samme Tappens vej-dirkning, du kender fra delve-kister, så et rent, tålmodigt arbejde betaler bedre end et forhastet et. Intet af det når frem til en gruppe, der kom nummer to: et tabt løb efterlader jer kun det, der droppede fra mobs på vejen ned. Bedrifternes Bog er undtagelsen, og den tæller jeres oprydning under alle omstændigheder, med en bedrift for at lukke jeres første rift og endnu en for at fælde en S-rangs rift.',
+    'At forsegle en rift, ikke blot at overleve den, er det, der betaler sig. Fæld riften først, og den betaler som det instansindhold, dens rang står ved siden af, så de hårdere rangeringer er den hårdere tur værd. Hver vinder får Rift-Essens og en chance for Rift-juveler. Bossen efterlader nogle gange et omdannelsesmønster eller en del af bossens skat på liget. Ved siden af vejen hjem efterlader tingen på bunden en forseglet kiste, som din gruppe kan dirke op for ekstra bytte, med den samme Tappens vej-dirkning, du kender fra delve-kister, så et rent, tålmodigt arbejde betaler bedre end et forhastet et. Intet af det når frem til en gruppe, der kom nummer to: et tabt løb efterlader jer kun det, der droppede fra mobs på vejen ned. Bedrifternes Bog er undtagelsen, og den tæller jeres oprydning under alle omstændigheder, med en bedrift for at lukke jeres første rift og endnu en for at fælde en S-rangs rift.',
   'guide.riftsPage.rewardsHeading': 'Det du bærer ud',
   'guide.riftsPage.trackerBody':
     'Mens du er indenfor, holder en lille strimmel på din skærm dig orienteret: hvilken etage du er på ud af hvor mange, og en live nedtælling. Læs den nedtælling omhyggeligt, for det er ikke din tur, der løber ud. Det er indgangen tilbage i verden, der lukker. Når du først er igennem, spiller din gruppe riften færdig i sit eget tempo, hvor lang tid det end tager, men når det ur når nul, er vejen ind væk for alle, så tænk dig om, før du træder udenfor tæt på slutningen af den.',
@@ -5764,7 +5768,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Hold for at samle en stadig bredere front af frost, og slip den derefter i en kegle. Længere opladning rækker længere og gør mere skade. Alle fjender ramt sættes ned med 50% i 4 sek.; maksimal opladning rodfæster dem også i 1 sek. (Frost)',
   'entities.abilities.glacial_front.name': 'Gletsjerfront',
   'entities.abilities.glacial_spike.description':
-    'Fremkald en massiv isspids og forbrug 5 Istapper for at gøre {damage} Frost-skade og fryse målet på stedet i 4 sek. (Frost)',
+    'Fremkald en isspids og forbrug 5 Istapper for at give {damage} frostskade, fryse målet på stedet i 4 sek. og påføre det Vinterkulde i 5 sek.: de næste 2 kompatible besværgelser mod det behandler det som frossent, selv hvis frysningen ikke rammer. (Frost)',
   'entities.abilities.ice_lance.description':
     'Kast en isskarv og gør {damage} Frost-skade, tredoblet mod et frosset mål. Bruger Fingers of Frost eller en ladning af Vinterkulden til at behandle målet som frosset. (Frost)',
   'entities.abilities.ice_lance.name': 'Islanse',
@@ -6122,9 +6126,9 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Nv. {level} {className}',
   'hudChrome.finder.levelOne': 'Niveau {level}',
   'hudChrome.finder.levels': 'Niveauer {min} til {max}',
-  'hudChrome.finder.lockedFor': 'Låst i ca. {minutes} min.',
-  'hudChrome.finder.lockoutDaily': 'Daglig låsning på den endelige chef',
-  'hudChrome.finder.lockoutNone': 'Ingen låsning',
+  'hudChrome.finder.lockedFor': 'Bytte låst i ca. {minutes} min.',
+  'hudChrome.finder.lockoutDaily': 'Daglig byttespærring på slutbossen',
+  'hudChrome.finder.lockoutNone': 'Ingen byttespærring',
   'hudChrome.finder.lootChance': 'Chancedråb ekstra:',
   'hudChrome.finder.lootGuaranteed': 'Et af disse falder altid:',
   'hudChrome.finder.lootHeroic': 'Heroisk bonus, et af disse falder altid:',
@@ -6523,7 +6527,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Du kan ikke nulstille instanser, mens der stadig er bytte derinde.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Nulstil alle instanser?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Dette opgiver dine tomme instanser, så næste tur starter forfra på den valgte sværhedsgrad. Låsninger ændres ikke. Nogen, der stadig er inde, eller uhentet bytte forhindrer nulstillingen.',
+    'Dette opgiver dine tomme instanser, så næste tur starter forfra på den valgte sværhedsgrad. Byttespærringer ændres ikke. Nogen, der stadig er inde, eller uhentet bytte forhindrer nulstillingen.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Nulstil instanser',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Instanser kan kun nulstilles én gang hvert 5. minut.',
@@ -6531,6 +6535,9 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Denne instans er indstillet til Normal sværhedsgrad. Brug Nulstil alle instanser for at starte en ny Heroisk gennemspilning.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Denne instans er indstillet til Heroisk sværhedsgrad. Brug Nulstil alle instanser for at starte en ny Normal gennemspilning.',
+  'hudChrome.itemProc.echoName': 'Nådens ekko',
+  'hudChrome.itemProc.echo':
+    '{name} lagrer {percent}% af det helbred, du genskaber i kamp, op til {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv. Ubrugt helbredelse gemmes. Denne helbredelse kan hverken være kritisk eller udløse andre effekter. Lageret tømmes, når du forlader kamp, dør eller lægger stridskøllen fra dig.',
   'hudChrome.itemProc.attackSlow': 'og sænker målets angrebshastighed med {pct}% i {duration} sek.',
   'hudChrome.itemProc.chainArc':
     'rammer målet med en {school} {name} ({damage}), der springer til {jumps} nærliggende fjender for aftagende skade',
@@ -11703,7 +11710,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1m',
   'hudChrome.raidLockout.lockedToast': 'Du er låst til {raid}. Låses op om {time}.',
   'hudChrome.raidLockout.minutes': '{m}m',
-  'hudChrome.raidLockout.title': 'Raidlåse',
+  'hudChrome.raidLockout.title': 'Byttespærringer i raids',
   'hudChrome.rest.resting': 'Hviler',
   'hudChrome.skipLinks.chat': 'Spring til chat',
   'hudChrome.skipLinks.mainHud': 'Spring til hoved-HUD',
@@ -14045,7 +14052,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Vælg sværhedsgraden, før din gruppe gør krav på instansen: skriv /dungeon heroic, eller vælg Indstil fangekælderens sværhedsgrad i menuen for dit eget portræt. Alene sætter du den selv; i en gruppe kan kun lederen, og valget gælder alle og låses ved døren, så en tur bliver ved med at være det, den blev gjort krav på som.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Almindelige fangekældre kan løbes hele dagen. Heroisk kræver tålmodighed: slutbossens fald begrænser alle på turen til én heroisk gennemførelse af den fangekælder om dagen, og raidet holder en daglig spærring for hver sværhedsgrad. På et levende rige falder alle daglige spærringer sammen ved rigets egen natlige nulstillingstime, så en gennemførelse taget lige før den time og en taget lige efter falder på to forskellige dage; spil i stedet offline i din browser, og en spærring udløber ganske enkelt et døgn efter dit eget drab. En allerede gennemført tur for fem spillere står stadig åben for gruppen selv til ligløb og bytte, så ingen bliver låst ude fra det, de tjente derinde. Raidet er strengere: når dets drab først har spærret dig, står døren lukket til nulstillingen, og den eneste vej tilbage ind er et ligløb af en, der faldt netop i den tur, som spærrede dem, så en levende raider, der går ud, er gået ud for dagen. Saml dit bytte, før du forlader arenaen. Hver af disse spærringer tilhører den figur, der tjente den, så en gennemførelse på din hovedfigur lader dine andre figurer være frie.',
+    'Almindelige fangekældre kan løbes hele dagen. Heroisk kræver tålmodighed: slutbossens fald giver alle på turen en byttespærring på den heroiske fangekælder for dagen, og hvert raid holder en byttespærring for hver sværhedsgrad, daglig eller ugentlig alt efter raidet. På et levende rige falder alle daglige byttespærringer sammen ved rigets egen natlige nulstillingstime, så en gennemførelse taget lige før den time og en taget lige efter falder på to forskellige dage; spil i stedet offline i din browser, og en byttespærring udløber ganske enkelt et døgn efter dit eget drab. En byttespærring lukker aldrig døren. Gå ind igen med en hvilken som helst gruppe som hjælper, og du kæmper ved deres side og får drabskredit, men du kaster ikke om nogen genstand, før din spærring udløber. Hjælp en spiller, der stadig kan få bytte, gennem turen til og med slutbossen, og du deler også drabets guld; en gruppe, der kun består af hjælpere, tjener intet på drabet, og de genstande, der falder, afstemmes efter de spillere, der stadig kan kaste om dem. Hver af disse byttespærringer tilhører den figur, der tjente den, så en gennemførelse på din hovedfigur lader dine andre figurer være frie.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroiske bosser taber det bytte, du kender, opgraderet og mærket Heroisk i værktøjstippet, og hver turs slutboss lægger episke genstande til, som ikke findes andre steder. Det sidste drab efterlader også Heroiske Mærker til hver deltager: en valuta, der bruges hos kvartermester Vex i Highwatch, hvis disk er en hylde med ringe og vedhæng, som intet andet end beviset fra de heroiske dybder kan købe.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Heroiske Mærker og opgraderet bytte',
@@ -14077,8 +14084,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'En gemt talentopsætning, op til ti af dem. Hver enkelt husker sine rækkevalg og sin handlingsbjælke og kan også huske det udstyr, du bar, så et skift af build er ét klik i stedet for at lave hver række om.',
   'guide.glossary.loadoutTerm': 'Opsæt',
   'guide.glossary.lockoutDef':
-    'Et dagligt loft over de største gentagelige belønninger. Hver heroisk fangekælder udbetaler én gennemførelse om dagen, raidet sporer normal og heroisk hver for sig, og at samle bytte fra en verdensboss starter din. En gennemført tur for fem spillere står stadig åben for dens egen gruppe; den spærrede raiddør åbner ikke igen før nulstillingen.',
-  'guide.glossary.lockoutTerm': 'Spærring',
+    'Et loft over, hvor ofte de største gentagelige belønninger falder for dig. Hver heroisk fangekælder giver dig én gennemførelse med bytte om dagen, hvert raid sporer normal og heroisk hver for sig, og at samle bytte fra en verdensboss starter din. En byttespærring spærrer aldrig døren: du kan stadig deltage i en tur som hjælper og få drabskredit uden at kaste om nogen genstand, og du deler slutbossens guld, når nogen i det drab stadig kan tage bytte fra den.',
+  'guide.glossary.lockoutTerm': 'Byttespærring',
   'guide.glossary.metersDef':
     'Gruppens pointtavle for den aktuelle kamp: skade givet, helbredelse ydet, og hvem der bærer mest trussel, ført pr. kamp. Åbn det med dets tastebinding (Shift+H som standard).',
   'guide.glossary.metersTerm': 'Skadesmålere',
@@ -14757,8 +14764,8 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Fuldfør aktive opgaver',
   'devCommand.actions.raid.description': 'Gå direkte ind i Nythraxis-arenaen.',
   'devCommand.actions.raid.label': 'Gå ind i raid',
-  'devCommand.actions.raidreset.description': 'Ryd de aktuelle raidlåsninger.',
-  'devCommand.actions.raidreset.label': 'Nulstil raidlåsning',
+  'devCommand.actions.raidreset.description': 'Ryd de aktuelle byttespærringer for raids.',
+  'devCommand.actions.raidreset.label': 'Nulstil byttespærringer for raids',
   'devCommand.actions.resource.description': 'Fyld mana, raseri eller energi.',
   'devCommand.actions.resource.label': 'Gendan ressource',
   'devCommand.actions.revive.description': 'Genopliv gennem den normale genopstandelsesproces.',
@@ -15030,7 +15037,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Tyk Vinterpels',
   'entities.items.vigil_star_chart.name': 'Vagtens Stjernekort',
   'entities.items.voidscar_handwraps.name': 'Tomrumsar-Håndviklinger',
-  'entities.items.voidsong_dirk.name': 'Tomrumssang, Dolk fra Det Splittede Slør',
+  'entities.items.voidsong_dirk.name': 'Tomrumssang, Nåde fra Det Splittede Slør',
   'entities.items.voidweave_mantle.name': 'Tomrumsvæv-Kappe',
   'entities.items.wickspun_treads.name': 'Vigspundne Såler',
   'entities.items.widowsilk_skein.name': 'Enkesilke-Nøgle',
@@ -15932,6 +15939,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Yngelmoderens Mærke detonerer!',
   'sim.rift.detonateCoreMeltdown': 'Kernenedsmeltning detonerer!',
   'sim.rift.detonateCrushingDepth': 'Knusende Dybde knuser!',
+  'sim.rift.pvpCombatEntry': 'Du kan ikke gå ind i en rift, mens du kæmper mod andre spillere.',
   'sim.rift.yell.mushroomEngage': 'Sporerne skal nok få jer.',
   'sim.rift.yell.mushroomSummon': 'Voks, mine små!',
   'sim.rift.yell.moleEngage': 'Jorden er min.',
@@ -17985,11 +17993,11 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Tændingsnøgle: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Tændingsnøgle: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Et Riftbound-band husker pausen, der gjorde det, {className}. Bring mig bandet og essensen af ​​pauserne, og jeg vil lære det at huske mere.',
+    'Bruddene efterlader mere end ruiner, {className}. På niveau 20 kan du tage mine prøver. Vind kapløbet på hver rang, og vend tilbage efter dens kerne. Begynd med en Båndramme fra en juvelsmed. Hver opgradering kræver en kerne og en Rift-fatning fra en skriver. Åbn Smedjen for at genvinde en manglende kerne. Behold båndet i dine tasker, mens jeg arbejder.',
   'entities.npcs.riftwright_maelis.name': 'Riftbygger Maelis',
   'entities.npcs.riftwright_maelis.title': 'Riftsmedemester',
   'guide.riftsPage.forgeBody':
-    'Bandet en rangeret første clear mints er ikke færdig, når du modtager det. Riftwright Maelis, der holder en smedje i Watch Meadow på Farshore, op ad kysten fra Gullhaven ved siden af ​​Breach Scholar, vil hæve sit emneniveau et trin ad gangen og sætte de farvede ædelstene, som riftsene falder i sine sokler, hver farve en kampvurdering. Et fuldt band tager en ny perle i stedet for dens ældste, så du kan genindstille den senere. Alt dette betales i Rift Essence og Rift gems, smedevalutaen, der falder fra rift-bosserne og handler frit, så en ven kan give dig den essens, du mangler. Tag båndet af, før du bringer det til hende: hun arbejder på det, der er i dine tasker, og hun gør slet ikke noget, medmindre du står ved hendes smedje.',
+    'På niveau 20 skal du tale med Riftbygger Maelis på Vagteng på Fjernkysten, op ad kysten fra Mågehavn. Tag hendes opgave, vind et Rift-kapløb af rang C, og vend tilbage efter en Rift-kerne. Medbring en Båndramme fra en juvelsmed for at smede dit Riftsmedet Bånd. Hver opgradering kræver en kerne fra den næste kapløbsopgave og en matchende Rift-fatning fra en skriver. Den legendariske Transcendensens Ring giver Riftvandring, som bringer dig tilbage til Smedjen. Maelis kan udskifte din ramme eller hjælpe dig med at genskabe et mistet bånd på dets tidligere rang. Hvert bånd har fire sokler, to til juveler med hovedegenskaber og to til juveler med kampvurderinger. Rift-juveler fås ved at vinde Rift-kapløb, i rang fra Revnet op til Transcendent, og de kan handles frit. At sætte en juvel i koster et Fatningsspænde, og at tage en ud igen koster et Frigørelsessegl, med et gebyr i Rift-Essens, der afhænger af juvelens rang. Når du har lært et omdannelsesmønster, kan hun omdanne en juvel til mønstrets farve. Et bånd er kun dit, ét pr. figur. De ældre riftbundne bånd virker stadig og tager stadig de tre oprindelige juveler. Tag båndet af, før du bringer det til hende: hun arbejder på det, der er i dine tasker, og hun gør slet ikke noget, medmindre du står ved hendes smedje.',
   'guide.riftsPage.forgeHeading': 'Rift Forge',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Flytter buffrækken under din enhedsramme i stedet for over den. Betyder kun noget, når buffs vises på spillerrammen.',
@@ -18014,9 +18022,9 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Forekomst kort',
   'hudChrome.discord.queuePingsLabel':
     'Send mig en Discord direkte besked, når min kampplads eller arena-kø dukker op (skal have en tilknyttet Discord-konto)',
-  'hudChrome.enchanting.riftGear': 'Riftbundne bands tager Rift-perler, ikke fortryllelser.',
+  'hudChrome.enchanting.riftGear': 'Riftbundne bånd tager Rift-juveler, ikke fortryllelser.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Mål prikker',
-  'hudChrome.itemTooltip.riftGemSocket': 'Socket bonus for et Riftbound-bånd',
+  'hudChrome.itemTooltip.riftGemSocket': 'Sokkelbonus for et riftbundet bånd',
   'hudChrome.lootExplorer.category.delve': 'Dyk',
   'hudChrome.lootExplorer.category.dungeon': 'Fangehul',
   'hudChrome.lootExplorer.category.ground_object': 'Verdensobjekt',
@@ -18087,16 +18095,16 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Socket en perle i {name}; {gem} blev ødelagt.',
   'hudChrome.riftForge.done.upgrade': 'Opgraderet {name}.',
   'hudChrome.riftForge.empty':
-    'Intet Riftbound-bånd i dine tasker. En rangeret Rift-første klar slår en.',
+    'Intet riftbundet bånd i dine tasker. Den første rydning af en rangeret rift giver et.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Perle til fatning',
   'hudChrome.riftForge.noGems': 'Ingen Rift ædelstene i dine tasker',
   'hudChrome.riftForge.reason.dead': 'Du kan ikke gøre det, mens du er død.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Ikke nok Rift Essence.',
   'hudChrome.riftForge.reason.invalidGem': 'Du har ikke sådan en Rift-perle.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Det band er fuldt opgraderet.',
-  'hudChrome.riftForge.reason.notFound': 'Det band er ikke i din taske.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Kun et Riftbound-bånd kan smedes.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Det bånd er fuldt opgraderet.',
+  'hudChrome.riftForge.reason.notFound': 'Det bånd er ikke i dine tasker.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Kun et riftbundet bånd kan smedes.',
   'hudChrome.riftForge.reason.tooFar': 'Du er for langt fra Rift Forge.',
   'hudChrome.riftForge.refused': 'Smedjen nægtede. Stå ved Riftwright og prøv igen.',
   'hudChrome.riftForge.socketBtn': 'Stikkontakt',
@@ -19596,7 +19604,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Træneropskrifter kommer fra de faste mestre og læres ved deres stationer. Reglen er én linje: En mester lærer en opskrift, når dit niveau i faget har nået opskriftens eget niveau, og intet andet låser den, hverken dit niveau eller din arketype. Udstyrs- og forbrugsstigernes trin ligger ved færdighed 0, 25 og 50, og hvert fag tilføjer ét mellemtrin ved 75 over dem, lært ved sin station (fortryllelsens er det Lysende reagens ved siden af de to amuletopskrifter på trin 25). Ingeniørkunstens to stanglektioner fortsætter stigen ved 75 og 125, så et nyt trin åbner, når dine niveauer stiger.\n\nGebyrerne er engangsbeløb og faste per trin: Starttrinnet er gratis, trinnet ved færdighed 25 koster {tier1} per opskrift, trinnet ved færdighed 50 {tier2}, og trinnene ved 75 og 125 over dem har deres egne gebyrer, vist ved siden af hver opskrift i tabellen. Du skal stå ved mesterens faktiske station for at træne, og en mobil station tæller aldrig. De almindelige feltopskrifter og de seks fremstillede landværktøjsopskrifter kræver slet ingen træning. Alle figurer kender dem fra starten.',
   'guide.professions.crucibleCollectionsBody':
-    'Hver af de elleve Digelsamlinger tilbyder bryst-, talje- og foddele i sin egen oprindelige rustning og rolleprofil. To dele aktiverer dens eneste sætbonus, selv før Perfektionering. Der er ingen bonus for tre dele. Hver genstand starter på genstandsniveau 35 og koster 3 Kerner af Den Sidste Flamme plus almindelige indsamlingsmaterialer af høj kvalitet, så et par koster seks kerner før det valgfri køb af en håndbog. Ingen Wyrmfaldskerne, dagligt mellemtrin eller Skaberens glød kræves til grundhåndværket. Ved trin fire hæver Perfektionering det primære egenskabsbudget til genstandsniveau 38. Perfektionering følger stadig sin egen ugentlige glød-fremgang, uafhængigt af at få og bære grundudstyret.\n\nDu kan bytte Perfektioneringstrin mellem to kopier fra samme samling ved den rette håndværksstation, med færdighed 125, mens du er i live, inaktiv og ude af kamp. Trinene byttes, aldrig duplikeres, og hver plads anvender sin egen Perfektioneret-egenskabsbonus. Byttet har ingen materialepris og ingen nedkøling. Begge kopier bindes til dig, og deres individuelle navne, fortryllelser og skabermærker bliver hos deres oprindelige genstande.',
+    'Hver af de elleve Digelsamlinger tilbyder bryst-, talje- og foddele i sin egen oprindelige rustning og rolleprofil. To dele aktiverer dens eneste sætbonus, selv før Perfektionering. Der er ingen bonus for tre dele. Hver genstand starter på genstandsniveau 35 og koster 3 Kerner af Den Sidste Flamme plus almindelige indsamlingsmaterialer af høj kvalitet, så et par koster seks kerner før det valgfri køb af en håndbog. Ingen Wyrmfaldskerne, dagligt mellemtrin eller Skaberens glød kræves til grundhåndværket. Ved trin fire hæver Perfektionering hele delen til genstandsniveau 41: dens primære egenskaber, vurderinger, rustning og Besværgelseskraft eller Helbredelseskraft vokser alle til det genstandsniveau. Perfektionering følger stadig sin egen ugentlige glød-fremgang, uafhængigt af at få og bære grundudstyret.\n\nDu kan bytte Perfektioneringstrin mellem to kopier fra samme samling ved den rette håndværksstation, med færdighed 125, mens du er i live, inaktiv og ude af kamp. Trinene byttes, aldrig duplikeres, og hver plads anvender sin egen Perfektioneret-egenskabsbonus. Byttet har ingen materialepris og ingen nedkøling. Begge kopier bindes til dig, og deres individuelle navne, fortryllelser og skabermærker bliver hos deres oprindelige genstande.',
   'guide.professions.curveBodyRetunedFishing':
     'Færdighedsgevinst følger én regel overalt, den firetilstands Mestringskurve. Hver {step} point færdighed er et trin, og hver opskrift vurderes efter, hvor den ligger i forhold til din: Ved eller over dit trin giver den fuld gevinst, ét trin under giver halv, to under en fjerdedel og tre eller flere under slet ingen.\n\nHåndværksvinduet maler dette direkte på opskriftslisten i de klassiske farver: orange for fuld gevinst, gul for reduceret, grøn for en dråbe og grå for ingen. Gevinster er deterministiske, aldrig et færdighedskast, så samme håndværk på samme trin flytter altid færdigheden med præcis samme beløb, og en opskrift, der bliver gul, er dit signal til at lære næste trin.\n\nIndsamling bruger samme kurve med samme trintrin, vurderet mod noden i stedet for en opskrift: Nemme noder bliver grå, når du passerer dem, og de rigere noder i senere zoner er det, der færdiggør en klatring. Fiskeri har sin egen tidsplan: 0,08 point per fangst under færdighed 50, 0,05 til 100, 0,04 til 150 og 0,03 til 200, hvor skrammelfangster ikke lærer noget fra 100 og frem.',
 
@@ -19613,7 +19621,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'En færdig topdel er ikke slutningen på dens historie. Dens ejer kan med 125 færdighed i faget, der fremstillede den, føre delen op gennem fire trin af Perfektionering. Hvert forsøg bruger én Skaberens glød, én Spaltet essens og én Prismaglasfatning og lykkes fire ud af fem gange. En misser koster materialerne og intet andet, delen skades eller sættes aldrig tilbage. Det første forsøg binder delen til den, der perfektionerer den, så en kopi til salg sælges, før arbejdet begynder. En Perfektioneret del har en egenskabsbonus over sin grunddel, og Perfektioneret er præcis det, den Lysende infusion venter på: Den ene fortryllelse, fortryllelsessiden kun markerer Perfektioneret, lander ikke på mindre.\n\nVandringen kan begynde ét trin inde. En mesterværksproc på et topfremstillede kan ikke færdiggøre delen en grad finere, for toppen er allerede øverst på stigen, så den giver i stedet forspringet: Delen kommer fra bænken ved første trin af Perfektionering, med tre trin tilbage i stedet for fire. Det er det samme kast og de samme odds, som Mesterværksafsnittet på hver fagside offentliggør, brugt på et trin i stedet for en kvalitet.',
   'guide.professions.perfectingHeading': 'Perfektionering og den orange forfremmelse',
   'guide.professions.promotionBody':
-    'Det sidste trin er den orange forfremmelse, og det er Skabelsesgerningens hele formål. Bring en Perfektioneret del og én Skabelsesgerning, en skrivemagers færdigheds-125-skrivelse, så forfremmes kopien til en legendarisk genstand med et navn, du selv vælger. Intet kast følger den: Forfremmelsen er deterministisk, egenskaberne ændres slet ikke, og det, der ændres, er navnet og farven. Gerningen kan handles, så skriveren og bæreren aldrig behøver være samme person, og familiens loft beholder sin ene ekstra linje: En figur bærer højst én legendarisk Mestersmedet-del blandt de to.',
+    'Det sidste trin er den orange forfremmelse, og det er Skabelsesgerningens hele formål. Bring en Perfektioneret del og én Skabelsesgerning, en skrivemagers færdigheds-125-skrivelse, så forfremmes kopien til en legendarisk genstand med et navn, du selv vælger. Intet kast følger den: Forfremmelsen er deterministisk, egenskaberne ændres slet ikke, og det, der ændres, er navnet og farven. Gerningen kan handles, så skriveren og bæreren aldrig behøver være samme person, og begge en figurs to Mestersmedet-dele må være navngivne legender.',
   'guide.professions.ringBody':
     'Hvert fag på ringen har loft på 125 færdighed: Våbensmedning, rustningssmedning, juvelkunst, skriftkunst, skrædderkunst, læderarbejde, madlavning, alkymi, ingeniørkunst og fortryllelse. Ved et loft bliver faget ved med at fungere, høster giver stadig udbytte, håndværk afsluttes stadig, og mesterværker kan stadig ske. Kun tallet holder op med at stige. Vælg et kort nedenfor for et fags fulde opskriftstabeller og tal.',
   'guide.professions.ringWaveNote':
@@ -19668,7 +19676,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Dine erhverv danner et hjul. Tilpas dig til et tilstødende par, og de to håndværk bliver store store, et håndværk på tværs af hjulet bliver en sjælden hobby, og resten ligger i dvale: deres viden bevares, men begrænset til fælles, indtil du tager dem op igen.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Et fartøj når sit første niveau ved {skill} færdigheder, og hvert niveau forbedrer, hvad det kan lave. Men et fartøj klatrer kun forbi sjældent arbejde, når det er en af ​​dine to hovedfag.',
-  'hudChrome.finder.lockoutWeekly': 'Ugentlig lockout på hver chef',
+  'hudChrome.finder.lockoutWeekly': 'Ugentlig byttespærring på hver boss',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (helbreder sine allierede)',
   'hudChrome.finder.mech.anvils_decree':
     "Ambolt's Decreet (tre hammerslag over hele raid, heles igennem)",
@@ -20430,7 +20438,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Brugbart udstyr med egenskaber, der passer til den valgte specialisering. Generelle belønninger vises også. Chancen for bytte beregnes ud fra hele byttetabellen.',
   'hudChrome.adventureGuide.raidTravel':
-    'Saml din raidgruppe, gennemgå kampene, og tjek din låsning, før I går ind.',
+    'Saml din raidgruppe, gennemgå kampene, og tjek din byttespærring, før I går ind.',
   'hudChrome.adventureGuide.reset': 'Ryd filtre',
   'hudChrome.adventureGuide.search': 'Søg efter eventyr',
   'hudChrome.adventureGuide.soloTravel': 'Et soloeventyr. Rejs til indgangen for at begynde.',
@@ -21559,7 +21567,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Ugens kontrakter',
   'hudChrome.guildHall.board.rewardLine': 'Belønning: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er bundet til dig.',
+    'Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er en valuta bundet til dig og fylder ikke i rygsækken.',
   'hudChrome.guildHall.board.stamp': 'Forseglet',
   'hudChrome.guildHall.board.weekProgress': 'Denne uge: {done} af {total} kontrakter fuldført',
   'hudChrome.guildHall.board.weekProgressAria': 'Kontrakter fuldført denne uge',
@@ -21576,7 +21584,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.contractDone.other':
     'Kontrakt fuldført: {contract}. Du modtager {count} lygtesegl.',
   'hudChrome.guildHall.contractsIntro':
-    'Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl går direkte til dine tasker, én gang om ugen.',
+    'Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl udbetales direkte til dig, én gang om ugen.',
   'hudChrome.guildHall.done': 'Fuldført denne uge',
   'hudChrome.guildHall.emptyBoard':
     'Tavlen bliver skrevet om. Kom tilbage efter den ugentlige nulstilling.',
@@ -25881,4 +25889,477 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.wocStore.subscription.tokenDescription':
     'En medlemskabspolet, du modtager i spillet. Indløs den til 30 dages medlemskab, eller byt den med andre spillere og sælg den i auktionshuset.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Skift til 12 måneder',
+  'hudChrome.auraEffect.riftKit.boneWall': 'En mur af knogler absorberer den skade, du tager.',
+  'hudChrome.auraEffect.riftKit.champion':
+    'Du vandt udfordringen: din skade mod rift-bossen er øget med {pct}%.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'Når bjælken er fuld, brister den inde i dig og forbliver fuld, og den river i dig hvert {pulse} sek, indtil du bliver renset. Tryk på Rens på den ekstra handlingsknap, og stå stille i {channel} sek for at vaske den væk.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Et Frossent Hjerte afkøler dig hvert sekund. Giv det videre til en allieret inden for {range} yd med den ekstra handlingsknap (ikke i de første {lock} sek, efter det når dig). Holder du det længere end {hold} sek, splintres det over alle.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Smedjehede {heat} af {max}: din skade er øget med {pct}%. Udlad den med den ekstra handlingsknap. Ved {max} hede brænder den dig for {burn}% af dit maksimale helbred hvert sekund.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'Udfordringen blev opgivet: den skade, Durgan gør mod dig, er øget med {pct}% i {seconds} sek.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'Riften nærer sin herre: al skade, den gør, er øget med {pct}%. Den får yderligere {per}% hvert {every} sek.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'Riften nærer sin herre: al skade, den gør, er øget med {pct}%, dens fulde styrke.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'En opgivet duel nærede hans foragt: al skade, Durgan gør, er øget med {pct}% resten af kampen. Hver opgivet duel lægger {per}% til, op til {max}%.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'Silke klæber til dig: du bevæger dig {pct}% langsommere i {seconds} sek. Zhyra springer på enhver, der rører hendes tråde, så træd forsigtigt over dem.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    'Du er knogler i {seconds} sek: dine besværgelser og angreb er væk, og kun knoglebjælken virker. Kløer de rejste tilføjede fjender, byg en mur om en allieret, eller brug Brist for at afslutte det med det samme hvor som helst fra (det rammer også Gravkalderen, når han er inden for rækkevidde).',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    'Din halvdel af rummet er knogler i {seconds} sek: kun du kan skade Gravskyggerne, og du kan ikke skade Gravkalderen. Kløer skyggerne, før halvdelene bytter, ellers heler hver tilbageværende skygge ham.',
+  'hudChrome.auraEffect.riftKit.tether':
+    'Lyn binder dig til et andet mål: du bevæger dig {pct}% langsommere. Kom mindst {yards} yd fra hinanden for at bryde båndet, ellers overbelastes det, når det slutter, og rammer jer begge.',
+  'hudChrome.boneForm.remaining': 'Kødet vender tilbage om {seconds} sek',
+  'hudChrome.boneForm.title': 'Skeletform',
+  'hudChrome.chatHints.cannotSwitch': 'Du kan ikke tale i {channel}-chatten lige nu.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, derefter {command}',
+  'hudChrome.chatHints.channelsTitle':
+    'Chatkanaler: start en besked med kommandoen, eller vælg en chatfane.',
+  'hudChrome.chatHints.firstSay':
+    'Tip: almindelige beskeder går til Sig, som kun spillere i nærheden ser. Start med /general for at tale i Generelt eller /p for at tale med din gruppe. Skriv /channels for hele listen.',
+  'hudChrome.chatHints.joinedGuild':
+    'Du har tilsluttet dig et laug. Start en besked med /gu for at tale med dit laug.',
+  'hudChrome.chatHints.joinedParty':
+    'Du har tilsluttet dig en gruppe. Start en besked med /p, eller brug chatfanen Gruppe, for at tale med din gruppe.',
+  'hudChrome.chatHints.switched': 'Taler nu i {channel}. Skriv /s for at gå tilbage til Sig.',
+  'hudChrome.chatHints.switchedSay': 'Taler nu i Sig (kun spillere i nærheden).',
+  'hudChrome.extraAction.label': 'Ekstra handling',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    'Knus dine egne knogler, og vend straks tilbage til din levende skikkelse, hvor som helst fra. Med Gravkalderen inden for {burstRange} yd gør bristet også {burstPct}% af hans maksimale helbred i skade; længere væk bryder det kun forbandelsen.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Kradser en rejst tilføjet fjende inden for {clawRange} yd (dit mål, ellers den nærmeste) for {clawPct}% af dens maksimale helbred. Med Ossenth som mål, eller ingen tilføjet fjende inden for rækkevidde, kradser den i stedet ham for {clawBossPct}% af hans maksimale helbred. {cooldown} sek nedkøling. Et skelets andre angreb gør ingen skade.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    'Rejs en mur af knogler omkring din valgte allierede inden for {wallRange} yd, eller den mest sårede: den absorberer skade svarende til {wallPct}% af den allieredes maksimale helbred i {wallSec} sek. {cooldown} sek nedkøling.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    'Kast det Frosne Hjerte til din valgte allierede inden for {passRange} yd, eller til den nærmeste allierede, hvis dit mål ikke er en. Er ingen allieret inden for rækkevidde, knuser det det nærmeste Frosne Ekko (begge brister), og er der heller intet ekko, slynger du det mod Kaelvyr: han lammes i {hurlStun} sek, tager {hurlPct}% af sit maksimale helbred i skade, og hjertet vender tilbage til dig {lodgeSec} sek senere. Det kan ikke kastes i de første {passLock} sek, efter det når dig. Hver aflevering gør det koldere for altid, og et hjerte, der holdes for længe, splintres over alle.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    'Hæld al din Smedjehede ud over Opsynsmanden som ét udbrud af ild: ved fuld hede gør det omtrent {heatSec} sek af din egen skade, mindre ved lavere hede. Kræver mindst {heatMin} hede. Heden stiger, mens du kæmper, og lægger op til {heatPct}% til din skade; ved {heatMax} brænder den dig for {burnPct}% af dit maksimale helbred hvert sekund.',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Kanalisér i {seconds} sek for at tømme din Afgrundskorruptions-bjælke, når du selv vil (den kræver mindst {purifyMin}). Den udvaskede korruption samler sig i en pøl, hvor du står, i {poolSec} sek og skader og korrumperer enhver i den, så vælg dit sted. Mens du kanaliserer, kan du ikke angribe eller kaste, og bevægelse eller at blive lammet bryder det. Bjælken fyldes af sig selv hele kampen, hurtigere i en pøl; når den er fuld, forbliver den fuld og brister inde i dig hvert {rupturePulse} sek, indtil du bruger Rens.',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Ekstra handlingsknap',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Transcendensens Ring',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Bruges til at sætte en juvel i dit Riftsmedede Bånd ved Kløftsmedjen',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Fuldfør rang {rank}-opgaven med Rift-kapløbet for Maelis for at optjene denne kerne.',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'Smed med en Båndramme ved Kløftsmedjen for at lave et {rank}-rangs Riftsmedet Bånd',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Hver brug koster også {min} til {max} Rift-Essens, efter juvelens rang',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    'Båndet beholder denne rammes mesterværksmærke og kvalitet. Et mesterværksmærke giver {value} Udholdenhed.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Smed med en Rift-kerne ved Kløftsmedjen for at lave et {rank}-rangs Riftsmedet Bånd',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'Indsættes i et Riftsmedet Bånd af {rank}-rang eller højere ved Kløftsmedjen',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'Indsættes i et S-rangs Riftsmedet Bånd ved Kløftsmedjen',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Rummer juveler op til rang {rank}',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'Passer også i et Riftbundet bånd for den samme bonus',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Passer i en hovedsokkel',
+  'hudChrome.itemTooltip.riftforgedGemRank': '{rank}-rangs Rift-juvel',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Passer i en sekundær sokkel',
+  'hudChrome.itemTooltip.riftforgedNeedsCore': 'Forbruger også {core} fra Riftbyggerens opgave.',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Én pr. karakter',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Juveler af D-rang og C-rang kan ikke blive {colour}',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Kræver Juvelkunst for at lære. Når det først er lært, virker det for altid.',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Brug: Lærer dig at omdanne en Rift-juvel til en {colour} juvel af samme rang ved Kløftsmedjen',
+  'hudChrome.itemTooltip.riftforgedRank': '{rank}-rangs Riftsmedet Bånd',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    'For at genskabe et mistet bånd af rang {rank}, bring denne kerne, en Båndramme og {fee} Rift-Essens til smedjen.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Udskift rammen på et eksisterende bånd for {fee} Rift-Essens. Både kvalitet og mesterværksmærke kommer fra den nye ramme.',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    'Båndet får {value} Udholdenhed, rummer juveler op til rang {cap} og beholder sine indsatte juveler',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Hæver dit Riftsmedede Bånd fra rang {from} til rang {to} ved Kløftsmedjen',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Bruges til at fjerne en juvel fra dit Riftsmedede Bånd ved Kløftsmedjen. Juvelen vender tilbage til dine tasker.',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Tom hovedsokkel',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Tom sekundær sokkel',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Hver omdannelse koster {min} til {max} Rift-Essens, efter juvelens rang',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Kombinér med {setting} ved Kløftsmedjen for at opgradere dit bånd til rang {rank}.',
+  'hudChrome.keybinds.extraAction': 'Ekstra handlingsknap',
+  'hudChrome.keybinds.extraAction2': 'Ekstra handlingsknap 2',
+  'hudChrome.keybinds.extraAction3': 'Ekstra handlingsknap 3',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'At genoplade {effect} kræver {material} x{count}, men dine eksemplarer er låst. Lås dem op i dine tasker.',
+  'hudChrome.raidLockout.helperEntry':
+    'Du har allerede denne turs byttespærring: du kan hjælpe og dele guldet, men du kaster ikke terninger om genstande.',
+  'hudChrome.riftDuel.countdown': 'Kamp om {seconds}',
+  'hudChrome.riftDuel.draw': 'Uafgjort!',
+  'hudChrome.riftDuel.fight': 'Kæmp!',
+  'hudChrome.riftDuel.hint':
+    'Vind duellen eller gør mere skade end din rival på {seconds} sek, og bliv ved med at bruge dine evner: hvis en af jer står passiv, bliver I begge Ydmyget, og Durgan bliver stærkere. Vinderen får Mesterens Raseri. Begge heles {heal}%, når den slutter.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} af {max} udholdenhed',
+  'hudChrome.riftDuel.thrown': 'Opgivet duel! Begge Ydmyget',
+  'hudChrome.riftDuel.timer': '{seconds} sek',
+  'hudChrome.riftDuel.winner': '{name} vinder!',
+  'hudChrome.riftDuel.winnerYou': 'Du vinder!',
+  'hudChrome.riftForge.band.buyBtn': 'Køb',
+  'hudChrome.riftForge.band.colour.amber': 'Ravgul',
+  'hudChrome.riftForge.band.colour.azure': 'Azurblå',
+  'hudChrome.riftForge.band.colour.crimson': 'Karmoisin',
+  'hudChrome.riftForge.band.colour.golden': 'Gylden',
+  'hudChrome.riftForge.band.colour.ivory': 'Elfenben',
+  'hudChrome.riftForge.band.colour.onyx': 'Onyx',
+  'hudChrome.riftForge.band.colour.verdant': 'Løvgrøn',
+  'hudChrome.riftForge.band.colour.violet': 'Violet',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Hver indsættelse bruger et Fatningsspænde, hver fjernelse et Frigørelsessegl.',
+  'hudChrome.riftForge.band.coreMissing': 'Rift-kerne: mangler. Spørg Maelis om din opgave.',
+  'hudChrome.riftForge.band.coreReady': 'Rift-kerne: klar',
+  'hudChrome.riftForge.band.done.buyPattern': 'Købte {name}.',
+  'hudChrome.riftForge.band.done.forge': 'Smedede dit Riftsmedede Bånd.',
+  'hudChrome.riftForge.band.done.insert': 'Indsatte {gem}.',
+  'hudChrome.riftForge.band.done.rankUp': 'Dit bånd er nu rang {rank}.',
+  'hudChrome.riftForge.band.done.reframe': 'Udskiftede din Båndramme.',
+  'hudChrome.riftForge.band.done.remove': 'Fjernede {gem}. Den er tilbage i dine tasker.',
+  'hudChrome.riftForge.band.done.transmute': 'Omdannede {gem} til {result}.',
+  'hudChrome.riftForge.band.forgeBtn': 'Smed bånd',
+  'hudChrome.riftForge.band.forgeIntro':
+    'Smed et Riftsmedet Bånd af en Rift-kerne og en Båndramme.',
+  'hudChrome.riftForge.band.frameCompare': 'Nuværende ramme: {old}. Erstatning: {next}.',
+  'hudChrome.riftForge.band.frameKeeps':
+    'Din rang, dine juveler og din fortryllelse bliver på båndet.',
+  'hudChrome.riftForge.band.frameMissing': 'Båndramme: mangler. Juvelkunstnere fremstiller den.',
+  'hudChrome.riftForge.band.frameOption': '{name}, taskeplads {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, taskeplads {slot}, mesterværk',
+  'hudChrome.riftForge.band.framePickAria': 'Båndramme der skal bruges',
+  'hudChrome.riftForge.band.gemCap': 'Rummer juveler op til rang {cap}',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.heading': 'Riftsmedet Bånd',
+  'hudChrome.riftForge.band.insertBtn': 'Indsæt',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} essens',
+  'hudChrome.riftForge.band.insertPickAria': 'Juvel der skal indsættes',
+  'hudChrome.riftForge.band.loseMark': 'Du mister mesterværksbonussen.',
+  'hudChrome.riftForge.band.loseQuality': 'Erstatningen har lavere kvalitet.',
+  'hudChrome.riftForge.band.markedFrame': '{quality} mesterværk (+{amount} Udholdenhed)',
+  'hudChrome.riftForge.band.noFittingGems': 'Ingen passende juveler i dine tasker',
+  'hudChrome.riftForge.band.patternKnown': 'Lært',
+  'hudChrome.riftForge.band.patternPrice': '{price} essens',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} Udholdenhed)',
+  'hudChrome.riftForge.band.rank': 'Rang {rank}',
+  'hudChrome.riftForge.band.rankMax': 'Højeste rang nået',
+  'hudChrome.riftForge.band.rankUpBtn': 'Stig i rang',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Stig til rang {rank}: kræver {core} og {setting}. Rummer juveler op til rang {cap}.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Den juvel kan ikke blive den farve.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Dine tasker er fulde.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Dit bånd kan endnu ikke rumme en juvel af den rang.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Du ejer allerede et Riftsmedet Bånd.',
+  'hudChrome.riftForge.band.reason.invalid': 'Smedjen kan ikke gøre det.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Dit bånd er allerede på sin højeste rang.',
+  'hudChrome.riftForge.band.reason.noBand': 'Dit Riftsmedede Bånd skal være i dine tasker.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Du skal bruge et Fatningsspænde.',
+  'hudChrome.riftForge.band.reason.noCore': 'Du skal bruge en Rift-kerne.',
+  'hudChrome.riftForge.band.reason.noFrame': 'Du skal bruge en Båndramme.',
+  'hudChrome.riftForge.band.reason.noGem': 'Du har ikke sådan en juvel.',
+  'hudChrome.riftForge.band.reason.noSetting': 'Du skal bruge Rift-fatningen til den næste rang.',
+  'hudChrome.riftForge.band.reason.noSigil': 'Du skal bruge et Frigørelsessegl.',
+  'hudChrome.riftForge.band.reason.notFound': 'Den genstand er ikke i dine tasker.',
+  'hudChrome.riftForge.band.reason.patternUnknown': 'Du har ikke lært det omdannelsesmønster.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Den sokkel er tom.',
+  'hudChrome.riftForge.band.reason.socketFull': 'Den sokkel har allerede en juvel.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Den juvel passer ikke i den sokkel.',
+  'hudChrome.riftForge.band.recover':
+    'Genskab rang {rank} med {core}, en Båndramme og {fee} Rift-Essens.',
+  'hudChrome.riftForge.band.reframeHeading': 'Udskift ramme',
+  'hudChrome.riftForge.band.removeBtn': 'Fjern ({fee} essens)',
+  'hudChrome.riftForge.band.replace': 'Udskift ramme ({fee} essens)',
+  'hudChrome.riftForge.band.shopHeading': 'Omdannelsesmønstre',
+  'hudChrome.riftForge.band.socketEmpty': 'Tom',
+  'hudChrome.riftForge.band.socketMain': 'Hovedsokkel',
+  'hudChrome.riftForge.band.socketSecondary': 'Sekundær sokkel',
+  'hudChrome.riftForge.band.transmuteBtn': 'Omdan',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Farve der skal omdannes til',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (mønster ikke lært)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} essens',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Juvel der skal omdannes',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteHeading': 'Omdan en juvel',
+  'hudChrome.riftForge.band.transmuteNone': 'Ingen Rift-juveler i dine tasker at omdanne.',
+  'hudChrome.treasureMap.followed': 'Du følger dette kort. Dets X ligger i {zone}.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    'Dit sidste begravede skattkammer er stadig åbent. Ryd det, eller vent {time} på, at det lukker, før du følger et andet kort.',
+  'hudChrome.treasureMap.inkMapGone': 'Du har ikke længere det skattekort.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Dette kort kan ikke forbedres yderligere.',
+  'hudChrome.treasureMap.inkNoMapRead': 'Læs først det skattekort, du vil tegne om.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Lagt til side ({count} i beholdning). Det omtegnede kort beholder ikke dette X.',
+  'hudChrome.treasureMap.inkShort': 'At tegne dette kort om kræver {inks} {item}.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Dit sidste begravede skattkammer er stadig åbent. Det lukker inden for {time}.',
+  'hudChrome.treasureMap.restWait':
+    'Du skal hvile dig i {time}, før du tager på endnu en skattejagt.',
+  'hudChrome.treasureMap.setAside': 'Du lagde dette kort til side. Dets X ligger stadig i {zone}.',
+  'hudChrome.treasureMap.switchWait': 'Du kan skifte til et andet skattekort om {time}.',
+  'hudChrome.tutorial.nextTipChat':
+    'Tryk på {key} for at chatte. Start en besked med /p til din gruppe eller /general til Generelt.',
+  'loading.tips.chat':
+    'Tip: start en chatbesked med /p til din gruppe, /general til Generelt eller /gu til dit laug. Skriv /channels for hele listen.',
+  'questUi.logs.treasureMapSwitched':
+    'Du lægger dit andet kort til side og følger {map}. X ligger et sted i {zone}. Du kan skifte kort igen om {time}.',
+  'entities.items.bezel_clasp.name': 'Fatningsspænde',
+  'entities.items.condensed_rift_core.name': 'Fortættet Rift-kerne',
+  'entities.items.pattern_rift_transmute_amber.name': 'Mønster: Omdan til Ravgul',
+  'entities.items.pattern_rift_transmute_azure.name': 'Mønster: Omdan til Azurblå',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Mønster: Omdan til Karmoisin',
+  'entities.items.pattern_rift_transmute_golden.name': 'Mønster: Omdan til Gylden',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Mønster: Omdan til Elfenben',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Mønster: Omdan til Onyx',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Mønster: Omdan til Løvgrøn',
+  'entities.items.pattern_rift_transmute_violet.name': 'Mønster: Omdan til Violet',
+  'entities.items.prismatic_rift_core.name': 'Prismatisk Rift-kerne',
+  'entities.items.releasing_sigil.name': 'Frigørelsessegl',
+  'entities.items.resonating_rift_core.name': 'Resonerende Rift-kerne',
+  'entities.items.rift_core.name': 'Rift-kerne',
+  'entities.items.rift_gem_amber.name': 'Ravgul Rift-Juvel',
+  'entities.items.rift_gem_amber_b.name': 'Uslebet ravgul Rift-Juvel',
+  'entities.items.rift_gem_amber_c.name': 'Uklar ravgul Rift-Juvel',
+  'entities.items.rift_gem_amber_d.name': 'Revnet ravgul Rift-Juvel',
+  'entities.items.rift_gem_amber_s.name': 'Enestående ravgul Rift-Juvel',
+  'entities.items.rift_gem_amber_ss.name': 'Storslået ravgul Rift-Juvel',
+  'entities.items.rift_gem_amber_sss.name': 'Transcendent ravgul Rift-Juvel',
+  'entities.items.rift_gem_azure_b.name': 'Uslebet azurblå Rift-Juvel',
+  'entities.items.rift_gem_azure_s.name': 'Enestående azurblå Rift-Juvel',
+  'entities.items.rift_gem_azure_ss.name': 'Storslået azurblå Rift-Juvel',
+  'entities.items.rift_gem_azure_sss.name': 'Transcendent azurblå Rift-Juvel',
+  'entities.items.rift_gem_crimson_b.name': 'Uslebet karmoisin Rift-Juvel',
+  'entities.items.rift_gem_crimson_s.name': 'Enestående karmoisin Rift-Juvel',
+  'entities.items.rift_gem_crimson_ss.name': 'Storslået karmoisin Rift-Juvel',
+  'entities.items.rift_gem_crimson_sss.name': 'Transcendent karmoisin Rift-Juvel',
+  'entities.items.rift_gem_golden.name': 'Gylden Rift-Juvel',
+  'entities.items.rift_gem_golden_b.name': 'Uslebet gylden Rift-Juvel',
+  'entities.items.rift_gem_golden_c.name': 'Uklar gylden Rift-Juvel',
+  'entities.items.rift_gem_golden_d.name': 'Revnet gylden Rift-Juvel',
+  'entities.items.rift_gem_golden_s.name': 'Enestående gylden Rift-Juvel',
+  'entities.items.rift_gem_golden_ss.name': 'Storslået gylden Rift-Juvel',
+  'entities.items.rift_gem_golden_sss.name': 'Transcendent gylden Rift-Juvel',
+  'entities.items.rift_gem_ivory.name': 'Elfenbenshvid Rift-Juvel',
+  'entities.items.rift_gem_ivory_b.name': 'Uslebet elfenbenshvid Rift-Juvel',
+  'entities.items.rift_gem_ivory_c.name': 'Uklar elfenbenshvid Rift-Juvel',
+  'entities.items.rift_gem_ivory_d.name': 'Revnet elfenbenshvid Rift-Juvel',
+  'entities.items.rift_gem_ivory_s.name': 'Enestående elfenbenshvid Rift-Juvel',
+  'entities.items.rift_gem_ivory_ss.name': 'Storslået elfenbenshvid Rift-Juvel',
+  'entities.items.rift_gem_ivory_sss.name': 'Transcendent elfenbenshvid Rift-Juvel',
+  'entities.items.rift_gem_onyx.name': 'Onyxsort Rift-Juvel',
+  'entities.items.rift_gem_onyx_b.name': 'Uslebet onyxsort Rift-Juvel',
+  'entities.items.rift_gem_onyx_c.name': 'Uklar onyxsort Rift-Juvel',
+  'entities.items.rift_gem_onyx_d.name': 'Revnet onyxsort Rift-Juvel',
+  'entities.items.rift_gem_onyx_s.name': 'Enestående onyxsort Rift-Juvel',
+  'entities.items.rift_gem_onyx_ss.name': 'Storslået onyxsort Rift-Juvel',
+  'entities.items.rift_gem_onyx_sss.name': 'Transcendent onyxsort Rift-Juvel',
+  'entities.items.rift_gem_verdant_b.name': 'Uslebet løvgrøn Rift-Juvel',
+  'entities.items.rift_gem_verdant_s.name': 'Enestående løvgrøn Rift-Juvel',
+  'entities.items.rift_gem_verdant_ss.name': 'Storslået løvgrøn Rift-Juvel',
+  'entities.items.rift_gem_verdant_sss.name': 'Transcendent løvgrøn Rift-Juvel',
+  'entities.items.rift_gem_violet.name': 'Violet Rift-Juvel',
+  'entities.items.rift_gem_violet_b.name': 'Uslebet violet Rift-Juvel',
+  'entities.items.rift_gem_violet_c.name': 'Uklar violet Rift-Juvel',
+  'entities.items.rift_gem_violet_d.name': 'Revnet violet Rift-Juvel',
+  'entities.items.rift_gem_violet_s.name': 'Enestående violet Rift-Juvel',
+  'entities.items.rift_gem_violet_ss.name': 'Storslået violet Rift-Juvel',
+  'entities.items.rift_gem_violet_sss.name': 'Transcendent violet Rift-Juvel',
+  'entities.items.rift_setting_a.name': 'Rift-fatning: Rang A',
+  'entities.items.rift_setting_b.name': 'Rift-fatning: Rang B',
+  'entities.items.rift_setting_s.name': 'Rift-fatning: Rang S',
+  'entities.items.riftforged_band.name': 'Riftsmedet Bånd',
+  'entities.items.riftforged_band_frame.name': 'Båndramme',
+  'entities.letters.rift_gems_returned.body':
+    'Dine tasker var fulde, da du skilte dig af med dit Riftsmedede Bånd, så ravnene har båret dets juveler hertil i stedet. Skaf lidt plads, og hent dem fra en hvilken som helst ravnesøjle.\n\n- Ravneposten',
+  'entities.letters.rift_gems_returned.sender': 'Ravneposten',
+  'entities.letters.rift_gems_returned.subject': 'Dine Rift-juveler',
+  'entities.letters.rift_spoils.body':
+    'Dine tasker var fulde, da din gruppe gjorde krav på riften, så ravnene har båret dit bytte hertil i stedet. Skaf lidt plads, og hent det fra en hvilken som helst ravnesøjle.\n\n- Ravneposten',
+  'entities.letters.rift_spoils.sender': 'Ravneposten',
+  'entities.letters.rift_spoils.subject': 'Riftens bytte',
+  'entities.mobs.rift_grave_shade.name': 'Gravskygge',
+  'entities.mobs.rift_void_reflection_druid.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_mage.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_priest.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Tomrumsspejling',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Tomrumsspejling',
+  'entities.quests.q_band_beyond.completion':
+    'Du hørte dem også? Denne Resonerende Rift-kerne bærer deres ekko. Bring en Rift-fatning af rang A fra en skriver og dit bånd til smedjen.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Vind et Rift-kapløb af rang A',
+  'entities.quests.q_band_beyond.text':
+    'Før hørte jeg Mågehavns klokker i hvert brud. Nu hører jeg klokker fra steder, jeg aldrig har set. Vær den første til at forsegle en Rift af rang A. Bring den lyd tilbage til Vagteng.',
+  'entities.quests.q_band_beyond.title': 'Hinsides Sløret',
+  'entities.quests.q_band_fracture.completion':
+    'Sådan, stadig varm. En juvelkunstner kan lave en Båndramme til dig. Bring den og denne Rift-kerne til min smedje, så giver vi den gnist et hjem.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Vind et Rift-kapløb af rang C',
+  'entities.quests.q_band_fracture.text':
+    'Hold din hånd over ambolten, {playerName}. Mærker du trækket? Et brud efterlader lidt af sig selv, når det forsegles. Vind kapløbet om at lukke en Rift af rang C, så fanger jeg den sidste gnist til dig her på Vagteng.',
+  'entities.quests.q_band_fracture.title': 'En Revne i Virkeligheden',
+  'entities.quests.q_band_heart.completion':
+    'Se ind i denne Prismatiske Rift-kerne. Det er vores eng derinde. Smed den ind i dit bånd med en Rift-fatning af rang S fra en skriver. Hvor du end går hen, vil Riftvandring bringe dig tilbage til os.',
+  'entities.quests.q_band_heart.objectives.0.label': 'Vind et Rift-kapløb af rang S',
+  'entities.quests.q_band_heart.text':
+    'Der er ét sidste trick, jeg kan lære dig. Hvert brud, du har forseglet, husker vejen hjem. Vind et Rift-kapløb af rang S, så viser jeg dig, hvordan du følger den.',
+  'entities.quests.q_band_heart.title': 'Riftens Hjerte',
+  'entities.quests.q_band_recover_a.completion':
+    'Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 15 Rift-Essens.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Vind et Rift-kapløb af rang A',
+  'entities.quests.q_band_recover_a.text':
+    'Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang A for at genantænde dets kerne. Bring en ny Båndramme og 15 Rift-Essens til min smedje. Din erstatning bliver rang A, med tomme sokler og ingen fortryllelse.',
+  'entities.quests.q_band_recover_a.title': 'Det Som Gik Tabt',
+  'entities.quests.q_band_recover_b.completion':
+    'Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 10 Rift-Essens.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Vind et Rift-kapløb af rang B',
+  'entities.quests.q_band_recover_b.text':
+    'Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang B for at genantænde dets kerne. Bring en ny Båndramme og 10 Rift-Essens til min smedje. Din erstatning bliver rang B, med tomme sokler og ingen fortryllelse.',
+  'entities.quests.q_band_recover_b.title': 'Det Som Gik Tabt',
+  'entities.quests.q_band_recover_c.completion':
+    'Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 5 Rift-Essens.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Vind et Rift-kapløb af rang C',
+  'entities.quests.q_band_recover_c.text':
+    'Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang C for at genantænde dets kerne. Bring en ny Båndramme og 5 Rift-Essens til min smedje. Din erstatning bliver rang C, med tomme sokler og ingen fortryllelse.',
+  'entities.quests.q_band_recover_c.title': 'Det Som Gik Tabt',
+  'entities.quests.q_band_recover_s.completion':
+    'Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 20 Rift-Essens.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Vind et Rift-kapløb af rang S',
+  'entities.quests.q_band_recover_s.text':
+    'Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang S for at genantænde dets kerne. Bring en ny Båndramme og 20 Rift-Essens til min smedje. Din erstatning bliver rang S, med tomme sokler og ingen fortryllelse.',
+  'entities.quests.q_band_recover_s.title': 'Det Som Gik Tabt',
+  'entities.quests.q_band_tempered.completion':
+    'En ren forsegling, {playerName}. Sæt denne Fortættede Rift-kerne ind i dit bånd med en Rift-fatning af rang B fra en skriver. Dine juveler kan blive, hvor de er.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Vind et Rift-kapløb af rang B',
+  'entities.quests.q_band_tempered.text':
+    'Ser du den hårfine revne i metallet? En stærkere kerne kan trække de kanter sammen. Vind et Rift-kapløb af rang B, og kom så tilbage, mens ambolten stadig summer.',
+  'entities.quests.q_band_tempered.title': 'Hærdet af Riften',
+  'guide.gear.masterwroughtBody':
+    'Det fineste fremstillede udstyr bærer et gyldent mærke, Unik udrustning: mestersmedet, i sit værktøjstip. Disse stykker er toppen af håndværkserhvervene, lavet af mesterhåndværkere af sjældne materialer og handlet frit på det åbne marked, og de står side om side med skattene fra de dybeste fangehuller. Mærket er én fælles familieregel: en karakter kan højst bære to mestersmedede stykker ad gangen, uanset hvilke håndværk de kommer fra, så vælg de to pladser, hvor de tjener din opbygning bedst.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    'Rediger rammer løsner også den ekstra handlingsknap, den ene store knap, en bosskamp kan give dig til en enkelt opgave (som at vaske en dødbringende forbandelse af); den dukker kun op over din castbjælke, mens kampen giver den, og bærer sin navnemærkat, mens den er løs, så du kan placere den, hvor dine hænder allerede er, før kampen starter.',
+  'riftwalk.description':
+    'Kast Riftvandring for at vende tilbage til Kløftsmedjen på Vagteng på Fjernkysten. Behold båndet udrustet, og hold dig uden for kamp. 10 sek kast. 15 min nedkøling.',
+  'riftwalk.name': 'Riftvandring',
+  'sim.rift.bandForged': 'Rift-bånd smedet: {name}.',
+  'sim.rift.bandGemInserted': 'Rift-juvel indsat i {name}: {gem}.',
+  'sim.rift.bandGemRemoved': 'Rift-juvel fjernet fra {name}: {gem}.',
+  'sim.rift.bandGemTransmuted': 'Rift-juvel omdannet: {gem} til {result}.',
+  'sim.rift.bandPatternBought': 'Rift-mønster købt: {name}.',
+  'sim.rift.bandPatternLearned': 'Rift-omdannelsesmønster lært: {name}.',
+  'sim.rift.bandRankUp': 'Rift-bånd steget i rang: {name} er nu rang {rank}.',
+  'sim.rift.kit.log.corruptionMarked':
+    'Afgrundskorruption siver ind i dig. Rens den, før den brister!',
+  'sim.rift.kit.log.corruptionRupture':
+    'Afgrunden brister inde i dig! Rens nu, ellers bliver den ved med at rive i dig.',
+  'sim.rift.kit.log.duelDraw': 'Udfordringen ender uafgjort.',
+  'sim.rift.kit.log.duelSolo':
+    'Riftkløvers Udfordring kræver to spillere i rummet. Alene slipper du for duellen.',
+  'sim.rift.kit.log.duelThrown':
+    'En opgivet duel! I er begge Ydmyget, og Durgan bliver foragtfuld.',
+  'sim.rift.kit.log.duelWon': 'Du vinder udfordringen! Mesterens Raseri brænder i dig.',
+  'sim.rift.kit.log.heartCarried':
+    'Et Frossent Hjerte banker i dit bryst. Giv det videre, før det splintres!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Din spejling træder ud af tomrummet ved siden af dig. Den tager halv skade fra dig: byt mål med dine allierede!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Din spejling træder ud af tomrummet ved siden af dig. Slå den ned, før den falder sammen ind i dig!',
+  'sim.rift.kit.log.shadesMend': 'Gravskyggerne synker ind i Ossenth og heler hans knogler.',
+  'sim.rift.kit.log.skeletonCursed':
+    'Dit kød falder af. Brug din knoglebjælke: Klo de tilføjede fjender, byg en mur om en allieret, eller Brist mod ham.',
+  'sim.rift.kit.log.softEnrage': 'Riften nærer sin herre. Riftraseriet vokser!',
+  'sim.rift.kit.name.ambush': 'Loftsbaghold',
+  'sim.rift.kit.name.ambushSplash': 'Giftstænk',
+  'sim.rift.kit.name.boneBurst': 'Brist',
+  'sim.rift.kit.name.boneClaw': 'Klo',
+  'sim.rift.kit.name.boneWall': 'Knoglemur',
+  'sim.rift.kit.name.champion': 'Mesterens Raseri',
+  'sim.rift.kit.name.charge': 'Riftkløverens Stormløb',
+  'sim.rift.kit.name.corruption': 'Afgrundskorruption',
+  'sim.rift.kit.name.corruptionDetonate': 'Afgrundsbrist',
+  'sim.rift.kit.name.corruptionPool': 'Korrumperet Pøl',
+  'sim.rift.kit.name.dazed': 'Omtumlet',
+  'sim.rift.kit.name.discharge': 'Hedeudladning',
+  'sim.rift.kit.name.divide': 'Gravdeling',
+  'sim.rift.kit.name.divideSkeleton': 'Rastløse Knogler',
+  'sim.rift.kit.name.duel': 'Riftkløvers Udfordring',
+  'sim.rift.kit.name.echo': 'Frossent Ekko',
+  'sim.rift.kit.name.emberRain': 'Askehagl',
+  'sim.rift.kit.name.eruption': 'Smedjeudbrud',
+  'sim.rift.kit.name.forgeBlast': 'Smedjestød',
+  'sim.rift.kit.name.heart': 'Frossent Hjerte',
+  'sim.rift.kit.name.heartHurl': 'Slynget Hjerte',
+  'sim.rift.kit.name.heartPass': 'Giv Hjertet Videre',
+  'sim.rift.kit.name.heartShatter': 'Hjertesplint',
+  'sim.rift.kit.name.heat': 'Smedjehede',
+  'sim.rift.kit.name.humbled': 'Ydmyget',
+  'sim.rift.kit.name.overheat': 'Overophedet',
+  'sim.rift.kit.name.pounce': 'Silkespring',
+  'sim.rift.kit.name.purify': 'Rens',
+  'sim.rift.kit.name.reflectionBlow': 'Spejlet Slag',
+  'sim.rift.kit.name.reflectionCollapse': 'Kollapsende Spejling',
+  'sim.rift.kit.name.rimeBreath': 'Rimånde',
+  'sim.rift.kit.name.rimeNova': 'Rimnova',
+  'sim.rift.kit.name.scorn': 'Durgans Foragt',
+  'sim.rift.kit.name.selfMirror': 'Selvets Spejl',
+  'sim.rift.kit.name.skeleton': 'Skeletforbandelse',
+  'sim.rift.kit.name.skyStrike': 'Himmelfald',
+  'sim.rift.kit.name.softEnrage': 'Riftraseri',
+  'sim.rift.kit.name.tentacle': 'Afgrundssvirp',
+  'sim.rift.kit.name.tether': 'Lynbånd',
+  'sim.rift.kit.name.tetherOverload': 'Båndoverbelastning',
+  'sim.rift.kit.name.threads': 'Silkesnare',
+  'sim.rift.kit.name.undertowWave': 'Brydende Bølge',
+  'sim.rift.kit.name.voidShards': 'Tomrumsskår',
+  'sim.rift.kit.reflectionOf': 'Spejling af {name}',
+  'sim.rift.kit.yell.arcaneReflections': 'Se tomrummet i dig selv i øjnene.',
+  'sim.rift.kit.yell.bruteChampion': 'Ha! En værdig mester. Kom så!',
+  'sim.rift.kit.yell.bruteCharge': 'Ingen steder at flygte hen!',
+  'sim.rift.kit.yell.bruteDazed': 'Graah! Mit hoved!',
+  'sim.rift.kit.yell.bruteDuel': 'I to! Kæmp for min fornøjelse!',
+  'sim.rift.kit.yell.bruteScorn': 'Kujoner! I spilder min tid.',
+  'sim.rift.kit.yell.bruteSolo': 'Kun én af jer? Ingen at sætte dig op imod. Skam.',
+  'sim.rift.kit.yell.emberEruption': 'Smedjegulvet brister!',
+  'sim.rift.kit.yell.emberRain': 'I ly, eller brænd!',
+  'sim.rift.kit.yell.frostHeart': 'Bær mit hjerte, hvis du kan tåle kulden.',
+  'sim.rift.kit.yell.necroDivide': 'Halvdelen af jer tilhører allerede mig.',
+  'sim.rift.kit.yell.necroSkeleton': 'Kast det trættende kød.',
+  'sim.rift.kit.yell.stormTether': 'Bundet af stormen!',
+  'sim.rift.kit.yell.tideCorruption': 'Afgrunden gærer i dig.',
+  'sim.rift.kit.yell.tideUndertow': 'Dybet trækker dig hjem!',
+  'sim.rift.kit.yell.venomAmbush': 'Kig op, små fluer.',
+  'sim.rift.kit.yell.venomThreads': 'Pas på silken.',
+  'sim.rift.riftOccupancyFull': 'Denne rift kan kun rumme fem eventyrere ad gangen.',
+  'sim.rift.spoilsMailed':
+    'Dine tasker var fulde, så ravnene bar dit rift-bytte til din postkasse.',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Dybgabets Tentakel',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, Tomrumsseeren',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Riftkløver',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Askens Opsynsmand',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, den Rimbundne',
+  'worldContent.riftBossAliases.rift_boss_necro': 'Ossenth, Gravkalderen',
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Stormkalder',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, Dybgabet',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, Silkemoderen',
 };

@@ -5,7 +5,13 @@
 import { ZONES, zoneAt } from '../data';
 import type { SimContext } from '../sim_context';
 import type { RiftTier } from '../types';
-import { RIFT_PORTAL_RETRY_DELAY, RIFT_TIER_INFO, restoreNaturalRiftPortal } from './portals';
+import {
+  newestRiftEventPerZone,
+  RIFT_PORTAL_RETRY_DELAY,
+  RIFT_TIER_INFO,
+  restoreNaturalRiftPortal,
+} from './portals';
+import { riftZoneRollsTier } from './rank_floors';
 import { generateRiftPlan } from './rift_gen';
 import type {
   RiftAssetPipelineState,
@@ -56,13 +62,28 @@ function finite(value: unknown, fallback = 0): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
 
+/** At most MAX_SAVED_EVENTS, always keeping every still-open event (its portal
+ * must survive a restart) and each zone's newest event (its cadence anchor),
+ * then the most recent of the rest, in their original order. A plain
+ * newest-N slice could drop an open portal once fast floor refills pile up
+ * completions inside one portal lifetime. */
+function eventsToSave(events: readonly RiftEvent[]): readonly RiftEvent[] {
+  if (events.length <= MAX_SAVED_EVENTS) return events;
+  const keep = newestRiftEventPerZone(events);
+  for (const event of events) {
+    if (event.status === 'open' || event.status === 'active') keep.add(event);
+  }
+  for (let i = events.length - 1; i >= 0 && keep.size < MAX_SAVED_EVENTS; i--) keep.add(events[i]);
+  return events.filter((event) => keep.has(event));
+}
+
 export function serializeRiftWorldState(ctx: SimContext, nowMs: number): RiftWorldStateV1 {
   return {
     version: 1,
     savedAtMs: nowMs,
     spawnCount: ctx.riftPortalSpawnCount,
     nextPortalAtMs: nowMs + Math.max(0, ctx.riftPortalNextAt - ctx.time) * 1000,
-    events: ctx.riftEvents.slice(-MAX_SAVED_EVENTS).map((event) => ({
+    events: eventsToSave(ctx.riftEvents).map((event) => ({
       eventId: event.eventId,
       ordinal: event.ordinal,
       status: event.status,
@@ -151,7 +172,18 @@ export function loadRiftWorldState(ctx: SimContext, input: unknown, nowMs: numbe
       : null;
     const expired = finite(raw.expiresAtMs) <= nowMs;
     let status = raw.status;
-    if ((status === 'open' || status === 'active') && expired) status = 'collapsed';
+    // A still-open event whose rank its zone can no longer roll (the zone's
+    // riftTierWeights were retuned since the save) is retired quietly at boot,
+    // closing now, so the rank floors and the zone's new weights take over at
+    // once instead of after the old portal's remaining lifetime. Nobody is
+    // inside after a restart (instances are never saved), so no run is cut.
+    const savedZone = ZONES.find((candidate) => candidate.id === raw.zoneId);
+    const retired =
+      (status === 'open' || status === 'active') &&
+      !expired &&
+      savedZone !== undefined &&
+      !riftZoneRollsTier(savedZone, raw.tier);
+    if ((status === 'open' || status === 'active') && (expired || retired)) status = 'collapsed';
     else if (status === 'active') status = 'open';
     const tier = raw.tier;
     const upgradeHash = validatedUpgrade ? riftUpgradeHash(validatedUpgrade) : null;
@@ -167,7 +199,9 @@ export function loadRiftWorldState(ctx: SimContext, input: unknown, nowMs: numbe
       seed: Math.max(1, Math.round(raw.seed)) >>> 0,
       baseLevel: RIFT_TIER_INFO[tier].baseLevel,
       openedAt: ctx.time - Math.max(0, nowMs - finite(raw.openedAtMs, nowMs)) / 1000,
-      expiresAt: ctx.time + Math.max(0, finite(raw.expiresAtMs, nowMs) - nowMs) / 1000,
+      expiresAt: retired
+        ? ctx.time
+        : ctx.time + Math.max(0, finite(raw.expiresAtMs, nowMs) - nowMs) / 1000,
       position: { x: raw.position.x, z: raw.position.z },
       contentId:
         validatedUpgrade && upgradeHash

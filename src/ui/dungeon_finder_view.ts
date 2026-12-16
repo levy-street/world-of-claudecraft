@@ -569,25 +569,16 @@ export function buildDungeonFinderView(input: DungeonFinderViewInput): DungeonFi
     if (!activity) continue;
     const applied = applications.some((application) => application.listingId === listing.id);
     const mine = info.myListing?.id === listing.id;
-    const locked = lockoutMinutesFor(activity, input.lockouts) > 0;
     // Hide a listing for the group I am ALREADY part of, whether I lead it
     // (mine) or I am one of the leader's party members browsing the same
     // board (matched by leader name: the board carries no member pids).
     const alreadyInGroup =
       mine || (input.partyLeaderName !== null && listing.leaderName === input.partyLeaderName);
     if (alreadyInGroup) continue;
-    // Issue #2030: a listing for a dungeon/raid I am currently locked out of
-    // is not something I can usefully apply to, and showing it invites a
-    // player to join a group only to discover the lockout at the door. Hide
-    // it from the browse list. A listing I have already applied to stays
-    // visible even while locked out, so its row (and withdraw control) keep
-    // existing: otherwise a pending application could never be withdrawn
-    // once the lockout landed. My OWN listing no longer reaches this filter
-    // (the issue-2031 alreadyInGroup skip above hides it from browse
-    // entirely); a locked-out leader keeps managing theirs through the
-    // separate `myListing` panel, which no lockout ever filters. The `!mine`
-    // guard stays as belt and braces should the skip above ever narrow.
-    if (!applied && !mine && locked) continue;
+    // Issue #2030 once hid listings for an activity I hold the loot lockout
+    // for, so nobody found out about it at the door. No lockout bars the door
+    // any more (src/sim/loot/locked_helper_loot.ts): a locked player joins as
+    // a helper, so the listing stays visible for the group that wants one.
     const blocked = blockReasonFor(activity, level);
     const guildLocked =
       listing.tags.includes(FINDER_GUILD_TAG) &&

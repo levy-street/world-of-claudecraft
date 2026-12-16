@@ -1,3 +1,4 @@
+import type { ChatItemLink } from './chat_item_link';
 import type { CourierAccountExchange, CourierBankExchange } from './courier';
 import { cloneItemProvenance, type ItemTrackedKind } from './item_provenance';
 import { cloneLootQuality, type LootQualityDescriptor } from './loot_quality/types';
@@ -228,6 +229,7 @@ export const TOOL_RECHARGE_CAST_ID = 'tool_recharge';
 // harvest_admission.ts) is the frozen duration; professions/
 // corpse_harvest_session.ts owns the whole session.
 export const CORPSE_HARVEST_CAST_ID = 'corpse_harvest';
+export const RIFTWALK_CAST_ID = 'riftwalk';
 export const ALLIED_HEARTHSTONE_CAST_ID = 'allied_hearthstone';
 // The trash engine's G3 use (TrashKitDef.usable, mob/trash_kit/
 // encounter_use.ts): every usable body's cast id starts with this prefix, so
@@ -255,6 +257,7 @@ export function isNonSpellCast(castId: string | null): boolean {
     castId === SUNDER_CAST_ID ||
     castId === TOOL_RECHARGE_CAST_ID ||
     castId === CORPSE_HARVEST_CAST_ID ||
+    castId === RIFTWALK_CAST_ID ||
     castId === ALLIED_HEARTHSTONE_CAST_ID ||
     isKitUseCast(castId)
   );
@@ -426,6 +429,7 @@ export interface MobChaseRoute {
 }
 
 export type AuraKind =
+  | 'voidsong_echo'
   | 'dot'
   | 'doctrine'
   | 'slow_fall'
@@ -1367,6 +1371,14 @@ interface BaseItemDef {
   // worn, at most one of them with effective legendary quality
   // (src/sim/equipment_rules.ts masterwroughtConflictSlot).
   masterwrought?: boolean;
+  /** A Riftforged Band transmute pattern (content/rift/band_items.ts): using
+   *  the item teaches the transmute into this gem colour
+   *  (rift/riftforged_band.ts riftTransmuteKnownKey). */
+  teachesRiftTransmute?: string;
+  /** A slotless item that still takes the permanent loot-quality roll when it
+   *  first enters the world (the Band Frame, whose tier passes to the band it
+   *  forges; loot_quality/core.ts isEligibleLootQualityItem). */
+  lootQualityCarrier?: true;
 }
 
 // Item-set bonuses (classic "tier set" style). Flat effects fold into
@@ -1935,6 +1947,15 @@ export interface ItemInstancePayload {
    *  good. Additive and JSONB-safe: an absent or expired window is an
    *  ordinary soulbound copy. */
   partyTrade?: { untilMs: number; eligible: string[]; eligibleIds?: number[] };
+  /** The Riftforged Band's per-copy state (rift/riftforged_band.ts): its rank,
+   *  four sockets (two main, two secondary; a gem item id or null) and the
+   *  Frame's masterwork mark. `rolled.stats` is rebuilt from this record and
+   *  the copy's lootQuality tier, never trusted from JSONB or the wire. */
+  riftBand?: {
+    rank: RiftTier;
+    gems: (string | null)[];
+    masterwork?: true;
+  };
   /** Long-term Rift gear progression. `rolled.stats` is the authoritative
    * aggregate consumed by recalcPlayerStats (the band's whole stat line plus
    * its gem ratings); this record is the bounded input it is rebuilt from
@@ -2000,6 +2021,12 @@ export function cloneItemInstancePayload(src: ItemInstancePayload): ItemInstance
       ...(src.rift.baseStats && { baseStats: { ...src.rift.baseStats } }),
       ...(src.rift.enchant && { enchant: { ...src.rift.enchant } }),
       ...(Array.isArray(src.rift.gems) ? { gems: [...src.rift.gems] } : {}),
+    };
+  }
+  if (src.riftBand && typeof src.riftBand === 'object') {
+    instance.riftBand = {
+      ...src.riftBand,
+      ...(Array.isArray(src.riftBand.gems) ? { gems: [...src.riftBand.gems] } : {}),
     };
   }
   if (src.partyTrade) {
@@ -8321,6 +8348,13 @@ export interface Entity extends ClientMirroredEntityFields {
   lootable: boolean;
   loot: CorpseLoot | null;
   lootRecipientIds?: number[];
+  /** Kill-time locked-out helpers (loot/locked_helper_loot.ts): participants who
+   *  already held this run's lockout, barred from the corpse's shared and
+   *  passed-on slots (FFA included). Unset when nobody was a helper. */
+  lootHelperIds?: number[];
+  /** True when this kill pays its helpers (the lockout-stamping kill with an
+   *  eligible player in it): only then do they share the corpse's gold. */
+  lootHelpersPaid?: boolean;
   /** Runtime-only stable identity for a soulbound drop's party-trade window.
    *  Captured synchronously when loot rolls, so a later disconnect cannot
    *  erase a kill-eligible character from the copy's transfer group. */
@@ -8543,6 +8577,26 @@ export interface Entity extends ClientMirroredEntityFields {
   // list are live on THIS spawn (C=1, B=2, A=3, S=4; rift/ranks.ts). Undefined
   // (every non-rift mob, and rift trash) suppresses nothing.
   riftMechanicLimit?: number;
+  // Ranked-rift boss kits (rift/rift_boss_kit/). All server-local: never on a
+  // snapshot or in a save. riftKitBoss marks the boss while his kit runs;
+  // riftKitHold freezes a mob's AI (a boss mid-mechanic, a Tholaris
+  // reflection the kit drives); riftKitReflectionOf marks a Tholaris
+  // reflection with the id of the player it copies; riftKitDuel marks a
+  // player locked in Durgan's ring with the instance id.
+  riftKitBoss?: boolean;
+  riftKitHold?: boolean;
+  riftKitReflectionOf?: number;
+  riftKitDuel?: number;
+  // Phase 2 (same rules: server-local). riftKitShade marks an Ossenth Grave
+  // Shade with its boss entity id; riftKitForm marks a player in skeleton form
+  // ('curse' = the Skeletal Curse, 'divide' = a Grave Divide skeleton).
+  riftKitShade?: number;
+  riftKitForm?: 'curse' | 'divide';
+  // riftKitLift: yards a kit holds this body ABOVE its floor (Zhyra on the
+  // ceiling). liftRiftEntities stands rift mobs on the raised tier each tick
+  // with an absolute Y, so the lift rides on top of that tier instead of being
+  // flattened back onto it.
+  riftKitLift?: number;
   // Mechanic spacing: the minimum gap in seconds between two boss mechanic fires
   // on THIS spawn, so mechanics never land on top of each other
   // (mob/mechanic_spacing.ts), AND the switch that turns the instant AoEs into
@@ -9775,7 +9829,14 @@ export type SimEvent = { pid?: number } & (
   /** World quest reward items that did not fit in the bags and were posted to
    *  the Ravenpost instead (src/sim/world_quest_reward_mail.ts). Ids only. */
   | { type: 'worldQuestRewardMailed'; itemIds: string[] }
-  | { type: 'treasureMapRead'; rarity: TreasureMapRarity; siteId: string; fresh: boolean }
+  | {
+      type: 'treasureMapRead';
+      rarity: TreasureMapRarity;
+      siteId: string;
+      fresh: boolean;
+      /** Another map was set aside for this one, which started the switch timer. */
+      switched?: true;
+    }
   | { type: 'treasureMapUpgraded'; rarity: TreasureMapRarity; inks: number }
   | { type: 'treasureVaultOpened'; rarity: TreasureMapRarity }
   /** Server-only durable settlement input, never forwarded to clients. */
@@ -9880,7 +9941,10 @@ export type SimEvent = { pid?: number } & (
       // tool-out cue (audio.gatherCast in src/game/audio.ts) instead of one
       // flat sound for every profession. Every other cast omits it.
       gatherNodeType?: GatherNodeType;
+      // Only Riftwalk sends these (at most four socketed gem ids).
+      riftGems?: string[];
     }
+  | { type: 'riftwalkArrival'; entityId: number; x: number; z: number; riftGems: string[] }
   | { type: 'castStop'; entityId: number; success: boolean }
   | { type: 'comboPoint'; points: number }
   // Classic-era death recap: killerId names the entity (by id, so the client
@@ -10002,6 +10066,10 @@ export type SimEvent = { pid?: number } & (
       // yells never carry one.
       fromTitle?: string;
       text: string;
+      // Exact-copy item links (src/sim/chat_item_link.ts): one public link
+      // view per `[[i:id@ref]]` token the sim resolved against the SENDER's
+      // own bags and worn gear. Absent when the line links no held copy.
+      itemLinks?: ChatItemLink[];
       channel?:
         | 'say'
         | 'yell'
@@ -10748,6 +10816,10 @@ export type SimEvent = { pid?: number } & (
         | 'already_full'
         | 'tool_capped'
         | 'insufficient_materials'
+        // Recharge only: the raw held count would pay the price but the owner
+        // locked those copies (item_lock.ts), so none of them may be spent.
+        // Carries materialItemId/count like insufficient_materials.
+        | 'locked'
         | 'busy'
         // Historical: shared action throttle retired in Craft Cast System Phase 5.
         | 'throttled';
@@ -11090,6 +11162,20 @@ export type SimEvent = { pid?: number } & (
       /** The gem a socket destroyed to make room (sockets are replaceable). */
       replacedGem?: string;
     }
+  // The Riftforged Band Forge outcome (rift/riftforged_forge.ts), personal.
+  // The field set is RiftBandForgeResult (rift/riftforged_forge_types.ts),
+  // inlined here as plain types so this union stays import-free.
+  | {
+      type: 'riftBandForgeResult';
+      pid: number;
+      ok: boolean;
+      op: 'forge' | 'reframe' | 'insert' | 'remove' | 'rankUp' | 'transmute' | 'buyPattern';
+      reason?: string;
+      essenceSpent?: number;
+      gemId?: string;
+      resultItemId?: string;
+      rank?: string;
+    }
   // Gather-node harvest outcome (#1729): a successful resource harvest emits
   // this so the client can play a gathering audio cue for the acting player.
   // Personal (carries pid), delivered only to the harvester. Emitted only on a
@@ -11327,6 +11413,14 @@ export type SimEvent = { pid?: number } & (
       targetId?: number;
     }
   | { type: 'hoardBossCueClear'; pid: number }
+  // Ranked-rift boss kit (rift/rift_boss_kit/): the whole live view of the
+  // fight on the player's floor, or null when it ended. Personal (pid = each
+  // floor member) so delivery never depends on interest radius.
+  | {
+      type: 'riftBossKit';
+      pid: number;
+      view: import('./rift/rift_boss_kit/types').RiftBossKitView | null;
+    }
   // Trend nudge (Professions 2.0): a soft, at-most-once-per-window
   // reminder that an unattuned crafter's skills are leaning toward an adjacent
   // pair (professions/prof_nudges.ts). Personal (pid = the crafter) and
@@ -13109,7 +13203,11 @@ export type DeedStatKey =
   | 'hoardGoblinKills'
   // Old Thatchgrin slain (Gourdlight Eve's field boss, seasonal/scarecrow.ts): bumped
   // for every contributor, feeding feat_old_thatchgrin.
-  | 'thatchgrinKills';
+  | 'thatchgrinKills'
+  // Boss kills made as a locked-out helper (loot/locked_helper_loot.ts): bumped
+  // in onMobKillCreditForDeeds for every helper on a boss's kill credit,
+  // feeding the dgn_helper_* title chain.
+  | 'helperBossKills';
 
 // The canonical counter key list (init/serialize iterate it in this fixed
 // order so equal states always serialize byte-equal).
@@ -13145,6 +13243,7 @@ export const DEED_STAT_KEYS: readonly DeedStatKey[] = [
   'legendariesForged',
   'hoardGoblinKills',
   'thatchgrinKills',
+  'helperBossKills',
 ];
 
 // Numeric readings computed from already-persisted PlayerMeta state (never new

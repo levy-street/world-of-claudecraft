@@ -51,7 +51,7 @@ interface Harness {
 }
 
 function harness(
-  options: { hideTooltip?: () => void; sourceSlotCount?: () => number } = {},
+  options: { worn?: () => boolean; hideTooltip?: () => void; sourceSlotCount?: () => number } = {},
 ): Harness {
   document.body.innerHTML = '<div id="bar-editor" class="window panel"></div>';
   const root = document.getElementById('bar-editor') as HTMLElement;
@@ -73,6 +73,12 @@ function harness(
     barActions: () => bar,
     sourceSlotCount: options.sourceSlotCount ?? (() => ACTION_BAR_ABILITY_SLOTS),
     editAllowed: () => !locked.value,
+    riftwalk: {
+      equipped: options.worn ?? (() => false),
+      place: (id, slot) => {
+        bar[slot - 1] = { type: 'item', id };
+      },
+    },
     placeAbility: (abilityId, slot) => {
       placed.push({ abilityId, slot });
       bar[slot - 1] = { type: 'ability', id: abilityId };
@@ -106,6 +112,37 @@ beforeEach(() => {
 });
 
 describe('bar editor window: what a player sees', () => {
+  it('binds Riftwalk only while worn, across pages, respecting the bar lock', () => {
+    h.window.open();
+    expect(h.root.querySelector('.bar-editor-riftwalk')).toBeNull();
+    let worn = true;
+    const hideTooltip = vi.fn();
+    h = harness({ worn: () => worn, hideTooltip });
+    h.window.open();
+    const assign = () => {
+      const button = h.root.querySelector<HTMLButtonElement>('.bar-editor-riftwalk');
+      if (!button) throw new Error('Missing Riftwalk assignment button');
+      return button;
+    };
+    assign().click();
+    expect(h.root.querySelector('.bar-editor-caption')?.textContent).toContain('Riftwalk');
+    h.tabs()[1].click();
+    expect(assign().getAttribute('aria-pressed')).toBe('true');
+    h.cells()[5].click();
+    expect(h.bar[25]).toEqual({ type: 'item', id: 'riftforged_band' });
+    expect(h.cells()[5].getAttribute('aria-label')).toContain('Riftwalk');
+    expect(hideTooltip).toHaveBeenCalledOnce();
+    expect(assign().getAttribute('aria-pressed')).toBe('false');
+    assign().click();
+    worn = false;
+    h.cells()[6].click();
+    expect(h.bar[26]).toBeNull();
+    worn = true;
+    h.locked.value = true;
+    h.window.open();
+    expect(assign().disabled).toBe(true);
+  });
+
   it('opens with 20 cells and one tab per ring page', () => {
     h.window.open();
     expect(h.window.isOpen).toBe(true);

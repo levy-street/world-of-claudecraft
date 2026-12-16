@@ -1528,4 +1528,50 @@ export const table: DeedLocaleTable = {
     desc: 'Gör hela Pumplyktornas afton: besegra Gamle Halmflin, hitta alla Hemsökta pumpor, slutför alla Hesters ärenden, knacka på varje dörr och skräm en stadsbo i var och en av de tre städerna.',
     title: 'den pumpsvurne',
   },
+  dgn_helper_helper: {
+    name: 'Hjälpare',
+    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 10 gånger medan du redan har den rundans bytesspärr.',
+    title: 'Hjälparen',
+  },
+  dgn_helper_assistant: {
+    name: 'Assistent',
+    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 25 gånger medan du redan har den rundans bytesspärr.',
+    title: 'Assistenten',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Edshållare',
+    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 50 gånger medan du redan har den rundans bytesspärr.',
+    title: 'Edshållaren',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Ljusbärare',
+    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 100 gånger medan du redan har den rundans bytesspärr.',
+    title: 'Ljusbäraren',
+  },
+  dgn_helper_selfless: {
+    name: 'Osjälvisk',
+    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 250 gånger medan du redan har den rundans bytesspärr.',
+    title: 'den Osjälviske',
+  },
+  dgn_riftforged: {
+    name: 'Revsmidd',
+    desc: 'Smid ditt första revsmidda band.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Bunden till det bortom',
+    desc: 'Uppgradera ditt revsmidda band till den legendariska Transcendensens ring.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Felfri resonans',
+    desc: 'Fyll alla fyra uttag i Transcendensens ring med stenar av grad SS eller högre.',
+  },
+  dgn_transcendence: {
+    name: 'Transcendens',
+    desc: 'Fyll alla fyra uttag i Transcendensens ring med stenar av grad SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Revans mästare',
+    desc: 'Förtjäna Revsmidd, Bunden till det bortom, Felfri resonans och Transcendens.',
+    title: 'Revans mästare',
+  },
 };

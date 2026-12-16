@@ -458,7 +458,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Dungeon',
   'character.lockoutRaids': 'Incursioni',
   'character.lockoutWorldBosses': 'Boss del mondo',
-  'character.lockouts': 'Blocchi ({count})',
+  'character.lockouts': 'Blocchi del bottino ({count})',
   'hud.core.deathRecap': 'Riepilogo',
   'hud.core.deathRecapClose': 'Chiudi',
   'hud.core.deathRecapCrit': 'Critico',
@@ -498,6 +498,8 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Migliore: {name}',
   'hud.system.respawnKeeperToll':
     'Il Custode Pallido ti ha fatto rivivere, ma ne esci indebolito: il Mal di resurrezione drena i tuoi attributi finché non svanisce.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Cure accumulate: {value} su {cap}. Ogni {interval} s cura il membro del gruppo o dell’incursione con la percentuale di salute più bassa entro {range} m, te compreso.',
   'hudChrome.auraEffect.benisonPrayers':
     'La tua prossima Cura del Coro guarisce del {pct}% in più e consuma tutti gli accumuli.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -668,6 +670,8 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Campi di battaglia, arena e missioni mondiali',
   'hudChrome.currencies.intro':
     'Nessuna di queste occupa spazio nelle borse. Il denaro resta nella tua borsa come sempre.',
+  'hudChrome.currencies.lanternSealNote':
+    'Contratti settimanali della Sala della Lanterna . spendi dal quartiermastro della gilda',
   'hudChrome.currencies.lifetime': 'Cumulativo: {amount}',
   'hudChrome.currencies.walletNotLinked': 'Nessun portafoglio collegato',
   'hudChrome.currencies.wocPreview': 'Saldo di anteprima, non ancora verificato',
@@ -4007,7 +4011,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     "L'Onore è ciò che paga il combattere altri giocatori, e i quartiermastri d'onore, FURIA a Eastbrook e il Guerramaresciallo Draven Kole a Highwatch, custodiscono i negozi da Guerra che solo l'Onore può comprare: intere famiglie di armatura, gioielli e armi che nessun mercante vende per monete. La pagina dell'arena spiega come si guadagna l'Onore stesso.",
   'guide.gear.sourcesRifts':
-    "Gli squarci aggiungono un'altra fonte una volta raggiunto il livello massimo, e uno squarcio è una corsa: il gruppo che lo completa per primo ne vince le ricompense. Quel primo completamento paga equipaggiamento oltre a tutto ciò che la corsa lascia comunque, incluso un Anello dello Squarcio adatto al tuo ruolo di classe, un anello che non troverai da nessun'altra parte nel mondo. Un gruppo che arriva secondo porta comunque a termine la propria corsa e conserva il merito del completamento; ciò che perde sono le ricompense da primo completamento. La pagina degli squarci copre la corsa in sé.",
+    "Gli squarci aggiungono un'altra fonte una volta raggiunto il livello massimo, e uno squarcio è una corsa: il gruppo che lo completa per primo ne vince le ricompense. Accetta una prova dalla Modellatrice di Squarci Maelis prima della corsa. Vinci al rango richiesto e torna da lei per ottenere un Nucleo con cui forgiare o migliorare il tuo Anello Forgiato nello Squarcio. Un gruppo che arriva secondo porta comunque a termine la propria corsa e conserva il merito del completamento; ciò che perde sono le ricompense da primo completamento. La pagina degli squarci copre la corsa in sé.",
   'guide.glossary.chronicleDef':
     "La raccolta di imprese di una zona, riunita in capitoli da un Cronista locale. Puoi affrontare i capitoli nell'ordine che preferisci.",
   'guide.glossary.chronicleTerm': 'Cronaca',
@@ -4313,7 +4317,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Ogni squarcio ha un rango C, B, A o S, e il rango viaggia nell'annuncio, così sai verso cosa ti stai dirigendo prima ancora di lasciare la città. C è il più mite, B e A salgono da lì, e S è la cosa più dura che uno squarcio possa essere. Il rango è la manopola che decide quanto siano ostili i piani, e i ranghi più duri pagano di conseguenza, quindi scegli quello che il tuo gruppo può davvero reggere.",
   'guide.riftsPage.ranksHeading': 'I quattro ranghi',
   'guide.riftsPage.rewardsBody':
-    "È sigillare uno squarcio, non semplicemente sopravvivergli, a pagare. Sigillalo per primo e paga come il contenuto istanziato al cui fianco si colloca il suo rango, così i ranghi più duri valgono la run più dura. Sigillarlo mette anche un Anello dello Squarcio nelle mani di tutti quelli che erano presenti, tagliato per il ruolo della tua classe e personale per te, e lascia inoltre Essenza dello Squarcio nelle tue borse, con gemme dello squarcio in aggiunta ai ranghi più duri. Oltre alla via del ritorno, la cosa in fondo lascia uno scrigno sigillato che il tuo gruppo può forzare per bottino extra, usando lo stesso scasso della Via del Cilindro che conosci dagli scrigni delle incursioni, quindi un lavoro pulito e paziente paga meglio di uno frettoloso. Niente di tutto questo arriva al gruppo arrivato secondo: una corsa persa ti lascia solo ciò che i mostri hanno lasciato cadere lungo la discesa. Il Libro delle Imprese è l'eccezione, e conta comunque il tuo completamento, con un'impresa per aver chiuso il tuo primo squarcio e un'altra per averne abbattuto uno di rango S.",
+    "È sigillare uno squarcio, non semplicemente sopravvivergli, a pagare. Sigillalo per primo e paga come il contenuto istanziato al cui fianco si colloca il suo rango, così i ranghi più duri valgono la run più dura. Ogni vincitore ottiene Essenza dello Squarcio e la possibilità di ricevere gemme dello Squarcio. Il boss a volte lascia sul cadavere uno schema di trasmutazione o un pezzo del suo tesoro. Oltre alla via del ritorno, la cosa in fondo lascia uno scrigno sigillato che il tuo gruppo può forzare per bottino extra, usando lo stesso scasso della Via del Cilindro che conosci dagli scrigni delle incursioni, quindi un lavoro pulito e paziente paga meglio di uno frettoloso. Niente di tutto questo arriva al gruppo arrivato secondo: una corsa persa ti lascia solo ciò che i mostri hanno lasciato cadere lungo la discesa. Il Libro delle Imprese è l'eccezione, e conta comunque il tuo completamento, con un'impresa per aver chiuso il tuo primo squarcio e un'altra per averne abbattuto uno di rango S.",
   'guide.riftsPage.rewardsHeading': 'Cosa porti fuori',
   'guide.riftsPage.trackerBody':
     "Mentre sei all'interno, una piccola striscia sul tuo schermo ti tiene orientato: su quale piano ti trovi rispetto al totale, e un conto alla rovescia in tempo reale. Leggi quel conto alla rovescia con attenzione, perché non è la tua run che sta per scadere: è l'ingresso nel mondo che si sta chiudendo. Una volta dentro, il tuo gruppo gioca lo squarcio al proprio ritmo, per quanto tempo serva, ma quando l'orologio arriva a zero la via d'ingresso scompare per tutti, quindi pensaci due volte prima di uscire fuori verso la fine.",
@@ -5946,7 +5950,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Tieni premuto per raccogliere un fronte di gelo sempre più ampio, poi rilascialo a cono. Cariche più lunghe raggiungono più lontano e infliggono più danni. Tutti i nemici colpiti vengono rallentati del 50% per 4 secondi; la carica massima li radica anche per 1 secondo. (Gelo)',
   'entities.abilities.glacial_front.name': 'Fronte Glaciale',
   'entities.abilities.glacial_spike.description':
-    "Evoca un'enorme stalattite di ghiaccio, consumando 5 Stalattiti per infliggere {damage} danni da Gelo e congelare il bersaglio sul posto per 4 secondi. (Gelo)",
+    'Evoca una stalattite di ghiaccio, consumando 5 Stalattiti per infliggere {damage} danni da Gelo, congelare il bersaglio sul posto per 4 secondi e piantare Gelo invernale su di esso per 5 secondi: i suoi prossimi 2 incantesimi compatibili in arrivo lo considerano congelato, anche se il congelamento non va a segno. (Gelo)',
   'entities.abilities.ice_lance.description':
     'Scaglia un frammento di ghiaccio infliggendo {damage} danni da Gelo, triplicati contro un bersaglio congelato. Spende Fingers of Frost oppure una carica di Gelo Invernale per trattare il bersaglio come congelato. (Gelo)',
   'entities.abilities.ice_lance.name': 'Lancia di Ghiaccio',
@@ -6346,9 +6350,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Lv {level} {className}',
   'hudChrome.finder.levelOne': 'Livello {level}',
   'hudChrome.finder.levels': 'Livelli da {min} a {max}',
-  'hudChrome.finder.lockedFor': 'Bloccato per circa {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Blocco giornaliero sul boss finale',
-  'hudChrome.finder.lockoutNone': 'Nessun blocco',
+  'hudChrome.finder.lockedFor': 'Bottino bloccato per circa {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Blocco del bottino giornaliero sul boss finale',
+  'hudChrome.finder.lockoutNone': 'Nessun blocco del bottino',
   'hudChrome.finder.lootChance': 'Possibilita di bottino aggiuntivo:',
   'hudChrome.finder.lootGuaranteed': 'Uno di questi cade sempre:',
   'hudChrome.finder.lootHeroic': 'Bonus eroico, uno di questi cade sempre:',
@@ -6750,7 +6754,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Non puoi reimpostare le istanze mentre c'è ancora del bottino all'interno.",
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Reimpostare tutte le istanze?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Abbandona le tue istanze vuote affinché la prossima partita riparta da zero alla difficoltà selezionata. I blocchi non cambiano. Chiunque sia ancora dentro, o il bottino non raccolto, impedisce la reimpostazione.',
+    'Abbandona le tue istanze vuote affinché la prossima partita riparta da zero alla difficoltà selezionata. I blocchi del bottino non cambiano. Chiunque sia ancora dentro, o il bottino non raccolto, impedisce la reimpostazione.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Reimposta istanze',
   'hudChrome.dungeonDifficulty.resetCooldown':
     'Le istanze possono essere reimpostate solo una volta ogni 5 minuti.',
@@ -6758,6 +6762,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Questa istanza è impostata sulla difficoltà Normale. Usa Reimposta tutte le istanze per iniziare una nuova sessione Eroica.',
   'hudChrome.dungeonDifficulty.entryMismatchHeroic':
     'Questa istanza è impostata sulla difficoltà Eroica. Usa Reimposta tutte le istanze per iniziare una nuova sessione Normale.',
+  'hudChrome.itemProc.echoName': 'Eco della Grazia',
+  'hudChrome.itemProc.echo':
+    '{name} accumula il {percent}% della salute che ripristini in combattimento, fino a {cap}. Ogni {interval} s cura il membro del gruppo o dell’incursione con la percentuale di salute più bassa entro {range} m, te compreso. Le cure inutilizzate restano in riserva. Questa cura non può essere critica né attivare altri effetti. La riserva si azzera quando esci dal combattimento, muori o rimuovi la mazza.',
   'hudChrome.itemProc.attackSlow':
     "e rallenta la velocità d'attacco del bersaglio del {pct}% per {duration} sec",
   'hudChrome.itemProc.chainArc':
@@ -7757,7 +7764,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Il tuo incarico è compiuto. Torna dal maresciallo Redbrook e tocca il pulsante Usa per consegnarlo.',
   'hudChrome.tutorial.doneBodyTouch':
     'Hai imparato le basi, {name}. La Valle è tutta da esplorare: tocca Altro, poi Registro missioni, per rivedere il tuo registro missioni in qualsiasi momento. Buona caccia!',
-  'hudChrome.raidLockout.title': 'Blocchi incursione',
+  'hudChrome.raidLockout.title': 'Blocchi del bottino delle incursioni',
   'hudChrome.raidLockout.allReady': 'Tutte le incursioni pronte',
   'hudChrome.raidLockout.daysHours': '{d}g {h}h',
   'hudChrome.raidLockout.hoursMinutes': '{h}h {m}m',
@@ -12830,6 +12837,8 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'La Marca della Madre della Covata detona!',
   'sim.rift.detonateCoreMeltdown': 'Fusione del Nucleo detona!',
   'sim.rift.detonateCrushingDepth': 'Profondità Schiacciante schiaccia!',
+  'sim.rift.pvpCombatEntry':
+    'Non puoi entrare in uno squarcio mentre combatti contro altri giocatori.',
   'sim.rift.yell.mushroomEngage': 'Le spore ti avranno.',
   'sim.rift.yell.mushroomSummon': 'Crescete, piccoli miei!',
   'sim.rift.yell.moleEngage': 'Il suolo è mio.',
@@ -14665,7 +14674,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     "Scegli la difficoltà prima che il gruppo rivendichi l'istanza: digita /dungeon heroic, oppure scegli Imposta difficoltà dungeon nel menu del tuo ritratto. Da solo la imposti tu; in gruppo può farlo solo il capogruppo, e la scelta vale per tutti e si blocca sulla porta, così una sessione resta ciò per cui è stata rivendicata.",
   'guide.dungeonsPage.heroicLockoutBody':
-    "I dungeon normali si possono percorrere tutto il giorno. L'eroico chiede pazienza: l'uccisione del boss finale limita tutti i partecipanti a un solo completamento eroico di quel dungeon al giorno, e l'incursione tiene un blocco giornaliero per ciascuna difficoltà. Su un reame in linea tutti i blocchi giornalieri decadono insieme all'ora del ripristino notturno del reame, così un completamento preso poco prima di quell'ora e uno preso poco dopo cadono in due giorni diversi; gioca invece offline nel tuo browser e un blocco scade semplicemente un giorno dopo la tua uccisione. Una sessione a cinque già completata resta aperta al suo stesso gruppo per corse del cadavere e bottino, così nessuno viene escluso da ciò che vi ha guadagnato. L'incursione è più severa: una volta che la sua uccisione ti ha bloccato, la porta resta chiusa fino al ripristino, e l'unico modo di rientrarvi è una corsa del cadavere di qualcuno caduto proprio nella sessione che lo ha bloccato, quindi un incursore vivo che esce è uscito per la giornata. Raccogli le tue spoglie prima di lasciare l'arena. Ognuno di questi blocchi appartiene al personaggio che se l'è guadagnato, così un completamento sul tuo personaggio principale lascia liberi gli altri.",
+    "I dungeon normali si possono percorrere tutto il giorno. L'eroico chiede pazienza: l'uccisione del boss finale dà a tutti i partecipanti un blocco del bottino su quel dungeon eroico per la giornata, e ogni incursione tiene un blocco del bottino per ciascuna difficoltà, giornaliero o settimanale a seconda dell'incursione. Su un reame in linea tutti i blocchi del bottino giornalieri decadono insieme all'ora del ripristino notturno del reame, così un completamento preso poco prima di quell'ora e uno preso poco dopo cadono in due giorni diversi; gioca invece offline nel tuo browser e un blocco del bottino scade semplicemente un giorno dopo la tua uccisione. Un blocco del bottino non chiude mai la porta. Rientra con qualsiasi gruppo come aiutante e combatterai al loro fianco guadagnando il merito dell'uccisione, ma non tirerai i dadi per nessun oggetto finché il tuo blocco non decade. Aiuta un giocatore che può ancora ottenere bottino a portare la sessione fino al boss finale e dividerai anche l'oro di quell'uccisione; un gruppo composto solo da aiutanti non guadagna nulla dall'uccisione, e gli oggetti che cadono sono commisurati ai giocatori che possono ancora tirare i dadi per ottenerli. Ognuno di questi blocchi del bottino appartiene al personaggio che se l'è guadagnato, così un completamento sul tuo personaggio principale lascia liberi gli altri.",
   'guide.dungeonsPage.heroicRewardsBody':
     "I boss eroici lasciano cadere il bottino che conosci, migliorato e contrassegnato come Eroico nella descrizione, e il boss finale di ogni sessione aggiunge epici introvabili altrove. Quell'ultima uccisione lascia anche Sigilli Eroici a ogni partecipante: una valuta che si spende dal quartiermastro Vex a Highwatch, il cui bancone è uno scaffale di anelli e pendenti che nulla se non la prova delle profondità eroiche può comprare.",
   'guide.dungeonsPage.heroicRewardsTitle': 'Marchi Eroici e bottino potenziato',
@@ -14697,8 +14706,8 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     "Una disposizione di talenti salvata, fino a dieci. Ognuna ricorda le sue scelte di fila e la sua barra delle azioni, e può ricordare anche l'equipaggiamento che indossavi, così cambiare build è un clic invece di rifare ogni fila.",
   'guide.glossary.loadoutTerm': 'Configurazione',
   'guide.glossary.lockoutDef':
-    "Un limite giornaliero sulle ricompense ripetibili più grandi. Ogni dungeon eroico paga una conquista al giorno, l'incursione conta normale ed eroica separatamente, e saccheggiare un boss del mondo fa scattare il tuo. Una spedizione a cinque giocatori già completata resta aperta al suo stesso gruppo; la porta bloccata dell'incursione non si riapre fino al ripristino.",
-  'guide.glossary.lockoutTerm': 'Blocco',
+    "Un limite alla frequenza con cui le ricompense ripetibili più grandi cadono per te. Ogni dungeon eroico ti concede un completamento con bottino al giorno, ogni incursione conta normale ed eroica separatamente, e saccheggiare un boss del mondo fa scattare il tuo. Un blocco del bottino non sbarra mai la porta: puoi comunque unirti a una sessione come aiutante e guadagnare il merito dell'uccisione, senza tirare i dadi per alcun oggetto, e dividi l'oro del boss finale ogni volta che qualcuno presente a quell'uccisione può ancora ottenerne il bottino.",
+  'guide.glossary.lockoutTerm': 'Blocco del bottino',
   'guide.glossary.metersDef':
     'La finestra tabellone del gruppo per lo scontro in corso: danno inflitto, cure prestate e chi regge più minaccia, tenuti scontro per scontro. Aprila con la sua scorciatoia (Shift+H di default).',
   'guide.glossary.metersTerm': 'Misuratori di danno',
@@ -15322,8 +15331,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Completa missioni attive',
   'devCommand.actions.raid.description': 'Entra direttamente nell’arena di Nythraxis.',
   'devCommand.actions.raid.label': 'Entra nell’incursione',
-  'devCommand.actions.raidreset.description': 'Azzera i blocchi incursione attuali.',
-  'devCommand.actions.raidreset.label': 'Reimposta blocco incursione',
+  'devCommand.actions.raidreset.description':
+    'Azzera i blocchi del bottino attuali delle incursioni.',
+  'devCommand.actions.raidreset.label': 'Reimposta i blocchi del bottino delle incursioni',
   'devCommand.actions.resource.description': 'Ripristina mana, rabbia o energia.',
   'devCommand.actions.resource.label': 'Ripristina risorsa',
   'devCommand.actions.revive.description': 'Rianima seguendo il normale processo di resurrezione.',
@@ -15641,7 +15651,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Pelliccia Invernale Spessa',
   'entities.items.vigil_star_chart.name': 'Mappa Stellare della Veglia',
   'entities.items.voidscar_handwraps.name': 'Bende della Cicatrice del Vuoto',
-  'entities.items.voidsong_dirk.name': 'Canto del Vuoto, Pugnale del Velo Squarciato',
+  'entities.items.voidsong_dirk.name': 'Canto del Vuoto, Grazia del Velo Squarciato',
   'entities.items.voidweave_mantle.name': 'Mantello del Tessuto del Vuoto',
   'entities.items.wickspun_treads.name': 'Stivali di Stoppino Intrecciato',
   'entities.items.widowsilk_skein.name': 'Matassa di Seta della Vedova',
@@ -18999,11 +19009,11 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Chiave di accensione: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Chiave di accensione: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    "Una band dei Riftbound ricorda la svolta che l'ha fatta, {className}. Portami la fascia e l'essenza delle pause, e gli insegnerò a ricordare di più.",
+    "Le fratture si lasciano dietro più che rovine, {className}. Al livello 20 puoi affrontare le mie prove. Vinci la corsa a ogni rango e torna da me per il suo Nucleo. Comincia con una Montatura d'Anello di un orafo. Ogni miglioramento richiede un Nucleo e un'Incastonatura dello Squarcio di uno scriba. Apri la Forgia per recuperare un Nucleo mancante. Tieni l'anello nelle borse mentre lavoro.",
   'entities.npcs.riftwright_maelis.name': 'Maelis, modellatrice di fenditure',
   'entities.npcs.riftwright_maelis.title': 'Mastro Forgiatore della Spaccatura',
   'guide.riftsPage.forgeBody':
-    "Il cinturino al primo posto nella classifica delle zecche trasparenti non è finito quando lo ricevi. Riftwright Maelis, che mantiene una fucina nel Watch Meadow sul Farshore, lungo la costa da Gullhaven accanto al Breach Scholar, aumenterà il suo livello oggetto un passo alla volta e incastonerà le gemme colorate che le spaccature lasciano cadere nei suoi incavi, ciascun colore di un valore di combattimento. Una banda completa prende una nuova gemma al posto della più vecchia, così puoi riaccordarla in seguito. Tutto ciò viene pagato in Rift Essence e Rift Gems, la valuta della forgia che cade dai boss del Rift e viene scambiata liberamente, così un amico può darti l'essenza di cui ti manca. Togli la fascia prima di portargliela: lei lavora su quello che hai nelle borse, e non fa niente a meno che tu non sia nella sua fucina.",
+    "Al livello 20, parla con la Modellatrice di Squarci Maelis nel Prato della Vedetta, sul Farshore, risalendo la costa da Gullhaven. Accetta la sua missione, vinci una corsa in uno squarcio di rango C e torna da lei per un Nucleo dello Squarcio. Porta una Montatura d'Anello di un orafo per forgiare il tuo Anello Forgiato nello Squarcio. Ogni miglioramento richiede un Nucleo dalla missione di corsa successiva e un'Incastonatura dello Squarcio corrispondente di uno scriba. Il leggendario Anello della Trascendenza concede Passo dello Squarcio, che ti riporta alla Forgia. Maelis può sostituire la tua Montatura o aiutarti a recuperare un anello perduto al suo rango precedente. Ogni anello ha quattro prese, due per gemme degli attributi principali e due per gemme delle valutazioni di combattimento. Le gemme dello Squarcio si ottengono vincendo le corse negli squarci, in ranghi che vanno da Incrinata fino a Trascendente, e si scambiano liberamente. Incastonare una gemma consuma un Fermaglio di Castone e rimuoverla consuma un Sigillo di Rilascio, con un costo in Essenza dello Squarcio che dipende dal rango della gemma. Una volta appreso uno schema di trasmutazione, lei può trasformare una gemma nel colore di quello schema. Un anello è soltanto tuo, uno per personaggio. I vecchi Anelli dello Squarcio funzionano ancora e accolgono ancora le tre gemme originali. Togliti l'anello prima di portarglielo: lei lavora su ciò che hai nelle borse, e non fa niente a meno che tu non sia presso la sua forgia.",
   'guide.riftsPage.forgeHeading': 'La Forgia della Spaccatura',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Sposta la riga dei buff sotto il tuo riquadro unità invece che sopra. Conta solo quando i buff sono sul riquadro del giocatore.',
@@ -19029,9 +19039,9 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.discord.queuePingsLabel':
     "Inviami un messaggio diretto Discord quando compare la coda del campo di battaglia o dell'arena (è necessario un account Discord collegato)",
   'hudChrome.enchanting.riftGear':
-    'Le bande legate al Rift prendono le gemme del Rift, non gli incantesimi.',
+    'Gli Anelli dello Squarcio accolgono gemme dello Squarcio, non incantamenti.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Punti bersaglio',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonus presa per una banda Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Bonus presa per un Anello dello Squarcio',
   'hudChrome.lootExplorer.category.delve': 'Approfondire',
   'hudChrome.lootExplorer.category.dungeon': 'Spedizione',
   'hudChrome.lootExplorer.category.ground_object': 'Oggetto del mondo',
@@ -19105,23 +19115,23 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Incastonata una gemma in {name}; {gem} è stato distrutto.',
   'hudChrome.riftForge.done.upgrade': '{name} aggiornato.',
   'hudChrome.riftForge.empty':
-    'Nessun cinturino Riftbound nelle tue borse. Un Rift classificato ne elimina per primo uno.',
+    'Nessun Anello dello Squarcio nelle tue borse. Il primo completamento di uno squarcio classificato ne crea uno.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Gemma alla presa',
   'hudChrome.riftForge.noGems': 'Nessuna gemma Rift nelle tue borse',
   'hudChrome.riftForge.reason.dead': 'Non puoi farlo da morto.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Non abbastanza Essenza del Rift.',
   'hudChrome.riftForge.reason.invalidGem': 'Non hai una gemma del Rift del genere.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Quella banda è completamente aggiornata.',
-  'hudChrome.riftForge.reason.notFound': 'Quella band non è nelle tue borse.',
-  'hudChrome.riftForge.reason.notRiftGear': 'È possibile forgiare solo una fascia Riftbound.',
+  'hudChrome.riftForge.reason.maxUpgrade': "Quell'anello è completamente migliorato.",
+  'hudChrome.riftForge.reason.notFound': "Quell'anello non è nelle tue borse.",
+  'hudChrome.riftForge.reason.notRiftGear': 'Si può forgiare solo un Anello dello Squarcio.',
   'hudChrome.riftForge.reason.tooFar': 'Sei troppo lontano dalla Rift Forge.',
   'hudChrome.riftForge.refused': 'La fucina rifiutò. Posizionati al Riftwright e riprova.',
   'hudChrome.riftForge.socketBtn': 'Presa',
   'hudChrome.riftForge.socketReplaceHint':
     'Zoccoli pieni: la gemma successiva sostituisce la più vecchia, {gem}.',
   'hudChrome.riftForge.socketsNone': 'niente gemme',
-  'hudChrome.riftForge.subtitle': 'Bande riftbound',
+  'hudChrome.riftForge.subtitle': 'Anelli dello Squarcio',
   'hudChrome.riftForge.title': 'Forgia della spaccatura',
   'hudChrome.riftForge.upgradeBtn': 'Migliora al livello oggetto {level} (essenza {cost})',
   'hudChrome.riftForge.upgradeMax': 'Completamente aggiornato',
@@ -20031,7 +20041,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'guide.profPages.trainingBody':
     'Le ricette dei maestri arrivano dai maestri residenti, insegnate presso le loro stazioni. La regola è una sola: un maestro insegna una ricetta quando la tua fascia nella professione raggiunge quella della ricetta, e nient’altro la blocca, né il livello né l’archetipo. Le scale di equipaggiamento e consumabili hanno gradini a competenza 0, 25 e 50, e ogni professione aggiunge un intermedio di livello 75 insegnato presso la propria stazione, per esempio il Reagente Lucente dell’Incantamento accanto ai suoi due ciondoli del gradino 25; le due lezioni delle canne dell’Ingegneria continuano a 75 e 125, così un nuovo gradino si apre quando salgono le tue fasce.\n\nLe commissioni sono una tantum e fisse per gradino: quello iniziale è gratuito, il gradino di competenza 25 costa {tier1} per ricetta, quello di competenza 50 {tier2} e i gradini 75 e 125 sopra di essi hanno le proprie commissioni, indicate accanto a ogni ricetta nella tabella. Devi stare presso la stazione effettiva del maestro per addestrarti e una stazione mobile non conta. Le ricette comuni da campo e le sei ricette di strumenti terrestri fabbricati non richiedono addestramento: ogni personaggio le conosce fin dall’inizio.',
   'guide.professions.crucibleCollectionsBody':
-    'Ognuna delle undici collezioni del Crogiolo offre pezzi per petto, vita e piedi nel proprio profilo nativo di armatura e ruolo. Due pezzi qualsiasi attivano l’unico bonus del set, anche prima del Perfezionamento, e non esiste un bonus da tre pezzi. Ogni oggetto parte dal livello oggetto 35 e costa 3 Nuclei dell’Ultima Fiamma più normali materiali di raccolta di alto grado, quindi una coppia costa sei nuclei prima dell’eventuale acquisto manuale. Per la creazione base non servono Nuclei di Caduta del Wyrm, intermedi giornalieri né Braci del Creatore. Al grado 4, il Perfezionamento porta il budget della statistica primaria al livello oggetto 38. Il Perfezionamento segue comunque la propria progressione settimanale delle Braci, indipendente dall’ottenere e indossare l’equipaggiamento base.\n\nPuoi scambiare i gradi di Perfezionamento fra due copie della stessa collezione presso la stazione artigianale corretta, con competenza 125, da vivo, inattivo e fuori dal combattimento. I gradi vengono scambiati, mai duplicati, e ogni slot applica il proprio bonus di statistica Perfezionato. Lo scambio non ha costo in materiali né recupero. Entrambe le copie si vincolano a te; i loro nomi individuali, incantamenti e marchi del creatore restano sugli oggetti originali.',
+    'Ognuna delle undici collezioni del Crogiolo offre pezzi per petto, vita e piedi nel proprio profilo nativo di armatura e ruolo. Due pezzi qualsiasi attivano l’unico bonus del set, anche prima del Perfezionamento, e non esiste un bonus da tre pezzi. Ogni oggetto parte dal livello oggetto 35 e costa 3 Nuclei dell’Ultima Fiamma più normali materiali di raccolta di alto grado, quindi una coppia costa sei nuclei prima dell’eventuale acquisto manuale. Per la creazione base non servono Nuclei di Caduta del Wyrm, intermedi giornalieri né Braci del Creatore. Al grado 4, il Perfezionamento porta l’intero pezzo al livello oggetto 41: statistiche primarie, valutazioni, armatura e Potere Magico o Potere di Guarigione crescono tutti fino a quel livello oggetto. Il Perfezionamento segue comunque la propria progressione settimanale delle Braci, indipendente dall’ottenere e indossare l’equipaggiamento base.\n\nPuoi scambiare i gradi di Perfezionamento fra due copie della stessa collezione presso la stazione artigianale corretta, con competenza 125, da vivo, inattivo e fuori dal combattimento. I gradi vengono scambiati, mai duplicati, e ogni slot applica il proprio bonus di statistica Perfezionato. Lo scambio non ha costo in materiali né recupero. Entrambe le copie si vincolano a te; i loro nomi individuali, incantamenti e marchi del creatore restano sugli oggetti originali.',
   'guide.professions.curveBodyRetunedFishing':
     'Il guadagno di competenza segue ovunque una regola, la Curva della Maestria a quattro stati. Ogni {step} punti di competenza formano un gradino e ogni ricetta viene valutata rispetto al tuo: alla tua fascia o sopra concede il guadagno pieno, una fascia sotto la metà, due sotto un quarto e tre o più sotto nulla.\n\nLa finestra dell’artigianato dipinge questa regola direttamente sull’elenco delle ricette con i colori classici: arancione per il guadagno pieno, giallo per quello ridotto, verde per il rivolo e grigio per nulla. I guadagni sono deterministici e non un tiro di aumento, quindi la stessa creazione alla stessa fascia muove sempre la competenza della stessa quantità, e quando una ricetta diventa gialla è il segnale per imparare il gradino successivo.\n\nLa raccolta segue la stessa curva e lo stesso intervallo di gradi, valutati rispetto al nodo invece che a una ricetta: i nodi facili diventano grigi quando li superi e i nodi più ricchi delle zone successive concludono la salita. La Pesca mantiene il proprio schema: 0,08 punti per cattura sotto competenza 50, 0,05 fino a 100, 0,04 fino a 150 e 0,03 fino a 200, mentre le catture spazzatura non insegnano più da 100.',
   'guide.professions.deedsBody':
@@ -20047,7 +20057,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Un pezzo d’apice finito non ha concluso la propria storia. Il proprietario, con competenza 125 nella professione che lo ha creato, può portarlo attraverso quattro gradi di Perfezionamento. Ogni tentativo spende una Brace dell’Artefice, un’Essenza Frantumata e un Castone di Vetroprisma e riesce quattro volte su cinque; un fallimento consuma i materiali e nient’altro, il pezzo non viene mai danneggiato né retrocesso. Il primo tentativo vincola il pezzo a chi lo perfeziona, quindi una copia destinata alla vendita va venduta prima di iniziare il lavoro. Un pezzo Perfezionato porta un bonus alle statistiche rispetto alla base e Perfezionato è esattamente ciò che attende l’Infusione Lucente: l’unico incantamento che la pagina dell’Incantamento indica come vincolato a un pezzo Perfezionato non si applica a nulla di meno.\n\nIl percorso può iniziare già a un grado. Un proc di capolavoro su una creazione d’apice non può terminare il pezzo a una qualità superiore, perché l’apice è già in cima alla scala, quindi concede invece l’inizio: il pezzo esce dal banco al primo grado di Perfezionamento, con tre gradi da percorrere invece di quattro. È lo stesso tiro e ha le stesse probabilità pubblicate dalla sezione Capolavori di ogni pagina professionale, spesi per un grado invece che per una qualità.',
   'guide.professions.perfectingHeading': 'Perfezionamento e promozione arancione',
   'guide.professions.promotionBody':
-    'L’ultimo passo è la promozione arancione, ed è proprio questo lo scopo dell’Impresa della Creazione. Porta un pezzo Perfezionato e un’Impresa della Creazione, un documento realizzato da un esperto di Inscrizione con competenza 125: quella copia viene promossa a leggendaria e porta un nome scelto da te. Non c’è alcun tiro: la promozione è deterministica, le statistiche non cambiano affatto e cambiano solo il nome e il colore. Il documento è commerciabile, quindi chi lo scrive e chi indossa il pezzo non devono essere la stessa persona. Il limite della famiglia conserva una regola aggiuntiva: un personaggio può indossare al massimo un pezzo leggendario Forgiato dal maestro tra i suoi due pezzi.',
+    'L’ultimo passo è la promozione arancione, ed è proprio questo lo scopo dell’Impresa della Creazione. Porta un pezzo Perfezionato e un’Impresa della Creazione, un documento realizzato da un esperto di Inscrizione con competenza 125: quella copia viene promossa a leggendaria e porta un nome scelto da te. Non c’è alcun tiro: la promozione è deterministica, le statistiche non cambiano affatto e cambiano solo il nome e il colore. Il documento è commerciabile, quindi chi lo scrive e chi indossa il pezzo non devono essere la stessa persona, ed entrambi i pezzi Forgiati dal maestro di un personaggio possono essere leggende con un nome proprio.',
   'guide.professions.ringBody':
     'Ogni professione dell’anello ha limite 125: Forgiatura delle Armi, Armature, Oreficeria, Inscrizione, Sartoria, Lavorazione del Cuoio, Cucina, Alchimia, Ingegneria e Incantamento. Al limite il mestiere continua a produrre, raccogliere e fare capolavori, ma il numero non sale. Scegli una scheda per vedere ricette e numeri.',
   'guide.professions.ringWaveNote':
@@ -20093,7 +20103,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Le tue professioni formano una ruota. Attune to an adjacent pair and those two crafts become uncapped majors, one craft across the wheel becomes a rare-capped hobby, and the rest lie dormant: their knowledge kept, but capped at common until you take them up again.',
   'hudChrome.crafting.tierTutorial.tierCap':
     "Un mestiere raggiunge il suo primo livello con l'abilità {skill} e ogni livello migliora ciò che può fare. Ma un mestiere supera i lavori rari solo quando è una delle tue due specializzazioni.",
-  'hudChrome.finder.lockoutWeekly': 'Blocco settimanale su ciascun boss',
+  'hudChrome.finder.lockoutWeekly': 'Blocco del bottino settimanale su ciascun boss',
   'hudChrome.finder.mech.ancestral_sap': 'Linfa ancestrale (cura i suoi alleati)',
   'hudChrome.finder.mech.anvils_decree':
     "Decreto dell'incudine (tre colpi di martello in tutto il raid, guarigione)",
@@ -21324,7 +21334,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     "Equipaggiamento utilizzabile con statistiche adatte alla specializzazione scelta. Le ricompense generali restano visibili. Le probabilità di ottenimento si riferiscono all'intera tabella del bottino.",
   'hudChrome.adventureGuide.raidTravel':
-    'Raduna la tua incursione, esamina gli scontri e controlla il tuo vincolo prima di entrare.',
+    'Raduna la tua incursione, esamina gli scontri e controlla il tuo blocco del bottino prima di entrare.',
   'hudChrome.adventureGuide.reset': 'Azzera filtri',
   'hudChrome.adventureGuide.search': 'Cerca avventure',
   'hudChrome.adventureGuide.soloTravel':
@@ -21911,7 +21921,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Contratti di questa settimana',
   'hudChrome.guildHall.board.rewardLine': 'Ricompensa: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'I Sigilli della Lanterna si ottengono dai contratti settimanali della Sala della Lanterna e si spendono solo dal quartiermastro Garrick Holt. Sono vincolati a te.',
+    'I Sigilli della Lanterna si ottengono dai contratti settimanali della Sala della Lanterna e si spendono solo dal quartiermastro Garrick Holt. Sono una valuta vincolata a te e non occupano spazio nelle borse.',
   'hudChrome.guildHall.board.stamp': 'Sigillato',
   'hudChrome.guildHall.board.weekProgress':
     'Questa settimana: {done} contratti completati su {total}',
@@ -21933,7 +21943,7 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Contratto completato: {contract}. Ricevi {count} Sigilli della Lanterna.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Tre contratti a settimana, uguali per ogni avventuriero del reame. Non occorre firmare: portane a termine uno e i suoi sigilli andranno direttamente nelle tue borse, una volta a settimana.',
+    'Tre contratti a settimana, uguali per ogni avventuriero del reame. Non occorre firmare: portane a termine uno e i suoi sigilli ti verranno pagati direttamente, una volta a settimana.',
   'hudChrome.guildHall.done': 'Completato questa settimana',
   'hudChrome.guildHall.emptyBoard':
     'La bacheca è in aggiornamento. Torna dopo il ripristino settimanale.',
@@ -26424,4 +26434,493 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.wocStore.subscription.tokenDescription':
     'Un gettone di abbonamento che ricevi nel gioco. Riscattalo per 30 giorni di abbonamento, oppure scambialo con altri giocatori e vendilo alla casa d’aste.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Passa a 12 mesi',
+  'entities.items.bezel_clasp.name': 'Fermaglio di Castone',
+  'entities.items.condensed_rift_core.name': 'Nucleo dello Squarcio Condensato',
+  'entities.items.pattern_rift_transmute_amber.name': 'Schema: Trasmuta in Ambra',
+  'entities.items.pattern_rift_transmute_azure.name': 'Schema: Trasmuta in Azzurro',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Schema: Trasmuta in Cremisi',
+  'entities.items.pattern_rift_transmute_golden.name': 'Schema: Trasmuta in Dorato',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Schema: Trasmuta in Avorio',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Schema: Trasmuta in Onice',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Schema: Trasmuta in Verdeggiante',
+  'entities.items.pattern_rift_transmute_violet.name': 'Schema: Trasmuta in Viola',
+  'entities.items.prismatic_rift_core.name': 'Nucleo dello Squarcio Prismatico',
+  'entities.items.releasing_sigil.name': 'Sigillo di Rilascio',
+  'entities.items.resonating_rift_core.name': 'Nucleo dello Squarcio Risonante',
+  'entities.items.rift_core.name': 'Nucleo dello Squarcio',
+  'entities.items.rift_gem_amber.name': 'Gemma Ambra dello Squarcio',
+  'entities.items.rift_gem_amber_b.name': 'Gemma Ambra dello Squarcio Grezza',
+  'entities.items.rift_gem_amber_c.name': 'Gemma Ambra dello Squarcio Opaca',
+  'entities.items.rift_gem_amber_d.name': 'Gemma Ambra dello Squarcio Incrinata',
+  'entities.items.rift_gem_amber_s.name': 'Gemma Ambra dello Squarcio Eccezionale',
+  'entities.items.rift_gem_amber_ss.name': 'Gemma Ambra dello Squarcio Magnifica',
+  'entities.items.rift_gem_amber_sss.name': 'Gemma Ambra dello Squarcio Trascendente',
+  'entities.items.rift_gem_azure_b.name': 'Gemma Azzurra dello Squarcio Grezza',
+  'entities.items.rift_gem_azure_s.name': 'Gemma Azzurra dello Squarcio Eccezionale',
+  'entities.items.rift_gem_azure_ss.name': 'Gemma Azzurra dello Squarcio Magnifica',
+  'entities.items.rift_gem_azure_sss.name': 'Gemma Azzurra dello Squarcio Trascendente',
+  'entities.items.rift_gem_crimson_b.name': 'Gemma Cremisi dello Squarcio Grezza',
+  'entities.items.rift_gem_crimson_s.name': 'Gemma Cremisi dello Squarcio Eccezionale',
+  'entities.items.rift_gem_crimson_ss.name': 'Gemma Cremisi dello Squarcio Magnifica',
+  'entities.items.rift_gem_crimson_sss.name': 'Gemma Cremisi dello Squarcio Trascendente',
+  'entities.items.rift_gem_golden.name': 'Gemma Dorata dello Squarcio',
+  'entities.items.rift_gem_golden_b.name': 'Gemma Dorata dello Squarcio Grezza',
+  'entities.items.rift_gem_golden_c.name': 'Gemma Dorata dello Squarcio Opaca',
+  'entities.items.rift_gem_golden_d.name': 'Gemma Dorata dello Squarcio Incrinata',
+  'entities.items.rift_gem_golden_s.name': 'Gemma Dorata dello Squarcio Eccezionale',
+  'entities.items.rift_gem_golden_ss.name': 'Gemma Dorata dello Squarcio Magnifica',
+  'entities.items.rift_gem_golden_sss.name': 'Gemma Dorata dello Squarcio Trascendente',
+  'entities.items.rift_gem_ivory.name': 'Gemma Avorio dello Squarcio',
+  'entities.items.rift_gem_ivory_b.name': 'Gemma Avorio dello Squarcio Grezza',
+  'entities.items.rift_gem_ivory_c.name': 'Gemma Avorio dello Squarcio Opaca',
+  'entities.items.rift_gem_ivory_d.name': 'Gemma Avorio dello Squarcio Incrinata',
+  'entities.items.rift_gem_ivory_s.name': 'Gemma Avorio dello Squarcio Eccezionale',
+  'entities.items.rift_gem_ivory_ss.name': 'Gemma Avorio dello Squarcio Magnifica',
+  'entities.items.rift_gem_ivory_sss.name': 'Gemma Avorio dello Squarcio Trascendente',
+  'entities.items.rift_gem_onyx.name': 'Gemma Onice dello Squarcio',
+  'entities.items.rift_gem_onyx_b.name': 'Gemma Onice dello Squarcio Grezza',
+  'entities.items.rift_gem_onyx_c.name': 'Gemma Onice dello Squarcio Opaca',
+  'entities.items.rift_gem_onyx_d.name': 'Gemma Onice dello Squarcio Incrinata',
+  'entities.items.rift_gem_onyx_s.name': 'Gemma Onice dello Squarcio Eccezionale',
+  'entities.items.rift_gem_onyx_ss.name': 'Gemma Onice dello Squarcio Magnifica',
+  'entities.items.rift_gem_onyx_sss.name': 'Gemma Onice dello Squarcio Trascendente',
+  'entities.items.rift_gem_verdant_b.name': 'Gemma Verdeggiante dello Squarcio Grezza',
+  'entities.items.rift_gem_verdant_s.name': 'Gemma Verdeggiante dello Squarcio Eccezionale',
+  'entities.items.rift_gem_verdant_ss.name': 'Gemma Verdeggiante dello Squarcio Magnifica',
+  'entities.items.rift_gem_verdant_sss.name': 'Gemma Verdeggiante dello Squarcio Trascendente',
+  'entities.items.rift_gem_violet.name': 'Gemma Viola dello Squarcio',
+  'entities.items.rift_gem_violet_b.name': 'Gemma Viola dello Squarcio Grezza',
+  'entities.items.rift_gem_violet_c.name': 'Gemma Viola dello Squarcio Opaca',
+  'entities.items.rift_gem_violet_d.name': 'Gemma Viola dello Squarcio Incrinata',
+  'entities.items.rift_gem_violet_s.name': 'Gemma Viola dello Squarcio Eccezionale',
+  'entities.items.rift_gem_violet_ss.name': 'Gemma Viola dello Squarcio Magnifica',
+  'entities.items.rift_gem_violet_sss.name': 'Gemma Viola dello Squarcio Trascendente',
+  'entities.items.rift_setting_a.name': 'Incastonatura dello Squarcio: Rango A',
+  'entities.items.rift_setting_b.name': 'Incastonatura dello Squarcio: Rango B',
+  'entities.items.rift_setting_s.name': 'Incastonatura dello Squarcio: Rango S',
+  'entities.items.riftforged_band.name': 'Anello Forgiato nello Squarcio',
+  'entities.items.riftforged_band_frame.name': "Montatura d'Anello",
+  'entities.letters.rift_gems_returned.body':
+    'Le tue borse erano piene quando ti sei separato dal tuo Anello Forgiato nello Squarcio, perciò i corvi hanno portato qui le sue gemme. Fai spazio e ritirale da qualsiasi pilastro dei corvi.\n\n- La Posta dei Corvi',
+  'entities.letters.rift_gems_returned.sender': 'La Posta dei Corvi',
+  'entities.letters.rift_gems_returned.subject': 'Le tue Gemme dello Squarcio',
+  'entities.letters.rift_spoils.body':
+    'Le tue borse erano piene quando il tuo gruppo ha conquistato lo squarcio, perciò i corvi hanno portato qui il tuo bottino. Fai spazio e ritiralo da qualsiasi pilastro dei corvi.\n\n- La Posta dei Corvi',
+  'entities.letters.rift_spoils.sender': 'La Posta dei Corvi',
+  'entities.letters.rift_spoils.subject': 'Bottino dello Squarcio',
+  'entities.mobs.rift_grave_shade.name': 'Ombra Sepolcrale',
+  'entities.mobs.rift_void_reflection_druid.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_mage.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_priest.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Riflesso del Vuoto',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Riflesso del Vuoto',
+  'entities.quests.q_band_beyond.completion':
+    "Li hai sentiti anche tu? Questo Nucleo dello Squarcio Risonante ne porta l'eco. Porta alla Forgia un'Incastonatura dello Squarcio di Rango A di uno scriba e il tuo anello.",
+  'entities.quests.q_band_beyond.objectives.0.label': 'Vinci una corsa in uno Squarcio di rango A',
+  'entities.quests.q_band_beyond.text':
+    'Un tempo sentivo le campane di Gullhaven in ogni breccia. Ora sento campane da luoghi che non ho mai visto. Sii il primo a sigillare uno Squarcio di rango A. Riporta quel suono al Prato della Vedetta.',
+  'entities.quests.q_band_beyond.title': 'Oltre il Velo',
+  'entities.quests.q_band_fracture.completion':
+    "Ecco, ancora caldo. Un orafo può crearti una Montatura d'Anello. Portala alla mia Forgia insieme a questo Nucleo dello Squarcio e daremo una casa a quella scintilla.",
+  'entities.quests.q_band_fracture.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango C',
+  'entities.quests.q_band_fracture.text':
+    "Tieni la mano sopra l'incudine, {playerName}. Senti l'attrazione? Una breccia lascia dietro di sé un po' di se stessa quando si sigilla. Vinci la corsa per chiudere uno Squarcio di rango C e catturerò per te quell'ultima scintilla qui, nel Prato della Vedetta.",
+  'entities.quests.q_band_fracture.title': 'Una Frattura nella Realtà',
+  'entities.quests.q_band_heart.completion':
+    "Guarda dentro questo Nucleo dello Squarcio Prismatico. Lì dentro c'è il nostro prato. Forgialo nel tuo anello con un'Incastonatura dello Squarcio di Rango S di uno scriba. Ovunque tu vada, Passo dello Squarcio ti riporterà da noi.",
+  'entities.quests.q_band_heart.objectives.0.label': 'Vinci una corsa in uno Squarcio di rango S',
+  'entities.quests.q_band_heart.text':
+    "C'è un ultimo trucco che posso insegnarti. Ogni breccia che hai sigillato ricorda la via di casa. Vinci una corsa in uno Squarcio di rango S e ti mostrerò come seguirla.",
+  'entities.quests.q_band_heart.title': 'Il Cuore dello Squarcio',
+  'entities.quests.q_band_recover_a.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 15 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_a.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango A',
+  'entities.quests.q_band_recover_a.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango A per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 15 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango A, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_a.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_recover_b.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 10 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_b.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango B',
+  'entities.quests.q_band_recover_b.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango B per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 10 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango B, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_b.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_recover_c.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 5 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_c.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango C',
+  'entities.quests.q_band_recover_c.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango C per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 5 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango C, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_c.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_recover_s.completion':
+    "Il tuo nucleo è pronto. Scegli con cura una nuova Montatura d'Anello: la qualità e la fattura di quella Montatura passeranno al tuo anello sostitutivo. La Forgia richiederà 20 Essenza dello Squarcio.",
+  'entities.quests.q_band_recover_s.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango S',
+  'entities.quests.q_band_recover_s.text':
+    "L'incudine ricorda l'anello che ho forgiato per te, {playerName}. Vinci un'altra corsa in uno Squarcio di rango S per riaccenderne il nucleo. Porta alla mia Forgia una nuova Montatura d'Anello e 20 Essenza dello Squarcio. Il tuo anello sostitutivo sarà di rango S, con prese vuote e senza incantamento.",
+  'entities.quests.q_band_recover_s.title': 'Ciò che è Andato Perduto',
+  'entities.quests.q_band_tempered.completion':
+    "Un sigillo pulito, {playerName}. Incastona questo Nucleo dello Squarcio Condensato nel tuo anello con un'Incastonatura dello Squarcio di Rango B di uno scriba. Le tue gemme possono restare dove sono.",
+  'entities.quests.q_band_tempered.objectives.0.label':
+    'Vinci una corsa in uno Squarcio di rango B',
+  'entities.quests.q_band_tempered.text':
+    "Vedi la crepa sottile nel metallo? Un nucleo più forte può riunirne i bordi. Vinci una corsa in uno Squarcio di rango B, poi torna finché l'incudine vibra ancora.",
+  'entities.quests.q_band_tempered.title': 'Temprato dallo Squarcio',
+  'guide.gear.masterwroughtBody':
+    "Il miglior equipaggiamento fabbricato porta nel suggerimento un'etichetta dorata Equipaggiato unico: Forgiato dal maestro. Questi pezzi sono la vetta dei mestieri artigianali, realizzati da maestri artigiani con materiali rari e scambiati liberamente sul mercato aperto, e stanno alla pari dei tesori dei dungeon più profondi. L'etichetta è un'unica regola di famiglia condivisa: un personaggio può indossare al massimo due pezzi Forgiati dal maestro alla volta, qualunque sia il mestiere da cui provengono, quindi scegli i due slot in cui servono meglio la tua build.",
+  'guide.interfacePage.framesGovernedExtraAction':
+    "Modifica riquadri sblocca anche il Pulsante Azione Extra, l'unico grande pulsante che uno scontro con un boss può affidarti per un solo compito (come lavare via una maledizione mortale); compare sopra la tua barra di lancio solo mentre lo scontro lo concede e mostra la sua targhetta col nome mentre è sbloccato, così puoi sistemarlo dove le tue mani si trovano già prima dell'ingaggio.",
+  'hudChrome.auraEffect.riftKit.boneWall': "Un muro d'ossa assorbe i danni che subisci.",
+  'hudChrome.auraEffect.riftKit.champion':
+    'Hai vinto la sfida: i tuoi danni contro il boss dello squarcio sono aumentati del {pct}%.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'Quando la barra si riempie si rompe dentro di te e resta piena, lacerandoti ogni {pulse} sec finché non vieni purificato. Premi Purifica sul Pulsante Azione Extra e resta fermo per {channel} sec per lavarla via.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Un Cuore Gelato ti raggela ogni secondo. Passalo a un alleato entro {range} iarde con il Pulsante Azione Extra (non nei primi {lock} sec dopo che ti ha raggiunto). Tienilo più di {hold} sec e si frantuma su tutti.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Calore della Forgia {heat} su {max}: i tuoi danni sono aumentati del {pct}%. Scaricalo con il Pulsante Azione Extra. A {max} di calore ti brucia per il {burn}% della tua salute massima ogni secondo.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'La sfida è stata buttata: i danni che Durgan ti infligge sono aumentati del {pct}% per {seconds} sec.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'Lo squarcio nutre il suo padrone: tutti i danni che infligge sono aumentati del {pct}%. Guadagna un altro {per}% ogni {every} sec.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'Lo squarcio nutre il suo padrone: tutti i danni che infligge sono aumentati del {pct}%, la sua piena potenza.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'Un duello buttato ha nutrito il suo disprezzo: tutti i danni che Durgan infligge sono aumentati del {pct}% per il resto dello scontro. Ogni duello buttato aggiunge il {per}%, fino al {max}%.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'La seta ti si aggrappa addosso: ti muovi più lentamente del {pct}% per {seconds} sec. Zhyra si avventa su chiunque tocchi i suoi fili, quindi scavalcali con cautela.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    "Sei solo ossa per {seconds} sec: i tuoi incantesimi e attacchi spariscono e funziona solo la barra delle ossa. Artiglia gli scagnozzi risorti, proteggi un alleato con un muro o usa Scoppio per porvi fine all'istante da qualsiasi punto (colpisce anche l'Evocatore di Tombe quando è a portata).",
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    "La tua metà della stanza è ossa per {seconds} sec: solo tu puoi ferire le Ombre Sepolcrali, e non puoi ferire l'Evocatore di Tombe. Artiglia le ombre prima che le metà si scambino, o ognuna rimasta lo risanerà.",
+  'hudChrome.auraEffect.riftKit.tether':
+    'Un fulmine ti lega a un altro bersaglio: ti muovi più lentamente del {pct}%. Allontanatevi di almeno {yards} iarde per spezzare il legame, altrimenti quando termina si sovraccarica e vi colpisce entrambi.',
+  'hudChrome.boneForm.remaining': 'La carne ritorna tra {seconds} sec',
+  'hudChrome.boneForm.title': 'Forma di Scheletro',
+  'hudChrome.chatHints.cannotSwitch': 'Non puoi parlare nella chat {channel} in questo momento.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, poi {command}',
+  'hudChrome.chatHints.channelsTitle':
+    'Canali di chat: inizia un messaggio con il comando, oppure scegli una scheda della chat.',
+  'hudChrome.chatHints.firstSay':
+    "Suggerimento: i messaggi semplici vanno in Dire, che vedono solo i giocatori vicini. Inizia con /general per parlare in Generale o con /p per parlare al tuo gruppo. Digita /channels per l'elenco completo.",
+  'hudChrome.chatHints.joinedGuild':
+    'Ti sei unito a una gilda. Inizia un messaggio con /gu per parlare alla tua gilda.',
+  'hudChrome.chatHints.joinedParty':
+    'Ti sei unito a un gruppo. Inizia un messaggio con /p, oppure usa la scheda della chat Gruppo, per parlare al tuo gruppo.',
+  'hudChrome.chatHints.switched': 'Ora parli in {channel}. Digita /s per tornare a Dire.',
+  'hudChrome.chatHints.switchedSay': 'Ora parli in Dire (solo giocatori vicini).',
+  'hudChrome.extraAction.label': 'Azione Extra',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    "Frantuma le tue stesse ossa e torna subito alla tua forma vivente, da qualsiasi punto. Con l'Evocatore di Tombe entro {burstRange} iarde lo scoppio infligge anche il {burstPct}% della sua salute massima; più lontano spezza soltanto la maledizione.",
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Artiglia uno scagnozzo risorto entro {clawRange} iarde (il tuo bersaglio, altrimenti il più vicino) per il {clawPct}% della sua salute massima. Con Ossenth come bersaglio, o senza scagnozzi a portata, artiglia invece lui per il {clawBossPct}% della sua salute massima. Tempo di recupero di {cooldown} sec. Gli altri attacchi di uno scheletro non infliggono danni.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    "Erigi un muro d'ossa attorno all'alleato bersagliato entro {wallRange} iarde, o al più ferito: assorbe danni pari al {wallPct}% della salute massima di quell'alleato per {wallSec} sec. Tempo di recupero di {cooldown} sec.",
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    "Lancia il Cuore Gelato all'alleato bersagliato entro {passRange} iarde, o all'alleato più vicino se il tuo bersaglio non lo è. Senza alleati a portata frantuma l'Eco Gelata più vicina (si spezzano entrambi), e se non c'è nemmeno un'eco lo scagli contro Kaelvyr: resta stordito per {hurlStun} sec, subisce il {hurlPct}% della sua salute massima e il cuore ti ritorna {lodgeSec} sec dopo. Non può essere lanciato nei primi {passLock} sec dopo che ti ha raggiunto. Ogni passaggio lo rende più freddo per sempre, e un cuore tenuto troppo a lungo si frantuma su tutti.",
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    "Riversa tutto il tuo Calore della Forgia sul Sorvegliante in un'unica esplosione di fuoco: a calore pieno infligge circa {heatSec} sec dei tuoi danni, meno a calore inferiore. Richiede almeno {heatMin} di calore. Il calore sale mentre combatti e aggiunge fino al {heatPct}% ai tuoi danni; a {heatMax} ti brucia per il {burnPct}% della tua salute massima ogni secondo.",
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Canalizza per {seconds} sec per svuotare la tua barra di Corruzione Abissale, quando vuoi (richiede almeno {purifyMin}). La corruzione lavata via si raccoglie dove ti trovi per {poolSec} sec e ferisce e corrompe chiunque vi si trovi, quindi scegli bene il punto. Mentre canalizzi non puoi attaccare né lanciare incantesimi, e muoverti o essere stordito lo interrompe. La barra si riempie da sola per tutto lo scontro, più in fretta in una pozza; una volta piena resta piena e si rompe dentro di te ogni {rupturePulse} sec finché non usi Purifica.',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Pulsante Azione Extra',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Anello della Trascendenza',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Si consuma per inserire una gemma nel tuo Anello Forgiato nello Squarcio alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Completa la missione della corsa nello Squarcio di rango {rank} per Maelis per ottenere questo Nucleo.',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    "Forgialo con una Montatura d'Anello alla Forgia dello Squarcio per creare un Anello Forgiato nello Squarcio di rango {rank}",
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Ogni uso costa anche da {min} a {max} Essenza dello Squarcio, in base al rango della gemma',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    "L'anello conserva il marchio di capolavoro e la qualità di questa Montatura. Un marchio di capolavoro aggiunge {value} Tempra.",
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Forgiala con un Nucleo dello Squarcio alla Forgia dello Squarcio per creare un Anello Forgiato nello Squarcio di rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'Incastonala in un Anello Forgiato nello Squarcio di rango {rank} o superiore alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'Incastonala in un Anello Forgiato nello Squarcio di rango S alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Accoglie gemme fino al rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'Si adatta anche a un Anello dello Squarcio per lo stesso bonus',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Si adatta a una presa principale',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Gemma dello Squarcio di rango {rank}',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Si adatta a una presa secondaria',
+  'hudChrome.itemTooltip.riftforgedNeedsCore':
+    'Consuma anche {core} dalla missione della Modellatrice di Squarci.',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Uno per personaggio',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Le gemme di rango D e C non possono diventare {colour}',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Richiede Oreficeria per essere appreso. Una volta appreso, funziona per sempre.',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Uso: ti insegna a trasmutare una gemma dello Squarcio in una gemma {colour} dello stesso rango alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedRank': 'Anello Forgiato nello Squarcio di rango {rank}',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    "Per ripristinare un anello perduto di rango {rank}, porta alla Forgia questo Nucleo, una Montatura d'Anello e {fee} Essenza dello Squarcio.",
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Sostituisci la Montatura di un anello esistente per {fee} Essenza dello Squarcio. Sia la qualità sia il marchio di capolavoro provengono dalla nuova Montatura.',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    "L'anello ottiene {value} Tempra, accoglie gemme fino al rango {cap} e conserva le gemme incastonate",
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Porta il tuo Anello Forgiato nello Squarcio dal rango {from} al rango {to} alla Forgia dello Squarcio',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Si consuma per rimuovere una gemma dal tuo Anello Forgiato nello Squarcio alla Forgia dello Squarcio. La gemma torna nelle tue borse.',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Presa principale vuota',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Presa secondaria vuota',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Ogni trasmutazione costa da {min} a {max} Essenza dello Squarcio, in base al rango della gemma',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Combinalo con {setting} alla Forgia dello Squarcio per portare il tuo anello al rango {rank}.',
+  'hudChrome.keybinds.extraAction': 'Pulsante Azione Extra',
+  'hudChrome.keybinds.extraAction2': 'Pulsante Azione Extra 2',
+  'hudChrome.keybinds.extraAction3': 'Pulsante Azione Extra 3',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Ricaricare {effect} richiede {material} x{count}, ma le tue copie sono bloccate. Sbloccale nelle tue borse.',
+  'hudChrome.raidLockout.helperEntry':
+    "Hai già il blocco del bottino di questa run: puoi aiutare e dividere l'oro, ma non tirerai i dadi per gli oggetti.",
+  'hudChrome.riftDuel.countdown': 'Combatti tra {seconds}',
+  'hudChrome.riftDuel.draw': 'Pareggio!',
+  'hudChrome.riftDuel.fight': 'Combattete!',
+  'hudChrome.riftDuel.hint':
+    'Vinci il duello o infliggi più danni del tuo rivale in {seconds} sec, e continua a usare le tue abilità: se uno di voi resta inattivo, siete entrambi Umiliati e Durgan diventa più forte. Il vincitore ottiene Furia del Campione. Entrambi vi curate del {heal}% quando finisce.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} di {max} resistenza',
+  'hudChrome.riftDuel.thrown': 'Duello buttato! Entrambi Umiliati',
+  'hudChrome.riftDuel.timer': '{seconds} s',
+  'hudChrome.riftDuel.winner': '{name} vince!',
+  'hudChrome.riftDuel.winnerYou': 'Hai vinto!',
+  'hudChrome.riftForge.band.buyBtn': 'Compra',
+  'hudChrome.riftForge.band.colour.amber': 'Ambra',
+  'hudChrome.riftForge.band.colour.azure': 'Azzurro',
+  'hudChrome.riftForge.band.colour.crimson': 'Cremisi',
+  'hudChrome.riftForge.band.colour.golden': 'Dorato',
+  'hudChrome.riftForge.band.colour.ivory': 'Avorio',
+  'hudChrome.riftForge.band.colour.onyx': 'Onice',
+  'hudChrome.riftForge.band.colour.verdant': 'Verdeggiante',
+  'hudChrome.riftForge.band.colour.violet': 'Viola',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Ogni inserimento consuma un Fermaglio di Castone, ogni rimozione un Sigillo di Rilascio.',
+  'hudChrome.riftForge.band.coreMissing':
+    'Nucleo dello Squarcio: mancante. Chiedi a Maelis della tua missione.',
+  'hudChrome.riftForge.band.coreReady': 'Nucleo dello Squarcio: pronto',
+  'hudChrome.riftForge.band.done.buyPattern': 'Hai comprato {name}.',
+  'hudChrome.riftForge.band.done.forge': 'Hai forgiato il tuo Anello Forgiato nello Squarcio.',
+  'hudChrome.riftForge.band.done.insert': 'Hai incastonato {gem}.',
+  'hudChrome.riftForge.band.done.rankUp': 'Il tuo anello è ora di rango {rank}.',
+  'hudChrome.riftForge.band.done.reframe': "Hai sostituito la tua Montatura d'Anello.",
+  'hudChrome.riftForge.band.done.remove': 'Hai rimosso {gem}. È tornata nelle tue borse.',
+  'hudChrome.riftForge.band.done.transmute': 'Hai trasmutato {gem} in {result}.',
+  'hudChrome.riftForge.band.forgeBtn': 'Forgia anello',
+  'hudChrome.riftForge.band.forgeIntro':
+    "Forgia un Anello Forgiato nello Squarcio da un Nucleo dello Squarcio e una Montatura d'Anello.",
+  'hudChrome.riftForge.band.frameCompare': 'Montatura attuale: {old}. Sostituta: {next}.',
+  'hudChrome.riftForge.band.frameKeeps': "Il rango, le gemme e l'incantamento restano sull'anello.",
+  'hudChrome.riftForge.band.frameMissing': "Montatura d'Anello: mancante. La fabbricano gli orafi.",
+  'hudChrome.riftForge.band.frameOption': '{name}, slot della borsa {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, slot della borsa {slot}, capolavoro',
+  'hudChrome.riftForge.band.framePickAria': "Montatura d'Anello da usare",
+  'hudChrome.riftForge.band.gemCap': 'Accoglie gemme fino al rango {cap}',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.heading': 'Anello Forgiato nello Squarcio',
+  'hudChrome.riftForge.band.insertBtn': 'Inserisci',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} essenza',
+  'hudChrome.riftForge.band.insertPickAria': 'Gemma da inserire',
+  'hudChrome.riftForge.band.loseMark': 'Perderai il bonus del capolavoro.',
+  'hudChrome.riftForge.band.loseQuality': 'La sostituta ha una qualità inferiore.',
+  'hudChrome.riftForge.band.markedFrame': '{quality} capolavoro (+{amount} Tempra)',
+  'hudChrome.riftForge.band.noFittingGems': 'Nessuna gemma adatta nelle tue borse',
+  'hudChrome.riftForge.band.patternKnown': 'Appreso',
+  'hudChrome.riftForge.band.patternPrice': '{price} essenza',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} Tempra)',
+  'hudChrome.riftForge.band.rank': 'Rango {rank}',
+  'hudChrome.riftForge.band.rankMax': 'Rango massimo raggiunto',
+  'hudChrome.riftForge.band.rankUpBtn': 'Aumenta rango',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Aumenta al rango {rank}: richiede {core} e {setting}. Accoglie gemme fino al rango {cap}.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Quella gemma non può diventare di quel colore.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Le tue borse sono piene.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Il tuo anello non può ancora accogliere una gemma di quel rango.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Possiedi già un Anello Forgiato nello Squarcio.',
+  'hudChrome.riftForge.band.reason.invalid': 'La forgia non può farlo.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Il tuo anello è già al rango massimo.',
+  'hudChrome.riftForge.band.reason.noBand':
+    'Il tuo Anello Forgiato nello Squarcio deve trovarsi nelle tue borse.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Ti serve un Fermaglio di Castone.',
+  'hudChrome.riftForge.band.reason.noCore': 'Ti serve un Nucleo dello Squarcio.',
+  'hudChrome.riftForge.band.reason.noFrame': "Ti serve una Montatura d'Anello.",
+  'hudChrome.riftForge.band.reason.noGem': 'Non hai una gemma del genere.',
+  'hudChrome.riftForge.band.reason.noSetting':
+    "Ti serve l'Incastonatura dello Squarcio per il rango successivo.",
+  'hudChrome.riftForge.band.reason.noSigil': 'Ti serve un Sigillo di Rilascio.',
+  'hudChrome.riftForge.band.reason.notFound': "Quell'oggetto non è nelle tue borse.",
+  'hudChrome.riftForge.band.reason.patternUnknown':
+    'Non hai appreso quello schema di trasmutazione.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'Quella presa è vuota.',
+  'hudChrome.riftForge.band.reason.socketFull': 'Quella presa contiene già una gemma.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Quella gemma non si adatta a quella presa.',
+  'hudChrome.riftForge.band.recover':
+    "Ripristina il rango {rank} con {core}, una Montatura d'Anello e {fee} Essenza dello Squarcio.",
+  'hudChrome.riftForge.band.reframeHeading': 'Sostituisci Montatura',
+  'hudChrome.riftForge.band.removeBtn': 'Rimuovi ({fee} essenza)',
+  'hudChrome.riftForge.band.replace': 'Sostituisci Montatura ({fee} essenza)',
+  'hudChrome.riftForge.band.shopHeading': 'Schemi di trasmutazione',
+  'hudChrome.riftForge.band.socketEmpty': 'Vuota',
+  'hudChrome.riftForge.band.socketMain': 'Presa principale',
+  'hudChrome.riftForge.band.socketSecondary': 'Presa secondaria',
+  'hudChrome.riftForge.band.transmuteBtn': 'Trasmuta',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Colore in cui trasmutare',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (schema non appreso)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} essenza',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Gemma da trasmutare',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteHeading': 'Trasmuta una gemma',
+  'hudChrome.riftForge.band.transmuteNone':
+    'Nessuna gemma dello Squarcio da trasmutare nelle tue borse.',
+  'hudChrome.treasureMap.followed': 'Stai seguendo questa mappa. La sua X si trova in {zone}.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    "Il tuo ultimo tesoro sepolto è ancora aperto. Ripuliscilo, o attendi {time} che si chiuda, prima di seguire un'altra mappa.",
+  'hudChrome.treasureMap.inkMapGone': 'Non possiedi più quella mappa del tesoro.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Questa mappa non può essere migliorata ulteriormente.',
+  'hudChrome.treasureMap.inkNoMapRead': 'Prima leggi la mappa del tesoro che vuoi ridisegnare.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Messa da parte ({count} possedute). La mappa ridisegnata non conserva questa X.',
+  'hudChrome.treasureMap.inkShort': 'Ridisegnare questa mappa richiede {inks} {item}.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Il tuo ultimo tesoro sepolto è ancora aperto. Si chiude entro {time}.',
+  'hudChrome.treasureMap.restWait':
+    "Devi riposare per {time} prima di partire per un'altra caccia al tesoro.",
+  'hudChrome.treasureMap.setAside':
+    'Hai messo da parte questa mappa. La sua X si trova ancora in {zone}.',
+  'hudChrome.treasureMap.switchWait': "Puoi passare a un'altra mappa del tesoro tra {time}.",
+  'hudChrome.tutorial.nextTipChat':
+    'Premi {key} per chattare. Inizia un messaggio con /p per il tuo gruppo o con /general per Generale.',
+  'loading.tips.chat':
+    "Suggerimento: inizia un messaggio di chat con /p per il tuo gruppo, /general per Generale o /gu per la tua gilda. Digita /channels per l'elenco completo.",
+  'questUi.logs.treasureMapSwitched':
+    "Metti da parte l'altra mappa e segui la {map}. La X si trova da qualche parte in {zone}. Puoi cambiare di nuovo mappa tra {time}.",
+  'riftwalk.description':
+    "Lancia Passo dello Squarcio per tornare alla Forgia dello Squarcio nel Prato della Vedetta, sul Farshore. Tieni l'anello equipaggiato e resta fuori dal combattimento. Lancio di 10 sec. Tempo di recupero di 15 min.",
+  'riftwalk.name': 'Passo dello Squarcio',
+  'sim.rift.bandForged': 'Anello dello squarcio forgiato: {name}.',
+  'sim.rift.bandGemInserted': 'Gemma dello squarcio inserita in {name}: {gem}.',
+  'sim.rift.bandGemRemoved': 'Gemma dello squarcio rimossa da {name}: {gem}.',
+  'sim.rift.bandGemTransmuted': 'Gemma dello squarcio trasmutata: {gem} in {result}.',
+  'sim.rift.bandPatternBought': 'Schema dello squarcio acquistato: {name}.',
+  'sim.rift.bandPatternLearned': 'Schema di trasmutazione dello squarcio appreso: {name}.',
+  'sim.rift.bandRankUp':
+    "Rango dell'anello dello squarcio aumentato: {name} è ora di rango {rank}.",
+  'sim.rift.kit.log.corruptionMarked':
+    'La Corruzione Abissale filtra dentro di te. Purificala prima che si rompa!',
+  'sim.rift.kit.log.corruptionRupture':
+    "L'abisso si rompe dentro di te! Purifica subito o continuerà a lacerarti.",
+  'sim.rift.kit.log.duelDraw': 'La sfida finisce in parità.',
+  'sim.rift.kit.log.duelSolo':
+    'La Sfida di Spezzasquarci richiede due giocatori nella stanza. Da solo, ti viene risparmiato il duello.',
+  'sim.rift.kit.log.duelThrown':
+    'Un duello buttato! Siete entrambi Umiliati, e Durgan si fa sprezzante.',
+  'sim.rift.kit.log.duelWon': 'Hai vinto la sfida! La Furia del Campione arde in te.',
+  'sim.rift.kit.log.heartCarried':
+    'Un Cuore Gelato batte nel tuo petto. Passalo prima che si frantumi!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Il tuo riflesso esce dal vuoto accanto a te. Subisce metà dei danni da te: scambiatevi i bersagli con i tuoi alleati!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Il tuo riflesso esce dal vuoto accanto a te. Abbattilo prima che collassi dentro di te!',
+  'sim.rift.kit.log.shadesMend':
+    'Le Ombre Sepolcrali sprofondano in Ossenth e gli risanano le ossa.',
+  'sim.rift.kit.log.skeletonCursed':
+    'La tua carne si stacca. Usa la barra delle ossa: Artiglia gli scagnozzi, proteggi un alleato con un muro o colpiscilo con Scoppio.',
+  'sim.rift.kit.log.softEnrage':
+    'Lo squarcio nutre il suo padrone. La Furia dello Squarcio cresce!',
+  'sim.rift.kit.name.ambush': 'Agguato dal Soffitto',
+  'sim.rift.kit.name.ambushSplash': 'Schizzo di Veleno',
+  'sim.rift.kit.name.boneBurst': 'Scoppio',
+  'sim.rift.kit.name.boneClaw': 'Artiglio',
+  'sim.rift.kit.name.boneWall': "Muro d'Ossa",
+  'sim.rift.kit.name.champion': 'Furia del Campione',
+  'sim.rift.kit.name.charge': 'Carica di Spezzasquarci',
+  'sim.rift.kit.name.corruption': 'Corruzione Abissale',
+  'sim.rift.kit.name.corruptionDetonate': 'Rottura Abissale',
+  'sim.rift.kit.name.corruptionPool': 'Pozza Corrotta',
+  'sim.rift.kit.name.dazed': 'Stordito',
+  'sim.rift.kit.name.discharge': 'Scarica di Calore',
+  'sim.rift.kit.name.divide': 'Divisione Sepolcrale',
+  'sim.rift.kit.name.divideSkeleton': 'Ossa Inquiete',
+  'sim.rift.kit.name.duel': 'Sfida di Spezzasquarci',
+  'sim.rift.kit.name.echo': 'Eco Gelata',
+  'sim.rift.kit.name.emberRain': 'Grandine di Cenere',
+  'sim.rift.kit.name.eruption': 'Eruzione della Forgia',
+  'sim.rift.kit.name.forgeBlast': 'Vampata della Forgia',
+  'sim.rift.kit.name.heart': 'Cuore Gelato',
+  'sim.rift.kit.name.heartHurl': 'Cuore Scagliato',
+  'sim.rift.kit.name.heartPass': 'Passa il Cuore',
+  'sim.rift.kit.name.heartShatter': 'Frantumazione del Cuore',
+  'sim.rift.kit.name.heat': 'Calore della Forgia',
+  'sim.rift.kit.name.humbled': 'Umiliato',
+  'sim.rift.kit.name.overheat': 'Surriscaldato',
+  'sim.rift.kit.name.pounce': 'Balzo di Seta',
+  'sim.rift.kit.name.purify': 'Purifica',
+  'sim.rift.kit.name.reflectionBlow': 'Colpo Riflesso',
+  'sim.rift.kit.name.reflectionCollapse': 'Riflesso Collassante',
+  'sim.rift.kit.name.rimeBreath': 'Soffio di Brina',
+  'sim.rift.kit.name.rimeNova': 'Nova di Brina',
+  'sim.rift.kit.name.scorn': 'Disprezzo di Durgan',
+  'sim.rift.kit.name.selfMirror': 'Specchio del Sé',
+  'sim.rift.kit.name.skeleton': 'Maledizione Scheletrica',
+  'sim.rift.kit.name.skyStrike': 'Caduta dal Cielo',
+  'sim.rift.kit.name.softEnrage': 'Furia dello Squarcio',
+  'sim.rift.kit.name.tentacle': 'Sferzata Abissale',
+  'sim.rift.kit.name.tether': 'Vincolo Fulminante',
+  'sim.rift.kit.name.tetherOverload': 'Sovraccarico del Vincolo',
+  'sim.rift.kit.name.threads': 'Laccio di Seta',
+  'sim.rift.kit.name.undertowWave': 'Onda Frangente',
+  'sim.rift.kit.name.voidShards': 'Schegge del Vuoto',
+  'sim.rift.kit.reflectionOf': 'Riflesso di {name}',
+  'sim.rift.kit.yell.arcaneReflections': 'Affronta il vuoto dentro di te.',
+  'sim.rift.kit.yell.bruteChampion': 'Ah! Un campione degno. Fatti avanti, dunque!',
+  'sim.rift.kit.yell.bruteCharge': 'Non avete scampo!',
+  'sim.rift.kit.yell.bruteDazed': 'Graah! La mia testa!',
+  'sim.rift.kit.yell.bruteDuel': 'Voi due! Combattete per il mio divertimento!',
+  'sim.rift.kit.yell.bruteScorn': 'Codardi! Mi fate perdere tempo.',
+  'sim.rift.kit.yell.bruteSolo': 'Uno solo? Nessuno da metterti contro. Peccato.',
+  'sim.rift.kit.yell.emberEruption': 'Il pavimento della forgia si spacca!',
+  'sim.rift.kit.yell.emberRain': 'Al riparo, o bruciate!',
+  'sim.rift.kit.yell.frostHeart': 'Porta il mio cuore, se ne sopporti il gelo.',
+  'sim.rift.kit.yell.necroDivide': 'Metà di voi mi appartiene già.',
+  'sim.rift.kit.yell.necroSkeleton': 'Liberatevi di quella noiosa carne.',
+  'sim.rift.kit.yell.stormTether': 'Legati dalla tempesta!',
+  'sim.rift.kit.yell.tideCorruption': "L'abisso marcisce dentro di voi.",
+  'sim.rift.kit.yell.tideUndertow': 'Gli abissi vi riportano a casa!',
+  'sim.rift.kit.yell.venomAmbush': 'Guardate in alto, moscerini.',
+  'sim.rift.kit.yell.venomThreads': 'Attenti alla seta.',
+  'sim.rift.riftOccupancyFull':
+    'Questo squarcio può accogliere solo cinque avventurieri alla volta.',
+  'sim.rift.spoilsMailed':
+    'Le tue borse erano piene, perciò i corvi hanno portato il bottino dello squarcio nella tua cassetta postale.',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Tentacolo delle Fauci Profonde',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, il Veggente del Vuoto',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Spezzasquarci',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Sorvegliante delle Ceneri',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, il Vincolato alla Brina',
+  'worldContent.riftBossAliases.rift_boss_necro': "Ossenth, l'Evocatore di Tombe",
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Invocatore di Tempeste',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, le Fauci Profonde',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, la Madre della Seta',
 };

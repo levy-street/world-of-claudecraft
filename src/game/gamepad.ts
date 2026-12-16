@@ -721,6 +721,8 @@ export class GamepadManager {
       if (this.cb.isTemporaryBarActive?.()) {
         if (idx === GP.X) this.cb.onTemporaryBarSlot?.(0);
         else if (idx === GP.Y) this.cb.onTemporaryBarSlot?.(1);
+        // A third cell (Ossenth's skeleton form: Claw, Bone Wall, Burst).
+        else if (idx === GP.B) this.cb.onTemporaryBarSlot?.(2);
         else if (idx === GP.START) this.cb.onAction('escape');
         else if (idx === GP.A) this.input.triggerGamepadJump();
         continue;

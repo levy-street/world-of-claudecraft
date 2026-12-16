@@ -159,8 +159,10 @@ describe('infernal citadel: seed selection', () => {
         h.update(JSON.stringify(generateRiftFloor(s, 20, f)));
       }
     }
+    // Re-pinned when every rift was capped at RIFT_FLOOR_CAP floors: the cap
+    // shortens the seeds that rolled 4 to 6 floors and moves their boss to floor 3.
     expect(h.digest('hex')).toBe(
-      '856e241afea36abbcc922de85eefd82055482495fe89037df7de319b93405ca7',
+      'da3d911244106f803a1591cbc71504f31fd70ba8af01bf035b9636a71de3b48c',
     );
   });
 });

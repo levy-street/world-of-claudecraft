@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const nl_NL: EnTranslations = {
+  "riftwalk": {
+    "name": "Riftwandeling",
+    "description": "Spreek Riftwandeling uit om terug te keren naar de Riftsmederij in de Wachtweide op de Verrekust. Houd de band uitgerust en blijf buiten gevecht. 10 sec spreuktijd. 15 min afkoeltijd."
+  },
   "referralCards": {
     "title": "Vriend uitnodigen",
     "subtitle": "Samen op avontuur. Verdien je stempels.",
@@ -294,8 +298,8 @@ export const nl_NL: EnTranslations = {
         "description": "Ga rechtstreeks de Nythraxis-arena binnen."
       },
       "raidreset": {
-        "label": "Raidvergrendeling resetten",
-        "description": "Wis de huidige raidvergrendelingen."
+        "label": "Buit-lockouts van de raid resetten",
+        "description": "Wis de huidige buit-lockouts van de raid."
       },
       "bot": {
         "label": "Sociale bot spawnen",
@@ -524,7 +528,7 @@ export const nl_NL: EnTranslations = {
       "delve": "Diepte",
       "delveTravel": "Betreed de diepte bij de ingang. Kies je niveau bij het plaatselijke bord. Automatische groepsvorming is niet beschikbaar.",
       "dungeonTravel": "Bekijk hieronder de ontmoetingen en kies daarna een groep of reis naar de ingang.",
-      "raidTravel": "Verzamel je overvalsgroep, bekijk de ontmoetingen en controleer je uitsluitingen voordat je binnengaat.",
+      "raidTravel": "Verzamel je raid, bekijk de gevechten en controleer je buit-lockout voordat je naar binnen gaat.",
       "soloTravel": "Een soloavontuur. Reis naar de ingang om te beginnen.",
       "browseOnly": "Naar de ingang reizen",
       "findGroup": "Groep zoeken",
@@ -851,7 +855,7 @@ export const nl_NL: EnTranslations = {
       "seals": "Lantaarnzegels: {count}",
       "resetIn": "Nieuwe contracten over {time}",
       "resetSoon": "Nieuwe contracten bij de volgende wekelijkse herstart",
-      "contractsIntro": "Drie contracten per week, dezelfde voor elke avonturier in het rijk. Tekenen hoeft niet: voltooi er één en de zegels gaan direct naar je tassen, eenmaal per week.",
+      "contractsIntro": "Drie contracten per week, dezelfde voor elke avonturier in het rijk. Tekenen hoeft niet: voltooi er één en de zegels worden direct aan je uitbetaald, eenmaal per week.",
       "kinds": {
         "boss": "Premie",
         "heroic": "Heroïsche voltooiing",
@@ -900,7 +904,7 @@ export const nl_NL: EnTranslations = {
         "cardProgress": "{done}/{total} deze week",
         "rewardLine": "Beloning: {reward}",
         "stamp": "Verzegeld",
-        "sealsTip": "Lantaarnzegels worden betaald voor de wekelijkse contracten van Lantaarnhal en zijn alleen te besteden bij kwartiermeester Garrick Holt. Ze zijn aan jou gebonden."
+        "sealsTip": "Lantaarnzegels worden betaald voor de wekelijkse contracten van Lantaarnhal en zijn alleen te besteden bij kwartiermeester Garrick Holt. Ze zijn een valuta die aan jou gebonden is en nemen geen rugzakruimte in beslag."
       },
       "shop": {
         "stockLabel": "Voorraad van Garrick Holt",
@@ -990,6 +994,32 @@ export const nl_NL: EnTranslations = {
       "promptStrikeLantern": "RAAK DE LANTAARN nu, {seconds}s",
       "promptLanternOut": "De lantaarn is uit, {seconds}s: raak hem met je eigen wapen",
       "promptCloserEffigy": "Kom binnen bereik van de Strovoorman, nog {yards} yard"
+    },
+    "extraAction": {
+      "label": "Extra actie",
+      "tooltip": {
+        "rift_purify": "Kanaliseer {seconds} sec om je balk Afgrondcorruptie te legen, wanneer je maar wilt (er is minstens {purifyMin} nodig). De weggewassen corruptie vormt {poolSec} sec lang een plas waar je staat en schaadt en besmet iedereen erin, dus kies je plek. Tijdens het kanaliseren kun je niet aanvallen of spreuken uitspreken, en bewegen of verdoofd worden onderbreekt het. De balk vult zich vanzelf tijdens het hele gevecht, sneller in een plas; zodra hij vol is blijft hij vol en scheurt hij elke {rupturePulse} sec in je open tot je Zuivert.",
+        "rift_heart_pass": "Gooi het Bevroren Hart naar je bondgenoot als doelwit binnen {passRange} yd, of naar de dichtstbijzijnde bondgenoot als je doelwit er geen is. Zonder bondgenoot binnen bereik verbrijzelt het de dichtstbijzijnde Bevroren Echo (beide breken), en zonder echo slinger je het naar Kaelvyr: hij is {hurlStun} sec verdoofd, verliest {hurlPct}% van zijn maximale gezondheid, en het hart keert {lodgeSec} sec later naar je terug. Het kan niet worden gegooid in de eerste {passLock} sec nadat het bij je aankomt. Elke doorgave maakt het blijvend kouder, en een hart dat te lang wordt vastgehouden spat op iedereen uiteen.",
+        "rift_bone_claw": "Haal uit naar een opgewekte add binnen {clawRange} yd (je doelwit, anders de dichtstbijzijnde) voor {clawPct}% van zijn maximale gezondheid. Met Ossenth als doelwit, of geen add binnen bereik, haal je in plaats daarvan naar hem uit voor {clawBossPct}% van zijn maximale gezondheid. {cooldown} sec afkoeltijd. De andere aanvallen van een skelet doen geen schade.",
+        "rift_bone_wall": "Trek een muur van bot op rond je bondgenoot als doelwit binnen {wallRange} yd, of de zwaarst gewonde: hij absorbeert {wallSec} sec lang schade gelijk aan {wallPct}% van de maximale gezondheid van die bondgenoot. {cooldown} sec afkoeltijd.",
+        "rift_bone_burst": "Verbrijzel je eigen botten en keer meteen terug naar je levende gedaante, waar je ook bent. Met de Grafroeper binnen {burstRange} yd doet de uitbarsting ook {burstPct}% van zijn maximale gezondheid; verder weg verbreekt ze alleen de vloek.",
+        "rift_heat_discharge": "Stort al je Smidsehitte in één vuurstoot op de Opzichter: bij volle hitte doet die ongeveer {heatSec} sec van je eigen schade, minder bij lagere hitte. Vereist minstens {heatMin} hitte. Hitte stijgt terwijl je vecht en voegt tot {heatPct}% toe aan je schade; bij {heatMax} verbrandt ze je elke seconde voor {burnPct}% van je maximale gezondheid."
+      }
+    },
+    "boneForm": {
+      "title": "Skeletgedaante",
+      "remaining": "Vlees keert terug over {seconds} sec"
+    },
+    "riftDuel": {
+      "countdown": "Vechten over {seconds}",
+      "fight": "Vecht!",
+      "timer": "{seconds} sec.",
+      "winner": "{name} wint!",
+      "winnerYou": "Jij wint!",
+      "draw": "Gelijkspel!",
+      "thrown": "Weggegooid duel! Beiden Vernederd",
+      "hint": "Win het duel of doe binnen {seconds} sec meer schade dan je rivaal, en blijf je vaardigheden gebruiken: als een van jullie stilstaat, worden jullie allebei Vernederd en wordt Durgan sterker. De winnaar krijgt Woede van de Kampioen. Beiden genezen {heal}% wanneer het eindigt.",
+      "staminaAria": "{name}: {value} van {max} uithoudingsvermogen"
     },
     "vehicle": {
       "title": "Geschut van de Noordwacht",
@@ -1947,7 +1977,8 @@ export const nl_NL: EnTranslations = {
       "nextTipsTitle": "Waar nu heen?",
       "nextTipQuestLog": "Open je questlogboek ({key}) om je volgende taak in de buurt te vinden.",
       "nextTipMap": "Bekijk de wereldkaart ({key}) om te zien waar speurtochten wachten.",
-      "nextTipSocial": "Open Sociaal ({key}) om een groep te vinden voor zwaardere gevechten."
+      "nextTipSocial": "Open Sociaal ({key}) om een groep te vinden voor zwaardere gevechten.",
+      "nextTipChat": "Druk op {key} om te chatten. Begin een bericht met /p voor je groep of /general voor Algemeen."
     },
     "bootcamp": {
       "title": "Eerste Stappen",
@@ -2234,7 +2265,7 @@ export const nl_NL: EnTranslations = {
       "demoteTo": "Degrade {name} naar {rank}"
     },
     "raidLockout": {
-      "title": "Raidvergrendelingen",
+      "title": "Buit-lockouts van raids",
       "allReady": "Alle raids gereed",
       "daysHours": "{d}d {h}u",
       "hoursMinutes": "{h}u {m}m",
@@ -2242,7 +2273,8 @@ export const nl_NL: EnTranslations = {
       "lessThanMinute": "<1m",
       "lockedToast": "Je bent vergrendeld voor {raid}. Ontgrendelt over {time}.",
       "heroicName": "Heroïsch {name}",
-      "heroicLocked": "Je bent vergrendeld voor Heroïsch {name}."
+      "heroicLocked": "Je bent vergrendeld voor Heroïsch {name}.",
+      "helperEntry": "Je hebt de buit-lockout van deze run al: je kunt helpen en het goud delen, maar je dobbelt niet op voorwerpen."
     },
     "practiceDps": {
       "title": "Oefenpop",
@@ -2543,6 +2575,9 @@ export const nl_NL: EnTranslations = {
       "targetPrev": "Achteruit Door Doelwitten Bladeren",
       "discord": "Discord",
       "bgFlag": "Slagveldvlag-actie",
+      "extraAction": "Extra Actieknop",
+      "extraAction2": "Extra Actieknop 2",
+      "extraAction3": "Extra Actieknop 3",
       "friendlyNameplates": "Naamplaatjes van bondgenoten omschakelen",
       "sheathe": "Wapen Schede In/Uit",
       "hideInterface": "Interface verbergen",
@@ -3616,12 +3651,23 @@ export const nl_NL: EnTranslations = {
       "hint": "Vind de grond die deze kaart toont, sta op de X, en gebruik de kaart opnieuw om te graven. Een begraven schat opent voor jou en je groep.",
       "upgradeNote": "Opnieuw tekenen als een {rarity} kaart kost {inks} Kaartograafsinkt (je hebt {held}). Factiequartermasters verkopen dit.",
       "upgradeMaxed": "Geen kaartograaf kan deze kaart verbeteren.",
+      "followed": "Je volgt deze kaart. De X ervan ligt in {zone}.",
+      "setAside": "Je hebt deze kaart opzijgelegd. De X ervan ligt nog steeds in {zone}.",
+      "switchWait": "Je kunt over {time} naar een andere schatkaart wisselen.",
+      "restWait": "Je moet {time} rusten voordat je aan een nieuwe schattenjacht begint.",
+      "hoardOpenRefusal": "Je laatste begraven schat is nog open. Ruim hem op, of wacht {time} tot hij sluit, voordat je een andere kaart volgt.",
+      "openHoardWait": "Je laatste begraven schat is nog open. Hij sluit binnen {time}.",
       "inkPickerTitle": "Op welke kaart wil je Cartografeninkt gebruiken?",
       "inkPickerHeld": "Je hebt {held} Cartografeninkt.",
       "inkPickerRead": "Wordt gevolgd: de X ligt in {zone}. De X blijft op zijn plaats.",
       "inkPickerUnread": "Ongelezen ({count} in bezit)",
+      "inkPickerSetAside": "Opzijgelegd ({count} in bezit). De opnieuw getekende kaart behoudt deze X niet.",
       "inkPickerCost": "Opnieuw tekenen als {rarity}: {inks} inkt",
       "inkPickerCancel": "Annuleren",
+      "inkMapGone": "Je hebt die schatkaart niet meer.",
+      "inkNoMapRead": "Lees eerst de schatkaart die je opnieuw wilt tekenen.",
+      "inkMapMaxed": "Deze kaart kan niet verder worden verbeterd.",
+      "inkShort": "Deze kaart opnieuw tekenen kost {inks} {item}.",
       "rarity": {
         "common": "Algemeen",
         "rare": "Zeldzaam",
@@ -3637,6 +3683,7 @@ export const nl_NL: EnTranslations = {
       "delveMark": "Delve-embleem",
       "wocToken": "WoC-token",
       "heroicMarkNote": "Heroïsche kerkers . besteed bij de heroïsche kwartiermeester",
+      "lanternSealNote": "Wekelijkse contracten van Lantaarnhal . besteed bij de kwartiermeester van de gilde",
       "honorNote": "Slagvelden, de arena en wereldquests",
       "delveMarkNote": "Delves voltooid",
       "wocTokenNote": "Gekoppeld portefeuillesaldo",
@@ -3807,6 +3854,17 @@ export const nl_NL: EnTranslations = {
     "tips": {
       "joinChannels": "Tip: typ /join world of /join lfg om te chatten met spelers over de hele wereld."
     },
+    "chatHints": {
+      "joinedParty": "Je bent lid geworden van een groep. Begin een bericht met /p, of gebruik het chattabblad Groep, om met je groep te praten.",
+      "joinedGuild": "Je bent lid geworden van een gilde. Begin een bericht met /gu om met je gilde te praten.",
+      "firstSay": "Tip: gewone berichten gaan naar Zeggen, wat alleen spelers in de buurt zien. Begin met /general om in Algemeen te praten of met /p om met je groep te praten. Typ /channels voor de volledige lijst.",
+      "switched": "Je praat nu in {channel}. Typ /s om terug te gaan naar Zeggen.",
+      "switchedSay": "Je praat nu in Zeggen (alleen spelers in de buurt).",
+      "channelsTitle": "Chatkanalen: begin een bericht met de opdracht, of kies een chattabblad.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, daarna {command}",
+      "cannotSwitch": "Je kunt nu niet praten in de chat {channel}."
+    },
     "itemHeroicTag": "[HELDHAFTIG]",
     "itemHeroicLabel": "Heroïsch",
     "itemSoulbound": "Zielsgebonden",
@@ -3825,6 +3883,8 @@ export const nl_NL: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Echo van genade",
+      "echo": "{name} slaat {percent}% van de gezondheid op die je tijdens gevechten herstelt, tot een maximum van {cap}. Geneest elke {interval} sec. het groeps- of raidlid met het laagste gezondheidspercentage binnen {range} yard. Dit kun je ook zelf zijn. Ongebruikte genezing blijft bewaard. Deze genezing kan niet kritiek zijn of andere effecten activeren. De voorraad verdwijnt wanneer je het gevecht verlaat, sterft of de strijdknots aflegt.",
       "onMeleeHit": "Kans bij treffer ({chance}%): {effect}",
       "onSpellDamage": "Kans bij je schadespreuken ({chance}%): {effect}",
       "onHeal": "Kans bij je genezingen ({chance}%): {effect}",
@@ -4371,7 +4431,7 @@ export const nl_NL: EnTranslations = {
       "resetSameDifficulty": "Wijzig de kerkermoeilijkheid voordat je deze instanties reset. Lege instanties resetten zichzelf na 5 minuten.",
       "resetLoot": "Je kunt instanties niet resetten zolang er nog buit binnen ligt.",
       "resetConfirmTitle": "Alle instanties resetten?",
-      "resetConfirmBody": "Dit verlaat je lege instanties zodat de volgende poging opnieuw begint op de gekozen moeilijkheid. Vergrendelingen veranderen niet. Spelers binnen of niet opgehaalde buit voorkomen de reset.",
+      "resetConfirmBody": "Dit verlaat je lege instanties zodat de volgende poging opnieuw begint op de gekozen moeilijkheid. Buit-lockouts veranderen niet. Spelers binnen of niet opgehaalde buit voorkomen de reset.",
       "resetConfirm": "Instanties resetten",
       "resetCooldown": "Instanties kunnen slechts eenmaal per 5 minuten worden gereset.",
       "resetAlreadyFresh": "Je instances zijn al fris. Niemand is ze binnengegaan sinds de laatste reset.",
@@ -4698,6 +4758,7 @@ export const nl_NL: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Opgeslagen genezing: {value} van {cap}. Geneest elke {interval} sec. het groeps- of raidlid met het laagste gezondheidspercentage binnen {range} yard. Dit kun je ook zelf zijn.",
       "gourdlight": {
         "thatchbound": "Oude Thatchgrin trekt aan je touwtjes. Je kunt niets doen: je wordt naar je dichtstbijzijnde bondgenoot geleid en slaat die elke {every} sec. voor {min} tot {max} schade (tot {mult} keer zoveel tegen een bondgenoot van niveau {level}). Eindigt eerder als je schade gelijk aan {pct}% van je maximale gezondheid oploopt of als een bondgenoot het effect verdrijft (Magie)."
       },
@@ -4723,6 +4784,21 @@ export const nl_NL: EnTranslations = {
         "scoreWard": "Ze zingt de partituur: ze krijgt geen schade tot die eindigt. Betreed de maantegels in de volgorde waarin ze klonken voordat het vers eindigt om haar stem te breken. Wissel elkaar af: wacht na een noot totdat een andere speler de volgende juiste noot speelt. De enige overlevende kan alleen afronden. Als het vers eerder eindigt, doet Wanklank {min} tot {max} vorstschade ({heroicMin} tot {heroicMax} op Heroïsch) aan iedereen op het hof.",
         "brokenVoice": "Haar stem is gebroken: ze krijgt {pct}% meer schade tot dit eindigt.",
         "spentVoice": "Je kunt geen andere maantegel laten klinken totdat een andere speler de volgende juiste noot speelt. Op een tegel stappen tijdens dit effect zet het antwoord niet terug en doet je geen pijn. Kan niet worden verdreven. Verwijderd als je de enige levende speler in je instantie bent of de partituur eindigt."
+      },
+      "riftKit": {
+        "corruption": "Wanneer de balk vol is, scheurt hij in je open en blijft hij vol, en verscheurt hij je elke {pulse} sec tot je gereinigd bent. Druk op Zuiveren op de Extra Actieknop en sta {channel} sec stil om hem weg te wassen.",
+        "tether": "Bliksem verbindt je met een ander doelwit: je beweegt {pct}% langzamer. Ga minstens {yards} yd uit elkaar om de band te breken, anders raakt hij bij het aflopen overbelast en treft hij jullie allebei.",
+        "champion": "Je hebt de uitdaging gewonnen: je schade tegen de riftbaas is met {pct}% verhoogd.",
+        "humbled": "De uitdaging werd weggegooid: de schade die Durgan je toebrengt is {seconds} sec lang met {pct}% verhoogd.",
+        "scorn": "Een weggegooid duel voedde zijn minachting: alle schade die Durgan toebrengt is voor de rest van het gevecht met {pct}% verhoogd. Elk weggegooid duel voegt {per}% toe, tot {max}%.",
+        "riftFury": "De rift voedt zijn meester: alle schade die hij toebrengt is met {pct}% verhoogd. Elke {every} sec komt er nog {per}% bij.",
+        "riftFuryMax": "De rift voedt zijn meester: alle schade die hij toebrengt is met {pct}% verhoogd, zijn volle kracht.",
+        "frozenHeart": "Een Bevroren Hart koelt je elke seconde af. Geef het met de Extra Actieknop door aan een bondgenoot binnen {range} yd (niet in de eerste {lock} sec nadat het bij je aankomt). Houd je het langer dan {hold} sec vast, dan spat het op iedereen uiteen.",
+        "skeleton": "Je bent {seconds} sec lang een skelet: je spreuken en aanvallen zijn weg en alleen de bottenbalk werkt. Klauw de herrezen adds, ommuur een bondgenoot, of gebruik Barsten om het meteen te beëindigen, waar je ook bent (het raakt ook de Grafroeper als hij binnen bereik is).",
+        "skeletonDivide": "Jouw helft van de zaal is {seconds} sec lang skelet: alleen jij kunt de Grafschimmen schaden, en je kunt de Grafroeper niet schaden. Klauw de schimmen voordat de helften wisselen, anders herstelt elke overgebleven schim hem.",
+        "boneWall": "Een muur van bot absorbeert de schade die je oploopt.",
+        "silkSnare": "Zijde kleeft aan je: je beweegt {seconds} sec lang {pct}% langzamer. Zhyra bespringt wie haar draden aanraakt, dus stap er voorzichtig overheen.",
+        "heat": "Smidsehitte {heat} van {max}: je schade is met {pct}% verhoogd. Ontlaad hem met de Extra Actieknop. Bij {max} hitte verbrandt hij je elke seconde voor {burn}% van je maximale gezondheid."
       },
       "bastion": {
         "brineColumn": "Vastgezet in een zeewaterzuil: je krijgt elke {tick} sec {min} tot {max} natuurschade, maximaal {seconds} sec. Onderbreek of verdoof de getijdengebonden acoliet om dit te verbreken.",
@@ -5182,6 +5258,7 @@ export const nl_NL: EnTranslations = {
         "minimap": "Minimap",
         "stanceBar": "Houdingsbalk",
         "shardpikeBar": "Schervenpiekbalk",
+        "extraAction": "Extra Actieknop",
         "xpBar": "XP-balk",
         "chat": "Chat",
         "actionBarGroup": "Actiebalken",
@@ -5313,7 +5390,7 @@ export const nl_NL: EnTranslations = {
       "title": "Rift smederij",
       "subtitle": "Riftgebonden banden",
       "currency": "{name}: {count}",
-      "empty": "Geen Riftbound-band in je tassen. Een gerangschikte Rift eerste heldere munt er één.",
+      "empty": "Geen Riftgebonden band in je tassen. De eerste clear van een gerangschikte Rift levert er een op.",
       "wornHint": "Versleten. Maak het los om te smeden.",
       "upgradeBtn": "Upgrade naar itemniveau {level} ({cost}-essentie)",
       "upgradeMax": "Volledig geüpgraded",
@@ -5325,8 +5402,8 @@ export const nl_NL: EnTranslations = {
       "noGems": "Geen Rift-edelstenen in je tassen",
       "refused": "De smederij weigerde. Ga bij de Riftwright staan ​​en probeer het opnieuw.",
       "reason": {
-        "notFound": "Die band zit niet in je koffers.",
-        "notRiftGear": "Alleen een Riftbound-band kan worden gesmeed.",
+        "notFound": "Die band zit niet in je tassen.",
+        "notRiftGear": "Alleen een Riftgebonden band kan worden gesmeed.",
         "maxUpgrade": "Die band is volledig geüpgraded.",
         "insufficientEssence": "Niet genoeg Rift Essentie.",
         "invalidGem": "Je hebt niet zo'n Rift-juweeltje.",
@@ -5337,6 +5414,92 @@ export const nl_NL: EnTranslations = {
         "upgrade": "Verbeterde {name}.",
         "socket": "Een juweeltje in {name} gestopt.",
         "socketReplaced": "Een juweeltje in {name} gestopt; {gem} werd vernietigd."
+      },
+      "band": {
+        "heading": "Riftgesmede Band",
+        "forgeIntro": "Smeed een Riftgesmede Band uit een Riftkern en een Bandmontuur.",
+        "coreReady": "Riftkern: gereed",
+        "coreMissing": "Riftkern: ontbreekt. Vraag Maelis naar je quest.",
+        "frameMissing": "Bandmontuur: ontbreekt. Juweliers vervaardigen het.",
+        "frameOption": "{name}, tasvak {slot}",
+        "frameOptionMasterwork": "{name}, tasvak {slot}, meesterwerk",
+        "framePickAria": "Te gebruiken Bandmontuur",
+        "forgeBtn": "Band smeden",
+        "recover": "Herstel rang {rank} met {core}, een Bandmontuur en {fee} Rift-Essentie.",
+        "reframeHeading": "Montuur vervangen",
+        "markedFrame": "{quality} meesterwerk (+{amount} Uithoudingsvermogen)",
+        "plainFrame": "{quality} (+{amount} Uithoudingsvermogen)",
+        "frameCompare": "Huidig Montuur: {old}. Vervanging: {next}.",
+        "frameKeeps": "Je rang, juwelen en betovering blijven op de band.",
+        "loseMark": "Je verliest de meesterwerkbonus.",
+        "loseQuality": "De vervanging heeft een lagere kwaliteit.",
+        "replace": "Montuur vervangen ({fee} essentie)",
+        "rank": "Rang {rank}",
+        "gemCap": "Houdt juwelen tot rang {cap}",
+        "consumablesHint": "Elke plaatsing kost een Kastgesp, elke verwijdering een Bevrijdingszegel.",
+        "socketMain": "Hoofdsocket",
+        "socketSecondary": "Nevensocket",
+        "socketEmpty": "Leeg",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essentie",
+        "insertPickAria": "Te zetten juweel",
+        "insertBtn": "Zetten",
+        "noFittingGems": "Geen passende juwelen in je tassen",
+        "removeBtn": "Verwijderen ({fee} essentie)",
+        "rankUpLine": "Rang verhogen naar {rank}: vereist {core} en {setting}. Houdt juwelen tot rang {cap}.",
+        "rankUpBtn": "Rang verhogen",
+        "rankMax": "Hoogste rang bereikt",
+        "transmuteHeading": "Een juweel transmuteren",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Te transmuteren juweel",
+        "transmuteColourAria": "Kleur om naar te transmuteren",
+        "transmuteColourUnknown": "{colour} (patroon niet geleerd)",
+        "transmuteFee": "{fee} essentie",
+        "transmuteBtn": "Transmuteren",
+        "transmuteNone": "Geen Riftjuwelen in je tassen om te transmuteren.",
+        "shopHeading": "Transmutatiepatronen",
+        "patternPrice": "{price} essentie",
+        "patternKnown": "Geleerd",
+        "buyBtn": "Kopen",
+        "colour": {
+          "amber": "Amber",
+          "ivory": "Ivoor",
+          "violet": "Violet",
+          "golden": "Goud",
+          "onyx": "Onyx",
+          "crimson": "Karmozijn",
+          "azure": "Azuur",
+          "verdant": "Loofgroen"
+        },
+        "reason": {
+          "notFound": "Dat voorwerp zit niet in je tassen.",
+          "invalid": "Dat kan de smederij niet.",
+          "noBand": "Je Riftgesmede Band moet in je tassen zitten.",
+          "hasBand": "Je bezit al een Riftgesmede Band.",
+          "noCore": "Je hebt een Riftkern nodig.",
+          "noFrame": "Je hebt een Bandmontuur nodig.",
+          "socketFull": "In die socket zit al een juweel.",
+          "socketEmpty": "Die socket is leeg.",
+          "wrongSocket": "Dat juweel past niet in die socket.",
+          "gemRankCap": "Je band kan nog geen juweel van die rang dragen.",
+          "noGem": "Je hebt zo'n juweel niet.",
+          "noClasp": "Je hebt een Kastgesp nodig.",
+          "noSigil": "Je hebt een Bevrijdingszegel nodig.",
+          "noSetting": "Je hebt de Riftzetting voor de volgende rang nodig.",
+          "maxRank": "Je band heeft al zijn hoogste rang.",
+          "badTransmute": "Dat juweel kan die kleur niet krijgen.",
+          "patternUnknown": "Je hebt dat transmutatiepatroon niet geleerd.",
+          "bagsFull": "Je tassen zijn vol."
+        },
+        "done": {
+          "forge": "Je Riftgesmede Band is gesmeed.",
+          "reframe": "Je Bandmontuur is vervangen.",
+          "insert": "{gem} gezet.",
+          "remove": "{gem} verwijderd. Het zit weer in je tassen.",
+          "rankUp": "Je band is nu rang {rank}.",
+          "transmute": "{gem} getransmuteerd tot {result}.",
+          "buyPattern": "{name} gekocht."
+        }
       }
     },
     "lootQuality": {
@@ -5353,7 +5516,37 @@ export const nl_NL: EnTranslations = {
       "riftTier": "{tier}-rangs Rift-voorwerp",
       "riftUpgrade": "Rift-verbetering {level}/{max}",
       "riftSockets": "Riftjuwelen {used}/{total}",
-      "riftGemSocket": "Socketbonus voor een Riftbound-band",
+      "riftGemSocket": "Socketbonus voor een Riftgebonden band",
+      "bandOfTranscendence": "Ring der Transcendentie",
+      "riftforgedRank": "Riftgesmede Band van rang {rank}",
+      "riftforgedGemCap": "Houdt juwelen tot rang {rank}",
+      "riftforgedSocketEmptyMain": "Lege hoofdsocket",
+      "riftforgedSocketEmptySecondary": "Lege nevensocket",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "Riftjuweel van rang {rank}",
+      "riftforgedGemMainSocket": "Past in een hoofdsocket",
+      "riftforgedGemSecondarySocket": "Past in een nevensocket",
+      "riftforgedGemBandMin": "Te zetten in een Riftgesmede Band van rang {rank} of hoger bij de Riftsmederij",
+      "riftforgedGemBandOnlyS": "Te zetten in een Riftgesmede Band van rang S bij de Riftsmederij",
+      "riftforgedGemLegacyBand": "Past ook in een Riftgebonden band voor dezelfde bonus",
+      "riftforgedOnePerCharacter": "Eén per personage",
+      "riftforgedCoreUse": "Smeed met een Bandmontuur bij de Riftsmederij tot een Riftgesmede Band van rang {rank}",
+      "riftforgedCoreSource": "Voltooi de Riftrace-quest van rang {rank} voor Maelis om deze Kern te verdienen.",
+      "riftforgedUpgradeCore": "Combineer met {setting} bij de Riftsmederij om je band te verbeteren naar rang {rank}.",
+      "riftforgedRecovery": "Breng deze Kern, een Bandmontuur en {fee} Rift-Essentie naar de Smederij om een verloren band van rang {rank} te herstellen.",
+      "riftforgedReplace": "Vervang het Montuur van een bestaande band voor {fee} Rift-Essentie. Zowel de kwaliteit als het meesterwerkmerk komen van het nieuwe Montuur.",
+      "riftforgedNeedsCore": "Verbruikt ook {core} uit de quest van de Riftsmid.",
+      "riftforgedFrameUse": "Smeed met een Riftkern bij de Riftsmederij tot een Riftgesmede Band van rang {rank}",
+      "riftforgedFrameCarry": "De band behoudt het meesterwerkmerk en de kwaliteit van dit Montuur. Een meesterwerkmerk voegt {value} Uithoudingsvermogen toe.",
+      "riftforgedSettingUse": "Verhoogt je Riftgesmede Band bij de Riftsmederij van rang {from} naar rang {to}",
+      "riftforgedSettingResult": "De band krijgt {value} Uithoudingsvermogen, houdt juwelen tot rang {cap} en behoudt zijn gezette juwelen",
+      "riftforgedClaspUse": "Wordt verbruikt om bij de Riftsmederij een juweel in je Riftgesmede Band te zetten",
+      "riftforgedSigilUse": "Wordt verbruikt om bij de Riftsmederij een juweel uit je Riftgesmede Band te halen. Het juweel gaat terug naar je tassen.",
+      "riftforgedEssenceFee": "Elk gebruik kost ook {min} tot {max} Rift-Essentie, afhankelijk van de rang van het juweel",
+      "riftforgedPatternUse": "Gebruik: leert je bij de Riftsmederij een Riftjuweel te transmuteren tot een {colour} juweel van dezelfde rang",
+      "riftforgedPatternRequires": "Vereist Juwelenmaken om te leren. Eenmaal geleerd werkt het voor altijd.",
+      "riftforgedPatternNoLowRank": "Juwelen van rang D en rang C kunnen geen {colour} worden",
+      "riftforgedTransmuteFee": "Elke transmutatie kost {min} tot {max} Rift-Essentie, afhankelijk van de rang van het juweel",
       "statEnchanted": "+{value} {stat} (Betoverd)",
       "enchantedFallback": "Betoverd",
       "partyTradeWindow": "Je kunt dit voorwerp de komende {time} ruilen met spelers die deze buit deelden. Uitrusten beëindigt het ruilvenster.",
@@ -6446,6 +6639,7 @@ export const nl_NL: EnTranslations = {
       "toolEffectRechargeFull": "{effect} is al volledig opgeladen.",
       "toolEffectRechargeToolCapped": "Draag beter {profession}-gereedschap om {effect} verder op te laden.",
       "toolEffectRechargeMaterials": "Het opladen van {effect} vereist {material} x{count}.",
+      "toolEffectRechargeLocked": "Het opladen van {effect} vereist {material} x{count}, maar je exemplaren zijn vergrendeld. Ontgrendel ze in je tassen.",
       "craftingProgress": "Je bent aan het vervaardigen: {remaining}s van {total}s resterend.",
       "disenchantingProgress": "Je bent aan het onbetoveren: {remaining}s van {total}s resterend.",
       "enchantingProgress": "Je bent aan het betoveren: {remaining}s van {total}s resterend.",
@@ -6701,7 +6895,7 @@ export const nl_NL: EnTranslations = {
       "sameEnchant": "Dat voorwerp heeft die betovering al.",
       "notPerfected": "Alleen een geperfectioneerd voorwerp kan die betovering dragen.",
       "enchantSkillTooLow": "Je Betoveringsvaardigheid is te laag voor die betovering.",
-      "riftGear": "Riftbound-bands nemen Rift-edelstenen, geen betoveringen.",
+      "riftGear": "Riftgebonden banden nemen Riftjuwelen, geen betoveringen.",
       "replaceTag": "Vervangt {enchant}",
       "sameEnchantTag": "Al toegepast",
       "plainTag": "Niet betoverd",
@@ -6921,10 +7115,10 @@ export const nl_NL: EnTranslations = {
       "roleHealer": "Genezer",
       "roleDps": "Schade",
       "freeRoles": "Alle rollen welkom",
-      "lockoutDaily": "Dagelijkse vergrendeling op de eindbaas",
-      "lockoutWeekly": "Wekelijkse uitsluiting voor elke baas",
-      "lockoutNone": "Geen vergrendeling",
-      "lockedFor": "Vergrendeld voor ongeveer {minutes} min",
+      "lockoutDaily": "Dagelijkse buit-lockout op de eindbaas",
+      "lockoutWeekly": "Wekelijkse buit-lockout op elke baas",
+      "lockoutNone": "Geen buit-lockout",
+      "lockedFor": "Buit-lockout voor ongeveer {minutes} min",
       "attunement": "Vereist afstemming: {quest}",
       "heroicMarks": "Heroïsche Merktekens: {count} per speler",
       "entrance": "Ingang: {zone}",
@@ -9690,6 +9884,7 @@ export const nl_NL: EnTranslations = {
       "frameGroups": "{trackers} kunnen quests, daden, riften, delves, verzameldoelen en Reliquarium-tracking combineren. {auras} kunnen Target dots en de zes aura-paden combineren. Schakel beide groepen in via Frame-instellingen, of laat het uit om elk frame afzonderlijk te verplaatsen. {tot} bevat een bronnenbalk. {focus} heeft drie onafhankelijk verplaatsbare doelen: Shift+F1 tot Shift+F3 wijzen ze toe; Ctrl+F1 tot Ctrl+F3 selecteert ze. Sleep de schade- of bedreiging meter overal buiten de knoppen om het te verplaatsen, en sleep de randen om het grootte aan te passen, zelfs terwijl frames zijn vergrendeld. Terwijl frames ontgrendeld zijn, Show or Hide Frames heeft zijn eigen gegroepeerde menu. Rechtsklik op een ontgrendeld frame voor Grootte resetten of Frame-opties. Interface > Frames bevat ook Frame-instellingen en opvouwbare Partijframe-opties. Target van Target aan Target vergrendelen houdt die frames samen. Zet het uit om Target van Target afzonderlijk te verplaatsen; teruginschakelen bewaart de afzonderlijke positie voor later. Toegewezen focus frames verbergen hun instellingscontroles; rechtsklik en kies Instellen van Focus ontdoen om ze terug te krijgen. Mouseover-casting werkt ook op focus frames.",
       "framesGovernedTalkingHead": "Edit Frames maakt ook het dialoogpaneel losser, waarin de gesproken lijn van een NPC wordt weergegeven terwijl die NPC buiten je zicht is; het draagt ​​zijn naamchip terwijl het los zit.",
       "framesGovernedShardpike": "Kaders bewerken maakt ook de Schervenpiekbalk los: de korte rij handelingen voor het missiehulpmiddel naast je actiebalken, die alleen verschijnt zolang je de Schervenpiek draagt. Losgemaakt heeft hij een naamlabel, zodat je hem vóór het gevecht kunt plaatsen.",
+      "framesGovernedExtraAction": "Frames bewerken maakt ook de Extra Actieknop los, de ene grote knop die een baasgevecht je kan geven voor één taak (zoals het wegwassen van een dodelijke vloek); hij verschijnt alleen boven je castbalk zolang het gevecht hem toekent en draagt zijn naamchip terwijl hij los is, zodat je hem vóór de pull kunt neerzetten waar je handen al zijn.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Met Kaders bewerken kun je ook het medaillon voor Schemertiende en Tiendbom van de schaduwpriester verplaatsen.",
       "framesGovernedResourceAndHill": "Schakel Hulpbronnenbalk losmaken in op het tabblad Frames. Frames Bewerken maakt dan ook je hulpbronnenbalk los, zodat je mana, energie of woede afzonderlijk overal kunt neerzetten. Breedte van de hulpbronnenbalk en Hoogte van de hulpbronnenbalk op hetzelfde tabblad bepalen het formaat. Frames Bewerken maakt ook de balk van Koning van de Heuvel los. Achtergronddekking van Koning van de Heuvel op dat tabblad vervaagt het paneel terwijl de tekst duidelijk leesbaar blijft.",
@@ -9908,8 +10103,8 @@ export const nl_NL: EnTranslations = {
       "renownDef": "De levenslange score waar je daden bij elkaar optellen. Hij stijgt alleen maar, en het rijk houdt er standen van bij op de Ranglijst.",
       "heroicTerm": "Heroïsch",
       "heroicDef": "De moeilijkere versie van een kerker of de raid, afgestemd op goed uitgeruste endgame-groepen. Heroïsche bazen laten verbeterde buit vallen, en de eindbaas betaalt Heroïsche Merken uit.",
-      "lockoutTerm": "Daglockout",
-      "lockoutDef": "Een dagelijkse limiet op de grootste herhaalbare beloningen. Elke heroïsche kerker keert één clear per dag uit, de raid houdt gewoon en heroïsch apart bij, en het plunderen van een wereldbaas start de jouwe. Een uitgespeelde run voor vijf spelers blijft open voor de eigen groep; de vergrendelde raiddeur gaat pas open bij de reset.",
+      "lockoutTerm": "Buit-lockout",
+      "lockoutDef": "Een limiet op hoe vaak de grootste herhaalbare beloningen voor jou vallen. Elke heroïsche kerker geeft je één voltooiing met buit per dag, elke raid houdt gewoon en heroïsch apart bij, en het plunderen van een wereldbaas start de jouwe. Een buit-lockout houdt de deur nooit dicht: je kunt nog steeds als helper aan een run meedoen en erkenning voor de kill verdienen, zonder op voorwerpen te dobbelen, en je deelt het goud van de eindbaas zodra iemand bij die kill er nog buit van kan krijgen.",
       "restedTerm": "Uitgerust",
       "restedDef": "Bonuservaring die je personage opspaart terwijl het rust in een herberg, buiten gevecht. Je volgende kills verdienen extra ervaring tot de voorraad opraakt.",
       "petBarTerm": "Huisdierbalk",
@@ -10462,7 +10657,7 @@ export const nl_NL: EnTranslations = {
       "heroicHowBody": "Kies de moeilijkheid voordat je groep de instantie opeist: typ /dungeon heroic, of kies Kerkermoeilijkheid instellen in het menu van je eigen portret. In je eentje stel je hem zelf in; in een groep kan alleen de leider dat, en de keuze geldt voor iedereen en klikt vast bij de deur, zodat een tocht blijft waarvoor hij is opgeëist.",
       "heroicRewardsTitle": "Heroïsche Merken en verbeterde buit",
       "heroicRewardsBody": "Heroïsche bazen laten de buit vallen die je kent, opgewaardeerd en in de tooltip als Heroïsch aangeduid, en de eindbaas van elke tocht voegt daar epics aan toe die nergens anders te vinden zijn. Die laatste dood laat ook Heroïsche Tekens achter voor elke deelnemer: een munt die je uitgeeft bij kwartiermeester Vex in Highwatch, wiens toonbank een plank vol ringen en hangers is die niets dan het bewijs van de heroïsche diepten kan kopen.",
-      "heroicLockoutBody": "Gewone kerkers kun je de hele dag door lopen. Heroïsch vraagt geduld: de dood van de eindbaas beperkt iedereen in de tocht tot één heroïsche voltooiing van die kerker per dag, en de raid houdt een dagelijkse vergrendeling aan voor elke moeilijkheid. Op een live rijk vallen alle dagelijkse vergrendelingen samen weg op het eigen nachtelijke hersteluur van het rijk, zodat een voltooiing vlak voor dat uur en een vlak erna op twee verschillende dagen vallen; speel in plaats daarvan offline in je browser en een vergrendeling loopt gewoon een dag na je eigen dood af. Een al voltooide tocht voor vijf spelers blijft open voor de eigen groep voor lijkentochten en buit, zodat niemand wordt buitengesloten van wat hij daar verdiende. De raid is strenger: zodra zijn dood je heeft vergrendeld, blijft de deur dicht tot het herstel, en de enige weg terug naar binnen is een lijkentocht van iemand die viel in precies de tocht die hem vergrendelde, dus een levende raider die naar buiten loopt, is voor die dag naar buiten gelopen. Verzamel je buit voor je de arena verlaat. Elk van deze vergrendelingen hoort bij het personage dat hem verdiende, dus een voltooiing op je hoofdpersonage laat je andere personages vrij.",
+      "heroicLockoutBody": "Gewone kerkers kun je de hele dag door lopen. Heroïsch vraagt geduld: de kill op de eindbaas geeft iedereen in de tocht voor die dag een buit-lockout op die heroïsche kerker, en elke raid houdt per moeilijkheid een buit-lockout bij, dagelijks of wekelijks afhankelijk van de raid. Op een live rijk vallen alle dagelijkse buit-lockouts samen weg op het eigen nachtelijke hersteluur van het rijk, zodat een voltooiing vlak voor dat uur en een vlak erna op twee verschillende dagen vallen; speel in plaats daarvan offline in je browser en een buit-lockout loopt gewoon een dag na je eigen kill af. Een buit-lockout sluit nooit de deur. Loop met welke groep dan ook weer naar binnen als helper en je vecht naast hen en verdient erkenning voor de kill, maar je dobbelt op geen enkel voorwerp tot je lockout afloopt. Help je een speler die nog buit kan krijgen de tocht door tot en met de eindbaas, dan deel je ook het goud van die kill; een groep die alleen uit helpers bestaat, verdient niets aan de kill, en de voorwerpen die vallen zijn afgestemd op de spelers die er nog op kunnen dobbelen. Elk van deze buit-lockouts hoort bij het personage dat hem verdiende, dus een voltooiing op je hoofdpersonage laat je andere personages vrij.",
       "resetTitle": "Je instanties resetten",
       "resetBody": "Lege geclaimde pogingen blijven een tijdje bestaan voordat ze vanzelf verdwijnen. De groepsleider kan ze meteen opgeven: kies Alle instanties resetten in het menu van het eigen portret of typ /dungeon reset. De volgende poging begint opnieuw op de huidige moeilijkheid. Van moeilijkheid wisselen doet hetzelfde voor pogingen op de oude moeilijkheid. Resetten kan alleen als niemand, levend of dood, binnen blijft en alle lijken volledig zijn geplunderd. Het verkort nooit een vergrendeling: een vergrendelde heroïsche kerker of raid blijft gesloten tot de eigen reset. Een korte wachttijd scheidt de resets. Kom je met de verkeerde moeilijkheid bij de deur, dan meldt het spel dat voor het begin. De raid reset op dezelfde manier, met behoud van de regels voor vergrendeling en terugkeer naar het lijk. Een raid die van moeilijkheid wisselt slaat de wachttijd over: wie de verkeerde stand koos of op Heroïsch vastliep, kan meteen terugwisselen, omdat de eigen vergrendeling herhalingen beperkt.",
       "templeLoreTitle": "De Verdronken Tempel, een beetje dieper",
@@ -10496,9 +10691,9 @@ export const nl_NL: EnTranslations = {
       "raceHeading": "De race om de eerste clear",
       "raceBody": "Elke groep in het rijk kan tegelijk dezelfde rift aanvallen, elk in zijn eigen kopie, en alleen de eerste die het wezen onderaan neerhaalt, verzegelt hem. Wint een groep, dan hoort het rijk hun namen en hun tijd, en de weg naar binnen sluit achter hen. De race verliezen betekent niet het einde van je run: jouw kopie blijft open, het wezen onderaan valt nog steeds voor jou, en je loopt nog steeds op eigen kracht naar buiten. Wat het je kost, is alles wat het opruimen zou hebben opgeleverd. De baas laat niets achter voor de groep die als tweede eindigt, dus wat je meeneemt naar huis is wat er van de monsters onderweg naar beneden viel, en niets meer. Het Boek der Daden telt de clear nog steeds mee, want jij hebt het wezen wel degelijk neergehaald. Het is de enige race in het spel die je kunt verliezen zonder ooit de mensen te zien die je versloegen.",
       "rewardsHeading": "Wat je mee naar buiten neemt",
-      "rewardsBody": "Een rift verzegelen, niet alleen overleven, is wat loont. Haal de rift als eerste neer en hij betaalt als de geïnstantieerde inhoud waar zijn rang naast staat, dus de zwaardere rangen zijn de zwaardere run waard. Verzegelen geeft ook iedereen die erbij was een riftgebonden band in handen, afgestemd op de rol van jouw klasse en persoonlijk voor jou, en laat daarnaast Rift-Essentie in je tassen achter, met riftjuwelen erbovenop bij de zwaardere rangen. Naast de weg naar huis laat het wezen onderaan een verzegelde bergplaats achter die je groep kan openpeuteren voor extra buit, met hetzelfde slotenkraken van het Pad van de Tuimelaar dat je kent van delve-kisten, dus een schone, geduldige klus loont beter dan een gehaaste. Niets daarvan bereikt een groep die als tweede eindigt: een verloren race levert je alleen op wat er van de monsters onderweg naar beneden viel. Het Boek der Daden is de uitzondering, en telt je clear hoe dan ook mee, met een daad voor het sluiten van je eerste rift en nog een voor het neerhalen van een S-rang exemplaar.",
+      "rewardsBody": "Een rift verzegelen, niet alleen overleven, is wat loont. Haal de rift als eerste neer en hij betaalt als de geïnstantieerde inhoud waar zijn rang naast staat, dus de zwaardere rangen zijn de zwaardere run waard. Elke winnaar verdient Rift-Essentie en een kans op Riftjuwelen. De baas laat soms een transmutatiepatroon of een stuk van zijn schat achter op het lijk. Naast de weg naar huis laat het wezen onderaan een verzegelde bergplaats achter die je groep kan openpeuteren voor extra buit, met hetzelfde slotenkraken van het Pad van de Tuimelaar dat je kent van delve-kisten, dus een schone, geduldige klus loont beter dan een gehaaste. Niets daarvan bereikt een groep die als tweede eindigt: een verloren race levert je alleen op wat er van de monsters onderweg naar beneden viel. Het Boek der Daden is de uitzondering, en telt je clear hoe dan ook mee, met een daad voor het sluiten van je eerste rift en nog een voor het neerhalen van een S-rang exemplaar.",
       "forgeHeading": "De Riftsmederij",
-      "forgeBody": "De band met de als eerste gerangschikte Clear Mints is nog niet klaar wanneer u deze ontvangt. Riftwright Maelis, die een smederij heeft in de Watch Meadow op de Farshore, aan de kust van Gullhaven naast de Breach Scholar, zal het itemniveau stap voor stap verhogen en de gekleurde edelstenen plaatsen die de kloven in de sockets laten vallen, elke kleur één gevechtswaarde. Een volledige band neemt een nieuwe edelsteen in plaats van de oudste, zodat je deze later opnieuw kunt stemmen. Dat alles wordt betaald in Rift Essence en Rift-edelstenen, de smeedvaluta die van riftbazen valt en vrijelijk kan worden verhandeld, zodat een vriend je de essentie kan overhandigen die je te kort komt. Doe het bandje af voordat je het naar haar brengt: ze werkt aan wat er in je tassen zit, en ze doet helemaal niets tenzij je bij haar smidse staat.",
+      "forgeBody": "Spreek op niveau 20 Riftsmid Maelis aan in de Wachtweide op de Verrekust, de kust op vanaf Meeuwenhaven. Neem haar quest aan, win een Riftrace van rang C en keer terug voor een Riftkern. Breng een Bandmontuur van een juwelier mee om je Riftgesmede Band te smeden. Elke verbetering vraagt een Kern uit de volgende racequest en een bijpassende Riftzetting van een schrijver. De legendarische Ring der Transcendentie geeft Riftwandeling, waarmee je terugkeert naar de Smederij. Maelis kan je Montuur vervangen of je helpen een verloren band op zijn vroegere rang terug te krijgen. Elke band heeft vier sockets, twee voor juwelen van de hoofdattributen en twee voor juwelen van de gevechtsbeoordelingen. Riftjuwelen verdien je door Riftraces te winnen, in rangen van Gebarsten tot en met Transcendent, en ze zijn vrij verhandelbaar. Een juweel zetten kost een Kastgesp en er een weer uithalen kost een Bevrijdingszegel, plus een vergoeding in Rift-Essentie die afhangt van de rang van het juweel. Zodra je een transmutatiepatroon hebt geleerd, kan ze een juweel omzetten naar de kleur van dat patroon. Een band is van jou alleen, één per personage. De oudere Riftgebonden banden werken nog steeds en nemen nog steeds de drie oorspronkelijke juwelen. Doe de band af voordat je hem naar haar brengt: ze werkt aan wat er in je tassen zit, en ze doet helemaal niets tenzij je bij haar smidse staat.",
       "trackerHeading": "De tracker op je scherm",
       "trackerBody": "Terwijl je binnen bent, houdt een smalle strook op je scherm je georiënteerd: op welke verdieping je zit van hoeveel, en een lopend aftellen. Lees dat aftellen zorgvuldig, want het is niet je run die afloopt. Het is de ingang terug in de wereld die sluit. Zodra je erdoor bent, speelt je groep de rift op eigen tempo uit, hoe lang dat ook duurt, maar wanneer die klok op nul komt, is de weg naar binnen voor iedereen verdwenen, dus denk twee keer na voordat je tegen het einde naar buiten stapt."
     },
@@ -10816,7 +11011,7 @@ export const nl_NL: EnTranslations = {
       "uniqueTitle": "Uniek-Uitgerust: één legendarisch voorwerp van een soort",
       "uniqueBody": "Legendarische voorwerpen zijn uniek-uitgerust: je personage kan slechts één exemplaar van een gegeven legendarisch voorwerp tegelijk dragen, en de heroïsche versie ervan telt als hetzelfde voorwerp. Een tweede exemplaar kan meerijden in je tassen, in de bank, of op de markt, maar proberen beide tegelijk te dragen wordt geweigerd, en de tooltip draagt een gouden Uniek-Uitgerust-label zodat je de regel ziet voordat je een build rond twee ervan plant.",
       "masterwroughtTitle": "Meestergesmeed: het ambachtelijke hoogtepunt",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "De fijnste vervaardigde uitrusting draagt een gouden label Uniek uitgerust: meestergesmeed op de tooltip. Deze stukken zijn het hoogtepunt van de ambachten, door meestervaklieden gemaakt van zeldzame materialen en vrij verhandeld op de open markt, en ze staan naast de schatten van de diepste dungeons. Het label is één gedeelde familieregel: een personage kan hooguit twee meestergesmede stukken tegelijk dragen, uit welk ambacht ze ook komen, dus kies de twee plaatsen waar ze je build het beste dienen.",
       "masterwroughtBodyLegendary": "De fijnste vervaardigde uitrusting draagt een gouden label Uniek uitgerust: Meestergesmeed op de tooltip. Deze stukken zijn het hoogtepunt van de ambachtsberoepen, gemaakt door meesterambachtslieden uit zeldzame materialen en vrij verhandeld op de open markt. Ze staan naast de schatten van de diepste kerkers. Het label is één gedeelde familieregel: een personage kan maximaal twee Meestergesmede stukken tegelijk dragen, ongeacht uit welke ambacht ze komen. Kies dus de twee vakken waarin ze je opbouw het best dienen. De regel laat nog één verdere grens over voor de top van de familie: een drager die een Meestergesmeed stuk heeft vervolmaakt, kan het promoveren tot een legendarisch stuk met een eigen naam. De pagina Beroepen vertelt die keten volledig, en een personage kan maximaal één legendarisch Meestergesmeed stuk dragen binnen die twee.",
       "setsTitle": "Sets en setbonussen",
       "setsBody": "Sommige pantsers komen in bij elkaar horende families, meerdere stukken die zo gesneden zijn dat ze er als één geheel uitzien en vechten. Draag er genoeg van één familie tegelijk en de set wordt wakker, met bonussen boven op de eigen waarden van elk stuk, en hoe meer stukken je draagt hoe sterker hij wordt. Een paar van die families duiken op als begeerde buit terwijl je in niveau stijgt, en de grootste komen uit de zwaarste groepsinhoud vlak bij het niveauplafond, dus jagen op een volledige set is een klassiek eindspeldoel. Het gevecht tegen andere spelers heeft eigen bij elkaar horende families, stuk voor stuk gekocht met Eer; die worden wakker bij andere stuktellingen dan de buitfamilies, en hun bonussen antwoorden alleen wanneer de vijand een andere speler is.",
@@ -10840,7 +11035,7 @@ export const nl_NL: EnTranslations = {
       "bagsSort": "Wanneer je pak rommelig wordt, ruimt de knop Sorteren in het tassenvenster het in één druk op. Gedeeltelijke stapels van hetzelfde voorwerp worden samengevoegd, en alles wordt weer in een leesbare volgorde uitgelegd: eerst wapens en pantser, dan tassen, verbruiksartikelen, gereedschap en rijdieren, dan ambachtsmaterialen met elke fijne graad naast zijn gewone versie, dan questvoorwerpen, met grijze rommel op het laatst zodat je in één oogopslag ziet wat je kunt verkopen. Er wordt nooit iets gemaakt of verloren, alleen herschikt, dus drukken is altijd veilig.",
       "requiredLevelBody": "Sommige stukken dragen ook een vereist niveau, getoond op de tooltip. Je kunt zo'n stuk op elk niveau plunderen, kopen of krijgen, maar je kunt het pas dragen als je dat niveau hebt bereikt. De vereiste volgt waar het stuk vandaan komt, niet alleen zijn kleur, dus een zeldzaam voorwerp dat je op je eigen niveau wint is meestal meteen draagbaar, terwijl een erfstuk van ver boven je in je tassen wacht tot je hebt bijgebeend.",
       "sourcesHonor": "Eer is wat vechten tegen andere spelers oplevert, en de erekwartiermeesters, WOEDE in Oostbeek en Oorlogsmaarschalk Draven Kole in Hoogwacht, beheren de Oorlogvoering-winkels die alleen Eer koopt: hele wapenrustingfamilies, sieraden en wapens die geen enkele muntenhandelaar voert. De arenapagina behandelt hoe je de Eer zelf verdient.",
-      "sourcesRifts": "Rifts voegen op de levellimiet nog een bron toe, en een rift is een race: de groep die er als eerste een opruimt, wint de beloningen. Die eerste clear betaalt uitrusting boven op alles wat de run verder achterlaat, waaronder een Riftgebonden band gesneden voor je klassenrol, een ring die je nergens anders in de wereld vindt. Een groep die als tweede eindigt, voltooit nog steeds zijn eigen run en behoudt de erkenning voor de clear; wat hij misloopt zijn de beloningen voor de eerste clear. De pagina over rifts behandelt de race zelf.",
+      "sourcesRifts": "Rifts voegen op de levellimiet nog een bron toe, en een rift is een race: de groep die er als eerste een opruimt, wint de beloningen. Neem vóór de race een beproeving aan van Riftsmid Maelis. Win op de vereiste rang en keer naar haar terug voor een Kern om je Riftgesmede Band te smeden of te verbeteren. Een groep die als tweede eindigt, voltooit nog steeds zijn eigen run en behoudt de erkenning voor de clear; wat hij misloopt zijn de beloningen voor de eerste clear. De pagina over rifts behandelt de race zelf.",
       "bindOnTradeBody": "Er bestaat ook een zachtere versie van hetzelfde idee: sommige dingen zijn ruilgebonden, wat betekent dat ze precies één keer van eigenaar kunnen wisselen en daarna toebehoren aan wie ze ontving. Een vervaardigd stuk dat als opdracht is gemaakt, bindt zodra de ambachtsman het aflevert. Een exemplaar onder die regel gaat nooit over de markt of de post, die beide anoniem zijn; het gaat van aangezicht tot aangezicht of helemaal niet, en zodra het is doorgegeven, is het gebonden. De tooltip vermeldt welke regel een stuk volgt, dus controleer dit voordat je van plan bent het door te verkopen.",
       "cosmeticsWeapons": "Wapenskins zijn een derde lijn, en ze veranderen wat je draagt in plaats van wie het draagt. Een skin herschildert een wapentype, dus de look volgt welk zwaard, welke staf of welke boog je ook hebt uitgerust, en hij raakt nooit de statistieken, reikwijdte of snelheid van het wapen. Skins ontgrendelen voor je hele account in plaats van voor één personage, en ze komen in collecties met zeldzaamheidsniveaus zoals al het andere. Ze worden aangeboden in de seizoenscollecties van het Arsenaal in plaats van gevonden in de wereld, en het Arsenaal is ook waar je ze instelt, één per wapentype, in plaats van vanaf de uiterlijkrij. Iedereen die in je buurt staat, ziet de skin die je draagt.",
       "soulboundBodyBound": "Een paar bijzondere beloningen zijn zielgebonden, gebonden aan je personage vanaf het moment dat je ze verdient. Een zielgebonden voorwerp kun je niet verhandelen, versturen, aan een verkoper verkopen of op de markt zetten; het is van jou en jou alleen. Dat beschermt prijzentokens zoals Heroïsche Merken, en het geldt voor elk stuk Oorlogvoering-uitrusting dat met Eer wordt gekocht, zodat een speler-tegen-speler-uitrusting alleen wordt gedragen door het personage dat het heeft verdiend. Het merendeel van de uitrusting die je in de wereld wint, is nog altijd van jou om vrijelijk te verhandelen, verkopen of delen."
@@ -10881,9 +11076,9 @@ export const nl_NL: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Drie gedeelde materialen voeden de keten. De Wyrmval-kern is de verhandelbare katalysator: elke laatste overwinning van het diepste eindspel betaalt een toegeschreven personage 1 tot 3 kernen, eenmaal per bron per dag. De hoogste riftvoltooiingen betalen volgens dezelfde dagelijkse klok een vast aantal van zichzelf en de heroïsche kwartiermeester verkoopt er één voor 12 heroïsche Merken als bescherming tegen pech. Kernen zijn vrij verhandelbaar. Gespleten essentie bindt aan de ziel en splijten is de enige bron. Elk personage kan splijten, zonder vereist beroep, en de cast breekt een raidgewonnen episch stuk uit elke raid en elke moeilijkheidsgraad tot precies één essentie. De uitrusting zelf is de prijs. De Sintel van de maker bindt ook aan de ziel en is de klok van de keten: één per week per personage, gegeven bij de eerste geschikte eindspelvoltooiing van die week. Een gemiste week gaat nooit verloren, want sintels stapelen zich op en worden bij je volgende voltooiing uitbetaald.",
       "perfectingHeading": "Volmaken en de oranje promotie",
-      "crucibleCollectionsBody": "Elk van de elf Smeltkroes-collecties biedt borst-, taille- en voetstukken in zijn eigen pantser- en rolprofiel. Twee stukken activeren de enige setbonus, zelfs vóór Volmaken; er is geen bonus voor drie stukken. Elk item begint op itemniveau 35 en kost 3 Kernen van de Laatste Vlam plus gewone hoogwaardige verzamelmaterialen, dus een paar kost zes kernen vóór de optionele aankoop van de handleiding. Geen Wyrmval-kern, dagelijks tussenproduct of Sintel van de maker is nodig voor het basisambacht. Op rang vier verhoogt Volmaken het budget voor primaire statistieken naar itemniveau 38. Volmaken volgt nog steeds zijn eigen wekelijkse Sintelvoortgang, onafhankelijk van het verkrijgen en dragen van de basisuitrusting.\n\nJe kunt Volmaakrangen tussen twee kopieën van dezelfde collectie ruilen bij het juiste ambachtsstation, met vaardigheid 125, terwijl je leeft, stilstaat en uit gevecht bent. De rangen worden omgewisseld, nooit gekopieerd, en elk vak past zijn eigen Volmaakt-statistiekbonus toe. De ruil kost geen materialen en heeft geen afkoeling. Beide kopieën binden aan je; hun afzonderlijke namen, betoveringen en makersmerken blijven bij hun oorspronkelijke items.",
+      "crucibleCollectionsBody": "Elk van de elf Smeltkroes-collecties biedt borst-, taille- en voetstukken in zijn eigen pantser- en rolprofiel. Twee stukken activeren de enige setbonus, zelfs vóór Volmaken; er is geen bonus voor drie stukken. Elk item begint op itemniveau 35 en kost 3 Kernen van de Laatste Vlam plus gewone hoogwaardige verzamelmaterialen, dus een paar kost zes kernen vóór de optionele aankoop van de handleiding. Geen Wyrmval-kern, dagelijks tussenproduct of Sintel van de maker is nodig voor het basisambacht. Op rang vier tilt Volmaken het hele stuk naar itemniveau 41: de primaire statistieken, beoordelingen, het pantser en de Spreukkracht of Genezingskracht groeien allemaal mee tot dat itemniveau. Volmaken volgt nog steeds zijn eigen wekelijkse Sintelvoortgang, onafhankelijk van het verkrijgen en dragen van de basisuitrusting.\n\nJe kunt Volmaakrangen tussen twee kopieën van dezelfde collectie ruilen bij het juiste ambachtsstation, met vaardigheid 125, terwijl je leeft, stilstaat en uit gevecht bent. De rangen worden omgewisseld, nooit gekopieerd, en elk vak past zijn eigen Volmaakt-statistiekbonus toe. De ruil kost geen materialen en heeft geen afkoeling. Beide kopieën binden aan je; hun afzonderlijke namen, betoveringen en makersmerken blijven bij hun oorspronkelijke items.",
       "perfectingBody": "Een voltooid topstuk is niet het einde van zijn verhaal. De eigenaar kan het met vaardigheid 125 in het ambacht dat het maakte vier rangen Volmaken laten doorlopen. Elke poging gebruikt één Sintel van de maker, één Gespleten essentie en één Prismaglaszetting en slaagt vier van de vijf keer. Een misser kost de materialen en niets anders; het stuk wordt nooit beschadigd of teruggezet. De eerste poging bindt het aan degene die het volmaakt, dus een kopie die verkocht moet worden, verkoop je vóór je begint. Een Volmaakt stuk draagt een statistiekbonus boven zijn basis en Volmaakt is precies wat de Lichtende Infusie vereist. Die ene betovering die de pagina Betoveren markeert als alleen Volmaakt, landt nergens anders op.\n\nDe route kan één rang hoger beginnen. Een Meesterwerkproc op een topambacht kan het stuk niet één kwaliteitsniveau fijner maken, want topniveau is al het hoogste van de ladder. In plaats daarvan geeft het een voorsprong: het stuk komt van de werkbank op de eerste Volmaakrang, met drie rangen over in plaats van vier. Het is dezelfde rol en dezelfde kans die de sectie Meesterwerken op elke ambachtspagina publiceert, besteed aan een rang in plaats van kwaliteit.",
-      "promotionBody": "De laatste stap is de oranje promotie en dat is het volledige doel van de Scheppingsakte. Breng een Volmaakt stuk en één Scheppingsakte, een akte die een inscriptist met vaardigheid 125 maakt, en de kopie wordt een legendarisch stuk met een naam die je zelf kiest. Er wordt niet gerold: de promotie is deterministisch, de statistieken veranderen helemaal niet en alleen naam en kleur veranderen. De akte is verhandelbaar, dus schrijver en drager hoeven nooit dezelfde persoon te zijn. Het familieplafond houdt zijn extra regel: een personage draagt binnen zijn twee Meestergesmede stukken maximaal één legendarisch Meestergesmeed stuk.",
+      "promotionBody": "De laatste stap is de oranje promotie en dat is het volledige doel van de Scheppingsakte. Breng een Volmaakt stuk en één Scheppingsakte, een akte die een inscriptist met vaardigheid 125 maakt, en de kopie wordt een legendarisch stuk met een naam die je zelf kiest. Er wordt niet gerold: de promotie is deterministisch, de statistieken veranderen helemaal niet en alleen naam en kleur veranderen. De akte is verhandelbaar, dus schrijver en drager hoeven nooit dezelfde persoon te zijn, en beide Meestergesmede stukken van een personage mogen legendes met een eigen naam zijn.",
       "stationsHeading": "Stations en de drie hubs",
       "stationsBody": "Zes getypeerde stations bedienen de negen stationgebonden ambachten, verdeeld over de drie stadshubs. Oostbeek heeft de smidse, gedeeld door Wapensmeden, Pantserbewerking en Juwelierskunst, plus de keukens, het weefgetouw en de gereedschapsmakerij. Fenbrug heeft de leerlooierij en Hoogwacht de apotheek, gedeeld door Alchemie en Inscriptie. Bij elk station staat een plaatselijke meester die recepten traint, werkopdrachten plaatst en de ontbindingsdienst aanbiedt.\n\nDe werkstraal is 20 meter, ongeveer het eigen erf van het station, dus je maakt dingen aan het aambeeld en niet vanaf de andere kant van de stad. Alleen Betoveren heeft geen station; dat werkt overal, zoals bedoeld.",
       "deedsHeading": "Daden die de reis herinneren",
@@ -14457,11 +14652,13 @@ export const nl_NL: EnTranslations = {
       "hoardStepBack": "Je klimt terug naar buiten door de hoard ingang.",
       "hoardNotYours": "Deze hoard werd door een ander groepje opgegraven.",
       "hoardEntrantsFull": "Deze hoard heeft al vijf avonturiers toegelaten.",
+      "riftOccupancyFull": "Deze rift kan maar vijf avonturiers tegelijk bevatten.",
       "portalOpens": "Een {tier}-rangs rift scheurt open in {zone}!",
       "portalSealed": "De {tier}-rangs rift in {zone} is verzegeld.",
       "portalCollapses": "De {tier}-rangs rift in {zone} stort in.",
       "lootRecoveryNotice": "De ingang van de rift blijft nog een tijdje toegankelijk: mocht je groep sneuvelen, dan kun je nog terug lopen voor wat je hebt verdiend.",
       "levelGate": "Alleen avonturiers van niveau {level} of hoger mogen deze rift betreden.",
+      "pvpCombatEntry": "Je kunt geen rift betreden terwijl je tegen andere spelers vecht.",
       "deadEntry": "Je kunt geen rift betreden terwijl je dood bent.",
       "deadEntryCombat": "Je groep is nog in gevecht. De doden kunnen opnieuw binnengaan zodra het gevecht stopt.",
       "iceGoalLit": "Het vorstteken vlamt op. De weg beweegt.",
@@ -14481,6 +14678,14 @@ export const nl_NL: EnTranslations = {
       "forgeEnchanted": "Rift-betovering voltooid voor {name}.",
       "forgeSocketed": "Riftjuweel geplaatst voor {name}.",
       "forgeGemReplaced": "Rift-juweel vervangen voor {name}: {gem} vernietigd.",
+      "bandForged": "Riftband gesmeed: {name}.",
+      "bandGemInserted": "Riftjuweel gezet in {name}: {gem}.",
+      "bandGemRemoved": "Riftjuweel verwijderd uit {name}: {gem}.",
+      "bandRankUp": "Riftband in rang verhoogd: {name} is nu rang {rank}.",
+      "bandGemTransmuted": "Riftjuweel getransmuteerd: {gem} tot {result}.",
+      "bandPatternBought": "Riftpatroon gekocht: {name}.",
+      "bandPatternLearned": "Rift-transmutatiepatroon geleerd: {name}.",
+      "spoilsMailed": "Je tassen waren vol, dus hebben de raven je riftbuit naar je postbus gebracht.",
       "detonateGlacialGrave": "IJzig Graf ontploft!",
       "detonateAbsoluteZero": "Absoluut Nulpunt barst los!",
       "detonateMagmaWell": "Magmabron barst los!",
@@ -14641,6 +14846,87 @@ export const nl_NL: EnTranslations = {
           "sanctum": "Heiligdom",
           "rift": "Kloof"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Spiegel van het Zelf",
+          "reflectionCollapse": "Instortend Spiegelbeeld",
+          "reflectionBlow": "Gespiegelde Slag",
+          "voidShards": "Leegtescherven",
+          "tether": "Bliksemband",
+          "tetherOverload": "Overbelasting van de Band",
+          "undertowWave": "Brekende Golf",
+          "corruption": "Afgrondcorruptie",
+          "corruptionDetonate": "Afgrondscheuring",
+          "purify": "Zuiveren",
+          "duel": "Uitdaging van Riftsplijter",
+          "champion": "Woede van de Kampioen",
+          "humbled": "Vernederd",
+          "scorn": "Minachting van Durgan",
+          "softEnrage": "Riftwoede",
+          "heart": "Bevroren Hart",
+          "heartShatter": "Hartverbrijzeling",
+          "heartPass": "Geef het Hart Door",
+          "rimeBreath": "Rijpadem",
+          "rimeNova": "Rijpnova",
+          "echo": "Bevroren Echo",
+          "ambush": "Plafondhinderlaag",
+          "ambushSplash": "Gifspat",
+          "threads": "Zijden Strik",
+          "pounce": "Zijdesprong",
+          "skeleton": "Skeletvloek",
+          "boneClaw": "Klauw",
+          "boneWall": "Bottenmuur",
+          "boneBurst": "Barsten",
+          "divide": "Grafscheiding",
+          "divideSkeleton": "Rusteloze Botten",
+          "heat": "Smidsehitte",
+          "discharge": "Hitteontlading",
+          "overheat": "Oververhit",
+          "eruption": "Smidse-uitbarsting",
+          "emberRain": "Sintelhagel",
+          "forgeBlast": "Smidsestoot",
+          "charge": "Riftsplijtersstorm",
+          "dazed": "Versuft",
+          "skyStrike": "Hemelval",
+          "corruptionPool": "Besmette Plas",
+          "tentacle": "Afgrondzweep",
+          "heartHurl": "Geslingerd Hart"
+        },
+        "yell": {
+          "tideUndertow": "De diepte trekt je naar huis!",
+          "tideCorruption": "De afgrond ettert in je.",
+          "stormTether": "Gebonden door de storm!",
+          "arcaneReflections": "Trotseer de leegte in jezelf.",
+          "bruteDuel": "Jullie twee! Vecht voor mijn vermaak!",
+          "bruteChampion": "Ha! Een waardige kampioen. Kom dan maar!",
+          "frostHeart": "Draag mijn hart, als je de kou kunt verdragen.",
+          "venomAmbush": "Kijk omhoog, vliegjes.",
+          "venomThreads": "Pas op voor de zijde.",
+          "necroSkeleton": "Werp dat vermoeiende vlees af.",
+          "necroDivide": "De helft van jullie is al van mij.",
+          "emberEruption": "De smidsevloer breekt!",
+          "bruteCharge": "Nergens om heen te rennen!",
+          "bruteDazed": "Graah! Mijn hoofd!",
+          "bruteSolo": "Maar één van jullie? Niemand om je tegenover te zetten. Jammer.",
+          "emberRain": "Zoek beschutting, of brand!",
+          "bruteScorn": "Lafaards! Jullie verspillen mijn tijd."
+        },
+        "log": {
+          "corruptionMarked": "Afgrondcorruptie sijpelt in je. Zuiver het voordat het openscheurt!",
+          "reflectionGroup": "Je spiegelbeeld stapt naast je uit de leegte. Het neemt halve schade van jou: wissel van doelwit met je bondgenoten!",
+          "reflectionSolo": "Je spiegelbeeld stapt naast je uit de leegte. Sla het neer voordat het in je ineenstort!",
+          "duelDraw": "De uitdaging eindigt in een gelijkspel.",
+          "duelWon": "Je wint de uitdaging! Woede van de Kampioen brandt in je.",
+          "softEnrage": "De rift voedt zijn meester. Riftwoede groeit!",
+          "heartCarried": "Een Bevroren Hart klopt in je borst. Geef het door voordat het uiteenspat!",
+          "skeletonCursed": "Je vlees valt weg. Gebruik je bottenbalk: Klauw de adds, ommuur een bondgenoot, of Barst hem.",
+          "shadesMend": "De Grafschimmen zinken in Ossenth weg en herstellen zijn botten.",
+          "corruptionRupture": "De afgrond scheurt in je open! Zuiver nu, anders blijft het aan je rijten.",
+          "duelSolo": "De Uitdaging van Riftsplijter vereist twee spelers in de zaal. Alleen blijft het duel je bespaard.",
+          "duelThrown": "Een weggegooid duel! Jullie zijn allebei Vernederd, en Durgan wordt minachtend."
+        },
+        "reflectionOf": "Spiegelbeeld van {name}"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const nl_NL: EnTranslations = {
       "dungeons": "Tip: probeer een kerker op heldhaftige moeilijkheid wanneer je uitrusting te goed is geworden voor normaal, voor een zwaarder en lonender gevecht.",
       "market": "Tip: op de Wereldmarkt kun je kopen en verkopen met spelers uit het hele rijk.",
       "guilds": "Tip: als je lid wordt van een gilde, krijg je een eigen chatkanaal en een gedeelde lijst met je gildeleden.",
+      "chat": "Tip: begin een chatbericht met /p voor je groep, /general voor Algemeen of /gu voor je gilde. Typ /channels voor de volledige lijst.",
       "professions": "Tip: verzamel- en ambachtsberoepen kunnen naast je gevechtsklasse worden geleerd.",
       "loadouts": "Tip: sla meer dan één talentuitrusting op om tussen builds te wisselen zonder punten dubbel uit te geven.",
       "pvp": "Tip: daag een andere speler uit voor een vriendschappelijk duel, of sluit je aan bij de wachtrij voor de arena van het Asgrauwe Colosseum om je build te testen.",
@@ -15434,7 +15721,7 @@ export const nl_NL: EnTranslations = {
     "takeOver": "Overnemen",
     "inWorldHint": "Al in de wereld. Log elders uit, of neem over.",
     "currentLocation": "Huidige locatie: {zone}",
-    "lockouts": "Lockouts ({count})",
+    "lockouts": "Buit-lockouts ({count})",
     "lockoutRaids": "Raids",
     "lockoutDungeons": "Dungeons",
     "lockoutWorldBosses": "Wereldbazen",
@@ -17071,6 +17358,7 @@ export const nl_NL: EnTranslations = {
       "treasureMapLost": "Elke wereldquest van de dag is klaar, maar je tassen hebben geen plaats voor de schattkaart.",
       "worldQuestRewardMailed": "Je tassen zijn vol. Je beloning is naar je brievenbus gestuurd: {items}.",
       "treasureMapRead": "Je bestudeert de {map}. De X ligt ergens in {zone}.",
+      "treasureMapSwitched": "Je legt je andere kaart opzij en volgt de {map}. De X ligt ergens in {zone}. Je kunt over {time} weer van kaart wisselen.",
       "treasureMapUpgraded": "De kaart is opnieuw getekend in fijnere inkt: het is nu een {map}.",
       "treasureVaultOpened": "De grond geeft mee. Een begraven schat ligt voor je open.",
       "treasureVaultLooted": "De schat bevat {money} en {items}.",
@@ -17754,7 +18042,7 @@ export const nl_NL: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Rijspies",
-        "description": "Bezweer een massieve ijspiek die 5 IJsschilfers verbruikt om {damage} Vorstschade toe te brengen en het doelwit 4 sec op zijn plek te bevriezen. (Vorst)"
+        "description": "Bezweer een ijspiek die 5 IJsschilfers verbruikt om {damage} vorstschade aan te richten, het doelwit 4 sec op zijn plek te bevriezen en er 5 sec Winterkou op te leggen: de volgende 2 compatibele spreuken behandelen het als bevroren, ook als de bevriezing niet aanslaat. (Vorst)"
       },
       "glacial_front": {
         "name": "Gletsjerfront",
@@ -20598,7 +20886,7 @@ export const nl_NL: EnTranslations = {
         "name": "Hart van de Rift"
       },
       "voidsong_dirk": {
-        "name": "Leegtelied, Dolk van de Gespleten Sluier"
+        "name": "Leegtelied, Genade van de Gespleten Sluier"
       },
       "wildheart_tuskblade": {
         "name": "Wildhart-Slagtandkling"
@@ -24539,6 +24827,204 @@ export const nl_NL: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Pompoenlichtkraaienveer"
       },
+      "riftforged_band": {
+        "name": "Riftgesmede Band"
+      },
+      "rift_core": {
+        "name": "Riftkern"
+      },
+      "condensed_rift_core": {
+        "name": "Verdichte Riftkern"
+      },
+      "resonating_rift_core": {
+        "name": "Resonerende Riftkern"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatische Riftkern"
+      },
+      "riftforged_band_frame": {
+        "name": "Bandmontuur"
+      },
+      "rift_setting_b": {
+        "name": "Riftzetting: Rang B"
+      },
+      "rift_setting_a": {
+        "name": "Riftzetting: Rang A"
+      },
+      "rift_setting_s": {
+        "name": "Riftzetting: Rang S"
+      },
+      "bezel_clasp": {
+        "name": "Kastgesp"
+      },
+      "releasing_sigil": {
+        "name": "Bevrijdingszegel"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Patroon: Transmuteren naar Amber"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Patroon: Transmuteren naar Ivoor"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Patroon: Transmuteren naar Violet"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Patroon: Transmuteren naar Goud"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Patroon: Transmuteren naar Onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Patroon: Transmuteren naar Karmozijn"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Patroon: Transmuteren naar Azuur"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Patroon: Transmuteren naar Loofgroen"
+      },
+      "rift_gem_amber_d": {
+        "name": "Gebarsten Amberkleurig Riftjuweel"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Gebarsten Ivoren Riftjuweel"
+      },
+      "rift_gem_violet_d": {
+        "name": "Gebarsten Violet Riftjuweel"
+      },
+      "rift_gem_golden_d": {
+        "name": "Gebarsten Gouden Riftjuweel"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Gebarsten Onyx Riftjuweel"
+      },
+      "rift_gem_amber_c": {
+        "name": "Troebel Amberkleurig Riftjuweel"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Troebel Ivoren Riftjuweel"
+      },
+      "rift_gem_violet_c": {
+        "name": "Troebel Violet Riftjuweel"
+      },
+      "rift_gem_golden_c": {
+        "name": "Troebel Gouden Riftjuweel"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Troebel Onyx Riftjuweel"
+      },
+      "rift_gem_amber_b": {
+        "name": "Ongeslepen Amberkleurig Riftjuweel"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Ongeslepen Ivoren Riftjuweel"
+      },
+      "rift_gem_violet_b": {
+        "name": "Ongeslepen Violet Riftjuweel"
+      },
+      "rift_gem_golden_b": {
+        "name": "Ongeslepen Gouden Riftjuweel"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Ongeslepen Onyx Riftjuweel"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Ongeslepen Karmozijnen Riftjuweel"
+      },
+      "rift_gem_azure_b": {
+        "name": "Ongeslepen Azuren Riftjuweel"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Ongeslepen Loofgroen Riftjuweel"
+      },
+      "rift_gem_amber": {
+        "name": "Amberkleurig Riftjuweel"
+      },
+      "rift_gem_ivory": {
+        "name": "Ivoren Riftjuweel"
+      },
+      "rift_gem_violet": {
+        "name": "Violet Riftjuweel"
+      },
+      "rift_gem_golden": {
+        "name": "Gouden Riftjuweel"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyx Riftjuweel"
+      },
+      "rift_gem_amber_s": {
+        "name": "Uitzonderlijk Amberkleurig Riftjuweel"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Uitzonderlijk Ivoren Riftjuweel"
+      },
+      "rift_gem_violet_s": {
+        "name": "Uitzonderlijk Violet Riftjuweel"
+      },
+      "rift_gem_golden_s": {
+        "name": "Uitzonderlijk Gouden Riftjuweel"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Uitzonderlijk Onyx Riftjuweel"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Uitzonderlijk Karmozijnen Riftjuweel"
+      },
+      "rift_gem_azure_s": {
+        "name": "Uitzonderlijk Azuren Riftjuweel"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Uitzonderlijk Loofgroen Riftjuweel"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Prachtig Amberkleurig Riftjuweel"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Prachtig Ivoren Riftjuweel"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Prachtig Violet Riftjuweel"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Prachtig Gouden Riftjuweel"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Prachtig Onyx Riftjuweel"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Prachtig Karmozijnen Riftjuweel"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Prachtig Azuren Riftjuweel"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Prachtig Loofgroen Riftjuweel"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transcendent Amberkleurig Riftjuweel"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transcendent Ivoren Riftjuweel"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transcendent Violet Riftjuweel"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transcendent Gouden Riftjuweel"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transcendent Onyx Riftjuweel"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transcendent Karmozijnen Riftjuweel"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transcendent Azuren Riftjuweel"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transcendent Loofgroen Riftjuweel"
+      },
       "membership_staff": {
         "name": "Staf van Verandering"
       },
@@ -25488,7 +25974,7 @@ export const nl_NL: EnTranslations = {
         "name": "Bluswaterfles"
       },
       "rift_watchers_band": {
-        "name": "Breukwachter's Armband"
+        "name": "Band van de Riftwachter"
       },
       "rift_surveyors_satchel": {
         "name": "Breuk-Inspecteur's Schouderzak"
@@ -25500,7 +25986,7 @@ export const nl_NL: EnTranslations = {
         "name": "Breukbewaarde's Leegtekling"
       },
       "champion_rift_band": {
-        "name": "Riembandlus van de Kampioen-Rift"
+        "name": "Riftband van de Kampioen"
       },
       "order_prayer_beads": {
         "name": "Orde Gebedsparels"
@@ -26161,6 +26647,9 @@ export const nl_NL: EnTranslations = {
       "rift_bonewalker": {
         "name": "Herrezen Beenloper"
       },
+      "rift_grave_shade": {
+        "name": "Grafschim"
+      },
       "rift_frost_revenant": {
         "name": "Vorstgebonden Wederganger"
       },
@@ -26232,6 +26721,60 @@ export const nl_NL: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Afgrondmuil"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Leegtespiegeling"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Leegtespiegeling"
       },
       "glimmerwisp": {
         "name": "Glinsterdwaallicht"
@@ -27362,7 +27905,7 @@ export const nl_NL: EnTranslations = {
       "riftwright_maelis": {
         "name": "Riftsmid Maelis",
         "title": "Riftsmeedmeester",
-        "greeting": "Een Riftbound-band herinnert zich de doorbraak die het maakte, {className}. Breng mij de band en de essentie van de pauzes, en ik zal hem leren meer te onthouden."
+        "greeting": "De breuken laten meer achter dan verwoesting, {className}. Op niveau 20 kun je mijn beproevingen aangaan. Win de race op elke rang en keer terug voor de bijbehorende Kern. Begin met een Bandmontuur van een juwelier. Elke verbetering vraagt een Kern en een Riftzetting van een schrijver. Open de Smederij om een ontbrekende Kern terug te winnen. Houd de band in je tassen terwijl ik werk."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Kwartiermeester Vaelen",
@@ -29607,6 +30150,86 @@ export const nl_NL: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "Een Breuk in de Werkelijkheid",
+        "text": "Houd je hand boven het aambeeld, {playerName}. Voel je die trek? Een breuk laat bij het sluiten een beetje van zichzelf achter. Win de race om een Rift van rang C te sluiten, dan vang ik die laatste vonk hier in de Wachtweide voor je op.",
+        "completion": "Kijk, nog warm. Een juwelier kan een Bandmontuur voor je maken. Breng het met deze Riftkern naar mijn Smederij, dan geven we die vonk een thuis.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang C"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Gehard door de Rift",
+        "text": "Zie je dat haarfijne scheurtje in het metaal? Een sterkere kern kan die randen samentrekken. Win een Riftrace van rang B en kom dan terug terwijl het aambeeld nog zoemt.",
+        "completion": "Een zuivere verzegeling, {playerName}. Zet deze Verdichte Riftkern in je band met een Riftzetting van Rang B van een schrijver. Je juwelen kunnen blijven waar ze zitten.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang B"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Voorbij de Sluier",
+        "text": "Vroeger hoorde ik in elke breuk de klokken van Gullhaven. Nu hoor ik klokken van plekken die ik nooit heb gezien. Wees de eerste die een Rift van rang A verzegelt. Breng dat geluid terug naar de Wachtweide.",
+        "completion": "Jij hoorde ze ook? Deze Resonerende Riftkern draagt hun echo. Breng een Riftzetting van Rang A van een schrijver en je band naar de Smederij.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang A"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "Het Hart van de Rift",
+        "text": "Er is nog één laatste kunstje dat ik je kan leren. Elke breuk die je hebt verzegeld, onthoudt de weg naar huis. Win een Riftrace van rang S en ik laat je zien hoe je die volgt.",
+        "completion": "Kijk in deze Prismatische Riftkern. Dat is onze weide daarbinnen. Smeed hem in je band met een Riftzetting van Rang S van een schrijver. Waar je ook gaat, Riftwandeling brengt je terug naar ons.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang S"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "Wat Verloren Ging",
+        "text": "Het aambeeld herinnert zich de band die ik voor je smeedde, {playerName}. Win nog een Riftrace van rang C om de kern opnieuw te ontsteken. Breng een nieuw Bandmontuur en 5 Rift-Essentie naar mijn Smederij. Je vervangende band wordt rang C, met lege sockets en zonder betovering.",
+        "completion": "Je kern is klaar. Kies zorgvuldig een nieuw Bandmontuur. De kwaliteit en het vakmanschap van dat Montuur gaan over op je vervangende band. De Smederij heeft 5 Rift-Essentie nodig.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang C"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "Wat Verloren Ging",
+        "text": "Het aambeeld herinnert zich de band die ik voor je smeedde, {playerName}. Win nog een Riftrace van rang B om de kern opnieuw te ontsteken. Breng een nieuw Bandmontuur en 10 Rift-Essentie naar mijn Smederij. Je vervangende band wordt rang B, met lege sockets en zonder betovering.",
+        "completion": "Je kern is klaar. Kies zorgvuldig een nieuw Bandmontuur. De kwaliteit en het vakmanschap van dat Montuur gaan over op je vervangende band. De Smederij heeft 10 Rift-Essentie nodig.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang B"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "Wat Verloren Ging",
+        "text": "Het aambeeld herinnert zich de band die ik voor je smeedde, {playerName}. Win nog een Riftrace van rang A om de kern opnieuw te ontsteken. Breng een nieuw Bandmontuur en 15 Rift-Essentie naar mijn Smederij. Je vervangende band wordt rang A, met lege sockets en zonder betovering.",
+        "completion": "Je kern is klaar. Kies zorgvuldig een nieuw Bandmontuur. De kwaliteit en het vakmanschap van dat Montuur gaan over op je vervangende band. De Smederij heeft 15 Rift-Essentie nodig.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang A"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "Wat Verloren Ging",
+        "text": "Het aambeeld herinnert zich de band die ik voor je smeedde, {playerName}. Win nog een Riftrace van rang S om de kern opnieuw te ontsteken. Breng een nieuw Bandmontuur en 20 Rift-Essentie naar mijn Smederij. Je vervangende band wordt rang S, met lege sockets en zonder betovering.",
+        "completion": "Je kern is klaar. Kies zorgvuldig een nieuw Bandmontuur. De kwaliteit en het vakmanschap van dat Montuur gaan over op je vervangende band. De Smederij heeft 20 Rift-Essentie nodig.",
+        "objectives": {
+          "0": {
+            "label": "Win een Riftrace van rang S"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Loop de Hindernisbaan",
         "text": "Elk paar benen dat het dal respecteert, heeft deze banen eerst gelopen, {playerName}. Loop de eerste baan naar het westen tot aan zijn vlag, zwaai jezelf om, loop de zuidelijke baan naar de tweede, en zijstap dan de laatste baan naar de rode vlag. Passeer de vlaggen in volgorde, en de kaart bovenaan je scherm toont je elke knop terwijl je gaat. Opzichter Pell klokt elke run vanaf het verre eind: zodra de rode vlag achter je ligt, staat hij daar klaar om het in ontvangst te nemen.",
@@ -30746,6 +31369,16 @@ export const nl_NL: EnTranslations = {
         "sender": "De Ravenpost",
         "subject": "Je wereldmissiebeloning",
         "body": "Je tassen waren vol toen je deze wereldmissiebeloning verdiende, dus hebben de raven haar hier gebracht. Maak ruimte en haal haar op bij een willekeurige ravenzuil.\n\n- De Ravenpost"
+      },
+      "rift_spoils": {
+        "sender": "De Ravenpost",
+        "subject": "Buit van de Rift",
+        "body": "Je tassen waren vol toen je groep de rift opeiste, dus hebben de raven je buit hierheen gebracht. Maak wat ruimte en haal hem op bij een ravenzuil.\n\n- De Ravenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "De Ravenpost",
+        "subject": "Je Riftjuwelen",
+        "body": "Je tassen waren vol toen je afscheid nam van je Riftgesmede Band, dus hebben de raven de juwelen ervan hierheen gebracht. Maak wat ruimte en haal ze op bij een ravenzuil.\n\n- De Ravenpost"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const nl_NL: EnTranslations = {
     "noticeboardName": "Mededelingenbord",
     "farmPatchName": "Tuinbedden",
     "realmBuilderMonumentName": "Rijksbouwer Monument",
-    "musterRackName": "Verzamelwapenrek"
+    "musterRackName": "Verzamelwapenrek",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, de Rijpgebondene",
+      "rift_boss_ember": "Mavrok, Sintelopzichter",
+      "rift_boss_venom": "Zhyra, de Zijdemoeder",
+      "rift_boss_necro": "Ossenth, de Grafroeper",
+      "rift_boss_brute": "Durgan Riftsplijter",
+      "rift_boss_arcane": "Tholaris, de Leegteziener",
+      "rift_boss_storm": "Ixavor, Stormroeper",
+      "rift_boss_tide": "Krellun, de Dieptemuil",
+      "hoard_abyssal_tentacle": "Dieptemuil-tentakel"
+    }
   }
 };

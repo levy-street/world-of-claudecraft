@@ -89,7 +89,10 @@ export interface CharacterState extends ReferralRewardState {
   copper: number;
   hp: number;
   resource: number;
-  pos: { x: number; z: number };
+  // `y` is written ONLY when the body stood on an authored deck above the
+  // terrain (saved_deck_floor.ts): an ordinary ground save stays x/z only and
+  // loads byte-identically.
+  pos: { x: number; z: number; y?: number };
   facing: number;
   equipment: PlayerEquipment;
   // Per-slot ItemInstancePayload for whichever equipped piece carries one (an
@@ -121,6 +124,8 @@ export interface CharacterState extends ReferralRewardState {
   vendorBuyback?: InvSlot[];
   questLog: QuestProgress[];
   questsDone: string[];
+  highestBandRank?: import('./types').RiftTier;
+  bandRecoveryReady?: true;
   // Daily world-quest state. Optional so every pre-feature save loads as an
   // untouched empty cycle; available quests are implicit and are not stored.
   worldQuests?: {
@@ -140,6 +145,11 @@ export interface CharacterState extends ReferralRewardState {
     clueCasketsOpened?: number;
     // Treasure maps (src/sim/treasure_vault.ts), written only when set.
     treasureMap?: { rarity: string; siteId: string; seed: number };
+    // The map switch timer and the marks of maps set aside (src/sim/treasure_map_focus.ts).
+    treasureMapFocus?: {
+      switchReadyAtMs?: number;
+      setAside?: Partial<Record<string, { siteId: string; seed: number }>>;
+    };
     vaultAttempt?: {
       id: string;
       rarity: string;
@@ -305,6 +315,9 @@ export interface CharacterState extends ReferralRewardState {
   // absent at zero; a pre-currency save loads its `heroic_mark` bag and bank
   // stacks into it instead.
   heroicMarks?: number;
+  // The Lantern Seals currency balance (src/sim/lantern_seals.ts), the same
+  // shape: absent at zero, a pre-currency save's `lantern_seal` stacks fold in.
+  lanternSeals?: number;
   // Masterwrought materials (phase 04): both optional so pre-materials saves
   // load with the fields at their fresh defaults, and both omitted from
   // serialization while at those defaults so untouched rows stay byte-equal.

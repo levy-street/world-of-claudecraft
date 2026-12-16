@@ -15,8 +15,7 @@ import { refusedWhileDead } from '../dead_gate';
 import { selectedInventorySlot } from '../item_copy_ref';
 import { cloneItemProvenance, isItemGuid, isLoadableItemProvenance } from '../item_provenance';
 import { recordTrackedChange } from '../item_tracking';
-import { isEligibleEnemyQualitySource, rollEnemyLootQuality } from '../loot/enemy_quality';
-import { createLootQuality, isEligibleLootQualityItem } from '../loot_quality/core';
+import { rollEnemyLootQuality } from '../loot/enemy_quality';
 import { cloneLootQuality } from '../loot_quality/types';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
@@ -234,11 +233,13 @@ export function createRiftGearInstance(
 // independent chase roll for each of the two rift legendaries.
 const RIFT_EPIC_CHANCE_B = 1.0; // guaranteed: B carries heroic stat transform
 const RIFT_SECOND_EPIC_CHANCE_S = 0.35;
-// 0.3% per S clear PER legendary, deliberately the same rate as the epic mount
-// below rather than the 4% it shipped at. S clears carry no lockout on this roll,
-// so 4% made a legendary a matter of a few evenings; at 0.3% each is a chase item
-// on the same cadence as the rarest mount.
-export const RIFT_LEGENDARY_CHANCE_S = 0.003;
+// 2.3% per S clear PER legendary. The design target is a 90% chance at a given
+// legendary within 100 S clears (1 - 0.977^100 is about 90.2%), pinned by
+// tests/rift_rank_tuning.test.ts. S clears carry no lockout on this roll, so
+// the 4% it first shipped at made a legendary a matter of a few evenings, and
+// the 0.3% that replaced it (the epic mount's rate) put the same 90% out past
+// 750 clears. The epic mount below keeps its own 0.3%.
+export const RIFT_LEGENDARY_CHANCE_S = 0.023;
 
 // Clear-time coin bonuses by rank (added on top of the static boss coin, which
 // stays rank-invariant). C mirrors the normal-dungeon economy; B tastes a small
@@ -462,62 +463,6 @@ function rollRiftClearQualities(
   return [...items.slice(0, start), ...rollEnemyLootQuality(ctx.rng, boss, items.slice(start))];
 }
 
-/** First-clear personal loot. Every winner gets a class-appropriate non-fungible
- * ring, Rift Essence, and an A/S gem; all remain on the corpse until looted. */
-export function addRiftProgressionLoot(
-  ctx: SimContext,
-  boss: Entity,
-  eventId: string,
-  tier: RiftTier,
-  participants: readonly number[],
-  lootMultiplier = 1,
-  craftingMaterialBias = 0.25,
-): void {
-  const loot = boss.loot ?? { copper: 0, items: [] };
-  loot.copper = Math.round(loot.copper * Math.max(0.5, Math.min(2, lootMultiplier)));
-  const essenceCount = Math.max(
-    1,
-    Math.min(8, Math.round(TIER_POWER[tier] * Math.max(0.5, Math.min(2, lootMultiplier)))),
-  );
-  for (let i = 0; i < participants.length; i++) {
-    const pid = participants[i];
-    const meta = ctx.players.get(pid);
-    if (!meta) continue;
-    const gear = createRiftGearInstance(eventId, tier, meta.cls, pid);
-    // Both gates the sibling rollers apply: the source AND the item. Bands are
-    // epic armor today, so the item gate is inert, but a shell def change must
-    // never stamp a descriptor that reads as enhanced with zero bonus.
-    const shell = ITEMS[gear.itemId];
-    const lootQuality =
-      isEligibleEnemyQualitySource(boss) && shell !== undefined && isEligibleLootQualityItem(shell)
-        ? createLootQuality(ctx.rng)
-        : undefined;
-    if (lootQuality) gear.instance.lootQuality = lootQuality;
-    loot.items.push({
-      itemId: gear.itemId,
-      count: 1,
-      instance: gear.instance,
-      personalFor: [pid],
-    });
-    for (let essence = 0; essence < essenceCount; essence++) {
-      loot.items.push({
-        itemId: RIFT_ESSENCE_ITEM_ID,
-        count: 1,
-        personalFor: [pid],
-      });
-    }
-    if (tier === 'A' || tier === 'S' || craftingMaterialBias >= 0.5) {
-      loot.items.push({
-        itemId: RIFT_GEM_IDS[i % RIFT_GEM_IDS.length],
-        count: 1,
-        personalFor: [pid],
-      });
-    }
-  }
-  boss.loot = loot;
-  boss.lootable = true;
-}
-
 /** The forge's target copy. One choke point for both actions (upgrade,
  *  socket), so the selection is threaded once here.
  *
@@ -706,5 +651,7 @@ export function socketRiftGem(
 
 export function riftSalvageYield(instance: ItemInstancePayload): number {
   const gear = instance.rift;
-  return gear ? Math.max(2, Math.min(20, gear.power * 2 + gear.upgradeLevel * 2)) : 0;
+  // Halved by the Riftforged Band rework (docs/design/riftforged-band.md
+  // "Legacy bands"): clamp(power + upgrades, 1, 10).
+  return gear ? Math.max(1, Math.min(10, gear.power + gear.upgradeLevel)) : 0;
 }

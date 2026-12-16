@@ -6471,6 +6471,87 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "dgn_helper_helper",
+    "name": "Helper",
+    "category": "dungeon",
+    "renown": 5,
+    "feat": false,
+    "rewardTitle": "the Helper",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_assistant",
+    "name": "Assistant",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "the Assistant",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_oathkeeper",
+    "name": "Oathkeeper",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "the Oathkeeper",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_lightbearer",
+    "name": "Lightbearer",
+    "category": "dungeon",
+    "renown": 25,
+    "feat": false,
+    "rewardTitle": "the Lightbearer",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_helper_selfless",
+    "name": "Selfless",
+    "category": "dungeon",
+    "renown": 50,
+    "feat": false,
+    "rewardTitle": "the Selfless",
+    "crest": "/ui/deeds/dgn_nythraxis_heroic.webp"
+  },
+  {
+    "id": "dgn_riftforged",
+    "name": "Riftforged",
+    "category": "dungeon",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dgn_bound_to_the_beyond",
+    "name": "Bound to the Beyond",
+    "category": "dungeon",
+    "renown": 25,
+    "feat": false
+  },
+  {
+    "id": "dgn_flawless_resonance",
+    "name": "Flawless Resonance",
+    "category": "dungeon",
+    "renown": 0,
+    "feat": false
+  },
+  {
+    "id": "dgn_transcendence",
+    "name": "Transcendence",
+    "category": "dungeon",
+    "renown": 0,
+    "feat": false
+  },
+  {
+    "id": "dgn_master_of_the_rift",
+    "name": "Master of the Rift",
+    "category": "dungeon",
+    "renown": 0,
+    "feat": false,
+    "rewardTitle": "Master of the Rift"
   }
 ];
 
@@ -8175,6 +8256,30 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "the Gourdsworn"
+      },
+      {
+        "kind": "title",
+        "name": "the Helper"
+      },
+      {
+        "kind": "title",
+        "name": "the Assistant"
+      },
+      {
+        "kind": "title",
+        "name": "the Oathkeeper"
+      },
+      {
+        "kind": "title",
+        "name": "the Lightbearer"
+      },
+      {
+        "kind": "title",
+        "name": "the Selfless"
+      },
+      {
+        "kind": "title",
+        "name": "Master of the Rift"
       }
     ]
   },
@@ -8257,7 +8362,7 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       },
       {
         "kind": "item",
-        "name": "Voidsong, Dirk of the Sundered Veil"
+        "name": "Voidsong, Grace of the Sundered Veil"
       }
     ]
   },
@@ -8860,7 +8965,7 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
     "id": "horizons_riftbound",
     "shelf": "horizons",
     "name": "Riftbound",
-    "excludeFromCompletion": "personal",
+    "excludeFromCompletion": "retired",
     "relics": [
       {
         "kind": "item",
@@ -16140,6 +16245,140 @@ export const GUIDE_PROF_CRAFTS: GuideProfCraft[] = [
           "minimalAt": 150,
           "zeroAt": 175
         }
+      },
+      {
+        "id": "recipe_rift_setting_b",
+        "name": "Rift Setting: Rank B",
+        "skillReq": 75,
+        "tier": 3,
+        "station": "apothecary",
+        "acquisition": "trainer",
+        "feeCopper": 40000,
+        "materials": [
+          {
+            "itemId": "rift_essence",
+            "name": "Rift Essence",
+            "count": 20
+          },
+          {
+            "itemId": "sunpetal_herb",
+            "name": "Sunpetal Herb",
+            "count": 1
+          },
+          {
+            "itemId": "arcane_essence",
+            "name": "Chime Essence",
+            "count": 2
+          },
+          {
+            "itemId": "glass_vial",
+            "name": "Glass Vial",
+            "count": 1
+          }
+        ],
+        "output": {
+          "name": "Rift Setting: Rank B",
+          "count": 1,
+          "quality": "rare"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 100,
+          "minimalAt": 125,
+          "zeroAt": 150
+        }
+      },
+      {
+        "id": "recipe_rift_setting_a",
+        "name": "Rift Setting: Rank A",
+        "skillReq": 100,
+        "tier": 4,
+        "station": "apothecary",
+        "acquisition": "trainer",
+        "feeCopper": 160000,
+        "materials": [
+          {
+            "itemId": "rift_essence",
+            "name": "Rift Essence",
+            "count": 30
+          },
+          {
+            "itemId": "sunpetal_herb",
+            "name": "Sunpetal Herb",
+            "count": 2
+          },
+          {
+            "itemId": "arcane_essence",
+            "name": "Chime Essence",
+            "count": 2
+          },
+          {
+            "itemId": "glass_vial",
+            "name": "Glass Vial",
+            "count": 1
+          }
+        ],
+        "output": {
+          "name": "Rift Setting: Rank A",
+          "count": 1,
+          "quality": "epic"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 125,
+          "minimalAt": 150,
+          "zeroAt": 175
+        }
+      },
+      {
+        "id": "recipe_rift_setting_s",
+        "name": "Rift Setting: Rank S",
+        "skillReq": 125,
+        "tier": 5,
+        "station": "apothecary",
+        "acquisition": "trainer",
+        "feeCopper": 160000,
+        "materials": [
+          {
+            "itemId": "rift_essence",
+            "name": "Rift Essence",
+            "count": 40
+          },
+          {
+            "itemId": "sablewax_vellum",
+            "name": "Sablewax Vellum",
+            "count": 1
+          },
+          {
+            "itemId": "sunpetal_herb",
+            "name": "Sunpetal Herb",
+            "count": 2
+          },
+          {
+            "itemId": "arcane_essence",
+            "name": "Chime Essence",
+            "count": 2
+          },
+          {
+            "itemId": "glass_vial",
+            "name": "Glass Vial",
+            "count": 1
+          }
+        ],
+        "output": {
+          "name": "Rift Setting: Rank S",
+          "count": 1,
+          "quality": "epic"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 150,
+          "minimalAt": 175,
+          "zeroAt": 200
+        }
       }
     ]
   },
@@ -16267,6 +16506,39 @@ export const GUIDE_PROF_CRAFTS: GuideProfCraft[] = [
           "reducedAt": 100,
           "minimalAt": 125,
           "zeroAt": 150
+        }
+      },
+      {
+        "id": "recipe_releasing_sigil",
+        "name": "Releasing Sigil",
+        "skillReq": 50,
+        "tier": 2,
+        "station": "toolworks",
+        "acquisition": "trainer",
+        "feeCopper": 10000,
+        "materials": [
+          {
+            "itemId": "arcane_essence",
+            "name": "Chime Essence",
+            "count": 3
+          },
+          {
+            "itemId": "arcane_dust",
+            "name": "Chime Dust",
+            "count": 4
+          }
+        ],
+        "output": {
+          "name": "Releasing Sigil",
+          "count": 1,
+          "quality": "uncommon"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 75,
+          "minimalAt": 100,
+          "zeroAt": 125
         }
       }
     ]
@@ -16811,6 +17083,77 @@ export const GUIDE_PROF_CRAFTS: GuideProfCraft[] = [
           "reducedAt": 125,
           "minimalAt": 150,
           "zeroAt": 175
+        }
+      },
+      {
+        "id": "recipe_riftforged_band_frame",
+        "name": "Band Frame",
+        "skillReq": 50,
+        "tier": 2,
+        "station": "forge",
+        "acquisition": "trainer",
+        "feeCopper": 10000,
+        "materials": [
+          {
+            "itemId": "fine_thorium_ore",
+            "name": "Fine Osmium Ore",
+            "count": 6
+          },
+          {
+            "itemId": "rift_essence",
+            "name": "Rift Essence",
+            "count": 10
+          }
+        ],
+        "output": {
+          "name": "Band Frame",
+          "count": 1,
+          "quality": "rare"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 75,
+          "minimalAt": 100,
+          "zeroAt": 125
+        }
+      },
+      {
+        "id": "recipe_bezel_clasp",
+        "name": "Bezel Clasp",
+        "skillReq": 50,
+        "tier": 2,
+        "station": "forge",
+        "acquisition": "trainer",
+        "feeCopper": 10000,
+        "materials": [
+          {
+            "itemId": "thorium_ore",
+            "name": "Osmium Ore",
+            "count": 2
+          },
+          {
+            "itemId": "smithing_flux",
+            "name": "Smithing Flux",
+            "count": 1
+          },
+          {
+            "itemId": "arcane_dust",
+            "name": "Chime Dust",
+            "count": 2
+          }
+        ],
+        "output": {
+          "name": "Bezel Clasp",
+          "count": 1,
+          "quality": "uncommon"
+        },
+        "combo": null,
+        "oncePerDay": false,
+        "gain": {
+          "reducedAt": 75,
+          "minimalAt": 100,
+          "zeroAt": 125
         }
       }
     ]

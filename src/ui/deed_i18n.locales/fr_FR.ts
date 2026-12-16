@@ -1486,6 +1486,52 @@ export const table: DeedLocaleTable = {
     desc: 'Accomplissez toute la Veillée des courges : vainquez le Vieux Thatchgrin, trouvez toutes les Citrouilles hantées, terminez chaque course de Hester, frappez à toutes les portes et effrayez un habitant dans chacune des trois villes.',
     title: 'le Fidèle des courges',
   },
+  dgn_helper_helper: {
+    name: 'Secourable',
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 10 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    title: 'le Secourable',
+  },
+  dgn_helper_assistant: {
+    name: 'Assistant',
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 25 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    title: "l'Assistant",
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Gardien du serment',
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 50 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    title: 'le Gardien du serment',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Porteur de lumière',
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 100 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    title: 'le Porteur de lumière',
+  },
+  dgn_helper_selfless: {
+    name: 'Altruiste',
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 250 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    title: "l'Altruiste",
+  },
+  dgn_riftforged: {
+    name: 'Forgé dans la faille',
+    desc: 'Forgez votre premier Anneau forgé dans la faille.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: "Lié à l'au-delà",
+    desc: 'Améliorez votre Anneau forgé dans la faille en Anneau de Transcendance légendaire.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Résonance parfaite',
+    desc: "Remplissez les quatre châsses de l'Anneau de Transcendance avec des gemmes de rang SS ou supérieur.",
+  },
+  dgn_transcendence: {
+    name: 'Transcendance',
+    desc: "Remplissez les quatre châsses de l'Anneau de Transcendance avec des gemmes de rang SSS.",
+  },
+  dgn_master_of_the_rift: {
+    name: 'Maître de la faille',
+    desc: "Obtenez Forgé dans la faille, Lié à l'au-delà, Résonance parfaite et Transcendance.",
+    title: 'Maître de la faille',
+  },
 };
 
 // fr_CA rides this base table plus the delve-vocabulary override layer
