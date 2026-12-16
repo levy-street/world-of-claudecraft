@@ -2740,6 +2740,7 @@ export const sv_SE: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Besvärjelsers verktygstips vid hovring",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Vänsterklick",
       "clickMoveRight": "Högerklick",
       "version": "v{version} ({build})",

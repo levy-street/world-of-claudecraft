@@ -18,6 +18,9 @@ const FRAME_GEOMETRY_PROPERTIES: Record<string, readonly [string, string]> = {
   playerFrameResourceHeight: ['--player-resource-height', 'px'],
   // Frame appearance rides the same publication path: one root var per setting.
   hillBarOpacity: ['--hill-bar-opacity', ''],
+  // Interface > General > Bag Icon Size: the #bags grid multiplies its socket
+  // size by this (components.css); 1 keeps the stock 40px socket.
+  bagIconScale: ['--bag-icon-scale', ''],
 };
 
 export function applyFrameGeometrySetting(

@@ -2740,6 +2740,7 @@ export const en: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Spell Tooltips on Hover",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Left Click",
       "clickMoveRight": "Right Click",
       "version": "v{version} ({build})",

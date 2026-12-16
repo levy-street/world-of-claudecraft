@@ -2740,6 +2740,7 @@ export const ja_JP: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "ホバーで呪文ツールチップ",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "左クリック",
       "clickMoveRight": "右クリック",
       "version": "v{version} ({build})",

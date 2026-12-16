@@ -900,6 +900,7 @@ const GENERAL_KEYS = [
   'showPlaytime',
   'showDailyRewardsChest',
   'showItemLevel',
+  'bagIconScale',
   'showReliquaryTracker',
   'showOwnNameplate',
   'showPlayerNameplates',

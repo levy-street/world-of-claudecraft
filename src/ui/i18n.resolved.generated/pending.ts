@@ -9,25 +9,65 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "es_ES": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "fr_FR": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "fr_CA": [
+    "hudChrome.options.bagIconScale"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
-  "zh_CN": [],
-  "zh_TW": [],
-  "ko_KR": [],
-  "ja_JP": [],
-  "pt_BR": [],
-  "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "it_IT": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "de_DE": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "zh_CN": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "zh_TW": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "ko_KR": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "ja_JP": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "pt_BR": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "ru_RU": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "cs_CZ": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "nl_NL": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "pl_PL": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "id_ID": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "tr_TR": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "sv_SE": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "vi_VN": [
+    "hudChrome.options.bagIconScale"
+  ],
+  "da_DK": [
+    "hudChrome.options.bagIconScale"
+  ]
 };

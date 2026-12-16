@@ -2740,6 +2740,7 @@ export const fr_FR: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Infobulles des sorts au survol",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Clic gauche",
       "clickMoveRight": "Clic droit",
       "version": "v{version} ({build})",

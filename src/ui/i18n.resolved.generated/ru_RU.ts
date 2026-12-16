@@ -2740,6 +2740,7 @@ export const ru_RU: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Подсказки заклинаний при наведении",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Левая кнопка",
       "clickMoveRight": "Правая кнопка",
       "version": "v{version} ({build})",

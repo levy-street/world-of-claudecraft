@@ -2740,6 +2740,7 @@ export const pl_PL: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Opisy zaklęć po najechaniu kursorem",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Lewy przycisk",
       "clickMoveRight": "Prawy przycisk",
       "version": "v{version} ({build})",

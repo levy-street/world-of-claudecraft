@@ -2740,6 +2740,7 @@ export const id_ID: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Keterangan mantra saat ditunjuk",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Klik Kiri",
       "clickMoveRight": "Klik Kanan",
       "version": "v{version} ({build})",

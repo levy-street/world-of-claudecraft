@@ -2740,6 +2740,7 @@ export const pt_BR: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Descrições de feitiços ao passar o cursor",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Clique esquerdo",
       "clickMoveRight": "Clique direito",
       "version": "v{version} ({build})",

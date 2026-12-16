@@ -2740,6 +2740,7 @@ export const nl_NL: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Spreukinfo bij aanwijzen",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Linkermuisklik",
       "clickMoveRight": "Rechtermuisklik",
       "version": "v{version} ({build})",
