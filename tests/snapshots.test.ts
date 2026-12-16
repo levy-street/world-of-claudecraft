@@ -2789,6 +2789,9 @@ describe('dungeon difficulty wire', () => {
 
 describe('restart countdown', () => {
   const restartMessages = [
+    'Server restart in 30 minutes.',
+    'Server restart in 20 minutes.',
+    'Server restart in 15 minutes.',
     'Server restart in 10 minutes.',
     'Server restart in 5 minutes.',
     'Server restart in 2 minutes.',
@@ -2798,7 +2801,7 @@ describe('restart countdown', () => {
     'Server restarting now.',
   ];
 
-  it('broadcasts the restart countdown to every connected player', () => {
+  it('broadcasts the 30-minute restart countdown to every connected player', () => {
     vi.useFakeTimers();
     try {
       const server = new GameServer();
@@ -2811,27 +2814,23 @@ describe('restart countdown', () => {
 
       const result = server.startRestartCountdown();
 
-      expect(result.started).toBe(true);
-      expect(eventTexts(alice.sent)).toEqual(['Server restart in 10 minutes.']);
-      expect(eventTexts(bob.sent)).toEqual(['Server restart in 10 minutes.']);
+      expect(result).toEqual({
+        started: true,
+        active: true,
+        totalSeconds: 1800,
+        remainingSeconds: 1800,
+      });
+      expect(eventTexts(alice.sent)).toEqual(['Server restart in 30 minutes.']);
+      expect(eventTexts(bob.sent)).toEqual(['Server restart in 30 minutes.']);
 
-      vi.advanceTimersByTime(5 * 60_000);
-      expect(eventTexts(alice.sent)).toEqual(restartMessages.slice(0, 2));
-
-      vi.advanceTimersByTime(3 * 60_000);
-      expect(eventTexts(alice.sent)).toEqual(restartMessages.slice(0, 3));
-
-      vi.advanceTimersByTime(60_000);
-      expect(eventTexts(alice.sent)).toEqual(restartMessages.slice(0, 4));
-
-      vi.advanceTimersByTime(30_000);
-      expect(eventTexts(alice.sent)).toEqual(restartMessages.slice(0, 5));
-
-      vi.advanceTimersByTime(20_000);
-      expect(eventTexts(alice.sent)).toEqual(restartMessages.slice(0, 6));
-
-      vi.advanceTimersByTime(10_000);
-      expect(eventTexts(alice.sent)).toEqual(restartMessages);
+      // Gaps between consecutive announcements, in seconds.
+      const gaps = [600, 300, 300, 300, 180, 60, 30, 20, 10];
+      gaps.forEach((gap, i) => {
+        vi.advanceTimersByTime(gap * 1000 - 1);
+        expect(eventTexts(alice.sent)).toEqual(restartMessages.slice(0, i + 1));
+        vi.advanceTimersByTime(1);
+        expect(eventTexts(alice.sent)).toEqual(restartMessages.slice(0, i + 2));
+      });
       expect(eventTexts(bob.sent)).toEqual(restartMessages);
     } finally {
       vi.useRealTimers();
@@ -2847,11 +2846,14 @@ describe('restart countdown', () => {
       fc.sent.length = 0;
 
       expect(server.startRestartCountdown().started).toBe(true);
+      vi.advanceTimersByTime(10 * 60_000);
       const duplicate = server.startRestartCountdown();
       expect(duplicate.started).toBe(false);
       expect(duplicate.active).toBe(true);
+      expect(duplicate.totalSeconds).toBe(1800);
+      expect(duplicate.remainingSeconds).toBe(1200);
 
-      vi.advanceTimersByTime(10 * 60_000);
+      vi.advanceTimersByTime(20 * 60_000);
       expect(server.startRestartCountdown().started).toBe(true);
     } finally {
       vi.useRealTimers();
