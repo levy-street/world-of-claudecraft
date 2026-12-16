@@ -31,24 +31,17 @@
 import { BG_GRAVEYARDS } from './battleground_layout';
 import {
   battlegroundOrigin,
-  DELVES,
-  delveAt,
-  dungeonAt,
   isDelvePos,
-  isRiftPos,
   LAST_KEEP_GRAVEYARD_ID,
   LAST_KEEP_SPIRIT_HEALER_ENTITY_ID,
   OVERWORLD_GRAVEYARDS,
   PLAYER_START,
-  RIFT_REGION_HALF_X,
-  RIFT_REGION_HALF_Z,
-  riftInstanceOrigin,
   SPIRIT_HEALER,
   SPIRIT_HEALER_NPC_ID,
 } from './data';
 import { createNpc, recalcPlayerStats } from './entity';
 import { releaseSpiritInDelve } from './entity_roster';
-import { dungeonDoorPos } from './moved_objects';
+import { bindCorpseToInstance, overworldEntranceAt } from './instance_entrance';
 import { restorePetOnOwnerRevive } from './pet/pet_owner_revive';
 import { cancelProfessionSessionOnDisplacement } from './professions/session_teardown';
 import { pvpResurrectBarred, pvpResurrectReady } from './pvp/pvp_resurrect';
@@ -135,42 +128,13 @@ function ghostGraveyard(
   // rule below it.
   const bgMatch = ctx.bgMatches.get(p.id) ?? null;
   if (bgMatch) return bgGraveyardSpot(bgMatch, p.id);
-  const dungeon = dungeonAt(p.pos.x);
-  if (dungeon) {
-    const door = dungeonDoorPos(ctx.objectMoves, dungeon);
-    return nearestOverworldGraveyard(door.x, door.z, graveyards, fallback);
-  }
-  const delve = ctx.delveRunForPlayer(p.id);
-  if (delve && isDelvePos(p.pos.x)) {
-    const door = DELVES[delve.delveId]?.doorPos;
-    if (door) return nearestOverworldGraveyard(door.x, door.z, graveyards, fallback);
-  }
-  const unclaimedDelve = isDelvePos(p.pos.x) ? delveAt(p.pos.x) : null;
-  if (unclaimedDelve) {
-    return nearestOverworldGraveyard(
-      unclaimedDelve.doorPos.x,
-      unclaimedDelve.doorPos.z,
-      graveyards,
-      fallback,
-    );
-  }
-  // A rift death returns the spirit to the overworld graveyard nearest where the
-  // player STEPPED THROUGH the portal (the instance's returnPos), not the far-off
-  // rift band (which would resolve to whatever zone happens to be nearest in raw
-  // world space). Scanned off ctx.riftInstances to avoid a rift/runs import cycle.
-  if (isRiftPos(p.pos.x)) {
-    for (const inst of ctx.riftInstances) {
-      if (inst.partyKey === null) continue;
-      const o = riftInstanceOrigin(inst.slot, inst.floorIndex);
-      if (
-        Math.abs(p.pos.x - o.x) <= RIFT_REGION_HALF_X &&
-        Math.abs(p.pos.z - o.z) <= RIFT_REGION_HALF_Z
-      ) {
-        return nearestOverworldGraveyard(inst.returnPos.x, inst.returnPos.z, graveyards, fallback);
-      }
-    }
-  }
-  return nearestOverworldGraveyard(p.pos.x, p.pos.z, graveyards, fallback);
+  // Inside an instance (dungeon door, delve door, or the spot a rift party
+  // STEPPED THROUGH its portal) the anchor is that overworld entrance
+  // (instance_entrance.ts), never the far-off instance band, which would
+  // resolve to whatever zone happens to be nearest in raw world space.
+  // Outdoors it is where the body fell.
+  const anchor = overworldEntranceAt(ctx, p.id, p.pos) ?? p.pos;
+  return nearestOverworldGraveyard(anchor.x, anchor.z, graveyards, fallback);
 }
 
 // The graveyard a release or /unstuck is about to move `p` to, resolved while the
@@ -333,7 +297,7 @@ function releaseAtNearestGraveyard(
   // Resolve the graveyard before moving the entity out of its instance band.
   const gy = graveyardForMove(ctx, p, graveyards, fallback);
   p.corpsePos = { x: p.pos.x, y: p.pos.y, z: p.pos.z };
-  p.corpseInstanceId = ctx.instanceClaimIdAt(p.pos);
+  bindCorpseToInstance(ctx, p);
   p.ghost = true; // p.dead stays true
   p.pos = ctx.groundPos(gy.x, gy.z);
   p.prevPos = { ...p.pos };
@@ -522,6 +486,7 @@ function reviveAt(
   p.ghost = false;
   p.corpsePos = null;
   p.corpseInstanceId = null;
+  p.corpseEntrance = null;
   // The PvP Resurrect offer belonged to that death, whichever way back was taken.
   p.pvpResurrect = false;
   p.pvpResurrectWait = 0;

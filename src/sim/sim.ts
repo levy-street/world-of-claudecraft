@@ -307,6 +307,7 @@ import { spawnHealingTrainingGround } from './healing_training';
 import { talkToGuildResident } from './highwatch_guild';
 import { spawnDevHealerPracticeDummy, spawnHubPractice } from './hub_practice';
 import * as raidReadouts from './ignivar_raid_readouts';
+import { bindCorpseToInstance } from './instance_entrance';
 import * as interaction from './interaction';
 import * as inventoryConsumption from './inventory_consumption';
 import type { ExtractOutcome, ExtractRef } from './inventory_extract';
@@ -3448,7 +3449,7 @@ export class Sim {
       // (spirit.ts releasePlayerSpirit) rather than persisting the raw id: a
       // relog within a still-live claim recovers the corpse's instance
       // binding, while a stale or reset claim correctly resolves to null.
-      player.corpseInstanceId = player.corpsePos ? this.instanceClaimIdAt(player.corpsePos) : null;
+      bindCorpseToInstance(this.ctx, player);
       player.hp = player.maxHp;
     } else if (savedState?.dead && !isArenaPos(savedState.pos.x) && !isDelvePos(savedState.pos.x)) {
       // Auto-release-on-logout: a character saved dead but UNRELEASED resumes as

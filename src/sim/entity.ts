@@ -252,6 +252,7 @@ function baseEntity(id: number, pos: Vec3): Entity {
     ghost: false,
     corpsePos: null,
     corpseInstanceId: null,
+    corpseEntrance: null,
     scale: 1,
     color: 0xffffff,
     skinCatalog: 'class',

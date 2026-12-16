@@ -40,6 +40,7 @@ export const SELF_SCALAR_KEYS = [
   'cbt',
   'mbr',
   'corpse',
+  'cent',
   'pvr',
   'pvrw',
 ] as const;
@@ -94,6 +95,10 @@ export function emitSelfScalarKeys(
   // Delta-guarded: ships on death-release and clears on resurrect. The client
   // draws the corpse marker and gates the resurrect-at-corpse button on it.
   emit('corpse', p.corpsePos);
+  // The overworld entrance of the instance the corpse lies in (null for a world
+  // corpse; src/sim/instance_entrance.ts): the marker leads a ghost to that door
+  // instead of the far-off instance band. Ships with the corpse, once per release.
+  emit('cent', p.corpseEntrance);
   // The PvP Resurrect offer (src/sim/pvp/pvp_resurrect.ts), 0/1: lit only while
   // the raise would be honored, never for a corpse on the instance plane or in
   // jail (the button would show and do nothing). A released ghost keeps the

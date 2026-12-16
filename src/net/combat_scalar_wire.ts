@@ -49,6 +49,8 @@ export function applySelfCombatScalars(e: Entity, s: any): void {
   // the resurrect button; the PvP Resurrect bit, 0/1, drives the death screen's
   // PvP Resurrect button. Both delta-guarded: an omitted key is unchanged.
   if (s.corpse !== undefined) e.corpsePos = s.corpse ?? null;
+  // The instance entrance the corpse marker leads to (`cent`, null for a world corpse).
+  if (s.cent !== undefined) e.corpseEntrance = s.cent ?? null;
   if (s.pvr !== undefined) e.pvpResurrect = s.pvr === 1;
   // The wait before that offer may be taken, whole seconds (`pvrw`).
   if (s.pvrw !== undefined) e.pvpResurrectWait = s.pvrw;

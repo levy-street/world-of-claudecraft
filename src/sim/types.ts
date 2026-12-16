@@ -8670,6 +8670,11 @@ export interface Entity extends ClientMirroredEntityFields {
   // Null for world corpses and saved ghosts. Instance exits are recreated on
   // every claim, so stale corpse coordinates cannot match a recycled slot.
   corpseInstanceId: number | null;
+  // The overworld entrance of the instance where corpsePos lies (the dungeon door,
+  // delve door, or rift return spot; src/sim/instance_entrance.ts), null for a world
+  // corpse. The minimap corpse marker leads a ghost here, since the body itself
+  // sits in the far-off instance band. Recomputed from corpsePos, never persisted.
+  corpseEntrance: { x: number; z: number } | null;
   // PvP Resurrect (src/sim/pvp/pvp_resurrect.ts): true while this corpse may stand
   // up at the nearest graveyard at full health with no Keeper's Toll, because a
   // hostile player had a hand in the death. Reset when a living player dies

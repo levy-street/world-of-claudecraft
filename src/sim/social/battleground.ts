@@ -643,6 +643,7 @@ function tickCountdown(ctx: SimContext, match: BgMatch): void {
         e.ghost = false;
         e.corpsePos = null;
         e.corpseInstanceId = null;
+        e.corpseEntrance = null;
       }
       ctx.emit({
         type: 'log',
@@ -1185,6 +1186,7 @@ function placeInBg(
   e.ghost = false;
   e.corpsePos = null;
   e.corpseInstanceId = null;
+  e.corpseEntrance = null;
   // Thornhollow Fields is fought on foot. Seating a fighter on the field is the
   // one place the whole roster passes through (match start AND the form-up
   // set-back), so it is where a mount summoned in the open world before the
@@ -1903,6 +1905,7 @@ export function bgResolveDesertion(ctx: SimContext, pid: number): void {
     leaver.ghost = false;
     leaver.corpsePos = null;
     leaver.corpseInstanceId = null;
+    leaver.corpseEntrance = null;
     const ret = match.returns.get(pid);
     if (ret) {
       leaver.pos = ctx.groundPos(ret.x, ret.z);
@@ -2126,6 +2129,7 @@ function releaseBgFighters(ctx: SimContext, match: BgMatch): void {
       e.ghost = false;
       e.corpsePos = null;
       e.corpseInstanceId = null;
+      e.corpseEntrance = null;
       ctx.rebucket(e);
       // The fighter is home now, so a pet the match killed is stood back up
       // HERE beside them, never back on the field (the arena's rule verbatim).

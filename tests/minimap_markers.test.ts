@@ -1437,6 +1437,31 @@ describe('minimap corpse marker (ghost run)', () => {
     };
     expect(buildMarkers(world).some((m) => m.kind === 'corpse')).toBe(true);
   });
+
+  it('points at the instance entrance, not the far-off band, for a body inside an instance', () => {
+    const world = makeWorld('sim');
+    const ghost = world.player as unknown as {
+      ghost: boolean;
+      corpsePos: unknown;
+      corpseEntrance: unknown;
+    };
+    const corpseAt = () => buildMarkers(world).find((m) => m.kind === 'corpse');
+    ghost.ghost = true;
+    // The body itself lies far out in an instance band; the door is east of the player.
+    const entrance = { x: 400, z: PZ };
+    ghost.corpsePos = { x: -20000, y: 0, z: PZ };
+    ghost.corpseEntrance = null;
+    const towardBand = corpseAt();
+    ghost.corpseEntrance = entrance;
+    const towardDoor = corpseAt();
+    // The same marker a world corpse lying at the door would draw.
+    ghost.corpsePos = { x: entrance.x, y: 0, z: entrance.z };
+    ghost.corpseEntrance = null;
+    const atDoor = corpseAt();
+    expect(towardDoor).toBeDefined();
+    expect(towardDoor).toEqual(atDoor);
+    expect(towardDoor).not.toEqual(towardBand);
+  });
 });
 
 // The gather-node marker's locked dimension. The viewer stands ON
