@@ -732,10 +732,22 @@ const NOT_A_LANGUAGE_GATE: ReadonlyArray<{
   readonly reason: string;
 }> = [
   {
+    file: 'hud/chat/chat_window_controller.ts',
+    memos: ['lastInGuild', 'lastInParty'],
+    reason:
+      'lastInParty and lastInGuild are booleans latching whether the player is grouped or guilded, so the one-shot new-player chat hints fire only on a join transition. They gate no repaint: a hint is a chat-log line resolved through t() at the moment it is printed, and nothing already printed is re-rendered, so a locale switch has nothing to refresh here.',
+  },
+  {
     file: 'hud/expeditions/expedition_controller.ts',
     memos: ['compatibilitySig', 'lastWorld', 'liveListingSig', 'soundedRequestSig'],
     reason:
       'lastWorld tracks the bound IWorld identity and resets character-local notification history. compatibilitySig caches eligibility from level, roles, lockout ids and listing composition. liveListingSig and soundedRequestSig track listing and applicant ids to prune notification history. These memos contain no localized text. lastSig gates bell labels; the relocalize arm above clears it and refreshes the label through the shared writers.',
+  },
+  {
+    file: 'hud/vehicle/bone_form_action_bar_controller.ts',
+    memos: ['lastSec'],
+    reason:
+      'lastSec is the whole seconds left on the form, a number. Both localized strings (the title and the remaining-time status) are rewritten whenever lastSec moves, which is every second while the bar is up, so a locale switch lands within a second; the slots repaint every update through the shared action bar painter.',
   },
   {
     file: 'hud/vehicle/forge_action_bar_controller.ts',
@@ -1747,7 +1759,10 @@ describe('language fan-out: half 2, every signature-gated src/ui surface is clas
       // 38 at the release/v0.43.0 merge into feature/world-quests: the forge
       // action bar's numeric world-quest clock memo.
       // 40: the extracted membership controller compares resolved localized markup.
-    ).toBe(40);
+      // 41 with the rift boss Ossenth bone-form bar's numeric seconds memo.
+      // 42: the chat window controller's party/guild join latches for the
+      // one-shot new-player chat hints (booleans; printed lines are not re-rendered).
+    ).toBe(42);
   });
 
   it('gives every relocalize() in src/ui a caller in the fan-out', () => {

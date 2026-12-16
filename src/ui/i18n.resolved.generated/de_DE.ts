@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const de_DE: EnTranslations = {
+  "riftwalk": {
+    "name": "Rissgang",
+    "description": "Wirke Rissgang, um zur Rissschmiede auf der Wachwiese an der Fernküste zurückzukehren. Behalte den Ring angelegt und bleib außerhalb des Kampfes. 10 Sek. Zauberzeit. 15 Min. Abklingzeit."
+  },
   "referralCards": {
     "title": "Freundewerbung",
     "subtitle": "Erlebt gemeinsam Abenteuer. Verdient eure Stempel.",
@@ -294,8 +298,8 @@ export const de_DE: EnTranslations = {
         "description": "Die Nythraxis-Arena direkt betreten."
       },
       "raidreset": {
-        "label": "Schlachtzugssperren zurücksetzen",
-        "description": "Aktuelle Schlachtzugssperren zurücksetzen."
+        "label": "Schlachtzugs-Beutesperren zurücksetzen",
+        "description": "Aktuelle Schlachtzugs-Beutesperren zurücksetzen."
       },
       "bot": {
         "label": "Sozialen Bot spawnen",
@@ -524,7 +528,7 @@ export const de_DE: EnTranslations = {
       "delve": "Tiefgang",
       "delveTravel": "Betritt den Tiefgang am Eingang. Wähle deine Stufe an der örtlichen Tafel; eine automatische Gruppensuche ist nicht verfügbar.",
       "dungeonTravel": "Sieh dir unten die Begegnungen an und wähle dann eine Gruppe oder reise zum Eingang.",
-      "raidTravel": "Versammle deinen Schlachtzug, sieh dir die Begegnungen an und prüfe vor dem Betreten deine Sperre.",
+      "raidTravel": "Versammle deinen Schlachtzug, sieh dir die Begegnungen an und prüfe vor dem Betreten deine Beutesperre.",
       "soloTravel": "Ein Soloabenteuer. Reise zum Eingang, um zu beginnen.",
       "browseOnly": "Zum Eingang reisen",
       "findGroup": "Gruppe finden",
@@ -851,7 +855,7 @@ export const de_DE: EnTranslations = {
       "seals": "Laternensiegel: {count}",
       "resetIn": "Neue Aufträge in {time}",
       "resetSoon": "Neue Aufträge bei der nächsten wöchentlichen Zurücksetzung",
-      "contractsIntro": "Drei Aufträge pro Woche, dieselben für jeden Abenteurer des Realms. Keine Unterschrift nötig: Schließe einen ab und seine Siegel landen direkt in deinen Taschen, einmal pro Woche.",
+      "contractsIntro": "Drei Aufträge pro Woche, dieselben für jeden Abenteurer des Realms. Keine Unterschrift nötig: Schließe einen ab und seine Siegel werden dir direkt ausgezahlt, einmal pro Woche.",
       "kinds": {
         "boss": "Kopfgeld",
         "heroic": "Heroischer Abschluss",
@@ -900,7 +904,7 @@ export const de_DE: EnTranslations = {
         "cardProgress": "{done}/{total} diese Woche",
         "rewardLine": "Belohnung: {reward}",
         "stamp": "Besiegelt",
-        "sealsTip": "Laternensiegel gibt es für die wöchentlichen Aufträge der Laternenhalle. Sie können nur bei Rüstmeister Garrick Holt ausgegeben werden und sind an dich gebunden."
+        "sealsTip": "Laternensiegel gibt es für die wöchentlichen Aufträge der Laternenhalle. Sie können nur bei Rüstmeister Garrick Holt ausgegeben werden. Sie sind eine an dich gebundene Währung und belegen keinen Taschenplatz."
       },
       "shop": {
         "stockLabel": "Garrick Holts Waren",
@@ -990,6 +994,32 @@ export const de_DE: EnTranslations = {
       "promptStrikeLantern": "TRIFF JETZT DIE LATERNE, {seconds}s",
       "promptLanternOut": "Die Laterne ist aus, {seconds}s: Schlage mit deiner eigenen Waffe zu",
       "promptCloserEffigy": "Nähere dich dem Strohvorarbeiter auf Reichweite, {yards} Yard entfernt"
+    },
+    "extraAction": {
+      "label": "Extra-Aktion",
+      "tooltip": {
+        "rift_purify": "Kanalisiere {seconds} Sek. lang, um deine Leiste der Abgrundverderbnis zu leeren, wann immer du willst (sie benötigt mindestens {purifyMin}). Die ausgewaschene Verderbnis sammelt sich {poolSec} Sek. lang dort, wo du stehst, und schadet und verdirbt jeden darin, also wähle deinen Platz. Während du kanalisierst, kannst du weder angreifen noch zaubern, und Bewegung oder Betäubung unterbricht es. Die Leiste füllt sich den ganzen Kampf über von selbst, in einer Lache schneller; ist sie einmal voll, bleibt sie voll und bricht alle {rupturePulse} Sek. in dir auf, bis du läuterst.",
+        "rift_heart_pass": "Wirf das Gefrorene Herz deinem anvisierten Verbündeten im Umkreis von {passRange} Yard zu, oder dem nächsten Verbündeten, falls dein Ziel keiner ist. Ist kein Verbündeter in Reichweite, zerschmettert es das nächste Gefrorene Echo (beide zerbrechen), und gibt es auch kein Echo, schleuderst du es auf Kaelvyr: Er ist {hurlStun} Sek. lang betäubt, erleidet {hurlPct}% seiner maximalen Gesundheit, und das Herz kehrt {lodgeSec} Sek. später zu dir zurück. In den ersten {passLock} Sek., nachdem es dich erreicht hat, kann es nicht geworfen werden. Jede Weitergabe macht es dauerhaft kälter, und ein zu lange gehaltenes Herz zerspringt auf allen.",
+        "rift_bone_claw": "Kratze einen erweckten Diener im Umkreis von {clawRange} Yard (dein Ziel, sonst den nächsten) um {clawPct}% seiner maximalen Gesundheit. Hast du Ossenth im Ziel oder ist kein Diener in Reichweite, kratzt du stattdessen ihn um {clawBossPct}% seiner maximalen Gesundheit. {cooldown} Sek. Abklingzeit. Die übrigen Angriffe eines Skeletts verursachen keinen Schaden.",
+        "rift_bone_wall": "Errichte einen Knochenwall um deinen anvisierten Verbündeten im Umkreis von {wallRange} Yard oder um den am schwersten verwundeten: Er absorbiert {wallSec} Sek. lang Schaden in Höhe von {wallPct}% der maximalen Gesundheit dieses Verbündeten. {cooldown} Sek. Abklingzeit.",
+        "rift_bone_burst": "Zerschmettere deine eigenen Knochen und kehre sofort und von überall in deine lebende Gestalt zurück. Ist der Gräberrufer im Umkreis von {burstRange} Yard, verursacht das Bersten zusätzlich {burstPct}% seiner maximalen Gesundheit; weiter entfernt bricht es nur den Fluch.",
+        "rift_heat_discharge": "Gieße deine gesamte Schmiedehitze als einen einzigen Feuerstoß in den Aufseher: Bei voller Hitze verursacht er etwa {heatSec} Sek. deines eigenen Schadens, bei geringerer Hitze weniger. Benötigt mindestens {heatMin} Hitze. Die Hitze steigt, während du kämpfst, und erhöht deinen Schaden um bis zu {heatPct}%; bei {heatMax} verbrennt sie dich jede Sekunde um {burnPct}% deiner maximalen Gesundheit."
+      }
+    },
+    "boneForm": {
+      "title": "Skelettgestalt",
+      "remaining": "Fleisch kehrt in {seconds} Sek. zurück"
+    },
+    "riftDuel": {
+      "countdown": "Kampf in {seconds}",
+      "fight": "Kämpft!",
+      "timer": "{seconds} Sek.",
+      "winner": "{name} gewinnt!",
+      "winnerYou": "Du gewinnst!",
+      "draw": "Unentschieden!",
+      "thrown": "Duell verschenkt! Beide Gedemütigt",
+      "hint": "Gewinne das Duell oder verursache in {seconds} Sek. mehr Schaden als dein Rivale, und setze weiter deine Fähigkeiten ein: Bleibt einer von euch untätig, seid ihr beide Gedemütigt, und Durgan wird stärker. Der Sieger erhält Zorn des Champions. Beide werden am Ende um {heal}% geheilt.",
+      "staminaAria": "{name}: {value} von {max} Ausdauer"
     },
     "vehicle": {
       "title": "Kanone der Nordwacht",
@@ -1947,7 +1977,8 @@ export const de_DE: EnTranslations = {
       "nextTipsTitle": "Wie geht es weiter?",
       "nextTipQuestLog": "Öffne dein Questlog ({key}), um deine nächste Aufgabe in der Nähe zu finden.",
       "nextTipMap": "Sieh auf der Weltkarte ({key}) nach, wo Quests auf dich warten.",
-      "nextTipSocial": "Öffne Soziales ({key}), um eine Gruppe für schwierigere Kämpfe zu finden."
+      "nextTipSocial": "Öffne Soziales ({key}), um eine Gruppe für schwierigere Kämpfe zu finden.",
+      "nextTipChat": "Drücke {key}, um zu chatten. Beginne eine Nachricht mit /p für deine Gruppe oder mit /general für Allgemein."
     },
     "bootcamp": {
       "title": "Erste Schritte",
@@ -2234,7 +2265,7 @@ export const de_DE: EnTranslations = {
       "demoteTo": "{name} zu {rank} degradieren"
     },
     "raidLockout": {
-      "title": "Schlachtzug-Sperren",
+      "title": "Schlachtzug-Beutesperren",
       "allReady": "Alle Schlachtzüge bereit",
       "daysHours": "{d}T {h}Std",
       "hoursMinutes": "{h}Std {m}Min",
@@ -2242,7 +2273,8 @@ export const de_DE: EnTranslations = {
       "lessThanMinute": "<1Min",
       "lockedToast": "Du bist für {raid} gesperrt. Freischaltung in {time}.",
       "heroicName": "Heroisch {name}",
-      "heroicLocked": "Du bist für Heroisch {name} gesperrt."
+      "heroicLocked": "Du bist für Heroisch {name} gesperrt.",
+      "helperEntry": "Du hast für diesen Lauf bereits eine Beutesperre: Du kannst helfen und das Gold teilen, würfelst aber nicht um Gegenstände."
     },
     "practiceDps": {
       "title": "Übungspuppe",
@@ -2543,6 +2575,9 @@ export const de_DE: EnTranslations = {
       "targetPrev": "Ziel rückwärts wechseln",
       "discord": "Discord",
       "bgFlag": "Schlachtfeld-Flaggenaktion",
+      "extraAction": "Extra-Aktionstaste",
+      "extraAction2": "Extra-Aktionstaste 2",
+      "extraAction3": "Extra-Aktionstaste 3",
       "friendlyNameplates": "Freundliche Namensschilder umschalten",
       "sheathe": "Waffe einstecken/ziehen",
       "hideInterface": "Schnittstelle ausblenden",
@@ -3616,12 +3651,23 @@ export const de_DE: EnTranslations = {
       "hint": "Finde den Boden, den diese Karte zeigt, stelle dich auf das X und nutze die Karte erneut um zu graben. Ein vergrabener Schatz öffnet sich für dich und deine Gruppe.",
       "upgradeNote": "Das Neuzeichnen als {rarity}-Karte kostet {inks} Kartograph-Tinte (du hältst {held}). Die Fraktionsquartiermeister verkaufen sie.",
       "upgradeMaxed": "Kein Kartograph könnte diese Karte verbessern.",
+      "followed": "Du folgst dieser Karte. Ihr X liegt in {zone}.",
+      "setAside": "Du hast diese Karte beiseitegelegt. Ihr X liegt weiterhin in {zone}.",
+      "switchWait": "Du kannst in {time} zu einer anderen Schatzkarte wechseln.",
+      "restWait": "Du musst dich {time} lang ausruhen, bevor du auf eine weitere Schatzsuche gehst.",
+      "hoardOpenRefusal": "Dein letzter vergrabener Schatz ist noch offen. Räume ihn aus oder warte {time}, bis er sich schließt, bevor du einer anderen Karte folgst.",
+      "openHoardWait": "Dein letzter vergrabener Schatz ist noch offen. Er schließt sich innerhalb von {time}.",
       "inkPickerTitle": "Auf welche Karte soll Kartografentinte angewendet werden?",
       "inkPickerHeld": "Du hast {held} Kartografentinte.",
       "inkPickerRead": "Wird verfolgt: Das X liegt in {zone}. Das X bleibt an seinem Ort.",
       "inkPickerUnread": "Ungelesen ({count} im Besitz)",
+      "inkPickerSetAside": "Beiseitegelegt ({count} im Besitz). Die neu gezeichnete Karte behält dieses X nicht.",
       "inkPickerCost": "Auf {rarity} neu zeichnen: {inks} Tinte",
       "inkPickerCancel": "Abbrechen",
+      "inkMapGone": "Du besitzt diese Schatzkarte nicht mehr.",
+      "inkNoMapRead": "Lies zuerst die Schatzkarte, die du neu zeichnen willst.",
+      "inkMapMaxed": "Diese Karte lässt sich nicht weiter verbessern.",
+      "inkShort": "Das Neuzeichnen dieser Karte erfordert {inks} {item}.",
       "rarity": {
         "common": "Verbreitet",
         "rare": "Selten",
@@ -3637,6 +3683,7 @@ export const de_DE: EnTranslations = {
       "delveMark": "Tiefgang-Marke",
       "wocToken": "WoC-Token",
       "heroicMarkNote": "Heroische Dungeons . beim heroischen Quartiermeister ausgeben",
+      "lanternSealNote": "Wöchentliche Aufträge der Laternenhalle . beim Rüstmeister der Gilde ausgeben",
       "honorNote": "Schlachtfelder, die Arena und Weltquests",
       "delveMarkNote": "Abgeschlossene Tiefgänge",
       "wocTokenNote": "Guthaben der verknüpften Wallet",
@@ -3807,6 +3854,17 @@ export const de_DE: EnTranslations = {
     "tips": {
       "joinChannels": "Tipp: Gebt /join world oder /join lfg ein, um mit Spielern in der ganzen Welt zu chatten."
     },
+    "chatHints": {
+      "joinedParty": "Du bist einer Gruppe beigetreten. Beginne eine Nachricht mit /p oder nutze den Chat-Reiter Gruppe, um mit deiner Gruppe zu sprechen.",
+      "joinedGuild": "Du bist einer Gilde beigetreten. Beginne eine Nachricht mit /gu, um mit deiner Gilde zu sprechen.",
+      "firstSay": "Tipp: Einfache Nachrichten gehen an Sagen, was nur Spieler in der Nähe sehen. Beginne mit /general, um in Allgemein zu sprechen, oder mit /p, um mit deiner Gruppe zu sprechen. Gib /channels ein, um die vollständige Liste zu sehen.",
+      "switched": "Du sprichst jetzt in {channel}. Gib /s ein, um zu Sagen zurückzukehren.",
+      "switchedSay": "Du sprichst jetzt in Sagen (nur Spieler in der Nähe).",
+      "channelsTitle": "Chatkanäle: Beginne eine Nachricht mit dem Befehl oder wähle einen Chat-Reiter.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, dann {command}",
+      "cannotSwitch": "Du kannst gerade nicht im Chat {channel} sprechen."
+    },
     "itemHeroicTag": "[HEROISCH]",
     "itemHeroicLabel": "Heroisch",
     "itemSoulbound": "Seelengebunden",
@@ -3825,6 +3883,8 @@ export const de_DE: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Echo der Gnade",
+      "echo": "{name} speichert {percent}% der Gesundheit, die Ihr im Kampf wiederherstellt, bis zu {cap}. Heilt alle {interval} Sek. das Gruppen- oder Schlachtzugsmitglied mit dem niedrigsten prozentualen Gesundheitswert im Umkreis von {range} Metern, Euch eingeschlossen. Übrige Heilung bleibt gespeichert. Diese Heilung kann weder kritisch sein noch andere Effekte auslösen. Der Vorrat verfällt bei Kampfende, beim Tod oder wenn Ihr den Streitkolben ablegt.",
       "onMeleeHit": "Chance bei Treffer ({chance}%): {effect}",
       "onSpellDamage": "Chance bei euren schädigenden Zaubern ({chance}%): {effect}",
       "onHeal": "Chance bei euren Heilungen ({chance}%): {effect}",
@@ -4371,7 +4431,7 @@ export const de_DE: EnTranslations = {
       "resetSameDifficulty": "Ändere die Dungeon-Schwierigkeit, bevor du diese Instanzen zurücksetzt. Leere Instanzen werden nach 5 Minuten automatisch zurückgesetzt.",
       "resetLoot": "Du kannst Instanzen nicht zurücksetzen, solange sich noch Beute darin befindet.",
       "resetConfirmTitle": "Alle Instanzen zurücksetzen?",
-      "resetConfirmBody": "Damit gibst du deine leeren Instanzen auf, sodass der nächste Durchlauf auf der gewählten Schwierigkeit frisch beginnt. Sperren bleiben unverändert. Spieler im Inneren oder nicht abgeholte Beute verhindern das Zurücksetzen.",
+      "resetConfirmBody": "Damit gibst du deine leeren Instanzen auf, sodass der nächste Durchlauf auf der gewählten Schwierigkeit frisch beginnt. Beutesperren bleiben unverändert. Spieler im Inneren oder nicht abgeholte Beute verhindern das Zurücksetzen.",
       "resetConfirm": "Instanzen zurücksetzen",
       "resetCooldown": "Instanzen können nur einmal alle 5 Minuten zurückgesetzt werden.",
       "resetAlreadyFresh": "Deine Instanzen sind bereits frisch. Seit dem letzten Zurücksetzen hat sie niemand betreten.",
@@ -4698,6 +4758,7 @@ export const de_DE: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Gespeicherte Heilung: {value} von {cap}. Heilt alle {interval} Sek. das Gruppen- oder Schlachtzugsmitglied mit dem niedrigsten prozentualen Gesundheitswert im Umkreis von {range} Metern, Euch eingeschlossen.",
       "gourdlight": {
         "thatchbound": "Alter Thatchgrin zieht deine Fäden. Du kannst nicht handeln: Du wirst zu deinem nächsten Verbündeten geführt und schlägst ihn alle {every} Sek. für {min} bis {max} Schaden (bis zum {mult}-Fachen gegen einen Verbündeten auf Stufe {level}). Endet vorzeitig, wenn du Schaden in Höhe von {pct}% deiner maximalen Gesundheit erleidest oder ein Verbündeter den Effekt bannt (Magie)."
       },
@@ -4723,6 +4784,21 @@ export const de_DE: EnTranslations = {
         "scoreWard": "Sie singt die Partitur: Bis zum Ende erleidet sie keinen Schaden. Betretet die Mondplatten vor Ende der Strophe in der Reihenfolge ihres Erklingens, um ihre Stimme zu brechen. Wechselt euch ab: Wartet nach einer Note, bis ein anderer Spieler die nächste richtige Note spielt. Ein einziger Überlebender kann allein abschließen. Endet die Strophe vorher, verursacht Dissonanz bei allen im Hof {min} bis {max} Frostschaden ({heroicMin} bis {heroicMax} auf Heroisch).",
         "brokenVoice": "Ihre Stimme ist gebrochen: Sie erleidet bis zum Ende dieses Effekts {pct}% mehr Schaden.",
         "spentVoice": "Du kannst keine weitere Mondplatte erklingen lassen, bis ein anderer Spieler die nächste richtige Note spielt. Das Betreten einer Platte während dieses Effekts setzt die Antwort nicht zurück und verletzt dich nicht. Nicht bannbar. Endet, wenn du der einzige lebende Spieler in deiner Instanz bist oder die Partitur endet."
+      },
+      "riftKit": {
+        "corruption": "Ist die Leiste voll, bricht sie in dir auf und bleibt voll, und sie zerreißt dich alle {pulse} Sek., bis du gereinigt bist. Drücke Läutern auf der Extra-Aktionstaste und halte {channel} Sek. still, um sie fortzuwaschen.",
+        "tether": "Ein Blitz verbindet dich mit einem anderen Ziel: Du bewegst dich {pct}% langsamer. Entferne dich mindestens {yards} Yard, um die Verbindung zu zerreißen, sonst überlädt sie sich bei ihrem Ende und trifft euch beide.",
+        "champion": "Du hast die Herausforderung gewonnen: Dein Schaden gegen den Rissboss ist um {pct}% erhöht.",
+        "humbled": "Die Herausforderung wurde verschenkt: Der Schaden, den Durgan dir zufügt, ist {seconds} Sek. lang um {pct}% erhöht.",
+        "scorn": "Ein verschenktes Duell hat seine Verachtung genährt: Sämtlicher Schaden, den Durgan verursacht, ist für den Rest des Kampfes um {pct}% erhöht. Jedes verschenkte Duell fügt {per}% hinzu, bis zu {max}%.",
+        "riftFury": "Der Riss nährt seinen Meister: Sämtlicher Schaden, den er verursacht, ist um {pct}% erhöht. Alle {every} Sek. kommen weitere {per}% hinzu.",
+        "riftFuryMax": "Der Riss nährt seinen Meister: Sämtlicher Schaden, den er verursacht, ist um {pct}% erhöht, seine volle Stärke.",
+        "frozenHeart": "Ein Gefrorenes Herz lässt dich jede Sekunde erstarren. Gib es mit der Extra-Aktionstaste an einen Verbündeten im Umkreis von {range} Yard weiter (nicht in den ersten {lock} Sek., nachdem es dich erreicht hat). Hältst du es länger als {hold} Sek., zerspringt es auf allen.",
+        "skeleton": "Du bist {seconds} Sek. lang nur Knochen: Deine Zauber und Angriffe sind fort, und nur die Knochenleiste funktioniert. Kratze die erweckten Diener, ummauere einen Verbündeten oder nutze Bersten, um es von überall sofort zu beenden (es trifft auch den Gräberrufer, wenn er in Reichweite ist).",
+        "skeletonDivide": "Deine Hälfte des Raums ist {seconds} Sek. lang nur Knochen: Nur du kannst den Grabschatten schaden, und du kannst dem Gräberrufer nicht schaden. Kratze die Schatten, bevor die Hälften tauschen, sonst heilt ihn jeder verbliebene.",
+        "boneWall": "Ein Knochenwall absorbiert den Schaden, den du erleidest.",
+        "silkSnare": "Seide klebt an dir: Du bewegst dich {seconds} Sek. lang {pct}% langsamer. Zhyra stürzt sich auf jeden, der ihre Fäden berührt, also steig vorsichtig darüber.",
+        "heat": "Schmiedehitze {heat} von {max}: Dein Schaden ist um {pct}% erhöht. Entlade sie mit der Extra-Aktionstaste. Bei {max} Hitze verbrennt sie dich jede Sekunde um {burn}% deiner maximalen Gesundheit."
       },
       "bastion": {
         "brineColumn": "In einer Meerwassersäule festgewurzelt: Du erleidest alle {tick} Sek. {min} bis {max} Naturschaden, bis zu {seconds} Sek. lang. Unterbrich oder betäube den Gezeitengebundenen Akolythen, um sie zu brechen.",
@@ -5182,6 +5258,7 @@ export const de_DE: EnTranslations = {
         "minimap": "Minikarte",
         "stanceBar": "Haltungsleiste",
         "shardpikeBar": "Splitterpikenleiste",
+        "extraAction": "Extra-Aktionstaste",
         "xpBar": "Erfahrungsleiste",
         "chat": "Chat",
         "actionBarGroup": "Aktionsleisten",
@@ -5311,23 +5388,23 @@ export const de_DE: EnTranslations = {
     },
     "riftForge": {
       "title": "Rissschmiede",
-      "subtitle": "Riftbound-Bänder",
+      "subtitle": "Rissgebundene Reife",
       "currency": "{name}: {count}",
-      "empty": "Kein Riftbound-Band in Ihren Taschen. Ein Rift-Ranglistenspieler, der als Erster klarkommt, prägt einen.",
+      "empty": "Kein Rissgebundener Reif in deinen Taschen. Die erste Bereinigung eines Risses mit Rang bringt einen hervor.",
       "wornHint": "Getragen. Lege es ab, um es zu schmieden.",
       "upgradeBtn": "Upgrade auf Gegenstandsebene {level} ({cost}-Essenz)",
       "upgradeMax": "Vollständig aufgerüstet",
       "gemPickAria": "Edelstein zum Sockel",
       "gemOption": "{name} ({bonus})",
-      "socketReplaceHint": "Steckdosen voll: Der nächste Edelstein ersetzt den ältesten, {gem}.",
-      "socketBtn": "Steckdose",
+      "socketReplaceHint": "Sockel voll: Der nächste Edelstein ersetzt den ältesten, {gem}.",
+      "socketBtn": "Sockeln",
       "socketsNone": "keine Edelsteine",
       "noGems": "Keine Rift-Juwelen in deinen Taschen",
       "refused": "Die Schmiede lehnte ab. Stellen Sie sich zum Riftwright und versuchen Sie es erneut.",
       "reason": {
-        "notFound": "Diese Band ist nicht in euren Taschen.",
-        "notRiftGear": "Nur ein Riftbound-Band kann geschmiedet werden.",
-        "maxUpgrade": "Diese Band ist vollständig aufgerüstet.",
+        "notFound": "Dieser Reif ist nicht in deinen Taschen.",
+        "notRiftGear": "Nur ein Rissgebundener Reif kann geschmiedet werden.",
+        "maxUpgrade": "Dieser Reif ist vollständig aufgewertet.",
         "insufficientEssence": "Nicht genug Rift-Essenz.",
         "invalidGem": "Du hast kein solches Rift-Juwel.",
         "dead": "Das kann man nicht tun, wenn man tot ist.",
@@ -5337,6 +5414,92 @@ export const de_DE: EnTranslations = {
         "upgrade": "{name} aktualisiert.",
         "socket": "Ein Juwel in {name} eingefasst.",
         "socketReplaced": "Einen Edelstein in {name} eingesteckt; {gem} wurde zerstört."
+      },
+      "band": {
+        "heading": "Rissgeschmiedeter Ring",
+        "forgeIntro": "Schmiede einen Rissgeschmiedeten Ring aus einem Risskern und einer Ringfassung.",
+        "coreReady": "Risskern: bereit",
+        "coreMissing": "Risskern: fehlt. Frag Maelis nach deiner Quest.",
+        "frameMissing": "Ringfassung: fehlt. Juwelenschleifer stellen sie her.",
+        "frameOption": "{name}, Taschenplatz {slot}",
+        "frameOptionMasterwork": "{name}, Taschenplatz {slot}, Meisterwerk",
+        "framePickAria": "Zu verwendende Ringfassung",
+        "forgeBtn": "Ring schmieden",
+        "recover": "Stelle Rang {rank} mit {core}, einer Ringfassung und {fee} Riss-Essenz wieder her.",
+        "reframeHeading": "Fassung ersetzen",
+        "markedFrame": "{quality}, Meisterwerk (+{amount} Ausdauer)",
+        "plainFrame": "{quality} (+{amount} Ausdauer)",
+        "frameCompare": "Aktuelle Fassung: {old}. Ersatz: {next}.",
+        "frameKeeps": "Dein Rang, deine Edelsteine und deine Verzauberung bleiben am Ring.",
+        "loseMark": "Du verlierst den Meisterwerkbonus.",
+        "loseQuality": "Der Ersatz hat eine geringere Qualität.",
+        "replace": "Fassung ersetzen ({fee} Essenz)",
+        "rank": "Rang {rank}",
+        "gemCap": "Fasst Edelsteine bis Rang {cap}",
+        "consumablesHint": "Jedes Einsetzen verbraucht eine Fassungsspange, jedes Entfernen ein Lösesiegel.",
+        "socketMain": "Hauptsockel",
+        "socketSecondary": "Nebensockel",
+        "socketEmpty": "Leer",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} Essenz",
+        "insertPickAria": "Einzusetzender Edelstein",
+        "insertBtn": "Einsetzen",
+        "noFittingGems": "Keine passenden Edelsteine in deinen Taschen",
+        "removeBtn": "Entfernen ({fee} Essenz)",
+        "rankUpLine": "Rangaufstieg auf {rank}: erfordert {core} und {setting}. Fasst Edelsteine bis Rang {cap}.",
+        "rankUpBtn": "Rang erhöhen",
+        "rankMax": "Höchster Rang erreicht",
+        "transmuteHeading": "Einen Edelstein umwandeln",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Umzuwandelnder Edelstein",
+        "transmuteColourAria": "Zielfarbe der Umwandlung",
+        "transmuteColourUnknown": "{colour} (Muster nicht erlernt)",
+        "transmuteFee": "{fee} Essenz",
+        "transmuteBtn": "Umwandeln",
+        "transmuteNone": "Keine Riss-Edelsteine zum Umwandeln in deinen Taschen.",
+        "shopHeading": "Umwandlungsmuster",
+        "patternPrice": "{price} Essenz",
+        "patternKnown": "Erlernt",
+        "buyBtn": "Kaufen",
+        "colour": {
+          "amber": "Bernstein",
+          "ivory": "Elfenbein",
+          "violet": "Violett",
+          "golden": "Gold",
+          "onyx": "Onyx",
+          "crimson": "Karmin",
+          "azure": "Azur",
+          "verdant": "Grün"
+        },
+        "reason": {
+          "notFound": "Dieser Gegenstand ist nicht in deinen Taschen.",
+          "invalid": "Das kann die Schmiede nicht.",
+          "noBand": "Dein Rissgeschmiedeter Ring muss in deinen Taschen sein.",
+          "hasBand": "Du besitzt bereits einen Rissgeschmiedeten Ring.",
+          "noCore": "Du brauchst einen Risskern.",
+          "noFrame": "Du brauchst eine Ringfassung.",
+          "socketFull": "In diesem Sockel sitzt bereits ein Edelstein.",
+          "socketEmpty": "Dieser Sockel ist leer.",
+          "wrongSocket": "Dieser Edelstein passt nicht in diesen Sockel.",
+          "gemRankCap": "Dein Ring kann noch keinen Edelstein dieses Rangs fassen.",
+          "noGem": "Du hast keinen solchen Edelstein.",
+          "noClasp": "Du brauchst eine Fassungsspange.",
+          "noSigil": "Du brauchst ein Lösesiegel.",
+          "noSetting": "Du brauchst die Rissfassung für den nächsten Rang.",
+          "maxRank": "Dein Ring hat bereits seinen höchsten Rang.",
+          "badTransmute": "Dieser Edelstein kann diese Farbe nicht annehmen.",
+          "patternUnknown": "Du hast dieses Umwandlungsmuster nicht erlernt.",
+          "bagsFull": "Deine Taschen sind voll."
+        },
+        "done": {
+          "forge": "Du hast deinen Rissgeschmiedeten Ring geschmiedet.",
+          "reframe": "Deine Ringfassung wurde ersetzt.",
+          "insert": "{gem} eingesetzt.",
+          "remove": "{gem} entfernt. Er ist wieder in deinen Taschen.",
+          "rankUp": "Dein Ring hat jetzt Rang {rank}.",
+          "transmute": "{gem} in {result} umgewandelt.",
+          "buyPattern": "{name} gekauft."
+        }
       }
     },
     "lootQuality": {
@@ -5353,7 +5516,37 @@ export const de_DE: EnTranslations = {
       "riftTier": "Riss-Gegenstand (Rang {tier})",
       "riftUpgrade": "Riss-Aufwertung {level}/{max}",
       "riftSockets": "Riss-Edelsteine {used}/{total}",
-      "riftGemSocket": "Sockelbonus für ein Riftbound-Band",
+      "riftGemSocket": "Sockelbonus für einen Rissgebundenen Reif",
+      "bandOfTranscendence": "Ring der Transzendenz",
+      "riftforgedRank": "Rissgeschmiedeter Ring des Rangs {rank}",
+      "riftforgedGemCap": "Fasst Edelsteine bis Rang {rank}",
+      "riftforgedSocketEmptyMain": "Leerer Hauptsockel",
+      "riftforgedSocketEmptySecondary": "Leerer Nebensockel",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "Riss-Edelstein des Rangs {rank}",
+      "riftforgedGemMainSocket": "Passt in einen Hauptsockel",
+      "riftforgedGemSecondarySocket": "Passt in einen Nebensockel",
+      "riftforgedGemBandMin": "In einen Rissgeschmiedeten Ring des Rangs {rank} oder höher an der Rissschmiede einsetzbar",
+      "riftforgedGemBandOnlyS": "In einen Rissgeschmiedeten Ring des Rangs S an der Rissschmiede einsetzbar",
+      "riftforgedGemLegacyBand": "Passt auch in einen Rissgebundenen Reif, mit demselben Bonus",
+      "riftforgedOnePerCharacter": "Einer pro Charakter",
+      "riftforgedCoreUse": "Schmiede ihn mit einer Ringfassung an der Rissschmiede zu einem Rissgeschmiedeten Ring des Rangs {rank}",
+      "riftforgedCoreSource": "Schließe für Maelis die Rissrennen-Quest des Rangs {rank} ab, um diesen Kern zu verdienen.",
+      "riftforgedUpgradeCore": "Kombiniere ihn an der Rissschmiede mit {setting}, um deinen Ring auf Rang {rank} zu verbessern.",
+      "riftforgedRecovery": "Um einen verlorenen Ring des Rangs {rank} wiederherzustellen, bring diesen Kern, eine Ringfassung und {fee} Riss-Essenz zur Schmiede.",
+      "riftforgedReplace": "Ersetze die Fassung eines vorhandenen Rings für {fee} Riss-Essenz. Sowohl die Qualität als auch das Meisterwerkzeichen stammen von der neuen Fassung.",
+      "riftforgedNeedsCore": "Verbraucht außerdem {core} aus der Quest der Rissschmiedin.",
+      "riftforgedFrameUse": "Schmiede sie mit einem Risskern an der Rissschmiede zu einem Rissgeschmiedeten Ring des Rangs {rank}",
+      "riftforgedFrameCarry": "Der Ring behält das Meisterwerkzeichen und die Qualität dieser Fassung. Ein Meisterwerkzeichen fügt {value} Ausdauer hinzu.",
+      "riftforgedSettingUse": "Hebt deinen Rissgeschmiedeten Ring an der Rissschmiede von Rang {from} auf Rang {to}",
+      "riftforgedSettingResult": "Der Ring erhält {value} Ausdauer, fasst Edelsteine bis Rang {cap} und behält seine eingesetzten Edelsteine",
+      "riftforgedClaspUse": "Wird verbraucht, um an der Rissschmiede einen Edelstein in deinen Rissgeschmiedeten Ring einzusetzen",
+      "riftforgedSigilUse": "Wird verbraucht, um an der Rissschmiede einen Edelstein aus deinem Rissgeschmiedeten Ring zu entfernen. Der Edelstein kehrt in deine Taschen zurück.",
+      "riftforgedEssenceFee": "Jede Verwendung kostet außerdem {min} bis {max} Riss-Essenz, je nach Rang des Edelsteins",
+      "riftforgedPatternUse": "Benutzen: Lehrt dich, an der Rissschmiede einen Riss-Edelstein in einen Edelstein der Farbe {colour} desselben Rangs umzuwandeln",
+      "riftforgedPatternRequires": "Erfordert Juwelenkunde zum Erlernen. Einmal erlernt, wirkt es für immer.",
+      "riftforgedPatternNoLowRank": "Edelsteine der Ränge D und C können nicht die Farbe {colour} annehmen",
+      "riftforgedTransmuteFee": "Jede Umwandlung kostet {min} bis {max} Riss-Essenz, je nach Rang des Edelsteins",
       "statEnchanted": "+{value} {stat} (Verzaubert)",
       "enchantedFallback": "Verzaubert",
       "partyTradeWindow": "Du kannst diesen Gegenstand noch {time} lang an Spieler weitergeben, die denselben Beutefund erhalten haben. Das Anlegen beendet dieses Handelsfenster.",
@@ -6446,6 +6639,7 @@ export const de_DE: EnTranslations = {
       "toolEffectRechargeFull": "{effect} ist bereits voll aufgeladen.",
       "toolEffectRechargeToolCapped": "Trage ein besseres {profession}-Werkzeug, um {effect} weiter aufzuladen.",
       "toolEffectRechargeMaterials": "Zum Aufladen von {effect} wird {material} x{count} benötigt.",
+      "toolEffectRechargeLocked": "Das Aufladen von {effect} benötigt {material} x{count}, aber deine Exemplare sind gesperrt. Entsperre sie in deinen Taschen.",
       "craftingProgress": "Du bastelst: noch {remaining}s von {total}s.",
       "disenchantingProgress": "Du entzauberst: noch {remaining}s von {total}s.",
       "enchantingProgress": "Du verzauberst: noch {remaining}s von {total}s.",
@@ -6701,7 +6895,7 @@ export const de_DE: EnTranslations = {
       "sameEnchant": "Dieser Gegenstand hat diese Verzauberung bereits.",
       "notPerfected": "Nur ein perfektionierter Gegenstand kann diese Verzauberung tragen.",
       "enchantSkillTooLow": "Deine Verzauberungsfertigkeit ist für diese Verzauberung zu niedrig.",
-      "riftGear": "Riftbound-Bands erhalten Rift-Edelsteine, keine Verzauberungen.",
+      "riftGear": "Rissgebundene Reife nehmen Riss-Edelsteine auf, keine Verzauberungen.",
       "replaceTag": "Ersetzt {enchant}",
       "sameEnchantTag": "Bereits angewendet",
       "plainTag": "Nicht verzaubert",
@@ -6921,10 +7115,10 @@ export const de_DE: EnTranslations = {
       "roleHealer": "Heiler",
       "roleDps": "Schaden",
       "freeRoles": "Alle Rollen willkommen",
-      "lockoutDaily": "Tagliche Sperre fur den Endgegner",
-      "lockoutWeekly": "Wöchentliche Aussperrung für jeden Boss",
-      "lockoutNone": "Keine Sperre",
-      "lockedFor": "Gesperrt fur etwa {minutes} Min.",
+      "lockoutDaily": "Tägliche Beutesperre für den Endgegner",
+      "lockoutWeekly": "Wöchentliche Beutesperre für jeden Boss",
+      "lockoutNone": "Keine Beutesperre",
+      "lockedFor": "Beute gesperrt für etwa {minutes} Min.",
       "attunement": "Erfordert Abstimmung: {quest}",
       "heroicMarks": "Heldenmarken: {count} je Spieler",
       "entrance": "Eingang: {zone}",
@@ -9690,6 +9884,7 @@ export const de_DE: EnTranslations = {
       "frameGroups": "{trackers} kann Quests, Taten, Risse, Tiefgänge, Sammelziele und Reliquiar-Verfolgung zusammenfassen. {auras} kann Ziel-Effekte über Zeit und die sechs Auraspuren zusammenfassen. Aktiviere eine der beiden Gruppen in den Rahmeneinstellungen, oder lass sie aus, um jeden Rahmen einzeln zu bewegen. {tot} enthält eine Ressourcenleiste. {focus} hat drei unabhängig bewegliche Ziele: Umschalt+F1 bis Umschalt+F3 weist sie zu; Strg+F1 bis Strg+F3 wählt sie aus. Ziehe den Schadens- oder Bedrohungsmesser irgendwo außerhalb seiner Schaltflächen, um ihn zu bewegen, und ziehe an seinen Rändern, um ihn in der Größe zu ändern, selbst während die Rahmen gesperrt sind. Solange die Rahmen entsperrt sind, hat Rahmen anzeigen oder ausblenden sein eigenes gruppiertes Menü. Rechtsklicke auf einen entsperrten Rahmen für Größe zurücksetzen oder Rahmenoptionen. Unter Interface > Rahmen findest du außerdem die Rahmeneinstellungen und die einklappbaren Gruppenrahmen-Optionen. Ziel des Ziels an Ziel binden hält diese Rahmen zusammen. Schalte es aus, um Ziel des Ziels getrennt zu bewegen; schaltest du es wieder ein, bleibt die getrennte Position für später erhalten. Zugewiesene Fokus-Rahmen blenden ihre Einrichtungssteuerung aus; rechtsklicke und wähle Fokus aufheben, um sie wiederherzustellen. Zaubern per Mauszeiger funktioniert auch auf Fokus-Rahmen.",
       "framesGovernedTalkingHead": "Durch Bearbeiten von Frames wird auch das Dialogfenster aufgelockert, das die gesprochene Zeile eines NPCs enthält, während sich dieser NPC außerhalb Ihrer Sicht befindet. Es trägt seinen Namenschip, solange es locker ist.",
       "framesGovernedShardpike": "Rahmen bearbeiten löst auch die Splitterpikenleiste: die kurze Reihe mit Aktionen des Questwerkzeugs, die neben deinen Aktionsleisten erscheint, solange du die Splitterpike selbst trägst. Während sie verschiebbar ist, trägt sie ihr Namensschild, damit du sie vor dem Kampf platzieren kannst.",
+      "framesGovernedExtraAction": "Rahmen bearbeiten löst außerdem die Extra-Aktionstaste, die eine große Taste, die dir ein Bosskampf für eine einzige Aufgabe geben kann (etwa um einen tödlichen Fluch abzuwaschen); sie erscheint nur über deiner Zauberleiste, solange der Kampf sie gewährt, und trägt beim Lösen ihren Namenschip, sodass du sie vor dem Pull dort platzieren kannst, wo deine Hände ohnehin schon sind.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Mit Rahmen bearbeiten kannst du auch das Medaillon für Düsterzehnt und Zehntbombe des Schattenpriesters verschieben.",
       "framesGovernedResourceAndHill": "Aktiviere Ressourcenleiste abtrennen im Reiter Rahmen. Dann gibt Rahmen bearbeiten auch deine Ressourcenleiste frei, sodass du Mana, Energie oder Wut unabhängig an einer beliebigen Stelle platzieren kannst. Breite der Ressourcenleiste und Höhe der Ressourcenleiste im selben Reiter passen ihre Größe an. Rahmen bearbeiten gibt auch die Leiste für König des Hügels frei. Hintergrunddeckkraft von König des Hügels im selben Reiter blendet deren Fläche aus, während der Text gut lesbar bleibt.",
@@ -9908,8 +10103,8 @@ export const de_DE: EnTranslations = {
       "renownDef": "Die Gesamtwertung, zu der sich deine Taten summieren. Sie steigt immer nur aufwärts, und das Reich führt ihre Platzierungen auf der Bestenliste.",
       "heroicTerm": "Heroisch",
       "heroicDef": "Die schwerere Fassung eines Dungeons oder des Schlachtzugs, abgestimmt auf gut ausgerüstete Endgame-Gruppen. Heroische Bosse lassen verbesserte Beute fallen, und der Endboss zahlt Heroische Marken.",
-      "lockoutTerm": "Sperre",
-      "lockoutDef": "Eine Tagesgrenze für die größten wiederholbaren Belohnungen. Jeder heroische Dungeon zahlt einen Abschluss pro Tag aus, der Schlachtzug führt Normal und Heroisch getrennt, und das Plündern eines Weltbosses startet deine. Ein abgeschlossener Fünf-Spieler-Durchgang bleibt seiner eigenen Gruppe offen; die gesperrte Schlachtzugstür öffnet sich erst zur Zurücksetzung wieder.",
+      "lockoutTerm": "Beutesperre",
+      "lockoutDef": "Eine Grenze dafür, wie oft die größten wiederholbaren Belohnungen für dich fallen. Jeder heroische Dungeon gewährt dir einen Abschluss mit Beute pro Tag, jeder Schlachtzug führt Normal und Heroisch getrennt, und das Plündern eines Weltbosses startet deine. Eine Beutesperre versperrt niemals die Tür: Du kannst dich weiterhin als Helfer einem Durchgang anschließen und bekommst die Tötung angerechnet, würfelst aber um keinen Gegenstand, und du teilst das Gold des Endbosses, sobald jemand bei dieser Tötung noch plündern darf.",
       "restedTerm": "Ausgeruht",
       "restedDef": "Bonuserfahrung, die dein Charakter ansammelt, während er außerhalb des Kampfes in einem Gasthaus rastet. Deine nächsten Tötungen bringen zusätzliche Erfahrung, bis der Vorrat versiegt.",
       "petBarTerm": "Begleiterleiste",
@@ -10462,7 +10657,7 @@ export const de_DE: EnTranslations = {
       "heroicHowBody": "Wähle den Schwierigkeitsgrad, bevor deine Gruppe die Instanz beansprucht: Tippe /dungeon heroic, oder wähle Dungeon-Schwierigkeit festlegen im Menü deines eigenen Porträts. Allein stellst du sie selbst ein; in einer Gruppe kann das nur der Anführer, und die Wahl gilt für alle und wird an der Tür festgelegt, sodass ein Durchgang das bleibt, als was er beansprucht wurde.",
       "heroicRewardsTitle": "Heroische Marken und verbesserte Beute",
       "heroicRewardsBody": "Heroische Bosse lassen die Beute fallen, die du kennst, verbessert und im Tooltip als Heroisch gekennzeichnet, und der Endboss jedes Durchgangs fügt Epics hinzu, die es sonst nirgends gibt. Diese letzte Tötung hinterlässt zudem für jeden Teilnehmer Heroische Marken: eine Währung, die du bei Quartiermeister Vex in Highwatch ausgibst, dessen Theke ein Regal voller Ringe und Anhänger ist, das nichts als der Nachweis der heroischen Tiefen kaufen kann.",
-      "heroicLockoutBody": "Normale Dungeons lassen sich den ganzen Tag lang laufen. Der heroische Modus verlangt Geduld: Die Tötung des Endbosses beschränkt alle im Durchgang auf einen heroischen Abschluss dieses Dungeons pro Tag, und der Schlachtzug führt für jeden Schwierigkeitsgrad eine eigene Tagessperre. Auf einem Live-Reich enden alle Tagessperren gemeinsam zur nächtlichen Zurücksetzungsstunde des Reichs, ein Abschluss kurz vor dieser Stunde und einer kurz danach fallen also auf zwei verschiedene Tage; spielst du stattdessen offline in deinem Browser, läuft eine Sperre schlicht einen Tag nach deiner eigenen Tötung ab. Ein abgeschlossener Fünf-Spieler-Durchgang bleibt seiner eigenen Gruppe für Leichenläufe und Beute offen, sodass niemand von dem ausgesperrt wird, was er dort verdient hat. Der Schlachtzug ist strenger: Hat seine Tötung dich einmal gesperrt, bleibt die Tür bis zur Zurücksetzung verschlossen, und der einzige Weg zurück hindurch ist ein Leichenlauf von jemandem, der in genau dem Durchgang gefallen ist, der ihn gesperrt hat, ein lebender Schlachtzügler, der hinausgeht, ist also für den Tag hinausgegangen. Sammle deine Beute ein, bevor du die Arena verlässt. Jede dieser Sperren gehört dem Charakter, der sie sich eingehandelt hat, ein Abschluss auf deinem Hauptcharakter lässt deine anderen Charaktere also frei.",
+      "heroicLockoutBody": "Normale Dungeons lassen sich den ganzen Tag lang laufen. Der heroische Modus verlangt Geduld: Die Tötung des Endbosses gibt allen im Durchgang für den Tag eine Beutesperre für diesen heroischen Dungeon, und jeder Schlachtzug führt für jeden Schwierigkeitsgrad eine eigene Beutesperre, je nach Schlachtzug täglich oder wöchentlich. Auf einem Live-Reich enden alle täglichen Beutesperren gemeinsam zur nächtlichen Zurücksetzungsstunde des Reichs, ein Abschluss kurz vor dieser Stunde und einer kurz danach fallen also auf zwei verschiedene Tage; spielst du stattdessen offline in deinem Browser, läuft eine Beutesperre schlicht einen Tag nach deiner eigenen Tötung ab. Eine Beutesperre verschließt niemals die Tür. Geh mit einer beliebigen Gruppe als Helfer wieder hinein, dann kämpfst du an ihrer Seite und bekommst die Tötung angerechnet, würfelst aber um keinen Gegenstand, bis deine Sperre abgelaufen ist. Hilfst du einem Spieler, der noch plündern darf, den Durchgang bis zu seinem Endboss zu bringen, teilst du auch das Gold dieser Tötung; eine Gruppe nur aus Helfern erhält aus der Tötung nichts, und die fallenden Gegenstände richten sich nach den Spielern, die noch um sie würfeln dürfen. Jede dieser Beutesperren gehört dem Charakter, der sie sich eingehandelt hat, ein Abschluss auf deinem Hauptcharakter lässt deine anderen Charaktere also frei.",
       "resetTitle": "Instanzen zurücksetzen",
       "resetBody": "Leere beanspruchte Durchläufe bleiben eine Weile bestehen, bevor sie von selbst verschwinden. Der Gruppenleiter kann sie sofort aufgeben: Wähle Alle Instanzen zurücksetzen im Menü des eigenen Porträts oder tippe /dungeon reset. Der nächste Durchlauf beginnt auf der aktuellen Schwierigkeit frisch. Ein Schwierigkeitswechsel tut dasselbe für Durchläufe auf der vorherigen Schwierigkeit. Zurücksetzen geht nur, wenn niemand, lebend oder tot, darin bleibt und jede Leiche vollständig geplündert wurde. Es verkürzt niemals eine Sperre: Ein gesperrter heroischer Dungeon oder Schlachtzug bleibt bis zu seiner Freigabe gesperrt. Zwischen Zurücksetzungen liegt eine kurze Abklingzeit. Bei falscher Schwierigkeit meldet sich das Spiel vor dem Betreten. Schlachtzüge werden ebenso zurückgesetzt; ihre Sperren und Regeln zur Leichenrückkehr gelten weiter. Beim Wechsel der Schlachtzugsschwierigkeit entfällt die Abklingzeit: Wer die falsche Stufe gewählt hat oder an Heroisch gescheitert ist, kann sofort zurückwechseln, da die eigene Sperre Wiederholungen begrenzt.",
       "templeLoreTitle": "Der Ertränkte Tempel, ein wenig tiefer",
@@ -10496,9 +10691,9 @@ export const de_DE: EnTranslations = {
       "raceHeading": "Das Rennen um den ersten Abschluss",
       "raceBody": "Jede Gruppe im Reich kann denselben Riss gleichzeitig angehen, jede in ihrer eigenen Kopie, und nur wer zuerst das bezwingt, was am Grund wartet, versiegelt ihn. Gewinnt eine Gruppe, erfährt das Reich ihre Namen und ihre Zeit, und der Zugang schließt sich hinter ihr. Das Rennen zu verlieren beendet deinen Lauf nicht: Deine Kopie bleibt offen, das, was am Grund wartet, fällt trotzdem dir, und du gehst aus eigener Kraft wieder hinaus. Was es dich kostet, ist alles, was ein Abschluss eingebracht hätte. Der Boss hinterlässt der Gruppe, die als Zweite kommt, nichts, also trägst du nur nach Hause, was von den Gegnern auf dem Weg nach unten gefallen ist, und nichts weiter. Das Buch der Taten zählt den Abschluss trotzdem, denn du hast das Ding tatsächlich zur Strecke gebracht. Es ist das einzige Rennen im Spiel, das du verlieren kannst, ohne je die Leute zu sehen, die dich geschlagen haben.",
       "rewardsHeading": "Was du davonträgst",
-      "rewardsBody": "Einen Riss zu versiegeln, nicht bloß ihn zu überstehen, ist das, was sich lohnt. Bringt ihr den Riss als Erste zu Fall, zahlt er wie der instanzierte Inhalt, neben dem sein Rang steht, sodass die härteren Ränge den härteren Lauf wert sind. Das Versiegeln legt außerdem jedem, der dabei war, einen Rissgebundenen Reif in die Hand, zugeschnitten auf die Rolle deiner Klasse und persönlich an dich gebunden, dazu Riss-Essenz in deinen Taschen, und bei den härteren Rängen obendrauf Riss-Edelsteine. Neben dem Weg zurück hinterlässt das, was am Grund wartet, einen versiegelten Hort, den deine Gruppe für zusätzliche Beute aufknacken kann, mit demselben Pfad der Stifte, den du von Tiefgang-Truhen kennst, sodass eine saubere, geduldige Arbeit sich mehr lohnt als eine hastige. Nichts davon erreicht eine Gruppe, die als Zweite ankommt: Ein verlorenes Rennen lässt dir nur, was von den Gegnern auf dem Weg nach unten gefallen ist. Das Buch der Taten ist die Ausnahme, es zählt deinen Abschluss so oder so, mit einer Tat für den Abschluss deines ersten Risses und einer weiteren für die Bezwingung eines Risses vom Rang S.",
+      "rewardsBody": "Einen Riss zu versiegeln, nicht bloß ihn zu überstehen, ist das, was sich lohnt. Bringt ihr den Riss als Erste zu Fall, zahlt er wie der instanzierte Inhalt, neben dem sein Rang steht, sodass die härteren Ränge den härteren Lauf wert sind. Jeder Sieger erhält Riss-Essenz und eine Chance auf Riss-Edelsteine. Manchmal hinterlässt der Boss an seiner Leiche ein Umwandlungsmuster oder ein Stück aus seinem Schatz. Neben dem Weg zurück hinterlässt das, was am Grund wartet, einen versiegelten Hort, den deine Gruppe für zusätzliche Beute aufknacken kann, mit demselben Pfad der Stifte, den du von Tiefgang-Truhen kennst, sodass eine saubere, geduldige Arbeit sich mehr lohnt als eine hastige. Nichts davon erreicht eine Gruppe, die als Zweite ankommt: Ein verlorenes Rennen lässt dir nur, was von den Gegnern auf dem Weg nach unten gefallen ist. Das Buch der Taten ist die Ausnahme, es zählt deinen Abschluss so oder so, mit einer Tat für den Abschluss deines ersten Risses und einer weiteren für die Bezwingung eines Risses vom Rang S.",
       "forgeHeading": "Die Rissschmiede",
-      "forgeBody": "Das Band, das als Erstes klar prägt, ist noch nicht fertig, wenn Sie es erhalten. Riftwright Maelis, der eine Schmiede in der Watch Meadow auf dem Farshore unterhält, oberhalb von Gullhaven neben dem Breach Scholar, wird seine Gegenstandsstufe Schritt für Schritt erhöhen und die farbigen Edelsteine, die die Risse fallen lassen, in seine Fassungen einsetzen, jede Farbe hat eine Kampfwertung. Eine vollständige Band ersetzt den ältesten durch einen neuen Edelstein, sodass Sie ihn später neu stimmen können. All das wird in Rift-Essenz und Rift-Edelsteinen bezahlt, der Schmiedewährung, die von Rift-Bossen fällt und frei gehandelt werden kann, sodass ein Freund dir die Essenz geben kann, die dir fehlt. Nimm das Band ab, bevor du es ihr bringst: Sie arbeitet mit dem, was in deinen Taschen ist, und sie tut überhaupt nichts, es sei denn, du stehst an ihrer Schmiede.",
+      "forgeBody": "Sprich ab Stufe 20 mit Rissschmiedin Maelis auf der Wachwiese an der Fernküste, die Küste hinauf von Gullhaven. Nimm ihre Quest an, gewinne ein Rissrennen des Rangs C und kehre für einen Risskern zurück. Bring eine Ringfassung von einem Juwelenschleifer mit, um deinen Rissgeschmiedeten Ring zu schmieden. Jede Aufwertung erfordert einen Kern aus der nächsten Rennquest und eine passende Rissfassung von einem Schreiber. Der legendäre Ring der Transzendenz gewährt Rissgang, der dich zur Schmiede zurückbringt. Maelis kann deine Fassung ersetzen oder dir helfen, einen verlorenen Ring auf seinem früheren Rang wiederherzustellen. Jeder Ring hat vier Sockel, zwei für Edelsteine der Hauptattribute und zwei für Edelsteine der Kampfwertungen. Riss-Edelsteine erhältst du durch gewonnene Rissrennen, in Rängen von Gesprungen bis Transzendent, und sie sind frei handelbar. Das Einsetzen eines Edelsteins verbraucht eine Fassungsspange und das Herausnehmen ein Lösesiegel, dazu kommt eine Gebühr in Riss-Essenz, die vom Rang des Edelsteins abhängt. Sobald du ein Umwandlungsmuster erlernt hast, kann sie einen Edelstein in die Farbe dieses Musters umwandeln. Ein Ring gehört allein dir, einer pro Charakter. Die älteren Rissgebundenen Reife funktionieren weiterhin und nehmen weiterhin die drei ursprünglichen Edelsteine auf. Nimm den Ring ab, bevor du ihn ihr bringst: Sie arbeitet mit dem, was in deinen Taschen ist, und sie tut überhaupt nichts, es sei denn, du stehst an ihrer Schmiede.",
       "trackerHeading": "Die Anzeige auf deinem Bildschirm",
       "trackerBody": "Solange du drinnen bist, hält dich ein schmaler Streifen auf deinem Bildschirm orientiert: auf welcher Ebene du bist, von wie vielen insgesamt, und ein laufender Countdown. Lies diesen Countdown genau, denn er zählt nicht deinen Lauf herunter. Er zählt herunter, bis sich der Eingang draußen in der Welt schließt. Bist du erst einmal drin, spielt deine Gruppe den Riss in ihrem eigenen Tempo aus, so lange es auch dauert, doch erreicht die Uhr null, ist der Weg hinein für alle verschwunden, also überleg es dir zweimal, kurz vor Ablauf noch nach draußen zu treten."
     },
@@ -10816,7 +11011,7 @@ export const de_DE: EnTranslations = {
       "uniqueTitle": "Einzigartig ausgerüstet: nur ein Legendäres pro Art",
       "uniqueBody": "Legendäre Gegenstände sind einzigartig ausgerüstet: Dein Charakter kann von einem bestimmten Legendären immer nur eine Kopie gleichzeitig tragen, und seine heroische Version zählt als derselbe Gegenstand. Eine zweite Kopie kann in deinen Taschen, in der Bank oder auf dem Markt liegen, aber der Versuch, beide gleichzeitig zu tragen, wird verweigert, und der Tooltip trägt eine goldene Markierung Einzigartig (ausgerüstet), damit du die Regel siehst, bevor du einen Build um zwei davon herum planst.",
       "masterwroughtTitle": "Meistergeschmiedet: der Gipfel des Handwerks",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "Die feinste gefertigte Ausrüstung trägt im Tooltip das goldene Merkmal Einzigartig ausgerüstet: Meistergeschmiedet. Diese Stücke sind der Gipfel der Handwerksberufe, werden von Meisterhandwerkern aus seltenen Materialien gefertigt und auf dem offenen Markt frei gehandelt, und sie stehen neben den Schätzen der tiefsten Dungeons. Das Merkmal ist eine gemeinsame Familienregel: Ein Charakter darf höchstens zwei meistergeschmiedete Stücke gleichzeitig tragen, ganz gleich, aus welchem Handwerk sie stammen, also wähle die zwei Plätze, an denen sie deinem Build am besten dienen.",
       "masterwroughtBodyLegendary": "Das feinste gefertigte Gear trägt im Tooltip das goldene Merkmal Einzigartig ausgerüstet: Meistergeschmiedet. Diese Stücke sind der Gipfel der Handwerksberufe, werden von Meisterhandwerkern aus seltenen Materialien gefertigt und auf dem offenen Markt frei gehandelt. Sie stehen neben den Schätzen der tiefsten Dungeons. Das Merkmal ist eine gemeinsame Familienregel: Ein Charakter darf höchstens zwei meistergeschmiedete Stücke gleichzeitig tragen, aus welchen Handwerken sie auch stammen. Wähle also die zwei Plätze, an denen sie deinem Build am meisten helfen. Für die Spitze der Familie gibt es eine weitere Regel: Wer ein meistergeschmiedetes Stück perfektioniert hat, kann es zu einer legendären Version mit selbst gewähltem Namen aufwerten. Die Berufe-Seite erzählt diese Kette vollständig, und unter den zwei meistergeschmiedete Stücken darf höchstens eines legendär sein.",
       "setsTitle": "Sets und Set-Boni",
       "setsBody": "Manche Rüstung kommt in zusammengehörigen Familien, mehreren Teilen, die darauf zugeschnitten sind, als Einheit auszusehen und zu kämpfen. Trage genug Teile einer Familie gleichzeitig, und das Set erwacht und gewährt Boni zusätzlich zu den eigenen Werten jedes Teils, und je mehr Teile du trägst, desto stärker wird es. Einige wenige solcher Familien tauchen als begehrte Beute auf, während du aufsteigst, und die größten von ihnen stammen aus dem härtesten Gruppeninhalt nahe der Höchststufe, weshalb die Jagd nach einem vollständigen Set ein klassisches Endgame-Ziel ist. Der Kampf gegen andere Spieler hat eigene zusammengehörige Familien, die man Stück für Stück mit Ehre kauft; sie erwachen bei anderen Teilzahlen als die Beutefamilien, und ihre Boni antworten nur dann, wenn der Gegner ein anderer Spieler ist.",
@@ -10840,7 +11035,7 @@ export const de_DE: EnTranslations = {
       "bagsSort": "Wird der Rucksack unübersichtlich, räumt die Schaltfläche Sortieren im Taschenfenster ihn mit einem einzigen Klick auf. Teilstapel desselben Gegenstands werden zusammengeführt, und alles wird wieder in einer lesbaren Reihenfolge ausgelegt: zuerst Waffen und Rüstung, dann Taschen, Verbrauchsgüter, Werkzeuge und Reittiere, dann Handwerksmaterialien, wobei jede feine Güte neben ihrer schlichten Fassung liegt, dann Questgegenstände, mit grauem Plunder ganz am Ende, sodass du auf einen Blick siehst, was du verkaufen solltest. Es wird nie etwas erschaffen oder verloren, nur neu geordnet, also ist es immer gefahrlos zu drücken.",
       "requiredLevelBody": "Manche Stücke tragen außerdem eine Mindeststufe, angezeigt auf dem Tooltip. Du kannst ein solches Stück auf jeder Stufe erbeuten, kaufen oder geschenkt bekommen, aber tragen kannst du es erst, sobald du diese Stufe erreichst. Die Anforderung richtet sich danach, woher das Stück stammt, nicht allein nach seiner Farbe, sodass ein Seltenes, das du auf deiner eigenen Stufe gewinnst, meist sofort tragbar ist, während ein Erbstück von weit über dir in deinen Taschen wartet, bis du aufgeholt hast.",
       "sourcesHonor": "Ehre ist das, was das Kämpfen gegen andere Spieler auszahlt, und die Ehrenquartiermeister, WUT in Eastbrook und Kriegsmarschall Draven Kole in Highwatch, führen die Kriegsführungsläden, die man allein mit Ehre kauft: ganze Rüstungsfamilien, Schmuck und Waffen, die kein Münzhändler führt. Die Seite Arena und PvP behandelt, wie du die Ehre selbst verdienst.",
-      "sourcesRifts": "Risse fügen dir eine weitere Quelle hinzu, sobald du die Höchststufe erreicht hast, und ein Riss ist ein Rennen: Die Gruppe, die ihn zuerst bereinigt, gewinnt seine Belohnungen. Diese erste Bereinigung zahlt Ausrüstung obendrauf zu allem, was der Lauf sonst hinterlässt, darunter einen rissgebundenen Reif, zugeschnitten auf deine Klassenrolle, einen Ring, den du sonst nirgends in der Welt findest. Eine Gruppe, die als Zweite fertig wird, schließt ihren eigenen Lauf trotzdem ab und behält die Anerkennung für die Bereinigung; was sie verliert, sind die Erstbereinigungs-Belohnungen. Die Seite zu den Rissen behandelt das Rennen selbst.",
+      "sourcesRifts": "Risse fügen dir eine weitere Quelle hinzu, sobald du die Höchststufe erreicht hast, und ein Riss ist ein Rennen: Die Gruppe, die ihn zuerst bereinigt, gewinnt seine Belohnungen. Nimm vor dem Rennen eine Prüfung von Rissschmiedin Maelis an. Gewinne auf dem geforderten Rang und kehre zu ihr zurück, um einen Kern zu erhalten, mit dem du deinen Rissgeschmiedeten Ring schmiedest oder aufwertest. Eine Gruppe, die als Zweite fertig wird, schließt ihren eigenen Lauf trotzdem ab und behält die Anerkennung für die Bereinigung; was sie verliert, sind die Erstbereinigungs-Belohnungen. Die Seite zu den Rissen behandelt das Rennen selbst.",
       "bindOnTradeBody": "Es gibt auch eine mildere Version derselben Idee: Manche Dinge sind handelsgebunden, das heißt, sie können genau einmal den Besitzer wechseln und gehören danach demjenigen, der sie erhalten hat. Ein als Auftragsarbeit gefertigtes Stück bindet sich, sobald der Handwerker es übergibt. Eine Kopie, die dieser Regel unterliegt, geht nie über den Markt oder die Post, die beide anonym sind; sie wechselt nur von Angesicht zu Angesicht den Besitzer oder gar nicht, und sobald sie weitergegeben wurde, ist sie gebunden. Der Tooltip verrät, welcher Regel ein Stück folgt, prüf das also, bevor du planst, es weiterzuverkaufen.",
       "cosmeticsWeapons": "Waffenskins sind eine dritte Linie, und sie verändern, was du trägst, statt wer es trägt. Ein Skin färbt einen Waffentyp neu ein, sodass die Optik jedem Schwert, Stab oder Bogen folgt, den du gerade ausgerüstet hast, und er rührt niemals an den Werten, der Reichweite oder der Geschwindigkeit der Waffe. Skins schalten sich für dein ganzes Konto frei statt für einen einzelnen Charakter, und sie kommen wie alles andere in Kollektionen mit Seltenheitsstufen. Sie werden in den saisonalen Kollektionen der Waffenkammer angeboten statt in der Welt gefunden, und in der Waffenkammer legst du sie auch fest, einen pro Waffentyp, statt über die Aussehen-Zeile. Jeder, der in deiner Nähe steht, sieht den Skin, den du trägst.",
       "soulboundBodyBound": "Ein paar besondere Belohnungen sind seelengebunden, von dem Moment an gebunden, in dem du sie dir verdienst. Ein seelengebundener Gegenstand lässt sich nicht handeln, verschicken, an einen Händler verkaufen oder auf dem Markt einstellen; er gehört dir und dir allein. Das schützt Preis-Tokens wie Heroische Marken, und es gilt für jedes mit Ehre gekaufte Kriegsführungs-Ausrüstungsteil, sodass eine Spieler-gegen-Spieler-Ausrüstung nur von dem Charakter getragen wird, der sie sich verdient hat. Die meiste Ausrüstung, die du in der Welt gewinnst, gehört weiterhin dir, frei zu handeln, zu verkaufen oder zu teilen."
@@ -10881,9 +11076,9 @@ export const de_DE: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Drei gemeinsame Materialien speisen die Kette. Der Wyrmfall-Kern ist der handelbare Katalysator: Jeder Sieg im tiefsten Endspiel zahlt dem gutgeschriebenen Charakter einmal pro Quelle und Tag 1 bis 3 Kerne aus. Die höchsten Rissabschlüsse zahlen auf derselben täglichen Uhr eine feste Anzahl ihrer eigenen Kerne, und der heroische Quartiermeister verkauft einen für 12 heroische Marken als Schutz gegen Pech. Kerne werden frei gehandelt. Die Zersprungene Essenz ist seelengebunden, und Zerspalten ist ihre einzige Quelle: Jeder Charakter kann zerspalten, ohne dass ein Beruf gefragt ist, und der Zauber zerlegt ein bei einem Raid gewonnenes episches Ausrüstungsteil aus jedem Raid und jeder der beiden Schwierigkeiten in genau eine Essenz; die Ausrüstung selbst ist der Preis. Auch die Handwerker-Glut ist seelengebunden und ist die Uhr der Kette: eine pro Woche und Charakter, gewährt beim ersten passenden Endspielabschluss der Woche. Eine verpasste Woche geht nie verloren, weil sich die Glutvorräte ansammeln und beim nächsten Abschluss auszahlen.",
       "perfectingHeading": "Perfektionierung und die orange Aufwertung",
-      "crucibleCollectionsBody": "Jede der elf Schmelztiegel-Sammlungen bietet Brust-, Taillen- und Fußstücke mit eigener Rüstung und eigenem Rollenprofil. Zwei beliebige Teile aktivieren den einzigen Setbonus, schon vor der Perfektionierung; einen Dreierbonus gibt es nicht. Jedes Stück beginnt auf Gegenstandsstufe 35 und kostet 3 Kerne der Letzten Flamme plus gewöhnliche hochwertige Sammelmaterialien, also kostet ein Paar sechs Kerne vor dem optionalen Handbuchkauf. Kein Wyrmfall-Kern, keine tägliche Zwischenarbeit und keine Handwerker-Glut ist für die Grundherstellung nötig. Auf Rang vier hebt Perfektionierung das Primärwertebudget auf Gegenstandsstufe 38. Die Perfektionierung folgt weiterhin ihrer eigenen wöchentlichen Glutprogression, unabhängig davon, ob du die Grundausrüstung erhältst und trägst.\n\nDu kannst Perfektionsränge zwischen zwei Kopien derselben Sammlung an der passenden Handwerksstation tauschen, mit Fertigkeit 125, solange du lebst, untätig und außerhalb des Kampfes bist. Die Ränge werden getauscht, niemals vervielfacht, und jeder Platz wendet seinen eigenen Perfektionsbonus an. Der Tausch kostet kein Material und hat keine Abklingzeit. Beide Kopien binden sich an dich; ihre individuellen Namen, Verzauberungen und Herstellerzeichen bleiben bei ihren ursprünglichen Gegenständen.",
+      "crucibleCollectionsBody": "Jede der elf Schmelztiegel-Sammlungen bietet Brust-, Taillen- und Fußstücke mit eigener Rüstung und eigenem Rollenprofil. Zwei beliebige Teile aktivieren den einzigen Setbonus, schon vor der Perfektionierung; einen Dreierbonus gibt es nicht. Jedes Stück beginnt auf Gegenstandsstufe 35 und kostet 3 Kerne der Letzten Flamme plus gewöhnliche hochwertige Sammelmaterialien, also kostet ein Paar sechs Kerne vor dem optionalen Handbuchkauf. Kein Wyrmfall-Kern, keine tägliche Zwischenarbeit und keine Handwerker-Glut ist für die Grundherstellung nötig. Auf Rang vier hebt Perfektionierung das gesamte Stück auf Gegenstandsstufe 41: Primärwerte, Wertungen, Rüstung sowie Zaubermacht oder Heilkraft wachsen alle auf diese Gegenstandsstufe. Die Perfektionierung folgt weiterhin ihrer eigenen wöchentlichen Glutprogression, unabhängig davon, ob du die Grundausrüstung erhältst und trägst.\n\nDu kannst Perfektionsränge zwischen zwei Kopien derselben Sammlung an der passenden Handwerksstation tauschen, mit Fertigkeit 125, solange du lebst, untätig und außerhalb des Kampfes bist. Die Ränge werden getauscht, niemals vervielfacht, und jeder Platz wendet seinen eigenen Perfektionsbonus an. Der Tausch kostet kein Material und hat keine Abklingzeit. Beide Kopien binden sich an dich; ihre individuellen Namen, Verzauberungen und Herstellerzeichen bleiben bei ihren ursprünglichen Gegenständen.",
       "perfectingBody": "Ein fertiges Apex-Stück ist nicht das Ende seiner Geschichte. Sein Besitzer kann es mit 125 Fertigkeit im Beruf, der es hergestellt hat, über vier Ränge der Perfektionierung führen. Jeder Versuch verbraucht eine Handwerker-Glut, eine Zersprungene Essenz und eine Prismaglasfassung und gelingt vier von fünf Malen. Ein Fehlschlag kostet die Materialien und nichts weiter; das Stück wird nie beschädigt oder zurückgesetzt. Der erste Versuch bindet das Stück an die Person, die es perfektioniert, daher wird eine zum Verkauf bestimmte Kopie vor Arbeitsbeginn verkauft. Ein perfektioniertes Stück trägt einen Wertebonus über seiner Basis, und Perfektioniert ist genau das, worauf die Leuchtend-Infusion wartet: Die eine Verzauberung, die die Verzauberungsseite als „Nur perfektionierte Stücke“ markiert, landet auf nichts Geringerem.\n\nDer Weg kann einen Rang weiter oben beginnen. Ein Meisterwerk-Proc bei einem Apex-Handwerk kann das Stück nicht eine Qualitätsstufe feiner fertigstellen, weil Apex bereits oben auf der Leiter liegt, daher gewährt er stattdessen den Vorsprung: Das Stück kommt mit dem ersten Rang der Perfektionierung von der Werkbank, und es bleiben drei statt vier Ränge. Es ist derselbe Wurf und dieselbe Wahrscheinlichkeit, die der Meisterwerkabschnitt jeder Handwerksseite veröffentlicht, nur für einen Rang statt für Qualität ausgegeben.",
-      "promotionBody": "Der letzte Schritt ist die orange Beförderung, und genau dafür ist die Urkunde des Schaffens da. Bring ein perfektioniertes Stück und eine Urkunde des Schaffens, eine Urkunde der Inschriftenkunde mit Fertigkeit 125. Die Kopie wird zu einem legendären Stück mit einem Namen deiner Wahl befördert. Dabei gibt es keinen Wurf: Die Beförderung ist deterministisch, die Werte ändern sich überhaupt nicht, nur Name und Farbe ändern sich. Die Urkunde ist handelbar, daher müssen Schreiber und Träger nicht dieselbe Person sein. Die Familienobergrenze behält ihre zusätzliche Zeile: Ein Charakter trägt unter seinen beiden Meistergeschmiedeten Stücken höchstens ein legendäres.",
+      "promotionBody": "Der letzte Schritt ist die orange Beförderung, und genau dafür ist die Urkunde des Schaffens da. Bring ein perfektioniertes Stück und eine Urkunde des Schaffens, eine Urkunde der Inschriftenkunde mit Fertigkeit 125. Die Kopie wird zu einem legendären Stück mit einem Namen deiner Wahl befördert. Dabei gibt es keinen Wurf: Die Beförderung ist deterministisch, die Werte ändern sich überhaupt nicht, nur Name und Farbe ändern sich. Die Urkunde ist handelbar, daher müssen Schreiber und Träger nicht dieselbe Person sein, und beide Meistergeschmiedeten Stücke eines Charakters dürfen benannte Legenden sein.",
       "stationsHeading": "Stationen und die drei Knotenpunkte",
       "stationsBody": "Sechs Stationstypen bedienen die neun stationsgebundenen Berufe, verteilt über die drei Stadthubs. Eastbrook hat die Schmiede, die sich Waffenfertigung, Rüstungsfertigung und Juwelierskunst teilen, außerdem Küchen, Webstuhl und Werkzeugwerke. Fenbridge führt die Gerberei, und Highwatch die Apotheke, an deren Bank Alchemie und Inschriftenkunde teilen. Neben jeder Station steht ein ansässiger Meister, der Rezepte trainiert, Arbeitsaufträge ausstellt und den Bindungslösedienst anbietet.\n\nDer Arbeitsradius beträgt 20 Meter, ungefähr der Hof der Station, daher stellst du am Amboss und nicht von der anderen Seite der Stadt her. Nur Verzauberung hat absichtlich keine Station: Sie arbeitet überall.",
       "deedsHeading": "Taten, die die Reise erinnern",
@@ -14457,11 +14652,13 @@ export const de_DE: EnTranslations = {
       "hoardStepBack": "Du klimmst durch den Horteingang wieder hinauf.",
       "hoardNotYours": "Dieser Hort wurde von einer anderen Gruppe ausgehoben.",
       "hoardEntrantsFull": "Dieser Hort hat bereits fünf Abenteurer aufgenommen.",
+      "riftOccupancyFull": "Dieser Riss kann nur fünf Abenteurer gleichzeitig aufnehmen.",
       "portalOpens": "Ein Riss vom Rang {tier} reißt in {zone} auf!",
       "portalSealed": "Der Riss vom Rang {tier} in {zone} wurde versiegelt.",
       "portalCollapses": "Der Riss vom Rang {tier} in {zone} bricht zusammen.",
       "lootRecoveryNotice": "Der Zugang zum Riss bleibt noch eine Weile offen: Fällt deine Gruppe, kannst du trotzdem zurückgehen, um dir zu holen, was du dir verdient hast.",
       "levelGate": "Nur Abenteurer der Stufe {level} oder höher dürfen diesen Riss betreten.",
+      "pvpCombatEntry": "Du kannst keinen Riss betreten, während du gegen andere Spieler kämpfst.",
       "deadEntry": "Du kannst keinen Riss betreten, während du tot bist.",
       "deadEntryCombat": "Deine Gruppe befindet sich noch im Kampf. Die Toten können erneut eintreten, sobald der Kampf endet.",
       "iceGoalLit": "Das Frostsiegel entflammt. Der Weg regt sich.",
@@ -14481,6 +14678,14 @@ export const de_DE: EnTranslations = {
       "forgeEnchanted": "Riss-Verzauberung für {name} abgeschlossen.",
       "forgeSocketed": "Riss-Edelstein für {name} eingesetzt.",
       "forgeGemReplaced": "Rift-Juwel für {name} ersetzt: {gem} zerstört.",
+      "bandForged": "Rissring geschmiedet: {name}.",
+      "bandGemInserted": "Riss-Edelstein in {name} eingesetzt: {gem}.",
+      "bandGemRemoved": "Riss-Edelstein aus {name} entfernt: {gem}.",
+      "bandRankUp": "Rissring aufgestiegen: {name} hat jetzt Rang {rank}.",
+      "bandGemTransmuted": "Riss-Edelstein umgewandelt: {gem} in {result}.",
+      "bandPatternBought": "Rissmuster gekauft: {name}.",
+      "bandPatternLearned": "Riss-Umwandlungsmuster erlernt: {name}.",
+      "spoilsMailed": "Deine Taschen waren voll, also haben die Raben deine Rissbeute in deinen Briefkasten gebracht.",
       "detonateGlacialGrave": "Gletschergrab detoniert!",
       "detonateAbsoluteZero": "Absoluter Nullpunkt bricht aus!",
       "detonateMagmaWell": "Magmaquelle bricht aus!",
@@ -14641,6 +14846,87 @@ export const de_DE: EnTranslations = {
           "sanctum": "Sanktum",
           "rift": "Riss"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Spiegel des Selbst",
+          "reflectionCollapse": "Zerfallende Spiegelung",
+          "reflectionBlow": "Gespiegelter Hieb",
+          "voidShards": "Leerensplitter",
+          "tether": "Blitzfessel",
+          "tetherOverload": "Fesselüberladung",
+          "undertowWave": "Brechende Woge",
+          "corruption": "Abgrundverderbnis",
+          "corruptionDetonate": "Abgrundbruch",
+          "purify": "Läutern",
+          "duel": "Rissspalters Herausforderung",
+          "champion": "Zorn des Champions",
+          "humbled": "Gedemütigt",
+          "scorn": "Durgans Verachtung",
+          "softEnrage": "Risszorn",
+          "heart": "Gefrorenes Herz",
+          "heartShatter": "Herzbruch",
+          "heartPass": "Herz weitergeben",
+          "rimeBreath": "Raureifatem",
+          "rimeNova": "Raureifnova",
+          "echo": "Gefrorenes Echo",
+          "ambush": "Hinterhalt von der Decke",
+          "ambushSplash": "Giftspritzer",
+          "threads": "Seidenschlinge",
+          "pounce": "Seidensprung",
+          "skeleton": "Skelettfluch",
+          "boneClaw": "Kralle",
+          "boneWall": "Knochenwall",
+          "boneBurst": "Bersten",
+          "divide": "Grabteilung",
+          "divideSkeleton": "Ruhelose Knochen",
+          "heat": "Schmiedehitze",
+          "discharge": "Hitzeentladung",
+          "overheat": "Überhitzt",
+          "eruption": "Schmiedeeruption",
+          "emberRain": "Schlackenhagel",
+          "forgeBlast": "Schmiedestoß",
+          "charge": "Rissspalter-Ansturm",
+          "dazed": "Benommen",
+          "skyStrike": "Himmelssturz",
+          "corruptionPool": "Verderbte Lache",
+          "tentacle": "Abgrundpeitsche",
+          "heartHurl": "Geschleudertes Herz"
+        },
+        "yell": {
+          "tideUndertow": "Die Tiefe zieht euch heim!",
+          "tideCorruption": "Der Abgrund schwärt in euch.",
+          "stormTether": "Vom Sturm gebunden!",
+          "arcaneReflections": "Stellt euch der Leere in euch.",
+          "bruteDuel": "Ihr zwei! Kämpft zu meiner Belustigung!",
+          "bruteChampion": "Ha! Ein würdiger Champion. Dann komm!",
+          "frostHeart": "Trag mein Herz, wenn du die Kälte erträgst.",
+          "venomAmbush": "Schaut nach oben, kleine Fliegen.",
+          "venomThreads": "Gebt acht auf die Seide.",
+          "necroSkeleton": "Werft dieses lästige Fleisch ab.",
+          "necroDivide": "Die Hälfte von euch gehört schon mir.",
+          "emberEruption": "Der Schmiedeboden bricht!",
+          "bruteCharge": "Kein Entkommen!",
+          "bruteDazed": "Graah! Mein Kopf!",
+          "bruteSolo": "Nur einer von euch? Niemand, gegen den ich dich hetzen kann. Schade.",
+          "emberRain": "In Deckung, oder brennt!",
+          "bruteScorn": "Feiglinge! Ihr verschwendet meine Zeit."
+        },
+        "log": {
+          "corruptionMarked": "Abgrundverderbnis sickert in dich ein. Läutere sie, bevor sie aufbricht!",
+          "reflectionGroup": "Deine Spiegelung tritt neben dir aus der Leere. Sie erleidet von dir nur halben Schaden: Tauscht die Ziele mit euren Verbündeten!",
+          "reflectionSolo": "Deine Spiegelung tritt neben dir aus der Leere. Streck sie nieder, bevor sie in dich zusammenfällt!",
+          "duelDraw": "Die Herausforderung endet unentschieden.",
+          "duelWon": "Du gewinnst die Herausforderung! Zorn des Champions brennt in dir.",
+          "softEnrage": "Der Riss nährt seinen Meister. Risszorn wächst!",
+          "heartCarried": "Ein Gefrorenes Herz schlägt in deiner Brust. Gib es weiter, bevor es zerspringt!",
+          "skeletonCursed": "Dein Fleisch fällt von dir ab. Nutze deine Knochenleiste: Kratze die Diener, ummauere einen Verbündeten oder lass ihn Bersten.",
+          "shadesMend": "Die Grabschatten sinken in Ossenth ein und heilen seine Knochen.",
+          "corruptionRupture": "Der Abgrund bricht in dir auf! Läutere dich jetzt, sonst zerreißt er dich weiter.",
+          "duelSolo": "Rissspalters Herausforderung braucht zwei Spieler im Raum. Allein bleibt dir das Duell erspart.",
+          "duelThrown": "Ein verschenktes Duell! Ihr seid beide Gedemütigt, und Durgan wird verächtlich."
+        },
+        "reflectionOf": "Spiegelung von {name}"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const de_DE: EnTranslations = {
       "dungeons": "Tipp: Versuche einen Dungeon auf heroischer Schwierigkeit, sobald du für den normalen Schwierigkeitsgrad zu gut ausgerüstet bist. Dich erwartet ein härterer und lohnenderer Kampf.",
       "market": "Tipp: Auf dem Weltmarkt kannst du mit Spielern aus dem gesamten Reich kaufen und verkaufen.",
       "guilds": "Tipp: Der Beitritt zu einer Gilde gibt dir einen privaten Chatkanal und eine gemeinsame Liste deiner Gildenmitglieder.",
+      "chat": "Tipp: Beginne eine Chatnachricht mit /p für deine Gruppe, mit /general für Allgemein oder mit /gu für deine Gilde. Gib /channels ein, um die vollständige Liste zu sehen.",
       "professions": "Tipp: Sammel- und Handwerksberufe können parallel zu deiner Kampfklasse erlernt werden.",
       "loadouts": "Tipp: Speichere mehr als eine Talentausrüstung, um zwischen Builds zu wechseln, ohne Punkte doppelt auszugeben.",
       "pvp": "Tipp: Fordere einen anderen Spieler zu einem freundschaftlichen Duell heraus oder reihe dich für die Arena des Aschenen Kolosseums ein, um deinen Build zu testen.",
@@ -15434,7 +15721,7 @@ export const de_DE: EnTranslations = {
     "takeOver": "Übernehmen",
     "inWorldHint": "Bereits in der Welt. Melde dich anderswo ab oder übernimm den Charakter.",
     "currentLocation": "Aktueller Ort: {zone}",
-    "lockouts": "Sperren ({count})",
+    "lockouts": "Beutesperren ({count})",
     "lockoutRaids": "Schlachtzüge",
     "lockoutDungeons": "Dungeons",
     "lockoutWorldBosses": "Weltbosse",
@@ -17071,6 +17358,7 @@ export const de_DE: EnTranslations = {
       "treasureMapLost": "Alle Weltquests des Tages sind erledigt, aber dein Rucksack hat keinen Platz für die Schatzkarte.",
       "worldQuestRewardMailed": "Deine Taschen sind voll. Deine Belohnung wurde an dein Postfach geschickt: {items}.",
       "treasureMapRead": "Du studierst {map}. Das X liegt irgendwo in {zone}.",
+      "treasureMapSwitched": "Du legst deine andere Karte beiseite und folgst {map}. Das X liegt irgendwo in {zone}. Du kannst in {time} erneut die Karte wechseln.",
       "treasureMapUpgraded": "Die Karte wird mit feinerer Tinte neu gezeichnet: sie ist jetzt {map}.",
       "treasureVaultOpened": "Der Boden weicht. Ein vergrabener Schatz liegt offen vor dir.",
       "treasureVaultLooted": "Der Schatz enthält {money} und {items}.",
@@ -17754,7 +18042,7 @@ export const de_DE: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Reifnadel",
-        "description": "Beschwört einen mächtigen Eiszapfen und verbraucht 5 Eiszapfen, um {damage} Frostschaden zu verursachen und das Ziel 4 Sek. lang einzufrieren. (Frost)"
+        "description": "Beschwört einen Eiszapfen und verbraucht 5 Eiszapfen, um {damage} Frostschaden zu verursachen, das Ziel 4 Sek. lang einzufrieren und es 5 Sek. lang mit Winterkälte zu belegen: Die nächsten 2 kompatiblen Zauber gegen das Ziel behandeln es als eingefroren, auch wenn das Einfrieren nicht greift. (Frost)"
       },
       "glacial_front": {
         "name": "Gletscherfront",
@@ -20598,7 +20886,7 @@ export const de_DE: EnTranslations = {
         "name": "Herz des Risses"
       },
       "voidsong_dirk": {
-        "name": "Voidsong, Dolch des Zerrissenen Schleiers"
+        "name": "Voidsong, Gnade des Zerrissenen Schleiers"
       },
       "wildheart_tuskblade": {
         "name": "Wildheart-Stoßzahnklinge"
@@ -24539,6 +24827,204 @@ export const de_DE: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Kürbislicht-Krähenfeder"
       },
+      "riftforged_band": {
+        "name": "Rissgeschmiedeter Ring"
+      },
+      "rift_core": {
+        "name": "Risskern"
+      },
+      "condensed_rift_core": {
+        "name": "Verdichteter Risskern"
+      },
+      "resonating_rift_core": {
+        "name": "Widerhallender Risskern"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatischer Risskern"
+      },
+      "riftforged_band_frame": {
+        "name": "Ringfassung"
+      },
+      "rift_setting_b": {
+        "name": "Rissfassung: Rang B"
+      },
+      "rift_setting_a": {
+        "name": "Rissfassung: Rang A"
+      },
+      "rift_setting_s": {
+        "name": "Rissfassung: Rang S"
+      },
+      "bezel_clasp": {
+        "name": "Fassungsspange"
+      },
+      "releasing_sigil": {
+        "name": "Lösesiegel"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Muster: Umwandlung zu Bernstein"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Muster: Umwandlung zu Elfenbein"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Muster: Umwandlung zu Violett"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Muster: Umwandlung zu Gold"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Muster: Umwandlung zu Onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Muster: Umwandlung zu Karmin"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Muster: Umwandlung zu Azur"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Muster: Umwandlung zu Grün"
+      },
+      "rift_gem_amber_d": {
+        "name": "Gesprungener bernsteinfarbener Riss-Edelstein"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Gesprungener elfenbeinfarbener Riss-Edelstein"
+      },
+      "rift_gem_violet_d": {
+        "name": "Gesprungener violetter Riss-Edelstein"
+      },
+      "rift_gem_golden_d": {
+        "name": "Gesprungener goldener Riss-Edelstein"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Gesprungener onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_amber_c": {
+        "name": "Getrübter bernsteinfarbener Riss-Edelstein"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Getrübter elfenbeinfarbener Riss-Edelstein"
+      },
+      "rift_gem_violet_c": {
+        "name": "Getrübter violetter Riss-Edelstein"
+      },
+      "rift_gem_golden_c": {
+        "name": "Getrübter goldener Riss-Edelstein"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Getrübter onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_amber_b": {
+        "name": "Ungeschliffener bernsteinfarbener Riss-Edelstein"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Ungeschliffener elfenbeinfarbener Riss-Edelstein"
+      },
+      "rift_gem_violet_b": {
+        "name": "Ungeschliffener violetter Riss-Edelstein"
+      },
+      "rift_gem_golden_b": {
+        "name": "Ungeschliffener goldener Riss-Edelstein"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Ungeschliffener onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Ungeschliffener karminroter Riss-Edelstein"
+      },
+      "rift_gem_azure_b": {
+        "name": "Ungeschliffener azurblauer Riss-Edelstein"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Ungeschliffener grüner Riss-Edelstein"
+      },
+      "rift_gem_amber": {
+        "name": "Bernsteinfarbener Riss-Edelstein"
+      },
+      "rift_gem_ivory": {
+        "name": "Elfenbeinfarbener Riss-Edelstein"
+      },
+      "rift_gem_violet": {
+        "name": "Violetter Riss-Edelstein"
+      },
+      "rift_gem_golden": {
+        "name": "Goldener Riss-Edelstein"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_amber_s": {
+        "name": "Außergewöhnlicher bernsteinfarbener Riss-Edelstein"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Außergewöhnlicher elfenbeinfarbener Riss-Edelstein"
+      },
+      "rift_gem_violet_s": {
+        "name": "Außergewöhnlicher violetter Riss-Edelstein"
+      },
+      "rift_gem_golden_s": {
+        "name": "Außergewöhnlicher goldener Riss-Edelstein"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Außergewöhnlicher onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Außergewöhnlicher karminroter Riss-Edelstein"
+      },
+      "rift_gem_azure_s": {
+        "name": "Außergewöhnlicher azurblauer Riss-Edelstein"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Außergewöhnlicher grüner Riss-Edelstein"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Prächtiger bernsteinfarbener Riss-Edelstein"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Prächtiger elfenbeinfarbener Riss-Edelstein"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Prächtiger violetter Riss-Edelstein"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Prächtiger goldener Riss-Edelstein"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Prächtiger onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Prächtiger karminroter Riss-Edelstein"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Prächtiger azurblauer Riss-Edelstein"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Prächtiger grüner Riss-Edelstein"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transzendenter bernsteinfarbener Riss-Edelstein"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transzendenter elfenbeinfarbener Riss-Edelstein"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transzendenter violetter Riss-Edelstein"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transzendenter goldener Riss-Edelstein"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transzendenter onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transzendenter karminroter Riss-Edelstein"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transzendenter azurblauer Riss-Edelstein"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transzendenter grüner Riss-Edelstein"
+      },
       "membership_staff": {
         "name": "Stab des Wandels"
       },
@@ -26161,6 +26647,9 @@ export const de_DE: EnTranslations = {
       "rift_bonewalker": {
         "name": "Erstandener Knochenwandler"
       },
+      "rift_grave_shade": {
+        "name": "Grabschatten"
+      },
       "rift_frost_revenant": {
         "name": "Frostgebundener Wiedergänger"
       },
@@ -26232,6 +26721,60 @@ export const de_DE: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Abgrundrachen"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Leerenspiegelung"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Leerenspiegelung"
       },
       "glimmerwisp": {
         "name": "Glimmerirrlicht"
@@ -27362,7 +27905,7 @@ export const de_DE: EnTranslations = {
       "riftwright_maelis": {
         "name": "Rissschmiedin Maelis",
         "title": "Rift-Schmiedemeister",
-        "greeting": "Eine Riftbound-Band erinnert sich an den Durchbruch, der es geschafft hat, {className}. Bring mir die Band und die Essenz, die die Pausen vergießen, und ich werde ihr beibringen, sich mehr zu erinnern."
+        "greeting": "Die Brüche hinterlassen mehr als Verwüstung, {className}. Ab Stufe 20 kannst du dich meinen Prüfungen stellen. Gewinne auf jedem Rang das Rennen und kehre für seinen Kern zurück. Beginne mit einer Ringfassung von einem Juwelenschleifer. Jede Aufwertung erfordert einen Kern und eine Rissfassung von einem Schreiber. Öffne die Schmiede, um einen fehlenden Kern zurückzuholen. Behalte den Ring in deinen Taschen, während ich arbeite."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Quartiermeister Vaelen",
@@ -29607,6 +30150,86 @@ export const de_DE: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "Ein Bruch in der Wirklichkeit",
+        "text": "Halte deine Hand über den Amboss, {playerName}. Spürst du den Sog? Ein Bruch lässt ein wenig von sich zurück, wenn er sich schließt. Gewinne das Rennen um die Schließung eines Risses des Rangs C, und ich fange diesen letzten Funken hier auf der Wachwiese für dich ein.",
+        "completion": "Da, noch warm. Ein Juwelenschleifer kann dir eine Ringfassung anfertigen. Bring sie und diesen Risskern zu meiner Schmiede, und wir geben diesem Funken ein Zuhause.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs C"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Vom Riss gehärtet",
+        "text": "Siehst du den haarfeinen Sprung im Metall? Ein stärkerer Kern kann diese Ränder zusammenziehen. Gewinne ein Rissrennen des Rangs B und komm dann zurück, solange der Amboss noch summt.",
+        "completion": "Ein sauberes Siegel, {playerName}. Setze diesen Verdichteten Risskern mit einer Rissfassung des Rangs B von einem Schreiber in deinen Ring ein. Deine Edelsteine können bleiben, wo sie sind.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs B"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Jenseits des Schleiers",
+        "text": "Früher hörte ich in jedem Bruch die Glocken von Gullhaven. Jetzt höre ich Glocken von Orten, die ich nie gesehen habe. Versiegle als Erster einen Riss des Rangs A. Bring diesen Klang zurück zur Wachwiese.",
+        "completion": "Du hast sie auch gehört? Dieser Widerhallende Risskern trägt ihr Echo. Bring eine Rissfassung des Rangs A von einem Schreiber und deinen Ring zur Schmiede.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs A"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "Das Herz des Risses",
+        "text": "Einen letzten Kniff kann ich dir noch beibringen. Jeder Bruch, den du versiegelt hast, erinnert sich an den Weg nach Hause. Gewinne ein Rissrennen des Rangs S, und ich zeige dir, wie du ihm folgst.",
+        "completion": "Schau in diesen Prismatischen Risskern. Das da drin ist unsere Wiese. Schmiede ihn mit einer Rissfassung des Rangs S von einem Schreiber in deinen Ring. Wohin du auch gehst, Rissgang bringt dich zu uns zurück.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs S"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "Was verloren ging",
+        "text": "Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs C, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 5 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang C, leere Sockel und keine Verzauberung.",
+        "completion": "Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 5 Riss-Essenz.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs C"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "Was verloren ging",
+        "text": "Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs B, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 10 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang B, leere Sockel und keine Verzauberung.",
+        "completion": "Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 10 Riss-Essenz.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs B"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "Was verloren ging",
+        "text": "Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs A, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 15 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang A, leere Sockel und keine Verzauberung.",
+        "completion": "Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 15 Riss-Essenz.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs A"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "Was verloren ging",
+        "text": "Der Amboss erinnert sich an den Ring, den ich für dich geschmiedet habe, {playerName}. Gewinne ein weiteres Rissrennen des Rangs S, um seinen Kern neu zu entfachen. Bring eine neue Ringfassung und 20 Riss-Essenz zu meiner Schmiede. Dein Ersatz hat Rang S, leere Sockel und keine Verzauberung.",
+        "completion": "Dein Kern ist bereit. Wähle eine neue Ringfassung mit Bedacht. Qualität und Handwerkskunst dieser Fassung gehen auf deinen Ersatz über. Die Schmiede braucht 20 Riss-Essenz.",
+        "objectives": {
+          "0": {
+            "label": "Gewinne ein Rissrennen des Rangs S"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Den Spießrutenlauf laufen",
         "text": "Jedes Beinpaar, das das Tal achtet, ist zuerst diese Gassen gelaufen, {playerName}. Lauf die erste Gasse westlich zu ihrer Flagge, schwenk herum, lauf die südliche Gasse zur zweiten, dann seitwärts durch die letzte Gasse zur roten Flagge. Passiere die Flaggen der Reihe nach, und die Anzeige oben auf deinem Bildschirm zeigt dir dabei jeden Knopf. Aufseher Pell stoppt jeden Lauf vom fernen Ende aus: Ist die rote Flagge hinter dir, steht er genau dort, um es aufzunehmen.",
@@ -30746,6 +31369,16 @@ export const de_DE: EnTranslations = {
         "sender": "Die Rabenpost",
         "subject": "Deine Weltquestbelohnung",
         "body": "Deine Taschen waren voll, als du diese Weltquestbelohnung verdient hast. Deshalb haben die Raben sie dir hierher gebracht. Schaffe Platz und hole sie an einer beliebigen Rabensäule ab.\n\n- Die Rabenpost"
+      },
+      "rift_spoils": {
+        "sender": "Die Rabenpost",
+        "subject": "Beute des Risses",
+        "body": "Deine Taschen waren voll, als deine Gruppe den Riss für sich beanspruchte, also haben die Raben deine Beute stattdessen hierher gebracht. Schaffe etwas Platz und hole sie an einer beliebigen Rabensäule ab.\n\n- Die Rabenpost"
+      },
+      "rift_gems_returned": {
+        "sender": "Die Rabenpost",
+        "subject": "Deine Riss-Edelsteine",
+        "body": "Deine Taschen waren voll, als du dich von deinem Rissgeschmiedeten Ring getrennt hast, also haben die Raben seine Edelsteine stattdessen hierher gebracht. Schaffe etwas Platz und hole sie an einer beliebigen Rabensäule ab.\n\n- Die Rabenpost"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const de_DE: EnTranslations = {
     "noticeboardName": "Anschlagtafel",
     "farmPatchName": "Gartenbeete",
     "realmBuilderMonumentName": "Reichsbauer-Denkmal",
-    "musterRackName": "Waffenständer des Aufgebots"
+    "musterRackName": "Waffenständer des Aufgebots",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, der Raureifgebundene",
+      "rift_boss_ember": "Mavrok, Schlackenaufseher",
+      "rift_boss_venom": "Zhyra, die Seidenmutter",
+      "rift_boss_necro": "Ossenth, der Gräberrufer",
+      "rift_boss_brute": "Durgan Rissspalter",
+      "rift_boss_arcane": "Tholaris, der Leerenseher",
+      "rift_boss_storm": "Ixavor, Sturmrufer",
+      "rift_boss_tide": "Krellun, der Tiefenschlund",
+      "hoard_abyssal_tentacle": "Tentakel des Tiefenschlunds"
+    }
   }
 };

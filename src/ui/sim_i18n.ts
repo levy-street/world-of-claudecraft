@@ -26,8 +26,11 @@ import {
   STANDING_TIER_LABELS,
   STANDING_TIERS,
 } from '../sim/factions';
+import { HELPER_ENTRY_TEXT } from '../sim/loot/locked_helper_loot';
+import { BAND_OF_TRANSCENDENCE_NAME } from '../sim/rift/riftforged_band';
 import { DELVE_MODULE_NAMES } from '../sim/sim';
 import type { EntityKind, PlayerClass } from '../sim/types';
+import { ECHO_NAME } from '../sim/voidsong';
 import { durationText } from './duration_text';
 import { tEntity } from './entity_i18n';
 import { localizeHearthstoneText } from './hearthstone_text_i18n';
@@ -41,6 +44,8 @@ import {
   type TranslationKey,
   t,
 } from './i18n';
+import { riftBossAliasNameFor, riftBossAliasNameFromSource } from './rift_boss_alias_name';
+import { localizeRiftKitName, localizeRiftKitText } from './rift_boss_kit_i18n';
 import { localizeRiftBossYell, localizeRiftPlaceName } from './rift_text_i18n';
 import { ARENA_NEW, BASE_NEW, ITEM_NEW, PET_NEW, QUEST_NEW, RAID_NEW } from './sim_i18n.newlocales';
 import { localizeTalentTitle } from './talent_i18n';
@@ -97,6 +102,9 @@ const baseEnTable = {
   'error.bankTooFar': 'You are too far from the banker.',
   // The Rift Forge place gate (src/sim/rift/forge_gate.ts): both forge
   // operations refuse away from the Riftwright.
+  'log.riftwalk': 'You step out of the rift beside the Rift Forge.',
+  'error.riftwalkEquip': 'Equip the Band of Transcendence first.',
+  'error.riftwalkBlocked': 'You cannot return to the Rift Forge from here.',
   'error.riftForgeTooFar': 'You are too far from the Rift Forge.',
   // The purchase-mutex refusal ('Your bank has a purchase in progress.') is a
   // SERVER emit (server/bank_wire.ts) and lives in server_i18n.ts beside its
@@ -3236,6 +3244,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'groundPickup.amberfallSapBucketEnough': 'Llevas todos los cubos de savia que se volcaron.',
     'groundPickup.evergardenStatueRubbingDeny':
       'La estatua no ofrece nada a un transeúnte sin un propósito.',
+    'log.riftwalk': 'Sales de la brecha junto a la Forja del Risco.',
+    'error.riftwalkEquip': 'Equípate primero el Anillo de Trascendencia.',
+    'error.riftwalkBlocked': 'No puedes volver a la Forja del Risco desde aquí.',
     'error.riftForgeTooFar': 'Estás demasiado lejos de la Forja del Risco.',
     'groundPickup.bridgemereTollChestDeny':
       'El cofre de peaje está hundido en el lodo del pantano, y no te corresponde levantarlo.',
@@ -4715,6 +4726,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
       'Elige una preferencia de recolección antes de volver a intentarlo.',
     'error.corpseHarvestPriorityProtected': 'Aún no tienes permiso para recolectar ese cadáver.',
     'error.corpseHarvestReserved': 'Alguien más ya está cosechando ese cadáver.',
+    'log.riftwalk': 'Sales de la brecha junto a la Forja del Risco.',
+    'error.riftwalkEquip': 'Equípate primero el Anillo de Trascendencia.',
+    'error.riftwalkBlocked': 'No puedes volver a la Forja del Risco desde aquí.',
     'error.riftForgeTooFar': 'Estás demasiado lejos de la Forja del Risco.',
     'log.ridingLearned': 'Has aprendido a montar. Ahora puedes invocar y montar una montura.',
     'mechanic.riftArcaneDetonation': 'Detonación Arcana',
@@ -5944,6 +5958,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.gatheringGoalRecipeUnavailable': "Cette recette n'est pas disponible.",
     'groundPickup.amberfallSapBucketDeny':
       'Le seau à sève pend à son robinet, et le verger ne vous appartient pas.',
+    'log.riftwalk': 'Vous sortez de la faille à côté de la Forge de la Faille.',
+    'error.riftwalkEquip': "Équipez d'abord l'Anneau de Transcendance.",
+    'error.riftwalkBlocked': "Vous ne pouvez pas retourner à la Forge de la Faille d'ici.",
     'error.riftForgeTooFar': 'Vous êtes trop loin de la Forge de la Faille.',
     'groundPickup.bridgemereTollChestDeny':
       "Le coffre à péage est profondément enfoui dans la boue des marais et ce n'est pas à vous de le soulever.",
@@ -7553,6 +7570,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.corpseHarvestPriorityProtected':
       "Vous n'avez pas encore la permission de récolter ce cadavre.",
     'error.corpseHarvestReserved': "Quelqu'un d'autre est déjà en train de récolter ce cadavre.",
+    'log.riftwalk': 'Vous sortez de la faille à côté de la Forge de la Faille.',
+    'error.riftwalkEquip': "Équipez d'abord l'Anneau de Transcendance.",
+    'error.riftwalkBlocked': "Vous ne pouvez pas retourner à la Forge de la Faille d'ici.",
     'error.riftForgeTooFar': 'Vous êtes trop loin de la Forge de la Faille.',
     'log.ridingLearned':
       "Vous avez appris l'équitation. Vous pouvez désormais invoquer et monter une monture.",
@@ -9087,6 +9107,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.firebottleTooFar': 'Avvicinati a una capanna per darle fuoco.',
     'error.gatheringGoalQtyRange': 'Scegli una quantità obiettivo compresa tra 1 e 50.',
     'error.gatheringGoalCommissionUnavailable': 'Questo incarico non è più disponibile.',
+    'log.riftwalk': 'Esci dallo squarcio accanto alla Forgia del Varco.',
+    'error.riftwalkEquip': "Equipaggia prima l'Anello della Trascendenza.",
+    'error.riftwalkBlocked': 'Da qui non puoi tornare alla Forgia del Varco.',
     'error.riftForgeTooFar': 'Sei troppo lontano dalla Forgia del Varco.',
     'error.hutStillBurning': 'Questa capanna sta ancora bruciando.',
     'groundPickup.amberfallSapBucketDeny':
@@ -10550,6 +10573,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'groundPickup.bridgemereTollChestEnough': 'Du hast alle versunkenen Zolltruhen geborgen.',
     'groundPickup.evergardenStatueRubbingEnough':
       'Du hast von allen vier Schwestern einen Abrieb angefertigt.',
+    'log.riftwalk': 'Du trittst neben der Rift Forge aus dem Riss.',
+    'error.riftwalkEquip': 'Lege zuerst den Ring der Transzendenz an.',
+    'error.riftwalkBlocked': 'Von hier aus kannst du nicht zur Rift Forge zurückkehren.',
     'error.riftForgeTooFar': 'Du bist zu weit von der Rift Forge entfernt.',
     'groundPickup.evergardenStatueRubbingDeny':
       'Die Statue gibt einem ziellosen Wanderer nichts preis.',
@@ -11686,6 +11712,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.bankCannotAfford': '你无力支付该银行扩展费用。',
     'error.bankMaxSlots': '你的银行无法再扩展了。',
     'error.bankTooFar': '你距离银行家太远。',
+    'log.riftwalk': '你走出裂隙，来到裂隙熔炉旁。',
+    'error.riftwalkEquip': '请先装备超凡之戒。',
+    'error.riftwalkBlocked': '你无法从这里返回裂隙熔炉。',
     'error.riftForgeTooFar': '你离裂隙熔炉太远了。',
     'log.bankSlotsPurchased': '你购买了额外的银行栏位。',
     'error.bagSocketsFull': '你的所有背包栏位都已占用。',
@@ -12971,6 +13000,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.bankCannotAfford': '你無力支付該銀行擴充費用。',
     'error.bankMaxSlots': '你的銀行無法再擴充了。',
     'error.bankTooFar': '你距離銀行家太遠。',
+    'log.riftwalk': '你走出裂隙，來到裂隙熔爐旁。',
+    'error.riftwalkEquip': '請先裝備超凡之戒。',
+    'error.riftwalkBlocked': '你無法從這裡返回裂隙熔爐。',
     'error.riftForgeTooFar': '你離裂隙熔爐太遠了。',
     'log.bankSlotsPurchased': '你購買了額外的銀行欄位。',
     'error.bagSocketsFull': '你的所有背包欄位都已佔用。',
@@ -14264,6 +14296,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.bankCannotAfford': '그 은행 확장을 구매할 돈이 부족합니다.',
     'error.bankMaxSlots': '은행을 더 이상 확장할 수 없습니다.',
     'error.bankTooFar': '은행원과 너무 멀리 떨어져 있습니다.',
+    'log.riftwalk': '균열에서 나와 균열의 화로 옆에 섰습니다.',
+    'error.riftwalkEquip': '먼저 초월의 반지를 착용하십시오.',
+    'error.riftwalkBlocked': '여기서는 균열의 화로로 돌아갈 수 없습니다.',
     'error.riftForgeTooFar': '균열의 화로에서 너무 멀리 떨어져 있습니다.',
     'log.bankSlotsPurchased': '추가 은행 칸을 구매했습니다.',
     'error.bagSocketsFull': '모든 가방 칸이 사용 중입니다.',
@@ -15599,6 +15634,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.bankCannotAfford': 'その銀行拡張を購入するにはお金が足りません。',
     'error.bankMaxSlots': '銀行をこれ以上拡張できません。',
     'error.bankTooFar': '銀行員から遠すぎます。',
+    'log.riftwalk': '裂け目を抜け、リフトの炉のそばに出た。',
+    'error.riftwalkEquip': '先に超越の指輪を装備してください。',
+    'error.riftwalkBlocked': 'ここからはリフトの炉に戻れません。',
     'error.riftForgeTooFar': 'リフトの炉から離れすぎています。',
     'log.bankSlotsPurchased': '追加の銀行スロットを購入しました。',
     'error.bagSocketsFull': 'バッグスロットはすべて使用中です。',
@@ -17211,6 +17249,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'groundPickup.amberfallSapBucketEnough':
       'Você está carregando todos os baldes de seiva que viraram.',
     'groundPickup.barrowGraveOfferingEnough': 'Você reuniu todas as ofertas espalhadas.',
+    'log.riftwalk': 'Você sai da fenda ao lado da Forja do Rifte.',
+    'error.riftwalkEquip': 'Equipe primeiro o Anel da Transcendência.',
+    'error.riftwalkBlocked': 'Você não pode voltar à Forja do Rifte daqui.',
     'error.riftForgeTooFar': 'Você está longe demais da Forja do Rifte.',
     'groundPickup.fenwayMooringLineDeny':
       'O cabo cortado está bem preso, e ninguém pediu que você o puxasse.',
@@ -18363,6 +18404,9 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.bankCannotAfford': 'У вас недостаточно денег на это расширение банка.',
     'error.bankMaxSlots': 'Ваш банк больше нельзя расширить.',
     'error.bankTooFar': 'Вы слишком далеко от банкира.',
+    'log.riftwalk': 'Вы выходите из разлома рядом с горном разлома.',
+    'error.riftwalkEquip': 'Сначала наденьте Кольцо превосходства.',
+    'error.riftwalkBlocked': 'Отсюда нельзя вернуться к горну разлома.',
     'error.riftForgeTooFar': 'Вы слишком далеко от горна разлома.',
     'log.bankSlotsPurchased': 'Вы покупаете дополнительные ячейки банка.',
     'error.bagSocketsFull': 'Все ячейки для сумок заняты.',
@@ -26551,12 +26595,15 @@ const delveModuleNameToId = buildNameReverseMap(
 );
 
 function locItem(name: string): string {
+  if (name === BAND_OF_TRANSCENDENCE_NAME) return t('hudChrome.itemTooltip.bandOfTranscendence');
   const id = itemNameToId.get(name);
   return id ? tEntity({ kind: 'item', id, field: 'name' }) : name;
 }
 function locMob(name: string): string {
   const id = mobNameToId.get(name);
-  return id ? tEntity({ kind: 'mob', id, field: 'name' }) : name;
+  if (id) return tEntity({ kind: 'mob', id, field: 'name' });
+  // A ranked-rift boss's rift-only alias is no template name (rift_boss_alias_name.ts).
+  return riftBossAliasNameFromSource(name) ?? name;
 }
 function locAbility(name: string): string {
   const id = abilityNameToId.get(name);
@@ -27438,13 +27485,15 @@ export function localizeSimAuraName(name: string): string | null {
   if (trinketItemId) return tEntity({ kind: 'item', id: trinketItemId, field: 'name' });
   const namedAbilityId = ABILITY_NAMED_AURA_IDS[name];
   if (namedAbilityId) return tEntity({ kind: 'ability', id: namedAbilityId, field: 'name' });
+  if (name === ECHO_NAME) return t('hudChrome.itemProc.echoName');
   if (name === 'Condemnation') return t('hudChrome.warlock.doomLabel');
   if (name === 'Fate Threads') return t('hudChrome.warlock.fateThreadsLabel');
   if (name === 'Soul Fragments') return t('hudChrome.procOverlay.soulFragmentsMeter');
   const abilityId = WARLOCK_ABILITY_AURA_IDS[name];
   if (abilityId) return tEntity({ kind: 'ability', id: abilityId, field: 'name' });
   if (WARLOCK_TALENT_AURA_NAMES.has(name)) return localizeTalentTitle(name);
-  return null;
+  // The ranked-rift boss kits' bar, aura and combat-log names (rift_boss_kit_i18n.ts).
+  return localizeRiftKitName(name);
 }
 
 // A boss/mob "mechanic" name spliced into "{mob} unleashes {mechanic}!". Reuses the shared
@@ -29610,6 +29659,10 @@ function tRaidExtra(key: RaidExtraKey, params?: InterpolationValues): string {
   return interpolate(table[key] ?? RAID_EXTRA.en[key], params);
 }
 
+/** A whole "7 minutes" / "2 hours" wait from the treasure map refusals. */
+const simWaitText = (count: string, unit: string): string =>
+  durationText(Number(count) * (unit === 'hour' ? 3600 : 60));
+
 // factionCurrencyName's English (src/sim/factions.ts) -> the currency labels the
 // Currencies tab already renders, for the faction quartermaster refusal.
 const FACTION_CURRENCY_LABEL_KEYS: Record<string, TranslationKey> = {
@@ -30414,6 +30467,11 @@ const RULES: Rule[] = [
   // The Buried Hoard's own entry and clear lines (src/sim/rift/runs.ts, vault arm).
   { re: /^This hoard was dug up by another party\.$/, build: () => t('sim.rift.hoardNotYours') },
   { re: /^This hoard has already admitted five adventurers\.$/, build: () => t('sim.rift.hoardEntrantsFull') },
+  // The S-rank occupancy cap (src/sim/rift/roster_cap.ts, enforced in runs.ts enterRift).
+  {
+    re: /^This rift can hold only five adventurers at a time\.$/,
+    build: () => t('sim.rift.riftOccupancyFull'),
+  },
   {
     re: /^You climb down into (.+)\.$/,
     build: (m) => t('sim.rift.hoardEnter', { name: localizeRiftPlaceName(m[1]) ?? m[1] }),
@@ -30465,6 +30523,10 @@ const RULES: Rule[] = [
     build: (m) => t('sim.rift.levelGate', { level: m[1] }),
   },
   {
+    re: /^You cannot enter a rift while fighting other players\.$/,
+    build: () => t('sim.rift.pvpCombatEntry'),
+  },
+  {
     re: /^You cannot enter a rift while dead\.$/,
     build: () => t('sim.rift.deadEntry'),
   },
@@ -30506,6 +30568,41 @@ const RULES: Rule[] = [
     // A socket on a full band destroys its oldest gem; the line names it.
     re: /^Rift gem replaced for (.+): (.+) destroyed\.$/,
     build: (m) => t('sim.rift.forgeGemReplaced', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  // The Riftforged Band Forge success lines (src/sim/rift/riftforged_forge.ts).
+  {
+    re: /^Rift band forged: (.+)\.$/,
+    build: (m) => t('sim.rift.bandForged', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift gem inserted into (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemInserted', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift gem removed from (.+): (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemRemoved', { name: locItem(m[1]), gem: locItem(m[2]) }),
+  },
+  {
+    // The guard substitutes "Aki" for the rank, so it is not narrowed to C/B/A/S.
+    re: /^Rift band ranked up: (.+) is now rank (.+)\.$/,
+    build: (m) => t('sim.rift.bandRankUp', { name: locItem(m[1]), rank: m[2] }),
+  },
+  {
+    re: /^Rift gem transmuted: (.+) into (.+)\.$/,
+    build: (m) => t('sim.rift.bandGemTransmuted', { gem: locItem(m[1]), result: locItem(m[2]) }),
+  },
+  {
+    re: /^Rift pattern purchased: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternBought', { name: locItem(m[1]) }),
+  },
+  {
+    re: /^Rift transmute pattern learned: (.+)\.$/,
+    build: (m) => t('sim.rift.bandPatternLearned', { name: locItem(m[1]) }),
+  },
+  {
+    // The full-bags first-clear spoils delivery (src/sim/rift/rift_reward_delivery.ts).
+    re: /^Your bags were full, so the ravens carried your rift spoils to your mailbox\.$/,
+    build: () => t('sim.rift.spoilsMailed'),
   },
   // Boss lethal death-zone detonation lines (src/sim/mob/locomotion.ts). The sim
   // emits def.detonateText verbatim at zone expiry; match each exact string here and
@@ -30776,11 +30873,47 @@ const RULES: Rule[] = [
       });
     },
   },
+  // The treasure map refusals (src/sim/treasure_map_focus.ts).
+  {
+    re: /^You can switch to another treasure map in (\d+) (minute|hour)s?\.$/,
+    build: (m) => t('hudChrome.treasureMap.switchWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^You need to rest for (\d+) (minute|hour)s? before going on another treasure hunt\.$/,
+    build: (m) => t('hudChrome.treasureMap.restWait', { time: simWaitText(m[1], m[2]) }),
+  },
+  {
+    re: /^Your last buried hoard is still open\. Clear it, or wait (\d+) (minute|hour)s? for it to close, before following another map\.$/,
+    build: (m) => t('hudChrome.treasureMap.hoardOpenRefusal', { time: simWaitText(m[1], m[2]) }),
+  },
   {
     // Anchored on the sigil naming vocabulary so a future unrelated
     // "You need a X to buy Y." emit cannot be shadowed by this rule.
     re: /^You need a (.+ Sigil of the .+) to buy (.+)\.$/,
     build: (m) => tSim('error.sigilNeeded', { sigil: locItem(m[1]), name: locItem(m[2]) }),
+  },
+  // Cartographer's Ink refusals (src/sim/treasure_vault.ts useCartographersInk).
+  {
+    re: /^You no longer hold that treasure map\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapGone'),
+  },
+  {
+    re: /^Read the treasure map you want to redraw first\.$/,
+    build: () => t('hudChrome.treasureMap.inkNoMapRead'),
+  },
+  {
+    re: /^This map cannot be improved any further\.$/,
+    build: () => t('hudChrome.treasureMap.inkMapMaxed'),
+  },
+  {
+    re: /^Redrawing this map takes (\S+) (Cartographer's Ink)\.$/,
+    build: (m) => {
+      const inks = Number(m[1]);
+      return t('hudChrome.treasureMap.inkShort', {
+        inks: Number.isFinite(inks) ? formatNumber(inks, { maximumFractionDigits: 0 }) : m[1],
+        item: locItem(m[2]),
+      });
+    },
   },
   {
     re: /^All instances have been reset\.$/,
@@ -31276,8 +31409,12 @@ const RULES: Rule[] = [
 export function localizeSimText(text: string): string | null {
   const hearthstone = localizeHearthstoneText(text);
   if (hearthstone !== null) return hearthstone;
+  // The ranked-rift boss kits' yells and log lines (rift_boss_kit_i18n.ts).
+  const riftKit = localizeRiftKitText(text);
+  if (riftKit !== null) return riftKit;
   if (text === 'That material selection is no longer available.')
     return t('hudChrome.materialStackSelectionUnavailable');
+  if (text === HELPER_ENTRY_TEXT) return t('hudChrome.raidLockout.helperEntry');
   const traceReaction = localizeWorldQuestTraceReaction(text);
   if (traceReaction !== null) return traceReaction;
   const exactKey = EXACT[text];
@@ -31322,11 +31459,18 @@ export function localizeAuthoredYellSpeakerName(
   const freightSpeaker = worldQuestFreightSpeakerName(name, speakerKind, templateId);
   if (freightSpeaker !== null) return freightSpeaker;
   if (templateId && (speakerKind === 'mob' || speakerKind === 'npc')) {
+    // A ranked-rift boss yells under its rift-only alias, not its template name.
+    if (speakerKind === 'mob') {
+      const alias = riftBossAliasNameFor(templateId, name);
+      if (alias !== null) return alias;
+    }
     return tEntity({ kind: speakerKind, id: templateId, field: 'name' });
   }
   // Through the shared reverse map, not a fresh `find`: a bare find is FIRST-write
   // wins where the map is last-write wins, so on a colliding mob name the yell
   // speaker and the combat log used to disagree with each other.
   const id = mobNameToId.get(name);
-  return id ? tEntity({ kind: 'mob', id, field: 'name' }) : name;
+  if (id) return tEntity({ kind: 'mob', id, field: 'name' });
+  // A ranked-rift boss's alias is no template's name, so the reverse map cannot know it.
+  return riftBossAliasNameFromSource(name) ?? name;
 }

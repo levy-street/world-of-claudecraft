@@ -6,7 +6,9 @@
 // trinket drag and the bar share (hotbar.ts).
 import { describe, expect, it } from 'vitest';
 import { TRINKET_ITEMS, TRINKET_SPECS, trinketCooldownKey } from '../src/sim/content/trinkets';
+import { ITEMS } from '../src/sim/data';
 import type { ItemDef } from '../src/sim/types';
+import { isActionBarItem } from '../src/ui/hud/action_bar/action_bar_item_core';
 import {
   type ActionBarDeps,
   type ActionBarWorldInput,
@@ -94,7 +96,7 @@ function world(opts: {
   };
 }
 
-function trinketSlot(w: ActionBarWorldInput) {
+function trinketSlot(w: ActionBarWorldInput, item: ItemDef = TRINKET_ITEMS[ID] as ItemDef) {
   const view = createActionBarView(
     {
       slots: [
@@ -103,7 +105,7 @@ function trinketSlot(w: ActionBarWorldInput) {
           isAttack: () => false,
           hasAction: () => true,
           ability: () => null,
-          item: () => TRINKET_ITEMS[ID] as ItemDef,
+          item: () => item,
           keybindLabel: () => '1',
         },
       ],
@@ -167,5 +169,32 @@ describe('the shared hotbar drag payload', () => {
     expect(readHotbarDragData({ getData: () => '' }, yes, yes)).toBeNull();
     expect(readHotbarDragData({ getData: () => '{not json' }, yes, yes)).toBeNull();
     expect(readHotbarDragData(null, yes, yes)).toBeNull();
+  });
+});
+
+describe('Riftwalk shortcut', () => {
+  it('shows the spell icon and accepts only the worn S band, never a bag count', () => {
+    const item = ITEMS.riftforged_band;
+    expect(isActionBarItem(item)).toBe(true);
+    const w = world({ worn: null, inventory: [{ itemId: item.id, count: 1 }] });
+    expect(trinketSlot(w, item).usable).toBe(false);
+    w.player.equippedItems = { ring1: item.id };
+    w.player.equippedInstances = { ring1: { riftBand: { rank: 'A', gems: [] } } };
+    expect(trinketSlot(w, item).usable).toBe(false);
+    w.player.equippedInstances.ring1!.riftBand!.rank = 'S';
+    expect(trinketSlot(w, item)).toMatchObject({
+      usable: true,
+      count: '',
+      iconKey: 'item:riftwalk',
+    });
+    w.player.inCombat = true;
+    expect(trinketSlot(w, item).usable).toBe(false);
+    w.player.inCombat = false;
+    w.player.cooldowns = new Map([[item.id, 450]]);
+    expect(trinketSlot(w, item)).toMatchObject({
+      usable: false,
+      cooldownPercent: 50,
+      cooldownTotal: 900,
+    });
   });
 });

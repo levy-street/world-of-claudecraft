@@ -11,6 +11,7 @@ import type {
   PerfectingSwapRequest,
 } from '../sim/professions/perfecting_swap';
 import type { PlayerProfessionSkill, ProfessionRecipeRecord } from '../sim/professions/types';
+import type { BandProgress } from '../sim/rift/band_quest_data';
 import type { EquipSlot, ItemInstancePayload, StationDef } from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
 
@@ -35,7 +36,7 @@ export interface PlayerProfessionsView {
 
 /** Atomic crafting progression and identity mirror. `synced` is false only on
  * an online client that has not received its first cprof value yet. */
-export interface CraftingIdentityView {
+export interface CraftingIdentityView extends BandProgress {
   version: 1;
   synced: boolean;
   craftSkills: Readonly<Record<string, number>>;

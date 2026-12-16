@@ -50,6 +50,7 @@ const entrySource = `
   export { DEEDS, DEED_ORDER } from './src/sim/content/deeds.ts';
   export { FINAL_BOSS_DUNGEONS, FLAWLESS_TASKS } from './src/sim/deeds.ts';
   export { DEED_IMAGE_IDS } from './src/ui/deed_image_ids.ts';
+  export { deedPaintedArtId } from './src/ui/deed_borrowed_art.ts';
   export { RELIQUARY_PAGES } from './src/sim/content/reliquary.ts';
   export { MOUNTS } from './src/sim/content/mounts.ts';
   export { WEAPON_SKINS } from './src/sim/content/weapon_skins.ts';
@@ -148,6 +149,7 @@ const {
   DEEDS,
   DEED_ORDER,
   DEED_IMAGE_IDS,
+  deedPaintedArtId,
   RELIQUARY_PAGES,
   FINAL_BOSS_DUNGEONS,
   FLAWLESS_TASKS,
@@ -610,7 +612,11 @@ const deeds = DEED_ORDER.map((id) => DEEDS[id])
     feat: !!d.feat,
     ...(d.reward?.kind === 'title' ? { rewardTitle: d.reward.text } : {}),
     ...(d.reward?.kind === 'border' ? { rewardBorder: true } : {}),
-    ...(DEED_IMAGE_IDS.has(d.id) ? { crest: `/ui/deeds/${d.id}.webp` } : {}),
+    // A pending deed that borrows a painted lender's crest (src/ui/deed_borrowed_art.ts)
+    // shows that crest here too, as the Book of Deeds and the Reliquary do.
+    ...(deedPaintedArtId(d.id) !== null
+      ? { crest: `/ui/deeds/${deedPaintedArtId(d.id)}.webp` }
+      : {}),
   }));
 
 // The Reliquary catalog, spoiler-safe: page names, shelf, and relic display

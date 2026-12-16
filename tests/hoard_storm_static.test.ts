@@ -86,6 +86,9 @@ describe('Hoard Tempest static', () => {
     expect(chance).toHaveBeenCalled();
     expect(shove).not.toHaveBeenCalled();
     inst.vault = null;
+    // A ranked Ixavor is a kit boss whose melee never shoves
+    // (riftKitShoveSuppressed), so the control is a non-kit Ixavor.
+    boss.riftMechanicLimit = undefined;
     runMobSwingAffixes(sim.ctx, boss, sim.player, { dealt: 1, crit: false, rawDmg: 1 });
     expect(shove).toHaveBeenCalledWith(boss, sim.player, 9);
   });

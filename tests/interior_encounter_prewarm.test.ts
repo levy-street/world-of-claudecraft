@@ -7,6 +7,8 @@ import {
   encounterPrewarmForInterior,
   encounterPrewarmSpecForSets,
   INTERIOR_ENCOUNTER_PREWARM,
+  RIFT_ENCOUNTER_PREWARM,
+  riftEncounterPrewarmKey,
   unclaimedEncounterPrewarmSets,
 } from '../src/render/interior_encounter_prewarm';
 import { DUNGEONS } from '../src/sim/data';
@@ -58,6 +60,7 @@ describe('interior encounter prewarm spec', () => {
     expect([...ENCOUNTER_PREWARM_SETS].sort()).toEqual([
       'ignivarVisuals',
       'nythraxisGraveVisuals',
+      'riftNecroForms',
       'vaelShadeGhost',
       'varkhulVisuals',
       'wildheartToadForm',
@@ -89,7 +92,10 @@ describe('interior encounter prewarm spec', () => {
   it('claims every staged flag a row sets as a set, and nothing else', () => {
     const staged = new Set<string>();
     const flags = new Set<string>();
-    for (const spec of Object.values(INTERIOR_ENCOUNTER_PREWARM)) {
+    for (const spec of [
+      ...Object.values(INTERIOR_ENCOUNTER_PREWARM),
+      ...Object.values(RIFT_ENCOUNTER_PREWARM),
+    ]) {
       for (const [flag, on] of Object.entries(spec)) {
         flags.add(flag);
         if (on === true) staged.add(flag);
@@ -109,6 +115,24 @@ describe('interior encounter prewarm spec', () => {
     for (const [interior, row] of Object.entries(INTERIOR_ENCOUNTER_PREWARM)) {
       if (interior !== 'wildheart') expect(row.wildheartToadForm, interior).toBeUndefined();
     }
+  });
+
+  it("links Ossenth's skeleton rig and Grave Shade when his rift boss floor is built", () => {
+    // Procedural rift floors have no authored interior: the row is keyed by
+    // the boss template and reached as rift:<templateId>.
+    expect(riftEncounterPrewarmKey('rift_boss_necro')).toBe('rift:rift_boss_necro');
+    expect(encounterPrewarmForInterior('rift:rift_boss_necro')).toEqual({ riftNecroForms: true });
+    expect(riftEncounterPrewarmKey('rift_boss_storm')).toBeNull();
+    expect(riftEncounterPrewarmKey(undefined)).toBeNull();
+    expect(encounterPrewarmForInterior('rift:rift_boss_storm')).toBeNull();
+    for (const row of Object.values(INTERIOR_ENCOUNTER_PREWARM)) {
+      expect(row.riftNecroForms).toBeUndefined();
+    }
+    const pass = readSource('../src/render/interior_encounter_prewarm_pass.ts');
+    expect(pass).toContain('RIFT_KIT_AURA.skeleton');
+    expect(pass).toContain('buildRiftMob(RIFT_GRAVE_SHADE_ID)');
+    const renderer = readSource('../src/render/renderer.ts');
+    expect(renderer).toContain('encounterPrewarm.startRiftEncounterPrewarm(');
   });
 
   it('warms the Ignivar mechanic visuals in the Crucible arena, without the Varkhul set', () => {
@@ -183,7 +207,8 @@ describe('interior encounter prewarm spec', () => {
     // The mark draws the spirit veil, one program family the boot manifest
     // links for every rig, so warming class rigs or live bodies in the crypt
     // would link nothing new; neither the catalog nor the live arm may return.
-    // The pass builds Varkhul, a Fog Shade and the Toad Hex form.
+    // The pass builds Varkhul, a Fog Shade, a Grave Shade, and one polymorph
+    // slot form helper (the Toad Hex and Ossenth's skeleton).
     const pass = readSource('../src/render/interior_encounter_prewarm_pass.ts');
     for (const gone of [
       'setSoulRend',
@@ -194,8 +219,8 @@ describe('interior encounter prewarm spec', () => {
     ]) {
       expect(pass, gone).not.toContain(gone);
     }
-    expect(pass.match(/createCharacterVisual\(/g)).toHaveLength(3);
-    expect(pass.match(/prewarmEntity\(/g)).toHaveLength(3);
+    expect(pass.match(/createCharacterVisual\(/g)).toHaveLength(4);
+    expect(pass.match(/prewarmEntity\(/g)).toHaveLength(4);
     expect(pass).toContain("host.prewarmEntity('mob', template.id");
     const spec = readSource('../src/render/interior_encounter_prewarm.ts');
     expect(spec).not.toMatch(/soulRend/);

@@ -521,19 +521,16 @@ describe('paperdollDropAction Masterwrought counted-family mirror', () => {
     ).toBe('equip');
   });
 
-  it('names the LEGENDARY reason when the worn copy rolled legendary on an epic def', () => {
+  it('lets a second legendary-effective piece in beside a worn legendary roll', () => {
     // The worn band's def is epic; only its instance payload makes it
-    // legendary-effective, which is exactly what the instances argument exists
-    // to carry into the mirror.
+    // legendary-effective. Since the legendary sub-cap equals the equip cap,
+    // that payload no longer blocks a second legendary piece.
     const equipment = { ring1: MW_BAND };
-    expect(paperdollDropAction(ITEMS[MW_SIGNET], 'ring2', 'warrior', 20, null, equipment)).toBe(
-      'equip',
-    );
     expect(
       paperdollDropAction(ITEMS[MW_SIGNET], 'ring2', 'warrior', 20, null, equipment, {
         ring1: { rolled: { quality: 'legendary' } },
       }),
-    ).toBe('blockedMasterwroughtLegendary');
+    ).toBe('equip');
   });
 
   it('lets a plain flagged piece in beside a worn legendary one', () => {
@@ -550,11 +547,10 @@ describe('paperdollDropAction Masterwrought counted-family mirror', () => {
     ).toBe('equip');
   });
 
-  it('predicts the consumed copy off the bags, reading the HIGHEST-index unit', () => {
-    // The dragged band's def is epic, so nothing about it is legendary until a
-    // carried unit says so. Which unit is not the player's choice: the sim
-    // consumes the highest-index matching stack, so the mirror must read that
-    // one and no other, whichever stack the drag happened to start from.
+  it('never blocks a carried legendary unit beside a worn legend, whichever unit is lifted', () => {
+    // The consumed-unit prediction still feeds the counted rule (the unique
+    // mirror pins its direction pair); with two legends allowed, every
+    // ordering and every named cell answers the same legal verdict.
     const worn = { ring1: MW_SIGNET };
     const legendaryUnit = {
       itemId: MW_BAND,
@@ -562,54 +558,16 @@ describe('paperdollDropAction Masterwrought counted-family mirror', () => {
       instance: { rolled: { quality: 'legendary' } },
     };
     const plainUnit = { itemId: MW_BAND, count: 1 };
-    expect(paperdollDropAction(ITEMS[MW_BAND], 'ring2', 'warrior', 20, null, worn, {}, [])).toBe(
-      'equip',
-    );
-    expect(
-      paperdollDropAction(ITEMS[MW_BAND], 'ring2', 'warrior', 20, null, worn, {}, [
-        plainUnit,
-        legendaryUnit,
-      ]),
-    ).toBe('blockedMasterwroughtLegendary');
-    // The same two units the other way round: the legendary one is no longer
-    // the copy an id-only equip would lift, so the drop is legal again. This is
-    // the assertion that fails if the mirror ever reads "any matching unit".
-    expect(
-      paperdollDropAction(ITEMS[MW_BAND], 'ring2', 'warrior', 20, null, worn, {}, [
-        legendaryUnit,
-        plainUnit,
-      ]),
-    ).toBe('equip');
-    // And a drag NAMING a cell flips both verdicts (the slotIndex peek, the
-    // sub-cap's twin of the unique-mirror direction pair): the named
-    // lower-index legendary copy blocks, the named plain copy equips even with
-    // the legendary one sitting at the higher index.
-    expect(
-      paperdollDropAction(
-        ITEMS[MW_BAND],
-        'ring2',
-        'warrior',
-        20,
-        null,
-        worn,
-        {},
-        [legendaryUnit, plainUnit],
-        0,
-      ),
-    ).toBe('blockedMasterwroughtLegendary');
-    expect(
-      paperdollDropAction(
-        ITEMS[MW_BAND],
-        'ring2',
-        'warrior',
-        20,
-        null,
-        worn,
-        {},
-        [plainUnit, legendaryUnit],
-        0,
-      ),
-    ).toBe('equip');
+    for (const bags of [
+      [plainUnit, legendaryUnit],
+      [legendaryUnit, plainUnit],
+    ]) {
+      for (const named of [undefined, 0, 1]) {
+        expect(
+          paperdollDropAction(ITEMS[MW_BAND], 'ring2', 'warrior', 20, null, worn, {}, bags, named),
+        ).toBe('equip');
+      }
+    }
   });
 
   it('agrees with the sim on a refused third piece (the authority check)', () => {
@@ -637,10 +595,9 @@ describe('paperdollDropAction Masterwrought counted-family mirror', () => {
   });
 
   it('agrees with the sim when only the highest-index bag copy is legendary', () => {
-    // The case the mirror could only get right by predicting the consumed unit:
-    // the bags hold two copies of ONE flagged id and only the top one rolled
-    // legendary, so the equip is refused even though the player may well have
-    // dragged the plain copy. Both sides must reach that same verdict.
+    // Two copies of ONE flagged id, only the top one rolled legendary, beside
+    // a worn legendary signet: both the mirror and the sim let the top
+    // (legendary) unit in, and the worn payload proves which unit was lifted.
     const sim = new Sim({ seed: 12, playerClass: 'warrior', noPlayer: true }) as Sim &
       Record<string, any>;
     const pid = sim.addPlayer('warrior', 'Ward');
@@ -668,12 +625,13 @@ describe('paperdollDropAction Masterwrought counted-family mirror', () => {
         meta.equipmentInstance,
         meta.inventory,
       ),
-    ).toBe('blockedMasterwroughtLegendary');
+    ).toBe('equip');
     sim.equipItemToSlot(MW_BAND, 'ring2', pid);
-    expect(equipmentOf(sim, pid).ring2).toBeUndefined();
+    expect(equipmentOf(sim, pid).ring2).toBe(MW_BAND);
+    expect(meta.equipmentInstance?.ring2?.rolled?.quality).toBe('legendary');
     const refusals: string[] = [];
     for (const ev of sim.tick()) if (ev.type === 'error') refusals.push(ev.text);
-    expect(refusals).toContain('You can only equip one legendary Masterwrought item.');
+    expect(refusals).toEqual([]);
   });
 
   it('agrees with the sim when the drag NAMES the plain lower-index copy (the slotIndex arm)', () => {

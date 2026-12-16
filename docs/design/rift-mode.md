@@ -60,6 +60,22 @@ through the spawn-time stat transform in `rift/ranks.ts`, the rank mechanic
 budget (C=1 .. S=4 of a boss's `rankMechanics` kit), and the hazard gate.
 Rifts are group content at every rank including C.
 
+The length of the descent is capped at every rank: no rift runs more floors
+than `RIFT_FLOOR_CAP` (`rift/ranks.ts`), however long its seed rolled (the
+2-floor citadel and the 1-room Buried Hoard keep their own lengths). The cap
+shortens the run, not the
+payout: the lockpick cache still pays on the length the seed rolled
+(`riftRolledFloorCount`, `riftCacheCopper`).
+
+Every rank is capped at five players inside a run at once
+(`rift/roster_cap.ts`, enforced at `enterRift`): the whole ladder is solved
+against a five-player group, so a raid walking in would halve the intended
+difficulty. The cap counts players present on the live floor plus dead members:
+a living member who steps out frees the slot, while a released ghost keeps
+theirs, so the corpse run is never locked out and a raid cannot swap in a fresh
+player per death. The Buried Hoard keeps its own five-entrant reward
+roster cap (`rift/hoard_party.ts`). Pinned by `tests/rift_occupancy_cap.test.ts`.
+
 The ladder is calibrated onto the v0.30 dungeon ladder: C is a normal dungeon
 (normal Gravewyrm Sanctum's own line), B is the heroic five-man line at 1.0x, A
 is 1.2x heroic, S is 1.33x heroic. Health and damage are split by mob class
@@ -98,7 +114,15 @@ rule that no untrusted remote URL enters entity wire data.
 
 ## Progression
 
-First-clear loot includes a class-appropriate non-fungible Riftbound band, Rift
+**New bands are the Riftforged Band** (`docs/design/riftforged-band.md`): Maelis
+awards a Core for each ranked race quest. Forge the first with a crafted Band Frame
+and each later Core with a matching Setting. The first-clear Riftbound band
+drop described below is retired; what follows is the LEGACY band, kept because the
+three `riftbound_band_of_*` shells still load, work and take the three A-rank
+secondary gems. The first-clear rewards now follow the Riftforged spec's "Rift
+rewards" table, not the essence and gem slots named here.
+
+Legacy: first-clear loot included a class-appropriate non-fungible Riftbound band, Rift
 Essence, and (on A and S clears) one Rift gem per winner. The band's static
 ItemDef is a stat-free shell; the copy's `rift` payload records the clear's
 rank, its essence upgrades, and its socketed gems, and `src/sim/rift/band_ladder.ts`

@@ -21,7 +21,7 @@ describe('Crucible professions public reference', () => {
     const html = render();
     expect(html).toContain('3 Cores of the Last Flame');
     expect(html).toContain('item level 35');
-    expect(html).toContain('item level 38');
+    expect(html).toContain('item level 41');
     expect(html).toContain('chest, waist, and feet');
     expect(html).toContain('one core');
     expect(html).toContain('no cooldown');

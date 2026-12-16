@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Yarık Halkaları',
-    desc: "Kişisel Yarık halkaları: dereceli bir Yarık'ın ilk tamamlamasını kazanan gruptaki her şampiyon için basılır. Bir karakter yalnızca kendisininkini taşıyabilir.",
+    desc: 'İlk Yarık yarışlarının Yarık halkaları. Bu halkalar artık basılmıyor; sayfa, onları saklayan şampiyonları onurlandırır.',
   },
   conquerors_ignivar: {
     name: 'Son Pınar Potası',

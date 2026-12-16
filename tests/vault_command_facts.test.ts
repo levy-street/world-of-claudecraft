@@ -193,7 +193,7 @@ describe('actual vault command facts equal the old complete-book oracle', () => 
     },
     15000,
   );
-  it('never clones the grown 118000-source vault and reads no unrelated source rows during scoped dispatch', () => {
+  it('never clones the grown 169000-source vault and reads no unrelated source rows during scoped dispatch', () => {
     const { sim, meta, pid } = vaultCommandFixture(true);
     const reads = new Map<string, number>();
     let active = false;
@@ -292,7 +292,7 @@ describe('actual vault command facts equal the old complete-book oracle', () => 
     expect(sweep.reads.size).toBe(112);
     for (const count of sweep.reads.values()) expect(count).toBe(999);
     expect(meta.inventory).toEqual([]);
-  }, 30000);
+  }, 60000); // 169 materials x 1000 sources since the Rift Forge currency joined
 
   it('leaves immutable receipt data detached from later source and payload mutations', () => {
     const { sim, meta, pid } = vaultCommandFixture();

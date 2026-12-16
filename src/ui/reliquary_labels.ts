@@ -191,7 +191,6 @@ function riftRankLabel(rank: string): string | null {
 const ACTIVITY_SOURCE_KEYS: Readonly<Record<string, TranslationKey>> = {
   corpse_harvest: 'hudChrome.reliquary.sourceActivityCorpseHarvest',
   masterwork_craft: 'hudChrome.reliquary.sourceActivityMasterworkCraft',
-  rift_first_clear: 'hudChrome.reliquary.sourceActivityRiftFirstClear',
   buried_hoard: 'hudChrome.reliquary.sourceActivityBuriedHoard',
   referral_cards: 'referralCards.title',
   lantern_hall_quartermaster: 'hudChrome.reliquary.sourceActivityLanternHall',

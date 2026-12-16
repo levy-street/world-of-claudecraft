@@ -133,11 +133,14 @@ describe('/dev ignivarraid', () => {
     expect(sim.player.auras.some((aura) => aura.id === IGNIVAR_FORGE_CHAINS_AURA_ID)).toBe(true);
   });
 
-  it('preserves a live Normal dev claim when Heroic entry is locked', () => {
+  it('lets a tester locked to Heroic switch the live claim to Heroic as a helper', () => {
+    // A held lockout no longer refuses entry (loot/locked_helper_loot.ts): the
+    // locked player comes in as a helper, so the switch runs exactly as it does
+    // for an unlocked tester, on the same claim with a fresh Heroic boss.
     const sim = devSim();
     sim.chat('/dev dungeon ignivar_raid_arena normal');
-    const normalInstance = sim.instances.find(
-      (instance) => instance.dungeonId === 'ignivar_raid_arena' && instance.partyKey !== null,
+    const instance = sim.instances.find(
+      (slot) => slot.dungeonId === 'ignivar_raid_arena' && slot.partyKey !== null,
     );
     const normalBoss = [...sim.entities.values()].find(
       (entity) => entity.templateId === IGNIVAR_BOSS_ID,
@@ -148,8 +151,17 @@ describe('/dev ignivarraid', () => {
 
     sim.chat('/dev dungeon ignivar_raid_arena heroic');
 
-    expect(normalInstance?.difficulty).toBe('normal');
-    expect(sim.entities.get(normalBoss?.id ?? -1)).toBe(normalBoss);
+    const claims = sim.instances.filter(
+      (slot) => slot.dungeonId === 'ignivar_raid_arena' && slot.partyKey !== null,
+    );
+    expect(claims).toEqual([instance]);
+    expect(instance?.difficulty).toBe('heroic');
+    expect(sim.entities.get(normalBoss?.id ?? -1)).toBeUndefined();
+    const heroicBoss = [...sim.entities.values()].find(
+      (entity) => entity.templateId === IGNIVAR_BOSS_ID,
+    );
+    expect(heroicBoss).toBeDefined();
+    expect(heroicBoss).not.toBe(normalBoss);
   });
 
   it('pairs the solo tester with a nearby bot for an interactive Heroic chain check', () => {

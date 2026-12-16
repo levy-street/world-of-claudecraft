@@ -205,20 +205,19 @@ describe('open dungeon expeditions through the real Sim', () => {
     expect(sim.partyOf(helper)).toBeNull();
   });
 
-  it('rejects an incompatible heroic lockout both when applying and after acceptance', () => {
+  it('admits a heroic-locked recruit as a loot-less helper when applying and travelling', () => {
+    // A held heroic lockout no longer bars the door (loot/locked_helper_loot.ts):
+    // the shared door preflight admits the locked recruit, who travels in as a
+    // helper and is kept off the loot at the kill instead.
     const ctx = setup(true);
-    const { sim, leader, helper, listing, claim } = ctx;
-    const key = heroicLockoutId(claim.dungeonId);
-    sim.players.get(helper)!.raidLockouts.set(key, 999999999);
-    sim.dungeonFinderExpeditionApply(listing.id, 'dps', helper);
-    expect(sim.dungeonFinderInfoFor(helper)?.myApplication).toBeNull();
-    sim.players.get(helper)!.raidLockouts.delete(key);
+    const { sim, leader, helper, claim } = ctx;
+    sim.players.get(helper)!.raidLockouts.set(heroicLockoutId(claim.dungeonId), 999999999);
     acceptHelper(ctx);
-    sim.players.get(helper)!.raidLockouts.set(key, 999999999);
-    const position = { ...sim.entities.get(helper)!.pos };
     sim.dungeonFinderExpeditionTravel(helper);
-    expect(sim.entities.get(helper)!.pos).toEqual(position);
-    expect(claim.enteredBy.has(helper)).toBe(false);
+    const errors = sim.tick().filter((event) => event.type === 'error' && event.pid === helper);
+    expect(errors).toEqual([]);
+    expect(sim.instanceClaimIdAt(sim.entities.get(helper)!.pos)).toBe(claim.exitId);
+    expect(claim.enteredBy.has(helper)).toBe(true);
     expect(sim.partyOf(helper)?.leader).toBe(leader);
   });
 

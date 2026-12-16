@@ -33,7 +33,8 @@ export const hudChromeStrings = {
     delveTravel:
       'Enter at the delve entrance. Choose your tier at the local board; automatic matchmaking is not available.',
     dungeonTravel: 'Explore the encounters below, then choose a group or travel to the entrance.',
-    raidTravel: 'Gather your raid, review the encounters and check your lockout before entering.',
+    raidTravel:
+      'Gather your raid, review the encounters and check your loot lockout before entering.',
     soloTravel: 'A solo adventure. Travel to the entrance to begin.',
     browseOnly: 'Travel to entrance',
     findGroup: 'Find a group',
@@ -325,6 +326,60 @@ export const hudChromeStrings = {
     promptStrikeLantern: 'STRIKE THE LANTERN now, {seconds}s',
     promptLanternOut: 'The lantern is out, {seconds}s: hit it with your own weapon',
     promptCloserEffigy: 'Get within reach of the Straw Foreman, {yards} yards out',
+  },
+  // The EXTRA ACTION button (src/ui/hud/extra_action/): the one big button a fight hands a
+  // player for one job. The action NAMES ride the encounter's own catalog (the Purify row
+  // is sim.rift.kit.name.purify), so only the chrome and the per-action rule live here.
+  // Every wordy value carries its five non-Latin fills in the same change (M16).
+  extraAction: {
+    // The button's group name, and the cast bar's fallback when an extra action channel
+    // cannot tell which action it is (only reachable once a second action exists).
+    label: 'Extra Action',
+    // Per-action hover card, keyed by EXTRA_ACTIONS id. Written from the live rule:
+    // extra_action_run.ts (the channel, its refusals) and rift_boss_kit/tide.ts (what a
+    // purify removes and what the rupture does). {seconds} is the def's channelSec.
+    tooltip: {
+      rift_purify:
+        'Channel for {seconds} sec to empty your Abyssal Corruption bar, whenever you choose (it needs at least {purifyMin}). The washed-out corruption pools where you stand for {poolSec} sec and harms and corrupts anyone in it, so pick your spot. While you channel you cannot attack or cast, and moving or being stunned breaks it. The bar fills on its own all fight, faster in a pool; once it is full it stays full and ruptures inside you every {rupturePulse} sec until you Purify.',
+      // rift_boss_kit/frost.ts passHeart / throwHeartAlone: an ally, else an echo, else him.
+      rift_heart_pass:
+        'Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.',
+      // rift_boss_kit/necro.ts boneClaw / boneWall / boneBurst.
+      rift_bone_claw:
+        "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
+      rift_bone_wall:
+        "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
+      rift_bone_burst:
+        'Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.',
+      // rift_boss_kit/ember.ts dischargeHeat; the meter is the Forge Heat aura.
+      rift_heat_discharge:
+        'Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second.',
+    },
+  },
+  // Ossenth's skeleton form (src/ui/hud/vehicle/bone_form_action_bar_controller.ts): the
+  // bar that replaces the action bars while the player is a skeleton.
+  boneForm: {
+    title: 'Skeleton Form',
+    remaining: 'Flesh returns in {seconds} sec',
+  },
+  // Durgan Riftsunder's forced duel (src/ui/hud/rift/rift_duel_view.ts): the frame both
+  // duelists (and, compact, the rest of the room) read while the bout runs. Its title is
+  // the challenge's own name (sim.rift.kit.name.duel).
+  riftDuel: {
+    countdown: 'Fight in {seconds}',
+    // The call that opens the fight, shown for a moment after the countdown.
+    fight: 'Fight!',
+    timer: '{seconds} sec',
+    winner: '{name} wins!',
+    winnerYou: 'You win!',
+    draw: 'A draw!',
+    // Either duelist did not fight (rules.ts duelFought): the view's 'collusion' verdict.
+    thrown: 'Thrown duel! Both Humbled',
+    // Under the bars for the two duelists only, while the bout is undecided.
+    // {seconds} is the fight clock, {heal} the share of health both get back.
+    hint: "Win the duel or outdamage your rival in {seconds} sec, and keep using your abilities: if either of you stands idle, you are both Humbled and Durgan grows stronger. The winner gains Champion's Fury. Both heal {heal}% when it ends.",
+    // Each stamina bar's accessible name (the bar is a meter; the numbers are not drawn).
+    staminaAria: '{name}: {value} of {max} stamina',
   },
   vehicle: {
     title: 'North Watch Cannon',
@@ -1578,6 +1633,8 @@ export const hudChromeStrings = {
     nextTipQuestLog: 'Open your Quest Log ({key}) to find your next task nearby.',
     nextTipMap: 'Check the World Map ({key}) to see where quests are waiting.',
     nextTipSocial: 'Open Social ({key}) to find a group for tougher fights.',
+    nextTipChat:
+      'Press {key} to chat. Start a message with /p for your party or /general for General.',
   },
   // The Proving Shore movement bootcamp (src/ui/bootcamp.ts): the coachmark
   // that meets a fresh arrival at the Gauntlet and walks them through it in
@@ -2070,7 +2127,7 @@ export const hudChromeStrings = {
   // accessible label, the "all ready" line, and the unlock-countdown templates
   // (digits run through formatNumber; the units reorder per locale).
   raidLockout: {
-    title: 'Raid Lockouts',
+    title: 'Raid Loot Lockouts',
     allReady: 'All raids ready',
     daysHours: '{d}d {h}h',
     hoursMinutes: '{h}h {m}m',
@@ -2084,6 +2141,11 @@ export const hudChromeStrings = {
     // Entry-denied toast for a heroic daily lockout when no live countdown is
     // mirrored yet ({name} = dungeon name).
     heroicLocked: 'You are locked to Heroic {name}.',
+    // Entering a run you already hold the lockout for: you help and share the gold,
+    // but roll on no item
+    // (src/sim/loot/locked_helper_loot.ts HELPER_ENTRY_TEXT).
+    helperEntry:
+      "You already hold this run's loot lockout: you can help and share the gold, but you will not roll on items.",
   },
   // The practice DPS tracker (src/ui/hud/practice/): the compact readout that
   // appears while the player targets or hits a training dummy. It reads the
@@ -2530,6 +2592,12 @@ export const hudChromeStrings = {
     // Discord is a brand name; it stays identical across locales.
     discord: 'Discord',
     bgFlag: 'Battleground Flag Action',
+    // The encounter-granted Extra Action Button (src/ui/hud/extra_action/). Wordy
+    // (M16): the five non-Latin fills land in the same change.
+    extraAction: 'Extra Action Button',
+    // The second and third buttons of an encounter-granted bar (a skeleton form).
+    extraAction2: 'Extra Action Button 2',
+    extraAction3: 'Extra Action Button 3',
     // The friendly half of the `hud` catalog's existing `nameplates` row: that
     // key (V) hides every mob nameplate, this one (Ctrl+V) hides only the
     // friendly ones and leaves the enemies you are fighting alone.
@@ -4150,12 +4218,28 @@ export const hudChromeStrings = {
     upgradeNote:
       "Redrawing it as a {rarity} map takes {inks} Cartographer's Ink (you hold {held}). The faction quartermasters sell it.",
     upgradeMaxed: 'No cartographer could better this map.',
+    // Which map is followed and how long until another may be (tooltip, parchment,
+    // and the sim's refusals through sim_i18n.ts). {time} is "7 minutes" or alike.
+    followed: 'You are following this map. Its X lies in {zone}.',
+    setAside: 'You set this map aside. Its X still lies in {zone}.',
+    switchWait: 'You can switch to another treasure map in {time}.',
+    restWait: 'You need to rest for {time} before going on another treasure hunt.',
+    hoardOpenRefusal:
+      'Your last buried hoard is still open. Clear it, or wait {time} for it to close, before following another map.',
+    openHoardWait: 'Your last buried hoard is still open. It closes within {time}.',
     inkPickerTitle: "Use Cartographer's Ink on which map?",
     inkPickerHeld: "You hold {held} Cartographer's Ink.",
     inkPickerRead: 'Being followed: its X lies in {zone}. The X stays put.',
     inkPickerUnread: 'Unread ({count} held)',
+    inkPickerSetAside: 'Set aside ({count} held). The redrawn map does not keep this X.',
     inkPickerCost: 'Redraw to {rarity}: {inks} ink',
     inkPickerCancel: 'Cancel',
+    // useCartographersInk's refusals (src/sim/treasure_vault.ts, through
+    // sim_i18n.ts). {item} is the ink's own localized item name.
+    inkMapGone: 'You no longer hold that treasure map.',
+    inkNoMapRead: 'Read the treasure map you want to redraw first.',
+    inkMapMaxed: 'This map cannot be improved any further.',
+    inkShort: 'Redrawing this map takes {inks} {item}.',
     rarity: {
       common: 'Common',
       rare: 'Rare',
@@ -4171,6 +4255,7 @@ export const hudChromeStrings = {
     delveMark: 'Delve Mark',
     wocToken: 'WoC Token',
     heroicMarkNote: 'Heroic dungeons . spend at the heroic quartermaster',
+    lanternSealNote: "Lantern Hall's weekly contracts . spend at the guild quartermaster",
     // Every Honor source a player can reach, the day's Honor world quests
     // included (src/sim/world_quest_honor_slots.ts).
     honorNote: 'Battlegrounds, the arena, and world quests',
@@ -4391,6 +4476,26 @@ export const hudChromeStrings = {
   tips: {
     joinChannels: 'Tip: type /join world or /join lfg to chat with players across the world.',
   },
+  // New-player chat channel teaching (src/ui/hud/chat/chat_channel_hints_core.ts).
+  // The slash commands (/p, /1, /gu, /s, /channels) stay literal in every
+  // locale: they are what the player types. joinedParty, joinedGuild and firstSay
+  // show at most once per device; switched/switchedSay answer a bare channel
+  // command ("/p" with no message); channelsTitle/channelsRow are the /channels
+  // listing, one row per channel ({channel} is the localized channel name);
+  // channelsRowJoin is the row for an opt-in channel ({join} is "/join world").
+  chatHints: {
+    joinedParty:
+      'You joined a party. Start a message with /p, or use the Party chat tab, to talk to your group.',
+    joinedGuild: 'You joined a guild. Start a message with /gu to talk to your guild.',
+    firstSay:
+      'Tip: plain messages go to Say, which only nearby players see. Start with /general to talk in General or /p to talk to your party. Type /channels for the full list.',
+    switched: 'Now talking in {channel}. Type /s to go back to Say.',
+    switchedSay: 'Now talking in Say (nearby players only).',
+    channelsTitle: 'Chat channels: start a message with the command, or pick a chat tab.',
+    channelsRow: '{channel}: {command}',
+    channelsRowJoin: '{channel}: {join}, then {command}',
+    cannotSwitch: "You can't talk in {channel} chat right now.",
+  },
   // Item-set (tier set) tooltip block. The set name and per-tier bonus text come
   // from content/item_sets.ts via entity_i18n; these two are the surrounding
   // chrome, with `name`/`bonus` spliced in already-localized.
@@ -4446,6 +4551,8 @@ export const hudChromeStrings = {
   // the ItemDef.weaponProcs data (see src/ui/weapon_proc_view.ts). One trigger
   // line wraps the joined effect fragments below it.
   itemProc: {
+    echoName: 'Echo of Grace',
+    echo: '{name} stores {percent}% of the health you restore in combat, up to {cap}. Every {interval} sec, it heals whoever has the lowest health percentage within {range} yards in your party or raid, including you. Unused healing stays stored. It cannot critically heal or trigger other effects. Leaving combat, dying or unequipping the mace clears it.',
     onMeleeHit: 'Chance on hit ({chance}%): {effect}',
     onSpellDamage: 'Chance on your damaging spells ({chance}%): {effect}',
     onHeal: 'Chance on your heals ({chance}%): {effect}',
@@ -5312,7 +5419,7 @@ export const hudChromeStrings = {
     resetLoot: 'You cannot reset instances while loot remains inside.',
     resetConfirmTitle: 'Reset All Instances?',
     resetConfirmBody:
-      'This abandons your empty instances so the next run starts fresh at your selected difficulty. Lockouts are not changed. Anyone still inside, or unclaimed loot, will prevent the reset.',
+      'This abandons your empty instances so the next run starts fresh at your selected difficulty. Loot lockouts are not changed. Anyone still inside, or unclaimed loot, will prevent the reset.',
     resetConfirm: 'Reset Instances',
     resetCooldown: 'Instances can only be reset once every 5 minutes.',
     resetAlreadyFresh:
@@ -5840,6 +5947,8 @@ export const hudChromeStrings = {
     },
   },
   auraEffect: {
+    voidsong_echo:
+      '{value} of {cap} healing stored. Every {interval} sec, heals you or the party or raid member with the lowest health percentage within {range} yards.',
     // Gourdlight Eve's encounter auras (src/ui/gourdlight_aura_effect.ts).
     gourdlight: {
       thatchbound:
@@ -5881,6 +5990,33 @@ export const hudChromeStrings = {
       brokenVoice: 'Her voice is broken: she takes {pct}% more damage until this ends.',
       spentVoice:
         'You cannot sound another moon tile until another player sounds the next correct note. Stepping onto a tile while this lasts does not reset the answer or hurt you. Cannot be dispelled. Removed when you are the only living player in your instance or the Score ends.',
+    },
+    // The ranked-rift boss kit auras (src/ui/rift_kit_aura_effect.ts). Every number is the
+    // kit tuning the sim reads (content/rift/rift_boss_kit_tuning.ts RIFT_KIT_TUNING).
+    riftKit: {
+      corruption:
+        'When the bar fills it ruptures inside you and stays full, tearing at you every {pulse} sec until you are cleansed. Press Purify on the Extra Action Button and hold still for {channel} sec to wash it away.',
+      tether:
+        'Lightning links you to another target: you move {pct}% slower. Get at least {yards} yd apart to snap the link, or when it ends it overloads and strikes you both.',
+      champion: 'You won the challenge: your damage against the rift boss is increased by {pct}%.',
+      humbled:
+        'The challenge was thrown: damage Durgan deals to you is increased by {pct}% for {seconds} sec.',
+      scorn:
+        'A thrown duel fed his contempt: all damage Durgan deals is increased by {pct}% for the rest of the fight. Each thrown duel adds {per}%, up to {max}%.',
+      riftFury:
+        'The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.',
+      riftFuryMax:
+        'The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.',
+      frozenHeart:
+        'A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.',
+      skeleton:
+        'You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).',
+      skeletonDivide:
+        'Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.',
+      boneWall: 'A wall of bone absorbs the damage you take.',
+      silkSnare:
+        'Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.',
+      heat: 'Forge Heat {heat} of {max}: your damage is increased by {pct}%. Discharge it with the Extra Action Button. At {max} heat it burns you for {burn}% of your maximum health every second.',
     },
     // The Sunken Bastion's boss marks (src/ui/bastion_aura_effect.ts).
     // Wordy (M16): non-Latin fills in the overlays.
@@ -6638,6 +6774,8 @@ export const hudChromeStrings = {
       // The Balgath quest tool's bar, named for the item so a player who has never
       // taken the quest can still tell what the placeholder in the editor belongs to.
       shardpikeBar: 'Shardpike Bar',
+      // The encounter-granted Extra Action Button (src/ui/hud/extra_action/).
+      extraAction: 'Extra Action Button',
       xpBar: 'XP Bar',
       chat: 'Chat',
       actionBarGroup: 'Action Bars',
@@ -6902,6 +7040,103 @@ export const hudChromeStrings = {
       // The same success on a full band: the oldest gem was destroyed.
       socketReplaced: 'Socketed a gem into {name}; {gem} was destroyed.',
     },
+    // The Riftforged Band section (src/ui/hud/rift_forge/riftforged_forge_view.ts,
+    // docs/design/riftforged-band.md): forge the band, its four sockets, the
+    // rank-up, gem transmutes and the Riftwright's pattern shop. {fee},
+    // {price}, {value}, {count} and {slot} run through formatNumber; {rank}
+    // and {cap} are the rank letters (C, B, A, S, SS, SSS); item names come
+    // from the item-name localization path.
+    band: {
+      heading: 'Riftforged Band',
+      forgeIntro: 'Forge a Riftforged Band from a Rift Core and a Band Frame.',
+      coreReady: 'Rift Core: ready',
+      coreMissing: 'Rift Core: missing. Ask Maelis about your quest.',
+      frameMissing: 'Band Frame: missing. Jewelcrafters craft it.',
+      frameOption: '{name}, bag slot {slot}',
+      frameOptionMasterwork: '{name}, bag slot {slot}, masterwork',
+      framePickAria: 'Band Frame to use',
+      forgeBtn: 'Forge band',
+      recover: 'Restore rank {rank} with {core}, a Band Frame and {fee} Rift Essence.',
+      reframeHeading: 'Replace Frame',
+      markedFrame: '{quality} masterwork (+{amount} Stamina)',
+      plainFrame: '{quality} (+{amount} Stamina)',
+      frameCompare: 'Current Frame: {old}. Replacement: {next}.',
+      frameKeeps: 'Your rank, gems and enchantment stay on the band.',
+      loseMark: 'You will lose the masterwork bonus.',
+      loseQuality: 'The replacement has lower quality.',
+      replace: 'Replace Frame ({fee} essence)',
+      rank: 'Rank {rank}',
+      gemCap: 'Holds gems up to rank {cap}',
+      consumablesHint: 'Each insert spends a Bezel Clasp, each removal a Releasing Sigil.',
+      socketMain: 'Main socket',
+      socketSecondary: 'Secondary socket',
+      socketEmpty: 'Empty',
+      // A socketed gem or a gem in a picker: its name and the stat line it
+      // grants (itemUi.tooltip.stat), never concatenated.
+      gemLine: '{name} ({bonus})',
+      insertOption: '{name} ({bonus}), {fee} essence',
+      insertPickAria: 'Gem to insert',
+      insertBtn: 'Insert',
+      noFittingGems: 'No fitting gems in your bags',
+      removeBtn: 'Remove ({fee} essence)',
+      rankUpLine: 'Rank up to {rank}: requires {core} and {setting}. Holds gems up to rank {cap}.',
+      rankUpBtn: 'Rank up',
+      rankMax: 'Highest rank reached',
+      transmuteHeading: 'Transmute a gem',
+      transmuteGemOption: '{name} ({count})',
+      transmuteGemAria: 'Gem to transmute',
+      transmuteColourAria: 'Colour to transmute into',
+      transmuteColourUnknown: '{colour} (pattern not learned)',
+      transmuteFee: '{fee} essence',
+      transmuteBtn: 'Transmute',
+      transmuteNone: 'No Rift gems in your bags to transmute.',
+      shopHeading: 'Transmute patterns',
+      patternPrice: '{price} essence',
+      patternKnown: 'Learned',
+      buyBtn: 'Buy',
+      colour: {
+        amber: 'Amber',
+        ivory: 'Ivory',
+        violet: 'Violet',
+        golden: 'Golden',
+        onyx: 'Onyx',
+        crimson: 'Crimson',
+        azure: 'Azure',
+        verdant: 'Verdant',
+      },
+      // The sim's structured riftBandForgeResult reasons
+      // (src/sim/rift/riftforged_forge_types.ts RiftBandForgeReason); dead,
+      // too far and short of essence reuse the reason.* rows above.
+      reason: {
+        notFound: 'That item is not in your bags.',
+        invalid: 'The forge cannot do that.',
+        noBand: 'Your Riftforged Band must be in your bags.',
+        hasBand: 'You already own a Riftforged Band.',
+        noCore: 'You need a Rift Core.',
+        noFrame: 'You need a Band Frame.',
+        socketFull: 'That socket already holds a gem.',
+        socketEmpty: 'That socket is empty.',
+        wrongSocket: 'That gem does not fit that socket.',
+        gemRankCap: 'Your band cannot hold a gem of that rank yet.',
+        noGem: 'You have no such gem.',
+        noClasp: 'You need a Bezel Clasp.',
+        noSigil: 'You need a Releasing Sigil.',
+        noSetting: 'You need the Rift Setting for the next rank.',
+        maxRank: 'Your band is already at its highest rank.',
+        badTransmute: 'That gem cannot become that colour.',
+        patternUnknown: 'You have not learned that transmute pattern.',
+        bagsFull: 'Your bags are full.',
+      },
+      done: {
+        forge: 'Forged your Riftforged Band.',
+        reframe: 'Replaced your Band Frame.',
+        insert: 'Socketed {gem}.',
+        remove: 'Removed {gem}. It is back in your bags.',
+        rankUp: 'Your band is now rank {rank}.',
+        transmute: 'Transmuted {gem} into {result}.',
+        buyPattern: 'Bought {name}.',
+      },
+    },
   },
   lootQuality: {
     ordinary: 'Ordinary',
@@ -6920,6 +7155,60 @@ export const hudChromeStrings = {
     // On a Rift gem's own tooltip, above the rating line its colour grants
     // once socketed (src/ui/rift_band_tooltip.ts).
     riftGemSocket: 'Socket bonus for a Riftbound band',
+    // Riftforged Band copy lines (src/ui/riftforged_band_tooltip.ts): its
+    // rank, the highest gem rank it holds, then one line per socket in layout
+    // order (two main, two secondary). {gem} is the gem's localized item name,
+    // {bonus} the already-localized "+N Stat" line it grants.
+    bandOfTranscendence: 'Band of Transcendence',
+    riftforgedRank: '{rank}-rank Riftforged Band',
+    riftforgedGemCap: 'Holds gems up to {rank} rank',
+    riftforgedSocketEmptyMain: 'Empty main socket',
+    riftforgedSocketEmptySecondary: 'Empty secondary socket',
+    riftforgedSocketGem: '{gem}: {bonus}',
+    // A rift gem's own lines: its rank, its socket kind, the lowest band rank
+    // that holds it (S-rank gems and above fit only an S-rank band), and, on
+    // the three legacy gems, that a Riftbound band takes it too.
+    riftforgedGemRank: '{rank}-rank Rift gem',
+    riftforgedGemMainSocket: 'Fits a main socket',
+    riftforgedGemSecondarySocket: 'Fits a secondary socket',
+    riftforgedGemBandMin: 'Socket in a {rank}-rank or higher Riftforged Band at the Rift Forge',
+    riftforgedGemBandOnlyS: 'Socket in an S-rank Riftforged Band at the Rift Forge',
+    riftforgedGemLegacyBand: 'Also fits a Riftbound band for the same bonus',
+    // A band copy's ownership limit, under its Soulbound line: a character
+    // holding a band anywhere cannot forge or be granted the parts for another.
+    riftforgedOnePerCharacter: 'One per character',
+    // The other band items' use lines (riftforged_band_tooltip.ts
+    // riftforgedItemTooltipLines). {rank}, {from}, {to} and {cap} are rank
+    // letters; {value}, {min} and {max} run through formatNumber; {colour} is
+    // the localized hudChrome.riftForge.band.colour.* name.
+    riftforgedCoreUse:
+      'Forge with a Band Frame at the Rift Forge to make a {rank}-rank Riftforged Band',
+    riftforgedCoreSource: 'Complete the rank {rank} Rift race quest for Maelis to earn this Core.',
+    riftforgedUpgradeCore:
+      'Combine with {setting} at the Rift Forge to upgrade your band to rank {rank}.',
+    riftforgedRecovery:
+      'To restore a lost rank {rank} band, bring this Core, a Band Frame and {fee} Rift Essence to the Forge.',
+    riftforgedReplace:
+      'Replace the Frame of an existing band for {fee} Rift Essence. Both quality and the masterwork mark come from the new Frame.',
+    riftforgedNeedsCore: 'Also consumes {core} from the Riftwright’s quest.',
+    riftforgedFrameUse:
+      'Forge with a Rift Core at the Rift Forge to make a {rank}-rank Riftforged Band',
+    riftforgedFrameCarry:
+      'The band keeps the masterwork mark and quality of this Frame. A masterwork mark adds {value} Stamina.',
+    riftforgedSettingUse:
+      'Raises your Riftforged Band from {from} rank to {to} rank at the Rift Forge',
+    riftforgedSettingResult:
+      'The band gains {value} Stamina, holds gems up to {cap} rank, and keeps its socketed gems',
+    riftforgedClaspUse: 'Spent to insert a gem into your Riftforged Band at the Rift Forge',
+    riftforgedSigilUse:
+      'Spent to remove a gem from your Riftforged Band at the Rift Forge. The gem returns to your bags.',
+    riftforgedEssenceFee: 'Each use also costs {min} to {max} Rift Essence, by the rank of the gem',
+    riftforgedPatternUse:
+      'Use: Teaches you to transmute a Rift gem into a {colour} gem of the same rank at the Rift Forge',
+    riftforgedPatternRequires: 'Requires Jewelcrafting to learn. Once learned, it works forever.',
+    riftforgedPatternNoLowRank: 'D-rank and C-rank gems cannot become {colour}',
+    riftforgedTransmuteFee:
+      'Each transmute costs {min} to {max} Rift Essence, by the rank of the gem',
     // The enchant-attributed sibling of itemUi.tooltip.stat, rendered on the
     // share of a per-copy bonus stat that an applied enchant granted
     // (item_instance_tooltip.ts instanceBonusStatLines). It replaced the old
@@ -8844,6 +9133,10 @@ export const hudChromeStrings = {
     // rather than claiming the slot is full.
     toolEffectRechargeToolCapped: 'Carry a better {profession} tool to charge {effect} further.',
     toolEffectRechargeMaterials: 'Recharging {effect} needs {material} x{count}.',
+    // The owner holds enough of the material, but only in stacks they locked
+    // (item_lock.ts): locked copies are never spent, so the line names the fix.
+    toolEffectRechargeLocked:
+      'Recharging {effect} needs {material} x{count}, but your copies are locked. Unlock them in your bags.',
     // In-progress readouts for the four crafting/gathering-service actions plus
     // tool-effect recharging (social/chat_readouts.ts describeActiveAction):
     // countdown chat lines shown while the action channels.
@@ -9722,12 +10015,12 @@ export const hudChromeStrings = {
     roleHealer: 'Healer',
     roleDps: 'Damage',
     freeRoles: 'Any roles welcome',
-    lockoutDaily: 'Daily lockout on the final boss',
+    lockoutDaily: 'Daily loot lockout on the final boss',
     // The Ignivar raid rooms lock on the weekly reset, one lock per boss room
     // (wordy, M16: the five non-Latin fills land in this same change).
-    lockoutWeekly: 'Weekly lockout on each boss',
-    lockoutNone: 'No lockout',
-    lockedFor: 'Locked for about {minutes} min',
+    lockoutWeekly: 'Weekly loot lockout on each boss',
+    lockoutNone: 'No loot lockout',
+    lockedFor: 'Loot locked for about {minutes} min',
     attunement: 'Requires attunement: {quest}',
     heroicMarks: 'Heroic Marks: {count} per player',
     entrance: 'Entrance: {zone}',
@@ -10438,13 +10731,11 @@ export const hudChromeStrings = {
     // vendor, or quest in between.
     sourceActivityCorpseHarvest: 'Recovered while harvesting creature corpses',
     sourceActivityMasterworkCraft: 'Earned by crafting a masterwork',
-    // The Riftbound bands: minted per participant for the party that wins a
-    // ranked rift's first-clear race (addRiftProgressionLoot), any rank. The
-    // English names the RACE, not a personal milestone: a party that clears a
-    // ranked event after its first clear mints nothing (claimRiftFirstClear
-    // returns won: false). The five non-Latin fills were sharpened WITH this
-    // English at Phase 21 QA (both gained the ranked and party qualifiers;
-    // the old fills carried the race reading but not those qualifiers).
+    // DORMANT: the retired rift_first_clear activity's line. The Riftforged
+    // Band rework retired the first-clear Riftbound band drop, so no activity
+    // id maps here any more (the Riftbound page is retired and sourceless).
+    // The key stays only until its locale overlay rows can be dropped in the
+    // same change that removes it.
     sourceActivityRiftFirstClear:
       "Awarded to every member of the party that wins a ranked Rift's first clear",
     // The Buried Hoard pieces (content/hoard_loot.ts): rolled from the reward

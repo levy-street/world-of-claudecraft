@@ -554,7 +554,11 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // LOWERED 17736 -> 17684 on its own: chat bodies and quest/item links moved to
+    // hud/chat/chat_link_body.ts with the exact-copy chat links (PR 4893). On the
+    // combined v0.45.9 hotfix tree it nets the rift boss kit (+6), the new-player
+    // chat channel tip (+8) and the Riftforged Band rework (+1) on top. wc -l, zero slack.
+    ceiling: 17703,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1064,7 +1068,8 @@ const MONOLITHS: MonolithRow[] = [
     // Exact count.
     // First-person camera integration extracts the spatial-audio listener.
     // Keep the release branch ceiling ratcheted down by the same eight lines.
-    ceiling: 12193,
+    // Echo of Grace moves heal bloom admission to voidsong_vfx_core.ts.
+    ceiling: 12192,
     seam: 'a new src/render/<thing>.ts module the renderer calls (src/render/CLAUDE.md)',
   },
   {
@@ -1318,7 +1323,10 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // LOWERED to 11403 by the Riftforged Band rework: the rift copy load
+    // dispatch moved to rift/rift_copy_load.ts. wc -l.
+    // Quest progression serialization moved to quests/quest_progress_save.ts.
+    ceiling: 11361,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {
@@ -1862,7 +1870,11 @@ const MONOLITHS: MonolithRow[] = [
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
     // Final-save retry and sweep policy now live in character_final_save.ts.
-    ceiling: 9666,
+    // LOWERED 9666 -> 9664: guild-chat item links paid for by moving
+    // logSocialErr into server/social.ts. wc -l.
+    // LOWERED 9664 -> 9659: the /g, /o and sticky guild/officer routes share
+    // one sendGuildChat. wc -l.
+    ceiling: 9659,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {

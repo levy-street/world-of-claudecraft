@@ -79,8 +79,9 @@ sparse Reliquary fields; no per-relic SQL table and no per-drop save storm.
    source, and only for authored page sources.
 7. **No permanently missable relics** for live content. Seasonal or retired
    pages become Feats-style shelves (visible, labeled retired) rather than
-   silent deletes. A page nobody can finish (retired content, or a
-   class-personal grant like the Riftbound bands) carries
+   silent deletes. A page nobody can finish (retired content such as the
+   Vault of Ages and the Riftbound bands, or a class-personal grant like the
+   Forgebreaker quest craft) carries
    `excludeFromCompletion` naming which of the two it is, and drops out of
    BOTH sides of every completion pair and all completion deeds; its own
    page-local pair still renders, so a player still sees the part they hold.
@@ -106,7 +107,7 @@ sparse Reliquary fields; no per-relic SQL table and no per-drop save storm.
 | Sparse first-find | `firstFind` / equivalent maps store entries **only** for catalogued relic item ids on first fill. Zero-default omit on serialize. |
 | Bounded profession marks | Lifetime profession trophies are authored mark ids (recipe, event flavor, milestone), not every craft. Prefer reusing `visited` namespaces (`gather_event:*`) when they already exist. |
 | Wire thrift | Presentation: id-only `reliquaryUnlock` (or reuse a narrow discovery signal). Do not re-send full inventory on every loot when the id was already known. Heavy self may carry a **small** sparse Reliquary blob that changes only when membership grows. Prefer digests / counts for overview while the window is closed. The blob is **memoized** (`reliquaryWireJson`): built once per state CHANGE, not once per heavy tick, so a staggered refresh with nothing moved re-serializes nothing. Delta semantics are unchanged by that: an absent key still means "unchanged, keep the mirror". |
-| Obtain counts cost | Read this production-absolute, not against the branch: the Reliquary has never shipped, so **no production row carries the key at all today** and every byte below is new. Measured worst case, a veteran with the whole catalog as of v0.36.0 (135 item relics then, 10 marks, a full recent ring; the byte figures date the same way and re-measure at catalog growth): the character row grows about **+1,772 stored bytes** under pglz, and character autosave rewrites the full JSONB, so that is paid every `AUTOSAVE_SECONDS` (30) per online session rather than once. The percentage figure this row once carried is retired: the v0.36.0 gear-set loadouts (`SavedLoadout.gear`, bounded by `MAX_LOADOUTS` x the equip slots x a full-JSON `itemCopyPin`) added a second variable-size surface to the same JSONB, so the row-share denominator is no longer stable; size the Reliquary against its own absolute bound. The headline is distribution-sensitive: it assumes the measured mix of stamped and unstamped entries, and an independent second model (Phase 17 QA migration review) with every entry carrying a clears stamp and multi-digit tallies lands nearer +2,460 stored. **Re-measured at the Phase 21 catalog** (237 catalogued item ids, 29 marks, 35 pages), by taking worst-case `SavedReliquaryState` raw JSON on both trees and scaling the Phase 17 stored figures by the raw ratio: raw goes 6,121 to 10,191 bytes (mid model) and 7,731 to 13,025 (all-stamped), a 1.67x ratio on both, which puts the scaled stored estimates near **+2,950 (mid)** and **+4,150 (all-stamped)**. So size the autosave write amplification against a **4.2 KB bound** (was 2.5 KB) rather than against the mid case. The bound stays catalog-MEMBERSHIP by design even though the realistic ceiling is lower: a character holds at most one of the three Riftbound bands, so two of those ids are unreachable for everyone, and the four Vault of Ages ids are reachable only for pre-v0.25.0 veterans. The component deltas reproduce exactly across both models (dropping pageId and zero-clears gives back 881 stored bytes to the byte). Raw size lands about 15 percent below the pre-fix branch shape, which is the half that helps: cheaper detoast for the seq-scan readers. Carrier vector to watch: for a character whose relics were discovered before the Reliquary ships, the re-obtain carrier entry is the ONLY way `firstFind` entries ever accrue, bounded by the catalog size (v0.36.0: about 2.2 KB stored when full). Intra-branch, kept for the design record: counts cost 371 bytes where dropping the dead `pageId` stamp and the zero-clears entries gave back 881, which is why the tally folds onto the first-find entry instead of shipping as a sibling map. |
+| Obtain counts cost | Read this production-absolute, not against the branch: the Reliquary has never shipped, so **no production row carries the key at all today** and every byte below is new. Measured worst case, a veteran with the whole catalog as of v0.36.0 (135 item relics then, 10 marks, a full recent ring; the byte figures date the same way and re-measure at catalog growth): the character row grows about **+1,772 stored bytes** under pglz, and character autosave rewrites the full JSONB, so that is paid every `AUTOSAVE_SECONDS` (30) per online session rather than once. The percentage figure this row once carried is retired: the v0.36.0 gear-set loadouts (`SavedLoadout.gear`, bounded by `MAX_LOADOUTS` x the equip slots x a full-JSON `itemCopyPin`) added a second variable-size surface to the same JSONB, so the row-share denominator is no longer stable; size the Reliquary against its own absolute bound. The headline is distribution-sensitive: it assumes the measured mix of stamped and unstamped entries, and an independent second model (Phase 17 QA migration review) with every entry carrying a clears stamp and multi-digit tallies lands nearer +2,460 stored. **Re-measured at the Phase 21 catalog** (237 catalogued item ids, 29 marks, 35 pages), by taking worst-case `SavedReliquaryState` raw JSON on both trees and scaling the Phase 17 stored figures by the raw ratio: raw goes 6,121 to 10,191 bytes (mid model) and 7,731 to 13,025 (all-stamped), a 1.67x ratio on both, which puts the scaled stored estimates near **+2,950 (mid)** and **+4,150 (all-stamped)**. So size the autosave write amplification against a **4.2 KB bound** (was 2.5 KB) rather than against the mid case. The bound stays catalog-MEMBERSHIP by design even though the realistic ceiling is lower: a character holds at most one of the three retired Riftbound bands (and only if a first Rift race minted it before the Riftforged Band rework), so two of those ids are unreachable for everyone, and the four Vault of Ages ids are reachable only for pre-v0.25.0 veterans. The component deltas reproduce exactly across both models (dropping pageId and zero-clears gives back 881 stored bytes to the byte). Raw size lands about 15 percent below the pre-fix branch shape, which is the half that helps: cheaper detoast for the seq-scan readers. Carrier vector to watch: for a character whose relics were discovered before the Reliquary ships, the re-obtain carrier entry is the ONLY way `firstFind` entries ever accrue, bounded by the catalog size (v0.36.0: about 2.2 KB stored when full). Intra-branch, kept for the design record: counts cost 371 bytes where dropping the dead `pageId` stamp and the zero-clears entries gave back 881, which is why the tally folds onto the first-find entry instead of shipping as a sibling map. |
 | Cold UI | Window is cold: signature-gated rebuild when open (Book of Deeds pattern). No per-frame full grid rebuild. The always-on HUD tracker shipped in Phase 15 and is a separate pure core (`src/ui/reliquary_tracker_view.ts`) plus a write-elided painter (`src/ui/reliquary_tracker_painter.ts`), holding pins under `woc_reliquary_pins_<class>_<name>` with a cap equal to `DEED_WATCH_CAP`. |
 | Catalog growth is the bound | Every new relic id is a permanent potential blob key for veterans who obtain it. Author pages deliberately; do not auto-include every loot table row without review. The Buried Hoards page (`conquerors_buried_hoards`) was authored on that rule: it catalogues the 32 PIECES and never their three tiers (a Tarnished or Sovereign copy discovers its piece through `ItemDef.relicOf`), so it adds 32 potential blob keys rather than 96. The byte figures in the obtain-counts row predate it and re-measure at the next catalog pass. |
 
@@ -123,7 +124,7 @@ Shelves:
    Rift, realm rares, open-world spoils, and the two warfare pages.
 3. **Professions** - masterwork gallery, rare field notes, key recipe / specimen trophies.
 4. **Horizons** - mounts, weapon skins (account cosmetics), titles earned, and
-   the two outside-completion pages (Vault of Ages, retired; Riftbound, personal).
+   the two outside-completion pages (Vault of Ages and Riftbound, both retired).
 
 Each page declares: stable id, shelf, display keys (i18n), clear-count
 source (or none), ordered relic list (one relic kind per page: items, marks,
@@ -577,8 +578,10 @@ intentional and pinned by a test.
   earned deed is sticky while the live read follows catalog growth.
 - The Book of Deeds Collection shelf carries a denominator that cannot be
   reached, for the same reason.
-- **A player's own Riftbound band scores zero** toward Curator rank and both
-  completion pairs (the both-sides exclusion of a personal page). An earned
+- **A veteran's own Riftbound band scores zero** toward Curator rank and both
+  completion pairs (the both-sides exclusion of a retired page). The
+  first-clear race no longer mints the bands (`docs/design/riftforged-band.md`),
+  so the page is retired and sourceless like the Vault of Ages. An earned
   chase item contributing nothing to the collection score is deliberate; if it
   is ever revisited, the shapes would be a per-relic exclusion or an
   alternates relic kind.
@@ -667,7 +670,8 @@ None of these is a defect. Each is a product decision with no ruling yet.
   pages that carry one. The flagship list is a curated product list.
 - **The Conquerors capstone grew a long tail**, and the Book completion feat
   behind it with it: the honor stock, the realm-rare drops, and the two
-  S-rank-only Rift legendaries at a very low roll per clear. Everything is
+  S-rank-only Rift legendaries at a low roll per clear
+  (`RIFT_LEGENDARY_CHANCE_S`). Everything is
   verified reachable (the heroic pool draws class-agnostically and the
   entry-tier honor stock has no class gate; the class-locked Season 2 Vanguard
   Gallery sits outside completion), so this is a difficulty escalation to accept or

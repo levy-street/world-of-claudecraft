@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const zh_TW: EnTranslations = {
+  "riftwalk": {
+    "name": "裂隙穿行",
+    "description": "施放裂隙穿行，返回遠灘守望草甸的裂隙熔爐。施法時須佩戴戒指並保持脫離戰鬥。施法時間 10 秒，冷卻時間 15 分鐘。"
+  },
   "referralCards": {
     "title": "推薦好友",
     "subtitle": "攜手冒險，收集印章。",
@@ -294,8 +298,8 @@ export const zh_TW: EnTranslations = {
         "description": "直接進入尼思拉克西斯競技場。"
       },
       "raidreset": {
-        "label": "重設團隊副本鎖定",
-        "description": "清除目前的團隊副本鎖定。"
+        "label": "重設團隊副本戰利品鎖定",
+        "description": "清除目前的團隊副本戰利品鎖定。"
       },
       "bot": {
         "label": "生成社交機器人",
@@ -524,7 +528,7 @@ export const zh_TW: EnTranslations = {
       "delve": "地下探險",
       "delveTravel": "從地下探險入口進入。在當地告示板選擇層級；不支援自動配對。",
       "dungeonTravel": "查看下方的首領戰介紹，然後選擇隊伍或前往入口。",
-      "raidTravel": "集合團隊，查看首領戰介紹，並在進入前檢查你的副本鎖定狀態。",
+      "raidTravel": "集合團隊，查看首領戰介紹，並在進入前檢查你的戰利品鎖定狀態。",
       "soloTravel": "單人冒險。前往入口即可開始。",
       "browseOnly": "前往入口",
       "findGroup": "尋找隊伍",
@@ -851,7 +855,7 @@ export const zh_TW: EnTranslations = {
       "seals": "燈火印章：{count}",
       "resetIn": "{time}後發布新契約",
       "resetSoon": "下次每週重置時發布新契約",
-      "contractsIntro": "每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接放進你的背包，每週一次。",
+      "contractsIntro": "每週三份契約，王國中的每位冒險者看到的都一樣。無需簽署：完成其中一份，它的印章就會直接支付給你，每週一次。",
       "kinds": {
         "boss": "懸賞",
         "heroic": "英雄通關",
@@ -900,7 +904,7 @@ export const zh_TW: EnTranslations = {
         "cardProgress": "本週 {done}/{total}",
         "rewardLine": "獎勵：{reward}",
         "stamp": "已蓋印",
-        "sealsTip": "燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們與你綁定。"
+        "sealsTip": "燈火印章由燈火大廳的每週契約發放，只能在軍需官加里克·霍爾特處使用。它們是與你綁定的貨幣，不佔背包空間。"
       },
       "shop": {
         "stockLabel": "加里克·霍爾特的貨品",
@@ -990,6 +994,32 @@ export const zh_TW: EnTranslations = {
       "promptStrikeLantern": "現在刺燈籠，{seconds} 秒",
       "promptLanternOut": "燈籠滅了，還有 {seconds} 秒：用你自己的武器打它",
       "promptCloserEffigy": "靠近稻草工頭，還差 {yards} 碼"
+    },
+    "extraAction": {
+      "label": "額外動作",
+      "tooltip": {
+        "rift_purify": "隨時引導{seconds}秒，清空你的深淵腐化條(至少需要{purifyMin})。洗出的腐化會在你腳下匯成一灘，持續{poolSec}秒，傷害並腐化站在其中的人，所以要選好位置。引導期間你無法攻擊或施法，移動或被昏迷會打斷引導。腐化條在整場戰鬥中會自行增長，站在腐化之池中增長更快；滿了之後會保持滿值，每{rupturePulse}秒在你體內破裂一次，直到你淨化。",
+        "rift_heart_pass": "將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。附近沒有盟友時，它會擊碎最近的冰封迴響(兩者一起碎裂)；連迴響也沒有時，你會把它砸向首領：首領被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的傷害，心臟在{lodgeSec}秒後回到你手中。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。",
+        "rift_bone_claw": "撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。若你以奧森斯為目標，或範圍內沒有爪牙，則改為撕裂他，造成其最大生命值{clawBossPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。",
+        "rift_bone_wall": "為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。",
+        "rift_bone_burst": "在任何位置粉碎自己的骸骨，立刻恢復活人形態。若喚墓者在{burstRange}碼內，爆裂還會造成其最大生命值{burstPct}%的傷害；距離更遠時只會解除詛咒。",
+        "rift_heat_discharge": "將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。"
+      }
+    },
+    "boneForm": {
+      "title": "骷髏形態",
+      "remaining": "血肉將在{seconds}秒後恢復"
+    },
+    "riftDuel": {
+      "countdown": "{seconds}秒後開戰",
+      "fight": "開戰！",
+      "timer": "{seconds}秒",
+      "winner": "{name}獲勝！",
+      "winnerYou": "你贏了！",
+      "draw": "平手！",
+      "thrown": "故意放水！雙方受辱",
+      "hint": "在{seconds}秒內贏下決鬥或對對手造成更多傷害，並持續使用技能：只要你們有一方站著不動，雙方都會受辱，杜爾根也會變強。勝者獲得勇士之怒。結束時雙方都恢復{heal}%的生命值。",
+      "staminaAria": "{name}：耐力{value}/{max}"
     },
     "vehicle": {
       "title": "北方哨站砲台",
@@ -1947,7 +1977,8 @@ export const zh_TW: EnTranslations = {
       "nextTipsTitle": "接下來去哪",
       "nextTipQuestLog": "開啟任務日誌（{key}）尋找附近的下一個任務。",
       "nextTipMap": "查看世界地圖（{key}）了解任務所在位置。",
-      "nextTipSocial": "開啟社交面板（{key}）尋找隊伍應對更強的戰鬥。"
+      "nextTipSocial": "開啟社交面板（{key}）尋找隊伍應對更強的戰鬥。",
+      "nextTipChat": "按 {key} 聊天。訊息以 /p 開頭傳給隊伍，以 /general 開頭傳到綜合頻道。"
     },
     "bootcamp": {
       "title": "最初的腳步",
@@ -2234,7 +2265,7 @@ export const zh_TW: EnTranslations = {
       "demoteTo": "將 {name} 降為 {rank}"
     },
     "raidLockout": {
-      "title": "團隊副本鎖定",
+      "title": "團隊副本戰利品鎖定",
       "allReady": "所有團隊副本就緒",
       "daysHours": "{d}天{h}小時",
       "hoursMinutes": "{h}小時{m}分",
@@ -2242,7 +2273,8 @@ export const zh_TW: EnTranslations = {
       "lessThanMinute": "<1分",
       "lockedToast": "你已鎖定到{raid}。{time}後解鎖。",
       "heroicName": "英雄難度:{name}",
-      "heroicLocked": "你已被鎖定至英雄難度的{name}。"
+      "heroicLocked": "你已被鎖定至英雄難度的{name}。",
+      "helperEntry": "你已擁有本次副本的戰利品鎖定：你可以協助隊伍並分得金幣，但不能參與物品擲骰。"
     },
     "practiceDps": {
       "title": "訓練假人",
@@ -2543,6 +2575,9 @@ export const zh_TW: EnTranslations = {
       "targetPrev": "反向切換目標",
       "discord": "Discord",
       "bgFlag": "戰場奪旗動作",
+      "extraAction": "額外動作按鈕",
+      "extraAction2": "額外動作按鈕2",
+      "extraAction3": "額外動作按鈕3",
       "friendlyNameplates": "切換友方姓名板",
       "sheathe": "收起/拔出武器",
       "hideInterface": "隱藏介面",
@@ -3616,12 +3651,23 @@ export const zh_TW: EnTranslations = {
       "hint": "找到這張地圖所示的地方，站在 X 標記上，再次使用地圖進行挖掘。一處埋藏的寶藏將為你和你的隊伍開啟。",
       "upgradeNote": "將其重繪為{rarity}地圖需要 {inks} 瓶製圖師的墨水（你持有 {held} 瓶）。各陣營軍需官均有出售。",
       "upgradeMaxed": "沒有哪位製圖師能讓這張地圖更進一步。",
+      "followed": "你正在追蹤這張地圖。它的X位於{zone}。",
+      "setAside": "你已將這張地圖擱置。它的X仍位於{zone}。",
+      "switchWait": "{time}後可以切換到另一張藏寶圖。",
+      "restWait": "你需要休息{time}，才能再次踏上尋寶之旅。",
+      "hoardOpenRefusal": "你上一個埋藏的寶藏仍然開啟。請先清理它，或等待{time}待其關閉，然後才能追蹤另一張地圖。",
+      "openHoardWait": "你上一個埋藏的寶藏仍然開啟。它將在{time}內關閉。",
       "inkPickerTitle": "要在哪張地圖上使用製圖師墨水？",
       "inkPickerHeld": "你持有{held}份製圖師墨水。",
       "inkPickerRead": "正在追蹤：它的X位於{zone}。X不會移動。",
       "inkPickerUnread": "未讀（持有{count}張）",
+      "inkPickerSetAside": "已擱置（持有{count}張）。重繪後的地圖不會保留這個X。",
       "inkPickerCost": "重繪為{rarity}：{inks}份墨水",
       "inkPickerCancel": "取消",
+      "inkMapGone": "你已不再持有那張藏寶圖。",
+      "inkNoMapRead": "請先閱讀你想重繪的藏寶圖。",
+      "inkMapMaxed": "這張地圖無法再提升了。",
+      "inkShort": "重繪這張地圖需要{inks}份{item}。",
       "rarity": {
         "common": "普通",
         "rare": "稀有",
@@ -3637,6 +3683,7 @@ export const zh_TW: EnTranslations = {
       "delveMark": "探險印記",
       "wocToken": "WoC 代幣",
       "heroicMarkNote": "英雄地下城 . 在英雄軍需官處兌換",
+      "lanternSealNote": "燈火大廳每週契約 . 在公會軍需官處兌換",
       "honorNote": "戰場、競技場與世界任務",
       "delveMarkNote": "已完成的探險",
       "wocTokenNote": "已連結錢包的餘額",
@@ -3807,6 +3854,17 @@ export const zh_TW: EnTranslations = {
     "tips": {
       "joinChannels": "提示：輸入 /join world 或 /join lfg 可與全世界的玩家聊天。"
     },
+    "chatHints": {
+      "joinedParty": "你加入了隊伍。在訊息開頭輸入 /p，或使用「隊伍」聊天分頁，即可與隊友交談。",
+      "joinedGuild": "你加入了公會。在訊息開頭輸入 /gu 即可與公會成員交談。",
+      "firstSay": "提示：直接輸入的訊息會送到「說」頻道，只有附近的玩家看得到。以 /general 開頭可在綜合頻道發言，以 /p 開頭可與隊伍交談。輸入 /channels 查看所有頻道。",
+      "switched": "現在在{channel}頻道發言。輸入 /s 可切回「說」。",
+      "switchedSay": "現在在「說」頻道發言（僅附近玩家可見）。",
+      "channelsTitle": "聊天頻道：在訊息開頭輸入對應指令，或選擇一個聊天分頁。",
+      "channelsRow": "{channel}：{command}",
+      "channelsRowJoin": "{channel}：先輸入 {join}，再用 {command}",
+      "cannotSwitch": "你現在無法在{channel}頻道發言。"
+    },
     "itemHeroicTag": "[英雄]",
     "itemHeroicLabel": "英雄",
     "itemSoulbound": "靈魂綁定",
@@ -3825,6 +3883,8 @@ export const zh_TW: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "恩典迴響",
+      "echo": "{name}會儲存你在戰鬥中實際恢復的生命力的{percent}%，上限為{cap}點。每{interval}秒治療{range}碼內生命力百分比最低的隊伍或團隊成員，包括你自己。未用完的治療量會保留。此治療不會致命一擊，也不會觸發其他效果。脫離戰鬥、死亡或卸下錘子時清空儲量。",
       "onMeleeHit": "命中時機率（{chance}%）：{effect}",
       "onSpellDamage": "造成傷害的法術機率（{chance}%）：{effect}",
       "onHeal": "治療時機率（{chance}%）：{effect}",
@@ -4371,7 +4431,7 @@ export const zh_TW: EnTranslations = {
       "resetSameDifficulty": "切換地城難度後才能重置這些副本。空置的地城副本會在5分鐘後自動重置。",
       "resetLoot": "地城副本內仍有戰利品時無法重置。",
       "resetConfirmTitle": "重置所有地城副本？",
-      "resetConfirmBody": "此操作會放棄你的空置副本，讓下一次挑戰以所選難度重新開始。鎖定不會改變。若仍有人在裡面，或有未拾取的戰利品，則無法重置。",
+      "resetConfirmBody": "此操作會放棄你的空置副本，讓下一次挑戰以所選難度重新開始。戰利品鎖定不會改變。若仍有人在裡面，或有未拾取的戰利品，則無法重置。",
       "resetConfirm": "重置副本",
       "resetCooldown": "每5分鐘只能重置一次副本。",
       "resetAlreadyFresh": "你的副本已經是全新的。自上次重置以來沒有人進入過。",
@@ -4698,6 +4758,7 @@ export const zh_TW: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "已儲存{value}/{cap}點治療量。每{interval}秒治療{range}碼內生命力百分比最低的隊伍或團隊成員，包括你自己。",
       "gourdlight": {
         "thatchbound": "老稻草獰笑正在操縱你。你無法行動：你會被帶到最近的盟友身邊，每{every}秒對其造成{min}到{max}點傷害（對{level}級盟友最多{mult}倍）。當你受到相當於最大生命值{pct}%的傷害，或被盟友驅散（魔法）時提前結束。"
       },
@@ -4723,6 +4784,21 @@ export const zh_TW: EnTranslations = {
         "scoreWard": "正在吟唱樂譜：在結束前不會受到傷害。在樂句結束前，按石板響起的順序踏上月光石板，即可使她的嗓音破碎。輪流踩踏：奏響音符後，須等待另一名玩家奏響下一個正確音符。唯一的倖存者可以獨自完成。如果樂句先結束，不諧之音會對庭院中的所有人造成{min}到{max}點冰霜傷害（英雄難度下為{heroicMin}到{heroicMax}點）。",
         "brokenVoice": "她的嗓音已破碎：在此效果結束前，她受到的傷害提高{pct}%。",
         "spentVoice": "另一名玩家奏響下一個正確音符前，你無法奏響月亮地磚。在此期間踩上地磚不會重置應答，也不會對你造成傷害。無法驅散。當你成為同一副本內唯一存活的玩家或樂譜結束時移除。"
+      },
+      "riftKit": {
+        "corruption": "腐化條滿時會在你體內破裂並保持滿值，每{pulse}秒撕扯你一次，直到你被淨化。按下額外動作按鈕上的淨化，並原地不動{channel}秒即可將其洗去。",
+        "tether": "閃電將你與另一個目標相連：你的移動速度降低{pct}%。拉開至少{yards}碼的距離即可扯斷連結，否則連結結束時會過載，同時打擊你們兩人。",
+        "champion": "你贏得了挑戰：你對裂隙首領造成的傷害提高{pct}%。",
+        "humbled": "這場挑戰被放水了：杜爾根對你造成的傷害提高{pct}%，持續{seconds}秒。",
+        "scorn": "故意放水的決鬥激起了他的輕蔑：杜爾根造成的所有傷害提高{pct}%，直到戰鬥結束。每次放水的決鬥再提高{per}%，最多{max}%。",
+        "riftFury": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%。每{every}秒再提高{per}%。",
+        "riftFuryMax": "裂隙在滋養它的主人：其造成的所有傷害提高{pct}%，已達到最大強度。",
+        "frozenHeart": "冰封之心每秒凍傷你。用額外動作按鈕將它傳給{range}碼內的盟友（心臟到達後的前{lock}秒內不可傳遞）。握住超過{hold}秒，它會在所有人身上碎裂。",
+        "skeleton": "你化為骸骨{seconds}秒：法術和攻擊全部失效，只能使用骸骨動作條。撕裂復活的爪牙、為盟友築起骨牆，或隨時隨地用爆裂立刻結束此形態（若喚墓者在範圍內也會命中他）。",
+        "skeletonDivide": "你所在的半邊房間在{seconds}秒內化為骸骨：只有你們能傷害墓穴之影，而你們無法傷害喚墓者。在兩邊交換之前用利爪撕裂墓穴之影，否則每個殘存的影子都會治療他。",
+        "boneWall": "骨牆吸收你受到的傷害。",
+        "silkSnare": "蛛絲纏住了你：移動速度降低{pct}%，持續{seconds}秒。吉拉會撲向觸碰她絲線的人，跨過時要小心。",
+        "heat": "熔爐熱能 {heat}/{max}：你造成的傷害提高{pct}%。用額外動作按鈕將其釋放。熱能達到{max}時，每秒灼燒你最大生命值的{burn}%。"
       },
       "bastion": {
         "brineColumn": "你被困在海水之柱中：每{tick}秒受到{min}到{max}點自然傷害，最多持續{seconds}秒。打斷或擊暈潮縛侍僧即可掙脫。",
@@ -5182,6 +5258,7 @@ export const zh_TW: EnTranslations = {
         "minimap": "小地圖",
         "stanceBar": "姿態欄",
         "shardpikeBar": "碎晶長矛欄",
+        "extraAction": "額外動作按鈕",
         "xpBar": "經驗條",
         "chat": "聊天",
         "actionBarGroup": "動作列群組",
@@ -5337,6 +5414,92 @@ export const zh_TW: EnTranslations = {
         "upgrade": "已強化{name}。",
         "socket": "已為{name}鑲嵌一顆寶石。",
         "socketReplaced": "已將寶石鑲入{name}；{gem}已被摧毀。"
+      },
+      "band": {
+        "heading": "裂隙鍛造之戒",
+        "forgeIntro": "用一枚裂隙核心和一個戒環框架鍛造裂隙鍛造之戒。",
+        "coreReady": "裂隙核心：已就緒",
+        "coreMissing": "缺少裂隙核心。請向梅莉絲詢問你的任務。",
+        "frameMissing": "戒環框架：缺少。由珠寶匠製作。",
+        "frameOption": "{name}，背包欄位 {slot}",
+        "frameOptionMasterwork": "{name}，背包欄位 {slot}，傑作",
+        "framePickAria": "要使用的戒環框架",
+        "forgeBtn": "鍛造戒指",
+        "recover": "用{core}、一個戒環框架和 {fee} 個裂隙精華重鑄 {rank} 級戒指。",
+        "reframeHeading": "更換框架",
+        "markedFrame": "{quality}傑作（+{amount} 耐力）",
+        "plainFrame": "{quality}（+{amount} 耐力）",
+        "frameCompare": "目前框架：{old}。新框架：{next}。",
+        "frameKeeps": "保留戒指的等級、寶石和附魔。",
+        "loseMark": "你將失去傑作加成。",
+        "loseQuality": "新框架的品質較低。",
+        "replace": "更換框架（{fee} 精華）",
+        "rank": "{rank}級",
+        "gemCap": "可容納最高 {cap} 級的寶石",
+        "consumablesHint": "每次鑲嵌消耗一個寶石托扣，每次取下消耗一個釋放符印。",
+        "socketMain": "主插槽",
+        "socketSecondary": "副插槽",
+        "socketEmpty": "空",
+        "gemLine": "{name}（{bonus}）",
+        "insertOption": "{name} ({bonus})，{fee} 精華",
+        "insertPickAria": "要鑲嵌的寶石",
+        "insertBtn": "鑲嵌",
+        "noFittingGems": "背包裡沒有合適的寶石",
+        "removeBtn": "取下（{fee} 精華）",
+        "rankUpLine": "升至 {rank} 級需要{core}和{setting}。升級後可鑲嵌最高 {cap} 級的寶石。",
+        "rankUpBtn": "升級",
+        "rankMax": "已達最高等級",
+        "transmuteHeading": "轉化寶石",
+        "transmuteGemOption": "{name}（{count}）",
+        "transmuteGemAria": "要轉化的寶石",
+        "transmuteColourAria": "要轉化成的顏色",
+        "transmuteColourUnknown": "{colour}（尚未學會設計圖）",
+        "transmuteFee": "{fee} 精華",
+        "transmuteBtn": "轉化",
+        "transmuteNone": "背包裡沒有可轉化的裂隙寶石。",
+        "shopHeading": "轉化設計圖",
+        "patternPrice": "{price} 精華",
+        "patternKnown": "已學會",
+        "buyBtn": "購買",
+        "colour": {
+          "amber": "琥珀",
+          "ivory": "象牙",
+          "violet": "紫羅蘭",
+          "golden": "金黃",
+          "onyx": "黑瑪瑙",
+          "crimson": "緋紅",
+          "azure": "蔚藍",
+          "verdant": "翠綠"
+        },
+        "reason": {
+          "notFound": "那件物品不在你的背包裡。",
+          "invalid": "熔爐無法這樣做。",
+          "noBand": "你的裂隙鍛造之戒必須在背包裡。",
+          "hasBand": "你已經擁有一枚裂隙鍛造之戒。",
+          "noCore": "你需要一枚裂隙核心。",
+          "noFrame": "你需要一個戒環框架。",
+          "socketFull": "該插槽已鑲有寶石。",
+          "socketEmpty": "該插槽是空的。",
+          "wrongSocket": "該寶石不適合該插槽。",
+          "gemRankCap": "你的戒指還無法容納該等級的寶石。",
+          "noGem": "你沒有這樣的寶石。",
+          "noClasp": "你需要一個寶石托扣。",
+          "noSigil": "你需要一個釋放符印。",
+          "noSetting": "你需要下一等級的裂隙鑲座。",
+          "maxRank": "你的戒指已達最高等級。",
+          "badTransmute": "該寶石無法轉化為該顏色。",
+          "patternUnknown": "你尚未學會該轉化設計圖。",
+          "bagsFull": "你的背包已滿。"
+        },
+        "done": {
+          "forge": "已鍛造你的裂隙鍛造之戒。",
+          "reframe": "已更換戒環框架。",
+          "insert": "已鑲嵌{gem}。",
+          "remove": "已取下{gem}，它已回到你的背包。",
+          "rankUp": "你的戒指現在是 {rank} 級。",
+          "transmute": "已將{gem}轉化為{result}。",
+          "buyPattern": "已購買{name}。"
+        }
       }
     },
     "lootQuality": {
@@ -5354,6 +5517,36 @@ export const zh_TW: EnTranslations = {
       "riftUpgrade": "裂隙強化 {level}/{max}",
       "riftSockets": "裂隙寶石 {used}/{total}",
       "riftGemSocket": "裂隙之戒的鑲嵌加成",
+      "bandOfTranscendence": "超凡之戒",
+      "riftforgedRank": "{rank}級裂隙鍛造之戒",
+      "riftforgedGemCap": "可鑲嵌最高{rank}級的寶石",
+      "riftforgedSocketEmptyMain": "空的主屬性插槽",
+      "riftforgedSocketEmptySecondary": "空的副屬性插槽",
+      "riftforgedSocketGem": "{gem}：{bonus}",
+      "riftforgedGemRank": "{rank}級裂隙寶石",
+      "riftforgedGemMainSocket": "適用於主屬性插槽",
+      "riftforgedGemSecondarySocket": "適用於副屬性插槽",
+      "riftforgedGemBandMin": "在裂隙熔爐中鑲嵌到{rank}級或更高的裂隙鍛造之戒",
+      "riftforgedGemBandOnlyS": "在裂隙熔爐中鑲嵌到S級裂隙鍛造之戒",
+      "riftforgedGemLegacyBand": "也可鑲嵌到裂隙之戒，加成相同",
+      "riftforgedOnePerCharacter": "每個角色限一枚",
+      "riftforgedCoreUse": "在裂隙熔爐中與戒環框架一起鍛造，製成一枚{rank}級裂隙鍛造之戒",
+      "riftforgedCoreSource": "完成梅莉絲的 {rank} 級裂隙競速任務，即可獲得這枚核心。",
+      "riftforgedUpgradeCore": "在裂隙熔爐中將這枚核心與{setting}一起使用，將戒指升至 {rank} 級。",
+      "riftforgedRecovery": "若遺失了 {rank} 級戒指，帶上這枚核心、一個戒環框架和 {fee} 個裂隙精華到熔爐重鑄。",
+      "riftforgedReplace": "花費 {fee} 個裂隙精華為現有戒指更換框架。品質和傑作標記均以新框架為準。",
+      "riftforgedNeedsCore": "還會消耗裂隙鍛匠的任務獎勵{core}。",
+      "riftforgedFrameUse": "在裂隙熔爐中與裂隙核心一起鍛造，製成一枚{rank}級裂隙鍛造之戒",
+      "riftforgedFrameCarry": "戒指會保留此框架的傑作標記和品質。傑作標記使耐力提高{value}點。",
+      "riftforgedSettingUse": "在裂隙熔爐中將你的裂隙鍛造之戒從{from}級提升到{to}級",
+      "riftforgedSettingResult": "戒指獲得{value}點耐力，可鑲嵌最高{cap}級的寶石，並保留已鑲嵌的寶石",
+      "riftforgedClaspUse": "在裂隙熔爐中將寶石鑲嵌到你的裂隙鍛造之戒時消耗",
+      "riftforgedSigilUse": "在裂隙熔爐中從你的裂隙鍛造之戒取下寶石時消耗。寶石會回到你的背包。",
+      "riftforgedEssenceFee": "每次使用還需花費{min}到{max}個裂隙精華，取決於寶石等級",
+      "riftforgedPatternUse": "使用：學會在裂隙熔爐中將裂隙寶石轉化為同等級的{colour}寶石",
+      "riftforgedPatternRequires": "學習需要珠寶設計。學會後永久有效。",
+      "riftforgedPatternNoLowRank": "D級和C級寶石無法轉化為{colour}寶石",
+      "riftforgedTransmuteFee": "每次轉化花費{min}到{max}個裂隙精華，取決於寶石等級",
       "statEnchanted": "+{value} {stat}（附魔）",
       "enchantedFallback": "已附魔",
       "partyTradeWindow": "在接下來的{time}內，你可以將此物品交易給共同獲得該掉落的玩家。裝備後交易期限即告結束。",
@@ -6446,6 +6639,7 @@ export const zh_TW: EnTranslations = {
       "toolEffectRechargeFull": "{effect}已充滿能量。",
       "toolEffectRechargeToolCapped": "攜帶更好的{profession}工具才能繼續為{effect}充能。",
       "toolEffectRechargeMaterials": "為{effect}充能需要{material}x{count}。",
+      "toolEffectRechargeLocked": "為{effect}充能需要{material}x{count}，但你的材料已鎖定。請在背包中解鎖。",
       "craftingProgress": "正在製作：還剩{remaining}秒，共{total}秒。",
       "disenchantingProgress": "正在分解：還剩{remaining}秒，共{total}秒。",
       "enchantingProgress": "正在附魔：還剩{remaining}秒，共{total}秒。",
@@ -6921,10 +7115,10 @@ export const zh_TW: EnTranslations = {
       "roleHealer": "補師",
       "roleDps": "輸出",
       "freeRoles": "不限職責",
-      "lockoutDaily": "最終首領每日鎖定",
-      "lockoutWeekly": "每個首領每週鎖定",
-      "lockoutNone": "無鎖定",
-      "lockedFor": "鎖定約 {minutes} 分鐘",
+      "lockoutDaily": "最終首領每日戰利品鎖定",
+      "lockoutWeekly": "每個首領每週戰利品鎖定",
+      "lockoutNone": "無戰利品鎖定",
+      "lockedFor": "戰利品鎖定約 {minutes} 分鐘",
       "attunement": "需要完成前置任務：{quest}",
       "heroicMarks": "英雄徽記：每人 {count} 枚",
       "entrance": "入口：{zone}",
@@ -9690,6 +9884,7 @@ export const zh_TW: EnTranslations = {
       "frameGroups": "{trackers}可合併任務、功績、裂隙、地下探索、採集目標及聖物匣追蹤。{auras}可合併目標持續傷害與六種光環追蹤。在框架設定中分別啟用合併，關閉後可個別移動。{tot}具有資源條。{focus}的三個目標可獨立移動：Shift+F1至F3設定，Ctrl+F1至F3選取。傷害與威脅統計即使在框架鎖定時，也可拖曳按鈕以外的區域移動，拖曳邊緣調整大小。解鎖後，獨立的框架顯示選單依群組控制顯示。右鍵點擊框架可重設大小或開啟相關設定。介面中的框架頁也包含共用設定及可摺疊的隊伍設定。關閉「將目標的目標鎖定至目標」即可獨立移動，重新啟用仍會保留獨立位置。設定焦點後，設定按鈕與說明會隱藏。右鍵選擇「清除焦點」可恢復預設狀態。滑鼠懸停施法同樣適用於焦點框架。",
       "framesGovernedTalkingHead": "「編輯框體」也會解鎖對話面板：當某個 NPC 不在你的視野內時，它承載該 NPC 說出的台詞；處於解鎖狀態時它會顯示自己的名稱標籤。",
       "framesGovernedShardpike": "「編輯框體」也會解鎖碎晶長矛欄：這一小排任務道具動作只在你攜帶碎晶長矛時才會出現在動作列旁；處於解鎖狀態時它會顯示自己的名稱標籤，因此你可以在戰鬥開始前就把它撺好，而不必臨陣調整。",
+      "framesGovernedExtraAction": "「編輯框體」也會解鎖額外動作按鈕：這是首領戰為某項特定任務（例如洗去致命的詛咒）交給你的那個大按鈕；它只在戰鬥賦予它時出現在施法條上方，處於解鎖狀態時會顯示自己的名稱標籤，因此你可以在開怪前就把它放在順手的位置。",
       "framesGovernedUnitTooltip": "「編輯框體」也會解鎖提示框框體，也就是滑鼠所停留對象的資訊卡出現的位置：生物的等級與種類，或其他玩家的頭銜、公會、等級與職業，以及專精和對應定位。把它拖到任意位置，資訊卡就會從那裡朝遠離螢幕最近邊緣的方向展開。在「框體設定」的「顯示或隱藏框體」中取消勾選「提示框」，即可完全隱藏這張資訊卡。",
       "framesGovernedPriest": "編輯框架還可移動暗影牧師顯示幽暗什一與獻納靈魂炸彈的徽章。",
       "framesGovernedResourceAndHill": "在「頭像框」分頁中開啟「分離資源條」後，「編輯框體」也會解鎖你的資源條，讓你的法力、能量或怒氣可以單獨放在任意位置；同一分頁中的「資源條寬度」和「資源條高度」可調整它的大小。「編輯框體」也會解鎖山丘之王條，同一分頁中的「山丘之王背景透明度」可淡化它的面板，而文字保持清晰。",
@@ -9908,8 +10103,8 @@ export const zh_TW: EnTranslations = {
       "renownDef": "你的功績累加而成的生涯總分。它只增不減，而王國會在功績之書中保有它的排名。",
       "heroicTerm": "英雄",
       "heroicDef": "地城或團隊副本的更高難度版本，為裝備精良的終局隊伍而調校。英雄首領會掉落升級版戰利品，最終首領還會給予英雄徽記。",
-      "lockoutTerm": "鎖定",
-      "lockoutDef": "對最豐厚可重複獎勵的每日上限。每座英雄地城每天只給予一次通關獎勵，團隊副本的普通與英雄模式分開計算，而拾取世界首領也會開始你的鎖定。已通關的五人副本仍對其原隊伍開放；而遭鎖定的團隊副本大門，要到重置後才會再度開啟。",
+      "lockoutTerm": "戰利品鎖定",
+      "lockoutDef": "限制最豐厚的可重複獎勵為你掉落的頻率。每座英雄地城每天給你一次可拾取的通關，每個團隊副本的普通與英雄模式分開計算，而拾取世界首領也會開始你的鎖定。戰利品鎖定從不擋住大門：你仍可以協助者身分加入副本並獲得擊殺紀錄，但不能對任何物品擲骰；只要這次擊殺中有人仍可拾取，你就能分得最終首領的金幣。",
       "restedTerm": "充分休息",
       "restedDef": "你的角色在旅店中、脫離戰鬥狀態下休息時所積存的額外經驗值。你接下來的擊殺會賺取額外經驗，直到這池經驗耗盡為止。",
       "petBarTerm": "寵物指令列",
@@ -10462,7 +10657,7 @@ export const zh_TW: EnTranslations = {
       "heroicHowBody": "在隊伍佔用副本之前先選好難度：輸入 /dungeon heroic，或在自己的頭像選單中選擇「設定地城難度」。獨自一人時由你自己設定；在隊伍中只有隊長可以設定，而這一選擇對所有人生效並在門口鎖定，因此一段副本會始終保持它被佔用時的樣子。",
       "heroicRewardsTitle": "英雄徽記與升級版戰利品",
       "heroicRewardsBody": "英雄難度的首領掉落你熟悉的戰利品，只是經過升級並在提示中標註為「英雄」，而每段副本的最終首領還會額外掉落別處找不到的史詩物品。那最後一次擊殺也會為每位參與者留下英雄印記：一種在高瞭的軍需官維克斯處使用的貨幣，他的櫃檯是一排戒指和墜飾，除了來自英雄深處的證明之外，別無他物能夠購得。",
-      "heroicLockoutBody": "普通地城可以整天地跑。英雄難度則要求耐心：最終首領的擊殺會把這趟副本中的所有人限制為該地城每天一次英雄通關，而團隊副本對每種難度各保有一份每日鎖定。在連線的國度上，所有每日鎖定都會在該國度自己的夜間重置時刻一併解除，因此在那個時刻之前不久完成的一趟，與剛過之後完成的一趟，會落在兩個不同的日子裡；若改在瀏覽器中離線遊玩，鎖定則只是在你自己擊殺之後一天到期。已經通關的五人副本仍對它自己的隊伍開放，可用於跑屍和拾取，因此沒有人會被擋在自己在那裡掙得的收穫之外。團隊副本更為嚴格：一旦它的擊殺鎖定了你，門便會關閉直到重置，而唯一回到裡面的途徑，是由恰好在那趟鎖定他們的副本中倒下的人跑屍帶入，因此活著走出去的團隊成員，就是這一天都走出去了。離開競技場之前請收齊你的戰利品。這些鎖定各自屬於掙得它的那個角色，因此在主力角色上的一次通關，並不妨礙你其他角色的自由。",
+      "heroicLockoutBody": "普通地城可以整天地跑。英雄難度則要求耐心：最終首領被擊殺後，這趟副本中的所有人當天都會獲得該英雄地城的戰利品鎖定，而每個團隊副本對每種難度各保有一份戰利品鎖定，視副本而定為每日或每週。在連線的國度上，所有每日戰利品鎖定都會在該國度自己的夜間重置時刻一併解除，因此在那個時刻之前不久完成的一趟，與剛過之後完成的一趟，會落在兩個不同的日子裡；若改在瀏覽器中離線遊玩，戰利品鎖定則只是在你自己擊殺之後一天到期。戰利品鎖定從不會把門關上。以協助者身分隨任何隊伍重新進入，你都能與他們並肩作戰並獲得擊殺紀錄，但在鎖定解除之前，你不能對任何物品擲骰。幫助一名仍可拾取的玩家打過這趟副本的最終首領，你也能分得這次擊殺的金幣；全部由協助者組成的隊伍從擊殺中一無所獲，掉落的物品也按仍可擲骰的玩家來調整。這些戰利品鎖定各自屬於掙得它的那個角色，因此在主力角色上的一次通關，並不妨礙你其他角色的自由。",
       "resetTitle": "重置你的地城副本",
       "resetBody": "已佔用的空置副本會保留一段時間，然後自行釋放。隊長也可以立即釋放它們：在自己的頭像選單中選擇「重置所有副本」，或輸入 /dungeon reset，下一次挑戰就會以目前難度重新開始。切換難度也會釋放舊難度的副本。重置要求裡面沒有任何人，無論活著還是倒下，並且所有屍體上的戰利品都已拾取乾淨。重置絕不會縮短鎖定時間：已鎖定的英雄副本或團隊副本仍須等到鎖定重置，而且兩次重置之間有短暫冷卻。若到達入口時難度不符，遊戲會在挑戰開始前告知。團隊副本也以同樣方式重置，其自身的鎖定和屍體返回規則仍然適用；團隊副本切換難度時沒有冷卻，因此選錯難度或無法通過英雄難度的團隊可以立即切換回來，重複挑戰仍由其自身的鎖定限制。",
       "templeLoreTitle": "溺亡神殿，再深入一些",
@@ -10496,9 +10691,9 @@ export const zh_TW: EnTranslations = {
       "raceHeading": "首殺競速",
       "raceBody": "王國裡的每一支隊伍都能同時攻打同一道裂隙，各自在自己的複本裡進行，而只有第一個打倒最底下那個東西的隊伍能封印它。當一支隊伍獲勝，全王國都會聽見他們的名字與所用的時間，進入的通道也隨之在他們身後關上。輸掉這場競速並不會終結你的旅程：你的複本依然開著，最底下那個東西照樣會倒在你手上，你也依然能靠自己的本事走出來。它奪走的，是通關本該給你的一切。首領絕不會為第二名的隊伍留下任何東西，因此你帶回家的，就只有沿路從怪物身上掉落的那些，再無其他。功績之書仍然會計入這次通關，因為你確實把那東西放倒了。這是遊戲裡唯一一場你可能連贏家的面都沒見過就輸掉的競速。",
       "rewardsHeading": "你帶得出來的東西",
-      "rewardsBody": "封印一道裂隙，而不只是從裡頭活著出來，才是有報酬的那件事。搶先把裂隙打下來，它的報酬會比照與其等級相當的副本內容，因此愈難的等級愈值得這趟辛苦。封印同時會把一枚裂隙之戒交到在場每一個人手上，依你職業的定位裁製，並專屬於你，另外還會在你的背包裡留下裂隙精華與裂隙寶石。除了回家的路之外，最底下那個東西還會留下一只封印寶櫃，供你的隊伍撬開取得額外戰利品，用的正是你在秘探寶箱那裡熟悉的「轉珠之路」開鎖，因此手法乾淨、有耐性的一次，會比匆忙硬闖賺得更多。這一切都不會落到第二名的隊伍手上：輸掉競速，你只會留下沿路從怪物身上掉落的東西。功績之書是唯一的例外，無論輸贏它都會記下你的通關，其中一項功績表彰你封印的第一道裂隙，另一項則表彰你放倒的 S 級裂隙。",
+      "rewardsBody": "只有率先封印裂隙的隊伍才能拿到競速獎勵。等級越高，挑戰越難，獎勵也越好。每位勝者都能獲得裂隙精華，並有機會獲得裂隙寶石。首領有時還會掉落轉化設計圖或一件寶庫裝備。隊伍也可以用撬開秘探寶箱時學會的轉珠之路技巧，打開歸途旁的密封寶箱，獲得額外戰利品。落敗的隊伍只能帶走沿途怪物掉落的物品。無論輸贏，功績之書都會記錄通關。首次封印裂隙和通關 S 級裂隙各有一項功績。",
       "forgeHeading": "裂隙熔爐",
-      "forgeBody": "首次通關排位裂隙鑄造的戒指，在你拿到手時還沒有完工。裂隙鍛匠梅莉絲在遠灘的守望草甸、沿岸上行離開鷗港後的破裂學者身旁守著一座熔爐，她會一步步提升戒指的物品等級，並把裂隙掉落的彩色寶石鑲進插槽，每種顏色對應一項戰鬥評級。插槽已滿的戒指會用新寶石替換最早鑲嵌的那顆，所以日後還能重新調整。這一切都以裂隙精華和裂隙寶石支付，它們是裂隙首領掉落、可自由交易的熔爐貨幣，所以缺的精華可以請朋友遞給你。帶去之前先把戒指卸下：她只處理背包裡的東西，而且除非你站在她的熔爐旁，否則她什麼都不會做。",
+      "forgeBody": "達到 20 級後，從鷗港沿岸前往遠灘的守望草甸，找裂隙鍛匠梅莉絲接取任務。贏得 C 級裂隙競速後，回去領取裂隙核心。帶上珠寶匠製作的戒環框架，就能鍛造裂隙鍛造之戒。每次升級都需要下一級競速任務獎勵的核心，以及銘文師製作的同級裂隙鑲座。佩戴傳說品質的超凡之戒可施放裂隙穿行，回到熔爐旁。梅莉絲還能更換框架，或幫你按原等級重鑄遺失的戒指。每枚戒指都有兩個主屬性插槽和兩個戰鬥評級插槽。贏得裂隙競速有機會獲得從破裂到超凡各級的裂隙寶石，均可交易。鑲嵌寶石消耗寶石托扣，取下寶石消耗釋放符印。所需的裂隙精華數量取決於寶石等級。學會轉化設計圖後，梅莉絲可以將寶石變為圖中指定的顏色。每個角色只能擁有一枚裂隙鍛造之戒，且戒指與角色綁定。舊的裂隙之戒仍可使用，也能鑲嵌原來的三種寶石。請先卸下戒指放進背包，再到梅莉絲的熔爐旁操作。",
       "trackerHeading": "螢幕上的追蹤條",
       "trackerBody": "在裡頭的時候，螢幕上一小條資訊會讓你隨時掌握方位：你在第幾層、總共幾層，以及一個即時倒數。仔細讀那個倒數，因為它並不是你的旅程剩下的時間。它是外面世界那道入口對新隊伍關閉的時間。只要你已經進來了，你的隊伍就能照自己的節奏把這道裂隙走完，不論花多久。"
     },
@@ -10840,7 +11035,7 @@ export const zh_TW: EnTranslations = {
       "bagsSort": "當背包變亂時，背包視窗中的「整理」按鈕一按就能把它收拾乾淨。同一種物品的零散堆疊會被合併，所有東西也會依好讀的順序重新排列：武器與護甲在前，接著是背包、消耗品、工具與坐騎，然後是製作材料，每一種優質材料都緊挨著它的普通版本，再來是任務物品，最後才是灰色雜物，讓你一眼看出該賣掉什麼。過程中絕不會憑空產生或遺失任何東西，只是重新排列，因此隨時按下都很安全。",
       "requiredLevelBody": "有些裝備還帶著需求等級，會顯示在物品提示上。你在任何等級都可以拾取、購買或收下這樣一件裝備，但要等你達到那個等級才穿得上。這項需求取決於裝備的來源，而不只是它的顏色，因此一件你在自己的等級贏得的稀有裝備，通常可以馬上穿上；而一件來自遠高於你的層級的傳承品，則會待在你的背包裡等你追上。",
       "sourcesHonor": "榮譽是與其他玩家作戰所得的報酬，而榮譽軍需官，也就是東溪的怒焰與高望的戰帥德拉文·科爾，掌管著只有榮譽買得到的戰爭商店：整套護甲家族、飾品，以及沒有任何錢幣商人販售的武器。競技場頁面說明榮譽本身如何賺取。",
-      "sourcesRifts": "到了等級上限之後，裂隙會再添一處來源，而裂隙是一場競賽：最先通關的隊伍贏得它的獎勵。首次通關除了這趟征程留下的一切之外，還會另外給予裝備，其中包括一枚依你職業定位裁製的裂隙之戒，那是世界上其他任何地方都找不到的戒指。第二支完成的隊伍仍然完成了自己的征程，也保有通關的紀錄；他們失去的只是首次通關的獎勵。裂隙頁面說明這場競賽本身。",
+      "sourcesRifts": "達到等級上限後，裂隙競速也是裝備的來源。率先通關的隊伍除了沿途的戰利品，還能獲得額外獎勵。接取裂隙鍛匠梅莉絲的任務後，贏得對應等級的競速就能向她領取核心，鍛造或升級裂隙鍛造之戒。其他隊伍也能完成挑戰並獲得通關記錄。詳情請參閱裂隙頁面。",
       "bindOnTradeBody": "同樣的想法還有一個較寬鬆的版本：有些東西是交易時綁定，意思是它們只能易手一次，之後便屬於收下它的人。受委託製作的成品會在製作者交出時綁定。遵循這條規則的副本絕不會出現在市場或郵驛上，因為那兩者都是匿名的；它要麼當面遞出，要麼哪兒也去不了，而一旦遞了出去，它就綁定了。物品提示會寫明一件裝備遵循哪條規則，所以在你打算轉賣之前先確認一下。",
       "cosmeticsWeapons": "武器外觀是第三條路線，它們改變的是你所攜帶之物，而非攜帶的人。一款外觀會為一種武器類型重新上色，因此這副外貌會跟著你當前裝備的劍、法杖或弓，而且絕不會影響武器的屬性、攻擊距離或速度。武器外觀以整個帳號為單位解鎖，而非單一角色，並和其他一切一樣分成帶有稀有度層級的收藏。它們在兵器庫的賽季收藏中提供，而不是在世界中拾獲；設定它們的地方同樣是兵器庫，每種武器類型設定一款，而不是在外觀欄位設定。站在你身旁的每個人都看得見你所佩戴的外觀。",
       "soulboundBodyBound": "少數特殊獎勵是靈魂綁定的，從你掙得它們的那一刻起便與你的角色綁定。靈魂綁定的物品無法交易、無法郵寄、無法賣給商人，也無法在市場上架；它只屬於你，別無他人。這一點守護著英雄徽記這類珍貴的憑證，也涵蓋每一件以榮譽購得的戰爭裝備，因此一套玩家對戰的行頭只由掙得它的那個角色穿戴。你從世界中贏得的大多數裝備，仍然可以自由交易、販售或分享。"
@@ -10881,9 +11076,9 @@ export const zh_TW: EnTranslations = {
       "endgameMaterialsBody": "三種共享材料供養著整條鏈。墜龍核心是可交易的催化劑：最深終局的每一場最終勝利，都會付給記入戰功的角色 1 到 3 枚核心，每個來源每日一次；最高階的裂隙通關按同樣的每日時鐘支付固定數量；而英雄軍需官以 12 枚英雄紋章出售一枚，作為壞運氣的兜底。核心自由交易。斷裂精華是靈魂綁定的，裂斷是它唯一的來源：任何角色不需要任何專業就能裂斷，這段吟唱會把一件團隊副本打下的本層史詩裂斷為恰好一份斷裂精華，史詩本身就是代價。匠人餘燼同樣靈魂綁定，它是這條鏈的時鐘：每個角色每週一枚，在你當週第一次合格的終局通關時發放；錯過的一週絕不會丟失，餘燼會累積起來，在你下一次通關時一併補發。",
       "endgameMaterialsBodyAnyRaid": "三種共享材料供養著整條鏈。墜龍核心是可交易的催化劑：最深終局的每一場最終勝利，都會付給記入戰功的角色 1 到 3 枚核心，每個來源每日一次；最高階的裂隙通關按同樣的每日時鐘支付固定數量；而英雄軍需官以 12 枚英雄紋章出售一枚，作為壞運氣的兜底。核心自由交易。斷裂精華是靈魂綁定的，裂斷是它唯一的來源：任何角色不需要任何專業就能裂斷，這段吟唱會把一件團隊副本打下的史詩裝備，不論出自哪個團隊副本、普通或英雄難度，裂斷為恰好一份斷裂精華，史詩本身就是代價。匠人餘燼同樣靈魂綁定，它是這條鏈的時鐘：每個角色每週一枚，在你當週第一次合格的終局通關時發放；錯過的一週絕不會丟失，餘燼會累積起來，在你下一次通關時一併補發。",
       "perfectingHeading": "臻至完美與橙色晉升",
-      "crucibleCollectionsBody": "十一種熔爐套裝均按各自的原生護甲類型與職責屬性提供胸部、腰部和腳部裝備。任意兩件即可啟動唯一的套裝加成，無須先臻至完美；沒有三件套加成。每件基礎物品為物品等級35，需3個末焰之核和普通的高品級採集材料，因此兩件共需6個核心，另可選擇付費購買手冊。基礎製作不需要墜龍核心、每日限次的中間材料或匠人餘燼。達到臻至完美第四階時，主屬性預算提升至物品等級38。臻至完美仍沿用每週餘燼進度，與取得並穿戴基礎裝備相互獨立。\n\n在對應製作站旁，相關技能達到125且存活、閒置、脫離戰鬥時，可交換同一套裝內兩件物品的臻至完美階數。階數是互換而非複製，每個欄位套用自身的完美屬性加成。交換不消耗材料，也沒有冷卻時間。兩件物品都會與你綁定；各自名稱、附魔與製作者印記仍保留在原物品上。",
+      "crucibleCollectionsBody": "十一種熔爐套裝均按各自的原生護甲類型與職責屬性提供胸部、腰部和腳部裝備。任意兩件即可啟動唯一的套裝加成，無須先臻至完美；沒有三件套加成。每件基礎物品為物品等級35，需3個末焰之核和普通的高品級採集材料，因此兩件共需6個核心，另可選擇付費購買手冊。基礎製作不需要墜龍核心、每日限次的中間材料或匠人餘燼。達到臻至完美第四階時，整件裝備提升至物品等級41：主屬性、評分、護甲以及法術強度或治療強度都會隨之提升到該物品等級。臻至完美仍沿用每週餘燼進度，與取得並穿戴基礎裝備相互獨立。\n\n在對應製作站旁，相關技能達到125且存活、閒置、脫離戰鬥時，可交換同一套裝內兩件物品的臻至完美階數。階數是互換而非複製，每個欄位套用自身的完美屬性加成。交換不消耗材料，也沒有冷卻時間。兩件物品都會與你綁定；各自名稱、附魔與製作者印記仍保留在原物品上。",
       "perfectingBody": "一件做好的頂級裝備並不是它故事的終點。它的主人只要在做出它的那門手藝上有 125 點技能，就能帶著這件裝備走完臻至完美的四個等級。每次嘗試花費一枚匠人餘燼、一份斷裂精華和一個稜晶琉璃鑲座，五次裡成功四次；失手只損失材料，別無其他，裝備永遠不會受損或倒退。第一次嘗試就會把裝備綁定給臻至它的人，所以打算出售的副本要在動工之前賣掉。臻至完美的裝備在原有基礎上帶有屬性加成，而臻至完美正是瑩光灌注所等待的：附魔頁面上標著「僅限臻至完美」的那一件附魔，非它不落。",
-      "promotionBody": "最後一步是橙色晉升，而這正是造物契據的全部用途。帶上一件臻至完美的裝備和一份造物契據（銘文師的 125 技能文書），這份副本就會晉升為一件由你親自命名的傳說裝備。這裡沒有任何擲骰：晉升是確定性的，屬性完全不變，變的只是名字和顏色。契據本身可以交易，所以書寫者與佩戴者不必是同一個人；而家族上限多出的那一行依然生效：角色穿戴的兩件之中，傳說品質的大師鍛造裝備同時至多一件。",
+      "promotionBody": "最後一步是橙色晉升，而這正是造物契據的全部用途。帶上一件臻至完美的裝備和一份造物契據（銘文師的 125 技能文書），這份副本就會晉升為一件由你親自命名的傳說裝備。這裡沒有任何擲骰：晉升是確定性的，屬性完全不變，變的只是名字和顏色。契據本身可以交易，所以書寫者與佩戴者不必是同一個人；一個角色的兩件大師鍛造裝備都可以成為自行命名的傳說裝備。",
       "stationsHeading": "工位與大師",
       "stationsBody": "六座分類工位服務九種綁定工位的製作行業，分佈在三座主城之中。Eastbrook設有鍛造坊（武器鍛造、護甲鍛造與珠寶設計共用）、廚房、織布機與工坊；Fenbridge守著製革坊，Highwatch則是藥坊（鍊金術與銘文學共用那張工作檯）。每座工位旁都有一位常駐大師，在此傳授配方、發布工作訂單並提供解綁服務。\n\n工作半徑為20碼，大致就是工位自己的院子，所以你是站在鐵砧旁製作，而不是隔著半座城。只有附魔沒有工位：它被有意設計成隨處可用。",
       "deedsHeading": "銘記旅程的功業",
@@ -14457,11 +14652,13 @@ export const zh_TW: EnTranslations = {
       "hoardStepBack": "你從寶藏入口爬回了地面。",
       "hoardNotYours": "這處寶藏是另一支隊伍挖出的。",
       "hoardEntrantsFull": "這處寶藏已經接納了五名冒險者。",
+      "riftOccupancyFull": "這道裂隙一次最多只能容納五名冒險者。",
       "portalOpens": "一道{tier}級裂隙在{zone}撕裂而開！",
       "portalSealed": "{zone}的{tier}級裂隙已被封印。",
       "portalCollapses": "{zone}的{tier}級裂隙坍塌了。",
       "lootRecoveryNotice": "裂隙入口還會維持一段時間：如果你的隊伍倒下，仍可返回取回已獲得的東西。",
       "levelGate": "只有等級達到{level}級或以上的冒險者才能進入這道裂隙。",
+      "pvpCombatEntry": "與其他玩家交戰時無法進入裂隙。",
       "deadEntry": "死亡狀態下無法進入裂隙。",
       "deadEntryCombat": "你的隊伍仍在戰鬥中。戰鬥結束後，死者方可重新進入。",
       "iceGoalLit": "霜之印記熊熊燃起。去路隨之震動。",
@@ -14481,6 +14678,14 @@ export const zh_TW: EnTranslations = {
       "forgeEnchanted": "{name} 的裂隙附魔已完成。",
       "forgeSocketed": "已為 {name} 鑲嵌裂隙寶石。",
       "forgeGemReplaced": "已為 {name} 更換裂隙寶石：{gem} 已被摧毀。",
+      "bandForged": "裂隙之戒已鍛造：{name}。",
+      "bandGemInserted": "裂隙寶石已鑲入 {name}：{gem}。",
+      "bandGemRemoved": "已從 {name} 取下裂隙寶石：{gem}。",
+      "bandRankUp": "裂隙之戒已升級：{name} 現為 {rank} 級。",
+      "bandGemTransmuted": "裂隙寶石已轉化：{gem} 轉化為 {result}。",
+      "bandPatternBought": "已購買裂隙設計圖：{name}。",
+      "bandPatternLearned": "已學會裂隙轉化設計圖：{name}。",
+      "spoilsMailed": "你的背包已滿，所以渡鴉把你的裂隙戰利品送到了你的郵箱。",
       "detonateGlacialGrave": "冰川之墓引爆！",
       "detonateAbsoluteZero": "絕對零度爆發！",
       "detonateMagmaWell": "岩漿泉噴湧！",
@@ -14641,6 +14846,87 @@ export const zh_TW: EnTranslations = {
           "sanctum": "聖所",
           "rift": "裂隙"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "自我之鏡",
+          "reflectionCollapse": "崩塌的倒影",
+          "reflectionBlow": "鏡像重擊",
+          "voidShards": "虛空碎片",
+          "tether": "閃電繫鏈",
+          "tetherOverload": "繫鏈過載",
+          "undertowWave": "碎浪",
+          "corruption": "深淵腐化",
+          "corruptionDetonate": "深淵破裂",
+          "purify": "淨化",
+          "duel": "碎隙者的挑戰",
+          "champion": "勇士之怒",
+          "humbled": "受辱",
+          "scorn": "杜爾根的輕蔑",
+          "softEnrage": "裂隙之怒",
+          "heart": "冰封之心",
+          "heartShatter": "心臟碎裂",
+          "heartPass": "傳遞心臟",
+          "rimeBreath": "霜凇吐息",
+          "rimeNova": "霜凇新星",
+          "echo": "冰封迴響",
+          "ambush": "天頂伏擊",
+          "ambushSplash": "毒液飛濺",
+          "threads": "絲之陷阱",
+          "pounce": "絲線撲擊",
+          "skeleton": "骸骨詛咒",
+          "boneClaw": "利爪",
+          "boneWall": "骨牆",
+          "boneBurst": "爆裂",
+          "divide": "墓穴分隔",
+          "divideSkeleton": "不安之骨",
+          "heat": "熔爐熱能",
+          "discharge": "熱能釋放",
+          "overheat": "過熱",
+          "eruption": "熔爐噴發",
+          "emberRain": "餘燼之雹",
+          "forgeBlast": "熔爐爆裂",
+          "charge": "裂隙衝鋒",
+          "dazed": "暈眩",
+          "skyStrike": "天降雷擊",
+          "corruptionPool": "腐化之池",
+          "tentacle": "深淵鞭笞",
+          "heartHurl": "擲出之心"
+        },
+        "yell": {
+          "tideUndertow": "深淵要把你拉回故鄉！",
+          "tideCorruption": "深淵在你體內潰爛。",
+          "stormTether": "被風暴束縛吧！",
+          "arcaneReflections": "直面你內心的虛空。",
+          "bruteDuel": "你們兩個！打一場給我取樂！",
+          "bruteChampion": "哈！真正的勇士。那就來吧！",
+          "frostHeart": "背負我的心臟吧，如果你能承受這份寒冷。",
+          "venomAmbush": "抬頭看看，小飛蟲們。",
+          "venomThreads": "小心絲線。",
+          "necroSkeleton": "褪去那層煩人的血肉吧。",
+          "necroDivide": "你們有一半已經屬於我了。",
+          "emberEruption": "熔爐的地面裂開了！",
+          "bruteCharge": "無處可逃！",
+          "bruteDazed": "呃啊！我的頭！",
+          "bruteSolo": "只有你一個？連個對手都湊不出來。可惜。",
+          "emberRain": "躲進庇護所，否則就燒成灰吧！",
+          "bruteScorn": "懦夫！你們在浪費我的時間。"
+        },
+        "log": {
+          "corruptionMarked": "深淵腐化滲入了你的身體。在它破裂之前淨化它！",
+          "reflectionGroup": "你的倒影從你身旁的虛空中走出。你對它只造成一半傷害：和隊友交換目標！",
+          "reflectionSolo": "你的倒影從你身旁的虛空中走出。在它崩塌進你體內之前擊倒它！",
+          "duelDraw": "挑戰以平手告終。",
+          "duelWon": "你贏得了挑戰！勇士之怒在你體內燃燒。",
+          "softEnrage": "裂隙在滋養它的主人。裂隙之怒正在增長！",
+          "heartCarried": "冰封之心在你胸中跳動。在它碎裂之前傳出去！",
+          "skeletonCursed": "你的血肉剝落了。使用你的骨之快捷列：用利爪撕裂爪牙，為盟友築起骨牆，或對他爆裂。",
+          "shadesMend": "墓穴之影沉入奧森斯體內，修補了他的骨骼。",
+          "corruptionRupture": "深淵在你體內破裂！立刻淨化，否則它會不斷撕扯你。",
+          "duelSolo": "碎隙者的挑戰需要房間裡有兩名玩家。獨自一人時，你免於決鬥。",
+          "duelThrown": "故意放水的決鬥！你們雙方都受辱，杜爾根愈發輕蔑。"
+        },
+        "reflectionOf": "{name}的倒影"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const zh_TW: EnTranslations = {
       "dungeons": "提示：裝備超出普通難度要求後，試試地下城的英雄難度，享受更艱難也更有成就感的戰鬥。",
       "market": "提示：世界市場可以讓你與全服玩家進行買賣交易。",
       "guilds": "提示：加入公會可獲得專屬聊天頻道與公會成員名單。",
+      "chat": "提示：聊天訊息以 /p 開頭傳給隊伍，以 /general 開頭傳到綜合頻道，以 /gu 開頭傳給公會。輸入 /channels 查看所有頻道。",
       "professions": "提示：採集與製造類生活技能可以與你的戰鬥職業同時培養。",
       "loadouts": "提示：保存多套天賦配置，即可在不同組合間切換而無需重新分配天賦點。",
       "pvp": "提示：向其他玩家發起友誼決鬥，或報名灰燼競技場，來檢驗你的組合。",
@@ -15434,7 +15721,7 @@ export const zh_TW: EnTranslations = {
     "takeOver": "接管",
     "inWorldHint": "已在世界中。請在別處登出，或接管工作階段。",
     "currentLocation": "目前位置：{zone}",
-    "lockouts": "鎖定（{count}）",
+    "lockouts": "戰利品鎖定（{count}）",
     "lockoutRaids": "團隊副本",
     "lockoutDungeons": "地城",
     "lockoutWorldBosses": "世界首領",
@@ -17071,6 +17358,7 @@ export const zh_TW: EnTranslations = {
       "treasureMapLost": "今日所有世界任務均已完成，但你的背包沒有空間放藏寶圖。",
       "worldQuestRewardMailed": "你的背包已滿。獎勵已寄送到你的郵箱：{items}。",
       "treasureMapRead": "你研究了{map}。X 標記位於{zone}的某處。",
+      "treasureMapSwitched": "你將另一張地圖擱置，開始追蹤{map}。X 標記位於{zone}的某處。{time}後可以再次切換地圖。",
       "treasureMapUpgraded": "地圖以更精細的墨水重繪：現在它是一張{map}。",
       "treasureVaultOpened": "地面塌陷。一處埋藏的寶藏在你面前敞開。",
       "treasureVaultLooted": "寶藏中有{money}和{items}。",
@@ -17754,7 +18042,7 @@ export const zh_TW: EnTranslations = {
       },
       "glacial_spike": {
         "name": "凝霜冰針",
-        "description": "凝聚一根巨大的冰刺，消耗 5 枚冰柱，造成 {damage} 點冰霜傷害，並將目標凍結在原地 4 秒。（冰霜）"
+        "description": "凝聚一根冰刺，消耗 5 枚冰柱，造成 {damage} 點冰霜傷害，將目標凍結在原地 4 秒，並對其施加凜冬之寒 5 秒：即使凍結未生效，接下來 2 個相容法術也會將其視為已凍結。（冰霜）"
       },
       "glacial_front": {
         "name": "冰川鋒線",
@@ -20598,7 +20886,7 @@ export const zh_TW: EnTranslations = {
         "name": "裂隙之心"
       },
       "voidsong_dirk": {
-        "name": "虛空之歌，裂帷短匕"
+        "name": "虛空之歌，裂帷之恩"
       },
       "wildheart_tuskblade": {
         "name": "荒野之心獠牙巨刃"
@@ -24539,6 +24827,204 @@ export const zh_TW: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "南瓜燈烏鴉羽毛"
       },
+      "riftforged_band": {
+        "name": "裂隙鍛造之戒"
+      },
+      "rift_core": {
+        "name": "裂隙核心"
+      },
+      "condensed_rift_core": {
+        "name": "凝縮裂隙核心"
+      },
+      "resonating_rift_core": {
+        "name": "共鳴裂隙核心"
+      },
+      "prismatic_rift_core": {
+        "name": "稜彩裂隙核心"
+      },
+      "riftforged_band_frame": {
+        "name": "戒環框架"
+      },
+      "rift_setting_b": {
+        "name": "裂隙鑲座：B級"
+      },
+      "rift_setting_a": {
+        "name": "裂隙鑲座：A級"
+      },
+      "rift_setting_s": {
+        "name": "裂隙鑲座：S級"
+      },
+      "bezel_clasp": {
+        "name": "寶石托扣"
+      },
+      "releasing_sigil": {
+        "name": "釋放符印"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "設計：轉化為琥珀寶石"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "設計：轉化為象牙寶石"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "設計：轉化為紫羅蘭寶石"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "設計：轉化為金黃寶石"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "設計：轉化為黑瑪瑙寶石"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "設計：轉化為緋紅寶石"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "設計：轉化為蔚藍寶石"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "設計：轉化為翠綠寶石"
+      },
+      "rift_gem_amber_d": {
+        "name": "碎裂的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_d": {
+        "name": "碎裂的象牙裂隙寶石"
+      },
+      "rift_gem_violet_d": {
+        "name": "碎裂的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_d": {
+        "name": "碎裂的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_d": {
+        "name": "碎裂的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_amber_c": {
+        "name": "渾濁的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_c": {
+        "name": "渾濁的象牙裂隙寶石"
+      },
+      "rift_gem_violet_c": {
+        "name": "渾濁的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_c": {
+        "name": "渾濁的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_c": {
+        "name": "渾濁的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_amber_b": {
+        "name": "未切割的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_b": {
+        "name": "未切割的象牙裂隙寶石"
+      },
+      "rift_gem_violet_b": {
+        "name": "未切割的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_b": {
+        "name": "未切割的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_b": {
+        "name": "未切割的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_b": {
+        "name": "未切割的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_b": {
+        "name": "未切割的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_b": {
+        "name": "未切割的翠綠裂隙寶石"
+      },
+      "rift_gem_amber": {
+        "name": "琥珀裂隙寶石"
+      },
+      "rift_gem_ivory": {
+        "name": "象牙裂隙寶石"
+      },
+      "rift_gem_violet": {
+        "name": "紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden": {
+        "name": "金黃裂隙寶石"
+      },
+      "rift_gem_onyx": {
+        "name": "黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_amber_s": {
+        "name": "非凡的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_s": {
+        "name": "非凡的象牙裂隙寶石"
+      },
+      "rift_gem_violet_s": {
+        "name": "非凡的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_s": {
+        "name": "非凡的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_s": {
+        "name": "非凡的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_s": {
+        "name": "非凡的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_s": {
+        "name": "非凡的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_s": {
+        "name": "非凡的翠綠裂隙寶石"
+      },
+      "rift_gem_amber_ss": {
+        "name": "華美的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "華美的象牙裂隙寶石"
+      },
+      "rift_gem_violet_ss": {
+        "name": "華美的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_ss": {
+        "name": "華美的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "華美的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "華美的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_ss": {
+        "name": "華美的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "華美的翠綠裂隙寶石"
+      },
+      "rift_gem_amber_sss": {
+        "name": "超凡的琥珀裂隙寶石"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "超凡的象牙裂隙寶石"
+      },
+      "rift_gem_violet_sss": {
+        "name": "超凡的紫羅蘭裂隙寶石"
+      },
+      "rift_gem_golden_sss": {
+        "name": "超凡的金黃裂隙寶石"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "超凡的黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "超凡的緋紅裂隙寶石"
+      },
+      "rift_gem_azure_sss": {
+        "name": "超凡的蔚藍裂隙寶石"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "超凡的翠綠裂隙寶石"
+      },
       "membership_staff": {
         "name": "萬變法杖"
       },
@@ -26161,6 +26647,9 @@ export const zh_TW: EnTranslations = {
       "rift_bonewalker": {
         "name": "復生骨行者"
       },
+      "rift_grave_shade": {
+        "name": "墓穴之影"
+      },
       "rift_frost_revenant": {
         "name": "霜縛亡魂"
       },
@@ -26232,6 +26721,60 @@ export const zh_TW: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "深淵之喉"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_priest": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_mage": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_druid": {
+        "name": "虛空倒影"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "虛空倒影"
       },
       "glimmerwisp": {
         "name": "微光靈"
@@ -27362,7 +27905,7 @@ export const zh_TW: EnTranslations = {
       "riftwright_maelis": {
         "name": "裂隙鍛匠梅莉絲",
         "title": "裂隙熔爐大師",
-        "greeting": "裂隙之戒記得造就它的那道裂隙，{className}。把戒指和裂隙散落的精華帶來，我會教它記住更多。"
+        "greeting": "裂隙留下的不只是廢墟，{className}。等你到 20 級，就能接受我的試煉。每贏得一個等級的裂隙競速，就回來領取對應的核心。先請珠寶匠做個戒環框架。往後每次升級都需要一枚核心和銘文師製作的裂隙鑲座。要是弄丟了核心，打開熔爐就能補領。我動手時，記得把戒指放在背包裡。"
       },
       "npc_rift_watch_quartermaster": {
         "name": "軍需官維倫",
@@ -29607,6 +30150,86 @@ export const zh_TW: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "現實的裂痕",
+        "text": "把手懸在鐵砧上方，{playerName}。感覺到那股牽引力了嗎？每道裂隙封合時，都會留下自己的一小部分。去贏得一場 C 級裂隙競速，我會在守望草甸替你接住最後那點火花。",
+        "completion": "瞧，還熱著呢。找珠寶匠做個戒環框架。把它和這枚裂隙核心帶到我的熔爐旁，咱們給那點火花安個家。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 C 級裂隙競速"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "裂隙淬煉",
+        "text": "看見金屬上那道細如發絲的裂紋了嗎？一枚更強的核心就能把它彌合。去贏得一場 B 級裂隙競速，趁鐵砧還在嗡嗡作響時回來。",
+        "completion": "封得漂亮，{playerName}。用銘文師製作的 B 級裂隙鑲座，把這枚凝縮裂隙核心嵌進戒指裡。寶石留在原處就好。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 B 級裂隙競速"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "帷幕之外",
+        "text": "從前，我總能從裂隙裡聽到鷗港的鐘聲。如今，那鐘聲卻來自我從未見過的地方。去搶先封印一道 A 級裂隙，把那聲音帶回守望草甸。",
+        "completion": "你也聽到了？這枚共鳴裂隙核心裡還留著鐘聲的回響。帶上銘文師製作的 A 級裂隙鑲座和你的戒指，到熔爐旁來吧。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 A 級裂隙競速"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "裂隙之心",
+        "text": "我還有最後一招要教你。你封印過的每一道裂隙都記得回家的路。去贏得一場 S 級裂隙競速，我就教你怎麼走。",
+        "completion": "看看這枚稜彩裂隙核心裡面。那是咱們的草甸。用銘文師製作的 S 級裂隙鑲座，把核心鍛進戒指。無論你走到哪裡，裂隙穿行都能帶你回到我們身邊。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 S 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 C 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 5 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 C 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 5 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 C 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 B 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 10 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 B 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 10 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 B 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 A 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 15 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 A 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 15 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 A 級裂隙競速"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "失而復得",
+        "text": "鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 S 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 20 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 S 級，插槽全空，也沒有附魔。",
+        "completion": "核心準備好了。仔細挑選新戒環框架，重鑄的戒指會繼承它的品質和工藝。熔爐還需要 20 個裂隙精華。",
+        "objectives": {
+          "0": {
+            "label": "贏得一場 S 級裂隙競速"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "跑過試煉跑道",
         "text": "谷地敬重的每一雙腿，都是先從這幾條跑道跑出來的，{playerName}。沿第一條跑道向西走到旗幟處，原地轉過身來，沿南邊的跑道走到第二面旗，最後沿末尾的跑道橫移到紅旗處。旗幟要按順序經過；螢幕上方的卡片會隨時告訴你該按哪個鍵。監工佩爾在跑道盡頭掐著每一趟的錶：等紅旗被你甩在身後，他就站在那裡等著收你的成績。",
@@ -30746,6 +31369,16 @@ export const zh_TW: EnTranslations = {
         "sender": "渡鴉郵局",
         "subject": "你的世界任務獎勵",
         "body": "你獲得這份世界任務獎勵時背包已滿，所以渡鴉把它送到了這裡。騰出空間後，可在任意渡鴉石柱領取。\n\n- 渡鴉郵局"
+      },
+      "rift_spoils": {
+        "sender": "渡鴉郵局",
+        "subject": "裂隙戰利品",
+        "body": "你的隊伍攻克裂隙時你的背包已滿，所以渡鴉把你的戰利品送到了這裡。騰出空間後，可在任意渡鴉石柱領取。\n\n- 渡鴉郵局"
+      },
+      "rift_gems_returned": {
+        "sender": "渡鴉郵局",
+        "subject": "你的裂隙寶石",
+        "body": "你捨棄裂隙鍛造之戒時背包已滿，所以渡鴉把戒上的寶石送到了這裡。騰出空間後，可在任意渡鴉石柱領取。\n\n- 渡鴉郵局"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const zh_TW: EnTranslations = {
     "noticeboardName": "告示板",
     "farmPatchName": "菜畦",
     "realmBuilderMonumentName": "王國建造者紀念碑",
-    "musterRackName": "徵召兵器架"
+    "musterRackName": "徵召兵器架",
+    "riftBossAliases": {
+      "rift_boss_frost": "凱爾維爾，霜縛者",
+      "rift_boss_ember": "馬夫羅克，餘燼監工",
+      "rift_boss_venom": "茲希拉，絲母",
+      "rift_boss_necro": "奧森斯，喚墓者",
+      "rift_boss_brute": "杜爾根·碎隙者",
+      "rift_boss_arcane": "托拉里斯，虛空先知",
+      "rift_boss_storm": "伊克薩沃，喚暴者",
+      "rift_boss_tide": "克雷倫，深淵巨口",
+      "hoard_abyssal_tentacle": "深淵巨口觸手"
+    }
   }
 };

@@ -286,6 +286,25 @@ describe('exact runtime aura paintings', () => {
       ),
     ]);
 
+    const echoManifest = 'docs/achievements/voidsong-mace-2026-12-13/accepted-aura-art.json';
+    const echo = JSON.parse(readFileSync(echoManifest, 'utf8'));
+    expect(echo.supersedes).toBe(acceptedById.get('voidsong_echo')?.acceptedSha256);
+    expect(echo.asset.auraId).toBe('voidsong_echo');
+    expect(mapping.acceptedArtManifests).toContain(echoManifest);
+    expect(mapping.assets.find((asset) => asset.auraId === 'voidsong_echo')).toEqual(echo.asset);
+    const { auraId, sourceFile, sourceBytes, sourceSha256, acceptedSha256, acceptedBytes } =
+      echo.asset;
+    acceptedById.set(auraId, {
+      auraId,
+      sourceFile,
+      sourceBytes,
+      sourceSha256,
+      acceptedSha256,
+      acceptedBytes,
+      acceptedArtManifest: echoManifest,
+      references: [],
+      sourceProvenance: undefined,
+    });
     expect(committed.filter((name) => name !== 'mapping.json' && !name.endsWith('.webp'))).toEqual(
       [],
     );

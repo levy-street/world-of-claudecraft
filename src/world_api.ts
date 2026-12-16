@@ -1009,6 +1009,9 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // The Riftforged Band Forge: one token for every band operation
+  // (IWorldInventory.riftBandForge; src/sim/rift/riftforged_forge.ts).
+  'rift_band_forge',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1155,6 +1158,7 @@ export const COMMAND_FACETS = {
   // tests/world_api_parity.test.ts FACET_PROFESSIONS instead.)
   rift_upgrade_item: 'IWorldInventory',
   rift_socket_gem: 'IWorldInventory',
+  rift_band_forge: 'IWorldInventory',
   swap_perfecting_ranks: 'IWorldProfessions',
   // IWorldInventory: the one-shot bag clean-up; the sim re-derives the whole
   // arrangement, so there is no payload to validate.

@@ -2,9 +2,12 @@
 // A raider who dies at the back of the Nythraxis hall and releases before the
 // kill used to fall outside the 80 yd kill-time participation circle when the
 // boss finally dropped at the front, while the daily lockout still stamped
-// them as a group member. With no loot rights the cleared-room door exception
-// refused the ghost ("You are locked to ...") and every roll skipped them.
-// Inside a claimed instance the whole claim footprint now shares the kill.
+// them as a group member. With no loot rights the ghost was refused at the
+// cleared room's door and every roll skipped them. Inside a claimed instance
+// the whole claim footprint now shares the kill, and the door no longer reads
+// lockouts at all: a locked entrant off the kill snapshot walks in as a
+// loot-less helper (loot/locked_helper_loot.ts), so the snapshot is what
+// decides this raider's loot.
 
 import { describe, expect, it } from 'vitest';
 import { heroicLockoutId } from '../src/sim/instances/dungeons';
@@ -99,7 +102,7 @@ for (const difficulty of ['normal', 'heroic'] as const) {
       expect(victimMeta.raidLockouts.has(lockId)).toBe(true);
       expect(boss.lootRecipientIds).toContain(victim.id);
 
-      // Corpse run: the cleared room stays open for its own kill's participant.
+      // Corpse run back into the cleared room.
       sim.events.length = 0;
       expect(sim.enterDungeon(NYTHRAXIS_ARENA_ID, victim.id)).toBe(true);
       expect(errorsFor(sim, victim.id)).toEqual([]);

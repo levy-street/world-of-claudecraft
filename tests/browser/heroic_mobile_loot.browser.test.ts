@@ -45,6 +45,19 @@ describe('mobile heroic loot and Bags coexistence', () => {
     document.body.appendChild(ui);
 
     const rollRect = roll.getBoundingClientRect();
+    // The touch bag sheet is content-width beside the action ring
+    // (hud.mobile.css), so this content-less fixture shrinks to a sliver. Lay
+    // the bag target over the roll itself: wherever the sheet and the rail
+    // overlap, the sheet's stacking must win the hit test.
+    Object.assign(bagTarget.style, {
+      position: 'fixed',
+      left: `${rollRect.left}px`,
+      top: `${rollRect.top}px`,
+      right: 'auto',
+      bottom: 'auto',
+      width: `${rollRect.width}px`,
+      height: `${rollRect.height}px`,
+    });
     const hit = document.elementFromPoint(
       rollRect.left + rollRect.width / 2,
       rollRect.top + rollRect.height / 2,

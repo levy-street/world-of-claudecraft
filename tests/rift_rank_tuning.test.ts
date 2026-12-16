@@ -5,6 +5,7 @@ import {
   RIFT_RARE_ITEM_IDS,
 } from '../src/sim/content/rift/items';
 import { RIFT_BOSS_IDS, RIFT_TRASH_IDS } from '../src/sim/content/rift/mobs';
+import { RIFT_KIT_RANK_KEYS, riftKitBossFor } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import { BUILTIN_WORLD, ITEMS, MOBS, riftInstanceOrigin } from '../src/sim/data';
 import { RIFT_MECHANIC_SPACING_SEC } from '../src/sim/mob/mechanic_spacing';
 import { RIFT_MECHANIC_WINDUP_SEC } from '../src/sim/mob/rift_escape_window';
@@ -28,6 +29,7 @@ import {
 } from '../src/sim/rift/progression';
 import {
   capRiftNonLethalMechanicDamage,
+  RIFT_FLOOR_CAP,
   RIFT_HEROIC_MIN_MOVE_SPEED,
   RIFT_HEROIC_TUNING,
   RIFT_NONLETHAL_MECHANIC_CAP_PCT,
@@ -41,12 +43,25 @@ import {
   riftRoleDamageMultiplier,
   riftRoleHealthMultiplier,
 } from '../src/sim/rift/ranks';
-import { generateRiftFloor, isSetPieceSeed, riftFloorCount } from '../src/sim/rift/rift_gen';
+import {
+  generateRiftFloor,
+  generateRiftPlan,
+  isSetPieceSeed,
+  riftFloorCount,
+  riftRolledFloorCount,
+} from '../src/sim/rift/rift_gen';
+import { riftCacheCopper } from '../src/sim/rift/rift_lockpick';
+import { makeVaultSeed } from '../src/sim/rift/vault_seed';
 import { Rng } from '../src/sim/rng';
 import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
 import type { Entity, RiftTier, WorldContent } from '../src/sim/types';
 import { isInWaterBody } from '../src/sim/world';
+import { useLegacyRiftRankMechanics } from './util/rift_legacy_kit';
+
+// These suites pin the shared rank-gating engine, not the ranked kit
+// (tests/rift_boss_kit*.test.ts): run the four templates on their legacy lists.
+useLegacyRiftRankMechanics();
 
 // Rank-driven rift difficulty (rift/ranks.ts): the C/B/A/S level bands, the A/S
 // heroic stat transform, the rank-gated boss mechanic kits (C=1 .. S=4), the
@@ -164,6 +179,12 @@ describe('rift ranks: boss mechanic kits (content integrity)', () => {
       expect(kit, `${id} has a rankMechanics kit`).toBeDefined();
       expect(kit, id).toHaveLength(4);
       expect(new Set(kit).size, `${id} kit keys are distinct`).toBe(4);
+      // The ranked-rift kit bosses list the four kit slots instead
+      // (rift/rift_boss_kit/, pinned by tests/rift_boss_kit.test.ts).
+      if (riftKitBossFor(id)) {
+        expect([...(kit ?? [])], id).toEqual([...RIFT_KIT_RANK_KEYS]);
+        continue;
+      }
       for (const key of kit ?? []) {
         expect(DRIVER_KEYS.has(key), `${id} kit key ${key} has a gated driver`).toBe(true);
         expect(t[key], `${id} template carries ${key}`).toBeDefined();
@@ -941,6 +962,121 @@ describe('rift ranks: B/A/S rifts are never shorter than 3 floors', () => {
   });
 });
 
+describe('rift ranks: every rift is capped at 3 floors', () => {
+  // C, B, A, S, and a /dev portal banded into S.
+  const RANK_LEVELS = [20, 22, 25, 28, 30] as const;
+
+  /** The first procedural seed whose own roll runs past the cap. */
+  function longRollSeed(): number {
+    for (let s = 1; s < 400; s++) {
+      if (!isSetPieceSeed(s) && riftRolledFloorCount(s, 25) === 6) return s;
+    }
+    return -1;
+  }
+
+  it('pins the cap literal', () => {
+    expect(RIFT_FLOOR_CAP).toBe(3);
+  });
+
+  it('every procedural seed runs exactly 3 floors at every rank, even when it rolls longer', () => {
+    let rolledLonger = 0;
+    for (let s = 1; s <= 300; s++) {
+      for (const baseLevel of RANK_LEVELS) {
+        // C on a citadel seed opens the 2-floor set-piece instead.
+        if (baseLevel === 20 && isSetPieceSeed(s)) continue;
+        expect(riftFloorCount(s, baseLevel), `seed ${s} base ${baseLevel}`).toBe(3);
+        expect(generateRiftPlan(s, baseLevel).floorCount).toBe(3);
+      }
+      if (riftRolledFloorCount(s, 25) > 3) rolledLonger++;
+    }
+    // The cap is doing real work: most seeds roll past 3.
+    expect(rolledLonger).toBeGreaterThan(150);
+  });
+
+  it('the third floor is the boss floor at every rank, and a deeper index clamps onto it', () => {
+    const seed = longRollSeed();
+    expect(seed, 'a seed that rolls 6 floors').toBeGreaterThan(0);
+    for (const baseLevel of RANK_LEVELS) {
+      for (const index of [0, 1]) {
+        const floor = generateRiftFloor(seed, baseLevel, index);
+        expect(floor.floorCount).toBe(3);
+        expect(floor.isBoss, `base ${baseLevel} floor ${index}`).toBe(false);
+      }
+      const last = generateRiftFloor(seed, baseLevel, 2);
+      expect(last.floorCount).toBe(3);
+      expect(last.isBoss, `base ${baseLevel}`).toBe(true);
+      expect(last.spawns.some((sp) => sp.boss)).toBe(true);
+      expect(generateRiftFloor(seed, baseLevel, 5).floorIndex).toBe(2);
+    }
+  });
+
+  it("the cap clamps each seed's own roll and leaves the roll stream alone", () => {
+    for (let s = 1; s <= 300; s++) {
+      const rolled = riftRolledFloorCount(s, 25);
+      for (const baseLevel of RANK_LEVELS) {
+        if (baseLevel === 20 && isSetPieceSeed(s)) continue;
+        expect(riftRolledFloorCount(s, baseLevel), `seed ${s} base ${baseLevel}`).toBe(rolled);
+        expect(riftFloorCount(s, baseLevel)).toBe(Math.min(rolled, RIFT_FLOOR_CAP));
+      }
+    }
+    // Literal anchors read off the generator before the cap existed, so a
+    // reshuffled stream cannot pass by agreeing with itself.
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map((s) => riftRolledFloorCount(s, 25))).toEqual([
+      4, 5, 3, 6, 4, 5, 6, 6,
+    ]);
+  });
+
+  it('the lockpick cache pays on the uncapped roll, so every rank pays what it did before', () => {
+    const MULT = { low: 1, medium: 1.5, premium: 2.2 } as const;
+    let longer = 0;
+    for (let s = 1; s <= 120; s++) {
+      if (isSetPieceSeed(s)) continue;
+      const rolled = riftRolledFloorCount(s, 25);
+      if (rolled > RIFT_FLOOR_CAP) longer++;
+      for (const baseLevel of RANK_LEVELS) {
+        for (const tier of ['low', 'medium', 'premium'] as const) {
+          expect(riftCacheCopper({ seed: s, baseLevel }, tier), `${s} ${baseLevel} ${tier}`).toBe(
+            Math.round((baseLevel + rolled) * 90 * MULT[tier]),
+          );
+        }
+      }
+    }
+    expect(longer).toBeGreaterThan(50);
+    // Literal anchors: seed 4 rolls 6 floors, so its caches pay on depth 6.
+    expect(riftCacheCopper({ seed: 4, baseLevel: 28 }, 'low')).toBe(3060);
+    expect(riftCacheCopper({ seed: 4, baseLevel: 20 }, 'low')).toBe(2340);
+    // The citadel and a Buried Hoard keep their own depths.
+    let citadel = -1;
+    for (let s = 1; s < 400 && citadel < 0; s++) if (isSetPieceSeed(s)) citadel = s;
+    expect(riftCacheCopper({ seed: citadel, baseLevel: 20 }, 'low')).toBe((20 + 2) * 90);
+    expect(riftCacheCopper({ seed: makeVaultSeed(3, 7919), baseLevel: 28 }, 'low')).toBe(
+      (28 + 1) * 90,
+    );
+  });
+
+  it('the citadel keeps its 2 floors and a Buried Hoard keeps its one room', () => {
+    let citadel = -1;
+    for (let s = 1; s < 400 && citadel < 0; s++) if (isSetPieceSeed(s)) citadel = s;
+    expect(riftFloorCount(citadel, 20)).toBe(2);
+    for (const tier of [0, 1, 2, 3] as const) {
+      const seed = makeVaultSeed(tier, 7919 * (tier + 1));
+      for (const baseLevel of RANK_LEVELS) {
+        expect(riftFloorCount(seed, baseLevel), `tier ${tier} base ${baseLevel}`).toBe(1);
+      }
+    }
+  });
+
+  it('a live run reports 3 floors on the instance at C and at S', () => {
+    const seed = longRollSeed();
+    for (const baseLevel of [20, 28]) {
+      const sim = new Sim({ seed: 7, playerClass: 'warrior', autoEquip: true });
+      sim.setPlayerLevel(20);
+      sim.enterRift(seed, baseLevel, sim.player.id);
+      expect(active(sim).floorCount, `base ${baseLevel}`).toBe(3);
+    }
+  });
+});
+
 describe('rift ranks: clear-time epic and legendary payout', () => {
   it('the declared epic/legendary shells resolve at the right quality', () => {
     for (const id of RIFT_EPIC_ITEM_IDS) {
@@ -1053,7 +1189,16 @@ describe('rift ranks: clear-time epic and legendary payout', () => {
     }
   });
 
-  it('each rift legendary drops at its own declared 0.3% rate on S, and never below S', () => {
+  it('the rift legendary rate gives a 90% chance at a given legendary within 100 S clears', () => {
+    // The design target the rate is tuned to. The literal pins the shipped
+    // value; the bounds pin the intent, so a retune has to restate both.
+    expect(RIFT_LEGENDARY_CHANCE_S).toBe(0.023);
+    const within100 = 1 - (1 - RIFT_LEGENDARY_CHANCE_S) ** 100;
+    expect(within100).toBeGreaterThanOrEqual(0.9);
+    expect(within100).toBeLessThan(0.92);
+  });
+
+  it('each rift legendary drops at its own declared 2.3% rate on S, and never below S', () => {
     // Same bonus-draw filter as the gear block above: mounts (draw 5), apex
     // patterns (draw 6, phase 11) and the farming roll (draw 7, masterwrought
     // Phase 11f) are independent rolls outside this claim.
@@ -1070,21 +1215,24 @@ describe('rift ranks: clear-time epic and legendary payout', () => {
       addRiftClearGearLoot(ctx, boss, baseLevel);
       return boss.loot!.items.map((i) => i.itemId).filter((id) => !bonusDrawIds.has(id!));
     };
-    // A 0.3% rate needs a big sample to be measurable at all; 20 000 clears puts
-    // the expectation at 60 per legendary, tight enough to catch a 2x mistuning.
+    // One S-rank clear can roll both rewards on the same corpse.
+    expect(run(28, 1475)).toEqual(expect.arrayContaining(['heart_of_the_rift', 'voidsong_dirk']));
+    // 20 000 clears puts the expectation at 460 per legendary (standard
+    // deviation about 21), so the 0.8x to 1.25x band below is over four sigma
+    // wide and still catches a mistuning of a quarter in either direction.
     const SAMPLE = 20_000;
     const hits = new Map<string, number>(RIFT_LEGENDARY_ITEM_IDS.map((id) => [id, 0]));
     for (let s = 1; s <= SAMPLE; s++) {
       for (const id of run(28, s)) if (hits.has(id!)) hits.set(id!, hits.get(id!)! + 1);
     }
-    const expected = SAMPLE * RIFT_LEGENDARY_CHANCE_S; // 60
+    const expected = SAMPLE * RIFT_LEGENDARY_CHANCE_S; // 460
     for (const id of RIFT_LEGENDARY_ITEM_IDS) {
       const n = hits.get(id)!;
       expect(n, `${id} observed ${n}/${SAMPLE}, expected about ${expected}`).toBeGreaterThan(
-        expected * 0.5,
+        expected * 0.8,
       );
       expect(n, `${id} observed ${n}/${SAMPLE}, expected about ${expected}`).toBeLessThan(
-        expected * 1.7,
+        expected * 1.25,
       );
     }
     // C/B/A never shed a legendary, no matter how many clears.
@@ -1116,10 +1264,16 @@ describe('rift ranks: clear-time epic and legendary payout', () => {
       true,
     );
     expect(sBoss.dead).toBe(true);
+    // Force the rare rolls after death, through the real clear sweep. A valid
+    // loot table alone would not catch a missing payout on the final boss.
+    const chance = s.rng.chance.bind(s.rng);
+    s.rng.chance = (p) => p === RIFT_LEGENDARY_CHANCE_S || chance(p);
     tickAlive(s, 25); // the 1 Hz sweep claims the clear and pays the gear
     const sItems = (sBoss.loot?.items ?? []).map((i) => i.itemId);
+    expect(sBoss.lootable).toBe(true);
+    expect(sItems).toEqual(expect.arrayContaining(['heart_of_the_rift', 'voidsong_dirk']));
     expect(
-      sItems.some((id) => epicIds.has(id!) || RIFT_LEGENDARY_ITEM_IDS.includes(id as never)),
+      sItems.some((id) => epicIds.has(id!)),
       `S corpse carries clear gear (got: ${sItems.join(',')})`,
     ).toBe(true);
 

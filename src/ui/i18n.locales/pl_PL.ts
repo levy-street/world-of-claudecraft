@@ -418,7 +418,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'character.lockoutDungeons': 'Podziemia',
   'character.lockoutRaids': 'Rajdy',
   'character.lockoutWorldBosses': 'Światowi czarowcy',
-  'character.lockouts': 'Blokady ({count})',
+  'character.lockouts': 'Blokady łupów ({count})',
   'hud.core.deathRecap': 'Podsumowanie',
   'hud.core.deathRecapClose': 'Zamknij',
   'hud.core.deathRecapCrit': 'Krytyczne',
@@ -458,6 +458,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hud.meters.topAbility': 'Top: {name}',
   'hud.system.respawnKeeperToll':
     'Blady Strażnik cię wskrzesił, ale jesteś przez to słabszy: Danina Strażnika osłabia twoimi atrybuty, aż się zniknie.',
+  'hudChrome.auraEffect.voidsong_echo':
+    'Zgromadzone leczenie: {value} z {cap}. Co {interval} sek. leczy członka grupy lub rajdu z najniższym procentem zdrowia w promieniu {range} jardów. Możesz to być również ty.',
   'hudChrome.auraEffect.benisonPrayers':
     'Twoja następna Modlitwa chóru leczy za {pct}% więcej i konsumuje wszystkie stosy.',
   'hudChrome.auraEffect.benisonWhisper':
@@ -625,6 +627,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.currencies.honorNote': 'Pola Bitwy, Arena i zadania światowe',
   'hudChrome.currencies.intro':
     'Żadne z nich nie zajmuje miejsca w plecaku. Monety zostają w plecaku jak zawsze.',
+  'hudChrome.currencies.lanternSealNote':
+    'Tygodniowe kontrakty Sali Latarni . wydaj u kwatermistrza gildii',
   'hudChrome.currencies.lifetime': 'Całkowicie {amount}',
   'hudChrome.currencies.walletNotLinked': 'Brak połączonego portfela',
   'hudChrome.currencies.wocPreview': 'Podgląd salda, nie zweryfikowane',
@@ -2142,7 +2146,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.bastion_sigil.name': 'Pieczęć Bastionu',
   'entities.items.champion_dawn_medallion.name': 'Medal Świtu Mistrza',
   'entities.items.champion_forged_loop.name': 'Pętla Kuźni Mistrza',
-  'entities.items.champion_rift_band.name': 'Opaska Rozdarcia Mistrza',
+  'entities.items.champion_rift_band.name': 'Obręcz Szczeliny Mistrza',
   'entities.items.champions_dawn_loop.name': 'Pętla Świtu Mistrza',
   'entities.items.clockwork_tinkers_pack.name': 'Paczka Rzemieślnika Mechanicznego',
   'entities.items.clue_scroll.name': 'Zwój Wskazówek',
@@ -2180,7 +2184,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.paired_talons.name': 'Parzyste Szpony',
   'entities.items.reins_avian_strider.name': 'Wodze Zielonego Szybkobiegacza Ptaka',
   'entities.items.rift_surveyors_satchel.name': 'Torba Geodety Szczelin',
-  'entities.items.rift_watchers_band.name': 'Opaska Strażnika Szczelin',
+  'entities.items.rift_watchers_band.name': 'Obręcz Strażnika Szczelin',
   'entities.items.riftwalkers_cord.name': 'Sznur Podróżnika Szczelin',
   'entities.items.riftwalkers_treads.name': 'Pantofle Podróżnika Szczelin',
   'entities.items.riftwalkers_tunic.name': 'Tunika Podróżnika Szczelin',
@@ -3929,7 +3933,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'guide.gear.sourcesHonor':
     'Honor to nagroda za walkę z innymi graczami, a honorowi kwatermistrzowie, FURIA w Eastbrook i Marszałek Wojenny Draven Kole w Wysokiej Straży, prowadzą sklepy Działań Wojennych, które kupuje się wyłącznie za Honor: całe rodziny zbroi, biżuterię i broń, których nie sprzeda żaden kupiec za monety. Strona Areny opisuje, jak zdobywa się sam Honor.',
   'guide.gear.sourcesRifts':
-    'Szczeliny dodają jeszcze jedno źródło, gdy osiągniesz pułap poziomu, a Szczelina to wyścig: grupa, która oczyści ją pierwsza, zgarnia jej nagrody. Pierwsze oczyszczenie wypłaca ekwipunek ponad wszystko inne, co zostawia po sobie przebieg, w tym Obręcz Szczeliny dopasowaną do roli twojej klasy, pierścień, którego nie znajdziesz nigdzie indziej w świecie. Grupa, która skończy druga, wciąż kończy własny przebieg i zachowuje zaliczenie oczyszczenia; to, co traci, to nagrody za pierwsze oczyszczenie. Strona Szczelin opisuje sam wyścig.',
+    'Szczeliny dodają jeszcze jedno źródło, gdy osiągniesz pułap poziomu, a Szczelina to wyścig: grupa, która oczyści ją pierwsza, zgarnia jej nagrody. Przed wyścigiem przyjmij próbę od Maelis, rzemieślniczki Szczelin. Wygraj na wymaganej randze i wróć do niej po Rdzeń, aby wykuć lub ulepszyć swoją Obręcz Wykutą w Szczelinie. Grupa, która skończy druga, wciąż kończy własny przebieg i zachowuje zaliczenie oczyszczenia; to, co traci, to nagrody za pierwsze oczyszczenie. Strona Szczelin opisuje sam wyścig.',
   'guide.glossary.chronicleDef':
     'Własny zbiór czynów danej krainy, podzielony na rozdziały przez miejscowego Kronikarza. Możesz przechodzić przez rozdziały w dowolnej kolejności, jaka ci odpowiada.',
   'guide.glossary.chronicleTerm': 'Kronika',
@@ -4233,7 +4237,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Każda Szczelina ma rangę C, B, A albo S, a ranga jedzie razem z ogłoszeniem, więc wiesz, w co się pakujesz, zanim jeszcze opuścisz miasto. C jest najłagodniejsza, B i A rosną od niej w górę, a S to najtrudniejsza rzecz, jaką Szczelina może być. Ranga to pokrętło decydujące o tym, jak zjadliwe są piętra, a trudniejsze rangi płacą odpowiednio więcej, więc wybierz tę, którą twoja drużyna naprawdę jest w stanie utrzymać.',
   'guide.riftsPage.ranksHeading': 'Cztery rangi',
   'guide.riftsPage.rewardsBody':
-    'To zapieczętowanie Szczeliny popłaca, a nie samo jej przetrwanie. Powal Szczelinę jako pierwszy, a zapłaci ona tak, jak instancjowana treść, obok której stoi jej ranga, więc trudniejsze rangi są warte trudniejszego przebiegu. Zapieczętowanie wkłada też w ręce każdego, kto tam był, Obręcz Szczeliny, dobraną do roli twojej klasy i osobistą dla ciebie, a do tego zostawia w twoich torbach Esencję Szczeliny, do której na trudniejszych rangach dochodzą jeszcze klejnoty Szczeliny. Obok drogi do domu to, co czeka na dole, zostawia zapieczętowaną skrytkę, którą twoja drużyna może otworzyć dla dodatkowych łupów, korzystając z tego samego otwierania zamków ze Ścieżki bębenka, które znasz ze skrzyń w wyprawach, więc czysta, cierpliwa robota płaci lepiej niż pospieszna. Nic z tego nie trafia do drużyny, która przyszła druga: przegrany wyścig zostawia ci tylko to, co spadło z pokonanych po drodze na dół. Wyjątkiem jest Księga Czynów, która liczy twoje oczyszczenie tak czy inaczej, z czynem za zamknięcie pierwszej Szczeliny i kolejnym za pokonanie Szczeliny rangi S.',
+    'To zapieczętowanie Szczeliny popłaca, a nie samo jej przetrwanie. Powal Szczelinę jako pierwszy, a zapłaci ona tak, jak instancjowana treść, obok której stoi jej ranga, więc trudniejsze rangi są warte trudniejszego przebiegu. Każdy zwycięzca otrzymuje Esencję Szczeliny i szansę na klejnoty Szczeliny. Boss czasem zostawia na zwłokach wzór transmutacji albo część swojego skarbu. Obok drogi do domu to, co czeka na dole, zostawia zapieczętowaną skrytkę, którą twoja drużyna może otworzyć dla dodatkowych łupów, korzystając z tego samego otwierania zamków ze Ścieżki bębenka, które znasz ze skrzyń w wyprawach, więc czysta, cierpliwa robota płaci lepiej niż pospieszna. Nic z tego nie trafia do drużyny, która przyszła druga: przegrany wyścig zostawia ci tylko to, co spadło z pokonanych po drodze na dół. Wyjątkiem jest Księga Czynów, która liczy twoje oczyszczenie tak czy inaczej, z czynem za zamknięcie pierwszej Szczeliny i kolejnym za pokonanie Szczeliny rangi S.',
   'guide.riftsPage.rewardsHeading': 'Co wynosisz ze sobą',
   'guide.riftsPage.trackerBody':
     'Gdy jesteś w środku, mały pasek na ekranie utrzymuje twoją orientację: na którym jesteś piętrze z ilu w sumie, oraz żywy odliczający zegar. Czytaj ten zegar uważnie, bo to nie twój przebieg dobiega końca. To wejście z powrotem do świata się zamyka. Gdy już jesteś w środku, twoja drużyna gra Szczelinę we własnym tempie, jakkolwiek długo by to trwało, lecz gdy ten zegar dojdzie do zera, wejście znika dla wszystkich, więc dwa razy się zastanów, zanim wyjdziesz na zewnątrz pod koniec odliczania.',
@@ -5836,7 +5840,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Przytrzymaj, aby zebrać rosnący front lodowy, a następnie go wypuść w stożku. Dłuższe ładowanie sięga dalej i zadaje więcej obrażeń. Wszyscy trafieni wrogowie zostają spowolnieni o 50% na 4 sek.; maksymalny ładunek dodatkowo unieruchamia ich na 1 sek. (Mróz)',
   'entities.abilities.glacial_front.name': 'Front lodowcowy',
   'entities.abilities.glacial_spike.description':
-    'Przywołuje masywny sopel lodu, pochłaniając 5 Soplii, aby zadać {damage} obrażeń od Mrozu i zamrozić cel w miejscu na 4 sek. (Mróz)',
+    'Przywołuje sopel lodu, pochłaniając 5 Soplii, aby zadać {damage} pkt. obrażeń od mrozu, zamrozić cel w miejscu na 4 sek. i nałożyć na niego Zimowy Chłód na 5 sek.: kolejne 2 nadchodzące kompatybilne zaklęcia traktują go jako zamrożony, nawet jeśli zamrożenie nie zadziała. (Mróz)',
   'entities.abilities.ice_lance.description':
     'Ciska odłamkiem lodu, zadając {damage} obrażeń od Mrozu, potrojonych przeciwko zamrożonemu celowi. Wydaje Palce Mrozu lub ładunek Winterowego Chłodu, traktując cel jako zamrożony. (Mróz)',
   'entities.abilities.ice_lance.name': 'Lodowa lanca',
@@ -6259,9 +6263,9 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.finder.levelClass': 'Poz. {level} {className}',
   'hudChrome.finder.levelOne': 'Poziom {level}',
   'hudChrome.finder.levels': 'Poziomy {min} do {max}',
-  'hudChrome.finder.lockedFor': 'Zablokowany na około {minutes} min',
-  'hudChrome.finder.lockoutDaily': 'Dzienny blokada na ostatniego bossa',
-  'hudChrome.finder.lockoutNone': 'Brak blokady',
+  'hudChrome.finder.lockedFor': 'Łupy zablokowane na około {minutes} min',
+  'hudChrome.finder.lockoutDaily': 'Dzienna blokada łupów na końcowego bossa',
+  'hudChrome.finder.lockoutNone': 'Brak blokady łupów',
   'hudChrome.finder.lootChance': 'Losowe przedmioty do zdobycia:',
   'hudChrome.finder.lootGuaranteed': 'Jeden z tych zawsze wypada:',
   'hudChrome.finder.lootHeroic': 'Bonus heroiczny, jeden z tych zawsze wypada:',
@@ -6734,7 +6738,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Nie możesz zresetować instancji, dopóki w środku pozostaje łup.',
   'hudChrome.dungeonDifficulty.resetConfirmTitle': 'Zresetować wszystkie instancje?',
   'hudChrome.dungeonDifficulty.resetConfirmBody':
-    'Porzucasz swoje puste instancje, aby kolejny przebieg zaczął się od nowa na wybranym poziomie trudności. Blokady się nie zmieniają. Każdy gracz wewnątrz lub nieodebrany łup uniemożliwia reset.',
+    'Porzucasz swoje puste instancje, aby kolejny przebieg zaczął się od nowa na wybranym poziomie trudności. Blokady łupów się nie zmieniają. Każdy gracz wewnątrz lub nieodebrany łup uniemożliwia reset.',
   'hudChrome.dungeonDifficulty.resetConfirm': 'Zresetuj instancje',
   'hudChrome.dungeonDifficulty.resetCooldown': 'Instancje można resetować tylko raz na 5 minut.',
   'hudChrome.dungeonDifficulty.entryMismatchNormal':
@@ -6750,6 +6754,9 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.itemMenu.equip': 'Załóż',
   'hudChrome.itemMenu.salvage': 'Odzyskaj',
   'hudChrome.itemMenu.use': 'Użyj',
+  'hudChrome.itemProc.echoName': 'Echo łaski',
+  'hudChrome.itemProc.echo':
+    '{name} gromadzi {percent}% zdrowia przywróconego przez ciebie w walce, maksymalnie {cap} pkt. Co {interval} sek. leczy członka grupy lub rajdu z najniższym procentem zdrowia w promieniu {range} jardów. Możesz to być również ty. Niewykorzystane leczenie pozostaje w zapasie. To leczenie nie może być krytyczne ani wywołać innych efektów. Zapas znika po zakończeniu walki, śmierci lub odłożeniu buławy.',
   'hudChrome.itemProc.attackSlow': 'i spowalnia szybkość ataku celu o {pct}% na {duration} s',
   'hudChrome.itemProc.chainArc':
     'razi cel czarem {school} {name} ({damage}), który przeskakuje na {jumps} pobliskich wrogów, zadając malejące obrażenia',
@@ -11936,7 +11943,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidLockout.lessThanMinute': '<1m',
   'hudChrome.raidLockout.lockedToast': 'Jesteś przypisany do rajdu {raid}. Odblokowanie za {time}.',
   'hudChrome.raidLockout.minutes': '{m}m',
-  'hudChrome.raidLockout.title': 'Blokady rajdów',
+  'hudChrome.raidLockout.title': 'Blokady łupów w rajdach',
   'hudChrome.rest.resting': 'Odpoczynek',
   'hudChrome.skipLinks.chat': 'Przejdź do czatu',
   'hudChrome.skipLinks.mainHud': 'Przejdź do głównego HUD',
@@ -12574,6 +12581,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'sim.rift.detonateBroodmothersMark': 'Znamię Matki Roju eksploduje!',
   'sim.rift.detonateCoreMeltdown': 'Stopienie Rdzenia eksploduje!',
   'sim.rift.detonateCrushingDepth': 'Miażdżąca Głębia miażdży!',
+  'sim.rift.pvpCombatEntry': 'Nie możesz wejść do Szczeliny, gdy walczysz z innymi graczami.',
   'sim.rift.yell.mushroomEngage': 'Zarodniki cię dopadną.',
   'sim.rift.yell.mushroomSummon': 'Rośnijcie, moje maleństwa!',
   'sim.rift.yell.moleEngage': 'Ziemia jest moja.',
@@ -14387,7 +14395,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.heroicHowBody':
     'Wybierz poziom trudności, zanim twoja drużyna zajmie instancję: wpisz /dungeon heroic albo wybierz Ustaw trudność lochu w menu własnego portretu. Sam ustawiasz go ty; w drużynie może to tylko przywódca, a wybór obejmuje wszystkich i zatrzaskuje się przy drzwiach, więc przejście pozostaje tym, jako co je zajęto.',
   'guide.dungeonsPage.heroicLockoutBody':
-    'Zwykłe lochy można przemierzać cały dzień. Heroiczny wymaga cierpliwości: zabicie końcowego bossa ogranicza wszystkich w przejściu do jednego heroicznego ukończenia tego lochu na dzień, a rajd trzyma dzienną blokadę dla każdego poziomu trudności. Na żywym królestwie wszystkie dzienne blokady opadają razem o własnej nocnej godzinie resetu królestwa, więc ukończenie wzięte tuż przed tą godziną i inne tuż po niej wypadają w dwóch różnych dniach; zagraj zamiast tego offline w przeglądarce, a blokada po prostu wygasa dobę po twoim własnym zabiciu. Już ukończone pięcioosobowe przejście pozostaje otwarte dla własnej drużyny na biegi po zwłoki i łup, więc nikt nie zostaje odcięty od tego, na co tam zapracował. Rajd jest surowszy: gdy jego zabicie raz cię zablokuje, drzwi pozostają zamknięte do resetu, a jedyna droga z powrotem do środka to bieg po zwłoki kogoś, kto padł dokładnie w tym przejściu, które go zablokowało, więc żywy rajdowiec, który wychodzi, wyszedł na cały dzień. Zbierz swoje zdobycze, zanim opuścisz arenę. Każda z tych blokad należy do postaci, która na nią zapracowała, więc ukończenie na twojej głównej postaci zostawia pozostałe postacie wolne.',
+    'Zwykłe lochy można przemierzać cały dzień. Heroiczny wymaga cierpliwości: zabicie końcowego bossa daje każdemu w przejściu blokadę łupów na ten heroiczny loch na dany dzień, a każdy rajd utrzymuje blokadę łupów dla każdego poziomu trudności, dzienną lub tygodniową zależnie od rajdu. Na żywym królestwie wszystkie dzienne blokady łupów opadają razem o własnej nocnej godzinie resetu królestwa, więc ukończenie wzięte tuż przed tą godziną i inne tuż po niej wypadają w dwóch różnych dniach; zagraj zamiast tego offline w przeglądarce, a blokada łupów po prostu wygasa dobę po twoim własnym zabiciu. Blokada łupów nigdy nie zamyka drzwi. Wejdź ponownie z dowolną drużyną jako pomocnik, a będziesz walczyć u jej boku i zdobywać zaliczenie zabicia, ale nie będziesz losować żadnego przedmiotu, dopóki twoja blokada nie wygaśnie. Pomóż graczowi, który wciąż może zbierać łupy, przejść przebieg aż do końcowego bossa, a podzielisz się też złotem z tego zabicia; drużyna złożona wyłącznie z pomocników nic nie zarabia na zabiciu, a przedmioty, które wypadają, są dostosowane do graczy, którzy wciąż mogą je losować. Każda z tych blokad łupów należy do postaci, która na nią zapracowała, więc ukończenie na twojej głównej postaci zostawia pozostałe postacie wolne.',
   'guide.dungeonsPage.heroicRewardsBody':
     'Heroiczni bossowie upuszczają łup, który znasz, ulepszony i oznaczony jako Heroiczny w opisie, a końcowy boss każdego przejścia dokłada epiki nie do znalezienia nigdzie indziej. To ostatnie zabicie zostawia też Heroiczne Znaki każdemu uczestnikowi: walutę, którą wydaje się u kwatermistrza Vexa w Highwatch, którego lada to półka pierścieni i wisiorów, jakich nie kupi nic poza dowodem z heroicznych głębin.',
   'guide.dungeonsPage.heroicRewardsTitle': 'Znaki Heroiczne i ulepszone zdobycze',
@@ -14419,8 +14427,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Zapisany układ talentów, do dziesięciu sztuk. Każdy pamięta swoje wybory w rzędach i swój pasek akcji, a może też pamiętać wyposażenie, które nosiłeś, więc zmiana buildu to jedno kliknięcie zamiast przerabiania każdego rzędu.',
   'guide.glossary.loadoutTerm': 'Układ',
   'guide.glossary.lockoutDef':
-    'Dzienny limit największych powtarzalnych nagród. Każdy heroiczny loch wypłaca jedno ukończenie na dzień, rajd liczy tryb normalny i heroiczny osobno, a złupienie bossa świata uruchamia twoją blokadę. Ukończony przebieg dla pięciu graczy pozostaje otwarty dla własnej drużyny; zablokowane drzwi rajdu nie otworzą się ponownie aż do resetu.',
-  'guide.glossary.lockoutTerm': 'Blokada',
+    'Limit tego, jak często wypadają dla ciebie największe powtarzalne nagrody. Każdy heroiczny loch daje ci jedno ukończenie z łupem dziennie, każdy rajd liczy tryb normalny i heroiczny osobno, a złupienie bossa świata uruchamia twoją blokadę. Blokada łupów nigdy nie zamyka drzwi: wciąż możesz dołączyć do przebiegu jako pomocnik i zdobyć zaliczenie zabicia, nie losując żadnego przedmiotu, a złotem z końcowego bossa dzielisz się zawsze, gdy ktoś przy tym zabiciu wciąż może zebrać z niego łup.',
+  'guide.glossary.lockoutTerm': 'Blokada łupów',
   'guide.glossary.metersDef':
     'Okno tablicy wyników drużyny dla bieżącej walki: zadane obrażenia, wykonane leczenie i kto dzierży najwięcej zagrożenia, liczone dla każdego starcia. Otwórz je przypisanym klawiszem (domyślnie Shift+H).',
   'guide.glossary.metersTerm': 'Liczniki obrażeń',
@@ -15168,8 +15176,8 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'devCommand.actions.quests.label': 'Ukończ aktywne zadania',
   'devCommand.actions.raid.description': 'Wejdź bezpośrednio na arenę Nythraxis.',
   'devCommand.actions.raid.label': 'Wejdź do rajdu',
-  'devCommand.actions.raidreset.description': 'Wyczyść bieżące blokady rajdu.',
-  'devCommand.actions.raidreset.label': 'Zresetuj blokadę rajdu',
+  'devCommand.actions.raidreset.description': 'Wyczyść bieżące blokady łupów w rajdach.',
+  'devCommand.actions.raidreset.label': 'Zresetuj blokady łupów w rajdach',
   'devCommand.actions.resource.description': 'Uzupełnij manę, szał lub energię.',
   'devCommand.actions.resource.label': 'Przywróć zasób',
   'devCommand.actions.revive.description': 'Wskrześ przez zwykły proces wskrzeszenia.',
@@ -15437,7 +15445,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.thick_winter_pelt.name': 'Gruba Zimowa Skóra',
   'entities.items.vigil_star_chart.name': 'Mapa Gwiazd Czuwania',
   'entities.items.voidscar_handwraps.name': 'Owinięcia Dłoni Blizny Pustki',
-  'entities.items.voidsong_dirk.name': 'Pieśń Pustki, Sztylet Rozdartej Zasłony',
+  'entities.items.voidsong_dirk.name': 'Pieśń Pustki, Łaska Rozdartej Zasłony',
   'entities.items.voidweave_mantle.name': 'Płaszcz Tkaniny Pustki',
   'entities.items.wickspun_treads.name': 'Buty Snute z Knota',
   'entities.items.widowsilk_skein.name': 'Motek Wdowiego Jedwabiu',
@@ -18168,11 +18176,11 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'entities.items.reins_mech_bird.name': 'Kluczyk zapłonu: Cluckwork Mech Bird',
   'entities.items.reins_rallycart_rxt.name': 'Kluczyk zapłonu: Rallycart RXT',
   'entities.npcs.riftwright_maelis.greeting':
-    'Zespół Riftbound pamięta przerwę, która go dokonała, {className}. Przynieś mi zespół i esencję przerw, a nauczę go zapamiętywać więcej.',
+    'Rozłamy zostawiają po sobie coś więcej niż ruinę, {className}. Na poziomie 20 możesz podjąć moje próby. Wygraj wyścig na każdej randze i wróć po jej Rdzeń. Zacznij od Oprawy Obręczy od jubilera. Każde ulepszenie wymaga Rdzenia i Osadzenia Szczeliny od skryby. Otwórz Kuźnię, aby odzyskać brakujący Rdzeń. Trzymaj obręcz w torbach, gdy pracuję.',
   'entities.npcs.riftwright_maelis.name': 'Maelis, rzemieślniczka Szczelin',
   'entities.npcs.riftwright_maelis.title': 'Mistrz Kuźni Szczeliny',
   'guide.riftsPage.forgeBody':
-    'Zespół, który zajmuje pierwsze miejsce w czystych mennicach, nie jest gotowy w momencie jego otrzymania. Riftwright Maelis, który prowadzi kuźnię na Łące Strażniczej na Farshore, w górę brzegu od Gullhaven, obok Uczonego Przekroczenia, będzie podnosił poziom swoich przedmiotów krok po kroku i umieszczał w gniazdach kolorowe klejnoty wpadające przez szczeliny, każdy kolor ma jedną ocenę bojową. Pełny zespół zabiera nowy klejnot w miejsce najstarszego, więc możesz go później dostroić. Wszystko to jest płacone w Esencji Szczeliny i klejnotach Szczeliny, w walucie kuźni, która wypada z bossów szczeliny i którą można swobodnie handlować, dzięki czemu znajomy może przekazać Ci esencję, której brakuje. Zdejmij opaskę, zanim jej ją przyniesiesz: ona pracuje nad tym, co masz w torbach, a nie robi nic, chyba że stoisz w jej kuźni.',
+    'Na poziomie 20 porozmawiaj z Maelis, rzemieślniczką Szczelin, na Łące Straży na Dalekim Wybrzeżu, w górę brzegu od Gullhaven. Przyjmij jej zadanie, wygraj wyścig Szczeliny rangi C i wróć po Rdzeń Szczeliny. Przynieś Oprawę Obręczy od jubilera, aby wykuć swoją Obręcz Wykutą w Szczelinie. Każde ulepszenie wymaga Rdzenia z kolejnego zadania wyścigowego i pasującego Osadzenia Szczeliny od skryby. Legendarny Pierścień Transcendencji daje Krok przez Szczelinę, który przenosi cię z powrotem do Kuźni. Maelis może wymienić twoją Oprawę albo pomóc ci odzyskać utraconą obręcz na jej dawnej randze. Każda obręcz ma cztery gniazda: dwa na klejnoty głównych atrybutów i dwa na klejnoty ocen bojowych. Klejnoty Szczeliny zdobywa się, wygrywając wyścigi Szczelin, w rangach od Pękniętych aż po Transcendentne, i można nimi swobodnie handlować. Osadzenie klejnotu zużywa Klamrę Oprawy, a wyjęcie go z powrotem zużywa Pieczęć Uwolnienia, do tego dochodzi opłata w Esencji Szczeliny zależna od rangi klejnotu. Gdy poznasz wzór transmutacji, Maelis może zmienić klejnot na kolor tego wzoru. Obręcz należy tylko do ciebie, jedna na postać. Starsze Obręcze Szczeliny wciąż działają i wciąż przyjmują trzy pierwotne klejnoty. Zdejmij obręcz, zanim jej ją przyniesiesz: Maelis pracuje na tym, co masz w torbach, i nie robi nic, jeśli nie stoisz przy jej kuźni.',
   'guide.riftsPage.forgeHeading': 'Kuźnia Szczeliny',
   'guide.settingsPage.ifAuraBarBelowFrame':
     'Przenosi rząd wzmocnień pod ramkę twojej jednostki zamiast nad nią. Ma znaczenie tylko wtedy, gdy wzmocnienia są wyświetlane na ramce gracza.',
@@ -18197,9 +18205,10 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.continentMap.toInstance': 'Mapa instancji',
   'hudChrome.discord.queuePingsLabel':
     'Wyślij mi bezpośrednią wiadomość Discord, gdy pojawi się kolejka na polu bitwy lub arenie (wymaga połączonego konta Discord)',
-  'hudChrome.enchanting.riftGear': 'Zespoły Riftbound przyjmują klejnoty Rift, a nie zaklęcia.',
+  'hudChrome.enchanting.riftGear':
+    'Obręcze Szczeliny przyjmują klejnoty Szczeliny, a nie zaklęcia.',
   'hudChrome.interfaceUnlock.frameNames.targetDots': 'Punkty docelowe',
-  'hudChrome.itemTooltip.riftGemSocket': 'Bonus za gniazdo dla zespołu Riftbound',
+  'hudChrome.itemTooltip.riftGemSocket': 'Premia za gniazdo dla Obręczy Szczeliny',
   'hudChrome.lootExplorer.category.delve': 'Zagłęb się',
   'hudChrome.lootExplorer.category.dungeon': 'Loch',
   'hudChrome.lootExplorer.category.ground_object': 'Obiekt Świata',
@@ -18270,23 +18279,23 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftForge.done.socketReplaced': 'Włożono klejnot do {name}; {gem} został zniszczony.',
   'hudChrome.riftForge.done.upgrade': 'Ulepszono {name}.',
   'hudChrome.riftForge.empty':
-    'Żadnego zespołu Riftbound w twoich torbach. Rankingowa Szczelina jako pierwsza wyczyści miętówki.',
+    'Brak Obręczy Szczeliny w twoich torbach. Pierwsze oczyszczenie rankingowej Szczeliny daje jedną.',
   'hudChrome.riftForge.gemOption': '{name} ({bonus})',
   'hudChrome.riftForge.gemPickAria': 'Klejnot do gniazda',
   'hudChrome.riftForge.noGems': 'Żadnych klejnotów Rift w twoich torbach',
   'hudChrome.riftForge.reason.dead': 'Nie możesz tego zrobić będąc martwym.',
   'hudChrome.riftForge.reason.insufficientEssence': 'Za mało Esencji Szczeliny.',
   'hudChrome.riftForge.reason.invalidGem': 'Nie masz takiego klejnotu Rift.',
-  'hudChrome.riftForge.reason.maxUpgrade': 'Ten zespół jest w pełni zmodernizowany.',
-  'hudChrome.riftForge.reason.notFound': 'Tego zespołu nie ma w twoich torbach.',
-  'hudChrome.riftForge.reason.notRiftGear': 'Można stworzyć tylko bandę Riftbound.',
+  'hudChrome.riftForge.reason.maxUpgrade': 'Ta obręcz jest w pełni ulepszona.',
+  'hudChrome.riftForge.reason.notFound': 'Tej obręczy nie ma w twoich torbach.',
+  'hudChrome.riftForge.reason.notRiftGear': 'Wykuć można tylko Obręcz Szczeliny.',
   'hudChrome.riftForge.reason.tooFar': 'Jesteś za daleko od Kuźni Szczeliny.',
   'hudChrome.riftForge.refused': 'Kuźnia odmówiła. Stań u Riftwrighta i spróbuj ponownie.',
   'hudChrome.riftForge.socketBtn': 'Gniazdo',
   'hudChrome.riftForge.socketReplaceHint':
     'Gniazda pełne: kolejna perełka zastępuje najstarszą, {gem}.',
   'hudChrome.riftForge.socketsNone': 'żadnych klejnotów',
-  'hudChrome.riftForge.subtitle': 'Zespoły Riftbound',
+  'hudChrome.riftForge.subtitle': 'Obręcze Szczeliny',
   'hudChrome.riftForge.title': 'Kuźnia Szczeliny',
   'hudChrome.riftForge.upgradeBtn': 'Uaktualnij do poziomu przedmiotu {level} (esencja {cost})',
   'hudChrome.riftForge.upgradeMax': 'W pełni zmodernizowany',
@@ -19778,7 +19787,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Receptury trenerskie pochodzą od miejscowych mistrzów, którzy uczą ich przy swoich stanowiskach. Zasada jest jedna: mistrz uczy receptury, gdy twój szczebel w profesji osiągnie własny szczebel receptury, i nic więcej jej nie ogranicza, ani poziom, ani archetyp. Drabiny wyposażenia i materiałów zużywalnych mają szczeble przy umiejętności 0, 25 i 50, a każde rzemiosło dodaje jeden pośredni szczebel 75, uczony przy swoim stanowisku, w Czarodziejstwa jest to Lucent Reagent obok dwóch receptur uroków na szczeblu 25. Dwie lekcje wędek Inżynierii kontynuują jej drabinę przy 75 i 125, więc nowy szczebel otwiera się wraz ze wzrostem twoich poziomów.\n\nOpłaty są jednorazowe i stałe dla szczebla: szczebel startowy jest darmowy, szczebel umiejętności 25 kosztuje {tier1} za recepturę, szczebel umiejętności 50 kosztuje {tier2}, a szczeble 75 i 125 mają własne opłaty wymienione przy każdej recepturze w tabeli. Musisz stać przy prawdziwym stanowisku mistrza, aby się szkolić, mobilne stanowisko nigdy się nie liczy. Zwykłe receptury terenowe i sześć receptur wykonywanych narzędzi lądowych nie wymagają szkolenia, każda postać zna je od początku.',
 
   'guide.professions.crucibleCollectionsBody':
-    'Każda z jedenastu kolekcji Tygla oferuje elementy na tors, pas i stopy, odpowiednie dla właściwego jej typu pancerza i roli. Dowolne dwa elementy aktywują jedyny bonus zestawu, nawet przed doskonaleniem, nie ma bonusu za trzy elementy. Każdy przedmiot zaczyna na poziomie przedmiotu 35 i kosztuje 3 Rdzenie Ostatniego Płomienia oraz zwykłe materiały zbierackie wysokiej jakości, więc para kosztuje sześć rdzeni przed opcjonalnym zakupem podręcznika. Do podstawowego rzemiosła nie potrzeba Rdzenia Wyrmfall, codziennego półproduktu ani Żaru wytwórcy. Na randze czwartej Doskonalenie podnosi budżet głównych statystyk do poziomu przedmiotu 38. Doskonalenie nadal korzysta z własnego cotygodniowego postępu Żaru, niezależnie od zdobycia i noszenia podstawowego wyposażenia.\n\nMożesz wymieniać rangi doskonalenia między dwiema kopiami z tej samej kolekcji przy odpowiednim stanowisku rzemieślniczym, przy umiejętności 125, żywy, bezczynny i poza walką. Rangi są zamieniane, nigdy kopiowane, a każde miejsce wyposażenia stosuje własną premię do statystyk Udoskonalonego przedmiotu. Wymiana nie kosztuje materiałów i nie ma czasu odnowienia. Obie kopie wiążą się z tobą, a ich indywidualne nazwy, zaklęcia i znaki twórców pozostają przy swoich pierwotnych przedmiotach.',
+    'Każda z jedenastu kolekcji Tygla oferuje elementy na tors, pas i stopy, odpowiednie dla właściwego jej typu pancerza i roli. Dowolne dwa elementy aktywują jedyny bonus zestawu, nawet przed doskonaleniem, nie ma bonusu za trzy elementy. Każdy przedmiot zaczyna na poziomie przedmiotu 35 i kosztuje 3 Rdzenie Ostatniego Płomienia oraz zwykłe materiały zbierackie wysokiej jakości, więc para kosztuje sześć rdzeni przed opcjonalnym zakupem podręcznika. Do podstawowego rzemiosła nie potrzeba Rdzenia Wyrmfall, codziennego półproduktu ani Żaru wytwórcy. Na randze czwartej Doskonalenie podnosi cały przedmiot do poziomu przedmiotu 41: jego główne statystyki, oceny, pancerz oraz Moc zaklęć lub Moc leczenia rosną do tego poziomu przedmiotu. Doskonalenie nadal korzysta z własnego cotygodniowego postępu Żaru, niezależnie od zdobycia i noszenia podstawowego wyposażenia.\n\nMożesz wymieniać rangi doskonalenia między dwiema kopiami z tej samej kolekcji przy odpowiednim stanowisku rzemieślniczym, przy umiejętności 125, żywy, bezczynny i poza walką. Rangi są zamieniane, nigdy kopiowane, a każde miejsce wyposażenia stosuje własną premię do statystyk Udoskonalonego przedmiotu. Wymiana nie kosztuje materiałów i nie ma czasu odnowienia. Obie kopie wiążą się z tobą, a ich indywidualne nazwy, zaklęcia i znaki twórców pozostają przy swoich pierwotnych przedmiotach.',
   'guide.professions.curveBodyRetunedFishing':
     'Zdobywanie umiejętności wszędzie podlega jednej zasadzie, czterostanowej Krzywej Mistrzostwa. Co {step} punktów umiejętności stanowi szczebel, a każda receptura jest oceniana względem twojego szczebla: na twoim szczeblu albo powyżej daje pełny przyrost, o jeden szczebel niżej połowę, o dwa szczeble niżej ćwierć, a o trzy lub więcej szczebli niżej nic.\n\nOkno rzemiosła nanosi to bezpośrednio na listę receptur w klasycznych kolorach: pomarańczowy oznacza pełny przyrost, żółty zmniejszony, zielony strużkę, a szary brak. Przyrosty są deterministyczne, nigdy nie zależą od rzutu na rozwój umiejętności, więc to samo rzemiosło na tym samym szczeblu zawsze przesuwa umiejętność dokładnie o tę samą wartość, a receptura zmieniająca kolor na żółty podpowiada, by wyszkolić następny szczebel.\n\nZbieractwo korzysta z tej samej krzywej i tego samego kroku szczebla, ale porównuje się z węzłem zamiast z recepturą: łatwe węzły szarzeją, gdy je przerastasz, a bogatsze węzły późniejszych stref kończą wspinaczkę. Wędkarstwo ma własny harmonogram: 0,08 punktu za połów poniżej biegłości 50, 0,05 do 100, 0,04 do 150 i 0,03 do 200, a śmieciowe połowy od 100 nie uczą już niczego.',
   'guide.professions.deedsBody':
@@ -19792,7 +19801,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'guide.professions.perfectingBody':
     'Ukończenie szczytowego przedmiotu nie kończy jego historii. Właściciel z umiejętnością 125 w profesji, która go wytworzyła, może podnieść go o cztery rangi doskonalenia. Każda próba zużywa jeden Żar wytwórcy, jedną Rozszczepioną esencję i jedną Oprawę pryzmatycznego szkła, a udaje się cztery razy na pięć. Porażka zużywa materiały i nic więcej: przedmiot nigdy nie zostaje uszkodzony ani zdegradowany. Pierwsza próba wiąże go z osobą, która go doskonali, więc egzemplarz przeznaczony na sprzedaż należy sprzedać przed rozpoczęciem pracy. Udoskonalony przedmiot otrzymuje premię do statystyk względem podstawy. Właśnie takiego przedmiotu wymaga Świetlisty Wlew: jedyne zaklęcie oznaczone na stronie Czarodziejstwa jako wymagające Udoskonalonego przedmiotu nie przyjmie niczego słabszego.\n\nŚcieżkę można rozpocząć o jedną rangę wyżej. Mistrzowskie wykonanie szczytowego przedmiotu nie może podnieść jego jakości, ponieważ jest już na najwyższym szczeblu swojej drabiny. Zamiast tego daje przewagę na starcie: przedmiot opuszcza stanowisko z pierwszą rangą doskonalenia, więc pozostają trzy rangi zamiast czterech. To ten sam rzut i te same szanse, które publikuje sekcja Mistrzowskich wykonań na każdej stronie profesji, wykorzystane do uzyskania rangi zamiast jakości.',
   'guide.professions.promotionBody':
-    'Ostatnim krokiem jest pomarańczowy awans i właśnie temu służy Akt stworzenia. Przynieś Udoskonalony przedmiot oraz jeden Akt stworzenia, dokument wytwarzany przez kaligrafa z umiejętnością 125, a przedmiot stanie się legendarny i otrzyma wybraną przez ciebie nazwę. Nie ma tu rzutu: awans jest deterministyczny, statystyki w ogóle się nie zmieniają, zmieniają się tylko nazwa i kolor. Aktem można handlować, więc skryba i osoba nosząca przedmiot nie muszą być tą samą osobą. Limit rodziny ma jeszcze jedną zasadę: spośród dwóch mistrzowsko kutych przedmiotów postać może nosić najwyżej jeden legendarny.',
+    'Ostatnim krokiem jest pomarańczowy awans i właśnie temu służy Akt stworzenia. Przynieś Udoskonalony przedmiot oraz jeden Akt stworzenia, dokument wytwarzany przez kaligrafa z umiejętnością 125, a przedmiot stanie się legendarny i otrzyma wybraną przez ciebie nazwę. Nie ma tu rzutu: awans jest deterministyczny, statystyki w ogóle się nie zmieniają, zmieniają się tylko nazwa i kolor. Aktem można handlować, więc skryba i osoba nosząca przedmiot nie muszą być tą samą osobą, a oba mistrzowsko kute przedmioty postaci mogą być legendami z własną nazwą.',
   'guide.professions.ringBody':
     'Każde rzemiosło na pierścieniu kończy się przy umiejętności 125: Wytwarzanie Broni, Wytwarzanie Pancerzy, Jubilerstwo, Kaligrafia, Krawiectwo, Garbarstwo, Gotowanie, Alchemia, Inżynieria i Czarodziejstwo. Po osiągnięciu limitu profesja nadal działa, zbiory wciąż dają plony, rzemiosło nadal się rozstrzyga i wciąż może dojść do mistrzowskiego wykonania, zatrzymuje się tylko liczba. Wybierz kartę poniżej, aby zobaczyć pełne tabele receptur i liczby danej profesji.',
   'guide.professions.ringWaveNote':
@@ -19832,7 +19841,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Twoje zawody tworzą koło. Dostosuj się do sąsiedniej pary, a te dwa rzemiosła staną się nieograniczonymi specjalizacjami, jedno rzemiosło na kole stanie się hobby z rzadkim ograniczeniem, a reszta pozostaje uśpiona: ich wiedza zostaje zachowana, ale ograniczona wspólnie, dopóki nie podejmiesz ich ponownie.',
   'hudChrome.crafting.tierTutorial.tierCap':
     'Jednostka osiąga swój pierwszy poziom z umiejętnością {skill}, a każdy poziom ulepsza to, co może wytworzyć. Ale rzemiosło może pokonać rzadkie prace tylko wtedy, gdy jest jedną z twoich dwóch specjalizacji.',
-  'hudChrome.finder.lockoutWeekly': 'Cotygodniowa blokada każdego bossa',
+  'hudChrome.finder.lockoutWeekly': 'Cotygodniowa blokada łupów na każdego bossa',
   'hudChrome.finder.mech.ancestral_sap': 'Ancestral Sap (leczy sojuszników)',
   'hudChrome.finder.mech.anvils_decree':
     'Dekret Anvila (trzy uderzenia młotem na cały najazd, leczenie poprzez)',
@@ -20787,7 +20796,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.adventureGuide.lootHint':
     'Przydatne wyposażenie ze statystykami pasującymi do wybranej specjalizacji. Ogólne nagrody pozostają widoczne. Szanse na łup uwzględniają pełną tabelę łupów.',
   'hudChrome.adventureGuide.raidTravel':
-    'Zbierz rajd, przejrzyj starcia i sprawdź swoją blokadę przed wejściem.',
+    'Zbierz rajd, przejrzyj starcia i sprawdź swoją blokadę łupów przed wejściem.',
   'hudChrome.adventureGuide.reset': 'Wyczyść filtry',
   'hudChrome.adventureGuide.search': 'Szukaj przygód',
   'hudChrome.adventureGuide.soloTravel':
@@ -20808,7 +20817,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildHall.board.noticesLabel': 'Kontrakty na ten tydzień',
   'hudChrome.guildHall.board.rewardLine': 'Nagroda: {reward}',
   'hudChrome.guildHall.board.sealsTip':
-    'Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. Są przypisane do ciebie.',
+    'Pieczęcie Latarni otrzymujesz za tygodniowe kontrakty Sali Latarni i wydajesz wyłącznie u kwatermistrza Garricka Holta. To waluta przypisana do ciebie, która nie zajmuje miejsca w plecaku.',
   'hudChrome.guildHall.board.stamp': 'Zapieczętowane',
   'hudChrome.guildHall.board.weekProgress': 'W tym tygodniu: ukończone kontrakty {done} z {total}',
   'hudChrome.guildHall.board.weekProgressAria': 'Kontrakty ukończone w tym tygodniu',
@@ -20827,7 +20836,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Kontrakt ukończony: {contract}. Otrzymane Pieczęcie Latarni: {count}.',
   'hudChrome.guildHall.contractLabel': '{kind}: {dungeon}',
   'hudChrome.guildHall.contractsIntro':
-    'Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie trafią prosto do twoich toreb, raz w tygodniu.',
+    'Trzy kontrakty tygodniowo, takie same dla każdego poszukiwacza przygód w krainie. Nie trzeba się zapisywać: ukończ kontrakt, a pieczęcie zostaną ci wypłacone od razu, raz w tygodniu.',
   'hudChrome.guildHall.done': 'Ukończono w tym tygodniu',
   'hudChrome.guildHall.emptyBoard': 'Tablica jest przepisywana. Wróć po tygodniowym resecie.',
   'hudChrome.guildHall.goals.boss':
@@ -26106,4 +26115,482 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.wocStore.subscription.tokenDescription':
     'Żeton członkostwa, który otrzymujesz w grze. Wymień go na 30 dni członkostwa lub handluj nim z innymi graczami i sprzedaj go w domu aukcyjnym.',
   'hudChrome.wocStore.subscription.upgradeAnnual': 'Przejdź na 12 miesięcy',
+  'entities.items.pattern_rift_transmute_amber.name': 'Wzór: Transmutacja w Bursztyn',
+  'entities.items.rift_gem_amber.name': 'Bursztynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_amber_b.name': 'Nieoszlifowany Bursztynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_amber_c.name': 'Mętny Bursztynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_amber_d.name': 'Pęknięty Bursztynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_amber_s.name': 'Wyjątkowy Bursztynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_amber_ss.name': 'Wspaniały Bursztynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_amber_sss.name': 'Transcendentny Bursztynowy Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.amber': 'Bursztyn',
+  'entities.items.pattern_rift_transmute_azure.name': 'Wzór: Transmutacja w Lazur',
+  'entities.items.rift_gem_azure_b.name': 'Nieoszlifowany Lazurowy Klejnot Szczeliny',
+  'entities.items.rift_gem_azure_s.name': 'Wyjątkowy Lazurowy Klejnot Szczeliny',
+  'entities.items.rift_gem_azure_ss.name': 'Wspaniały Lazurowy Klejnot Szczeliny',
+  'entities.items.rift_gem_azure_sss.name': 'Transcendentny Lazurowy Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.azure': 'Lazur',
+  'entities.items.pattern_rift_transmute_crimson.name': 'Wzór: Transmutacja w Karmazyn',
+  'entities.items.rift_gem_crimson_b.name': 'Nieoszlifowany Karmazynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_crimson_s.name': 'Wyjątkowy Karmazynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_crimson_ss.name': 'Wspaniały Karmazynowy Klejnot Szczeliny',
+  'entities.items.rift_gem_crimson_sss.name': 'Transcendentny Karmazynowy Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.crimson': 'Karmazyn',
+  'entities.items.pattern_rift_transmute_golden.name': 'Wzór: Transmutacja w Złoto',
+  'entities.items.rift_gem_golden.name': 'Złoty Klejnot Szczeliny',
+  'entities.items.rift_gem_golden_b.name': 'Nieoszlifowany Złoty Klejnot Szczeliny',
+  'entities.items.rift_gem_golden_c.name': 'Mętny Złoty Klejnot Szczeliny',
+  'entities.items.rift_gem_golden_d.name': 'Pęknięty Złoty Klejnot Szczeliny',
+  'entities.items.rift_gem_golden_s.name': 'Wyjątkowy Złoty Klejnot Szczeliny',
+  'entities.items.rift_gem_golden_ss.name': 'Wspaniały Złoty Klejnot Szczeliny',
+  'entities.items.rift_gem_golden_sss.name': 'Transcendentny Złoty Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.golden': 'Złoto',
+  'entities.items.pattern_rift_transmute_ivory.name': 'Wzór: Transmutacja w Kość Słoniową',
+  'entities.items.rift_gem_ivory.name': 'Kościany Klejnot Szczeliny',
+  'entities.items.rift_gem_ivory_b.name': 'Nieoszlifowany Kościany Klejnot Szczeliny',
+  'entities.items.rift_gem_ivory_c.name': 'Mętny Kościany Klejnot Szczeliny',
+  'entities.items.rift_gem_ivory_d.name': 'Pęknięty Kościany Klejnot Szczeliny',
+  'entities.items.rift_gem_ivory_s.name': 'Wyjątkowy Kościany Klejnot Szczeliny',
+  'entities.items.rift_gem_ivory_ss.name': 'Wspaniały Kościany Klejnot Szczeliny',
+  'entities.items.rift_gem_ivory_sss.name': 'Transcendentny Kościany Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.ivory': 'Kość słoniowa',
+  'entities.items.pattern_rift_transmute_onyx.name': 'Wzór: Transmutacja w Onyks',
+  'entities.items.rift_gem_onyx.name': 'Onyksowy Klejnot Szczeliny',
+  'entities.items.rift_gem_onyx_b.name': 'Nieoszlifowany Onyksowy Klejnot Szczeliny',
+  'entities.items.rift_gem_onyx_c.name': 'Mętny Onyksowy Klejnot Szczeliny',
+  'entities.items.rift_gem_onyx_d.name': 'Pęknięty Onyksowy Klejnot Szczeliny',
+  'entities.items.rift_gem_onyx_s.name': 'Wyjątkowy Onyksowy Klejnot Szczeliny',
+  'entities.items.rift_gem_onyx_ss.name': 'Wspaniały Onyksowy Klejnot Szczeliny',
+  'entities.items.rift_gem_onyx_sss.name': 'Transcendentny Onyksowy Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.onyx': 'Onyks',
+  'entities.items.pattern_rift_transmute_verdant.name': 'Wzór: Transmutacja w Zieleń',
+  'entities.items.rift_gem_verdant_b.name': 'Nieoszlifowany Zielony Klejnot Szczeliny',
+  'entities.items.rift_gem_verdant_s.name': 'Wyjątkowy Zielony Klejnot Szczeliny',
+  'entities.items.rift_gem_verdant_ss.name': 'Wspaniały Zielony Klejnot Szczeliny',
+  'entities.items.rift_gem_verdant_sss.name': 'Transcendentny Zielony Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.verdant': 'Zieleń',
+  'entities.items.pattern_rift_transmute_violet.name': 'Wzór: Transmutacja w Fiolet',
+  'entities.items.rift_gem_violet.name': 'Fioletowy Klejnot Szczeliny',
+  'entities.items.rift_gem_violet_b.name': 'Nieoszlifowany Fioletowy Klejnot Szczeliny',
+  'entities.items.rift_gem_violet_c.name': 'Mętny Fioletowy Klejnot Szczeliny',
+  'entities.items.rift_gem_violet_d.name': 'Pęknięty Fioletowy Klejnot Szczeliny',
+  'entities.items.rift_gem_violet_s.name': 'Wyjątkowy Fioletowy Klejnot Szczeliny',
+  'entities.items.rift_gem_violet_ss.name': 'Wspaniały Fioletowy Klejnot Szczeliny',
+  'entities.items.rift_gem_violet_sss.name': 'Transcendentny Fioletowy Klejnot Szczeliny',
+  'hudChrome.riftForge.band.colour.violet': 'Fiolet',
+  'entities.items.bezel_clasp.name': 'Klamra Oprawy',
+  'entities.items.condensed_rift_core.name': 'Zagęszczony Rdzeń Szczeliny',
+  'entities.items.prismatic_rift_core.name': 'Pryzmatyczny Rdzeń Szczeliny',
+  'entities.items.releasing_sigil.name': 'Pieczęć Uwolnienia',
+  'entities.items.resonating_rift_core.name': 'Rezonujący Rdzeń Szczeliny',
+  'entities.items.rift_core.name': 'Rdzeń Szczeliny',
+  'entities.items.rift_setting_a.name': 'Osadzenie Szczeliny: ranga A',
+  'entities.items.rift_setting_b.name': 'Osadzenie Szczeliny: ranga B',
+  'entities.items.rift_setting_s.name': 'Osadzenie Szczeliny: ranga S',
+  'entities.items.riftforged_band.name': 'Obręcz Wykuta w Szczelinie',
+  'entities.items.riftforged_band_frame.name': 'Oprawa Obręczy',
+  'entities.letters.rift_gems_returned.body':
+    'Twoje torby były pełne, gdy rozstałeś się ze swoją Obręczą Wykutą w Szczelinie, więc kruki przyniosły jej klejnoty tutaj. Zrób trochę miejsca i odbierz je z dowolnego kruczego słupa.\n\n- Krucza Poczta',
+  'entities.letters.rift_gems_returned.sender': 'Krucza Poczta',
+  'entities.letters.rift_gems_returned.subject': 'Twoje Klejnoty Szczeliny',
+  'entities.letters.rift_spoils.body':
+    'Twoje torby były pełne, gdy twoja drużyna zdobyła Szczelinę, więc kruki przyniosły twoje łupy tutaj. Zrób trochę miejsca i odbierz je z dowolnego kruczego słupa.\n\n- Krucza Poczta',
+  'entities.letters.rift_spoils.sender': 'Krucza Poczta',
+  'entities.letters.rift_spoils.subject': 'Łupy Szczeliny',
+  'entities.mobs.rift_grave_shade.name': 'Grobowy Cień',
+  'entities.mobs.rift_void_reflection_druid.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_druid_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_hunter.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_hunter_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_mage.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_mage_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_paladin.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_paladin_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_priest.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_priest_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_rogue.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_rogue_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_shaman.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_shaman_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_warlock.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_warlock_female.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_warrior.name': 'Odbicie Pustki',
+  'entities.mobs.rift_void_reflection_warrior_female.name': 'Odbicie Pustki',
+  'entities.quests.q_band_recover_a.completion':
+    'Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 15 Esencji Szczeliny.',
+  'entities.quests.q_band_recover_a.objectives.0.label': 'Wygraj wyścig Szczeliny rangi A',
+  'entities.quests.q_band_recover_a.text':
+    'Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi A, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 15 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę A, puste gniazda i żadnego zaklęcia.',
+  'entities.quests.q_band_recover_a.title': 'To, co utracone',
+  'entities.quests.q_band_recover_b.completion':
+    'Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 10 Esencji Szczeliny.',
+  'entities.quests.q_band_recover_b.objectives.0.label': 'Wygraj wyścig Szczeliny rangi B',
+  'entities.quests.q_band_recover_b.text':
+    'Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi B, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 10 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę B, puste gniazda i żadnego zaklęcia.',
+  'entities.quests.q_band_recover_b.title': 'To, co utracone',
+  'entities.quests.q_band_recover_c.completion':
+    'Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 5 Esencji Szczeliny.',
+  'entities.quests.q_band_recover_c.objectives.0.label': 'Wygraj wyścig Szczeliny rangi C',
+  'entities.quests.q_band_recover_c.text':
+    'Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi C, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 5 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę C, puste gniazda i żadnego zaklęcia.',
+  'entities.quests.q_band_recover_c.title': 'To, co utracone',
+  'entities.quests.q_band_recover_s.completion':
+    'Twój rdzeń jest gotowy. Wybierz nową Oprawę Obręczy starannie. Jakość i kunszt tej Oprawy przejdą na twoją nową obręcz. Kuźnia będzie potrzebować 20 Esencji Szczeliny.',
+  'entities.quests.q_band_recover_s.objectives.0.label': 'Wygraj wyścig Szczeliny rangi S',
+  'entities.quests.q_band_recover_s.text':
+    'Kowadło pamięta obręcz, którą dla ciebie wykułam, {playerName}. Wygraj kolejny wyścig Szczeliny rangi S, aby na nowo rozpalić jej rdzeń. Przynieś nową Oprawę Obręczy i 20 Esencji Szczeliny do mojej Kuźni. Nowa obręcz będzie miała rangę S, puste gniazda i żadnego zaklęcia.',
+  'entities.quests.q_band_recover_s.title': 'To, co utracone',
+  'entities.quests.q_band_beyond.completion':
+    'Ty też je słyszałeś? Ten Rezonujący Rdzeń Szczeliny niesie ich echo. Przynieś do Kuźni Osadzenie Szczeliny rangi A od skryby i swoją obręcz.',
+  'entities.quests.q_band_beyond.objectives.0.label': 'Wygraj wyścig Szczeliny rangi A',
+  'entities.quests.q_band_beyond.text':
+    'Kiedyś przy każdym wyłomie słyszałam dzwony Gullhaven. Teraz słyszę dzwony z miejsc, których nigdy nie widziałam. Bądź pierwszym, który zapieczętuje Szczelinę rangi A. Przynieś ten dźwięk z powrotem na Łąkę Straży.',
+  'entities.quests.q_band_beyond.title': 'Za Zasłoną',
+  'entities.quests.q_band_fracture.completion':
+    'Proszę, jeszcze ciepła. Jubiler może zrobić ci Oprawę Obręczy. Przynieś ją i ten Rdzeń Szczeliny do mojej Kuźni, a damy tej iskrze dom.',
+  'entities.quests.q_band_fracture.objectives.0.label': 'Wygraj wyścig Szczeliny rangi C',
+  'entities.quests.q_band_fracture.text':
+    'Potrzymaj dłoń nad kowadłem, {playerName}. Czujesz to ciążenie? Wyłom, gdy się zamyka, zostawia po sobie odrobinę siebie. Wygraj wyścig o zamknięcie Szczeliny rangi C, a złapię dla ciebie tę ostatnią iskrę tutaj, na Łące Straży.',
+  'entities.quests.q_band_fracture.title': 'Pęknięcie w rzeczywistości',
+  'entities.quests.q_band_heart.completion':
+    'Zajrzyj w ten Pryzmatyczny Rdzeń Szczeliny. To nasza łąka, tam w środku. Wkuj go w swoją obręcz razem z Osadzeniem Szczeliny rangi S od skryby. Dokądkolwiek pójdziesz, Krok przez Szczelinę sprowadzi cię z powrotem do nas.',
+  'entities.quests.q_band_heart.objectives.0.label': 'Wygraj wyścig Szczeliny rangi S',
+  'entities.quests.q_band_heart.text':
+    'Jest jeszcze jedna, ostatnia sztuczka, której mogę cię nauczyć. Każdy wyłom, który zapieczętowałeś, pamięta drogę do domu. Wygraj wyścig Szczeliny rangi S, a pokażę ci, jak nią podążać.',
+  'entities.quests.q_band_heart.title': 'Serce Szczeliny',
+  'entities.quests.q_band_tempered.completion':
+    'Czysta pieczęć, {playerName}. Osadź ten Zagęszczony Rdzeń Szczeliny w swojej obręczy razem z Osadzeniem Szczeliny rangi B od skryby. Twoje klejnoty mogą zostać tam, gdzie są.',
+  'entities.quests.q_band_tempered.objectives.0.label': 'Wygraj wyścig Szczeliny rangi B',
+  'entities.quests.q_band_tempered.text':
+    'Widzisz to cieniutkie pęknięcie w metalu? Silniejszy rdzeń potrafi ściągnąć jego krawędzie. Wygraj wyścig Szczeliny rangi B, a potem wróć, póki kowadło jeszcze brzęczy.',
+  'entities.quests.q_band_tempered.title': 'Zahartowana przez Szczelinę',
+  'guide.gear.masterwroughtBody':
+    'Najlepszy wytwarzany ekwipunek nosi w dymku złotą etykietę Wyposażenie jedyne w swoim rodzaju: mistrzowsko kute. Te elementy to szczyt profesji rzemieślniczych, wykonywane przez mistrzów rzemiosła z rzadkich materiałów i swobodnie sprzedawane na otwartym rynku, i stoją obok skarbów z najgłębszych lochów. Etykieta to jedna wspólna zasada rodziny: postać może nosić naraz najwyżej dwa mistrzowsko kute elementy, niezależnie od rzemiosła, z którego pochodzą, więc wybierz dwa sloty, w których najlepiej służą twojemu buildowi.',
+  'guide.interfacePage.framesGovernedExtraAction':
+    'Edycja Ramek odblokowuje też Przycisk Dodatkowej Akcji, ten jeden duży przycisk, który walka z bossem może ci dać do jednego zadania (na przykład zmycia śmiertelnej klątwy); pojawia się nad paskiem rzucania tylko wtedy, gdy walka go przyznaje, i nosi etykietę z nazwą, gdy jest odblokowany, więc możesz go ustawić tam, gdzie już masz ręce, zanim zaczniesz walkę.',
+  'hudChrome.auraEffect.riftKit.boneWall':
+    'Ściana kości pochłania otrzymywane przez ciebie obrażenia.',
+  'hudChrome.auraEffect.riftKit.champion':
+    'Wygrałeś wyzwanie: twoje obrażenia zadawane bossowi Szczeliny są zwiększone o {pct}%.',
+  'hudChrome.auraEffect.riftKit.corruption':
+    'Gdy pasek się zapełni, pęka w tobie i pozostaje pełny, rozdzierając cię co {pulse} sek., dopóki nie zostaniesz oczyszczony. Naciśnij Oczyszczenie na Przycisku Dodatkowej Akcji i stój nieruchomo przez {channel} sek., aby to zmyć.',
+  'hudChrome.auraEffect.riftKit.frozenHeart':
+    'Zamarznięte Serce mrozi cię co sekundę. Przekaż je sojusznikowi w promieniu {range} jardów Przyciskiem Dodatkowej Akcji (nie w ciągu pierwszych {lock} sek. po tym, jak do ciebie trafi). Trzymaj je dłużej niż {hold} sek., a roztrzaska się na wszystkich.',
+  'hudChrome.auraEffect.riftKit.heat':
+    'Żar Kuźni {heat} z {max}: twoje obrażenia są zwiększone o {pct}%. Rozładuj go Przyciskiem Dodatkowej Akcji. Przy {max} żaru pali cię co sekundę za {burn}% twojego maksymalnego zdrowia.',
+  'hudChrome.auraEffect.riftKit.humbled':
+    'Wyzwanie zostało oddane walkowerem: obrażenia, jakie zadaje ci Durgan, są zwiększone o {pct}% przez {seconds} sek.',
+  'hudChrome.auraEffect.riftKit.riftFury':
+    'Szczelina karmi swojego pana: wszystkie zadawane przez niego obrażenia są zwiększone o {pct}%. Co {every} sek. zyskuje kolejne {per}%.',
+  'hudChrome.auraEffect.riftKit.riftFuryMax':
+    'Szczelina karmi swojego pana: wszystkie zadawane przez niego obrażenia są zwiększone o {pct}%, co jest jej pełną siłą.',
+  'hudChrome.auraEffect.riftKit.scorn':
+    'Oddany pojedynek podsycił jego pogardę: wszystkie obrażenia zadawane przez Durgana są zwiększone o {pct}% do końca walki. Każdy oddany pojedynek dodaje {per}%, maksymalnie do {max}%.',
+  'hudChrome.auraEffect.riftKit.silkSnare':
+    'Jedwab lepi się do ciebie: poruszasz się o {pct}% wolniej przez {seconds} sek. Zhyra rzuca się na każdego, kto dotknie jej nici, więc przechodź nad nimi ostrożnie.',
+  'hudChrome.auraEffect.riftKit.skeleton':
+    'Przez {seconds} sek. jesteś samymi kośćmi: twoje zaklęcia i ataki znikają i działa tylko pasek kości. Szarp powstałe sługi, otocz sojusznika ścianą albo użyj Rozprysku, by zakończyć to od razu z dowolnego miejsca (trafia też Przywoływacza Grobów, gdy jest w zasięgu).',
+  'hudChrome.auraEffect.riftKit.skeletonDivide':
+    'Twoja połowa sali to przez {seconds} sek. same kości: tylko ty możesz ranić Grobowe Cienie, a nie możesz ranić Przywoływacza Grobów. Rozszarp cienie, zanim połowy się zamienią, inaczej każdy pozostały go uleczy.',
+  'hudChrome.auraEffect.riftKit.tether':
+    'Błyskawica łączy cię z innym celem: poruszasz się o {pct}% wolniej. Oddal się na co najmniej {yards} jardów, aby zerwać więź, inaczej gdy się skończy, przeciąży się i porazi was oboje.',
+  'hudChrome.boneForm.remaining': 'Ciało wraca za {seconds} sek.',
+  'hudChrome.boneForm.title': 'Postać szkieletu',
+  'hudChrome.chatHints.cannotSwitch': 'Nie możesz teraz rozmawiać na czacie {channel}.',
+  'hudChrome.chatHints.channelsRow': '{channel}: {command}',
+  'hudChrome.chatHints.channelsRowJoin': '{channel}: {join}, potem {command}',
+  'hudChrome.chatHints.channelsTitle':
+    'Kanały czatu: zacznij wiadomość od komendy albo wybierz zakładkę czatu.',
+  'hudChrome.chatHints.firstSay':
+    'Wskazówka: zwykłe wiadomości trafiają na kanał Mów, który widzą tylko gracze w pobliżu. Zacznij od /general, aby pisać na kanale Ogólny, lub od /p, aby pisać do drużyny. Wpisz /channels, aby zobaczyć pełną listę.',
+  'hudChrome.chatHints.joinedGuild':
+    'Dołączyłeś do gildii. Zacznij wiadomość od /gu, aby pisać do swojej gildii.',
+  'hudChrome.chatHints.joinedParty':
+    'Dołączyłeś do drużyny. Zacznij wiadomość od /p albo użyj zakładki czatu Drużyna, aby pisać do swojej grupy.',
+  'hudChrome.chatHints.switched':
+    'Teraz piszesz na kanale {channel}. Wpisz /s, aby wrócić do kanału Mów.',
+  'hudChrome.chatHints.switchedSay': 'Teraz piszesz na kanale Mów (tylko gracze w pobliżu).',
+  'hudChrome.extraAction.label': 'Dodatkowa akcja',
+  'hudChrome.extraAction.tooltip.rift_bone_burst':
+    'Roztrzaskaj własne kości i natychmiast wróć do żywej postaci, z dowolnego miejsca. Gdy Przywoływacz Grobów jest w promieniu {burstRange} jardów, rozprysk zadaje mu też {burstPct}% jego maksymalnego zdrowia; z dalszej odległości tylko łamie klątwę.',
+  'hudChrome.extraAction.tooltip.rift_bone_claw':
+    'Rozszarp przywołanego sługę w promieniu {clawRange} jardów (twój cel, w przeciwnym razie najbliższy) za {clawPct}% jego maksymalnego zdrowia. Gdy celem jest Ossenth albo żaden sługa nie jest w zasięgu, szarpie zamiast tego jego za {clawBossPct}% jego maksymalnego zdrowia. Odnowienie: {cooldown} sek. Pozostałe ataki szkieletu nie zadają obrażeń.',
+  'hudChrome.extraAction.tooltip.rift_bone_wall':
+    'Wznieś ścianę kości wokół wskazanego sojusznika w promieniu {wallRange} jardów albo najbardziej rannego: pochłania obrażenia równe {wallPct}% maksymalnego zdrowia tego sojusznika przez {wallSec} sek. Odnowienie: {cooldown} sek.',
+  'hudChrome.extraAction.tooltip.rift_heart_pass':
+    'Rzuć Zamarznięte Serce do wskazanego sojusznika w promieniu {passRange} jardów albo do najbliższego sojusznika, jeśli twój cel nim nie jest. Gdy żaden sojusznik nie jest w zasięgu, roztrzaskuje najbliższe Zamarznięte Echo (oba pękają), a gdy nie ma też echa, ciskasz nim w Kaelvyra: zostaje ogłuszony na {hurlStun} sek., traci {hurlPct}% swojego maksymalnego zdrowia, a serce wraca do ciebie {lodgeSec} sek. później. Nie można go rzucić w ciągu pierwszych {passLock} sek. po tym, jak do ciebie trafi. Każde podanie trwale je oziębia, a serce trzymane zbyt długo roztrzaskuje się na wszystkich.',
+  'hudChrome.extraAction.tooltip.rift_heat_discharge':
+    'Wlej cały swój Żar Kuźni w Nadzorcę jednym wybuchem ognia: przy pełnym żarze zadaje mniej więcej tyle, ile twoje własne obrażenia z {heatSec} sek., mniej przy niższym żarze. Wymaga co najmniej {heatMin} żaru. Żar rośnie podczas walki i dodaje do {heatPct}% do twoich obrażeń; przy {heatMax} pali cię co sekundę za {burnPct}% twojego maksymalnego zdrowia.',
+  'hudChrome.extraAction.tooltip.rift_purify':
+    'Kanałuj przez {seconds} sek., aby opróżnić swój pasek Otchłannego Skażenia, kiedy tylko zechcesz (wymaga co najmniej {purifyMin}). Zmyte skażenie zbiera się w kałużę tam, gdzie stoisz, na {poolSec} sek. i rani oraz skaża każdego, kto w niej stoi, więc wybierz miejsce rozważnie. Podczas kanałowania nie możesz atakować ani rzucać zaklęć, a ruch lub ogłuszenie je przerywa. Pasek zapełnia się sam przez całą walkę, szybciej w kałuży; gdy jest pełny, pozostaje pełny i pęka w tobie co {rupturePulse} sek., dopóki nie użyjesz Oczyszczenia.',
+  'hudChrome.interfaceUnlock.frameNames.extraAction': 'Przycisk Dodatkowej Akcji',
+  'hudChrome.itemTooltip.bandOfTranscendence': 'Pierścień Transcendencji',
+  'hudChrome.itemTooltip.riftforgedClaspUse':
+    'Zużywana do osadzenia klejnotu w Obręczy Wykutej w Szczelinie w Kuźni Szczeliny',
+  'hudChrome.itemTooltip.riftforgedCoreSource':
+    'Ukończ zadanie wyścigu Szczeliny rangi {rank} dla Maelis, aby zdobyć ten Rdzeń.',
+  'hudChrome.itemTooltip.riftforgedCoreUse':
+    'Połącz z Oprawą Obręczy w Kuźni Szczeliny, aby wykuć Obręcz Wykutą w Szczelinie rangi {rank}',
+  'hudChrome.itemTooltip.riftforgedEssenceFee':
+    'Każde użycie kosztuje też od {min} do {max} Esencji Szczeliny, zależnie od rangi klejnotu',
+  'hudChrome.itemTooltip.riftforgedFrameCarry':
+    'Obręcz zachowuje znak arcydzieła i jakość tej Oprawy. Znak arcydzieła dodaje {value} Wytrzymałości.',
+  'hudChrome.itemTooltip.riftforgedFrameUse':
+    'Połącz z Rdzeniem Szczeliny w Kuźni Szczeliny, aby wykuć Obręcz Wykutą w Szczelinie rangi {rank}',
+  'hudChrome.itemTooltip.riftforgedGemBandMin':
+    'Osadź w Obręczy Wykutej w Szczelinie rangi {rank} lub wyższej w Kuźni Szczeliny',
+  'hudChrome.itemTooltip.riftforgedGemBandOnlyS':
+    'Osadź w Obręczy Wykutej w Szczelinie rangi S w Kuźni Szczeliny',
+  'hudChrome.itemTooltip.riftforgedGemCap': 'Mieści klejnoty do rangi {rank}',
+  'hudChrome.itemTooltip.riftforgedGemLegacyBand':
+    'Pasuje też do Obręczy Szczeliny, dając tę samą premię',
+  'hudChrome.itemTooltip.riftforgedGemMainSocket': 'Pasuje do gniazda głównego',
+  'hudChrome.itemTooltip.riftforgedGemRank': 'Klejnot Szczeliny rangi {rank}',
+  'hudChrome.itemTooltip.riftforgedGemSecondarySocket': 'Pasuje do gniazda pobocznego',
+  'hudChrome.itemTooltip.riftforgedNeedsCore':
+    'Zużywa też {core} z zadania rzemieślniczki Szczelin.',
+  'hudChrome.itemTooltip.riftforgedOnePerCharacter': 'Jedna na postać',
+  'hudChrome.itemTooltip.riftforgedPatternNoLowRank':
+    'Klejnoty rangi D i C nie mogą zmienić koloru na: {colour}',
+  'hudChrome.itemTooltip.riftforgedPatternRequires':
+    'Wymaga Jubilerstwa, aby się nauczyć. Raz poznany działa na zawsze.',
+  'hudChrome.itemTooltip.riftforgedPatternUse':
+    'Użycie: uczy transmutacji Klejnotu Szczeliny w klejnot tej samej rangi w kolorze {colour} w Kuźni Szczeliny',
+  'hudChrome.itemTooltip.riftforgedRank': 'Obręcz Wykuta w Szczelinie rangi {rank}',
+  'hudChrome.itemTooltip.riftforgedRecovery':
+    'Aby odzyskać utraconą obręcz rangi {rank}, przynieś do Kuźni ten Rdzeń, Oprawę Obręczy i {fee} Esencji Szczeliny.',
+  'hudChrome.itemTooltip.riftforgedReplace':
+    'Wymień Oprawę istniejącej obręczy za {fee} Esencji Szczeliny. Zarówno jakość, jak i znak arcydzieła pochodzą z nowej Oprawy.',
+  'hudChrome.itemTooltip.riftforgedSettingResult':
+    'Obręcz zyskuje {value} Wytrzymałości, mieści klejnoty do rangi {cap} i zachowuje osadzone klejnoty',
+  'hudChrome.itemTooltip.riftforgedSettingUse':
+    'Podnosi twoją Obręcz Wykutą w Szczelinie z rangi {from} do rangi {to} w Kuźni Szczeliny',
+  'hudChrome.itemTooltip.riftforgedSigilUse':
+    'Zużywana do wyjęcia klejnotu z Obręczy Wykutej w Szczelinie w Kuźni Szczeliny. Klejnot wraca do twoich toreb.',
+  'hudChrome.itemTooltip.riftforgedSocketEmptyMain': 'Puste gniazdo główne',
+  'hudChrome.itemTooltip.riftforgedSocketEmptySecondary': 'Puste gniazdo poboczne',
+  'hudChrome.itemTooltip.riftforgedSocketGem': '{gem}: {bonus}',
+  'hudChrome.itemTooltip.riftforgedTransmuteFee':
+    'Każda transmutacja kosztuje od {min} do {max} Esencji Szczeliny, zależnie od rangi klejnotu',
+  'hudChrome.itemTooltip.riftforgedUpgradeCore':
+    'Połącz z {setting} w Kuźni Szczeliny, aby ulepszyć obręcz do rangi {rank}.',
+  'hudChrome.keybinds.extraAction': 'Przycisk Dodatkowej Akcji',
+  'hudChrome.keybinds.extraAction2': 'Przycisk Dodatkowej Akcji 2',
+  'hudChrome.keybinds.extraAction3': 'Przycisk Dodatkowej Akcji 3',
+  'hudChrome.professions.toolEffectRechargeLocked':
+    'Naładowanie efektu {effect} wymaga {material} x{count}, ale twoje kopie są zablokowane. Odblokuj je w torbach.',
+  'hudChrome.raidLockout.helperEntry':
+    'Masz już blokadę łupów tego przebiegu: możesz pomagać i dzielić się złotem, ale nie będziesz losować przedmiotów.',
+  'hudChrome.riftDuel.countdown': 'Walka za {seconds}',
+  'hudChrome.riftDuel.draw': 'Remis!',
+  'hudChrome.riftDuel.fight': 'Walcz!',
+  'hudChrome.riftDuel.hint':
+    'Wygraj pojedynek albo zadaj rywalowi więcej obrażeń w ciągu {seconds} sek. i nie przestawaj używać zdolności: jeśli któreś z was stoi bezczynnie, oboje zostajecie Upokorzeni, a Durgan rośnie w siłę. Zwycięzca zyskuje Furię Czempiona. Po zakończeniu oboje leczycie się o {heal}%.',
+  'hudChrome.riftDuel.staminaAria': '{name}: {value} z {max} wytrzymałości',
+  'hudChrome.riftDuel.thrown': 'Oddany pojedynek! Oboje Upokorzeni',
+  'hudChrome.riftDuel.timer': '{seconds} sek.',
+  'hudChrome.riftDuel.winner': '{name} wygrywa!',
+  'hudChrome.riftDuel.winnerYou': 'Wygrywasz!',
+  'hudChrome.riftForge.band.buyBtn': 'Kup',
+  'hudChrome.riftForge.band.consumablesHint':
+    'Każde osadzenie zużywa Klamrę Oprawy, każde wyjęcie Pieczęć Uwolnienia.',
+  'hudChrome.riftForge.band.coreMissing': 'Rdzeń Szczeliny: brak. Zapytaj Maelis o swoje zadanie.',
+  'hudChrome.riftForge.band.coreReady': 'Rdzeń Szczeliny: gotowy',
+  'hudChrome.riftForge.band.done.buyPattern': 'Kupiono: {name}.',
+  'hudChrome.riftForge.band.done.forge': 'Wykuto twoją Obręcz Wykutą w Szczelinie.',
+  'hudChrome.riftForge.band.done.insert': 'Osadzono: {gem}.',
+  'hudChrome.riftForge.band.done.rankUp': 'Twoja obręcz ma teraz rangę {rank}.',
+  'hudChrome.riftForge.band.done.reframe': 'Wymieniono twoją Oprawę Obręczy.',
+  'hudChrome.riftForge.band.done.remove': 'Wyjęto: {gem}. Wrócił do twoich toreb.',
+  'hudChrome.riftForge.band.done.transmute': 'Transmutowano {gem} w {result}.',
+  'hudChrome.riftForge.band.forgeBtn': 'Wykuj obręcz',
+  'hudChrome.riftForge.band.forgeIntro':
+    'Wykuj Obręcz Wykutą w Szczelinie z Rdzenia Szczeliny i Oprawy Obręczy.',
+  'hudChrome.riftForge.band.frameCompare': 'Obecna Oprawa: {old}. Nowa: {next}.',
+  'hudChrome.riftForge.band.frameKeeps': 'Twoja ranga, klejnoty i zaklęcie pozostają na obręczy.',
+  'hudChrome.riftForge.band.frameMissing': 'Oprawa Obręczy: brak. Wytwarzają ją jubilerzy.',
+  'hudChrome.riftForge.band.frameOption': '{name}, miejsce w torbie {slot}',
+  'hudChrome.riftForge.band.frameOptionMasterwork': '{name}, miejsce w torbie {slot}, arcydzieło',
+  'hudChrome.riftForge.band.framePickAria': 'Oprawa Obręczy do użycia',
+  'hudChrome.riftForge.band.gemCap': 'Mieści klejnoty do rangi {cap}',
+  'hudChrome.riftForge.band.gemLine': '{name} ({bonus})',
+  'hudChrome.riftForge.band.heading': 'Obręcz Wykuta w Szczelinie',
+  'hudChrome.riftForge.band.insertBtn': 'Osadź',
+  'hudChrome.riftForge.band.insertOption': '{name} ({bonus}), {fee} esencji',
+  'hudChrome.riftForge.band.insertPickAria': 'Klejnot do osadzenia',
+  'hudChrome.riftForge.band.loseMark': 'Stracisz premię arcydzieła.',
+  'hudChrome.riftForge.band.loseQuality': 'Nowa Oprawa ma niższą jakość.',
+  'hudChrome.riftForge.band.markedFrame': '{quality}, arcydzieło (+{amount} Wytrzymałości)',
+  'hudChrome.riftForge.band.noFittingGems': 'Brak pasujących klejnotów w torbach',
+  'hudChrome.riftForge.band.patternKnown': 'Poznany',
+  'hudChrome.riftForge.band.patternPrice': '{price} esencji',
+  'hudChrome.riftForge.band.plainFrame': '{quality} (+{amount} Wytrzymałości)',
+  'hudChrome.riftForge.band.rank': 'Ranga {rank}',
+  'hudChrome.riftForge.band.rankMax': 'Osiągnięto najwyższą rangę',
+  'hudChrome.riftForge.band.rankUpBtn': 'Podnieś rangę',
+  'hudChrome.riftForge.band.rankUpLine':
+    'Podniesienie do rangi {rank}: wymaga {core} i {setting}. Mieści klejnoty do rangi {cap}.',
+  'hudChrome.riftForge.band.reason.badTransmute': 'Ten klejnot nie może przyjąć tego koloru.',
+  'hudChrome.riftForge.band.reason.bagsFull': 'Twoje torby są pełne.',
+  'hudChrome.riftForge.band.reason.gemRankCap':
+    'Twoja obręcz nie może jeszcze pomieścić klejnotu tej rangi.',
+  'hudChrome.riftForge.band.reason.hasBand': 'Masz już Obręcz Wykutą w Szczelinie.',
+  'hudChrome.riftForge.band.reason.invalid': 'Kuźnia nie może tego zrobić.',
+  'hudChrome.riftForge.band.reason.maxRank': 'Twoja obręcz ma już najwyższą rangę.',
+  'hudChrome.riftForge.band.reason.noBand': 'Twoja Obręcz Wykuta w Szczelinie musi być w torbach.',
+  'hudChrome.riftForge.band.reason.noClasp': 'Potrzebujesz Klamry Oprawy.',
+  'hudChrome.riftForge.band.reason.noCore': 'Potrzebujesz Rdzenia Szczeliny.',
+  'hudChrome.riftForge.band.reason.noFrame': 'Potrzebujesz Oprawy Obręczy.',
+  'hudChrome.riftForge.band.reason.noGem': 'Nie masz takiego klejnotu.',
+  'hudChrome.riftForge.band.reason.noSetting':
+    'Potrzebujesz Osadzenia Szczeliny na następną rangę.',
+  'hudChrome.riftForge.band.reason.noSigil': 'Potrzebujesz Pieczęci Uwolnienia.',
+  'hudChrome.riftForge.band.reason.notFound': 'Tego przedmiotu nie ma w twoich torbach.',
+  'hudChrome.riftForge.band.reason.patternUnknown': 'Nie znasz tego wzoru transmutacji.',
+  'hudChrome.riftForge.band.reason.socketEmpty': 'To gniazdo jest puste.',
+  'hudChrome.riftForge.band.reason.socketFull': 'W tym gnieździe jest już klejnot.',
+  'hudChrome.riftForge.band.reason.wrongSocket': 'Ten klejnot nie pasuje do tego gniazda.',
+  'hudChrome.riftForge.band.recover':
+    'Przywróć rangę {rank} za pomocą: {core}, Oprawa Obręczy i {fee} Esencji Szczeliny.',
+  'hudChrome.riftForge.band.reframeHeading': 'Wymień Oprawę',
+  'hudChrome.riftForge.band.removeBtn': 'Wyjmij ({fee} esencji)',
+  'hudChrome.riftForge.band.replace': 'Wymień Oprawę ({fee} esencji)',
+  'hudChrome.riftForge.band.shopHeading': 'Wzory transmutacji',
+  'hudChrome.riftForge.band.socketEmpty': 'Puste',
+  'hudChrome.riftForge.band.socketMain': 'Gniazdo główne',
+  'hudChrome.riftForge.band.socketSecondary': 'Gniazdo poboczne',
+  'hudChrome.riftForge.band.transmuteBtn': 'Transmutuj',
+  'hudChrome.riftForge.band.transmuteColourAria': 'Kolor docelowy transmutacji',
+  'hudChrome.riftForge.band.transmuteColourUnknown': '{colour} (wzór niepoznany)',
+  'hudChrome.riftForge.band.transmuteFee': '{fee} esencji',
+  'hudChrome.riftForge.band.transmuteGemAria': 'Klejnot do transmutacji',
+  'hudChrome.riftForge.band.transmuteGemOption': '{name} ({count})',
+  'hudChrome.riftForge.band.transmuteHeading': 'Transmutuj klejnot',
+  'hudChrome.riftForge.band.transmuteNone': 'Brak Klejnotów Szczeliny w torbach do transmutacji.',
+  'hudChrome.treasureMap.followed': 'Podążasz za tą mapą. Jej X leży w {zone}.',
+  'hudChrome.treasureMap.hoardOpenRefusal':
+    'Twój ostatni zakopany skarbiec jest wciąż otwarty. Oczyść go albo poczekaj {time}, aż się zamknie, zanim pójdziesz za inną mapą.',
+  'hudChrome.treasureMap.inkMapGone': 'Nie masz już tej mapy skarbu.',
+  'hudChrome.treasureMap.inkMapMaxed': 'Tej mapy nie da się już bardziej ulepszyć.',
+  'hudChrome.treasureMap.inkNoMapRead':
+    'Najpierw przeczytaj mapę skarbu, którą chcesz narysować od nowa.',
+  'hudChrome.treasureMap.inkPickerSetAside':
+    'Odłożona ({count} w posiadaniu). Narysowana od nowa mapa nie zachowa tego X.',
+  'hudChrome.treasureMap.inkShort': 'Narysowanie tej mapy od nowa wymaga: {inks} {item}.',
+  'hudChrome.treasureMap.openHoardWait':
+    'Twój ostatni zakopany skarbiec jest wciąż otwarty. Zamknie się w ciągu {time}.',
+  'hudChrome.treasureMap.restWait':
+    'Musisz odpocząć przez {time}, zanim wyruszysz na kolejne poszukiwanie skarbu.',
+  'hudChrome.treasureMap.setAside': 'Odkładasz tę mapę. Jej X wciąż leży w {zone}.',
+  'hudChrome.treasureMap.switchWait': 'Możesz przełączyć się na inną mapę skarbu za {time}.',
+  'hudChrome.tutorial.nextTipChat':
+    'Naciśnij {key}, aby pisać na czacie. Zacznij wiadomość od /p, aby pisać do drużyny, lub od /general, aby pisać na kanale Ogólny.',
+  'loading.tips.chat':
+    'Wskazówka: zacznij wiadomość na czacie od /p, aby pisać do drużyny, od /general, aby pisać na kanale Ogólny, lub od /gu, aby pisać do gildii. Wpisz /channels, aby zobaczyć pełną listę.',
+  'questUi.logs.treasureMapSwitched':
+    'Odkładasz drugą mapę i podążasz za: {map}. X leży gdzieś w {zone}. Ponownie możesz zmienić mapę za {time}.',
+  'riftwalk.description':
+    'Rzuć Krok przez Szczelinę, aby wrócić do Kuźni Szczeliny na Łące Straży na Dalekim Wybrzeżu. Miej obręcz założoną i pozostań poza walką. Rzucanie: 10 sek. Odnowienie: 15 min.',
+  'riftwalk.name': 'Krok przez Szczelinę',
+  'sim.rift.bandForged': 'Wykuto obręcz Szczeliny: {name}.',
+  'sim.rift.bandGemInserted': 'Osadzono klejnot Szczeliny w {name}: {gem}.',
+  'sim.rift.bandGemRemoved': 'Wyjęto klejnot Szczeliny z {name}: {gem}.',
+  'sim.rift.bandGemTransmuted': 'Transmutowano klejnot Szczeliny: {gem} w {result}.',
+  'sim.rift.bandPatternBought': 'Kupiono wzór Szczeliny: {name}.',
+  'sim.rift.bandPatternLearned': 'Poznano wzór transmutacji Szczeliny: {name}.',
+  'sim.rift.bandRankUp': 'Podniesiono rangę obręczy Szczeliny: {name} ma teraz rangę {rank}.',
+  'sim.rift.kit.log.corruptionMarked':
+    'Otchłanne Skażenie wsącza się w ciebie. Oczyść je, zanim pęknie!',
+  'sim.rift.kit.log.corruptionRupture':
+    'Otchłań pęka w tobie! Oczyść się teraz, inaczej będzie cię dalej rozdzierać.',
+  'sim.rift.kit.log.duelDraw': 'Wyzwanie kończy się remisem.',
+  'sim.rift.kit.log.duelSolo':
+    'Wyzwanie Rozłupywacza Szczelin wymaga dwóch graczy w sali. W pojedynkę jesteś oszczędzony od pojedynku.',
+  'sim.rift.kit.log.duelThrown':
+    'Oddany pojedynek! Oboje zostajecie Upokorzeni, a Durgan staje się pogardliwy.',
+  'sim.rift.kit.log.duelWon': 'Wygrywasz wyzwanie! Płonie w tobie Furia Czempiona.',
+  'sim.rift.kit.log.heartCarried':
+    'Zamarznięte Serce bije w twojej piersi. Przekaż je dalej, zanim się roztrzaska!',
+  'sim.rift.kit.log.reflectionGroup':
+    'Twoje odbicie wychodzi z pustki obok ciebie. Otrzymuje od ciebie połowę obrażeń: zamień się celami z sojusznikami!',
+  'sim.rift.kit.log.reflectionSolo':
+    'Twoje odbicie wychodzi z pustki obok ciebie. Powal je, zanim zapadnie się w ciebie!',
+  'sim.rift.kit.log.shadesMend': 'Grobowe Cienie wnikają w Ossentha i scalają jego kości.',
+  'sim.rift.kit.log.skeletonCursed':
+    'Twoje ciało odpada. Użyj paska kości: szarp sługi, otocz sojusznika ścianą albo uderz go Rozpryskiem.',
+  'sim.rift.kit.log.softEnrage': 'Szczelina karmi swojego pana. Furia Szczeliny rośnie!',
+  'sim.rift.kit.name.ambush': 'Zasadzka z Sufitu',
+  'sim.rift.kit.name.ambushSplash': 'Rozprysk Jadu',
+  'sim.rift.kit.name.boneBurst': 'Rozprysk',
+  'sim.rift.kit.name.boneClaw': 'Szpon',
+  'sim.rift.kit.name.boneWall': 'Ściana Kości',
+  'sim.rift.kit.name.champion': 'Furia Czempiona',
+  'sim.rift.kit.name.charge': 'Szarża Rozłupywacza Szczelin',
+  'sim.rift.kit.name.corruption': 'Otchłanne Skażenie',
+  'sim.rift.kit.name.corruptionDetonate': 'Otchłanne Pęknięcie',
+  'sim.rift.kit.name.corruptionPool': 'Skażona Kałuża',
+  'sim.rift.kit.name.dazed': 'Oszołomienie',
+  'sim.rift.kit.name.discharge': 'Rozładowanie Żaru',
+  'sim.rift.kit.name.divide': 'Grobowy Podział',
+  'sim.rift.kit.name.divideSkeleton': 'Niespokojne Kości',
+  'sim.rift.kit.name.duel': 'Wyzwanie Rozłupywacza Szczelin',
+  'sim.rift.kit.name.echo': 'Zamarznięte Echo',
+  'sim.rift.kit.name.emberRain': 'Grad Żaru',
+  'sim.rift.kit.name.eruption': 'Erupcja Kuźni',
+  'sim.rift.kit.name.forgeBlast': 'Podmuch Kuźni',
+  'sim.rift.kit.name.heart': 'Zamarznięte Serce',
+  'sim.rift.kit.name.heartHurl': 'Ciśnięte Serce',
+  'sim.rift.kit.name.heartPass': 'Podaj Serce',
+  'sim.rift.kit.name.heartShatter': 'Roztrzaskanie Serca',
+  'sim.rift.kit.name.heat': 'Żar Kuźni',
+  'sim.rift.kit.name.humbled': 'Upokorzenie',
+  'sim.rift.kit.name.overheat': 'Przegrzanie',
+  'sim.rift.kit.name.pounce': 'Jedwabny Skok',
+  'sim.rift.kit.name.purify': 'Oczyszczenie',
+  'sim.rift.kit.name.reflectionBlow': 'Odbity Cios',
+  'sim.rift.kit.name.reflectionCollapse': 'Zapadające się Odbicie',
+  'sim.rift.kit.name.rimeBreath': 'Szronowy Oddech',
+  'sim.rift.kit.name.rimeNova': 'Szronowa Nova',
+  'sim.rift.kit.name.scorn': 'Pogarda Durgana',
+  'sim.rift.kit.name.selfMirror': 'Zwierciadło Jaźni',
+  'sim.rift.kit.name.skeleton': 'Szkieletowa Klątwa',
+  'sim.rift.kit.name.skyStrike': 'Upadek Nieba',
+  'sim.rift.kit.name.softEnrage': 'Furia Szczeliny',
+  'sim.rift.kit.name.tentacle': 'Otchłanny Bicz',
+  'sim.rift.kit.name.tether': 'Piorunowa Więź',
+  'sim.rift.kit.name.tetherOverload': 'Przeciążenie Więzi',
+  'sim.rift.kit.name.threads': 'Jedwabne Sidła',
+  'sim.rift.kit.name.undertowWave': 'Łamiąca się Fala',
+  'sim.rift.kit.name.voidShards': 'Odłamki Pustki',
+  'sim.rift.kit.yell.arcaneReflections': 'Zmierz się z pustką w sobie.',
+  'sim.rift.kit.yell.bruteChampion': 'Ha! Godny czempion. No to chodź!',
+  'sim.rift.kit.yell.bruteCharge': 'Nie ma dokąd uciec!',
+  'sim.rift.kit.yell.bruteDazed': 'Grrah! Moja głowa!',
+  'sim.rift.kit.yell.bruteDuel': 'Wy dwoje! Walczcie dla mojej rozrywki!',
+  'sim.rift.kit.yell.bruteScorn': 'Tchórze! Marnujecie mój czas.',
+  'sim.rift.kit.yell.bruteSolo': 'Tylko jeden z was? Nie ma z kim cię zestawić. Szkoda.',
+  'sim.rift.kit.yell.emberEruption': 'Podłoga kuźni pęka!',
+  'sim.rift.kit.yell.emberRain': 'Do schronienia albo spłoniecie!',
+  'sim.rift.kit.yell.frostHeart': 'Nieś moje serce, jeśli zniesiesz ten chłód.',
+  'sim.rift.kit.yell.necroDivide': 'Połowa z was już należy do mnie.',
+  'sim.rift.kit.yell.necroSkeleton': 'Zrzuć to męczące ciało.',
+  'sim.rift.kit.yell.stormTether': 'Spętani przez burzę!',
+  'sim.rift.kit.yell.tideCorruption': 'Otchłań jątrzy się w tobie.',
+  'sim.rift.kit.yell.tideUndertow': 'Głębia wzywa cię do domu!',
+  'sim.rift.kit.yell.venomAmbush': 'Spójrzcie w górę, muszki.',
+  'sim.rift.kit.yell.venomThreads': 'Uważajcie na jedwab.',
+  'sim.rift.kit.reflectionOf': 'Odbicie: {name}',
+  'sim.rift.riftOccupancyFull':
+    'Ta Szczelina może pomieścić naraz tylko pięciu poszukiwaczy przygód.',
+  'sim.rift.spoilsMailed':
+    'Twoje torby były pełne, więc kruki zaniosły twoje łupy ze Szczeliny do twojej skrzynki pocztowej.',
+  'worldContent.riftBossAliases.hoard_abyssal_tentacle': 'Macka Paszczy Głębin',
+  'worldContent.riftBossAliases.rift_boss_arcane': 'Tholaris, Widzący Pustkę',
+  'worldContent.riftBossAliases.rift_boss_brute': 'Durgan Rozłupywacz Szczelin',
+  'worldContent.riftBossAliases.rift_boss_ember': 'Mavrok, Nadzorca Żaru',
+  'worldContent.riftBossAliases.rift_boss_frost': 'Kaelvyr, Spętany Szronem',
+  'worldContent.riftBossAliases.rift_boss_necro': 'Ossenth, Przywoływacz Grobów',
+  'worldContent.riftBossAliases.rift_boss_storm': 'Ixavor, Przywoływacz Burzy',
+  'worldContent.riftBossAliases.rift_boss_tide': 'Krellun, Paszcza Głębin',
+  'worldContent.riftBossAliases.rift_boss_venom': 'Zhyra, Matka Jedwabiu',
 };

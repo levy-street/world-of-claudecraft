@@ -2,6 +2,7 @@ import { guildContractsView } from '../src/sim/guild_contracts';
 import { livePlaytimeSeconds } from '../src/sim/playtime';
 import { hauntedPumpkinsFoundView, knockedTodayView } from '../src/sim/seasonal';
 import type { PlayerMeta, Sim } from '../src/sim/sim';
+import { treasureMapFocusWire } from '../src/sim/treasure_map_focus';
 import type { Entity } from '../src/sim/types';
 import {
   activePublicWorldQuestTracePids,
@@ -112,6 +113,10 @@ export function emitQuestSelfKeys(emit: EmitSelfKey, sim: Sim, meta: PlayerMeta)
     'tmap',
     meta.treasureMap ? { rarity: meta.treasureMap.rarity, siteId: meta.treasureMap.siteId } : null,
   );
+  // When another map may be followed, and the dig sites of the maps set aside
+  // (at most one per rarity; no seed). Absolute deadlines, so the value moves
+  // only with a transition, and each one bumps wireRev.
+  emit('tmapf', treasureMapFocusWire(meta));
   // The Allied Hearthstone's bound hub (null while unbound); every bind bumps
   // wireRev (src/sim/content/faction_rewards.ts) so the gate re-diffs it.
   emit('ahs', meta.alliedHearthstoneAttunement ?? null);

@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const cs_CZ: EnTranslations = {
+  "riftwalk": {
+    "name": "Krok trhlinou",
+    "description": "Sešli Krok trhlinou a vrať se ke Kovárně trhlin na Hlídkové louce na Vzdáleném pobřeží. Měj prsten nasazený a nebuď v boji. Sesílání 10 s. Přebíjení 15 min."
+  },
   "referralCards": {
     "title": "Pozvi přítele",
     "subtitle": "Zažívejte dobrodružství společně. Získávejte razítka.",
@@ -294,8 +298,8 @@ export const cs_CZ: EnTranslations = {
         "description": "Vstup přímo do arény Nythraxis."
       },
       "raidreset": {
-        "label": "Resetovat uzamčení raidu",
-        "description": "Vymaž aktuální uzamčení raidů."
+        "label": "Resetovat uzamčení kořisti v raidech",
+        "description": "Vymaž aktuální uzamčení kořisti v raidech."
       },
       "bot": {
         "label": "Vyvolat sociálního bota",
@@ -524,7 +528,7 @@ export const cs_CZ: EnTranslations = {
       "delve": "Výprava",
       "delveTravel": "Vstup vchodem do výpravy. Vyber si stupeň u místní nástěnky; automatické sestavování skupin není dostupné.",
       "dungeonTravel": "Prohlédni si níže uvedená střetnutí a pak si vyber skupinu nebo se vydej ke vchodu.",
-      "raidTravel": "Sestav nájezd, prohlédni si střetnutí a před vstupem zkontroluj uzamčení.",
+      "raidTravel": "Sestav nájezd, prohlédni si střetnutí a před vstupem zkontroluj uzamčení kořisti.",
       "soloTravel": "Dobrodružství pro jednoho. Začni cestou ke vchodu.",
       "browseOnly": "Cestovat ke vchodu",
       "findGroup": "Najít skupinu",
@@ -851,7 +855,7 @@ export const cs_CZ: EnTranslations = {
       "seals": "Lucernové pečeti: {count}",
       "resetIn": "Nové zakázky za {time}",
       "resetSoon": "Nové zakázky při příštím týdenním resetu",
-      "contractsIntro": "Tři zakázky týdně, stejné pro každého dobrodruha v říši. Nemusíš se zapisovat: dokonči zakázku a její pečeti dostaneš rovnou do brašen, jednou za týden.",
+      "contractsIntro": "Tři zakázky týdně, stejné pro každého dobrodruha v říši. Nemusíš se zapisovat: dokonči zakázku a její pečeti ti budou vyplaceny rovnou, jednou za týden.",
       "kinds": {
         "boss": "Odměna za hlavu",
         "heroic": "Hrdinské dokončení",
@@ -900,7 +904,7 @@ export const cs_CZ: EnTranslations = {
         "cardProgress": "{done}/{total} tento týden",
         "rewardLine": "Odměna: {reward}",
         "stamp": "Zapečetěno",
-        "sealsTip": "Lucernové pečeti získáváš za týdenní zakázky Síně luceren a utrácíš je pouze u zásobovače Garricka Holta. Jsou vázané na tebe."
+        "sealsTip": "Lucernové pečeti získáváš za týdenní zakázky Síně luceren a utrácíš je pouze u zásobovače Garricka Holta. Jsou to měna vázaná na tebe a nezabírají místo v brašně."
       },
       "shop": {
         "stockLabel": "Nabídka Garricka Holta",
@@ -990,6 +994,32 @@ export const cs_CZ: EnTranslations = {
       "promptStrikeLantern": "TEĎ UDEŘ DO LUCERNY, {seconds} s",
       "promptLanternOut": "Lucerna zhasla, {seconds} s: udeř vlastní zbraní",
       "promptCloserEffigy": "Přibliž se do dosahu Slaměného předáka, vzdálenost {yards} yardů"
+    },
+    "extraAction": {
+      "label": "Zvláštní akce",
+      "tooltip": {
+        "rift_purify": "Sesílej {seconds} s, abys vyprázdnil(a) svou lištu Propastného zkažení, kdykoli se rozhodneš (vyžaduje aspoň {purifyMin}). Smyté zkažení se na {poolSec} s rozlije tam, kde stojíš, a zraňuje a kazí každého v něm, tak si místo vyber dobře. Během sesílání nemůžeš útočit ani kouzlit a pohyb nebo omráčení ho přeruší. Lišta se po celý boj plní sama, v kaluži rychleji; jakmile je plná, zůstane plná a každých {rupturePulse} s se v tobě protrhne, dokud neprovedeš Očištění.",
+        "rift_heart_pass": "Hodíš Zmrzlé srdce spojenci v cíli do {passRange} yardů, nebo nejbližšímu spojenci, pokud tvůj cíl spojencem není. Není-li žádný spojenec v dosahu, roztříští nejbližší Zmrzlou ozvěnu (rozbijí se obě), a není-li ani ozvěna, mrštíš ho po Kaelvyrovi: bude omráčen na {hurlStun} s, utrpí {hurlPct} % svého maximálního zdraví a srdce se ti vrátí o {lodgeSec} s později. Nelze ho hodit během prvních {passLock} s poté, co k tobě dorazí. Každé předání ho natrvalo ochladí a srdce držené příliš dlouho se roztříští na všech.",
+        "rift_bone_claw": "Drápneš povstalého pomocníka do {clawRange} yardů (svůj cíl, jinak nejbližšího) za {clawPct} % jeho maximálního zdraví. Máš-li v cíli Ossentha, nebo není žádný pomocník v dosahu, drápneš místo toho jeho za {clawBossPct} % jeho maximálního zdraví. Přebíjení {cooldown} s. Ostatní útoky kostlivce nezpůsobují žádné poškození.",
+        "rift_bone_wall": "Vztyčíš kostěnou zeď kolem spojence v cíli do {wallRange} yardů, nebo kolem nejzraněnějšího: po dobu {wallSec} s pohltí poškození rovné {wallPct} % maximálního zdraví toho spojence. Přebíjení {cooldown} s.",
+        "rift_bone_burst": "Roztříštíš vlastní kosti a okamžitě se odkudkoli vrátíš do živé podoby. Je-li Hrobovolající do {burstRange} yardů, výbuch mu navíc způsobí {burstPct} % jeho maximálního zdraví; dál od něj jen zlomí kletbu.",
+        "rift_heat_discharge": "Vlij všechen svůj Žár kovárny do Dozorce jako jeden výbuch ohně: při plném žáru způsobí zhruba {heatSec} s tvého vlastního poškození, při nižším žáru méně. Vyžaduje aspoň {heatMin} žáru. Žár roste, zatímco bojuješ, a přidává až {heatPct} % k tvému poškození; při {heatMax} tě každou sekundu pálí za {burnPct} % tvého maximálního zdraví."
+      }
+    },
+    "boneForm": {
+      "title": "Kostěná podoba",
+      "remaining": "Maso se vrátí za {seconds} s"
+    },
+    "riftDuel": {
+      "countdown": "Boj za {seconds}",
+      "fight": "Bojujte!",
+      "timer": "{seconds} s",
+      "winner": "{name} vítězí!",
+      "winnerYou": "Vyhrál(a) jsi!",
+      "draw": "Remíza!",
+      "thrown": "Zahozený souboj! Oba Pokořeni",
+      "hint": "Vyhraj souboj, nebo za {seconds} s způsob soupeři víc poškození, a nepřestávej používat schopnosti: pokud kdokoli z vás zahálí, budete oba Pokořeni a Durgan zesílí. Vítěz získá Šampionovu zuřivost. Po skončení se oba vyléčíte o {heal} %.",
+      "staminaAria": "{name}: {value} z {max} výdrže"
     },
     "vehicle": {
       "title": "Dělo severní hlídky",
@@ -1947,7 +1977,8 @@ export const cs_CZ: EnTranslations = {
       "nextTipsTitle": "Kam dál",
       "nextTipQuestLog": "Otevři deník úkolů ({key}) a najdi další úkol v okolí.",
       "nextTipMap": "Podívej se na mapu světa ({key}) a zjisti, kde čekají úkoly.",
-      "nextTipSocial": "Otevři okno Společnost ({key}) a najdi skupinu pro těžší boje."
+      "nextTipSocial": "Otevři okno Společnost ({key}) a najdi skupinu pro těžší boje.",
+      "nextTipChat": "Stiskni {key} pro chat. Začni zprávu /p pro svou skupinu nebo /general pro Obecné."
     },
     "bootcamp": {
       "title": "První kroky",
@@ -2234,7 +2265,7 @@ export const cs_CZ: EnTranslations = {
       "demoteTo": "Snížit {name} na {rank}"
     },
     "raidLockout": {
-      "title": "Raidové zámky",
+      "title": "Uzamčení kořisti v raidech",
       "allReady": "Všechny raidy připravené",
       "daysHours": "{d} d {h} h",
       "hoursMinutes": "{h} h {m} min",
@@ -2242,7 +2273,8 @@ export const cs_CZ: EnTranslations = {
       "lessThanMinute": "<1 min",
       "lockedToast": "Jsi uzamčen(a) k {raid}. Odemkne se za {time}.",
       "heroicName": "{name} (hrdinská)",
-      "heroicLocked": "Jsi uzamčen(a) k hrdinské verzi {name}."
+      "heroicLocked": "Jsi uzamčen(a) k hrdinské verzi {name}.",
+      "helperEntry": "Na tento běh už máš uzamčení kořisti: můžeš pomáhat a dělit se o zlato, ale o předměty házet nebudeš."
     },
     "practiceDps": {
       "title": "Cvičná figurína",
@@ -2543,6 +2575,9 @@ export const cs_CZ: EnTranslations = {
       "targetPrev": "Přepínat cíl zpět",
       "discord": "Discord",
       "bgFlag": "Akce s vlajkou na bojišti",
+      "extraAction": "Tlačítko zvláštní akce",
+      "extraAction2": "Tlačítko zvláštní akce 2",
+      "extraAction3": "Tlačítko zvláštní akce 3",
       "friendlyNameplates": "Přepnout přátelské jmenovky",
       "sheathe": "Zasunout/Vytasit zbraň",
       "hideInterface": "Skrýt rozhraní",
@@ -3616,12 +3651,23 @@ export const cs_CZ: EnTranslations = {
       "hint": "Najdi půdu kterou mapa ukazuje, stůj na X a použij mapu znovu k vykopávání. Pohřbený poklad se otevře pro tebe a tvou skupinu.",
       "upgradeNote": "Překreslení jako {rarity} mapu trvá {inks} kartografského inkoustu (máš {held}). Kvartermasterů frakce to prodávají.",
       "upgradeMaxed": "Žádný kartograf by tuto mapu nezvýšil lépe.",
+      "followed": "Sleduješ tuto mapu. Její X leží v {zone}.",
+      "setAside": "Odložil(a) jsi tuto mapu. Její X stále leží v {zone}.",
+      "switchWait": "Na jinou mapu pokladu můžeš přepnout za {time}.",
+      "restWait": "Než se vydáš na další hon za pokladem, musíš si {time} odpočinout.",
+      "hoardOpenRefusal": "Tvůj poslední pohřbený poklad je stále otevřený. Vyčisti ho, nebo počkej {time}, než se zavře, a teprve pak sleduj další mapu.",
+      "openHoardWait": "Tvůj poslední pohřbený poklad je stále otevřený. Zavře se do {time}.",
       "inkPickerTitle": "Na kterou mapu chceš použít kartografův inkoust?",
       "inkPickerHeld": "Máš {held} kartografova inkoustu.",
       "inkPickerRead": "Sledovaná mapa: její X leží v oblasti {zone}. X zůstane na svém místě.",
       "inkPickerUnread": "Nepřečteno (v držení: {count})",
+      "inkPickerSetAside": "Odložená (drženo {count}). Překreslená mapa toto X nezachová.",
       "inkPickerCost": "Překreslit na {rarity}: {inks} inkoustu",
       "inkPickerCancel": "Zrušit",
+      "inkMapGone": "Tu mapu pokladu už nemáš.",
+      "inkNoMapRead": "Nejdřív si přečti mapu pokladu, kterou chceš překreslit.",
+      "inkMapMaxed": "Tuto mapu už nelze dál vylepšit.",
+      "inkShort": "Překreslení této mapy stojí {inks}× {item}.",
       "rarity": {
         "common": "Běžný",
         "rare": "Vzácný",
@@ -3637,6 +3683,7 @@ export const cs_CZ: EnTranslations = {
       "delveMark": "Výpravní žeton",
       "wocToken": "WoC Token",
       "heroicMarkNote": "Hrdinské dungeony . utrácej u hrdinského intendanta",
+      "lanternSealNote": "Týdenní zakázky Síně luceren . utrácej u cechovního zásobovače",
       "honorNote": "Bitevní pole, aréna a světové úkoly",
       "delveMarkNote": "Dokončené výpravy",
       "wocTokenNote": "Zůstatek propojené peněženky",
@@ -3807,6 +3854,17 @@ export const cs_CZ: EnTranslations = {
     "tips": {
       "joinChannels": "Tip: napiš /join world nebo /join lfg a chatuj s hráči napříč světem."
     },
+    "chatHints": {
+      "joinedParty": "Přidal(a) ses ke skupině. Začni zprávu /p, nebo použij záložku chatu Skupina, abys mluvil(a) se svou skupinou.",
+      "joinedGuild": "Vstoupil(a) jsi do cechu. Začni zprávu /gu, abys mluvil(a) se svým cechem.",
+      "firstSay": "Tip: obyčejné zprávy jdou do kanálu Říct, který vidí jen hráči poblíž. Začni zprávu /general, abys psal(a) do Obecné, nebo /p pro svou skupinu. Napiš /channels pro úplný seznam.",
+      "switched": "Teď píšeš do kanálu {channel}. Napiš /s pro návrat do Říct.",
+      "switchedSay": "Teď píšeš do Říct (jen hráči poblíž).",
+      "channelsTitle": "Chatovací kanály: začni zprávu příkazem, nebo vyber záložku chatu.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, pak {command}",
+      "cannotSwitch": "Do kanálu {channel} teď nemůžeš psát."
+    },
     "itemHeroicTag": "[HRDINSKÉ]",
     "itemHeroicLabel": "Hrdinský",
     "itemSoulbound": "Vázáno na duši",
@@ -3825,6 +3883,8 @@ export const cs_CZ: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Ozvěna milosti",
+      "echo": "{name} ukládá {percent} % zdraví, které v boji obnovíš, až do výše {cap}. Každých {interval} s léčí člena skupiny nebo nájezdu s nejnižším procentem zdraví v okruhu {range} yardů, včetně tebe. Nevyužité léčení zůstává v zásobě. Toto léčení nemůže být kritické ani spustit další efekty. Zásoba se vyprázdní po skončení boje, při smrti nebo po odložení palcátu.",
       "onMeleeHit": "Šance při zásahu ({chance} %): {effect}",
       "onSpellDamage": "Šance při tvých poškozujících kouzlech ({chance} %): {effect}",
       "onHeal": "Šance při tvém léčení ({chance} %): {effect}",
@@ -4371,7 +4431,7 @@ export const cs_CZ: EnTranslations = {
       "resetSameDifficulty": "Před resetováním těchto instancí změň obtížnost dungeonu. Prázdné instance se po 5 minutách resetují samy.",
       "resetLoot": "Instance nelze resetovat, dokud uvnitř zůstává kořist.",
       "resetConfirmTitle": "Resetovat všechny instance?",
-      "resetConfirmBody": "Opustíte své prázdné instance, aby další průchod začal znovu na zvolené obtížnosti. Uzamčení se nemění. Reset znemožní kdokoli uvnitř nebo nevyzvednutá kořist.",
+      "resetConfirmBody": "Opustíte své prázdné instance, aby další průchod začal znovu na zvolené obtížnosti. Uzamčení kořisti se nemění. Reset znemožní kdokoli uvnitř nebo nevyzvednutá kořist.",
       "resetConfirm": "Resetovat instance",
       "resetCooldown": "Instance lze resetovat pouze jednou za 5 minut.",
       "resetAlreadyFresh": "Vaše instance jsou již obnovené. Od posledního resetu do nich nikdo nevstoupil.",
@@ -4698,6 +4758,7 @@ export const cs_CZ: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Uložené léčení: {value} z {cap}. Každých {interval} s léčí člena skupiny nebo nájezdu s nejnižším procentem zdraví v okruhu {range} yardů, včetně tebe.",
       "gourdlight": {
         "thatchbound": "Starý Slamoškleb tahá za tvé nitky. Nemůžeš jednat: dovede tě k nejbližšímu spojenci, kterého každých {every} s udeříš za {min} až {max} poškození (až {mult}krát více proti spojenci na úrovni {level}). Účinek skončí dříve, když utrpíš poškození rovné {pct}% svého maximálního zdraví nebo když jej spojenec rozptýlí (magie)."
       },
@@ -4723,6 +4784,21 @@ export const cs_CZ: EnTranslations = {
         "scoreWard": "Zpívá partituru: do konce neutrpí žádné poškození. Vstupte na měsíční dlaždice v pořadí, v jakém zazněly, než skončí sloka, a zlomte její hlas. Střídejte se: po tónu počkejte, až jiný hráč zahraje další správný tón. Jediný přeživší může dokončit sám. Pokud sloka skončí dřív, Nesoulad způsobí všem na nádvoří {min} až {max} mrazivého poškození ({heroicMin} až {heroicMax} na hrdinské obtížnosti).",
         "brokenVoice": "Její hlas je zlomený: do konce účinku utrpí o {pct}% více poškození.",
         "spentVoice": "Nemůžete rozeznít další měsíční dlaždici, dokud jiný hráč nezahraje další správný tón. Vstup na dlaždici během účinku nevynuluje odpověď ani vás nezraní. Nelze rozptýlit. Zmizí, když jste jediným živým hráčem ve své instanci nebo partitura skončí."
+      },
+      "riftKit": {
+        "corruption": "Když se lišta naplní, protrhne se v tobě a zůstane plná a každých {pulse} s tě trhá, dokud nebudeš očištěn(a). Stiskni Očištění na Tlačítku zvláštní akce a zůstaň {channel} s stát, abys ji smyl(a).",
+        "tether": "Blesk tě spojuje s jiným cílem: pohybuješ se o {pct} % pomaleji. Vzdal se od něj aspoň na {yards} yardů, abys pouto přetrhl(a), jinak se po skončení přetíží a zasáhne vás oba.",
+        "champion": "Vyhrál(a) jsi výzvu: tvé poškození proti bossovi trhliny je zvýšeno o {pct} %.",
+        "humbled": "Výzva byla zahozena: poškození, které ti Durgan způsobuje, je po dobu {seconds} s zvýšeno o {pct} %.",
+        "scorn": "Zahozený souboj živí jeho pohrdání: veškeré poškození, které Durgan způsobuje, je zvýšeno o {pct} % do konce boje. Každý zahozený souboj přidá {per} %, nejvýše {max} %.",
+        "riftFury": "Trhlina živí svého pána: veškeré jeho poškození je zvýšeno o {pct} %. Každých {every} s získá dalších {per} %.",
+        "riftFuryMax": "Trhlina živí svého pána: veškeré jeho poškození je zvýšeno o {pct} %, na plnou sílu.",
+        "frozenHeart": "Zmrzlé srdce tě každou sekundu zmrazuje. Předej ho spojenci do {range} yardů pomocí Tlačítka zvláštní akce (ne během prvních {lock} s poté, co k tobě dorazí). Když ho podržíš déle než {hold} s, roztříští se na všech.",
+        "skeleton": "Po dobu {seconds} s jsi jen kosti: tvá kouzla a útoky jsou pryč a funguje jen kostěná lišta. Drápni povstalé pomocníky, obeznej spojence zdí, nebo to Výbuchem okamžitě ukonči odkudkoli (zasáhne i Hrobovolajícího, je-li v dosahu).",
+        "skeletonDivide": "Tvá polovina místnosti je po dobu {seconds} s jen kosti: jen ty můžeš zraňovat Hrobové stíny a nemůžeš zraňovat Hrobovolajícího. Drápni stíny, než se poloviny prohodí, jinak ho každý zbylý vyléčí.",
+        "boneWall": "Kostěná zeď pohlcuje poškození, které utrpíš.",
+        "silkSnare": "Lepí se na tebe hedvábí: po dobu {seconds} s se pohybuješ o {pct} % pomaleji. Zhyra se vrhá na každého, kdo se dotkne jejích vláken, tak je opatrně překračuj.",
+        "heat": "Žár kovárny {heat} z {max}: tvé poškození je zvýšeno o {pct} %. Vybij ho Tlačítkem zvláštní akce. Při žáru {max} tě každou sekundu pálí za {burn} % tvého maximálního zdraví."
       },
       "bastion": {
         "brineColumn": "Znehybněn ve sloupci mořské vody: každých {tick} s utrpíš {min} až {max} přírodního poškození po dobu až {seconds} s. Přerušte nebo omračte Přílivem spoutaného akolytu a účinek ukončíte.",
@@ -5182,6 +5258,7 @@ export const cs_CZ: EnTranslations = {
         "minimap": "Minimapa",
         "stanceBar": "Lišta postojů",
         "shardpikeBar": "Lišta Střepového píku",
+        "extraAction": "Tlačítko zvláštní akce",
         "xpBar": "Lišta zkušeností",
         "chat": "Chat",
         "actionBarGroup": "Akční lišty",
@@ -5311,9 +5388,9 @@ export const cs_CZ: EnTranslations = {
     },
     "riftForge": {
       "title": "Kovárna trhlin",
-      "subtitle": "Riftbound kapely",
+      "subtitle": "Trhlinou spoutané prsteny",
       "currency": "{name}: {count}",
-      "empty": "Žádná Riftbound kapela ve vašich taškách. Zařazená Rift jako první čistá mincovna.",
+      "empty": "V batozích nemáš žádný Trhlinou spoutaný prsten. Jeden vznikne prvním vyčištěním hodnocené trhliny.",
       "wornHint": "Nošené. Vybavit to kovat.",
       "upgradeBtn": "Upgradujte na úroveň položky {level} (podstata {cost})",
       "upgradeMax": "Plně upgradováno",
@@ -5325,9 +5402,9 @@ export const cs_CZ: EnTranslations = {
       "noGems": "Žádné drahokamy Rift ve vašich taškách",
       "refused": "Kovárna odmítla. Postavte se k Riftwrightovi a zkuste to znovu.",
       "reason": {
-        "notFound": "Ta kapela není ve vašich taškách.",
-        "notRiftGear": "Kovat lze pouze pásku Riftbound.",
-        "maxUpgrade": "Ta kapela je plně upgradovaná.",
+        "notFound": "Ten prsten není v tvých batozích.",
+        "notRiftGear": "Kovat lze jen Trhlinou spoutaný prsten.",
+        "maxUpgrade": "Ten prsten je plně vylepšený.",
         "insufficientEssence": "Nedostatek Rift Essence.",
         "invalidGem": "Nemáte žádný takový drahokam Rift.",
         "dead": "Nemůžeš to udělat, když jsi mrtvý.",
@@ -5337,6 +5414,92 @@ export const cs_CZ: EnTranslations = {
         "upgrade": "Vylepšený {name}.",
         "socket": "Zasunutý klenot do {name}.",
         "socketReplaced": "Zasunutý drahokam do {name}; {gem} byl zničen."
+      },
+      "band": {
+        "heading": "Trhlinou kovaný prsten",
+        "forgeIntro": "Vykovej Trhlinou kovaný prsten z Jádra trhliny a Rámu prstenu.",
+        "coreReady": "Jádro trhliny: připraveno",
+        "coreMissing": "Jádro trhliny: chybí. Zeptej se Maelis na svůj úkol.",
+        "frameMissing": "Rám prstenu: chybí. Vyrábějí ho klenotníci.",
+        "frameOption": "{name}, místo v batohu {slot}",
+        "frameOptionMasterwork": "{name}, místo v batohu {slot}, mistrovské dílo",
+        "framePickAria": "Rám prstenu k použití",
+        "forgeBtn": "Vykovat prsten",
+        "recover": "Obnov stupeň {rank} pomocí {core}, Rámu prstenu a {fee} Esence trhliny.",
+        "reframeHeading": "Vyměnit rám",
+        "markedFrame": "{quality}, mistrovské dílo (+{amount} výdrže)",
+        "plainFrame": "{quality} (+{amount} výdrže)",
+        "frameCompare": "Současný rám: {old}. Náhrada: {next}.",
+        "frameKeeps": "Tvůj stupeň, drahokamy i očarování na prstenu zůstanou.",
+        "loseMark": "Přijdeš o bonus mistrovského díla.",
+        "loseQuality": "Náhrada má nižší kvalitu.",
+        "replace": "Vyměnit rám ({fee} esence)",
+        "rank": "Stupeň {rank}",
+        "gemCap": "Pojme drahokamy až do stupně {cap}",
+        "consumablesHint": "Každé vsazení spotřebuje Kastlíkovou sponu, každé vyjmutí Uvolňující pečeť.",
+        "socketMain": "Hlavní objímka",
+        "socketSecondary": "Vedlejší objímka",
+        "socketEmpty": "Prázdná",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} esence",
+        "insertPickAria": "Drahokam ke vsazení",
+        "insertBtn": "Vsadit",
+        "noFittingGems": "V batozích nemáš žádné vhodné drahokamy",
+        "removeBtn": "Vyjmout ({fee} esence)",
+        "rankUpLine": "Zvýšení na stupeň {rank}: vyžaduje {core} a {setting}. Pojme drahokamy až do stupně {cap}.",
+        "rankUpBtn": "Zvýšit stupeň",
+        "rankMax": "Dosažen nejvyšší stupeň",
+        "transmuteHeading": "Přeměnit drahokam",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Drahokam k přeměně",
+        "transmuteColourAria": "Barva, na kterou přeměnit",
+        "transmuteColourUnknown": "{colour} (vzor nenaučen)",
+        "transmuteFee": "{fee} esence",
+        "transmuteBtn": "Přeměnit",
+        "transmuteNone": "V batozích nemáš žádné drahokamy trhliny k přeměně.",
+        "shopHeading": "Vzory přeměny",
+        "patternPrice": "{price} esence",
+        "patternKnown": "Naučeno",
+        "buyBtn": "Koupit",
+        "colour": {
+          "amber": "Jantarová",
+          "ivory": "Slonovinová",
+          "violet": "Fialová",
+          "golden": "Zlatá",
+          "onyx": "Onyxová",
+          "crimson": "Karmínová",
+          "azure": "Blankytná",
+          "verdant": "Zelenavá"
+        },
+        "reason": {
+          "notFound": "Ten předmět není ve tvých batozích.",
+          "invalid": "To kovárna neumí.",
+          "noBand": "Tvůj Trhlinou kovaný prsten musí být v batozích.",
+          "hasBand": "Trhlinou kovaný prsten už vlastníš.",
+          "noCore": "Potřebuješ Jádro trhliny.",
+          "noFrame": "Potřebuješ Rám prstenu.",
+          "socketFull": "V této objímce už drahokam je.",
+          "socketEmpty": "Tato objímka je prázdná.",
+          "wrongSocket": "Tento drahokam se do této objímky nehodí.",
+          "gemRankCap": "Tvůj prsten zatím neunese drahokam tohoto stupně.",
+          "noGem": "Takový drahokam nemáš.",
+          "noClasp": "Potřebuješ Kastlíkovou sponu.",
+          "noSigil": "Potřebuješ Uvolňující pečeť.",
+          "noSetting": "Potřebuješ Lůžko trhliny pro další stupeň.",
+          "maxRank": "Tvůj prsten už má nejvyšší stupeň.",
+          "badTransmute": "Tento drahokam nelze přeměnit na tuto barvu.",
+          "patternUnknown": "Tento vzor přeměny ses nenaučil(a).",
+          "bagsFull": "Tvé batohy jsou plné."
+        },
+        "done": {
+          "forge": "Vykoval(a) jsi svůj Trhlinou kovaný prsten.",
+          "reframe": "Rám prstenu byl vyměněn.",
+          "insert": "Vsazeno: {gem}.",
+          "remove": "Vyjmuto: {gem}. Je zpět ve tvých batozích.",
+          "rankUp": "Tvůj prsten je teď stupně {rank}.",
+          "transmute": "Přeměněno: {gem} na {result}.",
+          "buyPattern": "Koupeno: {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5353,7 +5516,37 @@ export const cs_CZ: EnTranslations = {
       "riftTier": "Trhlinový předmět stupně {tier}",
       "riftUpgrade": "Vylepšení trhliny {level}/{max}",
       "riftSockets": "Trhlinové drahokamy {used}/{total}",
-      "riftGemSocket": "Bonus do zásuvky pro kapelu Riftbound",
+      "riftGemSocket": "Bonus objímky pro Trhlinou spoutaný prsten",
+      "bandOfTranscendence": "Prsten transcendence",
+      "riftforgedRank": "Trhlinou kovaný prsten stupně {rank}",
+      "riftforgedGemCap": "Pojme drahokamy až do stupně {rank}",
+      "riftforgedSocketEmptyMain": "Prázdná hlavní objímka",
+      "riftforgedSocketEmptySecondary": "Prázdná vedlejší objímka",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "Drahokam trhliny stupně {rank}",
+      "riftforgedGemMainSocket": "Hodí se do hlavní objímky",
+      "riftforgedGemSecondarySocket": "Hodí se do vedlejší objímky",
+      "riftforgedGemBandMin": "Vsaď do Trhlinou kovaného prstenu stupně {rank} nebo vyššího v Kovárně trhlin",
+      "riftforgedGemBandOnlyS": "Vsaď do Trhlinou kovaného prstenu stupně S v Kovárně trhlin",
+      "riftforgedGemLegacyBand": "Hodí se i do Trhlinou spoutaného prstenu se stejným bonusem",
+      "riftforgedOnePerCharacter": "Jeden na postavu",
+      "riftforgedCoreUse": "Vykovej s Rámem prstenu v Kovárně trhlin a vznikne Trhlinou kovaný prsten stupně {rank}",
+      "riftforgedCoreSource": "Dokonči úkol závodu trhlinou stupně {rank} pro Maelis, abys získal(a) toto jádro.",
+      "riftforgedUpgradeCore": "Spoj s předmětem {setting} v Kovárně trhlin a vylepši svůj prsten na stupeň {rank}.",
+      "riftforgedRecovery": "Chceš-li obnovit ztracený prsten stupně {rank}, přines do Kovárny toto jádro, Rám prstenu a {fee} Esence trhliny.",
+      "riftforgedReplace": "Vyměň rám existujícího prstenu za {fee} Esence trhliny. Kvalita i značka mistrovského díla pocházejí z nového rámu.",
+      "riftforgedNeedsCore": "Spotřebuje také {core} z úkolu Riftové tvůrkyně.",
+      "riftforgedFrameUse": "Vykovej s Jádrem trhliny v Kovárně trhlin a vznikne Trhlinou kovaný prsten stupně {rank}",
+      "riftforgedFrameCarry": "Prsten si ponechá značku mistrovského díla a kvalitu tohoto rámu. Značka mistrovského díla přidává {value} výdrže.",
+      "riftforgedSettingUse": "Zvýší tvůj Trhlinou kovaný prsten ze stupně {from} na stupeň {to} v Kovárně trhlin",
+      "riftforgedSettingResult": "Prsten získá {value} výdrže, pojme drahokamy až do stupně {cap} a ponechá si vsazené drahokamy",
+      "riftforgedClaspUse": "Spotřebuje se při vsazení drahokamu do tvého Trhlinou kovaného prstenu v Kovárně trhlin",
+      "riftforgedSigilUse": "Spotřebuje se při vyjmutí drahokamu z tvého Trhlinou kovaného prstenu v Kovárně trhlin. Drahokam se vrátí do tvých batohů.",
+      "riftforgedEssenceFee": "Každé použití stojí navíc {min} až {max} Esence trhliny podle stupně drahokamu",
+      "riftforgedPatternUse": "Použití: Naučí tě v Kovárně trhlin přeměnit drahokam trhliny na drahokam stejného stupně v barvě: {colour}",
+      "riftforgedPatternRequires": "K naučení vyžaduje Klenotnictví. Jakmile se ho naučíš, platí navždy.",
+      "riftforgedPatternNoLowRank": "Drahokamy stupně D a C nelze přeměnit na barvu: {colour}",
+      "riftforgedTransmuteFee": "Každá přeměna stojí {min} až {max} Esence trhliny podle stupně drahokamu",
       "statEnchanted": "+{value} {stat} (okouzleno)",
       "enchantedFallback": "Okouzlený",
       "partyTradeWindow": "Tento předmět můžeš dalších {time} směňovat s hráči, kteří sdíleli jeho kořist. Nasazení předmětu okno pro směnu ukončí.",
@@ -6446,6 +6639,7 @@ export const cs_CZ: EnTranslations = {
       "toolEffectRechargeFull": "Efekt {effect} je už plně nabit.",
       "toolEffectRechargeToolCapped": "K dalšímu nabití efektu {effect} potřebuješ lepší nástroj pro {profession}.",
       "toolEffectRechargeMaterials": "Dobití efektu {effect} vyžaduje {material} x{count}.",
+      "toolEffectRechargeLocked": "Dobití efektu {effect} vyžaduje {material} x{count}, ale tvé kusy jsou zamčené. Odemkni je v batozích.",
       "craftingProgress": "Probíhá výroba: zbývá {remaining} s z {total} s.",
       "disenchantingProgress": "Probíhá rozzačarování: zbývá {remaining} s z {total} s.",
       "enchantingProgress": "Probíhá okouzlování: zbývá {remaining} s z {total} s.",
@@ -6701,7 +6895,7 @@ export const cs_CZ: EnTranslations = {
       "sameEnchant": "Tento předmět už má toto okouzlení.",
       "notPerfected": "Toto očarování může nést jen Zdokonalený předmět.",
       "enchantSkillTooLow": "Tvoje dovednost Očarování je pro toto očarování příliš nízká.",
-      "riftGear": "Riftbound kapely berou Rift drahokamy, ne enchanty.",
+      "riftGear": "Trhlinou spoutané prsteny přijímají drahokamy trhliny, ne očarování.",
       "replaceTag": "Nahradí {enchant}",
       "sameEnchantTag": "Již aplikováno",
       "plainTag": "Bez okouzlení",
@@ -6921,10 +7115,10 @@ export const cs_CZ: EnTranslations = {
       "roleHealer": "Léčitel",
       "roleDps": "Útočník",
       "freeRoles": "Vítány jsou libovolné role",
-      "lockoutDaily": "Denní uzamčení na závěrečného bosse",
-      "lockoutWeekly": "Týdenní výluka na každého šéfa",
-      "lockoutNone": "Žádné uzamčení",
-      "lockedFor": "Uzamčeno přibližně na {minutes} min",
+      "lockoutDaily": "Denní uzamčení kořisti na závěrečném bossovi",
+      "lockoutWeekly": "Týdenní uzamčení kořisti na každém bossovi",
+      "lockoutNone": "Žádné uzamčení kořisti",
+      "lockedFor": "Kořist uzamčena přibližně na {minutes} min",
       "attunement": "Vyžaduje naladění: {quest}",
       "heroicMarks": "Hrdinská znamení: {count} za hráče",
       "entrance": "Vstup: {zone}",
@@ -9690,6 +9884,7 @@ export const cs_CZ: EnTranslations = {
       "frameGroups": "{trackers} umí sloučit úkoly, skutky, trhliny, výpravy, sběračské cíle a sledování Relikviáře. {auras} umí sloučit tečky na cíli a šest stop aur. Kteroukoli skupinu zapneš v Nastavení rámů, nebo ji necháš vypnutou, abys mohl(a) přesouvat každý rám zvlášť. {tot} obsahuje i lištu zdroje. {focus} má tři nezávisle přesouvatelné cíle: Shift+F1 až Shift+F3 je přiřadí, Ctrl+F1 až Ctrl+F3 je vybere. Přetažením měřiče poškození nebo hrozby kamkoli mimo jeho tlačítka ho přesuneš, a tažením za jeho okraje ho zvětšíš nebo zmenšíš, i když jsou rámy zamčené. Dokud jsou rámy odemčené, má Zobrazit nebo skrýt rámy vlastní seskupenou nabídku. Klikni pravým tlačítkem na odemčený rám pro Resetovat velikost nebo Možnosti rámu. Rozhraní > Rámy obsahuje i Nastavení rámů a rozbalitelné Možnosti rámů skupiny. Uzamknout Cíl cíle k Cíli udrží tyto rámy pohromadě. Vypni to, abys mohl(a) přesunout Cíl cíle zvlášť; opětovné zapnutí zachová tu oddělenou pozici na později. Přiřazené rámy zaměření skrývají své ovládací prvky nastavení; klikni pravým tlačítkem a zvol Zrušit zaměření, abys je obnovil(a). Najetí myší pro sesílání funguje i na rámech zaměření.",
       "framesGovernedTalkingHead": "Edit Frames také uvolní panel Dialogue, který nese mluvený řádek NPC, když je NPC mimo váš dohled; nosí svůj jmenný čip, zatímco je uvolněný.",
       "framesGovernedShardpike": "Upravit rámečky také uvolní lištu Střepové píky, krátkou řadu akcí úkolového nástroje vedle akčních lišt, která se objevuje jen při nesení samotné píky. Při uvolnění má vlastní jmenovku, takže ji můžeš umístit před bojem místo během něj.",
+      "framesGovernedExtraAction": "Upravit rámečky uvolní i Tlačítko zvláštní akce, to jedno velké tlačítko, které ti může boj s bossem svěřit pro jediný úkol (třeba smytí smrtící kletby); objevuje se nad tvou lištou sesílání jen tehdy, když ho boj uděluje, a dokud je uvolněné, nese štítek se jménem, takže si ho ještě před začátkem boje můžeš umístit tam, kde už máš ruce.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Úprava rámečků také umožňuje přesunout medailon stínového kněze s Desátkem temnoty a Desátkovou bombou.",
       "framesGovernedResourceAndHill": "Zapni Oddělit lištu zdrojů na kartě Rámy. Volba Upravit rámečky pak uvolní i lištu zdrojů, takže manu, energii nebo zuřivost můžeš umístit samostatně kamkoli. Šířka lišty zdrojů a Výška lišty zdrojů na stejné kartě nastavují její velikost. Upravit rámečky uvolní také lištu Krále kopce. Krytí pozadí Krále kopce na stejné kartě zeslabí její panel, zatímco text zůstane dobře čitelný.",
@@ -9908,8 +10103,8 @@ export const cs_CZ: EnTranslations = {
       "renownDef": "Celoživotní skóre, které tvé skutky dohromady tvoří. Jen stoupá a říše z něj vede pořadí na žebříčku.",
       "heroicTerm": "Hrdinský",
       "heroicDef": "Těžší verze dungeonu nebo raidu, vyladěná pro vybavené endgame party. Hrdinští bossové upouštějí vylepšenou kořist a poslední boss platí Hrdinskými známkami.",
-      "lockoutTerm": "Zámek",
-      "lockoutDef": "Denní strop na největší opakovatelné odměny. Každý hrdinský dungeon vyplatí jedno vyčištění za den, raid sleduje normální a hrdinský zvlášť a vylootování světového bosse ten tvůj spustí. Vyčištěný pětičlenný běh zůstává otevřený vlastní partě; uzamčené dveře raidu se znovu neotevřou až do resetu.",
+      "lockoutTerm": "Uzamčení kořisti",
+      "lockoutDef": "Strop na to, jak často ti padají největší opakovatelné odměny. Každý hrdinský dungeon ti dá jedno vyčištění s kořistí za den, každý raid sleduje normální a hrdinskou obtížnost zvlášť a vylootování světového bosse to tvé spustí. Uzamčení kořisti ti nikdy nezatarasí dveře: do běhu se pořád můžeš přidat jako pomocník a získat zásluhu za zabití, o žádný předmět ale házet nebudeš, a o zlato závěrečného bosse se podělíš, kdykoli ho někdo z toho zabití ještě může získat.",
       "restedTerm": "Odpočatý",
       "restedDef": "Bonusové zkušenosti, které si postava ukládá při odpočinku v hostinci, mimo boj. Tvá další zabití vydělají zkušenosti navíc, dokud se zásoba nevyčerpá.",
       "petBarTerm": "Lišta mazlíčka",
@@ -10462,7 +10657,7 @@ export const cs_CZ: EnTranslations = {
       "heroicHowBody": "Zvol obtížnost dřív, než si tvá skupina nárokuje instanci: napiš /dungeon heroic, nebo vyber Nastavit obtížnost dungeonu v nabídce vlastního portrétu. Sám si ji nastavíš ty; ve skupině to může jen vůdce a volba platí pro všechny a zamkne se u dveří, takže běh zůstane tím, jako co byl nárokován.",
       "heroicRewardsTitle": "Hrdinské známky a vylepšená kořist",
       "heroicRewardsBody": "Hrdinští bossové upouštějí kořist, kterou znáš, vylepšenou a v popisku označenou jako Hrdinská, a koncový boss každého běhu přidává epiky, které jinde nenajdeš. To poslední zabití také zanechá Hrdinské známky každému účastníkovi: měnu, kterou utratíš u ubytovatele Vexe v Highwatch, jehož pult je regál prstenů a přívěsků, který nekoupí nic než důkaz z hrdinských hlubin.",
-      "heroicLockoutBody": "Normální dungeony lze běhat celý den. Hrdinský žádá trpělivost: zabití koncového bosse omezí všechny v běhu na jedno hrdinské dokončení toho dungeonu za den a raid drží denní zámek pro každou obtížnost. Na živé říši všechny denní zámky padají společně v její vlastní noční hodině obnovy, takže dokončení vzaté těsně před tou hodinou a jiné těsně po ní spadnou do dvou různých dnů; hraj místo toho offline v prohlížeči a zámek prostě vyprší den po tvém vlastním zabití. Už dokončený pětičlenný běh zůstává otevřený vlastní skupině pro běhy k mrtvole a kořist, takže nikdo není odříznut od toho, co si tam vysloužil. Raid je přísnější: jakmile tě jeho zabití zamkne, dveře zůstanou zavřené až do obnovy, a jediná cesta zpět dovnitř je běh k mrtvole toho, kdo padl právě v tom běhu, který ho zamkl, takže živý raider, který vyjde ven, vyšel ven na celý den. Posbírej svou kořist, než opustíš arénu. Každý z těchto zámků patří postavě, která si ho vysloužila, takže dokončení na tvé hlavní postavě nechává ostatní postavy volné.",
+      "heroicLockoutBody": "Normální dungeony lze běhat celý den. Hrdinský žádá trpělivost: zabití koncového bosse dá všem v běhu uzamčení kořisti na ten hrdinský dungeon pro daný den a každý raid drží uzamčení kořisti pro každou obtížnost, denní nebo týdenní podle raidu. Na živé říši všechna denní uzamčení kořisti padají společně v její vlastní noční hodině obnovy, takže dokončení vzaté těsně před tou hodinou a jiné těsně po ní spadnou do dvou různých dnů; hraj místo toho offline v prohlížeči a uzamčení kořisti prostě vyprší den po tvém vlastním zabití. Uzamčení kořisti ti nikdy nezavře dveře. Vrať se dovnitř s jakoukoli skupinou jako pomocník a budeš bojovat po jejich boku a získáš zásluhu za zabití, ale o žádný předmět házet nebudeš, dokud tvé uzamčení nevyprší. Pomoz hráči, který ještě může brát kořist, dovést běh až přes závěrečného bosse, a podělíš se i o zlato z toho zabití; skupina složená jen z pomocníků ze zabití nezíská nic a předměty, které padnou, se odměřují podle hráčů, kteří o ně ještě mohou házet. Každé z těchto uzamčení kořisti patří postavě, která si ho vysloužila, takže dokončení na tvé hlavní postavě nechává ostatní postavy volné.",
       "resetTitle": "Resetování instancí",
       "resetBody": "Prázdné zabrané průchody chvíli přetrvají, než se samy vymažou. Vůdce skupiny je může opustit hned: zvolte Resetovat všechny instance v nabídce vlastního portrétu nebo napište /dungeon reset. Další průchod začne znovu na aktuální obtížnosti. Změna obtížnosti udělá totéž s průchody na předchozí obtížnosti. Reset lze provést jen tehdy, když uvnitř nikdo živý ani mrtvý nezůstává a všechny mrtvoly jsou zcela vybrané. Nikdy nezkracuje uzamčení: zamčený hrdinský dungeon či raid zůstane zamčený do svého obnovení. Resety odděluje krátká čekací doba. Pokud dorazíte ke vchodu se špatnou obtížností, hra vás upozorní před začátkem. Raid se resetuje stejně a zachovává pravidla uzamčení a návratu k mrtvole. Raid při změně obtížnosti čekací dobu přeskakuje: skupina, která zvolila špatnou úroveň nebo neuspěla na hrdinské, může ihned přepnout zpět, protože opakování omezuje samotné uzamčení.",
       "templeLoreTitle": "Utopený chrám, o trochu hlouběji",
@@ -10496,9 +10691,9 @@ export const cs_CZ: EnTranslations = {
       "raceHeading": "Závod o první čistku",
       "raceBody": "Na stejnou trhlinu může naráz zaútočit každá skupina v říši, každá ve vlastní kopii, a zapečetí ji jen ta, která jako první srazí to, co čeká na dně. Když skupina vyhraje, říše se dozví její jména i čas a cesta dovnitř se za ní zavře. Prohra v závodě tvůj běh neukončí: tvoje kopie zůstane otevřená, ta věc na dně ti stále padne a ven odejdeš vlastní silou. Přijdeš jen o všechno, co by ti zaplatilo vyčištění. Boss té skupině, která doběhla druhá, nezanechá nic, takže domů si odneseš jen to, co upustili nepřátelé cestou dolů, a nic víc. Kniha skutků čistku počítá tak jako tak, protože tu věc jsi skutečně srazil. Je to jediný závod ve hře, který můžeš prohrát, aniž bys kdy spatřil ty, kdo tě porazili.",
       "rewardsHeading": "Co si odnášíš",
-      "rewardsBody": "Vyplácí se zapečetit trhlinu, ne ji jen přežít. Sraz trhlinu jako první a zaplatí jako instancovaný obsah, vedle kterého svým stupněm stojí, takže těžší stupně stojí za tu těžší dřinu. Zapečetění navíc vloží trhlinou spoutaný prsten do rukou každého, kdo byl u toho, ušitý na míru roli tvé třídy a osobní jen pro tebe, a k tomu ti do batohů přidá esenci trhliny, na těžších stupních doplněnou drahokamy trhliny. Kromě cesty domů zanechá to, co čeká na dně, zapečetěnou skrýš, kterou tvoje skupina může otevřít za extra kořist, za použití stejného vypáčení Cestou stavítek, jaké znáš ze skrýší ve výpravách, takže čistá, trpělivá práce se vyplatí víc než uspěchaná. Nic z toho se nedostane ke skupině, která doběhla druhá: prohraný závod ti nechá jen to, co upustili nepřátelé cestou dolů. Výjimkou je Kniha skutků, která tvou čistku počítá tak jako tak, se skutkem za zapečetění tvé první trhliny a dalším za sražení trhliny stupně S.",
+      "rewardsBody": "Vyplácí se zapečetit trhlinu, ne ji jen přežít. Sraz trhlinu jako první a zaplatí jako instancovaný obsah, vedle kterého svým stupněm stojí, takže těžší stupně stojí za tu těžší dřinu. Každý vítěz získá Esenci trhliny a šanci na drahokamy trhliny. Boss na své mrtvole občas zanechá vzor přeměny nebo kus svého pokladu. Kromě cesty domů zanechá to, co čeká na dně, zapečetěnou skrýš, kterou tvoje skupina může otevřít za extra kořist, za použití stejného vypáčení Cestou stavítek, jaké znáš ze skrýší ve výpravách, takže čistá, trpělivá práce se vyplatí víc než uspěchaná. Nic z toho se nedostane ke skupině, která doběhla druhá: prohraný závod ti nechá jen to, co upustili nepřátelé cestou dolů. Výjimkou je Kniha skutků, která tvou čistku počítá tak jako tak, se skutkem za zapečetění tvé první trhliny a dalším za sražení trhliny stupně S.",
       "forgeHeading": "Rift Forge",
-      "forgeBody": "Kapela na prvním místě v žebříčku není dokončena, když ji obdržíte. Riftwright Maelis, který má kovárnu na Watch Meadow na Farshore, na břehu od Gullhavenu vedle Breach Scholar, bude postupně zvyšovat úroveň svých předmětů a dávat barevné drahokamy, které trhliny vhazují do zásuvek, každá barva má jedno bojové hodnocení. Celá kapela má místo svého nejstaršího klenot nový, takže jej můžete později přeladit. To vše se platí v Rift Essence a Rift drahokamy, měně kovárny, která padá z riftových bossů a volně se s ní obchoduje, takže vám přítel může předat esenci, na kterou jste málo. Sundejte si pásek, než jí ho přinesete: pracuje na tom, co máte v taškách, a nedělá vůbec nic, pokud nestojíte u její kovárny.",
+      "forgeBody": "Na úrovni 20 promluv s Riftovou tvůrkyní Maelis na Hlídkové louce na Vzdáleném pobřeží, nahoru po pobřeží od Racčího přístavu. Přijmi její úkol, vyhraj závod trhliny stupně C a vrať se pro Jádro trhliny. Přines Rám prstenu od klenotníka a vykovej svůj Trhlinou kovaný prsten. Každé vylepšení potřebuje jádro z dalšího závodního úkolu a odpovídající Lůžko trhliny od písaře. Legendární Prsten transcendence propůjčuje Krok trhlinou, který tě přenese zpět ke Kovárně. Maelis ti může vyměnit rám nebo pomoci obnovit ztracený prsten na jeho dřívějším stupni. Každý prsten má čtyři objímky, dvě pro drahokamy hlavních atributů a dvě pro drahokamy bojových hodnocení. Drahokamy trhliny se získávají za vítězství v závodech trhlin, ve stupních od Prasklého až po Transcendentní, a volně se s nimi obchoduje. Vsazení drahokamu spotřebuje Kastlíkovou sponu a jeho vyjmutí Uvolňující pečeť, k tomu poplatek v Esenci trhliny podle stupně drahokamu. Jakmile se naučíš vzor přeměny, dokáže drahokam přeměnit na barvu toho vzoru. Prsten patří jen tobě, jeden na postavu. Starší Trhlinou spoutané prsteny stále fungují a stále přijímají tři původní drahokamy. Než jí prsten přineseš, sundej ho: pracuje s tím, co máš v batozích, a nedělá vůbec nic, pokud nestojíš u její kovárny.",
       "trackerHeading": "Tracker na obrazovce",
       "trackerBody": "Zatímco jsi uvnitř, malý pruh na obrazovce tě drží v obraze: na kterém jsi patře z kolika celkem, a živé odpočítávání. Čti to odpočítávání pozorně, protože nejde o čas tvého běhu. Je to čas, po který se zavře vstup zpátky do světa. Jakmile jsi uvnitř, tvoje skupina hraje trhlinu vlastním tempem, ať to trvá jakkoli dlouho, ale jakmile ty hodiny dojdou na nulu, cesta dovnitř zmizí pro každého, takže si to rozmysli, než těsně před koncem vyjdeš ven."
     },
@@ -10816,7 +11011,7 @@ export const cs_CZ: EnTranslations = {
       "uniqueTitle": "Jedinečně nositelné: jeden legendární kus daného druhu",
       "uniqueBody": "Legendární předměty jsou jedinečně nositelné: tvá postava může mít v danou chvíli nasazenou jen jednu kopii daného legendárního kusu a jeho hrdinská verze se počítá jako stejný předmět. Druhá kopie může ležet v tvých batozích, v bance nebo na trhu, ale pokus nasadit obě najednou je odmítnut a popisek nese zlatý štítek Jedinečně nositelné, takže pravidlo uvidíš dřív, než kolem dvou kusů naplánuješ sestavu.",
       "masterwroughtTitle": "Mistrovsky kované: vrchol řemesel",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "Nejlepší vyrobená výbava nese na svém popisku zlatý štítek Jedinečně vybavitelné: mistrovsky kované. Tyto kusy jsou vrcholem výrobních profesí, vyrábějí je mistři řemeslníci ze vzácných materiálů, volně se s nimi obchoduje na otevřeném trhu a obstojí vedle pokladů z nejhlubších dungeonů. Štítek je jedno sdílené pravidlo pro celou rodinu: postava může naráz nosit nejvýše dva mistrovsky kované kusy, ať pocházejí z jakéhokoli řemesla, takže si vyber ty dva sloty, kde nejlépe poslouží tvému buildu.",
       "masterwroughtBodyLegendary": "Nejlepší vyrobená výbava nese na tooltipu zlatý štítek Jedinečně vybaveno: Mistrovsky kované. Tyto kusy jsou vrcholem řemesel, vyrábějí je mistři z vzácných materiálů, volně se obchodují na otevřeném trhu a stojí vedle pokladů nejhlubších dungeonů. Štítek je jedno společné pravidlo rodiny: postava může mít současně nejvýše dva kusy Mistrovsky kované, bez ohledu na řemeslo, z něhož pocházejí, takže vyber dva sloty, kde nejlépe slouží tvému buildu. Pravidlo ponechává ještě jednu řadu pro samotný vrchol rodiny: nositel, který kus Mistrovsky kované perfekcionoval, ho může povýšit na legendární kus s vlastním jménem, jak popisuje stránka Povolání, a z těch dvou může postava nosit nejvýše jeden legendární kus Mistrovsky kované.",
       "setsTitle": "Sady a bonusy sad",
       "setsBody": "Některá zbroj přichází ve sladěných rodinách, několika kusech střižených tak, aby vypadaly a bojovaly jako jeden celek. Nos dost kusů jedné rodiny naráz a sada se probudí a udělí bonusy nad vlastními hodnotami každého kusu, a čím víc kusů nosíš, tím je silnější. Pár takových rodin se objevuje jako žádaná kořist, zatímco stoupáš úrovněmi, a ty největší pocházejí z nejtvrdšího skupinového obsahu blízko maximální úrovně, takže honba za celou sadou je klasický koncový cíl. Boj proti ostatním hráčům má vlastní sladěné rodiny, kupované kus po kuse za Čest; probouzejí se při jiných počtech kusů než rodiny z kořisti a jejich bonusy odpovídají jen tehdy, když je nepřítel jiný hráč.",
@@ -10840,7 +11035,7 @@ export const cs_CZ: EnTranslations = {
       "bagsSort": "Když se ti batoh zaneřádí, tlačítko Seřadit v okně batohů ho jedním stiskem uklidí. Neúplné hromádky téže věci se sloučí dohromady a všechno se znovu srovná do čitelného pořadí: nejdřív zbraně a zbroj, pak batohy, spotřební předměty, nástroje a jízdní zvířata, pak řemeslné materiály, kde každý jemnější stupeň sedí vedle své obyčejné verze, pak úkolové předměty, a šedé harampádí nakonec, abys na první pohled viděl, co prodat. Nic se nikdy nevytvoří ani neztratí, jen přeskupí, takže je vždy bezpečné ho stisknout.",
       "requiredLevelBody": "Některé kusy nesou i požadovanou úroveň, zobrazenou v popisku. Takový kus můžeš ulootovat, koupit nebo dostat na jakékoli úrovni, ale nosit ho nemůžeš, dokud na tu úroveň nedorosteš. Požadavek se řídí tím, odkud kus pochází, ne jen jeho barvou, takže vzácný předmět, který vyhraješ na své vlastní úrovni, je obvykle nositelný hned, zatímco kus zděděný po někom o hodně výš na tebe počká v batozích, dokud ho nedoženeš.",
       "sourcesHonor": "Čest je to, co vyplácí boj s ostatními hráči, a intendanti cti, FÚRIE v Eastbrooku a Válečný maršál Draven Kole v Highwatchi, vedou zásoby Válečnictví, které koupíš jen za čest: celé rodiny brnění, šperky a zbraně, které nenese žádný obchodník za mince. Stránka Aréna a PvP popisuje, jak se čest samotná získává.",
-      "sourcesRifts": "Trhliny přidávají další zdroj, jakmile jsi na maximální úrovni, a trhlina je závod: skupina, která ji vyčistí jako první, vyhrává její odměny. To první vyčištění vyplatí výbavu navrch všeho ostatního, co běh zanechá, včetně trhlinou spoutaného prstenu ušitého na míru tvé třídní roli, prstenu, který nikde jinde ve světě nenajdeš. Skupina, která doběhne druhá, pořád dokončí svůj vlastní běh a získá zásluhu za vyčištění; přichází jen o odměny za první vyčištění. Stránka o trhlinách popisuje samotný závod.",
+      "sourcesRifts": "Trhliny přidávají další zdroj, jakmile jsi na maximální úrovni, a trhlina je závod: skupina, která ji vyčistí jako první, vyhrává její odměny. Před závodem přijmi zkoušku od Riftové tvůrkyně Maelis. Vyhraj na požadovaném stupni a vrať se k ní pro jádro, kterým vykováš nebo vylepšíš svůj Trhlinou kovaný prsten. Skupina, která doběhne druhá, pořád dokončí svůj vlastní běh a získá zásluhu za vyčištění; přichází jen o odměny za první vyčištění. Stránka o trhlinách popisuje samotný závod.",
       "bindOnTradeBody": "Existuje i měkčí verze téže myšlenky: některé věci se váží při obchodu, což znamená, že mohou změnit majitele přesně jednou a pak patří tomu, kdo je přijal. Vyrobený kus udělaný na zakázku se naváže ve chvíli, kdy ho řemeslník předá. Kopie podléhající tomuto pravidlu nikdy nejede přes trh ani poštu, které jsou anonymní; předává se z ruky do ruky, nebo vůbec, a jakmile jednou přešla, je navázaná. Popisek říká, jaké pravidlo daný kus dodržuje, tak si to ověř dřív, než ho plánuješ znovu prodat.",
       "cosmeticsWeapons": "Skiny zbraní jsou třetí linie a mění to, co neseš, ne kdo to nese. Skin přemaluje typ zbraně, takže vzhled sleduje ať už máš nasazený meč, hůl nebo luk, a nikdy se nedotkne statistik, dosahu ani rychlosti zbraně. Skiny se odemykají pro celý tvůj účet, ne pro jednu postavu, a přicházejí v kolekcích se stupni vzácnosti jako všechno ostatní. Nabízejí se v sezónních kolekcích Zbrojnice, ne jako nález ve světě, a Zbrojnice je také místo, kde je nastavuješ, jeden na typ zbraně, ne z řádku vzhledu. Každý, kdo stojí poblíž, uvidí skin, který nosíš.",
       "soulboundBodyBound": "Několik zvláštních odměn je vázaných k duši, spjatých s tvou postavou od chvíle, kdy si je vysloužíš. Předmět vázaný k duši nelze směnit, poslat poštou, prodat obchodníkovi ani vystavit na trhu; je tvůj a jen tvůj. To chrání cenné tokeny jako Hrdinské známky a zahrnuje to i každý kus výbavy Válečnictví koupený za čest, takže sadu pro souboje hráč proti hráči nosí jen ta postava, která si ji vysloužila. Většina výbavy, kterou ve světě vyhraješ, je pořád tvá, abys s ní mohl volně směňovat, prodávat ji nebo se o ni dělit."
@@ -10881,9 +11076,9 @@ export const cs_CZ: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Řetězec zásobují tři sdílené materiály. Jádro Wyrmfallu je obchodovatelný katalyzátor: každé poslední vítězství nejhlubšího konce hry vyplatí uznané postavě 1 až 3 jádra, jednou za den pro každý zdroj, nejvyšší průchody trhlinou vyplatí stejný denní počet vlastních jader a Hrdinský intendant prodává jedno za 12 Hrdinských známek jako pojistku proti smůle; jádra se volně obchodují. Rozštěpená esence je duševně připoutaná a rozštěpení je jejím jediným zdrojem: rozštěpit může každá postava bez požadavku povolání a seslání rozbije kus raidové epické výbavy z libovolného raidu a libovolné obtížnosti na přesně jednu esenci, přičemž samotná výbava je cenou. Řemeslníkova žhavina je také duševně připoutaná a je hodinami řetězce: jedna za týden na postavu, udělená při prvním způsobilém dokončení konce hry v týdnu; vynechaný týden se nikdy neztratí, protože žhaviny se nahromadí a vyplatí při příštím dokončení.",
       "perfectingHeading": "Zdokonalení a oranžové povýšení",
-      "crucibleCollectionsBody": "Každá z jedenácti kolekcí Tavicího kelímku nabízí kus na hruď, pas a chodidla ve vlastním přirozeném profilu zbroje a role. Libovolné dva kusy aktivují jediný bonus sady, ještě před Zdokonalením; bonus za tři kusy neexistuje. Každý předmět začíná na úrovni předmětu 35 a stojí 3 Jádra Posledního plamene plus běžné sběračské materiály vysoké třídy, takže dvojice stojí šest jader před volitelným nákupem manuálu. Základní výroba nevyžaduje Jádro Wyrmfallu, denní mezimateriál ani Řemeslníkovu žhavinu. Na čtvrté hodnosti Zdokonalení zvýší rozpočet hlavních statistik úroveň předmětu na 38. Zdokonalování stále sleduje vlastní týdenní postup žhaviny, nezávisle na získání a nošení základní výbavy.\n\nHodnosti Zdokonalení můžeš mezi dvěma kopiemi stejné kolekce vyměnit u příslušné řemeslné stanice, s dovedností 125, pokud jsi naživu, nečinný(á) a mimo boj. Hodnosti se prohodí, nikdy nezdvojí, a každý slot použije vlastní statistický bonus Zdokonalení. Výměna nemá cenu materiálu ani obnovu. Obě kopie se k tobě připoutají; jejich vlastní jména, očarování a značky tvůrců zůstanou u původních předmětů.",
+      "crucibleCollectionsBody": "Každá z jedenácti kolekcí Tavicího kelímku nabízí kus na hruď, pas a chodidla ve vlastním přirozeném profilu zbroje a role. Libovolné dva kusy aktivují jediný bonus sady, ještě před Zdokonalením; bonus za tři kusy neexistuje. Každý předmět začíná na úrovni předmětu 35 a stojí 3 Jádra Posledního plamene plus běžné sběračské materiály vysoké třídy, takže dvojice stojí šest jader před volitelným nákupem manuálu. Základní výroba nevyžaduje Jádro Wyrmfallu, denní mezimateriál ani Řemeslníkovu žhavinu. Na čtvrté hodnosti Zdokonalení zvýší celý kus na úroveň předmětu 41: jeho hlavní statistiky, hodnocení, brnění i Síla kouzel nebo Síla léčení vzrostou na tuto úroveň předmětu. Zdokonalování stále sleduje vlastní týdenní postup žhaviny, nezávisle na získání a nošení základní výbavy.\n\nHodnosti Zdokonalení můžeš mezi dvěma kopiemi stejné kolekce vyměnit u příslušné řemeslné stanice, s dovedností 125, pokud jsi naživu, nečinný(á) a mimo boj. Hodnosti se prohodí, nikdy nezdvojí, a každý slot použije vlastní statistický bonus Zdokonalení. Výměna nemá cenu materiálu ani obnovu. Obě kopie se k tobě připoutají; jejich vlastní jména, očarování a značky tvůrců zůstanou u původních předmětů.",
       "perfectingBody": "Hotový vrcholový kus není koncem svého příběhu. Jeho vlastník s dovedností 125 v řemesle, které ho vyrobilo, může kus provést čtyřmi hodnostmi Zdokonalení. Každý pokus spotřebuje jednu Řemeslníkovu žhavinu, jednu Rozštěpenou esenci a jedno Prizmatické skleněné osazení a uspěje ve čtyřech případech z pěti; neúspěch stojí materiály a nic jiného, kus se nikdy nepoškodí ani nevrátí zpět. První pokus ho připoutá k osobě, která ho zdokonaluje, takže kopie určená k prodeji se prodává před začátkem práce. Zdokonalený kus nese proti základu statistický bonus a Zdokonalené je přesně to, na co čeká Zářivá infuze: jediné očarování, které stránka Okouzlování označuje jako pouze pro Zdokonalené, nepřijme nic menšího.\n\nCesta může začít o jednu hodnost výše. Proc mistrovského díla na vrcholové výrobě nemůže kus dokončit o třídu jemněji, protože vrchol už je na vršku řady, a tak místo toho udělí náskok: kus sjede ze stolu na první hodnosti Zdokonalení a zbývají mu tři hodnosti místo čtyř. Je to stejný hod a stejné šance, jaké zveřejňuje sekce Mistrovská díla na každé stránce řemesla, jen utracené za hodnost místo kvality.",
-      "promotionBody": "Posledním krokem je oranžové povýšení a to je celý účel Listiny tvorby. Přines Zdokonalený kus a jednu Listinu tvorby, písařský zápis dovednosti 125, a kopie se povýší na legendární kus s vlastním jménem podle tvé volby. Neprovádí se žádný hod: povýšení je deterministické, statistiky se vůbec nezmění a změní se jméno a barva. Listina je obchodovatelná, takže písař a nositel nemusí být tatáž osoba, a limit rodiny si drží svou jedinou další řadu: postava nosí mezi svými dvěma kusy nejvýše jeden legendární kus Mistrovsky kovaný.",
+      "promotionBody": "Posledním krokem je oranžové povýšení a to je celý účel Listiny tvorby. Přines Zdokonalený kus a jednu Listinu tvorby, písařský zápis dovednosti 125, a kopie se povýší na legendární kus s vlastním jménem podle tvé volby. Neprovádí se žádný hod: povýšení je deterministické, statistiky se vůbec nezmění a změní se jméno a barva. Listina je obchodovatelná, takže písař a nositel nemusí být tatáž osoba, a oba kusy Mistrovsky kovaný, které postava nosí, smějí být pojmenovanými legendami.",
       "stationsHeading": "Stanice a tři centra",
       "stationsBody": "Šest typovaných stanic obsluhuje devět řemesel vázaných na stanici a rozděluje se mezi tři městské huby. Eastbrook drží kovárnu, o kterou se dělí Zbrojířství zbraní, Zbrojířství a Klenotnictví, dále kuchyně, stav a nástrojárnu; Fenbridge má koželužnu a Highwatch apatyku, o jejíž lavici se dělí Alchymie a Písařství. U každé stanice stojí místní mistr, který učí recepty, zveřejňuje pracovní zakázky a nabízí službu rozvázání.\n\nPracovní dosah je 20 yardů, přibližně vlastní dvůr stanice, takže vyrábíš u kovadliny, ne z druhého konce města. Pouze Okouzlování stanici nemá a záměrně funguje kdekoli.",
       "deedsHeading": "Skutky, které pamatují cestu",
@@ -14457,11 +14652,13 @@ export const cs_CZ: EnTranslations = {
       "hoardStepBack": "Vylezeš zpět vchodem do pokladu.",
       "hoardNotYours": "Tento poklad vykopala jiná skupina.",
       "hoardEntrantsFull": "Tento poklad již přijal pět dobrodružů.",
+      "riftOccupancyFull": "Tato trhlina pojme najednou jen pět dobrodruhů.",
       "portalOpens": "Trhlina stupně {tier} se protrhává v {zone}!",
       "portalSealed": "Trhlina stupně {tier} v {zone} byla zapečetěna.",
       "portalCollapses": "Trhlina stupně {tier} v {zone} se hroutí.",
       "lootRecoveryNotice": "Vchod do trhliny ještě chvíli vydrží: pokud tvá skupina padne, můžeš se pro to, co sis vysloužil(a), i tak vrátit pěšky.",
       "levelGate": "Do této trhliny mohou vstoupit jen dobrodruzi na úrovni {level} nebo vyšší.",
+      "pvpCombatEntry": "Nemůžeš vstoupit do trhliny, když bojuješ s jinými hráči.",
       "deadEntry": "Nemůžeš vstoupit do trhliny, když jsi mrtvý.",
       "deadEntryCombat": "Tvá skupina je stále v boji. Mrtví mohou vstoupit znovu, jakmile boj skončí.",
       "iceGoalLit": "Mrazivé znamení vzplane. Cesta se pohne.",
@@ -14481,6 +14678,14 @@ export const cs_CZ: EnTranslations = {
       "forgeEnchanted": "Okouzlení trhliny dokončeno pro {name}.",
       "forgeSocketed": "Trhlinový drahokam osazen pro {name}.",
       "forgeGemReplaced": "Riftový drahokam nahrazen za {name}: {gem} zničen.",
+      "bandForged": "Prsten trhliny vykován: {name}.",
+      "bandGemInserted": "Drahokam trhliny vsazen do {name}: {gem}.",
+      "bandGemRemoved": "Drahokam trhliny vyjmut z {name}: {gem}.",
+      "bandRankUp": "Prsten trhliny povýšen: {name} je teď stupně {rank}.",
+      "bandGemTransmuted": "Drahokam trhliny přeměněn: {gem} na {result}.",
+      "bandPatternBought": "Vzor trhliny zakoupen: {name}.",
+      "bandPatternLearned": "Naučen vzor přeměny trhliny: {name}.",
+      "spoilsMailed": "Měl(a) jsi plné batohy, a tak ti havrani odnesli kořist z trhliny do poštovní schránky.",
       "detonateGlacialGrave": "Ledovcový hrob detonuje!",
       "detonateAbsoluteZero": "Absolutní nula vybuchuje!",
       "detonateMagmaWell": "Magmová studna vybuchuje!",
@@ -14641,6 +14846,87 @@ export const cs_CZ: EnTranslations = {
           "sanctum": "Svatyně",
           "rift": "Trhlina"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Zrcadlo vlastního já",
+          "reflectionCollapse": "Hroutící se odraz",
+          "reflectionBlow": "Zrcadlený úder",
+          "voidShards": "Střepy prázdnoty",
+          "tether": "Bleskové pouto",
+          "tetherOverload": "Přetížení pouta",
+          "undertowWave": "Tříštivá vlna",
+          "corruption": "Propastné zkažení",
+          "corruptionDetonate": "Propastné protržení",
+          "purify": "Očištění",
+          "duel": "Výzva Trhlinorvače",
+          "champion": "Šampionova zuřivost",
+          "humbled": "Pokořen",
+          "scorn": "Durganovo pohrdání",
+          "softEnrage": "Zuřivost trhliny",
+          "heart": "Zmrzlé srdce",
+          "heartShatter": "Roztříštění srdce",
+          "heartPass": "Předání srdce",
+          "rimeBreath": "Jinovatkový dech",
+          "rimeNova": "Jinovatková nova",
+          "echo": "Zmrzlá ozvěna",
+          "ambush": "Přepadení ze stropu",
+          "ambushSplash": "Jedový cákanec",
+          "threads": "Hedvábná léčka",
+          "pounce": "Hedvábný skok",
+          "skeleton": "Kostlivcova kletba",
+          "boneClaw": "Dráp",
+          "boneWall": "Kostěná zeď",
+          "boneBurst": "Výbuch",
+          "divide": "Hrobový předěl",
+          "divideSkeleton": "Neklidné kosti",
+          "heat": "Žár kovárny",
+          "discharge": "Vybití žáru",
+          "overheat": "Přehřátí",
+          "eruption": "Erupce kovárny",
+          "emberRain": "Škvárové krupobití",
+          "forgeBlast": "Výheň kovárny",
+          "charge": "Trhlinorvačův nápor",
+          "dazed": "Omámení",
+          "skyStrike": "Pád nebes",
+          "corruptionPool": "Zkažená kaluž",
+          "tentacle": "Propastný šleh",
+          "heartHurl": "Vržené srdce"
+        },
+        "yell": {
+          "tideUndertow": "Hlubina tě táhne domů!",
+          "tideCorruption": "Propast v tobě hnisá.",
+          "stormTether": "Spoutáni bouří!",
+          "arcaneReflections": "Postav se prázdnotě v sobě.",
+          "bruteDuel": "Vy dva! Bojujte pro mé pobavení!",
+          "bruteChampion": "Ha! Hodný šampion. Tak pojď!",
+          "frostHeart": "Nes mé srdce, jestli uneseš ten chlad.",
+          "venomAmbush": "Podívejte se nahoru, mušky.",
+          "venomThreads": "Pozor na hedvábí.",
+          "necroSkeleton": "Shoď to otravné maso.",
+          "necroDivide": "Polovina z vás už patří mně.",
+          "emberEruption": "Podlaha kovárny puká!",
+          "bruteCharge": "Není kam utéct!",
+          "bruteDazed": "Grááh! Má hlava!",
+          "bruteSolo": "Jen jeden z vás? Není koho proti tobě postavit. Škoda.",
+          "emberRain": "Do úkrytu, nebo shořte!",
+          "bruteScorn": "Zbabělci! Maříte můj čas."
+        },
+        "log": {
+          "corruptionMarked": "Prosakuje do tebe Propastné zkažení. Očisti ho, než se protrhne!",
+          "reflectionGroup": "Z prázdnoty vedle tebe vystoupí tvůj odraz. Od tebe utrží jen poloviční poškození: vyměň si cíle se spojenci!",
+          "reflectionSolo": "Z prázdnoty vedle tebe vystoupí tvůj odraz. Sraz ho dřív, než se do tebe zhroutí!",
+          "duelDraw": "Výzva končí remízou.",
+          "duelWon": "Vyhrál(a) jsi výzvu! Hoří v tobě Šampionova zuřivost.",
+          "softEnrage": "Trhlina živí svého pána. Zuřivost trhliny roste!",
+          "heartCarried": "V hrudi ti bije Zmrzlé srdce. Předej ho dál, než se roztříští!",
+          "skeletonCursed": "Maso z tebe opadává. Použij kostěnou lištu: Drápni pomocníky, obeznej spojence zdí, nebo na něj použij Výbuch.",
+          "shadesMend": "Hrobové stíny se vnoří do Ossentha a zacelí jeho kosti.",
+          "corruptionRupture": "Propast se v tobě protrhla! Očisti se hned, jinak tě bude dál trhat.",
+          "duelSolo": "Výzva Trhlinorvače potřebuje v místnosti dva hráče. Sám (sama) jsi souboje ušetřen(a).",
+          "duelThrown": "Zahozený souboj! Oba jste Pokořeni a Durgan propadá pohrdání."
+        },
+        "reflectionOf": "Odraz: {name}"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const cs_CZ: EnTranslations = {
       "dungeons": "Tip: až svou výbavou přerosteš normální obtížnost dungeonu, vyzkoušej hrdinskou obtížnost. Čeká tě těžší boj a lepší odměna.",
       "market": "Tip: na Světovém trhu můžeš nakupovat a prodávat s hráči z celého světa.",
       "guilds": "Tip: vstupem do cechu získáš soukromý chatovací kanál a sdílený seznam členů cechu.",
+      "chat": "Tip: začni zprávu v chatu /p pro svou skupinu, /general pro Obecné nebo /gu pro svůj cech. Napiš /channels pro úplný seznam.",
       "professions": "Tip: sběračská a řemeslná povolání můžeš trénovat souběžně s bojovou třídou.",
       "loadouts": "Tip: ulož si více než jednu sestavu talentů, abys mohl(a) přepínat mezi sestavami bez dvojího utrácení bodů.",
       "pvp": "Tip: vyzvi jiného hráče na přátelský souboj, nebo se zařaď do fronty arény Popelavého kolosea a vyzkoušej svou sestavu.",
@@ -15434,7 +15721,7 @@ export const cs_CZ: EnTranslations = {
     "takeOver": "Převzít",
     "inWorldHint": "Už je ve světě. Odhlas se jinde nebo ji převezmi.",
     "currentLocation": "Aktuální poloha: {zone}",
-    "lockouts": "Zámky ({count})",
+    "lockouts": "Uzamčení kořisti ({count})",
     "lockoutRaids": "Raidy",
     "lockoutDungeons": "Dungeony",
     "lockoutWorldBosses": "Světoví bossové",
@@ -17071,6 +17358,7 @@ export const cs_CZ: EnTranslations = {
       "treasureMapLost": "Každý světový úkol dne je hotov, ale tvé tašky nemají místo pro mapu pokladu.",
       "worldQuestRewardMailed": "Tvé brašny jsou plné. Odměna byla odeslána do tvé schránky: {items}.",
       "treasureMapRead": "Studiuješ {map}. X leží někde v {zone}.",
+      "treasureMapSwitched": "Odložil(a) jsi svou druhou mapu a sleduješ {map}. X leží někde v {zone}. Mapy můžeš znovu přepnout za {time}.",
       "treasureMapUpgraded": "Mapa je překreslena v jemnějším inkoustu: teď je to {map}.",
       "treasureVaultOpened": "Zem se propadá. Pohřbený poklad leží otevřený před tebou.",
       "treasureVaultLooted": "Poklad drží {money} a {items}.",
@@ -17754,7 +18042,7 @@ export const cs_CZ: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Ledovcová jehla",
-        "description": "Přivoláš mohutný ledový hrot, spotřebuješ 5 Rampouchů a způsobíš {damage} mrazivého poškození a zmrazíš cíl na místě na 4 s. (Mráz)"
+        "description": "Přivoláš ledový hrot, spotřebuješ 5 Rampouchů, způsobíš {damage} mrazivého poškození, zmrazíš cíl na místě na 4 s a uvalíš na něj Zimní chlad na 5 s: další 2 kompatibilní kouzla jej považují za zmrazený, i když se zmrazení neuchytí. (Mráz)"
       },
       "glacial_front": {
         "name": "Ledová fronta",
@@ -20598,7 +20886,7 @@ export const cs_CZ: EnTranslations = {
         "name": "Srdce trhliny"
       },
       "voidsong_dirk": {
-        "name": "Píseň prázdnoty, dýka Roztrženého závoje"
+        "name": "Píseň prázdnoty, milost Roztrženého závoje"
       },
       "wildheart_tuskblade": {
         "name": "Klová čepel Divokého srdce"
@@ -24539,6 +24827,204 @@ export const cs_CZ: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Pero dýňové vrány"
       },
+      "riftforged_band": {
+        "name": "Trhlinou kovaný prsten"
+      },
+      "rift_core": {
+        "name": "Jádro trhliny"
+      },
+      "condensed_rift_core": {
+        "name": "Zhuštěné jádro trhliny"
+      },
+      "resonating_rift_core": {
+        "name": "Rezonující jádro trhliny"
+      },
+      "prismatic_rift_core": {
+        "name": "Prizmatické jádro trhliny"
+      },
+      "riftforged_band_frame": {
+        "name": "Rám prstenu"
+      },
+      "rift_setting_b": {
+        "name": "Lůžko trhliny: stupeň B"
+      },
+      "rift_setting_a": {
+        "name": "Lůžko trhliny: stupeň A"
+      },
+      "rift_setting_s": {
+        "name": "Lůžko trhliny: stupeň S"
+      },
+      "bezel_clasp": {
+        "name": "Kastlíková spona"
+      },
+      "releasing_sigil": {
+        "name": "Uvolňující pečeť"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Vzor: Přeměna na jantarovou"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Vzor: Přeměna na slonovinovou"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Vzor: Přeměna na fialovou"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Vzor: Přeměna na zlatou"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Vzor: Přeměna na onyxovou"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Vzor: Přeměna na karmínovou"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Vzor: Přeměna na blankytnou"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Vzor: Přeměna na zelenavou"
+      },
+      "rift_gem_amber_d": {
+        "name": "Prasklý jantarový drahokam trhliny"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Prasklý slonovinový drahokam trhliny"
+      },
+      "rift_gem_violet_d": {
+        "name": "Prasklý fialový drahokam trhliny"
+      },
+      "rift_gem_golden_d": {
+        "name": "Prasklý zlatý drahokam trhliny"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Prasklý onyxový drahokam trhliny"
+      },
+      "rift_gem_amber_c": {
+        "name": "Zakalený jantarový drahokam trhliny"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Zakalený slonovinový drahokam trhliny"
+      },
+      "rift_gem_violet_c": {
+        "name": "Zakalený fialový drahokam trhliny"
+      },
+      "rift_gem_golden_c": {
+        "name": "Zakalený zlatý drahokam trhliny"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Zakalený onyxový drahokam trhliny"
+      },
+      "rift_gem_amber_b": {
+        "name": "Nebroušený jantarový drahokam trhliny"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Nebroušený slonovinový drahokam trhliny"
+      },
+      "rift_gem_violet_b": {
+        "name": "Nebroušený fialový drahokam trhliny"
+      },
+      "rift_gem_golden_b": {
+        "name": "Nebroušený zlatý drahokam trhliny"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Nebroušený onyxový drahokam trhliny"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Nebroušený karmínový drahokam trhliny"
+      },
+      "rift_gem_azure_b": {
+        "name": "Nebroušený blankytný drahokam trhliny"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Nebroušený zelenavý drahokam trhliny"
+      },
+      "rift_gem_amber": {
+        "name": "Jantarový drahokam trhliny"
+      },
+      "rift_gem_ivory": {
+        "name": "Slonovinový drahokam trhliny"
+      },
+      "rift_gem_violet": {
+        "name": "Fialový drahokam trhliny"
+      },
+      "rift_gem_golden": {
+        "name": "Zlatý drahokam trhliny"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyxový drahokam trhliny"
+      },
+      "rift_gem_amber_s": {
+        "name": "Výjimečný jantarový drahokam trhliny"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Výjimečný slonovinový drahokam trhliny"
+      },
+      "rift_gem_violet_s": {
+        "name": "Výjimečný fialový drahokam trhliny"
+      },
+      "rift_gem_golden_s": {
+        "name": "Výjimečný zlatý drahokam trhliny"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Výjimečný onyxový drahokam trhliny"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Výjimečný karmínový drahokam trhliny"
+      },
+      "rift_gem_azure_s": {
+        "name": "Výjimečný blankytný drahokam trhliny"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Výjimečný zelenavý drahokam trhliny"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Velkolepý jantarový drahokam trhliny"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Velkolepý slonovinový drahokam trhliny"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Velkolepý fialový drahokam trhliny"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Velkolepý zlatý drahokam trhliny"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Velkolepý onyxový drahokam trhliny"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Velkolepý karmínový drahokam trhliny"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Velkolepý blankytný drahokam trhliny"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Velkolepý zelenavý drahokam trhliny"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transcendentní jantarový drahokam trhliny"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transcendentní slonovinový drahokam trhliny"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transcendentní fialový drahokam trhliny"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transcendentní zlatý drahokam trhliny"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transcendentní onyxový drahokam trhliny"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transcendentní karmínový drahokam trhliny"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transcendentní blankytný drahokam trhliny"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transcendentní zelenavý drahokam trhliny"
+      },
       "membership_staff": {
         "name": "Hůl proměny"
       },
@@ -26161,6 +26647,9 @@ export const cs_CZ: EnTranslations = {
       "rift_bonewalker": {
         "name": "Vstalý kostichodec"
       },
+      "rift_grave_shade": {
+        "name": "Hrobový stín"
+      },
       "rift_frost_revenant": {
         "name": "Mrazem spoutaný revenant"
       },
@@ -26232,6 +26721,60 @@ export const cs_CZ: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Propastná tlama"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Odraz prázdnoty"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Odraz prázdnoty"
       },
       "glimmerwisp": {
         "name": "Třpytivá bludička"
@@ -27362,7 +27905,7 @@ export const cs_CZ: EnTranslations = {
       "riftwright_maelis": {
         "name": "Riftová tvůrkyně Maelis",
         "title": "Mistryně riftové kovárny",
-        "greeting": "Kapela Riftbound si pamatuje přestávku, která ji udělala, {className}. Přines mi kapelu a esenci, která se zbaví, a já ji naučím pamatovat si víc."
+        "greeting": "Průlomy po sobě nechávají víc než jen trosky, {className}. Na úrovni 20 můžeš podstoupit mé zkoušky. Vyhraj závod na každém stupni a vrať se pro jeho jádro. Začni Rámem prstenu od klenotníka. Každé vylepšení vyžaduje jádro a Lůžko trhliny od písaře. Otevři Kovárnu, chceš-li získat zpět chybějící jádro. Zatímco pracuji, měj prsten v batozích."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Intendant Vaelen",
@@ -29607,6 +30150,86 @@ export const cs_CZ: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "Trhlina ve skutečnosti",
+        "text": "Podrž ruku nad kovadlinou, {playerName}. Cítíš ten tah? Průlom po sobě při zapečetění zanechá kousek sebe. Vyhraj závod o uzavření trhliny stupně C a já ti tu na Hlídkové louce tu poslední jiskru zachytím.",
+        "completion": "Tady, ještě teplé. Klenotník ti může vyrobit Rám prstenu. Přines ho spolu s tímto Jádrem trhliny do mé Kovárny a dáme té jiskře domov.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně C"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Zakalený trhlinou",
+        "text": "Vidíš tu vlasovou prasklinu v kovu? Silnější jádro dokáže ty okraje stáhnout k sobě. Vyhraj závod trhlinou stupně B a pak se vrať, dokud kovadlina ještě hučí.",
+        "completion": "Čistá pečeť, {playerName}. Vsaď toto Zhuštěné jádro trhliny do svého prstenu s Lůžkem trhliny stupně B od písaře. Tvé drahokamy mohou zůstat, kde jsou.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně B"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Za závojem",
+        "text": "Dřív jsem v každém průlomu slýchala zvony Racčího přístavu. Teď slyším zvony z míst, která jsem nikdy neviděla. Buď první, kdo zapečetí trhlinu stupně A. Přines ten zvuk zpátky na Hlídkovou louku.",
+        "completion": "Taky jsi je slyšel(a)? Toto Rezonující jádro trhliny nese jejich ozvěnu. Přines do Kovárny Lůžko trhliny stupně A od písaře a svůj prsten.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně A"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "Srdce trhliny",
+        "text": "Zbývá poslední trik, který tě můžu naučit. Každý průlom, který jsi zapečetil(a), si pamatuje cestu domů. Vyhraj závod trhlinou stupně S a ukážu ti, jak po ní jít.",
+        "completion": "Podívej se do tohoto Prizmatického jádra trhliny. To je naše louka, tam uvnitř. Vkovej ho do svého prstenu s Lůžkem trhliny stupně S od písaře. Ať půjdeš kamkoli, Krok trhlinou tě přivede zpátky k nám.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně S"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "Co bylo ztraceno",
+        "text": "Kovadlina si pamatuje prsten, který jsem pro tebe vykovala, {playerName}. Vyhraj další závod trhlinou stupně C, abys znovu rozdmýchal(a) jeho jádro. Přines do mé Kovárny nový Rám prstenu a 5 Esence trhliny. Tvá náhrada bude stupně C, s prázdnými objímkami a bez očarování.",
+        "completion": "Tvé jádro je připravené. Vyber si nový Rám prstenu pečlivě. Kvalita i řemeslné zpracování toho rámu přejdou na tvou náhradu. Kovárna bude potřebovat 5 Esence trhliny.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně C"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "Co bylo ztraceno",
+        "text": "Kovadlina si pamatuje prsten, který jsem pro tebe vykovala, {playerName}. Vyhraj další závod trhlinou stupně B, abys znovu rozdmýchal(a) jeho jádro. Přines do mé Kovárny nový Rám prstenu a 10 Esence trhliny. Tvá náhrada bude stupně B, s prázdnými objímkami a bez očarování.",
+        "completion": "Tvé jádro je připravené. Vyber si nový Rám prstenu pečlivě. Kvalita i řemeslné zpracování toho rámu přejdou na tvou náhradu. Kovárna bude potřebovat 10 Esence trhliny.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně B"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "Co bylo ztraceno",
+        "text": "Kovadlina si pamatuje prsten, který jsem pro tebe vykovala, {playerName}. Vyhraj další závod trhlinou stupně A, abys znovu rozdmýchal(a) jeho jádro. Přines do mé Kovárny nový Rám prstenu a 15 Esence trhliny. Tvá náhrada bude stupně A, s prázdnými objímkami a bez očarování.",
+        "completion": "Tvé jádro je připravené. Vyber si nový Rám prstenu pečlivě. Kvalita i řemeslné zpracování toho rámu přejdou na tvou náhradu. Kovárna bude potřebovat 15 Esence trhliny.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně A"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "Co bylo ztraceno",
+        "text": "Kovadlina si pamatuje prsten, který jsem pro tebe vykovala, {playerName}. Vyhraj další závod trhlinou stupně S, abys znovu rozdmýchal(a) jeho jádro. Přines do mé Kovárny nový Rám prstenu a 20 Esence trhliny. Tvá náhrada bude stupně S, s prázdnými objímkami a bez očarování.",
+        "completion": "Tvé jádro je připravené. Vyber si nový Rám prstenu pečlivě. Kvalita i řemeslné zpracování toho rámu přejdou na tvou náhradu. Kovárna bude potřebovat 20 Esence trhliny.",
+        "objectives": {
+          "0": {
+            "label": "Vyhraj závod trhlinou stupně S"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Proběhni Překážkovou dráhu",
         "text": "Každá dvojice nohou, které si údolí váží, proběhla nejdřív tyhle dráhy, {playerName}. Projdi první dráhou na západ k její vlajce, otoč se, projdi jižní dráhou ke druhé vlajce, pak se posuň bokem poslední dráhou k červené vlajce. Projdi vlajkami v pořadí a karta v horní části obrazovky ti cestou ukáže každé tlačítko. Dozorce Pell měří čas každému běhu z druhého konce: jakmile máš červenou vlajku za sebou, čeká tam přímo na to, aby ho přijal.",
@@ -30746,6 +31369,16 @@ export const cs_CZ: EnTranslations = {
         "sender": "Havraní pošta",
         "subject": "Tvá odměna za světový úkol",
         "body": "Když jsi získal(a) tuto odměnu za světový úkol, měl(a) jsi plné brašny, a tak ti ji havrani přinesli sem. Uvolni trochu místa a vyzvedni si ji u libovolného havraního sloupu.\n\n- Havraní pošta"
+      },
+      "rift_spoils": {
+        "sender": "Havraní pošta",
+        "subject": "Kořist z trhliny",
+        "body": "Když si tvá skupina vybojovala trhlinu, měl(a) jsi plné brašny, a tak ti havrani přinesli tvou kořist sem. Uvolni trochu místa a vyzvedni si ji u libovolného havraního sloupu.\n\n- Havraní pošta"
+      },
+      "rift_gems_returned": {
+        "sender": "Havraní pošta",
+        "subject": "Tvé drahokamy trhliny",
+        "body": "Když ses loučil(a) se svým Trhlinou kovaným prstenem, měl(a) jsi plné brašny, a tak ti havrani přinesli jeho drahokamy sem. Uvolni trochu místa a vyzvedni si je u libovolného havraního sloupu.\n\n- Havraní pošta"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const cs_CZ: EnTranslations = {
     "noticeboardName": "Vývěska",
     "farmPatchName": "Zahradní políčka",
     "realmBuilderMonumentName": "Památník Realm Builder",
-    "musterRackName": "Stojan se zbraněmi pro odvod"
+    "musterRackName": "Stojan se zbraněmi pro odvod",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, Jinovatkou spoutaný",
+      "rift_boss_ember": "Mavrok, Dozorce škváry",
+      "rift_boss_venom": "Zhyra, Matka hedvábí",
+      "rift_boss_necro": "Ossenth, Hrobovolající",
+      "rift_boss_brute": "Durgan Trhlinorvač",
+      "rift_boss_arcane": "Tholaris, Vidoucí prázdnoty",
+      "rift_boss_storm": "Ixavor, Vyvolávač bouří",
+      "rift_boss_tide": "Krellun, Tlama hlubin",
+      "hoard_abyssal_tentacle": "Chapadlo Tlamy hlubin"
+    }
   }
 };

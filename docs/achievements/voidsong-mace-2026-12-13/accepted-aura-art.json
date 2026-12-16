@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "supersedes": "b9c73419226ec9880385d76037612cc544528728336bebd8b57ef345642853a5",
+  "reason": "Echo of Grace replaces the dagger's damage effect.",
+  "prompt": "One square game buff icon, a centered luminous teardrop amethyst of healing cradled between two small sweeping gold wings inside delicate concentric golden ripples over a midnight purple background. Enchanted violet and gold light. Bold simple shapes very readable when tiny, dark fantasy MMORPG painterly illustration full bleed. No border, no text, no writing, no UI, no people.",
+  "processing": "Sharp, resize to 128 square, remove alpha, WebP quality 90",
+  "asset": {
+    "auraId": "voidsong_echo",
+    "sourcePack": "voidsong-mace-2026-12-13",
+    "sourceFile": "tmp/imagegen/voidsong-mace/echo.png",
+    "sourceBytes": 2143443,
+    "output": "voidsong_echo.webp",
+    "source": "OpenAI built-in image generation",
+    "owner": "World of ClaudeCraft",
+    "license": "World of ClaudeCraft project-generated art, project asset, rights reserved",
+    "intendedVisualSubject": "A winged violet gemstone sending out golden rings of healing.",
+    "references": [],
+    "sourceSha256": "e5c2f6bc204752b76547b9be132b34db3ea7a1b1633330ed7ac40b289f94b7a1",
+    "acceptedSha256": "ca8ab19ec66d301d60fca73ef60d9b776bee49d3a1818ad35e8fabcc892f94d0",
+    "acceptedBytes": 6568,
+    "acceptedArtManifest": "docs/achievements/voidsong-mace-2026-12-13/accepted-aura-art.json"
+  }
+}

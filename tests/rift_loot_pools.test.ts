@@ -5,8 +5,9 @@ import {
   NYTHRAXIS_RELOCATED_TRINKET_IDS,
 } from '../src/sim/content/nythraxis_loot';
 import { RIFT_EPIC_ITEM_IDS, RIFT_LEGENDARY_ITEM_IDS } from '../src/sim/content/rift/items';
+import { weaponTypeForItem } from '../src/sim/content/weapon_skin_rules';
 import { ITEMS } from '../src/sim/data';
-import { canEquipItem, weaponArchetypeForItem } from '../src/sim/equipment_rules';
+import { canEquipItem, weaponArchetypeForItem, weaponHand } from '../src/sim/equipment_rules';
 import {
   expectedStatBudget,
   itemLevel,
@@ -168,20 +169,28 @@ describe('rift clear-loot pools', () => {
     for (const cls of CLASSES) {
       expect(canEquipItem(cls, item), `${cls} can equip voidsong_dirk`).toBe(true);
     }
-    // ... and it stays a real dagger for the rogue positional abilities.
-    expect(item.kind === 'weapon' && item.weapon.dagger).toBe(true);
   });
 
-  it('voidsong_dirk sits below the EPIC dagger floor, so no melee class is tempted', () => {
-    // It carries no class lock, so a rogue may equip it and it counts as a dagger
-    // for Craven Thrust / Ambush (weaponMult 1.5 multiplies weapon damage). The
-    // ONLY thing keeping melee away is the weak weapon line, so pin it against the
-    // real ladder rather than a hardcoded number: it must lose to the WEAKEST epic
-    // dagger, not merely to the best one. Adding a weaker epic dagger, or buffing
-    // this line, reds here.
+  it('Voidsong is a one-handed healing mace with no spell damage affix or dagger attacks', () => {
     const item = ITEMS.voidsong_dirk;
     expect(item.kind).toBe('weapon');
     if (item.kind !== 'weapon') return;
+    expect(itemLevel(item)).toBe(49);
+    expect(item.requiredLevel).toBe(20);
+    expect(weaponTypeForItem(item.id)).toBe('mace');
+    expect(weaponHand(item)).toBe('onehand');
+    expect(item.weapon.dagger).toBeFalsy();
+    expect(item.weaponProcs).toBeUndefined();
+    expect(item.stats).toEqual({ int: 25, spi: 40, sta: 22 });
+    expect(item.healPower).toBe(50);
+    expect(item.spellPower ?? 0).toBe(0);
+  });
+
+  it('Voidsong keeps its weak swing below the epic dagger floor after changing weapon type', () => {
+    const item = ITEMS.voidsong_dirk;
+    expect(item.kind).toBe('weapon');
+    if (item.kind !== 'weapon') return;
+    expect(item.weapon).toEqual({ min: 15, max: 25, speed: 1.8 });
     const dps = (w: { min: number; max: number; speed: number }) => (w.min + w.max) / 2 / w.speed;
     const epicDaggers = Object.values(ITEMS).filter(
       (d) =>
@@ -194,15 +203,11 @@ describe('rift clear-loot pools', () => {
         dps(item.weapon),
         `voidsong_dirk dps must stay under ${other.id} (${dps(other.weapon).toFixed(1)})`,
       ).toBeLessThan(dps(other.weapon));
-      // Top-end damage matters independently: Craven Thrust scales off the roll,
-      // so a high max with low dps would still be a burst lure.
       expect(
         item.weapon.max,
         `voidsong_dirk max damage must stay under ${other.id} (${other.weapon.max})`,
       ).toBeLessThan(other.weapon.max);
     }
-    // The stat block, by contrast, stays at FULL ilvl-37 legendary budget: the
-    // nerf is aimed at melee only and must not touch what casters come for.
     expect(primaryStatSum(item)).toBe(expectedStatBudget(item));
   });
 

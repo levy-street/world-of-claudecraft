@@ -27,6 +27,7 @@ import {
   materialSourcesButtonShown,
 } from './material_sources_dialog';
 import { materialSourcesForDisplay } from './material_sources_view';
+import { itemWithBandIcon } from './rift_band_art';
 import { unknownItemIconHtml } from './unknown_item_icon';
 import { wornItemCellParts } from './worn_item_cell_view';
 
@@ -55,7 +56,7 @@ export function buildPersonalBankItemCell(
   render: () => void,
   transfer?: { wholeStack: true; hintKey: TranslationKey },
 ): HTMLElement {
-  const item = knownItemDef(ITEMS, slot.itemId);
+  const item = itemWithBandIcon(knownItemDef(ITEMS, slot.itemId), slot.instance);
   const cell = document.createElement('button');
   cell.type = 'button';
   const fineMark = bagFineMark(slot.itemId);

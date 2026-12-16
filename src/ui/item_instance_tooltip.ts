@@ -18,6 +18,7 @@ import { isCommissionEligibleKind } from '../sim/professions/commission';
 import { isEnchantedInstance } from '../sim/professions/enchanting';
 import { LEGENDARY_PROMOTION_COST, PERFECTING_RANKS } from '../sim/professions/perfecting';
 import { WORLD_PVP_SKULL_ITEM_ID } from '../sim/pvp/world_pvp_trophy';
+import { isBandOfTranscendence } from '../sim/rift/riftforged_band';
 import type { ItemDef, ItemInstancePayload, Stats } from '../sim/types';
 import { durationText } from './duration_text';
 import { esc } from './esc';
@@ -111,6 +112,7 @@ export function wornTooltipInstance(
   // immutable Perfecting contribution remain private and are never copied here.
   if (instance.perfected !== undefined) worn.perfected = instance.perfected;
   if (instance.rift !== undefined) worn.rift = instance.rift;
+  if (instance.riftBand !== undefined) worn.riftBand = instance.riftBand;
   if (instance.lootQuality !== undefined) worn.lootQuality = instance.lootQuality;
   return worn;
 }
@@ -137,6 +139,17 @@ export function tooltipEffectiveQuality(
     : def.quality;
 }
 
+// A ranked item's localized base name is independent of player-chosen names.
+export function instanceBaseName(
+  def: ItemDef,
+  instance: ItemInstancePayload | null | undefined,
+  defName: string,
+): string {
+  return isBandOfTranscendence(def.id, instance)
+    ? t('hudChrome.itemTooltip.bandOfTranscendence')
+    : defName;
+}
+
 /** The tooltip TITLE block (Masterwrought phase 13). A promoted copy's
  *  player-chosen name becomes the title, colored by the EFFECTIVE quality
  *  (legendary orange for a promoted copy), with the def's own localized name
@@ -150,6 +163,7 @@ export function instanceTitleHtml(
   instance: ItemInstancePayload | undefined,
   defName: string,
 ): string {
+  defName = instanceBaseName(def, instance, defName);
   const color = itemNameColor({ kind: def.kind, quality: tooltipEffectiveQuality(def, instance) });
   if (instance?.name === undefined) {
     return `<div class="tt-title" style="color:${color}">${esc(defName)}</div>`;
@@ -174,9 +188,11 @@ export function instanceBindingLines(
   instance?: ItemInstancePayload,
   kind?: ItemDef['kind'],
 ): string {
-  // A Riftbound band is owner-bound personal reward gear, not a commission:
-  // its own Soulbound line (rift_band_tooltip.ts) states the bind.
-  if (!instance || instance.rift || !isCommissionEligibleKind(kind)) return '';
+  // A Riftbound band (legacy rift or Riftforged riftBand) is owner-bound
+  // personal reward gear, not a commission: its own bind line states it.
+  if (!instance || instance.rift || instance.riftBand || !isCommissionEligibleKind(kind)) {
+    return '';
+  }
   if (instance.boundTo !== undefined) {
     return `<div class="tt-sub" style="color:var(--gold)">${esc(t('hudChrome.crafting.commissionBound'))}</div>`;
   }
@@ -243,7 +259,7 @@ export function instanceLockLine(instance?: ItemInstancePayload): string {
 export function instanceBadgeLines(instance?: ItemInstancePayload): string {
   if (!instance) return '';
   let html = lootQualityTooltipLine(instance);
-  if (instance.rolled?.masterwork) {
+  if (instance.rolled?.masterwork || instance.riftBand?.masterwork) {
     html += `<div class="tt-sub tt-masterwork-seal" style="color:var(--gold)"><img class="tt-masterwork-seal-icon" src="${MASTERWORK_SEAL_IMAGE_URL}" alt="" aria-hidden="true" draggable="false"><span>${esc(t('hudChrome.crafting.masterworkSeal'))}</span></div>`;
   }
   if (instance.perfected === true) {

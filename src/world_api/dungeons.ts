@@ -1,3 +1,4 @@
+import type { RiftBossKitView } from '../sim/rift/rift_boss_kit/types';
 import type { DungeonDifficulty } from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
 
@@ -46,6 +47,11 @@ export interface RiftBossDeathZoneView {
   remaining: number;
   total: number;
 }
+
+export type {
+  RiftBossKitView,
+  RiftKitEffectView,
+} from '../sim/rift/rift_boss_kit/types';
 
 /** One authoritative Buried Hoard boss telegraph on the local player's floor. */
 export interface HoardBossCueView {
@@ -147,6 +153,10 @@ export interface IWorldDungeons {
   // Live Buried Hoard boss telegraphs on the current floor. This stateful seam
   // keeps actionable warnings correct after reconnects and late interest entry.
   hoardBossCues(): HoardBossCueView[];
+  // The live ranked-rift boss kit fight on the viewer's floor (Tholaris,
+  // Ixavor, Krellun, Durgan; sim/rift/rift_boss_kit/), or null. Online it
+  // mirrors the personal riftBossKit event and counts timers down locally.
+  riftBossKit(): RiftBossKitView | null;
   // Milliseconds remaining before the current rift's backing world event stops
   // admitting new parties (see closeNaturalRiftPortal in sim/rift/portals.ts: an
   // already in-progress run plays out past this deadline, only the overworld

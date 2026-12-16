@@ -90,14 +90,19 @@ describe('item_name_color: quality path for non-quest', () => {
 
 describe('item_name_color: consumer source pins', () => {
   it('chat item links and tooltip titles route through itemNameColor', () => {
-    const hudSrc = readFileSync(path.join(__dirname, '../src/ui/hud.ts'), 'utf8').replace(
-      /^\s*\/\/.*$/gm,
-      '',
+    // The chat link painter moved out of hud.ts into the chat link body module.
+    const linkSrc = readFileSync(
+      path.join(__dirname, '../src/ui/hud/chat/chat_link_body.ts'),
+      'utf8',
+    ).replace(/^\s*\/\/.*$/gm, '');
+    expect(linkSrc).toContain("from '../../item_name_color'");
+    // The name color follows the copy's effective quality (a legendary-rolled
+    // copy links in legendary color), still through itemNameColor.
+    expect(linkSrc).toMatch(
+      /color: itemNameColor\(\{ kind: item\.kind, quality: tooltipEffectiveQuality\(item, instance\) \}\)/,
     );
-    expect(hudSrc).toContain("from './item_name_color'");
-    expect(hudSrc).toContain('itemNameColor(item)');
     // Chat link must not re-inline QUALITY_COLOR for the name color.
-    expect(hudSrc).not.toMatch(/link\.style\.color\s*=\s*QUALITY_COLOR\[item\.quality/);
+    expect(linkSrc).not.toContain('QUALITY_COLOR');
   });
 
   it('loot roll need/greed, watch, and master name colors use itemNameColor', () => {

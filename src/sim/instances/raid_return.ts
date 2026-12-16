@@ -49,6 +49,15 @@ export function durableMemberKey(ctx: SimContext, entityId: number): string {
   return characterId === undefined ? `entity:${entityId}` : `character:${characterId}`;
 }
 
+// Did THIS claim's own final-boss kill stamp this player's lockout (they are
+// on its clearedBy roster, or hold its durable return key across a relog)?
+// Such a player is no locked-out helper in the rest of the run: trash or an
+// add that dies after the final boss still pays the group that walked in
+// fresh (loot/locked_helper_loot.ts splitLootHelpers).
+export function earnedClaimLockout(ctx: SimContext, inst: InstanceSlot, entityId: number): boolean {
+  return inst.clearedBy.has(entityId) || inst.raidReturnKeys.has(durableMemberKey(ctx, entityId));
+}
+
 // Is the claimed instance's final boss still up? Difficulty-agnostic (the
 // tuning table names the final boss for both difficulties). Gates the
 // locked-player door rules in enterDungeon: a cleared run (boss down, or its

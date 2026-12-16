@@ -67,6 +67,7 @@ import {
   noticeWorldPvpBountyLapsed,
 } from './world_pvp_bounty';
 import { worldPvpBountyHolderMultiplier, worldPvpKillHonorPool } from './world_pvp_bounty_rules';
+import { isInWorldPvpFight } from './world_pvp_engaged';
 import {
   loadWorldPvpPayouts,
   payDueWorldPvpPayouts,
@@ -92,6 +93,7 @@ import {
   worldPvpPairMultiplier,
   worldPvpSplit,
   worldPvpStake,
+  worldPvpStealthExposed,
   worldPvpVictimIsGrey,
 } from './world_pvp_rules';
 import { placeWorldPvpSpoils, sweepWorldPvpSpoils, worldPvpSpoilsLine } from './world_pvp_spoils';
@@ -598,6 +600,32 @@ export function isWorldPvpHostile(ctx: SimContext, attacker: Entity, target: Ent
   return worldPvpPairHostile(attacker, target, sameParty, zoneA, zoneB);
 }
 
+/**
+ * Must a stealthed player be hidden from this viewer because the open world
+ * could make them enemies at will? The server's observation rule asks it for a
+ * viewer who is NOT hostile right now (a hostile one never sees a stealther at
+ * all): an unflagged stranger beside a flagged rogue could raise the flag
+ * instantly, and a stranger outside a free-for-all zone could step in, so
+ * letting either one see the rogue turns dropping the flag into a scouting
+ * tool (see, re-flag, strike where the rogue stood). Party and raid members
+ * are never enemies and keep seeing their own. Outside the open world's rules
+ * (a live battleground or arena, the jail, a realm with World PvP off) the
+ * answer is false and the ordinary detection rule stands. Reads the
+ * stealther's ground live, like the hostility arm. Draws no rng.
+ */
+export function worldPvpConcealsStealthFrom(
+  ctx: SimContext,
+  viewer: Entity,
+  stealthed: Entity,
+): boolean {
+  if (viewer.kind !== 'player' || stealthed.kind !== 'player') return false;
+  if (viewer.id === stealthed.id || ctx.worldPvpDisabled) return false;
+  if (viewer.jailed || stealthed.jailed) return false;
+  if (inInstancedPvp(ctx, viewer.id) || inInstancedPvp(ctx, stealthed.id)) return false;
+  if (inSameParty(ctx, viewer.id, stealthed.id)) return false;
+  return worldPvpStealthExposed(stealthed, worldPvpZonePolicyAt(stealthed.pos.x, stealthed.pos.z));
+}
+
 function controllerOf(ctx: SimContext, source: Entity | null): Entity | null {
   if (!source) return null;
   if (source.kind === 'player') return source;
@@ -623,21 +651,6 @@ function noteRecent(
   for (const [pid, at] of roster) {
     if (now - at > WORLD_PVP_ASSIST_WINDOW) roster.delete(pid);
   }
-}
-
-/** Is this player in a world fight right now: hit by an enemy inside the
- *  window, or the one doing the hitting? Bounded by the rosters of the
- *  players trading blows in the last window. */
-function isEngagedInWorldPvp(ctx: SimContext, e: Entity): boolean {
-  const books = ctx.worldPvpBooks;
-  const fresh = (at: number) => ctx.time - at <= WORLD_PVP_ASSIST_WINDOW;
-  const hits = books.recentDamage.get(e.id);
-  if (hits) for (const at of hits.values()) if (fresh(at)) return true;
-  for (const roster of books.recentDamage.values()) {
-    const at = roster.get(e.id);
-    if (at !== undefined && fresh(at)) return true;
-  }
-  return false;
 }
 
 /**
@@ -709,7 +722,7 @@ export function worldPvpOnPlayerAided(ctx: SimContext, target: Entity, source: E
   )
     return;
   if (!helper.pvpFlag) {
-    if (inInstancedPvp(ctx, target.id) || !isEngagedInWorldPvp(ctx, target)) return;
+    if (inInstancedPvp(ctx, target.id) || !isInWorldPvpFight(ctx, target)) return;
     const meta = autoRaiseTarget(ctx, helper);
     if (!meta) return;
     raiseFlag(ctx, helper, meta, WORLD_PVP_AIDED_LINE);

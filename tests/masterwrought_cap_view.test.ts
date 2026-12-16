@@ -91,6 +91,14 @@ describe('equivalence with the sim equip rule (the drift pin)', () => {
 });
 
 describe('masterwroughtTooltipLines (the tooltip rows the hud renders)', () => {
+  it('shows no legendary-limit row while the sub-cap equals the equip cap', () => {
+    // Two legends fit the two-piece cap (the Crucible Perfecting retune), so
+    // a limit row on a legendary hover would only restate the family count.
+    const keys = masterwroughtTooltipLines({}, ITEMS, 'legendary').map((l) => l.key);
+    expect(keys).toEqual(['hudChrome.itemMasterwrought']);
+    expect(keys).not.toContain('hudChrome.masterwrought.tooltipLegendaryLimit');
+  });
+
   it('always leads with the counted-family line carrying the formatted cap', () => {
     const lines = masterwroughtTooltipLines({}, ITEMS);
     expect(lines[0]).toEqual({

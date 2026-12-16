@@ -1484,6 +1484,12 @@ describe('masterwrought Phase 11h: what it did NOT touch', () => {
     // content/faction_vendors.ts: ALL_RECIPES alone, upward, no apex row.
     // The Crucible integration adds eleven three-slot collections and one
     // quest hammer, not provisioning rows. Preserve the old universe separately.
+    // Then 181 (and 215 in all) for the Riftforged Band rows
+    // (src/sim/content/rift/band_recipes.ts): six rows appended to
+    // ALL_RECIPES (the Jewelcrafting Band Frame and Bezel Clasp, the three
+    // Inscription Rift Settings, the Enchanting Releasing Sigil), each with a
+    // NEW output item id authored in content/rift/band_items.ts:
+    // ALL_RECIPES alone, upward, no apex row.
     expect(CRUCIBLE_COLLECTION_RECIPES).toHaveLength(33);
     expect(FORGEBREAKER_RECIPES.map((recipe) => recipe.id)).toEqual([
       'recipe_varkhul_forgebreaker',
@@ -1493,8 +1499,8 @@ describe('masterwrought Phase 11h: what it did NOT touch', () => {
         (recipe) =>
           !CRUCIBLE_COLLECTION_RECIPES.includes(recipe) && !FORGEBREAKER_RECIPES.includes(recipe),
       ),
-    ).toHaveLength(175);
-    expect(ALL_RECIPES).toHaveLength(209);
+    ).toHaveLength(181);
+    expect(ALL_RECIPES).toHaveLength(215);
     for (const row of APEX_ROWS) {
       expect(requireRecipe(row.id).skillReq, `${row.id} rung`).toBe(row.rung);
     }

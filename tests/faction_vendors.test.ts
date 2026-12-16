@@ -18,12 +18,14 @@ import { FIVE_MAN_WEAPON_RATING } from '../src/sim/content/heroic_loot';
 import { ITEMS, NPCS } from '../src/sim/data';
 import {
   FACTION_IDS,
+  type FactionId,
   freshFactionReputation,
   STANDING_THRESHOLDS,
   STANDING_TIERS,
 } from '../src/sim/factions';
 import { meetsLevelRequirement, requiredLevelFor } from '../src/sim/item_level_req';
 import { Sim } from '../src/sim/sim';
+import { vendorCountForced } from '../src/sim/vendor_buy_stack';
 import { buildVendorView } from '../src/ui/hud/vendor/vendor_view';
 
 const LADDER_TIERS = ['recognized', 'trusted', 'proven', 'vanguard', 'champion'] as const;
@@ -235,6 +237,34 @@ describe('Faction Vendors & Reroll NPC content', () => {
     const nonFaction = resolveFactionVendorRowGate('linen_cloth', factions);
     expect(nonFaction.locked).toBe(false);
     expect(nonFaction.requirement).toBeUndefined();
+  });
+
+  it("discounts Cartographer's Ink by the selling faction's standing, and nothing else", () => {
+    const priceAt = (standing: number, itemId = 'cartographers_ink') =>
+      resolveFactionVendorRowGate(
+        itemId,
+        { ...freshFactionReputation(), automatons: standing },
+        'automatons',
+      ).currencyCost;
+    const { proven, vanguard, champion } = STANDING_THRESHOLDS;
+    expect(priceAt(STANDING_THRESHOLDS.recognized)).toBe(60);
+    expect([priceAt(proven - 1), priceAt(proven)]).toEqual([60, 50]);
+    expect([priceAt(vanguard - 1), priceAt(vanguard)]).toEqual([50, 40]);
+    expect([priceAt(champion - 1), priceAt(champion)]).toEqual([40, 30]);
+    expect(priceAt(champion, 'allied_hearthstone')).toBe(100);
+    expect(priceAt(champion, 'allied_vanguard_duffel')).toBe(120);
+  });
+
+  it('does not carry an ink discount to a quartermaster whose standing is lower', () => {
+    const { champion, proven } = STANDING_THRESHOLDS;
+    const factions = { rift_watch: champion, church_order: proven, automatons: 0 };
+    const sellers = ['rift_watch', 'church_order', 'automatons', undefined] as const;
+    const at = (seller?: FactionId) =>
+      resolveFactionVendorRowGate('cartographers_ink', factions, seller);
+    // The best standing (Champion) still unlocks the row at every quartermaster ...
+    expect(sellers.map((seller) => at(seller).locked)).toEqual([false, false, false, false]);
+    // ... but each prices it off its own standing, and no seller means full price.
+    expect(sellers.map((seller) => at(seller).currencyCost)).toEqual([30, 50, 60, 60]);
   });
 });
 
@@ -535,6 +565,152 @@ describe('Faction vendor purchase authoritative simulation & UI', () => {
     expect(sim.countItem('reins_avian_strider', pid)).toBe(1);
     expect(meta.factionCurrencies.rift_watch).toBe(50);
     expect(meta.copper).toBe(2_500_000);
+  });
+
+  it('a count or bulk request on a marks row buys exactly one copy for one mark cost', () => {
+    // The marks debit is per purchase, never multiplied, so a marks row must
+    // stay force-1 on the count path the way the vendor window already shows
+    // it (no 5x/10x/custom control). Before the fix a crafted { count: 3 } on
+    // a non-soulbound row (the formulas, the unique toys) granted three copies
+    // for a single charge. The allied hearthstone (no faction of its own) is
+    // the same hole, charged in the selling quartermaster's marks.
+    const sim = new Sim({ seed: 780, playerClass: 'warrior', autoEquip: false });
+    const pid = sim.playerId;
+    const meta = sim.meta(pid);
+    if (!meta) throw new Error('fixture player missing');
+    meta.factions.rift_watch = 13_000; // Vanguard, so the allied hearthstone opens
+    meta.factionCurrencies.rift_watch = 1_000;
+    const qm = [...sim.entities.values()].find(
+      (e) => e.templateId === 'npc_rift_watch_quartermaster',
+    );
+    if (!qm) throw new Error('quartermaster missing');
+    sim.player.pos.x = qm.pos.x;
+    sim.player.pos.z = qm.pos.z;
+
+    const cases: Array<[string, { count?: number; bulk?: boolean }]> = [
+      ['formula_riftwalkers_grace', { count: 3 }],
+      ['rift_feather_glider', { count: 3 }],
+      ['allied_hearthstone', { count: 3 }],
+      // A guard, not the regression: no shipped marks row has a coin price,
+      // so bulk already fell to the count path here; it must stay one copy.
+      ['formula_enchant_feet_shadowstride', { bulk: true }],
+    ];
+    for (const [id, opts] of cases) {
+      expect(ITEMS[id].soulbound, `${id} is transferable`).toBeFalsy();
+      const before = meta.factionCurrencies.rift_watch;
+      sim.buyItem(qm.id, id, opts);
+      expect(sim.countItem(id, pid), id).toBe(1);
+      expect(before - meta.factionCurrencies.rift_watch, id).toBe(
+        FACTION_VENDOR_GATES[id].currencyCost,
+      );
+    }
+
+    // The sim and the vendor window agree on every marks row: the shared
+    // force-1 predicate pins it, and (a standing guard, already true before
+    // the fix) the view offers no fixed multiple and no custom prompt.
+    for (const [id, gate] of Object.entries(FACTION_VENDOR_GATES)) {
+      if (gate.currencyCost <= 0) continue;
+      expect(vendorCountForced(ITEMS[id]), id).toBe(true);
+    }
+    for (const multiple of [5, 'custom'] as const) {
+      const view = buildVendorView(
+        ['formula_riftwalkers_grace', 'rift_feather_glider'],
+        [],
+        ITEMS,
+        {
+          copper: 0,
+          honor: 0,
+          gatheringProficiency: { mining: 0, logging: 0, herbalism: 0 },
+          factions: meta.factions,
+          factionCurrencies: meta.factionCurrencies,
+        },
+        multiple,
+      );
+      expect(view.goods).toHaveLength(2);
+      for (const row of view.goods) {
+        expect(row.countBuy, row.itemId).toBeUndefined();
+        expect(row.customBuy, row.itemId).toBeUndefined();
+        expect(row.bulkQuantity, row.itemId).toBeUndefined();
+      }
+    }
+  });
+
+  it('the bulk verb never multiplies a marks row, even one that also carries a coin price', () => {
+    // No shipped marks row has a coin price, so bulk cannot reach one today;
+    // this pins the guard for the day one does (coin multiplied per unit,
+    // marks debited once would be the same undercharge on the bulk axis).
+    const def = ITEMS.formula_riftwalkers_grace;
+    const saved = { buyValue: def.buyValue, stackSize: def.stackSize };
+    def.buyValue = 10;
+    def.stackSize = 20;
+    try {
+      const sim = new Sim({ seed: 781, playerClass: 'warrior', autoEquip: false });
+      const pid = sim.playerId;
+      const meta = sim.meta(pid);
+      if (!meta) throw new Error('fixture player missing');
+      meta.copper = 100_000;
+      meta.factions.rift_watch = 7_000;
+      meta.factionCurrencies.rift_watch = 500;
+      const qm = [...sim.entities.values()].find(
+        (e) => e.templateId === 'npc_rift_watch_quartermaster',
+      );
+      if (!qm) throw new Error('quartermaster missing');
+      sim.player.pos.x = qm.pos.x;
+      sim.player.pos.z = qm.pos.z;
+      sim.buyItem(qm.id, def.id, { bulk: true });
+      expect(sim.countItem(def.id, pid)).toBe(1);
+      expect(meta.copper).toBe(100_000 - 10);
+      expect(meta.factionCurrencies.rift_watch).toBe(500 - 50);
+    } finally {
+      def.buyValue = saved.buyValue;
+      if (saved.stackSize === undefined) delete def.stackSize;
+      else def.stackSize = saved.stackSize;
+    }
+  });
+
+  it('charges the ink price it shows, discounted only by the selling vendor standing', () => {
+    const sim = new Sim({ seed: 781, playerClass: 'warrior', autoEquip: false });
+    const meta = sim.meta(sim.playerId);
+    if (!meta) throw new Error('fixture player missing');
+    const qm = [...sim.entities.values()].find(
+      (e) => e.templateId === 'npc_church_order_quartermaster',
+    );
+    if (!qm) throw new Error('fixture vendor missing');
+    sim.player.pos.x = qm.pos.x;
+    sim.player.pos.z = qm.pos.z;
+    // Champion with another faction than the one selling: unlocked, but full price.
+    meta.factions.rift_watch = STANDING_THRESHOLDS.champion;
+    meta.factionCurrencies.rift_watch = 500;
+    meta.factionCurrencies.church_order = 59;
+    const shown = () =>
+      buildVendorView(['cartographers_ink'], [], ITEMS, {
+        copper: 0,
+        honor: 0,
+        gatheringProficiency: { mining: 0, logging: 0, herbalism: 0 },
+        factions: meta.factions,
+        factionCurrencies: meta.factionCurrencies,
+        vendorFactionId: 'church_order',
+      }).goods[0];
+    expect(shown().price.factionMarks).toEqual({ factionId: 'church_order', amount: 60 });
+    expect(shown().affordable).toBe(false);
+    sim.drainEvents();
+    sim.buyItem(qm.id, 'cartographers_ink');
+    expect(sim.countItem('cartographers_ink')).toBe(0);
+    expect(sim.drainEvents().flatMap((e) => (e.type === 'error' ? [e.text] : []))[0]).toContain(
+      'You need 60 ',
+    );
+    // Champion with the selling faction itself: the discounted price, shown and charged.
+    meta.factions.church_order = STANDING_THRESHOLDS.champion;
+    meta.factionCurrencies.church_order = 29;
+    expect(shown().price.factionMarks).toEqual({ factionId: 'church_order', amount: 30 });
+    expect(shown().affordable).toBe(false);
+    sim.buyItem(qm.id, 'cartographers_ink');
+    expect(sim.countItem('cartographers_ink')).toBe(0);
+    meta.factionCurrencies.church_order = 30;
+    expect(shown().affordable).toBe(true);
+    sim.buyItem(qm.id, 'cartographers_ink');
+    expect(sim.countItem('cartographers_ink')).toBe(1);
+    expect(meta.factionCurrencies).toMatchObject({ church_order: 0, rift_watch: 500 });
   });
 
   it('a bought formula teaches its enchant once the buyer holds Enchanting 100', () => {

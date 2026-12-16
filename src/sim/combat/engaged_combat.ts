@@ -41,6 +41,7 @@ import type { SimContext } from '../sim_context';
 import { beyondThreatRange, dropThreat, THREAT_DROP_RANGE } from '../threat';
 import type { Entity, MobTemplate } from '../types';
 import { dist2d } from '../types';
+import { clearInactiveEcho } from './voidsong';
 
 // A pet only keeps its OWNER flagged in combat while it is actively trading blows
 // (its combatTimer resets to 0 on every hit dealt/taken). A pet that merely holds a
@@ -209,4 +210,10 @@ export function collectEngagedPids(ctx: SimContext, out: Set<number>): void {
  */
 export function isHeldInCombat(ctx: SimContext, playerId: number): boolean {
   return ctx.engagedPids.has(playerId);
+}
+
+export function updatePlayerCombatFlag(ctx: SimContext, player: Entity): void {
+  const wasInCombat = player.inCombat;
+  player.inCombat = ctx.engagedPids.has(player.id) || player.combatTimer < 5;
+  if (wasInCombat && !player.inCombat) clearInactiveEcho(ctx, player);
 }

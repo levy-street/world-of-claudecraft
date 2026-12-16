@@ -2,6 +2,11 @@ import type { TreasureMapRarity } from '../sim/content/treasure_maps';
 import type { FactionId } from '../sim/factions';
 import { freshFactionCurrencies, freshFactionReputation } from '../sim/factions';
 import { sanitizeHeroicMarks } from '../sim/heroic_marks';
+import {
+  type TreasureMapFocusWire,
+  type TreasureMapStatus,
+  treasureMapStatusAt,
+} from '../sim/treasure_map_focus';
 import type {
   CannonActionId,
   CannonPoint,
@@ -12,10 +17,11 @@ import type {
 } from '../sim/types';
 import type { ActivityChoice } from '../sim/world_quest_activity';
 import type { NearbyWorldQuestTrace } from '../sim/world_quest_trace_public';
-import type { DungeonRunView, HoardBossCueView } from '../world_api/dungeons';
+import type { DungeonRunView, HoardBossCueView, RiftBossKitView } from '../world_api/dungeons';
 import { nextDungeonRun } from './dungeon_run_wire';
 import { HoardBossCueMirror } from './hoard_boss_cue_mirror';
 import { applyQuestSelfWire } from './quest_snapshot_wire';
+import { RiftBossKitMirror } from './rift_boss_kit_mirror';
 import { decodeVehicleSession } from './vehicle_session_wire';
 import { decodeActiveWorldBossIds } from './world_boss_snapshot_wire';
 import { fetchWorldQuestLeaderboard } from './world_quest_leaderboard_wire';
@@ -66,6 +72,9 @@ export class QuestWorldWireState {
   clueHunt: Readonly<{ huntId: string; step: number }> | null = null;
   /** The read treasure map mirrored from the `tmap` self key (null when none). */
   treasureMap: Readonly<{ rarity: TreasureMapRarity; siteId: string }> | null = null;
+  /** The switch, rest and open-hoard deadlines and the set-aside dig sites
+   *  mirrored from the `tmapf` self key (null when there is nothing to tell). */
+  treasureMapFocusWire: Readonly<TreasureMapFocusWire> | null = null;
   /** The group dungeon run the player stands in, mirrored from the `dgrun`
    *  self key (null outside one); the same object until the run changes. */
   dungeonRun: DungeonRunView | null = null;
@@ -74,6 +83,8 @@ export class QuestWorldWireState {
   /** Client clock mirror of the authoritative Buried Hoard boss telegraphs;
    *  the host feeds it every routed event (ClientWorld's event loop). */
   protected readonly hoardBossCueMirror = new HoardBossCueMirror(() => performance.now());
+  /** Client clock mirror of the ranked-rift boss kit fight (riftBossKit events). */
+  protected readonly riftBossKitMirror = new RiftBossKitMirror(() => performance.now());
   private activeWorldBossIds = new Set<string>();
   private questWorldTransport: ((command: QuestWorldCommand) => void) | null = null;
   /** A release was already requested for the undecodable session on the wire. */
@@ -95,6 +106,10 @@ export class QuestWorldWireState {
 
   hoardBossCues(): HoardBossCueView[] {
     return this.hoardBossCueMirror?.views() ?? [];
+  }
+
+  riftBossKit(): RiftBossKitView | null {
+    return this.riftBossKitMirror?.current() ?? null;
   }
 
   worldQuestLeaderboard(board: string, page = 0, pageSize?: number, viewer?: string) {
@@ -193,6 +208,11 @@ export class QuestWorldWireState {
     this.sendQuestWorldCommand({ cmd: 'world_quest_start', quest: questId, difficulty });
   }
 
+  /** Deadlines are on the server's wall clock, like the raid lockouts'. */
+  treasureMapStatus(): TreasureMapStatus {
+    return treasureMapStatusAt(this.treasureMapFocusWire, Date.now());
+  }
+
   abandonClueHunt(): void {
     this.sendQuestWorldCommand({ cmd: 'clue_hunt_abandon' });
   }
@@ -255,6 +275,7 @@ export class QuestWorldWireState {
     this.weeklyQuestResetAtMs = 0;
     this.clueHunt = null;
     this.treasureMap = null;
+    this.treasureMapFocusWire = null;
     this.dungeonRun = null;
     this.alliedHearthstoneAttunement = null;
     this.heroicMarks = 0;

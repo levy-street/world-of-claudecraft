@@ -61,12 +61,20 @@ describe('the peer-typed chat-link guards (the remote-reachable arm)', () => {
   // tested in known_item.test.ts, so what is pinned here is that BOTH hud
   // sinks (the interactive span and the 3D-bubble plain text) resolve
   // through it rather than a bare table read.
+  // Both sinks moved to src/ui/hud/chat/chat_link_body.ts with the exact-copy
+  // chat links; the hud keeps a thin delegate, so the pin follows the bodies.
   it('the interactive link and the plain-text form both read through the predicate', () => {
-    const linkBody = HUD.slice(HUD.indexOf('private appendChatItemLink('));
+    const LINKS = stripComments(
+      readFileSync(resolve(process.cwd(), 'src/ui/hud/chat/chat_link_body.ts'), 'utf8'),
+    );
+    const linkBody = LINKS.slice(LINKS.indexOf('export function appendChatItemLink('));
     expect(linkBody.slice(0, 400)).toContain('knownItemDef(ITEMS, itemId)');
-    const plainBody = HUD.slice(HUD.indexOf('private chatLinkPlainText('));
+    const questBody = LINKS.slice(LINKS.indexOf('function appendQuestLink('));
+    expect(questBody.slice(0, 400)).toContain('ownEntry(QUESTS, questId)');
+    const plainBody = LINKS.slice(LINKS.indexOf('export function chatLinkPlainText('));
     expect(plainBody.slice(0, 500)).toContain('knownItemDef(ITEMS, s.itemId)');
     expect(plainBody.slice(0, 500)).toContain('ownEntry(QUESTS, s.questId)');
+    expect(HUD).toContain('appendChatItemLink(this.chatLinkDeps, parent, id, copy)');
   });
 });
 

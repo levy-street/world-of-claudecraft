@@ -75,9 +75,19 @@ import {
 } from './meters_settings';
 import { buildTimelineRows, EncounterTimeline } from './meters_timeline';
 import { PartyPidsCache } from './party_pids_core';
+import { riftBossAliasDisplayName, riftBossAliasNameFor } from './rift_boss_alias_name';
 import type { SimpleMenuItem } from './simple_context_menu';
 import { specIconUrl } from './spec_icon_art';
 import { resolveThreatSubject, resolveThreatValues } from './threat_subject_core';
+
+/** An encounter's main mob by template, except a ranked-rift boss, which the fight
+ *  recorded under its rift-only alias (rift_boss_alias_name.ts). */
+function encounterMobName(templateId: string, recordedName: string): string {
+  return (
+    riftBossAliasNameFor(templateId, recordedName) ??
+    tEntity({ kind: 'mob', id: templateId, field: 'name' })
+  );
+}
 
 const ENCOUNTER_END_SECONDS = 5;
 const HISTORY_CAP = 8;
@@ -1538,7 +1548,7 @@ export class MetersPanel {
         : t('hud.meters.current');
     if (currentEnc && currentEnc.tallies.size > 0) {
       const name = currentEnc.mainMobTemplateId
-        ? tEntity({ kind: 'mob', id: currentEnc.mainMobTemplateId, field: 'name' })
+        ? encounterMobName(currentEnc.mainMobTemplateId, currentEnc.mainMobName)
         : currentEnc.mainMobName || currentEnc.label;
       currentLabel += ` (${name}, ${fmtDuration(currentEnc.duration)})`;
     }
@@ -1551,7 +1561,7 @@ export class MetersPanel {
       const idx = i + 1;
       const enc = h[i];
       const name = enc.mainMobTemplateId
-        ? tEntity({ kind: 'mob', id: enc.mainMobTemplateId, field: 'name' })
+        ? encounterMobName(enc.mainMobTemplateId, enc.mainMobName)
         : enc.mainMobName || enc.label;
       const baseLabel = `${t('hud.meters.fightIndex', { index: idx })}: ${name} (${fmtDuration(enc.duration)})`;
       items.push({
@@ -2061,15 +2071,16 @@ export class MetersPanel {
     const { mob, liveThreat, frozen } = this.threatSubject(enc, petsByOwner);
     const aggroPid = mob && !mob.dead ? mob.aggroTargetId : null;
     const subjectName = mob
-      ? tEntity({ kind: 'mob', id: mob.templateId, field: 'name' })
+      ? (riftBossAliasDisplayName(mob) ??
+        tEntity({ kind: 'mob', id: mob.templateId, field: 'name' }))
       : enc.mainMobTemplateId
-        ? tEntity({ kind: 'mob', id: enc.mainMobTemplateId, field: 'name' })
+        ? encounterMobName(enc.mainMobTemplateId, enc.mainMobName)
         : enc.mainMobName;
     const encounterLabel =
       enc.label === 'Combat' || enc.label === 'All (session)'
         ? viewName
         : enc.mainMobTemplateId
-          ? tEntity({ kind: 'mob', id: enc.mainMobTemplateId, field: 'name' })
+          ? encounterMobName(enc.mainMobTemplateId, enc.mainMobName)
           : enc.mainMobName || enc.label; // PvP segments carry the opponent's name as the label
     // Say plainly when the bars are the damage fallback rather than hate: the
     // numbers are honest, but under a "Threat" heading they read as hate and a

@@ -203,7 +203,8 @@ describe('boss corpse hold through handleDeath', () => {
     placePlayer(internals, pid, RIFT_POS);
     const boss = spawnAndKill(sim, internals, pid, 'rift_boss_frost', RIFT_POS);
     // The Walla-two shape: one ring, personal to one member, left on the corpse
-    // while the party finishes up. addRiftProgressionLoot pushes exactly this.
+    // while the party finishes up (the personalFor shape any per-member
+    // corpse slot takes; the corpse hold keys off it, not off the item).
     boss.loot = { copper: 0, items: [{ itemId: RING_ID, count: 1, personalFor: [pid] }] };
     boss.lootable = true;
 

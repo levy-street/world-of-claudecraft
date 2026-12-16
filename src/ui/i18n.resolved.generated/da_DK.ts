@@ -11,6 +11,10 @@
 import type { EnTranslations } from '../i18n.catalog';
 
 export const da_DK: EnTranslations = {
+  "riftwalk": {
+    "name": "Riftvandring",
+    "description": "Kast Riftvandring for at vende tilbage til Kløftsmedjen på Vagteng på Fjernkysten. Behold båndet udrustet, og hold dig uden for kamp. 10 sek kast. 15 min nedkøling."
+  },
   "referralCards": {
     "title": "Henvis en ven",
     "subtitle": "På eventyr sammen. Fortjen jeres stempler.",
@@ -294,8 +298,8 @@ export const da_DK: EnTranslations = {
         "description": "Gå direkte ind i Nythraxis-arenaen."
       },
       "raidreset": {
-        "label": "Nulstil raidlåsning",
-        "description": "Ryd de aktuelle raidlåsninger."
+        "label": "Nulstil byttespærringer for raids",
+        "description": "Ryd de aktuelle byttespærringer for raids."
       },
       "bot": {
         "label": "Opret social bot",
@@ -524,7 +528,7 @@ export const da_DK: EnTranslations = {
       "delve": "Dybdeekspedition",
       "delveTravel": "Gå ind ved dybdeekspeditionens indgang. Vælg dit trin ved den lokale tavle; automatisk gruppesøgning er ikke tilgængelig.",
       "dungeonTravel": "Læs om kampene nedenfor, og vælg derefter en gruppe eller rejs til indgangen.",
-      "raidTravel": "Saml din raidgruppe, gennemgå kampene, og tjek din låsning, før I går ind.",
+      "raidTravel": "Saml din raidgruppe, gennemgå kampene, og tjek din byttespærring, før I går ind.",
       "soloTravel": "Et soloeventyr. Rejs til indgangen for at begynde.",
       "browseOnly": "Rejs til indgangen",
       "findGroup": "Find en gruppe",
@@ -851,7 +855,7 @@ export const da_DK: EnTranslations = {
       "seals": "Lygtesegl: {count}",
       "resetIn": "Nye kontrakter om {time}",
       "resetSoon": "Nye kontrakter ved næste ugentlige nulstilling",
-      "contractsIntro": "Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl går direkte til dine tasker, én gang om ugen.",
+      "contractsIntro": "Tre kontrakter om ugen, de samme for hver eventyrer i riget. Ingen underskrift nødvendig: gennemfør en, og dens segl udbetales direkte til dig, én gang om ugen.",
       "kinds": {
         "boss": "Dusør",
         "heroic": "Heroisk gennemførsel",
@@ -900,7 +904,7 @@ export const da_DK: EnTranslations = {
         "cardProgress": "{done}/{total} denne uge",
         "rewardLine": "Belønning: {reward}",
         "stamp": "Forseglet",
-        "sealsTip": "Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er bundet til dig."
+        "sealsTip": "Lygtesegl betales for Lygtehallens ugentlige kontrakter og bruges kun hos Garrick Holt, kvartermesteren. De er en valuta bundet til dig og fylder ikke i rygsækken."
       },
       "shop": {
         "stockLabel": "Garrick Holts varer",
@@ -990,6 +994,32 @@ export const da_DK: EnTranslations = {
       "promptStrikeLantern": "STØD MOD LYGTEN nu, {seconds}s",
       "promptLanternOut": "Lygten er slukket, {seconds}s: slå den med dit eget våben",
       "promptCloserEffigy": "Kom inden for halmformandens rækkevidde, {yards} yard væk"
+    },
+    "extraAction": {
+      "label": "Ekstra handling",
+      "tooltip": {
+        "rift_purify": "Kanalisér i {seconds} sek for at tømme din Afgrundskorruptions-bjælke, når du selv vil (den kræver mindst {purifyMin}). Den udvaskede korruption samler sig i en pøl, hvor du står, i {poolSec} sek og skader og korrumperer enhver i den, så vælg dit sted. Mens du kanaliserer, kan du ikke angribe eller kaste, og bevægelse eller at blive lammet bryder det. Bjælken fyldes af sig selv hele kampen, hurtigere i en pøl; når den er fuld, forbliver den fuld og brister inde i dig hvert {rupturePulse} sek, indtil du bruger Rens.",
+        "rift_heart_pass": "Kast det Frosne Hjerte til din valgte allierede inden for {passRange} yd, eller til den nærmeste allierede, hvis dit mål ikke er en. Er ingen allieret inden for rækkevidde, knuser det det nærmeste Frosne Ekko (begge brister), og er der heller intet ekko, slynger du det mod Kaelvyr: han lammes i {hurlStun} sek, tager {hurlPct}% af sit maksimale helbred i skade, og hjertet vender tilbage til dig {lodgeSec} sek senere. Det kan ikke kastes i de første {passLock} sek, efter det når dig. Hver aflevering gør det koldere for altid, og et hjerte, der holdes for længe, splintres over alle.",
+        "rift_bone_claw": "Kradser en rejst tilføjet fjende inden for {clawRange} yd (dit mål, ellers den nærmeste) for {clawPct}% af dens maksimale helbred. Med Ossenth som mål, eller ingen tilføjet fjende inden for rækkevidde, kradser den i stedet ham for {clawBossPct}% af hans maksimale helbred. {cooldown} sek nedkøling. Et skelets andre angreb gør ingen skade.",
+        "rift_bone_wall": "Rejs en mur af knogler omkring din valgte allierede inden for {wallRange} yd, eller den mest sårede: den absorberer skade svarende til {wallPct}% af den allieredes maksimale helbred i {wallSec} sek. {cooldown} sek nedkøling.",
+        "rift_bone_burst": "Knus dine egne knogler, og vend straks tilbage til din levende skikkelse, hvor som helst fra. Med Gravkalderen inden for {burstRange} yd gør bristet også {burstPct}% af hans maksimale helbred i skade; længere væk bryder det kun forbandelsen.",
+        "rift_heat_discharge": "Hæld al din Smedjehede ud over Opsynsmanden som ét udbrud af ild: ved fuld hede gør det omtrent {heatSec} sek af din egen skade, mindre ved lavere hede. Kræver mindst {heatMin} hede. Heden stiger, mens du kæmper, og lægger op til {heatPct}% til din skade; ved {heatMax} brænder den dig for {burnPct}% af dit maksimale helbred hvert sekund."
+      }
+    },
+    "boneForm": {
+      "title": "Skeletform",
+      "remaining": "Kødet vender tilbage om {seconds} sek"
+    },
+    "riftDuel": {
+      "countdown": "Kamp om {seconds}",
+      "fight": "Kæmp!",
+      "timer": "{seconds} sek",
+      "winner": "{name} vinder!",
+      "winnerYou": "Du vinder!",
+      "draw": "Uafgjort!",
+      "thrown": "Opgivet duel! Begge Ydmyget",
+      "hint": "Vind duellen eller gør mere skade end din rival på {seconds} sek, og bliv ved med at bruge dine evner: hvis en af jer står passiv, bliver I begge Ydmyget, og Durgan bliver stærkere. Vinderen får Mesterens Raseri. Begge heles {heal}%, når den slutter.",
+      "staminaAria": "{name}: {value} af {max} udholdenhed"
     },
     "vehicle": {
       "title": "Nordurets Kanon",
@@ -1947,7 +1977,8 @@ export const da_DK: EnTranslations = {
       "nextTipsTitle": "Hvad nu?",
       "nextTipQuestLog": "Åbn din questlog ({key}) for at finde den næste opgave i nærheden.",
       "nextTipMap": "Tjek verdenskortet ({key}) for at se, hvor quests venter.",
-      "nextTipSocial": "Åbn panelet Socialt ({key}) for at finde en gruppe til sværere kampe."
+      "nextTipSocial": "Åbn panelet Socialt ({key}) for at finde en gruppe til sværere kampe.",
+      "nextTipChat": "Tryk på {key} for at chatte. Start en besked med /p til din gruppe eller /general til Generelt."
     },
     "bootcamp": {
       "title": "De første skridt",
@@ -2234,7 +2265,7 @@ export const da_DK: EnTranslations = {
       "demoteTo": "Nedgrader {name} til {rank}"
     },
     "raidLockout": {
-      "title": "Raidlåse",
+      "title": "Byttespærringer i raids",
       "allReady": "Alle raids klar",
       "daysHours": "{d}d {h}t",
       "hoursMinutes": "{h}t {m}m",
@@ -2242,7 +2273,8 @@ export const da_DK: EnTranslations = {
       "lessThanMinute": "<1m",
       "lockedToast": "Du er låst til {raid}. Låses op om {time}.",
       "heroicName": "Heroisk {name}",
-      "heroicLocked": "Du er låst til Heroisk {name}."
+      "heroicLocked": "Du er låst til Heroisk {name}.",
+      "helperEntry": "Du har allerede denne turs byttespærring: du kan hjælpe og dele guldet, men du kaster ikke terninger om genstande."
     },
     "practiceDps": {
       "title": "Træningsdukke",
@@ -2543,6 +2575,9 @@ export const da_DK: EnTranslations = {
       "targetPrev": "Skift mål baglæns",
       "discord": "Discord",
       "bgFlag": "Flaghandling på slagmarken",
+      "extraAction": "Ekstra handlingsknap",
+      "extraAction2": "Ekstra handlingsknap 2",
+      "extraAction3": "Ekstra handlingsknap 3",
       "friendlyNameplates": "Slå navneskilte for allierede til/fra",
       "sheathe": "Gem/fremvis våben",
       "hideInterface": "Skjul grænseflade",
@@ -3616,12 +3651,23 @@ export const da_DK: EnTranslations = {
       "hint": "Find jorden som kortet viser, stå på X og brug kortet igen for at grave. Et begravet skattkammer åbner for dig og dit hold.",
       "upgradeNote": "At tegne det som et {rarity} kort tager {inks} Kartografs blæk (du holder {held}). Fraktionernes kvartermestre sælger det.",
       "upgradeMaxed": "Ingen kartograf kunne forbedre dette kort.",
+      "followed": "Du følger dette kort. Dets X ligger i {zone}.",
+      "setAside": "Du lagde dette kort til side. Dets X ligger stadig i {zone}.",
+      "switchWait": "Du kan skifte til et andet skattekort om {time}.",
+      "restWait": "Du skal hvile dig i {time}, før du tager på endnu en skattejagt.",
+      "hoardOpenRefusal": "Dit sidste begravede skattkammer er stadig åbent. Ryd det, eller vent {time} på, at det lukker, før du følger et andet kort.",
+      "openHoardWait": "Dit sidste begravede skattkammer er stadig åbent. Det lukker inden for {time}.",
       "inkPickerTitle": "Hvilket kort vil du bruge kartografblæk på?",
       "inkPickerHeld": "Du har {held} kartografblæk.",
       "inkPickerRead": "Følges: dens X ligger i {zone}. X'et bliver på sin plads.",
       "inkPickerUnread": "Ulæst ({count} i beholdning)",
+      "inkPickerSetAside": "Lagt til side ({count} i beholdning). Det omtegnede kort beholder ikke dette X.",
       "inkPickerCost": "Tegn om til {rarity}: {inks} blæk",
       "inkPickerCancel": "Annuller",
+      "inkMapGone": "Du har ikke længere det skattekort.",
+      "inkNoMapRead": "Læs først det skattekort, du vil tegne om.",
+      "inkMapMaxed": "Dette kort kan ikke forbedres yderligere.",
+      "inkShort": "At tegne dette kort om kræver {inks} {item}.",
       "rarity": {
         "common": "Almindelig",
         "rare": "Sjælden",
@@ -3637,6 +3683,7 @@ export const da_DK: EnTranslations = {
       "delveMark": "Dykkermærke",
       "wocToken": "WoC-mønt",
       "heroicMarkNote": "Heroiske fangehuse, brug hos den heroiske kvartermester",
+      "lanternSealNote": "Lygtehallens ugentlige kontrakter . brug hos laugets kvartermester",
       "honorNote": "Slagmarker, arenaen og verdensopgaver",
       "delveMarkNote": "Dykninger afsluttet",
       "wocTokenNote": "Knyttet pungs saldo",
@@ -3807,6 +3854,17 @@ export const da_DK: EnTranslations = {
     "tips": {
       "joinChannels": "Tip: skriv /join world eller /join lfg for at chatte med spillere på tværs af verdenen."
     },
+    "chatHints": {
+      "joinedParty": "Du har tilsluttet dig en gruppe. Start en besked med /p, eller brug chatfanen Gruppe, for at tale med din gruppe.",
+      "joinedGuild": "Du har tilsluttet dig et laug. Start en besked med /gu for at tale med dit laug.",
+      "firstSay": "Tip: almindelige beskeder går til Sig, som kun spillere i nærheden ser. Start med /general for at tale i Generelt eller /p for at tale med din gruppe. Skriv /channels for hele listen.",
+      "switched": "Taler nu i {channel}. Skriv /s for at gå tilbage til Sig.",
+      "switchedSay": "Taler nu i Sig (kun spillere i nærheden).",
+      "channelsTitle": "Chatkanaler: start en besked med kommandoen, eller vælg en chatfane.",
+      "channelsRow": "{channel}: {command}",
+      "channelsRowJoin": "{channel}: {join}, derefter {command}",
+      "cannotSwitch": "Du kan ikke tale i {channel}-chatten lige nu."
+    },
     "itemHeroicTag": "[HEROISK]",
     "itemHeroicLabel": "Heroisk",
     "itemSoulbound": "Sjælebundet",
@@ -3825,6 +3883,8 @@ export const da_DK: EnTranslations = {
       "bonusLine": "({pieces}) {bonus}"
     },
     "itemProc": {
+      "echoName": "Nådens ekko",
+      "echo": "{name} lagrer {percent}% af det helbred, du genskaber i kamp, op til {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv. Ubrugt helbredelse gemmes. Denne helbredelse kan hverken være kritisk eller udløse andre effekter. Lageret tømmes, når du forlader kamp, dør eller lægger stridskøllen fra dig.",
       "onMeleeHit": "Chance ved træffer ({chance}%): {effect}",
       "onSpellDamage": "Chance ved dine skadevoldende besværgelser ({chance}%): {effect}",
       "onHeal": "Chance ved dine helbredelser ({chance}%): {effect}",
@@ -4371,7 +4431,7 @@ export const da_DK: EnTranslations = {
       "resetSameDifficulty": "Skift fangekældersværhedsgrad, før du nulstiller disse instanser. Tomme instanser nulstilles automatisk efter 5 minutter.",
       "resetLoot": "Du kan ikke nulstille instanser, mens der stadig er bytte derinde.",
       "resetConfirmTitle": "Nulstil alle instanser?",
-      "resetConfirmBody": "Dette opgiver dine tomme instanser, så næste tur starter forfra på den valgte sværhedsgrad. Låsninger ændres ikke. Nogen, der stadig er inde, eller uhentet bytte forhindrer nulstillingen.",
+      "resetConfirmBody": "Dette opgiver dine tomme instanser, så næste tur starter forfra på den valgte sværhedsgrad. Byttespærringer ændres ikke. Nogen, der stadig er inde, eller uhentet bytte forhindrer nulstillingen.",
       "resetConfirm": "Nulstil instanser",
       "resetCooldown": "Instanser kan kun nulstilles én gang hvert 5. minut.",
       "resetAlreadyFresh": "Dine instanser er allerede nulstillet. Ingen har været inde i dem siden sidste nulstilling.",
@@ -4698,6 +4758,7 @@ export const da_DK: EnTranslations = {
       }
     },
     "auraEffect": {
+      "voidsong_echo": "Lagret helbredelse: {value} af {cap}. Hvert {interval}. sekund helbredes den i din gruppe eller dit raid, der har den laveste helbredsprocent inden for {range} yards. Det kan også være dig selv.",
       "gourdlight": {
         "thatchbound": "Gamle Halmgrin trækker i dine snore. Du kan ikke handle: du føres til din nærmeste allierede og slår vedkommende hvert {every}. sek. for {min} til {max} skade (op til {mult} gange så meget mod en allieret på niveau {level}). Slutter tidligt, når du tager skade svarende til {pct}% af dit maksimale helbred, eller når en allieret ophæver effekten (magi)."
       },
@@ -4723,6 +4784,21 @@ export const da_DK: EnTranslations = {
         "scoreWard": "Synger partituret: hun tager ingen skade, før det slutter. Træd på månefliserne i den rækkefølge, de lød, før verset slutter, for at bryde hendes stemme. Skift tur: efter en tone skal en anden spiller spille næste rigtige tone. En enlig overlevende kan afslutte alene. Hvis verset slutter først, giver Disharmoni {min} til {max} Frostskade ({heroicMin} til {heroicMax} på Heroisk) til alle i gården.",
         "brokenVoice": "Hendes stemme er brudt: hun tager {pct}% mere skade, indtil dette slutter.",
         "spentVoice": "Du kan ikke spille en ny måneflise, før en anden spiller spiller næste rigtige tone. At træde på en flise imens nulstiller ikke svaret og skader dig ikke. Kan ikke ophæves. Fjernes, når du er den eneste levende spiller i din instans, eller partituret slutter."
+      },
+      "riftKit": {
+        "corruption": "Når bjælken er fuld, brister den inde i dig og forbliver fuld, og den river i dig hvert {pulse} sek, indtil du bliver renset. Tryk på Rens på den ekstra handlingsknap, og stå stille i {channel} sek for at vaske den væk.",
+        "tether": "Lyn binder dig til et andet mål: du bevæger dig {pct}% langsommere. Kom mindst {yards} yd fra hinanden for at bryde båndet, ellers overbelastes det, når det slutter, og rammer jer begge.",
+        "champion": "Du vandt udfordringen: din skade mod rift-bossen er øget med {pct}%.",
+        "humbled": "Udfordringen blev opgivet: den skade, Durgan gør mod dig, er øget med {pct}% i {seconds} sek.",
+        "scorn": "En opgivet duel nærede hans foragt: al skade, Durgan gør, er øget med {pct}% resten af kampen. Hver opgivet duel lægger {per}% til, op til {max}%.",
+        "riftFury": "Riften nærer sin herre: al skade, den gør, er øget med {pct}%. Den får yderligere {per}% hvert {every} sek.",
+        "riftFuryMax": "Riften nærer sin herre: al skade, den gør, er øget med {pct}%, dens fulde styrke.",
+        "frozenHeart": "Et Frossent Hjerte afkøler dig hvert sekund. Giv det videre til en allieret inden for {range} yd med den ekstra handlingsknap (ikke i de første {lock} sek, efter det når dig). Holder du det længere end {hold} sek, splintres det over alle.",
+        "skeleton": "Du er knogler i {seconds} sek: dine besværgelser og angreb er væk, og kun knoglebjælken virker. Kløer de rejste tilføjede fjender, byg en mur om en allieret, eller brug Brist for at afslutte det med det samme hvor som helst fra (det rammer også Gravkalderen, når han er inden for rækkevidde).",
+        "skeletonDivide": "Din halvdel af rummet er knogler i {seconds} sek: kun du kan skade Gravskyggerne, og du kan ikke skade Gravkalderen. Kløer skyggerne, før halvdelene bytter, ellers heler hver tilbageværende skygge ham.",
+        "boneWall": "En mur af knogler absorberer den skade, du tager.",
+        "silkSnare": "Silke klæber til dig: du bevæger dig {pct}% langsommere i {seconds} sek. Zhyra springer på enhver, der rører hendes tråde, så træd forsigtigt over dem.",
+        "heat": "Smedjehede {heat} af {max}: din skade er øget med {pct}%. Udlad den med den ekstra handlingsknap. Ved {max} hede brænder den dig for {burn}% af dit maksimale helbred hvert sekund."
       },
       "bastion": {
         "brineColumn": "Rodfæstet i en søjle af havvand: du tager {min} til {max} naturskade hver {tick} sek. i op til {seconds} sek. Afbryd eller bedøv den tidevandsbundne akolyt for at bryde den.",
@@ -5182,6 +5258,7 @@ export const da_DK: EnTranslations = {
         "minimap": "Minikort",
         "stanceBar": "Stillingsbjælke",
         "shardpikeBar": "Skårpikelinje",
+        "extraAction": "Ekstra handlingsknap",
         "xpBar": "Erfaringsbjælke",
         "chat": "Chat",
         "actionBarGroup": "Handlingsbjælker",
@@ -5313,7 +5390,7 @@ export const da_DK: EnTranslations = {
       "title": "Kløftsmedjen",
       "subtitle": "Riftbundne bånd",
       "currency": "{name}: {count}",
-      "empty": "Intet Riftbound-bånd i dine tasker. En rangeret Rift-første klar slår en.",
+      "empty": "Intet riftbundet bånd i dine tasker. Den første rydning af en rangeret rift giver et.",
       "wornHint": "Slidt. Udruste det til at smede.",
       "upgradeBtn": "Opgrader til vareniveau {level} ({cost} essens)",
       "upgradeMax": "Fuldt opgraderet",
@@ -5325,9 +5402,9 @@ export const da_DK: EnTranslations = {
       "noGems": "Ingen Rift ædelstene i dine tasker",
       "refused": "Smedjen nægtede. Stå ved Riftwright og prøv igen.",
       "reason": {
-        "notFound": "Det band er ikke i din taske.",
-        "notRiftGear": "Kun et Riftbound-bånd kan smedes.",
-        "maxUpgrade": "Det band er fuldt opgraderet.",
+        "notFound": "Det bånd er ikke i dine tasker.",
+        "notRiftGear": "Kun et riftbundet bånd kan smedes.",
+        "maxUpgrade": "Det bånd er fuldt opgraderet.",
         "insufficientEssence": "Ikke nok Rift Essence.",
         "invalidGem": "Du har ikke sådan en Rift-perle.",
         "dead": "Du kan ikke gøre det, mens du er død.",
@@ -5337,6 +5414,92 @@ export const da_DK: EnTranslations = {
         "upgrade": "Opgraderet {name}.",
         "socket": "Socket en perle i {name}.",
         "socketReplaced": "Socket en perle i {name}; {gem} blev ødelagt."
+      },
+      "band": {
+        "heading": "Riftsmedet Bånd",
+        "forgeIntro": "Smed et Riftsmedet Bånd af en Rift-kerne og en Båndramme.",
+        "coreReady": "Rift-kerne: klar",
+        "coreMissing": "Rift-kerne: mangler. Spørg Maelis om din opgave.",
+        "frameMissing": "Båndramme: mangler. Juvelkunstnere fremstiller den.",
+        "frameOption": "{name}, taskeplads {slot}",
+        "frameOptionMasterwork": "{name}, taskeplads {slot}, mesterværk",
+        "framePickAria": "Båndramme der skal bruges",
+        "forgeBtn": "Smed bånd",
+        "recover": "Genskab rang {rank} med {core}, en Båndramme og {fee} Rift-Essens.",
+        "reframeHeading": "Udskift ramme",
+        "markedFrame": "{quality} mesterværk (+{amount} Udholdenhed)",
+        "plainFrame": "{quality} (+{amount} Udholdenhed)",
+        "frameCompare": "Nuværende ramme: {old}. Erstatning: {next}.",
+        "frameKeeps": "Din rang, dine juveler og din fortryllelse bliver på båndet.",
+        "loseMark": "Du mister mesterværksbonussen.",
+        "loseQuality": "Erstatningen har lavere kvalitet.",
+        "replace": "Udskift ramme ({fee} essens)",
+        "rank": "Rang {rank}",
+        "gemCap": "Rummer juveler op til rang {cap}",
+        "consumablesHint": "Hver indsættelse bruger et Fatningsspænde, hver fjernelse et Frigørelsessegl.",
+        "socketMain": "Hovedsokkel",
+        "socketSecondary": "Sekundær sokkel",
+        "socketEmpty": "Tom",
+        "gemLine": "{name} ({bonus})",
+        "insertOption": "{name} ({bonus}), {fee} essens",
+        "insertPickAria": "Juvel der skal indsættes",
+        "insertBtn": "Indsæt",
+        "noFittingGems": "Ingen passende juveler i dine tasker",
+        "removeBtn": "Fjern ({fee} essens)",
+        "rankUpLine": "Stig til rang {rank}: kræver {core} og {setting}. Rummer juveler op til rang {cap}.",
+        "rankUpBtn": "Stig i rang",
+        "rankMax": "Højeste rang nået",
+        "transmuteHeading": "Omdan en juvel",
+        "transmuteGemOption": "{name} ({count})",
+        "transmuteGemAria": "Juvel der skal omdannes",
+        "transmuteColourAria": "Farve der skal omdannes til",
+        "transmuteColourUnknown": "{colour} (mønster ikke lært)",
+        "transmuteFee": "{fee} essens",
+        "transmuteBtn": "Omdan",
+        "transmuteNone": "Ingen Rift-juveler i dine tasker at omdanne.",
+        "shopHeading": "Omdannelsesmønstre",
+        "patternPrice": "{price} essens",
+        "patternKnown": "Lært",
+        "buyBtn": "Køb",
+        "colour": {
+          "amber": "Ravgul",
+          "ivory": "Elfenben",
+          "violet": "Violet",
+          "golden": "Gylden",
+          "onyx": "Onyx",
+          "crimson": "Karmoisin",
+          "azure": "Azurblå",
+          "verdant": "Løvgrøn"
+        },
+        "reason": {
+          "notFound": "Den genstand er ikke i dine tasker.",
+          "invalid": "Smedjen kan ikke gøre det.",
+          "noBand": "Dit Riftsmedede Bånd skal være i dine tasker.",
+          "hasBand": "Du ejer allerede et Riftsmedet Bånd.",
+          "noCore": "Du skal bruge en Rift-kerne.",
+          "noFrame": "Du skal bruge en Båndramme.",
+          "socketFull": "Den sokkel har allerede en juvel.",
+          "socketEmpty": "Den sokkel er tom.",
+          "wrongSocket": "Den juvel passer ikke i den sokkel.",
+          "gemRankCap": "Dit bånd kan endnu ikke rumme en juvel af den rang.",
+          "noGem": "Du har ikke sådan en juvel.",
+          "noClasp": "Du skal bruge et Fatningsspænde.",
+          "noSigil": "Du skal bruge et Frigørelsessegl.",
+          "noSetting": "Du skal bruge Rift-fatningen til den næste rang.",
+          "maxRank": "Dit bånd er allerede på sin højeste rang.",
+          "badTransmute": "Den juvel kan ikke blive den farve.",
+          "patternUnknown": "Du har ikke lært det omdannelsesmønster.",
+          "bagsFull": "Dine tasker er fulde."
+        },
+        "done": {
+          "forge": "Smedede dit Riftsmedede Bånd.",
+          "reframe": "Udskiftede din Båndramme.",
+          "insert": "Indsatte {gem}.",
+          "remove": "Fjernede {gem}. Den er tilbage i dine tasker.",
+          "rankUp": "Dit bånd er nu rang {rank}.",
+          "transmute": "Omdannede {gem} til {result}.",
+          "buyPattern": "Købte {name}."
+        }
       }
     },
     "lootQuality": {
@@ -5353,7 +5516,37 @@ export const da_DK: EnTranslations = {
       "riftTier": "{tier}-rangs Rift-genstand",
       "riftUpgrade": "Rift-opgradering {level}/{max}",
       "riftSockets": "Rift-juveler {used}/{total}",
-      "riftGemSocket": "Socket bonus for et Riftbound-bånd",
+      "riftGemSocket": "Sokkelbonus for et riftbundet bånd",
+      "bandOfTranscendence": "Transcendensens Ring",
+      "riftforgedRank": "{rank}-rangs Riftsmedet Bånd",
+      "riftforgedGemCap": "Rummer juveler op til rang {rank}",
+      "riftforgedSocketEmptyMain": "Tom hovedsokkel",
+      "riftforgedSocketEmptySecondary": "Tom sekundær sokkel",
+      "riftforgedSocketGem": "{gem}: {bonus}",
+      "riftforgedGemRank": "{rank}-rangs Rift-juvel",
+      "riftforgedGemMainSocket": "Passer i en hovedsokkel",
+      "riftforgedGemSecondarySocket": "Passer i en sekundær sokkel",
+      "riftforgedGemBandMin": "Indsættes i et Riftsmedet Bånd af {rank}-rang eller højere ved Kløftsmedjen",
+      "riftforgedGemBandOnlyS": "Indsættes i et S-rangs Riftsmedet Bånd ved Kløftsmedjen",
+      "riftforgedGemLegacyBand": "Passer også i et Riftbundet bånd for den samme bonus",
+      "riftforgedOnePerCharacter": "Én pr. karakter",
+      "riftforgedCoreUse": "Smed med en Båndramme ved Kløftsmedjen for at lave et {rank}-rangs Riftsmedet Bånd",
+      "riftforgedCoreSource": "Fuldfør rang {rank}-opgaven med Rift-kapløbet for Maelis for at optjene denne kerne.",
+      "riftforgedUpgradeCore": "Kombinér med {setting} ved Kløftsmedjen for at opgradere dit bånd til rang {rank}.",
+      "riftforgedRecovery": "For at genskabe et mistet bånd af rang {rank}, bring denne kerne, en Båndramme og {fee} Rift-Essens til smedjen.",
+      "riftforgedReplace": "Udskift rammen på et eksisterende bånd for {fee} Rift-Essens. Både kvalitet og mesterværksmærke kommer fra den nye ramme.",
+      "riftforgedNeedsCore": "Forbruger også {core} fra Riftbyggerens opgave.",
+      "riftforgedFrameUse": "Smed med en Rift-kerne ved Kløftsmedjen for at lave et {rank}-rangs Riftsmedet Bånd",
+      "riftforgedFrameCarry": "Båndet beholder denne rammes mesterværksmærke og kvalitet. Et mesterværksmærke giver {value} Udholdenhed.",
+      "riftforgedSettingUse": "Hæver dit Riftsmedede Bånd fra rang {from} til rang {to} ved Kløftsmedjen",
+      "riftforgedSettingResult": "Båndet får {value} Udholdenhed, rummer juveler op til rang {cap} og beholder sine indsatte juveler",
+      "riftforgedClaspUse": "Bruges til at sætte en juvel i dit Riftsmedede Bånd ved Kløftsmedjen",
+      "riftforgedSigilUse": "Bruges til at fjerne en juvel fra dit Riftsmedede Bånd ved Kløftsmedjen. Juvelen vender tilbage til dine tasker.",
+      "riftforgedEssenceFee": "Hver brug koster også {min} til {max} Rift-Essens, efter juvelens rang",
+      "riftforgedPatternUse": "Brug: Lærer dig at omdanne en Rift-juvel til en {colour} juvel af samme rang ved Kløftsmedjen",
+      "riftforgedPatternRequires": "Kræver Juvelkunst for at lære. Når det først er lært, virker det for altid.",
+      "riftforgedPatternNoLowRank": "Juveler af D-rang og C-rang kan ikke blive {colour}",
+      "riftforgedTransmuteFee": "Hver omdannelse koster {min} til {max} Rift-Essens, efter juvelens rang",
       "statEnchanted": "+{value} {stat} (Fortryllet)",
       "enchantedFallback": "Fortryllet",
       "partyTradeWindow": "Du kan handle denne genstand til spillere, der delte dens bytte, i de næste {time}. Udstyrer du den, afsluttes handelsvinduet.",
@@ -6446,6 +6639,7 @@ export const da_DK: EnTranslations = {
       "toolEffectRechargeFull": "{effect} er allerede fuldt opladet.",
       "toolEffectRechargeToolCapped": "Bær et bedre {profession}-værktøj for at oplade {effect} yderligere.",
       "toolEffectRechargeMaterials": "Genopladning af {effect} kræver {material} x{count}.",
+      "toolEffectRechargeLocked": "At genoplade {effect} kræver {material} x{count}, men dine eksemplarer er låst. Lås dem op i dine tasker.",
       "craftingProgress": "Du fremstiller: {remaining}s af {total}s tilbage.",
       "disenchantingProgress": "Du affortryller: {remaining}s af {total}s tilbage.",
       "enchantingProgress": "Du fortryller: {remaining}s af {total}s tilbage.",
@@ -6701,7 +6895,7 @@ export const da_DK: EnTranslations = {
       "sameEnchant": "Den genstand har allerede den fortryllelse.",
       "notPerfected": "Kun en forædlet genstand kan bære den fortryllelse.",
       "enchantSkillTooLow": "Din fortryllelsesfærdighed er for lav til den fortryllelse.",
-      "riftGear": "Riftbundne bands tager Rift-perler, ikke fortryllelser.",
+      "riftGear": "Riftbundne bånd tager Rift-juveler, ikke fortryllelser.",
       "replaceTag": "Erstatter {enchant}",
       "sameEnchantTag": "Allerede anvendt",
       "plainTag": "Ikke fortryllet",
@@ -6921,10 +7115,10 @@ export const da_DK: EnTranslations = {
       "roleHealer": "Heler",
       "roleDps": "Skade",
       "freeRoles": "Alle roller velkomne",
-      "lockoutDaily": "Daglig låsning på den endelige chef",
-      "lockoutWeekly": "Ugentlig lockout på hver chef",
-      "lockoutNone": "Ingen låsning",
-      "lockedFor": "Låst i ca. {minutes} min.",
+      "lockoutDaily": "Daglig byttespærring på slutbossen",
+      "lockoutWeekly": "Ugentlig byttespærring på hver boss",
+      "lockoutNone": "Ingen byttespærring",
+      "lockedFor": "Bytte låst i ca. {minutes} min.",
       "attunement": "Kræver indstilling: {quest}",
       "heroicMarks": "Heroiske mærker: {count} pr. spiller",
       "entrance": "Indgang: {zone}",
@@ -9690,6 +9884,7 @@ export const da_DK: EnTranslations = {
       "frameGroups": "{trackers} kan kombinere opgaver, bedrifter, rifter, dykkelejer, indsamlings-mål og Relikvie-sporing. {auras} kan kombinere Target-prikker og de seks aura-spor. Aktiver hver gruppe i Frames-indstillinger, eller lad det være fra for at flytte hver ramme separat. {tot} inkluderer en ressource-bar. {focus} har tre uafhængigt flytbare mål: Shift+F1 til Shift+F3 tildeler dem; Ctrl+F1 til Ctrl+F3 vælger dem. Træk skade- eller trusselsmåleren hvor som helst uden for dets knapper for at flytte det, og træk dets kanter for at tilpasse størrelse, selv mens rammer er låst. Mens rammer er låst op, har Vis eller Skjul Rammer sin egen grupperet menu. Højreklik en låst op ramme for Nulstil størrelse eller Ramme-muligheder. Interface > Frames indeholder også Frames-indstillinger og sammenfoldelig Party Frame-muligheder. Lås Target af Target til Target holder disse rammer sammen. Slå det fra for at flytte Target af Target separat; at slå det tilbage på bevarer den separate position til senere. Tildelte fokus-rammer skjuler deres setup-kontroller; højreklik og vælg Usæt fokus for at genoprette dem. Mouseover-casting fungerer også på fokus-rammer.",
       "framesGovernedTalkingHead": "Edit Frames løsner også dialogpanelet, som bærer en NPC's talte linje, mens den NPC er ude af dit syn; den bærer sin navnechip, mens den er løs.",
       "framesGovernedShardpike": "Rediger rammer frigør også Skårpikelinjen, den korte række af opgaveværktøjshandlinger, der vises ved siden af dine handlingslinjer, kun mens du bærer selve Skårpiken; den bærer sit navneskilt, mens den er løs, så du kan placere den før kampen i stedet for under den.",
+      "framesGovernedExtraAction": "Rediger rammer løsner også den ekstra handlingsknap, den ene store knap, en bosskamp kan give dig til en enkelt opgave (som at vaske en dødbringende forbandelse af); den dukker kun op over din castbjælke, mens kampen giver den, og bærer sin navnemærkat, mens den er løs, så du kan placere den, hvor dine hænder allerede er, før kampen starter.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Rediger rammer lader dig også flytte Skyggepræstens medaljon for Mørketiende og Tiendebombe.",
       "framesGovernedResourceAndHill": "Slå Frigør ressourcebjælke til på fanen Rammer. Så frigør Rediger rammer også din ressourcebjælke, så du kan placere mana, energi eller raseri separat, hvor du vil. Ressourcebjælkens bredde og Ressourcebjælkens højde på samme fane ændrer størrelsen. Rediger rammer frigør også Bakkekonge-bjælken. Baggrundens uigennemsigtighed for Bakkekonge på samme fane nedtoner panelet, mens teksten forbliver tydelig.",
@@ -9908,8 +10103,8 @@ export const da_DK: EnTranslations = {
       "renownDef": "Den livstidsscore, dine bedrifter lægger op til. Den stiger kun nogensinde, og riget fører placeringer over den på ranglisten.",
       "heroicTerm": "Heroisk",
       "heroicDef": "Den sværere udgave af en fangekælder eller raidet, tilpasset veludstyrede slutspilsgrupper. Heroiske bosser taber opgraderet bytte, og den sidste boss betaler Heroiske Mærker.",
-      "lockoutTerm": "Spærring",
-      "lockoutDef": "Et dagligt loft over de største gentagelige belønninger. Hver heroisk fangekælder udbetaler én gennemførelse om dagen, raidet sporer normal og heroisk hver for sig, og at samle bytte fra en verdensboss starter din. En gennemført tur for fem spillere står stadig åben for dens egen gruppe; den spærrede raiddør åbner ikke igen før nulstillingen.",
+      "lockoutTerm": "Byttespærring",
+      "lockoutDef": "Et loft over, hvor ofte de største gentagelige belønninger falder for dig. Hver heroisk fangekælder giver dig én gennemførelse med bytte om dagen, hvert raid sporer normal og heroisk hver for sig, og at samle bytte fra en verdensboss starter din. En byttespærring spærrer aldrig døren: du kan stadig deltage i en tur som hjælper og få drabskredit uden at kaste om nogen genstand, og du deler slutbossens guld, når nogen i det drab stadig kan tage bytte fra den.",
       "restedTerm": "Udhvilet",
       "restedDef": "Bonuserfaring, som din karakter opsparer, mens den hviler på en kro, uden for kamp. Dine næste drab tjener ekstra erfaring, indtil puljen løber tør.",
       "petBarTerm": "Kæledyrsbjælke",
@@ -10462,7 +10657,7 @@ export const da_DK: EnTranslations = {
       "heroicHowBody": "Vælg sværhedsgraden, før din gruppe gør krav på instansen: skriv /dungeon heroic, eller vælg Indstil fangekælderens sværhedsgrad i menuen for dit eget portræt. Alene sætter du den selv; i en gruppe kan kun lederen, og valget gælder alle og låses ved døren, så en tur bliver ved med at være det, den blev gjort krav på som.",
       "heroicRewardsTitle": "Heroiske Mærker og opgraderet bytte",
       "heroicRewardsBody": "Heroiske bosser taber det bytte, du kender, opgraderet og mærket Heroisk i værktøjstippet, og hver turs slutboss lægger episke genstande til, som ikke findes andre steder. Det sidste drab efterlader også Heroiske Mærker til hver deltager: en valuta, der bruges hos kvartermester Vex i Highwatch, hvis disk er en hylde med ringe og vedhæng, som intet andet end beviset fra de heroiske dybder kan købe.",
-      "heroicLockoutBody": "Almindelige fangekældre kan løbes hele dagen. Heroisk kræver tålmodighed: slutbossens fald begrænser alle på turen til én heroisk gennemførelse af den fangekælder om dagen, og raidet holder en daglig spærring for hver sværhedsgrad. På et levende rige falder alle daglige spærringer sammen ved rigets egen natlige nulstillingstime, så en gennemførelse taget lige før den time og en taget lige efter falder på to forskellige dage; spil i stedet offline i din browser, og en spærring udløber ganske enkelt et døgn efter dit eget drab. En allerede gennemført tur for fem spillere står stadig åben for gruppen selv til ligløb og bytte, så ingen bliver låst ude fra det, de tjente derinde. Raidet er strengere: når dets drab først har spærret dig, står døren lukket til nulstillingen, og den eneste vej tilbage ind er et ligløb af en, der faldt netop i den tur, som spærrede dem, så en levende raider, der går ud, er gået ud for dagen. Saml dit bytte, før du forlader arenaen. Hver af disse spærringer tilhører den figur, der tjente den, så en gennemførelse på din hovedfigur lader dine andre figurer være frie.",
+      "heroicLockoutBody": "Almindelige fangekældre kan løbes hele dagen. Heroisk kræver tålmodighed: slutbossens fald giver alle på turen en byttespærring på den heroiske fangekælder for dagen, og hvert raid holder en byttespærring for hver sværhedsgrad, daglig eller ugentlig alt efter raidet. På et levende rige falder alle daglige byttespærringer sammen ved rigets egen natlige nulstillingstime, så en gennemførelse taget lige før den time og en taget lige efter falder på to forskellige dage; spil i stedet offline i din browser, og en byttespærring udløber ganske enkelt et døgn efter dit eget drab. En byttespærring lukker aldrig døren. Gå ind igen med en hvilken som helst gruppe som hjælper, og du kæmper ved deres side og får drabskredit, men du kaster ikke om nogen genstand, før din spærring udløber. Hjælp en spiller, der stadig kan få bytte, gennem turen til og med slutbossen, og du deler også drabets guld; en gruppe, der kun består af hjælpere, tjener intet på drabet, og de genstande, der falder, afstemmes efter de spillere, der stadig kan kaste om dem. Hver af disse byttespærringer tilhører den figur, der tjente den, så en gennemførelse på din hovedfigur lader dine andre figurer være frie.",
       "resetTitle": "Nulstilling af dine instanser",
       "resetBody": "Tomme instanser, der er gjort krav på, bliver hængende en stund, før de frigives automatisk. Gruppelederen kan frigive dem straks: vælg Nulstil alle instanser i menuen for eget portræt, eller skriv /dungeon reset, så starter næste tur forfra på den aktuelle sværhedsgrad. Et skift i sværhedsgrad gør det samme for instanser på den gamle sværhedsgrad. En nulstilling virker kun, når ingen, levende eller faldne, er tilbage inde, og hvert lig er plyndret helt. Den forkorter aldrig en låsning: en låst Heroisk instans eller raid forbliver låst indtil sin nulstilling, og en kort nedkøling adskiller nulstillingerne. Kommer I til døren på forkert sværhedsgrad, siger spillet til, før turen starter. Raidet nulstilles på samme måde, mens dets egne regler for låsning og tilbagevenden til lig stadig gælder. Et raid, der skifter sværhedsgrad, springer nedkølingen over: valgte raidet forkert niveau, eller kunne det ikke klare Heroisk, kan det straks skifte tilbage, da dets egen låsning begrænser gentagne ture.",
       "templeLoreTitle": "Det Druknede Tempel, en smule dybere",
@@ -10496,9 +10691,9 @@ export const da_DK: EnTranslations = {
       "raceHeading": "Løbet om den første oprydning",
       "raceBody": "Enhver gruppe i riget kan angribe den samme rift på samme tid, hver i sin egen kopi, og kun den første til at fælde tingen på bunden forsegler den. Når en gruppe vinder, hører riget deres navne og deres tid, og vejen ind lukker bag dem. At tabe løbet afslutter ikke jeres tur: jeres kopi forbliver åben, tingen på bunden falder stadig for jer, og I går stadig ud for egen kraft. Det, det koster jer, er alt det, en oprydning ville have betalt. Bossen efterlader intet til den gruppe, der kom nummer to, så det, I bærer hjem, er det, der droppede fra mobs på vejen ned, og intet mere. Bedrifternes Bog tæller stadig oprydningen, for I fik faktisk fældet tingen. Det er det eneste løb i spillet, du kan tabe uden nogensinde at se de folk, der slog dig.",
       "rewardsHeading": "Det du bærer ud",
-      "rewardsBody": "At forsegle en rift, ikke blot at overleve den, er det, der betaler sig. Fæld riften først, og den betaler som det instansindhold, dens rang står ved siden af, så de hårdere rangeringer er den hårdere tur værd. At forsegle lægger også et Riftbundet Bånd i hænderne på alle, der var der, skåret til din klasses rolle og personligt til dig, og efterlader Rift-Essens i dine tasker oven i det, med Rift-Juveler oven i det igen ved de hårdere rangeringer. Ved siden af vejen hjem efterlader tingen på bunden en forseglet kiste, som din gruppe kan dirke op for ekstra bytte, med den samme Tappens vej-dirkning, du kender fra delve-kister, så et rent, tålmodigt arbejde betaler bedre end et forhastet et. Intet af det når frem til en gruppe, der kom nummer to: et tabt løb efterlader jer kun det, der droppede fra mobs på vejen ned. Bedrifternes Bog er undtagelsen, og den tæller jeres oprydning under alle omstændigheder, med en bedrift for at lukke jeres første rift og endnu en for at fælde en S-rangs rift.",
+      "rewardsBody": "At forsegle en rift, ikke blot at overleve den, er det, der betaler sig. Fæld riften først, og den betaler som det instansindhold, dens rang står ved siden af, så de hårdere rangeringer er den hårdere tur værd. Hver vinder får Rift-Essens og en chance for Rift-juveler. Bossen efterlader nogle gange et omdannelsesmønster eller en del af bossens skat på liget. Ved siden af vejen hjem efterlader tingen på bunden en forseglet kiste, som din gruppe kan dirke op for ekstra bytte, med den samme Tappens vej-dirkning, du kender fra delve-kister, så et rent, tålmodigt arbejde betaler bedre end et forhastet et. Intet af det når frem til en gruppe, der kom nummer to: et tabt løb efterlader jer kun det, der droppede fra mobs på vejen ned. Bedrifternes Bog er undtagelsen, og den tæller jeres oprydning under alle omstændigheder, med en bedrift for at lukke jeres første rift og endnu en for at fælde en S-rangs rift.",
       "forgeHeading": "Rift Forge",
-      "forgeBody": "Bandet en rangeret første clear mints er ikke færdig, når du modtager det. Riftwright Maelis, der holder en smedje i Watch Meadow på Farshore, op ad kysten fra Gullhaven ved siden af ​​Breach Scholar, vil hæve sit emneniveau et trin ad gangen og sætte de farvede ædelstene, som riftsene falder i sine sokler, hver farve en kampvurdering. Et fuldt band tager en ny perle i stedet for dens ældste, så du kan genindstille den senere. Alt dette betales i Rift Essence og Rift gems, smedevalutaen, der falder fra rift-bosserne og handler frit, så en ven kan give dig den essens, du mangler. Tag båndet af, før du bringer det til hende: hun arbejder på det, der er i dine tasker, og hun gør slet ikke noget, medmindre du står ved hendes smedje.",
+      "forgeBody": "På niveau 20 skal du tale med Riftbygger Maelis på Vagteng på Fjernkysten, op ad kysten fra Mågehavn. Tag hendes opgave, vind et Rift-kapløb af rang C, og vend tilbage efter en Rift-kerne. Medbring en Båndramme fra en juvelsmed for at smede dit Riftsmedet Bånd. Hver opgradering kræver en kerne fra den næste kapløbsopgave og en matchende Rift-fatning fra en skriver. Den legendariske Transcendensens Ring giver Riftvandring, som bringer dig tilbage til Smedjen. Maelis kan udskifte din ramme eller hjælpe dig med at genskabe et mistet bånd på dets tidligere rang. Hvert bånd har fire sokler, to til juveler med hovedegenskaber og to til juveler med kampvurderinger. Rift-juveler fås ved at vinde Rift-kapløb, i rang fra Revnet op til Transcendent, og de kan handles frit. At sætte en juvel i koster et Fatningsspænde, og at tage en ud igen koster et Frigørelsessegl, med et gebyr i Rift-Essens, der afhænger af juvelens rang. Når du har lært et omdannelsesmønster, kan hun omdanne en juvel til mønstrets farve. Et bånd er kun dit, ét pr. figur. De ældre riftbundne bånd virker stadig og tager stadig de tre oprindelige juveler. Tag båndet af, før du bringer det til hende: hun arbejder på det, der er i dine tasker, og hun gør slet ikke noget, medmindre du står ved hendes smedje.",
       "trackerHeading": "Sporingen på din skærm",
       "trackerBody": "Mens du er indenfor, holder en lille strimmel på din skærm dig orienteret: hvilken etage du er på ud af hvor mange, og en live nedtælling. Læs den nedtælling omhyggeligt, for det er ikke din tur, der løber ud. Det er indgangen tilbage i verden, der lukker. Når du først er igennem, spiller din gruppe riften færdig i sit eget tempo, hvor lang tid det end tager, men når det ur når nul, er vejen ind væk for alle, så tænk dig om, før du træder udenfor tæt på slutningen af den."
     },
@@ -10816,7 +11011,7 @@ export const da_DK: EnTranslations = {
       "uniqueTitle": "Unikt Udrustet: én legendarisk genstand af sin slags",
       "uniqueBody": "Legendariske genstande er unikt udrustet: din karakter kan kun bære én kopi af en given legendarisk genstand ad gangen, og dens heroiske udgave tæller som den samme genstand. En anden kopi kan ligge i dine tasker, i banken eller på markedet, men forsøger du at bære begge på én gang, bliver det afvist, og værktøjstippet bærer et gyldent Unikt Udrustet-mærke, så du kan se reglen, før du planlægger et build omkring to af dem.",
       "masterwroughtTitle": "Mestersmedet: håndværkets top",
-      "masterwroughtBody": "The finest crafted gear carries a gold Unique-Equipped: Masterwrought tag on its tooltip. These pieces are the summit of the crafting professions, made by master crafters from rare materials and traded freely on the open market, and they stand beside the treasures of the deepest dungeons. The tag is one shared family rule: a character can wear at most two Masterwrought pieces at once, whichever crafts they come from, so pick the two slots where they serve your build best.",
+      "masterwroughtBody": "Det fineste fremstillede udstyr bærer et gyldent mærke, Unik udrustning: mestersmedet, i sit værktøjstip. Disse stykker er toppen af håndværkserhvervene, lavet af mesterhåndværkere af sjældne materialer og handlet frit på det åbne marked, og de står side om side med skattene fra de dybeste fangehuller. Mærket er én fælles familieregel: en karakter kan højst bære to mestersmedede stykker ad gangen, uanset hvilke håndværk de kommer fra, så vælg de to pladser, hvor de tjener din opbygning bedst.",
       "masterwroughtBodyLegendary": "Det fineste fremstillede udstyr har et gyldent Unik ved udstyr: Mestersmedet-mærke på sit værktip. Disse dele er håndværkerfagenes top, lavet af mesterhåndværkere af sjældne materialer og frit handlet på det åbne marked, og de står side om side med skattene fra de dybeste dungeons. Mærket er én fælles familieregel: En figur kan højst bære to Mestersmedet-dele ad gangen, uanset hvilke fag de kommer fra, så vælg de to pladser, hvor de tjener dit byg bedst. Reglen efterlader én yderligere linje til familiens absolutte top: En bærer, der har Perfektioneret en Mestersmedet-del, kan forfremme den til en legendarisk genstand med eget navn, en proces Erhverv-siden forklarer fuldt ud, og en figur kan højst bære én legendarisk Mestersmedet-del blandt de to.",
       "setsTitle": "Sæt og sætbonusser",
       "setsBody": "Noget rustning kommer i matchende familier, flere stykker skåret til at se ud og kæmpe som ét. Bær nok stykker af en familie på én gang, og sættet vågner og giver bonusser oven på hvert stykkes egne værdier, og jo flere stykker du bærer, desto stærkere bliver det. Nogle få af den slags familier dukker op som eftertragtet bytte, mens du stiger i niveau, og de største kommer fra det hårdeste gruppeindhold nær niveauloftet, så at jage et fuldt sæt er et klassisk slutspilsmål. Kampen mod andre spillere har sine egne matchende familier, købt et stykke ad gangen med Ære; de vågner ved andre stykkeantal end byttefamilierne, og deres bonusser svarer kun, når fjenden er en anden spiller.",
@@ -10840,7 +11035,7 @@ export const da_DK: EnTranslations = {
       "bagsSort": "Når pakken bliver rodet, rydder Sortér-knappen i taskevinduet op i den med ét tryk. Delvise stakke af det samme slås sammen, og alting lægges tilbage i en læsbar rækkefølge: våben og rustning først, så tasker, forbrugsvarer, værktøj og mounts, derefter håndværksmaterialer med hver fin kvalitet liggende ved siden af sin almindelige udgave, så opgavegenstande, med skrammel af Ringe kvalitet sidst, så du med et blik kan se, hvad du skal sælge. Intet bliver nogensinde skabt eller mistet, kun omarrangeret, så det er altid sikkert at trykke på.",
       "requiredLevelBody": "Nogle stykker bærer også et krævet niveau, vist på værktøjstippet. Du kan plyndre, købe eller få overdraget et sådant stykke på ethvert niveau, men du kan ikke bære det, før du når derhen. Kravet følger, hvor stykket stammer fra, snarere end alene dets farve, så en sjælden ting, du vinder på dit eget niveau, som regel kan bæres med det samme, mens en gave langt over dit niveau venter i dine tasker, til du indhenter den.",
       "sourcesHonor": "Ære er det, som kamp mod andre spillere udbetaler, og æreskvartermestrene, RASERI i Eastbrook og Krigsmarskal Draven Kole i Highwatch, holder Krigsførelseslagrene, som kun Ære kan købe: hele rustningsfamilier, smykker og våben, som ingen møntsælger fører. Arena-siden dækker, hvordan selve Æren optjenes.",
-      "sourcesRifts": "Rifter tilføjer endnu en kilde, når du først er på niveaugrænsen, og en rift er et kapløb: den gruppe, der rydder én først, vinder dens belønninger. Den første rydning udbetaler udstyr oven i alt andet, turen ellers efterlader, heriblandt et riftbundet bånd skåret til din klasserolle, en ring du ikke finder andre steder i verden. En gruppe, der bliver nummer to, gennemfører stadig sin egen tur og beholder æren for rydningen; det, den går glip af, er belønningerne for den første rydning. Rift-siden dækker selve kapløbet.",
+      "sourcesRifts": "Rifter tilføjer endnu en kilde, når du først er på niveaugrænsen, og en rift er et kapløb: den gruppe, der rydder én først, vinder dens belønninger. Tag imod en prøve fra Riftbygger Maelis før kapløbet. Vind på den krævede rang, og vend tilbage til hende efter en kerne, så du kan smede eller opgradere dit Riftsmedet Bånd. En gruppe, der bliver nummer to, gennemfører stadig sin egen tur og beholder æren for rydningen; det, den går glip af, er belønningerne for den første rydning. Rift-siden dækker selve kapløbet.",
       "bindOnTradeBody": "Der findes også en mildere udgave af samme idé: nogle ting bindes ved handel, hvilket betyder, at de kan skifte hænder præcis én gang og derefter tilhøre den, der modtog dem. Et håndværksstykke lavet som kommission binder sig, når håndværkeren afleverer det. En genstand under den regel rejser aldrig med markedet eller posten, som begge er anonyme; den går kun fra hånd til hånd, ansigt til ansigt, eller slet ikke, og når den først er givet videre, er den bundet. Værktøjstippet siger, hvilken regel et stykke følger, så tjek det, før du planlægger at videresælge det.",
       "cosmeticsWeapons": "Våbenskins er en tredje linje, og de ændrer, hvad du bærer, snarere end hvem der bærer det. Et skin giver en våbentype et nyt look, så udseendet følger, uanset hvilket sværd, hvilken stav eller bue du har udrustet, og det rører aldrig ved våbnets statistikker, rækkevidde eller hastighed. Skins låses op for hele din konto snarere end for én karakter, og de kommer i samlinger med sjældenhedsgrader som alt andet. De tilbydes i Våbenhusets sæsonbestemte samlinger snarere end at blive fundet ude i verden, og Våbenhuset er også der, hvor du sætter dem, ét pr. våbentype, snarere end fra udseenderækken. Alle, der står i nærheden af dig, ser det skin, du bærer.",
       "soulboundBodyBound": "Nogle få særlige belønninger er sjælebundne, bundet til din karakter fra det øjeblik, du optjener dem. En sjælebunden genstand kan ikke byttes, sendes med posten, sælges til en handlende eller lægges op på markedet; den er din og din alene. Det beskytter præmietokens som Heroiske Mærker, og det dækker hvert eneste stykke Krigsførelsesudstyr købt med Ære, så et sæt til spiller-mod-spiller kun bæres af den karakter, der optjente det. Det meste af det udstyr, du vinder fra verden, er stadig dit at bytte, sælge eller dele frit."
@@ -10881,9 +11076,9 @@ export const da_DK: EnTranslations = {
       "endgameMaterialsBody": "Three shared materials feed the chain. The Wyrmfall Core is the tradable catalyst: each of the deepest endgame's final victories pays a credited character 1 to 3 cores, once per source per day, the highest rift clears pay a fixed count of their own on the same daily clock, and the Heroic Quartermaster sells one for 12 Heroic Marks as the bad-luck backstop; cores trade freely. The Sundered Essence is soulbound, and sundering is its only source: any character can sunder, no profession asked, and the cast breaks a raid-won piece of epic gear of the tier into exactly one essence, the gear itself being the price. The Maker's Ember is soulbound too, and it is the chain's clock: one per week per character, granted on your first eligible endgame completion of the week, and a missed week is never lost, since the embers accrue and pay out on your next completion.",
       "endgameMaterialsBodyAnyRaid": "Tre delte materialer føder kæden. Wyrmfaldskernen er den omsættelige katalysator: Hver af det dybeste slutspils sidste sejre betaler en krediteret figur 1 til 3 kerner én gang per kilde per dag, de højeste rift-rydninger betaler et fast antal af deres egne på samme daglige ur, og den heroiske kvartermester sælger én for 12 heroiske mærker som sikkerhedsnet mod uheld. Kerner handles frit. Den Spaltede essens er sjælebundet, og spaltning er dens eneste kilde: Enhver figur kan spalte, uden krav om fag, og kastet bryder et raidvundet stykke episk udstyr, fra ethvert raid og begge sværhedsgrader, til præcis én essens, hvor selve udstyret er prisen. Skaberens glød er også sjælebundet, og den er kædens ur: Én per uge per figur, givet ved din første kvalificerende slutspilsafslutning i ugen, og en mistet uge går aldrig tabt, fordi gløderne samler sig og udbetales ved din næste afslutning.",
       "perfectingHeading": "Perfektionering og den orange forfremmelse",
-      "crucibleCollectionsBody": "Hver af de elleve Digelsamlinger tilbyder bryst-, talje- og foddele i sin egen oprindelige rustning og rolleprofil. To dele aktiverer dens eneste sætbonus, selv før Perfektionering. Der er ingen bonus for tre dele. Hver genstand starter på genstandsniveau 35 og koster 3 Kerner af Den Sidste Flamme plus almindelige indsamlingsmaterialer af høj kvalitet, så et par koster seks kerner før det valgfri køb af en håndbog. Ingen Wyrmfaldskerne, dagligt mellemtrin eller Skaberens glød kræves til grundhåndværket. Ved trin fire hæver Perfektionering det primære egenskabsbudget til genstandsniveau 38. Perfektionering følger stadig sin egen ugentlige glød-fremgang, uafhængigt af at få og bære grundudstyret.\n\nDu kan bytte Perfektioneringstrin mellem to kopier fra samme samling ved den rette håndværksstation, med færdighed 125, mens du er i live, inaktiv og ude af kamp. Trinene byttes, aldrig duplikeres, og hver plads anvender sin egen Perfektioneret-egenskabsbonus. Byttet har ingen materialepris og ingen nedkøling. Begge kopier bindes til dig, og deres individuelle navne, fortryllelser og skabermærker bliver hos deres oprindelige genstande.",
+      "crucibleCollectionsBody": "Hver af de elleve Digelsamlinger tilbyder bryst-, talje- og foddele i sin egen oprindelige rustning og rolleprofil. To dele aktiverer dens eneste sætbonus, selv før Perfektionering. Der er ingen bonus for tre dele. Hver genstand starter på genstandsniveau 35 og koster 3 Kerner af Den Sidste Flamme plus almindelige indsamlingsmaterialer af høj kvalitet, så et par koster seks kerner før det valgfri køb af en håndbog. Ingen Wyrmfaldskerne, dagligt mellemtrin eller Skaberens glød kræves til grundhåndværket. Ved trin fire hæver Perfektionering hele delen til genstandsniveau 41: dens primære egenskaber, vurderinger, rustning og Besværgelseskraft eller Helbredelseskraft vokser alle til det genstandsniveau. Perfektionering følger stadig sin egen ugentlige glød-fremgang, uafhængigt af at få og bære grundudstyret.\n\nDu kan bytte Perfektioneringstrin mellem to kopier fra samme samling ved den rette håndværksstation, med færdighed 125, mens du er i live, inaktiv og ude af kamp. Trinene byttes, aldrig duplikeres, og hver plads anvender sin egen Perfektioneret-egenskabsbonus. Byttet har ingen materialepris og ingen nedkøling. Begge kopier bindes til dig, og deres individuelle navne, fortryllelser og skabermærker bliver hos deres oprindelige genstande.",
       "perfectingBody": "En færdig topdel er ikke slutningen på dens historie. Dens ejer kan med 125 færdighed i faget, der fremstillede den, føre delen op gennem fire trin af Perfektionering. Hvert forsøg bruger én Skaberens glød, én Spaltet essens og én Prismaglasfatning og lykkes fire ud af fem gange. En misser koster materialerne og intet andet, delen skades eller sættes aldrig tilbage. Det første forsøg binder delen til den, der perfektionerer den, så en kopi til salg sælges, før arbejdet begynder. En Perfektioneret del har en egenskabsbonus over sin grunddel, og Perfektioneret er præcis det, den Lysende infusion venter på: Den ene fortryllelse, fortryllelsessiden kun markerer Perfektioneret, lander ikke på mindre.\n\nVandringen kan begynde ét trin inde. En mesterværksproc på et topfremstillede kan ikke færdiggøre delen en grad finere, for toppen er allerede øverst på stigen, så den giver i stedet forspringet: Delen kommer fra bænken ved første trin af Perfektionering, med tre trin tilbage i stedet for fire. Det er det samme kast og de samme odds, som Mesterværksafsnittet på hver fagside offentliggør, brugt på et trin i stedet for en kvalitet.",
-      "promotionBody": "Det sidste trin er den orange forfremmelse, og det er Skabelsesgerningens hele formål. Bring en Perfektioneret del og én Skabelsesgerning, en skrivemagers færdigheds-125-skrivelse, så forfremmes kopien til en legendarisk genstand med et navn, du selv vælger. Intet kast følger den: Forfremmelsen er deterministisk, egenskaberne ændres slet ikke, og det, der ændres, er navnet og farven. Gerningen kan handles, så skriveren og bæreren aldrig behøver være samme person, og familiens loft beholder sin ene ekstra linje: En figur bærer højst én legendarisk Mestersmedet-del blandt de to.",
+      "promotionBody": "Det sidste trin er den orange forfremmelse, og det er Skabelsesgerningens hele formål. Bring en Perfektioneret del og én Skabelsesgerning, en skrivemagers færdigheds-125-skrivelse, så forfremmes kopien til en legendarisk genstand med et navn, du selv vælger. Intet kast følger den: Forfremmelsen er deterministisk, egenskaberne ændres slet ikke, og det, der ændres, er navnet og farven. Gerningen kan handles, så skriveren og bæreren aldrig behøver være samme person, og begge en figurs to Mestersmedet-dele må være navngivne legender.",
       "stationsHeading": "Stationer og de tre knudepunkter",
       "stationsBody": "Seks typer stationer betjener de ni stationsbundne fag, fordelt over de tre byhubs. Østbæk har essen (våbensmedning, rustningssmedning og juvelkunst deler den), køkkenerne, væven og værktøjsværket. Fenbæk har garveriet, og Highwatch apoteket (alkymi og skriftkunst deler bænken). Hver station har en fast mester ved siden af sig, som træner opskrifter, opslår arbejdsordrer og tilbyder ophævelsesydelsen.\n\nArbejdsradius er 20 meter, omtrent stationens egen gård, så du fremstiller stående ved ambolten i stedet for tværs over byen. Kun fortryllelse har ingen station. Den virker overalt efter design.",
       "deedsHeading": "Bedrifter, der husker rejsen",
@@ -14457,11 +14652,13 @@ export const da_DK: EnTranslations = {
       "hoardStepBack": "Du klatrer tilbage ud gennem hoardets indgang.",
       "hoardNotYours": "Denne hoard blev gravet ud af et andet parti.",
       "hoardEntrantsFull": "Denne hoard har allerede optaget fem eventyrere.",
+      "riftOccupancyFull": "Denne rift kan kun rumme fem eventyrere ad gangen.",
       "portalOpens": "En {tier}-rangs rift river sig åben i {zone}!",
       "portalSealed": "{tier}-rangs riften i {zone} er blevet forseglet.",
       "portalCollapses": "{tier}-rangs riften i {zone} kollapser.",
       "lootRecoveryNotice": "Riftens indgang holder sig åben endnu et stykke tid: skulle din gruppe falde, kan I stadig gå tilbage efter det, I har optjent.",
       "levelGate": "Kun eventyrere på niveau {level} eller højere må gå ind i denne rift.",
+      "pvpCombatEntry": "Du kan ikke gå ind i en rift, mens du kæmper mod andre spillere.",
       "deadEntry": "Du kan ikke gå ind i en rift, mens du er død.",
       "deadEntryCombat": "Din gruppe er stadig i kamp. De døde kan gå ind igen, når kampen stopper.",
       "iceGoalLit": "Frosttegnet blusser op. Vejen rører sig.",
@@ -14481,6 +14678,14 @@ export const da_DK: EnTranslations = {
       "forgeEnchanted": "Rift-fortryllelse fuldført for {name}.",
       "forgeSocketed": "Rift-juvel indsat for {name}.",
       "forgeGemReplaced": "Riftperle udskiftet for {name}: {gem} ødelagt.",
+      "bandForged": "Rift-bånd smedet: {name}.",
+      "bandGemInserted": "Rift-juvel indsat i {name}: {gem}.",
+      "bandGemRemoved": "Rift-juvel fjernet fra {name}: {gem}.",
+      "bandRankUp": "Rift-bånd steget i rang: {name} er nu rang {rank}.",
+      "bandGemTransmuted": "Rift-juvel omdannet: {gem} til {result}.",
+      "bandPatternBought": "Rift-mønster købt: {name}.",
+      "bandPatternLearned": "Rift-omdannelsesmønster lært: {name}.",
+      "spoilsMailed": "Dine tasker var fulde, så ravnene bar dit rift-bytte til din postkasse.",
       "detonateGlacialGrave": "Iskold Grav detonerer!",
       "detonateAbsoluteZero": "Absolut Nulpunkt bryder ud!",
       "detonateMagmaWell": "Magmakilde bryder ud!",
@@ -14641,6 +14846,87 @@ export const da_DK: EnTranslations = {
           "sanctum": "helligdommen",
           "rift": "kløften"
         }
+      },
+      "kit": {
+        "name": {
+          "selfMirror": "Selvets Spejl",
+          "reflectionCollapse": "Kollapsende Spejling",
+          "reflectionBlow": "Spejlet Slag",
+          "voidShards": "Tomrumsskår",
+          "tether": "Lynbånd",
+          "tetherOverload": "Båndoverbelastning",
+          "undertowWave": "Brydende Bølge",
+          "corruption": "Afgrundskorruption",
+          "corruptionDetonate": "Afgrundsbrist",
+          "purify": "Rens",
+          "duel": "Riftkløvers Udfordring",
+          "champion": "Mesterens Raseri",
+          "humbled": "Ydmyget",
+          "scorn": "Durgans Foragt",
+          "softEnrage": "Riftraseri",
+          "heart": "Frossent Hjerte",
+          "heartShatter": "Hjertesplint",
+          "heartPass": "Giv Hjertet Videre",
+          "rimeBreath": "Rimånde",
+          "rimeNova": "Rimnova",
+          "echo": "Frossent Ekko",
+          "ambush": "Loftsbaghold",
+          "ambushSplash": "Giftstænk",
+          "threads": "Silkesnare",
+          "pounce": "Silkespring",
+          "skeleton": "Skeletforbandelse",
+          "boneClaw": "Klo",
+          "boneWall": "Knoglemur",
+          "boneBurst": "Brist",
+          "divide": "Gravdeling",
+          "divideSkeleton": "Rastløse Knogler",
+          "heat": "Smedjehede",
+          "discharge": "Hedeudladning",
+          "overheat": "Overophedet",
+          "eruption": "Smedjeudbrud",
+          "emberRain": "Askehagl",
+          "forgeBlast": "Smedjestød",
+          "charge": "Riftkløverens Stormløb",
+          "dazed": "Omtumlet",
+          "skyStrike": "Himmelfald",
+          "corruptionPool": "Korrumperet Pøl",
+          "tentacle": "Afgrundssvirp",
+          "heartHurl": "Slynget Hjerte"
+        },
+        "yell": {
+          "tideUndertow": "Dybet trækker dig hjem!",
+          "tideCorruption": "Afgrunden gærer i dig.",
+          "stormTether": "Bundet af stormen!",
+          "arcaneReflections": "Se tomrummet i dig selv i øjnene.",
+          "bruteDuel": "I to! Kæmp for min fornøjelse!",
+          "bruteChampion": "Ha! En værdig mester. Kom så!",
+          "frostHeart": "Bær mit hjerte, hvis du kan tåle kulden.",
+          "venomAmbush": "Kig op, små fluer.",
+          "venomThreads": "Pas på silken.",
+          "necroSkeleton": "Kast det trættende kød.",
+          "necroDivide": "Halvdelen af jer tilhører allerede mig.",
+          "emberEruption": "Smedjegulvet brister!",
+          "bruteCharge": "Ingen steder at flygte hen!",
+          "bruteDazed": "Graah! Mit hoved!",
+          "bruteSolo": "Kun én af jer? Ingen at sætte dig op imod. Skam.",
+          "emberRain": "I ly, eller brænd!",
+          "bruteScorn": "Kujoner! I spilder min tid."
+        },
+        "log": {
+          "corruptionMarked": "Afgrundskorruption siver ind i dig. Rens den, før den brister!",
+          "reflectionGroup": "Din spejling træder ud af tomrummet ved siden af dig. Den tager halv skade fra dig: byt mål med dine allierede!",
+          "reflectionSolo": "Din spejling træder ud af tomrummet ved siden af dig. Slå den ned, før den falder sammen ind i dig!",
+          "duelDraw": "Udfordringen ender uafgjort.",
+          "duelWon": "Du vinder udfordringen! Mesterens Raseri brænder i dig.",
+          "softEnrage": "Riften nærer sin herre. Riftraseriet vokser!",
+          "heartCarried": "Et Frossent Hjerte banker i dit bryst. Giv det videre, før det splintres!",
+          "skeletonCursed": "Dit kød falder af. Brug din knoglebjælke: Klo de tilføjede fjender, byg en mur om en allieret, eller Brist mod ham.",
+          "shadesMend": "Gravskyggerne synker ind i Ossenth og heler hans knogler.",
+          "corruptionRupture": "Afgrunden brister inde i dig! Rens nu, ellers bliver den ved med at rive i dig.",
+          "duelSolo": "Riftkløvers Udfordring kræver to spillere i rummet. Alene slipper du for duellen.",
+          "duelThrown": "En opgivet duel! I er begge Ydmyget, og Durgan bliver foragtfuld."
+        },
+        "reflectionOf": "Spejling af {name}"
       }
     },
     "delve": {
@@ -15297,6 +15583,7 @@ export const da_DK: EnTranslations = {
       "dungeons": "Tip: Prøv en grotte på heroisk sværhedsgrad, når dit udstyr er blevet for godt til normal, og få en hårdere og mere givende kamp.",
       "market": "Tip: På Verdensmarkedet kan du købe og sælge med spillere fra hele riget.",
       "guilds": "Tip: Når du slutter dig til et laug, får du en privat chatkanal og en fælles liste over dine laugskammerater.",
+      "chat": "Tip: start en chatbesked med /p til din gruppe, /general til Generelt eller /gu til dit laug. Skriv /channels for hele listen.",
       "professions": "Tip: Indsamlings- og håndværksfag kan trænes sideløbende med din kampklasse.",
       "loadouts": "Tip: Gem mere end én talentopsætning, så du kan skifte mellem varianter uden at bruge point to gange.",
       "pvp": "Tip: Udfordr en anden spiller til en venskabelig duel, eller stil dig i kø til arenaen i Det Askegrå Colosseum for at afprøve din opbygning.",
@@ -15434,7 +15721,7 @@ export const da_DK: EnTranslations = {
     "takeOver": "Overtag",
     "inWorldHint": "Allerede i verden. Log ud et andet sted, eller overtag.",
     "currentLocation": "Nuværende placering: {zone}",
-    "lockouts": "Forbud ({count})",
+    "lockouts": "Byttespærringer ({count})",
     "lockoutRaids": "Raids",
     "lockoutDungeons": "Dødninger",
     "lockoutWorldBosses": "Verdensbosser",
@@ -17071,6 +17358,7 @@ export const da_DK: EnTranslations = {
       "treasureMapLost": "Hver verdensopgave på dagen er udført, men dine tasker har ingen plads til skattekortet.",
       "worldQuestRewardMailed": "Dine tasker er fulde. Din belønning er sendt til din postkasse: {items}.",
       "treasureMapRead": "Du studerer {map}. X'et ligger et eller andet sted i {zone}.",
+      "treasureMapSwitched": "Du lægger dit andet kort til side og følger {map}. X ligger et sted i {zone}. Du kan skifte kort igen om {time}.",
       "treasureMapUpgraded": "Kortet tegnes på finere blæk: det er nu en {map}.",
       "treasureVaultOpened": "Jorden giver efter. Et begravet skattkammer ligger åbent foran dig.",
       "treasureVaultLooted": "Skattkammeret indeholder {money} og {items}.",
@@ -17754,7 +18042,7 @@ export const da_DK: EnTranslations = {
       },
       "glacial_spike": {
         "name": "Rimnål",
-        "description": "Fremkald en massiv isspids og forbrug 5 Istapper for at gøre {damage} Frost-skade og fryse målet på stedet i 4 sek. (Frost)"
+        "description": "Fremkald en isspids og forbrug 5 Istapper for at give {damage} frostskade, fryse målet på stedet i 4 sek. og påføre det Vinterkulde i 5 sek.: de næste 2 kompatible besværgelser mod det behandler det som frossent, selv hvis frysningen ikke rammer. (Frost)"
       },
       "glacial_front": {
         "name": "Gletsjerfront",
@@ -20598,7 +20886,7 @@ export const da_DK: EnTranslations = {
         "name": "Riftens Hjerte"
       },
       "voidsong_dirk": {
-        "name": "Tomrumssang, Dolk fra Det Splittede Slør"
+        "name": "Tomrumssang, Nåde fra Det Splittede Slør"
       },
       "wildheart_tuskblade": {
         "name": "Vildhjerte-Stødtandsklinge"
@@ -24539,6 +24827,204 @@ export const da_DK: EnTranslations = {
       "gourdlight_crow_feather": {
         "name": "Græskarlygtekragens fjer"
       },
+      "riftforged_band": {
+        "name": "Riftsmedet Bånd"
+      },
+      "rift_core": {
+        "name": "Rift-kerne"
+      },
+      "condensed_rift_core": {
+        "name": "Fortættet Rift-kerne"
+      },
+      "resonating_rift_core": {
+        "name": "Resonerende Rift-kerne"
+      },
+      "prismatic_rift_core": {
+        "name": "Prismatisk Rift-kerne"
+      },
+      "riftforged_band_frame": {
+        "name": "Båndramme"
+      },
+      "rift_setting_b": {
+        "name": "Rift-fatning: Rang B"
+      },
+      "rift_setting_a": {
+        "name": "Rift-fatning: Rang A"
+      },
+      "rift_setting_s": {
+        "name": "Rift-fatning: Rang S"
+      },
+      "bezel_clasp": {
+        "name": "Fatningsspænde"
+      },
+      "releasing_sigil": {
+        "name": "Frigørelsessegl"
+      },
+      "pattern_rift_transmute_amber": {
+        "name": "Mønster: Omdan til Ravgul"
+      },
+      "pattern_rift_transmute_ivory": {
+        "name": "Mønster: Omdan til Elfenben"
+      },
+      "pattern_rift_transmute_violet": {
+        "name": "Mønster: Omdan til Violet"
+      },
+      "pattern_rift_transmute_golden": {
+        "name": "Mønster: Omdan til Gylden"
+      },
+      "pattern_rift_transmute_onyx": {
+        "name": "Mønster: Omdan til Onyx"
+      },
+      "pattern_rift_transmute_crimson": {
+        "name": "Mønster: Omdan til Karmoisin"
+      },
+      "pattern_rift_transmute_azure": {
+        "name": "Mønster: Omdan til Azurblå"
+      },
+      "pattern_rift_transmute_verdant": {
+        "name": "Mønster: Omdan til Løvgrøn"
+      },
+      "rift_gem_amber_d": {
+        "name": "Revnet ravgul Rift-Juvel"
+      },
+      "rift_gem_ivory_d": {
+        "name": "Revnet elfenbenshvid Rift-Juvel"
+      },
+      "rift_gem_violet_d": {
+        "name": "Revnet violet Rift-Juvel"
+      },
+      "rift_gem_golden_d": {
+        "name": "Revnet gylden Rift-Juvel"
+      },
+      "rift_gem_onyx_d": {
+        "name": "Revnet onyxsort Rift-Juvel"
+      },
+      "rift_gem_amber_c": {
+        "name": "Uklar ravgul Rift-Juvel"
+      },
+      "rift_gem_ivory_c": {
+        "name": "Uklar elfenbenshvid Rift-Juvel"
+      },
+      "rift_gem_violet_c": {
+        "name": "Uklar violet Rift-Juvel"
+      },
+      "rift_gem_golden_c": {
+        "name": "Uklar gylden Rift-Juvel"
+      },
+      "rift_gem_onyx_c": {
+        "name": "Uklar onyxsort Rift-Juvel"
+      },
+      "rift_gem_amber_b": {
+        "name": "Uslebet ravgul Rift-Juvel"
+      },
+      "rift_gem_ivory_b": {
+        "name": "Uslebet elfenbenshvid Rift-Juvel"
+      },
+      "rift_gem_violet_b": {
+        "name": "Uslebet violet Rift-Juvel"
+      },
+      "rift_gem_golden_b": {
+        "name": "Uslebet gylden Rift-Juvel"
+      },
+      "rift_gem_onyx_b": {
+        "name": "Uslebet onyxsort Rift-Juvel"
+      },
+      "rift_gem_crimson_b": {
+        "name": "Uslebet karmoisin Rift-Juvel"
+      },
+      "rift_gem_azure_b": {
+        "name": "Uslebet azurblå Rift-Juvel"
+      },
+      "rift_gem_verdant_b": {
+        "name": "Uslebet løvgrøn Rift-Juvel"
+      },
+      "rift_gem_amber": {
+        "name": "Ravgul Rift-Juvel"
+      },
+      "rift_gem_ivory": {
+        "name": "Elfenbenshvid Rift-Juvel"
+      },
+      "rift_gem_violet": {
+        "name": "Violet Rift-Juvel"
+      },
+      "rift_gem_golden": {
+        "name": "Gylden Rift-Juvel"
+      },
+      "rift_gem_onyx": {
+        "name": "Onyxsort Rift-Juvel"
+      },
+      "rift_gem_amber_s": {
+        "name": "Enestående ravgul Rift-Juvel"
+      },
+      "rift_gem_ivory_s": {
+        "name": "Enestående elfenbenshvid Rift-Juvel"
+      },
+      "rift_gem_violet_s": {
+        "name": "Enestående violet Rift-Juvel"
+      },
+      "rift_gem_golden_s": {
+        "name": "Enestående gylden Rift-Juvel"
+      },
+      "rift_gem_onyx_s": {
+        "name": "Enestående onyxsort Rift-Juvel"
+      },
+      "rift_gem_crimson_s": {
+        "name": "Enestående karmoisin Rift-Juvel"
+      },
+      "rift_gem_azure_s": {
+        "name": "Enestående azurblå Rift-Juvel"
+      },
+      "rift_gem_verdant_s": {
+        "name": "Enestående løvgrøn Rift-Juvel"
+      },
+      "rift_gem_amber_ss": {
+        "name": "Storslået ravgul Rift-Juvel"
+      },
+      "rift_gem_ivory_ss": {
+        "name": "Storslået elfenbenshvid Rift-Juvel"
+      },
+      "rift_gem_violet_ss": {
+        "name": "Storslået violet Rift-Juvel"
+      },
+      "rift_gem_golden_ss": {
+        "name": "Storslået gylden Rift-Juvel"
+      },
+      "rift_gem_onyx_ss": {
+        "name": "Storslået onyxsort Rift-Juvel"
+      },
+      "rift_gem_crimson_ss": {
+        "name": "Storslået karmoisin Rift-Juvel"
+      },
+      "rift_gem_azure_ss": {
+        "name": "Storslået azurblå Rift-Juvel"
+      },
+      "rift_gem_verdant_ss": {
+        "name": "Storslået løvgrøn Rift-Juvel"
+      },
+      "rift_gem_amber_sss": {
+        "name": "Transcendent ravgul Rift-Juvel"
+      },
+      "rift_gem_ivory_sss": {
+        "name": "Transcendent elfenbenshvid Rift-Juvel"
+      },
+      "rift_gem_violet_sss": {
+        "name": "Transcendent violet Rift-Juvel"
+      },
+      "rift_gem_golden_sss": {
+        "name": "Transcendent gylden Rift-Juvel"
+      },
+      "rift_gem_onyx_sss": {
+        "name": "Transcendent onyxsort Rift-Juvel"
+      },
+      "rift_gem_crimson_sss": {
+        "name": "Transcendent karmoisin Rift-Juvel"
+      },
+      "rift_gem_azure_sss": {
+        "name": "Transcendent azurblå Rift-Juvel"
+      },
+      "rift_gem_verdant_sss": {
+        "name": "Transcendent løvgrøn Rift-Juvel"
+      },
       "membership_staff": {
         "name": "Forandringens stav"
       },
@@ -26161,6 +26647,9 @@ export const da_DK: EnTranslations = {
       "rift_bonewalker": {
         "name": "Genopstået Benvandrer"
       },
+      "rift_grave_shade": {
+        "name": "Gravskygge"
+      },
       "rift_frost_revenant": {
         "name": "Frostbundet Genganger"
       },
@@ -26232,6 +26721,60 @@ export const da_DK: EnTranslations = {
       },
       "rift_boss_tide": {
         "name": "Afgrundens Gab"
+      },
+      "rift_void_reflection_warrior": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_warrior_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_paladin": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_paladin_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_hunter": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_hunter_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_rogue": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_rogue_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_priest": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_priest_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_shaman": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_shaman_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_mage": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_mage_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_warlock": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_warlock_female": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_druid": {
+        "name": "Tomrumsspejling"
+      },
+      "rift_void_reflection_druid_female": {
+        "name": "Tomrumsspejling"
       },
       "glimmerwisp": {
         "name": "Glimtlygtemand"
@@ -27362,7 +27905,7 @@ export const da_DK: EnTranslations = {
       "riftwright_maelis": {
         "name": "Riftbygger Maelis",
         "title": "Riftsmedemester",
-        "greeting": "Et Riftbound-band husker pausen, der gjorde det, {className}. Bring mig bandet og essensen af ​​pauserne, og jeg vil lære det at huske mere."
+        "greeting": "Bruddene efterlader mere end ruiner, {className}. På niveau 20 kan du tage mine prøver. Vind kapløbet på hver rang, og vend tilbage efter dens kerne. Begynd med en Båndramme fra en juvelsmed. Hver opgradering kræver en kerne og en Rift-fatning fra en skriver. Åbn Smedjen for at genvinde en manglende kerne. Behold båndet i dine tasker, mens jeg arbejder."
       },
       "npc_rift_watch_quartermaster": {
         "name": "Kvartermester Vaelen",
@@ -29607,6 +30150,86 @@ export const da_DK: EnTranslations = {
           }
         }
       },
+      "q_band_fracture": {
+        "title": "En Revne i Virkeligheden",
+        "text": "Hold din hånd over ambolten, {playerName}. Mærker du trækket? Et brud efterlader lidt af sig selv, når det forsegles. Vind kapløbet om at lukke en Rift af rang C, så fanger jeg den sidste gnist til dig her på Vagteng.",
+        "completion": "Sådan, stadig varm. En juvelkunstner kan lave en Båndramme til dig. Bring den og denne Rift-kerne til min smedje, så giver vi den gnist et hjem.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang C"
+          }
+        }
+      },
+      "q_band_tempered": {
+        "title": "Hærdet af Riften",
+        "text": "Ser du den hårfine revne i metallet? En stærkere kerne kan trække de kanter sammen. Vind et Rift-kapløb af rang B, og kom så tilbage, mens ambolten stadig summer.",
+        "completion": "En ren forsegling, {playerName}. Sæt denne Fortættede Rift-kerne ind i dit bånd med en Rift-fatning af rang B fra en skriver. Dine juveler kan blive, hvor de er.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang B"
+          }
+        }
+      },
+      "q_band_beyond": {
+        "title": "Hinsides Sløret",
+        "text": "Før hørte jeg Mågehavns klokker i hvert brud. Nu hører jeg klokker fra steder, jeg aldrig har set. Vær den første til at forsegle en Rift af rang A. Bring den lyd tilbage til Vagteng.",
+        "completion": "Du hørte dem også? Denne Resonerende Rift-kerne bærer deres ekko. Bring en Rift-fatning af rang A fra en skriver og dit bånd til smedjen.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang A"
+          }
+        }
+      },
+      "q_band_heart": {
+        "title": "Riftens Hjerte",
+        "text": "Der er ét sidste trick, jeg kan lære dig. Hvert brud, du har forseglet, husker vejen hjem. Vind et Rift-kapløb af rang S, så viser jeg dig, hvordan du følger den.",
+        "completion": "Se ind i denne Prismatiske Rift-kerne. Det er vores eng derinde. Smed den ind i dit bånd med en Rift-fatning af rang S fra en skriver. Hvor du end går hen, vil Riftvandring bringe dig tilbage til os.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang S"
+          }
+        }
+      },
+      "q_band_recover_c": {
+        "title": "Det Som Gik Tabt",
+        "text": "Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang C for at genantænde dets kerne. Bring en ny Båndramme og 5 Rift-Essens til min smedje. Din erstatning bliver rang C, med tomme sokler og ingen fortryllelse.",
+        "completion": "Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 5 Rift-Essens.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang C"
+          }
+        }
+      },
+      "q_band_recover_b": {
+        "title": "Det Som Gik Tabt",
+        "text": "Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang B for at genantænde dets kerne. Bring en ny Båndramme og 10 Rift-Essens til min smedje. Din erstatning bliver rang B, med tomme sokler og ingen fortryllelse.",
+        "completion": "Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 10 Rift-Essens.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang B"
+          }
+        }
+      },
+      "q_band_recover_a": {
+        "title": "Det Som Gik Tabt",
+        "text": "Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang A for at genantænde dets kerne. Bring en ny Båndramme og 15 Rift-Essens til min smedje. Din erstatning bliver rang A, med tomme sokler og ingen fortryllelse.",
+        "completion": "Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 15 Rift-Essens.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang A"
+          }
+        }
+      },
+      "q_band_recover_s": {
+        "title": "Det Som Gik Tabt",
+        "text": "Ambolten husker det bånd, jeg smedede til dig, {playerName}. Vind endnu et Rift-kapløb af rang S for at genantænde dets kerne. Bring en ny Båndramme og 20 Rift-Essens til min smedje. Din erstatning bliver rang S, med tomme sokler og ingen fortryllelse.",
+        "completion": "Din kerne er klar. Vælg en ny Båndramme med omhu. Den rammes kvalitet og håndværk følger med over til din erstatning. Smedjen skal bruge 20 Rift-Essens.",
+        "objectives": {
+          "0": {
+            "label": "Vind et Rift-kapløb af rang S"
+          }
+        }
+      },
       "q_ps_the_gauntlet": {
         "title": "Løb Gauntlet",
         "text": "Ethvert par ben, dalen respekterer, har løbet disse baner først, {playerName}. Gå den første bane mod vest til dens flag, sving dig rundt om det, gå den sydlige bane til det andet, og sidestep så den sidste bane til det røde flag. Passer du flagene i rækkefølge, viser kortet øverst på din skærm dig hver eneste knap undervejs. Opsynsmand Pell tager tid på hvert løb fra den fjerne ende: når det røde flag ligger bag dig, står han lige der og tager imod det.",
@@ -30746,6 +31369,16 @@ export const da_DK: EnTranslations = {
         "sender": "Ravneposten",
         "subject": "Din verdensopgavebelønning",
         "body": "Dine tasker var fulde, da du optjente denne verdensopgavebelønning, så ravnene har bragt den hertil i stedet. Gør plads, og hent den ved en hvilken som helst ravnesøjle.\n\n- Ravneposten"
+      },
+      "rift_spoils": {
+        "sender": "Ravneposten",
+        "subject": "Riftens bytte",
+        "body": "Dine tasker var fulde, da din gruppe gjorde krav på riften, så ravnene har båret dit bytte hertil i stedet. Skaf lidt plads, og hent det fra en hvilken som helst ravnesøjle.\n\n- Ravneposten"
+      },
+      "rift_gems_returned": {
+        "sender": "Ravneposten",
+        "subject": "Dine Rift-juveler",
+        "body": "Dine tasker var fulde, da du skilte dig af med dit Riftsmedede Bånd, så ravnene har båret dets juveler hertil i stedet. Skaf lidt plads, og hent dem fra en hvilken som helst ravnesøjle.\n\n- Ravneposten"
       }
     },
     "itemSets": {
@@ -31182,6 +31815,17 @@ export const da_DK: EnTranslations = {
     "noticeboardName": "Opslagstavle",
     "farmPatchName": "Havebede",
     "realmBuilderMonumentName": "Rigsbygger-monument",
-    "musterRackName": "Opbuddets våbenstativ"
+    "musterRackName": "Opbuddets våbenstativ",
+    "riftBossAliases": {
+      "rift_boss_frost": "Kaelvyr, den Rimbundne",
+      "rift_boss_ember": "Mavrok, Askens Opsynsmand",
+      "rift_boss_venom": "Zhyra, Silkemoderen",
+      "rift_boss_necro": "Ossenth, Gravkalderen",
+      "rift_boss_brute": "Durgan Riftkløver",
+      "rift_boss_arcane": "Tholaris, Tomrumsseeren",
+      "rift_boss_storm": "Ixavor, Stormkalder",
+      "rift_boss_tide": "Krellun, Dybgabet",
+      "hoard_abyssal_tentacle": "Dybgabets Tentakel"
+    }
   }
 };

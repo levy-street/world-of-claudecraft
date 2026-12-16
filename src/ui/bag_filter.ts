@@ -1,6 +1,7 @@
 import { compareBagStacks } from '../sim/inventory_sort';
 import { isMaterialItem } from '../sim/material_taxonomy';
-import type { InvSlot, ItemDef } from '../sim/types';
+import { BAND_OF_TRANSCENDENCE_NAME, isBandOfTranscendence } from '../sim/rift/riftforged_band';
+import type { InvSlot, ItemDef, ItemInstancePayload } from '../sim/types';
 
 // Pure, DOM-free core for the modular bag filtering system. The HUD is a thin
 // consumer: it owns the controls and the DOM, and calls applyBagFilter() to turn
@@ -134,8 +135,16 @@ const QUALITY_RANK: Record<string, number> = {
 };
 
 // Shared with the bank filter (bank_filter.ts) so both windows sort quality identically.
-export function qualityRank(item: ItemDef): number {
+export function qualityRank(item: ItemDef, instance?: ItemInstancePayload): number {
+  if (isBandOfTranscendence(item.id, instance)) return QUALITY_RANK.legendary;
   return QUALITY_RANK[item.quality ?? 'common'] ?? QUALITY_RANK.common;
+}
+
+// Bags filter on the English source name. Include the name earned at rank S.
+function bagName(slot: InvSlot, item: ItemDef | undefined): string {
+  return isBandOfTranscendence(slot.itemId, slot.instance)
+    ? BAND_OF_TRANSCENDENCE_NAME
+    : (item?.name ?? slot.itemId);
 }
 
 // Where a slot with no resolvable def sorts in a quality view: below poor, so
@@ -166,7 +175,7 @@ export function applyBagFilter(
     // classify and no name to match.
     if (!item) return state.category === 'all' && !query;
     if (!matchesCategory(item, state.category)) return false;
-    if (query && !item.name.toLowerCase().includes(query)) return false;
+    if (query && !bagName(slot, item).toLowerCase().includes(query)) return false;
     return true;
   });
   // Sort keys tolerate the unknown-def slots the 'all' view now keeps: they
@@ -174,11 +183,11 @@ export function applyBagFilter(
   if (state.sort === 'quality') {
     const rank = (slot: InvSlot) => {
       const item = lookup(slot.itemId);
-      return item ? qualityRank(item) : UNKNOWN_QUALITY_RANK;
+      return item ? qualityRank(item, slot.instance) : UNKNOWN_QUALITY_RANK;
     };
     filtered.sort((a, b) => rank(a) - rank(b) || compareBagStacks(a, b, lookup));
   } else if (state.sort === 'name') {
-    const name = (slot: InvSlot) => lookup(slot.itemId)?.name ?? slot.itemId;
+    const name = (slot: InvSlot) => bagName(slot, lookup(slot.itemId));
     filtered.sort((a, b) => name(a).localeCompare(name(b)) || compareBagStacks(a, b, lookup));
   }
   return filtered;

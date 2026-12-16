@@ -838,13 +838,14 @@ describe('enchant_apply_view: preservedReplaceTraits (#2421)', () => {
     // collection item levels, plus the Riftbound band payload. Nothing that
     // carries bind state or partial ranks. Confirmed against the resolved
     // server/game.ts projection loop (signer, enchant, rolled, name,
-    // perfected, rift).
+    // perfected, rift, riftBand).
     expect(projected.sort()).toEqual([
       'enchant',
       'lootQuality',
       'name',
       'perfected',
       'rift',
+      'riftBand',
       'rolled',
       'signer',
     ]);

@@ -62,6 +62,8 @@ import {
   RELIQUARY_MARK_IDS,
   RELIQUARY_PAGES,
 } from '../src/sim/content/reliquary';
+import { RIFTFORGED_BAND_ITEMS, RIFTFORGED_GEM_ITEMS } from '../src/sim/content/rift/band_items';
+import { RIFTFORGED_BAND_RECIPES } from '../src/sim/content/rift/band_recipes';
 import { defaultBuild, MAX_LOADOUTS, SAVED_LOADOUT_BAR_SLOTS } from '../src/sim/content/talents';
 import { ALL_RECIPES, DELVES, DUNGEONS, ITEMS, QUESTS } from '../src/sim/data';
 import { VISITED_MARK_NAMESPACES } from '../src/sim/deeds';
@@ -490,11 +492,15 @@ const RETAINABLE_KNOWN_IDS = new Set([
     .map((enchant) => enchant.id),
 ]);
 
-// Phase 13: EXACTLY ONE of the two Perfected cap slots also carries the
-// orange promotion, the LEGAL worst case (MASTERWROUGHT_LEGENDARY_CAP is 1,
-// so a second promoted worn copy cannot exist): rolled.quality 'legendary'
-// plus the player-chosen name at its full MAX_LEGENDARY_NAME_LENGTH width.
-const PROMOTED_CAP_SLOT: EquipSlot = PERFECTED_CAP_SLOTS[0][0];
+// Phase 13: the Perfected cap slots also carry the orange promotion, the
+// LEGAL worst case. Since the Crucible Perfecting retune that is BOTH slots
+// (MASTERWROUGHT_LEGENDARY_CAP equals the equip cap): rolled.quality
+// 'legendary' plus the player-chosen name at its full MAX_LEGENDARY_NAME_LENGTH
+// width on each.
+const PROMOTED_CAP_SLOTS: readonly EquipSlot[] = PERFECTED_CAP_SLOTS.slice(
+  0,
+  MASTERWROUGHT_LEGENDARY_CAP,
+).map(([slot]) => slot);
 const PROMOTED_CAP_NAME = 'A'.repeat(MAX_LEGENDARY_NAME_LENGTH);
 
 // The R2 bind stamp at PRODUCTION width (Phase 12 QA's boundTo digit-width
@@ -662,7 +668,7 @@ function ceilingSim(nowMs?: number): Sim {
       apexId,
       longName,
       true,
-      slot === PROMOTED_CAP_SLOT,
+      PROMOTED_CAP_SLOTS.includes(slot),
     );
   }
   // Every repeatable cadence window live (the first mint never set the field,
@@ -878,11 +884,11 @@ describe('the professions blob growth bound (phase 16)', () => {
   });
 
   it('the settled ceiling honors the byte bound and every entry cap', () => {
-    // The fixture promotes exactly ONE cap slot on the strength of the worn
-    // legendary sub-cap being 1; pin that premise, or a widened sub-cap would
-    // silently understate the worst case by one promotion's bytes (the phase
-    // 13 QA test-coverage audit).
-    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(1);
+    // The fixture promotes MASTERWROUGHT_LEGENDARY_CAP cap slots, every one
+    // the equip cap allows since the Crucible Perfecting retune; pin that
+    // premise, or a changed sub-cap would silently misstate the worst case by
+    // one promotion's bytes (the phase 13 QA test-coverage audit).
+    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(MASTERWROUGHT_EQUIP_CAP);
     const sim = ceilingSim(CEILING_EPOCH_MS);
     const s1 = sim.serializeCharacter(sim.playerId) as CharacterState;
     // Settle through one real load (normalizers, one-shot transforms), then
@@ -923,12 +929,14 @@ describe('the professions blob growth bound (phase 16)', () => {
     expect(new Set(s2.knownRecipes)).toEqual(RETAINABLE_KNOWN_IDS);
     expect(MAX_KNOWN_RECIPE_IDS).toBe(512);
     // 204 -> 209 recipes and +8 retainable ids at the faction quartermasters
+    // (then 209 -> 215 with the six Riftforged Band rows, content/rift/band_recipes.ts)
     // (src/sim/content/faction_vendors.ts, the Buried Hoards merge): five recipes
     // and three formula-taught etchings sold for faction marks.
-    expect(new Set(ALL_RECIPES.map((recipe) => recipe.id)).size).toBe(209);
+    expect(new Set(ALL_RECIPES.map((recipe) => recipe.id)).size).toBe(215);
     // 209 with the four learned faction formulas (content/enchants.ts), each
-    // a retained `acquisition: 'drop'` enchant id like Zeal.
-    expect(RETAINABLE_KNOWN_IDS.size).toBe(217);
+    // a retained `acquisition: 'drop'` enchant id like Zeal; 223 with the six
+    // trainer-taught Riftforged Band recipes.
+    expect(RETAINABLE_KNOWN_IDS.size).toBe(223);
     expect(RETAINABLE_KNOWN_IDS.size).toBeLessThan(MAX_KNOWN_RECIPE_IDS);
     expect(s2.knownRecipes).toContain('enchant_weapon_lastflame_zeal');
     // Derived from the refusal policy so a profession becoming slottable
@@ -1000,9 +1008,12 @@ describe('the professions blob growth bound (phase 16)', () => {
     // The phase 13 promotion worst case survives the settle too (the same
     // shrink-side reasoning: the floor sits 380 under the measurement, so
     // losing the 88 promotion bytes alone would still pass the band).
-    const promoted = s2.equipmentInstance?.[PROMOTED_CAP_SLOT];
-    expect(promoted?.rolled?.quality, 'the promoted slot keeps its quality').toBe('legendary');
-    expect(promoted?.name, 'the promoted slot keeps its full-width name').toBe(PROMOTED_CAP_NAME);
+    expect(PROMOTED_CAP_SLOTS).toHaveLength(MASTERWROUGHT_LEGENDARY_CAP);
+    for (const slot of PROMOTED_CAP_SLOTS) {
+      const promoted = s2.equipmentInstance?.[slot];
+      expect(promoted?.rolled?.quality, `${slot} keeps its quality`).toBe('legendary');
+      expect(promoted?.name, `${slot} keeps its full-width name`).toBe(PROMOTED_CAP_NAME);
+    }
     expect(PROMOTED_CAP_NAME).toHaveLength(32);
 
     // The byte bound itself, on the settled state: the two-sided tracking
@@ -1172,9 +1183,8 @@ describe('the professions blob growth bound (phase 16)', () => {
     // plus comma); the promoted cap slot's quality override inside its
     // rolled record, `,"quality":"legendary"` (22); and the full-width
     // player name, `,"name":"` plus 32 plus the closing quote (42). Exactly
-    // ONE cap slot carries the promotion (PROMOTED_CAP_SLOT: the legendary
-    // sub-cap is 1, so a second promoted worn copy is not a LEGAL state and
-    // the fixture never writes one). The edge stays measurement plus one
+    // ONE cap slot carried the promotion then (the legendary sub-cap was 1;
+    // since the Crucible Perfecting retune PROMOTED_CAP_SLOTS holds both). The edge stays measurement plus one
     // (the 11m rule) and the floor measurement minus 380. The 17 KiB
     // structural ceiling fell to 57 bytes of headroom at this measurement,
     // thinner than one recipe id, and re-minted at 18 KiB = 18432 per the
@@ -1218,8 +1228,16 @@ describe('the professions blob growth bound (phase 16)', () => {
     // One quest recipe adds exactly 30 UTF-8 bytes to retained knowledge.
     // +247 at the faction quartermasters (Buried Hoards merge, measured exactly):
     // the five vendor recipe ids and three vendor enchant ids in knownRecipes.
-    expect(bytes).toBeGreaterThan(18842);
-    expect(bytes).toBeLessThan(19223);
+    // Crucible Perfecting retune (2026-12-01): +80, 19,222 -> 19,302, fully
+    // accounted. +64: the second promoted cap slot (the legendary sub-cap now
+    // equals the equip cap), `,"quality":"legendary"` (22) plus the full-width
+    // name `,"name":"` + 32 + quote (42). +16: the healer waist's record minted
+    // at six item levels gains a Stamina key, `,"sta":1` (8), once in
+    // perfectingBonus and once in the Perfected rolled.stats it merges into.
+    // Edge measurement plus one, floor measurement minus 380.
+    // +149 with the six Riftforged Band recipe ids (19,371 measured).
+    expect(bytes).toBeGreaterThan(18922);
+    expect(bytes).toBeLessThan(19452);
     // Strictly dominated by the band's upper edge while the band holds:
     // kept as documentation that the structural ceiling also bounds this
     // state, never the live guard.
@@ -2048,12 +2066,26 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // skull 42 + Titan 26 + PvP titles 138 + Hard maze 34 + skull bag 62
     // + vault retune 119 + quiver 66 + quest shields 68. No storage limit changes.
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(baselineBytes).toBe(261480);
+    // +204 with the locked-out helper title chain: five deed rows (179) and the
+    // helperBossKills counter (25).
+    // Crucible Perfecting retune: +80, the same two professions-block terms
+    // (the second promotion, the healer waist's Stamina key); stored copies
+    // keep their key set.
+    // The Riftforged Band rework: 261,480 -> 262,949 (+1,469): six recipe ids
+    // in knownRecipes (+149) plus the new band items' discovery ids.
+    // Quest chain and recovery +143, five deeds +178, three Core discovery ids +67.
+    // Rift currency in the Materials Vault: 263,621 -> 264,876 (+1,255), the
+    // vault stocking Rift Essence and the 50 rift gems as materials.
+    expect(baselineBytes).toBe(264876);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
-    expect(bytes).toBe(269764);
-    // Keep the warning threshold unchanged: saves above it remain whole.
-    expect(bytes).toBeGreaterThan(CHARACTER_BLOB_WARN_BYTES);
+    // Helper title chain +204 and Crucible Perfecting retune +80 (the same
+    // accounted terms as the baseline above), plus the Riftforged Band rework's
+    // +1469 and +388, and the Rift currency vault stock's +1255.
+    expect(bytes).toBe(269764 + 204 + 80 + 1469 + 388 + 1255);
+    // The Riftforged Band rework re-minted the warning to 288 KiB, which this
+    // envelope now sits under (saves above it would still remain whole).
+    expect(bytes).toBeLessThan(CHARACTER_BLOB_WARN_BYTES);
     process.stdout.write(
       `[referral-conservative-blob-envelope] ${JSON.stringify({ bytes, baselineBytes, receiptBytes: bytes - baselineBytes, warningBytes: CHARACTER_BLOB_WARN_BYTES })}\n`,
     );
@@ -2090,8 +2122,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // professions arm pins, so the two measurements can never describe
     // different fixtures.
     const professions = professionsBytes(s2);
-    expect(professions).toBeGreaterThan(18842);
-    expect(professions).toBeLessThan(19223);
+    // Upper edge +149 for the six Riftforged Band recipe ids (19,371 measured).
+    expect(professions).toBeGreaterThan(18922);
+    expect(professions).toBeLessThan(19452);
 
     // Every container really reached its ceiling through the load (the
     // `field in state` and non-empty pins above are the pattern): a load clamp
@@ -2257,17 +2290,43 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // The three terms the prediction got EXACTLY right are the ones that are
     // pure content-table arithmetic with no shape question in them: `deeds`
     // (10,369), `questsDone` (4,620) and `raidLockouts` (541).
-    const bytes = Buffer.byteLength(JSON.stringify(s2), 'utf8');
+    // The locked-out helper title chain (five dgn_helper_* deed rows, 179 bytes, and
+    // the helperBossKills counter, 25) is stripped first, so every historical pin
+    // below keeps measuring the catalogue it was minted against.
+    const helperDeedIds = new Set([
+      'dgn_helper_helper',
+      'dgn_helper_assistant',
+      'dgn_helper_oathkeeper',
+      'dgn_helper_lightbearer',
+      'dgn_helper_selfless',
+    ]);
+    const ledgerS2: CharacterState = {
+      ...s2,
+      deeds: Object.fromEntries(
+        Object.entries(s2.deeds ?? {}).filter(([id]) => !helperDeedIds.has(id)),
+      ),
+      deedStats: {
+        ...s2.deedStats,
+        counters: Object.fromEntries(
+          Object.entries(s2.deedStats?.counters ?? {}).filter(([id]) => id !== 'helperBossKills'),
+        ),
+      } as CharacterState['deedStats'],
+    };
+    expect(
+      Buffer.byteLength(JSON.stringify(s2), 'utf8') -
+        Buffer.byteLength(JSON.stringify(ledgerS2), 'utf8'),
+    ).toBe(179 + 25);
+    const bytes = Buffer.byteLength(JSON.stringify(ledgerS2), 'utf8');
     // The maximal fixture fills every DEEDS row. Isolate the new seasonal Feat
     // before replaying the historical content ledger: exactly 35 bytes for
     // `"feat_pumpkin_hunter":"2026-08-08",`. This does not change any ceiling.
     const withoutPumpkinHunter: CharacterState = {
-      ...s2,
+      ...ledgerS2,
       deeds: Object.fromEntries(
-        Object.entries(s2.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
+        Object.entries(ledgerS2.deeds ?? {}).filter(([id]) => id !== 'feat_pumpkin_hunter'),
       ),
     };
-    expect(s2.deeds?.feat_pumpkin_hunter).toBe('2026-08-08');
+    expect(ledgerS2.deeds?.feat_pumpkin_hunter).toBe('2026-08-08');
     const pumpkinHunterBytes =
       bytes - Buffer.byteLength(JSON.stringify(withoutPumpkinHunter), 'utf8');
     expect(pumpkinHunterBytes).toBe(35);
@@ -2384,16 +2443,16 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const beforeStampCards: CharacterState = {
       ...withoutGourdlightEve,
       buddies: {
-        ...s2.buddies!,
-        owned: s2.buddies!.owned!.filter((id) => id !== 'sprites'),
+        ...ledgerS2.buddies!,
+        owned: ledgerS2.buddies!.owned!.filter((id) => id !== 'sprites'),
         names: Object.fromEntries(
-          Object.entries(s2.buddies!.names ?? {}).filter(([id]) => id !== 'sprites'),
+          Object.entries(ledgerS2.buddies!.names ?? {}).filter(([id]) => id !== 'sprites'),
         ),
       },
       bank: {
-        ...s2.bank!,
+        ...ledgerS2.bank!,
         bonusSlots: 16,
-        inventory: s2.bank!.inventory.slice(0, -20),
+        inventory: ledgerS2.bank!.inventory.slice(0, -20),
       },
       deedStats: {
         ...withoutGourdlightEve.deedStats,
@@ -2406,7 +2465,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const stampCardBytes =
       bytes - gourdlightEveBytes - Buffer.byteLength(JSON.stringify(beforeStampCards), 'utf8');
     const bankRewardBytes =
-      20 * (Buffer.byteLength(JSON.stringify(s2.bank!.inventory[0]), 'utf8') + 1);
+      20 * (Buffer.byteLength(JSON.stringify(ledgerS2.bank!.inventory[0]), 'utf8') + 1);
     const stampDiscoveryBytes = [...stampIds].reduce((sum, id) => sum + id.length + 3, 0);
     expect(stampCardBytes).toBe(bankRewardBytes + stampDiscoveryBytes + stampBuddyBytes);
     // Check the current payload independently of the historical counterfactual ledger.
@@ -2414,14 +2473,49 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     process.stdout.write(
       `[referral-blob-growth] ${JSON.stringify({ bytes, stampCardBytes, bankRewardBytes, stampDiscoveryBytes, stampBuddyBytes })}\n`,
     );
+    // The two Band releases add 66 discoveries, six recipes, eight quests
+    // and five deeds. Strip these together (+1,469 and +388 bytes) so
+    // the historical ledger below replays unchanged.
+    const bandItemIds = new Set([
+      ...Object.keys(RIFTFORGED_BAND_ITEMS),
+      ...Object.keys(RIFTFORGED_GEM_ITEMS),
+    ]);
+    const bandRecipeIds = new Set(RIFTFORGED_BAND_RECIPES.map((recipe) => recipe.id));
+    const bandDeeds = new Set([
+      'dgn_riftforged',
+      'dgn_bound_to_the_beyond',
+      'dgn_flawless_resonance',
+      'dgn_transcendence',
+      'dgn_master_of_the_rift',
+    ]);
+    const withoutBand: CharacterState = {
+      ...beforeStampCards,
+      questsDone: beforeStampCards.questsDone?.filter((id) => !id.startsWith('q_band_')),
+      deeds: Object.fromEntries(
+        Object.entries(beforeStampCards.deeds ?? {}).filter(([id]) => !bandDeeds.has(id)),
+      ),
+      knownRecipes: (beforeStampCards.knownRecipes ?? []).filter((id) => !bandRecipeIds.has(id)),
+      deedStats: {
+        ...beforeStampCards.deedStats,
+        itemsDiscovered: (beforeStampCards.deedStats?.itemsDiscovered ?? []).filter(
+          (id) => !bandItemIds.has(id),
+        ),
+      },
+    };
+    expect(bandItemIds.size).toBe(66);
+    expect(bandRecipeIds.size).toBe(6);
+    const bandBytes =
+      Buffer.byteLength(JSON.stringify(beforeStampCards), 'utf8') -
+      Buffer.byteLength(JSON.stringify(withoutBand), 'utf8');
+    expect(bandBytes).toBe(1469 + 388);
     // Referral armour adds seven discovery ids and no saved entitlement fields.
     // Strip only these entries before replaying the historical growth ledger.
     const referralIds = new Set(Object.keys(REFERRAL_ITEMS));
     const withoutReferral: CharacterState = {
-      ...beforeStampCards,
+      ...withoutBand,
       deedStats: {
-        ...beforeStampCards.deedStats,
-        itemsDiscovered: (beforeStampCards.deedStats?.itemsDiscovered ?? []).filter(
+        ...withoutBand.deedStats,
+        itemsDiscovered: (withoutBand.deedStats?.itemsDiscovered ?? []).filter(
           (id) => !referralIds.has(id),
         ),
       },
@@ -2441,11 +2535,14 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // (`"membership_staff",`, +19, PR 4281), isolated with membership below.
     // 249,984 -> 250,006 with Wobbles the Slime's reins (+22, kept).
     // Advanced riding adds the sparse ridingTier scalar (+15, PR 4390).
-    expect(beforeReferralBytes).toBe(250915);
-    expect(bytes - gourdlightEveBytes - stampCardBytes - beforeReferralBytes).toBe(122);
-    expect(
-      fieldBytes(beforeStampCards, 'deedStats') - fieldBytes(withoutReferral, 'deedStats'),
-    ).toBe(122);
+    // Crucible Perfecting retune: +80, the same two accounted terms.
+    // Rift currency in the Materials Vault: +1,255 (Rift Essence and the 50
+    // rift gems now stocked as materials), the same term as the baseline.
+    expect(beforeReferralBytes).toBe(252250);
+    expect(bytes - gourdlightEveBytes - stampCardBytes - bandBytes - beforeReferralBytes).toBe(122);
+    expect(fieldBytes(withoutBand, 'deedStats') - fieldBytes(withoutReferral, 'deedStats')).toBe(
+      122,
+    );
     // Membership adds nine discoverable item ids (the eight pieces, then the
     // Staff of Changing's 19 bytes, PR 4281) and no character entitlement
     // fields; the byte history below predates the staff. Isolate the measured content-only growth from the settled save:
@@ -2467,21 +2564,24 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     expect(membershipIds.size).toBe(9);
     const beforeMembershipBytes = Buffer.byteLength(JSON.stringify(withoutMembership), 'utf8');
     // 249,810 -> 249,832 with Wobbles the Slime's reins (+22, kept).
-    expect(beforeMembershipBytes).toBe(250741);
+    // Crucible Perfecting retune: +80, the same two accounted terms.
+    // Rift currency in the Materials Vault: +1,255, the same term again.
+    expect(beforeMembershipBytes).toBe(252076);
     expect(beforeReferralBytes - beforeMembershipBytes).toBe(174);
     expect(
       fieldBytes(withoutReferral, 'deedStats') - fieldBytes(withoutMembership, 'deedStats'),
     ).toBe(174);
 
     // Isolate this retune from all inherited content and identity changes.
-    const priorVault = structuredClone(s2);
+    const priorVault = structuredClone(ledgerS2);
     if (!priorVault.vault) throw new Error('maximal fixture lacks its vault');
     const stockRows = Object.keys(priorVault.vault.stock).length;
     priorVault.vault.upgrades = 5;
     for (const id of Object.keys(priorVault.vault.stock)) priorVault.vault.stock[id] = 200;
     const vaultRetuneBytes = bytes - Buffer.byteLength(JSON.stringify(priorVault), 'utf8');
     expect(vaultRetuneBytes).toBe(stockRows + 1);
-    expect(vaultRetuneBytes).toBe(119);
+    // 169 material rows (118 plus Rift Essence and the 50 rift gems) + 1.
+    expect(vaultRetuneBytes).toBe(170);
     process.stdout.write(
       `[professions-blob-compact-vault] ${JSON.stringify({
         bytes,
@@ -2554,9 +2654,11 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // formula id); the professions band above re-measured at 18,975.
     // The trinket slot (PR 4173) then adds its equipment row (the id-ordered
     // first trinket a warrior can wear, bastion_sigil): 115 to 141.
+    // Crucible Perfecting retune: equipmentInstance -6 to 74 (+80), the
+    // second promoted cap slot (64) and the healer waist's Stamina key (16).
     expect(fixtureDelta).toEqual({
       equipment: 141,
-      equipmentInstance: -6,
+      equipmentInstance: 74,
       inventory: 16400,
       bank: 36080,
       vendorBuyback: 756,
@@ -2993,7 +3095,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         // rewards carry no Reliquary page, so no firstFind row. MEASURED.
         68 +
         // Advanced riding adds the sparse scalar ,"ridingTier":2 (15 bytes).
-        15,
+        15 +
+        // Plus 1,255 for Rift currency in the Materials Vault: Rift Essence
+        // and the 50 rift gems now stocked as materials in the maximal vault.
+        1255,
     );
     const forgeBaseline = {
       questsDone: 4606,
@@ -3105,7 +3210,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (247,136, PR 4281).
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
-    ).toBe(248045);
+      // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
+      // Rift currency in the Materials Vault: +1,255 (same term as above).
+    ).toBe(249380);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3147,7 +3254,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (249,946, PR 4281); reins_nightwing_chimera adds 26 (249,972).
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
-    ).toBe(250903);
+      // Crucible Perfecting retune: +80 (second promotion, healer waist Stamina key).
+      // Rift currency in the Materials Vault: +1,255 (same term as above).
+    ).toBe(252238);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3172,7 +3281,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
         return [field, beforeReferralBytes - Buffer.byteLength(JSON.stringify(stripped), 'utf8')];
       }),
     );
-    expect(metadataDelta).toEqual({ perfectingBonus: 11872, perfectingBound: 5934 });
+    // Crucible Perfecting retune: perfectingBonus +8, the healer waist record's
+    // new `,"sta":1` key (its rolled.stats twin is not in this field).
+    expect(metadataDelta).toEqual({ perfectingBonus: 11880, perfectingBound: 5934 });
     // Combined fixture (Crucible baseline + hammer recipe/proof content +
     // field_kit + the Bramblehide/Nythgap release content, commit
     // 0ca3d01a60), measured after this release merge's settle: 211,034
@@ -3296,8 +3407,18 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED for the Crucible Perfecting retune: 251,117 bytes, +80, the
+    // second promoted cap slot (64) and the healer waist's Stamina key in its
+    // Perfecting record and rolled.stats (16). Same 381-byte band.
+    // RE-BASED for the Riftforged Band rework: 252,506 bytes, exactly +1,469
+    // (the six recipe ids and 63 discovery ids isolated above as bandBytes).
+    // Floor at measurement minus 380, edge at measurement plus one:
+    // The quest chain adds 388 bytes to 252,894. Keep the same 381-byte band.
+    // RE-BASED for Rift currency in the Materials Vault: 254,229 bytes, exactly
+    // +1,255 (Rift Essence and the 50 rift gems stocked as vault materials).
+    // Same 381-byte band: 253849..254230.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(253849);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(254230);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

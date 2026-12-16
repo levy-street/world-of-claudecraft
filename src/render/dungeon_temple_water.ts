@@ -8,19 +8,28 @@
 import * as THREE from 'three';
 import { sharedUniforms } from './gfx';
 import { markSharedMaterial } from './shared_resource';
+import {
+  TEMPLE_WATER_DROWNED,
+  type TempleWaterPalette,
+  templeWaterPaletteFor,
+} from './temple_water_palette_core';
 import { TEMPLE_WATER_FRAG, TEMPLE_WATER_VERT } from './temple_water_shader';
 
 /** One temple water material (marked shared: the interiors' resource sweep
- *  leaves it alone, the owning DungeonInteriors keeps it for every room). */
-export function createTempleWaterMaterial(): THREE.ShaderMaterial {
+ *  leaves it alone, the owning DungeonInteriors keeps it for every room).
+ *  Every palette shares the one program (same shader, uniforms differ). */
+export function createTempleWaterMaterial(
+  palette: TempleWaterPalette = TEMPLE_WATER_DROWNED,
+): THREE.ShaderMaterial {
   return markSharedMaterial(
     new THREE.ShaderMaterial({
       uniforms: {
         ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
         uTime: sharedUniforms.uTime,
-        uShallow: { value: new THREE.Color(0x49c9bd) },
-        uDeep: { value: new THREE.Color(0x07303c) },
-        uGlow: { value: new THREE.Color(0x76f0dd) },
+        uShallow: { value: new THREE.Color(palette.shallow) },
+        uDeep: { value: new THREE.Color(palette.deep) },
+        uGlow: { value: new THREE.Color(palette.glow) },
+        uAlpha: { value: palette.alpha },
       },
       vertexShader: TEMPLE_WATER_VERT,
       fragmentShader: TEMPLE_WATER_FRAG,
@@ -29,4 +38,21 @@ export function createTempleWaterMaterial(): THREE.ShaderMaterial {
       fog: true,
     }),
   );
+}
+
+/** The temple water materials one DungeonInteriors keeps: the Drowned
+ *  Temple's own, and a rift floor's abyssal grade (temple_water_palette_core.ts),
+ *  each built on first use and reused for every room. */
+export class TempleWaterMaterials {
+  private readonly byGrade: [THREE.ShaderMaterial | null, THREE.ShaderMaterial | null] = [
+    null,
+    null,
+  ];
+
+  /** The material for a flood in a rift-styled room (or not). */
+  get(riftStyled = false): THREE.ShaderMaterial {
+    const i = riftStyled ? 1 : 0;
+    this.byGrade[i] ??= createTempleWaterMaterial(templeWaterPaletteFor(riftStyled));
+    return this.byGrade[i];
+  }
 }

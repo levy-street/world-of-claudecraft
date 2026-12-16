@@ -843,7 +843,10 @@ describe('Masterwrought art completion evidence', () => {
     // + the sprite buddy's whistle render: 2,184.
     // Restored feral staff and eight Season 2 jewelry paintings add nine owners.
     // Halloween adds 27 item-art owners outside the sealed historical set.
-    expect(currentOwnerIds).toHaveLength(2191);
+    // RE-MEASURED for the Riftforged Band rows: its 66 derived paintings
+    // (riftforged-band-derived-icons-2026-12-11: the band, its reagents, the
+    // rift gems and transmute patterns) add 66 owners outside it: 2,257.
+    expect(currentOwnerIds).toHaveLength(2257);
     for (const id of datedIds) {
       expect(currentOwnerIds.includes(id), `${id} still has a current mapping owner`).toBe(true);
     }
@@ -1255,6 +1258,19 @@ describe('Masterwrought art completion evidence', () => {
     ]);
     expect(datedIds.filter((id) => halloweenIds.has(id))).toEqual([]);
 
+    // The Riftforged Band's derived paintings (the band, its reagents, the rift
+    // gems and transmute patterns): one more later additive batch, pinned by
+    // identity and size and stripped by its exact ids like the waves above.
+    const riftforgedBandBatches = mapping.generatedBatches.filter(
+      ({ batchId: id }) => id === 'riftforged-band-derived-icons-2026-12-11',
+    );
+    expect(riftforgedBandBatches).toHaveLength(1);
+    const riftforgedBandIds = new Set(riftforgedBandBatches[0].itemIds);
+    expect(riftforgedBandIds.size).toBe(66);
+    expect(riftforgedBandIds.has('riftforged_band')).toBe(true);
+    expect(datedIds.filter((id) => riftforgedBandIds.has(id))).toEqual([]);
+    expect(currentOwnerIds.filter((id) => riftforgedBandIds.has(id))).toHaveLength(66);
+
     const completionOwnerIds = currentOwnerIds.filter(
       (id) =>
         !crucibleIds.has(id) &&
@@ -1290,7 +1306,8 @@ describe('Masterwrought art completion evidence', () => {
         !buddyIds.has(id) &&
         !backlogAdditiveIds.has(id) &&
         !lanternHallIds.has(id) &&
-        !halloweenIds.has(id),
+        !halloweenIds.has(id) &&
+        !riftforgedBandIds.has(id),
     );
     expect(completionOwnerIds).toHaveLength(1209);
     expect(sorted(completionOwnerIds)).toEqual(completionDatedIds);

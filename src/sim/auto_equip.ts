@@ -10,6 +10,7 @@ import { meetsLevelRequirement } from './item_level_req';
 import { isTrackedItemGrant } from './item_tracking';
 import { desiredEquipSlot, equipItem } from './items';
 import { lootQualityWeapon } from './loot_quality';
+import { RIFTFORGED_BAND_ITEM_ID } from './rift/riftforged_band';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
 import type { ItemDef, ItemInstancePayload } from './types';
@@ -48,6 +49,9 @@ export function maybeAutoEquip(
 ): void {
   // A commissioned copy belongs to its requester and must never be worn here.
   if (granted?.bindOnTrade) return;
+  // The Riftforged Band never auto-equips: every Forge operation needs it in
+  // the bags, so a fresh forge grant stays there until the player wears it.
+  if (itemId === RIFTFORGED_BAND_ITEM_ID) return;
   const def = ITEMS[itemId];
   if (!def?.slot || !canEquipItem(meta.cls, def)) return;
   // Skip silently (no error toast) if the piece is gated above the player's
@@ -102,6 +106,9 @@ export function maybeAutoEquip(
   const wornId = slot ? meta.equipment[slot] : undefined;
   const worn = wornId ? ITEMS[wornId] : undefined;
   const wornInstance = slot ? meta.equipmentInstance[slot] : undefined;
+  // Nor is a worn band ever displaced by a grant: it is the player's own
+  // built ring, swapped only by an explicit equip.
+  if (wornId === RIFTFORGED_BAND_ITEM_ID) return;
   const betterSameItem =
     granted &&
     wornId === itemId &&

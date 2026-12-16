@@ -254,7 +254,7 @@ export class BagItemActionMenu {
       } else if (id === 'itemHistory' && instance?.provenance !== undefined) {
         this.deps.ctxMenu.element().style.display = 'none';
         openItemHistoryDialog({
-          itemName: itemDisplayName(def),
+          itemName: wornItemCellParts(def, instance).name,
           provenance: instance.provenance,
           opener: target.opener,
         });

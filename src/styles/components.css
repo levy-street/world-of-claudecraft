@@ -306,6 +306,16 @@
     text-align: center;
     opacity: 0.8;
   }
+  #treasure-map-window .tmap-wait {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    text-align: center;
+  }
+  #treasure-map-window .tmap-wait:empty {
+    display: none;
+  }
   /* The Cartographer's Ink map picker (ink_map_picker_controller.ts), a
      #prompt-stack tenant: one row per map the ink could redraw. */
   #prompt-stack .tmap-ink-prompt {
@@ -3694,6 +3704,56 @@
   #rift-forge-window .rf-status-error {
     color: var(--color-text-error);
   }
+  /* The Riftforged Band section above the legacy cards: the band card (or the
+     forge offer), the transmute panel and the pattern shop, each an .rf-ring
+     card. Its lines wrap so the pickers drop under their label at phone width. */
+  #rift-forge-window .rf-band {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #rift-forge-window .rf-band-heading {
+    font-family: var(--title-font);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+  }
+  #rift-forge-window .rf-band-subheading {
+    font-family: var(--title-font);
+    font-size: 13px;
+  }
+  #rift-forge-window .rf-band .rf-line {
+    flex-wrap: wrap;
+  }
+  #rift-forge-window .rf-band .rf-line-label {
+    flex: 1 1 12rem;
+    overflow-wrap: anywhere;
+  }
+  #rift-forge-window .rf-band .rf-select {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 14rem;
+  }
+  #rift-forge-window .rf-band [role="alert"] {
+    color: var(--color-text-error);
+    font-size: 12px;
+  }
+  #rift-forge-window .rf-band-summary {
+    gap: 4px 12px;
+  }
+  #rift-forge-window .rf-band-stat {
+    color: var(--color-text-success);
+  }
+  #rift-forge-window .rf-band-socket-kind {
+    color: var(--color-text-muted);
+  }
+  #rift-forge-window .rf-band-socket .rf-line-label,
+  #rift-forge-window .rf-band-pattern .rf-line-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
   /* The signpost guild board's own chrome: the roster drill-in's back/header
      row and the rank chips; everything else rides the lb-* family. */
   #guild-board-window .gb-roster-link {
@@ -3955,10 +4015,18 @@
   #tooltip .gb-presence-line .gb-rank-chip.gb-rank-leader {
     color: var(--gold);
   }
+  /* The window lives inside the zoomed #ui, so both viewport clamps divide by
+     --window-scale (the shared .window clamp's rule); a raw vh cap re-multiplied
+     by the zoom ran the store off the bottom of the screen at any UI scale above
+     1. It opens as a flex COLUMN (daily_rewards_window.ts sets the inline
+     display:flex): the body shrinks into whatever the cap leaves under the head
+     and tab strip, and once a drag sizes the window its .window-fill body takes
+     the new height instead of running under the clipped edge. */
   #daily-rewards-window {
     top: 24px;
-    width: min(1040px, calc(100vw - 40px));
-    max-height: calc(100vh - 48px);
+    width: min(1040px, calc(var(--app-vw, 100vw) / var(--window-scale) - 40px));
+    max-height: calc(var(--app-vh, 100vh) / var(--window-scale) - 48px);
+    flex-direction: column;
     background:
       radial-gradient(circle at 76% 8%, rgb(34 144 191 / 16%), transparent 34%),
       linear-gradient(155deg, #07121b 0%, #081018 52%, #050a0f 100%);
@@ -4026,8 +4094,14 @@
     }
   }
   #daily-rewards-window .woc-store-body {
-    max-height: calc(100vh - 148px);
+    max-height: none;
     padding: 14px;
+  }
+  /* Rewards-only mode has no tab strip: block flow collapsed the header's 8px
+     margin-bottom with this body's 8px margin-top, and the flex column does not
+     collapse margins, so drop one to keep the single 8px gap. */
+  #daily-rewards-window > .panel-title + .dr-body {
+    margin-top: 0;
   }
   .woc-store-hero {
     position: relative;
@@ -9644,6 +9718,20 @@
     display: inline-flex;
     position: relative;
     flex: 0 0 auto;
+  }
+  .equip-quality-socket > .equip-riftwalk {
+    position: absolute;
+    bottom: calc(-1 * var(--spacing-xs));
+    right: calc(-1 * var(--spacing-xs));
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .equip-quality-socket > .equip-riftwalk > img {
+    width: 100%;
+    height: 100%;
   }
   .equip-quality-socket > .loot-quality-badge {
     position: absolute;

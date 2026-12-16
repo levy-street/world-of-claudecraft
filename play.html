@@ -781,6 +781,13 @@
     <div id="low-health-vignette"></div>
     <div id="subzone-banner" class="ui-cin"></div>
     <div id="shardpike-prompt"></div>
+    <!-- The EXTRA ACTION button (src/ui/hud/extra_action/): the one big button an encounter
+         hands a player for one job, shown only while a granting aura is up. Empty here; the
+         painter builds it on the first visible frame. -->
+    <div id="extra-action" style="display: none"></div>
+    <!-- Durgan Riftsunder's duel frame (src/ui/hud/rift/rift_duel_painter.ts), shown only
+         while the ranked-rift kit runs a bout on the viewer's floor. -->
+    <div id="rift-duel-frame" style="display: none"></div>
 
     <div id="death-overlay" data-pad-nav-root data-pad-nav-required>
       <div class="death-panel ui-panel-strong">
@@ -1400,13 +1407,13 @@
             <a
               class="btn btn-primary desktop-download-link"
               data-platform="mac"
-              href="https://updates.worldofclaudecraft.com/desktop/world-of-claudecraft-0.45.8-mac-universal.dmg"
+              href="https://updates.worldofclaudecraft.com/desktop/world-of-claudecraft-0.45.9-mac-universal.dmg"
               data-i18n="download.macCta"
             >Download for macOS</a>
             <a
               class="btn btn-primary desktop-download-link"
               data-platform="win"
-              href="https://updates.worldofclaudecraft.com/desktop/world-of-claudecraft-0.45.8-win-x64.exe"
+              href="https://updates.worldofclaudecraft.com/desktop/world-of-claudecraft-0.45.9-win-x64.exe"
               data-i18n="download.windowsCta"
             >Download for Windows</a>
           </div>
@@ -1456,7 +1463,7 @@
           <span data-i18n="nav.donate">Donate</span>
         </a>
       </div>
-      <div id="game-version">v0.45.8</div>
+      <div id="game-version">v0.45.9</div>
       </div>
       <div class="footer-legal-row">
         <a href="/terms" class="footer-link" target="_blank" rel="noopener noreferrer" data-i18n="footer.terms">Terms of Service</a>

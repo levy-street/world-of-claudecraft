@@ -17,6 +17,13 @@ import {
 } from '../../src/sim/content/dungeon_difficulty';
 import { HEROIC_BOSS_LOOT } from '../../src/sim/content/heroic_loot';
 import { heroicVariantId } from '../../src/sim/content/heroic_variants';
+import {
+  HOARD_BOSS_LOOT_TABLES,
+  hoardLootTierForMap,
+  hoardLootVariantId,
+} from '../../src/sim/content/hoard_loot';
+import { RIFT_ESSENCE_ITEM_ID } from '../../src/sim/content/rift/items';
+import { RIFT_BOSS_IDS, RIFT_TRASH_IDS } from '../../src/sim/content/rift/mobs';
 import { ITEMS, MOBS } from '../../src/sim/data';
 import { countRawInSlots, countUnlockedInSlots } from '../../src/sim/item_lock';
 import { ITEM_GUID_PATTERN } from '../../src/sim/item_provenance';
@@ -40,6 +47,16 @@ import {
   RIFT_PATTERN_ITEM_IDS,
 } from '../../src/sim/rift/progression';
 import { RIFT_S_ZONE_TEMPO } from '../../src/sim/rift/ranks';
+import {
+  isRiftGemItem,
+  RIFT_BOSS_ESSENCE,
+  RIFT_CORE_ITEM_ID,
+  RIFT_FIRST_CLEAR_ESSENCE,
+  RIFT_TRANSMUTE_PATTERN_ITEM_IDS,
+  RIFT_TRASH_ESSENCE_CHANCE,
+} from '../../src/sim/rift/riftforged_band';
+import { RIFT_FIRST_CLEAR_GEAR_RARITY } from '../../src/sim/rift/riftforged_rewards';
+import type { RiftTier } from '../../src/sim/types';
 import { record } from './record';
 import { type Ev, entities, run } from './run_scenarios';
 import {
@@ -2037,5 +2054,88 @@ describe('coverage: each scenario fires its subsystem', { timeout: 90_000 }, () 
     expect(bar.landed).toBe(0);
     expect(bar.timer).not.toBeNull();
     expect(bar.timer as number).toBeLessThanOrEqual(1);
+  });
+
+  // The Riftforged Band rng paths the rift_clear_rewards ladder cannot reach
+  // (dev entry, dead-flag kills): the race-claimed first clear and the
+  // rank-priced corpse essence in the real rollLoot. Each assertion proves the
+  // path RAN in the recorded window, so the golden's draw digest really
+  // contains those draws and the scenario cannot go vacuous.
+  it('rift_first_clear_race: a natural S portal run claims the race and pays the first clear', () => {
+    const rec = run('rift_first_clear_race');
+    const sim = rec.sim;
+    const tier = rec.notes.tier as RiftTier;
+    // The scenario pins an S portal: every gem row (the S-only rows included)
+    // is reachable, and the rank is the discriminator below.
+    expect(tier).toBe('S');
+    const inst = sim.riftInstances.find((i) => i.partyKey !== null);
+    expect(inst, 'the rift instance disappeared before the clear').toBeTruthy();
+    // A ranked natural run, not dev entry: it is backed by a RiftEvent.
+    expect(inst?.eventId).toBe(rec.notes.eventId);
+    expect(inst?.tier).toBe('S');
+    expect(inst?.outcome).toBe('won');
+    expect(inst?.rewarded).toBe(true);
+    // The race claim really happened (claim.event non-null in completeRiftClear).
+    const event = sim.riftEvents.find((e) => e.eventId === rec.notes.eventId);
+    expect(event?.status).toBe('cleared');
+    expect(event?.firstClear?.memberIds).toEqual([sim.playerId]);
+
+    // awardRiftFirstClearRewards, per winner: the rank essence landed in the bags,
+    // the Core is reserved for quest turn-in, and
+    // the gem ladder hit at least once on this seed.
+    expect(sim.countItem(RIFT_ESSENCE_ITEM_ID, sim.playerId)).toBe(RIFT_FIRST_CLEAR_ESSENCE.S);
+    expect(sim.countItem(RIFT_CORE_ITEM_ID, sim.playerId)).toBe(0);
+    const meta = sim.players.get(sim.playerId);
+    const gems = (meta?.inventory ?? []).filter((slot) => isRiftGemItem(slot.itemId));
+    expect(gems.length).toBeGreaterThanOrEqual(1);
+
+    // Once per clear, on the corpse: the pattern partition (draw 4) and the
+    // vault-gear chance (draw 5) BOTH hit on this seed, so the golden pins the
+    // pattern pick and the two rollHoardBossDrop draws, not just misses.
+    const boss = sim.entities.get(rec.notes.bossId as number);
+    expect(boss, 'the tracked boss corpse disappeared before the payout').toBeTruthy();
+    const items = (boss?.loot?.items ?? []).map((entry) => entry.itemId);
+    expect(
+      items.filter((id) => (RIFT_TRANSMUTE_PATTERN_ITEM_IDS as readonly string[]).includes(id)),
+    ).toHaveLength(1);
+    const gearTier = hoardLootTierForMap(RIFT_FIRST_CLEAR_GEAR_RARITY.S);
+    const vaultGear = (HOARD_BOSS_LOOT_TABLES[boss?.templateId ?? ''] ?? []).map((id) =>
+      hoardLootVariantId(id, gearTier),
+    );
+    expect(items.filter((id) => vaultGear.includes(id))).toHaveLength(1);
+    expect(boss?.lootable).toBe(true);
+
+    // Rank-priced essence in the real rollLoot: every floor mob died through
+    // dealDamage (so handleDeath rolled its loot), and each one's essence
+    // entries were re-priced by the run's rank, not the template's own chances.
+    const killed = rec.notes.killed as {
+      id: number;
+      templateId: string;
+      chances: readonly number[] | null;
+    }[];
+    const trash = killed.filter((k) =>
+      (RIFT_TRASH_IDS as readonly string[]).includes(k.templateId),
+    );
+    const bosses = killed.filter((k) =>
+      (RIFT_BOSS_IDS as readonly string[]).includes(k.templateId),
+    );
+    expect(trash.length).toBeGreaterThan(0);
+    for (const k of trash) expect(k.chances).toEqual([RIFT_TRASH_ESSENCE_CHANCE.S]);
+    expect(bosses.map((k) => k.id)).toContain(rec.notes.bossId);
+    for (const k of bosses) expect(k.chances).toEqual([1, 1]);
+    const deaths = new Set(
+      (rec.allEvents as Ev[]).filter((e) => e.type === 'death').map((e) => e.entityId),
+    );
+    for (const k of killed) expect(deaths.has(k.id), `${k.templateId} ${k.id} died`).toBe(true);
+    // S pays a flat RIFT_BOSS_ESSENCE.S on the theme boss: both template
+    // entries forced to chance 1 (the template's second entry is a coin flip).
+    expect(RIFT_BOSS_ESSENCE.S).toBe(2);
+    expect(rec.notes.bossCorpseEssence).toBe(RIFT_BOSS_ESSENCE.S);
+    // At least one trash corpse dropped essence at the S chance on this seed,
+    // so a tracked corpse carries the re-priced outcome into the state digest.
+    const trashHits = trash.filter((k) =>
+      (sim.entities.get(k.id)?.loot?.items ?? []).some((i) => i.itemId === RIFT_ESSENCE_ITEM_ID),
+    );
+    expect(trashHits.length).toBeGreaterThanOrEqual(1);
   });
 });

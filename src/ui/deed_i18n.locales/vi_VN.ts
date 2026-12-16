@@ -44,6 +44,52 @@ export const table: DeedLocaleTable = {
     name: 'Quân Vương Rạn Nứt',
     desc: 'Dọn sạch một Rạn Nứt hạng S, bậc khó nhất mà một cổng Rạn Nứt có thể sinh ra.',
   },
+  dgn_helper_helper: {
+    name: 'Người Giúp Sức',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 10 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    title: 'Người Giúp Sức',
+  },
+  dgn_helper_assistant: {
+    name: 'Trợ Thủ',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 25 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    title: 'Trợ Thủ',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Người Giữ Lời Thề',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 50 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    title: 'Người Giữ Lời Thề',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Người Mang Ánh Sáng',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 100 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    title: 'Người Mang Ánh Sáng',
+  },
+  dgn_helper_selfless: {
+    name: 'Vị Tha',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 250 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    title: 'Kẻ Vị Tha',
+  },
+  dgn_riftforged: {
+    name: 'Rèn Từ Rạn Nứt',
+    desc: 'Rèn chiếc Nhẫn Rèn Rạn Nứt đầu tiên của bạn.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Gắn Kết Với Cõi Xa',
+    desc: 'Nâng cấp Nhẫn Rèn Rạn Nứt của bạn thành Nhẫn Siêu Việt huyền thoại.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Cộng Hưởng Hoàn Mỹ',
+    desc: 'Lấp đầy cả bốn ô khảm của Nhẫn Siêu Việt bằng đá quý hạng SS trở lên.',
+  },
+  dgn_transcendence: {
+    name: 'Siêu Việt',
+    desc: 'Lấp đầy cả bốn ô khảm của Nhẫn Siêu Việt bằng đá quý hạng SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Bậc Thầy Rạn Nứt',
+    desc: 'Đạt được Rèn Từ Rạn Nứt, Gắn Kết Với Cõi Xa, Cộng Hưởng Hoàn Mỹ và Siêu Việt.',
+    title: 'Bậc Thầy Rạn Nứt',
+  },
   pvp_honor_sergeant: {
     name: 'Kẻ Phá Trận',
     desc: 'Kiếm được 10.000 danh dự trong suốt cuộc đời nhân vật. Tiêu nó đi không bao giờ khiến bạn mất cấp bậc.',

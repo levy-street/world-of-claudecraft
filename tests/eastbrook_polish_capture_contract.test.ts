@@ -740,7 +740,12 @@ const PINNED_POLISH_COMPOSITE_FINGERPRINT =
   // No capture was retaken.
   // Re-minted for v0.45.4 graphics and dungeon loading optimizations in renderer.ts.
   // No capture was retaken.
-  'ffd2da58022d92efb024cd844eb81a07df56bb5756dc63c0e9ac90ca1cab83f5';
+  // Re-minted for the rift boss mechanics (feature/rift-boss-mechanics): the kit's
+  // dark-floor light rig and VFX wiring moved the renderer leaf. No capture was retaken.
+  // Then the Riftwalk event and reduced motion wiring changed renderer.ts again. All on
+  // the v0.45.9 hotfix line: the v0.45.x renderer changes plus both rift changes.
+  // Then the Voidsong rework's renderer wiring on the same line.
+  '3f0dc97fc5aacb4dce0d35a2e234516462345a77ee0763bdff67e6b4d04c4801';
 
 function validPolishAttributionTargets(): AttributionTargetFixture[] {
   return [

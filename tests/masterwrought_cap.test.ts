@@ -32,8 +32,9 @@ const GUIDE_FILL_BY_LOCALE: Record<string, Partial<Record<string, string>>> = {
 };
 
 // Masterwrought is a COUNTED equip family, not a per-item one: a character may
-// wear at most two flagged pieces, and at most one of those may be legendary by
-// EFFECTIVE quality (a copy's rolled quality overrides its def's). Duplicate
+// wear at most two flagged pieces. Since the Crucible Perfecting retune BOTH may
+// be legendary by EFFECTIVE quality (MASTERWROUGHT_LEGENDARY_CAP equals the
+// equip cap), so the legendary sub-cap can no longer refuse an equip. Duplicate
 // copies of one flagged item are legal inside the cap, a two-hander occupies a
 // single slot and so counts once, and a save written before the rule existed
 // keeps every piece it was wearing: only the NEXT flagged equip is refused.
@@ -207,38 +208,34 @@ function tickErrors(sim: Sim, pid?: number): string[] {
 
 describe('masterwrought cap constants', () => {
   it('pins the two caps the player-facing copy is written against', () => {
-    // Both numbers are spelled out as PROSE in the refusal lines ("two", "one")
-    // in every locale, and the tooltip {count} interpolates the equip cap.
-    // Retuning either cap means rewriting that copy everywhere, so it can
-    // never be a quiet one-line constant edit: this pin is the reminder.
+    // The equip cap is spelled out as PROSE in its refusal line ("two") in
+    // every locale, and the tooltip {count} interpolates it. Retuning either
+    // cap means rewriting that copy everywhere, so it can never be a quiet
+    // one-line constant edit: this pin is the reminder.
     expect(MASTERWROUGHT_EQUIP_CAP).toBe(2);
-    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(1);
+    // The legendary sub-cap equals the equip cap (the Crucible Perfecting
+    // retune): both worn pieces may be named legends, so the sub-cap refusal
+    // can never fire. Its line stays registered for a future lower cap.
+    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(MASTERWROUGHT_EQUIP_CAP);
     // The suite's literals ARE the registered English matcher rows; the S3
     // guard ties those rows to the emit site in items.ts, so this closes the
     // chain from test literal to matcher to emit with no self-comparison link.
     expect(DICT.en['error.masterwroughtCap']).toBe(CAP_ERROR);
     expect(DICT.en['error.masterwroughtLegendary']).toBe(LEGENDARY_ERROR);
-    // The guide gear page spells BOTH caps as prose too, in English and five
-    // non-Latin fills: one more copy site the cap retune sweep above must
-    // reach. The live key is masterwroughtBodyLegendary (phase 13 reword-as-
-    // new-key; the retired masterwroughtBody stays in the catalog until the
-    // release fill retires it and is no longer pinned here). Both expected
-    // words are DERIVED from the constants so a retune itself reds here, not
-    // only a reword.
+    // The guide gear page spells the equip cap as prose in English and five
+    // non-Latin fills. The live key is masterwroughtBody again: the retired
+    // masterwroughtBodyLegendary also claimed "at most one legendary", which
+    // the retune made false. The expected word is DERIVED from the constant so
+    // a retune itself reds here, not only a reword.
     const CAP_WORDS: Record<number, string> = { 1: 'one', 2: 'two', 3: 'three', 4: 'four' };
-    expect(guideStrings.gear.masterwroughtBodyLegendary).toContain(
+    expect(guideStrings.gear.masterwroughtBody).toContain(
       `at most ${CAP_WORDS[MASTERWROUGHT_EQUIP_CAP]} Masterwrought`,
     );
-    expect(guideStrings.gear.masterwroughtBodyLegendary).toContain(
-      `at most ${CAP_WORDS[MASTERWROUGHT_LEGENDARY_CAP]} legendary Masterwrought`,
-    );
-    // The five non-Latin fills restate both numbers in their own scripts; each
+    expect(guideStrings.gear.masterwroughtBody).not.toContain('legendary');
+    // The five non-Latin fills restate the number in their own scripts; each
     // is pinned by the wording that carries the cap in that locale, so a
     // stale fill after a cap retune reds per locale instead of hiding behind
-    // the English pin. The tables are the cap-2/legendary-1 edition: a retune
-    // re-cuts them beside the copy, which is the point.
-    expect(MASTERWROUGHT_EQUIP_CAP).toBe(2);
-    expect(MASTERWROUGHT_LEGENDARY_CAP).toBe(1);
+    // the English pin. The table is the cap-2 edition: a retune re-cuts it.
     const CAP_PROSE_BY_LOCALE: Record<string, string> = {
       ru_RU: 'не более двух',
       ja_JP: '最大2つまで',
@@ -246,24 +243,10 @@ describe('masterwrought cap constants', () => {
       zh_CN: '最多只能穿戴两件',
       zh_TW: '最多只能穿戴兩件',
     };
-    const LEGENDARY_PROSE_BY_LOCALE: Record<string, string> = {
-      ru_RU: 'не более одного',
-      ja_JP: '伝説の名匠鍛造の品は最大1つまで',
-      ko_KR: '전설 명장 제작 장비는 동시에 최대 한 개까지만',
-      zh_CN: '最多只能有一件传说品质的大师锻造装备',
-      zh_TW: '最多只能有一件傳說品質的大師鍛造裝備',
-    };
     for (const [locale, prose] of Object.entries(CAP_PROSE_BY_LOCALE)) {
-      expect(
-        GUIDE_FILL_BY_LOCALE[locale]?.['guide.gear.masterwroughtBodyLegendary'],
-        locale,
-      ).toContain(prose);
-    }
-    for (const [locale, prose] of Object.entries(LEGENDARY_PROSE_BY_LOCALE)) {
-      expect(
-        GUIDE_FILL_BY_LOCALE[locale]?.['guide.gear.masterwroughtBodyLegendary'],
-        locale,
-      ).toContain(prose);
+      expect(GUIDE_FILL_BY_LOCALE[locale]?.['guide.gear.masterwroughtBody'], locale).toContain(
+        prose,
+      );
     }
   });
 
@@ -472,51 +455,46 @@ describe('masterwrought counted family (pure equipment_rules)', () => {
     ).toBeNull();
   });
 
-  it('refuses a second legendary flagged piece while a plain one still fits', () => {
+  it('wears a second legendary flagged piece beside a legendary one', () => {
     const equipment = { ring1: 'pure_mw_legendary' };
-    expect(masterwroughtConflictSlot(flaggedLegendaryTwin, equipment, lookup, none)).toEqual({
-      slot: 'ring1',
-      reason: 'legendary',
-    });
+    expect(masterwroughtConflictSlot(flaggedLegendaryTwin, equipment, lookup, none)).toBeNull();
     expect(masterwroughtConflictSlot(flaggedRing, equipment, lookup, none)).toBeNull();
   });
 
-  it('reads a worn piece by its rolled quality, above the def quality', () => {
-    const equipment = { ring1: 'pure_mw_ring' };
-    // Epic def, legendary roll: it occupies the legendary sub-cap.
+  it('reads a worn piece by its rolled quality, and a legendary roll blocks nothing', () => {
+    // Epic def, legendary roll worn: a legendary incoming piece still fits.
     expect(
-      masterwroughtConflictSlot(flaggedLegendary, equipment, lookup, none, {
+      masterwroughtConflictSlot(flaggedLegendary, { ring1: 'pure_mw_ring' }, lookup, none, {
         ring1: { rolled: { quality: 'legendary' } },
       }),
-    ).toEqual({ slot: 'ring1', reason: 'legendary' });
-    // And the same override downward: a legendary def worn as an epic roll
-    // leaves the sub-cap free.
-    expect(
-      masterwroughtConflictSlot(flaggedLegendary, { ring1: 'pure_mw_legendary' }, lookup, none, {
-        ring1: { rolled: { quality: 'epic' } },
-      }),
     ).toBeNull();
+    // Two legendary rolls worn: the incoming piece is refused for being third.
+    expect(
+      masterwroughtConflictSlot(
+        flaggedLegendary,
+        { neck: 'pure_mw_neck', ring1: 'pure_mw_ring' },
+        lookup,
+        none,
+        { neck: { rolled: { quality: 'legendary' } }, ring1: { rolled: { quality: 'legendary' } } },
+      ),
+    ).toEqual({ slot: 'neck', reason: 'cap' });
   });
 
-  it('reads the incoming piece by the caller-supplied quality, above the def quality', () => {
+  it('reads the incoming piece by the caller-supplied quality and allows it', () => {
     const worn = { ring1: 'pure_mw_legendary' };
-    // Epic def carried as a legendary copy: refused.
     expect(
       masterwroughtConflictSlot(flaggedRing, worn, lookup, none, undefined, 'legendary'),
-    ).toEqual({ slot: 'ring1', reason: 'legendary' });
-    // Legendary def carried as an epic copy: allowed.
+    ).toBeNull();
     expect(
       masterwroughtConflictSlot(flaggedLegendary, worn, lookup, none, undefined, 'epic'),
     ).toBeNull();
   });
 
-  it('names the cap reason ahead of the legendary reason when both would apply', () => {
+  it('names only the cap reason: two worn legendaries refuse a third piece as a cap', () => {
     const atCap = { neck: 'pure_mw_legendary', ring1: 'pure_mw_legendary_twin' };
     expect(masterwroughtConflictSlot(flaggedLegendary, atCap, lookup, none)?.reason).toBe('cap');
     const oneWorn = { ring1: 'pure_mw_legendary' };
-    expect(masterwroughtConflictSlot(flaggedLegendary, oneWorn, lookup, none)?.reason).toBe(
-      'legendary',
-    );
+    expect(masterwroughtConflictSlot(flaggedLegendary, oneWorn, lookup, none)).toBeNull();
   });
 
   it('treats an unrecognized quality string as non-legendary (the sub-cap fails open)', () => {
@@ -563,7 +541,7 @@ describe('masterwrought cap enforcement (equipItem)', () => {
     expect(sim.countItem(BULWARK_ID)).toBe(1);
   });
 
-  it('refuses a second legendary flagged piece but still takes a plain one', () => {
+  it('wears two legendary flagged pieces and refuses a third as the cap', () => {
     const sim = makeWarrior(7102);
     grant(sim, EMBER_ID);
     grant(sim, ASH_ID);
@@ -573,18 +551,18 @@ describe('masterwrought cap enforcement (equipItem)', () => {
     sim.tick();
     expect(sim.equipment.ring1).toBe(EMBER_ID);
 
+    // Both crafted pieces may be legends now (MASTERWROUGHT_LEGENDARY_CAP).
     sim.equipItem(ASH_ID);
-    const refusals = tickErrors(sim);
-    expect(refusals).toContain(LEGENDARY_ERROR);
-    expect(refusals).not.toContain(CAP_ERROR);
-    expect(sim.equipment.ring2).toBeUndefined();
-    expect(sim.countItem(ASH_ID)).toBe(1);
-
-    // The sub-cap is about legendaries only: the second flagged piece may still
-    // be worn as long as it is not one.
-    sim.equipItem(AMULET_ID);
     expect(tickErrors(sim)).toHaveLength(0);
-    expect(sim.equipment.neck).toBe(AMULET_ID);
+    expect(sim.equipment.ring2).toBe(ASH_ID);
+
+    // A third flagged piece is still refused, as the cap, never as a legend.
+    sim.equipItem(AMULET_ID);
+    const refusals = tickErrors(sim);
+    expect(refusals).toContain(CAP_ERROR);
+    expect(refusals).not.toContain(LEGENDARY_ERROR);
+    expect(sim.equipment.neck).toBeUndefined();
+    expect(sim.countItem(AMULET_ID)).toBe(1);
   });
 
   it('allows swapping a flagged piece into an occupied flagged slot at the cap', () => {
@@ -699,30 +677,23 @@ describe('masterwrought cap enforcement (equipItem)', () => {
     expect(sim.countItem(GREATSWORD_ID)).toBe(1);
   });
 
-  it('skips an auto-equip whose carried copy rolled legendary against a legendary worn piece', () => {
+  it('auto-equips a carried legendary roll beside a legendary worn piece', () => {
     const sim = makeWarrior(7111);
     const meta = sim.meta(sim.playerId)!;
     grant(sim, RING_ID);
     sim.equipItem(RING_ID);
     sim.tick();
-    // An epic def worn as a legendary-rolled copy: it occupies the sub-cap.
+    // An epic def worn as a legendary-rolled copy.
     meta.equipmentInstance.ring1 = { rolled: { quality: 'legendary' } };
 
     // addItemInstance has no auto-equip hook, so the arm is driven directly
-    // through its module (src/sim/auto_equip.ts, the seam addItem calls into);
-    // addItem's only job here would be to call it.
+    // through its module (src/sim/auto_equip.ts, the seam addItem calls into).
     sim.addItemInstance(AMULET_ID, { rolled: { quality: 'legendary' } });
     sim.tick();
     maybeAutoEquip(sim.ctx, AMULET_ID, meta);
     expect(tickErrors(sim)).toHaveLength(0);
-    expect(sim.equipment.neck).toBeUndefined();
-
-    // Control: a PLAIN copy on top of the bags is the candidate instead, and
-    // the very same call equips it. So the skip above was the rolled quality
-    // talking, not an inert reach-in.
-    grant(sim, AMULET_ID);
-    maybeAutoEquip(sim.ctx, AMULET_ID, meta);
     expect(sim.equipment.neck).toBe(AMULET_ID);
+    expect(sim.equipmentInstances.neck?.rolled?.quality).toBe('legendary');
   });
 
   it('wears duplicate copies of one epic flagged item inside the cap (no id comparison)', () => {
@@ -853,7 +824,7 @@ describe('masterwrought content shape', () => {
 });
 
 describe('masterwrought sub-cap reads the copy being worn', () => {
-  it('refuses a carried legendary roll of an epic piece and equips the plain copy', () => {
+  it('equips a carried legendary roll of an epic piece beside a worn legendary', () => {
     const sim = makeWarrior(7105);
     const meta = sim.meta(sim.playerId)!;
     meta.autoEquip = false;
@@ -863,40 +834,20 @@ describe('masterwrought sub-cap reads the copy being worn', () => {
     expect(sim.equipment.ring1).toBe(EMBER_ID);
 
     // An epic-def amulet whose specific copy rolled legendary. equipItem lifts
-    // the highest-index matching unit, so this one is what the equip would wear.
+    // the highest-index matching unit, so this one is what the equip wears.
     sim.addItemInstance(AMULET_ID, { rolled: { quality: 'legendary' } });
     sim.tick();
     sim.equipItem(AMULET_ID);
-    expect(tickErrors(sim)).toContain(LEGENDARY_ERROR);
-    expect(sim.equipment.neck).toBeUndefined();
-
-    // A plain copy lands on top of the bags and is the one the next equip
-    // takes, which is exactly the unit the refusal above peeked at.
-    grant(sim, AMULET_ID);
-    sim.equipItem(AMULET_ID);
     expect(tickErrors(sim)).toHaveLength(0);
     expect(sim.equipment.neck).toBe(AMULET_ID);
-    expect(sim.equipmentInstances.neck?.rolled?.quality).toBeUndefined();
-    const stillCarried = meta.inventory.find(
-      (s) => s.itemId === AMULET_ID && s.instance?.rolled?.quality === 'legendary',
-    );
-    expect(stillCarried).toBeDefined();
+    expect(sim.equipmentInstances.neck?.rolled?.quality).toBe('legendary');
   });
 
-  it('wears a legendary roll of an epic def beside a plain copy and it then holds the sub-cap', () => {
-    // This block used to document the deliberate disagreement recorded in
-    // equipment_rules.ts (the unique-equipped rule read DEF quality only, so
-    // a legendary-ROLLED copy of an epic def was never unique-equipped).
-    // 2026-08-27, phase 13: the orange promotion mints legendary-rolled
-    // instances (NOT the first legal ones, as this comment first claimed:
-    // legacy masterwork bumps wrote rolled.quality too, crafting.ts says
-    // so; corrected 2026-08-27), and isUniqueEquipped is instance-aware for
-    // PROMOTION-STAMPED (`perfected`) copies only, so a legacy rolled-only
-    // payload like this fixture's stays outside the unique rule (a second
-    // PROMOTED copy is what it refuses, pinned in
-    // tests/orange_promotion.test.ts). The BEHAVIOR here still holds: the
-    // rolled copy equips BESIDE A PLAIN COPY of its own id, and once worn
-    // its live payload is what the sub-cap counts.
+  it('wears a legendary roll of an epic def beside a plain copy, then swaps a legend in', () => {
+    // A legacy rolled-only payload stays outside the unique rule (a second
+    // PROMOTED copy is what that rule refuses, pinned in
+    // tests/orange_promotion.test.ts), so the rolled copy equips BESIDE A
+    // PLAIN COPY of its own id.
     const sim = makeWarrior(7112);
     grant(sim, RING_ID);
     sim.equipItemToSlot(RING_ID, 'ring1');
@@ -910,20 +861,19 @@ describe('masterwrought sub-cap reads the copy being worn', () => {
     expect(sim.equipment.ring2).toBe(RING_ID);
     expect(sim.equipmentInstances.ring2?.rolled?.quality).toBe('legendary');
 
-    // The worn roll occupies the sub-cap, read off the live worn payload the
-    // equip itself wrote, never a hand-written instance map.
+    // At the cap with one worn legend: a legendary piece swapped into the
+    // other slot is legal, because that slot is emptied by this equip.
     grant(sim, EMBER_ID);
-    const before = { ...sim.equipment };
     sim.equipItemToSlot(EMBER_ID, 'ring1');
-    expect(tickErrors(sim)).toContain(LEGENDARY_ERROR);
-    expect({ ...sim.equipment }).toEqual(before);
+    expect(tickErrors(sim)).toHaveLength(0);
+    expect(sim.equipment.ring1).toBe(EMBER_ID);
+    expect(sim.equipment.ring2).toBe(RING_ID);
   });
 
-  it('a slotIndex naming a LOWER-index promoted copy is judged as that copy (refused)', () => {
-    // The 2026-08-27 review probe: the consume honors slotIndex while the
-    // peek judged the highest-index copy, so naming a promoted copy sitting
-    // UNDER a plain one equipped the promoted unit past the sub-cap (a
-    // second worn legendary). The peek now judges the named cell.
+  it('a slotIndex naming a LOWER-index promoted copy wears exactly that copy', () => {
+    // The 2026-08-27 review probe: the consume honors slotIndex, and the peek
+    // judges the named cell too. With two legends allowed the named promoted
+    // copy is the one worn, and the plain copy above it stays in the bags.
     const sim = makeWarrior(7119);
     const meta = sim.meta(sim.playerId)!;
     meta.autoEquip = false;
@@ -942,9 +892,10 @@ describe('masterwrought sub-cap reads the copy being worn', () => {
     sim.tick();
 
     sim.equipItem(AMULET_ID, { slotIndex: promotedIdx });
-    expect(tickErrors(sim)).toContain(LEGENDARY_ERROR);
-    expect(sim.equipment.neck).toBeUndefined();
-    expect(sim.countItem(AMULET_ID), 'nothing consumed on the refusal').toBe(2);
+    expect(tickErrors(sim)).toHaveLength(0);
+    expect(sim.equipment.neck).toBe(AMULET_ID);
+    expect(sim.equipmentInstances.neck?.rolled?.quality).toBe('legendary');
+    expect(sim.countItem(AMULET_ID), 'the plain copy stays carried').toBe(1);
   });
 
   it('a slotIndex naming a PLAIN copy equips even when a promoted copy sits highest', () => {

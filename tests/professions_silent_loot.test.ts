@@ -481,7 +481,8 @@ describe('every professions grant site is accounted for (#2430)', () => {
     // rolls permanent loot quality; the count is unchanged because the
     // scanner recognizes that call shape too (pinned below).
     'crafting.ts': 9,
-    'enchanting.ts': 4,
+    // +1: the rift gem disenchant's fixed essence grant (riftGemDisenchantYield).
+    'enchanting.ts': 5,
     // Farming's eight grants: base produce, its fine twin, the withered-husk
     // payout on each of the two failure arms (a lost survival roll and the
     // defensive retired-crop fallback), the knobs phase's compost grant in

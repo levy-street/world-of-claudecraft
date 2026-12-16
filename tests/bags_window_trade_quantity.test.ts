@@ -19,6 +19,7 @@ interface Harness {
   root: HTMLElement;
   staged: Array<{ itemId: string; count: number | undefined }>;
   links: string[];
+  linkCopies: unknown[];
   headroom: { value: number };
   tooltips: Array<() => string>;
 }
@@ -27,6 +28,7 @@ function harness(inventory: InvSlot[], headroom: number): Harness {
   document.body.innerHTML = '<div id="prompt-stack"></div>';
   const staged: Harness['staged'] = [];
   const links: string[] = [];
+  const linkCopies: unknown[] = [];
   const tooltips: Array<() => string> = [];
   const room = { value: headroom };
   const root = document.createElement('div');
@@ -77,7 +79,10 @@ function harness(inventory: InvSlot[], headroom: number): Harness {
     tradeOfferHeadroom: () => room.value,
     stageMarketSell: noop,
     stageMailParcel: noop,
-    insertItemChatLink: (itemId) => links.push(itemId),
+    insertItemChatLink: (itemId, instance) => {
+      links.push(itemId);
+      linkCopies.push(instance);
+    },
     showError: noop,
     setPendingPetFeed: noop,
     resetPetBarSig: noop,
@@ -95,7 +100,7 @@ function harness(inventory: InvSlot[], headroom: number): Harness {
     openItemActionMenu: noop,
   };
   new BagsWindow(deps).render();
-  return { root, staged, links, headroom: room, tooltips };
+  return { root, staged, links, linkCopies, headroom: room, tooltips };
 }
 
 function clickFirstCell(root: HTMLElement, shiftKey: boolean): void {
@@ -249,6 +254,14 @@ describe('bags trade-mode offer quantity', () => {
     expect(prompt()).toBeNull();
     expect(h.staged).toEqual([]);
     expect(h.links).toEqual(['linen_scrap']);
+  });
+
+  it('shift-click links the exact copy: the instance rides to the chat draft', () => {
+    const copy = { enchant: 'enchant_weapon_might', name: 'Dawnsplitter' };
+    const h = harness([{ itemId: 'worn_sword', count: 1, instance: copy as never }], 3);
+    clickFirstCell(h.root, true);
+    expect(h.links).toEqual(['worn_sword']);
+    expect(h.linkCopies).toEqual([copy]);
   });
 
   it('the tooltip says the click will ask for a quantity, only where the prompt opens', () => {

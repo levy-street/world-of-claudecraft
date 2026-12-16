@@ -26,6 +26,7 @@ import { materialProfessionHintText } from '../src/ui/hud/professions/material_p
 import { mobileStationTooltipLines } from '../src/ui/hud/professions/mobile_station_tooltip';
 import { recipePatternTooltipLines } from '../src/ui/hud/professions/recipe_pattern_tooltip_view';
 import { wellFedTooltipLines } from '../src/ui/hud/professions/wellfed_tooltip_view';
+import { riftforgedItemTooltipLines } from '../src/ui/riftforged_band_tooltip';
 import { toolEffectTooltipLines } from '../src/ui/tool_effect_tooltip';
 
 const EFFECT_SOURCES: Array<[string, (def: ItemDef) => boolean]> = [
@@ -97,6 +98,10 @@ const EFFECT_SOURCES: Array<[string, (def: ItemDef) => boolean]> = [
     (def) =>
       recipePatternTooltipLines(def, { synced: true, knownRecipes: [], craftSkills: {} }) !== '',
   ],
+  // The Riftforged Band parts (the Band Frame, the rank-up Settings, the
+  // Bezel Clasp, the Releasing Sigil): Hud.itemTooltip reaches this builder
+  // through itemCombatTooltipLines (item_combat_tooltip_view.ts), pinned below.
+  ['riftforged band item lines', (def) => riftforgedItemTooltipLines(def) !== ''],
 ];
 
 describe('crafted item tooltip coverage', () => {
@@ -163,5 +168,13 @@ describe('crafted item tooltip coverage', () => {
     ]) {
       expect(body, `itemTooltip must compose ${call}`).toContain(call);
     }
+    expect(body, 'itemTooltip must compose itemCombatTooltipLines').toContain(
+      'itemCombatTooltipLines(item, instance)',
+    );
+    const combatSrc = readFileSync(
+      path.join(__dirname, '../src/ui/item_combat_tooltip_view.ts'),
+      'utf8',
+    ).replace(/^\s*\/\/.*$/gm, '');
+    expect(combatSrc).toContain('riftforgedItemTooltipLines(item)');
   });
 });

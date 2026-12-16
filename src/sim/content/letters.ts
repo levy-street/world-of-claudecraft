@@ -218,6 +218,38 @@ export const WORLD_QUEST_REWARD_LETTER: LetterDef = {
   delaySeconds: 0,
 };
 
+// Rift first-clear spoils letter: a race winner's essence, gems or Rift Core
+// (rift/riftforged_rewards.ts) that did not fit in the bags when the clear
+// paid out. rift/rift_reward_delivery.ts fills `items` per grant, so this
+// base carries none. Body stays count-free so the letterId localizes cleanly.
+export const RIFT_SPOILS_LETTER: LetterDef = {
+  letterId: 'rift_spoils',
+  senderName: 'The Ravenpost',
+  subject: 'Spoils of the Rift',
+  body:
+    'Your bags were full when your party claimed the rift, so the ravens ' +
+    'have carried your spoils here instead. Make some room and collect them ' +
+    'from any raven pillar.\n\n' +
+    '- The Ravenpost',
+  delaySeconds: 0,
+};
+
+// Riftforged Band disposal letter: the socketed gems a discarded, salvaged
+// or disenchanted band returns (rift/riftforged_disposal.ts; the band is
+// never vendor-sold) that did not fit in the bags. `items` is filled per delivery; the body stays
+// count-free so the letterId localizes cleanly.
+export const RIFT_GEMS_RETURNED_LETTER: LetterDef = {
+  letterId: 'rift_gems_returned',
+  senderName: 'The Ravenpost',
+  subject: 'Your Rift Gems',
+  body:
+    'Your bags were full when you parted with your Riftforged Band, so the ' +
+    'ravens have carried its gems here instead. Make some room and collect ' +
+    'them from any raven pillar.\n\n' +
+    '- The Ravenpost',
+  delaySeconds: 0,
+};
+
 // Quest follow-up letters: the questgiver writes to you a little while after
 // the turn-in. Keyed by quest id; quests without an entry send nothing.
 export const QUEST_LETTERS: Record<string, LetterDef> = {
@@ -635,6 +667,8 @@ export function authoredLettersById(): Record<string, LetterDef> {
     [MEMBERSHIP_TOKEN_LETTER.letterId]: MEMBERSHIP_TOKEN_LETTER,
     [MEMBERSHIP_ANNUAL_LETTER.letterId]: MEMBERSHIP_ANNUAL_LETTER,
     [WORLD_QUEST_REWARD_LETTER.letterId]: WORLD_QUEST_REWARD_LETTER,
+    [RIFT_SPOILS_LETTER.letterId]: RIFT_SPOILS_LETTER,
+    [RIFT_GEMS_RETURNED_LETTER.letterId]: RIFT_GEMS_RETURNED_LETTER,
   };
   for (const letter of Object.values(QUEST_LETTERS)) byId[letter.letterId] = letter;
   for (const letter of Object.values(GUILD_TREND_LETTERS)) byId[letter.letterId] = letter;
