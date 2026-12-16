@@ -2051,18 +2051,26 @@ describe('S3 scanner enumerates each hardened emit form (regression)', () => {
 // The restart-countdown announcements are emitted via broadcastSystem(step.text) - a
 // VARIABLE-routed emit the S3 source scanner cannot see (it only reads string literals
 // at the emit site). They are covered instead by RESTART_MESSAGES in server_i18n.ts;
-// this guard reads the literal steps straight from server/game.ts and asserts every one
+// this guard reads the literal steps straight from server/restart_countdown.ts and asserts every one
 // is still recognized + localized, so editing a step text without updating the matcher
 // fails here.
 describe('server restart-countdown announcements are localized (broadcastSystem blind spot)', () => {
-  const serverSrc = fs.readFileSync(path.resolve(process.cwd(), 'server/game.ts'), 'utf8');
-  const startIdx = serverSrc.indexOf('RESTART_COUNTDOWN_STEPS');
-  // The array body holds no nested ']', so the first ']' after the declaration closes it.
+  // The schedule lives in its own module (server/restart_countdown.ts), which
+  // server/game.ts imports; the steps are read from there.
+  const serverSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'server/restart_countdown.ts'),
+    'utf8',
+  );
+  const startIdx = serverSrc.indexOf(
+    '= [',
+    serverSrc.indexOf('export const RESTART_COUNTDOWN_STEPS'),
+  );
+  // The array body holds no nested ']', so the first ']' after the '= [' opener closes it.
   const endIdx = serverSrc.indexOf(']', startIdx);
   const block = startIdx >= 0 && endIdx > startIdx ? serverSrc.slice(startIdx, endIdx) : '';
   const steps = [...block.matchAll(/text:\s*'([^']*)'/g)].map((m) => m[1]);
 
-  it('parses the restart-countdown step strings from server/game.ts', () => {
+  it('parses the restart-countdown step strings from server/restart_countdown.ts', () => {
     expect(
       steps.length,
       'should find the RESTART_COUNTDOWN_STEPS text literals',

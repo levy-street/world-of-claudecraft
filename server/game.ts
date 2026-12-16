@@ -433,6 +433,7 @@ import { runPeriodicSaveFlush } from './periodic_save_flush';
 import * as presence from './presence_privacy';
 import { decodeReferralAction } from './referral_command';
 import { ReferralGameAdapter } from './referral_game_adapter';
+import { RESTART_COUNTDOWN_STEPS, RESTART_COUNTDOWN_TOTAL_SECONDS } from './restart_countdown';
 import { VaultGameServices, type VaultMailSaveCapture } from './vault_game_services';
 import { dispatchVehicleCommand } from './vehicle_command_wire';
 import { dispatchWeeklyRewardCommand } from './weekly_reward_open';
@@ -579,16 +580,6 @@ const BLOCK_USAGE = 'Usage: /block <name>, /unblock <name>, /blocklist.';
 // between an account's characters, so the old allowance of a second online
 // character (self-trade by dual-boxing) is no longer needed. GMs are exempt.
 const MAX_ACTIVE_SESSIONS_PER_ACCOUNT = 1;
-const RESTART_COUNTDOWN_TOTAL_SECONDS = 600;
-const RESTART_COUNTDOWN_STEPS = [
-  { atSeconds: 0, text: 'Server restart in 10 minutes.' },
-  { atSeconds: 300, text: 'Server restart in 5 minutes.' },
-  { atSeconds: 480, text: 'Server restart in 2 minutes.' },
-  { atSeconds: 540, text: 'Server restart in 1 minute.' },
-  { atSeconds: 570, text: 'Server restart in 30 seconds.' },
-  { atSeconds: 590, text: 'Server restart in 10 seconds.' },
-  { atSeconds: 600, text: 'Server restarting now.' },
-] as const;
 // Clients stream movement intent every 50ms. If that stream goes silent while
 // the last packet held a key down, stop applying it instead of turning/running
 // forever. 750ms leaves room for normal jitter and short browser stalls.

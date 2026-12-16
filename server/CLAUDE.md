@@ -433,7 +433,8 @@ then drives handlers via `routes` + `configureLeaderboardRuntime` + `fakeCtx`). 
   ...) onto the `time.*` keys. **Add the matcher entry in the same change** as a new emit.
 - The **S3 guard** (`tests/localization_fixes.test.ts`) scans `game.ts` emit literals
   (`type/text`, ternary `text:`, `sendChatNotice`). It is **blind** to variable-routed
-  emits (`broadcastSystem(step.text)` for the `RESTART_COUNTDOWN_STEPS`, the
+  emits (`broadcastSystem(step.text)` for the `RESTART_COUNTDOWN_STEPS` in
+  `server/restart_countdown.ts`, the
   `chatMuteMessage()` return) and to `?? 'literal'` fallbacks, so localize those
   deliberately and back them with a dedicated test.
 - `server_i18n.ts`'s `DICT` carries **explicit per-dialect entries** (`es_ES`, `fr_CA`,

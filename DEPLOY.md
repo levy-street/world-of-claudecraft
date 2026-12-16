@@ -131,7 +131,8 @@ sudo docker run --rm --memory 2g --memory-swap 2g -v /opt/eastbrook:/src:ro -w /
 #    below targets 127.0.0.1:8787 on the host and never traverses Caddy, so the
 #    edge 404 does not affect it.
 #    With the secret unset the endpoint answers 404 and there is nothing to warn
-#    with. The countdown runs 10 minutes; wait for it to elapse before step 5.
+#    with. The countdown runs 30 minutes (the response reports totalSeconds);
+#    wait for it to elapse before step 5.
 curl -fsS -X POST -H "x-woc-deploy-secret: <RESTART_COUNTDOWN_SECRET>" \
   http://127.0.0.1:8787/internal/restart-countdown
 
