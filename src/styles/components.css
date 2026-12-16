@@ -30586,4 +30586,37 @@
       max-height: 160px;
     }
   }
+  /* A courier window the player dragged to a size (.window-sized, stamped by
+     src/ui/window_resize.ts) hands the leftover height to its item grids, the
+     same idea as the .window-fill contract above but through the nested column
+     chain: body, the three-column row, each storage column, then the grid. The
+     fixed 320px grid cap otherwise left the grids scrolling inside a tall window
+     over a dead band. Two-column layouts only: the stacked single-column layout
+     keeps its short caps so both grids stay on screen. */
+  @media (min-width: 601px) {
+    #courier-window.window-sized > .ui-win-body {
+      display: flex;
+      flex-direction: column;
+    }
+    #courier-window.window-sized .courier-columns {
+      flex: 1 1 auto;
+      min-height: 0;
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+    }
+    #courier-window.window-sized .courier-store,
+    #courier-window.window-sized .courier-storage {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #courier-window.window-sized .courier-store .courier-storage {
+      flex: 1 1 auto;
+    }
+    #courier-window.window-sized .courier-grid {
+      flex: 1 1 0;
+      min-height: 96px;
+      max-height: none;
+    }
+  }
 }
