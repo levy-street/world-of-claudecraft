@@ -48,6 +48,7 @@ import {
   STATIONS,
   zoneAt,
 } from '../sim/data';
+import { corpseRunTarget } from '../sim/instance_entrance';
 import { isAuthoredMapPresentation } from '../sim/map_presentation';
 import { NODE_HARVEST_TABLE } from '../sim/professions/gathering';
 import { canGatherTier } from '../sim/professions/tools';
@@ -850,10 +851,13 @@ export function createMinimapMarkers(): MinimapMarkers {
       // Navigation-critical dynamic markers paint over the larger static
       // paintings and the ordinary live-entity layer. Preserve the established
       // top stack: corpse, party, NPC punctuation, then the local player.
-      // The local player's own corpse is clamped to the rim when off-map.
-      if (p.ghost && p.corpsePos) {
-        const dx = -(p.corpsePos.x - p.pos.x) * pxPerYard;
-        const dz = -(p.corpsePos.z - p.pos.z) * pxPerYard;
+      // The local player's own corpse is clamped to the rim when off-map. A body
+      // inside an instance points at that instance's overworld entrance instead
+      // (src/sim/instance_entrance.ts): the far-off instance band is no direction.
+      const corpseRun = p.ghost ? corpseRunTarget(p) : null;
+      if (corpseRun) {
+        const dx = -(corpseRun.x - p.pos.x) * pxPerYard;
+        const dz = -(corpseRun.z - p.pos.z) * pxPerYard;
         const dist = Math.hypot(dx, dz);
         const corpseRim = minimapSafeCenterRadius(S, clearance.corpse);
         if (dist > corpseRim) {

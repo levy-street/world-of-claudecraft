@@ -219,6 +219,7 @@ export function blankEntity(id: number): Entity {
     ghost: false,
     corpsePos: null,
     corpseInstanceId: null,
+    corpseEntrance: null,
     scale: 1,
     color: 0xffffff,
     skinCatalog: 'class',

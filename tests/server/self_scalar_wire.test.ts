@@ -71,6 +71,11 @@ describe('emitSelfScalarKeys', () => {
     expect(collect({ corpsePos: { x: 1, y: 2, z: 3 } }, {}).corpse).toEqual({ x: 1, y: 2, z: 3 });
   });
 
+  it('cent is the corpse instance entrance, null for a world corpse', () => {
+    expect(collect({ corpseEntrance: null }, {}).cent).toBeNull();
+    expect(collect({ corpseEntrance: { x: -152, z: 610 } }, {}).cent).toEqual({ x: -152, z: 610 });
+  });
+
   it('pvr is lit only for a corpse whose PvP Resurrect would be honored', () => {
     const open = { dead: true, pvpResurrect: true, pos: { x: 0, y: 0, z: 0 } };
     expect(collect(open, {}).pvr).toBe(1);
