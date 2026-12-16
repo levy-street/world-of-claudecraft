@@ -2740,6 +2740,7 @@ export const vi_VN: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Chú giải phép khi trỏ chuột",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Nhấp Trái",
       "clickMoveRight": "Nhấp Phải",
       "version": "phiên bản {version} ({build})",

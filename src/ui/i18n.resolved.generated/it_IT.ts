@@ -2740,6 +2740,7 @@ export const it_IT: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Descrizioni degli incantesimi al passaggio del cursore",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Clic sinistro",
       "clickMoveRight": "Clic destro",
       "version": "v{version} ({build})",

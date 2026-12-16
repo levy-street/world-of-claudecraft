@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { applyFrameGeometrySetting } from '../src/game/frame_geometry_settings';
 import {
   clickMoveButtonLabel,
   normalizeClickMoveButton,
@@ -648,6 +649,26 @@ describe('Interface & Comfort settings pack', () => {
     expect(s.set('chatFontScale', 1.2)).toBe(1.2);
     expect(s.set('chatFontScale', 9)).toBe(SETTING_RANGES.chatFontScale.max);
     expect(s.set('chatOpacity', 0)).toBe(SETTING_RANGES.chatOpacity.min);
+  });
+
+  // Bag Icon Size: stock 40px bag sockets out of the box, up to 30% larger,
+  // never smaller; published as --bag-icon-scale on the root and saved.
+  it('ranges bagIconScale from stock to 30% larger and publishes it as a root var', () => {
+    expect(SETTING_RANGES.bagIconScale).toEqual({ min: 1, max: 1.3, def: 1 });
+    const s = new Settings();
+    expect(s.get('bagIconScale')).toBe(1);
+    expect(s.set('bagIconScale', 0.5)).toBe(1);
+    expect(s.set('bagIconScale', 2)).toBe(1.3);
+    expect(s.set('bagIconScale', 1.15)).toBe(1.15);
+    expect(new Settings().get('bagIconScale')).toBe(1.15);
+    const vars: Record<string, string> = {};
+    const style = {
+      setProperty: (name: string, value: string) => {
+        vars[name] = value;
+      },
+    };
+    expect(applyFrameGeometrySetting(style, 'bagIconScale', 1.15)).toBe(true);
+    expect(vars).toEqual({ '--bag-icon-scale': '1.15' });
   });
 
   it('persists the comfort toggles across reloads and restores them on reset', () => {

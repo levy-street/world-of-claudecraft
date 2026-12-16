@@ -1051,6 +1051,7 @@ export function buildInterfaceControls(
     boolToggle(s, 'showPlaytime', 'hudChrome.options.showPlaytime'),
     boolToggle(s, 'showDailyRewardsChest', 'hudChrome.options.showDailyRewardsChest'),
     boolToggle(s, 'showItemLevel', 'hudChrome.options.showItemLevel'),
+    slider(s, 'bagIconScale', 'hudChrome.options.bagIconScale'),
     boolToggle(s, 'showReliquaryTracker', 'hudChrome.options.showReliquaryTracker'),
     boolToggle(s, 'showOwnNameplate', 'hudChrome.options.showOwnNameplate'),
     boolToggle(s, 'showPlayerNameplates', 'hudChrome.options.showPlayerNameplates'),

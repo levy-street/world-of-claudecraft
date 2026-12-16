@@ -16420,6 +16420,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.options.ambienceVolume'
   | 'hudChrome.options.auraBarBelowFrame'
   | 'hudChrome.options.aurasOnPlayerFrame'
+  | 'hudChrome.options.bagIconScale'
   | 'hudChrome.options.browserEffects'
   | 'hudChrome.options.browserEffectsAuto'
   | 'hudChrome.options.browserEffectsFull'

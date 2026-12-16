@@ -2740,6 +2740,7 @@ export const cs_CZ: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Popisy kouzel při najetí myší",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Levé kliknutí",
       "clickMoveRight": "Pravé kliknutí",
       "version": "v{version} ({build})",

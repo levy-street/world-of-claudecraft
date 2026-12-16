@@ -2740,6 +2740,7 @@ export const ko_KR: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "마우스 올림 시 주문 툴팁",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "왼쪽 클릭",
       "clickMoveRight": "오른쪽 클릭",
       "version": "v{version} ({build})",

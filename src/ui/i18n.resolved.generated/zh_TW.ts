@@ -2740,6 +2740,7 @@ export const zh_TW: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "滑鼠停留顯示法術提示",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "左鍵",
       "clickMoveRight": "右鍵",
       "version": "v{version}（{build}）",

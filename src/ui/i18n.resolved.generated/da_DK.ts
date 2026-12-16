@@ -2740,6 +2740,7 @@ export const da_DK: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Besværgelsestips ved musemarkør",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Venstreklik",
       "clickMoveRight": "Højreklik",
       "version": "v{version} ({build})",

@@ -190,6 +190,11 @@ export const SETTING_RANGES = {
   // Scales the hover tooltip's text so small-screen / low-vision players can
   // read item & ability tooltips without squinting.
   tooltipScale: { min: 0.85, max: 1.5, def: 1 },
+  // Grows the backpack grid's item sockets from the stock 40px bag socket up
+  // to 30% larger, for players who find the bag icons hard to read. Published
+  // as --bag-icon-scale (frame_geometry_settings.ts); only the #bags grid
+  // reads it, so the bank, courier and quest-reward sockets keep their size.
+  bagIconScale: { min: 1, max: 1.3, def: 1 },
   // The World Map atlas rail's width in author px, set by dragging (or keying)
   // the divider between the rail and the map so long quest titles and the
   // world-quest board stop truncating. Mirrors the range in

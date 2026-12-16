@@ -2740,6 +2740,7 @@ export const tr_TR: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "Üzerine gelince büyü ipuçları",
+      "bagIconScale": "Bag Icon Size",
       "clickMoveLeft": "Sol Tık",
       "clickMoveRight": "Sağ Tık",
       "version": "v{version} ({build})",

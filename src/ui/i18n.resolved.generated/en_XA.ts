@@ -2740,6 +2740,7 @@ export const en_XA: EnTranslations = {
     },
     "options": {
       "spellTooltipOnHover": "[Šþéļļ Ţóóļţíþš óñ Ĥóʋéŕ]",
+      "bagIconScale": "[Ɓáĝ Íçóñ Šížé]",
       "clickMoveLeft": "[Ļéƒţ Çļíçķ]",
       "clickMoveRight": "[Ŕíĝĥţ Çļíçķ]",
       "version": "[ʋ{version} ({build})]",

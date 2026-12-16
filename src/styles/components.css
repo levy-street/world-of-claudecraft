@@ -9403,6 +9403,23 @@
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
   }
+  /* Interface > General > Bag Icon Size: --bag-icon-scale (1 to 1.3, published
+     on :root by src/game/frame_geometry_settings.ts) grows the backpack's
+     sockets from the stock bag socket size. Both the column and the
+     socket itself scale, so occupied and empty cells stay one even grid; at 1
+     this is exactly the stock 40px socket. Only #bags reads it.
+     The columns are exactly one socket wide (not 1fr) so the horizontal gap
+     between icons is the same 4px grid gap as the vertical one; the width a
+     partial column cannot use collects once at the grid's right edge instead
+     of widening every gap. */
+  #bags .bag-grid {
+    --bag-grid-socket: calc(var(--socket-size-bag) * var(--bag-icon-scale, 1));
+    grid-template-columns: repeat(auto-fill, var(--bag-grid-socket));
+    justify-content: start;
+  }
+  #bags .bag-grid .bag-item {
+    --ui-socket-size: var(--bag-grid-socket);
+  }
   /* The purse is a real footer row seated on the window's bottom edge, ruled off
      from the grid above it, not a block floating in the empty tail of the list. */
   #bags .money {
