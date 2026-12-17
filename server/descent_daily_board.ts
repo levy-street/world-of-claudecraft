@@ -1,0 +1,271 @@
+// The Daily boards (src/sim/descent_daily.ts): the Daily Descent per delve and tier,
+// the Daily Rift per rank. One row per character per board per reset day, holding
+// that character's best run of the day: deepest floor first, then the faster time.
+//
+//   GET /api/descent-daily/leaderboard?board=<id>&viewer=<name>
+//
+// Write side mirrors server/world_quest_leaderboard.ts: the sim emits
+// `descentDailyScore` when a Daily run ends for a player; the observer queues one
+// best-row upsert on a per-process FIFO (one write in flight, a depth bound sheds
+// past it). A lost row costs a board entry the next run re-earns, never gameplay.
+//
+// Read side: one cached ranked read per board and day (single-flight, stale-serve),
+// so a viewer-identical read never hits Postgres more than once per TTL. Only today
+// is served; rows older than DESCENT_DAILY_RETENTION_DAYS are pruned nightly.
+
+import { resetDayKey } from '../src/reset_calendar';
+import {
+  DESCENT_DAILY_BOARD_MAX,
+  descentDailySortKey,
+  parseDescentDailyBoard,
+} from '../src/sim/descent_daily';
+import type { DescentDailyBoardPage, DescentDailyEntry } from '../src/world_api';
+import { type CachedRead, createCachedRead } from './cached_read';
+import { ELIGIBLE_ACCOUNT_SQL, pool, runWithStatementTimeout } from './db';
+import type { Ctx, RouteDef } from './http/types';
+import { json } from './http_util';
+import { publicReadRateLimited } from './ratelimit';
+import { REALM, REALM_RESET_TIME_ZONE } from './realm';
+
+// Additive boot schema; rollback leaves the table unused. Bounded: one row per
+// character per board per day, and the nightly prune keeps two weeks.
+export const DESCENT_DAILY_SCHEMA = `
+CREATE TABLE IF NOT EXISTS descent_daily_bests (
+  realm TEXT NOT NULL,
+  board TEXT NOT NULL,
+  reset_day TEXT NOT NULL,
+  character_id INT NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+  account_id INT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  depth INT NOT NULL,
+  floors INT NOT NULL,
+  seconds INT NOT NULL,
+  cleared BOOLEAN NOT NULL,
+  sort_key DOUBLE PRECISION NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (realm, board, reset_day, character_id)
+);
+CREATE INDEX IF NOT EXISTS descent_daily_bests_rank
+  ON descent_daily_bests (realm, board, reset_day, sort_key DESC, updated_at ASC, character_id ASC);
+CREATE INDEX IF NOT EXISTS descent_daily_bests_character ON descent_daily_bests (character_id);
+CREATE INDEX IF NOT EXISTS descent_daily_bests_account ON descent_daily_bests (account_id);
+CREATE INDEX IF NOT EXISTS descent_daily_bests_updated ON descent_daily_bests (updated_at);
+`;
+
+/** Days of Daily rows kept (today's board plus a little history for support). */
+export const DESCENT_DAILY_RETENTION_DAYS = 14;
+export const DESCENT_DAILY_TTL_MS = 30_000;
+export const DESCENT_DAILY_READ_TIMEOUT_MS = 2_000;
+export const MAX_PENDING_DESCENT_DAILY_SCORES = 256;
+export const DESCENT_DAILY_VIEWER_MAX_LENGTH = 64;
+const SHED_LOG_INTERVAL_MS = 60_000;
+
+interface Queryable {
+  query(text: string, values?: unknown[]): Promise<{ rows: Record<string, unknown>[] }>;
+}
+
+interface DailyRow {
+  name: string;
+  depth: number;
+  floors: number;
+  seconds: number;
+  cleared: boolean;
+}
+
+export interface DescentDailyScoreWho {
+  accountId: number;
+  characterId: number;
+}
+
+interface DescentDailyObservation {
+  type: 'descentDailyScore';
+  pid: number;
+  board: string;
+  resetDay: string;
+  depth: number;
+  floors: number;
+  seconds: number;
+  cleared: boolean;
+}
+
+const caches = new Map<string, CachedRead<DailyRow[]>>();
+let tail: Promise<void> = Promise.resolve();
+let pending = 0;
+let shedRows = 0;
+let lastShedLogAt = 0;
+
+function today(): string {
+  return resetDayKey(Date.now(), REALM_RESET_TIME_ZONE);
+}
+
+/** Keep the better of the stored row and this run (a worse run changes nothing). */
+async function upsertDescentDaily(
+  db: Queryable,
+  who: DescentDailyScoreWho,
+  ev: DescentDailyObservation,
+): Promise<boolean> {
+  const res = await db.query(
+    `INSERT INTO descent_daily_bests
+       (realm, board, reset_day, character_id, account_id, depth, floors, seconds, cleared, sort_key)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+     ON CONFLICT (realm, board, reset_day, character_id) DO UPDATE
+       SET depth = EXCLUDED.depth, floors = EXCLUDED.floors, seconds = EXCLUDED.seconds,
+           cleared = EXCLUDED.cleared, sort_key = EXCLUDED.sort_key, updated_at = now()
+     WHERE descent_daily_bests.sort_key < EXCLUDED.sort_key
+     RETURNING character_id`,
+    [
+      REALM,
+      ev.board,
+      ev.resetDay,
+      who.characterId,
+      who.accountId,
+      ev.depth,
+      ev.floors,
+      ev.seconds,
+      ev.cleared,
+      descentDailySortKey(ev.depth, ev.seconds),
+    ],
+  );
+  return res.rows.length > 0;
+}
+
+async function descentDailyRows(db: Queryable, board: string, day: string): Promise<DailyRow[]> {
+  const res = await db.query(
+    `SELECT c.name, s.depth, s.floors, s.seconds, s.cleared
+       FROM descent_daily_bests s
+       JOIN characters c ON c.id = s.character_id
+       JOIN accounts a ON a.id = s.account_id
+      WHERE s.realm = $1 AND s.board = $2 AND s.reset_day = $3 AND ${ELIGIBLE_ACCOUNT_SQL}
+      ORDER BY s.sort_key DESC, s.updated_at ASC, s.character_id ASC
+      LIMIT $4`,
+    [REALM, board, day, DESCENT_DAILY_BOARD_MAX],
+  );
+  return res.rows.map((r) => ({
+    name: String(r.name),
+    depth: Number(r.depth),
+    floors: Number(r.floors),
+    seconds: Number(r.seconds),
+    cleared: r.cleared === true,
+  }));
+}
+
+/** Nightly retention: bounded batches, oldest first (the world-quest prune shape). */
+export async function pruneDescentDailyBatch(db: Queryable, batchSize: number): Promise<number> {
+  const res = await db.query(
+    `WITH gone AS (
+       DELETE FROM descent_daily_bests
+        WHERE ctid IN (
+          SELECT ctid FROM descent_daily_bests
+           WHERE updated_at < now() - ($1::int * INTERVAL '1 day')
+           ORDER BY updated_at ASC
+           LIMIT $2)
+        RETURNING 1)
+     SELECT count(*)::int AS n FROM gone`,
+    [DESCENT_DAILY_RETENTION_DAYS, Math.max(1, Math.floor(batchSize))],
+  );
+  return Number(res.rows[0]?.n ?? 0);
+}
+
+function cacheFor(board: string, day: string): CachedRead<DailyRow[]> {
+  const key = `${board}|${day}`;
+  let cache = caches.get(key);
+  if (!cache) {
+    // Yesterday's caches go when a new day's first read arrives.
+    for (const old of caches.keys()) if (!old.endsWith(`|${day}`)) caches.delete(old);
+    cache = createCachedRead(
+      () =>
+        runWithStatementTimeout(DESCENT_DAILY_READ_TIMEOUT_MS, (query) =>
+          descentDailyRows({ query }, board, day),
+        ),
+      { ttlMs: DESCENT_DAILY_TTL_MS },
+    );
+    caches.set(key, cache);
+  }
+  return cache;
+}
+
+/** Drop every cached board (moderation: a delisted account leaves at once). */
+export function bustDescentDailyCaches(): void {
+  for (const cache of caches.values()) cache.bust();
+}
+
+/** Resolves once every queued write has settled (the shutdown drain). */
+export function descentDailyScoresIdle(): Promise<void> {
+  return tail;
+}
+
+/** The server event-loop hook: a descentDailyScore event records for its connected
+ *  player; every other event, an unknown pid or a closed day is a no-op. */
+export function recordDescentDailyScoreEvent(
+  clients: { get(pid: number): DescentDailyScoreWho | undefined },
+  ev: { type: string; pid?: number },
+): void {
+  if (ev.type !== 'descentDailyScore' || ev.pid === undefined) return;
+  const who = clients.get(ev.pid);
+  const score = ev as DescentDailyObservation;
+  if (!who || !parseDescentDailyBoard(score.board)) return;
+  if (score.resetDay !== today()) return;
+  if (![score.depth, score.floors, score.seconds].every(Number.isFinite)) return;
+  if (pending >= MAX_PENDING_DESCENT_DAILY_SCORES) {
+    shedRows += 1;
+    const now = Date.now();
+    if (now - lastShedLogAt >= SHED_LOG_INTERVAL_MS) {
+      lastShedLogAt = now;
+      console.error(`descent daily score FIFO full; shed ${shedRows} rows so far`);
+    }
+    return;
+  }
+  pending += 1;
+  tail = tail
+    .then(async () => {
+      if (await upsertDescentDaily(pool, who, score))
+        caches.get(`${score.board}|${score.resetDay}`)?.bust();
+    })
+    .catch((err) => {
+      console.error('descent daily score write failed:', err);
+    })
+    .finally(() => {
+      pending -= 1;
+    });
+}
+
+/** Today's ranked board, with the viewer's own row (case-insensitive name match). */
+export async function descentDailyBoardPage(
+  board: string,
+  viewer?: string,
+): Promise<DescentDailyBoardPage> {
+  const day = today();
+  const rows = await cacheFor(board, day).read();
+  const leaders: DescentDailyEntry[] = rows.map((row, i) => ({ rank: i + 1, ...row }));
+  const wanted = (viewer ?? '').trim().toLowerCase();
+  const self =
+    wanted && wanted.length <= DESCENT_DAILY_VIEWER_MAX_LENGTH
+      ? (leaders.find((entry) => entry.name.toLowerCase() === wanted) ?? null)
+      : null;
+  return { board, day, leaders, total: leaders.length, self };
+}
+
+function queryValue(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+async function descentDailyHandler(ctx: Ctx): Promise<void> {
+  if (!publicReadRateLimited(ctx.req).allowed) {
+    json(ctx.res, 429, { error: 'rate limited' });
+    return;
+  }
+  const board = parseDescentDailyBoard(queryValue(ctx.query.board) ?? '');
+  if (!board) {
+    json(ctx.res, 400, { error: 'unknown board', code: 'descent_daily.unknown_board' });
+    return;
+  }
+  json(ctx.res, 200, await descentDailyBoardPage(board.id, queryValue(ctx.query.viewer)));
+}
+
+export const routes: RouteDef[] = [
+  {
+    method: 'GET',
+    path: '/api/descent-daily/leaderboard',
+    surface: 'api',
+    handler: descentDailyHandler,
+  },
+];

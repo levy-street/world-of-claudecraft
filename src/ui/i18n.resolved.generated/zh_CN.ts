@@ -2295,8 +2295,21 @@ export const zh_CN: EnTranslations = {
       "descent": "裂隙下探",
       "standardSummary": "与此传送门的所有队伍在同一裂隙中竞速。最先通关的队伍赢得竞速奖励。",
       "descentSummary": "只属于你们的裂隙，没有竞速。每层之后点燃一支许愿烛，携带一支命烛作为备用生命，并面对随深入而苏醒的词缀。",
+      "daily": "每日裂隙",
+      "dailySummary": "今日的裂隙下探，该等级所有玩家共享同一种子。仅限单人。按深度排名，其次按时间，计入当天最佳成绩。",
       "enter": "进入",
       "cancel": "暂不"
+    },
+    "descentDaily": {
+      "delveTitle": "每日下探",
+      "summary": "今日种子所有玩家相同。仅限单人。按深度排名，其次按时间，计入当天最佳成绩。",
+      "boardTitle": "今日排行",
+      "loading": "正在读取排行...",
+      "empty": "今天还没有记录。来当第一个吧。",
+      "cleared": "{time} 通关",
+      "depth": "{floors} 层中的第 {depth} 层，{time}",
+      "yourBest": "你的最佳：第 {rank} 名，{result}",
+      "offline": "离线模式只保留你自己的记录。"
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",
@@ -14888,7 +14901,8 @@ export const zh_CN: EnTranslations = {
         "label": "探秘方式",
         "standard": "标准探秘",
         "descent": "下探之旅",
-        "standardSummary": "{count}个房间后进入终局。没有许愿烛、神龛和精英，第二次死亡即告失败。"
+        "standardSummary": "{count}个房间后进入终局。没有许愿烛、神龛和精英，第二次死亡即告失败。",
+        "daily": "每日"
       }
     },
     "shop": {

@@ -453,6 +453,7 @@ import {
   drainPendingBuddyGrants,
   emitBuddySelfKeys,
 } from './buddy_wire';
+import { recordDescentDailyScoreEvent } from './descent_daily_board';
 import {
   type EntityWireCache,
   type EntityWireView,
@@ -7698,10 +7699,14 @@ export class GameServer {
         break;
       }
       case 'enter_rift': {
-        // A rift portal's Standard-or-Descent answer. The sim re-checks the portal,
+        // A rift portal's Standard, Descent or Daily answer. The sim re-checks the portal,
         // reach and every entry gate; an unknown mode enters the race.
         if (typeof msg.portalId !== 'number') break;
-        sim.enterRiftPortal(msg.portalId, msg.mode === 'descent' ? 'descent' : 'standard', pid);
+        sim.enterRiftPortal(
+          msg.portalId,
+          msg.mode === 'descent' || msg.mode === 'daily' ? msg.mode : 'standard',
+          pid,
+        );
         break;
       }
       case 'trick_or_treat': // the seasonal knock (src/sim/seasonal/trick_or_treat.ts)
@@ -8768,6 +8773,7 @@ export class GameServer {
         }
       }
       recordWorldQuestScoreEvent(this.clients, ev);
+      recordDescentDailyScoreEvent(this.clients, ev);
       if (ev.type === 'deedUnlocked' && ev.pid !== undefined) {
         const s = this.clients.get(ev.pid);
         if (s) {

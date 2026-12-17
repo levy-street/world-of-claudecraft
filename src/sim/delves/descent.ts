@@ -26,6 +26,7 @@ import {
 } from '../content/delves/votives';
 import { DELVES, isDelvePos, isRiftPos } from '../data';
 import * as deedsMod from '../deeds';
+import { dailyDelveBoardId, recordDescentDaily } from '../descent_daily';
 import { recalcPlayerStats } from '../entity';
 import type { RiftInstance } from '../rift/types';
 import { Rng } from '../rng';
@@ -629,6 +630,7 @@ export function grantDescentFinish(
 ): void {
   if (run.finished.includes(pid)) return;
   run.finished.push(pid);
+  scoreDelveDaily(ctx, run, meta, true);
   // A Standard delve's finish is the shipped clear payout alone.
   if (run.mode === 'standard') return;
   // Banked elite Marks pay once: a player who abandoned (and settled them), then
@@ -660,6 +662,7 @@ export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: numb
   if (run.settled.includes(pid)) return;
   run.settled.push(pid);
   const meta = ctx.players.get(pid);
+  if (meta && !run.finished.includes(pid)) scoreDelveDaily(ctx, run, meta, false);
   const banked = run.eliteMarks[pid] ?? 0;
   if (!meta || banked <= 0) return;
   refreshDelveDaily(ctx, meta);
@@ -667,6 +670,17 @@ export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: numb
   meta.delveDaily.markClears += 1;
   meta.delveMarks += banked;
   ctx.emit({ type: 'delveSettled', marks: banked, pid });
+}
+
+/** A Daily run ended for this player: its depth and time go on the day's board. */
+function scoreDelveDaily(ctx: SimContext, run: DelveRun, meta: PlayerMeta, cleared: boolean): void {
+  if (!run.daily) return;
+  recordDescentDaily(ctx, meta, dailyDelveBoardId(run.delveId, run.tierId), run.daily, {
+    depth: cleared ? run.floors.length : run.floorIndex,
+    floors: run.floors.length,
+    seconds: ctx.time - (run.startedAt ?? ctx.time),
+    cleared,
+  });
 }
 
 // ----- wire --------------------------------------------------------------------

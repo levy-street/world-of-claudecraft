@@ -2185,8 +2185,28 @@ export const hudChromeStrings = {
       'Race every party at this portal through the same rift. The first party to clear it wins the race prizes.',
     descentSummary:
       'A rift of your own, with no race. Light a Votive after each floor, carry one Candle as a spare life, and face affixes that wake as you go deeper.',
+    daily: 'Daily Rift',
+    dailySummary:
+      "Today's Rift Descent, on a seed every player shares for this rank. Solo only. Ranked by depth, then time, and your best run of the day counts.",
     enter: 'Enter',
     cancel: 'Not now',
+  },
+  // The Daily boards (src/ui/hud/descent_daily_view.ts) on the delve board and the
+  // rift portal menu: deepest floor first, then the faster time.
+  descentDaily: {
+    delveTitle: 'Daily Descent',
+    summary:
+      "Today's seed, the same for every player. Solo only. Ranked by depth, then time, and your best run of the day counts.",
+    boardTitle: "Today's board",
+    loading: 'Reading the board...',
+    empty: 'No runs yet today. Be the first.',
+    // {time} is a run clock (m:ss or h:mm:ss).
+    cleared: 'Cleared in {time}',
+    // {depth} floors cleared of {floors} in the run, then the clock.
+    depth: '{depth} of {floors} floors in {time}',
+    // {rank} is a board position; {result} is one of the two lines above.
+    yourBest: 'Your best: #{rank}, {result}',
+    offline: 'Offline play keeps only your own runs.',
   },
   // The Last Keep interior map (the castle floor plan the minimap / world map
   // show inside the instance). The title composes the localized dungeon name

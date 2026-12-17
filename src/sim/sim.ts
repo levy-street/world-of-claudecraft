@@ -259,6 +259,7 @@ import * as descentMod from './delves/descent';
 import * as lockpickMod from './delves/lockpick_controller';
 import * as runsMod from './delves/runs';
 import { delveBoonMods } from './delves/votive_core';
+import { descentDailyPersonalPage } from './descent_daily';
 import { CASCADE_SCENARIO } from './dev/cascade_playtest';
 import { DEV_SANDBOX_CFG, DEV_SANDBOX_CLASSES } from './dev/dev_sandbox_config';
 import { despawnMobsForDev } from './dev_commands';
@@ -897,9 +898,9 @@ import {
   type DeedStats,
   type DelveBoonState,
   type DelveDef,
+  type DelveEntryMode,
   type DelveModuleDef,
   type DelveRun,
-  type DelveRunMode,
   DT,
   type DungeonDifficulty,
   dist2d,
@@ -940,7 +941,7 @@ import {
   REVENGE_FREE_CHANCE,
   REVENGE_FREE_DURATION,
   type ReadyCheck,
-  type RiftRunMode,
+  type RiftEntryMode,
   type RiteIntensity,
   RUN_SPEED,
   type SetProc,
@@ -1773,6 +1774,9 @@ export interface PlayerMeta
   // it) and the live run's Votives (in-memory pointer into DelveRun.boons).
   delveDeepest: number;
   delveBoons: DelveBoonState | null;
+  // The Daily: this character's best per board for the current reset day (in-memory;
+  // the server's board is the record, this answers the offline world and "your best").
+  descentDailyBests?: Record<string, import('./descent_daily').DescentDailyBest>;
   // Persistent town focus allocation (#1143): component type -> points spent.
   // Set only while standing in a town hub; adds a bonus to that component's
   // #1142 harvest yield, on top of the universal baseline, never below it.
@@ -10282,13 +10286,16 @@ export class Sim {
     pid?: number,
     returnPos?: { x: number; z: number },
     portal?: Entity,
-    mode?: RiftRunMode,
+    mode?: RiftEntryMode,
   ): void {
     enterRiftImpl(this.ctx, seed, baseLevel, pid, returnPos, portal, mode);
   }
 
-  enterRiftPortal(portalId: number, mode: RiftRunMode, pid?: number): void {
+  enterRiftPortal(portalId: number, mode: RiftEntryMode, pid?: number): void {
     enterRiftPortalImpl(this.ctx, portalId, mode, pid);
+  }
+  descentDailyLeaderboard(board: string) {
+    return Promise.resolve(descentDailyPersonalPage(this.primary, board, this.resetDay));
   }
 
   leaveRift(pid?: number): void {
@@ -10681,7 +10688,7 @@ export class Sim {
     runsMod.enterDelve(this.ctx, delveId, tierId, pid);
   }
 
-  enterDelveWithMode(delveId: string, tierId: string, mode: DelveRunMode, pid?: number): void {
+  enterDelveWithMode(delveId: string, tierId: string, mode: DelveEntryMode, pid?: number): void {
     runsMod.enterDelve(this.ctx, delveId, tierId, pid, mode);
   }
 

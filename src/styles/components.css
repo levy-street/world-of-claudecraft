@@ -64,6 +64,43 @@
     flex: 1;
     min-height: 36px;
   }
+  /* Today's Daily board (hud/descent_daily_view.ts), on the delve board and the rift menu. */
+  .descent-daily-board {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--color-border-showcase);
+  }
+  .descent-daily-title {
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .descent-daily-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .descent-daily-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 6px;
+    padding: 1px 0;
+  }
+  .descent-daily-row.self {
+    color: var(--gold);
+  }
+  .descent-daily-rank {
+    color: #c9b27a;
+    text-align: right;
+  }
+  .descent-daily-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .descent-daily-you {
+    margin-top: 4px;
+    color: var(--gold);
+  }
 
   /* ---------- delve board ---------- */
   #delve-board {

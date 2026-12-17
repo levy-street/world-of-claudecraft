@@ -133,6 +133,7 @@ import { SCHEMA_ADVISORY_LOCK_KEY } from './schema_lock';
 export { recordReferral } from './referral_armour_db';
 
 import { migrateLegacyAccountSocial } from './account_social_migration';
+import { DESCENT_DAILY_SCHEMA } from './descent_daily_board';
 import { MEMBERSHIP_TOKEN_RECEIPTS_SCHEMA } from './membership_token_delivery_db';
 import { OAUTH_SCHEMA } from './oauth_db';
 import { runOfflineCharacterSave } from './offline_character_save_db';
@@ -1303,6 +1304,7 @@ export async function ensureSchema(): Promise<void> {
     // Applied unconditionally (idempotent), like the other schema modules.
     await client.query(PROGRESS_EVENTS_SCHEMA);
     await client.query(WORLD_QUEST_SCORES_SCHEMA);
+    await client.query(DESCENT_DAILY_SCHEMA); // the Daily boards (descent_daily_board.ts)
     // The chance-based crafting outcome audit (craft_roll_events). Same FK
     // shape as the progress logs, so it runs after SCHEMA; idempotent.
     await client.query(CRAFT_ROLL_EVENTS_SCHEMA);

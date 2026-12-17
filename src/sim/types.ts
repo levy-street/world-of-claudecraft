@@ -11082,6 +11082,18 @@ export type SimEvent = { pid?: number } & (
   // when cfg.riftRunChoice is on): the HUD opens its Standard-or-Descent menu and
   // answers with IWorldDungeons.enterRiftPortal.
   | { type: 'riftEntryPrompt'; pid: number; portalId: number; tier: RiftTier | null }
+  // A Daily run ended for one player (a clear, a wipe, an abandon): the server keeps
+  // their best of the day on the board (server/descent_daily_board.ts).
+  | {
+      type: 'descentDailyScore';
+      pid: number;
+      board: string;
+      resetDay: string;
+      depth: number;
+      floors: number;
+      seconds: number;
+      cleared: boolean;
+    }
   | {
       type: 'riftRaceResult';
       pid: number;
@@ -13694,6 +13706,14 @@ export const DELVE_RUN_MODES: readonly DelveRunMode[] = ['standard', 'descent'];
 export type RiftRunMode = 'standard' | 'descent';
 export const RIFT_RUN_MODES: readonly RiftRunMode[] = ['standard', 'descent'];
 
+/** What the delve board and the rift portal menu offer: a run mode, or the Daily (a
+ * descent on the day's shared seed, solo, ranked on a daily board: descent_daily.ts).
+ * A Daily run is stored as a descent with `daily` set to its reset day. */
+export type DelveEntryMode = DelveRunMode | 'daily';
+export const DELVE_ENTRY_MODES: readonly DelveEntryMode[] = ['standard', 'descent', 'daily'];
+export type RiftEntryMode = RiftRunMode | 'daily';
+export const RIFT_ENTRY_MODES: readonly RiftEntryMode[] = ['standard', 'descent', 'daily'];
+
 export interface DelveFloorPlan {
   kind: DelveFloorKind;
   moduleId: string;
@@ -13800,6 +13820,10 @@ export interface DelveRun {
   tierId: string;
   /** Standard (the classic fixed run) or the descent; set by whoever claims the run. */
   mode: DelveRunMode;
+  /** The reset day of a Daily run (the day's shared seed), null otherwise. */
+  daily?: string | null;
+  /** Sim time the run was claimed (a Daily's clock). */
+  startedAt?: number;
   /** Affixes active right now (a prefix of affixPlan that grows with depth). */
   affixes: string[];
   /** Every affix this run will reveal, rolled once at claim from the run seed. */

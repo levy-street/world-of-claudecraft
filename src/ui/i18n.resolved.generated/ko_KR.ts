@@ -2295,8 +2295,21 @@ export const ko_KR: EnTranslations = {
       "descent": "균열 하강",
       "standardSummary": "이 차원문의 모든 파티와 같은 균열에서 경주합니다. 가장 먼저 공략한 파티가 경주 보상을 얻습니다.",
       "descentSummary": "경주 없는 우리만의 균열입니다. 층마다 봉헌초를 밝히고, 여분의 목숨으로 양초 하나를 지니며, 깊이 갈수록 깨어나는 변형에 맞서세요.",
+      "daily": "일일 균열",
+      "dailySummary": "오늘의 균열 하강입니다. 이 등급의 모든 플레이어가 같은 시드에 도전합니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.",
       "enter": "입장",
       "cancel": "나중에"
+    },
+    "descentDaily": {
+      "delveTitle": "일일 하강",
+      "summary": "오늘의 시드는 모든 플레이어가 같습니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.",
+      "boardTitle": "오늘의 순위표",
+      "loading": "순위표를 불러오는 중...",
+      "empty": "오늘은 아직 기록이 없습니다. 첫 번째가 되어 보세요.",
+      "cleared": "{time}에 완주",
+      "depth": "{floors}층 중 {depth}층, {time}",
+      "yourBest": "내 최고 기록: {rank}위, {result}",
+      "offline": "오프라인에서는 내 기록만 남습니다."
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",
@@ -14888,7 +14901,8 @@ export const ko_KR: EnTranslations = {
         "label": "진행 방식",
         "standard": "일반 탐굴",
         "descent": "하강",
-        "standardSummary": "방 {count}개를 지나 결전으로. 봉헌초, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다."
+        "standardSummary": "방 {count}개를 지나 결전으로. 봉헌초, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다.",
+        "daily": "일일"
       }
     },
     "shop": {

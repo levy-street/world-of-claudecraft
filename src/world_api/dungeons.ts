@@ -1,4 +1,10 @@
-import type { DelveVotiveOffer, DelveVow, DungeonDifficulty, RiftRunMode } from '../sim/types';
+import type {
+  DelveVotiveOffer,
+  DelveVow,
+  DungeonDifficulty,
+  RiftEntryMode,
+  RiftRunMode,
+} from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
 
 // One raid's lockout as projected to the HUD: the dungeon id plus the time left
@@ -33,6 +39,30 @@ export interface RiftFloorView {
   /** The Rift Descent's Votives, Candles and affixes for the local player; null or
    * absent on a Standard run. Re-sent whenever any of it changes. */
   descent?: RiftDescentView | null;
+}
+
+/** One row of a Daily board (src/sim/descent_daily.ts): deepest floor first, then time. */
+export interface DescentDailyEntry {
+  rank: number;
+  name: string;
+  /** Floors cleared; equals `floors` on a full clear. */
+  depth: number;
+  floors: number;
+  seconds: number;
+  cleared: boolean;
+}
+
+/** Today's board for one Daily (a delve and tier, or a rift rank). */
+export interface DescentDailyBoardPage {
+  board: string;
+  /** The reset day the board belongs to. */
+  day: string;
+  leaders: DescentDailyEntry[];
+  total: number;
+  /** The viewer's own row on the whole board; null without one. */
+  self: DescentDailyEntry | null;
+  /** True offline: the board holds only this character's own best. */
+  personal?: boolean;
 }
 
 /** A Rift Descent as the HUD sees it (rift/rift_descent.ts riftDescentView). */
@@ -140,7 +170,10 @@ export interface IWorldDungeons {
   // Step through a natural rift portal as the run type picked in its prompt (the
   // riftEntryPrompt event): the shared race or a Rift Descent. The sim re-checks
   // range, level and the portal's state; a party run already under way keeps its mode.
-  enterRiftPortal(portalId: number, mode: RiftRunMode): void;
+  enterRiftPortal(portalId: number, mode: RiftEntryMode): void;
+  /** Today's board for a Daily (board ids from src/sim/descent_daily.ts), with the
+   * viewer's own standing; offline it holds only the player's own best. */
+  descentDailyLeaderboard(board: string, viewer?: string): Promise<DescentDailyBoardPage>;
   // The active procedural Rift floor for the local player (null outside a rift).
   riftFloor: RiftFloorView | null;
   // Key into the per-Sim rift collision registry (sim/colliders.ts). Per world

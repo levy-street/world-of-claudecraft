@@ -1,7 +1,8 @@
 import { COMPANION_UPGRADE_COSTS, DELVES, ITEMS } from '../../../sim/data';
+import { dailyDelveBoardId } from '../../../sim/descent_daily';
 import {
-  DELVE_RUN_MODES,
-  type DelveRunMode,
+  DELVE_ENTRY_MODES,
+  type DelveEntryMode,
   type ItemDef,
   type SimEvent,
 } from '../../../sim/types';
@@ -15,6 +16,7 @@ import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { QUALITY_COLOR } from '../../icons';
 import type { PainterHostPresentation } from '../../painter_host';
 import { svgIcon } from '../../ui_icons';
+import { DescentDailyLoader, descentDailyBoardHtml } from '../descent_daily_view';
 import {
   descentDeepestLine,
   descentScheduleLine,
@@ -54,7 +56,14 @@ export class DelveBoardController {
   private selectedTier: DelveTier = 'normal';
   // The run type the board enters as. Kept across openings, so a player who
   // prefers the classic run does not re-pick it every time.
-  private selectedMode: DelveRunMode = 'descent';
+  private selectedMode: DelveEntryMode = 'descent';
+  // Today's Daily boards, read when the Daily is picked; an answer repaints the board.
+  private readonly daily = new DescentDailyLoader(
+    () => this.deps.world(),
+    () => {
+      if (this.isOpen && this.tab === 'delve' && this.selectedMode === 'daily') this.render(true);
+    },
+  );
   private tab: DelveBoardTab = 'delve';
   private trap: FocusTrapHandle | null = null;
 
@@ -199,9 +208,15 @@ export class DelveBoardController {
     const tierLabel = this.selectedTier === 'heroic' ? heroicLabel : normalLabel;
     // The run type: the classic fixed run, or the roguelike descent. Reuses the
     // tier row's toggle styling; a labelled group so a screen reader hears the pair.
-    const modeLabel = (mode: DelveRunMode): string =>
-      t(mode === 'standard' ? 'delveUi.board.mode.standard' : 'delveUi.board.mode.descent');
-    const modeRow = DELVE_RUN_MODES.map((mode) => {
+    const modeLabel = (mode: DelveEntryMode): string =>
+      t(
+        mode === 'standard'
+          ? 'delveUi.board.mode.standard'
+          : mode === 'daily'
+            ? 'delveUi.board.mode.daily'
+            : 'delveUi.board.mode.descent',
+      );
+    const modeRow = DELVE_ENTRY_MODES.map((mode) => {
       const on = this.selectedMode === mode;
       return `<button type="button" class="delve-tier-btn${on ? ' selected' : ''}" data-mode-pick="${mode}" aria-pressed="${on}">${esc(modeLabel(mode))}</button>`;
     }).join('');
@@ -212,10 +227,20 @@ export class DelveBoardController {
         `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(modeLabel('standard'))}</div>` +
         `<div class="quest-muted">${esc(standardDelveSummaryLine(delveDef, this.selectedTier))}</div></div>`;
     } else if (delveDef) {
-      summaryHtml =
-        `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
-        `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
-        `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div></div>`;
+      if (this.selectedMode === 'daily') {
+        // The Daily: the day's shared seed, solo, and today's board for this delve and tier.
+        const board = dailyDelveBoardId(delveId, this.selectedTier);
+        summaryHtml =
+          `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('hudChrome.descentDaily.delveTitle'))}</div>` +
+          `<div class="quest-muted">${esc(t('hudChrome.descentDaily.summary'))}</div>` +
+          `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
+          `${descentDailyBoardHtml(this.daily.page(board, world.player.name), world.player.name)}</div>`;
+      } else {
+        summaryHtml =
+          `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
+          `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
+          `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div></div>`;
+      }
     }
     return (
       `<div class="delve-board-greeting">${esc(t(delveId === 'drowned_litany' ? 'delveUi.npc.halvenMarsh.greeting' : 'delveUi.npc.halven.greeting', { playerName: world.player.name }))}</div>` +
@@ -319,7 +344,8 @@ export class DelveBoardController {
   private bindDelveHandlers(delveId: string): void {
     this.deps.element.querySelectorAll<HTMLElement>('[data-mode-pick]').forEach((button) => {
       button.addEventListener('click', () => {
-        this.selectedMode = button.dataset.modePick === 'standard' ? 'standard' : 'descent';
+        const pick = button.dataset.modePick;
+        this.selectedMode = pick === 'standard' || pick === 'daily' ? pick : 'descent';
         this.render(true);
       });
     });

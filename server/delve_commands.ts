@@ -8,7 +8,7 @@
 
 import { DELVES } from '../src/sim/data';
 import type { Sim } from '../src/sim/sim';
-import type { DelveRunMode } from '../src/sim/types';
+import type { DelveEntryMode } from '../src/sim/types';
 import type { CommandName } from '../src/world_api';
 import { isPickAction } from './lockpick_action';
 
@@ -67,7 +67,8 @@ export function handleDelveCommand(
         break;
       // An optional run type (the board's pick); anything else is a Descent, the
       // mode an older client that sends none always got.
-      const mode: DelveRunMode = msg.mode === 'standard' ? 'standard' : 'descent';
+      const mode: DelveEntryMode =
+        msg.mode === 'standard' || msg.mode === 'daily' ? msg.mode : 'descent';
       sim.enterDelveWithMode(msg.delveId, msg.tierId, mode, pid);
       port.resync();
       break;

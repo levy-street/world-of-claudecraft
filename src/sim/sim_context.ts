@@ -81,7 +81,7 @@ import type {
   PullTimer,
   QuestProgress,
   ReadyCheck,
-  RiftRunMode,
+  RiftEntryMode,
   SetProc,
   SimConfig,
   SimEvent,
@@ -529,7 +529,7 @@ export interface SimContextCallbacks {
     pid?: number,
     returnPos?: { x: number; z: number },
     portal?: Entity,
-    mode?: RiftRunMode,
+    mode?: RiftEntryMode,
   ): void;
   leaveRift(pid?: number): void;
   /** Re-send a player's riftState when their Rift Descent changed (a Candle

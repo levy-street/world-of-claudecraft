@@ -2295,8 +2295,21 @@ export const zh_TW: EnTranslations = {
       "descent": "裂隙下探",
       "standardSummary": "與此傳送門的所有隊伍在同一裂隙中競速。最先通關的隊伍贏得競速獎勵。",
       "descentSummary": "只屬於你們的裂隙，沒有競速。每層之後點亮一盞願燭，攜帶一支命燭作為備用生命，並面對隨深入而甦醒的詞綴。",
+      "daily": "每日裂隙",
+      "dailySummary": "今日的裂隙下探，該等級所有玩家共享同一種子。僅限單人。按深度排名，其次按時間，計入當天最佳成績。",
       "enter": "進入",
       "cancel": "暫不"
+    },
+    "descentDaily": {
+      "delveTitle": "每日下探",
+      "summary": "今日種子所有玩家相同。僅限單人。按深度排名，其次按時間，計入當天最佳成績。",
+      "boardTitle": "今日排行",
+      "loading": "正在讀取排行...",
+      "empty": "今天還沒有紀錄。來當第一個吧。",
+      "cleared": "{time} 通關",
+      "depth": "{floors} 層中的第 {depth} 層，{time}",
+      "yourBest": "你的最佳：第 {rank} 名，{result}",
+      "offline": "離線模式只保留你自己的紀錄。"
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",
@@ -14888,7 +14901,8 @@ export const zh_TW: EnTranslations = {
         "label": "秘探方式",
         "standard": "標準秘探",
         "descent": "下探",
-        "standardSummary": "{count}個房間後進入終局。沒有願燭、神龕與精英，第二次死亡即告失敗。"
+        "standardSummary": "{count}個房間後進入終局。沒有願燭、神龕與精英，第二次死亡即告失敗。",
+        "daily": "每日"
       }
     },
     "shop": {

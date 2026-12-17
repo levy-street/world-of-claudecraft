@@ -33,6 +33,7 @@ import {
   newBoonState,
   queueVotiveOffer,
 } from '../delves/descent';
+import { dailyRiftBoardId, recordDescentDaily } from '../descent_daily';
 import { recalcPlayerStats } from '../entity';
 import { restorePetOnOwnerRevive } from '../pet/pet_owner_revive';
 import { aurasSurvivingDeath } from '../resurrection';
@@ -184,6 +185,7 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
  * the rank's clear gear; there is no race to claim). */
 export function onRiftDescentCleared(ctx: SimContext, inst: RiftInstance): void {
   for (const pid of members(ctx, inst)) {
+    scoreRiftDaily(ctx, inst, pid, true);
     const votives = inst.boons[pid]?.votives.length ?? 0;
     ctx.emit({
       type: 'log',
@@ -215,6 +217,7 @@ export function releaseSpiritInRiftDescent(ctx: SimContext, pid: number): boolea
   const have = inst.candles[pid] ?? 0;
   const everyone = members(ctx, inst);
   if (have <= 0) {
+    scoreRiftDaily(ctx, inst, pid, false);
     for (const member of everyone) {
       ctx.emit({
         type: 'log',
@@ -293,4 +296,29 @@ export function riftDescentView(
     affixes: [...inst.affixes],
     affixesPending: Math.max(0, planned - inst.affixes.length),
   };
+}
+
+/** A Daily Rift ended for this player (a clear, or no Candle left): its depth and
+ *  time go on the rank's board once. Not a Daily, or already scored: nothing. */
+export function scoreRiftDaily(
+  ctx: SimContext,
+  inst: RiftInstance,
+  pid: number,
+  cleared: boolean,
+): void {
+  if (!inst.daily || inst.tier === null || inst.dailyScored.includes(pid)) return;
+  const meta = ctx.players.get(pid);
+  if (!meta) return;
+  inst.dailyScored.push(pid);
+  recordDescentDaily(ctx, meta, dailyRiftBoardId(inst.tier), inst.daily, {
+    depth: cleared ? inst.floorCount : inst.floorIndex,
+    floors: inst.floorCount,
+    seconds: (inst.finishedAt ?? ctx.time) - inst.startedAt,
+    cleared,
+  });
+}
+
+/** The run is closing: everyone who walked away mid-run is scored where they left it. */
+export function scoreRiftDailyLeftovers(ctx: SimContext, inst: RiftInstance): void {
+  for (const pid of inst.memberOrder) scoreRiftDaily(ctx, inst, pid, false);
 }

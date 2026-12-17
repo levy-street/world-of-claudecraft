@@ -2295,8 +2295,21 @@ export const ja_JP: EnTranslations = {
       "descent": "リフト降下",
       "standardSummary": "このポータルの全パーティが同じリフトで競う。最初に攻略したパーティがレースの報酬を得る。",
       "descentSummary": "レースのない自分たちだけのリフト。各フロアの後に奉灯を灯し、予備の命として蝋燭を1本持ち、深く進むほど目覚める呪いに挑む。",
+      "daily": "デイリーリフト",
+      "dailySummary": "今日のリフト降下。このランクの全プレイヤーが同じシードに挑む。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。",
       "enter": "入る",
       "cancel": "今はやめる"
+    },
+    "descentDaily": {
+      "delveTitle": "デイリー降下",
+      "summary": "今日のシードは全プレイヤー共通。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。",
+      "boardTitle": "今日のランキング",
+      "loading": "ランキングを読み込み中...",
+      "empty": "今日の記録はまだない。最初の挑戦者になろう。",
+      "cleared": "{time}で踏破",
+      "depth": "{floors}フロア中{depth}フロア、{time}",
+      "yourBest": "自己ベスト：{rank}位、{result}",
+      "offline": "オフラインでは自分の記録のみ残る。"
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",
@@ -14888,7 +14901,8 @@ export const ja_JP: EnTranslations = {
         "label": "挑戦の種類",
         "standard": "通常デルヴ",
         "descent": "降下",
-        "standardSummary": "{count}部屋の後に終幕。奉灯・祠・精鋭はなく、2度目の死で挑戦は終わる。"
+        "standardSummary": "{count}部屋の後に終幕。奉灯・祠・精鋭はなく、2度目の死で挑戦は終わる。",
+        "daily": "デイリー"
       }
     },
     "shop": {

@@ -1,22 +1,25 @@
-// The rift portal's Standard-or-Descent menu. A natural rift portal asks
+// The rift portal's run menu: Standard, Rift Descent or the Daily Rift. A natural rift portal asks
 // before entry (the riftEntryPrompt sim event, rift/runs.ts enterRift): the
 // player picks the shared race (Standard rift) or a rift of their own (Rift
 // Descent: Votives, Candles, affixes; rift/rift_descent.ts), and Enter answers
 // through IWorldDungeons.enterRiftPortal. The sim re-checks everything.
 //
 // The pick is kept between openings, so a player who prefers one run type
-// does not re-pick it at every portal. Standard is the first default.
+// does not re-pick it at every portal. Standard is the first default. The Daily
+// Rift (descent_daily.ts) shows today's board for the portal's rank.
 
-import type { RiftRunMode, RiftTier } from '../../../sim/types';
-import { RIFT_RUN_MODES } from '../../../sim/types';
+import { dailyRiftBoardId } from '../../../sim/descent_daily';
+import type { RiftEntryMode, RiftTier } from '../../../sim/types';
+import { RIFT_ENTRY_MODES } from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
 import { esc } from '../../esc';
 import { t } from '../../i18n';
 import { svgIcon } from '../../ui_icons';
+import { DescentDailyLoader, descentDailyBoardHtml } from '../descent_daily_view';
 
 export interface RiftEntryControllerDeps {
   element: HTMLElement;
-  world(): Pick<IWorld, 'enterRiftPortal'>;
+  world(): Pick<IWorld, 'enterRiftPortal' | 'descentDailyLeaderboard' | 'player'>;
   /** UI click sound. */
   click(): void;
 }
@@ -24,7 +27,13 @@ export interface RiftEntryControllerDeps {
 export class RiftEntryController {
   private portalId: number | null = null;
   private tier: RiftTier | null = null;
-  private mode: RiftRunMode = 'standard';
+  private mode: RiftEntryMode = 'standard';
+  private readonly daily = new DescentDailyLoader(
+    () => this.deps.world(),
+    () => {
+      if (this.isOpen && this.mode === 'daily') this.render();
+    },
+  );
 
   constructor(private readonly deps: RiftEntryControllerDeps) {}
 
@@ -54,17 +63,36 @@ export class RiftEntryController {
 
   private render(): void {
     const { element } = this.deps;
-    const label = (mode: RiftRunMode): string =>
-      t(mode === 'descent' ? 'hudChrome.riftEntry.descent' : 'hudChrome.riftEntry.standard');
-    const modeRow = RIFT_RUN_MODES.map((mode) => {
-      const on = this.mode === mode;
-      return `<button type="button" class="rift-entry-mode${on ? ' selected' : ''}" data-rift-entry-mode="${mode}" aria-pressed="${on}">${esc(label(mode))}</button>`;
-    }).join('');
+    const label = (mode: RiftEntryMode): string =>
+      t(
+        mode === 'descent'
+          ? 'hudChrome.riftEntry.descent'
+          : mode === 'daily'
+            ? 'hudChrome.riftEntry.daily'
+            : 'hudChrome.riftEntry.standard',
+      );
+    // The Daily needs a rank (its board is per rank): a rankless portal offers two.
+    const tier = this.tier;
+    if (this.mode === 'daily' && !tier) this.mode = 'standard';
+    const modes = RIFT_ENTRY_MODES.filter((mode) => mode !== 'daily' || tier !== null);
+    const modeRow = modes
+      .map((mode) => {
+        const on = this.mode === mode;
+        return `<button type="button" class="rift-entry-mode${on ? ' selected' : ''}" data-rift-entry-mode="${mode}" aria-pressed="${on}">${esc(label(mode))}</button>`;
+      })
+      .join('');
     const summary = t(
       this.mode === 'descent'
         ? 'hudChrome.riftEntry.descentSummary'
-        : 'hudChrome.riftEntry.standardSummary',
+        : this.mode === 'daily'
+          ? 'hudChrome.riftEntry.dailySummary'
+          : 'hudChrome.riftEntry.standardSummary',
     );
+    const viewer = this.deps.world().player.name;
+    const board =
+      this.mode === 'daily' && tier
+        ? descentDailyBoardHtml(this.daily.page(dailyRiftBoardId(tier), viewer), viewer)
+        : '';
     const sub = this.tier
       ? t('hudChrome.riftEntry.rankSubtitle', { tier: this.tier })
       : t('hudChrome.riftEntry.subtitle');
@@ -73,7 +101,7 @@ export class RiftEntryController {
       `<div class="rift-entry-sub">${esc(sub)}</div>` +
       `<div class="rift-entry-modes" role="group" aria-label="${esc(t('hudChrome.riftEntry.modeLabel'))}">${modeRow}</div>` +
       `<div class="rift-entry-summary"><div class="rift-entry-summary-title">${esc(label(this.mode))}</div>` +
-      `<div class="quest-muted">${esc(summary)}</div></div>` +
+      `<div class="quest-muted">${esc(summary)}</div>${board}</div>` +
       `<div class="rift-entry-actions">` +
       `<button type="button" class="btn rift-entry-cancel" data-rift-entry-cancel>${esc(t('hudChrome.riftEntry.cancel'))}</button>` +
       `<button type="button" class="btn rift-entry-enter" data-rift-entry-enter>${esc(t('hudChrome.riftEntry.enter'))}</button>` +
@@ -81,7 +109,8 @@ export class RiftEntryController {
     element.querySelectorAll<HTMLElement>('[data-rift-entry-mode]').forEach((button) => {
       button.addEventListener('click', () => {
         this.deps.click();
-        this.mode = button.dataset.riftEntryMode === 'descent' ? 'descent' : 'standard';
+        const pick = button.dataset.riftEntryMode;
+        this.mode = pick === 'descent' || pick === 'daily' ? pick : 'standard';
         this.render();
       });
     });

@@ -1610,6 +1610,8 @@ export const en = {
         descent: 'Descent',
         standardSummary:
           '{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run.',
+        // The Daily: a descent on the day's shared seed, solo, with a daily board.
+        daily: 'Daily',
       },
     },
     shop: {

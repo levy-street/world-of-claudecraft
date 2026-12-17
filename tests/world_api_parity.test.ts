@@ -526,6 +526,7 @@ export const IWORLD_MEMBERS = [
   { name: 'worldBossActive', kind: 'method' }, // realm liveness, separate from loot lockout
   { name: 'answerDungeonGuide', kind: 'method' }, // a dungeon guide's offer answer (send-only)
   { name: 'enterRiftPortal', kind: 'method' }, // a rift portal's Standard-or-Descent answer (send-only)
+  { name: 'descentDailyLeaderboard', kind: 'method' }, // today's Daily board (a REST read)
   { name: 'dungeonRun', kind: 'data' }, // the group dungeon run stood in, with boss progress (null outside)
   { name: 'riftFloor', kind: 'data' }, // active procedural rift floor (null outside)
   { name: 'riftCollisionToken', kind: 'data' }, // per-Sim rift collision registry key
@@ -1190,6 +1191,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveUnlocks',
       'delveVotivePick',
       'delveVotiveReroll',
+      'descentDailyLeaderboard',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -1769,6 +1771,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveShrineChoose',
       'delveVotivePick',
       'delveVotiveReroll',
+      'descentDailyLeaderboard',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -2539,6 +2542,7 @@ const FACET_DUNGEONS = [
   'worldBossActive',
   'answerDungeonGuide',
   'enterRiftPortal',
+  'descentDailyLeaderboard',
   'riftFloor',
   'riftCollisionToken',
   'riftBossDeathZones',

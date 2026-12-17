@@ -403,7 +403,12 @@ export type {
   DungeonFinderQueueView,
   ExpeditionSettings,
 } from './world_api/dungeon_finder';
-export type { RaidLockout, RiftFloorView } from './world_api/dungeons';
+export type {
+  DescentDailyBoardPage,
+  DescentDailyEntry,
+  RaidLockout,
+  RiftFloorView,
+} from './world_api/dungeons';
 export type {
   FarmPatchDef,
   FarmPlantKnobs,

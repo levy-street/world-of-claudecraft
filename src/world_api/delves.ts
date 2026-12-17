@@ -1,6 +1,7 @@
 import type { DescentUnlockId } from '../sim/content/delves/votives';
 import type { Ante, LootTier, PickAction, VisibleCell } from '../sim/lockpick';
 import type {
+  DelveEntryMode,
   DelveFloorKind,
   DelveObjectiveState,
   DelveRunMode,
@@ -121,9 +122,9 @@ export interface DelveShopOfferView {
 
 export interface IWorldDelves {
   enterDelve(delveId: string, tierId: string): void;
-  /** Enter as the chosen run type (the board's Standard or Descent pick). A run
+  /** Enter as the chosen run type (the board's Standard, Descent or Daily pick). A run
    * the party already holds keeps the mode it was claimed with. */
-  enterDelveWithMode(delveId: string, tierId: string, mode: DelveRunMode): void;
+  enterDelveWithMode(delveId: string, tierId: string, mode: DelveEntryMode): void;
   leaveDelve(): void;
   delveInteract(objectId: number): WorldInteractionOutcome;
   companionUpgrade(companionId: string): void;

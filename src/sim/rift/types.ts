@@ -340,6 +340,10 @@ export interface RiftInstance {
   candlesSpent: Record<number, number>;
   memberOrder: number[];
   affixes: string[];
+  /** The reset day of a Daily Rift (the rank's shared seed for that day), null
+   * otherwise; and the members whose Daily result is already on the board. */
+  daily: string | null;
+  dailyScored: number[];
   /** Rank of the world-spawned portal this run came through (null for dev
    * portals): drives the Heroic Mark payout and the sealed announcement. */
   tier: RiftTier | null;

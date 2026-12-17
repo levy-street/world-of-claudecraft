@@ -13,6 +13,7 @@ import type {
 import type { ActivityChoice } from '../sim/world_quest_activity';
 import type { NearbyWorldQuestTrace } from '../sim/world_quest_trace_public';
 import type { DungeonRunView, HoardBossCueView } from '../world_api/dungeons';
+import { fetchDescentDailyBoard } from './descent_daily_wire';
 import { nextDungeonRun } from './dungeon_run_wire';
 import { HoardBossCueMirror } from './hoard_boss_cue_mirror';
 import { applyQuestSelfWire } from './quest_snapshot_wire';
@@ -99,6 +100,11 @@ export class QuestWorldWireState {
 
   worldQuestLeaderboard(board: string, page = 0, pageSize?: number, viewer?: string) {
     return fetchWorldQuestLeaderboard(this.questWorldRestBase, board, page, pageSize, viewer);
+  }
+
+  /** Today's Daily board (IWorldDungeons.descentDailyLeaderboard). */
+  descentDailyLeaderboard(board: string, viewer?: string) {
+    return fetchDescentDailyBoard(this.questWorldRestBase, board, viewer);
   }
 
   /** The owner-only quest family plus the world-boss, vehicle and Heroic Marks

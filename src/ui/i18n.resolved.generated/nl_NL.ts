@@ -2295,8 +2295,21 @@ export const nl_NL: EnTranslations = {
       "descent": "Rift Descent",
       "standardSummary": "Race every party at this portal through the same rift. The first party to clear it wins the race prizes.",
       "descentSummary": "A rift of your own, with no race. Light a Votive after each floor, carry one Candle as a spare life, and face affixes that wake as you go deeper.",
+      "daily": "Daily Rift",
+      "dailySummary": "Today's Rift Descent, on a seed every player shares for this rank. Solo only. Ranked by depth, then time, and your best run of the day counts.",
       "enter": "Enter",
       "cancel": "Not now"
+    },
+    "descentDaily": {
+      "delveTitle": "Daily Descent",
+      "summary": "Today's seed, the same for every player. Solo only. Ranked by depth, then time, and your best run of the day counts.",
+      "boardTitle": "Today's board",
+      "loading": "Reading the board...",
+      "empty": "No runs yet today. Be the first.",
+      "cleared": "Cleared in {time}",
+      "depth": "{depth} of {floors} floors in {time}",
+      "yourBest": "Your best: #{rank}, {result}",
+      "offline": "Offline play keeps only your own runs."
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",
@@ -14888,7 +14901,8 @@ export const nl_NL: EnTranslations = {
         "label": "Run type",
         "standard": "Standard delve",
         "descent": "Descent",
-        "standardSummary": "{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run."
+        "standardSummary": "{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run.",
+        "daily": "Daily"
       }
     },
     "shop": {

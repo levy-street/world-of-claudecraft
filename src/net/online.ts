@@ -84,7 +84,7 @@ import {
 import type { ResolvedAbility } from '../sim/sim';
 import {
   type DeedStats,
-  type DelveRunMode,
+  type DelveEntryMode,
   DUNGEON_GUIDE_STATES,
   type DungeonDifficulty,
   type Entity,
@@ -100,7 +100,7 @@ import {
   type MoveInput,
   type PlayerClass,
   type QuestState,
-  type RiftRunMode,
+  type RiftEntryMode,
   type RiftTier,
   type RiteIntensity,
   type SimEvent,
@@ -4896,13 +4896,13 @@ export class ClientWorld extends ReconWireState implements IWorld {
   enterDelve(delveId: string, tierId: string): void {
     this.cmd({ cmd: 'enter_delve', delveId, tierId });
   }
-  enterDelveWithMode(delveId: string, tierId: string, mode: DelveRunMode): void {
+  enterDelveWithMode(delveId: string, tierId: string, mode: DelveEntryMode): void {
     this.cmd({ cmd: 'enter_delve', delveId, tierId, mode });
   }
   leaveDelve(): void {
     this.cmd({ cmd: 'leave_delve' });
   }
-  enterRiftPortal(portalId: number, mode: RiftRunMode): void {
+  enterRiftPortal(portalId: number, mode: RiftEntryMode): void {
     this.cmd({ cmd: 'enter_rift', portalId, mode });
   }
   delveInteract(objectId: number): Promise<boolean> {

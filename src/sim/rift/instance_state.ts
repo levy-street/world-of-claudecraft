@@ -50,6 +50,8 @@ export function createRiftInstance(slot: number): RiftInstance {
     candlesSpent: {},
     memberOrder: [],
     affixes: [],
+    daily: null,
+    dailyScored: [],
     tier: null,
     portalId: null,
     rewarded: false,

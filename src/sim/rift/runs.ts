@@ -22,6 +22,7 @@ import {
   RIFT_REGION_HALF_Z,
   riftInstanceOrigin,
 } from '../data';
+import { dailyRiftBoardId, descentDailySeed } from '../descent_daily';
 import { layoutColliders } from '../dungeon_layout';
 import { createGroundObject, createMob } from '../entity';
 import { gliderActionsLocked } from '../glider_action_lock';
@@ -42,7 +43,7 @@ import {
   vaultForPortal,
   vaultScaledTuning,
 } from '../treasure_vault';
-import { DT, dist2d, type Entity, type RiftRunMode, type SimEvent, type Vec3 } from '../types';
+import { DT, dist2d, type Entity, type RiftEntryMode, type SimEvent, type Vec3 } from '../types';
 import { recordVaultBossKill } from '../vault_lifecycle';
 import { vaultPortalVisibleToPlayer } from '../vault_visibility';
 import { wispMazeActionsLocked } from '../wisp_maze_action_lock';
@@ -91,6 +92,7 @@ import {
   riftDescentCandlesOut,
   riftDescentSeed,
   riftDescentView,
+  scoreRiftDailyLeftovers,
   syncRiftDescentAffixes,
 } from './rift_descent';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
@@ -653,6 +655,7 @@ function freeRiftFloorEntities(ctx: SimContext, inst: RiftInstance): void {
 
 function freeRiftInstance(ctx: SimContext, inst: RiftInstance): void {
   const eventId = inst.eventId;
+  scoreRiftDailyLeftovers(ctx, inst);
   freeRiftFloorEntities(ctx, inst);
   inst.instanceId = 0;
   inst.eventId = null;
@@ -678,6 +681,8 @@ function freeRiftInstance(ctx: SimContext, inst: RiftInstance): void {
   inst.candlesSpent = {};
   inst.memberOrder = [];
   inst.affixes = [];
+  inst.daily = null;
+  inst.dailyScored = [];
   if (eventId !== null) {
     const event = ctx.riftEvents.find((candidate) => candidate.eventId === eventId);
     const anotherRun = ctx.riftInstances.some(
@@ -700,7 +705,7 @@ export function enterRift(
   portal?: Entity,
   /** The run type picked in the portal's prompt. Undefined = walk-in or click,
    * which asks first when cfg.riftRunChoice is on (else enters the race). */
-  mode?: RiftRunMode,
+  mode?: RiftEntryMode,
 ): void {
   const r = ctx.resolve(pid);
   if (!r) return;
@@ -838,6 +843,11 @@ export function enterRift(
         }
         return;
       }
+    }
+    // The Daily Rift is solo: every row on its board is one player against the seed.
+    if (mode === 'daily' && (ctx.partyOf(r.meta.entityId)?.members.length ?? 1) > 1) {
+      ctx.error(r.meta.entityId, 'The Daily Rift is a solo run. Leave your party to enter.');
+      return;
     }
     if (event.upgradeStatus === 'pending') event.upgradeStatus = 'fallback';
     event.contentLocked = true;
@@ -981,12 +991,21 @@ export function enterRift(
     // a seed of the party's own and no event manifest, whose floors are
     // authored for the shared seed. It never enters the race (completeRiftClear).
     inst.mode =
-      mode === 'descent' && eventId !== null && portal?.vaultOwnerPid === undefined
+      (mode === 'descent' || mode === 'daily') &&
+      eventId !== null &&
+      portal?.vaultOwnerPid === undefined
         ? 'descent'
         : 'standard';
+    // The Daily Rift: a descent on the rank's shared seed for the day (descent_daily.ts).
+    const dailyTier =
+      mode === 'daily' && inst.mode === 'descent' ? (portal?.riftTier ?? null) : null;
+    inst.daily = dailyTier ? ctx.resetDay : null;
+    inst.dailyScored = [];
     if (inst.mode === 'descent') {
       inst.upgrade = null;
-      inst.seed = riftDescentSeed(seed >>> 0, inst.instanceId);
+      inst.seed = dailyTier
+        ? descentDailySeed(ctx.resetDay, dailyRiftBoardId(dailyTier))
+        : riftDescentSeed(seed >>> 0, inst.instanceId);
     }
     inst.baseLevel = Math.max(1, Math.min(60, Math.round(baseLevel)));
     inst.floorIndex = 0;
@@ -1596,7 +1615,7 @@ function openDescent(ctx: SimContext, inst: RiftInstance): void {
 export function enterRiftPortal(
   ctx: SimContext,
   portalId: number,
-  mode: RiftRunMode,
+  mode: RiftEntryMode,
   pid?: number,
 ): void {
   const r = ctx.resolve(pid);
@@ -1617,7 +1636,7 @@ export function enterRiftPortal(
     r.meta.entityId,
     undefined,
     portal,
-    mode === 'descent' ? 'descent' : 'standard',
+    mode === 'descent' || mode === 'daily' ? mode : 'standard',
   );
 }
 

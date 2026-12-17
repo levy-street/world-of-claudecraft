@@ -48,6 +48,7 @@ import {
   delveModuleEntry as delveLayoutEntry,
 } from '../delve_layout';
 import { isLitanyModuleId, litanyModuleGeometry } from '../delve_litany_layout';
+import { dailyDelveBoardId, descentDailySeed } from '../descent_daily';
 import { createGroundObject, createMob, recalcPlayerStats } from '../entity';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
 import { restorePetFromDelveStash } from '../pet/pet_commands';
@@ -63,9 +64,9 @@ import {
   DELVE_COMPANION_MAX_RANK,
   DELVE_PLATE_RADIUS,
   type DelveDef,
+  type DelveEntryMode,
   type DelveModuleDef,
   type DelveRun,
-  type DelveRunMode,
   DT,
   dist2d,
   type Entity,
@@ -448,7 +449,7 @@ export function enterDelve(
   delveId: string,
   tierId: string,
   pid?: number,
-  mode: DelveRunMode = 'descent',
+  mode: DelveEntryMode = 'descent',
 ): void {
   const r = ctx.resolve(pid);
   const delve = DELVES[delveId];
@@ -480,6 +481,10 @@ export function enterDelve(
       r.meta.entityId,
       `${delve.name} is meant for solo or duo delves. Parties of ${delve.maxPlayers + 1} or more may not enter.`,
     );
+    return;
+  }
+  if (mode === 'daily' && party && party.members.length > 1) {
+    ctx.error(r.meta.entityId, 'The Daily Descent is a solo run. Leave your party to enter.');
     return;
   }
   const key = ctx.instanceKeyFor(r.meta.entityId);
@@ -563,11 +568,18 @@ export function claimDelveRun(
   key: string,
   delveId: string,
   tierId: string,
-  mode: DelveRunMode = 'descent',
+  mode: DelveEntryMode = 'descent',
 ): void {
   const delve = DELVES[delveId];
   run.partyKey = key;
-  run.seed = ctx.rng.int(1, 0x7fffffff);
+  // The Daily keeps the global draw (rng order stays the same) but plays the day's
+  // shared seed, so every player meets the same floors, offers and affixes.
+  const rolledSeed = ctx.rng.int(1, 0x7fffffff);
+  run.daily = mode === 'daily' ? ctx.resetDay : null;
+  run.seed = run.daily
+    ? descentDailySeed(run.daily, dailyDelveBoardId(delveId, tierId))
+    : rolledSeed;
+  run.startedAt = ctx.time;
   run.tierId = tierId;
   // §7.6, roll Bountiful once at run start (Heroic 20% / Normal 8%; raised 4x
   // from the original 5%/2% launch tuning). This roll is DELVE-AGNOSTIC (keyed
@@ -593,13 +605,14 @@ export function claimDelveRun(
   // descent.ts). All run-local streams; no shared draw. A Standard delve stages
   // the classic fixed run through the same bays: its rooms and the finale, the
   // tier's affixes from the start and none waking later.
-  run.mode = mode;
+  const runMode = mode === 'daily' ? 'descent' : mode;
+  run.mode = runMode;
   run.floors =
-    mode === 'standard'
+    runMode === 'standard'
       ? buildStandardDelveFloorPlan(delve, tierId, run.seed)
       : buildDelveFloorPlan(delve, tierId, run.seed);
   run.floorIndex = 0;
-  run.affixPlan = mode === 'standard' ? [] : buildDelveAffixPlan(delve, tierId, run.seed);
+  run.affixPlan = runMode === 'standard' ? [] : buildDelveAffixPlan(delve, tierId, run.seed);
   run.affixes = rollDelveAffixes(delve, tierId, run.seed);
   run.modules = delveBayWindow(run.floors, 0);
   run.moduleIndex = 0;
