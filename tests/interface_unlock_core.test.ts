@@ -79,6 +79,8 @@ describe('HUD_FRAME_SPECS', () => {
       'hillBar',
       // The mouseover tooltip's movable seat, appended after the tracks.
       'unitTooltip',
+      // The descent's Votive offer window.
+      'votivePicker',
     ]);
     expect(HUD_FRAME_SPECS.map((s) => s.elementId)).toEqual([
       'focus-target-1',
@@ -129,6 +131,7 @@ describe('HUD_FRAME_SPECS', () => {
       'aura-track-shields',
       'hill-bar',
       'unit-tooltip-anchor',
+      'delve-votives',
     ]);
     // A duplicated storage key would make two frames overwrite each other's
     // saved box, which is silent and only shows up after a reload.

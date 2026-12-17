@@ -87,7 +87,21 @@ export class VotivePickerController {
     const element = this.deps.document.getElementById(id);
     if (!element) return;
     element.style.display = 'none';
-    element.innerHTML = '';
+    // The picker keeps its move and resize chrome (Edit Frames) beside the
+    // body, so only the body is emptied.
+    (element.querySelector(':scope > .dv-body') ?? element).innerHTML = '';
+  }
+
+  /** The picker's repaintable body: the window root also holds the Edit
+   *  Frames chrome (movable_frame.ts appends it), which a repaint must keep. */
+  private body(root: HTMLElement): HTMLElement {
+    let body = root.querySelector<HTMLElement>(':scope > .dv-body');
+    if (!body) {
+      body = this.deps.document.createElement('div');
+      body.className = 'dv-body';
+      root.prepend(body);
+    }
+    return body;
   }
 
   private paintPill(view: DescentPickerView): void {
@@ -112,7 +126,7 @@ export class VotivePickerController {
     root.setAttribute('role', 'region');
     root.setAttribute('aria-label', view.title);
     const pending = view.pending ? `<span class="dv-pending">${esc(view.pending)}</span>` : '';
-    root.innerHTML =
+    this.body(root).innerHTML =
       `<div class="dv-head">${esc(view.title)} <span class="dv-sub">${esc(view.subtitle)}</span>${pending}</div>` +
       '<div class="fa-cards dv-cards"></div>' +
       '<div class="dv-actions"></div>';

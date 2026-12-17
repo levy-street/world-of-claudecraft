@@ -2626,6 +2626,22 @@
     display: flex !important;
     opacity: 0.55;
   }
+  /* The Votive offer window is empty between offers, so editing shows a
+     placeholder the size of a three-card offer. */
+  body.interface-unlocked #delve-votives.tf-unlocked {
+    display: flex !important;
+    opacity: 0.55;
+    min-width: 560px;
+    min-height: 260px;
+    outline: 1px dashed var(--gold);
+    outline-offset: -1px;
+    cursor: var(--cursor-move, move);
+    touch-action: none;
+  }
+  /* Arranging must never pick a card: the drag owns every press inside. */
+  body.interface-unlocked #delve-votives.tf-unlocked .dv-body {
+    pointer-events: none;
+  }
   /* The trackers are block flow (and an empty docked one is folded away by
      the stack's :empty rule), so their placeholders force block display and
      keep a graspable minimum box like the stance bar's. */
@@ -6997,12 +7013,23 @@
     position: absolute;
     left: 50%;
     bottom: 150px;
-    transform: translateX(-50%);
+    translate: -50% 0;
     display: none;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     z-index: 18;
+  }
+  /* A saved spot from Edit Frames: the mover writes left/top, so the stock
+     centering offset steps aside. */
+  #delve-votives.hud-frame-detached {
+    translate: none;
+  }
+  #delve-votives .dv-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
   }
   #delve-votives .dv-head {
     font-family: var(--title-font);

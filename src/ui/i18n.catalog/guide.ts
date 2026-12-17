@@ -788,6 +788,9 @@ export const guideStrings = {
     // Own key for the same reason as the aura tracks; the menu names are the
     // live hudChrome.interfaceUnlock values. Wordy (M16): non-Latin fills ride
     // along.
+    // The descent's Votive offer window ('votivePicker').
+    framesGovernedVotivePicker:
+      'In a delve or Rift Descent, Edit Frames also loosens the Votive offer window, so the cards you pick from can open anywhere on screen and at any size.',
     framesGovernedUnitTooltip:
       "Edit Frames also loosens the Tooltip frame, the spot where the card for whatever your mouse rests on appears: a creature's level and kind, or another player's title, guild, level and class, and specialization with its role. Drag it anywhere and the card grows from there, away from the nearest edges of the screen. Untick Tooltip under Show or Hide Frames in Frames Settings to hide that card altogether.",
     // The detachable resource bar ('playerResource') and the King of the Hill

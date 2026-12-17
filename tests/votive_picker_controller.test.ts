@@ -134,7 +134,9 @@ describe('VotivePickerController', () => {
     picker.update();
     world.delveRun = null;
     picker.update();
-    expect(document.getElementById('delve-votives')!.innerHTML).toBe('');
+    // The body empties; the root keeps only its Edit Frames chrome.
+    expect(document.querySelectorAll('#delve-votives .fa-card')).toHaveLength(0);
+    expect(document.querySelector('#delve-votives .dv-body')?.innerHTML ?? '').toBe('');
   });
 });
 

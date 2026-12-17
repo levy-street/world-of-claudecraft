@@ -6754,6 +6754,8 @@ describe('Guide wiki completeness corrections (Phase 20, 2026-09-03)', () => {
       // guide.interfacePage.framesGovernedResourceAndHill.
       playerResource: 'your resource bar',
       hillBar: 'the King of the Hill bar',
+      // guide.interfacePage.framesGovernedVotivePicker.
+      votivePicker: 'the Votive offer window',
     };
     expect(Object.keys(phraseFor).sort()).toEqual(HUD_FRAME_SPECS.map((s) => s.id).sort());
     for (const spec of HUD_FRAME_SPECS) {

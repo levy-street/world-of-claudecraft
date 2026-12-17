@@ -566,6 +566,17 @@ export const HUD_FRAME_SPECS: readonly HudFrameSpec[] = [
     detachToUiRoot: false,
     scalable: false,
   },
+  // The descent's Votive offer window (hud/delve/votive_picker_controller.ts):
+  // static markup in index.html / play.html so the mover finds it at load; the
+  // controller fills and shows it only while an offer waits.
+  {
+    id: 'votivePicker',
+    elementId: 'delve-votives',
+    storageKey: 'woc_hud_frame_votive_picker',
+    labelKey: 'hudChrome.interfaceUnlock.frameNames.votivePicker',
+    fallbackSize: { w: 640, h: 300 },
+    detachToUiRoot: false,
+  },
 ] as const;
 
 /** Every storage key the option owns, so a reset can clear the whole set. */

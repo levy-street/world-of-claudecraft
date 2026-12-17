@@ -6724,6 +6724,7 @@ export const hudChromeStrings = {
       // invisible box in play, so its chip is what names the placeholder.
       // Wordy (M16): the five non-Latin fills land in this same change.
       unitTooltip: 'Tooltip',
+      votivePicker: 'Votive Offer',
     },
     // The frames settings dropdown beside the floating Lock Interface button:
     // a show/hide sub-menu plus the frame-behavior toggles that used to live
