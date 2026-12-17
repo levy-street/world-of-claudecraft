@@ -108,8 +108,8 @@ function isEliteOrBoss(e: Entity): boolean {
   return !!(t?.elite || t?.boss);
 }
 
-/** One draw from the player's run-local proc stream. */
-function procRoll(b: DelveBoonState, pid: number): number {
+/** One draw from the player's run-local proc stream (also the descent gear drop's). */
+export function descentProcRoll(b: DelveBoonState, pid: number): number {
   const fx = votiveRuntime(b);
   fx.procs += 1;
   return new Rng(
@@ -388,7 +388,7 @@ export function onVotiveHitDealt(
         'votive_ember_chain',
       );
   }
-  if (sp.echoChance && !target.dead && procRoll(b, player.id) < Math.min(1, sp.echoChance)) {
+  if (sp.echoChance && !target.dead && descentProcRoll(b, player.id) < Math.min(1, sp.echoChance)) {
     ctx.dealDamage(
       player,
       target,
@@ -565,7 +565,7 @@ export function onVotiveKill(ctx: SimContext, killer: Entity | null, victim: Ent
       for (const m of near) for (const dot of dots) ctx.applyAura(m, { ...dot });
     }
   }
-  if (sp.lootChance && !elite && procRoll(b, player.id) < Math.min(1, sp.lootChance)) {
+  if (sp.lootChance && !elite && descentProcRoll(b, player.id) < Math.min(1, sp.lootChance)) {
     const meta = ctx.players.get(player.id);
     if (meta) {
       const copper = Math.max(1, Math.round(victim.level * VOTIVE_FX.luckyDripCopperPerLevel));
@@ -744,11 +744,11 @@ export function onVotiveFloorCleared(
   if (sp.floorRestorePerLuck && fight)
     restorePct(e, pressuredHeal(b, sp.floorRestorePerLuck * descentLuck(b)));
   if (sp.floorCdrSec) shaveCooldowns(e, sp.floorCdrSec);
-  if (sp.coinToss && procRoll(b, e.id) < Math.min(1, sp.coinToss)) {
+  if (sp.coinToss && descentProcRoll(b, e.id) < Math.min(1, sp.coinToss)) {
     b.luckEarned = (b.luckEarned ?? 0) + 1;
     ctx.emit({ type: 'log', pid: e.id, text: 'Coin Toss: you gain 1 Luck.', color: '#ffd76a' });
   }
-  if (sp.candleChance && !fx.diedOnFloor && procRoll(b, e.id) < Math.min(1, sp.candleChance))
+  if (sp.candleChance && !fx.diedOnFloor && descentProcRoll(b, e.id) < Math.min(1, sp.candleChance))
     candles += 1;
   if (sp.everwick && fx.floorsCleared % VOTIVE_FX.everwickEvery === 0)
     candles += Math.round(sp.everwick);

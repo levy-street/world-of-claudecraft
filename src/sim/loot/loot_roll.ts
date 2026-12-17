@@ -41,6 +41,7 @@
 import { bagPools, canGrantItemInstance } from '../bags';
 import { HEROIC_BOSS_LOOT } from '../content/heroic_loot';
 import { ITEMS, MOBS, QUESTS } from '../data';
+import { descentGearDrops } from '../delves/descent_gear';
 import { formatMoney } from '../format_money';
 import { publicInstanceView } from '../item_instance_transfer';
 import { effectiveMasterLooter, meetsMasterThreshold } from '../loot_master';
@@ -385,6 +386,10 @@ export function rollLoot(
       }
     }
   }
+  // Descent kills may leave one piece of level-matched gear per descending
+  // player (delves/descent_gear.ts). Drawn from each player's run-local stream,
+  // never ctx.rng, so every other table keeps its draws; [] outside a descent.
+  items.push(...descentGearDrops(ctx, mob, eligible.length > 0 ? eligible : [meta]));
   // Buddies are deliberately NOT corpse loot: the per-player companion roll
   // rides the boss death site instead (src/sim/buddy_drops.ts, content/
   // buddy_sources.ts), so no kill anywhere draws for one here.
