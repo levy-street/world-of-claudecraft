@@ -6,17 +6,17 @@
     "bytes": 1510,
     "sha256": "bb0b6bacba9acb12568c3bbbe536e4442cb2964266cffef890f27ee4915dcf2a"
   },
-  "rendererFingerprint": "532fc34f78cc7e81214d84272c92ef971055f56c64167c72f31472e31e43ed34",
+  "rendererFingerprint": "b95295063ffbd2244e83929e94e6a870f23ba8d37998d1cd83c8bbad6592c91f",
   "renderEnv": {
     "schemaVersion": 1,
-    "platform": "darwin",
-    "arch": "arm64",
+    "platform": "win32",
+    "arch": "x64",
     "gpuVendor": "Google Inc. (Google)",
-    "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
-    "browserMajor": "156",
-    "browserVersion": "Chrome/156.0.8078.48",
+    "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "browserMajor": "159",
+    "browserVersion": "Chrome/159.0.8154.59",
     "requestedBackend": "swiftshader",
-    "fingerprint": "9d557a3eb124d4b56ba598134261e432742c42c2c3e6c918df522c59de3d290d"
+    "fingerprint": "4cead3e0d7020fa76da9bc93e01ead68a436b74673737a2304cdcc9611371620"
   },
   "renderer": {
     "trackedFiles": [
@@ -38,8 +38,8 @@
     ],
     "browserBundle": {
       "entry": "scripts/wiki/stills_render_entry.js",
-      "bytes": 6838630,
-      "sha256": "4c29a199cbeb82ff592f4067d793ffb6f810e7708ddbe97b8f663f44810f4c22",
+      "bytes": 6847416,
+      "sha256": "3d24d45fe26bdbaa52fd3c9c34dbf5d38daa15ab3dc0d87b89fef3460a168e1c",
       "esbuildVersion": "0.28.1"
     },
     "output": {
@@ -6485,21 +6485,19 @@
       "id": "litany_drowned_precentor",
       "family": "undead",
       "finderEncounter": false,
-      "visualKey": "delve_mob_acolyte",
+      "visualKey": "player_priest_female",
       "renderSpec": {
         "model": {
-          "url": "models/chars/players/mage.glb",
-          "path": "public/models/chars/players/mage.glb",
-          "bytes": 441576,
-          "sha256": "28bbbc7a04fa114badde2979eb979d37646bae354d4cd3abae33427ed2d557ca"
+          "url": "models/chars/players/woc/base_female.glb",
+          "path": "public/models/chars/players/woc/base_female.glb",
+          "bytes": 363188,
+          "sha256": "446d3bab30172f81493eefb42f2062f5d9b2b66bbc9b3fffb953c589eef4acdb"
         },
-        "idle": "Idle",
-        "height": 2.6,
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
         "yaw": null,
         "hover": null,
-        "show": [
-          "Mage_Hat"
-        ],
+        "show": null,
         "attach": [
           {
             "asset": {
@@ -6512,22 +6510,56 @@
             "position": null,
             "rotationY": null,
             "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_open.glb",
+              "path": "public/models/weapons/spellbook_open.glb",
+              "bytes": 35136,
+              "sha256": "e564abd17649ec4fa471dfbfdfd1d0668987f1844ee925d8bde17b9f2ec1d6e0"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
           }
         ],
         "weaponFix": null,
-        "tintStrength": 0.6
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_female.glb",
+            "path": "public/models/chars/players/woc/anims_female.glb",
+            "bytes": 682864,
+            "sha256": "532aecea7bc9ac710ecabfa731e279f123406d8fdc861f07d1dd31e08c73de93"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_female.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_female.glb",
+            "bytes": 660972,
+            "sha256": "2583bc4ac2f7e9398c2199b42c99b67c779b29b48d947110ce060e403fcf77bc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/female_priest_medium.glb",
+            "path": "public/models/chars/players/woc/armor/female_priest_medium.glb",
+            "bytes": 662156,
+            "sha256": "4c5c2f6ab8e91a8ac29ac52a0054f0d34c0b7d97d71a70afd645484077394cc0"
+          }
+        ]
       },
       "tint": {
-        "source": "entity",
-        "authored": "entity",
-        "resolved": "#55706c",
-        "strength": 0.6
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
       },
-      "sourceFingerprint": "256910cd86556e60fcd911efb45934a9cfcf6850371f920facce9fede681b018",
+      "sourceFingerprint": "e048c50bfbff618630538c60cafd60c2e68e4d69697ebbfd37894cdc0376e7e4",
       "output": {
         "path": "public/ui/mobs/litany_drowned_precentor.webp",
-        "bytes": 2050,
-        "sha256": "356449e911a5d561ccc618d76fb9be082458116d8a35790649c98e2beb987bb2"
+        "bytes": 3046,
+        "sha256": "0ac4f81f537aec53b4703e056ece44ac52de32e6f21e0ea88c50a304f7504d81"
       }
     },
     {
@@ -8879,49 +8911,81 @@
       "id": "reliquary_gravecall_hierophant",
       "family": "humanoid",
       "finderEncounter": false,
-      "visualKey": "delve_mob_acolyte",
+      "visualKey": "player_warlock",
       "renderSpec": {
         "model": {
-          "url": "models/chars/players/mage.glb",
-          "path": "public/models/chars/players/mage.glb",
-          "bytes": 441576,
-          "sha256": "28bbbc7a04fa114badde2979eb979d37646bae354d4cd3abae33427ed2d557ca"
+          "url": "models/chars/players/woc/base_male.glb",
+          "path": "public/models/chars/players/woc/base_male.glb",
+          "bytes": 342888,
+          "sha256": "aa836571b31f2c4f6b4aa3f9162d013ae921169a471a60942c18542f75e55d77"
         },
-        "idle": "Idle",
-        "height": 2.6,
+        "idle": "Woc_Idle",
+        "height": 2.8600000000000003,
         "yaw": null,
         "hover": null,
-        "show": [
-          "Mage_Hat"
-        ],
+        "show": null,
         "attach": [
           {
             "asset": {
-              "url": "models/weapons/staff.glb",
-              "path": "public/models/weapons/staff.glb",
-              "bytes": 36168,
-              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+              "url": "models/weapons/wand.glb",
+              "path": "public/models/weapons/wand.glb",
+              "bytes": 32520,
+              "sha256": "aecd32413de89cdd1375e9c83124af6b446fb28d58d7326b62ee342157610239"
             },
             "bone": "handslot.r",
             "position": null,
             "rotationY": null,
             "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/spellbook_starter.glb",
+              "path": "public/models/weapons/spellbook_starter.glb",
+              "bytes": 190508,
+              "sha256": "5fc8070ce2ce297caeffedcccf7d92b65408f7c2d6b4a80eb29767cb4b9c66d1"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": 3.141592653589793,
+            "gripRef": null
           }
         ],
         "weaponFix": null,
-        "tintStrength": 0.6
+        "tintStrength": null,
+        "animations": [
+          {
+            "url": "models/chars/players/woc/anims_male.glb",
+            "path": "public/models/chars/players/woc/anims_male.glb",
+            "bytes": 666128,
+            "sha256": "5058a87ff20deb937da00b7bccdb074385af111fa6bfaf5b4a4d9388da6904ea"
+          },
+          {
+            "url": "models/chars/players/woc_keyed/woc_male.glb",
+            "path": "public/models/chars/players/woc_keyed/woc_male.glb",
+            "bytes": 655904,
+            "sha256": "a68b1dfee53c074532aab9af2843f12ca7ea7646d2946ac7476c596dac3c8bdc"
+          }
+        ],
+        "armor": [
+          {
+            "url": "models/chars/players/woc/armor/male_warlock_medium.glb",
+            "path": "public/models/chars/players/woc/armor/male_warlock_medium.glb",
+            "bytes": 548476,
+            "sha256": "bec7600289a559bfa4782675335886d6f9135449f843c3b72cc5945a9b9cb622"
+          }
+        ]
       },
       "tint": {
-        "source": "entity",
-        "authored": "entity",
-        "resolved": "#3a2a3e",
-        "strength": 0.6
+        "source": "none",
+        "authored": null,
+        "resolved": null,
+        "strength": null
       },
-      "sourceFingerprint": "e7ee4ef3f6125e508fdefec80fcaa0745ab3f36557a1c609ac0ec5dddcf9d23a",
+      "sourceFingerprint": "75029c0eb94dd09997e55a688163e1a0230e7c5da98798fd661875a3b4b16e37",
       "output": {
         "path": "public/ui/mobs/reliquary_gravecall_hierophant.webp",
-        "bytes": 2012,
-        "sha256": "6c2a3908674e4e74a10ccebd79248fc9c8cf3c6ee5fda3072139827b4b45825d"
+        "bytes": 2426,
+        "sha256": "7b9b62246ccdc086468e9a7baf4505949ebb38abc162d36ee2120a3afc6d486b"
       }
     },
     {
