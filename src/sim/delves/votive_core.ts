@@ -48,6 +48,8 @@ export const VOTIVE_RARITY = {
   /** Cards in a normal offer, and the most any offer can show. */
   cards: 3,
   maxCards: 6,
+  /** Luck never goes past this, Fortune's Crown and Gilded Wings included. */
+  luckCap: 20,
   /** Luck at which Snake Eyes adds its card. */
   snakeEyesLuck: 10,
   /** Votive movement speed never goes past this (Votive Stride). */
@@ -163,7 +165,8 @@ function flatStride(b: BoonView): number {
 /**
  * A player's Luck in the descent: 1, plus the cards and Fortune Resonance, plus
  * what the run has earned, plus Gilded Wings (1 per 5% of card movement speed),
- * all multiplied by Fortune's Crown (x2 with one copy, x3 with two).
+ * all multiplied by Fortune's Crown (x2 with one copy, x3 with two), capped at
+ * VOTIVE_RARITY.luckCap.
  */
 export function descentLuck(b: BoonView): number {
   const sp = b.special;
@@ -172,7 +175,8 @@ export function descentLuck(b: BoonView): number {
     Math.min(VOTIVE_RARITY.strideCap, flatStride(b)) * 100 * (sp.luckPerSpeed ?? 0) + 1e-9,
   );
   const raw = 1 + (sp.luck ?? 0) + (b.luckEarned ?? 0) + wings;
-  return Math.max(1, Math.floor(raw * (1 + (sp.crown ?? 0)) + 1e-9));
+  const luck = Math.floor(raw * (1 + (sp.crown ?? 0)) + 1e-9);
+  return Math.max(1, Math.min(VOTIVE_RARITY.luckCap, luck));
 }
 
 /** Votive movement speed (the Votive Stride aura's bonus), capped. */

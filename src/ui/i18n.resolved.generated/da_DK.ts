@@ -14993,6 +14993,7 @@ export const da_DK: EnTranslations = {
       "pickLuck": "Luck {luck}. Best card in this offer: tier {tier}.",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
+      "luckLineMax": "Luck {luck} (max)",
       "live": {
         "header": "Right now:",
         "headerCopies": "Right now, from {count} copies:"
@@ -15129,7 +15130,7 @@ export const da_DK: EnTranslations = {
         "wickstorm": "Every 4th cast deals {v} more damage",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "{count} more offers waiting",
       "rekindle": "Rekindle",
@@ -15681,21 +15682,9 @@ export const da_DK: EnTranslations = {
           "name": "Four-Leaf Taper",
           "desc": "Gain 1 Luck."
         },
-        "vot_penny_wick": {
-          "name": "Penny Wick",
-          "desc": "Gain 1 Luck, and fight floors bank 10% more copper."
-        },
-        "vot_rabbits_tallow": {
-          "name": "Rabbit's Tallow",
-          "desc": "Gain 1 Luck and 2% dodge chance."
-        },
         "vot_loaded_wick": {
           "name": "Loaded Wick",
           "desc": "Gain 2 Luck, but your next Votive offer shows only 2 cards."
-        },
-        "vot_lucky_match": {
-          "name": "Lucky Match",
-          "desc": "Gain 2 Luck."
         },
         "vot_coin_toss": {
           "name": "Coin Toss",
@@ -15712,10 +15701,6 @@ export const da_DK: EnTranslations = {
         "vot_gamblers_taper": {
           "name": "Gambler's Taper",
           "desc": "Gain 3 Luck, but take 5% more damage."
-        },
-        "vot_horseshoe_wick": {
-          "name": "Horseshoe Wick",
-          "desc": "Gain 3 Luck."
         },
         "vot_fortunes_favor": {
           "name": "Fortune's Favor",
@@ -15751,7 +15736,7 @@ export const da_DK: EnTranslations = {
         },
         "vot_fortunes_crown": {
           "name": "Fortune's Crown",
-          "desc": "Your Luck counts double. Each more copy adds another multiple."
+          "desc": "Your Luck counts double, up to the cap of 20. Each more copy adds another multiple."
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
@@ -15816,10 +15801,6 @@ export const da_DK: EnTranslations = {
         "vot_wayfarers_grace": {
           "name": "Wayfarer's Grace",
           "desc": "Gain 10% movement speed, and every 100 yards you travel restores 5% of your maximum health and mana."
-        },
-        "vot_lucky_stride": {
-          "name": "Lucky Stride",
-          "desc": "Gain 2% movement speed and 1 Luck."
         },
         "vot_quicksilver_coin": {
           "name": "Quicksilver Coin",

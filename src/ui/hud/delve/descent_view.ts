@@ -14,7 +14,11 @@ import {
   DESCENT_UNLOCKS,
   type DescentUnlockId,
 } from '../../../sim/content/delves/votives';
-import { VOTIVE_TIER_ORDER, votiveTierWeights } from '../../../sim/delves/votive_core';
+import {
+  VOTIVE_RARITY,
+  VOTIVE_TIER_ORDER,
+  votiveTierWeights,
+} from '../../../sim/delves/votive_core';
 import type {
   DelveDef,
   DelveFloorKind,
@@ -352,7 +356,12 @@ export function descentTrackerView(
         ? t('delveUi.descent.depth', { levels: num(run.levelBonus), pct })
         : null,
     candlesLine: t('delveUi.descent.candles', { count: num(run.candles) }),
-    luckLine: t('delveUi.descent.luckLine', { luck: num(run.luck ?? 1) }),
+    luckLine: t(
+      (run.luck ?? 1) >= VOTIVE_RARITY.luckCap
+        ? 'delveUi.descent.luckLineMax'
+        : 'delveUi.descent.luckLine',
+      { luck: num(run.luck ?? 1) },
+    ),
     luckOdds: votiveOddsLine(run.luck ?? 1, run.luckFloors ?? 0),
     allyCandles: run.party.map((ally) =>
       t('delveUi.descent.candlesAlly', { name: allyName(ally.playerId), count: num(ally.candles) }),
