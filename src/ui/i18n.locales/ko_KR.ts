@@ -1394,7 +1394,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'itemUi.market.unlistedFamily.beast': '야수 부위',
   'itemUi.market.unlistedFamily.cloth': '천',
   'itemUi.market.unlistedFamily.cooking': '요리',
-  'itemUi.market.unlistedFamily.farm': '농사',
   'itemUi.market.unlistedFamily.fish': '물고기',
   'itemUi.market.unlistedFamily.herb': '약초',
   'itemUi.market.unlistedFamily.leather': '가죽 및 생가죽',

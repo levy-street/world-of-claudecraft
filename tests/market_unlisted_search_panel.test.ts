@@ -116,6 +116,13 @@ describe('Wanted tab unlisted search', () => {
     expect(famChip(body, 'fish')).toBeNull();
   });
 
+  it('has no Farming chip, and a farm crop shows under All', () => {
+    const { body } = makePanel(['copper_ore', 'brook_carrot']);
+    expect(famChip(body, 'farm')).toBeNull();
+    expect(stripNames(body)).toEqual(['Copper Ore', 'Brook Carrot']);
+    expect(famChip(body, 'other')).toBeNull();
+  });
+
   it('says so when nothing matches', () => {
     const { body } = makePanel();
     type(body, 'zzzz');

@@ -65,7 +65,6 @@ const FAMILY_LABEL_KEYS: Record<UnlistedFamilyFilter, TranslationKey> = {
   beast: 'itemUi.market.unlistedFamily.beast',
   fish: 'itemUi.market.unlistedFamily.fish',
   cooking: 'itemUi.market.unlistedFamily.cooking',
-  farm: 'itemUi.market.unlistedFamily.farm',
   arcane: 'itemUi.market.unlistedFamily.arcane',
   parts: 'itemUi.market.unlistedFamily.parts',
   other: 'itemUi.market.unlistedFamily.other',

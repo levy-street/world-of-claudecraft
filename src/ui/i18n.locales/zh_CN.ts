@@ -2967,7 +2967,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'itemUi.market.unlistedFamily.beast': '野兽部件',
   'itemUi.market.unlistedFamily.cloth': '布料',
   'itemUi.market.unlistedFamily.cooking': '烹饪',
-  'itemUi.market.unlistedFamily.farm': '农耕',
   'itemUi.market.unlistedFamily.fish': '鱼类',
   'itemUi.market.unlistedFamily.herb': '草药',
   'itemUi.market.unlistedFamily.leather': '皮革与毛皮',

@@ -17408,7 +17408,6 @@ export const da_DK: EnTranslations = {
         "beast": "Beast parts",
         "fish": "Fish",
         "cooking": "Cooking",
-        "farm": "Farming",
         "arcane": "Enchanting",
         "parts": "Crafting parts",
         "other": "Other"

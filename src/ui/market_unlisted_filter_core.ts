@@ -33,7 +33,6 @@ export const MATERIAL_FAMILIES = [
   'beast',
   'fish',
   'cooking',
-  'farm',
   'arcane',
   'parts',
   'other',
@@ -94,13 +93,18 @@ const EXPLICIT_FAMILY: Readonly<Record<string, MaterialFamily>> = {
   sablewax_vellum: 'parts',
 };
 
-let derived: Map<string, MaterialFamily> | null = null;
+/** A material that belongs on the strip but under no type chip (farm
+ *  produce, seeds, and soil: rarely sold, so a chip of its own was noise).
+ *  It shows under All and is found by name. */
+const UNTYPED = null;
+
+let derived: Map<string, MaterialFamily | null> | null = null;
 
 /** The table-derived families, built once on first use. */
-function derivedFamilies(): Map<string, MaterialFamily> {
+function derivedFamilies(): Map<string, MaterialFamily | null> {
   if (derived) return derived;
-  const out = new Map<string, MaterialFamily>();
-  const set = (id: string, family: MaterialFamily) => {
+  const out = new Map<string, MaterialFamily | null>();
+  const set = (id: string, family: MaterialFamily | null) => {
     if (!out.has(id)) out.set(id, family);
   };
   for (const [node, byZone] of Object.entries(NODE_MATERIAL_TABLE)) {
@@ -112,7 +116,7 @@ function derivedFamilies(): Map<string, MaterialFamily> {
     const family = out.get(baseId);
     if (family) set(row.fineItemId, family);
   }
-  for (const id of FARM_MATERIAL_ITEM_IDS) set(id, 'farm');
+  for (const id of FARM_MATERIAL_ITEM_IDS) set(id, UNTYPED);
   for (const band of FISHING_TABLES_BY_BAND) {
     for (const rows of Object.values(band)) {
       for (const row of rows) if (row.itemId) set(row.itemId, 'fish');
@@ -128,9 +132,13 @@ function derivedFamilies(): Map<string, MaterialFamily> {
   return out;
 }
 
-/** The family a material belongs to; 'other' when nothing classifies it. */
-export function materialFamilyOf(itemId: string): MaterialFamily {
-  return EXPLICIT_FAMILY[itemId] ?? derivedFamilies().get(itemId) ?? 'other';
+/** The family a material belongs to: null for an untyped one (farm goods),
+ *  'other' when nothing classifies it. */
+export function materialFamilyOf(itemId: string): MaterialFamily | null {
+  const explicit = EXPLICIT_FAMILY[itemId];
+  if (explicit) return explicit;
+  const table = derivedFamilies();
+  return table.has(itemId) ? (table.get(itemId) ?? null) : 'other';
 }
 
 /** The explicit table's ids, for the no-dead-rows pin. */
@@ -146,7 +154,7 @@ export interface UnlistedFilterInput {
   family: UnlistedFamilyFilter;
   nameOf: (item: ItemDef) => string;
   familyLabel: (family: MaterialFamily) => string;
-  familyOf?: (itemId: string) => MaterialFamily;
+  familyOf?: (itemId: string) => MaterialFamily | null;
 }
 
 export interface UnlistedFamilyChip {
@@ -194,12 +202,13 @@ export function filterUnlisted(input: UnlistedFilterInput): UnlistedFilterResult
   const q = input.query.trim().toLocaleLowerCase();
   const terms = q === '' ? [] : wordsOf(q);
   const labelWords = new Map<MaterialFamily, string[]>();
-  const queryHits = (item: ItemDef, family: MaterialFamily): boolean => {
+  const queryHits = (item: ItemDef, family: MaterialFamily | null): boolean => {
     if (terms.length === 0) return true;
-    let label = labelWords.get(family);
-    if (!label) {
-      label = wordsOf(input.familyLabel(family).toLocaleLowerCase());
-      labelWords.set(family, label);
+    let label: string[] = [];
+    if (family !== null) {
+      const cached = labelWords.get(family);
+      label = cached ?? wordsOf(input.familyLabel(family).toLocaleLowerCase());
+      if (!cached) labelWords.set(family, label);
     }
     const name = input.nameOf(item).toLocaleLowerCase();
     return matchesTerms(terms, [...wordsOf(name), ...label], name);
@@ -211,7 +220,7 @@ export function filterUnlisted(input: UnlistedFilterInput): UnlistedFilterResult
     const family = familyOf(item.id);
     if (!queryHits(item, family)) continue;
     allCount++;
-    counts.set(family, (counts.get(family) ?? 0) + 1);
+    if (family !== null) counts.set(family, (counts.get(family) ?? 0) + 1);
     if (input.family === 'all' || input.family === family) shown.push(item);
   }
   const chips: UnlistedFamilyChip[] = [{ family: 'all', count: allCount }];

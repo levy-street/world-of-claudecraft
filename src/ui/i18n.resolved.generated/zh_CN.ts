@@ -17408,7 +17408,6 @@ export const zh_CN: EnTranslations = {
         "beast": "野兽部件",
         "fish": "鱼类",
         "cooking": "烹饪",
-        "farm": "农耕",
         "arcane": "附魔",
         "parts": "制作零件",
         "other": "其他"

@@ -17408,7 +17408,6 @@ export const ja_JP: EnTranslations = {
         "beast": "獣の素材",
         "fish": "魚",
         "cooking": "料理",
-        "farm": "農業",
         "arcane": "エンチャント",
         "parts": "製作部品",
         "other": "その他"

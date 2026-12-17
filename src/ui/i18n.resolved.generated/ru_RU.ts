@@ -17408,7 +17408,6 @@ export const ru_RU: EnTranslations = {
         "beast": "Части зверей",
         "fish": "Рыба",
         "cooking": "Кулинария",
-        "farm": "Фермерство",
         "arcane": "Зачарование",
         "parts": "Детали для ремесла",
         "other": "Прочее"

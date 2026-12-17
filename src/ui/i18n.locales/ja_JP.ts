@@ -1408,7 +1408,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'itemUi.market.unlistedFamily.beast': '獣の素材',
   'itemUi.market.unlistedFamily.cloth': '布',
   'itemUi.market.unlistedFamily.cooking': '料理',
-  'itemUi.market.unlistedFamily.farm': '農業',
   'itemUi.market.unlistedFamily.fish': '魚',
   'itemUi.market.unlistedFamily.herb': '薬草',
   'itemUi.market.unlistedFamily.leather': '革・皮',

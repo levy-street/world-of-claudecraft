@@ -3192,7 +3192,6 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'itemUi.market.unlistedFamily.beast': 'Части зверей',
   'itemUi.market.unlistedFamily.cloth': 'Ткань',
   'itemUi.market.unlistedFamily.cooking': 'Кулинария',
-  'itemUi.market.unlistedFamily.farm': 'Фермерство',
   'itemUi.market.unlistedFamily.fish': 'Рыба',
   'itemUi.market.unlistedFamily.herb': 'Травы',
   'itemUi.market.unlistedFamily.leather': 'Кожа и шкуры',

@@ -19299,7 +19299,6 @@ export type TranslationKeyFlat =
   | 'itemUi.market.unlistedFamily.beast'
   | 'itemUi.market.unlistedFamily.cloth'
   | 'itemUi.market.unlistedFamily.cooking'
-  | 'itemUi.market.unlistedFamily.farm'
   | 'itemUi.market.unlistedFamily.fish'
   | 'itemUi.market.unlistedFamily.herb'
   | 'itemUi.market.unlistedFamily.leather'

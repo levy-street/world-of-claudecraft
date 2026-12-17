@@ -37,8 +37,8 @@ describe('materialFamilyOf', () => {
     expect(materialFamilyOf('fine_goldleaf_herb')).toBe('herb');
   });
 
-  it('files farm yields as farming and fishing catches as fish', () => {
-    for (const id of FARM_MATERIAL_ITEM_IDS) expect(materialFamilyOf(id), id).toBe('farm');
+  it('leaves farm goods untyped and files fishing catches as fish', () => {
+    for (const id of FARM_MATERIAL_ITEM_IDS) expect(materialFamilyOf(id), id).toBeNull();
     for (const band of FISHING_TABLES_BY_BAND) {
       for (const rows of Object.values(band)) {
         for (const row of rows) {
@@ -136,6 +136,25 @@ function run(query: string, family: 'all' | MaterialFamily = 'all') {
 const ids = (r: ReturnType<typeof run>) => r.shown.map((i) => i.id);
 
 describe('filterUnlisted', () => {
+  it('shows an untyped item under All and by name, with no chip of its own', () => {
+    const items = [...ITEMS_FIX, def('wheat', 'Vale Wheat')];
+    const go = (query: string, family: 'all' | MaterialFamily = 'all') =>
+      filterUnlisted({
+        items,
+        query,
+        family,
+        nameOf: (i) => i.name,
+        familyLabel: (f) => LABEL[f] ?? f,
+        familyOf: (id) => (id === 'wheat' ? null : (FAMILY[id] ?? 'other')),
+      });
+    const all = go('');
+    expect(all.shown.map((i) => i.id)).toContain('wheat');
+    expect(all.chips[0]).toEqual({ family: 'all', count: 6 });
+    expect(all.chips.find((c) => c.family === 'other')?.count).toBe(1);
+    expect(go('wheat').shown.map((i) => i.id)).toEqual(['wheat']);
+    expect(go('', 'other').shown.map((i) => i.id)).toEqual(['core']);
+  });
+
   it('shows everything, unfiltered, with no query and All', () => {
     const r = run('');
     expect(ids(r)).toEqual(['copper', 'core', 'glyph', 'goldleaf', 'sunpetal']);

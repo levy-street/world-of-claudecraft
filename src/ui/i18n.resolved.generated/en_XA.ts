@@ -17408,7 +17408,6 @@ export const en_XA: EnTranslations = {
         "beast": "[Ɓéášţ þáŕţš]",
         "fish": "[Ƒíšĥ]",
         "cooking": "[Çóóķíñĝ]",
-        "farm": "[Ƒáŕɱíñĝ]",
         "arcane": "[Éñçĥáñţíñĝ]",
         "parts": "[Çŕáƒţíñĝ þáŕţš]",
         "other": "[Óţĥéŕ]"

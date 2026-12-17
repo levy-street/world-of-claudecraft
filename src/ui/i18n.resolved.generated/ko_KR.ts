@@ -17408,7 +17408,6 @@ export const ko_KR: EnTranslations = {
         "beast": "야수 부위",
         "fish": "물고기",
         "cooking": "요리",
-        "farm": "농사",
         "arcane": "마법부여",
         "parts": "제작 부품",
         "other": "기타"
