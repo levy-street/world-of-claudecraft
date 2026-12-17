@@ -1035,7 +1035,7 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     band: 'medium',
     gate: '',
     surface: 'chrome',
-    why: 'the delve tracker',
+    why: 'the delve tracker and the descent Votive/shrine picker',
   },
   {
     call: 'this.updateRiftTracker',

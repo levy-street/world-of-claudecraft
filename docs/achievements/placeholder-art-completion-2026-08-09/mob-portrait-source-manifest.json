@@ -51,7 +51,7 @@
       "backdrop": "scripts/lib/mob_portrait_background.mjs"
     }
   },
-  "portraitCount": 360,
+  "portraitCount": 364,
   "portraits": [
     {
       "id": "acolyte_tessa",
@@ -6482,6 +6482,89 @@
       }
     },
     {
+      "id": "litany_drowned_precentor",
+      "family": "undead",
+      "finderEncounter": false,
+      "visualKey": "delve_mob_acolyte",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/mage.glb",
+          "path": "public/models/chars/players/mage.glb",
+          "bytes": 441576,
+          "sha256": "28bbbc7a04fa114badde2979eb979d37646bae354d4cd3abae33427ed2d557ca"
+        },
+        "idle": "Idle",
+        "height": 2.6,
+        "yaw": null,
+        "hover": null,
+        "show": [
+          "Mage_Hat"
+        ],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": 0.6
+      },
+      "tint": {
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#55706c",
+        "strength": 0.6
+      },
+      "sourceFingerprint": "256910cd86556e60fcd911efb45934a9cfcf6850371f920facce9fede681b018",
+      "output": {
+        "path": "public/ui/mobs/litany_drowned_precentor.webp",
+        "bytes": 2050,
+        "sha256": "356449e911a5d561ccc618d76fb9be082458116d8a35790649c98e2beb987bb2"
+      }
+    },
+    {
+      "id": "litany_silt_colossus",
+      "family": "undead",
+      "finderEncounter": false,
+      "visualKey": "mob_ogre",
+      "renderSpec": {
+        "model": {
+          "url": "models/creatures/ogre.glb",
+          "path": "public/models/creatures/ogre.glb",
+          "bytes": 494060,
+          "sha256": "8a65d06c205289e546ba98580c62bc1f90dbc48740dfb2625338c8b1584825fc"
+        },
+        "idle": "Idle",
+        "height": 2.8,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [],
+        "weaponFix": null,
+        "tintStrength": 0.12
+      },
+      "tint": {
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#5c4e3c",
+        "strength": 0.12
+      },
+      "sourceFingerprint": "6c3e8f3682a21d6d12983f50c82088ce3f806ed653fb3fe760aa7ecf65e849d2",
+      "output": {
+        "path": "public/ui/mobs/litany_silt_colossus.webp",
+        "bytes": 2422,
+        "sha256": "4683077965f65c7de21a9c11c6c9ac0d65d1e8095ac1e139876563d47f41762d"
+      }
+    },
+    {
       "id": "marrow_restless_bones",
       "family": "undead",
       "finderEncounter": false,
@@ -8793,6 +8876,55 @@
       }
     },
     {
+      "id": "reliquary_gravecall_hierophant",
+      "family": "humanoid",
+      "finderEncounter": false,
+      "visualKey": "delve_mob_acolyte",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/players/mage.glb",
+          "path": "public/models/chars/players/mage.glb",
+          "bytes": 441576,
+          "sha256": "28bbbc7a04fa114badde2979eb979d37646bae354d4cd3abae33427ed2d557ca"
+        },
+        "idle": "Idle",
+        "height": 2.6,
+        "yaw": null,
+        "hover": null,
+        "show": [
+          "Mage_Hat"
+        ],
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/staff.glb",
+              "path": "public/models/weapons/staff.glb",
+              "bytes": 36168,
+              "sha256": "0958a09b353f4e1228c67e318b130625db647f67b6a8c6a1dcd9d3f3aeff523a"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": 0.6
+      },
+      "tint": {
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#3a2a3e",
+        "strength": 0.6
+      },
+      "sourceFingerprint": "e7ee4ef3f6125e508fdefec80fcaa0745ab3f36557a1c609ac0ec5dddcf9d23a",
+      "output": {
+        "path": "public/ui/mobs/reliquary_gravecall_hierophant.webp",
+        "bytes": 2012,
+        "sha256": "6c2a3908674e4e74a10ccebd79248fc9c8cf3c6ee5fda3072139827b4b45825d"
+      }
+    },
+    {
       "id": "reliquary_ledger_wraith",
       "family": "undead",
       "finderEncounter": false,
@@ -8824,6 +8956,65 @@
         "path": "public/ui/mobs/reliquary_ledger_wraith.webp",
         "bytes": 2060,
         "sha256": "b5934118bc61d9e086cb813fa3ed3b3374d94222feb054c18acc3635468f6c49"
+      }
+    },
+    {
+      "id": "reliquary_ossuary_castellan",
+      "family": "undead",
+      "finderEncounter": false,
+      "visualKey": "delve_skel_effigy",
+      "renderSpec": {
+        "model": {
+          "url": "models/chars/enemies/skeleton_warrior.glb",
+          "path": "public/models/chars/enemies/skeleton_warrior.glb",
+          "bytes": 523236,
+          "sha256": "572feed3592cfd46b241d0bccc601673c1f652c0792da716f49dc83369e4c681"
+        },
+        "idle": "Idle_Combat",
+        "height": 2.5,
+        "yaw": null,
+        "hover": null,
+        "show": null,
+        "attach": [
+          {
+            "asset": {
+              "url": "models/weapons/skeleton_blade.glb",
+              "path": "public/models/weapons/skeleton_blade.glb",
+              "bytes": 37096,
+              "sha256": "72e0b4fd163e60f1082f60faaeb6b677700040da5612a5046ab769fde9ed96f3"
+            },
+            "bone": "handslot.r",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          },
+          {
+            "asset": {
+              "url": "models/weapons/skeleton_shield_large_a.glb",
+              "path": "public/models/weapons/skeleton_shield_large_a.glb",
+              "bytes": 41460,
+              "sha256": "879d7e1757d3aa7971ab524fbd67acf5a126ec421b51653c651f99ac5429ada8"
+            },
+            "bone": "handslot.l",
+            "position": null,
+            "rotationY": null,
+            "gripRef": null
+          }
+        ],
+        "weaponFix": null,
+        "tintStrength": 0.65
+      },
+      "tint": {
+        "source": "entity",
+        "authored": "entity",
+        "resolved": "#a89f8c",
+        "strength": 0.65
+      },
+      "sourceFingerprint": "b9df063fc2390e7b1ea409ac4cc70a048286317b048611883656034cd85dc0ed",
+      "output": {
+        "path": "public/ui/mobs/reliquary_ossuary_castellan.webp",
+        "bytes": 2162,
+        "sha256": "a25694698ce833b7f8ad75a3ed44d51848b94158ffa32fdbb297d63b96334ccf"
       }
     },
     {

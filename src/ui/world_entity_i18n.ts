@@ -212,6 +212,9 @@ const MOB_IDS = [
   'reliquary_gravecall_acolyte',
   'reliquary_bonewalker',
   'reliquary_saintless_effigy',
+  // The descent's elite-floor elites (docs/prd/delves-roguelike.md).
+  'reliquary_ossuary_castellan',
+  'reliquary_gravecall_hierophant',
   'deacon_varric',
   'acolyte_tessa',
   // Drowned Litany delve mobs (Mirefen Marsh)
@@ -229,6 +232,8 @@ const MOB_IDS = [
   'grave_silt_bulwark',
   'sump_troll_devourer',
   'choir_thrall',
+  'litany_silt_colossus',
+  'litany_drowned_precentor',
   'sister_nhalia_drowned_canticle',
   'edda_reedhand',
   'tolling_bell',

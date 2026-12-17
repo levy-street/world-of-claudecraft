@@ -5,6 +5,7 @@ import type { DelveDoorClampSolid } from '../src/sim/delves/geometry';
 import type { MoveInput } from '../src/sim/types';
 import type { DelveRunInfo } from '../src/world_api/delves';
 import type { RiftFloorView } from '../src/world_api/dungeons';
+import { DESCENT_RUN_DEFAULTS } from './helpers/delve_run_info';
 
 const moveInput = (forward: boolean): MoveInput => ({
   forward,
@@ -48,6 +49,7 @@ const delveRun: DelveRunInfo = {
   exitPortalOpen: false,
   bountiful: false,
   rite: null,
+  ...DESCENT_RUN_DEFAULTS,
 };
 const delveSolids: DelveDoorClampSolid[] = [{ kind: 'locked_door', x: 4800, z: 20, hp: 1 }];
 const NOTHING_INSTANCED: InstancedMotionState = {

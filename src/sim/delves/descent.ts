@@ -1,0 +1,668 @@
+// The roguelike descent system (docs/prd/delves-roguelike.md): per-player
+// Votives, Omens, Candles and offers; floor-clear banking; the shrine; the
+// failed-run settlement; and the wire projection the HUD reads. A sibling of
+// runs.ts behind the SimContext seam: state lives on the DelveRun (and the
+// PlayerMeta.delveBoons pointer into it), this module holds functions only.
+//
+// Determinism: every draw here comes from a run-local Rng derived from the run
+// seed (votive_core.ts and the copper stream below), never the shared ctx.rng,
+// so the descent never perturbs the shared draw order the parity gate pins.
+//
+// src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
+
+import type { DelveRunInfo } from '../../world_api';
+import { DESCENT_TUNING, delveVotiveTierForFloor } from '../content/delves/escalation';
+import {
+  DELVE_OMENS,
+  DELVE_RESONANCES,
+  DELVE_SHRINE_REST,
+  DELVE_VOTIVES,
+  DESCENT_UNLOCKS,
+  type DescentUnlockId,
+} from '../content/delves/votives';
+import { DELVES, isDelvePos } from '../data';
+import * as deedsMod from '../deeds';
+import { recalcPlayerStats } from '../entity';
+import { Rng } from '../rng';
+import type { PlayerMeta } from '../sim';
+import type { SimContext } from '../sim_context';
+import type { DelveBoonState, DelveFloorPlan, DelveRun, DelveVotiveOffer, Entity } from '../types';
+import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
+import { delveActiveAffixCount } from './floor_plan';
+import {
+  boonsTouchMods,
+  descentUnlocksFor,
+  drawShrineChoices,
+  drawVotiveChoices,
+  resonantVows,
+  sumBoonSpecial,
+  votiveDrawSeed,
+} from './votive_core';
+
+const FLOOR_COPPER_SALT = 0x0c0ffe75;
+
+// ----- floor plan accessors ---------------------------------------------------
+
+/** The floor the party is on (null for a free slot or a pre-descent run). */
+export function currentDelveFloor(run: DelveRun): DelveFloorPlan | null {
+  return run.floors[run.floorIndex] ?? null;
+}
+
+/** True on the descent's last floor (the finale). */
+export function isDelveFinaleFloor(run: DelveRun): boolean {
+  if (run.floors.length > 0) return run.floorIndex >= run.floors.length - 1;
+  return run.moduleIndex >= run.modules.length - 1;
+}
+
+/**
+ * The slot's two-bay physical chain for a floor: the current floor's module in
+ * bay floorIndex % 2 and the NEXT floor's module pre-staged in the other bay,
+ * so its interior is built (render) and its colliders are known (sim and the
+ * client predictor) before the party walks through. On the finale the other
+ * bay keeps the floor just left.
+ */
+export function delveBayWindow(floors: readonly DelveFloorPlan[], floorIndex: number): string[] {
+  const here = floors[floorIndex]?.moduleId ?? floors[0]?.moduleId ?? '';
+  const other = floors[floorIndex + 1]?.moduleId ?? floors[floorIndex - 1]?.moduleId ?? here;
+  return floorIndex % 2 === 0 ? [here, other] : [other, here];
+}
+
+/**
+ * Stage an exact room chain on a claimed run: one floor per module (the delve's
+ * finale module is the finale; every other room a plain fight at the tier's
+ * level bonus, no depth scaling), starting on the first. For tests and dev
+ * tooling that need a specific room; a real descent builds its plan from the
+ * seed (floor_plan.ts).
+ */
+export function stageDelveFloors(run: DelveRun, moduleIds: readonly string[]): void {
+  const delve = DELVES[run.delveId];
+  const tier = delve?.tiers.find((t) => t.id === run.tierId) ?? delve?.tiers[0];
+  run.floors = moduleIds.map((moduleId) => ({
+    kind: moduleId === delve?.finaleModuleId ? 'finale' : 'combat',
+    moduleId,
+    levelBonus: tier?.enemyLevelBonus ?? 0,
+    scalePct: 0,
+  }));
+  run.floorIndex = 0;
+  run.modules = delveBayWindow(run.floors, 0);
+  run.moduleIndex = 0;
+}
+
+// ----- unlocks ---------------------------------------------------------------
+
+export function delveUnlocksForMeta(meta: PlayerMeta): DescentUnlockId[] {
+  return descentUnlocksFor({ delveDeepest: meta.delveDeepest, delveClears: meta.delveClears });
+}
+
+/** Emit a delveUnlock for every rung earned since `before`. */
+function announceNewUnlocks(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  before: readonly DescentUnlockId[],
+): void {
+  const now = delveUnlocksForMeta(meta);
+  for (const id of now) {
+    if (!before.includes(id)) ctx.emit({ type: 'delveUnlock', unlockId: id, pid: meta.entityId });
+  }
+  deedsMod.onDescentUnlocksForDeeds(ctx, meta, now.length, DESCENT_UNLOCKS.length);
+}
+
+/** Exported for the finish path in runs.ts (a clear can earn a rung too). */
+export function announceDescentUnlocks(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  before: readonly DescentUnlockId[],
+): void {
+  announceNewUnlocks(ctx, meta, before);
+}
+
+// ----- per-player state --------------------------------------------------------
+
+/** A player's join slot in the run (stable across party reshuffles). */
+export function delveMemberSlot(run: DelveRun, pid: number): number {
+  const at = run.memberOrder.indexOf(pid);
+  return at >= 0 ? at : run.memberOrder.length;
+}
+
+function newBoonState(run: DelveRun, unlocks: readonly DescentUnlockId[]): DelveBoonState {
+  return {
+    runSeed: run.seed,
+    runSlot: run.slot,
+    delveId: run.delveId,
+    votives: [],
+    omen: null,
+    offers: [],
+    rerolls: unlocks.includes('kindling') ? DESCENT_TUNING.rerollsWhenUnlocked : 0,
+    draws: 0,
+    resonance: [],
+    shrine: null,
+    shrineUsed: false,
+    special: {},
+    rev: 0,
+    cache: null,
+  };
+}
+
+/** Re-bake a player's derived stats after their descent modifiers changed,
+ * keeping the health fraction (a +max health pick grows the bar, never heals). */
+export function refreshDelveStats(ctx: SimContext, meta: PlayerMeta): void {
+  const e = ctx.entities.get(meta.entityId);
+  if (!e) return;
+  const frac = e.maxHp > 0 ? e.hp / e.maxHp : 1;
+  recalcPlayerStats(e, meta.cls, meta.equipment, ctx.playerMods(meta), meta.equipmentInstance);
+  e.hp = e.dead ? 0 : Math.max(1, Math.round(e.maxHp * frac));
+}
+
+/**
+ * A player arrives in a run (first entry or a re-entry). The first time, they
+ * get their Candles, a boon state, a starting Tallow offer once the Candlewatch
+ * rung is unlocked, and catch-up offers when they join a descent already under
+ * way. Re-entering only re-points the PlayerMeta at the state they left.
+ */
+export function joinDelveDescent(ctx: SimContext, run: DelveRun, pid: number): void {
+  const meta = ctx.players.get(pid);
+  if (!meta || run.floors.length === 0) return;
+  let b = run.boons[pid];
+  if (!b) {
+    const unlocks = delveUnlocksForMeta(meta);
+    b = newBoonState(run, unlocks);
+    run.boons[pid] = b;
+    if (!run.memberOrder.includes(pid)) run.memberOrder.push(pid);
+    run.candles[pid] ??= DESCENT_TUNING.startingCandles;
+    if (run.floorIndex === 0 && unlocks.includes('candlewatch')) {
+      queueVotiveOffer(ctx, run, pid, 0);
+    }
+    const votiveFloorsCleared = run.floors
+      .slice(0, run.floorIndex)
+      .filter((f) => f.kind === 'combat' || f.kind === 'elite').length;
+    const catchUp = Math.min(DESCENT_TUNING.maxCatchUpOffers, votiveFloorsCleared);
+    for (let i = 0; i < catchUp; i++) queueVotiveOffer(ctx, run, pid, run.floorIndex - 1);
+  }
+  if (meta.delveBoons !== b) {
+    meta.delveBoons = b;
+    // Only re-bake when the held boons change the modifiers: a fresh join holds
+    // none, and re-baking would reset stats for nothing.
+    if (boonsTouchMods(b)) refreshDelveStats(ctx, meta);
+  }
+}
+
+/** Detach a player from their descent boons (they left, failed or finished). */
+export function releaseDelveBoons(ctx: SimContext, meta: PlayerMeta): void {
+  const b = meta.delveBoons;
+  if (!b) return;
+  meta.delveBoons = null;
+  if (boonsTouchMods(b)) refreshDelveStats(ctx, meta);
+}
+
+/** Once a second: drop any boon pointer whose run no longer holds the player
+ * (a disconnect sweep, a party rebind, a slot freed under them). Catches every
+ * exit path the explicit releases might miss, so a Votive can never leak out
+ * of the descent. */
+export function sweepStaleDelveBoons(ctx: SimContext): void {
+  for (const meta of ctx.players.values()) {
+    const b = meta.delveBoons;
+    if (!b) {
+      // Re-attach a player the run still holds but whose pointer was lost (a
+      // reconnect rebuilds PlayerMeta, a party rebind skips enterDelve).
+      const e = ctx.entities.get(meta.entityId);
+      if (!e || !isDelvePos(e.pos.x)) continue;
+      const run = ctx.delveRunForPlayer(meta.entityId);
+      const held = run?.boons[meta.entityId];
+      if (held && held.runSeed === run.seed) {
+        meta.delveBoons = held;
+        if (boonsTouchMods(held)) refreshDelveStats(ctx, meta);
+      }
+      continue;
+    }
+    const run = ctx.delveRunForPlayer(meta.entityId);
+    if (run && run.boons[meta.entityId] === b && run.seed === b.runSeed) continue;
+    releaseDelveBoons(ctx, meta);
+  }
+}
+
+// ----- offers and picks --------------------------------------------------------
+
+export function queueVotiveOffer(
+  ctx: SimContext,
+  run: DelveRun,
+  pid: number,
+  floorIndex: number,
+): void {
+  const meta = ctx.players.get(pid);
+  const b = run.boons[pid];
+  if (!meta || !b) return;
+  const tier = delveVotiveTierForFloor(Math.max(0, floorIndex));
+  const offer = drawOffer(run, pid, meta, b, tier, Math.max(0, floorIndex));
+  if (offer.choices.length === 0) return;
+  b.offers.push(offer);
+  ctx.emit({ type: 'delveVotiveOffer', floorIndex: offer.floorIndex, tier, pid });
+}
+
+function drawOffer(
+  run: DelveRun,
+  pid: number,
+  meta: PlayerMeta,
+  b: DelveBoonState,
+  tier: DelveVotiveOffer['tier'],
+  floorIndex: number,
+): DelveVotiveOffer {
+  // Cards already sitting in a queued offer are treated as held, so two queued
+  // offers never show the same card.
+  const pending = b.offers.flatMap((o) => o.choices);
+  const choices = drawVotiveChoices({
+    seed: votiveDrawSeed(run.seed, delveMemberSlot(run, pid), b.draws),
+    cls: meta.cls,
+    role: meta.talentMods.role,
+    tier,
+    owned: [...b.votives, ...pending],
+    unlocks: delveUnlocksForMeta(meta),
+  });
+  b.draws += 1;
+  return { floorIndex, tier, choices };
+}
+
+function boonsFor(
+  ctx: SimContext,
+  pid?: number,
+): { run: DelveRun; b: DelveBoonState; meta: PlayerMeta; e: Entity } | null {
+  const r = ctx.resolve(pid);
+  if (!r) return null;
+  const run = ctx.delveRunForPlayer(r.meta.entityId);
+  const b = run?.boons[r.meta.entityId];
+  if (!run || !b) return null;
+  return { run, b, meta: r.meta, e: r.e };
+}
+
+/** Light one Votive from the front offer. */
+export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number): void {
+  const s = boonsFor(ctx, pid);
+  if (!s) return;
+  const { run, b, meta } = s;
+  const offer = b.offers[0];
+  if (!offer) {
+    ctx.error(meta.entityId, 'You have no Votive to choose right now.');
+    return;
+  }
+  if (!offer.choices.includes(votiveId) || !DELVE_VOTIVES[votiveId]) {
+    ctx.error(meta.entityId, 'That Votive is not on offer.');
+    return;
+  }
+  b.offers.shift();
+  b.votives.push(votiveId);
+  grantCandles(run, meta.entityId, DELVE_VOTIVES[votiveId].special?.candles ?? 0);
+  const woke = resonantVows(b.votives).filter((v) => !b.resonance.includes(v));
+  for (const vow of woke) {
+    b.resonance.push(vow);
+    grantCandles(run, meta.entityId, DELVE_RESONANCES[vow].special?.candles ?? 0);
+    deedsMod.onDescentResonanceForDeeds(ctx, meta);
+  }
+  b.special = sumBoonSpecial(b);
+  b.rev += 1;
+  refreshDelveStats(ctx, meta);
+  for (const member of runMembers(ctx, run)) {
+    ctx.emit({ type: 'delveVotiveChosen', votiveId, playerId: meta.entityId, pid: member });
+    for (const vow of woke) {
+      ctx.emit({ type: 'delveResonance', vow, playerId: meta.entityId, pid: member });
+    }
+  }
+}
+
+/** Rekindle: replace the front offer with three fresh cards (once per run,
+ * after the Kindling rung). */
+export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
+  const s = boonsFor(ctx, pid);
+  if (!s) return;
+  const { run, b, meta } = s;
+  const offer = b.offers[0];
+  if (!offer) {
+    ctx.error(meta.entityId, 'You have no Votive to choose right now.');
+    return;
+  }
+  if (b.rerolls <= 0) {
+    ctx.error(meta.entityId, 'You cannot Rekindle again this descent.');
+    return;
+  }
+  b.rerolls -= 1;
+  // Draw as if the current cards were held, so the redraw never repeats them.
+  const held = b.offers.shift() as DelveVotiveOffer;
+  const pending = [...b.votives, ...held.choices];
+  const fresh = drawVotiveChoices({
+    seed: votiveDrawSeed(run.seed, delveMemberSlot(run, meta.entityId), b.draws),
+    cls: meta.cls,
+    role: meta.talentMods.role,
+    tier: held.tier,
+    owned: [...pending, ...b.offers.flatMap((o) => o.choices)],
+    unlocks: delveUnlocksForMeta(meta),
+  });
+  b.draws += 1;
+  b.offers.unshift({ ...held, choices: fresh.length > 0 ? fresh : held.choices });
+  b.rev += 1;
+  ctx.emit({
+    type: 'delveVotiveOffer',
+    floorIndex: held.floorIndex,
+    tier: held.tier,
+    pid: meta.entityId,
+  });
+}
+
+// ----- candles -----------------------------------------------------------------
+
+export function grantCandles(run: DelveRun, pid: number, n: number): void {
+  if (n <= 0) return;
+  const have = run.candles[pid] ?? DESCENT_TUNING.startingCandles;
+  run.candles[pid] = Math.min(DESCENT_TUNING.maxCandles, have + n);
+}
+
+/**
+ * A player died in the descent. Returns true when a Candle carried them (they
+ * respawn), false when they had none left (the caller fails the run). The
+ * party hears about every Candle that goes out.
+ */
+export function spendDelveCandle(ctx: SimContext, run: DelveRun, pid: number): boolean {
+  const have = run.candles[pid] ?? DESCENT_TUNING.startingCandles;
+  if (have <= 0) return false;
+  run.candles[pid] = have - 1;
+  run.candlesSpent[pid] = (run.candlesSpent[pid] ?? 0) + 1;
+  for (const member of runMembers(ctx, run)) {
+    ctx.emit({ type: 'delveCandleSpent', candlesLeft: have - 1, playerId: pid, pid: member });
+  }
+  return true;
+}
+
+/** Health and mana fraction a Candle respawn returns with. */
+export function delveRespawnPct(meta: PlayerMeta): number {
+  return meta.delveBoons?.special.fullRespawn ? 1 : DESCENT_TUNING.respawnPct;
+}
+
+// ----- the shrine --------------------------------------------------------------
+
+/** A player touches the shrine: offer Rest (and Omens, once unlocked). */
+export function openDelveShrine(ctx: SimContext, run: DelveRun, pid: number): boolean {
+  const meta = ctx.players.get(pid);
+  const b = run.boons[pid];
+  if (!meta || !b) return false;
+  if (b.shrineUsed) {
+    ctx.error(pid, 'You have already knelt at this shrine.');
+    return false;
+  }
+  b.shrine ??= drawShrineChoices(
+    run.seed,
+    delveMemberSlot(run, pid),
+    run.floorIndex,
+    delveUnlocksForMeta(meta),
+  );
+  b.rev += 1;
+  ctx.emit({ type: 'delveShrineOffer', choices: [...b.shrine], pid });
+  return true;
+}
+
+/** Choose Rest or an Omen at the shrine. */
+export function delveShrineChoose(ctx: SimContext, choiceId: string, pid?: number): void {
+  const s = boonsFor(ctx, pid);
+  if (!s) return;
+  const { run, b, meta, e } = s;
+  if (!b.shrine || b.shrineUsed) {
+    ctx.error(meta.entityId, 'The shrine has nothing to offer you.');
+    return;
+  }
+  if (!b.shrine.includes(choiceId)) {
+    ctx.error(meta.entityId, 'That is not on offer at the shrine.');
+    return;
+  }
+  b.shrineUsed = true;
+  b.shrine = null;
+  if (choiceId === DELVE_SHRINE_REST) {
+    // Rest: a full restore, and a Candle relit if every Candle had gone out.
+    if (!e.dead) {
+      e.hp = e.maxHp;
+      if (e.resourceType === 'mana') e.resource = e.maxResource;
+    }
+    if ((run.candles[meta.entityId] ?? 0) <= 0) run.candles[meta.entityId] = 1;
+  } else {
+    const omen = DELVE_OMENS[choiceId];
+    if (!omen) return;
+    b.omen = choiceId;
+    if (omen.special.snuffCandles) run.candles[meta.entityId] = 0;
+    b.special = sumBoonSpecial(b);
+    // Bump the rev BEFORE the re-bake: playerMods caches on it, and the cache was
+    // already rebuilt at the current rev on an earlier tick.
+    b.rev += 1;
+    refreshDelveStats(ctx, meta);
+  }
+  b.rev += 1;
+  for (const member of runMembers(ctx, run)) {
+    ctx.emit({ type: 'delveShrineChosen', choiceId, playerId: meta.entityId, pid: member });
+  }
+}
+
+// ----- floor clears ------------------------------------------------------------
+
+function runMembers(ctx: SimContext, run: DelveRun): number[] {
+  return run.partyKey ? ctx.partyMembersForKey(run.partyKey) : [];
+}
+
+/** Restore a fraction of a player's health and mana (the floor-clear specials). */
+function restorePct(e: Entity, pct: number): void {
+  if (pct <= 0 || e.dead) return;
+  e.hp = Math.min(e.maxHp, e.hp + Math.round(e.maxHp * pct));
+  if (e.resourceType === 'mana') {
+    e.resource = Math.min(e.maxResource, e.resource + Math.round(e.maxResource * pct));
+  }
+}
+
+/**
+ * The current floor fell (its passage just opened). Fight floors bank a slice
+ * of XP and copper for everyone present and queue each player a Votive offer;
+ * the elite floor also banks Marks and wakes the next planned affix. Every
+ * floor, shrines included, advances each player's deepest-descent record.
+ */
+export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
+  const floor = currentDelveFloor(run);
+  if (!floor || floor.kind === 'finale') return;
+  const delve = DELVES[run.delveId];
+  const tier = delve.tiers.find((t) => t.id === run.tierId) ?? delve.tiers[0];
+  const fight = floor.kind === 'combat' || floor.kind === 'elite';
+  const repeatXp = tier.repeatClearXp ?? delve.baseRewards.repeatClearXp;
+  const copperMin = tier.copperMin ?? delve.baseRewards.copperMin;
+  const copperMax = tier.copperMax ?? delve.baseRewards.copperMax;
+  const doubled = run.delveId === 'drowned_litany' ? 2 : 1;
+  for (const pid of runMembers(ctx, run)) {
+    const meta = ctx.players.get(pid);
+    const e = ctx.entities.get(pid);
+    if (!meta || !e) continue;
+    const before = delveUnlocksForMeta(meta);
+    meta.delveDeepest = Math.max(meta.delveDeepest, run.floorIndex + 1);
+    // Everyone the run holds shares the floor (copper, elite Marks, depth); XP
+    // follows the classic kill-credit rule and skips a member who is dead.
+    let xp = 0;
+    let copper = 0;
+    let eliteMarks = 0;
+    if (fight) {
+      xp = Math.round(repeatXp * DESCENT_TUNING.floorXpPct);
+      const rng = new Rng(
+        (run.seed ^
+          FLOOR_COPPER_SALT ^
+          Math.imul(run.floorIndex + 1, 0x9e3779b1) ^
+          delveMemberSlot(run, pid)) >>>
+          0,
+      );
+      copper = Math.round(rng.int(copperMin, copperMax) * DESCENT_TUNING.floorCopperPct);
+      if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
+      meta.copper += copper;
+      restorePct(e, meta.delveBoons?.special.floorHealPct ?? 0);
+      if (floor.kind === 'elite') {
+        eliteMarks = (DESCENT_TUNING.eliteMarks[run.tierId] ?? 1) * doubled;
+        run.eliteMarks[pid] = (run.eliteMarks[pid] ?? 0) + eliteMarks;
+        if (floor.eliteMobId) deedsMod.onDescentEliteClearedForDeeds(ctx, meta, floor.eliteMobId);
+      }
+    }
+    ctx.emit({
+      type: 'delveFloorCleared',
+      delveId: run.delveId,
+      floorIndex: run.floorIndex,
+      floorKind: floor.kind,
+      xp,
+      copper,
+      eliteMarks,
+      pid,
+    });
+    if (fight) queueVotiveOffer(ctx, run, pid, run.floorIndex);
+    announceNewUnlocks(ctx, meta, before);
+  }
+  if (floor.kind === 'elite') wakeDelveAffixes(ctx, run, run.floorIndex + 1);
+}
+
+/** Bring the active affixes up to what the plan allows after `floorsCleared`. */
+export function wakeDelveAffixes(ctx: SimContext, run: DelveRun, floorsCleared: number): void {
+  const want = delveActiveAffixCount(DELVES[run.delveId], run.tierId, run.floors, floorsCleared);
+  while (run.affixes.length < Math.min(want, run.affixPlan.length)) {
+    const affixId = run.affixPlan[run.affixes.length];
+    run.affixes.push(affixId);
+    for (const pid of runMembers(ctx, run)) ctx.emit({ type: 'delveAffixAdded', affixId, pid });
+  }
+}
+
+/** A fresh floor began: reset each player's shrine use for it. */
+export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
+  const floor = currentDelveFloor(run);
+  if (!floor) return;
+  for (const b of Object.values(run.boons)) {
+    b.shrineUsed = false;
+    b.shrine = null;
+  }
+  for (const pid of runMembers(ctx, run)) {
+    ctx.emit({
+      type: 'delveFloorEntered',
+      floorIndex: run.floorIndex,
+      floorCount: run.floors.length,
+      floorKind: floor.kind,
+      pid,
+    });
+  }
+}
+
+// ----- the finish and the settlement --------------------------------------------
+
+/**
+ * The descent extras a finishing player earns on top of the shipped clear
+ * payout: banked elite Marks plus Votive and Omen finish Marks (inside the daily
+ * window, like every bonus Mark), and the finish XP and copper multipliers.
+ * Called by grantDelveClearTo AFTER it incremented markClears and paid the base
+ * clear, so the window check reads the incremented tally (delveBonusMarksFor).
+ */
+export function grantDescentFinish(
+  ctx: SimContext,
+  run: DelveRun,
+  meta: PlayerMeta,
+  pid: number,
+  base: { xp: number; copper: number },
+): void {
+  if (run.finished.includes(pid)) return;
+  run.finished.push(pid);
+  // Banked elite Marks pay once: a player who abandoned (and settled them), then
+  // came back to finish, still collects every other finish extra.
+  const elite = run.settled.includes(pid) ? 0 : (run.eliteMarks[pid] ?? 0);
+  if (!run.settled.includes(pid)) run.settled.push(pid);
+  const sp = run.boons[pid]?.special ?? {};
+  const marks = delveBonusMarksFor(meta, elite + (sp.finishMarks ?? 0));
+  meta.delveMarks += marks;
+  const xp = Math.round(base.xp * (sp.finishXpPct ?? 0));
+  if (xp > 0) ctx.grantXp(xp, meta);
+  meta.copper += Math.round(base.copper * (sp.finishCopperPct ?? 0));
+  if (marks > 0) ctx.emit({ type: 'delveSettled', marks, pid });
+  deedsMod.onDescentFinishForDeeds(ctx, meta, {
+    tierId: run.tierId,
+    omen: run.boons[pid]?.omen ?? null,
+    candlesSpent: run.candlesSpent[pid] ?? 0,
+  });
+}
+
+/**
+ * A player leaves a descent without finishing it (a wipe or an abandon). Their
+ * floor XP and copper were paid as each floor fell; here their banked elite
+ * Marks are paid, but only inside the daily window and by spending one of its
+ * slots, so a run that reached the elite counts as a partial clear and an
+ * abandon loop can never out-earn finishing.
+ */
+export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: number): void {
+  if (run.settled.includes(pid)) return;
+  run.settled.push(pid);
+  const meta = ctx.players.get(pid);
+  const banked = run.eliteMarks[pid] ?? 0;
+  if (!meta || banked <= 0) return;
+  refreshDelveDaily(ctx, meta);
+  if (meta.delveDaily.markClears >= DELVE_DAILY_FULL_CLEARS) return;
+  meta.delveDaily.markClears += 1;
+  meta.delveMarks += banked;
+  ctx.emit({ type: 'delveSettled', marks: banked, pid });
+}
+
+// ----- wire --------------------------------------------------------------------
+
+/** The descent half of DelveRunInfo: typed against the IWorld shape so a field
+ * added on one side only fails tsc instead of drifting silently. */
+export type DescentWire = Pick<
+  DelveRunInfo,
+  | 'floorIndex'
+  | 'floorCount'
+  | 'floorKinds'
+  | 'levelBonus'
+  | 'scalePct'
+  | 'eliteMobId'
+  | 'affixesPending'
+  | 'candles'
+  | 'party'
+  | 'votives'
+  | 'omen'
+  | 'resonance'
+  | 'offer'
+  | 'offersPending'
+  | 'rerolls'
+  | 'shrine'
+  | 'shrineUsed'
+  | 'eliteMarks'
+>;
+
+export function descentWire(ctx: SimContext, run: DelveRun, pid: number): DescentWire {
+  const floor = currentDelveFloor(run);
+  const b = run.boons[pid];
+  const eliteFloor = run.floors.find((f) => f.kind === 'elite');
+  return {
+    floorIndex: run.floorIndex,
+    floorCount: run.floors.length,
+    floorKinds: run.floors.map((f) => f.kind),
+    levelBonus: floor?.levelBonus ?? 0,
+    scalePct: floor?.scalePct ?? 0,
+    eliteMobId: eliteFloor?.eliteMobId ?? null,
+    affixesPending: Math.max(0, run.affixPlan.length - run.affixes.length),
+    candles: run.candles[pid] ?? 0,
+    party: runMembers(ctx, run)
+      .filter((member) => member !== pid)
+      .map((member) => ({ playerId: member, candles: run.candles[member] ?? 0 })),
+    votives: b ? [...b.votives] : [],
+    omen: b?.omen ?? null,
+    resonance: b ? [...b.resonance] : [],
+    offer: b?.offers[0] ? { ...b.offers[0], choices: [...b.offers[0].choices] } : null,
+    offersPending: Math.max(0, (b?.offers.length ?? 0) - 1),
+    rerolls: b?.rerolls ?? 0,
+    shrine: b?.shrine ? [...b.shrine] : null,
+    shrineUsed: b?.shrineUsed ?? false,
+    eliteMarks: run.eliteMarks[pid] ?? 0,
+  };
+}
+
+/** Lifesteal from Votives (Ember Tithe): heal the attacker for a share of the
+ * damage they dealt to a mob inside the descent. A no-op for everyone else. */
+export function applyDelveLeech(
+  ctx: SimContext,
+  source: Entity,
+  target: Entity,
+  amount: number,
+): void {
+  if (amount <= 0 || source.dead || target.kind !== 'mob') return;
+  const leech = ctx.players.get(source.id)?.delveBoons?.special.leechPct ?? 0;
+  if (leech <= 0 || source.hp >= source.maxHp) return;
+  const heal = Math.max(1, Math.round(amount * leech));
+  source.hp = Math.min(source.maxHp, source.hp + heal);
+  ctx.emit({ type: 'heal', targetId: source.id, amount: heal });
+}

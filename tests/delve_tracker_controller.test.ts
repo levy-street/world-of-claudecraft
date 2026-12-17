@@ -2,8 +2,12 @@
 
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { DelveTrackerController } from '../src/ui/hud/delve/delve_tracker_controller';
+import {
+  DelveTrackerController,
+  type DelveTrackerWorld,
+} from '../src/ui/hud/delve/delve_tracker_controller';
 import type { DelveRunInfo, IWorld } from '../src/world_api';
+import { DESCENT_RUN_DEFAULTS } from './helpers/delve_run_info';
 
 function trackerElement() {
   let html = '';
@@ -37,8 +41,16 @@ function run(overrides: Partial<DelveRunInfo> = {}): DelveRunInfo {
     exitPortalOpen: false,
     bountiful: false,
     rite: null,
+    ...DESCENT_RUN_DEFAULTS,
     ...overrides,
   };
+}
+
+/** Tooltip attachments made on affix icons (the descent block adds its own). */
+function affixTooltipCalls(attach: ReturnType<typeof vi.fn>): number {
+  return attach.mock.calls.filter(([el]) =>
+    (el as HTMLElement).classList?.contains('dt-affix-icon'),
+  ).length;
 }
 
 describe('DelveTrackerController', () => {
@@ -46,7 +58,7 @@ describe('DelveTrackerController', () => {
     const tracker = trackerElement();
     tracker.element.innerHTML = 'stale';
     const closeRitePanel = vi.fn();
-    const world = { delveRun: null, delveMarks: 0 } as Pick<IWorld, 'delveRun' | 'delveMarks'>;
+    const world = { delveRun: null, delveMarks: 0 } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element: tracker.element,
       world: () => world,
@@ -54,6 +66,7 @@ describe('DelveTrackerController', () => {
       mobName: () => 'Test Boss',
       attachTooltip: () => {},
       closeRitePanel,
+      confirmDialog: () => {},
     });
 
     controller.update();
@@ -65,7 +78,7 @@ describe('DelveTrackerController', () => {
 
   it('elides identical paints and repaints when authoritative marks change', () => {
     const tracker = trackerElement();
-    const world = { delveRun: run(), delveMarks: 3 } as Pick<IWorld, 'delveRun' | 'delveMarks'>;
+    const world = { delveRun: run(), delveMarks: 3 } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element: tracker.element,
       world: () => world,
@@ -73,6 +86,7 @@ describe('DelveTrackerController', () => {
       mobName: () => 'Test Boss',
       attachTooltip: () => {},
       closeRitePanel: () => {},
+      confirmDialog: () => {},
     });
 
     controller.update();
@@ -90,7 +104,7 @@ describe('DelveTrackerController', () => {
     const world = {
       delveRun: run(),
       delveMarks: 41,
-    } as Pick<IWorld, 'delveRun' | 'delveMarks'>;
+    } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element,
       world: () => world,
@@ -98,6 +112,7 @@ describe('DelveTrackerController', () => {
       mobName: () => 'Test Boss',
       attachTooltip: () => {},
       closeRitePanel: () => {},
+      confirmDialog: () => {},
     });
 
     controller.update();
@@ -129,7 +144,7 @@ describe('DelveTrackerController', () => {
     const world = {
       delveRun: run({ rite: { phase: 'playback', current: 0, total: 3 } }),
       delveMarks: 0,
-    } as Pick<IWorld, 'delveRun' | 'delveMarks'>;
+    } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element: tracker.element,
       world: () => world,
@@ -137,6 +152,7 @@ describe('DelveTrackerController', () => {
       mobName: () => 'Test Boss',
       attachTooltip: () => {},
       closeRitePanel,
+      confirmDialog: () => {},
     });
 
     controller.update();
@@ -149,7 +165,7 @@ describe('DelveTrackerController', () => {
     const world = {
       delveRun: run({ affixes: ['high_water', 'lively_choir', 'belligerent_dead'] }),
       delveMarks: 0,
-    } as Pick<IWorld, 'delveRun' | 'delveMarks'>;
+    } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element: tracker.element,
       world: () => world,
@@ -157,6 +173,7 @@ describe('DelveTrackerController', () => {
       mobName: () => 'Test Boss',
       attachTooltip: () => {},
       closeRitePanel: () => {},
+      confirmDialog: () => {},
     });
 
     controller.update();
@@ -173,7 +190,7 @@ describe('DelveTrackerController', () => {
     const world = {
       delveRun: run({ affixes: ['high_water'] }),
       delveMarks: 0,
-    } as Pick<IWorld, 'delveRun' | 'delveMarks'>;
+    } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element,
       world: () => world,
@@ -181,6 +198,7 @@ describe('DelveTrackerController', () => {
       mobName: () => 'Test Boss',
       attachTooltip,
       closeRitePanel: () => {},
+      confirmDialog: () => {},
     });
 
     controller.update();
@@ -193,7 +211,8 @@ describe('DelveTrackerController', () => {
     expect(fallback?.getAttribute('role')).toBe('img');
     expect(fallback?.tabIndex).toBe(0);
     expect(fallback?.getAttribute('aria-label')).toBeTruthy();
-    expect(attachTooltip).toHaveBeenCalledTimes(2);
+    // Affix icons only (the descent block attaches its own pip/Candle tooltips).
+    expect(affixTooltipCalls(attachTooltip)).toBe(2);
   });
 
   it('keeps an accessible neutral fallback for an unknown mixed-release affix', () => {
@@ -202,7 +221,7 @@ describe('DelveTrackerController', () => {
     const world = {
       delveRun: run({ affixes: ['future_affix'] }),
       delveMarks: 0,
-    } as Pick<IWorld, 'delveRun' | 'delveMarks'>;
+    } as DelveTrackerWorld;
     const controller = new DelveTrackerController({
       element,
       world: () => world,
@@ -210,6 +229,7 @@ describe('DelveTrackerController', () => {
       mobName: () => 'Test Boss',
       attachTooltip,
       closeRitePanel: () => {},
+      confirmDialog: () => {},
     });
 
     controller.update();
@@ -220,7 +240,7 @@ describe('DelveTrackerController', () => {
     expect(fallback?.getAttribute('role')).toBe('img');
     expect(fallback?.tabIndex).toBe(0);
     expect(fallback?.getAttribute('aria-label')).toBe('future_affix');
-    expect(attachTooltip).toHaveBeenCalledTimes(1);
+    expect(affixTooltipCalls(attachTooltip)).toBe(1);
   });
 
   it('keeps every focusable touch affix at the 40px target floor', () => {

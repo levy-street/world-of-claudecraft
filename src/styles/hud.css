@@ -6907,6 +6907,147 @@
     box-shadow: var(--edge-glint), var(--shadow-lift);
     cursor: help;
   }
+  /* The roguelike descent (src/ui/hud/delve/descent_view.ts): the floor map,
+     Candles, banked Marks, held Votives and the Abandon control. Floor, Candle
+     and affix state is actionable, so none of it is tier-gated
+     (docs/design/graphics-settings-fairness.md). */
+  #delve-tracker .dt-path {
+    display: flex;
+    gap: 3px;
+    margin: 4px 0 2px 8px;
+    pointer-events: auto;
+    width: fit-content;
+  }
+  #delve-tracker .dt-pip {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    background: color-mix(in srgb, var(--color-keyline) 60%, transparent);
+  }
+  #delve-tracker .dt-pip.done {
+    background: color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  #delve-tracker .dt-pip.here {
+    background: var(--gold);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--gold) 70%, transparent);
+  }
+  #delve-tracker .dt-pip.kind-elite {
+    border-radius: 2px;
+    border-color: var(--color-hostile);
+  }
+  #delve-tracker .dt-pip.kind-shrine {
+    border-color: var(--color-xp-rested);
+  }
+  #delve-tracker .dt-pip.kind-finale {
+    border-radius: 2px;
+    border-color: var(--color-xp);
+  }
+  /* Floor state reads by fill alone, which forced colors flatten: give the
+     current floor a system-colour ring and the cleared ones a solid fill. */
+  @media (forced-colors: active) {
+    #delve-tracker .dt-pip.here {
+      outline: 2px solid Highlight;
+    }
+    #delve-tracker .dt-pip.done {
+      background: CanvasText;
+    }
+  }
+  #delve-tracker .dt-candles,
+  #delve-tracker .dt-elite-marks {
+    pointer-events: auto;
+    width: fit-content;
+    cursor: help;
+  }
+  #delve-tracker .dt-boons {
+    pointer-events: auto;
+    margin: 4px 0 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: calc(100% - 8px);
+  }
+  #delve-tracker .dt-boon {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: var(--radius-xs);
+    border: 1px solid currentColor;
+    background: color-mix(in srgb, var(--color-keyline) 55%, transparent);
+    cursor: help;
+  }
+  #delve-tracker .dt-boon.dt-resonance {
+    color: var(--gold);
+    font-weight: bold;
+  }
+  #delve-tracker .dt-boon.dt-omen {
+    color: var(--color-hostile);
+  }
+  #delve-tracker .dt-abandon {
+    pointer-events: auto;
+    margin: 6px 0 0 8px;
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  /* The descent's pick-one-of-three overlay (votive_picker_controller.ts). The
+     cards are the Fiesta augment family (.fa-card); this is only the frame. */
+  #delve-votives {
+    position: absolute;
+    left: 50%;
+    bottom: 150px;
+    transform: translateX(-50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 18;
+  }
+  #delve-votives .dv-head {
+    font-family: var(--title-font);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow:
+      0 0 10px var(--color-keyline),
+      var(--title-shadow);
+  }
+  #delve-votives .dv-sub,
+  #delve-votives .dv-pending {
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 6px;
+    color: var(--color-text-secondary);
+  }
+  #delve-votives .dv-cards {
+    display: flex;
+    gap: 12px;
+  }
+  #delve-votives .dv-actions {
+    display: flex;
+    gap: 8px;
+  }
+  #delve-votives-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 150px;
+    transform: translateX(-50%);
+    display: none;
+    z-index: 18;
+  }
+  #delve-votives-pill .dvp-open {
+    font-family: var(--title-font);
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 12px;
+    color: var(--gold);
+    background: var(--panel-bg-strong);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+  }
 
   /* ---------- rift floor tracker ---------- */
   /* Floor progress + the "closes in" event countdown (issue #2655). Same shape

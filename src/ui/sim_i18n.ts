@@ -30858,6 +30858,24 @@ const RULES: Rule[] = [
         objective: t('sim.delve.objectiveDefeatBoss'),
       }),
   },
+  {
+    re: /^(.+): Kneel at the shrine\.$/,
+    build: (m) =>
+      t('sim.delve.moduleEnter', {
+        name: locDelveModule(m[1]),
+        objective: t('sim.delve.objectiveShrine'),
+      }),
+  },
+  // The descent's refusals (src/sim/delves/descent.ts).
+  { re: /^You have no Votive to choose right now\.$/, build: () => t('sim.delve.noVotive') },
+  { re: /^That Votive is not on offer\.$/, build: () => t('sim.delve.votiveNotOnOffer') },
+  { re: /^You cannot Rekindle again this descent\.$/, build: () => t('sim.delve.noRekindle') },
+  { re: /^You have already knelt at this shrine\.$/, build: () => t('sim.delve.shrineUsed') },
+  { re: /^The shrine has nothing to offer you\.$/, build: () => t('sim.delve.shrineEmpty') },
+  {
+    re: /^That is not on offer at the shrine\.$/,
+    build: () => t('sim.delve.shrineNotOnOffer'),
+  },
   // 2v2 Fiesta. The leader/premade rules are wildcards so they catch both the
   // '2v2' and 'Fiesta' label variants (the ranked exact rules above match first
   // at runtime; this picks up Fiesta and the i18n guard's placeholder token).

@@ -66,6 +66,10 @@ describe('the HUD tone vocabulary is named once', () => {
       CUE: '#9adcff',
       DELVE_COMPANION: '#c9a6e0',
       DELVE_LORE: '#cba6f0',
+      DESCENT_GAIN: '#f0cf7a',
+      DESCENT_INFO: '#c4b5e8',
+      DESCENT_WARN: '#f0a060',
+      DESCENT_LOSS: '#ff6a5a',
       HINT: '#c8b888',
     });
   });

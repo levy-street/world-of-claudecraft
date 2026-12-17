@@ -6,13 +6,13 @@
 
 import { describe, expect, it } from 'vitest';
 import { DELVE_MODULES, DELVES } from '../src/sim/data';
+import { buildDelveFloorPlan } from '../src/sim/delves/floor_plan';
 import {
   DELVE_DAILY_FULL_CLEARS,
   DELVE_IMPLEMENTED_AFFIXES,
   delveBonusMarksFor,
   delveMarkPayout,
   delveShopGateMet,
-  pickDelveModules,
   pickDelveSpawnSet,
   refreshDelveDaily,
   rollDelveAffixes,
@@ -24,28 +24,29 @@ import type { DelveModuleDef, DelveRun } from '../src/sim/types';
 
 const RELIQUARY = DELVES.collapsed_reliquary;
 
-describe('pickDelveModules', () => {
+describe('buildDelveFloorPlan (the descent replaced pickDelveModules)', () => {
   it('is deterministic for a fixed seed and always ends on the finale', () => {
-    const a = pickDelveModules(RELIQUARY, 12345, 'normal');
-    const b = pickDelveModules(RELIQUARY, 12345, 'normal');
+    const a = buildDelveFloorPlan(RELIQUARY, 'normal', 12345).map((f) => f.moduleId);
+    const b = buildDelveFloorPlan(RELIQUARY, 'normal', 12345).map((f) => f.moduleId);
     expect(a).toEqual(b);
     expect(a[a.length - 1]).toBe(RELIQUARY.finaleModuleId);
   });
 
-  it('picks moduleCount non-finale rooms (then appends the finale)', () => {
-    const tierIdx = RELIQUARY.tiers.findIndex((t) => t.id === 'normal');
-    const count = RELIQUARY.moduleCount[tierIdx];
-    const picked = pickDelveModules(RELIQUARY, 777, 'normal');
-    expect(picked.length).toBe(count + 1);
-    for (const id of picked.slice(0, -1)) {
-      expect(id).not.toBe(RELIQUARY.finaleModuleId);
-      expect(RELIQUARY.modules).toContain(id);
+  it('stages one floor per schedule entry from the delve pool', () => {
+    const plan = buildDelveFloorPlan(RELIQUARY, 'normal', 777);
+    expect(plan.length).toBe(RELIQUARY.floorSchedule.normal.length);
+    for (const floor of plan.slice(0, -1)) {
+      expect(floor.moduleId).not.toBe(RELIQUARY.finaleModuleId);
+      expect(RELIQUARY.modules).toContain(floor.moduleId);
     }
   });
 
   it('forks the result on a different seed', () => {
-    // Distinct seeds should generally produce a distinct ordering of the pool.
-    const seeds = [1, 2, 3, 4, 5].map((s) => pickDelveModules(RELIQUARY, s, 'normal').join(','));
+    const seeds = [1, 2, 3, 4, 5].map((s) =>
+      buildDelveFloorPlan(RELIQUARY, 'normal', s)
+        .map((f) => f.moduleId)
+        .join(','),
+    );
     expect(new Set(seeds).size).toBeGreaterThan(1);
   });
 });

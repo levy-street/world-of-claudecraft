@@ -37,6 +37,7 @@ import {
   STATIONS,
   WORLD_QUESTS_BY_ID,
 } from '../../src/sim/data';
+import { stageDelveFloors } from '../../src/sim/delves/descent';
 import { EASTBROOK_LAYOUT } from '../../src/sim/eastbrook_layout';
 import {
   IGNIVAR_BRAND_AURA_ID,
@@ -1241,8 +1242,7 @@ function delveLockpick(): Scenario {
         return;
       }
       run.bountiful = false; // pin against the rare coffer roll
-      run.modules = ['reliquary_finale'];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, ['reliquary_finale']);
       asHarness(sim).spawnDelveModule(run);
       const boss = [...sim.entities.values()].find(
         (e: AnyEntity) => e.templateId === 'deacon_varric',
@@ -1326,8 +1326,7 @@ function delveLockpickTriesExhausted(): Scenario {
         return;
       }
       run.bountiful = false; // pin against the rare coffer roll
-      run.modules = ['reliquary_finale'];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, ['reliquary_finale']);
       asHarness(sim).spawnDelveModule(run);
       const boss = [...sim.entities.values()].find(
         (e: AnyEntity) => e.templateId === 'deacon_varric',
@@ -1395,8 +1394,7 @@ function drownedLitany(): Scenario {
       }
       run.bountiful = false; // pin against the rare coffer roll
       rec.notes.affixes = [...run.affixes];
-      run.modules = ['litany_choir_loft', 'litany_apse'];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, ['litany_choir_loft', 'litany_apse']);
       asHarness(sim).spawnDelveModule(run);
       // Open combat on a cantor so onBellRopePulled has a live, in-combat target.
       const cantor = run.mobIds
@@ -1912,8 +1910,7 @@ function delveDeath(): Scenario {
         return;
       }
       run.bountiful = false; // pin against the rare coffer roll
-      run.modules = ['reliquary_finale'];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, ['reliquary_finale']);
       asHarness(sim).spawnDelveModule(run);
       // First death: 50% hp respawn at the module entry.
       p.dead = true;
@@ -2977,8 +2974,7 @@ function delveProgression(): Scenario {
       run.bountiful = false; // pin against the rare coffer roll
       // Pin a two-module run: one non-finale chamber, then the finale.
       const nonFinale = def.modules.find((m: string) => m !== def.finaleModuleId) as string;
-      run.modules = [nonFinale, def.finaleModuleId];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, [nonFinale, def.finaleModuleId]);
       asHarness(sim).spawnDelveModule(run);
       // Clear the chamber: down every spawned mob, then step every pressure plate
       // through the real tickDelvePressurePlates path (teleport onto the plate).
@@ -3071,8 +3067,7 @@ function delveCompanion(): Scenario {
         return;
       }
       run.bountiful = false; // pin against the rare coffer roll
-      run.modules = ['reliquary_finale'];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, ['reliquary_finale']);
       asHarness(sim).spawnDelveModule(run);
       const comp = run.companion
         ? (sim.entities.get(run.companion.entityId) as AnyEntity | undefined)

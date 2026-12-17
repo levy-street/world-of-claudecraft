@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DELVES } from '../src/sim/data';
 import { updateDelveCompanion } from '../src/sim/delves/companion';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { Sim } from '../src/sim/sim';
 import { terrainHeight } from '../src/sim/world';
 
@@ -56,8 +57,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
 
     // A cracked grave pushes the player out of its footprint.
@@ -114,8 +114,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric');
     (sim as any).aggroMob(boss, sim.player, false);
@@ -138,8 +137,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric');
     (sim as any).aggroMob(boss, sim.player, false);
@@ -218,7 +216,7 @@ describe('delve companions', () => {
     expect(sim.entities.has(companion.id)).toBe(false);
   });
 
-  it('rank 3 revive does not recharge by leaving and re-entering the run', () => {
+  it('rank 3 revive cannot be recharged by a door-cycle: a solo abandon forfeits the descent', () => {
     const sim = makeSim();
     sim.setPlayerLevel(20);
     const meta = (sim as any).players.get(sim.playerId);
@@ -233,20 +231,21 @@ describe('delve companions', () => {
     updateDelveCompanion((sim as any).ctx, companion);
     expect(p.dead).toBe(false); // boon spent on the first death
     expect(run.companionReviveUsed).toBe(true);
-    // Door-cycle: leave (despawns the companion and re-mints its state on
-    // re-entry) and rejoin the SAME claimed run; the spent flag lives on the
-    // run, so the re-minted companion must not bring a fresh revive.
+    // Door-cycle: in the roguelike descent, leaving is an Abandon. A solo
+    // abandon frees the run on the spot, so the revive can never be recharged
+    // mid-descent: re-entering starts a fresh descent from floor 1 with
+    // nothing carried over (docs/prd/delves-roguelike.md section 5.5).
+    const seedBefore = run.seed;
+    run.floorIndex = 2; // progress the abandon must forfeit
     sim.leaveDelve();
+    expect(run.partyKey).toBeNull();
+    expect(run.floors).toEqual([]);
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run2 = sim.delveRunForPlayer(sim.playerId)!;
-    expect(run2).toBe(run); // rejoined, not re-claimed
-    expect(run2.companionReviveUsed).toBe(true);
-    const companion2 = sim.entities.get(run2.companion!.entityId)!;
-    p.dead = true;
-    p.hp = 0;
-    updateDelveCompanion((sim as any).ctx, companion2);
-    expect(p.dead).toBe(true); // no second revive in the same run
+    expect(run2.floorIndex).toBe(0);
+    expect(run2.seed).not.toBe(seedBefore);
+    expect(run2.companionReviveUsed).toBe(false);
   });
 
   it('companion respawns after an in-delve player death and release', () => {
@@ -372,8 +371,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const companion = sim.entities.get(run.companion!.entityId)!;
     const mob = [...sim.entities.values()].find(
@@ -465,8 +463,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const companion = sim.entities.get(run.companion!.entityId)!;
     const mob = [...sim.entities.values()].find(

@@ -10488,6 +10488,22 @@ export const ja_JP: EnTranslations = {
       "companionLabel": "仲間",
       "companionFmt": "{name}、{role}",
       "tiersLabel": "難易度",
+      "floorsLabel": "降下",
+      "floorsFmt": "{tier}：{floors}",
+      "floorKind": {
+        "combat": "戦闘",
+        "elite": "精鋭",
+        "shrine": "祠",
+        "finale": "守護者"
+      },
+      "descentHeading": "降下",
+      "descentBody": "どのランも新たな降下であり、潜るたびに構成が組み直される。いくつかの戦闘、道のりの3分の1ほどで行く手を阻む精鋭、ひと息つける静かな祠、そして最下層に待つ守護者。部屋も、そこにいる敵も、その順番もランごとに変わり、深く潜るほどデルヴは激しく抗ってくる。",
+      "votivesHeading": "奉灯",
+      "votivesBody": "戦闘に勝つたびに奉灯を1つ灯せる。3つの祝福から1つを選び、その効果は地上に戻るまで続く。奉灯は3つの誓いに属する。より強く打つための熾火、生き延びるための護り、癒しと幸運のための恩寵だ。同じ誓いの奉灯を3つ灯すと、その共鳴が目覚め、さらなるボーナスが加わる。同じ選択肢が出る降下は二度となく、同じビルドが生まれることもない。",
+      "candlesHeading": "蝋燭、祠、凶兆",
+      "candlesBody": "降下には蝋燭を1本携えていく。倒れると蝋燭が燃え尽き、部屋の入口で蘇る。蝋燭がないまま再び倒れれば、降下はそこで終わりだ。蝋燭を増やしてくれる奉灯もあり、途中にある祠では休息して、蝋燭がすべて消えていれば1本を灯し直せる。熟練のデルヴ探索者は、その祠で凶兆にも出会う。残りのランを厳しくする代わりに、生きて帰れればより豊かな報酬をもたらす呪いだ。",
+      "keepHeading": "持ち帰れるもの",
+      "keepBody": "部屋を制圧するたびにその場でわずかな経験値と硬貨が得られ、精鋭はデルヴの刻印を蓄えてくれる。だから途中で終わった降下も決して無駄にはならない。守護者とその奥の戦利品は、最後までたどり着いた者だけのものだ。深く潜り、降下を踏破するほど、番人はより多くの手段を授けてくれる。選択肢を灯し直す機会、祠の凶兆、最初の戦闘前の奉灯、そして最深部の選択肢に現れる希少な奉灯。",
       "affixesLabel": "発生しうる修飾効果",
       "whatHeading": "デルヴとは",
       "whatBody": "デルヴは、あなたと最大一人の味方のためだけに作られる小さなインスタンスダンジョンで、邪魔されることのない専用の複製です。世界に立つデルヴの守り手が管理する掲示板から始め、降りていき、いくつかの部屋を戦い抜き、ただ一体の守護者で締めくくります。その守護者の先に何が待つかはデルヴごとに異なり、あるものは戦利品を錠の向こうに封じ、あるものはあなたに儀式を求めます。周回は短く、繰り返すことを前提としているので、オープンワールドが枯れたときにはいつでも、デルヴが頼れる前進になります。",
@@ -10500,7 +10516,7 @@ export const ja_JP: EnTranslations = {
       "tiersHeading": "難易度",
       "tiersBody": "デルヴには複数の難易度が用意されています。高い難易度では敵が強くなり、ランの修飾効果が加わる代わりに、報酬も多くなります。また、入場するにはある程度レベルを上げておく必要があります。",
       "affixesHeading": "ランの修飾効果",
-      "affixesBody": "より高難易度のランでは、潜行の流れを変える修飾効果が抽選されます。安らげぬ死者から淀んだ空気、崩れかけた天井まで、その内容はさまざまです。修飾効果は危険と報酬をともに高めます。各デルヴは、そのテーマに合った修飾効果の中から抽選します。レルム全体で見ると、その顔ぶれは次の通りです:",
+      "affixesBody": "ランの修飾効果は降下が深まるにつれて目覚めていく。高難易度では最初から1つが付き、どの降下でも精鋭が倒れるとさらに1つ加わる。それぞれが残りのランの展開を変え、安らげぬ死者から淀んだ空気、迫りくる水まで多岐にわたる。各デルヴはそのテーマに合った修飾効果から選ぶ。王国全体での候補は次のとおり：",
       "marksHeading": "デルヴの刻印",
       "marksBody": "デルヴを踏破するとデルヴの刻印が手に入ります。所持金とは別に管理される通貨です。守り手のもとで使えば、供を強くし、他では見つからない装備を手に入れられます。\n\n刻印はその日の最初の周回に最も厚く報います。毎日最初の三回の踏破は満額で支払われ、それ以降もデルヴは報いを与えますが、確実さは落ちます。難しいほうの段のほうが、易しいほうよりよく持ちこたえます。回数は日ごとに切り替わるので、一つのデルヴを底まで搾る必要はありません。明日また来れば、良い率が待っています。",
       "whereHeading": "どこにあるか",
@@ -14652,6 +14668,13 @@ export const ja_JP: EnTranslations = {
       "moduleEnter": "{name}: {objective}",
       "objectiveClearRoom": "部屋を制圧せよ。",
       "objectiveDefeatBoss": "ボスを討て。",
+      "objectiveShrine": "祠に跪け。",
+      "noVotive": "今選べる奉灯はない。",
+      "votiveNotOnOffer": "その奉灯は選択肢にない。",
+      "noRekindle": "この降下ではもう灯し直せない。",
+      "shrineUsed": "この祠にはすでに跪いた。",
+      "shrineEmpty": "祠があなたに差し出せるものはない。",
+      "shrineNotOnOffer": "それは祠に差し出されていない。",
       "tombstoneHint": "部屋を制圧すると、北へ墓石の通路が開く。",
       "tombstoneOpen": "封じられた墓石の通路が北へきしみながら開く。中へ歩み入って進め。",
       "tombstoneInto": "あなたは墓石を抜けて{name}へ入る。",
@@ -14868,7 +14891,8 @@ export const ja_JP: EnTranslations = {
     "objective": {
       "kill_boss": "{boss}を討て",
       "recover_artifact": "埋葬台帳を取り戻せ",
-      "clear_room": "部屋を制圧せよ"
+      "clear_room": "部屋を制圧せよ",
+      "shrine": "路傍の祠に跪き、先へ進め"
     },
     "summary": {
       "title": "デルヴ踏破",
@@ -14880,6 +14904,230 @@ export const ja_JP: EnTranslations = {
     },
     "run": {
       "failed": "デルヴの攻略に失敗した。ハルヴェン修道士のもとへ戻される。"
+    },
+    "descent": {
+      "title": "降下",
+      "floorLine": "第{current}階層／全{total}階層：{kind}",
+      "kind": {
+        "combat": "戦闘",
+        "elite": "精鋭",
+        "shrine": "祠",
+        "finale": "終幕"
+      },
+      "next": "次：{kind}",
+      "pathAria": "降下の地図：第{current}階層／全{total}階層",
+      "depth": "ここの敵：レベル+{levels}、体力とダメージ+{pct}",
+      "affixesPending": "まだ目覚めていない修飾効果：{count}",
+      "candles": "蝋燭：{count}",
+      "candlesAlly": "{name}：蝋燭{count}本",
+      "candlesTip": "蝋燭があれば、死んでも階層の入口で再び立ち上がれる。蝋燭が尽きると、次の死でパーティーの降下は終わる。",
+      "eliteMarks": "蓄えた刻印：{count}",
+      "eliteMarksTip": "精鋭階層で蓄えたデルヴの刻印。降下を踏破すると受け取れる。全滅や放棄の場合も1日3回の完全踏破枠の範囲で支払われるが、その枠を1つ消費する。",
+      "votivesLabel": "奉灯",
+      "omenLabel": "凶兆",
+      "resonanceLabel": "共鳴",
+      "abandon": "降下を放棄",
+      "abandonTitle": "降下を放棄しますか？",
+      "abandonBody": "各階層で蓄えたXPと銅貨は保持される。蓄えた精鋭の刻印は1日3回の完全踏破枠の範囲で支払われ、その枠を1つ消費する。奉灯、凶兆、終幕の宝箱は失われる。",
+      "abandonConfirm": "放棄",
+      "abandonCancel": "続ける",
+      "pickTitle": "奉灯を灯す",
+      "pickTier": "{tier}の奉灯",
+      "pickPending": "残りの選択肢：あと{count}件",
+      "rekindle": "灯し直す",
+      "later": "後で決める",
+      "rekindleAria": "灯し直す：この3つの奉灯を新しい3つと入れ替える（この降下で残り{count}回）",
+      "cardAria": "{name}、{tier}・{vow}の奉灯：{description}",
+      "shrineTitle": "路傍の祠",
+      "shrineSub": "休息するか、より豊かな報酬のために凶兆を受けるか。",
+      "shrineCardAria": "{name}：{description}",
+      "rest": {
+        "name": "休息",
+        "desc": "体力とマナを回復し、蝋燭がすべて消えていれば1本を灯し直す。"
+      },
+      "vow": {
+        "ember": "熾火",
+        "ward": "護り",
+        "grace": "恩寵"
+      },
+      "tier": {
+        "tallow": "獣脂",
+        "beeswax": "蜜蝋",
+        "hallowed": "聖別"
+      },
+      "banner": {
+        "floor": "第{current}階層：{kind}",
+        "offer": "奉灯が待っている",
+        "resonance": "{vow}の共鳴",
+        "unlock": "降下の解放：{name}"
+      },
+      "log": {
+        "floorCleared": "第{current}階層を制圧：XP+{xp}、{money}を蓄えた。",
+        "floorClearedElite": "第{current}階層を制圧：XP+{xp}、{money}を蓄えた。精鋭が倒れ、踏破時のためにデルヴの刻印{count}個が蓄えられた。",
+        "affixAdded": "デルヴがざわめく：{affix}が目覚める。",
+        "candleSelf": "あなたの蝋燭が燃え尽きる。残りの蝋燭：{count}。",
+        "candleAlly": "{name}の蝋燭が燃え尽きる。残りの蝋燭：{count}。",
+        "votiveSelf": "あなたは{name}を灯す。",
+        "votiveAlly": "{player}が{name}を灯す。",
+        "resonanceSelf": "あなたの{vow}の共鳴が目覚める：{description}",
+        "resonanceAlly": "{player}の{vow}の共鳴が目覚める。",
+        "restSelf": "あなたは祠で休息する。",
+        "restAlly": "{player}が祠で休息する。",
+        "omenSelf": "あなたは凶兆を受け入れる：{name}。",
+        "omenAlly": "{player}が凶兆を受け入れる：{name}。",
+        "unlock": "降下の解放を獲得：{name}。{description}",
+        "settled": "蓄えたデルヴの刻印{count}個が支払われた。",
+        "failedOn": "降下は第{current}階層（全{total}階層）で終わった。"
+      },
+      "board": {
+        "schedule": "{count}階層：{kinds}",
+        "deepest": "最深の降下：{count}階層",
+        "deepestNone": "まだ降下したことがない。",
+        "unlocksTitle": "降下の解放",
+        "unlockLocked": "未解放",
+        "unlockEarned": "獲得済み"
+      },
+      "votive": {
+        "vot_whetted_wick": {
+          "name": "研がれた芯",
+          "desc": "物理アビリティのダメージが6%増える。"
+        },
+        "vot_kindled_verse": {
+          "name": "灯る詩句",
+          "desc": "呪文のダメージが6%増える。"
+        },
+        "vot_keen_flame": {
+          "name": "鋭き炎",
+          "desc": "クリティカル率が3%上がる。"
+        },
+        "vot_bright_brand": {
+          "name": "輝く烙印",
+          "desc": "物理アビリティのダメージが10%増え、クリティカル率が2%上がる。"
+        },
+        "vot_bright_psalm": {
+          "name": "輝ける詩篇",
+          "desc": "呪文のダメージが10%増え、クリティカル率が2%上がる。"
+        },
+        "vot_searing_wick": {
+          "name": "灼ける芯",
+          "desc": "クリティカルのダメージが通常命中の15%分上乗せされる：攻撃とアビリティは200%から215%に、呪文は150%から165%になる。"
+        },
+        "vot_pyre_heart": {
+          "name": "葬火の心臓",
+          "desc": "アビリティと呪文のダメージが12%増える。"
+        },
+        "vot_ember_tithe": {
+          "name": "熾火の献納",
+          "desc": "降下中、あなたとペットが敵に与えたダメージの6%分、体力が回復する。"
+        },
+        "vot_tallow_skin": {
+          "name": "獣脂の肌",
+          "desc": "最大体力が6%増える。"
+        },
+        "vot_iron_wick": {
+          "name": "鉄の芯",
+          "desc": "アーマーが12%増える。"
+        },
+        "vot_steady_flame": {
+          "name": "揺るがぬ炎",
+          "desc": "回避率が3%上がる。"
+        },
+        "vot_warded_vigil": {
+          "name": "護られし夜祷",
+          "desc": "最大体力が10%、アーマーが10%増える。"
+        },
+        "vot_spare_candle": {
+          "name": "予備の蝋燭",
+          "desc": "蝋燭を1本得る（最大2本まで持てる）。蝋燭があれば、死んでも再び立ち上がれる。"
+        },
+        "vot_unguttering_flame": {
+          "name": "消えずの炎",
+          "desc": "最大体力が15%増え、回避率が4%上がる。"
+        },
+        "vot_last_light": {
+          "name": "最後の灯",
+          "desc": "蝋燭を1本得て（最大2本）、蝋燭で立ち上がったときに体力とマナが半分ではなく全回復する。"
+        },
+        "vot_mending_wax": {
+          "name": "癒しの蝋",
+          "desc": "戦闘階層を制圧すると、最大体力とマナの20%が回復する。"
+        },
+        "vot_soft_glow": {
+          "name": "柔らかな灯",
+          "desc": "回復呪文の回復量が8%増える。"
+        },
+        "vot_gilded_wick": {
+          "name": "金箔の芯",
+          "desc": "この降下を踏破すると、デルヴの刻印を1個追加で得る（1日3回の完全踏破枠の範囲内）。"
+        },
+        "vot_warm_hands": {
+          "name": "温かな手",
+          "desc": "回復呪文の回復量が15%増え、最大マナが10%増える。"
+        },
+        "vot_relit_wick": {
+          "name": "再び灯る芯",
+          "desc": "スタミナが10%増え、戦闘階層を制圧すると最大体力とマナの10%が回復する。"
+        },
+        "vot_sanctified_wax": {
+          "name": "清めの蝋",
+          "desc": "回復呪文の回復量が10%増え、戦闘階層を制圧すると最大体力とマナの35%が回復する。"
+        },
+        "vot_golden_censer": {
+          "name": "黄金の香炉",
+          "desc": "この降下を踏破すると、デルヴの刻印を2個追加で得て（1日3回の完全踏破枠の範囲内）、踏破時の銅貨が2倍になる。"
+        }
+      },
+      "resonance": {
+        "ember": {
+          "name": "熾火の共鳴",
+          "desc": "クリティカルのダメージが通常命中の10%分上乗せされる：攻撃とアビリティは200%から210%に、呪文は150%から160%になる。"
+        },
+        "ward": {
+          "name": "護りの共鳴",
+          "desc": "最大体力が5%増え、蝋燭を1本得る（最大2本）。"
+        },
+        "grace": {
+          "name": "恩寵の共鳴",
+          "desc": "回復呪文の回復量が5%増え、戦闘階層を制圧すると最大体力とマナの25%が回復する。"
+        }
+      },
+      "omen": {
+        "omen_thin_blood": {
+          "name": "薄き血",
+          "desc": "最大体力が15%減る。降下を踏破するとデルヴの刻印が2個追加される（1日3回の完全踏破枠の範囲内）。"
+        },
+        "omen_rusted_mail": {
+          "name": "錆びた鎖帷子",
+          "desc": "アーマーが30%減る。降下を踏破するとデルヴの刻印が2個追加される（1日3回の完全踏破枠の範囲内）。"
+        },
+        "omen_heavy_hands": {
+          "name": "重き手",
+          "desc": "アビリティ、呪文、回復の効果が10%弱まる。降下を踏破するとデルヴの刻印が2個追加され（1日3回の完全踏破枠の範囲内）、踏破XPが50%増える。"
+        },
+        "omen_snuffed_wick": {
+          "name": "吹き消された芯",
+          "desc": "持っている蝋燭がすべて消える。新たに得るまで、次の死でパーティー全員の降下が終わる。踏破するとデルヴの刻印が3個追加される（1日3回の完全踏破枠の範囲内）。"
+        }
+      },
+      "unlock": {
+        "kindling": {
+          "name": "焚きつけ",
+          "desc": "精鋭階層を制圧する：降下ごとに1回、奉灯の選択肢を灯し直して新たな3つにできる。"
+        },
+        "first_light": {
+          "name": "初灯",
+          "desc": "降下を踏破する：祠が凶兆を差し出すようになる。踏破時に報酬をもたらす呪いだ。"
+        },
+        "candlewatch": {
+          "name": "灯火の夜番",
+          "desc": "降下を5回踏破する：毎回の降下を獣脂の奉灯の選択から始める。"
+        },
+        "hallowed_ground": {
+          "name": "聖別の地",
+          "desc": "ヒロイックの降下を踏破する：熾火の献納と最後の灯が聖別の奉灯に加わる。"
+        }
+      },
+      "shrineName": "路傍の祠"
     },
     "npc": {
       "halven": {
@@ -25993,6 +26241,12 @@ export const ja_JP: EnTranslations = {
       "reliquary_saintless_effigy": {
         "name": "聖人なき偶像"
       },
+      "reliquary_ossuary_castellan": {
+        "name": "納骨堂の城代"
+      },
+      "reliquary_gravecall_hierophant": {
+        "name": "墓呼びの秘儀司祭"
+      },
       "deacon_varric": {
         "name": "助祭ヴァンドリック"
       },
@@ -26037,6 +26291,12 @@ export const ja_JP: EnTranslations = {
       },
       "choir_thrall": {
         "name": "聖歌隊の隷属者"
+      },
+      "litany_silt_colossus": {
+        "name": "泥土の巨像"
+      },
+      "litany_drowned_precentor": {
+        "name": "溺れし先唱者"
       },
       "sister_nhalia_drowned_canticle": {
         "name": "修道女ナリア、溺れし聖歌"

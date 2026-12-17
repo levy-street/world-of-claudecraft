@@ -9,6 +9,7 @@ import type { MaterialComposition } from './material_sources';
 import type { ChatSenderFlair, StreamerLinks } from './account_flair';
 import type { ClutterStamp } from './city_clutter';
 import type { BuddyKey } from './content/buddies';
+import type { DelveVotiveSpecial } from './content/delves/votives';
 import type { MountKey } from './content/mounts';
 import type { CraftDef, GatheringProfessionId, ToolEffectId } from './content/professions';
 import type { RealmBuilderHonour } from './content/realm_builders';
@@ -10501,9 +10502,37 @@ export type SimEvent = { pid?: number } & (
   | { type: 'delveEntered'; delveId: string; tierId: string }
   | { type: 'delveObjectiveComplete'; delveId: string; tierId: string }
   | { type: 'delveComplete'; delveId: string; tierId: string }
-  | { type: 'delveFailed'; delveId: string; tierId: string }
+  | {
+      type: 'delveFailed';
+      delveId: string;
+      tierId: string;
+      /** The floor the descent fell on (0-based) and its length, for the summary. */
+      floorIndex?: number;
+      floorCount?: number;
+    }
   | { type: 'delveLoreUnlock'; loreId: string }
   | { type: 'companionBark'; barkId: string; companionId: string; pid?: number }
+  // The roguelike descent (docs/prd/delves-roguelike.md). Every one is personal
+  // (pid-scoped) structured data; the client builds every visible string.
+  | {
+      type: 'delveFloorCleared';
+      delveId: string;
+      floorIndex: number;
+      floorKind: DelveFloorKind;
+      xp: number;
+      copper: number;
+      eliteMarks: number;
+    }
+  | { type: 'delveFloorEntered'; floorIndex: number; floorCount: number; floorKind: DelveFloorKind }
+  | { type: 'delveVotiveOffer'; floorIndex: number; tier: DelveVotiveTier }
+  | { type: 'delveVotiveChosen'; votiveId: string; playerId: number }
+  | { type: 'delveResonance'; vow: DelveVow; playerId: number }
+  | { type: 'delveAffixAdded'; affixId: string }
+  | { type: 'delveCandleSpent'; candlesLeft: number; playerId: number }
+  | { type: 'delveShrineOffer'; choices: string[] }
+  | { type: 'delveShrineChosen'; choiceId: string; playerId: number }
+  | { type: 'delveUnlock'; unlockId: string }
+  | { type: 'delveSettled'; marks: number }
   // Lockpicking minigame ("Tumbler's Path"). All personal (pid-scoped). The sim
   // emits structured data only, the client builds every visible string. Cells
   // are always limited to the fog window (anti-cheat: the full lock is never
@@ -13630,6 +13659,71 @@ export interface DelveModuleDef {
   sideRoom?: { chance: number; moduleId: string };
   // Static Blackwater (or similar) hazard zones for this module, instance-local.
   hazards?: DelveHazardZone[];
+  // A room with its own scripted fight (the Sinkhole Baptistry's egg-sac waves)
+  // only ever hosts a plain combat floor: the descent never stages an elite or a
+  // shrine in it (see src/sim/delves/floor_plan.ts).
+  combatOnly?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// The roguelike descent (docs/prd/delves-roguelike.md). A run is a seeded list of
+// floors; each floor is one authored module staged as a plain fight, an elite
+// fight, a quiet shrine, or the delve's finale boss.
+// ---------------------------------------------------------------------------
+
+export type DelveFloorKind = 'combat' | 'elite' | 'shrine' | 'finale';
+
+export interface DelveFloorPlan {
+  kind: DelveFloorKind;
+  moduleId: string;
+  /** Flat enemy levels added on top of the template level (tier bonus + depth). */
+  levelBonus: number;
+  /** Extra enemy health and weapon damage as a fraction (0.08 = +8%). */
+  scalePct: number;
+  /** The elite template an `elite` floor stages; absent on every other kind. */
+  eliteMobId?: string;
+}
+
+/** The three Vows a Votive belongs to; three of one Vow wake its Resonance. */
+export type DelveVow = 'ember' | 'ward' | 'grace';
+/** Votive power tiers, unlocked by depth (see delveVotiveTierForFloor). */
+export type DelveVotiveTier = 'tallow' | 'beeswax' | 'hallowed';
+
+/** One queued pick-one-of-three Votive offer. */
+export interface DelveVotiveOffer {
+  floorIndex: number;
+  tier: DelveVotiveTier;
+  choices: string[];
+}
+
+/** A player's run-scoped roguelike state. Lives on `DelveRun.boons[pid]`; the
+ * player's `PlayerMeta.delveBoons` points at the same object while they are in
+ * the run, so the stat pass can read it without a run lookup. In-memory only:
+ * nothing here is ever saved. */
+export interface DelveBoonState {
+  /** Identity of the owning run (slot + seed), checked by the stale sweep. */
+  runSeed: number;
+  runSlot: number;
+  delveId: string;
+  votives: string[];
+  omen: string | null;
+  offers: DelveVotiveOffer[];
+  /** Rekindles (offer rerolls) left this run. */
+  rerolls: number;
+  /** Draws taken from this player's Votive stream, so every redraw differs. */
+  draws: number;
+  /** Vows whose Resonance has woken this run (each wakes once). */
+  resonance: DelveVow[];
+  /** Shrine choice on offer (the `rest` id plus any Omens), or null. */
+  shrine: string[] | null;
+  /** True once this player has used the current floor's shrine. */
+  shrineUsed: boolean;
+  /** Every descent special held (Votives, Resonances and the Omen), summed. */
+  special: DelveVotiveSpecial;
+  /** Bumped on every pick so the cached merged modifiers rebuild. */
+  rev: number;
+  /** Lazy merge cache read by Sim.playerMods (keyed on talentMods identity + rev). */
+  cache: { base: unknown; rev: number; mods: unknown } | null;
 }
 
 export interface DelveDef {
@@ -13643,8 +13737,14 @@ export interface DelveDef {
   maxPlayers: number;
   doorPos: { x: number; z: number };
   modules: string[];
+  // Length of the fallback module chain collision and render use when no run is
+  // active (defaultDelveModules). The descent itself reads floorSchedule.
   moduleCount: [number, number];
   finaleModuleId: string;
+  /** The descent's floor schedule per tier id (the last entry is the finale). */
+  floorSchedule: Record<string, DelveFloorKind[]>;
+  /** Elite templates an elite floor may stage (one is drawn per run). */
+  elitePool: string[];
   bosses: string[];
   objective: DelveObjectiveKind;
   tiers: DelveTierDef[];
@@ -13674,9 +13774,36 @@ export interface DelveRun {
   partyKey: string | null;
   seed: number;
   tierId: string;
+  /** Affixes active right now (a prefix of affixPlan that grows with depth). */
   affixes: string[];
+  /** Every affix this run will reveal, rolled once at claim from the run seed. */
+  affixPlan: string[];
+  /** The PHYSICAL bay chain: the module standing in each of the slot's two bays.
+   * The current floor's module is at moduleIndex; the other bay is pre-staged with
+   * the next floor's module so its interior is built before the party arrives. */
   modules: string[];
+  /** The bay the party occupies (0 or 1); see `floorIndex` for the depth. */
   moduleIndex: number;
+  /** The descent: one entry per floor, finale last. */
+  floors: DelveFloorPlan[];
+  floorIndex: number;
+  /** Spare lives per player: a death with a Candle left respawns at the floor
+   * entry, a death with none ends the run for the whole party. */
+  candles: Record<number, number>;
+  /** Candles each player has spent this run (deeds read it). */
+  candlesSpent: Record<number, number>;
+  /** Run-scoped Votives, Omens and offers per player (see DelveBoonState). */
+  boons: Record<number, DelveBoonState>;
+  /** Join order of every player who has entered this run (stable Votive streams). */
+  memberOrder: number[];
+  /** Marks banked per player by an elite floor, paid at the finish or settled
+   * on a failed or abandoned run (grantDescentFinish / settleDescentForPlayer in
+   * src/sim/delves/descent.ts). */
+  eliteMarks: Record<number, number>;
+  /** Players whose banked elite Marks were already paid (no double pay). */
+  settled: number[];
+  /** Players already credited with the finish extras (no double pay). */
+  finished: number[];
   origin: { x: number; z: number };
   mobIds: number[];
   objectIds: number[];

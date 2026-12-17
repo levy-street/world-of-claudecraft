@@ -11281,7 +11281,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'guide.deedsPage.standingsNote':
     'Королевства ведут текущий подсчёт Известности по всем учётным записям: таблица лидеров ранжирует учётные записи целиком по накопленной Известности, каждое деяние засчитывается один раз для всех ваших персонажей, и показывается только Известность, поэтому деяния без Известности не влияют на рейтинг, даже если они засчитаны в вашей Книге. Чтобы увидеть, кто где стоит, откройте в игре таблицу лидеров и перейдите на вкладку Известности; рейтинг находится там, а не на вики.',
   'guide.delvesPage.affixesBody':
-    'Прохождения посложнее выпадают с модификатором, что меняет ход спуска: от беспокойных мертвецов до спёртого воздуха и осыпающихся сводов. Он поднимает и опасность, и награду разом. Каждая вылазка черпает из модификаторов, что подходят её духу; по всему королевству набор выглядит так:',
+    'Модификаторы прохождения пробуждаются по мере спуска: на высокой сложности один действует с самого начала, и каждый спуск получает ещё один, когда падёт элита. Каждый из них меняет ход оставшегося пути: от беспокойных мертвецов до спёртого воздуха и поднимающейся воды. Каждая вылазка берёт модификаторы, подходящие к её теме; по всему миру набор выглядит так:',
   'guide.delvesPage.affixesHeading': 'Модификаторы прохождения',
   'guide.delvesPage.affixesLabel': 'Возможные модификаторы',
   'guide.delvesPage.companionBody':
@@ -26144,4 +26144,203 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'seasonal.thatchgrin.sleepYell': 'Солнце встало. Обратно на шест, снова сторожить.',
   'seasonal.pumpkins.progress': "{label}: {current}/{total}",
 
+  'delveUi.descent.abandon': 'Покинуть спуск',
+  'delveUi.descent.abandonBody':
+    'Опыт и медь, отложенные за каждый ярус, останутся у вас. Отложенные Метки Вылазок с элиты выплачиваются в пределах трёх полных прохождений в день и расходуют одно из них. Ваши лампады, знамение и финальный сундук будут потеряны.',
+  'delveUi.descent.abandonCancel': 'Продолжить',
+  'delveUi.descent.abandonConfirm': 'Покинуть',
+  'delveUi.descent.abandonTitle': 'Покинуть спуск?',
+  'delveUi.descent.affixesPending': 'Аффиксов ещё не пробудилось: {count}',
+  'delveUi.descent.banner.floor': 'Ярус {current}: {kind}',
+  'delveUi.descent.banner.offer': 'Вас ждёт лампада',
+  'delveUi.descent.banner.resonance': 'Созвучие: {vow}',
+  'delveUi.descent.banner.unlock': 'Открыто для спуска: {name}',
+  'delveUi.descent.board.deepest': 'Глубочайший спуск, ярусов: {count}',
+  'delveUi.descent.board.deepestNone': 'Вы ещё не спускались.',
+  'delveUi.descent.board.schedule': 'Ярусов: {count} ({kinds})',
+  'delveUi.descent.board.unlockEarned': 'Получено',
+  'delveUi.descent.board.unlockLocked': 'Закрыто',
+  'delveUi.descent.board.unlocksTitle': 'Открытия спуска',
+  'delveUi.descent.candles': 'Свечей: {count}',
+  'delveUi.descent.candlesAlly': '{name}, свечей: {count}',
+  'delveUi.descent.candlesTip':
+    'Свеча позволяет после смерти снова подняться у входа на ярус. Если свечей не осталось, следующая смерть завершит спуск для всей группы.',
+  'delveUi.descent.cardAria': '{name}, лампада обета «{vow}», уровень «{tier}»: {description}',
+  'delveUi.descent.depth': 'Враги здесь: +{levels} к уровню, +{pct} к здоровью и урону',
+  'delveUi.descent.eliteMarks': 'Меток в запасе: {count}',
+  'delveUi.descent.eliteMarksTip':
+    'Метки Вылазок, отложенные для вас на ярусе элиты. Завершите спуск, чтобы получить их. Если группа погибнет или вы покинете спуск, они всё равно будут выплачены в пределах трёх полных прохождений в день, но израсходуют одно из них.',
+  'delveUi.descent.floorLine': 'Ярус {current} из {total}: {kind}',
+  'delveUi.descent.kind.combat': 'Бой',
+  'delveUi.descent.kind.elite': 'Элита',
+  'delveUi.descent.kind.finale': 'Финал',
+  'delveUi.descent.kind.shrine': 'Святилище',
+  'delveUi.descent.later': 'Решить позже',
+  'delveUi.descent.log.affixAdded': 'Глубины шевелятся: пробуждается «{affix}».',
+  'delveUi.descent.log.candleAlly': '{name}: свеча гаснет. Осталось свечей: {count}.',
+  'delveUi.descent.log.candleSelf': 'Ваша свеча гаснет. Осталось свечей: {count}.',
+  'delveUi.descent.log.failedOn': 'Спуск окончен на ярусе {current} из {total}.',
+  'delveUi.descent.log.floorCleared': 'Ярус {current} зачищен: +{xp} опыта, +{money} отложено.',
+  'delveUi.descent.log.floorClearedElite':
+    'Ярус {current} зачищен: +{xp} опыта, +{money} отложено. Элита повержена, и до конца спуска отложено Меток Вылазок: {count}.',
+  'delveUi.descent.log.omenAlly': '{player} принимает знамение: {name}.',
+  'delveUi.descent.log.omenSelf': 'Вы принимаете знамение: {name}.',
+  'delveUi.descent.log.resonanceAlly': '{player}: пробуждается Созвучие обета «{vow}».',
+  'delveUi.descent.log.resonanceSelf': 'Пробуждается ваше Созвучие обета «{vow}»: {description}',
+  'delveUi.descent.log.restAlly': '{player} отдыхает у святилища.',
+  'delveUi.descent.log.restSelf': 'Вы отдыхаете у святилища.',
+  'delveUi.descent.log.settled': 'Выплачено отложенных Меток Вылазок: {count}.',
+  'delveUi.descent.log.unlock': 'Открыто для спуска: {name}. {description}',
+  'delveUi.descent.log.votiveAlly': '{player} зажигает лампаду «{name}».',
+  'delveUi.descent.log.votiveSelf': 'Вы зажигаете лампаду «{name}».',
+  'delveUi.descent.next': 'Далее: {kind}',
+  'delveUi.descent.omen.omen_heavy_hands.desc':
+    'Ваши способности, заклинания и исцеление слабее на 10%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день) и на 50% больше опыта за прохождение.',
+  'delveUi.descent.omen.omen_heavy_hands.name': 'Тяжёлые руки',
+  'delveUi.descent.omen.omen_rusted_mail.desc':
+    'Ваша броня снижена на 30%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день).',
+  'delveUi.descent.omen.omen_rusted_mail.name': 'Ржавая кольчуга',
+  'delveUi.descent.omen.omen_snuffed_wick.desc':
+    'Все ваши свечи гаснут. Пока вы не получите новую, следующая смерть завершит спуск для всей группы. Завершите его, чтобы получить 3 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день).',
+  'delveUi.descent.omen.omen_snuffed_wick.name': 'Задутый фитиль',
+  'delveUi.descent.omen.omen_thin_blood.desc':
+    'Ваш максимальный запас здоровья снижен на 15%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день).',
+  'delveUi.descent.omen.omen_thin_blood.name': 'Жидкая кровь',
+  'delveUi.descent.omenLabel': 'Знамение',
+  'delveUi.descent.pathAria': 'Карта спуска: ярус {current} из {total}',
+  'delveUi.descent.pickPending': 'Ожидает ещё предложений: {count}',
+  'delveUi.descent.pickTier': 'Уровень лампад: {tier}',
+  'delveUi.descent.pickTitle': 'Зажгите лампаду',
+  'delveUi.descent.rekindle': 'Разжечь вновь',
+  'delveUi.descent.rekindleAria':
+    'Разжечь вновь: заменить эти три лампады тремя новыми (осталось на этот спуск: {count})',
+  'delveUi.descent.resonance.ember.desc':
+    'Ваши критические удары наносят дополнительно 10% от обычного удара: с 200% до 210% для атак и способностей и со 150% до 160% для заклинаний.',
+  'delveUi.descent.resonance.ember.name': 'Созвучие Жара',
+  'delveUi.descent.resonance.grace.desc':
+    'Ваши исцеляющие заклинания восполняют на 5% больше здоровья, а зачистка боевого яруса восстанавливает 25% максимального запаса здоровья и маны.',
+  'delveUi.descent.resonance.grace.name': 'Созвучие Благодати',
+  'delveUi.descent.resonance.ward.desc':
+    'Максимальный запас здоровья повышается на 5%, и вы получаете свечу (не более 2).',
+  'delveUi.descent.resonance.ward.name': 'Созвучие Оберега',
+  'delveUi.descent.resonanceLabel': 'Созвучие',
+  'delveUi.descent.rest.desc':
+    'Восстановите здоровье и ману, а если все ваши свечи погасли, зажгите одну заново.',
+  'delveUi.descent.rest.name': 'Отдых',
+  'delveUi.descent.shrineCardAria': '{name}. {description}',
+  'delveUi.descent.shrineName': 'Придорожное святилище',
+  'delveUi.descent.shrineSub':
+    'Отдохните или примите знамение ради более богатой награды в финале.',
+  'delveUi.descent.shrineTitle': 'Придорожное святилище',
+  'delveUi.descent.tier.beeswax': 'Восковая',
+  'delveUi.descent.tier.hallowed': 'Освящённая',
+  'delveUi.descent.tier.tallow': 'Сальная',
+  'delveUi.descent.title': 'Спуск',
+  'delveUi.descent.unlock.candlewatch.desc':
+    'Завершите 5 спусков: каждый спуск начинается с выбора сальной лампады.',
+  'delveUi.descent.unlock.candlewatch.name': 'Свечной дозор',
+  'delveUi.descent.unlock.first_light.desc':
+    'Завершите спуск: святилище предлагает знамения, проклятия, которые окупаются в финале.',
+  'delveUi.descent.unlock.first_light.name': 'Первый свет',
+  'delveUi.descent.unlock.hallowed_ground.desc':
+    'Завершите героический спуск: «Десятина жара» и «Последний свет» пополняют освящённые лампады.',
+  'delveUi.descent.unlock.hallowed_ground.name': 'Освящённая земля',
+  'delveUi.descent.unlock.kindling.desc':
+    'Зачистите ярус элиты: раз за спуск можно разжечь выбор лампад вновь и получить три новых варианта.',
+  'delveUi.descent.unlock.kindling.name': 'Растопка',
+  'delveUi.descent.votive.vot_bright_brand.desc':
+    'Ваши физические способности наносят на 10% больше урона, а шанс критического удара повышается на 2%.',
+  'delveUi.descent.votive.vot_bright_brand.name': 'Сияющий клинок',
+  'delveUi.descent.votive.vot_bright_psalm.desc':
+    'Ваши заклинания наносят на 10% больше урона, а шанс критического удара повышается на 2%.',
+  'delveUi.descent.votive.vot_bright_psalm.name': 'Сияющий псалом',
+  'delveUi.descent.votive.vot_ember_tithe.desc':
+    'Вы исцеляетесь на 6% от урона, который вы и ваш питомец наносите врагам на спуске.',
+  'delveUi.descent.votive.vot_ember_tithe.name': 'Десятина жара',
+  'delveUi.descent.votive.vot_gilded_wick.desc':
+    'Завершите этот спуск, чтобы получить 1 дополнительную Метку Вылазок (в пределах трёх полных прохождений в день).',
+  'delveUi.descent.votive.vot_gilded_wick.name': 'Позолоченный фитиль',
+  'delveUi.descent.votive.vot_golden_censer.desc':
+    'Завершите этот спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день) и вдвое больше меди в финале.',
+  'delveUi.descent.votive.vot_golden_censer.name': 'Золотое кадило',
+  'delveUi.descent.votive.vot_iron_wick.desc': 'Броня повышается на 12%.',
+  'delveUi.descent.votive.vot_iron_wick.name': 'Железный фитиль',
+  'delveUi.descent.votive.vot_keen_flame.desc': 'Шанс критического удара повышается на 3%.',
+  'delveUi.descent.votive.vot_keen_flame.name': 'Острое пламя',
+  'delveUi.descent.votive.vot_kindled_verse.desc': 'Ваши заклинания наносят на 6% больше урона.',
+  'delveUi.descent.votive.vot_kindled_verse.name': 'Зажжённый стих',
+  'delveUi.descent.votive.vot_last_light.desc':
+    'Вы получаете свечу (не более 2), а подъём благодаря свече восстанавливает здоровье и ману полностью, а не наполовину.',
+  'delveUi.descent.votive.vot_last_light.name': 'Последний свет',
+  'delveUi.descent.votive.vot_mending_wax.desc':
+    'Зачистка боевого яруса восстанавливает 20% максимального запаса здоровья и маны.',
+  'delveUi.descent.votive.vot_mending_wax.name': 'Целебный воск',
+  'delveUi.descent.votive.vot_pyre_heart.desc':
+    'Ваши способности и заклинания наносят на 12% больше урона.',
+  'delveUi.descent.votive.vot_pyre_heart.name': 'Сердце костра',
+  'delveUi.descent.votive.vot_relit_wick.desc':
+    'Выносливость повышается на 10%, а зачистка боевого яруса восстанавливает 10% максимального запаса здоровья и маны.',
+  'delveUi.descent.votive.vot_relit_wick.name': 'Вновь зажжённый фитиль',
+  'delveUi.descent.votive.vot_sanctified_wax.desc':
+    'Ваши исцеляющие заклинания восполняют на 10% больше здоровья, а зачистка боевого яруса восстанавливает 35% максимального запаса здоровья и маны.',
+  'delveUi.descent.votive.vot_sanctified_wax.name': 'Священный воск',
+  'delveUi.descent.votive.vot_searing_wick.desc':
+    'Ваши критические удары наносят дополнительно 15% от обычного удара: с 200% до 215% для атак и способностей и со 150% до 165% для заклинаний.',
+  'delveUi.descent.votive.vot_searing_wick.name': 'Палящий фитиль',
+  'delveUi.descent.votive.vot_soft_glow.desc':
+    'Ваши исцеляющие заклинания восполняют на 8% больше здоровья.',
+  'delveUi.descent.votive.vot_soft_glow.name': 'Мягкое сияние',
+  'delveUi.descent.votive.vot_spare_candle.desc':
+    'Вы получаете свечу (можно иметь не более 2). Свеча позволяет снова подняться после смерти.',
+  'delveUi.descent.votive.vot_spare_candle.name': 'Запасная свеча',
+  'delveUi.descent.votive.vot_steady_flame.desc': 'Шанс уклонения повышается на 3%.',
+  'delveUi.descent.votive.vot_steady_flame.name': 'Ровное пламя',
+  'delveUi.descent.votive.vot_tallow_skin.desc': 'Максимальный запас здоровья повышается на 6%.',
+  'delveUi.descent.votive.vot_tallow_skin.name': 'Сальная кожа',
+  'delveUi.descent.votive.vot_unguttering_flame.desc':
+    'Максимальный запас здоровья повышается на 15%, а шанс уклонения на 4%.',
+  'delveUi.descent.votive.vot_unguttering_flame.name': 'Негаснущее пламя',
+  'delveUi.descent.votive.vot_warded_vigil.desc':
+    'Максимальный запас здоровья и броня повышаются на 10%.',
+  'delveUi.descent.votive.vot_warded_vigil.name': 'Бдение под оберегом',
+  'delveUi.descent.votive.vot_warm_hands.desc':
+    'Ваши исцеляющие заклинания восполняют на 15% больше здоровья, а максимальный запас маны повышается на 10%.',
+  'delveUi.descent.votive.vot_warm_hands.name': 'Тёплые руки',
+  'delveUi.descent.votive.vot_whetted_wick.desc':
+    'Ваши физические способности наносят на 6% больше урона.',
+  'delveUi.descent.votive.vot_whetted_wick.name': 'Отточенный фитиль',
+  'delveUi.descent.votivesLabel': 'Лампады',
+  'delveUi.descent.vow.ember': 'Жар',
+  'delveUi.descent.vow.grace': 'Благодать',
+  'delveUi.descent.vow.ward': 'Оберег',
+  'delveUi.objective.shrine': 'Преклоните колени у придорожного святилища, затем идите дальше',
+  'entities.mobs.litany_drowned_precentor.name': 'Утопший регент хора',
+  'entities.mobs.litany_silt_colossus.name': 'Илистый колосс',
+  'entities.mobs.reliquary_gravecall_hierophant.name': 'Иерофант могильного зова',
+  'entities.mobs.reliquary_ossuary_castellan.name': 'Кастелян костницы',
+  'guide.delvesPage.candlesBody':
+    'Вы берёте с собой вниз свечу. Падёте, и она догорит, чтобы вернуть вас к началу комнаты; падёте снова, когда свечей не останется, и спуск окончен. Некоторые лампады дают ещё одну свечу, а святилище на полпути позволяет отдохнуть и зажечь свечу заново, если все ваши погасли. Опытные искатели находят в этом святилище и знамения: проклятия, которые усложняют остаток пути в обмен на более богатую награду в финале, если вы доживёте до неё.',
+  'guide.delvesPage.candlesHeading': 'Свечи, святилище и знамения',
+  'guide.delvesPage.descentBody':
+    'Каждый раз вас ждёт новый спуск, выстроенный заново: несколько боёв, элита, преграждающая путь на первой трети пути, тихое святилище, где можно перевести дух, и страж на самом дне. Комнаты, враги в них и порядок, в котором они идут, меняются от раза к разу, и чем глубже вы спускаетесь, тем яростнее сопротивляется вылазка.',
+  'guide.delvesPage.descentHeading': 'Спуск',
+  'guide.delvesPage.floorKind.combat': 'Бой',
+  'guide.delvesPage.floorKind.elite': 'Элита',
+  'guide.delvesPage.floorKind.finale': 'Страж',
+  'guide.delvesPage.floorKind.shrine': 'Святилище',
+  'guide.delvesPage.floorsFmt': 'Сложность «{tier}»: {floors}',
+  'guide.delvesPage.floorsLabel': 'Спуск',
+  'guide.delvesPage.keepBody':
+    'Каждая зачищенная комната сразу приносит немного опыта и монет, а элита откладывает для вас Метки Вылазок, так что даже рано оборвавшийся спуск не бывает напрасным. Страж и добыча за ним достаются тем, кто дойдёт до конца. Чем глубже вы спускаетесь и чем больше спусков завершаете, тем больше возможностей даёт хранитель: шанс разжечь выбор лампад вновь, знамения в святилище, лампаду перед первым боем и более редкие лампады в самых глубоких предложениях.',
+  'guide.delvesPage.keepHeading': 'Что остаётся у вас',
+  'guide.delvesPage.votivesBody':
+    'Каждый выигранный бой позволяет зажечь лампаду: выберите одно из трёх благословений, которое действует, пока вы не выберетесь наверх. Лампады принадлежат трём обетам: Жар, чтобы бить сильнее, Оберег, чтобы выжить, и Благодать для исцеления и удачи. Три лампады одного обета пробуждают его Созвучие, дополнительный бонус сверху. Ни один спуск не повторяет выбор другого, поэтому и сборки никогда не совпадают.',
+  'guide.delvesPage.votivesHeading': 'Лампады',
+  'sim.delve.noRekindle': 'На этом спуске вы больше не можете разжечь выбор вновь.',
+  'sim.delve.noVotive': 'Сейчас вам не из чего выбрать лампаду.',
+  'sim.delve.objectiveShrine': 'Преклоните колени у святилища.',
+  'sim.delve.shrineEmpty': 'Святилищу нечего вам предложить.',
+  'sim.delve.shrineNotOnOffer': 'Святилище этого не предлагает.',
+  'sim.delve.shrineUsed': 'Вы уже преклоняли колени у этого святилища.',
+  'sim.delve.votiveNotOnOffer': 'Эта лампада сейчас не предлагается.',
 };

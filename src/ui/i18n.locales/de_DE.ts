@@ -11442,7 +11442,7 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talente',
   'guide.controls.targetFriendly': 'Nächstes freundliches Ziel anvisieren',
   'guide.delvesPage.affixesBody':
-    'Schwerere Läufe würfeln einen Modifikator aus, der den Abstieg verändert, von ruhelosen Toten über schlechte Luft bis zu brüchigem Dachwerk. Sie erhöhen Gefahr und Belohnung zugleich. Jeder Tiefgang greift auf die Modifikatoren zurück, die zu seinem Thema passen; über das ganze Reich hinweg sieht der Vorrat so aus:',
+    'Laufmodifikatoren erwachen, je tiefer der Abstieg führt: Die schwerere Stufe beginnt mit einem, und jeder Abstieg erhält einen weiteren, sobald seine Elite fällt. Jeder verändert, wie sich der Rest des Laufs spielt, von ruhelosen Toten über schlechte Luft bis zu steigendem Wasser. Jeder Tiefgang greift auf die Modifikatoren zurück, die zu seinem Thema passen; über das ganze Reich hinweg sieht der Vorrat so aus:',
   'guide.delvesPage.affixesHeading': 'Laufmodifikatoren',
   'guide.delvesPage.affixesLabel': 'Mögliche Modifikatoren',
   'guide.delvesPage.companionBody':

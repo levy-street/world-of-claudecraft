@@ -11,6 +11,7 @@ import { STATIONS } from '../src/sim/content/professions';
 import { ALL_RECIPES, recipeById } from '../src/sim/content/recipes';
 import { WORLD_QUESTS } from '../src/sim/content/world_quests';
 import { BUILTIN_WORLD, DELVES, ITEMS, NPCS, QUESTS } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { EMISSARY_CACHE_ITEM_ID, emissaryCachePoolForClass } from '../src/sim/emissary_cache';
 import { grantFreshLoot, rollFreshLootQualities } from '../src/sim/loot/fresh_quality_grant';
 import { isEligibleLootQualityItem, type LootQualityDescriptor } from '../src/sim/loot_quality';
@@ -511,8 +512,7 @@ describe('delve chest collect', () => {
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(pid)!;
     run.bountiful = false;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric')!;
     (sim as any).dealDamage(sim.player, boss, boss.maxHp + 1, false, 'physical', null, 'hit', true);

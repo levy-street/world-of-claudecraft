@@ -10488,6 +10488,22 @@ export const de_DE: EnTranslations = {
       "companionLabel": "Gefährtin",
       "companionFmt": "{name}, {role}",
       "tiersLabel": "Schwierigkeiten",
+      "floorsLabel": "Descent",
+      "floorsFmt": "{tier}: {floors}",
+      "floorKind": {
+        "combat": "Fight",
+        "elite": "Elite",
+        "shrine": "Shrine",
+        "finale": "Guardian"
+      },
+      "descentHeading": "The descent",
+      "descentBody": "Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.",
+      "votivesHeading": "Votives",
+      "votivesBody": "Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
+      "candlesHeading": "Candles, the shrine and Omens",
+      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
+      "keepHeading": "What you keep",
+      "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.",
       "affixesLabel": "Mögliche Modifikatoren",
       "whatHeading": "Was ein Tiefgang ist",
       "whatBody": "Ein Tiefgang ist ein kleiner instanzierter Dungeon, der nur für dich und höchstens einen Verbündeten erstellt wird, eine private Kopie, in der dich niemand stören kann. Du startest ihn an einer Tafel, die ein Tiefgang-Hüter draußen in der Welt verwaltet, lässt dich hinab, kämpfst dich durch eine Handvoll Räume und schließt mit einem einzelnen Wächter ab. Was hinter diesem Wächter wartet, ist von Tiefgang zu Tiefgang verschieden: Der eine versiegelt seine Beute hinter einem Schloss, der andere verlangt einen Ritus von dir. Läufe sind schnell und auf Wiederholung ausgelegt, daher ist ein Tiefgang ein verlässliches Stück Fortschritt, wann immer die offene Welt versiegt.",
@@ -10500,7 +10516,7 @@ export const de_DE: EnTranslations = {
       "tiersHeading": "Schwierigkeit",
       "tiersBody": "Ein Tiefgang bietet mehr als eine Schwierigkeit. Die höhere macht die Gegner stärker und mischt einen Laufmodifikator hinein und zahlt dafür mehr aus. Sie verlangt außerdem, dass du ein paar Stufen auf dem Buckel hast, bevor sie dich einlässt.",
       "affixesHeading": "Laufmodifikatoren",
-      "affixesBody": "Schwerere Läufe würfeln einen Modifikator aus, der den Abstieg verändert, von ruhelosen Toten über schlechte Luft bis zu brüchigem Dachwerk. Sie erhöhen Gefahr und Belohnung zugleich. Jeder Tiefgang greift auf die Modifikatoren zurück, die zu seinem Thema passen; über das ganze Reich hinweg sieht der Vorrat so aus:",
+      "affixesBody": "Laufmodifikatoren erwachen, je tiefer der Abstieg führt: Die schwerere Stufe beginnt mit einem, und jeder Abstieg erhält einen weiteren, sobald seine Elite fällt. Jeder verändert, wie sich der Rest des Laufs spielt, von ruhelosen Toten über schlechte Luft bis zu steigendem Wasser. Jeder Tiefgang greift auf die Modifikatoren zurück, die zu seinem Thema passen; über das ganze Reich hinweg sieht der Vorrat so aus:",
       "marksHeading": "Tiefgang-Marken",
       "marksBody": "Tiefgänge zu räumen bringt Tiefgang-Marken ein, eine Währung, die getrennt von deinem Geld gehalten wird. Gib sie beim Hüter aus, um deine Gefährtin zu stärken und Ausrüstung zu ergattern, die du nirgendwo sonst findest.\n\nMarken belohnen die ersten Läufe deines Tages am meisten. Die ersten drei Abschlüsse jeden Tages zahlen voll, danach zahlt ein Tiefgang immer noch, nur weniger verlässlich, wobei die schwerere Stufe sich besser hält als die leichtere. Die Zählung erneuert sich täglich, es besteht also kein Grund, einen Tiefgang in den Boden zu stampfen: Komm morgen wieder, und der gute Satz wartet auf dich.",
       "whereHeading": "Wo du einen findest",
@@ -14652,6 +14668,13 @@ export const de_DE: EnTranslations = {
       "moduleEnter": "{name}: {objective}",
       "objectiveClearRoom": "Den Raum räumen.",
       "objectiveDefeatBoss": "Den Boss erschlagen.",
+      "objectiveShrine": "Kneel at the shrine.",
+      "noVotive": "You have no Votive to choose right now.",
+      "votiveNotOnOffer": "That Votive is not on offer.",
+      "noRekindle": "You cannot Rekindle again this descent.",
+      "shrineUsed": "You have already knelt at this shrine.",
+      "shrineEmpty": "The shrine has nothing to offer you.",
+      "shrineNotOnOffer": "That is not on offer at the shrine.",
       "tombstoneHint": "Ein Grabstein-Durchgang öffnet sich nach Norden, wenn der Raum geräumt ist.",
       "tombstoneOpen": "Ein versiegelter Grabstein-Durchgang schiebt sich knirschend nach Norden auf. Geh hinein, um fortzufahren.",
       "tombstoneInto": "Du schreitest durch den Grabstein nach {name}.",
@@ -14868,7 +14891,8 @@ export const de_DE: EnTranslations = {
     "objective": {
       "kill_boss": "{boss} erschlagen",
       "recover_artifact": "Bestattungsverzeichnis bergen",
-      "clear_room": "Den Raum räumen"
+      "clear_room": "Den Raum räumen",
+      "shrine": "Kneel at the Wayside Shrine, then go on"
     },
     "summary": {
       "title": "Tiefgang abgeschlossen",
@@ -14880,6 +14904,230 @@ export const de_DE: EnTranslations = {
     },
     "run": {
       "failed": "Der Tiefgang-Lauf ist gescheitert. Du kehrst zu Bruder Halven zurück."
+    },
+    "descent": {
+      "title": "The Descent",
+      "floorLine": "Floor {current} of {total}: {kind}",
+      "kind": {
+        "combat": "Fight",
+        "elite": "Elite",
+        "shrine": "Shrine",
+        "finale": "Finale"
+      },
+      "next": "Next: {kind}",
+      "pathAria": "Descent map: floor {current} of {total}",
+      "depth": "Enemies here: +{levels} levels, +{pct} health and damage",
+      "affixesPending": "Affixes still to wake: {count}",
+      "candles": "Candles: {count}",
+      "candlesAlly": "{name}: {count} Candles",
+      "candlesTip": "A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.",
+      "eliteMarks": "Banked Marks: {count}",
+      "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them. A wipe or an abandon still pays them within the daily three full clears, but uses one of those three.",
+      "votivesLabel": "Votives",
+      "omenLabel": "Omen",
+      "resonanceLabel": "Resonance",
+      "abandon": "Abandon Descent",
+      "abandonTitle": "Abandon the descent?",
+      "abandonBody": "You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Votives, your Omen and the finale chest are lost.",
+      "abandonConfirm": "Abandon",
+      "abandonCancel": "Keep Going",
+      "pickTitle": "Light a Votive",
+      "pickTier": "{tier} Votives",
+      "pickPending": "{count} more offers waiting",
+      "rekindle": "Rekindle",
+      "later": "Decide Later",
+      "rekindleAria": "Rekindle: replace these three Votives with three new ones ({count} left this descent)",
+      "cardAria": "{name}, {tier} {vow} Votive: {description}",
+      "shrineTitle": "Wayside Shrine",
+      "shrineSub": "Rest, or take an Omen for a richer finish.",
+      "shrineCardAria": "{name}: {description}",
+      "rest": {
+        "name": "Rest",
+        "desc": "Restore your health and mana, and relight a Candle if all of yours have gone out."
+      },
+      "vow": {
+        "ember": "Ember",
+        "ward": "Ward",
+        "grace": "Grace"
+      },
+      "tier": {
+        "tallow": "Tallow",
+        "beeswax": "Beeswax",
+        "hallowed": "Hallowed"
+      },
+      "banner": {
+        "floor": "Floor {current}: {kind}",
+        "offer": "A Votive awaits",
+        "resonance": "{vow} Resonance",
+        "unlock": "Descent unlock: {name}"
+      },
+      "log": {
+        "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
+        "floorClearedElite": "Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.",
+        "affixAdded": "The delve stirs: {affix} wakes.",
+        "candleSelf": "Your Candle gutters out. Candles left: {count}.",
+        "candleAlly": "{name}'s Candle gutters out. Candles left: {count}.",
+        "votiveSelf": "You light {name}.",
+        "votiveAlly": "{player} lights {name}.",
+        "resonanceSelf": "Your {vow} Resonance wakes: {description}",
+        "resonanceAlly": "{player}'s {vow} Resonance wakes.",
+        "restSelf": "You rest at the shrine.",
+        "restAlly": "{player} rests at the shrine.",
+        "omenSelf": "You accept an Omen: {name}.",
+        "omenAlly": "{player} accepts an Omen: {name}.",
+        "unlock": "Descent unlock earned: {name}. {description}",
+        "settled": "{count} banked Delve Marks paid.",
+        "failedOn": "The descent ends on floor {current} of {total}."
+      },
+      "board": {
+        "schedule": "{count} floors: {kinds}",
+        "deepest": "Deepest descent: {count} floors",
+        "deepestNone": "You have not descended yet.",
+        "unlocksTitle": "Descent Unlocks",
+        "unlockLocked": "Locked",
+        "unlockEarned": "Earned"
+      },
+      "votive": {
+        "vot_whetted_wick": {
+          "name": "Whetted Wick",
+          "desc": "Your physical abilities deal 6% more damage."
+        },
+        "vot_kindled_verse": {
+          "name": "Kindled Verse",
+          "desc": "Your spells deal 6% more damage."
+        },
+        "vot_keen_flame": {
+          "name": "Keen Flame",
+          "desc": "Gain 3% critical strike chance."
+        },
+        "vot_bright_brand": {
+          "name": "Bright Brand",
+          "desc": "Your physical abilities deal 10% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_bright_psalm": {
+          "name": "Bright Psalm",
+          "desc": "Your spells deal 10% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_searing_wick": {
+          "name": "Searing Wick",
+          "desc": "Your critical strikes deal an extra 15% of a normal hit: from 200% to 215% for attacks and abilities, and from 150% to 165% for spells."
+        },
+        "vot_pyre_heart": {
+          "name": "Pyre Heart",
+          "desc": "Your abilities and spells deal 12% more damage."
+        },
+        "vot_ember_tithe": {
+          "name": "Ember Tithe",
+          "desc": "Heal for 6% of the damage you and your pet deal to enemies in the descent."
+        },
+        "vot_tallow_skin": {
+          "name": "Tallow Skin",
+          "desc": "Gain 6% maximum health."
+        },
+        "vot_iron_wick": {
+          "name": "Iron Wick",
+          "desc": "Gain 12% armor."
+        },
+        "vot_steady_flame": {
+          "name": "Steady Flame",
+          "desc": "Gain 3% dodge chance."
+        },
+        "vot_warded_vigil": {
+          "name": "Warded Vigil",
+          "desc": "Gain 10% maximum health and 10% armor."
+        },
+        "vot_spare_candle": {
+          "name": "Spare Candle",
+          "desc": "Gain a Candle (you can hold 2 at most). A Candle lets you rise again after a death."
+        },
+        "vot_unguttering_flame": {
+          "name": "Unguttering Flame",
+          "desc": "Gain 15% maximum health and 4% dodge chance."
+        },
+        "vot_last_light": {
+          "name": "Last Light",
+          "desc": "Gain a Candle (2 at most), and rising from a Candle restores your full health and mana instead of half."
+        },
+        "vot_mending_wax": {
+          "name": "Mending Wax",
+          "desc": "Clearing a fight floor restores 20% of your maximum health and mana."
+        },
+        "vot_soft_glow": {
+          "name": "Soft Glow",
+          "desc": "Your healing spells heal for 8% more."
+        },
+        "vot_gilded_wick": {
+          "name": "Gilded Wick",
+          "desc": "Finish this descent to earn 1 extra Delve Mark (within the daily three full clears)."
+        },
+        "vot_warm_hands": {
+          "name": "Warm Hands",
+          "desc": "Your healing spells heal for 15% more, and you gain 10% maximum mana."
+        },
+        "vot_relit_wick": {
+          "name": "Relit Wick",
+          "desc": "Gain 10% stamina, and clearing a fight floor restores 10% of your maximum health and mana."
+        },
+        "vot_sanctified_wax": {
+          "name": "Sanctified Wax",
+          "desc": "Your healing spells heal for 10% more, and clearing a fight floor restores 35% of your maximum health and mana."
+        },
+        "vot_golden_censer": {
+          "name": "Golden Censer",
+          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double the copper from the finish."
+        }
+      },
+      "resonance": {
+        "ember": {
+          "name": "Ember Resonance",
+          "desc": "Your critical strikes deal an extra 10% of a normal hit: from 200% to 210% for attacks and abilities, and from 150% to 160% for spells."
+        },
+        "ward": {
+          "name": "Ward Resonance",
+          "desc": "Gain 5% maximum health and a Candle (2 at most)."
+        },
+        "grace": {
+          "name": "Grace Resonance",
+          "desc": "Your healing spells heal for 5% more, and clearing a fight floor restores 25% of your maximum health and mana."
+        }
+      },
+      "omen": {
+        "omen_thin_blood": {
+          "name": "Thin Blood",
+          "desc": "You have 15% less maximum health. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+        },
+        "omen_rusted_mail": {
+          "name": "Rusted Mail",
+          "desc": "You have 30% less armor. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+        },
+        "omen_heavy_hands": {
+          "name": "Heavy Hands",
+          "desc": "Your abilities, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP."
+        },
+        "omen_snuffed_wick": {
+          "name": "Snuffed Wick",
+          "desc": "Every Candle you hold goes out. Until you gain another, your next death ends the descent for your whole party. Finish it for 3 extra Delve Marks (within the daily three full clears)."
+        }
+      },
+      "unlock": {
+        "kindling": {
+          "name": "Kindling",
+          "desc": "Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices."
+        },
+        "first_light": {
+          "name": "First Light",
+          "desc": "Finish a descent: the shrine offers Omens, curses that pay out at the finish."
+        },
+        "candlewatch": {
+          "name": "Candlewatch",
+          "desc": "Finish 5 descents: begin every descent with a Tallow Votive offer."
+        },
+        "hallowed_ground": {
+          "name": "Hallowed Ground",
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Hallowed Votives."
+        }
+      },
+      "shrineName": "Wayside Shrine"
     },
     "npc": {
       "halven": {
@@ -25993,6 +26241,12 @@ export const de_DE: EnTranslations = {
       "reliquary_saintless_effigy": {
         "name": "Heiligenloses Abbild"
       },
+      "reliquary_ossuary_castellan": {
+        "name": "Ossuary Castellan"
+      },
+      "reliquary_gravecall_hierophant": {
+        "name": "Gravecall Hierophant"
+      },
       "deacon_varric": {
         "name": "Diakon Vandric"
       },
@@ -26037,6 +26291,12 @@ export const de_DE: EnTranslations = {
       },
       "choir_thrall": {
         "name": "Moorknecht"
+      },
+      "litany_silt_colossus": {
+        "name": "Silt Colossus"
+      },
+      "litany_drowned_precentor": {
+        "name": "Drowned Precentor"
       },
       "sister_nhalia_drowned_canticle": {
         "name": "Schwester Nhalia, die Ertrunkene Hymne"

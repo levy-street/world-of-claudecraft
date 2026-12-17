@@ -1,0 +1,208 @@
+// The HUD's delve event presentation, MOVED out of src/ui/hud.ts's event switch
+// under the monolith ratchet (the lockpick, rite, chest, completion, companion
+// and lore cases verbatim; `this.X` became a port callback), plus the roguelike
+// descent's events (docs/prd/delves-roguelike.md), whose strings come from the
+// pure descent_view.ts core. No DOM and no browser globals here: every effect
+// goes through the narrow port the Hud hands in.
+
+import type { StepResult } from '../../../sim/lockpick';
+import type { SimEvent } from '../../../sim/types';
+import { type TranslationKey, t } from '../../i18n';
+import { descentEventLine } from './descent_view';
+
+/** Log tones, supplied by the Hud from its HUD_LOG palette. */
+export interface DelveEventTones {
+  lockYield: string;
+  companion: string;
+  lore: string;
+  gain: string;
+  info: string;
+  warn: string;
+  loss: string;
+}
+
+export interface DelveEventPort {
+  /** The local player's entity id and name. */
+  playerId(): number;
+  playerName(): string;
+  /** Any entity's display name (an ally in the descent). */
+  entityName(entityId: number): string;
+  affixName(affixId: string): string;
+  companionEntityId(): number | null;
+  tones: DelveEventTones;
+  log(text: string, color: string): void;
+  combatLog(text: string, color: string): void;
+  banner(text: string): void;
+  chatBubble(entityId: number, text: string): void;
+  playUi(cue: string): void;
+  /** A short celebratory chime (a Votive or Resonance), and the soft death toll. */
+  chime(): void;
+  toll(): void;
+  random(): number;
+  openLockpickAnte(objectId: number, bountiful: boolean): void;
+  openLockpickBoard(): void;
+  lockpickStep(result: StepResult): void;
+  endLockpick(
+    outcome: Extract<SimEvent, { type: 'lockpickEnd' }>['outcome'],
+    tier: Extract<SimEvent, { type: 'lockpickEnd' }>['lootTier'],
+    sessionId: string,
+  ): void;
+  openRitePanel(): void;
+  closeRitePanel(restoreFocus: boolean): void;
+  openDelveLoot(chestId: number, items: { itemId: string; count: number }[]): void;
+}
+
+const KNOWN_BARKS = [
+  'run_start',
+  'combat_start',
+  'low_hp',
+  'trap_spotted',
+  'boss_pull',
+  'ally_revive',
+  'completion',
+];
+
+export class DelveEventRouter {
+  /** The last 'advanced' lockpick cue, so two steps in a row never repeat it. */
+  private lpAdvancedLast = -1;
+
+  constructor(private readonly port: DelveEventPort) {}
+
+  /** Present one event; true when it was a delve event (the Hud skips its switch). */
+  handle(ev: SimEvent): boolean {
+    const port = this.port;
+    switch (ev.type) {
+      case 'lockpickOffer':
+        port.openLockpickAnte(ev.objectId, ev.bountiful);
+        return true;
+      case 'lockpickSession':
+        port.openLockpickBoard();
+        port.playUi('lockpick_begin');
+        return true;
+      case 'lockpickStep':
+        port.lockpickStep(ev.result);
+        this.lockpickStepCue(ev.result);
+        return true;
+      case 'lockpickEnd':
+        port.endLockpick(ev.outcome, ev.lootTier, ev.sessionId);
+        if (ev.outcome === 'success') port.playUi('lockpick_end');
+        return true;
+      case 'lockpickBonus': {
+        const tier =
+          ev.tier === 'premium'
+            ? t('sim.lockpick.tierPremium')
+            : ev.tier === 'medium'
+              ? t('sim.lockpick.tierMedium')
+              : t('sim.lockpick.tierLow');
+        port.combatLog(t('sim.lockpick.lockYields', { tier }), port.tones.lockYield);
+        port.playUi('lockpick_bonus');
+        return true;
+      }
+      case 'delveRiteChoosePrompt':
+        port.openRitePanel();
+        return true;
+      case 'delveRitePulse':
+        // The chosen sequence is playing; the difficulty popup is no longer needed.
+        port.closeRitePanel(false);
+        return true;
+      case 'delveChestLoot':
+        port.openDelveLoot(ev.chestId, ev.items);
+        return true;
+      case 'delveComplete':
+        port.banner(t('delveUi.summary.title'));
+        return true;
+      case 'delveFailed':
+        port.banner(t('delveUi.run.failed'));
+        this.descentLine(ev);
+        return true;
+      case 'companionBark':
+        this.companionBark(ev);
+        return true;
+      case 'delveLoreUnlock': {
+        const title = t(`delveUi.lore.${ev.loreId}` as TranslationKey);
+        port.combatLog(t('delveUi.summary.loreUnlock', { title }), port.tones.lore);
+        return true;
+      }
+      case 'delveFloorCleared':
+      case 'delveFloorEntered':
+      case 'delveVotiveOffer':
+      case 'delveAffixAdded':
+      case 'delveShrineChosen':
+      case 'delveUnlock':
+      case 'delveSettled':
+        this.descentLine(ev);
+        return true;
+      case 'delveVotiveChosen':
+      case 'delveResonance':
+        if (ev.playerId === port.playerId()) port.chime();
+        this.descentLine(ev);
+        return true;
+      case 'delveCandleSpent':
+        if (ev.playerId === port.playerId()) port.toll();
+        this.descentLine(ev);
+        return true;
+      case 'delveShrineOffer':
+        // The picker paints from the snapshot (descent_view.ts); nothing to log.
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  private descentLine(ev: SimEvent): void {
+    const port = this.port;
+    const line = descentEventLine(ev, {
+      me: port.playerId(),
+      playerName: (id) => port.entityName(id),
+      affixName: (id) => port.affixName(id),
+    });
+    if (!line) return;
+    if (line.text) port.log(line.text, port.tones[line.tone]);
+    if (line.banner) port.banner(line.banner);
+  }
+
+  private lockpickStepCue(result: StepResult): void {
+    switch (result) {
+      case 'advanced': {
+        let pick = Math.floor(this.port.random() * 4);
+        if (pick === this.lpAdvancedLast) pick = (pick + 1) % 4;
+        this.lpAdvancedLast = pick;
+        this.port.playUi(`lockpick_advanced_${pick + 1}`);
+        break;
+      }
+      case 'slip':
+      case 'bind':
+      case 'trap':
+      case 'retry':
+      case 'success':
+      case 'fail':
+        this.port.playUi(`lockpick_${result}`);
+        break;
+      case 'pageCleared':
+        this.port.playUi('lockpick_page_cleared');
+        break;
+    }
+  }
+
+  private companionBark(ev: Extract<SimEvent, { type: 'companionBark' }>): void {
+    // The companion's voice line: overhead bubble over her (when on-screen),
+    // plus an attributed combat-log line so it is never missed off-screen.
+    if (!KNOWN_BARKS.includes(ev.barkId)) return;
+    // The event carries the speaker: companionState can be momentarily null
+    // online (event/snapshot ordering), which used to fall back to Tessa's name
+    // and lines during an Edda run.
+    const companionKey = ev.companionId === 'companion_edda' ? 'edda' : 'tessa';
+    const line = t(`delveUi.companion.${companionKey}.${ev.barkId}` as TranslationKey, {
+      playerName: this.port.playerName(),
+    });
+    const companionId = this.port.companionEntityId();
+    if (companionId !== null) this.port.chatBubble(companionId, line);
+    this.port.combatLog(
+      t('delveUi.companion.barkLine', {
+        name: t(`delveUi.board.companion.${companionKey}` as TranslationKey),
+        line,
+      }),
+      this.port.tones.companion,
+    );
+  }
+}

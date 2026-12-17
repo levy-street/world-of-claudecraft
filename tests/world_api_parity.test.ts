@@ -458,6 +458,11 @@ export const IWORLD_MEMBERS = [
   { name: 'delveMarks', kind: 'data' },
   { name: 'companionUpgrades', kind: 'data' },
   { name: 'delveDaily', kind: 'data' },
+  { name: 'delveVotivePick', kind: 'method' },
+  { name: 'delveVotiveReroll', kind: 'method' },
+  { name: 'delveShrineChoose', kind: 'method' },
+  { name: 'delveDeepest', kind: 'data' },
+  { name: 'delveUnlocks', kind: 'data' },
   { name: 'professionsState', kind: 'data' },
   { name: 'stationPlacements', kind: 'data' },
   { name: 'craftingIdentity', kind: 'data' },
@@ -1031,9 +1036,12 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
-    expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    // Plus the roguelike descent (docs/prd/delves-roguelike.md): delveDeepest and
+    // delveUnlocks (data), delveVotivePick, delveVotiveReroll and
+    // delveShrineChoose (methods): 476/142/334.
+    expect(IWORLD_MEMBERS.length).toBe(476);
+    expect(DATA_MEMBERS.length).toBe(142);
+    expect(METHOD_MEMBERS.length).toBe(334);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1168,11 +1176,16 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'deliverCommissionOrder',
       'delveBuyShopItem',
       'delveDaily',
+      'delveDeepest',
       'delveInteract',
       'delveMarks',
       'delveRiteChoose',
       'delveRun',
       'delveShopOffers',
+      'delveShrineChoose',
+      'delveUnlocks',
+      'delveVotivePick',
+      'delveVotiveReroll',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -1567,8 +1580,10 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'deedStats',
       'deedsEarned',
       'delveDaily',
+      'delveDeepest',
       'delveMarks',
       'delveRun',
+      'delveUnlocks',
       'duelInfo',
       'dungeonFinderBoard',
       'dungeonFinderInfo',
@@ -1745,6 +1760,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveInteract',
       'delveRiteChoose',
       'delveShopOffers',
+      'delveShrineChoose',
+      'delveVotivePick',
+      'delveVotiveReroll',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -2545,6 +2563,11 @@ const FACET_DELVES = [
   'delveMarks',
   'companionUpgrades',
   'delveDaily',
+  'delveVotivePick',
+  'delveVotiveReroll',
+  'delveShrineChoose',
+  'delveDeepest',
+  'delveUnlocks',
 ] as const satisfies readonly (keyof IWorldDelves)[];
 type _ExhaustDelves = AssertNever<Exclude<keyof IWorldDelves, (typeof FACET_DELVES)[number]>>;
 
@@ -2886,9 +2909,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // the dungeon objectives tracker's dungeonRun (one data member); the tavern
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
-    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), and the
+    // roguelike descent's two data members and three methods.
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(476);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(476);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

@@ -10,9 +10,10 @@ import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { QUALITY_COLOR } from '../../icons';
 import type { PainterHostPresentation } from '../../painter_host';
 import { svgIcon } from '../../ui_icons';
+import { descentDeepestLine, descentScheduleLine, descentUnlockViews } from './descent_view';
 
 type DelveTier = 'normal' | 'heroic';
-type DelveBoardTab = 'delve' | 'shop';
+type DelveBoardTab = 'delve' | 'shop' | 'unlocks';
 
 export interface DelveBoardControllerDeps {
   element: HTMLElement;
@@ -97,16 +98,18 @@ export class DelveBoardController {
     const tabButton = (id: DelveBoardTab, label: string): string =>
       `<button type="button" class="delve-tab${this.tab === id ? ' active' : ''}" role="tab" aria-selected="${this.tab === id}" data-board-tab="${id}">${esc(label)}</button>`;
     const body =
-      this.tab === 'shop'
-        ? this.shopBodyHtml(delve.id)
-        : this.delveBodyHtml(
-            delve.id,
-            delve.autoCompanionId ?? 'companion_tessa',
-            delveName,
-            normalLabel,
-            heroicLabel,
-            canEnter,
-          );
+      this.tab === 'unlocks'
+        ? this.unlocksBodyHtml()
+        : this.tab === 'shop'
+          ? this.shopBodyHtml(delve.id)
+          : this.delveBodyHtml(
+              delve.id,
+              delve.autoCompanionId ?? 'companion_tessa',
+              delveName,
+              normalLabel,
+              heroicLabel,
+              canEnter,
+            );
     // A standalone focus-trapped window (open() arms a FocusTrapHandle):
     // announce it as a labeled dialog for the focus contract.
     markDialogRoot(element, { label: t('delveUi.board.title') });
@@ -116,7 +119,7 @@ export class DelveBoardController {
       `<div class="delve-board-meta">${currencyIconHtml('delve_mark')}${esc(t('delveUi.board.marks', { count: marks }))}</div>` +
       `<div class="delve-board-req${world.player.level >= delve.minLevel ? '' : ' req-unmet'}">${esc(t('delveUi.board.minLevel', { level: formatNumber(delve.minLevel, { maximumFractionDigits: 0 }) }))}</div>` +
       `<div class="delve-board-req${partyTooLarge ? ' req-unmet' : ''}">${esc(t('delveUi.board.partyTooLarge', { max: formatNumber(delve.maxPlayers, { maximumFractionDigits: 0 }) }))}</div>` +
-      `<div class="delve-tabs" role="tablist" aria-label="${esc(t('delveUi.board.title'))}">${tabButton('delve', t('delveUi.board.tabDelve'))}${tabButton('shop', t('delveUi.board.tabShop'))}</div>` +
+      `<div class="delve-tabs" role="tablist" aria-label="${esc(t('delveUi.board.title'))}">${tabButton('delve', t('delveUi.board.tabDelve'))}${tabButton('shop', t('delveUi.board.tabShop'))}${tabButton('unlocks', t('delveUi.descent.board.unlocksTitle'))}</div>` +
       `<div class="delve-board-body" role="tabpanel">${body}</div>`;
 
     element.querySelectorAll<HTMLElement>('[data-board-tab]').forEach((button) => {
@@ -181,15 +184,36 @@ export class DelveBoardController {
       })
       .join('');
     const tierLabel = this.selectedTier === 'heroic' ? heroicLabel : normalLabel;
+    const delveDef = DELVES[delveId];
+    const descentHtml = delveDef
+      ? `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
+        `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
+        `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div></div>`
+      : '';
     return (
       `<div class="delve-board-greeting">${esc(t(delveId === 'drowned_litany' ? 'delveUi.npc.halvenMarsh.greeting' : 'delveUi.npc.halven.greeting', { playerName: world.player.name }))}</div>` +
       `<div class="delve-tier-row">${tierRow}</div>` +
+      descentHtml +
       `<div class="delve-companion-row"><div class="delve-companion-label">${esc(t('delveUi.board.companion.pick'))}</div>` +
       `<div class="delve-companion-name">${esc(companionName)} <span class="quest-muted">(${esc(rankLabel)})</span></div>` +
       `<div class="delve-companion-boon quest-muted">${esc(t('delveUi.board.companion.boon'))}</div>` +
       `${companionAction}</div>` +
       `<button type="button" class="btn delve-enter-btn" data-delve-enter aria-label="${esc(t('delveUi.board.enterAria', { delve: delveName, tier: tierLabel }))}"${canEnter ? '' : ' disabled'}>${esc(t('delveUi.board.enter'))}</button>`
     );
+  }
+
+  /** The descent unlock ladder: each rung, what it grants, and whether it is earned. */
+  private unlocksBodyHtml(): string {
+    const world = this.deps.world();
+    const rows = descentUnlockViews(world.delveUnlocks)
+      .map(
+        (rung) =>
+          `<div class="delve-unlock-row${rung.earned ? ' earned' : ''}">` +
+          `<div class="delve-unlock-name">${esc(rung.name)} <span class="ui-chip">${esc(t(rung.earned ? 'delveUi.descent.board.unlockEarned' : 'delveUi.descent.board.unlockLocked'))}</span></div>` +
+          `<div class="quest-muted">${esc(rung.description)}</div></div>`,
+      )
+      .join('');
+    return `<div class="delve-board-greeting">${esc(descentDeepestLine(world.delveDeepest))}</div>${rows}`;
   }
 
   private shopBodyHtml(delveId: string): string {

@@ -82,6 +82,7 @@ export interface GuideFamily { family: string; creatures: GuideCreature[]; }
 
 export interface GuideDelveKeeper { name: string; title: string; }
 export interface GuideDelveCompanion { name: string; role: string; }
+export interface GuideDelveDescent { tier: string; floors: string[]; }
 export interface GuideDelve {
   id: string;
   name: string;
@@ -91,6 +92,7 @@ export interface GuideDelve {
   keeper?: GuideDelveKeeper;
   companion?: GuideDelveCompanion;
   tiers: string[];
+  descent: GuideDelveDescent[];
   affixes: string[];
 }
 
@@ -3549,6 +3551,31 @@ export const GUIDE_DELVES: GuideDelve[] = [
       "Normal",
       "Heroic"
     ],
+    "descent": [
+      {
+        "tier": "Normal",
+        "floors": [
+          "combat",
+          "combat",
+          "elite",
+          "shrine",
+          "combat",
+          "finale"
+        ]
+      },
+      {
+        "tier": "Heroic",
+        "floors": [
+          "combat",
+          "combat",
+          "elite",
+          "combat",
+          "shrine",
+          "combat",
+          "finale"
+        ]
+      }
+    ],
     "affixes": [
       "Restless Graves",
       "Bad Air",
@@ -3575,6 +3602,31 @@ export const GUIDE_DELVES: GuideDelve[] = [
     "tiers": [
       "Normal",
       "Heroic"
+    ],
+    "descent": [
+      {
+        "tier": "Normal",
+        "floors": [
+          "combat",
+          "combat",
+          "elite",
+          "shrine",
+          "combat",
+          "finale"
+        ]
+      },
+      {
+        "tier": "Heroic",
+        "floors": [
+          "combat",
+          "combat",
+          "elite",
+          "combat",
+          "shrine",
+          "combat",
+          "finale"
+        ]
+      }
     ],
     "affixes": [
       "High Water",
@@ -6471,6 +6523,62 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "dlv_elite_castellan",
+    "name": "The Castellan Unseated",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_elite_hierophant",
+    "name": "Gravecall Silenced",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_elite_colossus",
+    "name": "Silt to Silt",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_elite_precentor",
+    "name": "Out of Tune",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_resonance",
+    "name": "Resonant",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_omen_finish",
+    "name": "Ill-Omened, Undeterred",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_heroic_unscathed",
+    "name": "Every Candle Lit",
+    "category": "delve",
+    "renown": 25,
+    "feat": false
+  },
+  {
+    "id": "dlv_descent_ladder",
+    "name": "Keeper of the Descent",
+    "category": "delve",
+    "renown": 25,
+    "feat": false
   }
 ];
 

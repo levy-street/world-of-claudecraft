@@ -1,5 +1,6 @@
 import { litanyModuleHazards } from '../../delve_litany_layout';
 import type { DelveDef, DelveModuleDef } from '../../types';
+import { DESCENT_FLOOR_SCHEDULE } from './escalation';
 
 // =============================================================================
 // The Drowned Litany - Mirefen Marsh delve beneath Fenbridge (delve index 1).
@@ -152,6 +153,7 @@ export const DROWNED_LITANY_MODULES: Record<string, DelveModuleDef> = {
   litany_baptistry: {
     id: 'litany_baptistry',
     interior: 'cave',
+    combatOnly: true,
     layout: 'litany_baptistry',
     length: 110,
     spawnSets: [BAPTISTRY_SPAWNS],
@@ -217,6 +219,8 @@ export const DROWNED_LITANY_DELVE: DelveDef = {
   ],
   moduleCount: [3, 3],
   finaleModuleId: 'litany_apse',
+  floorSchedule: DESCENT_FLOOR_SCHEDULE,
+  elitePool: ['litany_silt_colossus', 'litany_drowned_precentor'],
   bosses: ['sister_nhalia_drowned_canticle'],
   objective: 'kill_boss',
   boardNpcId: 'brother_halven_marsh',

@@ -403,7 +403,9 @@ describe('isHarvestableCorpse', () => {
       'gourdlight_swelling_gourd',
     ])
       expect(untagged).toContain(MOBS[id]);
-    expect(untagged).toHaveLength(304);
+    // Plus the roguelike descent's four elite-floor elites (content/delves/mobs.ts),
+    // untagged like every delve template beside them: 308.
+    expect(untagged).toHaveLength(308);
     for (const m of untagged) expect(isHarvestableCorpse(m.componentTags)).toBe(false);
     // The three literals above are the load-bearing ones; this sum states that
     // they partition MOBS, so a template that fell out of all three would read

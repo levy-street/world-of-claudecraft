@@ -1,5 +1,12 @@
+import type { DescentUnlockId } from '../sim/content/delves/votives';
 import type { Ante, LootTier, PickAction, VisibleCell } from '../sim/lockpick';
-import type { DelveObjectiveState, RiteIntensity } from '../sim/types';
+import type {
+  DelveFloorKind,
+  DelveObjectiveState,
+  DelveVotiveOffer,
+  DelveVow,
+  RiteIntensity,
+} from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
 
 /** Drowned Reliquary Rite progress, surfaced so the HUD can guide the player:
@@ -31,6 +38,35 @@ export interface DelveRunInfo {
   bountiful: boolean;
   /** The Drowned Reliquary Rite finale state, or null while no rite is up. */
   rite: DelveRiteInfo | null;
+  // ---- the roguelike descent (docs/prd/delves-roguelike.md) ----
+  /** The floor the party is on (0-based) and the descent's length. */
+  floorIndex: number;
+  floorCount: number;
+  /** Every floor's kind, in order (the descent map the tracker draws). */
+  floorKinds: DelveFloorKind[];
+  /** The current floor's enemy level bonus and health/damage scale (0.06 = +6%). */
+  levelBonus: number;
+  scalePct: number;
+  /** The elite template this descent's elite floor stages (a preview), or null. */
+  eliteMobId: string | null;
+  /** Planned affixes that have not woken yet (they wake as the descent deepens). */
+  affixesPending: number;
+  /** The viewer's Candles (spare lives) and their party's. */
+  candles: number;
+  party: { playerId: number; candles: number }[];
+  /** The viewer's held Votives, Omen and woken Resonances. */
+  votives: string[];
+  omen: string | null;
+  resonance: DelveVow[];
+  /** The viewer's front Votive offer, how many more are queued, and Rekindles left. */
+  offer: DelveVotiveOffer | null;
+  offersPending: number;
+  rerolls: number;
+  /** The shrine's choices while the viewer kneels at it, and whether it is spent. */
+  shrine: string[] | null;
+  shrineUsed: boolean;
+  /** Delve Marks the elite floor has banked for the viewer, paid at the finish. */
+  eliteMarks: number;
 }
 
 // Render-safe projection of an active lockpicking attempt. Only ever holds cells
@@ -102,4 +138,15 @@ export interface IWorldDelves {
   delveMarks: number;
   companionUpgrades: Record<string, number>;
   delveDaily: DelveDailyInfo;
+  /** The descent: light one Votive from the front offer. */
+  delveVotivePick(votiveId: string): void;
+  /** The descent: Rekindle the front offer (once per descent, after Kindling). */
+  delveVotiveReroll(): void;
+  /** The descent: choose Rest or an Omen at the Wayside Shrine. */
+  delveShrineChoose(choiceId: string): void;
+  /** Most floors the viewer has cleared in one descent (the unlock ladder reads it). */
+  delveDeepest: number;
+  /** The descent unlock rungs the viewer has earned, in ladder order. Both worlds
+   * derive it from the same pure rule (votive_core.ts descentUnlocksFor). */
+  readonly delveUnlocks: DescentUnlockId[];
 }

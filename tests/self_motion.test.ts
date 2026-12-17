@@ -11,6 +11,7 @@ import {
   type Vec3Like,
 } from '../src/render/self_motion';
 import { DELVES, DUNGEON_FLOOR_Y } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import {
   DELVE_DOOR_AISLE_HALF_DEPTH,
   delveDoorClampSolidsFromEntities,
@@ -1643,8 +1644,7 @@ describe('delve prediction (issue #3480)', () => {
     lab.srv.enterDelve('collapsed_reliquary', 'normal', p.id);
     const run = lab.srv.delveRunForPlayer(p.id);
     if (!run) throw new Error('delve run did not spawn');
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (lab.srv as any).spawnDelveModule(run);
     // Freeze every pressure plate pre-triggered: the room's plates sit along
     // the natural walking path to its own door, and a real trigger (the

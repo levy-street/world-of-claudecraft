@@ -2167,6 +2167,53 @@ export function onDelveClearForDeeds(
   }
 }
 
+// ---- The roguelike descent (delves/descent.ts) ----
+
+/** Elite-floor elites, keyed by template id: their floor fell with the player in it. */
+export const DESCENT_ELITE_DEEDS: Record<string, string> = {
+  reliquary_ossuary_castellan: 'dlv_elite_castellan',
+  reliquary_gravecall_hierophant: 'dlv_elite_hierophant',
+  litany_silt_colossus: 'dlv_elite_colossus',
+  litany_drowned_precentor: 'dlv_elite_precentor',
+};
+
+/** A descent's elite floor fell with this player present. */
+export function onDescentEliteClearedForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  eliteMobId: string,
+): void {
+  const deedId = DESCENT_ELITE_DEEDS[eliteMobId];
+  if (deedId) grantDeed(ctx, meta, deedId);
+}
+
+/** A player woke a Resonance (three Votives of one Vow). */
+export function onDescentResonanceForDeeds(ctx: SimContext, meta: PlayerMeta): void {
+  grantDeed(ctx, meta, 'dlv_resonance');
+}
+
+/** A player finished a descent: the Omen finish, and the Heroic no-Candle-lost task. */
+export function onDescentFinishForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  finish: { tierId: string; omen: string | null; candlesSpent: number },
+): void {
+  if (finish.omen) grantDeed(ctx, meta, 'dlv_omen_finish');
+  if (finish.tierId === 'heroic' && finish.candlesSpent === 0) {
+    grantDeed(ctx, meta, 'dlv_heroic_unscathed');
+  }
+}
+
+/** A player's earned descent unlocks changed: the whole-ladder deed. */
+export function onDescentUnlocksForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  earned: number,
+  total: number,
+): void {
+  if (total > 0 && earned >= total) grantDeed(ctx, meta, 'dlv_descent_ladder');
+}
+
 /** A lockpick session ended in success: the premium-ante flawless solve, and
  *  the hidden Bountiful Coffer crack. */
 export function onLockpickSuccessForDeeds(

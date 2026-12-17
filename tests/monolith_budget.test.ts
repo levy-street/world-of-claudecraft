@@ -554,7 +554,9 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve event router
+    // (src/ui/hud/delve/delve_event_router.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    ceiling: 17642,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1318,7 +1320,9 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve run-pool factory
+    // (src/sim/delves/runs.ts createDelveRunPool) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    ceiling: 11407,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {
@@ -1861,7 +1865,9 @@ const MONOLITHS: MonolithRow[] = [
     // Membership boot wiring lives with its service factory.
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 9696,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve command family
+    // (server/delve_commands.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    ceiling: 9638,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {
@@ -2063,7 +2069,9 @@ const MONOLITHS: MonolithRow[] = [
     // LOWERED 5338 -> 5330 at the integration merge of #4525: the reconnect backoff
     // schedule moved into reconnect_policy.ts beside its predicates, paying for the
     // tavern's resting getter and sitOnSeat send. wc -l. Exact count.
-    ceiling: 5330,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the lockpick mirror
+    // (src/net/delve_mirror.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    ceiling: 5287,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {

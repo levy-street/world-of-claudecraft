@@ -2166,6 +2166,28 @@ export const guideStrings = {
     companionLabel: 'Companion',
     companionFmt: '{name}, {role}',
     tiersLabel: 'Difficulties',
+    // The roguelike descent (docs/prd/delves-roguelike.md): the floor shape per
+    // tier on each delve card, then the explainer sections below the cards.
+    floorsLabel: 'Descent',
+    floorsFmt: '{tier}: {floors}',
+    floorKind: {
+      combat: 'Fight',
+      elite: 'Elite',
+      shrine: 'Shrine',
+      finale: 'Guardian',
+    },
+    descentHeading: 'The descent',
+    descentBody:
+      'Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.',
+    votivesHeading: 'Votives',
+    votivesBody:
+      'Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.',
+    candlesHeading: 'Candles, the shrine and Omens',
+    candlesBody:
+      'You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.',
+    keepHeading: 'What you keep',
+    keepBody:
+      'Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.',
     // Deprecated: the run-modifier section renders affixesHeading/affixesBody plus an
     // unlabeled tag row, so this label is referenced nowhere. Kept only so existing locale
     // overlays stay valid; removing it plus its overlay rows is a maintainer chore.
@@ -2187,7 +2209,7 @@ export const guideStrings = {
       'A delve offers more than one difficulty. The higher one makes the enemies stronger and rolls in a run modifier, and pays out more in return. It also asks that you have a few levels under your belt before it will let you in.',
     affixesHeading: 'Run modifiers',
     affixesBody:
-      'Harder runs roll a modifier that changes how the descent plays, from restless dead to foul air to failing roof-work. They raise the danger and the reward together. Each delve draws from the modifiers that suit its theme; across the realm, the pool looks like this:',
+      'Run modifiers wake as a descent deepens: the harder difficulty starts with one, and every descent gains another once its elite falls. Each changes how the rest of the run plays, from restless dead to foul air to rising water. Each delve draws from the modifiers that suit its theme; across the realm, the pool looks like this:',
     marksHeading: 'Delve Marks',
     marksBody:
       'Clearing delves earns Delve Marks, a currency kept apart from your coin. Spend them at the keeper to strengthen your companion and pick up gear you will not find anywhere else.\n\nMarks reward the first runs of your day most. The first three clears each day pay in full, and after that a delve still pays, just less reliably, with the harder tier holding its footing better than the easier one. The count rolls over daily, so there is no need to grind a delve into the ground: come back tomorrow and the good rate is waiting.',

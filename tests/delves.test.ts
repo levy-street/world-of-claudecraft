@@ -27,6 +27,7 @@ import {
   litanyModuleGeometry,
   litanyModuleIsNonRectangular,
 } from '../src/sim/delve_litany_layout';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import {
   BAPTISTRY_EGG_SAC_SPOTS,
   isLitanyPuzzleKind,
@@ -557,8 +558,7 @@ describe('delve interactables and affixes', () => {
     const sim = makeSim();
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const plates = run.objectIds
       .map((id) => ({ id, state: run.objectState[id] }))
@@ -587,8 +587,7 @@ describe('delve interactables and affixes', () => {
     const sim = makeSim();
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric')!;
     boss.inCombat = true;
@@ -614,8 +613,7 @@ describe('delve interactables and affixes', () => {
     const sim = makeSim();
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric')!;
     boss.inCombat = true;
@@ -645,8 +643,7 @@ describe('delve interactables and affixes', () => {
     const sim = makeSim();
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric')!;
     boss.inCombat = true;
@@ -678,8 +675,7 @@ describe('delve interactables and affixes', () => {
     const sim = makeSim();
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_bell_niche', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_bell_niche', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const exitId = run.objectIds.find((id) => run.objectState[id]?.kind === 'module_exit');
     expect(exitId).toBeDefined();
@@ -712,8 +708,7 @@ describe('delve interactables and affixes', () => {
     const sim = makeSim();
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_sunken_ossuary', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     for (const id of [...run.mobIds]) {
       const mob = sim.entities.get(id);
@@ -842,8 +837,7 @@ describe('delve interactables and affixes', () => {
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.affixes = ['restless_graves'];
-    run.modules = ['reliquary_bell_niche', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_bell_niche', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const killAllLiveRunMobs = () => {
       for (const id of [...run.mobIds]) {
@@ -889,8 +883,7 @@ describe('delve interactables and affixes', () => {
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.affixes = ['restless_graves'];
-    run.modules = ['reliquary_bell_niche', 'reliquary_sunken_ossuary', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_bell_niche', 'reliquary_sunken_ossuary', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const origin = run.origin;
     // Queue a due spawn exactly as a trash death would, then advance rooms.
@@ -900,6 +893,7 @@ describe('delve interactables and affixes', () => {
       z: origin.z + 10,
       mobId: 'reliquary_bonewalker',
     });
+    run.floorIndex = 1;
     run.moduleIndex = 1;
     (sim as any).spawnDelveModule(run);
     expect(run.restlessPending.length).toBe(0);
@@ -1017,12 +1011,16 @@ describe('delve interactables and affixes', () => {
     // 60 seeds keep full affix-pool coverage. The fixture contains only the
     // delve under test, so this sweep does not repeatedly spawn the unrelated
     // overworld continent.
-    for (let seed = 1; seed <= 60; seed++) {
-      const sim = makeSim('warrior', seed);
+    // One Sim, 60 descents: a solo Abandon frees the slot, so every re-entry
+    // claims a fresh run seed off the shared stream (cheap, and still 60 rolls).
+    const sim = makeSim('warrior', 1);
+    for (let i = 0; i < 60; i++) {
       enterReliquary(sim, 'heroic');
       const run = sim.delveRunForPlayer(sim.playerId)!;
       for (const id of run.affixes) expect(DELVE_IMPLEMENTED_AFFIXES.has(id)).toBe(true);
       expect(run.affixes.length).toBe(1); // Heroic affixCount = 1
+      sim.leaveDelve();
+      expect(run.partyKey).toBeNull();
     }
     // Sixty Sim builds: 7 s locally, 10.9 s on a green CI shard and past the
     // 20 s default on loaded shard runners (v0.45.0 integration world).
@@ -1060,8 +1058,7 @@ describe('delve line of sight over floor clutter', () => {
     const sim = makeSim('warlock');
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_saintless_hall'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_saintless_hall']);
     (sim as any).spawnDelveModule(run);
     const origin = run.origin;
     const zBase = (sim as any).delveModuleZOffset(run);
@@ -1110,8 +1107,7 @@ describe('delve reward chest + surface exit flow', () => {
     // tests below opt back in explicitly with `run.bountiful = true`.
     run.bountiful = false;
     // Jump straight to the finale as the only module
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     return run;
   }
@@ -1203,8 +1199,7 @@ describe('delve reward chest + surface exit flow', () => {
     sim.setPlayerLevel(DELVES.collapsed_reliquary.minLevel);
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_saintless_hall', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_saintless_hall', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const origin = run.origin;
     const boss = createMob(910001, MOBS.deacon_varric, 12, { x: origin.x, y: 0, z: origin.z + 40 });
@@ -1442,8 +1437,7 @@ describe('delve reward chest + surface exit flow', () => {
     }
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.bountiful = false;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     killBoss(sim, run);
     const marksP1Before = sim.delveMarksFor(sim.playerId);
@@ -1542,8 +1536,7 @@ describe('delve reward chest + surface exit flow', () => {
     meta.delveDaily.markClears = markClearsBefore;
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.bountiful = false;
-    run.modules = ['litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_apse']);
     (sim as any).spawnDelveModule(run);
     killLitanyBoss(sim);
     const marksBefore = sim.delveMarksFor(sim.playerId);
@@ -1607,8 +1600,7 @@ describe('delve reward chest + surface exit flow', () => {
     }
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.bountiful = false;
-    run.modules = ['litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_apse']);
     (sim as any).spawnDelveModule(run);
     killLitanyBoss(sim);
     const marksP2Before = sim.delveMarksFor(p2);
@@ -1635,8 +1627,7 @@ describe('delve reward chest + surface exit flow', () => {
     const meta = (sim as any).players.get(sim.playerId);
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.bountiful = false;
-    run.modules = ['litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_apse']);
     (sim as any).spawnDelveModule(run);
     killLitanyBoss(sim);
     run.completed = true; // a hypothetical earlier grant already consumed the clear
@@ -1811,8 +1802,7 @@ describe('delve reward chest + surface exit flow', () => {
     const sim = makeSim();
     enterReliquary(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_bell_niche', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_bell_niche', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const exitId = run.objectIds.find((id) => run.objectState[id]?.kind === 'module_exit');
     expect(exitId).toBeDefined();
@@ -2116,15 +2106,21 @@ describe('The Drowned Litany (Phase 1 skeleton)', () => {
     expect(heroic.minPlayerLevel).toBe(14);
   });
 
-  it('picks exactly 3 of the 6 trash modules with the boss apse always last', () => {
+  it('stages a seeded descent from the Litany pool with the boss apse always last', () => {
     const sim = makeSim('warrior', 7);
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    expect(run.modules.length).toBe(4); // 3 trash + finale
-    expect(run.modules[run.modules.length - 1]).toBe('litany_apse');
-    const trash = run.modules.slice(0, 3);
-    expect(new Set(trash).size).toBe(3); // no duplicates
-    for (const m of trash) expect(DELVES.drowned_litany.modules).toContain(m);
+    const schedule = DELVES.drowned_litany.floorSchedule.normal;
+    expect(run.floors.map((f) => f.kind)).toEqual(schedule);
+    expect(run.floors[run.floors.length - 1].moduleId).toBe('litany_apse');
+    const rooms = run.floors.slice(0, -1).map((f) => f.moduleId);
+    for (const m of rooms) expect(DELVES.drowned_litany.modules).toContain(m);
+    // The deck deals every room before any repeats, and never the same room twice in a row.
+    const trashPool = DELVES.drowned_litany.modules.filter((m) => m !== 'litany_apse');
+    expect(new Set(rooms).size).toBe(Math.min(rooms.length, trashPool.length));
+    for (let i = 1; i < rooms.length; i++) expect(rooms[i]).not.toBe(rooms[i - 1]);
+    // The physical window: this floor's room in bay 0, the next floor's pre-staged in bay 1.
+    expect(run.modules).toEqual([run.floors[0].moduleId, run.floors[1].moduleId]);
   });
 
   it('same seed picks the same module order; different seeds can differ', () => {
@@ -2169,8 +2165,7 @@ describe('The Drowned Litany (Phase 1 skeleton)', () => {
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.bountiful = false;
-    run.modules = ['litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_apse']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find(
       (e) => e.templateId === 'sister_nhalia_drowned_canticle',
@@ -2265,8 +2260,7 @@ describe('The Drowned Litany (Phase 2 marsh layouts: navigable, distinct)', () =
       { moduleId: 'litany_baptistry', x: 19, z: 30 },
     ] as const;
     for (const probe of probes) {
-      run.modules = [probe.moduleId];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, [probe.moduleId]);
       const zBase = delveModuleZOffset(run.modules, 0);
       expect(blockedAt(delveModuleColliders(probe.moduleId), probe.x, probe.z, 0.5)).toBe(false);
       const worldX = run.origin.x + probe.x;
@@ -2283,8 +2277,7 @@ describe('The Drowned Litany (Phase 2 marsh layouts: navigable, distinct)', () =
       const sim = makeSim();
       enterLitany(sim);
       const run = sim.delveRunForPlayer(sim.playerId)!;
-      run.modules = [moduleId];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, [moduleId]);
       const geo = litanyModuleGeometry(moduleId)!;
       const points = geo.walkable[0].points;
       const zBase = delveModuleZOffset(run.modules, 0);
@@ -2541,8 +2534,7 @@ describe('The Drowned Litany (Phase 3 static Blackwater hazard)', () => {
 
   function enterModule(sim: Sim, moduleId: string) {
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = [moduleId];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, [moduleId]);
     (sim as any).spawnDelveModule(run);
     return run;
   }
@@ -2864,8 +2856,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
 
   function enterModule(sim: Sim, moduleId: string) {
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = [moduleId];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, [moduleId]);
     (sim as any).spawnDelveModule(run);
     return run;
   }
@@ -2907,8 +2898,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
     const sim = makeSim('warrior');
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_sluice', 'litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_sluice', 'litany_apse']);
     (sim as any).spawnDelveModule(run);
     for (const id of [...run.mobIds]) {
       const mob = sim.entities.get(id);
@@ -2954,8 +2944,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
       const sim = makeSim('warrior');
       enterLitany(sim);
       const run = sim.delveRunForPlayer(sim.playerId)!;
-      run.modules = [room.moduleId, 'litany_apse'];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, [room.moduleId, 'litany_apse']);
       (sim as any).spawnDelveModule(run);
       for (const id of run.mobIds) {
         const mob = sim.entities.get(id);
@@ -2995,8 +2984,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
     const sim = makeSim('warrior');
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_baptistry', 'litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_baptistry', 'litany_apse']);
     (sim as any).spawnDelveModule(run);
     const zBase = delveModuleZOffset(run.modules, 0);
     for (const spot of BAPTISTRY_EGG_SAC_SPOTS) {
@@ -3056,8 +3044,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
       const run = sim.delveRunForPlayer(sim.playerId)!;
       // Two-module run so this module is NOT the finale (the finale has a boss,
       // not a north-passage exit).
-      run.modules = [moduleId, 'litany_apse'];
-      run.moduleIndex = 0;
+      stageDelveFloors(run, [moduleId, 'litany_apse']);
       (sim as any).spawnDelveModule(run);
       const zBase = delveModuleZOffset(run.modules, 0);
       const exitId = run.objectIds.find((id) => run.objectState[id]?.kind === 'module_exit');
@@ -3098,8 +3085,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
     const sim = makeSim('warrior');
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_choir_loft'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_choir_loft']);
     (sim as any).spawnDelveModule(run);
     const origin = run.origin;
     const zBase = delveModuleZOffset(run.modules, 0);
@@ -3289,8 +3275,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
     const sim = makeSim('warrior');
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_baptistry', 'litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_baptistry', 'litany_apse']);
     (sim as any).spawnDelveModule(run);
     const exitId = run.objectIds.find((id) => run.objectState[id]?.kind === 'module_exit')!;
     const exit = sim.entities.get(exitId)!;
@@ -3323,8 +3308,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
     const sim = makeSim('warrior');
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_choir_loft', 'litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_choir_loft', 'litany_apse']);
     (sim as any).spawnDelveModule(run);
     for (const id of [...run.mobIds]) {
       const mob = sim.entities.get(id);
@@ -3365,8 +3349,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
     const sim = makeSim('warrior');
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_sluice', 'litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_sluice', 'litany_apse']);
     (sim as any).spawnDelveModule(run);
     for (const id of [...run.mobIds]) {
       const mob = sim.entities.get(id);
@@ -3393,8 +3376,7 @@ describe('The Drowned Litany (Phase 5 room puzzles)', () => {
 describe('The Drowned Litany (Phase 7 heroic affixes)', () => {
   function enterModule(sim: Sim, moduleId: string) {
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = [moduleId];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, [moduleId]);
     (sim as any).spawnDelveModule(run);
     return run;
   }
@@ -3434,8 +3416,7 @@ describe('The Drowned Litany (Phase 7 heroic affixes)', () => {
     enterLitany(sim, 'heroic');
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.affixes = ['belligerent_dead'];
-    run.modules = ['litany_choir_loft'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_choir_loft']);
     (sim as any).spawnDelveModule(run);
     const bulwark = [...sim.entities.values()].find((e) => e.templateId === 'grave_silt_bulwark')!;
     const heroicTier = DELVES.drowned_litany.tiers.find((t) => t.id === 'heroic')!;
@@ -3458,8 +3439,7 @@ describe('The Drowned Litany (Phase 7 heroic affixes)', () => {
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.affixes = ['lively_choir'];
-    run.modules = ['litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_apse']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find(
       (e) => e.templateId === 'sister_nhalia_drowned_canticle',
@@ -3534,8 +3514,7 @@ describe('The Drowned Litany Hunter LOS uses active module order', () => {
     const sim = makeSim('warrior');
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_ring', 'litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_ring', 'litany_apse']);
     (sim as any).spawnDelveModule(run);
     const mob = createMob((sim as any).nextId++, MOBS.choir_thrall, 12, {
       x: run.origin.x,
@@ -3559,8 +3538,7 @@ describe('The Drowned Litany (Phase 6 boss mechanics)', () => {
   function enterLitanyApse(sim: Sim) {
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_apse']);
     (sim as any).spawnDelveModule(run);
     return run;
   }
@@ -3832,8 +3810,7 @@ describe('The Drowned Litany (Phase 7 Drowned Reliquary Rite)', () => {
     enterLitany(sim);
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.bountiful = false;
-    run.modules = ['litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_apse']);
     (sim as any).spawnDelveModule(run);
     return run;
   }
@@ -4248,8 +4225,7 @@ describe('delve slot recycle resets the roster watermark (dlv_solo_heroic)', () 
   // Collapse a claimed run down to the finale as its only module and respawn it.
   function toFinale(sim: Sim, run: any) {
     run.bountiful = false;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
   }
 

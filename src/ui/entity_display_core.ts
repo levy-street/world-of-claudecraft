@@ -195,6 +195,7 @@ export function entityDisplayName(entity: Entity): string {
       return vehicleStationDisplayName(entity.templateId);
     const flagName = flagObjectDisplayName(entity.templateId, entity.name);
     if (flagName !== null) return flagName;
+    if (entity.templateId === 'delve_descent_shrine') return t('delveUi.descent.shrineName');
   }
   if (entity.kind === 'mob') {
     if (isBuddyMob(entity))

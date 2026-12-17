@@ -38,6 +38,35 @@
     color: #c9b27a;
     margin-bottom: 10px;
   }
+  #delve-board .delve-descent-summary {
+    margin: 8px 0;
+    padding: 6px 8px;
+    border-radius: var(--radius-xs);
+    background: color-mix(in srgb, var(--color-keyline) 40%, transparent);
+    font-size: 12px;
+  }
+  #delve-board .delve-descent-title {
+    font-family: var(--title-font);
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+  #delve-board .delve-unlock-row {
+    margin: 6px 0;
+    padding: 6px 8px;
+    border-radius: var(--radius-xs);
+    border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
+    font-size: 12px;
+    opacity: 0.75;
+  }
+  #delve-board .delve-unlock-row.earned {
+    opacity: 1;
+    border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  }
+  #delve-board .delve-unlock-name {
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
   #delve-board .delve-board-req.req-unmet {
     color: #e05050;
   }
