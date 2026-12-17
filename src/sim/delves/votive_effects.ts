@@ -773,7 +773,7 @@ export function descentXpBar(e: Entity): number {
 
 /**
  * Kill XP inside a descent (delve or rift): a flat share of the killer's level
- * bar, 5% for ordinary enemies and 15% for elites and bosses, instead of the
+ * bar, 3% for ordinary enemies and 15% for elites and bosses, instead of the
  * level-difference mob value. Null outside a descent.
  */
 export function descentKillXp(ctx: SimContext, member: Entity, victim: Entity): number | null {
