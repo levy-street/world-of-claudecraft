@@ -64,6 +64,7 @@ import {
   unstuckSicknessDuration,
 } from './resurrection';
 import { reviveFacing } from './revive_facing';
+import { releaseSpiritInRiftDescent } from './rift/rift_descent';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
 import type { BgMatch } from './social/battleground';
@@ -213,6 +214,9 @@ export function releasePlayerSpirit(
   // A delve corpse no run claims falls through to the graveyard instead of staying
   // dead forever, which is the only escape left once a run cannot be resolved.
   if (isDelvePos(p.pos.x) && releaseSpiritInDelve(ctx, meta.entityId)) return;
+  // A Rift Descent spends a Candle the same way (rift/rift_descent.ts); with none
+  // left the spirit rises at the graveyard and the run will not take it back.
+  if (isRiftPos(p.pos.x) && releaseSpiritInRiftDescent(ctx, meta.entityId)) return;
   releaseAtNearestGraveyard(ctx, meta, p, graveyards, fallback);
 }
 

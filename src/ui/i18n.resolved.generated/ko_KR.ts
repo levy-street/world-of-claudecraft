@@ -2273,7 +2273,30 @@ export const ko_KR: EnTranslations = {
       "floor": "{total}층 중 {current}층",
       "closesIn": "균열이 {time} 후 닫힙니다",
       "clockMs": "{minutes}:{seconds}",
-      "clockHms": "{hours}:{minutes}:{seconds}"
+      "clockHms": "{hours}:{minutes}:{seconds}",
+      "descentTitle": "균열 하강",
+      "votives": "밝힌 봉헌초: {count}",
+      "affixes": "깨어남: {list}",
+      "affix": {
+        "rd_bolstered": "강화",
+        "rd_savage": "흉포",
+        "rd_swift": "신속",
+        "rd_horde": "무리",
+        "rd_tyrant": "폭군",
+        "rd_relentless": "끈질김"
+      }
+    },
+    "riftEntry": {
+      "title": "균열이 꿈틀댑니다",
+      "subtitle": "들어갈 방식을 고르세요.",
+      "rankSubtitle": "{tier} 등급 균열입니다. 들어갈 방식을 고르세요.",
+      "modeLabel": "진행 방식",
+      "standard": "일반 균열",
+      "descent": "균열 하강",
+      "standardSummary": "이 차원문의 모든 파티와 같은 균열에서 경주합니다. 가장 먼저 공략한 파티가 경주 보상을 얻습니다.",
+      "descentSummary": "경주 없는 우리만의 균열입니다. 층마다 봉헌초를 밝히고, 여분의 목숨으로 양초 하나를 지니며, 깊이 갈수록 깨어나는 변형에 맞서세요.",
+      "enter": "입장",
+      "cancel": "나중에"
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",

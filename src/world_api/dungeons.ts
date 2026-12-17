@@ -1,4 +1,4 @@
-import type { DungeonDifficulty } from '../sim/types';
+import type { DelveVotiveOffer, DelveVow, DungeonDifficulty, RiftRunMode } from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
 
 // One raid's lockout as projected to the HUD: the dungeon id plus the time left
@@ -28,6 +28,26 @@ export interface RiftFloorView {
   themeName: string;
   /** C/B/A/S rank of the run (null for dev-portal runs), for the minimap label. */
   tier: import('../sim/types').RiftTier | null;
+  /** Standard (the race) or a Rift Descent, as the run was claimed at the portal. */
+  mode?: RiftRunMode;
+  /** The Rift Descent's Votives, Candles and affixes for the local player; null or
+   * absent on a Standard run. Re-sent whenever any of it changes. */
+  descent?: RiftDescentView | null;
+}
+
+/** A Rift Descent as the HUD sees it (rift/rift_descent.ts riftDescentView). */
+export interface RiftDescentView {
+  candles: number;
+  party: { playerId: number; candles: number }[];
+  votives: string[];
+  resonance: DelveVow[];
+  /** The front Votive offer (pick one of its choices), or null. */
+  offer: DelveVotiveOffer | null;
+  offersPending: number;
+  rerolls: number;
+  /** Awake affix ids (content/rift/descent_affixes.ts) and how many may still wake. */
+  affixes: string[];
+  affixesPending: number;
 }
 
 /** A live lethal boss death zone on the current rift boss floor. Players inside
@@ -117,6 +137,10 @@ export interface IWorldDungeons {
   // claim, in reach, offer still open); the guide's state rides his entity
   // (`guideState`), so this is a send with no return.
   answerDungeonGuide(npcId: number, accept: boolean): void;
+  // Step through a natural rift portal as the run type picked in its prompt (the
+  // riftEntryPrompt event): the shared race or a Rift Descent. The sim re-checks
+  // range, level and the portal's state; a party run already under way keeps its mode.
+  enterRiftPortal(portalId: number, mode: RiftRunMode): void;
   // The active procedural Rift floor for the local player (null outside a rift).
   riftFloor: RiftFloorView | null;
   // Key into the per-Sim rift collision registry (sim/colliders.ts). Per world

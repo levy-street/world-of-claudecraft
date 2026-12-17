@@ -12,6 +12,7 @@
 
 import { clearRiftRegion, resolveMovement, setRiftRegion } from '../colliders';
 import { delveChestItemsForTier } from '../content/delves/lockpick_tiers';
+import { applyRiftDescentAffixes } from '../content/rift/descent_affixes';
 import { HOARD_MIN_LEVEL, HOARD_SUGGESTED_PLAYERS } from '../content/treasure_maps';
 import {
   DUNGEON_FLOOR_Y,
@@ -41,7 +42,7 @@ import {
   vaultForPortal,
   vaultScaledTuning,
 } from '../treasure_vault';
-import { DT, dist2d, type Entity, type SimEvent, type Vec3 } from '../types';
+import { DT, dist2d, type Entity, type RiftRunMode, type SimEvent, type Vec3 } from '../types';
 import { recordVaultBossKill } from '../vault_lifecycle';
 import { vaultPortalVisibleToPlayer } from '../vault_visibility';
 import { wispMazeActionsLocked } from '../wisp_maze_action_lock';
@@ -83,6 +84,15 @@ import {
   riftRoleDamageMultiplier,
   riftRoleHealthMultiplier,
 } from './ranks';
+import {
+  joinRiftDescent,
+  onRiftDescentCleared,
+  onRiftDescentFloorCleared,
+  riftDescentCandlesOut,
+  riftDescentSeed,
+  riftDescentView,
+  syncRiftDescentAffixes,
+} from './rift_descent';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
 import type { RiftInstance, RiftRoller } from './types';
@@ -98,6 +108,11 @@ const ORB_TRIGGER_RADIUS = 3.2;
 const ORB_NOTICE_COOLDOWN = 6; // seconds between "the orb is sealed" nudges
 const SEQ_RESET_NOTICE_COOLDOWN = 4; // seconds between "the runes go dark" reset notices
 const POOL_FULL_NOTICE_COOLDOWN = 4; // seconds between "all rifts are unstable" / "already cleared" denials on walk-in
+// Seconds between Standard-or-Descent prompts while a player stands in a portal's
+// walk-in radius (the HUD keeps one menu open; this only re-asks after a cancel).
+const RIFT_PROMPT_COOLDOWN = 6;
+// How far past the walk-in radius a prompt's answer may still arrive from.
+const RIFT_PROMPT_REACH = 8;
 // Concurrent instances one shared event may hold. The global pool (RIFT_SLOT_COUNT)
 // backs every event together; this cap keeps a single hyped portal from draining it.
 export const RIFT_EVENT_INSTANCE_CAP = 32;
@@ -295,11 +310,28 @@ function buildRiftStateEvent(
     tier: inst.tier,
     hoardCues: active && hoardBossCueViews(inst).length ? hoardBossCueViews(inst) : undefined,
     expiresAtMs,
+    mode: inst.mode,
+    descent: active ? riftDescentView(ctx, inst, pid) : null,
   };
 }
 
 function emitRiftState(ctx: SimContext, pid: number, inst: RiftInstance, active: boolean): void {
   ctx.emit(buildRiftStateEvent(ctx, pid, inst, active));
+}
+
+/** Re-send the riftState of everyone standing in a Rift Descent (its Votive
+ * offers, Candles or affixes changed). A no-op on a Standard run. */
+function refreshRiftDescentState(ctx: SimContext, inst: RiftInstance): void {
+  if (inst.mode !== 'descent') return;
+  for (const pid of instancePlayerIds(ctx, inst)) emitRiftState(ctx, pid, inst, true);
+}
+
+/** Re-send one player's riftState after their Votive pick or reroll (Sim's
+ * delveVotivePick / delveVotiveReroll call this; a no-op outside a rift). */
+export function refreshRiftStateFor(ctx: SimContext, pid?: number): void {
+  const r = ctx.resolve(pid);
+  const ev = r ? riftStateEventFor(ctx, r.meta.entityId) : null;
+  if (ev?.mode === 'descent') ctx.emit(ev);
 }
 
 /** The riftState descriptor for a player already living inside a rift instance
@@ -371,6 +403,8 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
 
   // Publish the generated collision so movement, pathing, and LoS respect it.
   setRiftRegion(ctx.riftCollisionToken, origin.x, origin.z, layoutColliders(floor.layout));
+  // A Rift Descent wakes its next affix as the deeper floor forms (rift_descent.ts).
+  syncRiftDescentAffixes(ctx, inst);
 
   inst.mobIds = [];
   inst.objectIds = [];
@@ -450,6 +484,10 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
     // unchanged (both read from the static template by id).
     mob.color = jitterColor(ctx, spawn.color ?? mob.color, 0.14);
     mob.scale = (spawn.scale ?? mob.scale) * ctx.rng.range(0.92, 1.12);
+    // A Rift Descent's awake affixes stamp on top of the rank (draws no rng).
+    if (inst.mode === 'descent') {
+      applyRiftDescentAffixes(mob, inst.affixes, !!(spawn.boss || spawn.miniboss));
+    }
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;
     ctx.addEntity(mob);
@@ -634,6 +672,12 @@ function freeRiftInstance(ctx: SimContext, inst: RiftInstance): void {
   inst.progressed = false;
   inst.bossDeathZones = [];
   inst.vault = null;
+  inst.mode = 'standard';
+  inst.boons = {};
+  inst.candles = {};
+  inst.candlesSpent = {};
+  inst.memberOrder = [];
+  inst.affixes = [];
   if (eventId !== null) {
     const event = ctx.riftEvents.find((candidate) => candidate.eventId === eventId);
     const anotherRun = ctx.riftInstances.some(
@@ -654,6 +698,9 @@ export function enterRift(
   pid?: number,
   returnPos?: { x: number; z: number },
   portal?: Entity,
+  /** The run type picked in the portal's prompt. Undefined = walk-in or click,
+   * which asks first when cfg.riftRunChoice is on (else enters the race). */
+  mode?: RiftRunMode,
 ): void {
   const r = ctx.resolve(pid);
   if (!r) return;
@@ -766,6 +813,31 @@ export function enterRift(
         ctx.error(r.meta.entityId, `This rift has already been cleared by ${winner}.`);
       }
       return;
+    }
+    // Standard or Descent: a living entrant with no run of their party's to join
+    // is asked first (the HUD answers through enterRiftPortal with a mode). A
+    // run the entrant or a party member already holds is joined as it is.
+    if (mode === undefined && portal && ctx.cfg.riftRunChoice) {
+      const partyPids = ctx.partyOf(r.meta.entityId)?.members ?? [];
+      const joinable = ctx.riftInstances.some(
+        (candidate) =>
+          liveMatch(candidate) &&
+          (candidate.partyKey === key ||
+            candidate.memberIds.has(r.meta.entityId) ||
+            partyPids.some((member) => candidate.memberIds.has(member))),
+      );
+      if (!joinable) {
+        if (ctx.time >= (r.e.riftPromptAt ?? -Infinity) + RIFT_PROMPT_COOLDOWN) {
+          r.e.riftPromptAt = ctx.time;
+          ctx.emit({
+            type: 'riftEntryPrompt',
+            pid: r.meta.entityId,
+            portalId: portal.id,
+            tier: portal.riftTier ?? null,
+          });
+        }
+        return;
+      }
     }
     if (event.upgradeStatus === 'pending') event.upgradeStatus = 'fallback';
     event.contentLocked = true;
@@ -905,6 +977,17 @@ export function enterRift(
         ? null
         : (ctx.riftEvents.find((candidate) => candidate.eventId === eventId)?.upgrade ?? null);
     inst.seed = seed >>> 0;
+    // A Rift Descent (natural portals only: matching a dev run is by seed) takes
+    // a seed of the party's own and no event manifest, whose floors are
+    // authored for the shared seed. It never enters the race (completeRiftClear).
+    inst.mode =
+      mode === 'descent' && eventId !== null && portal?.vaultOwnerPid === undefined
+        ? 'descent'
+        : 'standard';
+    if (inst.mode === 'descent') {
+      inst.upgrade = null;
+      inst.seed = riftDescentSeed(seed >>> 0, inst.instanceId);
+    }
     inst.baseLevel = Math.max(1, Math.min(60, Math.round(baseLevel)));
     inst.floorIndex = 0;
     inst.floorCount = floorForInstance(inst, 0).floorCount;
@@ -948,7 +1031,19 @@ export function enterRift(
     ctx.error(r.meta.entityId, 'This hoard has already admitted five adventurers.');
     return;
   }
+  // A Rift Descent member whose Candles are all spent is lost to it for good.
+  if (riftDescentCandlesOut(inst, r.meta.entityId)) {
+    if (ctx.time >= (r.e.riftDeniedAt ?? -Infinity) + 4) {
+      r.e.riftDeniedAt = ctx.time;
+      ctx.error(
+        r.meta.entityId,
+        'Your Candles are spent. This Rift Descent will not take you back.',
+      );
+    }
+    return;
+  }
   inst.memberIds.add(r.meta.entityId);
+  joinRiftDescent(ctx, inst, r.meta.entityId);
   rememberVaultEntrant(ctx, inst, r.meta.entityId);
   // The map owner can have a frozen claim without ever stepping into the
   // room. On a post-clear return, make that already-entitled share clickable.
@@ -1488,6 +1583,42 @@ function openDescent(ctx: SimContext, inst: RiftInstance): void {
   for (const pid of instancePlayerIds(ctx, inst)) {
     ctx.emit({ type: 'log', text: 'The way down tears open.', color: '#b9f', pid });
   }
+  // A Rift Descent banks the floor and offers each player a Votive.
+  if (inst.mode === 'descent') {
+    onRiftDescentFloorCleared(ctx, inst);
+    refreshRiftDescentState(ctx, inst);
+  }
+}
+
+/** Answer a portal's Standard-or-Descent prompt: step through `portalId` as the
+ * picked run type. Re-checks the portal and the player's reach; enterRift then
+ * re-runs every gate (level, quest locks, cleared event, pool, binding). */
+export function enterRiftPortal(
+  ctx: SimContext,
+  portalId: number,
+  mode: RiftRunMode,
+  pid?: number,
+): void {
+  const r = ctx.resolve(pid);
+  if (!r) return;
+  const portal = ctx.entities.get(portalId);
+  if (!portal || !isRiftEntranceTemplate(portal.templateId) || portal.riftSeed === undefined) {
+    return;
+  }
+  if (!vaultPortalVisibleToPlayer(ctx, portal, r.meta.entityId)) return;
+  if (dist2d(r.e.pos, portal.pos) > PORTAL_TRIGGER_RADIUS + RIFT_PROMPT_REACH) {
+    ctx.error(r.meta.entityId, 'You are too far from the rift.');
+    return;
+  }
+  enterRift(
+    ctx,
+    portal.riftSeed,
+    portal.riftBaseLevel ?? r.e.level,
+    r.meta.entityId,
+    undefined,
+    portal,
+    mode === 'descent' ? 'descent' : 'standard',
+  );
 }
 
 /** Open an off-path treasure chest on interact: roll real item loot (scaled
@@ -1665,6 +1796,18 @@ function completeRiftClear(ctx: SimContext, inst: RiftInstance, boss: Entity | n
       ? present
       : [...inst.memberIds];
   creditRiftClearDeeds(ctx, inst, participants);
+  // A Rift Descent runs on a seed of its own and never enters the race: its
+  // clear pays the rank's clear gear (and the sealed cache openExit leaves),
+  // but no first-clear extras, no portal seal and no race result.
+  if (inst.mode === 'descent') {
+    grantRiftClearEmbers(ctx, riftRankForBaseLevel(inst.baseLevel), participants, inst.eventId);
+    inst.rewarded = true;
+    inst.outcome = 'won';
+    inst.finishedAt = ctx.time;
+    if (boss) addRiftClearGearLoot(ctx, boss, inst.baseLevel);
+    onRiftDescentCleared(ctx, inst);
+    return true;
+  }
   const claim = claimRiftFirstClear(ctx, inst, participants);
   if (!claim.won) {
     // Masterwrought (phase 04): losing the race forfeits the first-clear

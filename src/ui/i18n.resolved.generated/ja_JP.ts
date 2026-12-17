@@ -2273,7 +2273,30 @@ export const ja_JP: EnTranslations = {
       "floor": "フロア {current}/{total}",
       "closesIn": "リフトは{time}後に閉じます",
       "clockMs": "{minutes}:{seconds}",
-      "clockHms": "{hours}:{minutes}:{seconds}"
+      "clockHms": "{hours}:{minutes}:{seconds}",
+      "descentTitle": "リフト降下",
+      "votives": "灯した奉灯：{count}",
+      "affixes": "覚醒中：{list}",
+      "affix": {
+        "rd_bolstered": "強靭",
+        "rd_savage": "獰猛",
+        "rd_swift": "俊敏",
+        "rd_horde": "大群",
+        "rd_tyrant": "暴君",
+        "rd_relentless": "執拗"
+      }
+    },
+    "riftEntry": {
+      "title": "リフトがざわめく",
+      "subtitle": "入り方を選んでください。",
+      "rankSubtitle": "ランク{tier}のリフト。入り方を選んでください。",
+      "modeLabel": "挑戦の種類",
+      "standard": "通常リフト",
+      "descent": "リフト降下",
+      "standardSummary": "このポータルの全パーティが同じリフトで競う。最初に攻略したパーティがレースの報酬を得る。",
+      "descentSummary": "レースのない自分たちだけのリフト。各フロアの後に奉灯を灯し、予備の命として蝋燭を1本持ち、深く進むほど目覚める呪いに挑む。",
+      "enter": "入る",
+      "cancel": "今はやめる"
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",

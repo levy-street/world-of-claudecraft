@@ -2273,7 +2273,30 @@ export const zh_CN: EnTranslations = {
       "floor": "第 {current} 层，共 {total} 层",
       "closesIn": "裂隙将在 {time} 后关闭",
       "clockMs": "{minutes}:{seconds}",
-      "clockHms": "{hours}:{minutes}:{seconds}"
+      "clockHms": "{hours}:{minutes}:{seconds}",
+      "descentTitle": "裂隙下探",
+      "votives": "已点燃许愿烛：{count}",
+      "affixes": "已苏醒：{list}",
+      "affix": {
+        "rd_bolstered": "强韧",
+        "rd_savage": "凶猛",
+        "rd_swift": "迅捷",
+        "rd_horde": "成群",
+        "rd_tyrant": "暴君",
+        "rd_relentless": "无情"
+      }
+    },
+    "riftEntry": {
+      "title": "裂隙涌动",
+      "subtitle": "选择进入方式。",
+      "rankSubtitle": "{tier} 级裂隙。选择进入方式。",
+      "modeLabel": "进入方式",
+      "standard": "标准裂隙",
+      "descent": "裂隙下探",
+      "standardSummary": "与此传送门的所有队伍在同一裂隙中竞速。最先通关的队伍赢得竞速奖励。",
+      "descentSummary": "只属于你们的裂隙，没有竞速。每层之后点燃一支许愿烛，携带一支命烛作为备用生命，并面对随深入而苏醒的词缀。",
+      "enter": "进入",
+      "cancel": "暂不"
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",

@@ -10,7 +10,7 @@
 import type { TreasureMapRarity } from '../content/treasure_maps';
 import type { DungeonLayout, InteriorStyle } from '../dungeon_layout';
 import type { LockSession } from '../lockpick';
-import type { DelveHazardZone, PlayerClass, RiftTier } from '../types';
+import type { DelveBoonState, DelveHazardZone, PlayerClass, RiftRunMode, RiftTier } from '../types';
 import type { HoardAddCastState } from './hoard_add_casts';
 import type { HoardLightningStrikeState } from './hoard_lightning_strike';
 import type { HoardReward } from './hoard_reward_roll';
@@ -330,6 +330,16 @@ export interface RiftInstance {
    *  literal (sim.ts) does not need to carry it. */
   returnFacing?: number;
   emptyFor: number;
+  /** The run type picked at the portal (rift_descent.ts). Standard is the race. */
+  mode: RiftRunMode;
+  /** Rift Descent state, all empty on a Standard run: each player's Votive state
+   * (the delve descent's DelveBoonState, owned here), Candles left and spent, the
+   * join order that keys each player's Votive stream, and the affixes awake now. */
+  boons: Record<number, DelveBoonState>;
+  candles: Record<number, number>;
+  candlesSpent: Record<number, number>;
+  memberOrder: number[];
+  affixes: string[];
   /** Rank of the world-spawned portal this run came through (null for dev
    * portals): drives the Heroic Mark payout and the sealed announcement. */
   tier: RiftTier | null;

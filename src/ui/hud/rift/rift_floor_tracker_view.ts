@@ -37,6 +37,8 @@ export interface RiftFloorTrackerModel {
   /** What a hoard asks right now: kill its keeper, open the chest the keeper
    *  left, or nothing more (the chest is open). Always 'keeper' outside a hoard. */
   hoardStage: HoardTrackerStage;
+  /** A Rift Descent's Candles, Votive count and awake affix ids; null on a race run. */
+  descent: { candles: number; votives: number; affixes: string[] } | null;
 }
 
 export type HoardTrackerStage = 'keeper' | 'chest' | 'claimed';
@@ -65,6 +67,13 @@ export function riftFloorTrackerModel(
     timerSeconds: wholeSeconds === null || wholeSeconds <= 0 ? null : wholeSeconds,
     hoard: vaultSeedTier(floor.seed) !== null,
     hoardStage: hoardTrackerStage(hoardChest),
+    descent: floor.descent
+      ? {
+          candles: floor.descent.candles,
+          votives: floor.descent.votives.length,
+          affixes: [...floor.descent.affixes],
+        }
+      : null,
   };
 }
 

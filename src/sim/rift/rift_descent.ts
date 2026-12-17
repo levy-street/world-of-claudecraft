@@ -1,0 +1,296 @@
+// The Rift Descent: a rift run a party takes on its own seed instead of
+// racing the portal's shared one (picked at the portal, rift/runs.ts
+// enterRift). It borrows the delve descent's Votives (the same pool, offers,
+// picks and Resonances, delves/descent.ts) and Candles, and adds affixes that
+// wake as the party goes deeper (content/rift/descent_affixes.ts).
+//
+// State lives on the RiftInstance (mode, boons, candles, memberOrder, affixes);
+// a player's PlayerMeta.delveBoons points at their boon state while they stand
+// in the rift, so the stat pass (Sim.playerMods) and the Votive specials read
+// it exactly as they do in a delve. delves/descent.ts sweepStaleDelveBoons
+// attaches and releases that pointer.
+//
+// Determinism: every draw here is a run-local Rng off the instance seed, never
+// the shared ctx.rng, and a Standard run never reaches this module, so the
+// race and the parity goldens draw exactly as before.
+//
+// This module never imports rift/runs (runs.ts imports it).
+//
+// src/sim-pure: no DOM/Three, no Math.random/Date.now.
+
+import type { RiftDescentView } from '../../world_api/dungeons';
+import {
+  RIFT_DESCENT_AFFIX_IDS,
+  RIFT_DESCENT_AFFIXES,
+  RIFT_DESCENT_TUNING,
+  riftDescentAffixCountForFloor,
+} from '../content/rift/descent_affixes';
+import { riftInstanceOrigin } from '../data';
+import {
+  delveMemberSlot,
+  delveRespawnPct,
+  delveUnlocksForMeta,
+  newBoonState,
+  queueVotiveOffer,
+} from '../delves/descent';
+import { recalcPlayerStats } from '../entity';
+import { restorePetOnOwnerRevive } from '../pet/pet_owner_revive';
+import { aurasSurvivingDeath } from '../resurrection';
+import { Rng } from '../rng';
+import type { SimContext } from '../sim_context';
+import { emptyMoveInput, xpToReachLevel } from '../types';
+import { generateRiftFloor } from './rift_gen';
+import type { RiftInstance } from './types';
+
+const SEED_SALT = 0x5eedd35c;
+const AFFIX_SALT = 0x0aff1c5e;
+const COPPER_SALT = 0x0c0c0a75;
+
+/** A party's own seed: the portal's seed mixed with the instance's runtime
+ * identity, so no two Rift Descents at one portal share a layout. Never 0, and
+ * kept under 0x40000000 like every natural portal seed: the top two bits are the
+ * Buried Hoard namespace (vault_seed.ts), which a rift seed must never enter. */
+export function riftDescentSeed(portalSeed: number, instanceId: number): number {
+  const s = (portalSeed ^ SEED_SALT ^ Math.imul(instanceId + 1, 0x9e3779b1)) & 0x3fffffff;
+  return s === 0 ? 1 : s;
+}
+
+/** Every affix the run will wake, in order, shuffled once from the seed. */
+export function riftDescentAffixPlan(seed: number): string[] {
+  const rng = new Rng((seed ^ AFFIX_SALT) >>> 0);
+  const ids = [...RIFT_DESCENT_AFFIX_IDS];
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = rng.int(0, i);
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  return ids;
+}
+
+function members(ctx: SimContext, inst: RiftInstance): number[] {
+  return [...inst.memberIds].filter((pid) => ctx.players.has(pid));
+}
+
+/** Bring the awake affixes up to what the current floor allows; the party
+ * hears about each one that wakes. Called as every floor spawns. */
+export function syncRiftDescentAffixes(ctx: SimContext, inst: RiftInstance): void {
+  if (inst.mode !== 'descent') return;
+  const plan = riftDescentAffixPlan(inst.seed);
+  const want = Math.min(plan.length, riftDescentAffixCountForFloor(inst.floorIndex));
+  while (inst.affixes.length < want) {
+    const id = plan[inst.affixes.length];
+    inst.affixes.push(id);
+    const def = RIFT_DESCENT_AFFIXES[id];
+    if (inst.affixes.length === 1 || !def) continue; // the first is told on entry
+    for (const pid of members(ctx, inst)) {
+      ctx.emit({
+        type: 'log',
+        text: `The rift stirs: ${def.name}. ${def.description}`,
+        color: '#f9a',
+        pid,
+      });
+    }
+  }
+}
+
+/** A player arrives in a Rift Descent (first entry or a re-entry). The first
+ * time, they get their Candles and a Votive state (plus a starting offer once
+ * the Candlewatch rung is unlocked, and catch-up offers when they join a run
+ * already under way). Every entry re-points their PlayerMeta at that state. */
+export function joinRiftDescent(ctx: SimContext, inst: RiftInstance, pid: number): void {
+  const meta = ctx.players.get(pid);
+  if (!meta || inst.mode !== 'descent') return;
+  let b = inst.boons[pid];
+  if (!b) {
+    const unlocks = delveUnlocksForMeta(meta);
+    b = newBoonState({ seed: inst.seed, slot: inst.slot, delveId: '' }, unlocks);
+    b.riftInstanceId = inst.instanceId;
+    inst.boons[pid] = b;
+    if (!inst.memberOrder.includes(pid)) inst.memberOrder.push(pid);
+    inst.candles[pid] ??= RIFT_DESCENT_TUNING.startingCandles;
+    if (inst.floorIndex === 0 && unlocks.includes('candlewatch')) {
+      queueVotiveOffer(ctx, inst, pid, 0);
+    }
+    const catchUp = Math.min(2, inst.floorIndex);
+    for (let i = 0; i < catchUp; i++) queueVotiveOffer(ctx, inst, pid, inst.floorIndex - 1);
+    const awake = inst.affixes.map((id) => RIFT_DESCENT_AFFIXES[id]?.name).filter(Boolean);
+    ctx.emit({
+      type: 'log',
+      text:
+        `A Rift Descent: this rift is yours alone and no race is run. ` +
+        `Candles: ${inst.candles[pid]}. Awake: ${awake.join(', ') || 'nothing yet'}.`,
+      color: '#f9a',
+      pid,
+    });
+  }
+  if (meta.delveBoons !== b) {
+    meta.delveBoons = b;
+    const e = ctx.entities.get(pid);
+    if (e && b.votives.length > 0) {
+      const frac = e.maxHp > 0 ? e.hp / e.maxHp : 1;
+      recalcPlayerStats(e, meta.cls, meta.equipment, ctx.playerMods(meta), meta.equipmentInstance);
+      e.hp = e.dead ? 0 : Math.max(1, Math.round(e.maxHp * frac));
+    }
+  }
+}
+
+/** True when `pid` belongs to this Rift Descent and has no Candle left: they
+ * may not step back in (rift/runs.ts enterRift denies them). */
+export function riftDescentCandlesOut(inst: RiftInstance, pid: number): boolean {
+  return inst.mode === 'descent' && inst.boons[pid] !== undefined && (inst.candles[pid] ?? 0) <= 0;
+}
+
+/**
+ * A floor fell and its way down opened. Everyone in the run banks a slice of
+ * XP (living members only) and copper, the floor-heal Votives restore, and each
+ * player is offered a Votive for the next floor.
+ */
+export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): void {
+  if (inst.mode !== 'descent') return;
+  const t = RIFT_DESCENT_TUNING;
+  for (const pid of members(ctx, inst)) {
+    const meta = ctx.players.get(pid);
+    const e = ctx.entities.get(pid);
+    if (!meta || !e || !inst.boons[pid]) continue;
+    const xp = Math.round(xpToReachLevel(Math.min(60, e.level + 1)) * t.floorXpPct);
+    const rng = new Rng(
+      (inst.seed ^
+        COPPER_SALT ^
+        Math.imul(inst.floorIndex + 1, 0x9e3779b1) ^
+        delveMemberSlot(inst, pid)) >>>
+        0,
+    );
+    const spread = 1 + (rng.next() * 2 - 1) * t.floorCopperSpread;
+    const copper = Math.max(1, Math.round(inst.baseLevel * t.floorCopperPerLevel * spread));
+    if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
+    meta.copper += copper;
+    const heal = meta.delveBoons?.special.floorHealPct ?? 0;
+    if (heal > 0 && !e.dead) {
+      e.hp = Math.min(e.maxHp, e.hp + Math.round(e.maxHp * heal));
+      if (e.resourceType === 'mana') {
+        e.resource = Math.min(e.maxResource, e.resource + Math.round(e.maxResource * heal));
+      }
+    }
+    ctx.emit({
+      type: 'log',
+      text: `Floor ${inst.floorIndex + 1} cleared: you bank ${xp} experience and ${copper} copper.`,
+      color: '#f9a',
+      pid,
+    });
+    queueVotiveOffer(ctx, inst, pid, inst.floorIndex);
+  }
+}
+
+/** The final boss of a Rift Descent fell (rift/runs.ts completeRiftClear pays
+ * the rank's clear gear; there is no race to claim). */
+export function onRiftDescentCleared(ctx: SimContext, inst: RiftInstance): void {
+  for (const pid of members(ctx, inst)) {
+    const votives = inst.boons[pid]?.votives.length ?? 0;
+    ctx.emit({
+      type: 'log',
+      text: `You conquered the Rift Descent with ${votives} Votive${votives === 1 ? '' : 's'} lit.`,
+      color: '#ffd76a',
+      pid,
+    });
+  }
+}
+
+/**
+ * Releasing the spirit inside a Rift Descent: with a Candle left the player
+ * rises at the current floor's entry (the delve descent's rule); with none the
+ * caller sends them to the graveyard as usual, and they may not return.
+ * Returns true when this handled the release.
+ */
+export function releaseSpiritInRiftDescent(ctx: SimContext, pid: number): boolean {
+  const r = ctx.resolve(pid);
+  if (!r?.e.dead || r.e.ghost) return false;
+  let inst: RiftInstance | null = null;
+  for (const candidate of ctx.riftInstances) {
+    if (candidate.partyKey === null || candidate.mode !== 'descent') continue;
+    if (candidate.boons[pid] && candidate.memberIds.has(pid)) {
+      inst = candidate;
+      break;
+    }
+  }
+  if (!inst) return false;
+  const have = inst.candles[pid] ?? 0;
+  const everyone = members(ctx, inst);
+  if (have <= 0) {
+    for (const member of everyone) {
+      ctx.emit({
+        type: 'log',
+        text: `${r.e.name} has no Candle left and is lost to the rift.`,
+        color: '#f66',
+        pid: member,
+      });
+    }
+    return false;
+  }
+  inst.candles[pid] = have - 1;
+  inst.candlesSpent[pid] = (inst.candlesSpent[pid] ?? 0) + 1;
+  for (const member of everyone) {
+    ctx.emit({ type: 'delveCandleSpent', candlesLeft: have - 1, playerId: pid, pid: member });
+  }
+  const p = r.e;
+  const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
+  const floor = generateRiftFloor(inst.seed, inst.baseLevel, inst.floorIndex, inst.upgrade);
+  p.dead = false;
+  p.pos = ctx.groundPos(origin.x + floor.entry.x, origin.z + floor.entry.z);
+  p.prevPos = { ...p.pos };
+  ctx.rebucket(p);
+  p.facing = 0;
+  p.prevFacing = 0;
+  Object.assign(r.meta.moveInput, emptyMoveInput());
+  p.auras = aurasSurvivingDeath(p.auras);
+  p.ccDr.clear();
+  recalcPlayerStats(
+    p,
+    r.meta.cls,
+    r.meta.equipment,
+    ctx.playerMods(r.meta),
+    r.meta.equipmentInstance,
+  );
+  const pct = delveRespawnPct(r.meta);
+  p.hp = Math.max(1, Math.round(p.maxHp * pct));
+  p.resource =
+    p.resourceType === 'mana'
+      ? Math.round(p.maxResource * pct)
+      : p.resourceType === 'energy' || p.resourceType === 'focus'
+        ? 100
+        : 0;
+  p.targetId = null;
+  p.combatTimer = 99;
+  p.inCombat = false;
+  restorePetOnOwnerRevive(ctx, p);
+  ctx.emit({
+    type: 'log',
+    text: `A Candle gutters out and you rise again (${have - 1} left).`,
+    color: '#f9a',
+    pid,
+  });
+  ctx.refreshRiftStateFor(pid);
+  return true;
+}
+
+/** What the client shows of a Rift Descent for `pid` (null on a Standard run). */
+export function riftDescentView(
+  ctx: SimContext,
+  inst: RiftInstance,
+  pid: number,
+): RiftDescentView | null {
+  if (inst.mode !== 'descent') return null;
+  const b = inst.boons[pid];
+  const planned = Math.min(RIFT_DESCENT_TUNING.maxAffixes, RIFT_DESCENT_AFFIX_IDS.length);
+  return {
+    candles: inst.candles[pid] ?? 0,
+    party: members(ctx, inst)
+      .filter((member) => member !== pid)
+      .map((member) => ({ playerId: member, candles: inst.candles[member] ?? 0 })),
+    votives: b ? [...b.votives] : [],
+    resonance: b ? [...b.resonance] : [],
+    offer: b?.offers[0] ? { ...b.offers[0], choices: [...b.offers[0].choices] } : null,
+    offersPending: Math.max(0, (b?.offers.length ?? 0) - 1),
+    rerolls: b?.rerolls ?? 0,
+    affixes: [...inst.affixes],
+    affixesPending: Math.max(0, planned - inst.affixes.length),
+  };
+}

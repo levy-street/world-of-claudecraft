@@ -5,6 +5,7 @@
 import type { RiftFloorView } from '../../world_api/dungeons';
 import { riftInstanceOrigin } from '../data';
 import type { SimContext } from '../sim_context';
+import { riftDescentView } from './rift_descent';
 import { generateRiftFloor } from './rift_gen';
 import { riftInstanceAtPos } from './runs';
 
@@ -33,6 +34,8 @@ export function buildRiftFloorView(ctx: SimContext): RiftFloorView | null {
     name: floor.name,
     themeName: floor.themeName,
     tier: inst.tier,
+    mode: inst.mode,
+    descent: riftDescentView(ctx, inst, ctx.primaryId),
   };
 }
 

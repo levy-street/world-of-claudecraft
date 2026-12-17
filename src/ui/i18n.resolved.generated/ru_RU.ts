@@ -2273,7 +2273,30 @@ export const ru_RU: EnTranslations = {
       "floor": "Этаж {current} из {total}",
       "closesIn": "Разлом закроется через {time}",
       "clockMs": "{minutes}:{seconds}",
-      "clockHms": "{hours}:{minutes}:{seconds}"
+      "clockHms": "{hours}:{minutes}:{seconds}",
+      "descentTitle": "Спуск в разлом",
+      "votives": "Зажжено лампад: {count}",
+      "affixes": "Пробудились: {list}",
+      "affix": {
+        "rd_bolstered": "Укреплённые",
+        "rd_savage": "Свирепые",
+        "rd_swift": "Быстрые",
+        "rd_horde": "Орда",
+        "rd_tyrant": "Тиран",
+        "rd_relentless": "Неумолимые"
+      }
+    },
+    "riftEntry": {
+      "title": "Разлом волнуется",
+      "subtitle": "Выберите, как войти.",
+      "rankSubtitle": "Разлом ранга {tier}. Выберите, как войти.",
+      "modeLabel": "Тип забега",
+      "standard": "Обычный разлом",
+      "descent": "Спуск в разлом",
+      "standardSummary": "Гонка со всеми группами у этого портала по одному и тому же разлому. Первая группа, прошедшая его, получает награды гонки.",
+      "descentSummary": "Собственный разлом без гонки. Зажигайте лампаду после каждого этажа, держите одну свечу как запасную жизнь и встречайте усилители, что пробуждаются с глубиной.",
+      "enter": "Войти",
+      "cancel": "Не сейчас"
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",

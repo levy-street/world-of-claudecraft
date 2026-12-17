@@ -81,6 +81,7 @@ import type {
   PullTimer,
   QuestProgress,
   ReadyCheck,
+  RiftRunMode,
   SetProc,
   SimConfig,
   SimEvent,
@@ -126,6 +127,10 @@ export type RuntimeSimConfig = Required<
   Pick<SimConfig, 'world' | 'perfLap' | 'respawnSeconds' | 'mintItemGuid' | 'dayNightNowMs'> & {
     vaultOpenNeedsSave?: boolean;
     vaultRewardNeedsSave?: boolean;
+    /** A natural rift portal asks Standard or Descent before entry (the server and
+     * offline play set it; tests and parity drives leave it off, so walk-in and
+     * click still enter the race directly there). */
+    riftRunChoice?: boolean;
   };
 
 export interface DamageResolution {
@@ -524,8 +529,12 @@ export interface SimContextCallbacks {
     pid?: number,
     returnPos?: { x: number; z: number },
     portal?: Entity,
+    mode?: RiftRunMode,
   ): void;
   leaveRift(pid?: number): void;
+  /** Re-send a player's riftState when their Rift Descent changed (a Candle
+   *  respawn); rift/rift_descent.ts cannot import rift/runs. */
+  refreshRiftStateFor(pid: number): void;
   /** Tell the client a member is being moved off the rift floor at `from` by a
    *  non-exit teleport (spirit release, /unstuck); spirit.ts cannot import rift/runs. */
   emitRiftDeparture(pid: number, from: Vec3): void;
@@ -1688,6 +1697,7 @@ export function createSimContext(host: SimContextHost): SimContext {
     enterRift: host.enterRift,
     leaveRift: host.leaveRift,
     emitRiftDeparture: host.emitRiftDeparture,
+    refreshRiftStateFor: host.refreshRiftStateFor,
     riftOpenTreasure: host.riftOpenTreasure,
     resetDungeonInstances: host.resetDungeonInstances,
     inheritDungeonResetLocks: host.inheritDungeonResetLocks,

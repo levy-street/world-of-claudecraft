@@ -525,6 +525,7 @@ export const IWORLD_MEMBERS = [
   { name: 'raidLockouts', kind: 'method' }, // read-returning (5/6)
   { name: 'worldBossActive', kind: 'method' }, // realm liveness, separate from loot lockout
   { name: 'answerDungeonGuide', kind: 'method' }, // a dungeon guide's offer answer (send-only)
+  { name: 'enterRiftPortal', kind: 'method' }, // a rift portal's Standard-or-Descent answer (send-only)
   { name: 'dungeonRun', kind: 'data' }, // the group dungeon run stood in, with boss progress (null outside)
   { name: 'riftFloor', kind: 'data' }, // active procedural rift floor (null outside)
   { name: 'riftCollisionToken', kind: 'data' }, // per-Sim rift collision registry key
@@ -1040,10 +1041,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Plus the roguelike descent (docs/prd/delves-roguelike.md): delveDeepest and
     // delveUnlocks (data), delveVotivePick, delveVotiveReroll and
     // delveShrineChoose (methods): 476/142/334. The board's Standard or Descent
-    // pick (enterDelveWithMode, a method) makes it 477/142/335.
-    expect(IWORLD_MEMBERS.length).toBe(477);
+    // pick (enterDelveWithMode, a method) makes it 477/142/335, and the rift
+    // portal's Standard-or-Descent answer (enterRiftPortal, a method) 478/142/336.
+    expect(IWORLD_MEMBERS.length).toBe(478);
     expect(DATA_MEMBERS.length).toBe(142);
-    expect(METHOD_MEMBERS.length).toBe(335);
+    expect(METHOD_MEMBERS.length).toBe(336);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1215,6 +1217,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'enterDelve',
       'enterDelveWithMode',
       'enterDungeon',
+      'enterRiftPortal',
       'enterVehicle',
       'entities',
       'entityRosterVersion',
@@ -1789,6 +1792,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'enterDelve',
       'enterDelveWithMode',
       'enterDungeon',
+      'enterRiftPortal',
       'enterVehicle',
       'equipBag',
       'equipItem',
@@ -2534,6 +2538,7 @@ const FACET_DUNGEONS = [
   'raidLockouts',
   'worldBossActive',
   'answerDungeonGuide',
+  'enterRiftPortal',
   'riftFloor',
   'riftCollisionToken',
   'riftBossDeathZones',
@@ -2916,8 +2921,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), and the
     // roguelike descent's two data members and three methods.
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(477);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(477);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(478);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(478);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

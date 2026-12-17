@@ -1012,6 +1012,9 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // Answer a rift portal's Standard-or-Descent prompt (IWorldDungeons.enterRiftPortal;
+  // src/sim/rift/runs.ts). Appended at the END because wire tokens are never reordered.
+  'enter_rift',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1305,6 +1308,7 @@ export const COMMAND_FACETS = {
   // (no send, untagged). enter_crypt/leave_crypt are legacy dispatch-only aliases
   // (untagged; on the DISPATCH_ONLY_COMMANDS allowlist), NOT IWorldDungeons.
   enter_dungeon: 'IWorldDungeons',
+  enter_rift: 'IWorldDungeons',
   leave_dungeon: 'IWorldDungeons',
   set_dungeon_difficulty: 'IWorldDungeons',
   heroic_buy: 'IWorldDungeons',

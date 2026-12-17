@@ -2273,7 +2273,30 @@ export const zh_TW: EnTranslations = {
       "floor": "第 {current} 層，共 {total} 層",
       "closesIn": "裂隙將在 {time} 後關閉",
       "clockMs": "{minutes}:{seconds}",
-      "clockHms": "{hours}:{minutes}:{seconds}"
+      "clockHms": "{hours}:{minutes}:{seconds}",
+      "descentTitle": "裂隙下探",
+      "votives": "已點亮願燭：{count}",
+      "affixes": "已甦醒：{list}",
+      "affix": {
+        "rd_bolstered": "強韌",
+        "rd_savage": "兇猛",
+        "rd_swift": "迅捷",
+        "rd_horde": "成群",
+        "rd_tyrant": "暴君",
+        "rd_relentless": "無情"
+      }
+    },
+    "riftEntry": {
+      "title": "裂隙湧動",
+      "subtitle": "選擇進入方式。",
+      "rankSubtitle": "{tier} 級裂隙。選擇進入方式。",
+      "modeLabel": "進入方式",
+      "standard": "標準裂隙",
+      "descent": "裂隙下探",
+      "standardSummary": "與此傳送門的所有隊伍在同一裂隙中競速。最先通關的隊伍贏得競速獎勵。",
+      "descentSummary": "只屬於你們的裂隙，沒有競速。每層之後點亮一盞願燭，攜帶一支命燭作為備用生命，並面對隨深入而甦醒的詞綴。",
+      "enter": "進入",
+      "cancel": "暫不"
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",

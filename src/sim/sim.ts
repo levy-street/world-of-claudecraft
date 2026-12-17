@@ -807,9 +807,11 @@ import {
   advanceRiftRollers as advanceRiftRollersImpl,
   emitRiftDeparture as emitRiftDepartureImpl,
   enterRift as enterRiftImpl,
+  enterRiftPortal as enterRiftPortalImpl,
   hoardBossCueViewsForPlayer,
   leaveRift as leaveRiftImpl,
   liftRiftEntities as liftRiftEntitiesImpl,
+  refreshRiftStateFor as refreshRiftStateForImpl,
   riftInstanceAtPos,
   riftOpenTreasure as riftOpenTreasureImpl,
   tickRiftBossDeathZones as tickRiftBossDeathZonesImpl,
@@ -938,6 +940,7 @@ import {
   REVENGE_FREE_CHANCE,
   REVENGE_FREE_DURATION,
   type ReadyCheck,
+  type RiftRunMode,
   type RiteIntensity,
   RUN_SPEED,
   type SetProc,
@@ -5445,6 +5448,7 @@ export class Sim {
       enterRift: sim.enterRift.bind(sim),
       leaveRift: sim.leaveRift.bind(sim),
       emitRiftDeparture: (pid, from) => emitRiftDepartureImpl(sim.ctx, pid, from),
+      refreshRiftStateFor: (pid) => refreshRiftStateForImpl(sim.ctx, pid),
       riftOpenTreasure: sim.riftOpenTreasure.bind(sim),
       resetDungeonInstances: sim.resetDungeonInstances.bind(sim),
       inheritDungeonResetLocks: sim.inheritDungeonResetLocks.bind(sim),
@@ -10278,8 +10282,13 @@ export class Sim {
     pid?: number,
     returnPos?: { x: number; z: number },
     portal?: Entity,
+    mode?: RiftRunMode,
   ): void {
-    enterRiftImpl(this.ctx, seed, baseLevel, pid, returnPos, portal);
+    enterRiftImpl(this.ctx, seed, baseLevel, pid, returnPos, portal, mode);
+  }
+
+  enterRiftPortal(portalId: number, mode: RiftRunMode, pid?: number): void {
+    enterRiftPortalImpl(this.ctx, portalId, mode, pid);
   }
 
   leaveRift(pid?: number): void {

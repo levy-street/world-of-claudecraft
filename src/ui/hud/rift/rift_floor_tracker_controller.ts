@@ -7,8 +7,12 @@
 
 import type { IWorld } from '../../../world_api';
 import { esc } from '../../esc';
-import { formatNumber, t } from '../../i18n';
-import { riftFloorTrackerModel, riftTimerParts } from './rift_floor_tracker_view';
+import { formatNumber, type TranslationKey, t } from '../../i18n';
+import {
+  type RiftFloorTrackerModel,
+  riftFloorTrackerModel,
+  riftTimerParts,
+} from './rift_floor_tracker_view';
 
 export interface RiftFloorTrackerControllerDeps {
   element: HTMLElement;
@@ -63,6 +67,7 @@ export class RiftFloorTrackerController {
       model.timerSeconds,
       model.hoard,
       model.hoardStage,
+      model.descent,
     ]);
     if (signature === this.lastSignature) return;
     this.lastSignature = signature;
@@ -83,9 +88,25 @@ export class RiftFloorTrackerController {
     element.innerHTML = model.hoard
       ? `<div class="rt-header ui-cin">${esc(t('hudChrome.riftTracker.hoardTitle'))}</div>` +
         `<div class="rt-obj ui-meta">${esc(t(HOARD_GOAL_KEYS[model.hoardStage]))}</div>`
-      : `<div class="rt-header ui-cin">${esc(t('hudChrome.riftTracker.title'))}</div>` +
+      : `<div class="rt-header ui-cin">${esc(t(model.descent ? 'hudChrome.riftTracker.descentTitle' : 'hudChrome.riftTracker.title'))}</div>` +
         `<div class="rt-obj ui-meta ui-num">${esc(floorLine)}</div>` +
-        timerLine;
+        timerLine +
+        this.descentLines(model.descent);
+  }
+
+  /** A Rift Descent's Candles, Votives and awake affixes (empty on a race run). */
+  private descentLines(descent: RiftFloorTrackerModel['descent']): string {
+    if (!descent) return '';
+    const affixes = descent.affixes
+      .map((id) => t(`hudChrome.riftTracker.affix.${id}` as TranslationKey))
+      .join(', ');
+    return (
+      `<div class="rt-obj ui-meta ui-num">${esc(t('delveUi.descent.candles', { count: num(descent.candles) }))}</div>` +
+      `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.riftTracker.votives', { count: num(descent.votives) }))}</div>` +
+      (affixes
+        ? `<div class="rt-obj ui-meta">${esc(t('hudChrome.riftTracker.affixes', { list: affixes }))}</div>`
+        : '')
+    );
   }
 
   /** The run's reward chest as this client sees it. The roster is walked only

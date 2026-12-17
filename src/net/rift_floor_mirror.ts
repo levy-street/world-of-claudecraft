@@ -43,6 +43,8 @@ export function swapMirroredRiftFloor(
     name: next.name,
     themeName: next.themeName,
     tier: next.tier,
+    mode: next.mode ?? 'standard',
+    descent: next.descent ?? null,
   };
   setRiftRegion(
     token,

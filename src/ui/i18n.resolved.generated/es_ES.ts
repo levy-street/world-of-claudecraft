@@ -2273,7 +2273,30 @@ export const es_ES: EnTranslations = {
       "floor": "Piso {current} de {total}",
       "closesIn": "Se cierra en {time}",
       "clockMs": "{minutes}:{seconds}",
-      "clockHms": "{hours}:{minutes}:{seconds}"
+      "clockHms": "{hours}:{minutes}:{seconds}",
+      "descentTitle": "Rift Descent",
+      "votives": "Votives lit: {count}",
+      "affixes": "Awake: {list}",
+      "affix": {
+        "rd_bolstered": "Bolstered",
+        "rd_savage": "Savage",
+        "rd_swift": "Swift",
+        "rd_horde": "Horde",
+        "rd_tyrant": "Tyrant",
+        "rd_relentless": "Relentless"
+      }
+    },
+    "riftEntry": {
+      "title": "The Rift Stirs",
+      "subtitle": "Choose how to go in.",
+      "rankSubtitle": "A rank {tier} rift. Choose how to go in.",
+      "modeLabel": "Run type",
+      "standard": "Standard rift",
+      "descent": "Rift Descent",
+      "standardSummary": "Race every party at this portal through the same rift. The first party to clear it wins the race prizes.",
+      "descentSummary": "A rift of your own, with no race. Light a Votive after each floor, carry one Candle as a spare life, and face affixes that wake as you go deeper.",
+      "enter": "Enter",
+      "cancel": "Not now"
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",

@@ -2156,6 +2156,37 @@ export const hudChromeStrings = {
     closesIn: 'Closes in {time}',
     clockMs: '{minutes}:{seconds}',
     clockHms: '{hours}:{minutes}:{seconds}',
+    // A Rift Descent (a rift of the party's own, no race): its title, Votive count and
+    // awake affixes. The Candles line reuses delveUi.descent.candles.
+    descentTitle: 'Rift Descent',
+    votives: 'Votives lit: {count}',
+    // {list} is a comma-joined list of the affix names below.
+    affixes: 'Awake: {list}',
+    affix: {
+      rd_bolstered: 'Bolstered',
+      rd_savage: 'Savage',
+      rd_swift: 'Swift',
+      rd_horde: 'Horde',
+      rd_tyrant: 'Tyrant',
+      rd_relentless: 'Relentless',
+    },
+  },
+  // The rift portal's menu (hud/rift/rift_entry_controller.ts): the shared race or a
+  // Rift Descent of the party's own.
+  riftEntry: {
+    title: 'The Rift Stirs',
+    subtitle: 'Choose how to go in.',
+    // {tier} is the portal's rank letter (C, B, A or S).
+    rankSubtitle: 'A rank {tier} rift. Choose how to go in.',
+    modeLabel: 'Run type',
+    standard: 'Standard rift',
+    descent: 'Rift Descent',
+    standardSummary:
+      'Race every party at this portal through the same rift. The first party to clear it wins the race prizes.',
+    descentSummary:
+      'A rift of your own, with no race. Light a Votive after each floor, carry one Candle as a spare life, and face affixes that wake as you go deeper.',
+    enter: 'Enter',
+    cancel: 'Not now',
   },
   // The Last Keep interior map (the castle floor plan the minimap / world map
   // show inside the instance). The title composes the localized dungeon name

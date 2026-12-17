@@ -21,6 +21,7 @@ import type {
   SimEvent,
 } from '../../../sim/types';
 import type { DelveRunInfo } from '../../../world_api';
+import type { RiftFloorView } from '../../../world_api/dungeons';
 import {
   formatList,
   formatMoney,
@@ -154,7 +155,32 @@ function shrineCardView(id: string): DescentCardView {
 
 /** What the picker should show, or null when nothing is on offer. A pending
  * shrine choice wins over a queued Votive (the shrine is the floor's moment). */
-export function descentPickerView(run: DelveRunInfo | null | undefined): DescentPickerView | null {
+/** What the picker reads: a delve descent's run, or a Rift Descent's view shaped
+ * the same way (riftDescentPickerSource below). */
+export type DescentPickerSource = Pick<
+  DelveRunInfo,
+  'shrine' | 'shrineUsed' | 'floorIndex' | 'offer' | 'offersPending' | 'rerolls'
+>;
+
+/** A Rift Descent's Votive offer as a picker source (no shrine in a rift). */
+export function riftDescentPickerSource(
+  floor: RiftFloorView | null | undefined,
+): DescentPickerSource | null {
+  const d = floor?.descent;
+  if (!floor || !d) return null;
+  return {
+    shrine: null,
+    shrineUsed: false,
+    floorIndex: floor.floorIndex,
+    offer: d.offer,
+    offersPending: d.offersPending,
+    rerolls: d.rerolls,
+  };
+}
+
+export function descentPickerView(
+  run: DescentPickerSource | null | undefined,
+): DescentPickerView | null {
   if (!run) return null;
   if (run.shrine && run.shrine.length > 0 && !run.shrineUsed) {
     return {

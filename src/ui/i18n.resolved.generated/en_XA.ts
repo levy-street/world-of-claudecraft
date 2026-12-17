@@ -2273,7 +2273,30 @@ export const en_XA: EnTranslations = {
       "floor": "[Ƒļóóŕ {current} óƒ {total}]",
       "closesIn": "[Çļóšéš íñ {time}]",
       "clockMs": "[{minutes}:{seconds}]",
-      "clockHms": "[{hours}:{minutes}:{seconds}]"
+      "clockHms": "[{hours}:{minutes}:{seconds}]",
+      "descentTitle": "[Ŕíƒţ Ðéšçéñţ]",
+      "votives": "[Ʋóţíʋéš ļíţ: {count}]",
+      "affixes": "[Áŵáķé: {list}]",
+      "affix": {
+        "rd_bolstered": "[Ɓóļšţéŕéð]",
+        "rd_savage": "[Šáʋáĝé]",
+        "rd_swift": "[Šŵíƒţ]",
+        "rd_horde": "[Ĥóŕðé]",
+        "rd_tyrant": "[Ţýŕáñţ]",
+        "rd_relentless": "[Ŕéļéñţļéšš]"
+      }
+    },
+    "riftEntry": {
+      "title": "[Ţĥé Ŕíƒţ Šţíŕš]",
+      "subtitle": "[Çĥóóšé ĥóŵ ţó ĝó íñ.]",
+      "rankSubtitle": "[Á ŕáñķ {tier} ŕíƒţ. Çĥóóšé ĥóŵ ţó ĝó íñ.]",
+      "modeLabel": "[Ŕúñ ţýþé]",
+      "standard": "[Šţáñðáŕð ŕíƒţ]",
+      "descent": "[Ŕíƒţ Ðéšçéñţ]",
+      "standardSummary": "[Ŕáçé éʋéŕý þáŕţý áţ ţĥíš þóŕţáļ ţĥŕóúĝĥ ţĥé šáɱé ŕíƒţ. Ţĥé ƒíŕšţ þáŕţý ţó çļéáŕ íţ ŵíñš ţĥé ŕáçé þŕížéš.]",
+      "descentSummary": "[Á ŕíƒţ óƒ ýóúŕ óŵñ, ŵíţĥ ñó ŕáçé. Ļíĝĥţ á Ʋóţíʋé áƒţéŕ éáçĥ ƒļóóŕ, çáŕŕý óñé Çáñðļé áš á šþáŕé ļíƒé, áñð ƒáçé áƒƒíẋéš ţĥáţ ŵáķé áš ýóú ĝó ðééþéŕ.]",
+      "enter": "[Éñţéŕ]",
+      "cancel": "[Ñóţ ñóŵ]"
     },
     "lastkeepMap": {
       "title": "[{keep}: {story}]",

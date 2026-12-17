@@ -18,11 +18,16 @@ import {
   restoreFirstEnabled,
 } from '../../focus_restore';
 import { t } from '../../i18n';
-import { type DescentPickerView, descentPickerView } from './descent_view';
+import { type DescentPickerView, descentPickerView, riftDescentPickerSource } from './descent_view';
 
 export interface VotivePickerDeps {
   document: Document;
-  world(): Pick<IWorld, 'delveRun' | 'delveVotivePick' | 'delveVotiveReroll' | 'delveShrineChoose'>;
+  // riftFloor is optional: a host with no rifts just never shows a Rift Descent offer.
+  world(): Pick<
+    IWorld,
+    'delveRun' | 'delveVotivePick' | 'delveVotiveReroll' | 'delveShrineChoose'
+  > &
+    Partial<Pick<IWorld, 'riftFloor'>>;
   /** UI click sound. */
   click(): void;
 }
@@ -41,7 +46,12 @@ export class VotivePickerController {
   }
 
   update(): void {
-    const view = descentPickerView(this.deps.world().delveRun);
+    // A delve descent first; else a Rift Descent's offer (the same Votive pool,
+    // picked through the same delveVotivePick, which the sim routes to the rift).
+    const world = this.deps.world();
+    const view =
+      descentPickerView(world.delveRun) ??
+      descentPickerView(riftDescentPickerSource(world.riftFloor));
     const folded = !!view && view.signature === this.deferred;
     const sig = view ? `${folded ? 'folded' : 'open'}|${view.signature}|${view.title}` : '';
     if (sig === this.signature) return;

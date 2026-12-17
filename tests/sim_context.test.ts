@@ -509,6 +509,7 @@ function makeFakeHost() {
     enterRift: vi.fn(),
     leaveRift: vi.fn(),
     emitRiftDeparture: vi.fn(),
+    refreshRiftStateFor: vi.fn(),
     riftOpenTreasure: vi.fn(),
     resetDungeonInstances: vi.fn(),
     inheritDungeonResetLocks: vi.fn(),
