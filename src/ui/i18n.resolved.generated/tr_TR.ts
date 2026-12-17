@@ -2313,7 +2313,7 @@ export const tr_TR: EnTranslations = {
     },
     "endless": {
       "promptTitle": "Go Endless?",
-      "promptBody": "You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. Your deepest floor goes on the all-time Endless board. Say no to leave by the usual way out.",
+      "promptBody": "You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. Your deepest floor goes on the all-time Endless board. Say no to leave by the usual way out. Once you are in, Abandon Descent is the only way out.",
       "accept": "Go Endless",
       "decline": "Not this time",
       "summary": "Clear the last floor and you may go Endless. The deepest floor reached stands on the all-time board.",

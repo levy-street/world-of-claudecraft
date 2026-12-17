@@ -9337,7 +9337,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.yourBest': '你的最佳：第 {rank} 名，{result}',
   'hudChrome.descentDaily.offline': '离线模式只保留你自己的记录。',
   'hudChrome.endless.promptTitle': '进入无尽模式？',
-  'hudChrome.endless.promptBody': '你已通关全部 {depth} 层。继续前进吗？楼层永无尽头：每层都更难，每五层叠加一层深渊压迫。你到达的最深楼层将记入历代无尽排行。选择否则照常从出口离开。',
+  'hudChrome.endless.promptBody': '你已通关全部 {depth} 层。继续前进吗？楼层永无尽头：每层都更难，每五层叠加一层深渊压迫。你到达的最深楼层将记入历代无尽排行。选择否则照常从出口离开。一旦进入，唯一的出路就是“放弃下探”。',
   'hudChrome.endless.accept': '进入无尽',
   'hudChrome.endless.decline': '这次算了',
   'hudChrome.endless.summary': '通关最后一层即可进入无尽模式。到达的最深楼层将留在历代排行上。',

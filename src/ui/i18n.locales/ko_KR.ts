@@ -7973,7 +7973,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.yourBest': '내 최고 기록: {rank}위, {result}',
   'hudChrome.descentDaily.offline': '오프라인에서는 내 기록만 남습니다.',
   'hudChrome.endless.promptTitle': '무한 모드에 도전할까요?',
-  'hudChrome.endless.promptBody': '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 그만두려면 평소처럼 출구로 나가세요.',
+  'hudChrome.endless.promptBody': '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 그만두려면 평소처럼 출구로 나가세요. 한번 들어가면 나가는 길은 ‘하강 포기’뿐입니다.',
   'hudChrome.endless.accept': '무한 모드로',
   'hudChrome.endless.decline': '이번엔 그만',
   'hudChrome.endless.summary': '마지막 층을 공략하면 무한 모드에 도전할 수 있습니다. 도달한 가장 깊은 층이 역대 순위표에 남습니다.',

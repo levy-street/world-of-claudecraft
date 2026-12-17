@@ -1109,17 +1109,13 @@ export function openDelveSurfaceExit(ctx: SimContext, run: DelveRun): void {
   run.objectState[exitObj.id].open = true;
   run.surfaceExitId = exitObj.id;
   if (!run.partyKey) return;
-  // An Endless floor opens its stairs quietly: the passage north is the news.
-  const quiet = !!currentDelveFloor(run)?.endless;
   for (const pid of ctx.partyMembersForKey(run.partyKey)) {
-    if (!quiet) {
-      ctx.emit({
-        type: 'log',
-        text: 'A stairway to the surface opens. Press F at the stairs to leave.',
-        color: '#8cf',
-        pid,
-      });
-    }
+    ctx.emit({
+      type: 'log',
+      text: 'A stairway to the surface opens. Press F at the stairs to leave.',
+      color: '#8cf',
+      pid,
+    });
     // Endless: a descent's finale is done, so the party may keep going (the HUD asks).
     if (run.mode === 'descent' && !run.endless) {
       ctx.emit({ type: 'endlessPrompt', pid, kind: 'delve', depth: run.floors.length });
@@ -1321,8 +1317,8 @@ export function openDelveExitPortal(ctx: SimContext, run: DelveRun): void {
   run.exitPortalOpen = true;
   // The floor fell: bank its rewards, queue Votive offers, wake affixes.
   onDelveFloorCleared(ctx, run);
-  // Endless: each cleared floor also offers the stairs up (stop here and keep the score).
-  if (currentDelveFloor(run)?.endless) openDelveSurfaceExit(ctx, run);
+  // Endless floors open no stairs up: Abandon Descent is the way out, and the
+  // Endless board already holds every floor cleared.
   const portal = findDelveExitPortal(ctx, run);
   if (portal) {
     run.objectState[portal.id].open = true;

@@ -8016,7 +8016,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.yourBest': '自己ベスト：{rank}位、{result}',
   'hudChrome.descentDaily.offline': 'オフラインでは自分の記録のみ残る。',
   'hudChrome.endless.promptTitle': 'エンドレスに挑む？',
-  'hudChrome.endless.promptBody': '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。やめるならいつもの出口から帰ろう。',
+  'hudChrome.endless.promptBody': '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
   'hudChrome.endless.accept': 'エンドレスへ',
   'hudChrome.endless.decline': '今回はやめる',
   'hudChrome.endless.summary': '最終フロアを踏破するとエンドレスに挑める。到達した最深フロアが歴代ランキングに残る。',
