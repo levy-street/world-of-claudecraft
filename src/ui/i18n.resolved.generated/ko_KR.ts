@@ -2311,6 +2311,18 @@ export const ko_KR: EnTranslations = {
       "yourBest": "내 최고 기록: {rank}위, {result}",
       "offline": "오프라인에서는 내 기록만 남습니다."
     },
+    "endless": {
+      "promptTitle": "무한 모드에 도전할까요?",
+      "promptBody": "{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 그만두려면 평소처럼 출구로 나가세요.",
+      "accept": "무한 모드로",
+      "decline": "이번엔 그만",
+      "summary": "마지막 층을 공략하면 무한 모드에 도전할 수 있습니다. 도달한 가장 깊은 층이 역대 순위표에 남습니다.",
+      "boardTitle": "무한 순위표 (역대)",
+      "empty": "아직 이곳에서 무한 모드에 도전한 사람이 없습니다.",
+      "floor": "{depth}층",
+      "trackerFloor": "무한 {floor}층",
+      "trackerPressure": "심연의 압박: {stacks}"
+    },
     "lastkeepMap": {
       "title": "{keep}: {story}",
       "story": {

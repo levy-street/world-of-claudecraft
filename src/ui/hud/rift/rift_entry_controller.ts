@@ -9,17 +9,26 @@
 // Rift (descent_daily.ts) shows today's board for the portal's rank.
 
 import { dailyRiftBoardId } from '../../../sim/descent_daily';
+import { endlessRiftBoardId } from '../../../sim/endless_descent';
 import type { RiftEntryMode, RiftTier } from '../../../sim/types';
 import { RIFT_ENTRY_MODES } from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
 import { esc } from '../../esc';
 import { t } from '../../i18n';
 import { svgIcon } from '../../ui_icons';
-import { DescentDailyLoader, descentDailyBoardHtml } from '../descent_daily_view';
+import {
+  dailyBoardLoader,
+  descentDailyBoardHtml,
+  descentEndlessBoardHtml,
+  endlessBoardLoader,
+} from '../descent_daily_view';
 
 export interface RiftEntryControllerDeps {
   element: HTMLElement;
-  world(): Pick<IWorld, 'enterRiftPortal' | 'descentDailyLeaderboard' | 'player'>;
+  world(): Pick<
+    IWorld,
+    'enterRiftPortal' | 'descentDailyLeaderboard' | 'descentEndlessLeaderboard' | 'player'
+  >;
   /** UI click sound. */
   click(): void;
 }
@@ -28,10 +37,16 @@ export class RiftEntryController {
   private portalId: number | null = null;
   private tier: RiftTier | null = null;
   private mode: RiftEntryMode = 'standard';
-  private readonly daily = new DescentDailyLoader(
+  private readonly daily = dailyBoardLoader(
     () => this.deps.world(),
     () => {
       if (this.isOpen && this.mode === 'daily') this.render();
+    },
+  );
+  private readonly endless = endlessBoardLoader(
+    () => this.deps.world(),
+    () => {
+      if (this.isOpen && this.mode === 'descent') this.render();
     },
   );
 
@@ -89,10 +104,13 @@ export class RiftEntryController {
           : 'hudChrome.riftEntry.standardSummary',
     );
     const viewer = this.deps.world().player.name;
+    // The Daily shows today's board; the Rift Descent shows the rank's Endless board.
     const board =
       this.mode === 'daily' && tier
         ? descentDailyBoardHtml(this.daily.page(dailyRiftBoardId(tier), viewer), viewer)
-        : '';
+        : this.mode === 'descent' && tier
+          ? descentEndlessBoardHtml(this.endless.page(endlessRiftBoardId(tier), viewer), viewer)
+          : '';
     const sub = this.tier
       ? t('hudChrome.riftEntry.rankSubtitle', { tier: this.tier })
       : t('hudChrome.riftEntry.subtitle');

@@ -34,6 +34,12 @@ import {
   queueVotiveOffer,
 } from '../delves/descent';
 import { dailyRiftBoardId, recordDescentDaily } from '../descent_daily';
+import {
+  abyssalPressureStacks,
+  endlessRiftBoardId,
+  pressuredHeal,
+  recordDescentEndless,
+} from '../endless_descent';
 import { recalcPlayerStats } from '../entity';
 import { restorePetOnOwnerRevive } from '../pet/pet_owner_revive';
 import { aurasSurvivingDeath } from '../resurrection';
@@ -164,7 +170,7 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
     const copper = Math.max(1, Math.round(inst.baseLevel * t.floorCopperPerLevel * spread));
     if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
     meta.copper += copper;
-    const heal = meta.delveBoons?.special.floorHealPct ?? 0;
+    const heal = pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0);
     if (heal > 0 && !e.dead) {
       e.hp = Math.min(e.maxHp, e.hp + Math.round(e.maxHp * heal));
       if (e.resourceType === 'mana') {
@@ -173,12 +179,13 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
     }
     ctx.emit({
       type: 'log',
-      text: `Floor ${inst.floorIndex + 1} cleared: you bank ${xp} experience and ${copper} copper.`,
+      text: `Floor ${riftDescentDepth(inst)} cleared: you bank ${xp} experience and ${copper} copper.`,
       color: '#f9a',
       pid,
     });
     queueVotiveOffer(ctx, inst, pid, inst.floorIndex);
   }
+  scoreRiftEndless(ctx, inst);
 }
 
 /** The final boss of a Rift Descent fell (rift/runs.ts completeRiftClear pays
@@ -193,6 +200,10 @@ export function onRiftDescentCleared(ctx: SimContext, inst: RiftInstance): void 
       color: '#ffd76a',
       pid,
     });
+    // Endless: the last floor fell, so the party may keep going (the HUD asks).
+    if (inst.endless === null) {
+      ctx.emit({ type: 'endlessPrompt', pid, kind: 'rift', depth: inst.floorCount });
+    }
   }
 }
 
@@ -295,6 +306,8 @@ export function riftDescentView(
     rerolls: b?.rerolls ?? 0,
     affixes: [...inst.affixes],
     affixesPending: Math.max(0, planned - inst.affixes.length),
+    endless: inst.endless,
+    pressure: abyssalPressureStacks(inst.endless ?? 0),
   };
 }
 
@@ -321,4 +334,45 @@ export function scoreRiftDaily(
 /** The run is closing: everyone who walked away mid-run is scored where they left it. */
 export function scoreRiftDailyLeftovers(ctx: SimContext, inst: RiftInstance): void {
   for (const pid of inst.memberOrder) scoreRiftDaily(ctx, inst, pid, false);
+}
+
+/** The floor the party stands on, counted through the endless climb (1-based). */
+export function riftDescentDepth(inst: RiftInstance): number {
+  return inst.endless !== null && inst.endless > 0
+    ? inst.endlessStartDepth + inst.endless
+    : inst.floorIndex + 1;
+}
+
+/** An endless floor fell: every member's last floor completed goes to the rank's
+ *  Endless board (a rankless dev portal has none). */
+export function scoreRiftEndless(ctx: SimContext, inst: RiftInstance): void {
+  if (inst.endless === null || inst.endless <= 0 || inst.tier === null) return;
+  const board = endlessRiftBoardId(inst.tier);
+  for (const pid of members(ctx, inst)) {
+    const meta = ctx.players.get(pid);
+    if (meta) recordDescentEndless(ctx, meta, board, riftDescentDepth(inst));
+  }
+}
+
+/**
+ * Yes to Endless on a cleared Rift Descent: the climb starts from the run's seed,
+ * level and floor count. The caller (rift/runs.ts) opens the way down beside the
+ * egress; every later lap of floors takes a fresh seed off this one.
+ */
+export function startRiftEndless(ctx: SimContext, inst: RiftInstance): boolean {
+  if (inst.mode !== 'descent' || inst.outcome !== 'won' || inst.endless !== null) return false;
+  inst.endless = 0;
+  inst.endlessLap = 0;
+  inst.endlessBaseSeed = inst.seed;
+  inst.endlessBaseLevel = inst.baseLevel;
+  inst.endlessStartDepth = inst.floorCount;
+  for (const pid of members(ctx, inst)) {
+    ctx.emit({
+      type: 'log',
+      text: 'The rift does not end here. A way down tears open beside the egress.',
+      color: '#d9c7ff',
+      pid,
+    });
+  }
+  return true;
 }

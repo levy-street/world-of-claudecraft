@@ -65,6 +65,23 @@ export interface DescentDailyBoardPage {
   personal?: boolean;
 }
 
+/** One row of an Endless board (src/sim/endless_descent.ts): the last floor completed. */
+export interface DescentEndlessEntry {
+  rank: number;
+  name: string;
+  depth: number;
+}
+
+/** An all-time Endless board (a delve and tier, or a rift rank). */
+export interface DescentEndlessBoardPage {
+  board: string;
+  leaders: DescentEndlessEntry[];
+  total: number;
+  self: DescentEndlessEntry | null;
+  /** True offline: the board holds only this character's own best. */
+  personal?: boolean;
+}
+
 /** A Rift Descent as the HUD sees it (rift/rift_descent.ts riftDescentView). */
 export interface RiftDescentView {
   candles: number;
@@ -78,6 +95,10 @@ export interface RiftDescentView {
   /** Awake affix ids (content/rift/descent_affixes.ts) and how many may still wake. */
   affixes: string[];
   affixesPending: number;
+  /** Endless: the endless floor the party is on (null before a yes) and the Abyssal
+   * Pressure stacks on it. Optional so older fixtures and mirrors stay valid. */
+  endless?: number | null;
+  pressure?: number;
 }
 
 /** A live lethal boss death zone on the current rift boss floor. Players inside
@@ -174,6 +195,11 @@ export interface IWorldDungeons {
   /** Today's board for a Daily (board ids from src/sim/descent_daily.ts), with the
    * viewer's own standing; offline it holds only the player's own best. */
   descentDailyLeaderboard(board: string, viewer?: string): Promise<DescentDailyBoardPage>;
+  /** Say yes to Endless after a descent's last floor (the endlessPrompt event): the
+   * floors keep coming. The sim checks the run is finished and not endless yet. */
+  descentEndlessAccept(): void;
+  /** An all-time Endless board; offline it holds only the player's own best. */
+  descentEndlessLeaderboard(board: string, viewer?: string): Promise<DescentEndlessBoardPage>;
   // The active procedural Rift floor for the local player (null outside a rift).
   riftFloor: RiftFloorView | null;
   // Key into the per-Sim rift collision registry (sim/colliders.ts). Per world

@@ -3,7 +3,12 @@
 // below them. One loader per menu fetches each board at most once per refresh
 // window and repaints its menu when the answer lands.
 
-import type { DescentDailyBoardPage, DescentDailyEntry, IWorld } from '../../world_api';
+import type {
+  DescentDailyBoardPage,
+  DescentDailyEntry,
+  DescentEndlessBoardPage,
+  IWorld,
+} from '../../world_api';
 import { esc } from '../esc';
 import { formatNumber, t } from '../i18n';
 
@@ -70,30 +75,29 @@ export function descentDailyBoardHtml(page: DescentDailyBoardPage | null, viewer
   return `<div class="descent-daily-board">${title}<ol class="descent-daily-list">${rows}</ol>${selfBelow}${note}</div>`;
 }
 
-/** Fetches one menu's boards and repaints the menu when an answer lands. */
-export class DescentDailyLoader {
-  private readonly pages = new Map<string, { page: DescentDailyBoardPage; at: number }>();
+/** Fetches one menu's boards (Daily or Endless) and repaints the menu when an answer lands. */
+export class DescentBoardLoader<T> {
+  private readonly pages = new Map<string, { page: T; at: number }>();
   private readonly inFlight = new Set<string>();
 
   constructor(
-    private readonly world: () => Pick<IWorld, 'descentDailyLeaderboard'>,
+    private readonly fetchBoard: (board: string, viewer: string) => Promise<T>,
+    private readonly empty: (board: string) => T,
     private readonly repaint: () => void,
   ) {}
 
   /** The cached board (null until the first answer); starts a read when stale. */
-  page(board: string, viewer: string): DescentDailyBoardPage | null {
+  page(board: string, viewer: string): T | null {
     const hit = this.pages.get(board);
     if ((!hit || Date.now() - hit.at > REFRESH_MS) && !this.inFlight.has(board)) {
       this.inFlight.add(board);
-      void this.world()
-        .descentDailyLeaderboard(board, viewer)
+      void this.fetchBoard(board, viewer)
         .then((page) => {
           this.pages.set(board, { page, at: Date.now() });
         })
         .catch(() => {
           // Never retry in a loop: a failed read shows an empty board until the next window.
-          const empty = { board, day: '', leaders: [], total: 0, self: null };
-          this.pages.set(board, { page: empty, at: Date.now() });
+          this.pages.set(board, { page: this.empty(board), at: Date.now() });
         })
         .finally(() => {
           this.inFlight.delete(board);
@@ -102,4 +106,63 @@ export class DescentDailyLoader {
     }
     return hit?.page ?? null;
   }
+}
+
+/** A menu's Daily boards. */
+export function dailyBoardLoader(
+  world: () => Pick<IWorld, 'descentDailyLeaderboard'>,
+  repaint: () => void,
+): DescentBoardLoader<DescentDailyBoardPage> {
+  return new DescentBoardLoader(
+    (board, viewer) => world().descentDailyLeaderboard(board, viewer),
+    (board) => ({ board, day: '', leaders: [], total: 0, self: null }),
+    repaint,
+  );
+}
+
+/** A menu's Endless boards. */
+export function endlessBoardLoader(
+  world: () => Pick<IWorld, 'descentEndlessLeaderboard'>,
+  repaint: () => void,
+): DescentBoardLoader<DescentEndlessBoardPage> {
+  return new DescentBoardLoader(
+    (board, viewer) => world().descentEndlessLeaderboard(board, viewer),
+    (board) => ({ board, leaders: [], total: 0, self: null }),
+    repaint,
+  );
+}
+
+/** The all-time Endless board block: top runs by last floor completed. */
+export function descentEndlessBoardHtml(
+  page: DescentEndlessBoardPage | null,
+  viewer: string,
+): string {
+  const title = `<div class="descent-daily-title">${esc(t('hudChrome.endless.boardTitle'))}</div>`;
+  if (!page) {
+    return `<div class="descent-daily-board">${title}<div class="quest-muted">${esc(t('hudChrome.descentDaily.loading'))}</div></div>`;
+  }
+  if (page.leaders.length === 0) {
+    return `<div class="descent-daily-board">${title}<div class="quest-muted">${esc(t('hudChrome.endless.empty'))}</div></div>`;
+  }
+  const me = viewer.toLowerCase();
+  const floor = (depth: number): string =>
+    t('hudChrome.endless.floor', { depth: formatNumber(depth) });
+  const rows = page.leaders
+    .slice(0, DESCENT_DAILY_SHOWN)
+    .map(
+      (entry) =>
+        `<li class="descent-daily-row${entry.name.toLowerCase() === me ? ' self' : ''}">` +
+        `<span class="descent-daily-rank">${esc(formatNumber(entry.rank))}</span>` +
+        `<span class="descent-daily-name">${esc(entry.name)}</span>` +
+        `<span class="descent-daily-result">${esc(floor(entry.depth))}</span></li>`,
+    )
+    .join('');
+  const selfBelow =
+    page.self && page.self.rank > DESCENT_DAILY_SHOWN
+      ? `<div class="descent-daily-you">${esc(t('hudChrome.descentDaily.yourBest', { rank: formatNumber(page.self.rank), result: floor(page.self.depth) }))}</div>`
+      : '';
+  const note = page.personal
+    ? `<div class="quest-muted">${esc(t('hudChrome.descentDaily.offline'))}</div>`
+    : '';
+  return `<div class="descent-daily-board">${title}<ol class="descent-daily-list">${rows}</ol>${selfBelow}${note}</div>`;
 }

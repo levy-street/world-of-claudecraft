@@ -2311,6 +2311,18 @@ export const zh_TW: EnTranslations = {
       "yourBest": "你的最佳：第 {rank} 名，{result}",
       "offline": "離線模式只保留你自己的紀錄。"
     },
+    "endless": {
+      "promptTitle": "進入無盡模式？",
+      "promptBody": "你已通關全部 {depth} 層。繼續前進嗎？樓層永無盡頭：每層都更難，每五層疊加一層深淵壓迫。你到達的最深樓層將記入歷代無盡排行。選擇否則照常從出口離開。",
+      "accept": "進入無盡",
+      "decline": "這次算了",
+      "summary": "通關最後一層即可進入無盡模式。到達的最深樓層將留在歷代排行上。",
+      "boardTitle": "無盡排行（歷代）",
+      "empty": "這裡還沒有人進入過無盡模式。",
+      "floor": "第 {depth} 層",
+      "trackerFloor": "無盡第 {floor} 層",
+      "trackerPressure": "深淵壓迫：{stacks}"
+    },
     "lastkeepMap": {
       "title": "{keep}：{story}",
       "story": {

@@ -4905,6 +4905,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   enterRiftPortal(portalId: number, mode: RiftEntryMode): void {
     this.cmd({ cmd: 'enter_rift', portalId, mode });
   }
+  descentEndlessAccept(): void {
+    this.cmd({ cmd: 'endless_accept' });
+  }
   delveInteract(objectId: number): Promise<boolean> {
     return this.cmdWithOutcome({ cmd: 'delve_interact', objectId });
   }

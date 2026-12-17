@@ -268,6 +268,7 @@ import { answerDungeonGuide as answerDungeonGuideImpl } from './dungeon_guide';
 import { arenaMapForSlot } from './dungeon_layout';
 import { effectiveArmorOf, effectiveAttackPowerOf } from './effective_stats';
 import * as nythraxis from './encounters/nythraxis';
+import { descentEndlessPersonalPage } from './endless_descent';
 // A3: ARENA_SPAWNS_A_2v2/B_2v2 (read only by the moved fiestaRevive) now live with
 // social/fiesta.ts. The dungeon-wall consts (DUNGEON_WALL_HW/X) are now read only by
 // delves/runs.ts + render/dungeon.ts; W11 dropped the stranded sim.ts import. I2a's delve
@@ -813,6 +814,7 @@ import {
   leaveRift as leaveRiftImpl,
   liftRiftEntities as liftRiftEntitiesImpl,
   refreshRiftStateFor as refreshRiftStateForImpl,
+  riftEndlessAccept as riftEndlessAcceptImpl,
   riftInstanceAtPos,
   riftOpenTreasure as riftOpenTreasureImpl,
   tickRiftBossDeathZones as tickRiftBossDeathZonesImpl,
@@ -1777,6 +1779,8 @@ export interface PlayerMeta
   // The Daily: this character's best per board for the current reset day (in-memory;
   // the server's board is the record, this answers the offline world and "your best").
   descentDailyBests?: Record<string, import('./descent_daily').DescentDailyBest>;
+  // Endless: this character's deepest last-floor-completed per Endless board (in-memory).
+  descentEndlessBests?: Record<string, number>;
   // Persistent town focus allocation (#1143): component type -> points spent.
   // Set only while standing in a town hub; adds a bonus to that component's
   // #1142 harvest yield, on top of the universal baseline, never below it.
@@ -10296,6 +10300,14 @@ export class Sim {
   }
   descentDailyLeaderboard(board: string) {
     return Promise.resolve(descentDailyPersonalPage(this.primary, board, this.resetDay));
+  }
+  descentEndlessAccept(pid?: number): void {
+    const id = this.ctx.resolve(pid)?.meta.entityId;
+    if (id !== undefined && !runsMod.delveEndlessAccept(this.ctx, id))
+      riftEndlessAcceptImpl(this.ctx, id);
+  }
+  descentEndlessLeaderboard(board: string) {
+    return Promise.resolve(descentEndlessPersonalPage(this.primary, board));
   }
 
   leaveRift(pid?: number): void {

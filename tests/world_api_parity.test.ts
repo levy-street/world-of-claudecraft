@@ -527,6 +527,8 @@ export const IWORLD_MEMBERS = [
   { name: 'answerDungeonGuide', kind: 'method' }, // a dungeon guide's offer answer (send-only)
   { name: 'enterRiftPortal', kind: 'method' }, // a rift portal's Standard-or-Descent answer (send-only)
   { name: 'descentDailyLeaderboard', kind: 'method' }, // today's Daily board (a REST read)
+  { name: 'descentEndlessLeaderboard', kind: 'method' }, // Endless (src/sim/endless_descent.ts)
+  { name: 'descentEndlessAccept', kind: 'method' }, // Endless (src/sim/endless_descent.ts)
   { name: 'dungeonRun', kind: 'data' }, // the group dungeon run stood in, with boss progress (null outside)
   { name: 'riftFloor', kind: 'data' }, // active procedural rift floor (null outside)
   { name: 'riftCollisionToken', kind: 'data' }, // per-Sim rift collision registry key
@@ -1192,6 +1194,8 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveVotivePick',
       'delveVotiveReroll',
       'descentDailyLeaderboard',
+      'descentEndlessAccept',
+      'descentEndlessLeaderboard',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -1772,6 +1776,8 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveVotivePick',
       'delveVotiveReroll',
       'descentDailyLeaderboard',
+      'descentEndlessAccept',
+      'descentEndlessLeaderboard',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -2543,6 +2549,8 @@ const FACET_DUNGEONS = [
   'answerDungeonGuide',
   'enterRiftPortal',
   'descentDailyLeaderboard',
+  'descentEndlessLeaderboard',
+  'descentEndlessAccept',
   'riftFloor',
   'riftCollisionToken',
   'riftBossDeathZones',

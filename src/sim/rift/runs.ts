@@ -24,6 +24,12 @@ import {
 } from '../data';
 import { dailyRiftBoardId, descentDailySeed } from '../descent_daily';
 import { layoutColliders } from '../dungeon_layout';
+import {
+  applyEndlessScaling,
+  endlessLapSeed,
+  endlessLevelBonus,
+  setAbyssalPressure,
+} from '../endless_descent';
 import { createGroundObject, createMob } from '../entity';
 import { gliderActionsLocked } from '../glider_action_lock';
 import type { LootTier } from '../lockpick';
@@ -93,6 +99,7 @@ import {
   riftDescentSeed,
   riftDescentView,
   scoreRiftDailyLeftovers,
+  startRiftEndless,
   syncRiftDescentAffixes,
 } from './rift_descent';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
@@ -489,6 +496,8 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
     // A Rift Descent's awake affixes stamp on top of the rank (draws no rng).
     if (inst.mode === 'descent') {
       applyRiftDescentAffixes(mob, inst.affixes, !!(spawn.boss || spawn.miniboss));
+      // Endless: each floor past the finale hits harder (endless_descent.ts).
+      if (inst.endless) applyEndlessScaling(mob, inst.endless);
     }
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;
@@ -683,6 +692,11 @@ function freeRiftInstance(ctx: SimContext, inst: RiftInstance): void {
   inst.affixes = [];
   inst.daily = null;
   inst.dailyScored = [];
+  inst.endless = null;
+  inst.endlessLap = 0;
+  inst.endlessBaseSeed = 0;
+  inst.endlessBaseLevel = 0;
+  inst.endlessStartDepth = 0;
   if (eventId !== null) {
     const event = ctx.riftEvents.find((candidate) => candidate.eventId === eventId);
     const anotherRun = ctx.riftInstances.some(
@@ -1124,7 +1138,9 @@ export function descendRift(ctx: SimContext, pid?: number): void {
   if (!r) return;
   const inst = riftInstanceAtPos(ctx, r.e.pos);
   if (!inst?.descentOpen) return;
-  if (inst.floorIndex >= inst.floorCount - 1) return;
+  // The last floor only goes down on an endless run: a new lap of floors.
+  const lapEnd = inst.floorIndex >= inst.floorCount - 1;
+  if (lapEnd && inst.endless === null) return;
 
   // Collect everyone currently standing in this floor's region before we tear it
   // down, so the whole party descends together.
@@ -1134,7 +1150,20 @@ export function descendRift(ctx: SimContext, pid?: number): void {
   const oldOrigin = riftInstanceOrigin(inst.slot, inst.floorIndex);
 
   freeRiftFloorEntities(ctx, inst);
-  inst.floorIndex += 1;
+  if (inst.endless !== null) {
+    // Endless: one more floor down, a level every few floors, Pressure every five.
+    inst.endless += 1;
+    inst.baseLevel = Math.min(60, inst.endlessBaseLevel + endlessLevelBonus(inst.endless));
+    setAbyssalPressure(inst.boons, inst.endless);
+  }
+  if (lapEnd) {
+    inst.endlessLap += 1;
+    inst.seed = endlessLapSeed(inst.endlessBaseSeed, inst.endlessLap);
+    inst.floorIndex = 0;
+    inst.floorCount = floorForInstance(inst, 0).floorCount;
+  } else {
+    inst.floorIndex += 1;
+  }
   spawnRiftFloor(ctx, inst);
 
   // The next floor has its own z-stacked origin: teleport descenders THERE.
@@ -1585,7 +1614,20 @@ function trashCleared(ctx: SimContext, inst: RiftInstance): boolean {
 }
 
 function openDescent(ctx: SimContext, inst: RiftInstance): void {
-  if (inst.descentOpen || !inst.descentAt) return;
+  if (!placeRiftWayDown(ctx, inst)) return;
+  for (const pid of instancePlayerIds(ctx, inst)) {
+    ctx.emit({ type: 'log', text: 'The way down tears open.', color: '#b9f', pid });
+  }
+  // A Rift Descent banks the floor and offers each player a Votive.
+  if (inst.mode === 'descent') {
+    onRiftDescentFloorCleared(ctx, inst);
+    refreshRiftDescentState(ctx, inst);
+  }
+}
+
+/** Raise the floor's way down at descentAt; false when already open or unplaced. */
+function placeRiftWayDown(ctx: SimContext, inst: RiftInstance): boolean {
+  if (inst.descentOpen || !inst.descentAt) return false;
   const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
   const desc = createGroundObject(
     ctx.nextId++,
@@ -1599,14 +1641,30 @@ function openDescent(ctx: SimContext, inst: RiftInstance): void {
   ctx.addEntity(desc);
   inst.descentId = desc.id;
   inst.descentOpen = true;
-  for (const pid of instancePlayerIds(ctx, inst)) {
-    ctx.emit({ type: 'log', text: 'The way down tears open.', color: '#b9f', pid });
-  }
-  // A Rift Descent banks the floor and offers each player a Votive.
-  if (inst.mode === 'descent') {
-    onRiftDescentFloorCleared(ctx, inst);
-    refreshRiftDescentState(ctx, inst);
-  }
+  return true;
+}
+
+/** Endless: put the way down beside the floor's egress (the boss floor has no
+ * planned descent spot). */
+function placeEndlessWayDown(ctx: SimContext, inst: RiftInstance): void {
+  const exit = inst.exitId !== null ? ctx.entities.get(inst.exitId) : undefined;
+  const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
+  inst.descentOpen = false;
+  inst.descentAt = exit
+    ? { x: exit.pos.x - origin.x + 4, z: exit.pos.z - origin.z }
+    : { x: 4, z: floorForInstance(inst).layout.dais.z + 6 };
+  placeRiftWayDown(ctx, inst);
+}
+
+/** Yes to Endless (IWorldDungeons.descentEndlessAccept) from a member standing in
+ * their cleared Rift Descent. False when there is no such run. */
+export function riftEndlessAccept(ctx: SimContext, pid: number): boolean {
+  const e = ctx.entities.get(pid);
+  const inst = e ? riftInstanceAtPos(ctx, e.pos) : null;
+  if (!inst?.memberIds.has(pid) || !startRiftEndless(ctx, inst)) return false;
+  placeEndlessWayDown(ctx, inst);
+  refreshRiftDescentState(ctx, inst);
+  return true;
 }
 
 /** Answer a portal's Standard-or-Descent prompt: step through `portalId` as the
@@ -1677,7 +1735,7 @@ export function riftOpenTreasure(ctx: SimContext, objectId: number, pid?: number
   });
 }
 
-function openExit(ctx: SimContext, inst: RiftInstance): void {
+function openExit(ctx: SimContext, inst: RiftInstance, cache = true): void {
   if (inst.exitId !== null) return;
   if (inst.vault) {
     inst.exitId = inst.beaconId;
@@ -1716,7 +1774,7 @@ function openExit(ctx: SimContext, inst: RiftInstance): void {
   // COMPLETION loot, so race losers get the egress but no cache (maintainer
   // decision, 2026-07-30: a loser keeps only what dropped off the mobs).
   // A vault's payout is the boss's alone: no sealed lockpick cache either.
-  if (inst.outcome !== 'lost' && !inst.vault) {
+  if (cache && inst.outcome !== 'lost' && !inst.vault) {
     const cache = createGroundObject(
       ctx.nextId++,
       '',
@@ -2373,6 +2431,15 @@ export function updateRiftInstances(ctx: SimContext): void {
     // Safety only: nothing tears down competitors mid-sweep anymore, but a
     // freed slot must never be completed.
     if (inst.partyKey === null) continue;
+    // An endless lap's boss: no second clear and no sealed cache, just the egress,
+    // the way on down and the floor's bank (endless_descent.ts).
+    if (inst.endless !== null && inst.endless > 0) {
+      openExit(ctx, inst, false);
+      placeEndlessWayDown(ctx, inst);
+      onRiftDescentFloorCleared(ctx, inst);
+      refreshRiftDescentState(ctx, inst);
+      continue;
+    }
     const boss = inst.bossId !== null ? ctx.entities.get(inst.bossId) : null;
     if (!completeRiftClear(ctx, inst, boss ?? null)) continue;
     openExit(ctx, inst);

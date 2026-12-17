@@ -38,7 +38,14 @@ export interface RiftFloorTrackerModel {
    *  left, or nothing more (the chest is open). Always 'keeper' outside a hoard. */
   hoardStage: HoardTrackerStage;
   /** A Rift Descent's Candles, Votive count and awake affix ids; null on a race run. */
-  descent: { candles: number; votives: number; affixes: string[] } | null;
+  descent: {
+    candles: number;
+    votives: number;
+    affixes: string[];
+    /** Endless floor and Abyssal Pressure stacks; null before a yes to Endless. */
+    endless: number | null;
+    pressure: number;
+  } | null;
 }
 
 export type HoardTrackerStage = 'keeper' | 'chest' | 'claimed';
@@ -72,6 +79,8 @@ export function riftFloorTrackerModel(
           candles: floor.descent.candles,
           votives: floor.descent.votives.length,
           affixes: [...floor.descent.affixes],
+          endless: floor.descent.endless ?? null,
+          pressure: floor.descent.pressure ?? 0,
         }
       : null,
   };

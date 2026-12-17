@@ -9,6 +9,12 @@
 // best-row upsert on a per-process FIFO (one write in flight, a depth bound sheds
 // past it). A lost row costs a board entry the next run re-earns, never gameplay.
 //
+// The Endless boards (src/sim/endless_descent.ts) share this module: all-time, one
+// row per character per board, ranked only by the last floor completed (deepest
+// first, the earlier holder on a tie), never pruned (one row per character).
+//
+//   GET /api/descent-endless/leaderboard?board=<id>&viewer=<name>
+//
 // Read side: one cached ranked read per board and day (single-flight, stale-serve),
 // so a viewer-identical read never hits Postgres more than once per TTL. Only today
 // is served; rows older than DESCENT_DAILY_RETENTION_DAYS are pruned nightly.
@@ -19,7 +25,13 @@ import {
   descentDailySortKey,
   parseDescentDailyBoard,
 } from '../src/sim/descent_daily';
-import type { DescentDailyBoardPage, DescentDailyEntry } from '../src/world_api';
+import { parseEndlessBoard } from '../src/sim/endless_descent';
+import type {
+  DescentDailyBoardPage,
+  DescentDailyEntry,
+  DescentEndlessBoardPage,
+  DescentEndlessEntry,
+} from '../src/world_api';
 import { type CachedRead, createCachedRead } from './cached_read';
 import { ELIGIBLE_ACCOUNT_SQL, pool, runWithStatementTimeout } from './db';
 import type { Ctx, RouteDef } from './http/types';
@@ -49,6 +61,19 @@ CREATE INDEX IF NOT EXISTS descent_daily_bests_rank
 CREATE INDEX IF NOT EXISTS descent_daily_bests_character ON descent_daily_bests (character_id);
 CREATE INDEX IF NOT EXISTS descent_daily_bests_account ON descent_daily_bests (account_id);
 CREATE INDEX IF NOT EXISTS descent_daily_bests_updated ON descent_daily_bests (updated_at);
+CREATE TABLE IF NOT EXISTS descent_endless_bests (
+  realm TEXT NOT NULL,
+  board TEXT NOT NULL,
+  character_id INT NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+  account_id INT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  depth INT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (realm, board, character_id)
+);
+CREATE INDEX IF NOT EXISTS descent_endless_bests_rank
+  ON descent_endless_bests (realm, board, depth DESC, updated_at ASC, character_id ASC);
+CREATE INDEX IF NOT EXISTS descent_endless_bests_character ON descent_endless_bests (character_id);
+CREATE INDEX IF NOT EXISTS descent_endless_bests_account ON descent_endless_bests (account_id);
 `;
 
 /** Days of Daily rows kept (today's board plus a little history for support). */
@@ -186,6 +211,7 @@ function cacheFor(board: string, day: string): CachedRead<DailyRow[]> {
 /** Drop every cached board (moderation: a delisted account leaves at once). */
 export function bustDescentDailyCaches(): void {
   for (const cache of caches.values()) cache.bust();
+  for (const cache of endlessCaches.values()) cache.bust();
 }
 
 /** Resolves once every queued write has settled (the shutdown drain). */
@@ -199,6 +225,10 @@ export function recordDescentDailyScoreEvent(
   clients: { get(pid: number): DescentDailyScoreWho | undefined },
   ev: { type: string; pid?: number },
 ): void {
+  if (ev.type === 'descentEndlessScore') {
+    recordDescentEndlessScore(clients, ev);
+    return;
+  }
   if (ev.type !== 'descentDailyScore' || ev.pid === undefined) return;
   const who = clients.get(ev.pid);
   const score = ev as DescentDailyObservation;
@@ -268,4 +298,122 @@ export const routes: RouteDef[] = [
     surface: 'api',
     handler: descentDailyHandler,
   },
+  {
+    method: 'GET',
+    path: '/api/descent-endless/leaderboard',
+    surface: 'api',
+    handler: descentEndlessHandler,
+  },
 ];
+
+// ----- Endless (all-time, last floor completed) ---------------------------------
+
+interface EndlessRow {
+  name: string;
+  depth: number;
+}
+
+const endlessCaches = new Map<string, CachedRead<EndlessRow[]>>();
+
+/** Keep the deeper of the stored row and this floor (a shallower one changes nothing). */
+async function upsertDescentEndless(
+  db: Queryable,
+  who: DescentDailyScoreWho,
+  board: string,
+  depth: number,
+): Promise<boolean> {
+  const res = await db.query(
+    `INSERT INTO descent_endless_bests (realm, board, character_id, account_id, depth)
+     VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (realm, board, character_id) DO UPDATE
+       SET depth = EXCLUDED.depth, updated_at = now()
+     WHERE descent_endless_bests.depth < EXCLUDED.depth
+     RETURNING character_id`,
+    [REALM, board, who.characterId, who.accountId, depth],
+  );
+  return res.rows.length > 0;
+}
+
+async function descentEndlessRows(db: Queryable, board: string): Promise<EndlessRow[]> {
+  const res = await db.query(
+    `SELECT c.name, s.depth
+       FROM descent_endless_bests s
+       JOIN characters c ON c.id = s.character_id
+       JOIN accounts a ON a.id = s.account_id
+      WHERE s.realm = $1 AND s.board = $2 AND ${ELIGIBLE_ACCOUNT_SQL}
+      ORDER BY s.depth DESC, s.updated_at ASC, s.character_id ASC
+      LIMIT $3`,
+    [REALM, board, DESCENT_DAILY_BOARD_MAX],
+  );
+  return res.rows.map((r) => ({ name: String(r.name), depth: Number(r.depth) }));
+}
+
+function endlessCacheFor(board: string): CachedRead<EndlessRow[]> {
+  let cache = endlessCaches.get(board);
+  if (!cache) {
+    cache = createCachedRead(
+      () =>
+        runWithStatementTimeout(DESCENT_DAILY_READ_TIMEOUT_MS, (query) =>
+          descentEndlessRows({ query }, board),
+        ),
+      { ttlMs: DESCENT_DAILY_TTL_MS },
+    );
+    endlessCaches.set(board, cache);
+  }
+  return cache;
+}
+
+function recordDescentEndlessScore(
+  clients: { get(pid: number): DescentDailyScoreWho | undefined },
+  ev: { type: string; pid?: number },
+): void {
+  if (ev.pid === undefined) return;
+  const who = clients.get(ev.pid);
+  const score = ev as { board?: unknown; depth?: unknown };
+  const board = typeof score.board === 'string' ? parseEndlessBoard(score.board) : null;
+  const depth = typeof score.depth === 'number' ? Math.floor(score.depth) : Number.NaN;
+  if (!who || !board || !Number.isFinite(depth) || depth <= 0 || depth > 100_000) return;
+  if (pending >= MAX_PENDING_DESCENT_DAILY_SCORES) {
+    shedRows += 1;
+    return;
+  }
+  pending += 1;
+  tail = tail
+    .then(async () => {
+      if (await upsertDescentEndless(pool, who, board, depth)) endlessCaches.get(board)?.bust();
+    })
+    .catch((err) => {
+      console.error('descent endless score write failed:', err);
+    })
+    .finally(() => {
+      pending -= 1;
+    });
+}
+
+/** An all-time Endless board, with the viewer's own row. */
+export async function descentEndlessBoardPage(
+  board: string,
+  viewer?: string,
+): Promise<DescentEndlessBoardPage> {
+  const rows = await endlessCacheFor(board).read();
+  const leaders: DescentEndlessEntry[] = rows.map((row, i) => ({ rank: i + 1, ...row }));
+  const wanted = (viewer ?? '').trim().toLowerCase();
+  const self =
+    wanted && wanted.length <= DESCENT_DAILY_VIEWER_MAX_LENGTH
+      ? (leaders.find((entry) => entry.name.toLowerCase() === wanted) ?? null)
+      : null;
+  return { board, leaders, total: leaders.length, self };
+}
+
+async function descentEndlessHandler(ctx: Ctx): Promise<void> {
+  if (!publicReadRateLimited(ctx.req).allowed) {
+    json(ctx.res, 429, { error: 'rate limited' });
+    return;
+  }
+  const board = parseEndlessBoard(queryValue(ctx.query.board) ?? '');
+  if (!board) {
+    json(ctx.res, 400, { error: 'unknown board', code: 'descent_endless.unknown_board' });
+    return;
+  }
+  json(ctx.res, 200, await descentEndlessBoardPage(board, queryValue(ctx.query.viewer)));
+}

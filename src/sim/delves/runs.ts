@@ -49,6 +49,7 @@ import {
 } from '../delve_layout';
 import { isLitanyModuleId, litanyModuleGeometry } from '../delve_litany_layout';
 import { dailyDelveBoardId, descentDailySeed } from '../descent_daily';
+import { applyEndlessScaling, setAbyssalPressure } from '../endless_descent';
 import { createGroundObject, createMob, recalcPlayerStats } from '../entity';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
 import { restorePetFromDelveStash } from '../pet/pet_commands';
@@ -86,6 +87,7 @@ import {
   grantDescentFinish,
   isDelveFinaleFloor,
   joinDelveDescent,
+  nextEndlessDelveFloor,
   onDelveFloorCleared,
   onDelveFloorEntered,
   openDelveShrine,
@@ -576,6 +578,7 @@ export function claimDelveRun(
   // shared seed, so every player meets the same floors, offers and affixes.
   const rolledSeed = ctx.rng.int(1, 0x7fffffff);
   run.daily = mode === 'daily' ? ctx.resetDay : null;
+  run.endless = null;
   run.seed = run.daily
     ? descentDailySeed(run.daily, dailyDelveBoardId(delveId, tierId))
     : rolledSeed;
@@ -699,6 +702,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;
     applyDelveFloorScaling(mob, scalePct);
+    if (floor?.endless) applyEndlessScaling(mob, floor.endless);
     if (run.affixes.includes('belligerent_dead') && mobId === 'grave_silt_bulwark') {
       mob.maxHp = Math.round(mob.maxHp * 1.1);
       mob.hp = mob.maxHp;
@@ -1107,6 +1111,10 @@ export function openDelveSurfaceExit(ctx: SimContext, run: DelveRun): void {
       color: '#8cf',
       pid,
     });
+    // Endless: a descent's finale is done, so the party may keep going (the HUD asks).
+    if (run.mode === 'descent' && !run.endless) {
+      ctx.emit({ type: 'endlessPrompt', pid, kind: 'delve', depth: run.floors.length });
+    }
   }
 }
 
@@ -1304,6 +1312,8 @@ export function openDelveExitPortal(ctx: SimContext, run: DelveRun): void {
   run.exitPortalOpen = true;
   // The floor fell: bank its rewards, queue Votive offers, wake affixes.
   onDelveFloorCleared(ctx, run);
+  // Endless: each cleared floor also offers the stairs up (stop here and keep the score).
+  if (currentDelveFloor(run)?.endless) openDelveSurfaceExit(ctx, run);
   const portal = findDelveExitPortal(ctx, run);
   if (portal) {
     run.objectState[portal.id].open = true;
@@ -1325,7 +1335,17 @@ export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
   const members = run.partyKey ? ctx.partyMembersForKey(run.partyKey) : [];
   // Descend one floor: the next floor's module already stands in the other bay
   // (delveBayWindow); the bay just left is re-staged with the floor after it.
+  // Endless keeps one floor planned past the one being entered, so the exit opens.
+  while (run.endless && run.floors.length < run.floorIndex + 3) {
+    const n = (run.floors[run.floors.length - 1]?.endless ?? 0) + 1;
+    run.floors.push(nextEndlessDelveFloor(run, n));
+  }
   run.floorIndex += 1;
+  const entering = run.floors[run.floorIndex];
+  if (run.endless && entering?.endless) {
+    run.endless.floor = entering.endless;
+    setAbyssalPressure(run.boons, entering.endless);
+  }
   run.moduleIndex = run.floorIndex % 2;
   run.modules = delveBayWindow(run.floors, run.floorIndex);
   spawnDelveModule(ctx, run);
@@ -2094,4 +2114,29 @@ export function delveDailyWire(
     firstClearXp: [...meta.delveDaily.firstClearXp],
     markClears: meta.delveDaily.markClears,
   };
+}
+
+/**
+ * Yes to Endless (IWorldDungeons.descentEndlessAccept) on a finished descent: the
+ * party stands on the finale with its spoils claimed and the stairs open. The
+ * first endless floor is planned and the party walks straight into it; every
+ * later floor is planned one ahead (advanceDelveModule). False with no such run.
+ */
+export function delveEndlessAccept(ctx: SimContext, pid: number): boolean {
+  const run = delveRunForPlayer(ctx, pid);
+  if (!run || run.mode !== 'descent' || run.endless || !run.completed) return false;
+  if (run.surfaceExitId === null || !isDelveFinaleFloor(run)) return false;
+  run.endless = { floor: 0, startDepth: run.floors.length };
+  run.floors.push(nextEndlessDelveFloor(run, 1));
+  run.exitPortalOpen = true;
+  for (const member of run.partyKey ? ctx.partyMembersForKey(run.partyKey) : []) {
+    ctx.emit({
+      type: 'log',
+      text: 'The descent does not end here. The floor gives way to deeper halls.',
+      color: '#d9c7ff',
+      pid: member,
+    });
+  }
+  advanceDelveModule(ctx, run);
+  return true;
 }

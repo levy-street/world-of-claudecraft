@@ -27,6 +27,12 @@ import {
 import { DELVES, isDelvePos, isRiftPos } from '../data';
 import * as deedsMod from '../deeds';
 import { dailyDelveBoardId, recordDescentDaily } from '../descent_daily';
+import {
+  endlessDelveBoardId,
+  endlessLevelBonus,
+  pressuredHeal,
+  recordDescentEndless,
+} from '../endless_descent';
 import { recalcPlayerStats } from '../entity';
 import type { RiftInstance } from '../rift/types';
 import { Rng } from '../rng';
@@ -560,7 +566,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       copper = Math.round(rng.int(copperMin, copperMax) * DESCENT_TUNING.floorCopperPct);
       if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
       meta.copper += copper;
-      restorePct(e, meta.delveBoons?.special.floorHealPct ?? 0);
+      restorePct(e, pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0));
       if (floor.kind === 'elite') {
         eliteMarks = (DESCENT_TUNING.eliteMarks[run.tierId] ?? 1) * doubled;
         run.eliteMarks[pid] = (run.eliteMarks[pid] ?? 0) + eliteMarks;
@@ -578,6 +584,11 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       pid,
     });
     if (fight) queueVotiveOffer(ctx, run, pid, run.floorIndex);
+    // Endless: the last floor completed goes to the delve and tier's Endless board.
+    if (floor.endless && run.endless) {
+      const board = endlessDelveBoardId(run.delveId, run.tierId);
+      recordDescentEndless(ctx, meta, board, run.endless.startDepth + floor.endless);
+    }
     announceNewUnlocks(ctx, meta, before);
   }
   if (floor.kind === 'elite') wakeDelveAffixes(ctx, run, run.floorIndex + 1);
@@ -748,9 +759,35 @@ export function applyDelveLeech(
   amount: number,
 ): void {
   if (amount <= 0 || source.dead || target.kind !== 'mob') return;
-  const leech = ctx.players.get(source.id)?.delveBoons?.special.leechPct ?? 0;
+  const boons = ctx.players.get(source.id)?.delveBoons;
+  const leech = pressuredHeal(boons, boons?.special.leechPct ?? 0);
   if (leech <= 0 || source.hp >= source.maxHp) return;
   const heal = Math.max(1, Math.round(amount * leech));
   source.hp = Math.min(source.maxHp, source.hp + heal);
   ctx.emit({ type: 'heal', targetId: source.id, amount: heal });
+}
+
+const ENDLESS_MODULE_SALT = 0x3e7d1e55;
+
+/**
+ * Endless floor `n` of a delve (n = 1 is the first past the finale): a plain fight
+ * in a room dealt from the delve's pool (never the finale room, never the room
+ * just left), at the finale's level and depth scale plus the endless climb
+ * (endless_descent.ts scales the mobs as they spawn).
+ */
+export function nextEndlessDelveFloor(run: DelveRun, n: number): DelveFloorPlan {
+  const delve = DELVES[run.delveId];
+  const finale = run.floors.find((f) => f.kind === 'finale') ?? run.floors[run.floors.length - 1];
+  const prev = run.floors[run.floors.length - 1]?.moduleId;
+  const pool = delve.modules.filter((id) => id !== delve.finaleModuleId && id !== prev);
+  const all = delve.modules.filter((id) => id !== delve.finaleModuleId);
+  const deck = pool.length > 0 ? pool : all;
+  const rng = new Rng((run.seed ^ ENDLESS_MODULE_SALT ^ Math.imul(n, 0x9e3779b1)) >>> 0);
+  return {
+    kind: 'combat',
+    moduleId: deck[rng.int(0, deck.length - 1)] ?? delve.finaleModuleId,
+    levelBonus: (finale?.levelBonus ?? 0) + endlessLevelBonus(n),
+    scalePct: finale?.scalePct ?? 0,
+    endless: n,
+  };
 }

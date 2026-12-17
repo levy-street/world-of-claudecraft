@@ -2311,6 +2311,18 @@ export const ja_JP: EnTranslations = {
       "yourBest": "自己ベスト：{rank}位、{result}",
       "offline": "オフラインでは自分の記録のみ残る。"
     },
+    "endless": {
+      "promptTitle": "エンドレスに挑む？",
+      "promptBody": "全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。やめるならいつもの出口から帰ろう。",
+      "accept": "エンドレスへ",
+      "decline": "今回はやめる",
+      "summary": "最終フロアを踏破するとエンドレスに挑める。到達した最深フロアが歴代ランキングに残る。",
+      "boardTitle": "エンドレスランキング（歴代）",
+      "empty": "ここでエンドレスに挑んだ者はまだいない。",
+      "floor": "フロア{depth}",
+      "trackerFloor": "エンドレス フロア{floor}",
+      "trackerPressure": "深淵の圧力：{stacks}"
+    },
     "lastkeepMap": {
       "title": "{keep}：{story}",
       "story": {

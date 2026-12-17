@@ -1,5 +1,6 @@
 import { COMPANION_UPGRADE_COSTS, DELVES, ITEMS } from '../../../sim/data';
 import { dailyDelveBoardId } from '../../../sim/descent_daily';
+import { endlessDelveBoardId } from '../../../sim/endless_descent';
 import {
   DELVE_ENTRY_MODES,
   type DelveEntryMode,
@@ -16,7 +17,12 @@ import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { QUALITY_COLOR } from '../../icons';
 import type { PainterHostPresentation } from '../../painter_host';
 import { svgIcon } from '../../ui_icons';
-import { DescentDailyLoader, descentDailyBoardHtml } from '../descent_daily_view';
+import {
+  dailyBoardLoader,
+  descentDailyBoardHtml,
+  descentEndlessBoardHtml,
+  endlessBoardLoader,
+} from '../descent_daily_view';
 import {
   descentDeepestLine,
   descentScheduleLine,
@@ -58,10 +64,17 @@ export class DelveBoardController {
   // prefers the classic run does not re-pick it every time.
   private selectedMode: DelveEntryMode = 'descent';
   // Today's Daily boards, read when the Daily is picked; an answer repaints the board.
-  private readonly daily = new DescentDailyLoader(
+  private readonly daily = dailyBoardLoader(
     () => this.deps.world(),
     () => {
       if (this.isOpen && this.tab === 'delve' && this.selectedMode === 'daily') this.render(true);
+    },
+  );
+  // The all-time Endless board, shown under the Descent's summary.
+  private readonly endless = endlessBoardLoader(
+    () => this.deps.world(),
+    () => {
+      if (this.isOpen && this.tab === 'delve' && this.selectedMode === 'descent') this.render(true);
     },
   );
   private tab: DelveBoardTab = 'delve';
@@ -239,7 +252,9 @@ export class DelveBoardController {
         summaryHtml =
           `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
           `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
-          `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div></div>`;
+          `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div>` +
+          `<div class="quest-muted">${esc(t('hudChrome.endless.summary'))}</div>` +
+          `${descentEndlessBoardHtml(this.endless.page(endlessDelveBoardId(delveId, this.selectedTier), world.player.name), world.player.name)}</div>`;
       }
     }
     return (

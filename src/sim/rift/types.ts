@@ -344,6 +344,14 @@ export interface RiftInstance {
    * otherwise; and the members whose Daily result is already on the board. */
   daily: string | null;
   dailyScored: number[];
+  /** Endless (endless_descent.ts): the endless floor the party is on (0 = accepted,
+   * not yet descended), null before a yes; the lap (each lap a fresh seed off the
+   * run's own), and the seed, level and floor count the endless climb starts from. */
+  endless: number | null;
+  endlessLap: number;
+  endlessBaseSeed: number;
+  endlessBaseLevel: number;
+  endlessStartDepth: number;
   /** Rank of the world-spawned portal this run came through (null for dev
    * portals): drives the Heroic Mark payout and the sealed announcement. */
   tier: RiftTier | null;

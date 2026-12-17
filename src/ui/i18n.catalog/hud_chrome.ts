@@ -2208,6 +2208,26 @@ export const hudChromeStrings = {
     yourBest: 'Your best: #{rank}, {result}',
     offline: 'Offline play keeps only your own runs.',
   },
+  // Endless (src/sim/endless_descent.ts): past a descent's last floor the party may keep
+  // going; the all-time Endless board ranks only the last floor completed.
+  endless: {
+    promptTitle: 'Go Endless?',
+    // {depth} is how many floors the descent had.
+    promptBody:
+      'You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. Your deepest floor goes on the all-time Endless board. Say no to leave by the usual way out.',
+    accept: 'Go Endless',
+    decline: 'Not this time',
+    summary:
+      'Clear the last floor and you may go Endless. The deepest floor reached stands on the all-time board.',
+    boardTitle: 'Endless board (all time)',
+    empty: 'No one has gone Endless here yet.',
+    // {depth} is the last floor completed, counting the descent's own floors.
+    floor: 'Floor {depth}',
+    // {floor} is the endless floor number past the finale.
+    trackerFloor: 'Endless floor {floor}',
+    // {stacks}: one every five endless floors (+10% enemy damage, -10% Votive healing each).
+    trackerPressure: 'Abyssal Pressure: {stacks}',
+  },
   // The Last Keep interior map (the castle floor plan the minimap / world map
   // show inside the instance). The title composes the localized dungeon name
   // (entities.dungeons.the_last_keep.name, via dungeonDisplayName) with the

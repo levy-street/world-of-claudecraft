@@ -11084,6 +11084,11 @@ export type SimEvent = { pid?: number } & (
   | { type: 'riftEntryPrompt'; pid: number; portalId: number; tier: RiftTier | null }
   // A Daily run ended for one player (a clear, a wipe, an abandon): the server keeps
   // their best of the day on the board (server/descent_daily_board.ts).
+  // An endless descent's floor fell: the player's last floor completed (server/descent_daily_board.ts).
+  | { type: 'descentEndlessScore'; pid: number; board: string; depth: number }
+  // A descent's last floor fell: go endless? (endless_descent.ts; the HUD asks, yes answers
+  // IWorldDungeons.descentEndlessAccept, no just leaves by the usual way out.)
+  | { type: 'endlessPrompt'; pid: number; kind: 'delve' | 'rift'; depth: number }
   | {
       type: 'descentDailyScore';
       pid: number;
@@ -13723,6 +13728,8 @@ export interface DelveFloorPlan {
   scalePct: number;
   /** The elite template an `elite` floor stages; absent on every other kind. */
   eliteMobId?: string;
+  /** An endless floor's number past the finale (endless_descent.ts scaling). */
+  endless?: number;
 }
 
 /** The three Vows a Votive belongs to; three of one Vow wake its Resonance. */
@@ -13742,6 +13749,9 @@ export interface DelveVotiveOffer {
  * the run, so the stat pass can read it without a run lookup. In-memory only:
  * nothing here is ever saved. */
 export interface DelveBoonState {
+  /** Abyssal Pressure (endless_descent.ts): the share of Votive healing and leech
+   * taken away on the current endless floor. */
+  pressureCut?: number;
   /** Identity of the owning run (slot + seed), checked by the stale sweep. */
   /** Set when a Rift Descent owns this state (RiftInstance.boons), not a delve:
    * the runtime identity of that instance, checked by the same sweep. */
@@ -13824,6 +13834,9 @@ export interface DelveRun {
   daily?: string | null;
   /** Sim time the run was claimed (a Daily's clock). */
   startedAt?: number;
+  /** Endless (endless_descent.ts): the endless floor the party is on (0 = accepted,
+   * not yet descended) and the descent's own floor count; null before a yes. */
+  endless?: { floor: number; startDepth: number } | null;
   /** Affixes active right now (a prefix of affixPlan that grows with depth). */
   affixes: string[];
   /** Every affix this run will reveal, rolled once at claim from the run seed. */

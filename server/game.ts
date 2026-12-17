@@ -7709,6 +7709,9 @@ export class GameServer {
         );
         break;
       }
+      case 'endless_accept': // yes to Endless after a descent's last floor (endless_descent.ts)
+        sim.descentEndlessAccept(pid);
+        break;
       case 'trick_or_treat': // the seasonal knock (src/sim/seasonal/trick_or_treat.ts)
         if (typeof msg.npcId === 'number') sim.trickOrTreat(msg.npcId, msg.boo === true, pid);
         break;

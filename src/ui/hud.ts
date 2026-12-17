@@ -12881,6 +12881,15 @@ export class Hud {
         case 'riftEntryPrompt': // a rift portal asks Standard or Descent (rift_entry_controller.ts)
           this.riftEntry.open(ev.portalId, ev.tier);
           break;
+        case 'endlessPrompt': // a descent's last floor fell: keep going? (endless_descent.ts)
+          this.confirmDialog(
+            t('hudChrome.endless.promptTitle'),
+            t('hudChrome.endless.promptBody', { depth: formatNumber(ev.depth) }),
+            t('hudChrome.endless.accept'),
+            t('hudChrome.endless.decline'),
+            () => this.sim.descentEndlessAccept(),
+          );
+          break;
         case 'riftRaceResult':
           if (ev.outcome === 'won') {
             this.showBanner(

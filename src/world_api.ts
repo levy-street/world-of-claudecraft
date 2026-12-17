@@ -406,6 +406,8 @@ export type {
 export type {
   DescentDailyBoardPage,
   DescentDailyEntry,
+  DescentEndlessBoardPage,
+  DescentEndlessEntry,
   RaidLockout,
   RiftFloorView,
 } from './world_api/dungeons';
@@ -1020,6 +1022,9 @@ export const COMMAND_NAMES = [
   // Answer a rift portal's Standard-or-Descent prompt (IWorldDungeons.enterRiftPortal;
   // src/sim/rift/runs.ts). Appended at the END because wire tokens are never reordered.
   'enter_rift',
+  // Yes to Endless after a descent's last floor (IWorldDungeons.descentEndlessAccept;
+  // src/sim/endless_descent.ts). Appended at the END, like every wire token.
+  'endless_accept',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1314,6 +1319,7 @@ export const COMMAND_FACETS = {
   // (untagged; on the DISPATCH_ONLY_COMMANDS allowlist), NOT IWorldDungeons.
   enter_dungeon: 'IWorldDungeons',
   enter_rift: 'IWorldDungeons',
+  endless_accept: 'IWorldDungeons',
   leave_dungeon: 'IWorldDungeons',
   set_dungeon_difficulty: 'IWorldDungeons',
   heroic_buy: 'IWorldDungeons',
