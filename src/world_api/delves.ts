@@ -83,6 +83,9 @@ export interface DelveRunInfo {
   luckFloors?: number;
   /** Elites and bosses the viewer killed this descent (Crown of Cinders' live bonus). */
   eliteKills?: number;
+  /** Candles the viewer spent and their Votive movement speed (live tooltip lines). */
+  candlesSpent?: number;
+  stride?: number;
 }
 
 // Render-safe projection of an active lockpicking attempt. Only ever holds cells

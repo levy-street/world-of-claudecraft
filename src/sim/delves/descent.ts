@@ -59,6 +59,7 @@ import {
   type VotiveDrawInput,
   votiveDrawSeed,
   votiveRuntime,
+  votiveStride,
 } from './votive_core';
 import {
   clearVotiveAuras,
@@ -831,6 +832,8 @@ export type DescentWire = Pick<
   | 'luck'
   | 'luckFloors'
   | 'eliteKills'
+  | 'candlesSpent'
+  | 'stride'
 >;
 
 export function descentWire(ctx: SimContext, run: DelveRun, pid: number): DescentWire {
@@ -865,6 +868,8 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     luck: b ? descentLuck(b) : 1,
     luckFloors: b ? votiveRuntime(b).floorsCleared : 0,
     eliteKills: b ? votiveRuntime(b).eliteKills : 0,
+    candlesSpent: run.candlesSpent[pid] ?? 0,
+    stride: b ? votiveStride(b) : 0,
   };
 }
 

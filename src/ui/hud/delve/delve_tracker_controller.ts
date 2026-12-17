@@ -224,12 +224,16 @@ export class DelveTrackerController {
       const entry =
         kind === 'votive' ? d.votives[at] : kind === 'resonance' ? d.resonance[at] : d.omen;
       if (!entry) return;
-      const live = kind === 'votive' ? d.votives[at]?.live : null;
+      const held =
+        kind === 'votive' ? d.votives[at] : kind === 'resonance' ? d.resonance[at] : null;
       this.deps.attachTooltip(
         boon,
         () =>
           tip(entry.name, entry.description) +
-          (live ? `<div class="tt-green">${esc(live)}</div>` : ''),
+          (held && held.live.length > 0
+            ? `<div class="tt-green">${esc(held.liveHeader)}</div>` +
+              held.live.map((text) => `<div class="tt-green">- ${esc(text)}</div>`).join('')
+            : ''),
       );
     });
     element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {

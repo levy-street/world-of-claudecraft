@@ -8,6 +8,7 @@
 // Every visible string comes from a delveUi.descent.* t() key; the sim sends ids.
 
 import {
+  DELVE_RESONANCES,
   DELVE_SHRINE_REST,
   DELVE_VOTIVES,
   DESCENT_UNLOCKS,
@@ -31,6 +32,12 @@ import {
   t,
   tOptional,
 } from '../../i18n';
+import {
+  type VotiveLiveState,
+  votiveIdStatLines,
+  votiveLiveHeader,
+  votiveStatLines,
+} from './votive_stat_lines';
 
 const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
 
@@ -291,9 +298,17 @@ export interface DescentTrackerView {
   allyCandles: string[];
   eliteMarksLine: string | null;
   affixesPendingLine: string | null;
-  votives: { id: string; name: string; description: string; vow: DelveVow; live: string | null }[];
+  votives: {
+    id: string;
+    name: string;
+    description: string;
+    vow: DelveVow;
+    /** "Right now" header and the stats every held copy grants at this moment. */
+    liveHeader: string;
+    live: string[];
+  }[];
   omen: { name: string; description: string } | null;
-  resonance: { name: string; description: string }[];
+  resonance: { name: string; description: string; liveHeader: string; live: string[] }[];
 }
 
 export function descentTrackerView(
@@ -308,6 +323,7 @@ export function descentTrackerView(
   // Endless runs past the descent's own floors: no fixed map to draw, so the
   // tracker names the endless floor and the Abyssal Pressure instead.
   const endless = run.endlessFloor ?? null;
+  const live = descentLiveState(run);
   return {
     floorLine:
       endless !== null
@@ -349,36 +365,52 @@ export function descentTrackerView(
       name: stackedName(votiveName(id), count),
       description: votiveDescription(id),
       vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
-      live: votiveLiveLine(id, count, run),
+      liveHeader: votiveLiveHeader(count),
+      live: votiveIdStatLines(id, count, live),
     })),
     omen: run.omen ? { name: omenName(run.omen), description: omenDescription(run.omen) } : null,
     resonance: stacks(run.resonance).map(({ id, count }) => ({
       name: stackedName(resonanceName(id), count),
       description: resonanceDescription(id),
+      liveHeader: votiveLiveHeader(count),
+      live: DELVE_RESONANCES[id] ? votiveStatLines(DELVE_RESONANCES[id], count, live) : [],
     })),
   };
 }
 
-/**
- * The bonus a scaling Votive gives right now, for its tooltip: Depthfire
- * (floors cleared), Crown of Cinders (elites killed) and Fortune's Favor (Luck),
- * summed over every copy held. Null for a card with nothing that scales.
- */
-export function votiveLiveLine(
-  id: string,
-  copies: number,
-  run: Pick<DelveRunInfo, 'luck' | 'luckFloors' | 'eliteKills'>,
-): string | null {
-  const sp = DELVE_VOTIVES[id]?.special;
-  if (!sp) return null;
-  let pct: number | null = null;
-  if (sp.perFloorPct) pct = sp.perFloorPct * copies * (run.luckFloors ?? 0);
-  else if (sp.eliteKillPct) pct = sp.eliteKillPct * copies * (run.eliteKills ?? 0);
-  else if (sp.dmgPerLuck) pct = sp.dmgPerLuck * copies * (run.luck ?? 1);
-  if (pct === null) return null;
-  return t('delveUi.descent.liveDamage', {
-    pct: formatNumber(pct, { style: 'percent', maximumFractionDigits: 1 }),
-  });
+/** The run state the Votive "right now" lines read, from the descent wire. */
+export function descentLiveState(
+  run: Pick<
+    DelveRunInfo,
+    | 'luck'
+    | 'luckFloors'
+    | 'eliteKills'
+    | 'candles'
+    | 'candlesSpent'
+    | 'stride'
+    | 'pressure'
+    | 'votives'
+    | 'resonance'
+  >,
+): VotiveLiveState {
+  const vowCards: Partial<Record<DelveVow, number>> = {};
+  for (const id of run.votives) {
+    const vow = DELVE_VOTIVES[id]?.vow;
+    if (vow) vowCards[vow] = (vowCards[vow] ?? 0) + 1;
+  }
+  const resonance: Partial<Record<DelveVow, number>> = {};
+  for (const vow of run.resonance) resonance[vow] = (resonance[vow] ?? 0) + 1;
+  return {
+    luck: run.luck ?? 1,
+    floors: run.luckFloors ?? 0,
+    eliteKills: run.eliteKills ?? 0,
+    candles: run.candles,
+    candlesSpent: run.candlesSpent ?? 0,
+    stride: run.stride ?? 0,
+    pressure: run.pressure ?? 0,
+    vowCards,
+    resonance,
+  };
 }
 
 // ----- the board -----------------------------------------------------------------
