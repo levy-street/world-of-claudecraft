@@ -22613,6 +22613,12 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.controller.deviceDisconnected': 'Геймпад не обнаружен',
   'hudChrome.crafting.materialsFooter':
     'Материалы из хранилища используются автоматически. Новые рецепты можно изучить у станка.',
+  'hudChrome.crafting.searchPlaceholder': 'Поиск рецептов',
+  'hudChrome.crafting.searchAria': 'Искать среди всех известных рецептов',
+  'hudChrome.crafting.searchResultsAria': 'Подходящие рецепты',
+  'hudChrome.crafting.searchNoMatch': 'Нет известных рецептов по этому запросу.',
+  'hudChrome.crafting.searchMore': 'Показано {shown} из {total}. Продолжайте вводить, чтобы сузить поиск.',
+  'hudChrome.crafting.searchResultCount': 'Найдено рецептов: {count}',
   'hudChrome.partyFrames.header': 'Группа',
   'hudChrome.professions.retentionFooter': 'При смене специализации сохраняется 60% навыка.',
   'hudChrome.professions.tutorialLink': 'Обучение профессиям',

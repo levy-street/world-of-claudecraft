@@ -20516,6 +20516,12 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.controller.deviceDisconnected': 'コントローラーが見つかりません',
   'hudChrome.crafting.materialsFooter':
     '保管庫の素材は自動的に使用されます。ステーションでさらにレシピを習得できます。',
+  'hudChrome.crafting.searchPlaceholder': 'レシピを検索',
+  'hudChrome.crafting.searchAria': '習得済みのすべてのレシピを検索',
+  'hudChrome.crafting.searchResultsAria': '一致するレシピ',
+  'hudChrome.crafting.searchNoMatch': '検索に一致する既知のレシピはありません。',
+  'hudChrome.crafting.searchMore': '{total}件中{shown}件を表示中。入力を続けて絞り込めます。',
+  'hudChrome.crafting.searchResultCount': '見つかったレシピ：{count}',
   'hudChrome.partyFrames.header': 'パーティ',
   'hudChrome.professions.retentionFooter': 'リスペック時はスキルの60%を保持します。',
   'hudChrome.professions.tutorialLink': '専門技能チュートリアル',

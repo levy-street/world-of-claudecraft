@@ -52,6 +52,12 @@ import {
 } from './craft_row_chip_text';
 import { type CraftingPinChipDeps, renderCraftingPinChip } from './crafting_pin_chip';
 import {
+  type CraftingRecipeSearchDeps,
+  captureRecipeSearchCaret,
+  mountCraftingRecipeSearch,
+  restoreRecipeSearchCaret,
+} from './crafting_recipe_search_controller';
+import {
   type CraftingView,
   type CraftLearnHint,
   craftingTabs,
@@ -76,7 +82,8 @@ export { stationNameText };
 export interface CraftingWindowDeps
   extends PainterHostPresentation,
     TrackRowDeps,
-    CraftingPinChipDeps {
+    CraftingPinChipDeps,
+    CraftingRecipeSearchDeps {
   hideTooltip(): void;
   /** Start a craft (or batch) for `recipeId` with the given count (clamped in sim). */
   onCraft(recipeId: string, count: number): void;
@@ -149,6 +156,7 @@ export function renderCraftingWindow(
   const skillListScrollTop = oldSkillList?.scrollTop ?? 0;
   const skillListHadFocus = oldSkillList !== null && document.activeElement === oldSkillList;
   const cardScrollTop = el.querySelector('.profession-identity-card')?.scrollTop ?? 0;
+  const searchCaret = captureRecipeSearchCaret(el);
   // The Perfecting entry rides the commission-board precedent: a sibling
   // title-bar button, rendered only when the composition wires the window.
   const perfectingBtn = deps.onOpenPerfecting
@@ -159,6 +167,12 @@ export function renderCraftingWindow(
   el.querySelector('[data-open-perfecting]')?.addEventListener('click', () =>
     deps.onOpenPerfecting?.(),
   );
+
+  const tabs = craftingTabs(view);
+  const selected = resolveSelectedCraft(tabs, deps.selectedCraft());
+  // The recipe search sits at the top, under the title bar: it searches
+  // every known recipe across all crafts, and a pick jumps to its tab + row.
+  mountCraftingRecipeSearch(el, view.recipes, selected, deps);
 
   if (identity) renderProfessionIdentityCard(el, identity);
 
@@ -187,8 +201,6 @@ export function renderCraftingWindow(
     else sections.set(row.professionId, [row]);
   }
 
-  const tabs = craftingTabs(view);
-  const selected = resolveSelectedCraft(tabs, deps.selectedCraft());
   if (tabs.length > 0) {
     const strip = document.createElement('div');
     strip.className = 'crafting-tabs ui-tabs';
@@ -319,6 +331,7 @@ export function renderCraftingWindow(
     for (const row of rows) {
       const item = document.createElement('div');
       item.className = 'vendor-item crafting-recipe-item ui-card';
+      item.dataset.recipeId = row.recipeId;
       const resultName = row.result ? itemDisplayName(row.result) : row.resultItemId;
       // The three reagent suffixes (reagent_suffix_view.ts): words on the
       // visible line, the aria fold, and the tooltip alike.
@@ -690,6 +703,7 @@ export function renderCraftingWindow(
       el.querySelector<HTMLElement>('[data-open-orders]'),
       el.querySelector<HTMLElement>('[data-close]'),
     ]);
+    restoreRecipeSearchCaret(el, searchCaret);
   }
   // Announce craft start only on the idle-to-active edge (re-announcing on
   // every full paint would spam "Crafting {name}" on bag/reagent-driven

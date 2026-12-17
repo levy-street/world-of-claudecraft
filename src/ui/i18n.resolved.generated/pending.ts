@@ -9,25 +9,130 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "es_ES": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "fr_FR": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "fr_CA": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "de_DE": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "nl_NL": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "pl_PL": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "id_ID": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "tr_TR": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "sv_SE": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "vi_VN": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ],
+  "da_DK": [
+    "hudChrome.crafting.searchAria",
+    "hudChrome.crafting.searchMore",
+    "hudChrome.crafting.searchNoMatch",
+    "hudChrome.crafting.searchPlaceholder",
+    "hudChrome.crafting.searchResultCount",
+    "hudChrome.crafting.searchResultsAria"
+  ]
 };
