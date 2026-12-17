@@ -26,8 +26,10 @@ import {
   isBgPos,
   isDelvePos,
   MOBS,
+  RIFT_BAND_X_MIN,
   zoneAt,
 } from '../src/sim/data';
+import { delveRunWhoSuffix, riftRunWhoSuffix } from '../src/sim/delves/descent_presence';
 import { devTierIndexForMergedPrs } from '../src/sim/dev_tier';
 import { gmHiddenFrom } from '../src/sim/gm_presence';
 import type { GuildBankOpDelta } from '../src/sim/guild_bank';
@@ -2209,7 +2211,17 @@ export class GameServer {
   private instanceZoneName(e: Entity): string | null {
     const pos = e.pos;
     if (e.dungeonId) return DUNGEONS[e.dungeonId]?.name ?? e.dungeonId;
-    if (isDelvePos(pos.x)) return delveAt(pos.x)?.name ?? null;
+    if (isDelvePos(pos.x)) {
+      // A delve run adds its mode and floor: "The Collapsed Reliquary: Endless, Floor 23".
+      const name = delveAt(pos.x)?.name ?? null;
+      const run = this.sim.delveRunForPlayer(e.id);
+      return name && run ? `${name}: ${delveRunWhoSuffix(run)}` : name;
+    }
+    if (pos.x >= RIFT_BAND_X_MIN) {
+      // Rifts used to fall through to the overworld zone under them.
+      const inst = this.sim.riftInstances.find((i) => i.memberIds.has(e.id));
+      if (inst) return `Rift: ${riftRunWhoSuffix(inst)}`;
+    }
     if (pos.x > DUNGEON_X_THRESHOLD) return dungeonAt(pos.x)?.name ?? null;
     return null;
   }

@@ -13,6 +13,7 @@ import type { PlayerClass } from '../sim/types';
 import { tEntity } from './entity_i18n';
 import {
   formatMoney,
+  formatNumber,
   getLanguage,
   type InterpolationValues,
   type SupportedLanguage,
@@ -171,6 +172,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'who.statusDead': 'dead',
     'who.statusDungeon': 'dungeon',
     'who.zoneUnknown': 'Unknown',
+    'who.runZone': '{zone}: {mode}, Floor {floor}',
+    'who.rift': 'Rift',
+    'who.mode.Standard': 'Standard',
+    'who.mode.Descent': 'Descent',
+    'who.mode.Daily': 'Daily',
+    'who.mode.Endless': 'Endless',
     'chat.filterMutedRemaining': "You are muted and can't chat for another {duration}.",
     'chat.filterMuted': "That language isn't allowed here. You're muted for {duration}.",
     'chat.filterWarning': "Warning: that language isn't allowed here. Continued use will mute you.",
@@ -2399,8 +2406,20 @@ const zoneNameToId = new Map<string, string>();
 for (const z of ZONES) zoneNameToId.set(z.name, z.id);
 const dungeonNameToId = new Map<string, string>();
 for (const [id, d] of Object.entries(DUNGEONS)) dungeonNameToId.set(d.name, id);
+// The run part the server appends inside a delve or rift (sim/delves/descent_presence.ts):
+// "<instance>: <mode>, Floor <n>". Split back apart so each piece is translated.
+const WHO_RUN_ZONE = /^(.+): (Standard|Descent|Daily|Endless), Floor (\d+)$/;
+
 export function localizeZone(name: string): string {
   if (name === 'Unknown') return tServer('who.zoneUnknown');
+  const run = WHO_RUN_ZONE.exec(name);
+  if (run) {
+    return tServer('who.runZone', {
+      zone: run[1] === 'Rift' ? tServer('who.rift') : localizeZone(run[1]),
+      mode: tServer(`who.mode.${run[2]}`),
+      floor: formatNumber(Number(run[3])),
+    });
+  }
   const zid = zoneNameToId.get(name);
   if (zid) return tEntity({ kind: 'zone', id: zid, field: 'name' });
   const did = dungeonNameToId.get(name);
