@@ -41,6 +41,7 @@
 import { bagPools, canGrantItemInstance } from '../bags';
 import { HEROIC_BOSS_LOOT } from '../content/heroic_loot';
 import { ITEMS, MOBS, QUESTS } from '../data';
+import { descentBagDrops } from '../delves/descent_bags';
 import { descentGearDrops } from '../delves/descent_gear';
 import { descentResourceDrops } from '../delves/descent_resources';
 import { formatMoney } from '../format_money';
@@ -394,6 +395,9 @@ export function rollLoot(
   // And a 3% chance of one batch of 1-5 crafting resources, rarer tiers opening
   // every ten floors (delves/descent_resources.ts), on the killer's run stream.
   items.push(...descentResourceDrops(ctx, mob, meta));
+  // And a rare bag (0.5%, elites and bosses 3%), bigger ones deeper
+  // (delves/descent_bags.ts), on the same run stream.
+  items.push(...descentBagDrops(ctx, mob, meta));
   // Descent monsters pay more copper, more again on deeper Endless floors
   // (a value scale after the roll, no extra draw).
   if (mob.copperMult) copper = Math.round(copper * mob.copperMult);
