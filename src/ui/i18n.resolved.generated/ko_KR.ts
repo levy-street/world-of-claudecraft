@@ -14860,7 +14860,13 @@ export const ko_KR: EnTranslations = {
         "maxRank": "최대 강화"
       },
       "tabDelve": "탐굴",
-      "tabShop": "상점"
+      "tabShop": "상점",
+      "mode": {
+        "label": "진행 방식",
+        "standard": "일반 탐굴",
+        "descent": "하강",
+        "standardSummary": "방 {count}개를 지나 결전으로. 봉헌초, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다."
+      }
     },
     "shop": {
       "price": "증표 {marks}개",

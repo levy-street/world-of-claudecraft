@@ -435,6 +435,7 @@ export const IWORLD_MEMBERS = [
   { name: 'enterDungeon', kind: 'method' },
   { name: 'leaveDungeon', kind: 'method' },
   { name: 'enterDelve', kind: 'method' },
+  { name: 'enterDelveWithMode', kind: 'method' },
   { name: 'leaveDelve', kind: 'method' },
   { name: 'delveInteract', kind: 'method' },
   { name: 'companionUpgrade', kind: 'method' },
@@ -1038,10 +1039,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // more: 471/140/331.
     // Plus the roguelike descent (docs/prd/delves-roguelike.md): delveDeepest and
     // delveUnlocks (data), delveVotivePick, delveVotiveReroll and
-    // delveShrineChoose (methods): 476/142/334.
-    expect(IWORLD_MEMBERS.length).toBe(476);
+    // delveShrineChoose (methods): 476/142/334. The board's Standard or Descent
+    // pick (enterDelveWithMode, a method) makes it 477/142/335.
+    expect(IWORLD_MEMBERS.length).toBe(477);
     expect(DATA_MEMBERS.length).toBe(142);
-    expect(METHOD_MEMBERS.length).toBe(334);
+    expect(METHOD_MEMBERS.length).toBe(335);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1211,6 +1213,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'dungeonFinderSetRoles',
       'dungeonRun',
       'enterDelve',
+      'enterDelveWithMode',
       'enterDungeon',
       'enterVehicle',
       'entities',
@@ -1784,6 +1787,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'dungeonFinderRespond',
       'dungeonFinderSetRoles',
       'enterDelve',
+      'enterDelveWithMode',
       'enterDungeon',
       'enterVehicle',
       'equipBag',
@@ -2547,6 +2551,7 @@ type _ExhaustDungeons = AssertNever<Exclude<keyof IWorldDungeons, (typeof FACET_
 
 const FACET_DELVES = [
   'enterDelve',
+  'enterDelveWithMode',
   'leaveDelve',
   'delveInteract',
   'companionUpgrade',
@@ -2911,8 +2916,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), and the
     // roguelike descent's two data members and three methods.
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(476);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(476);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(477);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(477);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

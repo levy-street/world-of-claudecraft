@@ -14860,7 +14860,13 @@ export const zh_TW: EnTranslations = {
         "maxRank": "已滿級"
       },
       "tabDelve": "秘探",
-      "tabShop": "商店"
+      "tabShop": "商店",
+      "mode": {
+        "label": "秘探方式",
+        "standard": "標準秘探",
+        "descent": "下探",
+        "standardSummary": "{count}個房間後進入終局。沒有願燭、神龕與精英，第二次死亡即告失敗。"
+      }
     },
     "shop": {
       "price": "{marks} 印記",

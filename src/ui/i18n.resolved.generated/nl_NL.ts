@@ -14860,7 +14860,13 @@ export const nl_NL: EnTranslations = {
         "maxRank": "Volledig opgewaardeerd"
       },
       "tabDelve": "Delve",
-      "tabShop": "Winkel"
+      "tabShop": "Winkel",
+      "mode": {
+        "label": "Run type",
+        "standard": "Standard delve",
+        "descent": "Descent",
+        "standardSummary": "{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run."
+      }
     },
     "shop": {
       "price": "{marks} Tekens",

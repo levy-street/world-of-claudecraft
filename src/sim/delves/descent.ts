@@ -11,7 +11,11 @@
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
 import type { DelveRunInfo } from '../../world_api';
-import { DESCENT_TUNING, delveVotiveTierForFloor } from '../content/delves/escalation';
+import {
+  DESCENT_TUNING,
+  delveVotiveTierForFloor,
+  STANDARD_DELVE_CANDLES,
+} from '../content/delves/escalation';
 import {
   DELVE_OMENS,
   DELVE_RESONANCES,
@@ -162,6 +166,13 @@ export function refreshDelveStats(ctx: SimContext, meta: PlayerMeta): void {
 export function joinDelveDescent(ctx: SimContext, run: DelveRun, pid: number): void {
   const meta = ctx.players.get(pid);
   if (!meta || run.floors.length === 0) return;
+  if (run.mode === 'standard') {
+    // The classic run: no Votives, offers or Omens. One Candle is the old
+    // two-death rule (the first death respawns, the second ends the run).
+    if (!run.memberOrder.includes(pid)) run.memberOrder.push(pid);
+    run.candles[pid] ??= STANDARD_DELVE_CANDLES;
+    return;
+  }
   let b = run.boons[pid];
   if (!b) {
     const unlocks = delveUnlocksForMeta(meta);
@@ -458,7 +469,9 @@ function restorePct(e: Entity, pct: number): void {
  */
 export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
   const floor = currentDelveFloor(run);
-  if (!floor || floor.kind === 'finale') return;
+  // A Standard delve pays only at the finish, as delves always did: no floor
+  // banking, no offers, no affixes waking, no deepest-descent record.
+  if (!floor || floor.kind === 'finale' || run.mode === 'standard') return;
   const delve = DELVES[run.delveId];
   const tier = delve.tiers.find((t) => t.id === run.tierId) ?? delve.tiers[0];
   const fight = floor.kind === 'combat' || floor.kind === 'elite';
@@ -559,6 +572,8 @@ export function grantDescentFinish(
 ): void {
   if (run.finished.includes(pid)) return;
   run.finished.push(pid);
+  // A Standard delve's finish is the shipped clear payout alone.
+  if (run.mode === 'standard') return;
   // Banked elite Marks pay once: a player who abandoned (and settled them), then
   // came back to finish, still collects every other finish extra.
   const elite = run.settled.includes(pid) ? 0 : (run.eliteMarks[pid] ?? 0);
@@ -603,6 +618,7 @@ export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: numb
  * added on one side only fails tsc instead of drifting silently. */
 export type DescentWire = Pick<
   DelveRunInfo,
+  | 'mode'
   | 'floorIndex'
   | 'floorCount'
   | 'floorKinds'
@@ -628,6 +644,7 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
   const b = run.boons[pid];
   const eliteFloor = run.floors.find((f) => f.kind === 'elite');
   return {
+    mode: run.mode,
     floorIndex: run.floorIndex,
     floorCount: run.floors.length,
     floorKinds: run.floors.map((f) => f.kind),

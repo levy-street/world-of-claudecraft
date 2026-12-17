@@ -10,6 +10,10 @@
 
 export const pending: Record<string, readonly string[]> = {
   "es": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -172,6 +176,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "es_ES": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -334,6 +342,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "fr_FR": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -496,6 +508,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "fr_CA": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -659,6 +675,10 @@ export const pending: Record<string, readonly string[]> = {
   ],
   "en_CA": [],
   "it_IT": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -821,6 +841,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "de_DE": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -987,6 +1011,10 @@ export const pending: Record<string, readonly string[]> = {
   "ko_KR": [],
   "ja_JP": [],
   "pt_BR": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -1150,6 +1178,10 @@ export const pending: Record<string, readonly string[]> = {
   ],
   "ru_RU": [],
   "cs_CZ": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -1312,6 +1344,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "nl_NL": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -1474,6 +1510,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "pl_PL": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -1636,6 +1676,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "id_ID": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -1798,6 +1842,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "tr_TR": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -1960,6 +2008,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "sv_SE": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -2122,6 +2174,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "vi_VN": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",
@@ -2284,6 +2340,10 @@ export const pending: Record<string, readonly string[]> = {
     "sim.delve.votiveNotOnOffer"
   ],
   "da_DK": [
+    "delveUi.board.mode.descent",
+    "delveUi.board.mode.label",
+    "delveUi.board.mode.standard",
+    "delveUi.board.mode.standardSummary",
     "delveUi.descent.abandon",
     "delveUi.descent.abandonBody",
     "delveUi.descent.abandonCancel",

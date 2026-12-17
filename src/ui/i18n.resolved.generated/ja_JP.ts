@@ -14860,7 +14860,13 @@ export const ja_JP: EnTranslations = {
         "maxRank": "最大ランク"
       },
       "tabDelve": "デルヴ",
-      "tabShop": "ショップ"
+      "tabShop": "ショップ",
+      "mode": {
+        "label": "挑戦の種類",
+        "standard": "通常デルヴ",
+        "descent": "降下",
+        "standardSummary": "{count}部屋の後に終幕。奉灯・祠・精鋭はなく、2度目の死で挑戦は終わる。"
+      }
     },
     "shop": {
       "price": "刻印{marks}個",

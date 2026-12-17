@@ -14860,7 +14860,13 @@ export const pt_BR: EnTranslations = {
         "maxRank": "Totalmente aprimorada"
       },
       "tabDelve": "Incursão",
-      "tabShop": "Loja"
+      "tabShop": "Loja",
+      "mode": {
+        "label": "Run type",
+        "standard": "Standard delve",
+        "descent": "Descent",
+        "standardSummary": "{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run."
+      }
     },
     "shop": {
       "price": "{marks} Selos",

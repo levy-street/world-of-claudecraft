@@ -14860,7 +14860,13 @@ export const vi_VN: EnTranslations = {
         "maxRank": "Đã nâng cấp tối đa"
       },
       "tabDelve": "Hang Sâu",
-      "tabShop": "Cửa Hàng"
+      "tabShop": "Cửa Hàng",
+      "mode": {
+        "label": "Run type",
+        "standard": "Standard delve",
+        "descent": "Descent",
+        "standardSummary": "{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run."
+      }
     },
     "shop": {
       "price": "{marks} Huy Hiệu",

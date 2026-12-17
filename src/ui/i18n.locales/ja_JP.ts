@@ -10845,6 +10845,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.companion.upgradeAria': 'デルヴの刻印{marks}個で{name}をランク{rank}に強化',
   'delveUi.board.companion.maxRank': '最大ランク',
   'delveUi.board.tabShop': 'ショップ',
+  'delveUi.board.mode.label': '挑戦の種類',
+  'delveUi.board.mode.standard': '通常デルヴ',
+  'delveUi.board.mode.descent': '降下',
+  'delveUi.board.mode.standardSummary':
+    '{count}部屋の後に終幕。奉灯・祠・精鋭はなく、2度目の死で挑戦は終わる。',
   'lockpickUi.pickTitle': '錠を開ける',
   'lockpickUi.cofferTitle': '豊穣の宝庫',
   'lockpickUi.cache': '{tier}の宝庫',

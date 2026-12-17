@@ -1,5 +1,10 @@
 import { COMPANION_UPGRADE_COSTS, DELVES, ITEMS } from '../../../sim/data';
-import type { ItemDef, SimEvent } from '../../../sim/types';
+import {
+  DELVE_RUN_MODES,
+  type DelveRunMode,
+  type ItemDef,
+  type SimEvent,
+} from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
 import { currencyIconHtml } from '../../currency_art';
 import { markDialogRoot } from '../../dialog_root';
@@ -10,7 +15,12 @@ import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { QUALITY_COLOR } from '../../icons';
 import type { PainterHostPresentation } from '../../painter_host';
 import { svgIcon } from '../../ui_icons';
-import { descentDeepestLine, descentScheduleLine, descentUnlockViews } from './descent_view';
+import {
+  descentDeepestLine,
+  descentScheduleLine,
+  descentUnlockViews,
+  standardDelveSummaryLine,
+} from './descent_view';
 
 type DelveTier = 'normal' | 'heroic';
 type DelveBoardTab = 'delve' | 'shop' | 'unlocks';
@@ -42,6 +52,9 @@ export interface DelveBoardControllerDeps {
 export class DelveBoardController {
   private openNpcId: number | null = null;
   private selectedTier: DelveTier = 'normal';
+  // The run type the board enters as. Kept across openings, so a player who
+  // prefers the classic run does not re-pick it every time.
+  private selectedMode: DelveRunMode = 'descent';
   private tab: DelveBoardTab = 'delve';
   private trap: FocusTrapHandle | null = null;
 
@@ -184,16 +197,31 @@ export class DelveBoardController {
       })
       .join('');
     const tierLabel = this.selectedTier === 'heroic' ? heroicLabel : normalLabel;
+    // The run type: the classic fixed run, or the roguelike descent. Reuses the
+    // tier row's toggle styling; a labelled group so a screen reader hears the pair.
+    const modeLabel = (mode: DelveRunMode): string =>
+      t(mode === 'standard' ? 'delveUi.board.mode.standard' : 'delveUi.board.mode.descent');
+    const modeRow = DELVE_RUN_MODES.map((mode) => {
+      const on = this.selectedMode === mode;
+      return `<button type="button" class="delve-tier-btn${on ? ' selected' : ''}" data-mode-pick="${mode}" aria-pressed="${on}">${esc(modeLabel(mode))}</button>`;
+    }).join('');
     const delveDef = DELVES[delveId];
-    const descentHtml = delveDef
-      ? `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
+    let summaryHtml = '';
+    if (delveDef && this.selectedMode === 'standard') {
+      summaryHtml =
+        `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(modeLabel('standard'))}</div>` +
+        `<div class="quest-muted">${esc(standardDelveSummaryLine(delveDef, this.selectedTier))}</div></div>`;
+    } else if (delveDef) {
+      summaryHtml =
+        `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
         `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
-        `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div></div>`
-      : '';
+        `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div></div>`;
+    }
     return (
       `<div class="delve-board-greeting">${esc(t(delveId === 'drowned_litany' ? 'delveUi.npc.halvenMarsh.greeting' : 'delveUi.npc.halven.greeting', { playerName: world.player.name }))}</div>` +
+      `<div class="delve-tier-row delve-mode-row" role="group" aria-label="${esc(t('delveUi.board.mode.label'))}">${modeRow}</div>` +
       `<div class="delve-tier-row">${tierRow}</div>` +
-      descentHtml +
+      summaryHtml +
       `<div class="delve-companion-row"><div class="delve-companion-label">${esc(t('delveUi.board.companion.pick'))}</div>` +
       `<div class="delve-companion-name">${esc(companionName)} <span class="quest-muted">(${esc(rankLabel)})</span></div>` +
       `<div class="delve-companion-boon quest-muted">${esc(t('delveUi.board.companion.boon'))}</div>` +
@@ -289,6 +317,12 @@ export class DelveBoardController {
   }
 
   private bindDelveHandlers(delveId: string): void {
+    this.deps.element.querySelectorAll<HTMLElement>('[data-mode-pick]').forEach((button) => {
+      button.addEventListener('click', () => {
+        this.selectedMode = button.dataset.modePick === 'standard' ? 'standard' : 'descent';
+        this.render(true);
+      });
+    });
     this.deps.element.querySelectorAll<HTMLElement>('[data-tier-pick]').forEach((button) => {
       button.addEventListener('click', () => {
         this.selectedTier = button.dataset.tierPick as DelveTier;
@@ -305,7 +339,7 @@ export class DelveBoardController {
       });
     this.deps.element.querySelector('[data-delve-enter]')?.addEventListener('click', () => {
       const tierId = this.selectedTier;
-      this.deps.world().enterDelve(delveId, tierId);
+      this.deps.world().enterDelveWithMode(delveId, tierId, this.selectedMode);
       this.deps.preloadInterior({ type: 'delveEntered', delveId, tierId });
       this.close();
     });

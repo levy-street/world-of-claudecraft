@@ -12039,6 +12039,11 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.companion.upgradeAria': '用 {marks} 枚探秘印记将{name}升级到 {rank} 级',
   'delveUi.board.companion.maxRank': '已满级',
   'delveUi.board.tabShop': '商店',
+  'delveUi.board.mode.label': '探秘方式',
+  'delveUi.board.mode.standard': '标准探秘',
+  'delveUi.board.mode.descent': '下探之旅',
+  'delveUi.board.mode.standardSummary':
+    '{count}个房间后进入终局。没有许愿烛、神龛和精英，第二次死亡即告失败。',
   'lockpickUi.pickTitle': '撬开锁',
   'lockpickUi.cofferTitle': '丰饶宝匣',
   'lockpickUi.cache': '{tier}储藏',

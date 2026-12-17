@@ -1603,6 +1603,14 @@ export const en = {
       },
       tabDelve: 'Delve',
       tabShop: 'Shop',
+      // The board's run-type pick: the classic fixed run or the roguelike descent.
+      mode: {
+        label: 'Run type',
+        standard: 'Standard delve',
+        descent: 'Descent',
+        standardSummary:
+          '{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run.',
+      },
     },
     shop: {
       price: '{marks} Marks',

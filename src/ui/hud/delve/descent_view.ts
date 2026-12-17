@@ -279,6 +279,14 @@ export function descentScheduleLine(delve: DelveDef, tierId: string): string {
   });
 }
 
+/** The board's line for a Standard delve: how many rooms before the finale, and
+ * what the classic run leaves out (the tier's own room count, delve.moduleCount). */
+export function standardDelveSummaryLine(delve: DelveDef, tierId: string): string {
+  const tierIdx = delve.tiers.findIndex((tier) => tier.id === tierId);
+  const rooms = delve.moduleCount[tierIdx >= 0 ? tierIdx : 0] ?? delve.moduleCount[0];
+  return t('delveUi.board.mode.standardSummary', { count: num(rooms) });
+}
+
 export function descentDeepestLine(deepest: number): string {
   return deepest > 0
     ? t('delveUi.descent.board.deepest', { count: num(deepest) })

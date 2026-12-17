@@ -25,6 +25,7 @@ function makeHarness(validNpc = true) {
     ],
   ]);
   const enterDelve = vi.fn();
+  const enterDelveWithMode = vi.fn();
   const companionUpgrade = vi.fn();
   const delveBuyShopItem = vi.fn();
   const delveShopOffers = vi.fn(() => [
@@ -46,6 +47,7 @@ function makeHarness(validNpc = true) {
     delveBuyShopItem,
     companionUpgrade,
     enterDelve,
+    enterDelveWithMode,
   } as unknown as IWorld;
   const focusFirst = vi.fn();
   const release = vi.fn();
@@ -84,6 +86,7 @@ function makeHarness(validNpc = true) {
     panel,
     entities,
     enterDelve,
+    enterDelveWithMode,
     companionUpgrade,
     delveBuyShopItem,
     delveShopOffers,
@@ -166,7 +169,13 @@ describe('DelveBoardController', () => {
     test.panel.querySelector<HTMLButtonElement>('[data-tier-pick="heroic"]')?.click();
     test.panel.querySelector<HTMLButtonElement>('[data-delve-enter]')?.click();
 
-    expect(test.enterDelve).toHaveBeenCalledWith('collapsed_reliquary', 'heroic');
+    // The board enters as a Descent unless the player picks Standard.
+    expect(test.enterDelveWithMode).toHaveBeenCalledWith(
+      'collapsed_reliquary',
+      'heroic',
+      'descent',
+    );
+    expect(test.enterDelve).not.toHaveBeenCalled();
     expect(test.preloadInterior).toHaveBeenCalledWith({
       type: 'delveEntered',
       delveId: 'collapsed_reliquary',
@@ -174,6 +183,39 @@ describe('DelveBoardController', () => {
     });
     expect(test.controller.isOpen).toBe(false);
     expect(test.release).toHaveBeenCalledWith(true);
+  });
+
+  it('offers a Standard delve beside the Descent and enters as the one picked', () => {
+    const test = makeHarness();
+    test.controller.open(7);
+
+    const descent = test.panel.querySelector<HTMLButtonElement>('[data-mode-pick="descent"]');
+    expect(descent?.getAttribute('aria-pressed')).toBe('true');
+    expect(test.panel.querySelector('.delve-mode-row')?.getAttribute('role')).toBe('group');
+
+    test.panel.querySelector<HTMLButtonElement>('[data-mode-pick="standard"]')?.click();
+    const standard = test.panel.querySelector<HTMLButtonElement>('[data-mode-pick="standard"]');
+    expect(standard?.getAttribute('aria-pressed')).toBe('true');
+    // The Standard summary names the delve's room count, not the descent's floors.
+    const rooms = DELVES.collapsed_reliquary.moduleCount[0];
+    expect(test.panel.querySelector('.delve-descent-summary')?.textContent).toContain(
+      `${rooms} rooms`,
+    );
+
+    test.panel.querySelector<HTMLButtonElement>('[data-delve-enter]')?.click();
+    expect(test.enterDelveWithMode).toHaveBeenCalledWith(
+      'collapsed_reliquary',
+      'normal',
+      'standard',
+    );
+
+    // The pick is kept for the next visit to the board.
+    test.controller.open(7);
+    expect(
+      test.panel
+        .querySelector<HTMLButtonElement>('[data-mode-pick="standard"]')
+        ?.getAttribute('aria-pressed'),
+    ).toBe('true');
   });
 
   it('routes companion upgrades and shop purchases through IWorld', () => {

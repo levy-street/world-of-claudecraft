@@ -12812,6 +12812,11 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.companion.upgradeAria': 'Улучшить {name} до ранга {rank} за {marks} Меток Вылазок',
   'delveUi.board.companion.maxRank': 'Полностью улучшено',
   'delveUi.board.tabShop': 'Магазин',
+  'delveUi.board.mode.label': 'Тип вылазки',
+  'delveUi.board.mode.standard': 'Обычная вылазка',
+  'delveUi.board.mode.descent': 'Спуск',
+  'delveUi.board.mode.standardSummary':
+    'Комнат: {count}, затем финал. Без лампад, святилища и элиты; вторая смерть завершает вылазку.',
   'lockpickUi.pickTitle': 'Вскройте замок',
   'lockpickUi.cofferTitle': 'Богатый ларец',
   'lockpickUi.cache': '{tier} тайник',

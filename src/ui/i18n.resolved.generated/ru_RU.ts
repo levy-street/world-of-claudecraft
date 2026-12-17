@@ -14860,7 +14860,13 @@ export const ru_RU: EnTranslations = {
         "maxRank": "Полностью улучшено"
       },
       "tabDelve": "Вылазка",
-      "tabShop": "Магазин"
+      "tabShop": "Магазин",
+      "mode": {
+        "label": "Тип вылазки",
+        "standard": "Обычная вылазка",
+        "descent": "Спуск",
+        "standardSummary": "Комнат: {count}, затем финал. Без лампад, святилища и элиты; вторая смерть завершает вылазку."
+      }
     },
     "shop": {
       "price": "{marks} меток",

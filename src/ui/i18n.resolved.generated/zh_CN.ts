@@ -14860,7 +14860,13 @@ export const zh_CN: EnTranslations = {
         "maxRank": "已满级"
       },
       "tabDelve": "探秘",
-      "tabShop": "商店"
+      "tabShop": "商店",
+      "mode": {
+        "label": "探秘方式",
+        "standard": "标准探秘",
+        "descent": "下探之旅",
+        "standardSummary": "{count}个房间后进入终局。没有许愿烛、神龛和精英，第二次死亡即告失败。"
+      }
     },
     "shop": {
       "price": "{marks} 印记",

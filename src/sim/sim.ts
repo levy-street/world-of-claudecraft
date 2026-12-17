@@ -897,6 +897,7 @@ import {
   type DelveDef,
   type DelveModuleDef,
   type DelveRun,
+  type DelveRunMode,
   DT,
   type DungeonDifficulty,
   dist2d,
@@ -10669,6 +10670,10 @@ export class Sim {
 
   enterDelve(delveId: string, tierId: string, pid?: number): void {
     runsMod.enterDelve(this.ctx, delveId, tierId, pid);
+  }
+
+  enterDelveWithMode(delveId: string, tierId: string, mode: DelveRunMode, pid?: number): void {
+    runsMod.enterDelve(this.ctx, delveId, tierId, pid, mode);
   }
 
   leaveDelve(pid?: number): void {

@@ -65,6 +65,7 @@ import {
   type DelveDef,
   type DelveModuleDef,
   type DelveRun,
+  type DelveRunMode,
   DT,
   dist2d,
   type Entity,
@@ -113,6 +114,7 @@ import {
   applyDelveFloorScaling,
   buildDelveAffixPlan,
   buildDelveFloorPlan,
+  buildStandardDelveFloorPlan,
   DELVE_IMPLEMENTED_AFFIXES,
 } from './floor_plan';
 import {
@@ -167,6 +169,7 @@ export function createDelveRun(delve: DelveDef, slot: number): DelveRun {
     partyKey: null,
     seed: 0,
     tierId: 'normal',
+    mode: 'descent',
     affixes: [],
     affixPlan: [],
     modules: [],
@@ -440,7 +443,13 @@ export function canEnterDelve(ctx: SimContext, pid: number): string | null {
   return null;
 }
 
-export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid?: number): void {
+export function enterDelve(
+  ctx: SimContext,
+  delveId: string,
+  tierId: string,
+  pid?: number,
+  mode: DelveRunMode = 'descent',
+): void {
   const r = ctx.resolve(pid);
   const delve = DELVES[delveId];
   if (!r || !delve) return;
@@ -481,7 +490,7 @@ export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid
       ctx.error(r.meta.entityId, `All instances of ${delve.name} are busy. Try again soon.`);
       return;
     }
-    claimDelveRun(ctx, run, key, delveId, tierId);
+    claimDelveRun(ctx, run, key, delveId, tierId, mode);
   } else {
     run.emptyFor = 0;
   }
@@ -554,6 +563,7 @@ export function claimDelveRun(
   key: string,
   delveId: string,
   tierId: string,
+  mode: DelveRunMode = 'descent',
 ): void {
   const delve = DELVES[delveId];
   run.partyKey = key;
@@ -580,10 +590,16 @@ export function claimDelveRun(
   run.bountiful = new Rng((run.seed ^ 0x600dc0ff) >>> 0).chance(tierId === 'heroic' ? 0.2 : 0.08);
   // The descent (docs/prd/delves-roguelike.md): a seeded floor plan, the affix
   // plan that wakes with depth, and the two-bay physical window (floor_plan.ts,
-  // descent.ts). All run-local streams; no shared draw.
-  run.floors = buildDelveFloorPlan(delve, tierId, run.seed);
+  // descent.ts). All run-local streams; no shared draw. A Standard delve stages
+  // the classic fixed run through the same bays: its rooms and the finale, the
+  // tier's affixes from the start and none waking later.
+  run.mode = mode;
+  run.floors =
+    mode === 'standard'
+      ? buildStandardDelveFloorPlan(delve, tierId, run.seed)
+      : buildDelveFloorPlan(delve, tierId, run.seed);
   run.floorIndex = 0;
-  run.affixPlan = buildDelveAffixPlan(delve, tierId, run.seed);
+  run.affixPlan = mode === 'standard' ? [] : buildDelveAffixPlan(delve, tierId, run.seed);
   run.affixes = rollDelveAffixes(delve, tierId, run.seed);
   run.modules = delveBayWindow(run.floors, 0);
   run.moduleIndex = 0;
@@ -735,6 +751,7 @@ export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
   run.partyKey = null;
   run.seed = 0;
   run.tierId = 'normal';
+  run.mode = 'descent';
   run.affixes = [];
   run.affixPlan = [];
   run.modules = [];

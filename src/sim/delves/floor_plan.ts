@@ -102,6 +102,31 @@ export function buildDelveFloorPlan(
 }
 
 /**
+ * A Standard delve: the classic fixed run (the pre-descent module picker,
+ * restored as its own mode). `moduleCount` rooms dealt from a shuffle of the
+ * delve's pool, each a plain fight at the tier's level bonus with no depth
+ * scaling, then the finale. No elite, no shrine. Seeded the way the old picker
+ * was (Rng(seed), no salt), so a Standard seed deals the rooms it always did.
+ */
+export function buildStandardDelveFloorPlan(
+  delve: DelveDef,
+  tierId: string,
+  seed: number,
+): DelveFloorPlan[] {
+  const tierIdx = delve.tiers.findIndex((t) => t.id === tierId);
+  const tier = delve.tiers[tierIdx >= 0 ? tierIdx : 0];
+  const count = delve.moduleCount[tierIdx >= 0 ? tierIdx : 0] ?? delve.moduleCount[0];
+  const pool = delve.modules.filter((id) => id !== delve.finaleModuleId);
+  const rooms = shuffled(new Rng(seed), pool).slice(0, count);
+  return [...rooms, delve.finaleModuleId].map((moduleId) => ({
+    kind: moduleId === delve.finaleModuleId ? 'finale' : 'combat',
+    moduleId,
+    levelBonus: tier.enemyLevelBonus,
+    scalePct: 0,
+  }));
+}
+
+/**
  * Every affix the run will reveal, in reveal order: the tier's starting affixes
  * first, then `affixesAfterElite` more that wake when the elite floor falls.
  * Drawn from the delve theme's implemented, non-blessing affixes only.

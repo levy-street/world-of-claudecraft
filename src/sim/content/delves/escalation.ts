@@ -25,6 +25,10 @@ export const DESCENT_FLOOR_SCHEDULE: Record<string, DelveFloorKind[]> = {
  * tables. Votives are sized to outpace this curve slightly, so a run that
  * picks well feels stronger by the finale rather than merely keeping up.
  */
+/** Candles each player starts a Standard delve with: one, which is the classic
+ * two-death rule (the first death respawns, the second ends the run). */
+export const STANDARD_DELVE_CANDLES = 1;
+
 export const DESCENT_TUNING = {
   /** +1 enemy level every this many floors of depth (floor index / levelEvery). */
   levelEvery: 4,

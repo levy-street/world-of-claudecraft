@@ -14860,7 +14860,13 @@ export const en: EnTranslations = {
         "maxRank": "Fully upgraded"
       },
       "tabDelve": "Delve",
-      "tabShop": "Shop"
+      "tabShop": "Shop",
+      "mode": {
+        "label": "Run type",
+        "standard": "Standard delve",
+        "descent": "Descent",
+        "standardSummary": "{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run."
+      }
     },
     "shop": {
       "price": "{marks} Marks",

@@ -3,6 +3,7 @@ import type { Ante, LootTier, PickAction, VisibleCell } from '../sim/lockpick';
 import type {
   DelveFloorKind,
   DelveObjectiveState,
+  DelveRunMode,
   DelveVotiveOffer,
   DelveVow,
   RiteIntensity,
@@ -39,6 +40,8 @@ export interface DelveRunInfo {
   /** The Drowned Reliquary Rite finale state, or null while no rite is up. */
   rite: DelveRiteInfo | null;
   // ---- the roguelike descent (docs/prd/delves-roguelike.md) ----
+  /** Standard (the classic fixed run) or the descent, as the run was claimed. */
+  mode: DelveRunMode;
   /** The floor the party is on (0-based) and the descent's length. */
   floorIndex: number;
   floorCount: number;
@@ -118,6 +121,9 @@ export interface DelveShopOfferView {
 
 export interface IWorldDelves {
   enterDelve(delveId: string, tierId: string): void;
+  /** Enter as the chosen run type (the board's Standard or Descent pick). A run
+   * the party already holds keeps the mode it was claimed with. */
+  enterDelveWithMode(delveId: string, tierId: string, mode: DelveRunMode): void;
   leaveDelve(): void;
   delveInteract(objectId: number): WorldInteractionOutcome;
   companionUpgrade(companionId: string): void;

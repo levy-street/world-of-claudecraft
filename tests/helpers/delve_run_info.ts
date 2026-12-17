@@ -3,6 +3,7 @@
 import type { DelveRunInfo } from '../../src/world_api';
 
 export const DESCENT_RUN_DEFAULTS = {
+  mode: 'descent' as const,
   floorIndex: 0,
   floorCount: 6,
   floorKinds: ['combat', 'combat', 'elite', 'shrine', 'combat', 'finale'],

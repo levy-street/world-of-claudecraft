@@ -10814,6 +10814,11 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.companion.upgradeAria': '탐굴 증표 {marks}개로 {name}을(를) {rank}랭크로 강화',
   'delveUi.board.companion.maxRank': '최대 강화',
   'delveUi.board.tabShop': '상점',
+  'delveUi.board.mode.label': '진행 방식',
+  'delveUi.board.mode.standard': '일반 탐굴',
+  'delveUi.board.mode.descent': '하강',
+  'delveUi.board.mode.standardSummary':
+    '방 {count}개를 지나 결전으로. 봉헌초, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다.',
   'lockpickUi.pickTitle': '자물쇠 따기',
   'lockpickUi.cofferTitle': '풍요의 금고',
   'lockpickUi.cache': '{tier} 상자',

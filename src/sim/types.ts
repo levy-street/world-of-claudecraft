@@ -13672,6 +13672,11 @@ export interface DelveModuleDef {
 // ---------------------------------------------------------------------------
 
 export type DelveFloorKind = 'combat' | 'elite' | 'shrine' | 'finale';
+/** How a delve run is played, chosen at the board: the classic fixed run of the
+ * delve's rooms and finale (`standard`), or the roguelike descent (`descent`,
+ * docs/prd/delves-roguelike.md). */
+export type DelveRunMode = 'standard' | 'descent';
+export const DELVE_RUN_MODES: readonly DelveRunMode[] = ['standard', 'descent'];
 
 export interface DelveFloorPlan {
   kind: DelveFloorKind;
@@ -13774,6 +13779,8 @@ export interface DelveRun {
   partyKey: string | null;
   seed: number;
   tierId: string;
+  /** Standard (the classic fixed run) or the descent; set by whoever claims the run. */
+  mode: DelveRunMode;
   /** Affixes active right now (a prefix of affixPlan that grows with depth). */
   affixes: string[];
   /** Every affix this run will reveal, rolled once at claim from the run seed. */

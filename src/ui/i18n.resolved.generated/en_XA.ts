@@ -14860,7 +14860,13 @@ export const en_XA: EnTranslations = {
         "maxRank": "[Ƒúļļý úþĝŕáðéð]"
       },
       "tabDelve": "[Ðéļʋé]",
-      "tabShop": "[Šĥóþ]"
+      "tabShop": "[Šĥóþ]",
+      "mode": {
+        "label": "[Ŕúñ ţýþé]",
+        "standard": "[Šţáñðáŕð ðéļʋé]",
+        "descent": "[Ðéšçéñţ]",
+        "standardSummary": "[{count} ŕóóɱš, ţĥéñ ţĥé ƒíñáļé. Ñó Ʋóţíʋéš, šĥŕíñé óŕ éļíţé, áñð á šéçóñð ðéáţĥ éñðš ţĥé ŕúñ.]"
+      }
     },
     "shop": {
       "price": "[{marks} Ɱáŕķš]",

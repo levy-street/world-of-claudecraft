@@ -84,6 +84,7 @@ import {
 import type { ResolvedAbility } from '../sim/sim';
 import {
   type DeedStats,
+  type DelveRunMode,
   DUNGEON_GUIDE_STATES,
   type DungeonDifficulty,
   type Entity,
@@ -4893,6 +4894,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // the private applyLockpickEvent below rebuilds it from the lockpick* events. ---
   enterDelve(delveId: string, tierId: string): void {
     this.cmd({ cmd: 'enter_delve', delveId, tierId });
+  }
+  enterDelveWithMode(delveId: string, tierId: string, mode: DelveRunMode): void {
+    this.cmd({ cmd: 'enter_delve', delveId, tierId, mode });
   }
   leaveDelve(): void {
     this.cmd({ cmd: 'leave_delve' });
