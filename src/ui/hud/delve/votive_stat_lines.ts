@@ -11,6 +11,7 @@ import {
 import type { DelveVotiveSpecial } from '../../../sim/content/delves/votives';
 import { DELVE_VOTIVES } from '../../../sim/content/delves/votives';
 import { VOTIVE_RARITY } from '../../../sim/delves/votive_core';
+import { VOTIVE_FX } from '../../../sim/delves/votive_effects';
 import type { DelveVow } from '../../../sim/types';
 import { formatNumber, type TranslationKey, t, tOptional } from '../../i18n';
 
@@ -113,9 +114,13 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
         n: n(s.luck),
       });
     case 'perEmberPct':
-      return line(key, Math.min(0.6 * copies, v * (s.vowCards.ember ?? 0)), {
-        n: n(s.vowCards.ember ?? 0),
-      });
+      return line(
+        key,
+        Math.min(VOTIVE_FX.livingPyreCapPerCopy * copies, v * (s.vowCards.ember ?? 0)),
+        {
+          n: n(s.vowCards.ember ?? 0),
+        },
+      );
     case 'perGraceDmg':
       return line(key, Math.min(0.4 * copies, v * (s.vowCards.grace ?? 0)), {
         n: n(s.vowCards.grace ?? 0),
@@ -147,7 +152,7 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
     case 'killStackPct':
       return line(key, v * 5);
     case 'lantern':
-      return line(key, Math.max(3, 8 - (copies - 1)));
+      return line(key, Math.max(VOTIVE_FX.lanternMinSec, VOTIVE_FX.lanternBaseSec - (copies - 1)));
     case 'phoenix':
       return line(key, 3 + (copies - 1));
     case 'bracing':
@@ -155,7 +160,7 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
     case 'windWard':
       return line(key, Math.max(4, 10 - 2 * (copies - 1)));
     case 'lowHpGuard':
-      return line(key, 0.15 * copies, { d: pct(0.03 * copies) });
+      return line(key, VOTIVE_FX.lowHpArmorPct * copies, { d: pct(VOTIVE_FX.lowHpDodge * copies) });
     default:
       return line(key, v);
   }

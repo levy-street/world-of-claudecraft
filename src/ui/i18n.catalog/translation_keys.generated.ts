@@ -1953,6 +1953,7 @@ export type TranslationKeyFlat =
   | 'delveUi.descent.stat.jackpot'
   | 'delveUi.descent.stat.killExplodePct'
   | 'delveUi.descent.stat.killRestorePct'
+  | 'delveUi.descent.stat.killSpeedPct'
   | 'delveUi.descent.stat.killStackPct'
   | 'delveUi.descent.stat.lantern'
   | 'delveUi.descent.stat.ledger'

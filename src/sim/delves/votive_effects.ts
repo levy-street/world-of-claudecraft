@@ -41,7 +41,7 @@ const PROC_SALT = 0x5eed70f;
 export const VOTIVE_FX = {
   executeBelow: 0.3,
   risingHeatMaxStacks: 5,
-  livingPyreCapPerCopy: 0.6,
+  livingPyreCapPerCopy: 1,
   graceDmgCapPerCopy: 0.4,
   stillAfterSec: 2,
   echoFraction: 0.5,
@@ -49,12 +49,12 @@ export const VOTIVE_FX = {
   explodeRange: 6,
   spreadRange: 8,
   burnSec: 4,
-  lanternBaseSec: 8,
-  lanternMinSec: 3,
-  wickstormEvery: 4,
+  lanternBaseSec: 5,
+  lanternMinSec: 2,
+  wickstormEvery: 3,
   stormWindowSec: 1.5,
   pressureDmgPerStack: 0.1,
-  vigilEverySec: 5,
+  vigilEverySec: 3,
   vigilStepPct: 0.01,
   gutterBelow: 0.25,
   gutterSec: 6,
@@ -70,16 +70,17 @@ export const VOTIVE_FX = {
   floorShieldSec: 10,
   lowHpGuardBelow: 0.5,
   lowHpArmorPct: 0.15,
-  lowHpDodge: 0.03,
+  lowHpDodge: 0.15,
   cutPerLuckCap: 0.2,
   perFloorCutCapPerCopy: 0.15,
-  driftBaseSec: 12,
+  driftBaseSec: 10,
   driftPerCopySec: 2,
-  driftMinSec: 6,
+  driftMinSec: 5,
   wayfarerYards: 100,
   trailRange: 4,
   everwickEvery: 5,
-  luckyDripCopperPerLevel: 8,
+  luckyDripCopperMult: 3,
+  cinderStepSec: 10,
 };
 
 const STRIDE_AURA = 'votive_stride';
@@ -232,7 +233,7 @@ export function votiveDamageDealtMult(
     add += sp.stillPct;
   if (sp.missingHpCap && player && player.maxHp > 0) {
     const missing = 1 - player.hp / player.maxHp;
-    add += Math.min(sp.missingHpCap, missing / 2);
+    add += Math.min(sp.missingHpCap, missing);
   }
   if (sp.emberResPct) add += sp.emberResPct * stacksOf(b, 'ember');
   if (sp.eliteKillPct) add += sp.eliteKillPct * fx.eliteKills;
@@ -395,7 +396,7 @@ export function onVotiveHitDealt(
       Math.round(dealt * VOTIVE_FX.echoFraction),
       false,
       info.school,
-      'Echo Flame',
+      'Fiz Echo',
       'hit',
       false,
       undefined,
@@ -562,21 +563,28 @@ export function onVotiveKill(ctx: SimContext, killer: Entity | null, victim: Ent
             Math.hypot(c.pos.x - victim.pos.x, c.pos.z - victim.pos.z),
         )
         .slice(0, Math.round(sp.dotSpread));
-      for (const m of near) for (const dot of dots) ctx.applyAura(m, { ...dot });
+      // Each effect lands at full duration on the new host (Wildfire Wax).
+      for (const m of near)
+        for (const dot of dots)
+          ctx.applyAura(m, { ...dot, remaining: dot.duration ?? dot.remaining });
     }
   }
+  // Lucky Drip: the kill's copper drop is tripled. The kill hook runs before
+  // the loot roll (combat/damage.ts), and loot_roll.ts scales by copperMult.
   if (sp.lootChance && !elite && descentProcRoll(b, player.id) < Math.min(1, sp.lootChance)) {
-    const meta = ctx.players.get(player.id);
-    if (meta) {
-      const copper = Math.max(1, Math.round(victim.level * VOTIVE_FX.luckyDripCopperPerLevel));
-      meta.copper += copper;
-      ctx.emit({
-        type: 'log',
-        pid: player.id,
-        text: `Lucky Drip: you find ${copper} extra copper.`,
-        color: '#ffd76a',
-      });
-    }
+    victim.copperMult = (victim.copperMult ?? 1) * VOTIVE_FX.luckyDripCopperMult;
+  }
+  if (sp.killSpeedPct && !player.dead) {
+    ctx.applyAura(player, {
+      id: 'votive_cinder_step',
+      name: 'Cinder Step',
+      kind: 'buff_speed',
+      value: 1 + sp.killSpeedPct,
+      remaining: VOTIVE_FX.cinderStepSec,
+      duration: VOTIVE_FX.cinderStepSec,
+      sourceId: player.id,
+      school: 'fire',
+    });
   }
 }
 
@@ -631,9 +639,8 @@ function driftRecharge(b: DelveBoonState): number {
 
 // ----- healing and crowd control ------------------------------------------------------
 
-const CONSUMABLE_HINTS = ['potion', 'bandage', 'food', 'elixir', 'healthstone'];
-
-/** Heal multiplier for consumables in a descent (Strong Brew). */
+/** Heal multiplier for every heal on a player in a descent: potions, food,
+ *  bandages and abilities alike (Strong Brew). */
 export function votiveConsumableHealMult(
   ctx: SimContext,
   target: Entity,
@@ -641,9 +648,7 @@ export function votiveConsumableHealMult(
 ): number {
   const b = boonsOf(ctx, target);
   const pct = b?.special.consumablePct ?? 0;
-  if (pct <= 0 || !abilityId) return 1;
-  const id = abilityId.toLowerCase();
-  return CONSUMABLE_HINTS.some((hint) => id.includes(hint)) ? 1 + pct : 1;
+  return pct > 0 && abilityId ? 1 + pct : 1;
 }
 
 /** After a heal by a player in a descent (Overflow, Radiant Overflow). */

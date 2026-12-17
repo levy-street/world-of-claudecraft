@@ -65,6 +65,7 @@ export interface DelveVotiveSpecial {
   jackpot?: number;
   killExplodePct?: number;
   killRestorePct?: number;
+  killSpeedPct?: number;
   killStackPct?: number;
   lantern?: number;
   ledger?: number;
@@ -235,11 +236,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_ember_tithe: {
     id: 'vot_ember_tithe',
     name: 'Ember Tithe',
-    description: 'Heal for 6% of the damage you and your pet deal to enemies in the descent.',
-    tier: 'a',
+    description: 'Heal for 10% of the damage you and your pet deal to enemies in the descent.',
+    tier: 's',
     vow: 'ember',
     effect: {},
-    special: { leechPct: 0.06 },
+    special: { leechPct: 0.1 },
     requires: 'hallowed_ground',
   },
   vot_tallow_skin: {
@@ -287,10 +288,10 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_unguttering_flame: {
     id: 'vot_unguttering_flame',
     name: 'Unguttering Flame',
-    description: 'Gain 15% maximum health and 4% dodge chance.',
+    description: 'Gain 15% maximum health and 5% dodge chance.',
     tier: 'a',
     vow: 'ward',
-    effect: { stats: { maxHpPct: 0.15, dodge: 0.04 } },
+    effect: { stats: { maxHpPct: 0.15, dodge: 0.05 } },
   },
   vot_last_light: {
     id: 'vot_last_light',
@@ -315,11 +316,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_soft_glow: {
     id: 'vot_soft_glow',
     name: 'Soft Glow',
-    description: 'Your healing spells heal for 8% more.',
+    description: 'Your healing spells heal for 10% more.',
     tier: 'c',
     vow: 'grace',
     classes: HEALERS,
-    effect: { global: { healPct: 0.08 } },
+    effect: { global: { healPct: 0.1 } },
   },
   vot_gilded_wick: {
     id: 'vot_gilded_wick',
@@ -445,10 +446,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_cinder_step: {
     id: 'vot_cinder_step',
     name: 'Cinder Step',
-    description: 'Killing an enemy grants 20% movement speed for 6 sec.',
+    description: 'Killing an enemy grants 20% movement speed for 10 sec.',
     tier: 'c',
     vow: 'ember',
-    effect: { global: { onKillSpeedPct: 0.2 } },
+    effect: {},
+    special: { killSpeedPct: 0.2 },
   },
   vot_sparkcatch: {
     id: 'vot_sparkcatch',
@@ -462,28 +464,28 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_twin_swing: {
     id: 'vot_twin_swing',
     name: 'Twin Swing',
-    description: 'Your auto-attacks have an 8% chance to swing again.',
+    description: 'Your auto-attacks have a 10% chance to swing again.',
     tier: 'b',
     vow: 'ember',
     classes: MELEE,
-    effect: { global: { extraAttackPct: 0.08 } },
+    effect: { global: { extraAttackPct: 0.1 } },
   },
   vot_smoldering_hex: {
     id: 'vot_smoldering_hex',
     name: 'Smoldering Hex',
     description:
-      'Your damage over time effects deal 12% more damage, and you gain 2% critical strike chance.',
+      'Your damage over time effects deal 15% more damage, and you gain 2% critical strike chance.',
     tier: 'b',
     vow: 'ember',
     classes: DOT,
-    effect: { global: { dotDmgPct: 0.12 }, stats: { crit: 0.02 } },
+    effect: { global: { dotDmgPct: 0.15 }, stats: { crit: 0.02 } },
   },
   vot_wildfire_wax: {
     id: 'vot_wildfire_wax',
     name: 'Wildfire Wax',
     description:
-      'When an enemy dies with your damage over time effect on it, the effect jumps to the nearest enemy within 8 yards.',
-    tier: 'b',
+      'When an enemy dies with your damage over time effects on it, the effects jump to the nearest enemy within 8 yards at full duration. More copies reach one more enemy each.',
+    tier: 'a',
     vow: 'ember',
     classes: DOT,
     effect: {},
@@ -560,20 +562,20 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_conflagration',
     name: 'Conflagration',
     description:
-      'Enemies you kill explode, dealing 20% of their maximum health as fire damage to enemies within 6 yards.',
+      'Enemies you kill explode, dealing 25% of their maximum health as fire damage to enemies within 6 yards.',
     tier: 's',
     vow: 'ember',
     effect: {},
-    special: { killExplodePct: 0.2 },
+    special: { killExplodePct: 0.25 },
   },
   vot_living_pyre: {
     id: 'vot_living_pyre',
-    name: 'Living Pyre',
-    description: 'Deal 3% more damage for each Ember Votive you hold, up to 60%.',
+    name: 'Living Fury',
+    description: 'Deal 5% more damage for each Ember Votive you hold, up to 100%.',
     tier: 's',
     vow: 'ember',
     effect: {},
-    special: { perEmberPct: 0.03 },
+    special: { perEmberPct: 0.05 },
   },
   vot_bonfire_stance: {
     id: 'vot_bonfire_stance',
@@ -586,7 +588,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   },
   vot_echo_flame: {
     id: 'vot_echo_flame',
-    name: 'Echo Flame',
+    name: 'Fiz Echo',
     description: 'Your direct damage has a 10% chance to strike again for 50% of the damage.',
     tier: 's',
     vow: 'ember',
@@ -596,11 +598,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_blood_and_wax: {
     id: 'vot_blood_and_wax',
     name: 'Blood and Wax',
-    description: 'Deal 1% more damage for every 2% of health you are missing, up to 20%.',
+    description: 'Deal 1% more damage for every 1% of health you are missing, up to 50%.',
     tier: 'a',
     vow: 'ember',
     effect: {},
-    special: { missingHpCap: 0.2 },
+    special: { missingHpCap: 0.5 },
   },
   vot_kindled_pact: {
     id: 'vot_kindled_pact',
@@ -625,7 +627,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_lantern_strike',
     name: 'Lantern Strike',
     description:
-      'Every 8 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 3 sec.',
+      'Every 5 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 2 sec.',
     tier: 's',
     vow: 'ember',
     effect: {},
@@ -661,11 +663,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_inkwax: {
     id: 'vot_inkwax',
     name: 'Inkwax',
-    description: 'Your spells deal 4% more damage, and you gain 2% spell haste.',
+    description: 'Your spells deal 5% more damage, and you gain 2% spell haste.',
     tier: 'c',
     vow: 'ember',
     classes: CASTERS,
-    effect: { global: { spellDmgPct: 0.04, spellHastePct: 0.02 } },
+    effect: { global: { spellDmgPct: 0.05, spellHastePct: 0.02 } },
   },
   vot_ashen_focus: {
     id: 'vot_ashen_focus',
@@ -718,25 +720,25 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_depthfire',
     name: 'Depthfire',
     description:
-      'Deal 1% more damage for every floor cleared this descent, Endless floors included.',
-    tier: 'a',
+      'Deal 3% more damage for every floor cleared this descent, Endless floors included.',
+    tier: 's',
     vow: 'ember',
     effect: {},
-    special: { perFloorPct: 0.01 },
+    special: { perFloorPct: 0.03 },
   },
   vot_abyss_eater: {
     id: 'vot_abyss_eater',
     name: 'Abyss Eater',
-    description: 'Deal 6% more damage for each stack of Abyssal Pressure on the floor.',
+    description: 'Deal 10% more damage for each stack of Abyssal Pressure on the floor.',
     tier: 's',
     vow: 'ember',
     effect: {},
-    special: { pressurePct: 0.06 },
+    special: { pressurePct: 0.1 },
   },
   vot_wickstorm: {
     id: 'vot_wickstorm',
     name: 'Wickstorm',
-    description: 'Every 4th ability or spell you cast deals double damage.',
+    description: 'Every 3rd ability or spell you cast deals double damage.',
     tier: 's',
     vow: 'ember',
     effect: {},
@@ -788,21 +790,21 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_hearthwatch: {
     id: 'vot_hearthwatch',
     name: 'Hearthwatch',
-    description: 'Out of combat in the descent, regain 2% of your maximum health every second.',
+    description: 'Out of combat in the descent, regain 5% of your maximum health every second.',
     tier: 'c',
     vow: 'ward',
     effect: {},
-    special: { oocRegenPct: 0.02 },
+    special: { oocRegenPct: 0.05 },
   },
   vot_pilot_light: {
     id: 'vot_pilot_light',
     name: 'Pilot Light',
     description:
-      'Entering a floor grants a shield that absorbs 8% of your maximum health for 10 sec.',
+      'Entering a floor grants a shield that absorbs 10% of your maximum health for 10 sec.',
     tier: 'c',
     vow: 'ward',
     effect: {},
-    special: { floorShieldPct: 0.08 },
+    special: { floorShieldPct: 0.1 },
   },
   vot_tallow_guard: {
     id: 'vot_tallow_guard',
@@ -834,8 +836,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_hardening_shell: {
     id: 'vot_hardening_shell',
     name: 'Hardening Shell',
-    description: 'Below 50% health, gain 15% armor and 3% dodge chance.',
-    tier: 'b',
+    description: 'Below 50% health, gain 15% armor and 15% dodge chance.',
+    tier: 's',
     vow: 'ward',
     effect: {},
     special: { lowHpGuard: 1 },
@@ -897,7 +899,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_long_vigil: {
     id: 'vot_long_vigil',
     name: 'Long Vigil',
-    description: 'Every 5 sec in combat, take 1% less damage, up to 8%. Leaving combat resets it.',
+    description: 'Every 3 sec in combat, take 1% less damage, up to 8%. Leaving combat resets it.',
     tier: 'a',
     vow: 'ward',
     effect: {},
@@ -906,11 +908,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_light_feet: {
     id: 'vot_light_feet',
     name: 'Light Feet',
-    description: 'Dodging or parrying an attack heals you for 3% of your maximum health.',
-    tier: 'b',
+    description: 'Dodging or parrying an attack heals you for 5% of your maximum health.',
+    tier: 'a',
     vow: 'ward',
     effect: {},
-    special: { dodgeHealPct: 0.03 },
+    special: { dodgeHealPct: 0.05 },
   },
   vot_last_gasp: {
     id: 'vot_last_gasp',
@@ -977,11 +979,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_renewing_bulwark: {
     id: 'vot_renewing_bulwark',
     name: 'Renewing Bulwark',
-    description: 'Every 15 sec, gain a shield that absorbs 6% of your maximum health.',
+    description: 'Every 15 sec, gain a shield that absorbs 10% of your maximum health.',
     tier: 'a',
     vow: 'ward',
     effect: {},
-    special: { bulwarkPct: 0.06 },
+    special: { bulwarkPct: 0.1 },
   },
   vot_vengeful_ward: {
     id: 'vot_vengeful_ward',
@@ -996,10 +998,10 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_hallowed_bulwark: {
     id: 'vot_hallowed_bulwark',
     name: 'Hallowed Bulwark',
-    description: 'Gain 12% maximum health, 15% armor and 4% dodge chance.',
+    description: 'Gain 12% maximum health, 15% armor and 5% dodge chance.',
     tier: 'a',
     vow: 'ward',
-    effect: { stats: { maxHpPct: 0.12, armorPct: 0.15, dodge: 0.04 } },
+    effect: { stats: { maxHpPct: 0.12, armorPct: 0.15, dodge: 0.05 } },
   },
   vot_undying_ember: {
     id: 'vot_undying_ember',
@@ -1057,7 +1059,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   },
   vot_iron_lung: {
     id: 'vot_iron_lung',
-    name: 'Iron Lung',
+    name: 'Lead Lung',
     description: 'Affix and hazard damage, such as Bad Air and Blackwater, hurts you 35% less.',
     tier: 'b',
     vow: 'ward',
@@ -1084,7 +1086,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   },
   vot_depthbound_ward: {
     id: 'vot_depthbound_ward',
-    name: 'Depthbound Ward',
+    name: 'Dubbed Ward',
     description: 'Take 0.5% less damage for every floor cleared this descent, up to 15%.',
     tier: 's',
     vow: 'ward',
@@ -1138,20 +1140,20 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_lucky_drip: {
     id: 'vot_lucky_drip',
     name: 'Lucky Drip',
-    description: 'Ordinary enemies you kill have a 10% chance to drop extra copper.',
-    tier: 'c',
+    description: 'Ordinary enemies you kill have a 15% chance to drop triple copper.',
+    tier: 'b',
     vow: 'grace',
     effect: {},
-    special: { lootChance: 0.1 },
+    special: { lootChance: 0.15 },
   },
   vot_mending_breath: {
     id: 'vot_mending_breath',
     name: 'Mending Breath',
-    description: 'Killing an enemy restores 3% of your maximum health and mana.',
+    description: 'Killing an enemy restores 5% of your maximum health and mana.',
     tier: 'c',
     vow: 'grace',
     effect: {},
-    special: { killRestorePct: 0.03 },
+    special: { killRestorePct: 0.05 },
   },
   vot_gentle_light: {
     id: 'vot_gentle_light',
@@ -1182,9 +1184,9 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   },
   vot_fortunes_wick: {
     id: 'vot_fortunes_wick',
-    name: "Fortune's Wick",
+    name: 'Dual Fortune',
     description: 'Every later Votive offer shows one more card, up to 6.',
-    tier: 'a',
+    tier: 's',
     vow: 'grace',
     effect: {},
     special: { extraCards: 1 },
@@ -1211,11 +1213,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_tidewax: {
     id: 'vot_tidewax',
     name: 'Tidewax',
-    description: 'Gain 10% maximum mana, and your mana regeneration is 25% faster.',
-    tier: 'b',
+    description: 'Gain 25% maximum mana, and your mana regeneration is 50% faster.',
+    tier: 's',
     vow: 'grace',
     classes: CASTERS,
-    effect: { global: { manaPct: 0.1, manaRegenPct: 0.25 } },
+    effect: { global: { manaPct: 0.25, manaRegenPct: 0.5 } },
   },
   vot_shrine_blessing: {
     id: 'vot_shrine_blessing',
@@ -1230,20 +1232,20 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_golden_hour',
     name: 'Golden Hour',
     description:
-      'Finish this descent for 50% more clear experience and 1 extra Delve Mark (within the daily three full clears).',
-    tier: 'a',
+      'Finish this descent for 100% more clear experience and 2 extra Delve Marks (within the daily three full clears).',
+    tier: 's',
     vow: 'grace',
     effect: {},
-    special: { finishXpPct: 0.5, finishMarks: 1 },
+    special: { finishXpPct: 1, finishMarks: 2 },
   },
   vot_endless_wick: {
     id: 'vot_endless_wick',
     name: 'Endless Wick',
-    description: 'Clearing a fight floor restores 50% of your maximum health and mana.',
+    description: 'Clearing a fight floor restores 100% of your maximum health and mana.',
     tier: 's',
     vow: 'grace',
     effect: {},
-    special: { floorHealPct: 0.5 },
+    special: { floorHealPct: 1 },
   },
   vot_votive_hoard: {
     id: 'vot_votive_hoard',
@@ -1257,7 +1259,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_strong_brew: {
     id: 'vot_strong_brew',
     name: 'Strong Brew',
-    description: 'Potions, food and bandages heal you for 50% more in the descent.',
+    description: 'Potions, food, abilities and bandages heal you for 50% more in the descent.',
     tier: 'a',
     vow: 'grace',
     effect: {},
@@ -1267,21 +1269,21 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_grace_ascendant',
     name: 'Grace Ascendant',
     description:
-      'For each Grace Votive you hold, heal for 3% more (up to 60%) and deal 2% more damage (up to 40%).',
+      'For each Grace Votive you hold, heal for 10% more (up to 60%) and deal 5% more damage (up to 40%).',
     tier: 's',
     vow: 'grace',
     effect: {},
-    special: { perGraceHeal: 0.03, perGraceDmg: 0.02 },
+    special: { perGraceHeal: 0.1, perGraceDmg: 0.05 },
   },
   vot_radiant_overflow: {
     id: 'vot_radiant_overflow',
     name: 'Radiant Overflow',
-    description: '5% of the healing you do also strikes the nearest enemy as holy damage.',
+    description: '15% of the healing you do also strikes the nearest enemy as holy damage.',
     tier: 'a',
     vow: 'grace',
     classes: HEALERS,
     effect: {},
-    special: { radiantPct: 0.05 },
+    special: { radiantPct: 0.15 },
   },
   vot_four_leaf_taper: {
     id: 'vot_four_leaf_taper',
@@ -1295,11 +1297,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_loaded_wick: {
     id: 'vot_loaded_wick',
     name: 'Loaded Wick',
-    description: 'Gain 2 Luck, but your next Votive offer shows only 2 cards.',
+    description: 'Gain 3 Luck, but your next Votive offer shows only 2 cards.',
     tier: 'd',
     vow: 'fortune',
     effect: {},
-    special: { luck: 2, nextOfferSmall: 1 },
+    special: { luck: 3, nextOfferSmall: 1 },
   },
   vot_coin_toss: {
     id: 'vot_coin_toss',
@@ -1403,13 +1405,13 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   },
   vot_ladys_grace: {
     id: 'vot_ladys_grace',
-    name: "Lady's Grace",
+    name: 'Eerie Grace',
     description:
-      'Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have.',
+      'Clearing a floor restores 2% of your maximum health and mana for every point of Luck you have.',
     tier: 'a',
     vow: 'fortune',
     effect: {},
-    special: { floorRestorePerLuck: 0.01 },
+    special: { floorRestorePerLuck: 0.02 },
   },
   vot_fortunes_crown: {
     id: 'vot_fortunes_crown',
@@ -1460,11 +1462,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_comet_trail: {
     id: 'vot_comet_trail',
     name: 'Comet Trail',
-    description: 'Gain 8% movement speed, and deal 15% more damage while moving.',
-    tier: 'a',
+    description: 'Gain 10% movement speed, and deal 15% more damage while moving.',
+    tier: 's',
     vow: 'ember',
     effect: {},
-    special: { stride: 0.08, movingPct: 0.15 },
+    special: { stride: 0.1, movingPct: 0.15 },
   },
   vot_blazing_path: {
     id: 'vot_blazing_path',
@@ -1535,41 +1537,41 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_pilgrims_pace: {
     id: 'vot_pilgrims_pace',
     name: "Pilgrim's Pace",
-    description: 'Gain 4% movement speed, and 15% more out of combat in the descent.',
+    description: 'Gain 5% movement speed, and 15% more out of combat in the descent.',
     tier: 'c',
     vow: 'grace',
     effect: {},
-    special: { stride: 0.04, oocStride: 0.15 },
+    special: { stride: 0.05, oocStride: 0.15 },
   },
   vot_runners_breath: {
     id: 'vot_runners_breath',
     name: "Runner's Breath",
     description:
-      'Gain 5% movement speed, and regain 0.5% of your maximum health every second while moving.',
+      'Gain 5% movement speed, and regain 2% of your maximum health every second while moving.',
     tier: 'b',
     vow: 'grace',
     effect: {},
-    special: { stride: 0.05, movingRegen: 0.005 },
+    special: { stride: 0.05, movingRegen: 0.02 },
   },
   vot_swiftwater: {
     id: 'vot_swiftwater',
     name: 'Swiftwater',
     description:
-      'Gain 7% movement speed, and clearing a fight floor restores 15% of your maximum health and mana.',
+      'Gain 7% movement speed, and clearing a fight floor restores 25% of your maximum health and mana.',
     tier: 'a',
     vow: 'grace',
     effect: {},
-    special: { stride: 0.07, floorHealPct: 0.15 },
+    special: { stride: 0.07, floorHealPct: 0.25 },
   },
   vot_wayfarers_grace: {
     id: 'vot_wayfarers_grace',
     name: "Wayfarer's Grace",
     description:
-      'Gain 10% movement speed, and every 100 yards you travel restores 5% of your maximum health and mana.',
+      'Gain 10% movement speed, and every 100 yards you travel restores 15% of your maximum health and mana.',
     tier: 's',
     vow: 'grace',
     effect: {},
-    special: { stride: 0.1, wayfarer: 0.05 },
+    special: { stride: 0.1, wayfarer: 0.15 },
   },
   vot_quicksilver_coin: {
     id: 'vot_quicksilver_coin',
@@ -1612,8 +1614,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_drifting_wick',
     name: 'Drifting Wick',
     description:
-      'Gain 5% movement speed and a charge that lets one cast or channel finish while you move, recharging every 12 sec. More copies add a charge and recharge 2 sec faster each, down to 6 sec.',
-    tier: 'a',
+      'Gain 5% movement speed and a charge that lets one cast or channel finish while you move, recharging every 10 sec. More copies add a charge and recharge 2 sec faster each, down to 5 sec.',
+    tier: 's',
     vow: 'ember',
     classes: CASTERS,
     effect: {},

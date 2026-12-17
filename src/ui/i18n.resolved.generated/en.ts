@@ -15038,7 +15038,7 @@ export const en: EnTranslations = {
         "cdrPct": "Cooldowns {v} shorter",
         "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
         "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
-        "consumablePct": "Potions and food heal {v} more",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more",
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
@@ -15050,7 +15050,7 @@ export const en: EnTranslations = {
         "dmgPerSpeed": "{v} more damage (from {n} movement speed)",
         "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
         "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
-        "dotSpread": "When an enemy dies, your damage over time spreads to {v} nearby enemies",
+        "dotSpread": "When an enemy dies, your damage over time spreads at full duration to {v} nearby enemies",
         "drift": "{v} cast-while-moving charges",
         "echoChance": "{v} chance for a hit to echo for half its damage",
         "eliteBanePct": "{v} more damage to elites and bosses",
@@ -15079,11 +15079,12 @@ export const en: EnTranslations = {
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
         "killRestorePct": "Kills restore {v} of your health and mana",
+        "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
         "lantern": "A guaranteed critical hit every {v} sec",
         "ledger": "Each B tier or better Votive you light gives {v} Luck",
         "leechPct": "Heal for {v} of the damage you deal",
-        "lootChance": "{v} chance for ordinary kills to drop extra copper",
+        "lootChance": "{v} chance for ordinary kills to drop triple copper",
         "lowHpGuard": "Below 50% health: {v} more armor and {d} dodge chance",
         "luck": "{v} Luck",
         "luckPerSpeed": "{v} Luck (from {n} movement speed)",
@@ -15220,7 +15221,7 @@ export const en: EnTranslations = {
         },
         "vot_ember_tithe": {
           "name": "Ember Tithe",
-          "desc": "Heal for 6% of the damage you and your pet deal to enemies in the descent."
+          "desc": "Heal for 10% of the damage you and your pet deal to enemies in the descent."
         },
         "vot_tallow_skin": {
           "name": "Tallow Skin",
@@ -15244,7 +15245,7 @@ export const en: EnTranslations = {
         },
         "vot_unguttering_flame": {
           "name": "Unguttering Flame",
-          "desc": "Gain 15% maximum health and 4% dodge chance."
+          "desc": "Gain 15% maximum health and 5% dodge chance."
         },
         "vot_last_light": {
           "name": "Last Light",
@@ -15256,7 +15257,7 @@ export const en: EnTranslations = {
         },
         "vot_soft_glow": {
           "name": "Soft Glow",
-          "desc": "Your healing spells heal for 8% more."
+          "desc": "Your healing spells heal for 10% more."
         },
         "vot_gilded_wick": {
           "name": "Gilded Wick",
@@ -15312,7 +15313,7 @@ export const en: EnTranslations = {
         },
         "vot_cinder_step": {
           "name": "Cinder Step",
-          "desc": "Killing an enemy grants 20% movement speed for 6 sec."
+          "desc": "Killing an enemy grants 20% movement speed for 10 sec."
         },
         "vot_sparkcatch": {
           "name": "Sparkcatch",
@@ -15320,15 +15321,15 @@ export const en: EnTranslations = {
         },
         "vot_twin_swing": {
           "name": "Twin Swing",
-          "desc": "Your auto-attacks have an 8% chance to swing again."
+          "desc": "Your auto-attacks have a 10% chance to swing again."
         },
         "vot_smoldering_hex": {
           "name": "Smoldering Hex",
-          "desc": "Your damage over time effects deal 12% more damage, and you gain 2% critical strike chance."
+          "desc": "Your damage over time effects deal 15% more damage, and you gain 2% critical strike chance."
         },
         "vot_wildfire_wax": {
           "name": "Wildfire Wax",
-          "desc": "When an enemy dies with your damage over time effect on it, the effect jumps to the nearest enemy within 8 yards."
+          "desc": "When an enemy dies with your damage over time effects on it, the effects jump to the nearest enemy within 8 yards at full duration. More copies reach one more enemy each."
         },
         "vot_packfire": {
           "name": "Packfire",
@@ -15360,23 +15361,23 @@ export const en: EnTranslations = {
         },
         "vot_conflagration": {
           "name": "Conflagration",
-          "desc": "Enemies you kill explode, dealing 20% of their maximum health as fire damage to enemies within 6 yards."
+          "desc": "Enemies you kill explode, dealing 25% of their maximum health as fire damage to enemies within 6 yards."
         },
         "vot_living_pyre": {
-          "name": "Living Pyre",
-          "desc": "Deal 3% more damage for each Ember Votive you hold, up to 60%."
+          "name": "Living Fury",
+          "desc": "Deal 5% more damage for each Ember Votive you hold, up to 100%."
         },
         "vot_bonfire_stance": {
           "name": "Bonfire Stance",
           "desc": "After standing still for 2 sec, deal 15% more damage until you move."
         },
         "vot_echo_flame": {
-          "name": "Echo Flame",
+          "name": "Fiz Echo",
           "desc": "Your direct damage has a 10% chance to strike again for 50% of the damage."
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",
-          "desc": "Deal 1% more damage for every 2% of health you are missing, up to 20%."
+          "desc": "Deal 1% more damage for every 1% of health you are missing, up to 50%."
         },
         "vot_kindled_pact": {
           "name": "Kindled Pact",
@@ -15388,7 +15389,7 @@ export const en: EnTranslations = {
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
-          "desc": "Every 8 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 3 sec."
+          "desc": "Every 5 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 2 sec."
         },
         "vot_pyrebound": {
           "name": "Pyrebound",
@@ -15404,7 +15405,7 @@ export const en: EnTranslations = {
         },
         "vot_inkwax": {
           "name": "Inkwax",
-          "desc": "Your spells deal 4% more damage, and you gain 2% spell haste."
+          "desc": "Your spells deal 5% more damage, and you gain 2% spell haste."
         },
         "vot_ashen_focus": {
           "name": "Ashen Focus",
@@ -15428,15 +15429,15 @@ export const en: EnTranslations = {
         },
         "vot_depthfire": {
           "name": "Depthfire",
-          "desc": "Deal 1% more damage for every floor cleared this descent, Endless floors included."
+          "desc": "Deal 3% more damage for every floor cleared this descent, Endless floors included."
         },
         "vot_abyss_eater": {
           "name": "Abyss Eater",
-          "desc": "Deal 6% more damage for each stack of Abyssal Pressure on the floor."
+          "desc": "Deal 10% more damage for each stack of Abyssal Pressure on the floor."
         },
         "vot_wickstorm": {
           "name": "Wickstorm",
-          "desc": "Every 4th ability or spell you cast deals double damage."
+          "desc": "Every 3rd ability or spell you cast deals double damage."
         },
         "vot_waxen_hide": {
           "name": "Waxen Hide",
@@ -15460,11 +15461,11 @@ export const en: EnTranslations = {
         },
         "vot_hearthwatch": {
           "name": "Hearthwatch",
-          "desc": "Out of combat in the descent, regain 2% of your maximum health every second."
+          "desc": "Out of combat in the descent, regain 5% of your maximum health every second."
         },
         "vot_pilot_light": {
           "name": "Pilot Light",
-          "desc": "Entering a floor grants a shield that absorbs 8% of your maximum health for 10 sec."
+          "desc": "Entering a floor grants a shield that absorbs 10% of your maximum health for 10 sec."
         },
         "vot_tallow_guard": {
           "name": "Tallow Guard",
@@ -15480,7 +15481,7 @@ export const en: EnTranslations = {
         },
         "vot_hardening_shell": {
           "name": "Hardening Shell",
-          "desc": "Below 50% health, gain 15% armor and 3% dodge chance."
+          "desc": "Below 50% health, gain 15% armor and 15% dodge chance."
         },
         "vot_guttering_guard": {
           "name": "Guttering Guard",
@@ -15508,11 +15509,11 @@ export const en: EnTranslations = {
         },
         "vot_long_vigil": {
           "name": "Long Vigil",
-          "desc": "Every 5 sec in combat, take 1% less damage, up to 8%. Leaving combat resets it."
+          "desc": "Every 3 sec in combat, take 1% less damage, up to 8%. Leaving combat resets it."
         },
         "vot_light_feet": {
           "name": "Light Feet",
-          "desc": "Dodging or parrying an attack heals you for 3% of your maximum health."
+          "desc": "Dodging or parrying an attack heals you for 5% of your maximum health."
         },
         "vot_last_gasp": {
           "name": "Last Gasp",
@@ -15544,7 +15545,7 @@ export const en: EnTranslations = {
         },
         "vot_renewing_bulwark": {
           "name": "Renewing Bulwark",
-          "desc": "Every 15 sec, gain a shield that absorbs 6% of your maximum health."
+          "desc": "Every 15 sec, gain a shield that absorbs 10% of your maximum health."
         },
         "vot_vengeful_ward": {
           "name": "Vengeful Ward",
@@ -15552,7 +15553,7 @@ export const en: EnTranslations = {
         },
         "vot_hallowed_bulwark": {
           "name": "Hallowed Bulwark",
-          "desc": "Gain 12% maximum health, 15% armor and 4% dodge chance."
+          "desc": "Gain 12% maximum health, 15% armor and 5% dodge chance."
         },
         "vot_undying_ember": {
           "name": "Undying Ember",
@@ -15579,7 +15580,7 @@ export const en: EnTranslations = {
           "desc": "After rising from a Candle, take 50% less damage for 8 sec. More copies add 4 sec each."
         },
         "vot_iron_lung": {
-          "name": "Iron Lung",
+          "name": "Lead Lung",
           "desc": "Affix and hazard damage, such as Bad Air and Blackwater, hurts you 35% less."
         },
         "vot_second_skin": {
@@ -15591,7 +15592,7 @@ export const en: EnTranslations = {
           "desc": "Gain 20% maximum health, and you generate 30% more threat."
         },
         "vot_depthbound_ward": {
-          "name": "Depthbound Ward",
+          "name": "Dubbed Ward",
           "desc": "Take 0.5% less damage for every floor cleared this descent, up to 15%."
         },
         "vot_everwick": {
@@ -15616,11 +15617,11 @@ export const en: EnTranslations = {
         },
         "vot_lucky_drip": {
           "name": "Lucky Drip",
-          "desc": "Ordinary enemies you kill have a 10% chance to drop extra copper."
+          "desc": "Ordinary enemies you kill have a 15% chance to drop triple copper."
         },
         "vot_mending_breath": {
           "name": "Mending Breath",
-          "desc": "Killing an enemy restores 3% of your maximum health and mana."
+          "desc": "Killing an enemy restores 5% of your maximum health and mana."
         },
         "vot_gentle_light": {
           "name": "Gentle Light",
@@ -15635,7 +15636,7 @@ export const en: EnTranslations = {
           "desc": "The elite floor banks 1 extra Delve Mark for the finish."
         },
         "vot_fortunes_wick": {
-          "name": "Fortune's Wick",
+          "name": "Dual Fortune",
           "desc": "Every later Votive offer shows one more card, up to 6."
         },
         "vot_overflow": {
@@ -15648,7 +15649,7 @@ export const en: EnTranslations = {
         },
         "vot_tidewax": {
           "name": "Tidewax",
-          "desc": "Gain 10% maximum mana, and your mana regeneration is 25% faster."
+          "desc": "Gain 25% maximum mana, and your mana regeneration is 50% faster."
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
@@ -15656,11 +15657,11 @@ export const en: EnTranslations = {
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
-          "desc": "Finish this descent for 50% more clear experience and 1 extra Delve Mark (within the daily three full clears)."
+          "desc": "Finish this descent for 100% more clear experience and 2 extra Delve Marks (within the daily three full clears)."
         },
         "vot_endless_wick": {
           "name": "Endless Wick",
-          "desc": "Clearing a fight floor restores 50% of your maximum health and mana."
+          "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
         },
         "vot_votive_hoard": {
           "name": "Votive Hoard",
@@ -15668,15 +15669,15 @@ export const en: EnTranslations = {
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
-          "desc": "Potions, food and bandages heal you for 50% more in the descent."
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent."
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
-          "desc": "For each Grace Votive you hold, heal for 3% more (up to 60%) and deal 2% more damage (up to 40%)."
+          "desc": "For each Grace Votive you hold, heal for 10% more (up to 60%) and deal 5% more damage (up to 40%)."
         },
         "vot_radiant_overflow": {
           "name": "Radiant Overflow",
-          "desc": "5% of the healing you do also strikes the nearest enemy as holy damage."
+          "desc": "15% of the healing you do also strikes the nearest enemy as holy damage."
         },
         "vot_four_leaf_taper": {
           "name": "Four-Leaf Taper",
@@ -15684,7 +15685,7 @@ export const en: EnTranslations = {
         },
         "vot_loaded_wick": {
           "name": "Loaded Wick",
-          "desc": "Gain 2 Luck, but your next Votive offer shows only 2 cards."
+          "desc": "Gain 3 Luck, but your next Votive offer shows only 2 cards."
         },
         "vot_coin_toss": {
           "name": "Coin Toss",
@@ -15731,8 +15732,8 @@ export const en: EnTranslations = {
           "desc": "Each B tier or better Votive you pick gives you 1 Luck."
         },
         "vot_ladys_grace": {
-          "name": "Lady's Grace",
-          "desc": "Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have."
+          "name": "Eerie Grace",
+          "desc": "Clearing a floor restores 2% of your maximum health and mana for every point of Luck you have."
         },
         "vot_fortunes_crown": {
           "name": "Fortune's Crown",
@@ -15756,7 +15757,7 @@ export const en: EnTranslations = {
         },
         "vot_comet_trail": {
           "name": "Comet Trail",
-          "desc": "Gain 8% movement speed, and deal 15% more damage while moving."
+          "desc": "Gain 10% movement speed, and deal 15% more damage while moving."
         },
         "vot_blazing_path": {
           "name": "Blazing Path",
@@ -15788,19 +15789,19 @@ export const en: EnTranslations = {
         },
         "vot_pilgrims_pace": {
           "name": "Pilgrim's Pace",
-          "desc": "Gain 4% movement speed, and 15% more out of combat in the descent."
+          "desc": "Gain 5% movement speed, and 15% more out of combat in the descent."
         },
         "vot_runners_breath": {
           "name": "Runner's Breath",
-          "desc": "Gain 5% movement speed, and regain 0.5% of your maximum health every second while moving."
+          "desc": "Gain 5% movement speed, and regain 2% of your maximum health every second while moving."
         },
         "vot_swiftwater": {
           "name": "Swiftwater",
-          "desc": "Gain 7% movement speed, and clearing a fight floor restores 15% of your maximum health and mana."
+          "desc": "Gain 7% movement speed, and clearing a fight floor restores 25% of your maximum health and mana."
         },
         "vot_wayfarers_grace": {
           "name": "Wayfarer's Grace",
-          "desc": "Gain 10% movement speed, and every 100 yards you travel restores 5% of your maximum health and mana."
+          "desc": "Gain 10% movement speed, and every 100 yards you travel restores 15% of your maximum health and mana."
         },
         "vot_quicksilver_coin": {
           "name": "Quicksilver Coin",
@@ -15820,7 +15821,7 @@ export const en: EnTranslations = {
         },
         "vot_drifting_wick": {
           "name": "Drifting Wick",
-          "desc": "Gain 5% movement speed and a charge that lets one cast or channel finish while you move, recharging every 12 sec. More copies add a charge and recharge 2 sec faster each, down to 6 sec."
+          "desc": "Gain 5% movement speed and a charge that lets one cast or channel finish while you move, recharging every 10 sec. More copies add a charge and recharge 2 sec faster each, down to 5 sec."
         },
         "vot_walking_flame": {
           "name": "Walking Flame",
