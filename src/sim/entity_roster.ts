@@ -33,6 +33,7 @@ import { tickTemporalHourglassGround } from './combat/temporal_hourglass';
 import { DELVES, DUNGEON_X_THRESHOLD, dungeonAt, getActiveWorldContent, zoneAt } from './data';
 import { delveRespawnPct, spendDelveCandle } from './delves/descent';
 import { clearDrownedLitanyBellsAndMarks } from './delves/drowned_litany_boss';
+import { onVotiveRespawn, votiveRespawnInPlace } from './delves/votive_effects';
 import { recalcPlayerStats } from './entity';
 import { guardAndReportPose, isPosFinite } from './finite_pose_guard';
 import { dungeonDoorPos } from './moved_objects';
@@ -399,9 +400,12 @@ export function releaseSpiritInDelve(ctx: SimContext, pid: number): boolean {
   }
   const p = r.e;
   p.dead = false;
-  const entry = ctx.delveModuleEntry(run);
-  p.pos = entry;
-  p.prevPos = { ...entry };
+  // Phoenix Rise (descent Votive): rise where you fell instead of at the entry.
+  if (!votiveRespawnInPlace(r.meta.delveBoons)) {
+    const entry = ctx.delveModuleEntry(run);
+    p.pos = entry;
+    p.prevPos = { ...entry };
+  }
   rebucketEntity(ctx, p);
   // The Drowned Litany finale: in-flight Tolling Bells and Blackwater Mark
   // puddles must not outlive the death, or the respawned player can be hit
@@ -458,6 +462,7 @@ export function releaseSpiritInDelve(ctx: SimContext, pid: number): boolean {
   // pet the death took comes back beside its owner: hunter and warlock pets fight in
   // delves (delves/delve_pet.ts). A no-op when the death took no pet.
   restorePetOnOwnerRevive(ctx, p);
+  onVotiveRespawn(ctx, p, r.meta.delveBoons);
   ctx.emit({ type: 'respawn', pid });
   return true;
 }

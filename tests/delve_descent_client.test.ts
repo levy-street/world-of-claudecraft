@@ -56,7 +56,7 @@ describe('descent view core', () => {
       run({
         offer: {
           floorIndex: 1,
-          tier: 'beeswax',
+          tier: 'c',
           choices: ['vot_bright_brand', 'vot_warded_vigil', 'vot_relit_wick'],
         },
         offersPending: 2,
@@ -75,7 +75,7 @@ describe('descent view core', () => {
     expect(view.pending).toContain('2');
     expect(view.reroll?.label).toBe(t('delveUi.descent.rekindle'));
     const noReroll = descentPickerView(
-      run({ offer: { floorIndex: 0, tier: 'tallow', choices: ['vot_keen_flame'] }, rerolls: 0 }),
+      run({ offer: { floorIndex: 0, tier: 'd', choices: ['vot_keen_flame'] }, rerolls: 0 }),
     )!;
     expect(noReroll.reroll).toBeNull();
     expect(noReroll.signature).not.toBe(view.signature);
@@ -84,7 +84,7 @@ describe('descent view core', () => {
   it('a pending shrine choice wins over a queued Votive', () => {
     const view = descentPickerView(
       run({
-        offer: { floorIndex: 2, tier: 'beeswax', choices: ['vot_bright_brand'] },
+        offer: { floorIndex: 2, tier: 'c', choices: ['vot_bright_brand'] },
         shrine: ['rest', 'omen_thin_blood'],
         shrineUsed: false,
       }),

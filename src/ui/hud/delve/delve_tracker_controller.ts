@@ -199,6 +199,7 @@ export class DelveTrackerController {
       line(d.depthLine) +
       line(d.affixesPendingLine) +
       `<div class="dt-obj ui-meta dt-candles" tabindex="0">- ${esc(d.candlesLine)}${allies}</div>` +
+      `<div class="dt-obj ui-meta dt-luck" tabindex="0">- ${esc(d.luckLine)}</div>` +
       (d.eliteMarksLine
         ? `<div class="dt-obj ui-meta dt-elite-marks" tabindex="0">- ${currencyIconHtml('delve_mark')}${esc(d.eliteMarksLine)}</div>`
         : '') +
@@ -226,6 +227,11 @@ export class DelveTrackerController {
     });
     element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {
       this.deps.attachTooltip(candles, () => tip(d.candlesLine, t('delveUi.descent.candlesTip')));
+    });
+    element.querySelectorAll<HTMLElement>('.dt-luck').forEach((luck) => {
+      this.deps.attachTooltip(luck, () =>
+        tip(d.luckLine, t('delveUi.descent.luckTip', { odds: d.luckOdds })),
+      );
     });
     const eliteLabel = d.eliteMarksLine;
     element.querySelectorAll<HTMLElement>('.dt-elite-marks').forEach((elite) => {

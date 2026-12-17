@@ -76,6 +76,11 @@ export interface DelveRunInfo {
   shrineUsed: boolean;
   /** Delve Marks the elite floor has banked for the viewer, paid at the finish. */
   eliteMarks: number;
+  /** The player's descent Luck (starts at 1) and floors cleared: the two levers
+   * of the Votive rarity roll, for the tracker's Luck line and odds. Optional so
+   * older fixtures stay valid. */
+  luck?: number;
+  luckFloors?: number;
 }
 
 // Render-safe projection of an active lockpicking attempt. Only ever holds cells

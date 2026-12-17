@@ -16,6 +16,7 @@
 
 import type { DescentEndlessBoardPage, DescentEndlessEntry } from '../world_api/dungeons';
 import { DELVES } from './data';
+import { votiveRuntime } from './delves/votive_core';
 import { DESCENT_DAILY_RIFT_TIERS } from './descent_daily';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
@@ -72,7 +73,14 @@ export function setAbyssalPressure(
   endlessFloor: number,
 ): void {
   const cut = abyssalPressureHealCut(endlessFloor);
-  for (const b of Object.values(boons)) b.pressureCut = cut;
+  const stacks = abyssalPressureStacks(endlessFloor);
+  for (const b of Object.values(boons)) {
+    b.pressureCut = cut;
+    // Abyss Eater, Pressure Seal and the Endless-only cards read these.
+    const fx = votiveRuntime(b);
+    fx.pressure = stacks;
+    fx.endlessFloor = endlessFloor;
+  }
 }
 
 /** A Votive heal or leech after Abyssal Pressure. */

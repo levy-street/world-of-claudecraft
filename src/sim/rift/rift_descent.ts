@@ -30,9 +30,19 @@ import {
   delveMemberSlot,
   delveRespawnPct,
   delveUnlocksForMeta,
+  grantCandles,
   newBoonState,
   queueVotiveOffer,
+  refreshDelveStats,
+  syncCandleMirror,
 } from '../delves/descent';
+import { descentLuck, votiveRuntime } from '../delves/votive_core';
+import {
+  onVotiveFloorCleared,
+  onVotiveFloorEntered,
+  onVotiveRespawn,
+  votiveRespawnInPlace,
+} from '../delves/votive_effects';
 import { dailyRiftBoardId, recordDescentDaily } from '../descent_daily';
 import {
   abyssalPressureStacks,
@@ -158,7 +168,10 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
     const meta = ctx.players.get(pid);
     const e = ctx.entities.get(pid);
     if (!meta || !e || !inst.boons[pid]) continue;
-    const xp = Math.round(xpToReachLevel(Math.min(60, e.level + 1)) * t.floorXpPct);
+    const fxr = onVotiveFloorCleared(ctx, e, inst.boons[pid], true, false);
+    if (fxr.candles > 0) grantCandles(inst, pid, fxr.candles);
+    refreshDelveStats(ctx, meta);
+    const xp = Math.round(xpToReachLevel(Math.min(60, e.level + 1)) * t.floorXpPct * fxr.xpMult);
     const rng = new Rng(
       (inst.seed ^
         COPPER_SALT ^
@@ -167,7 +180,10 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
         0,
     );
     const spread = 1 + (rng.next() * 2 - 1) * t.floorCopperSpread;
-    const copper = Math.max(1, Math.round(inst.baseLevel * t.floorCopperPerLevel * spread));
+    const copper = Math.max(
+      1,
+      Math.round(inst.baseLevel * t.floorCopperPerLevel * spread * fxr.copperMult),
+    );
     if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
     meta.copper += copper;
     const heal = pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0);
@@ -241,6 +257,7 @@ export function releaseSpiritInRiftDescent(ctx: SimContext, pid: number): boolea
   }
   inst.candles[pid] = have - 1;
   inst.candlesSpent[pid] = (inst.candlesSpent[pid] ?? 0) + 1;
+  syncCandleMirror(inst, pid);
   for (const member of everyone) {
     ctx.emit({ type: 'delveCandleSpent', candlesLeft: have - 1, playerId: pid, pid: member });
   }
@@ -248,7 +265,10 @@ export function releaseSpiritInRiftDescent(ctx: SimContext, pid: number): boolea
   const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
   const floor = generateRiftFloor(inst.seed, inst.baseLevel, inst.floorIndex, inst.upgrade);
   p.dead = false;
-  p.pos = ctx.groundPos(origin.x + floor.entry.x, origin.z + floor.entry.z);
+  // Phoenix Rise: rise where you fell instead of at the floor entry.
+  if (!votiveRespawnInPlace(inst.boons[pid])) {
+    p.pos = ctx.groundPos(origin.x + floor.entry.x, origin.z + floor.entry.z);
+  }
   p.prevPos = { ...p.pos };
   ctx.rebucket(p);
   p.facing = 0;
@@ -275,6 +295,7 @@ export function releaseSpiritInRiftDescent(ctx: SimContext, pid: number): boolea
   p.combatTimer = 99;
   p.inCombat = false;
   restorePetOnOwnerRevive(ctx, p);
+  onVotiveRespawn(ctx, p, inst.boons[pid]);
   ctx.emit({
     type: 'log',
     text: `A Candle gutters out and you rise again (${have - 1} left).`,
@@ -308,6 +329,8 @@ export function riftDescentView(
     affixesPending: Math.max(0, planned - inst.affixes.length),
     endless: inst.endless,
     pressure: abyssalPressureStacks(inst.endless ?? 0),
+    luck: b ? descentLuck(b) : 1,
+    luckFloors: b ? votiveRuntime(b).floorsCleared : 0,
   };
 }
 
@@ -375,4 +398,14 @@ export function startRiftEndless(ctx: SimContext, inst: RiftInstance): boolean {
     });
   }
   return true;
+}
+
+/** A Rift Descent moved to a fresh floor: reset each member's per-floor Votive
+ * bookkeeping and raise Pilot Light (delves/votive_effects.ts). */
+export function onRiftDescentFloorEntered(ctx: SimContext, inst: RiftInstance): void {
+  if (inst.mode !== 'descent') return;
+  for (const [pid, b] of Object.entries(inst.boons)) {
+    const e = ctx.entities.get(Number(pid));
+    if (e && inst.memberIds.has(e.id)) onVotiveFloorEntered(ctx, e, b);
+  }
 }

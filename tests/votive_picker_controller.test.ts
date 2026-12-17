@@ -35,7 +35,7 @@ function run(overrides: Partial<DelveRunInfo> = {}): DelveRunInfo {
 
 const OFFER = {
   floorIndex: 0,
-  tier: 'tallow' as const,
+  tier: 'd' as const,
   choices: ['vot_keen_flame', 'vot_tallow_skin', 'vot_mending_wax'],
 };
 

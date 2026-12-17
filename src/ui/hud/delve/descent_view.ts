@@ -13,6 +13,7 @@ import {
   DESCENT_UNLOCKS,
   type DescentUnlockId,
 } from '../../../sim/content/delves/votives';
+import { VOTIVE_TIER_ORDER, votiveTierWeights } from '../../../sim/delves/votive_core';
 import type {
   DelveDef,
   DelveFloorKind,
@@ -33,20 +34,36 @@ import {
 
 const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
 
-/** The Fiesta card family's tier classes, reused so a Votive card reads as the
- * same kind of pick-one-of-three choice (tallow, beeswax, hallowed escalate). */
-export const VOTIVE_CARD_CLASS: Record<DelveVotiveTier, 'silver' | 'gold' | 'prismatic'> = {
-  tallow: 'silver',
-  beeswax: 'gold',
-  hallowed: 'prismatic',
+/** The card class per Votive tier: the Fiesta card frame in the item quality
+ * colours, D (poor grey) through S (legendary orange). */
+export const VOTIVE_CARD_CLASS: Record<DelveVotiveTier, string> = {
+  d: 'vt-d',
+  c: 'vt-c',
+  b: 'vt-b',
+  a: 'vt-a',
+  s: 'vt-s',
 };
 
-/** The Fiesta category colour each Vow borrows (offense, defense, sustain). */
-export const VOW_CATEGORY: Record<DelveVow, 'offense' | 'defense' | 'sustain'> = {
+/** The Fiesta category colour each Vow borrows. */
+export const VOW_CATEGORY: Record<DelveVow, 'offense' | 'defense' | 'sustain' | 'utility'> = {
   ember: 'offense',
   ward: 'defense',
   grace: 'sustain',
+  fortune: 'utility',
 };
+
+/** "D 40%, C 30%, ..." : the odds of each tier for one card at this Luck and depth. */
+export function votiveOddsLine(luck: number, floorsCleared: number): string {
+  const weights = votiveTierWeights(luck, floorsCleared);
+  return formatList(
+    VOTIVE_TIER_ORDER.map((tier, i) =>
+      t('delveUi.descent.oddsEntry', {
+        tier: votiveTierLabel(tier),
+        pct: formatNumber(weights[i], { style: 'percent', maximumFractionDigits: 1 }),
+      }),
+    ),
+  );
+}
 
 export function votiveName(id: string): string {
   return tOptional(`delveUi.descent.votive.${id}.name`) ?? id;
@@ -134,7 +151,7 @@ function stacks<T extends string>(ids: readonly T[]): { id: T; count: number }[]
 
 export function votiveCardView(id: string, held = 0): DescentCardView {
   const def = DELVE_VOTIVES[id];
-  const tier: DelveVotiveTier = def?.tier ?? 'tallow';
+  const tier: DelveVotiveTier = def?.tier ?? 'd';
   const vow: DelveVow = def?.vow ?? 'ember';
   // Votives stack: a card the player already holds says how many they have.
   const name =
@@ -147,7 +164,7 @@ export function votiveCardView(id: string, held = 0): DescentCardView {
     name,
     description,
     cardClass: VOTIVE_CARD_CLASS[tier],
-    chip: vowLabel(vow),
+    chip: t('delveUi.descent.cardChip', { tier: votiveTierLabel(tier), vow: vowLabel(vow) }),
     chipClass: `cat-${VOW_CATEGORY[vow]}`,
     aria: t('delveUi.descent.cardAria', {
       name,
@@ -179,7 +196,15 @@ function shrineCardView(id: string): DescentCardView {
  * the same way (riftDescentPickerSource below). */
 export type DescentPickerSource = Pick<
   DelveRunInfo,
-  'shrine' | 'shrineUsed' | 'floorIndex' | 'offer' | 'offersPending' | 'rerolls' | 'votives'
+  | 'shrine'
+  | 'shrineUsed'
+  | 'floorIndex'
+  | 'offer'
+  | 'offersPending'
+  | 'rerolls'
+  | 'votives'
+  | 'luck'
+  | 'luckFloors'
 >;
 
 /** A Rift Descent's Votive offer as a picker source (no shrine in a rift). */
@@ -196,6 +221,8 @@ export function riftDescentPickerSource(
     offersPending: d.offersPending,
     rerolls: d.rerolls,
     votives: d.votives,
+    luck: d.luck,
+    luckFloors: d.luckFloors,
   };
 }
 
@@ -219,7 +246,10 @@ export function descentPickerView(
   return {
     kind: 'votive',
     title: t('delveUi.descent.pickTitle'),
-    subtitle: t('delveUi.descent.pickTier', { tier: votiveTierLabel(offer.tier) }),
+    subtitle: t('delveUi.descent.pickLuck', {
+      luck: num(run.luck ?? 1),
+      tier: votiveTierLabel(offer.tier),
+    }),
     cards: offer.choices.map((id) =>
       votiveCardView(id, (run.votives ?? []).filter((held) => held === id).length),
     ),
@@ -234,7 +264,7 @@ export function descentPickerView(
             aria: t('delveUi.descent.rekindleAria', { count: num(run.rerolls) }),
           }
         : null,
-    signature: `votive:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}`,
+    signature: `votive:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}:${run.luck ?? 1}`,
   };
 }
 
@@ -255,6 +285,9 @@ export interface DescentTrackerView {
   nextLine: string | null;
   depthLine: string | null;
   candlesLine: string;
+  /** "Luck N", and the card odds it gives (the line's tooltip). */
+  luckLine: string;
+  luckOdds: string;
   allyCandles: string[];
   eliteMarksLine: string | null;
   affixesPendingLine: string | null;
@@ -300,6 +333,8 @@ export function descentTrackerView(
         ? t('delveUi.descent.depth', { levels: num(run.levelBonus), pct })
         : null,
     candlesLine: t('delveUi.descent.candles', { count: num(run.candles) }),
+    luckLine: t('delveUi.descent.luckLine', { luck: num(run.luck ?? 1) }),
+    luckOdds: votiveOddsLine(run.luck ?? 1, run.luckFloors ?? 0),
     allyCandles: run.party.map((ally) =>
       t('delveUi.descent.candlesAlly', { name: allyName(ally.playerId), count: num(ally.candles) }),
     ),

@@ -28,6 +28,16 @@ import { MEMBERSHIP_XP_MULTIPLIER } from '../content/membership';
 import { ABILITIES, DELVES, GROUP_XP_BONUS, ITEMS, MOBS } from '../data';
 import * as deedsMod from '../deeds';
 import { applyDelveLeech } from '../delves/descent';
+import {
+  onVotiveHitDealt,
+  onVotiveHitTaken,
+  onVotiveKill,
+  type VotiveHitInfo,
+  votiveDamageDealtMult,
+  votiveDamageTakenMult,
+  votiveLanternReady,
+  votiveMartyrSave,
+} from '../delves/votive_effects';
 import { reflectionIgnoresHit } from '../encounters/drowned_temple/reflection_guard';
 import { bastionWardHitPoints } from '../encounters/sunken_bastion/ward_hits';
 import { recalcPlayerStats } from '../entity';
@@ -469,6 +479,28 @@ export function dealDamage(
     if (hexMult !== 1) amount = Math.round(amount * hexMult);
   }
 
+  // Descent Votives (delves/votive_effects.ts): Lantern Strike's guaranteed
+  // crit, then the attacker-side and target-side Votive multipliers. All three
+  // return neutral values outside a descent, so every other hit is unchanged.
+  const votiveInfo: VotiveHitInfo = { crit, school, abilityId, direct, aoe };
+  if (!alreadyFinal && amount > 0 && votiveLanternReady(ctx, source, target, votiveInfo)) {
+    const lanternMeta = source ? ctx.players.get(source.id) : undefined;
+    const g = lanternMeta ? ctx.playerMods(lanternMeta).global : null;
+    const critMult =
+      school === 'physical' ? 2 + (g?.critDmgPhysPct ?? 0) : 1.5 + (g?.critDmgSpellPct ?? 0);
+    amount = Math.round(amount * critMult);
+    crit = true;
+    votiveInfo.crit = true;
+  }
+  if (!alreadyFinal && amount > 0) {
+    const dealtMult = votiveDamageDealtMult(ctx, source, target, votiveInfo);
+    if (dealtMult !== 1) amount = Math.round(amount * dealtMult);
+  }
+  if (!resolvedHpLoss && amount > 0) {
+    const takenMult = votiveDamageTakenMult(ctx, source, target, votiveInfo);
+    if (takenMult !== 1) amount = Math.round(amount * takenMult);
+  }
+
   if (!alreadyFinal && source && source.id !== target.id && amount > 0) {
     cleanupCraftedCollectionAuras(ctx, source);
     let damageDone = 0;
@@ -886,6 +918,11 @@ export function dealDamage(
   // Descent Votive lifesteal (Ember Tithe, delves/descent.ts): a no-op unless
   // the attacking player holds a leech Votive in a live descent.
   if (sourcePlayer && amount > 0) applyDelveLeech(ctx, sourcePlayer, target, amount);
+  // The reactive descent Votives (Sparkcatch, Echo Flame, Thornwick, ...).
+  if (amount > 0) {
+    onVotiveHitDealt(ctx, source, target, amount, votiveInfo);
+    onVotiveHitTaken(ctx, source, target, amount, votiveInfo);
+  }
   if (
     guardianWardRestore === 0 &&
     match?.fiesta &&
@@ -1028,6 +1065,10 @@ export function dealDamage(
       }
     }
   }
+
+  // Martyr's Candle (descent Votive): a killing blow with no Candles left.
+  const martyr = votiveMartyrSave(ctx, target, amount);
+  if (martyr !== null) amount = martyr;
 
   // The Barrowstone Heart (combat/balgath_trinkets.ts): the last save asked, so every
   // class and talent save above gets its turn first. A lethal hit turns the wearer to
@@ -1892,6 +1933,7 @@ export function handleDeath(
       const bonus = GROUP_XP_BONUS[Math.min(eligible.length, GROUP_XP_BONUS.length) - 1];
 
       meta.counters.kills++;
+      onVotiveKill(ctx, killer ?? creditEntity, e);
       if (creditEntity.targetId === e.id) creditEntity.autoAttack = false;
       if (!creditEntity.dead) {
         const killMods = ctx.playerMods(meta).global;

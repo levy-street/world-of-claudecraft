@@ -11057,6 +11057,28 @@
       0 6px 18px color-mix(in srgb, var(--color-keyline) 63%, transparent),
       0 0 14px color-mix(in srgb, var(--color-xp) 33%, transparent);
   }
+  /* Descent Votive tiers D to S, in the item quality colours. */
+  .fa-card.vt-d {
+    border-color: var(--color-quality-poor);
+  }
+  .fa-card.vt-c {
+    border-color: var(--color-quality-uncommon);
+  }
+  .fa-card.vt-b {
+    border-color: var(--color-quality-rare);
+  }
+  .fa-card.vt-a {
+    border-color: var(--color-quality-epic);
+    box-shadow:
+      0 6px 18px color-mix(in srgb, var(--color-keyline) 63%, transparent),
+      0 0 12px color-mix(in srgb, var(--color-quality-epic) 33%, transparent);
+  }
+  .fa-card.vt-s {
+    border-color: var(--color-quality-legendary);
+    box-shadow:
+      0 6px 18px color-mix(in srgb, var(--color-keyline) 63%, transparent),
+      0 0 18px color-mix(in srgb, var(--color-quality-legendary) 45%, transparent);
+  }
   .fa-card .fa-name {
     font-family: var(--title-font);
     font-size: 17px;

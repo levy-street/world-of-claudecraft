@@ -26217,7 +26217,6 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.candlesAlly': '{name}, свечей: {count}',
   'delveUi.descent.candlesTip':
     'Свеча позволяет после смерти снова подняться у входа на ярус. Если свечей не осталось, следующая смерть завершит спуск для всей группы.',
-  'delveUi.descent.cardAria': '{name}, лампада обета «{vow}», уровень «{tier}»: {description}',
   'delveUi.descent.depth': 'Враги здесь: +{levels} к уровню, +{pct} к здоровью и урону',
   'delveUi.descent.eliteMarks': 'Меток в запасе: {count}',
   'delveUi.descent.eliteMarksTip':
@@ -26261,7 +26260,6 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': 'Знамение',
   'delveUi.descent.pathAria': 'Карта спуска: ярус {current} из {total}',
   'delveUi.descent.pickPending': 'Ожидает ещё предложений: {count}',
-  'delveUi.descent.pickTier': 'Уровень лампад: {tier}',
   'delveUi.descent.pickTitle': 'Зажгите лампаду',
   'delveUi.descent.rekindle': 'Разжечь вновь',
   'delveUi.descent.rekindleAria':
@@ -26284,83 +26282,15 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineSub':
     'Отдохните или примите знамение ради более богатой награды в финале.',
   'delveUi.descent.shrineTitle': 'Придорожное святилище',
-  'delveUi.descent.tier.beeswax': 'Восковая',
-  'delveUi.descent.tier.hallowed': 'Освящённая',
-  'delveUi.descent.tier.tallow': 'Сальная',
   'delveUi.descent.title': 'Спуск',
-  'delveUi.descent.unlock.candlewatch.desc':
-    'Завершите 5 спусков: каждый спуск начинается с выбора сальной лампады.',
   'delveUi.descent.unlock.candlewatch.name': 'Свечной дозор',
   'delveUi.descent.unlock.first_light.desc':
     'Завершите спуск: святилище предлагает знамения, проклятия, которые окупаются в финале.',
   'delveUi.descent.unlock.first_light.name': 'Первый свет',
-  'delveUi.descent.unlock.hallowed_ground.desc':
-    'Завершите героический спуск: «Десятина жара» и «Последний свет» пополняют освящённые лампады.',
   'delveUi.descent.unlock.hallowed_ground.name': 'Освящённая земля',
   'delveUi.descent.unlock.kindling.desc':
     'Зачистите ярус элиты: раз за спуск можно разжечь выбор лампад вновь и получить три новых варианта.',
   'delveUi.descent.unlock.kindling.name': 'Растопка',
-  'delveUi.descent.votive.vot_bright_brand.desc':
-    'Ваши физические способности наносят на 10% больше урона, а шанс критического удара повышается на 2%.',
-  'delveUi.descent.votive.vot_bright_brand.name': 'Сияющий клинок',
-  'delveUi.descent.votive.vot_bright_psalm.desc':
-    'Ваши заклинания наносят на 10% больше урона, а шанс критического удара повышается на 2%.',
-  'delveUi.descent.votive.vot_bright_psalm.name': 'Сияющий псалом',
-  'delveUi.descent.votive.vot_ember_tithe.desc':
-    'Вы исцеляетесь на 6% от урона, который вы и ваш питомец наносите врагам на спуске.',
-  'delveUi.descent.votive.vot_ember_tithe.name': 'Десятина жара',
-  'delveUi.descent.votive.vot_gilded_wick.desc':
-    'Завершите этот спуск, чтобы получить 1 дополнительную Метку Вылазок (в пределах трёх полных прохождений в день).',
-  'delveUi.descent.votive.vot_gilded_wick.name': 'Позолоченный фитиль',
-  'delveUi.descent.votive.vot_golden_censer.desc':
-    'Завершите этот спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день) и вдвое больше меди в финале.',
-  'delveUi.descent.votive.vot_golden_censer.name': 'Золотое кадило',
-  'delveUi.descent.votive.vot_iron_wick.desc': 'Броня повышается на 12%.',
-  'delveUi.descent.votive.vot_iron_wick.name': 'Железный фитиль',
-  'delveUi.descent.votive.vot_keen_flame.desc': 'Шанс критического удара повышается на 3%.',
-  'delveUi.descent.votive.vot_keen_flame.name': 'Острое пламя',
-  'delveUi.descent.votive.vot_kindled_verse.desc': 'Ваши заклинания наносят на 6% больше урона.',
-  'delveUi.descent.votive.vot_kindled_verse.name': 'Зажжённый стих',
-  'delveUi.descent.votive.vot_last_light.desc':
-    'Вы получаете свечу (не более 2), а подъём благодаря свече восстанавливает здоровье и ману полностью, а не наполовину.',
-  'delveUi.descent.votive.vot_last_light.name': 'Последний свет',
-  'delveUi.descent.votive.vot_mending_wax.desc':
-    'Зачистка боевого яруса восстанавливает 20% максимального запаса здоровья и маны.',
-  'delveUi.descent.votive.vot_mending_wax.name': 'Целебный воск',
-  'delveUi.descent.votive.vot_pyre_heart.desc':
-    'Ваши способности и заклинания наносят на 12% больше урона.',
-  'delveUi.descent.votive.vot_pyre_heart.name': 'Сердце костра',
-  'delveUi.descent.votive.vot_relit_wick.desc':
-    'Выносливость повышается на 10%, а зачистка боевого яруса восстанавливает 10% максимального запаса здоровья и маны.',
-  'delveUi.descent.votive.vot_relit_wick.name': 'Вновь зажжённый фитиль',
-  'delveUi.descent.votive.vot_sanctified_wax.desc':
-    'Ваши исцеляющие заклинания восполняют на 10% больше здоровья, а зачистка боевого яруса восстанавливает 35% максимального запаса здоровья и маны.',
-  'delveUi.descent.votive.vot_sanctified_wax.name': 'Священный воск',
-  'delveUi.descent.votive.vot_searing_wick.desc':
-    'Ваши критические удары наносят дополнительно 15% от обычного удара: с 200% до 215% для атак и способностей и со 150% до 165% для заклинаний.',
-  'delveUi.descent.votive.vot_searing_wick.name': 'Палящий фитиль',
-  'delveUi.descent.votive.vot_soft_glow.desc':
-    'Ваши исцеляющие заклинания восполняют на 8% больше здоровья.',
-  'delveUi.descent.votive.vot_soft_glow.name': 'Мягкое сияние',
-  'delveUi.descent.votive.vot_spare_candle.desc':
-    'Вы получаете свечу (можно иметь не более 2). Свеча позволяет снова подняться после смерти.',
-  'delveUi.descent.votive.vot_spare_candle.name': 'Запасная свеча',
-  'delveUi.descent.votive.vot_steady_flame.desc': 'Шанс уклонения повышается на 3%.',
-  'delveUi.descent.votive.vot_steady_flame.name': 'Ровное пламя',
-  'delveUi.descent.votive.vot_tallow_skin.desc': 'Максимальный запас здоровья повышается на 6%.',
-  'delveUi.descent.votive.vot_tallow_skin.name': 'Сальная кожа',
-  'delveUi.descent.votive.vot_unguttering_flame.desc':
-    'Максимальный запас здоровья повышается на 15%, а шанс уклонения на 4%.',
-  'delveUi.descent.votive.vot_unguttering_flame.name': 'Негаснущее пламя',
-  'delveUi.descent.votive.vot_warded_vigil.desc':
-    'Максимальный запас здоровья и броня повышаются на 10%.',
-  'delveUi.descent.votive.vot_warded_vigil.name': 'Бдение под оберегом',
-  'delveUi.descent.votive.vot_warm_hands.desc':
-    'Ваши исцеляющие заклинания восполняют на 15% больше здоровья, а максимальный запас маны повышается на 10%.',
-  'delveUi.descent.votive.vot_warm_hands.name': 'Тёплые руки',
-  'delveUi.descent.votive.vot_whetted_wick.desc':
-    'Ваши физические способности наносят на 6% больше урона.',
-  'delveUi.descent.votive.vot_whetted_wick.name': 'Отточенный фитиль',
   'delveUi.descent.votivesLabel': 'Лампады',
   'delveUi.descent.endlessFloorLine': 'Бесконечный этаж {floor}: {kind}',
   'delveUi.descent.stacked': '{count}× {name}',

@@ -95,6 +95,7 @@ import {
   joinRiftDescent,
   onRiftDescentCleared,
   onRiftDescentFloorCleared,
+  onRiftDescentFloorEntered,
   riftDescentCandlesOut,
   riftDescentSeed,
   riftDescentView,
@@ -1165,6 +1166,7 @@ export function descendRift(ctx: SimContext, pid?: number): void {
     inst.floorIndex += 1;
   }
   spawnRiftFloor(ctx, inst);
+  onRiftDescentFloorEntered(ctx, inst);
 
   // The next floor has its own z-stacked origin: teleport descenders THERE.
   const newOrigin = riftInstanceOrigin(inst.slot, inst.floorIndex);

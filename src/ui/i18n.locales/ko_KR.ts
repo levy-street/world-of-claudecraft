@@ -25750,7 +25750,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.candlesAlly': '{name}: 양초 {count}개',
   'delveUi.descent.candlesTip':
     '양초가 있으면 죽은 뒤 층 입구에서 다시 일어날 수 있습니다. 남은 양초가 없으면 다음 죽음으로 파티의 하강이 끝납니다.',
-  'delveUi.descent.cardAria': '{name}, {tier} {vow} 봉헌초: {description}',
   'delveUi.descent.depth': '이곳의 적: 레벨 +{levels}, 생명력과 피해 +{pct}',
   'delveUi.descent.eliteMarks': '적립된 증표: {count}',
   'delveUi.descent.eliteMarksTip':
@@ -25794,7 +25793,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '흉조',
   'delveUi.descent.pathAria': '하강 지도: {total}층 중 {current}층',
   'delveUi.descent.pickPending': '대기 중인 제안 {count}개 더',
-  'delveUi.descent.pickTier': '{tier} 봉헌초',
   'delveUi.descent.pickTitle': '봉헌초 밝히기',
   'delveUi.descent.rekindle': '재점화',
   'delveUi.descent.rekindleAria':
@@ -25815,79 +25813,15 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineName': '길가 성소',
   'delveUi.descent.shrineSub': '휴식하거나, 더 풍성한 완료 보상을 위해 흉조를 받아들이세요.',
   'delveUi.descent.shrineTitle': '길가 성소',
-  'delveUi.descent.tier.beeswax': '밀랍',
-  'delveUi.descent.tier.hallowed': '축성',
-  'delveUi.descent.tier.tallow': '수지',
   'delveUi.descent.title': '하강',
-  'delveUi.descent.unlock.candlewatch.desc':
-    '하강 5회 완료: 모든 하강을 수지 봉헌초 제안으로 시작합니다.',
   'delveUi.descent.unlock.candlewatch.name': '촛불 파수',
   'delveUi.descent.unlock.first_light.desc':
     '하강 1회 완료: 성소에서 완료 시 보상을 주는 저주, 흉조를 제안합니다.',
   'delveUi.descent.unlock.first_light.name': '첫 불빛',
-  'delveUi.descent.unlock.hallowed_ground.desc':
-    '영웅 하강 완료: 잉걸불 십일조와 마지막 불빛이 축성 봉헌초에 추가됩니다.',
   'delveUi.descent.unlock.hallowed_ground.name': '축성된 땅',
   'delveUi.descent.unlock.kindling.desc':
     '정예 층 정리: 하강마다 한 번, 봉헌초 제안을 재점화해 새로운 선택지 3개를 받습니다.',
   'delveUi.descent.unlock.kindling.name': '불쏘시개',
-  'delveUi.descent.votive.vot_bright_brand.desc':
-    '물리 능력의 피해가 10% 증가하고, 치명타 확률이 2% 증가합니다.',
-  'delveUi.descent.votive.vot_bright_brand.name': '찬란한 칼날',
-  'delveUi.descent.votive.vot_bright_psalm.desc':
-    '주문 피해가 10% 증가하고, 치명타 확률이 2% 증가합니다.',
-  'delveUi.descent.votive.vot_bright_psalm.name': '찬란한 시편',
-  'delveUi.descent.votive.vot_ember_tithe.desc':
-    '하강 중 자신과 소환수가 적에게 입힌 피해의 6%만큼 생명력을 회복합니다.',
-  'delveUi.descent.votive.vot_ember_tithe.name': '잉걸불 십일조',
-  'delveUi.descent.votive.vot_gilded_wick.desc':
-    '이번 하강을 완료하면 탐굴 증표 1개를 추가로 받습니다(일일 완전 클리어 3회 한도 내).',
-  'delveUi.descent.votive.vot_gilded_wick.name': '금빛 심지',
-  'delveUi.descent.votive.vot_golden_censer.desc':
-    '이번 하강을 완료하면 탐굴 증표 2개를 추가로 받고(일일 완전 클리어 3회 한도 내), 완료 보상 동화가 두 배가 됩니다.',
-  'delveUi.descent.votive.vot_golden_censer.name': '황금 향로',
-  'delveUi.descent.votive.vot_iron_wick.desc': '방어도가 12% 증가합니다.',
-  'delveUi.descent.votive.vot_iron_wick.name': '강철 심지',
-  'delveUi.descent.votive.vot_keen_flame.desc': '치명타 확률이 3% 증가합니다.',
-  'delveUi.descent.votive.vot_keen_flame.name': '예리한 불꽃',
-  'delveUi.descent.votive.vot_kindled_verse.desc': '주문 피해가 6% 증가합니다.',
-  'delveUi.descent.votive.vot_kindled_verse.name': '불붙은 구절',
-  'delveUi.descent.votive.vot_last_light.desc':
-    '양초를 1개 얻고(최대 2개), 양초로 다시 일어날 때 생명력과 마나가 절반이 아닌 전부 회복됩니다.',
-  'delveUi.descent.votive.vot_last_light.name': '마지막 불빛',
-  'delveUi.descent.votive.vot_mending_wax.desc':
-    '전투 층을 정리하면 최대 생명력과 마나의 20%가 회복됩니다.',
-  'delveUi.descent.votive.vot_mending_wax.name': '치유의 밀랍',
-  'delveUi.descent.votive.vot_pyre_heart.desc': '능력과 주문의 피해가 12% 증가합니다.',
-  'delveUi.descent.votive.vot_pyre_heart.name': '화장단의 심장',
-  'delveUi.descent.votive.vot_relit_wick.desc':
-    '체력이 10% 증가하고, 전투 층을 정리하면 최대 생명력과 마나의 10%가 회복됩니다.',
-  'delveUi.descent.votive.vot_relit_wick.name': '다시 붙인 심지',
-  'delveUi.descent.votive.vot_sanctified_wax.desc':
-    '치유 주문의 치유량이 10% 증가하고, 전투 층을 정리하면 최대 생명력과 마나의 35%가 회복됩니다.',
-  'delveUi.descent.votive.vot_sanctified_wax.name': '성화된 밀랍',
-  'delveUi.descent.votive.vot_searing_wick.desc':
-    '치명타가 일반 적중의 15%만큼 추가 피해를 입힙니다. 공격과 능력은 200%에서 215%로, 주문은 150%에서 165%로 증가합니다.',
-  'delveUi.descent.votive.vot_searing_wick.name': '작열하는 심지',
-  'delveUi.descent.votive.vot_soft_glow.desc': '치유 주문의 치유량이 8% 증가합니다.',
-  'delveUi.descent.votive.vot_soft_glow.name': '은은한 빛',
-  'delveUi.descent.votive.vot_spare_candle.desc':
-    '양초를 1개 얻습니다(최대 2개까지 보유 가능). 양초가 있으면 죽은 뒤 다시 일어날 수 있습니다.',
-  'delveUi.descent.votive.vot_spare_candle.name': '여분의 양초',
-  'delveUi.descent.votive.vot_steady_flame.desc': '회피 확률이 3% 증가합니다.',
-  'delveUi.descent.votive.vot_steady_flame.name': '흔들림 없는 불꽃',
-  'delveUi.descent.votive.vot_tallow_skin.desc': '최대 생명력이 6% 증가합니다.',
-  'delveUi.descent.votive.vot_tallow_skin.name': '수지 살갗',
-  'delveUi.descent.votive.vot_unguttering_flame.desc':
-    '최대 생명력이 15%, 회피 확률이 4% 증가합니다.',
-  'delveUi.descent.votive.vot_unguttering_flame.name': '꺼지지 않는 불꽃',
-  'delveUi.descent.votive.vot_warded_vigil.desc': '최대 생명력과 방어도가 각각 10% 증가합니다.',
-  'delveUi.descent.votive.vot_warded_vigil.name': '수호의 철야',
-  'delveUi.descent.votive.vot_warm_hands.desc':
-    '치유 주문의 치유량이 15% 증가하고, 최대 마나가 10% 증가합니다.',
-  'delveUi.descent.votive.vot_warm_hands.name': '따스한 손',
-  'delveUi.descent.votive.vot_whetted_wick.desc': '물리 능력의 피해가 6% 증가합니다.',
-  'delveUi.descent.votive.vot_whetted_wick.name': '벼린 심지',
   'delveUi.descent.votivesLabel': '봉헌초',
   'delveUi.descent.endlessFloorLine': '엔드리스 {floor}층: {kind}',
   'delveUi.descent.stacked': '{count}× {name}',

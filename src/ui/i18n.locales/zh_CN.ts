@@ -24423,7 +24423,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.candlesAlly': '{name}：{count} 支命烛',
   'delveUi.descent.candlesTip':
     '死亡后，一支命烛能让你在本层入口重新站起。命烛耗尽后，你的下一次死亡将使你的队伍结束此次下探。',
-  'delveUi.descent.cardAria': '{name}，{tier}{vow}许愿烛：{description}',
   'delveUi.descent.depth': '此处敌人：等级+{levels}，生命值和伤害+{pct}',
   'delveUi.descent.eliteMarks': '已存印记：{count}',
   'delveUi.descent.eliteMarksTip':
@@ -24467,7 +24466,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '凶兆',
   'delveUi.descent.pathAria': '下探地图：第 {current} / {total} 层',
   'delveUi.descent.pickPending': '还有 {count} 次选择在等待',
-  'delveUi.descent.pickTier': '{tier}许愿烛',
   'delveUi.descent.pickTitle': '点燃一支许愿烛',
   'delveUi.descent.rekindle': '重燃',
   'delveUi.descent.rekindleAria': '重燃：将这三支许愿烛换成三支新的（本次下探剩余 {count} 次）',
@@ -24486,75 +24484,15 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineName': '路旁神龛',
   'delveUi.descent.shrineSub': '歇息，或接受一个凶兆以换取更丰厚的终局奖励。',
   'delveUi.descent.shrineTitle': '路旁神龛',
-  'delveUi.descent.tier.beeswax': '蜂蜡',
-  'delveUi.descent.tier.hallowed': '圣化',
-  'delveUi.descent.tier.tallow': '牛脂',
   'delveUi.descent.title': '下探之旅',
-  'delveUi.descent.unlock.candlewatch.desc':
-    '完成5次下探：每次下探开始时都会获得一次牛脂许愿烛选择。',
   'delveUi.descent.unlock.candlewatch.name': '守烛之夜',
   'delveUi.descent.unlock.first_light.desc':
     '完成一次下探：神龛将提供凶兆，即在通关时给予回报的诅咒。',
   'delveUi.descent.unlock.first_light.name': '初光',
-  'delveUi.descent.unlock.hallowed_ground.desc':
-    '以英雄难度完成一次下探：余烬什一与最后之光将加入圣化许愿烛。',
   'delveUi.descent.unlock.hallowed_ground.name': '圣化之地',
   'delveUi.descent.unlock.kindling.desc':
     '清空一个精英层：每次下探可重燃一次许愿烛选择，换成三个新选项。',
   'delveUi.descent.unlock.kindling.name': '引火',
-  'delveUi.descent.votive.vot_bright_brand.desc': '你的物理技能伤害提高10%，暴击几率提高2%。',
-  'delveUi.descent.votive.vot_bright_brand.name': '炽亮烙印',
-  'delveUi.descent.votive.vot_bright_psalm.desc': '你的法术伤害提高10%，暴击几率提高2%。',
-  'delveUi.descent.votive.vot_bright_psalm.name': '炽亮圣诗',
-  'delveUi.descent.votive.vot_ember_tithe.desc':
-    '在下探中，你和你的宠物对敌人造成伤害的6%会转化为对你的治疗。',
-  'delveUi.descent.votive.vot_ember_tithe.name': '余烬什一',
-  'delveUi.descent.votive.vot_gilded_wick.desc':
-    '完成此次下探可额外获得1枚探秘印记（在每日三次完整通关的额度内）。',
-  'delveUi.descent.votive.vot_gilded_wick.name': '镀金烛芯',
-  'delveUi.descent.votive.vot_golden_censer.desc':
-    '完成此次下探可额外获得2枚探秘印记（在每日三次完整通关的额度内），且通关获得的铜币翻倍。',
-  'delveUi.descent.votive.vot_golden_censer.name': '黄金香炉',
-  'delveUi.descent.votive.vot_iron_wick.desc': '护甲提高12%。',
-  'delveUi.descent.votive.vot_iron_wick.name': '铁铸烛芯',
-  'delveUi.descent.votive.vot_keen_flame.desc': '暴击几率提高3%。',
-  'delveUi.descent.votive.vot_keen_flame.name': '锐焰',
-  'delveUi.descent.votive.vot_kindled_verse.desc': '你的法术伤害提高6%。',
-  'delveUi.descent.votive.vot_kindled_verse.name': '燃火诗篇',
-  'delveUi.descent.votive.vot_last_light.desc':
-    '获得一支命烛（最多2支），且借命烛复起时会恢复全部生命值和法力值，而非一半。',
-  'delveUi.descent.votive.vot_last_light.name': '最后之光',
-  'delveUi.descent.votive.vot_mending_wax.desc':
-    '每清空一个战斗层会恢复你最大生命值和法力值的20%。',
-  'delveUi.descent.votive.vot_mending_wax.name': '愈合之蜡',
-  'delveUi.descent.votive.vot_pyre_heart.desc': '你的技能和法术伤害提高12%。',
-  'delveUi.descent.votive.vot_pyre_heart.name': '焚堆之心',
-  'delveUi.descent.votive.vot_relit_wick.desc':
-    '耐力提高10%，且每清空一个战斗层会恢复你最大生命值和法力值的10%。',
-  'delveUi.descent.votive.vot_relit_wick.name': '复燃烛芯',
-  'delveUi.descent.votive.vot_sanctified_wax.desc':
-    '你的治疗法术效果提高10%，且每清空一个战斗层会恢复你最大生命值和法力值的35%。',
-  'delveUi.descent.votive.vot_sanctified_wax.name': '圣洁之蜡',
-  'delveUi.descent.votive.vot_searing_wick.desc':
-    '你的暴击额外造成相当于普通命中15%的伤害：攻击和技能从200%提高到215%，法术从150%提高到165%。',
-  'delveUi.descent.votive.vot_searing_wick.name': '灼热烛芯',
-  'delveUi.descent.votive.vot_soft_glow.desc': '你的治疗法术效果提高8%。',
-  'delveUi.descent.votive.vot_soft_glow.name': '柔光',
-  'delveUi.descent.votive.vot_spare_candle.desc':
-    '获得一支命烛（最多持有2支）。命烛能让你在死亡后重新站起。',
-  'delveUi.descent.votive.vot_spare_candle.name': '备用命烛',
-  'delveUi.descent.votive.vot_steady_flame.desc': '躲闪几率提高3%。',
-  'delveUi.descent.votive.vot_steady_flame.name': '稳焰',
-  'delveUi.descent.votive.vot_tallow_skin.desc': '最大生命值提高6%。',
-  'delveUi.descent.votive.vot_tallow_skin.name': '牛脂之肤',
-  'delveUi.descent.votive.vot_unguttering_flame.desc': '最大生命值提高15%，躲闪几率提高4%。',
-  'delveUi.descent.votive.vot_unguttering_flame.name': '长明之焰',
-  'delveUi.descent.votive.vot_warded_vigil.desc': '最大生命值提高10%，护甲提高10%。',
-  'delveUi.descent.votive.vot_warded_vigil.name': '护佑守夜',
-  'delveUi.descent.votive.vot_warm_hands.desc': '你的治疗法术效果提高15%，最大法力值提高10%。',
-  'delveUi.descent.votive.vot_warm_hands.name': '温暖之手',
-  'delveUi.descent.votive.vot_whetted_wick.desc': '你的物理技能伤害提高6%。',
-  'delveUi.descent.votive.vot_whetted_wick.name': '磨利烛芯',
   'delveUi.descent.votivesLabel': '许愿烛',
   'delveUi.descent.endlessFloorLine': '无尽第 {floor} 层：{kind}',
   'delveUi.descent.stacked': '{count}× {name}',

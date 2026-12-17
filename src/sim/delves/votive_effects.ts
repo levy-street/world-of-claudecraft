@@ -1,0 +1,970 @@
+// The reactive Votives (Votive catalog: the "Hook" and run-state cards): the
+// descent effects that answer to combat, movement, casting, healing and the
+// floor's rhythm instead of folding into the stat pass. Every entry point is a
+// no-op for anyone without descent boons, so the open world and every other
+// instance are untouched.
+//
+// Determinism: chance-based effects (Echo Flame, Coin Toss, Candlemaker, Lucky
+// Drip) draw from a run-local stream keyed on the run seed, the player's join
+// order and a per-player proc counter, never the shared ctx.rng.
+//
+// src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
+
+import { DESCENT_TUNING } from '../content/delves/escalation';
+import { DELVE_VOTIVES } from '../content/delves/votives';
+import { MOBS } from '../data';
+import { effectiveAttackPowerOf } from '../effective_stats';
+import { pressuredHeal } from '../endless_descent';
+import { Rng } from '../rng';
+import type { PlayerMeta } from '../sim';
+import type { SimContext } from '../sim_context';
+import type { DelveBoonState, DelveVotiveRuntime, DelveVow, Entity } from '../types';
+import {
+  descentLuck,
+  heldCount,
+  resonanceStacks,
+  VOTIVE_TIER_ORDER,
+  votiveRuntime,
+  votiveStride,
+  vowCount,
+} from './votive_core';
+
+const PROC_SALT = 0x5eed70f;
+
+/** Tuning for the reactive Votives (per copy unless said otherwise). */
+export const VOTIVE_FX = {
+  executeBelow: 0.3,
+  risingHeatMaxStacks: 5,
+  livingPyreCapPerCopy: 0.6,
+  graceDmgCapPerCopy: 0.4,
+  stillAfterSec: 2,
+  echoFraction: 0.5,
+  chainRange: 6,
+  explodeRange: 6,
+  spreadRange: 8,
+  burnSec: 4,
+  lanternBaseSec: 8,
+  lanternMinSec: 3,
+  wickstormEvery: 4,
+  stormWindowSec: 1.5,
+  pressureDmgPerStack: 0.1,
+  vigilEverySec: 5,
+  vigilStepPct: 0.01,
+  gutterBelow: 0.25,
+  gutterSec: 6,
+  bigHitFrac: 0.15,
+  martyrImmuneSec: 2,
+  phoenixImmuneSec: 3,
+  bracingBaseSec: 8,
+  bracingPerCopySec: 4,
+  bracingCut: 0.5,
+  bulwarkEverySec: 15,
+  windWardIcd: 10,
+  critCdrIcd: 1,
+  floorShieldSec: 10,
+  lowHpGuardBelow: 0.5,
+  lowHpArmorPct: 0.15,
+  lowHpDodge: 0.03,
+  cutPerLuckCap: 0.2,
+  perFloorCutCapPerCopy: 0.15,
+  driftBaseSec: 12,
+  driftPerCopySec: 2,
+  driftMinSec: 6,
+  wayfarerYards: 100,
+  trailRange: 4,
+  everwickEvery: 5,
+  luckyDripCopperPerLevel: 8,
+};
+
+const STRIDE_AURA = 'votive_stride';
+const DRIFT_AURA = 'votive_drifting_wick';
+const WALKING_AURA = 'votive_walking_flame';
+const GUARD_AURA = 'votive_hardening_shell';
+const GUARD_DODGE_AURA = 'votive_hardening_shell_dodge';
+
+// ----- lookups ------------------------------------------------------------------------
+
+function boonsOf(ctx: SimContext, e: Entity | null | undefined): DelveBoonState | null {
+  if (e?.kind !== 'player') return null;
+  return ctx.players.get(e.id)?.delveBoons ?? null;
+}
+
+/** The descent boons behind a hit: the player's own, or their pet's owner's. */
+function attackerBoons(ctx: SimContext, e: Entity | null): DelveBoonState | null {
+  if (!e) return null;
+  if (e.kind === 'player') return boonsOf(ctx, e);
+  if (e.kind === 'mob' && e.ownerId !== null) return boonsOf(ctx, ctx.entities.get(e.ownerId));
+  return null;
+}
+
+function isEliteOrBoss(e: Entity): boolean {
+  const t = MOBS[e.templateId];
+  return !!(t?.elite || t?.boss);
+}
+
+/** One draw from the player's run-local proc stream. */
+function procRoll(b: DelveBoonState, pid: number): number {
+  const fx = votiveRuntime(b);
+  fx.procs += 1;
+  return new Rng(
+    (b.runSeed ^ PROC_SALT ^ Math.imul(pid + 1, 0x9e3779b1) ^ Math.imul(fx.procs, 0x85ebca6b)) >>>
+      0,
+  ).next();
+}
+
+function restorePct(e: Entity, pct: number): void {
+  if (pct <= 0 || e.dead) return;
+  e.hp = Math.min(e.maxHp, e.hp + Math.round(e.maxHp * pct));
+  if (e.resourceType === 'mana') {
+    e.resource = Math.min(e.maxResource, e.resource + Math.round(e.maxResource * pct));
+  }
+}
+
+function shield(
+  ctx: SimContext,
+  e: Entity,
+  id: string,
+  name: string,
+  amount: number,
+  sec: number,
+): void {
+  if (amount <= 0 || e.dead) return;
+  e.auras = e.auras.filter((a) => a.id !== id);
+  ctx.applyAura(e, {
+    id,
+    name,
+    kind: 'absorb',
+    value: Math.round(amount),
+    remaining: sec,
+    duration: sec,
+    sourceId: e.id,
+    school: 'holy',
+  });
+}
+
+function ward(
+  ctx: SimContext,
+  e: Entity,
+  id: string,
+  name: string,
+  cut: number,
+  sec: number,
+): void {
+  e.auras = e.auras.filter((a) => a.id !== id);
+  ctx.applyAura(e, {
+    id,
+    name,
+    kind: 'shield_wall',
+    value: cut,
+    remaining: sec,
+    duration: sec,
+    sourceId: e.id,
+    school: 'holy',
+  });
+}
+
+/** A Vow's Resonance stacks (Kindled Pact, Ironheart Pact). */
+function stacksOf(b: DelveBoonState, vow: DelveVow): number {
+  return resonanceStacks(b.votives, vow);
+}
+
+// ----- damage ---------------------------------------------------------------------------
+
+export interface VotiveHitInfo {
+  crit: boolean;
+  school: string;
+  abilityId: string | null;
+  direct: boolean;
+  aoe: boolean;
+}
+
+/** True for the descent's own follow-up damage, which never re-triggers Votives. */
+function isVotiveDamage(abilityId: string | null): boolean {
+  return !!abilityId && abilityId.startsWith('votive_');
+}
+
+/**
+ * The attacker-side multiplier: every additive damage Votive summed, then
+ * applied once. Only hits on mobs inside a descent count.
+ */
+export function votiveDamageDealtMult(
+  ctx: SimContext,
+  source: Entity | null,
+  target: Entity,
+  info: VotiveHitInfo,
+): number {
+  const b = attackerBoons(ctx, source);
+  if (!b || target.kind !== 'mob' || target.ownerId !== null || isVotiveDamage(info.abilityId))
+    return 1;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  const player =
+    source?.kind === 'player'
+      ? source
+      : source?.ownerId != null
+        ? ctx.entities.get(source.ownerId)
+        : null;
+  let add = 0;
+  if (sp.firstHitPct && info.direct && !fx.hitEnemies.includes(target.id)) add += sp.firstHitPct;
+  if (sp.executePct && target.hp < target.maxHp * VOTIVE_FX.executeBelow) add += sp.executePct;
+  if (sp.eliteBanePct && isEliteOrBoss(target)) add += sp.eliteBanePct;
+  if (sp.fullHpPct && target.hp >= target.maxHp) add += sp.fullHpPct;
+  if (
+    sp.vsDottedPct &&
+    source &&
+    target.auras.some((a) => a.kind === 'dot' && a.sourceId === (player?.id ?? source.id))
+  )
+    add += sp.vsDottedPct;
+  if (sp.killStackPct)
+    add += sp.killStackPct * Math.min(VOTIVE_FX.risingHeatMaxStacks, fx.floorKills);
+  if (sp.perEmberPct)
+    add += Math.min(
+      VOTIVE_FX.livingPyreCapPerCopy * heldCount(b, 'vot_living_pyre'),
+      sp.perEmberPct * vowCount(b.votives, 'ember'),
+    );
+  if (sp.stillPct && player && !fx.moving && ctx.time - fx.movedAt >= VOTIVE_FX.stillAfterSec)
+    add += sp.stillPct;
+  if (sp.missingHpCap && player && player.maxHp > 0) {
+    const missing = 1 - player.hp / player.maxHp;
+    add += Math.min(sp.missingHpCap, missing / 2);
+  }
+  if (sp.emberResPct) add += sp.emberResPct * stacksOf(b, 'ember');
+  if (sp.eliteKillPct) add += sp.eliteKillPct * fx.eliteKills;
+  if (sp.pyreDealt) add += sp.pyreDealt;
+  if (sp.candleSpentPct) add += sp.candleSpentPct * (fx.candlesSpent ?? 0);
+  if (sp.perFloorPct) add += sp.perFloorPct * fx.floorsCleared;
+  if (sp.pressurePct) add += sp.pressurePct * fx.pressure;
+  if (sp.dmgPerLuck) add += sp.dmgPerLuck * descentLuck(b);
+  if (sp.dmgPerSpeed) add += sp.dmgPerSpeed * votiveStride(b);
+  if (sp.movingPct && fx.moving) add += sp.movingPct;
+  if (sp.perCandleDmg) add += sp.perCandleDmg * fx.candles;
+  if (sp.perGraceDmg)
+    add += Math.min(
+      VOTIVE_FX.graceDmgCapPerCopy * heldCount(b, 'vot_grace_ascendant'),
+      sp.perGraceDmg * vowCount(b.votives, 'grace'),
+    );
+  let mult = 1 + add;
+  // Wickstorm: the cast that armed it lands double (more copies add 100% each).
+  if (
+    sp.wickstorm &&
+    fx.stormAbility &&
+    info.abilityId === fx.stormAbility &&
+    ctx.time <= fx.stormUntil
+  ) {
+    mult *= 1 + sp.wickstorm;
+  }
+  return mult;
+}
+
+/** The target-side multiplier for a player in a descent taking damage. */
+export function votiveDamageTakenMult(
+  ctx: SimContext,
+  source: Entity | null,
+  target: Entity,
+  info: VotiveHitInfo,
+): number {
+  const b = boonsOf(ctx, target);
+  if (!b) return 1;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  let mult = 1 + (sp.pyreTaken ?? 0) + (sp.gamblerTaken ?? 0);
+  const cut = (pct: number | undefined): void => {
+    if (pct && pct > 0) mult *= 1 - Math.min(0.95, pct);
+  };
+  cut(sp.dmgCut);
+  if (sp.wardResCut) cut(1 - (1 - sp.wardResCut) ** stacksOf(b, 'ward'));
+  if (sp.perFloorCut)
+    cut(
+      Math.min(
+        VOTIVE_FX.perFloorCutCapPerCopy * heldCount(b, 'vot_depthbound_ward'),
+        sp.perFloorCut * fx.floorsCleared,
+      ),
+    );
+  if (sp.cutPerLuck)
+    cut(
+      Math.min(
+        VOTIVE_FX.cutPerLuckCap * heldCount(b, 'vot_charmed_hide'),
+        sp.cutPerLuck * descentLuck(b),
+      ),
+    );
+  if (sp.vigilCap && fx.combatSince >= 0) {
+    const steps = Math.floor((ctx.time - fx.combatSince) / VOTIVE_FX.vigilEverySec);
+    cut(Math.min(sp.vigilCap, steps * VOTIVE_FX.vigilStepPct));
+  }
+  if (sp.movingCut && fx.moving) cut(sp.movingCut);
+  if (sp.aoeCut && info.aoe) cut(sp.aoeCut);
+  if (sp.firstHitCut && source && info.direct && !fx.struckBy.includes(source.id))
+    cut(sp.firstHitCut);
+  // Affix and hazard damage: sourceless hits, or an affix's own ability ids.
+  if (sp.hazardCut && (!source || (info.abilityId?.startsWith('delve_') ?? false)))
+    cut(sp.hazardCut);
+  // Pressure Seal weakens Abyssal Pressure's +10% per stack enemy damage.
+  if (sp.pressureSeal && fx.pressure > 0 && source?.kind === 'mob') {
+    const extra = VOTIVE_FX.pressureDmgPerStack * fx.pressure;
+    mult *= (1 + extra * (1 - sp.pressureSeal)) / (1 + extra);
+  }
+  return mult;
+}
+
+/** Lantern Strike: whether this hit should be turned into a critical strike. */
+export function votiveLanternReady(
+  ctx: SimContext,
+  source: Entity | null,
+  target: Entity,
+  info: VotiveHitInfo,
+): boolean {
+  if (info.crit || !info.direct || target.kind !== 'mob' || source?.kind !== 'player') return false;
+  const b = boonsOf(ctx, source);
+  const copies = b?.special.lantern ?? 0;
+  if (!b || copies <= 0 || isVotiveDamage(info.abilityId)) return false;
+  const fx = votiveRuntime(b);
+  if (ctx.time < fx.lanternAt) return false;
+  const every = Math.max(VOTIVE_FX.lanternMinSec, VOTIVE_FX.lanternBaseSec - (copies - 1));
+  fx.lanternAt = ctx.time + every;
+  return true;
+}
+
+/** After a player's (or their pet's) hit landed on a mob. */
+export function onVotiveHitDealt(
+  ctx: SimContext,
+  source: Entity | null,
+  target: Entity,
+  dealt: number,
+  info: VotiveHitInfo,
+): void {
+  const b = attackerBoons(ctx, source);
+  if (!b || !source || target.kind !== 'mob' || dealt <= 0 || isVotiveDamage(info.abilityId))
+    return;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  const player =
+    source.kind === 'player' ? source : (ctx.entities.get(source.ownerId ?? -1) ?? source);
+  if (info.direct && !fx.hitEnemies.includes(target.id)) fx.hitEnemies.push(target.id);
+  if (source.kind !== 'player') return;
+  if (info.crit && sp.critBurnPct && !target.dead) {
+    const ticks = VOTIVE_FX.burnSec / 2;
+    ctx.applyAura(target, {
+      id: `votive_sparkcatch_${source.id}`,
+      name: 'Sparkcatch',
+      kind: 'dot',
+      value: Math.max(1, Math.round((dealt * sp.critBurnPct) / ticks)),
+      remaining: VOTIVE_FX.burnSec,
+      duration: VOTIVE_FX.burnSec,
+      tickInterval: 2,
+      tickTimer: 2,
+      sourceId: source.id,
+      school: 'fire',
+    });
+  }
+  if (info.crit && sp.critCdrSec && ctx.time >= fx.critCdrAt) {
+    fx.critCdrAt = ctx.time + VOTIVE_FX.critCdrIcd;
+    shaveCooldowns(player, sp.critCdrSec);
+  }
+  if (!info.direct || info.aoe) return;
+  if (sp.chainPct && info.school !== 'physical') {
+    const next = ctx
+      .hostilesInRadius(player, target.pos, VOTIVE_FX.chainRange)
+      .find((m) => m.id !== target.id && !m.dead && m.kind === 'mob');
+    if (next)
+      ctx.dealDamage(
+        player,
+        next,
+        Math.round(dealt * sp.chainPct),
+        false,
+        info.school,
+        'Ember Chain',
+        'hit',
+        false,
+        undefined,
+        false,
+        false,
+        true,
+        'votive_ember_chain',
+      );
+  }
+  if (sp.echoChance && !target.dead && procRoll(b, player.id) < Math.min(1, sp.echoChance)) {
+    ctx.dealDamage(
+      player,
+      target,
+      Math.round(dealt * VOTIVE_FX.echoFraction),
+      false,
+      info.school,
+      'Echo Flame',
+      'hit',
+      false,
+      undefined,
+      false,
+      false,
+      true,
+      'votive_echo_flame',
+    );
+  }
+}
+
+/** After a mob's hit landed on a player in a descent. */
+export function onVotiveHitTaken(
+  ctx: SimContext,
+  source: Entity | null,
+  target: Entity,
+  dealt: number,
+  info: VotiveHitInfo,
+): void {
+  const b = boonsOf(ctx, target);
+  if (!b || dealt <= 0) return;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  if (source && info.direct && !fx.struckBy.includes(source.id)) fx.struckBy.push(source.id);
+  if (source?.kind === 'mob' && !source.dead) {
+    if (sp.thornPct && info.direct && !info.aoe && info.school === 'physical') {
+      ctx.dealDamage(
+        target,
+        source,
+        Math.max(1, Math.round(dealt * sp.thornPct)),
+        false,
+        'fire',
+        'Thornwick',
+        'hit',
+        false,
+        undefined,
+        false,
+        false,
+        true,
+        'votive_thornwick',
+      );
+    }
+    if (sp.vengeful && dealt > target.maxHp * VOTIVE_FX.bigHitFrac) {
+      ctx.dealDamage(
+        target,
+        source,
+        Math.round(dealt * sp.vengeful),
+        false,
+        'holy',
+        'Vengeful Ward',
+        'hit',
+        false,
+        undefined,
+        false,
+        false,
+        true,
+        'votive_vengeful_ward',
+      );
+    }
+  }
+  if (
+    sp.gutter &&
+    fx.gutterUsed < sp.gutter &&
+    !target.dead &&
+    target.hp < target.maxHp * VOTIVE_FX.gutterBelow
+  ) {
+    fx.gutterUsed += 1;
+    shield(
+      ctx,
+      target,
+      'votive_guttering_guard',
+      'Guttering Guard',
+      target.maxHp * 0.2,
+      VOTIVE_FX.gutterSec,
+    );
+  }
+  if (
+    sp.windWard &&
+    ctx.time >= fx.windAt &&
+    target.auras.some((a) => a.kind === 'slow' || a.kind === 'root')
+  ) {
+    const copies = heldCount(b, 'vot_wind_ward');
+    fx.windAt = ctx.time + Math.max(4, VOTIVE_FX.windWardIcd - 2 * (copies - 1));
+    target.auras = target.auras.filter((a) => a.kind !== 'slow' && a.kind !== 'root');
+  }
+}
+
+/** Martyr's Candle: a killing blow with no Candles left. Returns the amount the
+ * blow should deal instead (null when it does not save the player). */
+export function votiveMartyrSave(ctx: SimContext, target: Entity, amount: number): number | null {
+  const b = boonsOf(ctx, target);
+  if (!b || target.dead || amount < target.hp) return null;
+  const fx = votiveRuntime(b);
+  if (fx.martyrUsed >= (b.special.martyr ?? 0) || fx.candles > 0) return null;
+  fx.martyrUsed += 1;
+  ward(ctx, target, 'votive_martyrs_candle', "Martyr's Candle", 1, VOTIVE_FX.martyrImmuneSec);
+  ctx.emit({
+    type: 'log',
+    pid: target.id,
+    text: "Martyr's Candle flares: you cling to life.",
+    color: '#ffd100',
+  });
+  return Math.max(0, target.hp - 1);
+}
+
+/** Light Feet: a dodge or parry by a player in a descent. */
+export function onVotiveAvoid(ctx: SimContext, target: Entity): void {
+  const b = boonsOf(ctx, target);
+  if (!b?.special.dodgeHealPct || target.dead) return;
+  const heal = Math.round(target.maxHp * b.special.dodgeHealPct);
+  const gained = Math.min(heal, target.maxHp - target.hp);
+  if (gained <= 0) return;
+  target.hp += gained;
+  ctx.emit({ type: 'heal', targetId: target.id, amount: gained });
+}
+
+// ----- kills ----------------------------------------------------------------------------
+
+/** A player (or their pet) killed a mob inside a descent. */
+export function onVotiveKill(ctx: SimContext, killer: Entity | null, victim: Entity): void {
+  if (victim.kind !== 'mob' || victim.ownerId !== null) return;
+  const b = attackerBoons(ctx, killer);
+  if (!b || !killer) return;
+  const player = killer.kind === 'player' ? killer : ctx.entities.get(killer.ownerId ?? -1);
+  if (player?.kind !== 'player') return;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  fx.floorKills += 1;
+  const elite = isEliteOrBoss(victim);
+  if (elite) fx.eliteKills += 1;
+  if (sp.killRestorePct) restorePct(player, pressuredHeal(b, sp.killRestorePct));
+  if (sp.killExplodePct) {
+    for (const m of ctx.hostilesInRadius(player, victim.pos, VOTIVE_FX.explodeRange)) {
+      if (m.id === victim.id || m.dead || m.kind !== 'mob') continue;
+      ctx.dealDamage(
+        player,
+        m,
+        Math.round(victim.maxHp * sp.killExplodePct),
+        false,
+        'fire',
+        'Conflagration',
+        'hit',
+        false,
+        undefined,
+        false,
+        false,
+        true,
+        'votive_conflagration',
+        true,
+      );
+    }
+  }
+  if (sp.dotSpread) {
+    const dots = victim.auras.filter(
+      (a) => a.kind === 'dot' && a.sourceId === player.id && a.remaining > 0,
+    );
+    if (dots.length > 0) {
+      const near = ctx
+        .hostilesInRadius(player, victim.pos, VOTIVE_FX.spreadRange)
+        .filter((m) => m.id !== victim.id && !m.dead && m.kind === 'mob')
+        .sort(
+          (a, c) =>
+            Math.hypot(a.pos.x - victim.pos.x, a.pos.z - victim.pos.z) -
+            Math.hypot(c.pos.x - victim.pos.x, c.pos.z - victim.pos.z),
+        )
+        .slice(0, Math.round(sp.dotSpread));
+      for (const m of near) for (const dot of dots) ctx.applyAura(m, { ...dot });
+    }
+  }
+  if (sp.lootChance && !elite && procRoll(b, player.id) < Math.min(1, sp.lootChance)) {
+    const meta = ctx.players.get(player.id);
+    if (meta) {
+      const copper = Math.max(1, Math.round(victim.level * VOTIVE_FX.luckyDripCopperPerLevel));
+      meta.copper += copper;
+      ctx.emit({
+        type: 'log',
+        pid: player.id,
+        text: `Lucky Drip: you find ${copper} extra copper.`,
+        color: '#ffd76a',
+      });
+    }
+  }
+}
+
+// ----- casting ----------------------------------------------------------------------------
+
+/** Resource cost multiplier for a player's abilities (Inferno Heart). */
+export function votiveCostMult(meta: PlayerMeta | undefined): number {
+  const cut = meta?.delveBoons?.special.costCut ?? 0;
+  return cut > 0 ? 1 - Math.min(0.9, cut) : 1;
+}
+
+/** Take seconds off every active cooldown. */
+function shaveCooldowns(p: Entity, sec: number): void {
+  for (const [id, left] of p.cooldowns) {
+    if (left <= sec) p.cooldowns.delete(id);
+    else p.cooldowns.set(id, left - sec);
+  }
+}
+
+/** A player used an ability inside a descent. `timed` is true for a cast or
+ * channel; one finished while moving spends a Drifting Wick charge. */
+export function onVotiveCast(ctx: SimContext, p: Entity, abilityId: string, timed: boolean): void {
+  const b = boonsOf(ctx, p);
+  if (!b) return;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  const moved = timed && fx.moving;
+  if (sp.wickstorm) {
+    fx.casts += 1;
+    if (fx.casts % VOTIVE_FX.wickstormEvery === 0) {
+      fx.stormAbility = abilityId;
+      fx.stormUntil = ctx.time + VOTIVE_FX.stormWindowSec;
+    }
+  }
+  if (moved && sp.drift && !sp.walkingFlame) {
+    const aura = p.auras.find((a) => a.id === DRIFT_AURA);
+    if (aura) {
+      aura.value -= 1;
+      if (aura.value <= 0) p.auras = p.auras.filter((a) => a.id !== DRIFT_AURA);
+      if (fx.driftAt <= ctx.time) fx.driftAt = ctx.time + driftRecharge(b);
+    }
+  }
+}
+
+function driftRecharge(b: DelveBoonState): number {
+  const copies = heldCount(b, 'vot_drifting_wick');
+  return Math.max(
+    VOTIVE_FX.driftMinSec,
+    VOTIVE_FX.driftBaseSec - VOTIVE_FX.driftPerCopySec * (copies - 1),
+  );
+}
+
+// ----- healing and crowd control ------------------------------------------------------
+
+const CONSUMABLE_HINTS = ['potion', 'bandage', 'food', 'elixir', 'healthstone'];
+
+/** Heal multiplier for consumables in a descent (Strong Brew). */
+export function votiveConsumableHealMult(
+  ctx: SimContext,
+  target: Entity,
+  abilityId: string | null,
+): number {
+  const b = boonsOf(ctx, target);
+  const pct = b?.special.consumablePct ?? 0;
+  if (pct <= 0 || !abilityId) return 1;
+  const id = abilityId.toLowerCase();
+  return CONSUMABLE_HINTS.some((hint) => id.includes(hint)) ? 1 + pct : 1;
+}
+
+/** After a heal by a player in a descent (Overflow, Radiant Overflow). */
+export function onVotiveHeal(
+  ctx: SimContext,
+  healer: Entity,
+  target: Entity,
+  effective: number,
+  overheal: number,
+): void {
+  const b = boonsOf(ctx, healer);
+  if (!b) return;
+  const sp = b.special;
+  if (sp.overflowCap && overheal > 0 && target.id === healer.id) {
+    const cap = healer.maxHp * sp.overflowCap;
+    const held = healer.auras.find((a) => a.id === 'votive_overflow')?.value ?? 0;
+    const value = Math.min(cap, held + overheal);
+    if (value > held) shield(ctx, healer, 'votive_overflow', 'Overflow', value, 10);
+  }
+  if (sp.radiantPct && effective > 0) {
+    const foe = ctx
+      .hostilesInRadius(healer, healer.pos, 30)
+      .find((m) => !m.dead && m.kind === 'mob' && m.inCombat);
+    if (foe)
+      ctx.dealDamage(
+        healer,
+        foe,
+        Math.max(1, Math.round(effective * sp.radiantPct)),
+        false,
+        'holy',
+        'Radiant Overflow',
+        'hit',
+        false,
+        undefined,
+        false,
+        false,
+        true,
+        'votive_radiant_overflow',
+      );
+  }
+}
+
+/** Duration multiplier for crowd control landing on a player in a descent. */
+export function votiveCcDurationMult(b: DelveBoonState | null | undefined, kind: string): number {
+  if (!b) return 1;
+  if (kind === 'slow' || kind === 'root') return 1 - (b.special.slowCut ?? 0);
+  if (kind === 'stun' || kind === 'fear' || kind === 'incapacitate' || kind === 'polymorph') {
+    return 1 - (b.special.ccCut ?? 0);
+  }
+  return 1;
+}
+
+// ----- floors and respawns ---------------------------------------------------------------
+
+/** A player entered a fresh floor: per-floor bookkeeping and Pilot Light. */
+export function onVotiveFloorEntered(ctx: SimContext, e: Entity, b: DelveBoonState): void {
+  const fx = votiveRuntime(b);
+  fx.hitEnemies = [];
+  fx.struckBy = [];
+  fx.floorKills = 0;
+  fx.gutterUsed = 0;
+  fx.diedOnFloor = false;
+  if (b.special.floorShieldPct) {
+    shield(
+      ctx,
+      e,
+      'votive_pilot_light',
+      'Pilot Light',
+      e.maxHp * b.special.floorShieldPct,
+      VOTIVE_FX.floorShieldSec,
+    );
+  }
+}
+
+export interface VotiveFloorClearResult {
+  xpMult: number;
+  copperMult: number;
+  extraEliteMarks: number;
+  candles: number;
+}
+
+/**
+ * A floor fell. Counts the floor, then the floor-clear Votives: Lady's Grace,
+ * Wellspring, Coin Toss, Candlemaker and Everwick. Returns the banking
+ * multipliers and the Candles earned for the caller to grant.
+ */
+export function onVotiveFloorCleared(
+  ctx: SimContext,
+  e: Entity,
+  b: DelveBoonState,
+  fight: boolean,
+  elite: boolean,
+): VotiveFloorClearResult {
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  fx.floorsCleared += 1;
+  let candles = 0;
+  if (sp.floorRestorePerLuck && fight)
+    restorePct(e, pressuredHeal(b, sp.floorRestorePerLuck * descentLuck(b)));
+  if (sp.floorCdrSec) shaveCooldowns(e, sp.floorCdrSec);
+  if (sp.coinToss && procRoll(b, e.id) < Math.min(1, sp.coinToss)) {
+    b.luckEarned = (b.luckEarned ?? 0) + 1;
+    ctx.emit({ type: 'log', pid: e.id, text: 'Coin Toss: you gain 1 Luck.', color: '#ffd76a' });
+  }
+  if (sp.candleChance && !fx.diedOnFloor && procRoll(b, e.id) < Math.min(1, sp.candleChance))
+    candles += 1;
+  if (sp.everwick && fx.floorsCleared % VOTIVE_FX.everwickEvery === 0)
+    candles += Math.round(sp.everwick);
+  b.rev += 1;
+  return {
+    xpMult: fight ? 1 + (sp.floorXpBonus ?? 0) : 1,
+    copperMult: fight ? 1 + (sp.floorCopperBonus ?? 0) : 1,
+    extraEliteMarks: elite ? Math.round(sp.eliteMarksBonus ?? 0) : 0,
+    candles,
+  };
+}
+
+/** The share of health and mana a Candle respawn restores, after Last Light and Deep Breath. */
+export function votiveRespawnPct(b: DelveBoonState | null | undefined): number {
+  if (!b) return DESCENT_TUNING.respawnPct;
+  if (b.special.fullRespawn) return 1;
+  return Math.min(1, DESCENT_TUNING.respawnPct + (b.special.respawnBonus ?? 0));
+}
+
+/** True when a Candle respawn should happen where the player fell (Phoenix Rise). */
+export function votiveRespawnInPlace(b: DelveBoonState | null | undefined): boolean {
+  return (b?.special.phoenix ?? 0) > 0;
+}
+
+/** Right after a Candle respawn: Phoenix Rise immunity and Bracing Wick. */
+export function onVotiveRespawn(
+  ctx: SimContext,
+  p: Entity,
+  b: DelveBoonState | null | undefined,
+): void {
+  if (!b) return;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  fx.diedOnFloor = true;
+  fx.candlesSpent = (fx.candlesSpent ?? 0) + 1;
+  if (sp.phoenix)
+    ward(
+      ctx,
+      p,
+      'votive_phoenix_rise',
+      'Phoenix Rise',
+      1,
+      VOTIVE_FX.phoenixImmuneSec + (sp.phoenix - 1),
+    );
+  if (sp.bracing) {
+    const sec = VOTIVE_FX.bracingBaseSec + VOTIVE_FX.bracingPerCopySec * (sp.bracing - 1);
+    if (!sp.phoenix) ward(ctx, p, 'votive_bracing_wick', 'Bracing Wick', VOTIVE_FX.bracingCut, sec);
+    else fx.bracingUntil = ctx.time + sec;
+  }
+  b.rev += 1;
+}
+
+// ----- the once-a-second tick ---------------------------------------------------------------
+
+/** Keep a self aura at a value, adding, refreshing or removing it. */
+function syncAura(
+  ctx: SimContext,
+  e: Entity,
+  id: string,
+  name: string,
+  kind: 'votive_stride' | 'processional_grace' | 'buff_armor' | 'buff_dodge',
+  value: number,
+): void {
+  const at = e.auras.find((a) => a.id === id);
+  if (value <= 0) {
+    if (at) e.auras = e.auras.filter((a) => a.id !== id);
+    return;
+  }
+  if (at) {
+    at.value = value;
+    at.remaining = at.duration = 3600;
+    return;
+  }
+  ctx.applyAura(e, {
+    id,
+    name,
+    kind,
+    value,
+    remaining: 3600,
+    duration: 3600,
+    sourceId: e.id,
+    school: 'holy',
+  });
+}
+
+/** Strip every Votive self aura (the player left the descent). */
+export function clearVotiveAuras(e: Entity): void {
+  e.auras = e.auras.filter((a) => !a.id.startsWith('votive_'));
+}
+
+/**
+ * Once a second for every player holding descent boons: movement tracking,
+ * Votive Stride and the cast-while-moving auras, Long Vigil's combat clock,
+ * Hearthwatch, Runner's Breath, Wayfarer's Grace, Renewing Bulwark, Blazing
+ * Path, Hardening Shell, Drifting Wick recharges and Bracing Wick after a
+ * Phoenix Rise.
+ */
+export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
+  const b = meta.delveBoons;
+  const e = ctx.entities.get(meta.entityId);
+  if (!b || !e) return;
+  const sp = b.special;
+  const fx = votiveRuntime(b);
+  // Movement since the last tick.
+  const dist = Number.isNaN(fx.lastX) ? 0 : Math.hypot(e.pos.x - fx.lastX, e.pos.z - fx.lastZ);
+  fx.lastX = e.pos.x;
+  fx.lastZ = e.pos.z;
+  fx.moving = dist > 0.25;
+  if (fx.moving) fx.movedAt = ctx.time;
+  // Long Vigil's clock.
+  if (e.inCombat) {
+    if (fx.combatSince < 0) fx.combatSince = ctx.time;
+  } else fx.combatSince = -1;
+  if (fx.bracingUntil > ctx.time && !e.auras.some((a) => a.id === 'votive_phoenix_rise')) {
+    ward(
+      ctx,
+      e,
+      'votive_bracing_wick',
+      'Bracing Wick',
+      VOTIVE_FX.bracingCut,
+      fx.bracingUntil - ctx.time,
+    );
+    fx.bracingUntil = 0;
+  }
+  if (e.dead) return;
+  // Votive Stride (Pilgrim's Pace adds more out of combat).
+  const stride = Math.min(0.5, votiveStride(b) + (e.inCombat ? 0 : (sp.oocStride ?? 0)));
+  syncAura(ctx, e, STRIDE_AURA, 'Votive Stride', 'votive_stride', Math.round(stride * 1000) / 1000);
+  // Cast while moving: Walking Flame always, Drifting Wick while it has charges.
+  syncAura(ctx, e, WALKING_AURA, 'Walking Flame', 'processional_grace', sp.walkingFlame ? 1 : 0);
+  if (sp.drift && !sp.walkingFlame) {
+    const charges = heldCount(b, 'vot_drifting_wick');
+    const at = e.auras.find((a) => a.id === DRIFT_AURA);
+    const have = at?.value ?? 0;
+    if (have < charges && ctx.time >= fx.driftAt) {
+      syncAura(ctx, e, DRIFT_AURA, 'Drifting Wick', 'processional_grace', have + 1);
+      fx.driftAt = have + 1 < charges ? ctx.time + driftRecharge(b) : 0;
+    }
+  } else syncAura(ctx, e, DRIFT_AURA, 'Drifting Wick', 'processional_grace', 0);
+  // Hardening Shell below half health.
+  const low = (sp.lowHpGuard ?? 0) > 0 && e.hp < e.maxHp * VOTIVE_FX.lowHpGuardBelow;
+  const guards = sp.lowHpGuard ?? 0;
+  syncAura(
+    ctx,
+    e,
+    GUARD_AURA,
+    'Hardening Shell',
+    'buff_armor',
+    low ? Math.round(e.stats.armor * VOTIVE_FX.lowHpArmorPct * guards) : 0,
+  );
+  syncAura(
+    ctx,
+    e,
+    GUARD_DODGE_AURA,
+    'Hardening Shell',
+    'buff_dodge',
+    low ? VOTIVE_FX.lowHpDodge * guards : 0,
+  );
+  // Regeneration.
+  let regen = 0;
+  if (sp.oocRegenPct && !e.inCombat) regen += sp.oocRegenPct;
+  if (sp.movingRegen && fx.moving) regen += sp.movingRegen;
+  if (regen > 0 && e.hp < e.maxHp) {
+    const heal = Math.min(
+      e.maxHp - e.hp,
+      Math.max(1, Math.round(e.maxHp * pressuredHeal(b, regen))),
+    );
+    e.hp += heal;
+  }
+  if (sp.wayfarer && fx.moving) {
+    fx.travel += dist;
+    while (fx.travel >= VOTIVE_FX.wayfarerYards) {
+      fx.travel -= VOTIVE_FX.wayfarerYards;
+      restorePct(e, pressuredHeal(b, sp.wayfarer));
+    }
+  }
+  // Fuse Wick: cooldowns recover faster (cut 6% = 1/0.94 speed), never past double.
+  if (sp.cdrPct) shaveCooldowns(e, 1 / Math.max(0.5, 1 - sp.cdrPct) - 1);
+  if (sp.bulwarkPct && ctx.time >= fx.bulwarkAt) {
+    fx.bulwarkAt = ctx.time + VOTIVE_FX.bulwarkEverySec;
+    if (!e.auras.some((a) => a.id === 'votive_renewing_bulwark')) {
+      shield(
+        ctx,
+        e,
+        'votive_renewing_bulwark',
+        'Renewing Bulwark',
+        e.maxHp * sp.bulwarkPct,
+        VOTIVE_FX.bulwarkEverySec,
+      );
+    }
+  }
+  if (sp.trailPct && fx.moving && e.inCombat) {
+    const power = Math.max(effectiveAttackPowerOf(e), e.stats.int);
+    const dmg = Math.max(1, Math.round(power * sp.trailPct));
+    for (const m of ctx.hostilesInRadius(e, e.pos, VOTIVE_FX.trailRange)) {
+      if (m.dead || m.kind !== 'mob') continue;
+      ctx.dealDamage(
+        e,
+        m,
+        dmg,
+        false,
+        'fire',
+        'Blazing Path',
+        'hit',
+        false,
+        undefined,
+        false,
+        false,
+        true,
+        'votive_blazing_path',
+        true,
+      );
+    }
+  }
+}
+
+/** Offer tier index helper for the descent code (B tier and up feed Fate's Ledger). */
+export function isTierAtLeast(id: string, tier: 'b' | 'a'): boolean {
+  const def = DELVE_VOTIVES[id];
+  return !!def && VOTIVE_TIER_ORDER.indexOf(def.tier) >= VOTIVE_TIER_ORDER.indexOf(tier);
+}
+
+export type { DelveVotiveRuntime };
+/** Re-export for the descent's tracker and offers. */
+export { descentLuck };

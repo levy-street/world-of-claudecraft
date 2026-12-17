@@ -11,11 +11,7 @@
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
 import type { DelveRunInfo } from '../../world_api';
-import {
-  DESCENT_TUNING,
-  delveVotiveTierForFloor,
-  STANDARD_DELVE_CANDLES,
-} from '../content/delves/escalation';
+import { DESCENT_TUNING, STANDARD_DELVE_CANDLES } from '../content/delves/escalation';
 import {
   DELVE_OMENS,
   DELVE_RESONANCES,
@@ -39,18 +35,39 @@ import type { RiftInstance } from '../rift/types';
 import { Rng } from '../rng';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
-import type { DelveBoonState, DelveFloorPlan, DelveRun, DelveVotiveOffer, Entity } from '../types';
+import type {
+  DelveBoonState,
+  DelveFloorPlan,
+  DelveRun,
+  DelveVotiveOffer,
+  DelveVotiveTier,
+  Entity,
+} from '../types';
 import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
 import { delveActiveAffixCount } from './floor_plan';
 import {
+  bestTier,
   boonsTouchMods,
+  descentLuck,
   descentUnlocksFor,
   drawShrineChoices,
   drawVotiveChoices,
+  leadingVow,
   missingResonance,
   sumBoonSpecial,
+  VOTIVE_RARITY,
+  type VotiveDrawInput,
   votiveDrawSeed,
+  votiveRuntime,
 } from './votive_core';
+import {
+  clearVotiveAuras,
+  isTierAtLeast,
+  onVotiveFloorCleared,
+  onVotiveFloorEntered,
+  votiveRespawnPct,
+  votiveTick,
+} from './votive_effects';
 
 const FLOOR_COPPER_SALT = 0x0c0ffe75;
 
@@ -233,7 +250,9 @@ export function releaseDelveBoons(ctx: SimContext, meta: PlayerMeta): void {
   const b = meta.delveBoons;
   if (!b) return;
   meta.delveBoons = null;
-  if (boonsTouchMods(b)) refreshDelveStats(ctx, meta);
+  const e = ctx.entities.get(meta.entityId);
+  if (e) clearVotiveAuras(e);
+  refreshDelveStats(ctx, meta);
 }
 
 /** Once a second: drop any boon pointer whose run no longer holds the player
@@ -277,24 +296,57 @@ export function sweepStaleDelveBoons(ctx: SimContext): void {
     if (run && run.boons[meta.entityId] === b && run.seed === b.runSeed) continue;
     releaseDelveBoons(ctx, meta);
   }
+  // The reactive Votives' once-a-second pass (delves/votive_effects.ts).
+  for (const meta of ctx.players.values()) if (meta.delveBoons) votiveTick(ctx, meta);
 }
 
 // ----- offers and picks --------------------------------------------------------
 
+/** Queue a Votive offer. `forceTier` makes every card that tier (Shrine
+ * Blessing); otherwise each card rolls its tier from Luck and depth. */
 export function queueVotiveOffer(
   ctx: SimContext,
   run: VotiveHost,
   pid: number,
   floorIndex: number,
+  forceTier?: DelveVotiveTier,
 ): void {
   const meta = ctx.players.get(pid);
   const b = run.boons[pid];
   if (!meta || !b) return;
-  const tier = delveVotiveTierForFloor(Math.max(0, floorIndex));
-  const offer = drawOffer(run, pid, meta, b, tier, Math.max(0, floorIndex));
+  const offer = drawOffer(run, pid, meta, b, Math.max(0, floorIndex), forceTier);
   if (offer.choices.length === 0) return;
   b.offers.push(offer);
-  ctx.emit({ type: 'delveVotiveOffer', floorIndex: offer.floorIndex, tier, pid });
+  ctx.emit({ type: 'delveVotiveOffer', floorIndex: offer.floorIndex, tier: offer.tier, pid });
+}
+
+/** Everything one draw reads from the player's state (Luck, depth, card count). */
+function drawInput(
+  run: VotiveHost,
+  pid: number,
+  meta: PlayerMeta,
+  b: DelveBoonState,
+  forceTier?: DelveVotiveTier,
+): VotiveDrawInput {
+  const sp = b.special;
+  const luck = descentLuck(b);
+  let cards = VOTIVE_RARITY.cards + Math.round(sp.extraCards ?? 0);
+  if (sp.snakeEyes && luck >= VOTIVE_RARITY.snakeEyesLuck) cards += Math.round(sp.snakeEyes);
+  if ((b.smallOffers ?? 0) > 0) cards = 2;
+  return {
+    seed: votiveDrawSeed(run.seed, delveMemberSlot(run, pid), b.draws),
+    cls: meta.cls,
+    role: meta.talentMods.role,
+    owned: b.votives,
+    unlocks: delveUnlocksForMeta(meta),
+    luck,
+    floorsCleared: votiveRuntime(b).floorsCleared,
+    cards: Math.min(VOTIVE_RARITY.maxCards, cards),
+    jackpot: Math.round(sp.jackpot ?? 0),
+    wheel: Math.round(sp.wheel ?? 0),
+    forceTier,
+    endless: (votiveRuntime(b).endlessFloor ?? 0) > 0,
+  };
 }
 
 function drawOffer(
@@ -302,19 +354,15 @@ function drawOffer(
   pid: number,
   meta: PlayerMeta,
   b: DelveBoonState,
-  tier: DelveVotiveOffer['tier'],
   floorIndex: number,
+  forceTier?: DelveVotiveTier,
 ): DelveVotiveOffer {
-  const choices = drawVotiveChoices({
-    seed: votiveDrawSeed(run.seed, delveMemberSlot(run, pid), b.draws),
-    cls: meta.cls,
-    role: meta.talentMods.role,
-    tier,
-    owned: b.votives,
-    unlocks: delveUnlocksForMeta(meta),
-  });
+  const input = drawInput(run, pid, meta, b, forceTier);
+  const choices = drawVotiveChoices(input);
   b.draws += 1;
-  return { floorIndex, tier, choices };
+  // Loaded Wick: the small offer is spent once it is drawn.
+  if ((b.smallOffers ?? 0) > 0 && !forceTier) b.smallOffers = (b.smallOffers ?? 0) - 1;
+  return { floorIndex, tier: bestTier(choices), choices };
 }
 
 function boonsFor(
@@ -360,7 +408,29 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
   }
   b.offers.shift();
   b.votives.push(votiveId);
-  grantCandles(run, meta.entityId, DELVE_VOTIVES[votiveId].special?.candles ?? 0);
+  const picked = DELVE_VOTIVES[votiveId].special ?? {};
+  // Recompute first so the Candle cap and Fate's Ledger read the new card.
+  b.special = sumBoonSpecial(b);
+  grantCandles(run, meta.entityId, picked.candles ?? 0);
+  if (picked.rerolls) b.rerolls += Math.round(picked.rerolls);
+  if (picked.nextOfferSmall)
+    b.smallOffers = (b.smallOffers ?? 0) + Math.round(picked.nextOfferSmall);
+  if (b.special.ledger && isTierAtLeast(votiveId, 'b')) {
+    b.luckEarned = (b.luckEarned ?? 0) + Math.round(b.special.ledger);
+  }
+  // Votive Hoard: a random B tier card of the leading Vow, lit at once.
+  for (let i = 0; i < Math.round(picked.hoard ?? 0); i++) {
+    const vow = leadingVow(b.votives);
+    const pool = Object.values(DELVE_VOTIVES).filter(
+      (def) => def.tier === 'b' && def.vow === vow && !def.special?.hoard,
+    );
+    if (pool.length === 0) break;
+    const seed = votiveDrawSeed(run.seed, delveMemberSlot(run, meta.entityId), b.draws);
+    b.draws += 1;
+    const gift = pool[seed % pool.length];
+    b.votives.push(gift.id);
+    grantCandles(run, meta.entityId, gift.special?.candles ?? 0);
+  }
   // Resonance stacks too: one more per three Votives of a Vow.
   const woke = missingResonance(b.votives, b.resonance);
   for (const vow of woke) {
@@ -369,6 +439,7 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
     deedsMod.onDescentResonanceForDeeds(ctx, meta);
   }
   b.special = sumBoonSpecial(b);
+  syncCandleMirror(run, meta.entityId);
   b.rev += 1;
   refreshDelveStats(ctx, meta);
   for (const member of members) {
@@ -399,16 +470,13 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
   // The redraw never repeats the cards it replaces.
   const held = b.offers.shift() as DelveVotiveOffer;
   const fresh = drawVotiveChoices({
-    seed: votiveDrawSeed(run.seed, delveMemberSlot(run, meta.entityId), b.draws),
-    cls: meta.cls,
-    role: meta.talentMods.role,
-    tier: held.tier,
-    owned: b.votives,
+    ...drawInput(run, meta.entityId, meta, b),
+    cards: held.choices.length,
     exclude: held.choices,
-    unlocks: delveUnlocksForMeta(meta),
   });
   b.draws += 1;
-  b.offers.unshift({ ...held, choices: fresh.length > 0 ? fresh : held.choices });
+  const choices = fresh.length > 0 ? fresh : held.choices;
+  b.offers.unshift({ ...held, tier: bestTier(choices), choices });
   b.rev += 1;
   ctx.emit({
     type: 'delveVotiveOffer',
@@ -421,10 +489,28 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
 
 // ----- candles -----------------------------------------------------------------
 
+/** The most Candles a player can hold (Twin Wicks raises it). */
+export function delveCandleCap(run: VotiveHost, pid: number): number {
+  return DESCENT_TUNING.maxCandles + Math.round(run.boons[pid]?.special.candleCap ?? 0);
+}
+
 export function grantCandles(run: VotiveHost, pid: number, n: number): void {
   if (n <= 0) return;
   const have = run.candles[pid] ?? DESCENT_TUNING.startingCandles;
-  run.candles[pid] = Math.min(DESCENT_TUNING.maxCandles, have + n);
+  run.candles[pid] = Math.min(delveCandleCap(run, pid), have + n);
+  syncCandleMirror(run, pid);
+}
+
+/** Mirror a player's Candles onto their boon state (Undying Ember's stat fold
+ * reads it) and rebuild their modifiers when it changed. */
+export function syncCandleMirror(run: VotiveHost, pid: number): void {
+  const b = run.boons[pid];
+  if (!b) return;
+  const fx = votiveRuntime(b);
+  const now = run.candles[pid] ?? 0;
+  if (fx.candles === now) return;
+  fx.candles = now;
+  if (b.special.perCandleHp) b.rev += 1;
 }
 
 /**
@@ -437,6 +523,7 @@ export function spendDelveCandle(ctx: SimContext, run: DelveRun, pid: number): b
   if (have <= 0) return false;
   run.candles[pid] = have - 1;
   run.candlesSpent[pid] = (run.candlesSpent[pid] ?? 0) + 1;
+  syncCandleMirror(run, pid);
   for (const member of runMembers(ctx, run)) {
     ctx.emit({ type: 'delveCandleSpent', candlesLeft: have - 1, playerId: pid, pid: member });
   }
@@ -445,7 +532,7 @@ export function spendDelveCandle(ctx: SimContext, run: DelveRun, pid: number): b
 
 /** Health and mana fraction a Candle respawn returns with. */
 export function delveRespawnPct(meta: PlayerMeta): number {
-  return meta.delveBoons?.special.fullRespawn ? 1 : DESCENT_TUNING.respawnPct;
+  return votiveRespawnPct(meta.delveBoons);
 }
 
 // ----- the shrine --------------------------------------------------------------
@@ -492,6 +579,17 @@ export function delveShrineChoose(ctx: SimContext, choiceId: string, pid?: numbe
       if (e.resourceType === 'mana') e.resource = e.maxResource;
     }
     if ((run.candles[meta.entityId] ?? 0) <= 0) run.candles[meta.entityId] = 1;
+    syncCandleMirror(run, meta.entityId);
+    // Wishing Well and Shrine Blessing.
+    if (b.special.restLuck) {
+      b.luckEarned = (b.luckEarned ?? 0) + Math.round(b.special.restLuck);
+      b.rev += 1;
+      refreshDelveStats(ctx, meta);
+    }
+    for (let i = 0; i < Math.round(b.special.restOffer ?? 0); i++) {
+      const floorIndex = ctx.delveRunForPlayer(meta.entityId)?.floorIndex ?? 0;
+      queueVotiveOffer(ctx, run, meta.entityId, floorIndex, 'b');
+    }
   } else {
     const omen = DELVE_OMENS[choiceId];
     if (!omen) return;
@@ -553,8 +651,14 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     let xp = 0;
     let copper = 0;
     let eliteMarks = 0;
+    const boons = run.boons[pid];
+    const fxr = boons
+      ? onVotiveFloorCleared(ctx, e, boons, fight, floor.kind === 'elite')
+      : { xpMult: 1, copperMult: 1, extraEliteMarks: 0, candles: 0 };
+    if (fxr.candles > 0) grantCandles(run, pid, fxr.candles);
+    if (boons) refreshDelveStats(ctx, meta);
     if (fight) {
-      xp = Math.round(repeatXp * DESCENT_TUNING.floorXpPct);
+      xp = Math.round(repeatXp * DESCENT_TUNING.floorXpPct * fxr.xpMult);
       const rng = new Rng(
         (run.seed ^
           FLOOR_COPPER_SALT ^
@@ -562,12 +666,14 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
           delveMemberSlot(run, pid)) >>>
           0,
       );
-      copper = Math.round(rng.int(copperMin, copperMax) * DESCENT_TUNING.floorCopperPct);
+      copper = Math.round(
+        rng.int(copperMin, copperMax) * DESCENT_TUNING.floorCopperPct * fxr.copperMult,
+      );
       if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
       meta.copper += copper;
       restorePct(e, pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0));
       if (floor.kind === 'elite') {
-        eliteMarks = (DESCENT_TUNING.eliteMarks[run.tierId] ?? 1) * doubled;
+        eliteMarks = (DESCENT_TUNING.eliteMarks[run.tierId] ?? 1) * doubled + fxr.extraEliteMarks;
         run.eliteMarks[pid] = (run.eliteMarks[pid] ?? 0) + eliteMarks;
         if (floor.eliteMobId) deedsMod.onDescentEliteClearedForDeeds(ctx, meta, floor.eliteMobId);
       }
@@ -607,9 +713,11 @@ export function wakeDelveAffixes(ctx: SimContext, run: DelveRun, floorsCleared: 
 export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
   const floor = currentDelveFloor(run);
   if (!floor) return;
-  for (const b of Object.values(run.boons)) {
+  for (const [pid, b] of Object.entries(run.boons)) {
     b.shrineUsed = false;
     b.shrine = null;
+    const e = ctx.entities.get(Number(pid));
+    if (e) onVotiveFloorEntered(ctx, e, b);
   }
   for (const pid of runMembers(ctx, run)) {
     ctx.emit({
@@ -720,6 +828,8 @@ export type DescentWire = Pick<
   | 'shrine'
   | 'shrineUsed'
   | 'eliteMarks'
+  | 'luck'
+  | 'luckFloors'
 >;
 
 export function descentWire(ctx: SimContext, run: DelveRun, pid: number): DescentWire {
@@ -751,6 +861,8 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     shrine: b?.shrine ? [...b.shrine] : null,
     shrineUsed: b?.shrineUsed ?? false,
     eliteMarks: run.eliteMarks[pid] ?? 0,
+    luck: b ? descentLuck(b) : 1,
+    luckFloors: b ? votiveRuntime(b).floorsCleared : 0,
   };
 }
 

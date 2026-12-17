@@ -14990,12 +14990,16 @@ export const ja_JP: EnTranslations = {
       "abandonConfirm": "放棄",
       "abandonCancel": "続ける",
       "pickTitle": "奉灯を灯す",
-      "pickTier": "{tier}の奉灯",
+      "pickLuck": "Luck {luck}. Best card in this offer: tier {tier}.",
+      "cardChip": "{tier} · {vow}",
+      "luckLine": "Luck {luck}",
+      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "oddsEntry": "{tier} {pct}",
       "pickPending": "残りの選択肢：あと{count}件",
       "rekindle": "灯し直す",
       "later": "後で決める",
       "rekindleAria": "灯し直す：この3つの奉灯を新しい3つと入れ替える（この降下で残り{count}回）",
-      "cardAria": "{name}、{tier}・{vow}の奉灯：{description}",
+      "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
       "shrineTitle": "路傍の祠",
       "shrineSub": "休息するか、より豊かな報酬のために凶兆を受けるか。",
       "shrineCardAria": "{name}：{description}",
@@ -15006,12 +15010,15 @@ export const ja_JP: EnTranslations = {
       "vow": {
         "ember": "熾火",
         "ward": "護り",
-        "grace": "恩寵"
+        "grace": "恩寵",
+        "fortune": "Fortune"
       },
       "tier": {
-        "tallow": "獣脂",
-        "beeswax": "蜜蝋",
-        "hallowed": "聖別"
+        "d": "D",
+        "c": "C",
+        "b": "B",
+        "a": "A",
+        "s": "S"
       },
       "banner": {
         "floor": "第{current}階層：{kind}",
@@ -15047,92 +15054,660 @@ export const ja_JP: EnTranslations = {
       },
       "votive": {
         "vot_whetted_wick": {
-          "name": "研がれた芯",
-          "desc": "物理アビリティのダメージが6%増える。"
+          "name": "Whetted Wick",
+          "desc": "Your physical abilities deal 6% more damage."
         },
         "vot_kindled_verse": {
-          "name": "灯る詩句",
-          "desc": "呪文のダメージが6%増える。"
+          "name": "Kindled Verse",
+          "desc": "Your spells deal 6% more damage."
         },
         "vot_keen_flame": {
-          "name": "鋭き炎",
-          "desc": "クリティカル率が3%上がる。"
+          "name": "Keen Flame",
+          "desc": "Gain 3% critical strike chance."
         },
         "vot_bright_brand": {
-          "name": "輝く烙印",
-          "desc": "物理アビリティのダメージが10%増え、クリティカル率が2%上がる。"
+          "name": "Bright Brand",
+          "desc": "Your physical abilities deal 10% more damage, and you gain 2% critical strike chance."
         },
         "vot_bright_psalm": {
-          "name": "輝ける詩篇",
-          "desc": "呪文のダメージが10%増え、クリティカル率が2%上がる。"
+          "name": "Bright Psalm",
+          "desc": "Your spells deal 10% more damage, and you gain 2% critical strike chance."
         },
         "vot_searing_wick": {
-          "name": "灼ける芯",
-          "desc": "クリティカルのダメージが通常命中の15%分上乗せされる：攻撃とアビリティは200%から215%に、呪文は150%から165%になる。"
+          "name": "Searing Wick",
+          "desc": "Your critical strikes deal an extra 15% of a normal hit: from 200% to 215% for attacks and abilities, and from 150% to 165% for spells."
         },
         "vot_pyre_heart": {
-          "name": "葬火の心臓",
-          "desc": "アビリティと呪文のダメージが12%増える。"
+          "name": "Pyre Heart",
+          "desc": "Your abilities and spells deal 12% more damage."
         },
         "vot_ember_tithe": {
-          "name": "熾火の献納",
-          "desc": "降下中、あなたとペットが敵に与えたダメージの6%分、体力が回復する。"
+          "name": "Ember Tithe",
+          "desc": "Heal for 6% of the damage you and your pet deal to enemies in the descent."
         },
         "vot_tallow_skin": {
-          "name": "獣脂の肌",
-          "desc": "最大体力が6%増える。"
+          "name": "Tallow Skin",
+          "desc": "Gain 6% maximum health."
         },
         "vot_iron_wick": {
-          "name": "鉄の芯",
-          "desc": "アーマーが12%増える。"
+          "name": "Iron Wick",
+          "desc": "Gain 12% armor."
         },
         "vot_steady_flame": {
-          "name": "揺るがぬ炎",
-          "desc": "回避率が3%上がる。"
+          "name": "Steady Flame",
+          "desc": "Gain 3% dodge chance."
         },
         "vot_warded_vigil": {
-          "name": "護られし夜祷",
-          "desc": "最大体力が10%、アーマーが10%増える。"
+          "name": "Warded Vigil",
+          "desc": "Gain 10% maximum health and 10% armor."
         },
         "vot_spare_candle": {
-          "name": "予備の蝋燭",
-          "desc": "蝋燭を1本得る（最大2本まで持てる）。蝋燭があれば、死んでも再び立ち上がれる。"
+          "name": "Spare Candle",
+          "desc": "Gain a Candle, up to your Candle cap. A Candle lets you rise again after a death."
         },
         "vot_unguttering_flame": {
-          "name": "消えずの炎",
-          "desc": "最大体力が15%増え、回避率が4%上がる。"
+          "name": "Unguttering Flame",
+          "desc": "Gain 15% maximum health and 4% dodge chance."
         },
         "vot_last_light": {
-          "name": "最後の灯",
-          "desc": "蝋燭を1本得て（最大2本）、蝋燭で立ち上がったときに体力とマナが半分ではなく全回復する。"
+          "name": "Last Light",
+          "desc": "Gain a Candle, and rising from a Candle restores your full health and mana instead of half."
         },
         "vot_mending_wax": {
-          "name": "癒しの蝋",
-          "desc": "戦闘階層を制圧すると、最大体力とマナの20%が回復する。"
+          "name": "Mending Wax",
+          "desc": "Clearing a fight floor restores 20% of your maximum health and mana."
         },
         "vot_soft_glow": {
-          "name": "柔らかな灯",
-          "desc": "回復呪文の回復量が8%増える。"
+          "name": "Soft Glow",
+          "desc": "Your healing spells heal for 8% more."
         },
         "vot_gilded_wick": {
-          "name": "金箔の芯",
-          "desc": "この降下を踏破すると、デルヴの刻印を1個追加で得る（1日3回の完全踏破枠の範囲内）。"
+          "name": "Gilded Wick",
+          "desc": "Finish this descent to earn 1 extra Delve Mark (within the daily three full clears)."
         },
         "vot_warm_hands": {
-          "name": "温かな手",
-          "desc": "回復呪文の回復量が15%増え、最大マナが10%増える。"
+          "name": "Warm Hands",
+          "desc": "Your healing spells heal for 15% more, and you gain 10% maximum mana."
         },
         "vot_relit_wick": {
-          "name": "再び灯る芯",
-          "desc": "スタミナが10%増え、戦闘階層を制圧すると最大体力とマナの10%が回復する。"
+          "name": "Relit Wick",
+          "desc": "Gain 10% stamina, and clearing a fight floor restores 10% of your maximum health and mana."
         },
         "vot_sanctified_wax": {
-          "name": "清めの蝋",
-          "desc": "回復呪文の回復量が10%増え、戦闘階層を制圧すると最大体力とマナの35%が回復する。"
+          "name": "Sanctified Wax",
+          "desc": "Your healing spells heal for 10% more, and clearing a fight floor restores 35% of your maximum health and mana."
         },
         "vot_golden_censer": {
-          "name": "黄金の香炉",
-          "desc": "この降下を踏破すると、デルヴの刻印を2個追加で得て（1日3回の完全踏破枠の範囲内）、踏破時の銅貨が2倍になる。"
+          "name": "Golden Censer",
+          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double the copper from the finish."
+        },
+        "vot_pitch_wick": {
+          "name": "Pitch Wick",
+          "desc": "Your damage over time effects deal 8% more damage."
+        },
+        "vot_quickmatch": {
+          "name": "Quickmatch",
+          "desc": "Your auto-attacks are 5% faster."
+        },
+        "vot_fleet_verse": {
+          "name": "Fleet Verse",
+          "desc": "Gain 5% spell haste."
+        },
+        "vot_beast_brand": {
+          "name": "Beast Brand",
+          "desc": "Your pet deals 10% more damage."
+        },
+        "vot_tempered_taper": {
+          "name": "Tempered Taper",
+          "desc": "Gain 5% strength and 5% agility."
+        },
+        "vot_lamp_oil_mind": {
+          "name": "Lamp-Oil Mind",
+          "desc": "Gain 6% intellect."
+        },
+        "vot_first_spark": {
+          "name": "First Spark",
+          "desc": "Your first hit on each enemy deals 25% more damage."
+        },
+        "vot_snuffers_mercy": {
+          "name": "Snuffer's Mercy",
+          "desc": "Deal 15% more damage to enemies below 30% health."
+        },
+        "vot_cinder_step": {
+          "name": "Cinder Step",
+          "desc": "Killing an enemy grants 20% movement speed for 6 sec."
+        },
+        "vot_sparkcatch": {
+          "name": "Sparkcatch",
+          "desc": "Your critical strikes leave a burn that deals 10% of the hit over 4 sec."
+        },
+        "vot_twin_swing": {
+          "name": "Twin Swing",
+          "desc": "Your auto-attacks have an 8% chance to swing again."
+        },
+        "vot_smoldering_hex": {
+          "name": "Smoldering Hex",
+          "desc": "Your damage over time effects deal 12% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_wildfire_wax": {
+          "name": "Wildfire Wax",
+          "desc": "When an enemy dies with your damage over time effect on it, the effect jumps to the nearest enemy within 8 yards."
+        },
+        "vot_packfire": {
+          "name": "Packfire",
+          "desc": "Your pet deals 15% more damage, and you deal 4% more damage."
+        },
+        "vot_rising_heat": {
+          "name": "Rising Heat",
+          "desc": "Each kill on a floor grants 2% more damage, up to 5 stacks. The stacks clear when you leave the floor."
+        },
+        "vot_molten_edge": {
+          "name": "Molten Edge",
+          "desc": "Your physical critical strikes deal an extra 20% of a normal hit."
+        },
+        "vot_white_psalm": {
+          "name": "White Psalm",
+          "desc": "Your spell critical strikes deal an extra 20% of a normal hit."
+        },
+        "vot_elites_bane": {
+          "name": "Elite's Bane",
+          "desc": "Deal 15% more damage to elites and bosses."
+        },
+        "vot_spark_cascade": {
+          "name": "Spark Cascade",
+          "desc": "Each critical strike cuts your active cooldowns by 1 sec, at most once per second."
+        },
+        "vot_ember_chain": {
+          "name": "Ember Chain",
+          "desc": "Your direct damage spells arc to one more enemy within 6 yards for 25% of the damage."
+        },
+        "vot_conflagration": {
+          "name": "Conflagration",
+          "desc": "Enemies you kill explode, dealing 20% of their maximum health as fire damage to enemies within 6 yards."
+        },
+        "vot_living_pyre": {
+          "name": "Living Pyre",
+          "desc": "Deal 3% more damage for each Ember Votive you hold, up to 60%."
+        },
+        "vot_bonfire_stance": {
+          "name": "Bonfire Stance",
+          "desc": "After standing still for 2 sec, deal 15% more damage until you move."
+        },
+        "vot_echo_flame": {
+          "name": "Echo Flame",
+          "desc": "Your direct damage has a 10% chance to strike again for 50% of the damage."
+        },
+        "vot_blood_and_wax": {
+          "name": "Blood and Wax",
+          "desc": "Deal 1% more damage for every 2% of health you are missing, up to 20%."
+        },
+        "vot_kindled_pact": {
+          "name": "Kindled Pact",
+          "desc": "Each Ember Resonance stack also makes you deal 4% more damage."
+        },
+        "vot_crown_of_cinders": {
+          "name": "Crown of Cinders",
+          "desc": "Each elite you kill this descent makes you deal 8% more damage for the rest of the run."
+        },
+        "vot_lantern_strike": {
+          "name": "Lantern Strike",
+          "desc": "Every 8 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 3 sec."
+        },
+        "vot_pyrebound": {
+          "name": "Pyrebound",
+          "desc": "Deal 20% more damage, but take 10% more damage."
+        },
+        "vot_inferno_heart": {
+          "name": "Inferno Heart",
+          "desc": "Your abilities and spells cost 15% less and deal 6% more damage."
+        },
+        "vot_whetstone_ash": {
+          "name": "Whetstone Ash",
+          "desc": "Gain 5% attack power."
+        },
+        "vot_inkwax": {
+          "name": "Inkwax",
+          "desc": "Your spells deal 4% more damage, and you gain 2% spell haste."
+        },
+        "vot_ashen_focus": {
+          "name": "Ashen Focus",
+          "desc": "Gain 2% critical strike chance, and your critical strikes deal an extra 5% of a normal hit."
+        },
+        "vot_fuse_wick": {
+          "name": "Fuse Wick",
+          "desc": "Your cooldowns recover 6% faster. More copies multiply, never past twice as fast."
+        },
+        "vot_opening_salvo": {
+          "name": "Opening Salvo",
+          "desc": "Deal 20% more damage to enemies at full health."
+        },
+        "vot_festering_mark": {
+          "name": "Festering Mark",
+          "desc": "Deal 8% more damage to enemies carrying your damage over time effect."
+        },
+        "vot_ember_debt": {
+          "name": "Ember Debt",
+          "desc": "Each Candle you spend this descent makes you deal 6% more damage for the rest of the run."
+        },
+        "vot_depthfire": {
+          "name": "Depthfire",
+          "desc": "Deal 1% more damage for every floor cleared this descent, Endless floors included."
+        },
+        "vot_abyss_eater": {
+          "name": "Abyss Eater",
+          "desc": "Deal 6% more damage for each stack of Abyssal Pressure on the floor."
+        },
+        "vot_wickstorm": {
+          "name": "Wickstorm",
+          "desc": "Every 4th ability or spell you cast deals double damage."
+        },
+        "vot_waxen_hide": {
+          "name": "Waxen Hide",
+          "desc": "Gain 8% stamina."
+        },
+        "vot_thick_tallow": {
+          "name": "Thick Tallow",
+          "desc": "Gain 8% armor and 2% dodge chance."
+        },
+        "vot_steady_hands": {
+          "name": "Steady Hands",
+          "desc": "Damage pushes your casts back 50% less. More copies multiply."
+        },
+        "vot_bulwark_taper": {
+          "name": "Bulwark Taper",
+          "desc": "Your absorb shields are 10% stronger."
+        },
+        "vot_ironwax_grip": {
+          "name": "Ironwax Grip",
+          "desc": "Gain 4% strength and 6% armor."
+        },
+        "vot_hearthwatch": {
+          "name": "Hearthwatch",
+          "desc": "Out of combat in the descent, regain 2% of your maximum health every second."
+        },
+        "vot_pilot_light": {
+          "name": "Pilot Light",
+          "desc": "Entering a floor grants a shield that absorbs 8% of your maximum health for 10 sec."
+        },
+        "vot_tallow_guard": {
+          "name": "Tallow Guard",
+          "desc": "The first hit each enemy lands on you deals 30% less damage."
+        },
+        "vot_cold_wax": {
+          "name": "Cold Wax",
+          "desc": "Slows and roots on you last 25% shorter."
+        },
+        "vot_sentinel_wick": {
+          "name": "Sentinel Wick",
+          "desc": "Gain 5% maximum health, and you generate 20% more threat."
+        },
+        "vot_hardening_shell": {
+          "name": "Hardening Shell",
+          "desc": "Below 50% health, gain 15% armor and 3% dodge chance."
+        },
+        "vot_guttering_guard": {
+          "name": "Guttering Guard",
+          "desc": "Once per floor, a hit that drops you below 25% health grants a shield that absorbs 20% of your maximum health for 6 sec."
+        },
+        "vot_thornwick": {
+          "name": "Thornwick",
+          "desc": "Enemies that strike you in melee take 6% of that damage back as fire damage."
+        },
+        "vot_candlemaker": {
+          "name": "Candlemaker",
+          "desc": "Clearing a floor without dying on it has a 25% chance to give you a Candle."
+        },
+        "vot_unbowed": {
+          "name": "Unbowed",
+          "desc": "Stuns, fears and incapacitates on you last 25% shorter."
+        },
+        "vot_ash_ward": {
+          "name": "Ash Ward",
+          "desc": "Your absorb shields are 15% stronger, and you gain 6% maximum health."
+        },
+        "vot_sealed_flame": {
+          "name": "Sealed Flame",
+          "desc": "Take 20% less damage from area effects."
+        },
+        "vot_long_vigil": {
+          "name": "Long Vigil",
+          "desc": "Every 5 sec in combat, take 1% less damage, up to 8%. Leaving combat resets it."
+        },
+        "vot_light_feet": {
+          "name": "Light Feet",
+          "desc": "Dodging or parrying an attack heals you for 3% of your maximum health."
+        },
+        "vot_last_gasp": {
+          "name": "Last Gasp",
+          "desc": "Below 35% health, regain 2% of your maximum health every second."
+        },
+        "vot_unbroken_vigil": {
+          "name": "Unbroken Vigil",
+          "desc": "Take 10% less damage from every source. More copies multiply."
+        },
+        "vot_martyrs_candle": {
+          "name": "Martyr's Candle",
+          "desc": "Once per descent, a killing blow while you have no Candles leaves you at 1 health and immune to damage for 2 sec."
+        },
+        "vot_twin_wicks": {
+          "name": "Twin Wicks",
+          "desc": "You can hold one more Candle, and you gain a Candle now."
+        },
+        "vot_phoenix_rise": {
+          "name": "Phoenix Rise",
+          "desc": "Rising from a Candle happens where you fell, with 3 sec of immunity to damage."
+        },
+        "vot_bastion_flame": {
+          "name": "Bastion Flame",
+          "desc": "Gain 20% maximum health, but deal 5% less damage."
+        },
+        "vot_ironheart_pact": {
+          "name": "Ironheart Pact",
+          "desc": "Each Ward Resonance stack also makes you take 4% less damage."
+        },
+        "vot_renewing_bulwark": {
+          "name": "Renewing Bulwark",
+          "desc": "Every 15 sec, gain a shield that absorbs 6% of your maximum health."
+        },
+        "vot_vengeful_ward": {
+          "name": "Vengeful Ward",
+          "desc": "A hit that takes more than 15% of your maximum health deals half of that damage back to the attacker."
+        },
+        "vot_hallowed_bulwark": {
+          "name": "Hallowed Bulwark",
+          "desc": "Gain 12% maximum health, 15% armor and 4% dodge chance."
+        },
+        "vot_undying_ember": {
+          "name": "Undying Ember",
+          "desc": "Each Candle you hold grants 8% maximum health and 3% more damage."
+        },
+        "vot_tallow_pane": {
+          "name": "Tallow Pane",
+          "desc": "Gain 5% maximum health and 4% armor."
+        },
+        "vot_deep_breath": {
+          "name": "Deep Breath",
+          "desc": "Rising from a Candle restores 15% more health and mana."
+        },
+        "vot_pressure_seal": {
+          "name": "Pressure Seal",
+          "desc": "Abyssal Pressure's extra enemy damage is 25% weaker against you."
+        },
+        "vot_stoneset": {
+          "name": "Stoneset",
+          "desc": "Gain 12% armor and 6% maximum health."
+        },
+        "vot_bracing_wick": {
+          "name": "Bracing Wick",
+          "desc": "After rising from a Candle, take 50% less damage for 8 sec. More copies add 4 sec each."
+        },
+        "vot_iron_lung": {
+          "name": "Iron Lung",
+          "desc": "Affix and hazard damage, such as Bad Air and Blackwater, hurts you 35% less."
+        },
+        "vot_second_skin": {
+          "name": "Second Skin",
+          "desc": "Each floor you clear grants 1% maximum health for the rest of the run."
+        },
+        "vot_wardens_oath": {
+          "name": "Warden's Oath",
+          "desc": "Gain 20% maximum health, and you generate 30% more threat."
+        },
+        "vot_depthbound_ward": {
+          "name": "Depthbound Ward",
+          "desc": "Take 0.5% less damage for every floor cleared this descent, up to 15%."
+        },
+        "vot_everwick": {
+          "name": "Everwick",
+          "desc": "Gain a Candle now, and every 5th floor you clear gives you another."
+        },
+        "vot_quiet_breath": {
+          "name": "Quiet Breath",
+          "desc": "Your mana regeneration is 20% faster."
+        },
+        "vot_kind_ember": {
+          "name": "Kind Ember",
+          "desc": "Your heal over time effects heal for 10% more."
+        },
+        "vot_copper_wick": {
+          "name": "Copper Wick",
+          "desc": "Fight floors bank 50% more copper."
+        },
+        "vot_scholars_taper": {
+          "name": "Scholar's Taper",
+          "desc": "Fight floors bank 25% more experience."
+        },
+        "vot_lucky_drip": {
+          "name": "Lucky Drip",
+          "desc": "Ordinary enemies you kill have a 10% chance to drop extra copper."
+        },
+        "vot_mending_breath": {
+          "name": "Mending Breath",
+          "desc": "Killing an enemy restores 3% of your maximum health and mana."
+        },
+        "vot_gentle_light": {
+          "name": "Gentle Light",
+          "desc": "Your critical heals heal for an extra 20% of a normal heal."
+        },
+        "vot_wellspring": {
+          "name": "Wellspring",
+          "desc": "Clearing a floor cuts all your cooldowns by 30 sec."
+        },
+        "vot_lamplighters_purse": {
+          "name": "Lamplighter's Purse",
+          "desc": "The elite floor banks 1 extra Delve Mark for the finish."
+        },
+        "vot_fortunes_wick": {
+          "name": "Fortune's Wick",
+          "desc": "Every later Votive offer shows one more card, up to 6."
+        },
+        "vot_overflow": {
+          "name": "Overflow",
+          "desc": "Overhealing on yourself becomes a shield, up to 10% of your maximum health."
+        },
+        "vot_rekindler": {
+          "name": "Rekindler",
+          "desc": "Gain one more Rekindle this descent."
+        },
+        "vot_tidewax": {
+          "name": "Tidewax",
+          "desc": "Gain 10% maximum mana, and your mana regeneration is 25% faster."
+        },
+        "vot_shrine_blessing": {
+          "name": "Shrine Blessing",
+          "desc": "Resting at the shrine also gives you a B tier Votive offer."
+        },
+        "vot_golden_hour": {
+          "name": "Golden Hour",
+          "desc": "Finish this descent for 50% more clear experience and 1 extra Delve Mark (within the daily three full clears)."
+        },
+        "vot_endless_wick": {
+          "name": "Endless Wick",
+          "desc": "Clearing a fight floor restores 50% of your maximum health and mana."
+        },
+        "vot_votive_hoard": {
+          "name": "Votive Hoard",
+          "desc": "Gain a random B tier Votive of your leading Vow right away."
+        },
+        "vot_strong_brew": {
+          "name": "Strong Brew",
+          "desc": "Potions, food and bandages heal you for 50% more in the descent."
+        },
+        "vot_grace_ascendant": {
+          "name": "Grace Ascendant",
+          "desc": "For each Grace Votive you hold, heal for 3% more (up to 60%) and deal 2% more damage (up to 40%)."
+        },
+        "vot_radiant_overflow": {
+          "name": "Radiant Overflow",
+          "desc": "5% of the healing you do also strikes the nearest enemy as holy damage."
+        },
+        "vot_four_leaf_taper": {
+          "name": "Four-Leaf Taper",
+          "desc": "Gain 1 Luck."
+        },
+        "vot_penny_wick": {
+          "name": "Penny Wick",
+          "desc": "Gain 1 Luck, and fight floors bank 10% more copper."
+        },
+        "vot_rabbits_tallow": {
+          "name": "Rabbit's Tallow",
+          "desc": "Gain 1 Luck and 2% dodge chance."
+        },
+        "vot_loaded_wick": {
+          "name": "Loaded Wick",
+          "desc": "Gain 2 Luck, but your next Votive offer shows only 2 cards."
+        },
+        "vot_lucky_match": {
+          "name": "Lucky Match",
+          "desc": "Gain 2 Luck."
+        },
+        "vot_coin_toss": {
+          "name": "Coin Toss",
+          "desc": "Each floor you clear has a 50% chance to give you 1 Luck."
+        },
+        "vot_charmed_wax": {
+          "name": "Charmed Wax",
+          "desc": "Gain 1 Luck, and 1% critical strike chance for every 3 Luck you have."
+        },
+        "vot_second_glance": {
+          "name": "Second Glance",
+          "desc": "Gain 1 Luck and one more Rekindle this descent."
+        },
+        "vot_gamblers_taper": {
+          "name": "Gambler's Taper",
+          "desc": "Gain 3 Luck, but take 5% more damage."
+        },
+        "vot_horseshoe_wick": {
+          "name": "Horseshoe Wick",
+          "desc": "Gain 3 Luck."
+        },
+        "vot_fortunes_favor": {
+          "name": "Fortune's Favor",
+          "desc": "Deal 1% more damage for every point of Luck you have."
+        },
+        "vot_charmed_hide": {
+          "name": "Charmed Hide",
+          "desc": "Take 0.5% less damage for every point of Luck you have, up to 20%."
+        },
+        "vot_wishing_well": {
+          "name": "Wishing Well",
+          "desc": "Resting at the shrine gives you 2 Luck."
+        },
+        "vot_snake_eyes": {
+          "name": "Snake Eyes",
+          "desc": "Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card."
+        },
+        "vot_jackpot": {
+          "name": "Jackpot",
+          "desc": "One card in every Votive offer rolls its tier twice and keeps the better."
+        },
+        "vot_golden_thread": {
+          "name": "Golden Thread",
+          "desc": "Gain 5 Luck."
+        },
+        "vot_fates_ledger": {
+          "name": "Fate's Ledger",
+          "desc": "Each B tier or better Votive you pick gives you 1 Luck."
+        },
+        "vot_ladys_grace": {
+          "name": "Lady's Grace",
+          "desc": "Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have."
+        },
+        "vot_fortunes_crown": {
+          "name": "Fortune's Crown",
+          "desc": "Your Luck counts double. Each more copy adds another multiple."
+        },
+        "vot_wheel_of_fate": {
+          "name": "Wheel of Fate",
+          "desc": "Gain 3 Luck, and one card in every Votive offer is A tier or better."
+        },
+        "vot_quickflame": {
+          "name": "Quickflame",
+          "desc": "Gain 3% movement speed, and deal 2% more damage."
+        },
+        "vot_running_ember": {
+          "name": "Running Ember",
+          "desc": "Gain 4% movement speed and 3% critical strike chance."
+        },
+        "vot_momentum_wick": {
+          "name": "Momentum Wick",
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have."
+        },
+        "vot_comet_trail": {
+          "name": "Comet Trail",
+          "desc": "Gain 8% movement speed, and deal 15% more damage while moving."
+        },
+        "vot_blazing_path": {
+          "name": "Blazing Path",
+          "desc": "Gain 10% movement speed. While you move, you leave a fire trail that burns nearby enemies for 10% of your attack power or intellect every second."
+        },
+        "vot_fleet_foot": {
+          "name": "Fleet Foot",
+          "desc": "Gain 3% movement speed and 2% dodge chance."
+        },
+        "vot_slipstream": {
+          "name": "Slipstream",
+          "desc": "Gain 4% movement speed, and slows and roots on you last 20% shorter."
+        },
+        "vot_untouchable_wax": {
+          "name": "Untouchable Wax",
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have."
+        },
+        "vot_wind_ward": {
+          "name": "Wind Ward",
+          "desc": "Gain 8% movement speed. Taking a hit breaks slows and roots on you, at most every 10 sec."
+        },
+        "vot_flicker": {
+          "name": "Flicker",
+          "desc": "Gain 10% movement speed, and take 15% less damage while moving."
+        },
+        "vot_light_step": {
+          "name": "Light Step",
+          "desc": "Gain 3% movement speed, and your mana regeneration is 10% faster."
+        },
+        "vot_pilgrims_pace": {
+          "name": "Pilgrim's Pace",
+          "desc": "Gain 4% movement speed, and 15% more out of combat in the descent."
+        },
+        "vot_runners_breath": {
+          "name": "Runner's Breath",
+          "desc": "Gain 5% movement speed, and regain 0.5% of your maximum health every second while moving."
+        },
+        "vot_swiftwater": {
+          "name": "Swiftwater",
+          "desc": "Gain 7% movement speed, and clearing a fight floor restores 15% of your maximum health and mana."
+        },
+        "vot_wayfarers_grace": {
+          "name": "Wayfarer's Grace",
+          "desc": "Gain 10% movement speed, and every 100 yards you travel restores 5% of your maximum health and mana."
+        },
+        "vot_lucky_stride": {
+          "name": "Lucky Stride",
+          "desc": "Gain 2% movement speed and 1 Luck."
+        },
+        "vot_quicksilver_coin": {
+          "name": "Quicksilver Coin",
+          "desc": "Gain 4% movement speed and 1 Luck."
+        },
+        "vot_fortune_runner": {
+          "name": "Fortune Runner",
+          "desc": "Gain 1% movement speed for every 2 Luck you have, up to 15%."
+        },
+        "vot_rabbits_foot": {
+          "name": "Rabbit's Foot",
+          "desc": "Gain 6% movement speed and 3 Luck."
+        },
+        "vot_gilded_wings": {
+          "name": "Gilded Wings",
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have."
+        },
+        "vot_drifting_wick": {
+          "name": "Drifting Wick",
+          "desc": "Gain 5% movement speed and a charge that lets one cast or channel finish while you move, recharging every 12 sec. More copies add a charge and recharge 2 sec faster each, down to 6 sec."
+        },
+        "vot_walking_flame": {
+          "name": "Walking Flame",
+          "desc": "Gain 5% movement speed, and every cast and channel finishes while you move."
         }
       },
       "resonance": {
@@ -15147,6 +15722,10 @@ export const ja_JP: EnTranslations = {
         "grace": {
           "name": "恩寵の共鳴",
           "desc": "回復呪文の回復量が5%増え、戦闘階層を制圧すると最大体力とマナの25%が回復する。"
+        },
+        "fortune": {
+          "name": "Fortune Resonance",
+          "desc": "Gain 2 Luck."
         }
       },
       "omen": {
@@ -15178,11 +15757,11 @@ export const ja_JP: EnTranslations = {
         },
         "candlewatch": {
           "name": "灯火の夜番",
-          "desc": "降下を5回踏破する：毎回の降下を獣脂の奉灯の選択から始める。"
+          "desc": "Finish 5 descents: begin every descent with a Votive offer."
         },
         "hallowed_ground": {
           "name": "聖別の地",
-          "desc": "ヒロイックの降下を踏破する：熾火の献納と最後の灯が聖別の奉灯に加わる。"
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool."
         }
       },
       "shrineName": "路傍の祠"

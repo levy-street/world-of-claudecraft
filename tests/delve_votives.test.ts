@@ -29,7 +29,7 @@ import type { DelveVotiveTier, PlayerClass } from '../src/sim/types';
 import { tOptional } from '../src/ui/i18n';
 
 const ALL_CLASSES = Object.keys(CLASSES) as PlayerClass[];
-const TIERS: DelveVotiveTier[] = ['tallow', 'beeswax', 'hallowed'];
+const TIERS: DelveVotiveTier[] = ['d', 'c', 'b', 'a', 's'];
 
 describe('the Votive catalog', () => {
   it('keys every record by its own id', () => {
@@ -72,7 +72,16 @@ describe('the Votive catalog', () => {
     for (const cls of ALL_CLASSES) {
       for (const tier of TIERS) {
         for (let seed = 1; seed <= 20; seed++) {
-          const cards = drawVotiveChoices({ seed, cls, role: null, tier, owned: [], unlocks: [] });
+          const cards = drawVotiveChoices({
+            seed,
+            cls,
+            role: null,
+            forceTier: tier,
+            luck: 1,
+            floorsCleared: 0,
+            owned: [],
+            unlocks: [],
+          });
           expect(cards.length, `${cls} ${tier}`).toBe(3);
           expect(new Set(cards).size).toBe(3);
           for (const id of cards) expect(votiveEligible(id, cls, null, [])).toBe(true);
@@ -128,7 +137,9 @@ describe('the offer core', () => {
     const input = {
       cls: 'mage' as const,
       role: null,
-      tier: 'beeswax' as const,
+      forceTier: 'c' as const,
+      luck: 1,
+      floorsCleared: 0,
       owned: [],
       unlocks: [],
     };
@@ -149,7 +160,9 @@ describe('the offer core', () => {
         seed,
         cls: 'warrior',
         role: null,
-        tier: 'tallow',
+        forceTier: 'd',
+        luck: 1,
+        floorsCleared: 0,
         owned,
         unlocks: [],
       });
@@ -186,7 +199,7 @@ describe('the offer core', () => {
       votives: ['vot_tallow_skin', 'vot_whetted_wick'],
       resonance: [],
       omen: 'omen_thin_blood',
-    });
+    } as any);
     expect(folded.stats.maxHpPct).toBeCloseTo(0.02 + 0.06 - 0.15);
     expect(folded.global.meleeDmgPct).toBeCloseTo(0.11);
     expect(base.stats.maxHpPct).toBe(0.02);

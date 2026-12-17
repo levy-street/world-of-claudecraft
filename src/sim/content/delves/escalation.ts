@@ -4,7 +4,7 @@
 // src/sim/delves/descent.ts are the code that reads these tables.
 // ---------------------------------------------------------------------------
 
-import type { DelveFloorKind, DelveVotiveTier } from '../../types';
+import type { DelveFloorKind } from '../../types';
 
 /**
  * Floors per starting tier. Both delves share the shape: two warm-up fights, an
@@ -54,10 +54,3 @@ export const DESCENT_TUNING = {
   /** Votive offers a player who joins mid-run receives at once (catch-up). */
   maxCatchUpOffers: 2,
 };
-
-/** The Votive tier a floor's offer draws from: depth unlocks stronger tiers. */
-export function delveVotiveTierForFloor(floorIndex: number): DelveVotiveTier {
-  if (floorIndex < 2) return 'tallow';
-  if (floorIndex < 4) return 'beeswax';
-  return 'hallowed';
-}

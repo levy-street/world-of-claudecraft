@@ -99,6 +99,9 @@ export interface RiftDescentView {
    * Pressure stacks on it. Optional so older fixtures and mirrors stay valid. */
   endless?: number | null;
   pressure?: number;
+  /** Descent Luck and floors cleared (the Votive rarity roll's levers). */
+  luck?: number;
+  luckFloors?: number;
 }
 
 /** A live lethal boss death zone on the current rift boss floor. Players inside

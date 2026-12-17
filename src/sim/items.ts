@@ -1,6 +1,7 @@
 import { endPlayDead } from './combat/hunter_play_dead';
 import { GOURDLIGHT_BROOM_ID } from './content/gourdlight_eve';
 import { MEMBERSHIP_TOKEN_ID } from './content/membership';
+import { votiveConsumableHealMult } from './delves/votive_effects';
 import { gliderActionsLocked } from './glider_action_lock';
 import { membershipWeaponShape } from './membership_weapon';
 import { shadowActionsLocked } from './shadow_action_lock';
@@ -1269,7 +1270,9 @@ export function useItem(
     let potionHeal = 0;
     if (restoresHp) {
       const baseHeal = (def.potionHp ?? 0) + p.maxHp * (def.potionHpPctMax ?? 0);
-      potionHeal = Math.min(Math.round(baseHeal * ctx.healingTakenMult(p)), p.maxHp - p.hp);
+      // Strong Brew (descent Votive) makes potions heal more; 1 everywhere else.
+      const brew = votiveConsumableHealMult(ctx, p, 'potion');
+      potionHeal = Math.min(Math.round(baseHeal * ctx.healingTakenMult(p) * brew), p.maxHp - p.hp);
       p.hp += potionHeal;
     }
     if (restoresMana) {

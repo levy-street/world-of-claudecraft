@@ -39,6 +39,7 @@
 import { shouldFireConsumeTickSfx } from '../consume_sfx';
 import { updateDawnBattleStandards } from '../content/faction_rewards';
 import { TRINKET_AURA } from '../content/trinkets';
+import { votiveConsumableHealMult } from '../delves/votive_effects';
 import { pctValue, recalcPlayerStats } from '../entity';
 import { manaRegenPer2s } from '../mana_regen';
 import { CHEATER_MARK_AURA_ID } from '../moderation';
@@ -181,7 +182,9 @@ export function updateRegen(ctx: SimContext, p: Entity, meta: PlayerMeta): void 
     if (!c) continue;
     let healed = 0;
     if (c.hpPer2s > 0 && p.hp < p.maxHp) {
-      healed = Math.min(Math.round(c.hpPer2s * ctx.healingTakenMult(p)), p.maxHp - p.hp);
+      // Strong Brew (descent Votive) makes food heal more; 1 everywhere else.
+      const brew = votiveConsumableHealMult(ctx, p, 'food');
+      healed = Math.min(Math.round(c.hpPer2s * ctx.healingTakenMult(p) * brew), p.maxHp - p.hp);
       p.hp += healed;
     }
     if (c.manaPer2s > 0 && p.resourceType === 'mana') {

@@ -1,5 +1,6 @@
 import { BENISON_4PC_WHISPER_HEAL_BONUS } from '../content/ignivar_set_bonuses';
 import { courierSummon } from '../courier';
+import { onVotiveCast, votiveCostMult } from '../delves/votive_effects';
 import { gliderActionsLocked } from '../glider_action_lock';
 import { shadowActionsLocked } from '../shadow_action_lock';
 import { BENISON_WHISPER_AURA_ID } from './priest/benison_dawnweave';
@@ -2219,7 +2220,8 @@ function spendAbilityCost(
     return;
   }
   spendRuin(ctx, p, res.def.ruinCost ?? 0);
-  const paidCost = shamanManaCost(ctx, p, res.cost);
+  // Inferno Heart (descent Votive): a cheaper cost, 1 outside a descent.
+  const paidCost = shamanManaCost(ctx, p, Math.round(res.cost * votiveCostMult(meta)));
   spendResource(p, paidCost);
   onShamanManaSpent(ctx, p, paidCost, res.cost > 0);
   noteHunterFocusSpend(ctx, p, meta, res);
@@ -2767,6 +2769,9 @@ function applyAbility(
   // passes nothing). Cleared here so it can never leak into a later cast.
   const castTarget = castTargetId ?? p.castTargetId;
   p.castTargetId = null;
+  // Descent Votives that count casts (Wickstorm) or spend a charge for a cast
+  // finished on the move (Drifting Wick). A no-op outside a descent.
+  onVotiveCast(ctx, p, res.def.id, res.castTime > 0 || !!res.def.channel);
   if (isMassResurrectionAbility(res.def)) {
     if (p.inCombat) {
       ctx.error(p.id, "You can't do that while in combat.");

@@ -25750,7 +25750,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.candlesAlly': '{name}：蝋燭{count}本',
   'delveUi.descent.candlesTip':
     '蝋燭があれば、死んでも階層の入口で再び立ち上がれる。蝋燭が尽きると、次の死でパーティーの降下は終わる。',
-  'delveUi.descent.cardAria': '{name}、{tier}・{vow}の奉灯：{description}',
   'delveUi.descent.depth': 'ここの敵：レベル+{levels}、体力とダメージ+{pct}',
   'delveUi.descent.eliteMarks': '蓄えた刻印：{count}',
   'delveUi.descent.eliteMarksTip':
@@ -25794,7 +25793,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '凶兆',
   'delveUi.descent.pathAria': '降下の地図：第{current}階層／全{total}階層',
   'delveUi.descent.pickPending': '残りの選択肢：あと{count}件',
-  'delveUi.descent.pickTier': '{tier}の奉灯',
   'delveUi.descent.pickTitle': '奉灯を灯す',
   'delveUi.descent.rekindle': '灯し直す',
   'delveUi.descent.rekindleAria':
@@ -25814,77 +25812,15 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineName': '路傍の祠',
   'delveUi.descent.shrineSub': '休息するか、より豊かな報酬のために凶兆を受けるか。',
   'delveUi.descent.shrineTitle': '路傍の祠',
-  'delveUi.descent.tier.beeswax': '蜜蝋',
-  'delveUi.descent.tier.hallowed': '聖別',
-  'delveUi.descent.tier.tallow': '獣脂',
   'delveUi.descent.title': '降下',
-  'delveUi.descent.unlock.candlewatch.desc':
-    '降下を5回踏破する：毎回の降下を獣脂の奉灯の選択から始める。',
   'delveUi.descent.unlock.candlewatch.name': '灯火の夜番',
   'delveUi.descent.unlock.first_light.desc':
     '降下を踏破する：祠が凶兆を差し出すようになる。踏破時に報酬をもたらす呪いだ。',
   'delveUi.descent.unlock.first_light.name': '初灯',
-  'delveUi.descent.unlock.hallowed_ground.desc':
-    'ヒロイックの降下を踏破する：熾火の献納と最後の灯が聖別の奉灯に加わる。',
   'delveUi.descent.unlock.hallowed_ground.name': '聖別の地',
   'delveUi.descent.unlock.kindling.desc':
     '精鋭階層を制圧する：降下ごとに1回、奉灯の選択肢を灯し直して新たな3つにできる。',
   'delveUi.descent.unlock.kindling.name': '焚きつけ',
-  'delveUi.descent.votive.vot_bright_brand.desc':
-    '物理アビリティのダメージが10%増え、クリティカル率が2%上がる。',
-  'delveUi.descent.votive.vot_bright_brand.name': '輝く烙印',
-  'delveUi.descent.votive.vot_bright_psalm.desc':
-    '呪文のダメージが10%増え、クリティカル率が2%上がる。',
-  'delveUi.descent.votive.vot_bright_psalm.name': '輝ける詩篇',
-  'delveUi.descent.votive.vot_ember_tithe.desc':
-    '降下中、あなたとペットが敵に与えたダメージの6%分、体力が回復する。',
-  'delveUi.descent.votive.vot_ember_tithe.name': '熾火の献納',
-  'delveUi.descent.votive.vot_gilded_wick.desc':
-    'この降下を踏破すると、デルヴの刻印を1個追加で得る（1日3回の完全踏破枠の範囲内）。',
-  'delveUi.descent.votive.vot_gilded_wick.name': '金箔の芯',
-  'delveUi.descent.votive.vot_golden_censer.desc':
-    'この降下を踏破すると、デルヴの刻印を2個追加で得て（1日3回の完全踏破枠の範囲内）、踏破時の銅貨が2倍になる。',
-  'delveUi.descent.votive.vot_golden_censer.name': '黄金の香炉',
-  'delveUi.descent.votive.vot_iron_wick.desc': 'アーマーが12%増える。',
-  'delveUi.descent.votive.vot_iron_wick.name': '鉄の芯',
-  'delveUi.descent.votive.vot_keen_flame.desc': 'クリティカル率が3%上がる。',
-  'delveUi.descent.votive.vot_keen_flame.name': '鋭き炎',
-  'delveUi.descent.votive.vot_kindled_verse.desc': '呪文のダメージが6%増える。',
-  'delveUi.descent.votive.vot_kindled_verse.name': '灯る詩句',
-  'delveUi.descent.votive.vot_last_light.desc':
-    '蝋燭を1本得て（最大2本）、蝋燭で立ち上がったときに体力とマナが半分ではなく全回復する。',
-  'delveUi.descent.votive.vot_last_light.name': '最後の灯',
-  'delveUi.descent.votive.vot_mending_wax.desc':
-    '戦闘階層を制圧すると、最大体力とマナの20%が回復する。',
-  'delveUi.descent.votive.vot_mending_wax.name': '癒しの蝋',
-  'delveUi.descent.votive.vot_pyre_heart.desc': 'アビリティと呪文のダメージが12%増える。',
-  'delveUi.descent.votive.vot_pyre_heart.name': '葬火の心臓',
-  'delveUi.descent.votive.vot_relit_wick.desc':
-    'スタミナが10%増え、戦闘階層を制圧すると最大体力とマナの10%が回復する。',
-  'delveUi.descent.votive.vot_relit_wick.name': '再び灯る芯',
-  'delveUi.descent.votive.vot_sanctified_wax.desc':
-    '回復呪文の回復量が10%増え、戦闘階層を制圧すると最大体力とマナの35%が回復する。',
-  'delveUi.descent.votive.vot_sanctified_wax.name': '清めの蝋',
-  'delveUi.descent.votive.vot_searing_wick.desc':
-    'クリティカルのダメージが通常命中の15%分上乗せされる：攻撃とアビリティは200%から215%に、呪文は150%から165%になる。',
-  'delveUi.descent.votive.vot_searing_wick.name': '灼ける芯',
-  'delveUi.descent.votive.vot_soft_glow.desc': '回復呪文の回復量が8%増える。',
-  'delveUi.descent.votive.vot_soft_glow.name': '柔らかな灯',
-  'delveUi.descent.votive.vot_spare_candle.desc':
-    '蝋燭を1本得る（最大2本まで持てる）。蝋燭があれば、死んでも再び立ち上がれる。',
-  'delveUi.descent.votive.vot_spare_candle.name': '予備の蝋燭',
-  'delveUi.descent.votive.vot_steady_flame.desc': '回避率が3%上がる。',
-  'delveUi.descent.votive.vot_steady_flame.name': '揺るがぬ炎',
-  'delveUi.descent.votive.vot_tallow_skin.desc': '最大体力が6%増える。',
-  'delveUi.descent.votive.vot_tallow_skin.name': '獣脂の肌',
-  'delveUi.descent.votive.vot_unguttering_flame.desc': '最大体力が15%増え、回避率が4%上がる。',
-  'delveUi.descent.votive.vot_unguttering_flame.name': '消えずの炎',
-  'delveUi.descent.votive.vot_warded_vigil.desc': '最大体力が10%、アーマーが10%増える。',
-  'delveUi.descent.votive.vot_warded_vigil.name': '護られし夜祷',
-  'delveUi.descent.votive.vot_warm_hands.desc': '回復呪文の回復量が15%増え、最大マナが10%増える。',
-  'delveUi.descent.votive.vot_warm_hands.name': '温かな手',
-  'delveUi.descent.votive.vot_whetted_wick.desc': '物理アビリティのダメージが6%増える。',
-  'delveUi.descent.votive.vot_whetted_wick.name': '研がれた芯',
   'delveUi.descent.votivesLabel': '奉灯',
   'delveUi.descent.endlessFloorLine': 'エンドレス {floor} フロア目: {kind}',
   'delveUi.descent.stacked': '{count}× {name}',

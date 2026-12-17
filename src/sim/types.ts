@@ -452,6 +452,9 @@ export type AuraKind =
   | 'buff_agi'
   | 'buff_dodge'
   | 'buff_speed'
+  // Votive Stride: the descent's summed Votive movement speed (value = +fraction),
+  // its own multiplicative layer in player_motion (never max-combined with buff_speed).
+  | 'votive_stride'
   | 'buff_haste'
   | 'buff_spellpower'
   | 'buff_healing_done'
@@ -13732,10 +13735,66 @@ export interface DelveFloorPlan {
   endless?: number;
 }
 
-/** The three Vows a Votive belongs to; three of one Vow wake its Resonance. */
-export type DelveVow = 'ember' | 'ward' | 'grace';
-/** Votive power tiers, unlocked by depth (see delveVotiveTierForFloor). */
-export type DelveVotiveTier = 'tallow' | 'beeswax' | 'hallowed';
+/** The four Vows a Votive belongs to; every three of one Vow wake a Resonance stack. */
+export type DelveVow = 'ember' | 'ward' | 'grace' | 'fortune';
+/** Votive rarity tiers, weakest to strongest. Each offered card rolls its tier
+ * from the player's Luck and the depth (votive_core.ts votiveTierWeights). */
+export type DelveVotiveTier = 'd' | 'c' | 'b' | 'a' | 's';
+
+/** Run-scoped bookkeeping for the Votives that react to combat and movement
+ * (delves/votive_effects.ts). In-memory only, like the rest of the boon state. */
+export interface DelveVotiveRuntime {
+  /** Enemies this player has already hit on the floor (First Spark). */
+  hitEnemies: number[];
+  /** Enemies that have already hit this player on the floor (Tallow Guard). */
+  struckBy: number[];
+  /** Kills on the current floor (Rising Heat). */
+  floorKills: number;
+  /** Elites and bosses killed this descent (Crown of Cinders). */
+  eliteKills: number;
+  /** Floors cleared this descent, Endless floors included. */
+  floorsCleared: number;
+  /** Abyssal Pressure stacks on the current floor (Abyss Eater). */
+  pressure: number;
+  /** Sim time of the player's last movement (Bonfire Stance), and their
+   * position at the last tick (movement and Wayfarer's Grace distance). */
+  movedAt: number;
+  lastX: number;
+  lastZ: number;
+  /** True when the player moved since the previous tick. */
+  moving: boolean;
+  /** Yards travelled toward the next Wayfarer's Grace restore. */
+  travel: number;
+  /** Sim time combat started, or -1 out of combat (Long Vigil). */
+  combatSince: number;
+  /** Next sim time a Lantern Strike crit is ready. */
+  lanternAt: number;
+  /** Abilities and spells cast (Wickstorm), and the ability a 4th cast armed. */
+  casts: number;
+  stormAbility: string | null;
+  stormUntil: number;
+  /** Guttering Guard triggers used on this floor, Martyr's Candle uses this descent. */
+  gutterUsed: number;
+  martyrUsed: number;
+  /** Bracing Wick's damage cut lasts until this sim time. */
+  bracingUntil: number;
+  /** Next sim time Renewing Bulwark, Wind Ward and Spark Cascade may fire. */
+  bulwarkAt: number;
+  windAt: number;
+  critCdrAt: number;
+  /** Next sim time a Drifting Wick charge comes back. */
+  driftAt: number;
+  /** Died on the current floor (Candlemaker). */
+  diedOnFloor: boolean;
+  /** Candles held, mirrored here so the stat fold can read it (Undying Ember). */
+  candles: number;
+  /** Candles spent this descent (Ember Debt). */
+  candlesSpent?: number;
+  /** The current Endless floor, 0 off Endless (Pressure Seal joins the pool there). */
+  endlessFloor?: number;
+  /** Procs drawn from this player's run-local stream (never the shared rng). */
+  procs: number;
+}
 
 /** One queued pick-one-of-three Votive offer. */
 export interface DelveVotiveOffer {
@@ -13752,6 +13811,13 @@ export interface DelveBoonState {
   /** Abyssal Pressure (endless_descent.ts): the share of Votive healing and leech
    * taken away on the current endless floor. */
   pressureCut?: number;
+  /** Luck gained during the run (Coin Toss, Wishing Well, Fate's Ledger), on top
+   * of the base 1 and the held cards (votive_core.ts descentLuck). */
+  luckEarned?: number;
+  /** Offers still to show only two cards (Loaded Wick). */
+  smallOffers?: number;
+  /** Combat and movement bookkeeping for the reactive Votives. */
+  fx?: DelveVotiveRuntime;
   /** Identity of the owning run (slot + seed), checked by the stale sweep. */
   /** Set when a Rift Descent owns this state (RiftInstance.boons), not a delve:
    * the runtime identity of that instance, checked by the same sweep. */
@@ -13766,7 +13832,7 @@ export interface DelveBoonState {
   rerolls: number;
   /** Draws taken from this player's Votive stream, so every redraw differs. */
   draws: number;
-  /** Vows whose Resonance has woken this run (each wakes once). */
+  /** Resonance stacks woken this run, one entry per stack. */
   resonance: DelveVow[];
   /** Shrine choice on offer (the `rest` id plus any Omens), or null. */
   shrine: string[] | null;

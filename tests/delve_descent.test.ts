@@ -5,7 +5,7 @@
 // tested directly; everything else drives a real offline Sim.
 
 import { describe, expect, it } from 'vitest';
-import { DESCENT_TUNING, delveVotiveTierForFloor } from '../src/sim/content/delves/escalation';
+import { DESCENT_TUNING } from '../src/sim/content/delves/escalation';
 import { DELVE_VOTIVES } from '../src/sim/content/delves/votives';
 import { BUILTIN_WORLD, DELVES, delveModuleZOffset, MOBS } from '../src/sim/data';
 import { DELVE_DAILY_FULL_CLEARS } from '../src/sim/delves/daily_window';
@@ -143,7 +143,7 @@ function die(sim: Sim): void {
 
 /** Put a specific Votive offer at the front of the player's queue. */
 function offer(run: DelveRun, pid: number, choices: string[], floorIndex = 0): void {
-  run.boons[pid].offers.unshift({ floorIndex, tier: 'tallow', choices });
+  run.boons[pid].offers.unshift({ floorIndex, tier: 'd', choices });
 }
 
 describe('the floor plan (pure)', () => {
@@ -264,18 +264,6 @@ describe('the floor plan (pure)', () => {
       expect(window[i % 2]).toBe(plan[i].moduleId);
       if (i + 1 < plan.length) expect(window[(i + 1) % 2]).toBe(plan[i + 1].moduleId);
     }
-  });
-
-  it('draws Votive tiers by depth: tallow, then beeswax, then hallowed', () => {
-    expect([0, 1, 2, 3, 4, 5, 6].map(delveVotiveTierForFloor)).toEqual([
-      'tallow',
-      'tallow',
-      'beeswax',
-      'beeswax',
-      'hallowed',
-      'hallowed',
-      'hallowed',
-    ]);
   });
 });
 

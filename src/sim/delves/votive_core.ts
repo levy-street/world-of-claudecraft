@@ -1,9 +1,10 @@
-// Pure Votive core (docs/prd/delves-roguelike.md section 5.3): the unlock ladder,
-// the pick-one-of-three offer draw, and the fold of held Votives, Resonances and
-// the Omen into a player's TalentModifiers. No SimContext, no shared Rng: every
-// draw comes from a run-local stream seeded from the run seed, the player's join
-// slot and their draw count, so a replay re-offers identical cards and drawing
-// never perturbs the shared sim draw order.
+// Pure Votive core (docs/prd/delves-roguelike.md section 5.3, and the Votive
+// catalog design): the unlock ladder, Luck, the rarity roll behind every offer,
+// and the fold of held Votives, Resonances and the Omen into a player's
+// TalentModifiers. No SimContext, no shared Rng: every draw comes from a
+// run-local stream seeded from the run seed, the player's join slot and their
+// draw count, so a replay re-offers identical cards (the Daily stays fair) and
+// drawing never perturbs the shared sim draw order.
 //
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
@@ -13,6 +14,7 @@ import {
   DELVE_RESONANCE_THRESHOLD,
   DELVE_RESONANCES,
   DELVE_VOTIVE_IDS,
+  DELVE_VOTIVE_MULT_KEYS,
   DELVE_VOTIVES,
   DELVE_VOWS,
   DESCENT_UNLOCKS,
@@ -22,11 +24,37 @@ import {
 } from '../content/delves/votives';
 import type { Role, TalentModifiers } from '../content/talents';
 import { Rng } from '../rng';
-import type { DelveBoonState, DelveVotiveTier, DelveVow, PlayerClass } from '../types';
+import type {
+  DelveBoonState,
+  DelveVotiveRuntime,
+  DelveVotiveTier,
+  DelveVow,
+  PlayerClass,
+} from '../types';
 
 const VOTIVE_SALT = 0x7e117e5;
 const SHRINE_SALT = 0x5b21e7;
-const TIER_ORDER: DelveVotiveTier[] = ['tallow', 'beeswax', 'hallowed'];
+/** Weakest to strongest. */
+export const VOTIVE_TIER_ORDER: readonly DelveVotiveTier[] = ['d', 'c', 'b', 'a', 's'];
+
+/** The rarity roll (Votive catalog, "Luck"): each tier's base weight, tilted
+ * toward the top by Luck and depth. */
+export const VOTIVE_RARITY = {
+  baseWeights: [40, 30, 18, 9, 3] as readonly number[],
+  /** Boost per point of Luck above 1. */
+  perLuck: 0.1,
+  /** Boost per floor cleared this descent. */
+  perFloor: 0.03,
+  /** Cards in a normal offer, and the most any offer can show. */
+  cards: 3,
+  maxCards: 6,
+  /** Luck at which Snake Eyes adds its card. */
+  snakeEyesLuck: 10,
+  /** Votive movement speed never goes past this (Votive Stride). */
+  strideCap: 0.5,
+  /** Fortune Runner: the most speed one copy gives. */
+  speedPerLuckCapPerCopy: 0.15,
+};
 
 /** The persisted facts the unlock ladder reads. */
 export interface DescentProgressFacts {
@@ -71,17 +99,139 @@ export function votiveDrawSeed(runSeed: number, memberSlot: number, draw: number
   );
 }
 
+/** A fresh runtime block for the reactive Votives. */
+export function newVotiveRuntime(): DelveVotiveRuntime {
+  return {
+    hitEnemies: [],
+    struckBy: [],
+    floorKills: 0,
+    eliteKills: 0,
+    floorsCleared: 0,
+    pressure: 0,
+    movedAt: 0,
+    lastX: Number.NaN,
+    lastZ: Number.NaN,
+    moving: false,
+    travel: 0,
+    combatSince: -1,
+    lanternAt: 0,
+    casts: 0,
+    stormAbility: null,
+    stormUntil: 0,
+    gutterUsed: 0,
+    martyrUsed: 0,
+    bracingUntil: 0,
+    bulwarkAt: 0,
+    windAt: 0,
+    critCdrAt: 0,
+    driftAt: 0,
+    diedOnFloor: false,
+    candles: 0,
+    procs: 0,
+  };
+}
+
+/** The runtime block of a boon state, created on first use. */
+export function votiveRuntime(b: DelveBoonState): DelveVotiveRuntime {
+  b.fx ??= newVotiveRuntime();
+  return b.fx;
+}
+
+/** How many copies of a Votive the state holds. */
+export function heldCount(b: Pick<DelveBoonState, 'votives'>, id: string): number {
+  let n = 0;
+  for (const held of b.votives) if (held === id) n += 1;
+  return n;
+}
+
+/** Votives of one Vow held (stacked copies count). */
+export function vowCount(owned: readonly string[], vow: DelveVow): number {
+  let n = 0;
+  for (const id of owned) if (DELVE_VOTIVES[id]?.vow === vow) n += 1;
+  return n;
+}
+
+// ----- Luck and Votive Stride -------------------------------------------------------
+
+type BoonView = Pick<DelveBoonState, 'votives' | 'resonance' | 'omen' | 'special' | 'luckEarned'>;
+
+/** Movement speed from cards alone, before Fortune Runner (which reads Luck). */
+function flatStride(b: BoonView): number {
+  return b.special.stride ?? 0;
+}
+
+/**
+ * A player's Luck in the descent: 1, plus the cards and Fortune Resonance, plus
+ * what the run has earned, plus Gilded Wings (1 per 5% of card movement speed),
+ * all multiplied by Fortune's Crown (x2 with one copy, x3 with two).
+ */
+export function descentLuck(b: BoonView): number {
+  const sp = b.special;
+  // Gilded Wings: luckPerSpeed is Luck per 1% of card movement speed (0.2 = 1 per 5%).
+  const wings = Math.floor(
+    Math.min(VOTIVE_RARITY.strideCap, flatStride(b)) * 100 * (sp.luckPerSpeed ?? 0) + 1e-9,
+  );
+  const raw = 1 + (sp.luck ?? 0) + (b.luckEarned ?? 0) + wings;
+  return Math.max(1, Math.floor(raw * (1 + (sp.crown ?? 0)) + 1e-9));
+}
+
+/** Votive movement speed (the Votive Stride aura's bonus), capped. */
+export function votiveStride(b: BoonView): number {
+  const sp = b.special;
+  let stride = flatStride(b);
+  if (sp.speedPerLuck) {
+    const copies = Math.round(sp.speedPerLuck / 0.005);
+    const fromLuck = sp.speedPerLuck * descentLuck(b);
+    stride += Math.min(VOTIVE_RARITY.speedPerLuckCapPerCopy * copies, fromLuck);
+  }
+  return Math.min(VOTIVE_RARITY.strideCap, Math.round(stride * 1000) / 1000);
+}
+
+/** Each tier's share of the rarity roll for this Luck and depth (sums to 1). */
+export function votiveTierWeights(luck: number, floorsCleared: number): number[] {
+  const boost =
+    VOTIVE_RARITY.perLuck * Math.max(0, luck - 1) +
+    VOTIVE_RARITY.perFloor * Math.max(0, floorsCleared);
+  const w = VOTIVE_RARITY.baseWeights.map((base, step) => base * (1 + boost) ** step);
+  const sum = w.reduce((a, c) => a + c, 0);
+  return w.map((x) => x / sum);
+}
+
+function rollTier(rng: Rng, weights: readonly number[]): number {
+  let r = rng.next();
+  for (let i = 0; i < weights.length; i++) {
+    r -= weights[i];
+    if (r < 0) return i;
+  }
+  return weights.length - 1;
+}
+
+// ----- the offer --------------------------------------------------------------------
+
 export interface VotiveDrawInput {
   seed: number;
   cls: PlayerClass;
   role: Role | null;
-  tier: DelveVotiveTier;
-  /** Votives already held. They stack, so they stay on offer; this only steers
-   * the leading-Vow card. */
+  /** Votives already held. They stack, so they stay on offer; this steers the
+   * leading-Vow card and the cards a held one rules out (excludedBy). */
   owned: readonly string[];
   /** Cards this draw must not show (a Rekindle's previous cards). */
   exclude?: readonly string[];
   unlocks: readonly DescentUnlockId[];
+  /** The player's Luck and the floors cleared: the rarity roll's two levers. */
+  luck: number;
+  floorsCleared: number;
+  /** How many cards to show (3 normally; Fortune's Wick, Snake Eyes and Loaded
+   * Wick change it). */
+  cards?: number;
+  /** Cards that roll their tier twice and keep the better (Jackpot). */
+  jackpot?: number;
+  /** Cards that roll A tier or better (Wheel of Fate). */
+  wheel?: number;
+  /** Every card is this tier (Shrine Blessing, Votive Hoard). */
+  forceTier?: DelveVotiveTier;
+  /** True on an Endless floor (Endless-only cards join the pool). */
+  endless?: boolean;
 }
 
 /** True when the player may be offered this Votive at all (class, role, rung). */
@@ -90,18 +240,22 @@ export function votiveEligible(
   cls: PlayerClass,
   role: Role | null,
   unlocks: readonly DescentUnlockId[],
+  owned: readonly string[] = [],
+  endless = false,
 ): boolean {
   const def = DELVE_VOTIVES[id];
   if (!def) return false;
   if (def.classes && !def.classes.includes(cls)) return false;
   if (def.roles && (!role || !def.roles.includes(role))) return false;
   if (def.requires && !unlocks.includes(def.requires)) return false;
+  if (def.endlessOnly && !endless) return false;
+  if (def.excludedBy && owned.includes(def.excludedBy)) return false;
   return true;
 }
 
 /** The Vow the player leans into: most Votives held, ties to the latest pick. */
 export function leadingVow(owned: readonly string[]): DelveVow | null {
-  const counts: Record<DelveVow, number> = { ember: 0, ward: 0, grace: 0 };
+  const counts: Record<DelveVow, number> = { ember: 0, ward: 0, grace: 0, fortune: 0 };
   let lead: DelveVow | null = null;
   for (const id of owned) {
     const vow = DELVE_VOTIVES[id]?.vow;
@@ -112,39 +266,63 @@ export function leadingVow(owned: readonly string[]): DelveVow | null {
   return lead;
 }
 
+/** The strongest tier among some cards (the offer's headline tier). */
+export function bestTier(ids: readonly string[]): DelveVotiveTier {
+  let best = 0;
+  for (const id of ids) {
+    const at = VOTIVE_TIER_ORDER.indexOf(DELVE_VOTIVES[id]?.tier ?? 'd');
+    if (at > best) best = at;
+  }
+  return VOTIVE_TIER_ORDER[best];
+}
+
 /**
- * Draw up to three distinct Votives for one offer. Votives stack without limit
- * (a second Keen Flame adds its effect again), so a held card can come back. Build coherence (the core of
- * a good boon system): once the player holds a Votive, one card is drawn from
- * their leading Vow when that Vow still has an eligible card, so a build can
- * actually reach its Resonance. The other cards come from the whole eligible
- * tier, so a pivot is always possible. A tier too thin to fill three cards tops
- * up from the next tier down, then up.
+ * Draw one Votive offer. Every card first rolls a tier from Luck and depth, then
+ * draws a card of that tier; a tier with nothing left to offer steps down, then
+ * up. Votives stack, so a held card can come back. Build coherence: once the
+ * player holds a Votive, the first card comes from their leading Vow when any
+ * eligible card of that Vow exists, so a build can always reach its next
+ * Resonance. Jackpot and Wheel of Fate improve the first rolls.
  */
 export function drawVotiveChoices(input: VotiveDrawInput): string[] {
   const rng = new Rng(input.seed);
-  const eligible = (tier: DelveVotiveTier): string[] =>
-    DELVE_VOTIVE_IDS.filter(
-      (id) =>
-        DELVE_VOTIVES[id].tier === tier &&
-        !(input.exclude ?? []).includes(id) &&
-        votiveEligible(id, input.cls, input.role, input.unlocks),
-    );
-  let pool = eligible(input.tier);
-  const tierAt = TIER_ORDER.indexOf(input.tier);
-  for (const fallback of [TIER_ORDER[tierAt - 1], TIER_ORDER[tierAt + 1]]) {
-    if (pool.length >= 3 || !fallback) continue;
-    pool = pool.concat(eligible(fallback));
-  }
+  const exclude = input.exclude ?? [];
+  const eligible = DELVE_VOTIVE_IDS.filter(
+    (id) =>
+      !exclude.includes(id) &&
+      votiveEligible(id, input.cls, input.role, input.unlocks, input.owned, input.endless),
+  );
+  const byTier = VOTIVE_TIER_ORDER.map((tier) =>
+    eligible.filter((id) => DELVE_VOTIVES[id].tier === tier),
+  );
+  const weights = votiveTierWeights(input.luck, input.floorsCleared);
+  const want = Math.max(1, Math.min(VOTIVE_RARITY.maxCards, input.cards ?? VOTIVE_RARITY.cards));
   const picks: string[] = [];
-  const take = (from: string[]): void => {
-    const left = from.filter((id) => !picks.includes(id));
-    if (left.length === 0) return;
-    picks.push(left[rng.int(0, left.length - 1)]);
-  };
   const lead = leadingVow(input.owned);
-  if (lead) take(pool.filter((id) => DELVE_VOTIVES[id].vow === lead));
-  while (picks.length < 3 && picks.length < pool.length) take(pool);
+  /** Search outward from a tier (down first, then up) for a card that passes. */
+  const takeNear = (tierAt: number, ok: (id: string) => boolean): boolean => {
+    const order = [tierAt];
+    for (let d = 1; d < VOTIVE_TIER_ORDER.length; d++) order.push(tierAt - d, tierAt + d);
+    for (const t of order) {
+      const left = (byTier[t] ?? []).filter((id) => !picks.includes(id) && ok(id));
+      if (left.length === 0) continue;
+      picks.push(left[rng.int(0, left.length - 1)]);
+      return true;
+    }
+    return false;
+  };
+  for (let slot = 0; slot < want; slot++) {
+    let tierAt: number;
+    if (input.forceTier) tierAt = VOTIVE_TIER_ORDER.indexOf(input.forceTier);
+    else {
+      tierAt = rollTier(rng, weights);
+      if (slot < (input.jackpot ?? 0)) tierAt = Math.max(tierAt, rollTier(rng, weights));
+      if (slot < (input.wheel ?? 0)) tierAt = Math.max(tierAt, 3);
+    }
+    const leadSlot = slot === 0 && lead !== null;
+    if (leadSlot && takeNear(tierAt, (id) => DELVE_VOTIVES[id].vow === lead)) continue;
+    if (!takeNear(tierAt, () => true)) break;
+  }
   return picks;
 }
 
@@ -167,6 +345,8 @@ export function drawShrineChoices(
   return choices;
 }
 
+// ----- Resonance ----------------------------------------------------------------------
+
 /** Vows the held Votives have brought to the Resonance threshold. */
 export function resonantVows(owned: readonly string[]): DelveVow[] {
   return DELVE_VOWS.filter((vow) => resonanceStacks(owned, vow) > 0);
@@ -175,8 +355,7 @@ export function resonantVows(owned: readonly string[]): DelveVow[] {
 /** Resonance stacks a Vow has earned: one per DELVE_RESONANCE_THRESHOLD held
  * Votives of that Vow (stacked copies count), without limit. */
 export function resonanceStacks(owned: readonly string[], vow: DelveVow): number {
-  const held = owned.filter((id) => DELVE_VOTIVES[id]?.vow === vow).length;
-  return Math.floor(held / DELVE_RESONANCE_THRESHOLD);
+  return Math.floor(vowCount(owned, vow) / DELVE_RESONANCE_THRESHOLD);
 }
 
 /** The Resonance stacks the held Votives call for that the state does not hold
@@ -201,6 +380,8 @@ export function stackCounts<T extends string>(ids: readonly T[]): { id: T; count
   return out;
 }
 
+// ----- the fold -------------------------------------------------------------------------
+
 /** Every effect source a boon state holds, in a stable order. */
 function boonSources(
   b: Pick<DelveBoonState, 'votives' | 'resonance' | 'omen'>,
@@ -215,23 +396,51 @@ function boonSources(
   return out;
 }
 
-/** Sum the descent specials of a boon state (candle grants are applied at pick
- * time, not summed here). */
+/** Sum the descent specials of a boon state, one copy at a time: most keys add,
+ * the damage, cost, cooldown and crowd-control cuts multiply (so they can
+ * never reach 100%). Candle grants are applied at pick time and only summed
+ * here for the record. */
 export function sumBoonSpecial(
   b: Pick<DelveBoonState, 'votives' | 'resonance' | 'omen'>,
 ): DelveVotiveSpecial {
-  const sp: DelveVotiveSpecial = {};
+  const sp: Record<string, number> = {};
   for (const src of boonSources(b)) {
-    const s = src.special;
-    if (!s) continue;
-    if (s.leechPct) sp.leechPct = (sp.leechPct ?? 0) + s.leechPct;
-    if (s.floorHealPct) sp.floorHealPct = (sp.floorHealPct ?? 0) + s.floorHealPct;
-    if (s.fullRespawn) sp.fullRespawn = true;
-    if (s.finishMarks) sp.finishMarks = (sp.finishMarks ?? 0) + s.finishMarks;
-    if (s.finishCopperPct) sp.finishCopperPct = (sp.finishCopperPct ?? 0) + s.finishCopperPct;
-    if (s.finishXpPct) sp.finishXpPct = (sp.finishXpPct ?? 0) + s.finishXpPct;
+    for (const [k, v] of Object.entries(src.special ?? {})) {
+      if (typeof v !== 'number' || v === 0) continue;
+      if (DELVE_VOTIVE_MULT_KEYS.has(k as keyof DelveVotiveSpecial)) {
+        sp[k] = 1 - (1 - (sp[k] ?? 0)) * (1 - v);
+      } else {
+        sp[k] = (sp[k] ?? 0) + v;
+      }
+    }
   }
-  return sp;
+  return sp as DelveVotiveSpecial;
+}
+
+/** The stats and globals that depend on run state rather than on cards alone:
+ * Luck (Charmed Wax), Votive movement speed (Untouchable Wax), Candles held
+ * (Undying Ember), floors cleared (Second Skin) and Grace cards held (Grace
+ * Ascendant). Folded on top of the cards; the rev bump on every change of that
+ * state rebuilds the cache. */
+function runStateMods(b: DelveBoonState): {
+  stats: Record<string, number>;
+  global: Record<string, number>;
+} {
+  const sp = b.special;
+  const stats: Record<string, number> = {};
+  const global: Record<string, number> = {};
+  if (sp.critPer3Luck) stats.crit = Math.floor(descentLuck(b) / 3) * sp.critPer3Luck;
+  if (sp.dodgePerSpeed) stats.dodge = votiveStride(b) * sp.dodgePerSpeed;
+  const fx = b.fx;
+  let hp = 0;
+  if (sp.perCandleHp && fx) hp += sp.perCandleHp * (fx.candles ?? 0);
+  if (sp.perFloorHp && fx) hp += sp.perFloorHp * fx.floorsCleared;
+  if (hp) stats.maxHpPct = hp;
+  if (sp.perGraceHeal) {
+    const copies = heldCount(b, 'vot_grace_ascendant');
+    global.healPct = Math.min(0.6 * copies, sp.perGraceHeal * vowCount(b.votives, 'grace'));
+  }
+  return { stats, global };
 }
 
 /** True when the state holds anything that changes the player's modifiers. */
@@ -239,26 +448,31 @@ export function boonsTouchMods(b: Pick<DelveBoonState, 'votives' | 'resonance' |
   return boonSources(b).some((src) => !!src.effect.stats || !!src.effect.global);
 }
 
+/** Globals that combine as cuts (1 - (1 - a)(1 - b)) instead of adding. */
+const MULT_GLOBALS = new Set(['castPushbackReduction']);
+
 /**
  * Fold the held effects onto a copy of the base modifiers. Only the flat `stats`
- * and `global` groups are touched, additively; abilities, grants and procs are
- * shared by reference because no descent effect can change them. The base is
- * never mutated.
+ * and `global` groups are touched; abilities, grants and procs are shared by
+ * reference because no descent effect can change them. The base is never
+ * mutated.
  */
-export function foldDelveBoonMods(
-  base: TalentModifiers,
-  b: Pick<DelveBoonState, 'votives' | 'resonance' | 'omen'>,
-): TalentModifiers {
+export function foldDelveBoonMods(base: TalentModifiers, b: DelveBoonState): TalentModifiers {
   const stats = { ...base.stats } as Record<string, number>;
   const global = { ...base.global } as Record<string, number>;
+  const add = (into: Record<string, number>, src: Record<string, unknown> | undefined): void => {
+    for (const [k, v] of Object.entries(src ?? {})) {
+      if (typeof v !== 'number') continue;
+      into[k] = MULT_GLOBALS.has(k) ? 1 - (1 - (into[k] ?? 0)) * (1 - v) : (into[k] ?? 0) + v;
+    }
+  };
   for (const src of boonSources(b)) {
-    for (const [k, v] of Object.entries(src.effect.stats ?? {})) {
-      if (typeof v === 'number') stats[k] = (stats[k] ?? 0) + v;
-    }
-    for (const [k, v] of Object.entries(src.effect.global ?? {})) {
-      if (typeof v === 'number') global[k] = (global[k] ?? 0) + v;
-    }
+    add(stats, src.effect.stats as Record<string, unknown> | undefined);
+    add(global, src.effect.global as Record<string, unknown> | undefined);
   }
+  const live = runStateMods(b);
+  add(stats, live.stats);
+  add(global, live.global);
   return {
     ...base,
     stats: stats as TalentModifiers['stats'],
@@ -272,7 +486,10 @@ export function foldDelveBoonMods(
 export function delveBoonMods(base: TalentModifiers, b: DelveBoonState): TalentModifiers {
   const c = b.cache;
   if (c && c.base === base && c.rev === b.rev) return c.mods as TalentModifiers;
-  const mods = boonsTouchMods(b) ? foldDelveBoonMods(base, b) : base;
+  const live = runStateMods(b);
+  const touches =
+    boonsTouchMods(b) || Object.keys(live.stats).length > 0 || Object.keys(live.global).length > 0;
+  const mods = touches ? foldDelveBoonMods(base, b) : base;
   b.cache = { base, rev: b.rev, mods };
   return mods;
 }

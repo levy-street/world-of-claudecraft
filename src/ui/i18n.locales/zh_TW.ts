@@ -24442,7 +24442,6 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.candlesAlly': '{name}：{count} 支命燭',
   'delveUi.descent.candlesTip':
     '命燭能讓你在死亡後於該層入口重新起身。命燭耗盡時，你的下一次死亡將使整個隊伍的下探結束。',
-  'delveUi.descent.cardAria': '{name}，{tier}{vow}願燭：{description}',
   'delveUi.descent.depth': '此處敵人：等級 +{levels}，生命值與傷害 +{pct}',
   'delveUi.descent.eliteMarks': '已存入印記：{count}',
   'delveUi.descent.eliteMarksTip':
@@ -24486,7 +24485,6 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '凶兆',
   'delveUi.descent.pathAria': '下探地圖：第 {current} 層，共 {total} 層',
   'delveUi.descent.pickPending': '還有 {count} 組選擇等待中',
-  'delveUi.descent.pickTier': '{tier}願燭',
   'delveUi.descent.pickTitle': '點亮一盞願燭',
   'delveUi.descent.rekindle': '重燃',
   'delveUi.descent.rekindleAria': '重燃：以三盞新的願燭替換這三盞（本次下探剩餘 {count} 次）',
@@ -24505,77 +24503,15 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineName': '道旁神龕',
   'delveUi.descent.shrineSub': '歇息，或接受凶兆以換取更豐厚的終局獎勵。',
   'delveUi.descent.shrineTitle': '道旁神龕',
-  'delveUi.descent.tier.beeswax': '蜂蠟',
-  'delveUi.descent.tier.hallowed': '聖化',
-  'delveUi.descent.tier.tallow': '獸脂',
   'delveUi.descent.title': '下探',
-  'delveUi.descent.unlock.candlewatch.desc':
-    '完成 5 次下探：每次下探開始時都會提供一次獸脂願燭選擇。',
   'delveUi.descent.unlock.candlewatch.name': '守燭夜',
   'delveUi.descent.unlock.first_light.desc':
     '完成一次下探：神龕會提供凶兆，也就是在完成時給予回報的詛咒。',
   'delveUi.descent.unlock.first_light.name': '初光',
-  'delveUi.descent.unlock.hallowed_ground.desc':
-    '完成一次英雄難度下探：燼之什一與最後微光加入聖化願燭。',
   'delveUi.descent.unlock.hallowed_ground.name': '聖化之地',
   'delveUi.descent.unlock.kindling.desc':
     '清除一個精英層：每次下探可重燃一次願燭選擇，換來三個新選項。',
   'delveUi.descent.unlock.kindling.name': '引火',
-  'delveUi.descent.votive.vot_bright_brand.desc':
-    '你的物理技能造成的傷害提高 10%，並獲得 2% 暴擊機率。',
-  'delveUi.descent.votive.vot_bright_brand.name': '熾亮烙印',
-  'delveUi.descent.votive.vot_bright_psalm.desc':
-    '你的法術造成的傷害提高 10%，並獲得 2% 暴擊機率。',
-  'delveUi.descent.votive.vot_bright_psalm.name': '熾亮聖詩',
-  'delveUi.descent.votive.vot_ember_tithe.desc':
-    '在下探中，回復你與你的寵物對敵人所造成傷害 6% 的生命值。',
-  'delveUi.descent.votive.vot_ember_tithe.name': '燼之什一',
-  'delveUi.descent.votive.vot_gilded_wick.desc':
-    '完成此次下探可額外獲得 1 枚秘探印記（以每日三次完整通關為限）。',
-  'delveUi.descent.votive.vot_gilded_wick.name': '鍍金燭芯',
-  'delveUi.descent.votive.vot_golden_censer.desc':
-    '完成此次下探可額外獲得 2 枚秘探印記（以每日三次完整通關為限），且完成時獲得的銅幣加倍。',
-  'delveUi.descent.votive.vot_golden_censer.name': '黃金香爐',
-  'delveUi.descent.votive.vot_iron_wick.desc': '獲得 12% 護甲。',
-  'delveUi.descent.votive.vot_iron_wick.name': '鐵鑄燭芯',
-  'delveUi.descent.votive.vot_keen_flame.desc': '獲得 3% 暴擊機率。',
-  'delveUi.descent.votive.vot_keen_flame.name': '銳焰',
-  'delveUi.descent.votive.vot_kindled_verse.desc': '你的法術造成的傷害提高 6%。',
-  'delveUi.descent.votive.vot_kindled_verse.name': '燃火詩篇',
-  'delveUi.descent.votive.vot_last_light.desc':
-    '獲得一支命燭（最多 2 支），且藉命燭起身時會恢復全部生命值與法力值，而非一半。',
-  'delveUi.descent.votive.vot_last_light.name': '最後微光',
-  'delveUi.descent.votive.vot_mending_wax.desc': '清除戰鬥層時恢復你 20% 的最大生命值與法力值。',
-  'delveUi.descent.votive.vot_mending_wax.name': '癒合之蠟',
-  'delveUi.descent.votive.vot_pyre_heart.desc': '你的技能與法術造成的傷害提高 12%。',
-  'delveUi.descent.votive.vot_pyre_heart.name': '焚柴之心',
-  'delveUi.descent.votive.vot_relit_wick.desc':
-    '獲得 10% 耐力，且清除戰鬥層時恢復你 10% 的最大生命值與法力值。',
-  'delveUi.descent.votive.vot_relit_wick.name': '復燃燭芯',
-  'delveUi.descent.votive.vot_sanctified_wax.desc':
-    '你的治療法術治療量提高 10%，且清除戰鬥層時恢復你 35% 的最大生命值與法力值。',
-  'delveUi.descent.votive.vot_sanctified_wax.name': '聖潔之蠟',
-  'delveUi.descent.votive.vot_searing_wick.desc':
-    '你的暴擊額外造成普通命中 15% 的傷害：攻擊與技能從 200% 提升至 215%，法術從 150% 提升至 165%。',
-  'delveUi.descent.votive.vot_searing_wick.name': '灼熱燭芯',
-  'delveUi.descent.votive.vot_soft_glow.desc': '你的治療法術治療量提高 8%。',
-  'delveUi.descent.votive.vot_soft_glow.name': '柔和微光',
-  'delveUi.descent.votive.vot_spare_candle.desc':
-    '獲得一支命燭（最多可持有 2 支）。命燭能讓你在死亡後重新起身。',
-  'delveUi.descent.votive.vot_spare_candle.name': '備用命燭',
-  'delveUi.descent.votive.vot_steady_flame.desc': '獲得 3% 閃躲機率。',
-  'delveUi.descent.votive.vot_steady_flame.name': '穩定火焰',
-  'delveUi.descent.votive.vot_tallow_skin.desc': '獲得 6% 最大生命值。',
-  'delveUi.descent.votive.vot_tallow_skin.name': '脂蠟之膚',
-  'delveUi.descent.votive.vot_unguttering_flame.desc': '獲得 15% 最大生命值與 4% 閃躲機率。',
-  'delveUi.descent.votive.vot_unguttering_flame.name': '不熄之焰',
-  'delveUi.descent.votive.vot_warded_vigil.desc': '獲得 10% 最大生命值與 10% 護甲。',
-  'delveUi.descent.votive.vot_warded_vigil.name': '庇護守夜',
-  'delveUi.descent.votive.vot_warm_hands.desc':
-    '你的治療法術治療量提高 15%，並獲得 10% 最大法力值。',
-  'delveUi.descent.votive.vot_warm_hands.name': '溫暖之手',
-  'delveUi.descent.votive.vot_whetted_wick.desc': '你的物理技能造成的傷害提高 6%。',
-  'delveUi.descent.votive.vot_whetted_wick.name': '磨利燭芯',
   'delveUi.descent.votivesLabel': '願燭',
   'delveUi.descent.endlessFloorLine': '無盡第 {floor} 層：{kind}',
   'delveUi.descent.stacked': '{count}× {name}',

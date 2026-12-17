@@ -56,6 +56,7 @@ import {
 } from './character_storage';
 import type { TreasureMapProgress } from './content/treasure_maps';
 import * as courierMod from './courier';
+import { votiveCcDurationMult } from './delves/votive_effects';
 import type { FactionId } from './factions';
 import {
   type PendingDifficultyChange,
@@ -6823,6 +6824,15 @@ export class Sim {
   private applyAura(target: Entity, aura: Aura): void {
     if (target.kind === 'npc' && isRejectedFriendlyNpcAura(aura)) return;
     if (auraGuarded(target, aura)) return;
+    // Descent Votives (Cold Wax, Slipstream, Unbowed) shorten crowd control on
+    // the player; 1 for everyone outside a descent.
+    if (target.kind === 'player' && aura.sourceId !== target.id) {
+      const ccMult = votiveCcDurationMult(this.players.get(target.id)?.delveBoons, aura.kind);
+      if (ccMult !== 1) {
+        aura.remaining *= ccMult;
+        aura.duration *= ccMult;
+      }
+    }
     if (aura.kind === 'slow' && target.auras.some((active) => active.kind === 'slow_immunity')) {
       return;
     }

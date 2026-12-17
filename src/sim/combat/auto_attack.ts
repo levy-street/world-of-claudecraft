@@ -1,3 +1,4 @@
+import { onVotiveAvoid } from '../delves/votive_effects';
 import { gliderActionsLocked } from '../glider_action_lock';
 import { shadowActionsLocked } from '../shadow_action_lock';
 // Player auto-attack + the melee/ranged white-hit table, extracted from the Sim
@@ -605,6 +606,7 @@ export function meleeSwing(
     });
     ctx.enterCombat(attacker, target);
     onTrinketAvoidance(ctx, target);
+    onVotiveAvoid(ctx, target);
     if (attacker.kind === 'player') attacker.overpowerUntil = ctx.time + 5;
     return false;
   }
@@ -622,6 +624,7 @@ export function meleeSwing(
     });
     ctx.enterCombat(attacker, target);
     onTrinketAvoidance(ctx, target);
+    onVotiveAvoid(ctx, target);
     return false;
   }
   const mult = opts.weaponMult ?? 1;
@@ -699,6 +702,7 @@ export function meleeSwing(
       tryGrantSolarReprisal(ctx, target, 'block');
     }
     onTrinketAvoidance(ctx, target);
+    onVotiveAvoid(ctx, target);
   }
   const dealtAmount = Math.max(1, Math.round(dmg * (opts.primaryDamageMult ?? 1)));
   const hpBefore = target.hp;
