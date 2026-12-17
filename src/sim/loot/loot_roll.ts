@@ -42,7 +42,6 @@ import { bagPools, canGrantItemInstance } from '../bags';
 import { HEROIC_BOSS_LOOT } from '../content/heroic_loot';
 import { ITEMS, MOBS, QUESTS } from '../data';
 import { descentGearDrops } from '../delves/descent_gear';
-import { endlessCopperMult } from '../endless_descent';
 import { formatMoney } from '../format_money';
 import { publicInstanceView } from '../item_instance_transfer';
 import { effectiveMasterLooter, meetsMasterThreshold } from '../loot_master';
@@ -391,8 +390,9 @@ export function rollLoot(
   // player (delves/descent_gear.ts). Drawn from each player's run-local stream,
   // never ctx.rng, so every other table keeps its draws; [] outside a descent.
   items.push(...descentGearDrops(ctx, mob, eligible.length > 0 ? eligible : [meta]));
-  // Deeper Endless floors pay more copper (a value scale, no extra draw).
-  if (mob.endlessFloor) copper = Math.round(copper * endlessCopperMult(mob.endlessFloor));
+  // Descent monsters pay more copper, more again on deeper Endless floors
+  // (a value scale after the roll, no extra draw).
+  if (mob.copperMult) copper = Math.round(copper * mob.copperMult);
   // Buddies are deliberately NOT corpse loot: the per-player companion roll
   // rides the boss death site instead (src/sim/buddy_drops.ts, content/
   // buddy_sources.ts), so no kill anywhere draws for one here.

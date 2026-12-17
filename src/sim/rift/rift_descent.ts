@@ -47,7 +47,7 @@ import {
 import { dailyRiftBoardId, recordDescentDaily } from '../descent_daily';
 import {
   abyssalPressureStacks,
-  endlessCopperMult,
+  descentCopperMult,
   endlessRiftBoardId,
   pressuredHeal,
   recordDescentEndless,
@@ -189,7 +189,7 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
           t.floorCopperPerLevel *
           spread *
           fxr.copperMult *
-          endlessCopperMult(inst.endless),
+          descentCopperMult(inst.endless),
       ),
     );
     if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);

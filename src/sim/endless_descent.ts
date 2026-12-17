@@ -34,9 +34,18 @@ export const ENDLESS_TUNING = {
   copperPerFloor: 0.1,
 } as const;
 
+/** Every copper a descent pays (delve or rift, Daily included; never a Standard
+ *  run) is this many times what the same kill, floor or clear pays elsewhere. */
+export const DESCENT_COPPER_MULT = 15;
+
 /** The copper multiplier an Endless floor pays (1 off Endless). */
 export function endlessCopperMult(endlessFloor: number | null | undefined): number {
   return 1 + ENDLESS_TUNING.copperPerFloor * Math.max(0, endlessFloor ?? 0);
+}
+
+/** A descent floor's whole copper multiplier: the descent's, then Endless depth. */
+export function descentCopperMult(endlessFloor: number | null | undefined): number {
+  return DESCENT_COPPER_MULT * endlessCopperMult(endlessFloor);
 }
 
 export function endlessLevelBonus(endlessFloor: number): number {
@@ -58,7 +67,6 @@ export function abyssalPressureHealCut(endlessFloor: number): number {
 /** Stamp an endless floor's scaling on a freshly created mob (draws no rng). */
 export function applyEndlessScaling(mob: Entity, endlessFloor: number): void {
   if (endlessFloor <= 0) return;
-  mob.endlessFloor = endlessFloor;
   const hp = (1 + ENDLESS_TUNING.healthPerFloor) ** endlessFloor;
   const dmg =
     (1 + ENDLESS_TUNING.damagePerFloor) ** endlessFloor *

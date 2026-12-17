@@ -49,7 +49,12 @@ import {
 } from '../delve_layout';
 import { isLitanyModuleId, litanyModuleGeometry } from '../delve_litany_layout';
 import { dailyDelveBoardId, descentDailySeed } from '../descent_daily';
-import { applyEndlessScaling, setAbyssalPressure } from '../endless_descent';
+import {
+  applyEndlessScaling,
+  DESCENT_COPPER_MULT,
+  descentCopperMult,
+  setAbyssalPressure,
+} from '../endless_descent';
 import { createGroundObject, createMob, recalcPlayerStats } from '../entity';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
 import { restorePetFromDelveStash } from '../pet/pet_commands';
@@ -708,6 +713,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     mob.prevFacing = mob.facing;
     applyDelveFloorScaling(mob, scalePct);
     if (floor?.endless) applyEndlessScaling(mob, floor.endless);
+    if (run.mode === 'descent') mob.copperMult = descentCopperMult(floor?.endless);
     if (run.affixes.includes('belligerent_dead') && mobId === 'grave_silt_bulwark') {
       mob.maxHp = Math.round(mob.maxHp * 1.1);
       mob.hp = mob.maxHp;
@@ -1053,9 +1059,12 @@ export function grantDelveClearTo(
   meta.delveClears[clearKey] = (meta.delveClears[clearKey] ?? 0) + 1;
   meta.delveDeepest = Math.max(meta.delveDeepest, run.floors.length);
   ctx.grantXp(xp, meta);
-  const copper = ctx.rng.int(
-    tier?.copperMin ?? delve.baseRewards.copperMin,
-    tier?.copperMax ?? delve.baseRewards.copperMax,
+  // A descent's clear pays DESCENT_COPPER_MULT times (same single draw).
+  const copper = Math.round(
+    ctx.rng.int(
+      tier?.copperMin ?? delve.baseRewards.copperMin,
+      tier?.copperMax ?? delve.baseRewards.copperMax,
+    ) * (run.mode === 'descent' ? DESCENT_COPPER_MULT : 1),
   );
   meta.copper += copper;
   // The descent's finish extras: banked elite Marks, Votive and Omen payoffs
@@ -1594,6 +1603,9 @@ export function tickDelveRestlessGraves(ctx: SimContext, run: DelveRun): void {
     );
     mob.facing = Math.PI;
     mob.affixSpawned = true;
+    if (run.mode === 'descent') {
+      mob.copperMult = descentCopperMult(run.floors[run.floorIndex]?.endless);
+    }
     ctx.addEntity(mob);
     run.mobIds.push(mob.id);
   }

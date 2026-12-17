@@ -26,6 +26,7 @@ import { dailyRiftBoardId, descentDailySeed } from '../descent_daily';
 import { layoutColliders } from '../dungeon_layout';
 import {
   applyEndlessScaling,
+  descentCopperMult,
   endlessLapSeed,
   endlessLevelBonus,
   setAbyssalPressure,
@@ -499,6 +500,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
       applyRiftDescentAffixes(mob, inst.affixes, !!(spawn.boss || spawn.miniboss));
       // Endless: each floor past the finale hits harder (endless_descent.ts).
       if (inst.endless) applyEndlessScaling(mob, inst.endless);
+      mob.copperMult = descentCopperMult(inst.endless);
     }
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;
