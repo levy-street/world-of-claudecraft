@@ -636,6 +636,8 @@ const UI_PURE_CORES = [
   'src/ui/market_sweep_core.ts',
   // The Wanted tab's rows, place-form validity, and item-picker search.
   'src/ui/market_orders_core.ts',
+  // The Wanted tab's not-on-the-market search and material-type families.
+  'src/ui/market_unlisted_filter_core.ts',
   'src/ui/usd_text.ts',
   'src/ui/woc_tokens_text.ts',
   'src/ui/woc_log_tones.ts',

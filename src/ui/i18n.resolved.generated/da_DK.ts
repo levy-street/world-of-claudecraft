@@ -17389,7 +17389,29 @@ export const da_DK: EnTranslations = {
       "unlistedTitle": "Ikke på markedet",
       "unlistedNote": "Materialer uden nogen opføring overhovedet. Opret en ordre for en, eller indsaml og oplist den.",
       "unlistedNone": "Hver material har mindst én opføring lige nu.",
-      "unlistedStageAria": "Ordre {item}"
+      "unlistedStageAria": "Ordre {item}",
+      "unlistedSearchPlaceholder": "Search materials...",
+      "unlistedSearchAria": "Search materials that are not on the market",
+      "unlistedFilterAria": "Filter by material type",
+      "unlistedCount": "{shown} of {total}",
+      "unlistedNoMatch": "No material without a listing matches your search.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "All",
+        "herb": "Herbs",
+        "ore": "Ore",
+        "metal": "Metal and bars",
+        "wood": "Wood",
+        "leather": "Leather and hide",
+        "cloth": "Cloth",
+        "beast": "Beast parts",
+        "fish": "Fish",
+        "cooking": "Cooking",
+        "farm": "Farming",
+        "arcane": "Arcane",
+        "parts": "Crafting parts",
+        "other": "Other"
+      }
     },
     "logs": {
       "listedItem": "Satte {item} til salg på Verdensmarkedet for {money}.",

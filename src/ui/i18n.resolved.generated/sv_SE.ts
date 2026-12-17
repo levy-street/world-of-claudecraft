@@ -17389,7 +17389,29 @@ export const sv_SE: EnTranslations = {
       "unlistedTitle": "Inte på marknaden",
       "unlistedNote": "Material utan någon lista alls. Lägg en order för en, eller samla och lista den.",
       "unlistedNone": "Varje material har minst en lista just nu.",
-      "unlistedStageAria": "Order {item}"
+      "unlistedStageAria": "Order {item}",
+      "unlistedSearchPlaceholder": "Search materials...",
+      "unlistedSearchAria": "Search materials that are not on the market",
+      "unlistedFilterAria": "Filter by material type",
+      "unlistedCount": "{shown} of {total}",
+      "unlistedNoMatch": "No material without a listing matches your search.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "All",
+        "herb": "Herbs",
+        "ore": "Ore",
+        "metal": "Metal and bars",
+        "wood": "Wood",
+        "leather": "Leather and hide",
+        "cloth": "Cloth",
+        "beast": "Beast parts",
+        "fish": "Fish",
+        "cooking": "Cooking",
+        "farm": "Farming",
+        "arcane": "Arcane",
+        "parts": "Crafting parts",
+        "other": "Other"
+      }
     },
     "logs": {
       "listedItem": "Annonserade {item} på Världsmarknaden för {money}.",

@@ -4,13 +4,15 @@
 // Place button that asks first through Hud's one modal confirm prompt), the
 // open-order rows (Deliver from bags into someone else's order, or Withdraw
 // your own), and the "not on the market" strip (every material with no listing
-// at all; a chip stages that item into the card).
+// at all; a chip stages that item into the card), with a search box and
+// material-type chips over it (market_unlisted_filter_core.ts).
 //
 // Snapshot-driven like the rest of the window: the rows and the strip are
 // rebuilt whenever the window's refresh signature moves, but the place card
 // holds typed inputs, so it is built ONCE per open and re-attached across
 // repaints (the Sell tab's never-rebuild-typed-inputs rule), with only its
-// stage-dependent lines (total, button state) patched in place.
+// stage-dependent lines (total, button state) patched in place. The strip's
+// section follows the same rule for its search box.
 
 import { audio } from '../game/audio';
 import { MARKET_ORDER_MAX_UNITS } from '../sim/market_orders';
@@ -18,7 +20,7 @@ import type { ItemDef } from '../sim/types';
 import type { IWorld } from '../world_api';
 import { itemDisplayName } from './entity_i18n';
 import { esc } from './esc';
-import { formatMoney as formatLocalizedMoney, formatNumber, t } from './i18n';
+import { formatMoney as formatLocalizedMoney, formatNumber, type TranslationKey, t } from './i18n';
 import { marketNameColor } from './market_name_color';
 import {
   buildMarketOrders,
@@ -30,6 +32,7 @@ import {
   orderStageProblem,
   orderStageTotal,
 } from './market_orders_core';
+import { filterUnlisted, type UnlistedFamilyFilter } from './market_unlisted_filter_core';
 import { COPPER_PER_GOLD, COPPER_PER_SILVER } from './market_view';
 import type { PainterHostPresentation } from './painter_host';
 import { wornItemCellParts } from './worn_item_cell_view';
@@ -50,6 +53,38 @@ export interface MarketOrdersPanelDeps extends PainterHostPresentation {
 
 const count0 = (n: number) => formatNumber(n, { maximumFractionDigits: 0 });
 
+/** The strip's type-chip labels, one literal key per family. */
+const FAMILY_LABEL_KEYS: Record<UnlistedFamilyFilter, TranslationKey> = {
+  all: 'itemUi.market.unlistedFamily.all',
+  herb: 'itemUi.market.unlistedFamily.herb',
+  ore: 'itemUi.market.unlistedFamily.ore',
+  metal: 'itemUi.market.unlistedFamily.metal',
+  wood: 'itemUi.market.unlistedFamily.wood',
+  leather: 'itemUi.market.unlistedFamily.leather',
+  cloth: 'itemUi.market.unlistedFamily.cloth',
+  beast: 'itemUi.market.unlistedFamily.beast',
+  fish: 'itemUi.market.unlistedFamily.fish',
+  cooking: 'itemUi.market.unlistedFamily.cooking',
+  farm: 'itemUi.market.unlistedFamily.farm',
+  arcane: 'itemUi.market.unlistedFamily.arcane',
+  parts: 'itemUi.market.unlistedFamily.parts',
+  other: 'itemUi.market.unlistedFamily.other',
+};
+
+const familyLabel = (family: UnlistedFamilyFilter): string => t(FAMILY_LABEL_KEYS[family]);
+
+/** The persistent "not on the market" section's live refs. */
+interface UnlistedRefs {
+  wrap: HTMLElement;
+  head: HTMLElement;
+  count: HTMLElement;
+  note: HTMLElement;
+  controls: HTMLElement;
+  search: HTMLInputElement;
+  chips: HTMLElement;
+  strip: HTMLElement;
+}
+
 export class MarketOrdersPanel {
   private stagedItemId: string | null = null;
   private card: HTMLElement | null = null;
@@ -69,6 +104,13 @@ export class MarketOrdersPanel {
   } | null = null;
   /** The item id the pick's tooltip is currently attached for (attach once). */
   private tooltipFor: string | null = null;
+  // The "not on the market" section holds a typed search, so like the card it
+  // is built ONCE per open and re-attached across repaints; only its chips,
+  // count, and strip are repainted, from the last snapshot's item list.
+  private unlistedQuery = '';
+  private unlistedFamily: UnlistedFamilyFilter = 'all';
+  private unlistedItems: ItemDef[] = [];
+  private unlisted: UnlistedRefs | null = null;
 
   constructor(private readonly deps: MarketOrdersPanelDeps) {}
 
@@ -79,6 +121,10 @@ export class MarketOrdersPanel {
     this.refs = null;
     this.tooltipFor = null;
     this.lastCardSig = '';
+    this.unlisted = null;
+    this.unlistedQuery = '';
+    this.unlistedFamily = 'all';
+    this.unlistedItems = [];
   }
 
   /** A strip chip or an outside caller: stage `itemId` into the place card. */
@@ -98,7 +144,11 @@ export class MarketOrdersPanel {
     // and re-attaches it, so the memo is dropped and a focused field inside the
     // card is put back after the rebuild (the Sell tab's typed-input rule).
     const active = document.activeElement;
-    const focusedId = active instanceof HTMLElement && this.card?.contains(active) ? active.id : '';
+    const focusedId =
+      active instanceof HTMLElement &&
+      (this.card?.contains(active) || this.unlisted?.wrap.contains(active))
+        ? active.id
+        : '';
     this.relabelCard();
     this.lastCardSig = '';
     body.innerHTML = `<div class="mkt-note">${esc(
@@ -119,8 +169,13 @@ export class MarketOrdersPanel {
     }
     for (const row of view.rows) list.appendChild(this.buildRow(row));
     body.appendChild(list);
-    body.appendChild(this.buildUnlisted(view.unlisted));
-    if (focusedId) this.card?.querySelector<HTMLElement>(`#${focusedId}`)?.focus();
+    body.appendChild(this.mountUnlisted(view.unlisted));
+    if (focusedId) {
+      (
+        this.card?.querySelector<HTMLElement>(`#${focusedId}`) ??
+        this.unlisted?.wrap.querySelector<HTMLElement>(`#${focusedId}`)
+      )?.focus();
+    }
   }
 
   /** Re-apply every t() label on an existing card (the language fan-out). */
@@ -402,20 +457,115 @@ export class MarketOrdersPanel {
     );
   }
 
-  private buildUnlisted(items: ItemDef[]): HTMLElement {
+  /** Re-attach the persistent section with fresh labels and this snapshot's items. */
+  private mountUnlisted(items: ItemDef[]): HTMLElement {
+    const u = this.ensureUnlisted();
+    u.wrap.setAttribute('aria-label', t('itemUi.market.unlistedTitle'));
+    u.head.textContent = t('itemUi.market.unlistedTitle');
+    u.note.textContent = t('itemUi.market.unlistedNote');
+    u.search.placeholder = t('itemUi.market.unlistedSearchPlaceholder');
+    u.search.setAttribute('aria-label', t('itemUi.market.unlistedSearchAria'));
+    u.chips.setAttribute('aria-label', t('itemUi.market.unlistedFilterAria'));
+    this.unlistedItems = items;
+    this.paintUnlisted();
+    return u.wrap;
+  }
+
+  private ensureUnlisted(): UnlistedRefs {
+    if (this.unlisted) return this.unlisted;
     const wrap = document.createElement('div');
     wrap.className = 'mkt-unlisted';
     wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', t('itemUi.market.unlistedTitle'));
     wrap.innerHTML =
-      `<div class="mkt-unlisted-head">${esc(t('itemUi.market.unlistedTitle'))}</div>` +
-      `<div class="mkt-note">${esc(t('itemUi.market.unlistedNote'))}</div>`;
-    const strip = document.createElement('div');
-    strip.className = 'mkt-unlisted-strip';
+      '<div class="mkt-unlisted-top"><div class="mkt-unlisted-head"></div>' +
+      '<div class="mkt-unlisted-count"></div></div>' +
+      '<div class="mkt-note"></div>' +
+      '<div class="mkt-unlisted-controls">' +
+      '<input type="search" class="mkt-search ui-input" id="mkt-unlisted-search" autocomplete="off">' +
+      '<div class="mkt-unlisted-fams" role="group"></div></div>' +
+      '<div class="mkt-unlisted-strip"></div>';
+    const q = <T extends Element>(sel: string): T => {
+      const el = wrap.querySelector<T>(sel);
+      if (!el) throw new Error(`market unlisted strip: missing ${sel}`);
+      return el;
+    };
+    const u: UnlistedRefs = {
+      wrap,
+      head: q<HTMLElement>('.mkt-unlisted-head'),
+      count: q<HTMLElement>('.mkt-unlisted-count'),
+      note: q<HTMLElement>('.mkt-note'),
+      controls: q<HTMLElement>('.mkt-unlisted-controls'),
+      search: q<HTMLInputElement>('#mkt-unlisted-search'),
+      chips: q<HTMLElement>('.mkt-unlisted-fams'),
+      strip: q<HTMLElement>('.mkt-unlisted-strip'),
+    };
+    u.search.addEventListener('input', () => {
+      this.unlistedQuery = u.search.value;
+      this.paintUnlisted();
+    });
+    this.unlisted = u;
+    return u;
+  }
+
+  /** Repaint the type chips, the count, and the strip from the held items. */
+  private paintUnlisted(): void {
+    const u = this.unlisted;
+    if (!u) return;
+    const items = this.unlistedItems;
+    // Nothing unlisted at all: the one-line note, and nothing to filter.
+    u.controls.hidden = items.length === 0;
     if (items.length === 0) {
-      strip.innerHTML = `<span class="mkt-unlisted-none">${esc(t('itemUi.market.unlistedNone'))}</span>`;
+      u.count.textContent = '';
+      u.chips.replaceChildren();
+      u.strip.innerHTML = `<span class="mkt-unlisted-none">${esc(t('itemUi.market.unlistedNone'))}</span>`;
+      return;
     }
-    for (const item of items) {
+    const result = filterUnlisted({
+      items,
+      query: this.unlistedQuery,
+      family: this.unlistedFamily,
+      nameOf: (item) => wornItemCellParts(item, undefined).name,
+      familyLabel,
+    });
+    u.count.textContent = result.filtering
+      ? t('itemUi.market.unlistedCount', {
+          shown: count0(result.shown.length),
+          total: count0(result.total),
+        })
+      : count0(result.total);
+    const active = document.activeElement;
+    const chipFocused = active instanceof HTMLElement && u.chips.contains(active) ? active.id : '';
+    u.chips.replaceChildren();
+    for (const chip of result.chips) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = `mkt-unlisted-fam-${chip.family}`;
+      btn.className = 'mkt-unlisted-fam ui-chip';
+      const on = chip.family === this.unlistedFamily;
+      btn.setAttribute('aria-pressed', String(on));
+      const label = familyLabel(chip.family);
+      const n = count0(chip.count);
+      btn.innerHTML = `<span>${esc(label)}</span><span class="mkt-unlisted-fam-n">${esc(n)}</span>`;
+      btn.setAttribute(
+        'aria-label',
+        t('itemUi.market.unlistedChipAria', { family: label, count: n }),
+      );
+      btn.addEventListener('click', () => {
+        audio.click();
+        // A second press on the picked type goes back to All.
+        this.unlistedFamily = on && chip.family !== 'all' ? 'all' : chip.family;
+        this.paintUnlisted();
+      });
+      u.chips.appendChild(btn);
+    }
+    if (chipFocused) u.chips.querySelector<HTMLElement>(`#${chipFocused}`)?.focus();
+    u.strip.replaceChildren();
+    if (result.shown.length === 0) {
+      u.strip.innerHTML = `<span class="mkt-unlisted-none">${esc(t('itemUi.market.unlistedNoMatch'))}</span>`;
+      return;
+    }
+    const strip = u.strip;
+    for (const item of result.shown) {
       const parts = wornItemCellParts(item, undefined);
       const chip = document.createElement('button');
       chip.type = 'button';
@@ -430,7 +580,5 @@ export class MarketOrdersPanel {
       this.deps.attachTooltip(chip, () => this.deps.itemTooltip(item));
       strip.appendChild(chip);
     }
-    wrap.appendChild(strip);
-    return wrap;
   }
 }

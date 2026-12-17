@@ -459,6 +459,31 @@ const itemStringsEn = {
         'Materials with no listing at all. Post an order for one, or gather and list it.',
       unlistedNone: 'Every material has at least one listing right now.',
       unlistedStageAria: 'Order {item}',
+      // The strip's search box and material-type chips (market_unlisted_filter_core.ts).
+      // The search matches the item name or the type label, so a type label
+      // doubles as a search word ("herb" finds every herb).
+      unlistedSearchPlaceholder: 'Search materials...',
+      unlistedSearchAria: 'Search materials that are not on the market',
+      unlistedFilterAria: 'Filter by material type',
+      unlistedCount: '{shown} of {total}',
+      unlistedNoMatch: 'No material without a listing matches your search.',
+      unlistedChipAria: '{family}: {count}',
+      unlistedFamily: {
+        all: 'All',
+        herb: 'Herbs',
+        ore: 'Ore',
+        metal: 'Metal and bars',
+        wood: 'Wood',
+        leather: 'Leather and hide',
+        cloth: 'Cloth',
+        beast: 'Beast parts',
+        fish: 'Fish',
+        cooking: 'Cooking',
+        farm: 'Farming',
+        arcane: 'Arcane',
+        parts: 'Crafting parts',
+        other: 'Other',
+      },
     },
     logs: {
       listedItem: 'Listed {item} on the World Market for {money}.',

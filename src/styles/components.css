@@ -20189,6 +20189,46 @@
     width: 20px;
     height: 20px;
   }
+  /* The strip's search box and material-type chips (market_unlisted_filter_core.ts). */
+  .mkt-unlisted-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mkt-unlisted-count {
+    font-size: 11.5px;
+    color: var(--color-text-muted);
+    font-family: var(--font-ui);
+    white-space: nowrap;
+  }
+  .mkt-unlisted-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 2px 0 4px;
+  }
+  .mkt-unlisted-controls[hidden] {
+    display: none;
+  }
+  .mkt-unlisted-fams {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .mkt-unlisted-fam {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    min-height: 24px;
+    cursor: var(--cursor-point);
+  }
+  .mkt-unlisted-fam-n {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
   /* Serif name, matching the Browse row headline. */
   .mkt-sell-pick .ps-name {
     font-family: var(--font-serif);

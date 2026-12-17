@@ -17389,7 +17389,29 @@ export const ja_JP: EnTranslations = {
       "unlistedTitle": "市場にありません",
       "unlistedNote": "出品が一つもない素材です。注文を出すか、自分で採取して出品しましょう。",
       "unlistedNone": "現在、すべての素材に出品があります。",
-      "unlistedStageAria": "{item}を注文"
+      "unlistedStageAria": "{item}を注文",
+      "unlistedSearchPlaceholder": "素材を検索...",
+      "unlistedSearchAria": "市場にない素材を検索",
+      "unlistedFilterAria": "素材の種類で絞り込む",
+      "unlistedCount": "{total}件中{shown}件",
+      "unlistedNoMatch": "検索に一致する未出品の素材はありません。",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "すべて",
+        "herb": "薬草",
+        "ore": "鉱石",
+        "metal": "金属・インゴット",
+        "wood": "木材",
+        "leather": "革・皮",
+        "cloth": "布",
+        "beast": "獣の素材",
+        "fish": "魚",
+        "cooking": "料理",
+        "farm": "農業",
+        "arcane": "秘術",
+        "parts": "製作部品",
+        "other": "その他"
+      }
     },
     "logs": {
       "listedItem": "{item}を{money}でワールドマーケットに出品しました。",

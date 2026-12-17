@@ -17389,7 +17389,29 @@ export const vi_VN: EnTranslations = {
       "unlistedTitle": "Không có trên thị trường",
       "unlistedNote": "Vật liệu không có danh sách nào cả. Đặt đơn hàng cho một cái, hoặc khai thác và liệt kê nó.",
       "unlistedNone": "Mỗi vật liệu có ít nhất một danh sách ngay bây giờ.",
-      "unlistedStageAria": "Đặt hàng {item}"
+      "unlistedStageAria": "Đặt hàng {item}",
+      "unlistedSearchPlaceholder": "Search materials...",
+      "unlistedSearchAria": "Search materials that are not on the market",
+      "unlistedFilterAria": "Filter by material type",
+      "unlistedCount": "{shown} of {total}",
+      "unlistedNoMatch": "No material without a listing matches your search.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "All",
+        "herb": "Herbs",
+        "ore": "Ore",
+        "metal": "Metal and bars",
+        "wood": "Wood",
+        "leather": "Leather and hide",
+        "cloth": "Cloth",
+        "beast": "Beast parts",
+        "fish": "Fish",
+        "cooking": "Cooking",
+        "farm": "Farming",
+        "arcane": "Arcane",
+        "parts": "Crafting parts",
+        "other": "Other"
+      }
     },
     "logs": {
       "listedItem": "Đã rao bán {item} trên Chợ Thế Giới với giá {money}.",
