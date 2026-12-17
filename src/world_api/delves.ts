@@ -81,6 +81,8 @@ export interface DelveRunInfo {
    * older fixtures stay valid. */
   luck?: number;
   luckFloors?: number;
+  /** Elites and bosses the viewer killed this descent (Crown of Cinders' live bonus). */
+  eliteKills?: number;
 }
 
 // Render-safe projection of an active lockpicking attempt. Only ever holds cells

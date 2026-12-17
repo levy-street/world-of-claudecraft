@@ -20,8 +20,8 @@ export const RIFT_DESCENT_TUNING = {
   startingAffixes: 1,
   wakeEvery: 2,
   maxAffixes: 3,
-  /** Banked XP per cleared floor, as a share of the XP the player's next level needs. */
-  floorXpPct: 0.03,
+  /** Banked XP per cleared floor, as a share of the player's current level bar. */
+  floorXpPct: 0.2,
   /** Banked copper per cleared floor: this many copper per rift base level, then
    * a seeded spread of plus or minus `floorCopperSpread`. */
   floorCopperPerLevel: 30,

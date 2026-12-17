@@ -18,7 +18,13 @@ import { pressuredHeal } from '../endless_descent';
 import { Rng } from '../rng';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
-import type { DelveBoonState, DelveVotiveRuntime, DelveVow, Entity } from '../types';
+import {
+  type DelveBoonState,
+  type DelveVotiveRuntime,
+  type DelveVow,
+  type Entity,
+  xpForLevel,
+} from '../types';
 import {
   descentLuck,
   heldCount,
@@ -753,6 +759,22 @@ export function onVotiveFloorCleared(
     extraEliteMarks: elite ? Math.round(sp.eliteMarksBonus ?? 0) : 0,
     candles,
   };
+}
+
+/** One level bar of XP for this player (descent floors and kills pay a share of it). */
+export function descentXpBar(e: Entity): number {
+  return xpForLevel(Math.max(1, e.level));
+}
+
+/**
+ * Kill XP inside a descent (delve or rift): a flat share of the killer's level
+ * bar, 5% for ordinary enemies and 15% for elites and bosses, instead of the
+ * level-difference mob value. Null outside a descent.
+ */
+export function descentKillXp(ctx: SimContext, member: Entity, victim: Entity): number | null {
+  if (!boonsOf(ctx, member)) return null;
+  const pct = isEliteOrBoss(victim) ? DESCENT_TUNING.eliteKillXpPct : DESCENT_TUNING.killXpPct;
+  return Math.round(descentXpBar(member) * pct);
 }
 
 /** The share of health and mana a Candle respawn restores, after Last Light and Deep Breath. */

@@ -1828,6 +1828,7 @@ export type TranslationKeyFlat =
   | 'delveUi.descent.kind.finale'
   | 'delveUi.descent.kind.shrine'
   | 'delveUi.descent.later'
+  | 'delveUi.descent.liveDamage'
   | 'delveUi.descent.log.affixAdded'
   | 'delveUi.descent.log.candleAlly'
   | 'delveUi.descent.log.candleSelf'

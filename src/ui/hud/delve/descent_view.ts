@@ -291,7 +291,7 @@ export interface DescentTrackerView {
   allyCandles: string[];
   eliteMarksLine: string | null;
   affixesPendingLine: string | null;
-  votives: { id: string; name: string; description: string; vow: DelveVow }[];
+  votives: { id: string; name: string; description: string; vow: DelveVow; live: string | null }[];
   omen: { name: string; description: string } | null;
   resonance: { name: string; description: string }[];
 }
@@ -349,6 +349,7 @@ export function descentTrackerView(
       name: stackedName(votiveName(id), count),
       description: votiveDescription(id),
       vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
+      live: votiveLiveLine(id, count, run),
     })),
     omen: run.omen ? { name: omenName(run.omen), description: omenDescription(run.omen) } : null,
     resonance: stacks(run.resonance).map(({ id, count }) => ({
@@ -356,6 +357,28 @@ export function descentTrackerView(
       description: resonanceDescription(id),
     })),
   };
+}
+
+/**
+ * The bonus a scaling Votive gives right now, for its tooltip: Depthfire
+ * (floors cleared), Crown of Cinders (elites killed) and Fortune's Favor (Luck),
+ * summed over every copy held. Null for a card with nothing that scales.
+ */
+export function votiveLiveLine(
+  id: string,
+  copies: number,
+  run: Pick<DelveRunInfo, 'luck' | 'luckFloors' | 'eliteKills'>,
+): string | null {
+  const sp = DELVE_VOTIVES[id]?.special;
+  if (!sp) return null;
+  let pct: number | null = null;
+  if (sp.perFloorPct) pct = sp.perFloorPct * copies * (run.luckFloors ?? 0);
+  else if (sp.eliteKillPct) pct = sp.eliteKillPct * copies * (run.eliteKills ?? 0);
+  else if (sp.dmgPerLuck) pct = sp.dmgPerLuck * copies * (run.luck ?? 1);
+  if (pct === null) return null;
+  return t('delveUi.descent.liveDamage', {
+    pct: formatNumber(pct, { style: 'percent', maximumFractionDigits: 1 }),
+  });
 }
 
 // ----- the board -----------------------------------------------------------------

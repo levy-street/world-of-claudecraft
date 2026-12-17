@@ -615,7 +615,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_crown_of_cinders',
     name: 'Crown of Cinders',
     description:
-      'Each elite you kill this descent makes you deal 8% more damage for the rest of the run.',
+      'Deal 8% more damage for every elite you have killed this descent, counting the ones you killed before you lit it.',
     tier: 'a',
     vow: 'ember',
     effect: {},
@@ -1404,7 +1404,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_snake_eyes',
     name: 'Snake Eyes',
     description: 'Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card.',
-    tier: 'b',
+    tier: 'a',
     vow: 'fortune',
     effect: {},
     special: { luck: 1, snakeEyes: 1 },
@@ -1412,7 +1412,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_jackpot: {
     id: 'vot_jackpot',
     name: 'Jackpot',
-    description: 'One card in every Votive offer rolls its tier twice and keeps the better.',
+    description:
+      'One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card.',
     tier: 'a',
     vow: 'fortune',
     effect: {},

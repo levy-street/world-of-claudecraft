@@ -29,6 +29,7 @@ import { ABILITIES, DELVES, GROUP_XP_BONUS, ITEMS, MOBS } from '../data';
 import * as deedsMod from '../deeds';
 import { applyDelveLeech } from '../delves/descent';
 import {
+  descentKillXp,
   onVotiveHitDealt,
   onVotiveHitTaken,
   onVotiveKill,
@@ -2011,10 +2012,13 @@ export function handleDeath(
         // mobXpValue keeps the level-diff (anti-farm) scaling; grantXp now
         // routes the award to lifetimeXp even at the cap, so the party gate no
         // longer blocks max-level members — it just forwards every positive award.
-        const xpGain = Math.round(
-          (mobXpValue(e.level, mE.level) * eliteMult * bonus) / eligible.length,
-        );
-        if (xpGain > 0) grantXp(ctx, xpGain, member, { fromKill: true });
+        // Inside a descent every kill pays a flat share of the level bar instead
+        // (delves/votive_effects.ts descentKillXp), whoever else shared it.
+        const descentXp = descentKillXp(ctx, mE, e);
+        const xpGain =
+          descentXp ??
+          Math.round((mobXpValue(e.level, mE.level) * eliteMult * bonus) / eligible.length);
+        if (xpGain > 0) grantXp(ctx, xpGain, member, { fromKill: descentXp === null });
         ctx.onMobKilledForQuests(e, member);
         ctx.onMobKilledForWorldQuests(e, member);
       }

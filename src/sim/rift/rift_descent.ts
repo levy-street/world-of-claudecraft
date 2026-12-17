@@ -38,6 +38,7 @@ import {
 } from '../delves/descent';
 import { descentLuck, votiveRuntime } from '../delves/votive_core';
 import {
+  descentXpBar,
   onVotiveFloorCleared,
   onVotiveFloorEntered,
   onVotiveRespawn,
@@ -55,7 +56,7 @@ import { restorePetOnOwnerRevive } from '../pet/pet_owner_revive';
 import { aurasSurvivingDeath } from '../resurrection';
 import { Rng } from '../rng';
 import type { SimContext } from '../sim_context';
-import { emptyMoveInput, xpToReachLevel } from '../types';
+import { emptyMoveInput } from '../types';
 import { generateRiftFloor } from './rift_gen';
 import type { RiftInstance } from './types';
 
@@ -171,7 +172,7 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
     const fxr = onVotiveFloorCleared(ctx, e, inst.boons[pid], true, false);
     if (fxr.candles > 0) grantCandles(inst, pid, fxr.candles);
     refreshDelveStats(ctx, meta);
-    const xp = Math.round(xpToReachLevel(Math.min(60, e.level + 1)) * t.floorXpPct * fxr.xpMult);
+    const xp = Math.round(descentXpBar(e) * t.floorXpPct * fxr.xpMult);
     const rng = new Rng(
       (inst.seed ^
         COPPER_SALT ^

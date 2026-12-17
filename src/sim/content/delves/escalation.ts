@@ -34,8 +34,11 @@ export const DESCENT_TUNING = {
   levelEvery: 4,
   /** Extra enemy health and weapon damage per floor below the first. */
   scalePerFloor: 0.03,
-  /** Banked XP per cleared floor, as a share of the tier's repeat-clear XP. */
-  floorXpPct: 0.12,
+  /** A cleared fight floor pays this share of the player's current level bar. */
+  floorXpPct: 0.2,
+  /** Each kill inside a descent pays this share of the level bar (elites and bosses: the second). */
+  killXpPct: 0.05,
+  eliteKillXpPct: 0.15,
   /** Banked copper per cleared floor, as a share of the tier's copper band. */
   floorCopperPct: 0.5,
   /** Candles each player starts a descent with, and the most they can hold. */

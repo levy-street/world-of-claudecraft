@@ -14993,6 +14993,7 @@ export const zh_CN: EnTranslations = {
       "pickLuck": "Luck {luck}. Best card in this offer: tier {tier}.",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
+      "liveDamage": "Right now: {pct} more damage.",
       "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1, and every floor cleared nudges the odds too. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "还有 {count} 次选择在等待",
@@ -15247,7 +15248,7 @@ export const zh_CN: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Each elite you kill this descent makes you deal 8% more damage for the rest of the run."
+          "desc": "Deal 8% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
@@ -15599,7 +15600,7 @@ export const zh_CN: EnTranslations = {
         },
         "vot_jackpot": {
           "name": "Jackpot",
-          "desc": "One card in every Votive offer rolls its tier twice and keeps the better."
+          "desc": "One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
         },
         "vot_golden_thread": {
           "name": "Golden Thread",

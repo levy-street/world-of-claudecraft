@@ -62,6 +62,7 @@ import {
 } from './votive_core';
 import {
   clearVotiveAuras,
+  descentXpBar,
   isTierAtLeast,
   onVotiveFloorCleared,
   onVotiveFloorEntered,
@@ -636,7 +637,6 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
   const delve = DELVES[run.delveId];
   const tier = delve.tiers.find((t) => t.id === run.tierId) ?? delve.tiers[0];
   const fight = floor.kind === 'combat' || floor.kind === 'elite';
-  const repeatXp = tier.repeatClearXp ?? delve.baseRewards.repeatClearXp;
   const copperMin = tier.copperMin ?? delve.baseRewards.copperMin;
   const copperMax = tier.copperMax ?? delve.baseRewards.copperMax;
   const doubled = run.delveId === 'drowned_litany' ? 2 : 1;
@@ -658,7 +658,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     if (fxr.candles > 0) grantCandles(run, pid, fxr.candles);
     if (boons) refreshDelveStats(ctx, meta);
     if (fight) {
-      xp = Math.round(repeatXp * DESCENT_TUNING.floorXpPct * fxr.xpMult);
+      xp = Math.round(descentXpBar(e) * DESCENT_TUNING.floorXpPct * fxr.xpMult);
       const rng = new Rng(
         (run.seed ^
           FLOOR_COPPER_SALT ^
@@ -830,6 +830,7 @@ export type DescentWire = Pick<
   | 'eliteMarks'
   | 'luck'
   | 'luckFloors'
+  | 'eliteKills'
 >;
 
 export function descentWire(ctx: SimContext, run: DelveRun, pid: number): DescentWire {
@@ -863,6 +864,7 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     eliteMarks: run.eliteMarks[pid] ?? 0,
     luck: b ? descentLuck(b) : 1,
     luckFloors: b ? votiveRuntime(b).floorsCleared : 0,
+    eliteKills: b ? votiveRuntime(b).eliteKills : 0,
   };
 }
 
