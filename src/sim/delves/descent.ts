@@ -672,7 +672,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
         rng.int(copperMin, copperMax) *
           DESCENT_TUNING.floorCopperPct *
           fxr.copperMult *
-          descentCopperMult(floor.endless),
+          descentCopperMult(floor.endless, run.tierId),
       );
       if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
       meta.copper += copper;

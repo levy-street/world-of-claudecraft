@@ -35,17 +35,27 @@ export const ENDLESS_TUNING = {
 } as const;
 
 /** Every copper a descent pays (delve or rift, Daily included; never a Standard
- *  run) is this many times what the same kill, floor or clear pays elsewhere. */
+ *  run) is this many times what the same kill, floor or clear pays elsewhere.
+ *  A delve's Normal tier pays half of Heroic; rifts (tiers C to S) pay the full rate. */
 export const DESCENT_COPPER_MULT = 15;
+export const DESCENT_COPPER_MULT_BY_TIER: Readonly<Record<string, number>> = { normal: 7.5 };
+
+/** The descent copper multiplier for a delve tier id (a rift passes none). */
+export function descentTierCopperMult(tierId?: string): number {
+  return (tierId && DESCENT_COPPER_MULT_BY_TIER[tierId]) || DESCENT_COPPER_MULT;
+}
 
 /** The copper multiplier an Endless floor pays (1 off Endless). */
 export function endlessCopperMult(endlessFloor: number | null | undefined): number {
   return 1 + ENDLESS_TUNING.copperPerFloor * Math.max(0, endlessFloor ?? 0);
 }
 
-/** A descent floor's whole copper multiplier: the descent's, then Endless depth. */
-export function descentCopperMult(endlessFloor: number | null | undefined): number {
-  return DESCENT_COPPER_MULT * endlessCopperMult(endlessFloor);
+/** A descent floor's whole copper multiplier: the tier's, then Endless depth. */
+export function descentCopperMult(
+  endlessFloor: number | null | undefined,
+  tierId?: string,
+): number {
+  return descentTierCopperMult(tierId) * endlessCopperMult(endlessFloor);
 }
 
 export function endlessLevelBonus(endlessFloor: number): number {
