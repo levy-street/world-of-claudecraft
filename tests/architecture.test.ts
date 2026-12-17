@@ -610,6 +610,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/professions/learned_profession_name.ts',
   'src/ui/hud/professions/apex_recipe_view.ts',
   'src/ui/hud/professions/crafting_view.ts',
+  'src/ui/hud/professions/crafting_recipe_search_core.ts',
   'src/ui/hud/professions/crafting_deny_core.ts',
   'src/ui/hud/professions/denial_line_core.ts',
   'src/ui/hud/professions/profession_log_tones.ts',

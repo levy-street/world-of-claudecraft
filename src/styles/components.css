@@ -8347,6 +8347,118 @@
   .crafting-tab-count {
     font-variant-numeric: tabular-nums;
   }
+  /* The recipe search (crafting_recipe_search_controller.ts): a full-width
+     box under the title bar. Its results list is an absolutely placed
+     dropdown over the identity card, so typing never shifts the layout. */
+  .crafting-search {
+    position: relative;
+    flex: none;
+    margin: 10px 0 0;
+  }
+  .crafting-search-input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .crafting-search-input:focus-visible,
+  .crafting-search-option.is-active {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 1px;
+  }
+  .crafting-search-pop {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 5;
+    padding: 4px;
+    background: var(--color-bg-dark);
+    border: 1px solid var(--color-border-showcase);
+    border-radius: var(--radius-sm);
+  }
+  .crafting-search-list {
+    max-height: 320px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .crafting-search-pop[hidden],
+  .crafting-search-list[hidden],
+  .crafting-search-note[hidden] {
+    display: none;
+  }
+  .crafting-search-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 3px 6px;
+    border-radius: var(--radius-sm);
+    cursor: var(--cursor-point);
+  }
+  .crafting-search-option:hover,
+  .crafting-search-option.is-active {
+    background: color-mix(in srgb, var(--color-gold) 14%, transparent);
+  }
+  .crafting-search-icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+  .crafting-search-icon img {
+    width: 100%;
+    height: 100%;
+  }
+  .crafting-search-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--color-text-on-ink);
+  }
+  .crafting-search-craft {
+    flex: none;
+  }
+  .crafting-search-note {
+    margin: 4px 2px 0;
+    font-size: 12px;
+  }
+  body.mobile-touch .crafting-search-input {
+    min-height: 40px;
+  }
+  body.mobile-touch .crafting-search-option {
+    min-height: 44px;
+  }
+  /* The card a search pick jumps to flashes gold once, so the eye lands on
+     it; the focused Create button carries the same news for keyboard and
+     screen-reader users, so the flash is a hint, never the only signal. */
+  .crafting-recipe-item--found {
+    animation: crafting-search-found 1.6s ease-out;
+  }
+  @keyframes crafting-search-found {
+    0%,
+    30% {
+      box-shadow:
+        0 0 0 2px var(--color-gold),
+        0 0 14px var(--color-gold);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* No glow fade: a steady ring that steps off at the end (no motion),
+       still ending in animationend so the class clears. */
+    .crafting-recipe-item--found {
+      animation: crafting-search-found-still 1.6s steps(1, end);
+    }
+  }
+  @keyframes crafting-search-found-still {
+    0% {
+      outline: 2px solid var(--color-gold);
+    }
+    100% {
+      outline: none;
+    }
+  }
   /* The scrolling recipe pane: the selected craft's header, learn hint, and
      recipe cards, breathing on an 8px rhythm. */
   .crafting-body {

@@ -20465,6 +20465,12 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.controller.deviceDisconnected': '컨트롤러가 감지되지 않음',
   'hudChrome.crafting.materialsFooter':
     '보관함의 재료는 자동으로 사용됩니다. 작업대에서 더 많은 제작법을 배우세요.',
+  'hudChrome.crafting.searchPlaceholder': '제작법 검색',
+  'hudChrome.crafting.searchAria': '알고 있는 모든 제작법 검색',
+  'hudChrome.crafting.searchResultsAria': '일치하는 제작법',
+  'hudChrome.crafting.searchNoMatch': '검색과 일치하는 알려진 제작법이 없습니다.',
+  'hudChrome.crafting.searchMore': '{total}개 중 {shown}개 표시 중. 계속 입력하여 범위를 좁히세요.',
+  'hudChrome.crafting.searchResultCount': '찾은 제작법: {count}',
   'hudChrome.partyFrames.header': '파티',
   'hudChrome.professions.retentionFooter': '전문 기술 재설정 시 숙련도의 60%가 유지됩니다.',
   'hudChrome.professions.tutorialLink': '전문 기술 튜토리얼',

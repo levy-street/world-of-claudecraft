@@ -1891,6 +1891,7 @@ export class Hud {
   // painter) so the crafting window's staleness repaints never untick a
   // checked box; consumed on craft, cleared on window close.
   private readonly craftCommissionOptIn = new Set<string>();
+  private readonly craftRecipeSearch = { query: '' }; // per visit, cleared on close
   // The crafting window's selected craft tab. Held here (the commission-set
   // precedent) so staleness repaints keep the player's tab; null means "no
   // pick yet" and the painter falls back to the first tab. Persisted across
@@ -15213,6 +15214,7 @@ export class Hud {
         onTrackRecipe: (recipeId, count) =>
           this.gatheringGoalController.onTrackRecipe(recipeId, count),
         announce: (text) => this.announceCraftCast(text),
+        recipeSearch: this.craftRecipeSearch,
         selectedCraft: () => this.selectedCraftTab,
         onSelectCraft: (professionId) => {
           this.selectedCraftTab = professionId;
@@ -15283,6 +15285,7 @@ export class Hud {
     // off-by-default rule). The selected tab is persisted separately
     // (issue #2347) and deliberately survives the close.
     this.craftCommissionOptIn.clear();
+    this.craftRecipeSearch.query = '';
   }
 
   private persistCraftingTab(): void {

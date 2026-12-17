@@ -8937,6 +8937,15 @@ export const hudChromeStrings = {
     empty: 'No recipes known yet.',
     materialsFooter:
       'Materials in your vault are drawn automatically. Learn more recipes at the station.',
+    // The recipe search box under the crafting window's title bar
+    // (crafting_recipe_search_controller.ts): it searches every known recipe
+    // across all crafts. {shown}/{total}/{count} are formatNumber strings.
+    searchPlaceholder: 'Search recipes',
+    searchAria: 'Search all your known recipes',
+    searchResultsAria: 'Matching recipes',
+    searchNoMatch: 'No known recipe matches that search.',
+    searchMore: 'Showing {shown} of {total}. Keep typing to narrow it down.',
+    searchResultCount: 'Recipes found: {count}',
     resultAria: 'Craft {name}',
     // The SOLE player-visible line for a craft grant (#2430). The grant hub's
     // own 'loot' event no longer prints its "You receive:" line for a craft
