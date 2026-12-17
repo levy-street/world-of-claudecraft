@@ -25,6 +25,7 @@ import * as deedsMod from '../deeds';
 import { dailyDelveBoardId, recordDescentDaily } from '../descent_daily';
 import {
   abyssalPressureStacks,
+  endlessCopperMult,
   endlessDelveBoardId,
   endlessLevelBonus,
   pressuredHeal,
@@ -668,7 +669,10 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
           0,
       );
       copper = Math.round(
-        rng.int(copperMin, copperMax) * DESCENT_TUNING.floorCopperPct * fxr.copperMult,
+        rng.int(copperMin, copperMax) *
+          DESCENT_TUNING.floorCopperPct *
+          fxr.copperMult *
+          endlessCopperMult(floor.endless),
       );
       if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
       meta.copper += copper;

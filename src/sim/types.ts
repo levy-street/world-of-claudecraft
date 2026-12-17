@@ -8275,6 +8275,9 @@ export interface Entity extends ClientMirroredEntityFields {
    *  Bonewalker). Affix re-trigger checks exclude these so an affix-spawned mob's
    *  own death can never re-trigger the same affix (would otherwise chain forever). */
   affixSpawned?: boolean;
+  /** The Endless floor this mob was scaled for (endless_descent.ts); its copper
+   *  drop grows with it. Absent off Endless. */
+  endlessFloor?: number;
   /** An encounter part that grew back after it fell (the Mere Hydra's regrown
    *  head, encounters/drowned_temple/hydra_regrowth.ts): its first death paid
    *  the kill, so its later deaths pay no XP, loot or kill credit. */

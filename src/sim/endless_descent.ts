@@ -30,7 +30,14 @@ export const ENDLESS_TUNING = {
   pressureDamagePerStack: 0.1,
   pressureHealCutPerStack: 0.1,
   pressureHealCutMax: 0.5,
+  /** Extra copper per Endless floor, on monster drops and the floor's banked copper. */
+  copperPerFloor: 0.1,
 } as const;
+
+/** The copper multiplier an Endless floor pays (1 off Endless). */
+export function endlessCopperMult(endlessFloor: number | null | undefined): number {
+  return 1 + ENDLESS_TUNING.copperPerFloor * Math.max(0, endlessFloor ?? 0);
+}
 
 export function endlessLevelBonus(endlessFloor: number): number {
   return Math.floor(Math.max(0, endlessFloor) / ENDLESS_TUNING.levelEvery);
@@ -51,6 +58,7 @@ export function abyssalPressureHealCut(endlessFloor: number): number {
 /** Stamp an endless floor's scaling on a freshly created mob (draws no rng). */
 export function applyEndlessScaling(mob: Entity, endlessFloor: number): void {
   if (endlessFloor <= 0) return;
+  mob.endlessFloor = endlessFloor;
   const hp = (1 + ENDLESS_TUNING.healthPerFloor) ** endlessFloor;
   const dmg =
     (1 + ENDLESS_TUNING.damagePerFloor) ** endlessFloor *
