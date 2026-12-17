@@ -73,6 +73,7 @@ import {
   type Entity,
   emptyMoveInput,
   INSTANCE_EMPTY_TIMEOUT,
+  MAX_LEVEL,
   type RiteIntensity,
   type Vec3,
 } from '../types';
@@ -497,7 +498,7 @@ export function enterDelve(
       ctx.error(r.meta.entityId, `All instances of ${delve.name} are busy. Try again soon.`);
       return;
     }
-    claimDelveRun(ctx, run, key, delveId, tierId, mode);
+    claimDelveRun(ctx, run, key, delveId, tierId, mode, r.e.level);
   } else {
     run.emptyFor = 0;
   }
@@ -571,9 +572,13 @@ export function claimDelveRun(
   delveId: string,
   tierId: string,
   mode: DelveEntryMode = 'descent',
+  entryLevel = 0,
 ): void {
   const delve = DELVES[delveId];
   run.partyKey = key;
+  // A descent scales to the player who opens it: their level above the delve's
+  // minimum lifts every enemy (depth, Heroic and Endless levels stack on top).
+  run.levelLift = mode === 'standard' ? 0 : Math.max(0, entryLevel - delve.minLevel);
   // The Daily keeps the global draw (rng order stays the same) but plays the day's
   // shared seed, so every player meets the same floors, offers and affixes.
   const rolledSeed = ctx.rng.int(1, 0x7fffffff);
@@ -686,7 +691,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   // depth's level bonus and health/damage scale. A pre-descent run (no floor
   // plan) stages a plain fight at the tier's bonus, exactly as before.
   const floor = currentDelveFloor(run);
-  const levelBonus = floor?.levelBonus ?? tier.enemyLevelBonus;
+  const levelBonus = (floor?.levelBonus ?? tier.enemyLevelBonus) + (run.levelLift ?? 0);
   const scalePct = floor?.scalePct ?? 0;
   const spawnSet = pickDelveSpawnSet(mod, run.seed, run.floorIndex);
   if (!spawnSet) return;
@@ -696,7 +701,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     const mob = createMob(
       ctx.nextId++,
       template,
-      template.minLevel + levelBonus,
+      Math.min(MAX_LEVEL, template.minLevel + levelBonus),
       ctx.groundPos(run.origin.x + x, run.origin.z + zBase + z),
     );
     mob.facing = Math.PI;
@@ -1104,13 +1109,17 @@ export function openDelveSurfaceExit(ctx: SimContext, run: DelveRun): void {
   run.objectState[exitObj.id].open = true;
   run.surfaceExitId = exitObj.id;
   if (!run.partyKey) return;
+  // An Endless floor opens its stairs quietly: the passage north is the news.
+  const quiet = !!currentDelveFloor(run)?.endless;
   for (const pid of ctx.partyMembersForKey(run.partyKey)) {
-    ctx.emit({
-      type: 'log',
-      text: 'A stairway to the surface opens. Press F at the stairs to leave.',
-      color: '#8cf',
-      pid,
-    });
+    if (!quiet) {
+      ctx.emit({
+        type: 'log',
+        text: 'A stairway to the surface opens. Press F at the stairs to leave.',
+        color: '#8cf',
+        pid,
+      });
+    }
     // Endless: a descent's finale is done, so the party may keep going (the HUD asks).
     if (run.mode === 'descent' && !run.endless) {
       ctx.emit({ type: 'endlessPrompt', pid, kind: 'delve', depth: run.floors.length });
@@ -1584,7 +1593,7 @@ export function tickDelveRestlessGraves(ctx: SimContext, run: DelveRun): void {
     const mob = createMob(
       ctx.nextId++,
       template,
-      template.minLevel,
+      Math.min(MAX_LEVEL, template.minLevel + (run.levelLift ?? 0)),
       ctx.groundPos(spawn.x, spawn.z),
     );
     mob.facing = Math.PI;

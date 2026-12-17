@@ -83,7 +83,7 @@ export function litanyPuzzleTriggeredTemplate(kind: string, triggered: boolean):
 
 function litanyEnemyLevelBonus(run: DelveRun): number {
   const tier = DELVES[run.delveId]?.tiers.find((t) => t.id === run.tierId);
-  return tier?.enemyLevelBonus ?? 0;
+  return (tier?.enemyLevelBonus ?? 0) + (run.levelLift ?? 0);
 }
 
 function livingCantorsInRun(ctx: SimContext, run: DelveRun): Entity[] {

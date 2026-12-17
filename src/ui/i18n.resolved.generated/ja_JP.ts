@@ -14963,6 +14963,7 @@ export const ja_JP: EnTranslations = {
     "descent": {
       "title": "降下",
       "floorLine": "第{current}階層／全{total}階層：{kind}",
+      "endlessFloorLine": "エンドレス {floor} フロア目: {kind}",
       "kind": {
         "combat": "戦闘",
         "elite": "精鋭",
@@ -14979,6 +14980,8 @@ export const ja_JP: EnTranslations = {
       "eliteMarks": "蓄えた刻印：{count}",
       "eliteMarksTip": "精鋭階層で蓄えたデルヴの刻印。降下を踏破すると受け取れる。全滅や放棄の場合も1日3回の完全踏破枠の範囲で支払われるが、その枠を1つ消費する。",
       "votivesLabel": "奉灯",
+      "stacked": "{count}× {name}",
+      "cardHeld": "{name}（所持: {count}）",
       "omenLabel": "凶兆",
       "resonanceLabel": "共鳴",
       "abandon": "降下を放棄",
@@ -15307,6 +15310,14 @@ export const ja_JP: EnTranslations = {
       "high_water": "増水",
       "lively_choir": "活発な聖歌隊",
       "belligerent_dead": "好戦的な死者"
+    },
+    "affixDesc": {
+      "restless_graves": "通常の敵が倒れると、3秒後に聖骨堂の骨歩きが地面から這い出てくる。",
+      "bad_air": "8秒ごとに淀んだ空気が毒となり、4秒かけて自然ダメージ6を与える。祠のフロアは安全。",
+      "candleblind": "闇が身を隠す: 敵は通常の65%の距離まで近づかないと気づかない。",
+      "high_water": "黒水の淵と黒水の刻印のダメージが35%増加する。",
+      "lively_choir": "溺れた連祷のボスが、各カントルの段階と最後の鐘で聖歌隊の隷属者を2体多く呼ぶ。",
+      "belligerent_dead": "墓泥の防壁の体力が10%増加する。"
     },
     "blessing": {
       "chapel_candle": "礼拝堂の蝋燭。より安全な攻略になるが、踏破時の刻印が1つ減る。"

@@ -14963,6 +14963,7 @@ export const ko_KR: EnTranslations = {
     "descent": {
       "title": "하강",
       "floorLine": "{total}층 중 {current}층: {kind}",
+      "endlessFloorLine": "엔드리스 {floor}층: {kind}",
       "kind": {
         "combat": "전투",
         "elite": "정예",
@@ -14979,6 +14980,8 @@ export const ko_KR: EnTranslations = {
       "eliteMarks": "적립된 증표: {count}",
       "eliteMarksTip": "정예 층에서 적립된 탐굴 증표입니다. 하강을 완료하면 받을 수 있습니다. 전멸하거나 포기해도 일일 완전 클리어 3회 한도 내에서 지급되지만, 그 3회 중 1회를 소모합니다.",
       "votivesLabel": "봉헌초",
+      "stacked": "{count}× {name}",
+      "cardHeld": "{name} (보유: {count})",
       "omenLabel": "흉조",
       "resonanceLabel": "공명",
       "abandon": "하강 포기",
@@ -15307,6 +15310,14 @@ export const ko_KR: EnTranslations = {
       "high_water": "불어난 물",
       "lively_choir": "활기찬 성가대",
       "belligerent_dead": "호전적인 사자"
+    },
+    "affixDesc": {
+      "restless_graves": "일반 적이 죽으면 3초 뒤 성유물함 해골보행자가 땅을 뚫고 기어 나온다.",
+      "bad_air": "8초마다 탁한 공기가 중독시켜 4초 동안 자연 피해 6을 입힌다. 성소 층은 안전하다.",
+      "candleblind": "어둠이 당신을 숨긴다: 적은 평소 거리의 65% 안에서만 당신을 알아챈다.",
+      "high_water": "검은물 웅덩이와 검은물 낙인의 피해가 35% 증가한다.",
+      "lively_choir": "익사한 연도 우두머리가 칸토르 단계마다, 그리고 마지막 종소리에 성가대 노예를 2명 더 부른다.",
+      "belligerent_dead": "무덤진흙 방벽의 생명력이 10% 증가한다."
     },
     "blessing": {
       "chapel_candle": "예배당 촛불: 더 안전한 진행, 완료 시 탐굴 증표 1개 감소."

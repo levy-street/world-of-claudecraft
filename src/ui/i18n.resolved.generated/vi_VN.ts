@@ -14963,6 +14963,7 @@ export const vi_VN: EnTranslations = {
     "descent": {
       "title": "The Descent",
       "floorLine": "Floor {current} of {total}: {kind}",
+      "endlessFloorLine": "Endless floor {floor}: {kind}",
       "kind": {
         "combat": "Fight",
         "elite": "Elite",
@@ -14979,6 +14980,8 @@ export const vi_VN: EnTranslations = {
       "eliteMarks": "Banked Marks: {count}",
       "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them. A wipe or an abandon still pays them within the daily three full clears, but uses one of those three.",
       "votivesLabel": "Votives",
+      "stacked": "{count}× {name}",
+      "cardHeld": "{name} (held: {count})",
       "omenLabel": "Omen",
       "resonanceLabel": "Resonance",
       "abandon": "Abandon Descent",
@@ -15307,6 +15310,14 @@ export const vi_VN: EnTranslations = {
       "high_water": "Nước Dâng Cao",
       "lively_choir": "Hợp Ca Náo Động",
       "belligerent_dead": "Kẻ Chết Hiếu Chiến"
+    },
+    "affixDesc": {
+      "restless_graves": "When an ordinary enemy dies, a Reliquary Bonewalker claws out of the ground 3 seconds later.",
+      "bad_air": "Every 8 seconds the foul air poisons you for 6 Nature damage over 4 seconds. Shrine floors are clear.",
+      "candleblind": "The dark hides you: enemies notice you only within 65% of their usual range.",
+      "high_water": "Blackwater pools and the Blackwater marks hit 35% harder.",
+      "lively_choir": "The Drowned Litany boss calls 2 extra Choir Thralls at each Cantor phase and at the final bell.",
+      "belligerent_dead": "Grave-silt Bulwarks have 10% more health."
     },
     "blessing": {
       "chapel_candle": "Nến Nguyện Đường: lượt chạy an toàn hơn, giảm một Dấu Ấn khi hoàn thành."

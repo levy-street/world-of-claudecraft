@@ -76,8 +76,11 @@ export interface VotiveDrawInput {
   cls: PlayerClass;
   role: Role | null;
   tier: DelveVotiveTier;
-  /** Votives already held (never offered again). */
+  /** Votives already held. They stack, so they stay on offer; this only steers
+   * the leading-Vow card. */
   owned: readonly string[];
+  /** Cards this draw must not show (a Rekindle's previous cards). */
+  exclude?: readonly string[];
   unlocks: readonly DescentUnlockId[];
 }
 
@@ -110,7 +113,8 @@ export function leadingVow(owned: readonly string[]): DelveVow | null {
 }
 
 /**
- * Draw up to three distinct Votives for one offer. Build coherence (the core of
+ * Draw up to three distinct Votives for one offer. Votives stack without limit
+ * (a second Keen Flame adds its effect again), so a held card can come back. Build coherence (the core of
  * a good boon system): once the player holds a Votive, one card is drawn from
  * their leading Vow when that Vow still has an eligible card, so a build can
  * actually reach its Resonance. The other cards come from the whole eligible
@@ -123,7 +127,7 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
     DELVE_VOTIVE_IDS.filter(
       (id) =>
         DELVE_VOTIVES[id].tier === tier &&
-        !input.owned.includes(id) &&
+        !(input.exclude ?? []).includes(id) &&
         votiveEligible(id, input.cls, input.role, input.unlocks),
     );
   let pool = eligible(input.tier);
@@ -165,10 +169,36 @@ export function drawShrineChoices(
 
 /** Vows the held Votives have brought to the Resonance threshold. */
 export function resonantVows(owned: readonly string[]): DelveVow[] {
-  return DELVE_VOWS.filter(
-    (vow) =>
-      owned.filter((id) => DELVE_VOTIVES[id]?.vow === vow).length >= DELVE_RESONANCE_THRESHOLD,
-  );
+  return DELVE_VOWS.filter((vow) => resonanceStacks(owned, vow) > 0);
+}
+
+/** Resonance stacks a Vow has earned: one per DELVE_RESONANCE_THRESHOLD held
+ * Votives of that Vow (stacked copies count), without limit. */
+export function resonanceStacks(owned: readonly string[], vow: DelveVow): number {
+  const held = owned.filter((id) => DELVE_VOTIVES[id]?.vow === vow).length;
+  return Math.floor(held / DELVE_RESONANCE_THRESHOLD);
+}
+
+/** The Resonance stacks the held Votives call for that the state does not hold
+ * yet, one entry per missing stack (a Vow can appear more than once). */
+export function missingResonance(owned: readonly string[], have: readonly DelveVow[]): DelveVow[] {
+  const out: DelveVow[] = [];
+  for (const vow of DELVE_VOWS) {
+    const missing = resonanceStacks(owned, vow) - have.filter((v) => v === vow).length;
+    for (let i = 0; i < missing; i++) out.push(vow);
+  }
+  return out;
+}
+
+/** Group held ids into stacks, first-picked order, with their counts. */
+export function stackCounts<T extends string>(ids: readonly T[]): { id: T; count: number }[] {
+  const out: { id: T; count: number }[] = [];
+  for (const id of ids) {
+    const at = out.find((s) => s.id === id);
+    if (at) at.count += 1;
+    else out.push({ id, count: 1 });
+  }
+  return out;
 }
 
 /** Every effect source a boon state holds, in a stable order. */

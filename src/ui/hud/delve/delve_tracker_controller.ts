@@ -3,7 +3,7 @@ import type { IWorld } from '../../../world_api';
 import { currencyIconHtml } from '../../currency_art';
 import { esc } from '../../esc';
 import { captureFocusKey, findFocusKey, restoreFirstEnabled } from '../../focus_restore';
-import { formatNumber, type TranslationKey, t } from '../../i18n';
+import { formatNumber, type TranslationKey, t, tOptional } from '../../i18n';
 import { delveAffixImageUrl } from './delve_affix_art';
 import { type DescentTrackerView, descentTrackerView, VOW_CATEGORY } from './descent_view';
 
@@ -98,6 +98,8 @@ export class DelveTrackerController {
       run.levelBonus,
       run.scalePct,
       run.floorCount,
+      run.endlessFloor,
+      run.pressure,
       // Resolved ally names: online, an ally's entity can mirror in after the
       // first paint, and the Candles line must then repaint off "?".
       run.party.map((ally) => world.entities.get(ally.playerId)?.name ?? ''),
@@ -189,7 +191,10 @@ export class DelveTrackerController {
       .map((a) => ` <span class="quest-muted">(${esc(a)})</span>`)
       .join('');
     return (
-      `<div class="dt-path" role="img" aria-label="${esc(d.pathAria)}">${pips}</div>` +
+      (d.path.length > 0
+        ? `<div class="dt-path" role="img" aria-label="${esc(d.pathAria)}">${pips}</div>`
+        : '') +
+      line(d.pressureLine) +
       line(d.nextLine) +
       line(d.depthLine) +
       line(d.affixesPendingLine) +
@@ -261,10 +266,10 @@ export class DelveTrackerController {
 
   private attachAffixIcon(icon: HTMLElement): void {
     const affixId = icon.dataset.affix ?? '';
-    this.deps.attachTooltip(
-      icon,
-      () => `<div class="tt-title">${esc(this.affixLabel(affixId))}</div>`,
-    );
+    this.deps.attachTooltip(icon, () => {
+      const desc = tOptional(`delveUi.affixDesc.${affixId}`);
+      return `<div class="tt-title">${esc(this.affixLabel(affixId))}</div>${desc ? `<div>${esc(desc)}</div>` : ''}`;
+    });
     if (icon.tagName !== 'IMG') return;
     icon.addEventListener(
       'error',

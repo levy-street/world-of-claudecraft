@@ -403,6 +403,8 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
       summonedAdd: true,
     });
     let level = mobLevelForDungeonDifficulty(inst?.dungeonId ?? '', difficulty, rolledLevel);
+    // A descent lifted to the player's level lifts its boss's adds with it.
+    if (delveRun?.levelLift) level = Math.min(60, level + delveRun.levelLift);
     if (riftInst && riftTuning) {
       level = boss.level;
       // The add wave lands on top of the boss's own output, so BOTH its

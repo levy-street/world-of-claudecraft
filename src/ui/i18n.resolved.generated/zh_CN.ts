@@ -14963,6 +14963,7 @@ export const zh_CN: EnTranslations = {
     "descent": {
       "title": "下探之旅",
       "floorLine": "第 {current} / {total} 层：{kind}",
+      "endlessFloorLine": "无尽第 {floor} 层：{kind}",
       "kind": {
         "combat": "战斗",
         "elite": "精英",
@@ -14979,6 +14980,8 @@ export const zh_CN: EnTranslations = {
       "eliteMarks": "已存印记：{count}",
       "eliteMarksTip": "精英层为你存下的探秘印记。完成此次下探即可领取。团灭或放弃时，它们仍会在每日三次完整通关的额度内发放，但会占用其中一次。",
       "votivesLabel": "许愿烛",
+      "stacked": "{count}× {name}",
+      "cardHeld": "{name}（已有：{count}）",
       "omenLabel": "凶兆",
       "resonanceLabel": "共鸣",
       "abandon": "放弃下探",
@@ -15307,6 +15310,14 @@ export const zh_CN: EnTranslations = {
       "high_water": "水位高涨",
       "lively_choir": "活跃唱诗队",
       "belligerent_dead": "好战亡者"
+    },
+    "affixDesc": {
+      "restless_graves": "普通敌人死亡后，3秒后会有一具圣骨堂骨行者从地下爬出。",
+      "bad_air": "每8秒污浊的空气会使你中毒，在4秒内造成6点自然伤害。圣祠楼层不受影响。",
+      "candleblind": "黑暗掩护着你：敌人只能在其正常距离的65%内发现你。",
+      "high_water": "黑水池与黑水印记造成的伤害提高35%。",
+      "lively_choir": "溺亡祷文首领在每个领唱阶段和最后的钟声时额外召唤2名唱诗班奴仆。",
+      "belligerent_dead": "墓泥壁垒的生命值提高10%。"
     },
     "blessing": {
       "chapel_candle": "礼拜堂烛火：旅程更安全，但通关时少得一枚印记。"

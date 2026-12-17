@@ -13834,6 +13834,9 @@ export interface DelveRun {
   daily?: string | null;
   /** Sim time the run was claimed (a Daily's clock). */
   startedAt?: number;
+  /** Levels every enemy is lifted by so a descent meets the player at their own
+   * level: the entering player's level above the delve's minimum (0 on a Standard run). */
+  levelLift?: number;
   /** Endless (endless_descent.ts): the endless floor the party is on (0 = accepted,
    * not yet descended) and the descent's own floor count; null before a yes. */
   endless?: { floor: number; startDepth: number } | null;

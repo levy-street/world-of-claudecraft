@@ -48,6 +48,11 @@ export interface DelveRunInfo {
   floorCount: number;
   /** Every floor's kind, in order (the descent map the tracker draws). */
   floorKinds: DelveFloorKind[];
+  /** Endless: the endless floor the party is on (1 = the first past the descent's
+   * own floors), null on the descent itself. The tracker hides the map then. */
+  endlessFloor?: number | null;
+  /** Abyssal Pressure stacks on the current Endless floor (0 off Endless). */
+  pressure?: number;
   /** The current floor's enemy level bonus and health/damage scale (0.06 = +6%). */
   levelBonus: number;
   scalePct: number;

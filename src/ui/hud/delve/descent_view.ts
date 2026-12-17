@@ -116,11 +116,31 @@ export interface DescentPickerView {
   signature: string;
 }
 
-export function votiveCardView(id: string): DescentCardView {
+/** A stacked boon's label: the plain name once, "3× Name" from two up. */
+function stackedName(name: string, count: number): string {
+  return count > 1 ? t('delveUi.descent.stacked', { count: num(count), name }) : name;
+}
+
+/** Held ids grouped into stacks, in the order they were first picked. */
+function stacks<T extends string>(ids: readonly T[]): { id: T; count: number }[] {
+  const out: { id: T; count: number }[] = [];
+  for (const id of ids) {
+    const at = out.find((s) => s.id === id);
+    if (at) at.count += 1;
+    else out.push({ id, count: 1 });
+  }
+  return out;
+}
+
+export function votiveCardView(id: string, held = 0): DescentCardView {
   const def = DELVE_VOTIVES[id];
   const tier: DelveVotiveTier = def?.tier ?? 'tallow';
   const vow: DelveVow = def?.vow ?? 'ember';
-  const name = votiveName(id);
+  // Votives stack: a card the player already holds says how many they have.
+  const name =
+    held > 0
+      ? t('delveUi.descent.cardHeld', { name: votiveName(id), count: num(held) })
+      : votiveName(id);
   const description = votiveDescription(id);
   return {
     id,
@@ -159,7 +179,7 @@ function shrineCardView(id: string): DescentCardView {
  * the same way (riftDescentPickerSource below). */
 export type DescentPickerSource = Pick<
   DelveRunInfo,
-  'shrine' | 'shrineUsed' | 'floorIndex' | 'offer' | 'offersPending' | 'rerolls'
+  'shrine' | 'shrineUsed' | 'floorIndex' | 'offer' | 'offersPending' | 'rerolls' | 'votives'
 >;
 
 /** A Rift Descent's Votive offer as a picker source (no shrine in a rift). */
@@ -175,6 +195,7 @@ export function riftDescentPickerSource(
     offer: d.offer,
     offersPending: d.offersPending,
     rerolls: d.rerolls,
+    votives: d.votives,
   };
 }
 
@@ -199,7 +220,9 @@ export function descentPickerView(
     kind: 'votive',
     title: t('delveUi.descent.pickTitle'),
     subtitle: t('delveUi.descent.pickTier', { tier: votiveTierLabel(offer.tier) }),
-    cards: offer.choices.map(votiveCardView),
+    cards: offer.choices.map((id) =>
+      votiveCardView(id, (run.votives ?? []).filter((held) => held === id).length),
+    ),
     pending:
       run.offersPending > 0
         ? t('delveUi.descent.pickPending', { count: num(run.offersPending) })
@@ -225,6 +248,8 @@ export interface DescentPathStep {
 
 export interface DescentTrackerView {
   floorLine: string;
+  /** "Abyssal Pressure: N" on an Endless floor that has any, else null. */
+  pressureLine: string | null;
   path: DescentPathStep[];
   pathAria: string;
   nextLine: string | null;
@@ -247,13 +272,23 @@ export function descentTrackerView(
   const kind = run.floorKinds[run.floorIndex] ?? 'combat';
   const nextKind = run.floorKinds[run.floorIndex + 1];
   const pct = formatNumber(run.scalePct, { style: 'percent', maximumFractionDigits: 0 });
+  // Endless runs past the descent's own floors: no fixed map to draw, so the
+  // tracker names the endless floor and the Abyssal Pressure instead.
+  const endless = run.endlessFloor ?? null;
   return {
-    floorLine: t('delveUi.descent.floorLine', {
-      current: num(current),
-      total: num(total),
-      kind: floorKindLabel(kind),
-    }),
-    path: run.floorKinds.map((k, i) => ({
+    floorLine:
+      endless !== null
+        ? t('delveUi.descent.endlessFloorLine', { floor: num(endless), kind: floorKindLabel(kind) })
+        : t('delveUi.descent.floorLine', {
+            current: num(current),
+            total: num(total),
+            kind: floorKindLabel(kind),
+          }),
+    pressureLine:
+      endless !== null && (run.pressure ?? 0) > 0
+        ? t('hudChrome.endless.trackerPressure', { stacks: num(run.pressure ?? 0) })
+        : null,
+    path: (endless !== null ? [] : run.floorKinds).map((k, i) => ({
       kind: k,
       state: i < run.floorIndex ? 'done' : i === run.floorIndex ? 'here' : 'ahead',
       label: floorKindLabel(k),
@@ -274,16 +309,16 @@ export function descentTrackerView(
       run.affixesPending > 0
         ? t('delveUi.descent.affixesPending', { count: num(run.affixesPending) })
         : null,
-    votives: run.votives.map((id) => ({
+    votives: stacks(run.votives).map(({ id, count }) => ({
       id,
-      name: votiveName(id),
+      name: stackedName(votiveName(id), count),
       description: votiveDescription(id),
       vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
     })),
     omen: run.omen ? { name: omenName(run.omen), description: omenDescription(run.omen) } : null,
-    resonance: run.resonance.map((vow) => ({
-      name: resonanceName(vow),
-      description: resonanceDescription(vow),
+    resonance: stacks(run.resonance).map(({ id, count }) => ({
+      name: stackedName(resonanceName(id), count),
+      description: resonanceDescription(id),
     })),
   };
 }

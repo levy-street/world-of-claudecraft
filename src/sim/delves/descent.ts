@@ -28,6 +28,7 @@ import { DELVES, isDelvePos, isRiftPos } from '../data';
 import * as deedsMod from '../deeds';
 import { dailyDelveBoardId, recordDescentDaily } from '../descent_daily';
 import {
+  abyssalPressureStacks,
   endlessDelveBoardId,
   endlessLevelBonus,
   pressuredHeal,
@@ -46,7 +47,7 @@ import {
   descentUnlocksFor,
   drawShrineChoices,
   drawVotiveChoices,
-  resonantVows,
+  missingResonance,
   sumBoonSpecial,
   votiveDrawSeed,
 } from './votive_core';
@@ -304,15 +305,12 @@ function drawOffer(
   tier: DelveVotiveOffer['tier'],
   floorIndex: number,
 ): DelveVotiveOffer {
-  // Cards already sitting in a queued offer are treated as held, so two queued
-  // offers never show the same card.
-  const pending = b.offers.flatMap((o) => o.choices);
   const choices = drawVotiveChoices({
     seed: votiveDrawSeed(run.seed, delveMemberSlot(run, pid), b.draws),
     cls: meta.cls,
     role: meta.talentMods.role,
     tier,
-    owned: [...b.votives, ...pending],
+    owned: b.votives,
     unlocks: delveUnlocksForMeta(meta),
   });
   b.draws += 1;
@@ -363,7 +361,8 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
   b.offers.shift();
   b.votives.push(votiveId);
   grantCandles(run, meta.entityId, DELVE_VOTIVES[votiveId].special?.candles ?? 0);
-  const woke = resonantVows(b.votives).filter((v) => !b.resonance.includes(v));
+  // Resonance stacks too: one more per three Votives of a Vow.
+  const woke = missingResonance(b.votives, b.resonance);
   for (const vow of woke) {
     b.resonance.push(vow);
     grantCandles(run, meta.entityId, DELVE_RESONANCES[vow].special?.candles ?? 0);
@@ -397,15 +396,15 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     return;
   }
   b.rerolls -= 1;
-  // Draw as if the current cards were held, so the redraw never repeats them.
+  // The redraw never repeats the cards it replaces.
   const held = b.offers.shift() as DelveVotiveOffer;
-  const pending = [...b.votives, ...held.choices];
   const fresh = drawVotiveChoices({
     seed: votiveDrawSeed(run.seed, delveMemberSlot(run, meta.entityId), b.draws),
     cls: meta.cls,
     role: meta.talentMods.role,
     tier: held.tier,
-    owned: [...pending, ...b.offers.flatMap((o) => o.choices)],
+    owned: b.votives,
+    exclude: held.choices,
     unlocks: delveUnlocksForMeta(meta),
   });
   b.draws += 1;
@@ -704,6 +703,8 @@ export type DescentWire = Pick<
   | 'floorIndex'
   | 'floorCount'
   | 'floorKinds'
+  | 'endlessFloor'
+  | 'pressure'
   | 'levelBonus'
   | 'scalePct'
   | 'eliteMobId'
@@ -730,7 +731,10 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     floorIndex: run.floorIndex,
     floorCount: run.floors.length,
     floorKinds: run.floors.map((f) => f.kind),
-    levelBonus: floor?.levelBonus ?? 0,
+    endlessFloor: floor?.endless ?? null,
+    pressure: floor?.endless ? abyssalPressureStacks(floor.endless) : 0,
+    // The level lift (a descent scaled to its opener's level) counts as depth.
+    levelBonus: (floor?.levelBonus ?? 0) + (run.levelLift ?? 0),
     scalePct: floor?.scalePct ?? 0,
     eliteMobId: eliteFloor?.eliteMobId ?? null,
     affixesPending: Math.max(0, run.affixPlan.length - run.affixes.length),

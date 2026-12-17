@@ -14963,6 +14963,7 @@ export const zh_TW: EnTranslations = {
     "descent": {
       "title": "下探",
       "floorLine": "第 {current} 層，共 {total} 層：{kind}",
+      "endlessFloorLine": "無盡第 {floor} 層：{kind}",
       "kind": {
         "combat": "戰鬥",
         "elite": "精英",
@@ -14979,6 +14980,8 @@ export const zh_TW: EnTranslations = {
       "eliteMarks": "已存入印記：{count}",
       "eliteMarksTip": "精英層為你存入的秘探印記。完成下探即可領取。團滅或放棄時仍會在每日三次完整通關的額度內發放，但會佔用其中一次。",
       "votivesLabel": "願燭",
+      "stacked": "{count}× {name}",
+      "cardHeld": "{name}（已有：{count}）",
       "omenLabel": "凶兆",
       "resonanceLabel": "共鳴",
       "abandon": "放棄下探",
@@ -15307,6 +15310,14 @@ export const zh_TW: EnTranslations = {
       "high_water": "水位高漲",
       "lively_choir": "活躍唱詩隊",
       "belligerent_dead": "好戰亡者"
+    },
+    "affixDesc": {
+      "restless_graves": "普通敵人死亡後，3秒後會有一具聖骨堂骨行者從地下爬出。",
+      "bad_air": "每8秒汙濁的空氣會使你中毒，在4秒內造成6點自然傷害。聖祠樓層不受影響。",
+      "candleblind": "黑暗掩護著你：敵人只能在其正常距離的65%內發現你。",
+      "high_water": "黑水池與黑水印記造成的傷害提高35%。",
+      "lively_choir": "溺亡禱文首領在每個領唱階段和最後的鐘聲時額外召喚2名唱詩班奴僕。",
+      "belligerent_dead": "墓泥壁壘的生命值提高10%。"
     },
     "blessing": {
       "chapel_candle": "禮拜堂之燭：旅程更安全，完成時少獲得一枚秘探印記。"
