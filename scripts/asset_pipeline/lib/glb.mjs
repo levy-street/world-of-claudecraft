@@ -191,7 +191,7 @@ export async function inspectGlb(path) {
  *  are reset too (a residual wrapper rotation would double-apply at render
  *  time), and a mesh shared by two nodes is baked from a pristine clone per
  *  extra node (in-place baking the first would compound both transforms). */
-function bakeNodeTransforms(doc) {
+export function bakeNodeTransforms(doc) {
   const records = []; // {node, mesh, world} captured pre-mutation
   const allNodes = [];
   const walk = (node) => {

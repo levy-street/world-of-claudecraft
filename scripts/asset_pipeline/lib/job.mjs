@@ -108,18 +108,20 @@ export class Job {
     }
   }
 
-  /** Record a Tripo task id under a step BEFORE polling, so an interrupted run
+  /** Record a provider task id under a step BEFORE polling, so an interrupted run
    *  can be inspected (and the task's spend accounted) even if the process dies. */
-  noteTask(label, taskId) {
+  noteTask(label, taskId, provider = 'tripo') {
     this.state.tasks ??= {};
+    this.state.taskProviders ??= {};
     this.state.tasks[label] = taskId;
+    this.state.taskProviders[label] = provider;
     this.save();
   }
 
   /** Drop steps from the ledger so a resumed run re-executes them (the --redo
    *  flag). Paid steps re-pay: use for parameter or code changes, not retries
    *  of transient failures (failed steps already re-run automatically).
-   *  The steps' recorded Tripo task ids are dropped too: reconnectTask exists
+   *  The steps' recorded provider task ids are dropped too: reconnectTask exists
    *  for crash recovery, and keeping a cleared step's task id would silently
    *  resurrect the OLD output instead of re-running with the new parameters
    *  (verified: a --redo generate re-downloaded the same model). */
@@ -133,8 +135,13 @@ export class Job {
           // Archive rather than forget: the superseded task consumed real
           // credits, and the QA cost report must still account for it.
           this.state.tasksSuperseded ??= [];
-          this.state.tasksSuperseded.push({ label: key, taskId: this.state.tasks[key] });
+          this.state.tasksSuperseded.push({
+            label: key,
+            taskId: this.state.tasks[key],
+            provider: this.state.taskProviders?.[key] ?? 'tripo',
+          });
           delete this.state.tasks[key];
+          if (this.state.taskProviders) delete this.state.taskProviders[key];
         }
       }
     }

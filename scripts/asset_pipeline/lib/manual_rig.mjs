@@ -19,9 +19,15 @@
 // this simple solver has a chance of looking decent.
 import { getBounds } from '@gltf-transform/core';
 import { dedup, prune, textureCompress } from '@gltf-transform/functions';
-import { openGlb, saveGlb } from './glb.mjs';
+import { bakeNodeTransforms, openGlb, saveGlb } from './glb.mjs';
+import { validateSkinPose } from './skin_pose.mjs';
 
-const ROT = ([x, y, z]) => [-z, y, x]; // -90deg about Y: +X facing -> +Z facing
+const ROTATE_TO_FRONT = {
+  '+X': ([x, y, z]) => [-z, y, x],
+  '-X': ([x, y, z]) => [z, y, -x],
+  '+Z': (position) => position,
+  '-Z': ([x, y, z]) => [-x, y, -z],
+};
 
 // General 4x4 inverse (column-major). Needed because the BIND pose lives in
 // the inverse bind matrices: a rig's REST node pose is NOT necessarily its
@@ -221,11 +227,22 @@ export async function manualRigOntoReference(rawGlbPath, referenceGlbPath, outPa
 
   // --- Raw mesh: read arrays, transform into reference bind space ----------
   const rawDoc = await openGlb(rawGlbPath);
+  if (opts.validatePose) {
+    if (rawDoc.getRoot().listSkins().length) throw new Error('Meshy mesh must be unrigged');
+    bakeNodeTransforms(rawDoc);
+  }
   const rawPrims = rawDoc
     .getRoot()
     .listMeshes()
     .flatMap((m) => m.listPrimitives());
   if (!rawPrims.length) throw new Error('raw model has no primitives');
+  const positionArrays = rawPrims.map((prim) => prim.getAttribute('POSITION')?.getArray());
+  const facing = opts.validatePose
+    ? validateSkinPose(positionArrays.filter(Boolean))
+    : opts.preRotated
+      ? '+Z'
+      : '+X';
+  const rotate = ROTATE_TO_FRONT[facing];
 
   // Pass 1: rotated bounds + arm line (mean y of the widest 5% of vertices).
   const min = [Infinity, Infinity, Infinity];
@@ -234,9 +251,7 @@ export async function manualRigOntoReference(rawGlbPath, referenceGlbPath, outPa
     const src = prim.getAttribute('POSITION').getArray();
     const out = new Float32Array(src.length);
     for (let v = 0; v < src.length; v += 3) {
-      const p = opts.preRotated
-        ? [src[v], src[v + 1], src[v + 2]]
-        : ROT([src[v], src[v + 1], src[v + 2]]);
+      const p = rotate([src[v], src[v + 1], src[v + 2]]);
       out[v] = p[0];
       out[v + 1] = p[1];
       out[v + 2] = p[2];
@@ -360,9 +375,7 @@ export async function manualRigOntoReference(rawGlbPath, referenceGlbPath, outPa
     if (nrmSrc) {
       nrm = new Float32Array(nrmSrc.length);
       for (let v = 0; v < nrmSrc.length; v += 3) {
-        const r = opts.preRotated
-          ? [nrmSrc[v], nrmSrc[v + 1], nrmSrc[v + 2]]
-          : ROT([nrmSrc[v], nrmSrc[v + 1], nrmSrc[v + 2]]);
+        const r = rotate([nrmSrc[v], nrmSrc[v + 1], nrmSrc[v + 2]]);
         nrm[v] = r[0];
         nrm[v + 1] = r[1];
         nrm[v + 2] = r[2];

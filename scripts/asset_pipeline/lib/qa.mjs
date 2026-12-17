@@ -146,11 +146,21 @@ export function printQa(r) {
   for (const c of r.checks) console.log(`  [${mark[c.status]}] ${c.name}: ${c.detail}`);
   console.log('  cost:');
   for (const i of r.cost.items) {
-    const price = i.usd === null ? '(unpriced)' : `$${i.usd.toFixed(3)}`;
-    const extra = i.kind === 'tripo' ? ` ${i.credits ?? '?'}cr ${i.status}` : '';
+    const price =
+      i.kind === 'meshy' && i.credits !== null
+        ? '(credits only)'
+        : i.usd === null
+          ? '(unpriced)'
+          : `$${i.usd.toFixed(3)}`;
+    const extra = i.credits === undefined ? '' : ` ${i.credits ?? '?'}cr ${i.status}`;
     console.log(`    ${i.kind} ${i.label}: ${price}${extra}`);
   }
-  console.log(
-    `  TOTAL: $${r.cost.totalUsd.toFixed(3)} (${r.cost.totalCredits} Tripo credits${r.cost.unpriced ? `, ${r.cost.unpriced} unpriced` : ''})`,
-  );
+  const totals = [`$${r.cost.totalUsd.toFixed(3)}`];
+  for (const [provider, credits] of Object.entries(r.cost.creditsByProvider)) {
+    totals.push(
+      `${credits} ${provider === 'meshy' ? 'Meshy' : provider === 'tripo' ? 'Tripo' : provider} credits`,
+    );
+  }
+  if (r.cost.unpriced) totals.push(`${r.cost.unpriced} unpriced`);
+  console.log(`  TOTAL: ${totals.join(', ')}`);
 }
