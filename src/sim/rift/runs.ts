@@ -98,6 +98,7 @@ import {
   onRiftDescentFloorCleared,
   onRiftDescentFloorEntered,
   riftDescentCandlesOut,
+  riftDescentDepth,
   riftDescentSeed,
   riftDescentView,
   scoreRiftDailyLeftovers,
@@ -501,6 +502,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
       // Endless: each floor past the finale hits harder (endless_descent.ts).
       if (inst.endless) applyEndlessScaling(mob, inst.endless);
       mob.copperMult = descentCopperMult(inst.endless);
+      mob.descentFloor = riftDescentDepth(inst);
     }
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;

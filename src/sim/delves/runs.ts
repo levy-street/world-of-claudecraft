@@ -713,7 +713,10 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     mob.prevFacing = mob.facing;
     applyDelveFloorScaling(mob, scalePct);
     if (floor?.endless) applyEndlessScaling(mob, floor.endless);
-    if (run.mode === 'descent') mob.copperMult = descentCopperMult(floor?.endless, run.tierId);
+    if (run.mode === 'descent') {
+      mob.copperMult = descentCopperMult(floor?.endless, run.tierId);
+      mob.descentFloor = run.floorIndex + 1;
+    }
     if (run.affixes.includes('belligerent_dead') && mobId === 'grave_silt_bulwark') {
       mob.maxHp = Math.round(mob.maxHp * 1.1);
       mob.hp = mob.maxHp;
@@ -1605,6 +1608,7 @@ export function tickDelveRestlessGraves(ctx: SimContext, run: DelveRun): void {
     mob.affixSpawned = true;
     if (run.mode === 'descent') {
       mob.copperMult = descentCopperMult(run.floors[run.floorIndex]?.endless, run.tierId);
+      mob.descentFloor = run.floorIndex + 1;
     }
     ctx.addEntity(mob);
     run.mobIds.push(mob.id);

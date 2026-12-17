@@ -8278,6 +8278,9 @@ export interface Entity extends ClientMirroredEntityFields {
   /** Its copper drop's multiplier, stamped when a descent spawns it
    *  (endless_descent.ts descentCopperMult). Absent everywhere else. */
   copperMult?: number;
+  /** The overall descent floor it spawned on (Endless keeps counting past the
+   *  finale), stamped beside copperMult; drives delves/descent_resources.ts. */
+  descentFloor?: number;
   /** An encounter part that grew back after it fell (the Mere Hydra's regrown
    *  head, encounters/drowned_temple/hydra_regrowth.ts): its first death paid
    *  the kill, so its later deaths pay no XP, loot or kill credit. */
