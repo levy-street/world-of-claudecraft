@@ -17389,7 +17389,29 @@ export const pt_BR: EnTranslations = {
       "unlistedTitle": "Fora do mercado",
       "unlistedNote": "Materiais sem nenhuma listagem. Publique um pedido para um deles, ou colete e liste-o.",
       "unlistedNone": "Todo material tem pelo menos uma listagem no momento.",
-      "unlistedStageAria": "Pedir {item}"
+      "unlistedStageAria": "Pedir {item}",
+      "unlistedSearchPlaceholder": "Search materials...",
+      "unlistedSearchAria": "Search materials that are not on the market",
+      "unlistedFilterAria": "Filter by material type",
+      "unlistedCount": "{shown} of {total}",
+      "unlistedTotal": "{total} materials",
+      "unlistedNoMatch": "No material without a listing matches your search.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "All",
+        "herb": "Herbs",
+        "ore": "Ore",
+        "metal": "Metal and bars",
+        "wood": "Wood",
+        "leather": "Leather and hide",
+        "cloth": "Cloth",
+        "beast": "Beast parts",
+        "fish": "Fish",
+        "cooking": "Cooking",
+        "arcane": "Enchanting",
+        "parts": "Crafting parts",
+        "other": "Other"
+      }
     },
     "logs": {
       "listedItem": "{item} listado no Mercado Mundial por {money}.",

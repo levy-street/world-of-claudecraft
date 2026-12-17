@@ -6142,6 +6142,7 @@
   body.mobile-touch .mkt-order-go,
   body.mobile-touch .mkt-order-match,
   body.mobile-touch .mkt-unlisted-chip,
+  body.mobile-touch .mkt-unlisted-fam,
   body.mobile-touch .mkt-list-btn,
   body.mobile-touch #loot-window .btn,
   body.mobile-touch .loot-roll-btn,
@@ -6154,6 +6155,19 @@
   body.mobile-touch #trade-window .btn {
     min-height: 40px;
     font-size: 16px;
+  }
+  /* The Wanted tab's material-type chips ride one sideways strip on a phone:
+     wrapped at touch size they took five rows before the first material. */
+  body.mobile-touch .mkt-unlisted-fams {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    padding-bottom: 2px;
+  }
+  body.mobile-touch .mkt-unlisted-fam {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
   }
   /* Short landscape phones keep only actionable roll cards (hud.ts filters the
      answered watch rows). The desktop vote monitor is useful context, but its

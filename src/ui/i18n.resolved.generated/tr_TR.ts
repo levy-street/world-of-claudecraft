@@ -17389,7 +17389,29 @@ export const tr_TR: EnTranslations = {
       "unlistedTitle": "Pazarda değil",
       "unlistedNote": "Hiç listesi olmayan malzemeler. Birisi için sipariş yerleştir veya topla ve listele.",
       "unlistedNone": "Her malzeme şu anda en azından bir listeleye sahip.",
-      "unlistedStageAria": "{item} sipariş et"
+      "unlistedStageAria": "{item} sipariş et",
+      "unlistedSearchPlaceholder": "Search materials...",
+      "unlistedSearchAria": "Search materials that are not on the market",
+      "unlistedFilterAria": "Filter by material type",
+      "unlistedCount": "{shown} of {total}",
+      "unlistedTotal": "{total} materials",
+      "unlistedNoMatch": "No material without a listing matches your search.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "All",
+        "herb": "Herbs",
+        "ore": "Ore",
+        "metal": "Metal and bars",
+        "wood": "Wood",
+        "leather": "Leather and hide",
+        "cloth": "Cloth",
+        "beast": "Beast parts",
+        "fish": "Fish",
+        "cooking": "Cooking",
+        "arcane": "Enchanting",
+        "parts": "Crafting parts",
+        "other": "Other"
+      }
     },
     "logs": {
       "listedItem": "{item} eşyasını Dünya Pazarı'nda {money} karşılığında ilana koydun.",

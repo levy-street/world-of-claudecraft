@@ -17389,7 +17389,29 @@ export const zh_TW: EnTranslations = {
       "unlistedTitle": "市場上沒有",
       "unlistedNote": "完全沒有上架的材料。可以為它發布訂單，或自行採集並上架。",
       "unlistedNone": "目前每種材料都至少有一筆上架。",
-      "unlistedStageAria": "訂購 {item}"
+      "unlistedStageAria": "訂購 {item}",
+      "unlistedSearchPlaceholder": "搜尋材料...",
+      "unlistedSearchAria": "搜尋未在市場上架的材料",
+      "unlistedFilterAria": "依材料類型篩選",
+      "unlistedCount": "{shown}/{total}",
+      "unlistedTotal": "{total} 種材料",
+      "unlistedNoMatch": "沒有符合搜尋條件的未上架材料。",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "全部",
+        "herb": "草藥",
+        "ore": "礦石",
+        "metal": "金屬與錠",
+        "wood": "木材",
+        "leather": "皮革與毛皮",
+        "cloth": "布料",
+        "beast": "野獸部位",
+        "fish": "魚類",
+        "cooking": "烹飪",
+        "arcane": "附魔",
+        "parts": "製作零件",
+        "other": "其他"
+      }
     },
     "logs": {
       "listedItem": "已將 {item} 以 {money} 上架到世界市場。",

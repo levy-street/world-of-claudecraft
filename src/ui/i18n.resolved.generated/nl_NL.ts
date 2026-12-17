@@ -17389,7 +17389,29 @@ export const nl_NL: EnTranslations = {
       "unlistedTitle": "Niet op de markt",
       "unlistedNote": "Materialen zonder aanbieding. Plaats een bestelling voor een, of verzamel en verkoop.",
       "unlistedNone": "Elk materiaal heeft nu minstens een aanbieding.",
-      "unlistedStageAria": "Bestelling {item}"
+      "unlistedStageAria": "Bestelling {item}",
+      "unlistedSearchPlaceholder": "Search materials...",
+      "unlistedSearchAria": "Search materials that are not on the market",
+      "unlistedFilterAria": "Filter by material type",
+      "unlistedCount": "{shown} of {total}",
+      "unlistedTotal": "{total} materials",
+      "unlistedNoMatch": "No material without a listing matches your search.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "All",
+        "herb": "Herbs",
+        "ore": "Ore",
+        "metal": "Metal and bars",
+        "wood": "Wood",
+        "leather": "Leather and hide",
+        "cloth": "Cloth",
+        "beast": "Beast parts",
+        "fish": "Fish",
+        "cooking": "Cooking",
+        "arcane": "Enchanting",
+        "parts": "Crafting parts",
+        "other": "Other"
+      }
     },
     "logs": {
       "listedItem": "{item} op de Wereldmarkt gezet voor {money}.",

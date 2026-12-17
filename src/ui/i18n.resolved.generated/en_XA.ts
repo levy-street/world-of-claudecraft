@@ -17389,7 +17389,29 @@ export const en_XA: EnTranslations = {
       "unlistedTitle": "[Ñóţ óñ ţĥé ɱáŕķéţ]",
       "unlistedNote": "[Ɱáţéŕíáļš ŵíţĥ ñó ļíšţíñĝ áţ áļļ. Þóšţ áñ óŕðéŕ ƒóŕ óñé, óŕ ĝáţĥéŕ áñð ļíšţ íţ.]",
       "unlistedNone": "[Éʋéŕý ɱáţéŕíáļ ĥáš áţ ļéášţ óñé ļíšţíñĝ ŕíĝĥţ ñóŵ.]",
-      "unlistedStageAria": "[Óŕðéŕ {item}]"
+      "unlistedStageAria": "[Óŕðéŕ {item}]",
+      "unlistedSearchPlaceholder": "[Šéáŕçĥ ɱáţéŕíáļš...]",
+      "unlistedSearchAria": "[Šéáŕçĥ ɱáţéŕíáļš ţĥáţ áŕé ñóţ óñ ţĥé ɱáŕķéţ]",
+      "unlistedFilterAria": "[Ƒíļţéŕ ƀý ɱáţéŕíáļ ţýþé]",
+      "unlistedCount": "[{shown} óƒ {total}]",
+      "unlistedTotal": "[{total} ɱáţéŕíáļš]",
+      "unlistedNoMatch": "[Ñó ɱáţéŕíáļ ŵíţĥóúţ á ļíšţíñĝ ɱáţçĥéš ýóúŕ šéáŕçĥ.]",
+      "unlistedChipAria": "[{family}: {count}]",
+      "unlistedFamily": {
+        "all": "[Áļļ]",
+        "herb": "[Ĥéŕƀš]",
+        "ore": "[Óŕé]",
+        "metal": "[Ɱéţáļ áñð ƀáŕš]",
+        "wood": "[Ŵóóð]",
+        "leather": "[Ļéáţĥéŕ áñð ĥíðé]",
+        "cloth": "[Çļóţĥ]",
+        "beast": "[Ɓéášţ þáŕţš]",
+        "fish": "[Ƒíšĥ]",
+        "cooking": "[Çóóķíñĝ]",
+        "arcane": "[Éñçĥáñţíñĝ]",
+        "parts": "[Çŕáƒţíñĝ þáŕţš]",
+        "other": "[Óţĥéŕ]"
+      }
     },
     "logs": {
       "listedItem": "[Ļíšţéð {item} óñ ţĥé Ŵóŕļð Ɱáŕķéţ ƒóŕ {money}.]",

@@ -17389,7 +17389,29 @@ export const ko_KR: EnTranslations = {
       "unlistedTitle": "시장에 없음",
       "unlistedNote": "등록이 전혀 없는 재료입니다. 주문을 등록하거나 직접 채집해 등록하세요.",
       "unlistedNone": "지금은 모든 재료에 최소 하나의 등록이 있습니다.",
-      "unlistedStageAria": "{item} 주문"
+      "unlistedStageAria": "{item} 주문",
+      "unlistedSearchPlaceholder": "재료 검색...",
+      "unlistedSearchAria": "시장에 없는 재료 검색",
+      "unlistedFilterAria": "재료 종류로 필터",
+      "unlistedCount": "{total}개 중 {shown}개",
+      "unlistedTotal": "재료 {total}개",
+      "unlistedNoMatch": "검색과 일치하는 미등록 재료가 없습니다.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "전체",
+        "herb": "약초",
+        "ore": "광석",
+        "metal": "금속 및 주괴",
+        "wood": "목재",
+        "leather": "가죽 및 생가죽",
+        "cloth": "천",
+        "beast": "야수 부위",
+        "fish": "물고기",
+        "cooking": "요리",
+        "arcane": "마법부여",
+        "parts": "제작 부품",
+        "other": "기타"
+      }
     },
     "logs": {
       "listedItem": "{item}을(를) {money}에 세계 시장에 등록했습니다.",

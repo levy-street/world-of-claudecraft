@@ -17389,7 +17389,29 @@ export const ru_RU: EnTranslations = {
       "unlistedTitle": "Нет на рынке",
       "unlistedNote": "Материалы, на которые вообще нет лотов. Разместите на них заказ или соберите и выставьте сами.",
       "unlistedNone": "Сейчас на каждый материал есть хотя бы один лот.",
-      "unlistedStageAria": "Заказать {item}"
+      "unlistedStageAria": "Заказать {item}",
+      "unlistedSearchPlaceholder": "Поиск материалов...",
+      "unlistedSearchAria": "Поиск материалов, которых нет на рынке",
+      "unlistedFilterAria": "Фильтр по типу материала",
+      "unlistedCount": "{shown} из {total}",
+      "unlistedTotal": "Материалов: {total}",
+      "unlistedNoMatch": "Ни один материал без лотов не подходит под ваш поиск.",
+      "unlistedChipAria": "{family}: {count}",
+      "unlistedFamily": {
+        "all": "Все",
+        "herb": "Травы",
+        "ore": "Руда",
+        "metal": "Металл и слитки",
+        "wood": "Древесина",
+        "leather": "Кожа и шкуры",
+        "cloth": "Ткань",
+        "beast": "Части зверей",
+        "fish": "Рыба",
+        "cooking": "Кулинария",
+        "arcane": "Зачарование",
+        "parts": "Детали для ремесла",
+        "other": "Прочее"
+      }
     },
     "logs": {
       "listedItem": "{item} выставлен на мировой рынок за {money}.",
