@@ -11,9 +11,9 @@
 // here. Bought, dropped, and crafted materials carry no such fact, so they sit
 // in the explicit table below; anything in neither lands in 'other'.
 //
-// The search matches the localized item name OR the localized family label, so
-// "herb" finds Goldleaf Herb and every other herb alike, in the player's own
-// language.
+// The search matches the starts of words in the localized item name and the
+// localized family label, so "herb" finds every herb and "ore" finds the ores
+// but not Core of the Last Flame, in the player's own language.
 
 import { FARM_MATERIAL_ITEM_IDS } from '../sim/content/farm_crops';
 import { FISHING_TABLES_BY_BAND } from '../sim/content/items';
@@ -167,20 +167,42 @@ export interface UnlistedFilterResult {
   filtering: boolean;
 }
 
+/** Scripts written without spaces between words: word starts mean nothing
+ *  there, so a term in one of them matches anywhere in the name. */
+const UNSPACED_SCRIPT =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
+
+/** Lowercased text split into words on spaces and punctuation. */
+function wordsOf(text: string): string[] {
+  return text.split(/[\s\p{P}\p{S}]+/u).filter((w) => w !== '');
+}
+
+/** Every typed term starts one of the words (name or type label), so "ore"
+ *  finds Iron Ore but not Core of the Last Flame, and "fine herb" finds Fine
+ *  Goldleaf Herb. An unspaced-script term matches anywhere in the name. */
+function matchesTerms(terms: readonly string[], words: readonly string[], name: string): boolean {
+  return terms.every((term) =>
+    UNSPACED_SCRIPT.test(term)
+      ? name.includes(term) || words.some((w) => w.includes(term))
+      : words.some((w) => w.startsWith(term)),
+  );
+}
+
 /** Filter the strip by the typed query and the picked family. */
 export function filterUnlisted(input: UnlistedFilterInput): UnlistedFilterResult {
   const familyOf = input.familyOf ?? materialFamilyOf;
   const q = input.query.trim().toLocaleLowerCase();
-  const labelHit = new Map<MaterialFamily, boolean>();
+  const terms = q === '' ? [] : wordsOf(q);
+  const labelWords = new Map<MaterialFamily, string[]>();
   const queryHits = (item: ItemDef, family: MaterialFamily): boolean => {
-    if (q === '') return true;
-    if (input.nameOf(item).toLocaleLowerCase().includes(q)) return true;
-    let hit = labelHit.get(family);
-    if (hit === undefined) {
-      hit = input.familyLabel(family).toLocaleLowerCase().includes(q);
-      labelHit.set(family, hit);
+    if (terms.length === 0) return true;
+    let label = labelWords.get(family);
+    if (!label) {
+      label = wordsOf(input.familyLabel(family).toLocaleLowerCase());
+      labelWords.set(family, label);
     }
-    return hit;
+    const name = input.nameOf(item).toLocaleLowerCase();
+    return matchesTerms(terms, [...wordsOf(name), ...label], name);
   };
   const counts = new Map<MaterialFamily, number>();
   let allCount = 0;

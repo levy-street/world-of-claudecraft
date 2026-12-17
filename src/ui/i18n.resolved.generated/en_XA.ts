@@ -17394,6 +17394,7 @@ export const en_XA: EnTranslations = {
       "unlistedSearchAria": "[Šéáŕçĥ ɱáţéŕíáļš ţĥáţ áŕé ñóţ óñ ţĥé ɱáŕķéţ]",
       "unlistedFilterAria": "[Ƒíļţéŕ ƀý ɱáţéŕíáļ ţýþé]",
       "unlistedCount": "[{shown} óƒ {total}]",
+      "unlistedTotal": "[{total} ɱáţéŕíáļš]",
       "unlistedNoMatch": "[Ñó ɱáţéŕíáļ ŵíţĥóúţ á ļíšţíñĝ ɱáţçĥéš ýóúŕ šéáŕçĥ.]",
       "unlistedChipAria": "[{family}: {count}]",
       "unlistedFamily": {
@@ -17408,7 +17409,7 @@ export const en_XA: EnTranslations = {
         "fish": "[Ƒíšĥ]",
         "cooking": "[Çóóķíñĝ]",
         "farm": "[Ƒáŕɱíñĝ]",
-        "arcane": "[Áŕçáñé]",
+        "arcane": "[Éñçĥáñţíñĝ]",
         "parts": "[Çŕáƒţíñĝ þáŕţš]",
         "other": "[Óţĥéŕ]"
       }

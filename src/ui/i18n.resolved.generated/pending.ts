@@ -29,7 +29,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "es_ES": [
     "itemUi.market.unlistedChipAria",
@@ -51,7 +52,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "fr_FR": [
     "itemUi.market.unlistedChipAria",
@@ -73,7 +75,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "fr_CA": [
     "itemUi.market.unlistedChipAria",
@@ -95,7 +98,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "en_CA": [],
   "it_IT": [
@@ -118,7 +122,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "de_DE": [
     "itemUi.market.unlistedChipAria",
@@ -140,7 +145,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "zh_CN": [
     "itemUi.market.unlistedChipAria"
@@ -174,7 +180,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "ru_RU": [
     "itemUi.market.unlistedChipAria"
@@ -199,7 +206,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "nl_NL": [
     "itemUi.market.unlistedChipAria",
@@ -221,7 +229,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "pl_PL": [
     "itemUi.market.unlistedChipAria",
@@ -243,7 +252,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "id_ID": [
     "itemUi.market.unlistedChipAria",
@@ -265,7 +275,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "tr_TR": [
     "itemUi.market.unlistedChipAria",
@@ -287,7 +298,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "sv_SE": [
     "itemUi.market.unlistedChipAria",
@@ -309,7 +321,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "vi_VN": [
     "itemUi.market.unlistedChipAria",
@@ -331,7 +344,8 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ],
   "da_DK": [
     "itemUi.market.unlistedChipAria",
@@ -353,6 +367,7 @@ export const pending: Record<string, readonly string[]> = {
     "itemUi.market.unlistedFilterAria",
     "itemUi.market.unlistedNoMatch",
     "itemUi.market.unlistedSearchAria",
-    "itemUi.market.unlistedSearchPlaceholder"
+    "itemUi.market.unlistedSearchPlaceholder",
+    "itemUi.market.unlistedTotal"
   ]
 };

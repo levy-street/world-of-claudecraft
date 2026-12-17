@@ -19316,6 +19316,7 @@ export type TranslationKeyFlat =
   | 'itemUi.market.unlistedSearchPlaceholder'
   | 'itemUi.market.unlistedStageAria'
   | 'itemUi.market.unlistedTitle'
+  | 'itemUi.market.unlistedTotal'
   | 'itemUi.market.weaponAxe'
   | 'itemUi.market.weaponDagger'
   | 'itemUi.market.weaponMace'

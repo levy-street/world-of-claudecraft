@@ -17394,6 +17394,7 @@ export const ru_RU: EnTranslations = {
       "unlistedSearchAria": "Поиск материалов, которых нет на рынке",
       "unlistedFilterAria": "Фильтр по типу материала",
       "unlistedCount": "{shown} из {total}",
+      "unlistedTotal": "Материалов: {total}",
       "unlistedNoMatch": "Ни один материал без лотов не подходит под ваш поиск.",
       "unlistedChipAria": "{family}: {count}",
       "unlistedFamily": {
@@ -17408,7 +17409,7 @@ export const ru_RU: EnTranslations = {
         "fish": "Рыба",
         "cooking": "Кулинария",
         "farm": "Фермерство",
-        "arcane": "Тайная магия",
+        "arcane": "Зачарование",
         "parts": "Детали для ремесла",
         "other": "Прочее"
       }

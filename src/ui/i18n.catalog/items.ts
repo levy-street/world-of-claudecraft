@@ -466,6 +466,7 @@ const itemStringsEn = {
       unlistedSearchAria: 'Search materials that are not on the market',
       unlistedFilterAria: 'Filter by material type',
       unlistedCount: '{shown} of {total}',
+      unlistedTotal: '{total} materials',
       unlistedNoMatch: 'No material without a listing matches your search.',
       unlistedChipAria: '{family}: {count}',
       unlistedFamily: {
@@ -480,7 +481,7 @@ const itemStringsEn = {
         fish: 'Fish',
         cooking: 'Cooking',
         farm: 'Farming',
-        arcane: 'Arcane',
+        arcane: 'Enchanting',
         parts: 'Crafting parts',
         other: 'Other',
       },

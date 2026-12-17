@@ -542,7 +542,7 @@ const ANSWERED: readonly AnsweredSurface[] = [
     file: 'market_orders_panel.ts',
     memos: ['lastCardSig'],
     answer: 'this.marketWindow.render',
-    why: 'the Wanted tab place card is rebuilt by the tab repaint (MarketOrdersPanel.mount, reached from the market window render via renderContent), and mount() resets lastCardSig before syncCard() repaints the total line and pick with the CURRENT language; the memo only elides same-language re-patches of an unchanged stage between repaints',
+    why: 'the Wanted tab place card is rebuilt by the tab repaint (MarketOrdersPanel.mount, reached from the market window render via renderContent), and mount() resets lastCardSig before syncCard() repaints the total line and pick with the CURRENT language; the memo only elides same-language re-patches of an unchanged stage between repaints; the not-on-the-market section is relabelled by mountUnlisted on the same mount route',
   },
   {
     file: 'market_window.ts',

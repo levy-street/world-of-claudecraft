@@ -75,6 +75,19 @@ describe('materialFamilyOf', () => {
     }
   });
 
+  it('a real "ore" search over every material returns only ore', () => {
+    const items = [...MATERIAL_ITEM_IDS].map((id) => ITEMS[id] as ItemDef);
+    const r = filterUnlisted({
+      items,
+      query: 'ore',
+      family: 'all',
+      nameOf: (i) => i.name,
+      familyLabel: (f) => (f === 'ore' ? 'Ore' : f),
+    });
+    expect(r.shown.length).toBeGreaterThan(0);
+    for (const item of r.shown) expect(materialFamilyOf(item.id), item.name).toBe('ore');
+  });
+
   it('classifies all but a small rest of the real registry', () => {
     const other = [...MATERIAL_ITEM_IDS].filter((id) => materialFamilyOf(id) === 'other');
     // Bosses' unique cores and the PvP skull have no honest family; a new
@@ -139,8 +152,27 @@ describe('filterUnlisted', () => {
     expect(run('glyph').filtering).toBe(true);
   });
 
-  it('matches name and label alike: "ore" hits Ore and a name containing it', () => {
-    expect(ids(run('ore'))).toEqual(['copper', 'core']);
+  it('matches word starts only: "ore" finds the ore, not Core of the Last Flame', () => {
+    expect(ids(run('ore'))).toEqual(['copper']);
+    expect(ids(run('lyph'))).toEqual([]);
+  });
+
+  it('needs every typed word, in any order, across name and type', () => {
+    expect(ids(run('gold herb'))).toEqual(['goldleaf']);
+    expect(ids(run('herbs sun'))).toEqual(['sunpetal']);
+    expect(ids(run('gold ore'))).toEqual([]);
+  });
+
+  it('matches anywhere for a script written without spaces', () => {
+    const r = filterUnlisted({
+      items: [def('a', '金叶草药'), def('b', '铜矿石')],
+      query: '草药',
+      family: 'all',
+      nameOf: (i) => i.name,
+      familyLabel: () => '',
+      familyOf: () => 'other',
+    });
+    expect(r.shown.map((i) => i.id)).toEqual(['a']);
   });
 
   it('trims the query', () => {
@@ -156,12 +188,11 @@ describe('filterUnlisted', () => {
 
   it('counts each chip under the query, in family order, dropping types with no match', () => {
     expect(run('').chips.map((c) => c.family)).toEqual(['all', 'herb', 'ore', 'metal', 'other']);
-    const r = run('o');
-    expect(r.chips.map((c) => c.family)).toEqual(['all', 'herb', 'ore', 'other']);
+    const r = run('co');
+    expect(r.chips.map((c) => c.family)).toEqual(['all', 'ore', 'other']);
     const count = Object.fromEntries(r.chips.map((c) => [c.family, c.count]));
-    // "o" hits Copper Ore, Core of the Last Flame, and Goldleaf Herb by name;
-    // Glyphsteel Bar and Sunpetal Petals have no "o", nor do their labels.
-    expect(count).toEqual({ all: 3, herb: 1, ore: 1, other: 1 });
+    // "co" starts Copper and Core; no other word or label starts with it.
+    expect(count).toEqual({ all: 2, ore: 1, other: 1 });
   });
 
   it("keeps the picked type's chip at zero while the query matches none of it", () => {

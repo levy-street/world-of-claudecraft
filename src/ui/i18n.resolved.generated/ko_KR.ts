@@ -17394,6 +17394,7 @@ export const ko_KR: EnTranslations = {
       "unlistedSearchAria": "시장에 없는 재료 검색",
       "unlistedFilterAria": "재료 종류로 필터",
       "unlistedCount": "{total}개 중 {shown}개",
+      "unlistedTotal": "재료 {total}개",
       "unlistedNoMatch": "검색과 일치하는 미등록 재료가 없습니다.",
       "unlistedChipAria": "{family}: {count}",
       "unlistedFamily": {
@@ -17408,7 +17409,7 @@ export const ko_KR: EnTranslations = {
         "fish": "물고기",
         "cooking": "요리",
         "farm": "농사",
-        "arcane": "비전",
+        "arcane": "마법부여",
         "parts": "제작 부품",
         "other": "기타"
       }

@@ -17394,6 +17394,7 @@ export const ja_JP: EnTranslations = {
       "unlistedSearchAria": "市場にない素材を検索",
       "unlistedFilterAria": "素材の種類で絞り込む",
       "unlistedCount": "{total}件中{shown}件",
+      "unlistedTotal": "素材{total}件",
       "unlistedNoMatch": "検索に一致する未出品の素材はありません。",
       "unlistedChipAria": "{family}: {count}",
       "unlistedFamily": {
@@ -17408,7 +17409,7 @@ export const ja_JP: EnTranslations = {
         "fish": "魚",
         "cooking": "料理",
         "farm": "農業",
-        "arcane": "秘術",
+        "arcane": "エンチャント",
         "parts": "製作部品",
         "other": "その他"
       }

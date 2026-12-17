@@ -478,7 +478,7 @@ export class MarketOrdersPanel {
     wrap.setAttribute('role', 'group');
     wrap.innerHTML =
       '<div class="mkt-unlisted-top"><div class="mkt-unlisted-head"></div>' +
-      '<div class="mkt-unlisted-count"></div></div>' +
+      '<div class="mkt-unlisted-count" role="status" aria-live="polite"></div></div>' +
       '<div class="mkt-note"></div>' +
       '<div class="mkt-unlisted-controls">' +
       '<input type="search" class="mkt-search ui-input" id="mkt-unlisted-search" autocomplete="off">' +
@@ -532,9 +532,12 @@ export class MarketOrdersPanel {
           shown: count0(result.shown.length),
           total: count0(result.total),
         })
-      : count0(result.total);
+      : t('itemUi.market.unlistedTotal', { total: count0(result.total) });
     const active = document.activeElement;
     const chipFocused = active instanceof HTMLElement && u.chips.contains(active) ? active.id : '';
+    // The phone rail scrolls sideways: a rebuild would snap it back to the
+    // start, so its scroll offset rides across the repaint.
+    const railScroll = u.chips.scrollLeft;
     u.chips.replaceChildren();
     for (const chip of result.chips) {
       const btn = document.createElement('button');
@@ -558,7 +561,10 @@ export class MarketOrdersPanel {
       });
       u.chips.appendChild(btn);
     }
-    if (chipFocused) u.chips.querySelector<HTMLElement>(`#${chipFocused}`)?.focus();
+    u.chips.scrollLeft = railScroll;
+    if (chipFocused) {
+      u.chips.querySelector<HTMLElement>(`#${chipFocused}`)?.focus({ preventScroll: true });
+    }
     u.strip.replaceChildren();
     if (result.shown.length === 0) {
       u.strip.innerHTML = `<span class="mkt-unlisted-none">${esc(t('itemUi.market.unlistedNoMatch'))}</span>`;

@@ -13,7 +13,14 @@ import type { ItemDef } from '../src/sim/types';
 import { MarketOrdersPanel } from '../src/ui/market_orders_panel';
 import type { IWorld, MarketInfo } from '../src/world_api';
 
-const UNLISTED = ['copper_ore', 'goldleaf_herb', 'arcanite_bar', 'sunpetal_herb', 'iron_ore'];
+const UNLISTED = [
+  'copper_ore',
+  'goldleaf_herb',
+  'arcanite_bar',
+  'sunpetal_herb',
+  'iron_ore',
+  'wyrmfall_core',
+];
 
 function makePanel(unlisted: string[] = UNLISTED) {
   const info = {
@@ -62,8 +69,8 @@ afterEach(() => {
 describe('Wanted tab unlisted search', () => {
   it('shows every unlisted material and the total before any search', () => {
     const { body } = makePanel();
-    expect(stripNames(body)).toHaveLength(5);
-    expect(body.querySelector('.mkt-unlisted-count')?.textContent).toBe('5');
+    expect(stripNames(body)).toHaveLength(6);
+    expect(body.querySelector('.mkt-unlisted-count')?.textContent).toBe('6 materials');
     expect(famChip(body, 'all').getAttribute('aria-pressed')).toBe('true');
   });
 
@@ -71,10 +78,10 @@ describe('Wanted tab unlisted search', () => {
     const { body } = makePanel();
     type(body, 'herb');
     expect(stripNames(body)).toEqual(['Goldleaf Herb', 'Sunpetal Herb']);
-    expect(body.querySelector('.mkt-unlisted-count')?.textContent).toBe('2 of 5');
+    expect(body.querySelector('.mkt-unlisted-count')?.textContent).toBe('2 of 6');
   });
 
-  it('typing "ore" finds the ores but not Glyphsteel Bar', () => {
+  it('typing "ore" finds the ores but not Glyphsteel Bar or a Core', () => {
     const { body } = makePanel();
     type(body, 'ore');
     expect(stripNames(body)).toEqual(['Copper Ore', 'Iron Ore']);
@@ -98,7 +105,7 @@ describe('Wanted tab unlisted search', () => {
     panel.mount(body);
     expect(stripNames(body)).toEqual(['Glyphsteel Bar']);
     famChip(body, 'metal').click();
-    expect(stripNames(body)).toHaveLength(5);
+    expect(stripNames(body)).toHaveLength(6);
     expect(famChip(body, 'all').getAttribute('aria-pressed')).toBe('true');
   });
 
@@ -132,6 +139,6 @@ describe('Wanted tab unlisted search', () => {
     panel.reset();
     panel.mount(body);
     expect(search(body).value).toBe('');
-    expect(stripNames(body)).toHaveLength(5);
+    expect(stripNames(body)).toHaveLength(6);
   });
 });

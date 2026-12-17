@@ -17394,6 +17394,7 @@ export const zh_CN: EnTranslations = {
       "unlistedSearchAria": "搜索未在市场上架的材料",
       "unlistedFilterAria": "按材料类型筛选",
       "unlistedCount": "{shown}/{total}",
+      "unlistedTotal": "{total} 种材料",
       "unlistedNoMatch": "没有符合搜索条件的未上架材料。",
       "unlistedChipAria": "{family}: {count}",
       "unlistedFamily": {
@@ -17408,7 +17409,7 @@ export const zh_CN: EnTranslations = {
         "fish": "鱼类",
         "cooking": "烹饪",
         "farm": "农耕",
-        "arcane": "奥术",
+        "arcane": "附魔",
         "parts": "制作零件",
         "other": "其他"
       }
