@@ -107,7 +107,7 @@ export class RiftFloorTrackerController {
         ? `<div class="rt-obj ui-meta">${esc(t('hudChrome.riftTracker.affixes', { list: affixes }))}</div>`
         : '') +
       (descent.endless
-        ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerFloor', { floor: num(descent.endless) }))}</div>` +
+        ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerFloor', { floor: num(descent.depth) }))}</div>` +
           (descent.pressure > 0
             ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerPressure', { stacks: num(descent.pressure) }))}</div>`
             : '')

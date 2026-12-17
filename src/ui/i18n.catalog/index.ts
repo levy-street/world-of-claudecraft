@@ -1665,7 +1665,8 @@ export const en = {
     descent: {
       title: 'The Descent',
       floorLine: 'Floor {current} of {total}: {kind}',
-      endlessFloorLine: 'Endless floor {floor}: {kind}',
+      // {floor} counts every floor of the descent, its own and the Endless ones.
+      endlessFloorLine: 'Floor {floor}: {kind}',
       kind: {
         combat: 'Fight',
         elite: 'Elite',

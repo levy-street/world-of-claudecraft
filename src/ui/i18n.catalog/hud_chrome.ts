@@ -2223,8 +2223,8 @@ export const hudChromeStrings = {
     empty: 'No one has gone Endless here yet.',
     // {depth} is the last floor completed, counting the descent's own floors.
     floor: 'Floor {depth}',
-    // {floor} is the endless floor number past the finale.
-    trackerFloor: 'Endless floor {floor}',
+    // {floor} is the current floor, counting the descent's own floors and the Endless ones.
+    trackerFloor: 'Floor {floor}',
     // {stacks}: one every five endless floors (+10% enemy damage, -10% Votive healing each).
     trackerPressure: 'Abyssal Pressure: {stacks}',
   },

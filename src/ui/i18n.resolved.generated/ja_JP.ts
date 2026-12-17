@@ -2320,7 +2320,7 @@ export const ja_JP: EnTranslations = {
       "boardTitle": "エンドレスランキング（歴代）",
       "empty": "ここでエンドレスに挑んだ者はまだいない。",
       "floor": "フロア{depth}",
-      "trackerFloor": "エンドレス フロア{floor}",
+      "trackerFloor": "Floor {floor}",
       "trackerPressure": "深淵の圧力：{stacks}"
     },
     "lastkeepMap": {
@@ -14963,7 +14963,7 @@ export const ja_JP: EnTranslations = {
     "descent": {
       "title": "降下",
       "floorLine": "第{current}階層／全{total}階層：{kind}",
-      "endlessFloorLine": "エンドレス {floor} フロア目: {kind}",
+      "endlessFloorLine": "Floor {floor}: {kind}",
       "kind": {
         "combat": "戦闘",
         "elite": "精鋭",

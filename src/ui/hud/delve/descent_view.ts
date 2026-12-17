@@ -327,7 +327,10 @@ export function descentTrackerView(
   return {
     floorLine:
       endless !== null
-        ? t('delveUi.descent.endlessFloorLine', { floor: num(endless), kind: floorKindLabel(kind) })
+        ? t('delveUi.descent.endlessFloorLine', {
+            floor: num(run.floorIndex + 1),
+            kind: floorKindLabel(kind),
+          })
         : t('delveUi.descent.floorLine', {
             current: num(current),
             total: num(total),

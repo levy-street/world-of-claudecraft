@@ -332,6 +332,7 @@ export function riftDescentView(
     pressure: abyssalPressureStacks(inst.endless ?? 0),
     luck: b ? descentLuck(b) : 1,
     luckFloors: b ? votiveRuntime(b).floorsCleared : 0,
+    depth: riftDescentDepth(inst),
   };
 }
 

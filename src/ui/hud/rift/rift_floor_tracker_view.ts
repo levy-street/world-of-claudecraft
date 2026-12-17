@@ -45,6 +45,8 @@ export interface RiftFloorTrackerModel {
     /** Endless floor and Abyssal Pressure stacks; null before a yes to Endless. */
     endless: number | null;
     pressure: number;
+    /** The current floor counting the rift's own floors and the Endless ones. */
+    depth: number;
   } | null;
 }
 
@@ -81,6 +83,7 @@ export function riftFloorTrackerModel(
           affixes: [...floor.descent.affixes],
           endless: floor.descent.endless ?? null,
           pressure: floor.descent.pressure ?? 0,
+          depth: floor.descent.depth ?? floor.floorIndex + 1,
         }
       : null,
   };

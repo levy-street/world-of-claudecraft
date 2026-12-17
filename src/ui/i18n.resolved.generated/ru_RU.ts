@@ -2320,7 +2320,7 @@ export const ru_RU: EnTranslations = {
       "boardTitle": "Рейтинг бесконечности (за всё время)",
       "empty": "Здесь ещё никто не уходил в бесконечность.",
       "floor": "Этаж {depth}",
-      "trackerFloor": "Бесконечный этаж {floor}",
+      "trackerFloor": "Floor {floor}",
       "trackerPressure": "Давление бездны: {stacks}"
     },
     "lastkeepMap": {
@@ -14963,7 +14963,7 @@ export const ru_RU: EnTranslations = {
     "descent": {
       "title": "Спуск",
       "floorLine": "Ярус {current} из {total}: {kind}",
-      "endlessFloorLine": "Бесконечный этаж {floor}: {kind}",
+      "endlessFloorLine": "Floor {floor}: {kind}",
       "kind": {
         "combat": "Бой",
         "elite": "Элита",

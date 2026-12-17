@@ -2320,7 +2320,7 @@ export const zh_CN: EnTranslations = {
       "boardTitle": "无尽排行（历代）",
       "empty": "这里还没有人进入过无尽模式。",
       "floor": "第 {depth} 层",
-      "trackerFloor": "无尽第 {floor} 层",
+      "trackerFloor": "Floor {floor}",
       "trackerPressure": "深渊压迫：{stacks}"
     },
     "lastkeepMap": {
@@ -14963,7 +14963,7 @@ export const zh_CN: EnTranslations = {
     "descent": {
       "title": "下探之旅",
       "floorLine": "第 {current} / {total} 层：{kind}",
-      "endlessFloorLine": "无尽第 {floor} 层：{kind}",
+      "endlessFloorLine": "Floor {floor}: {kind}",
       "kind": {
         "combat": "战斗",
         "elite": "精英",

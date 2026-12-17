@@ -2320,7 +2320,7 @@ export const ko_KR: EnTranslations = {
       "boardTitle": "무한 순위표 (역대)",
       "empty": "아직 이곳에서 무한 모드에 도전한 사람이 없습니다.",
       "floor": "{depth}층",
-      "trackerFloor": "무한 {floor}층",
+      "trackerFloor": "Floor {floor}",
       "trackerPressure": "심연의 압박: {stacks}"
     },
     "lastkeepMap": {
@@ -14963,7 +14963,7 @@ export const ko_KR: EnTranslations = {
     "descent": {
       "title": "하강",
       "floorLine": "{total}층 중 {current}층: {kind}",
-      "endlessFloorLine": "엔드리스 {floor}층: {kind}",
+      "endlessFloorLine": "Floor {floor}: {kind}",
       "kind": {
         "combat": "전투",
         "elite": "정예",

@@ -102,6 +102,8 @@ export interface RiftDescentView {
   /** Descent Luck and floors cleared (the Votive rarity roll's levers). */
   luck?: number;
   luckFloors?: number;
+  /** The current floor counting the rift's own floors and the Endless ones. */
+  depth?: number;
 }
 
 /** A live lethal boss death zone on the current rift boss floor. Players inside

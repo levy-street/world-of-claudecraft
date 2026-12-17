@@ -2320,7 +2320,7 @@ export const fr_CA: EnTranslations = {
       "boardTitle": "Endless board (all time)",
       "empty": "No one has gone Endless here yet.",
       "floor": "Floor {depth}",
-      "trackerFloor": "Endless floor {floor}",
+      "trackerFloor": "Floor {floor}",
       "trackerPressure": "Abyssal Pressure: {stacks}"
     },
     "lastkeepMap": {
@@ -14963,7 +14963,7 @@ export const fr_CA: EnTranslations = {
     "descent": {
       "title": "The Descent",
       "floorLine": "Floor {current} of {total}: {kind}",
-      "endlessFloorLine": "Endless floor {floor}: {kind}",
+      "endlessFloorLine": "Floor {floor}: {kind}",
       "kind": {
         "combat": "Fight",
         "elite": "Elite",

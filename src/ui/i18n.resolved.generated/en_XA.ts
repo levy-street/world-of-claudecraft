@@ -2320,7 +2320,7 @@ export const en_XA: EnTranslations = {
       "boardTitle": "[Éñðļéšš ƀóáŕð (áļļ ţíɱé)]",
       "empty": "[Ñó óñé ĥáš ĝóñé Éñðļéšš ĥéŕé ýéţ.]",
       "floor": "[Ƒļóóŕ {depth}]",
-      "trackerFloor": "[Éñðļéšš ƒļóóŕ {floor}]",
+      "trackerFloor": "[Ƒļóóŕ {floor}]",
       "trackerPressure": "[Áƀýššáļ Þŕéššúŕé: {stacks}]"
     },
     "lastkeepMap": {
@@ -14963,7 +14963,7 @@ export const en_XA: EnTranslations = {
     "descent": {
       "title": "[Ţĥé Ðéšçéñţ]",
       "floorLine": "[Ƒļóóŕ {current} óƒ {total}: {kind}]",
-      "endlessFloorLine": "[Éñðļéšš ƒļóóŕ {floor}: {kind}]",
+      "endlessFloorLine": "[Ƒļóóŕ {floor}: {kind}]",
       "kind": {
         "combat": "[Ƒíĝĥţ]",
         "elite": "[Éļíţé]",

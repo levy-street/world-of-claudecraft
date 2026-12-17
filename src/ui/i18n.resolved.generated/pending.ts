@@ -3859,6 +3859,7 @@ export const pending: Record<string, readonly string[]> = {
   "zh_CN": [
     "delveUi.descent.cardAria",
     "delveUi.descent.cardChip",
+    "delveUi.descent.endlessFloorLine",
     "delveUi.descent.live.header",
     "delveUi.descent.live.headerCopies",
     "delveUi.descent.luckLine",
@@ -4332,11 +4333,13 @@ export const pending: Record<string, readonly string[]> = {
     "delveUi.descent.votive.vot_wind_ward.name",
     "delveUi.descent.votive.vot_wishing_well.desc",
     "delveUi.descent.votive.vot_wishing_well.name",
-    "delveUi.descent.vow.fortune"
+    "delveUi.descent.vow.fortune",
+    "hudChrome.endless.trackerFloor"
   ],
   "zh_TW": [
     "delveUi.descent.cardAria",
     "delveUi.descent.cardChip",
+    "delveUi.descent.endlessFloorLine",
     "delveUi.descent.live.header",
     "delveUi.descent.live.headerCopies",
     "delveUi.descent.luckLine",
@@ -4810,11 +4813,13 @@ export const pending: Record<string, readonly string[]> = {
     "delveUi.descent.votive.vot_wind_ward.name",
     "delveUi.descent.votive.vot_wishing_well.desc",
     "delveUi.descent.votive.vot_wishing_well.name",
-    "delveUi.descent.vow.fortune"
+    "delveUi.descent.vow.fortune",
+    "hudChrome.endless.trackerFloor"
   ],
   "ko_KR": [
     "delveUi.descent.cardAria",
     "delveUi.descent.cardChip",
+    "delveUi.descent.endlessFloorLine",
     "delveUi.descent.live.header",
     "delveUi.descent.live.headerCopies",
     "delveUi.descent.luckLine",
@@ -5288,11 +5293,13 @@ export const pending: Record<string, readonly string[]> = {
     "delveUi.descent.votive.vot_wind_ward.name",
     "delveUi.descent.votive.vot_wishing_well.desc",
     "delveUi.descent.votive.vot_wishing_well.name",
-    "delveUi.descent.vow.fortune"
+    "delveUi.descent.vow.fortune",
+    "hudChrome.endless.trackerFloor"
   ],
   "ja_JP": [
     "delveUi.descent.cardAria",
     "delveUi.descent.cardChip",
+    "delveUi.descent.endlessFloorLine",
     "delveUi.descent.live.header",
     "delveUi.descent.live.headerCopies",
     "delveUi.descent.luckLine",
@@ -5766,7 +5773,8 @@ export const pending: Record<string, readonly string[]> = {
     "delveUi.descent.votive.vot_wind_ward.name",
     "delveUi.descent.votive.vot_wishing_well.desc",
     "delveUi.descent.votive.vot_wishing_well.name",
-    "delveUi.descent.vow.fortune"
+    "delveUi.descent.vow.fortune",
+    "hudChrome.endless.trackerFloor"
   ],
   "pt_BR": [
     "delveUi.affixDesc.bad_air",
@@ -6412,6 +6420,7 @@ export const pending: Record<string, readonly string[]> = {
   "ru_RU": [
     "delveUi.descent.cardAria",
     "delveUi.descent.cardChip",
+    "delveUi.descent.endlessFloorLine",
     "delveUi.descent.live.header",
     "delveUi.descent.live.headerCopies",
     "delveUi.descent.luckLine",
@@ -6885,7 +6894,8 @@ export const pending: Record<string, readonly string[]> = {
     "delveUi.descent.votive.vot_wind_ward.name",
     "delveUi.descent.votive.vot_wishing_well.desc",
     "delveUi.descent.votive.vot_wishing_well.name",
-    "delveUi.descent.vow.fortune"
+    "delveUi.descent.vow.fortune",
+    "hudChrome.endless.trackerFloor"
   ],
   "cs_CZ": [
     "delveUi.affixDesc.bad_air",
