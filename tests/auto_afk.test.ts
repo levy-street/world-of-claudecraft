@@ -21,7 +21,7 @@ function fakes(tickCount: number, lastActiveTick: number) {
     chatTokens,
     emit: (ev: SimEvent) => events.push(ev),
   } as any;
-  const e = { afk: false } as any;
+  const e = { afk: false, pos: { x: 0, z: 0 } } as any;
   const meta = { entityId: 7, away: null, lastActiveTick } as any;
   return { events, ctx, e, meta, chatTokens };
 }

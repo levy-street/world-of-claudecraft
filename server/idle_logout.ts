@@ -2,7 +2,8 @@
 // IDLE_LOGOUT_WARNING_SECONDS warning, and only moving the character cancels
 // it. Acting means the sim's `lastActiveTick` (moving, casting, attacking, pet
 // commands); interacts, chat and damage taken never count. During the warning
-// only `lastMoveTick` (src/sim/social/away.ts noteLocomotion) cancels it, so a
+// only `lastMoveTick` (src/sim/social/away.ts trackRealMovement: the character
+// really travelled under the player's own input) cancels it, so a
 // cast alone does not keep the session alive.
 //
 // When the warning runs out, the session leaves exactly like the Log Out

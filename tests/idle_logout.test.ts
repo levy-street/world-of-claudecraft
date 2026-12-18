@@ -20,6 +20,7 @@ import { parseIdleLogoutNotice } from '../src/net/idle_logout_wire';
 import { BUILTIN_WORLD } from '../src/sim/data';
 import { advanceExclusiveMovement } from '../src/sim/player_movement_modes';
 import { Sim } from '../src/sim/sim';
+import { trackRealMovement } from '../src/sim/social/away';
 import type { WorldContent } from '../src/sim/types';
 import {
   applyIdleLogoutNotice,
@@ -252,41 +253,102 @@ describe('idle logout overlay', () => {
   });
 });
 
-describe('the sim movement clock (lastMoveTick)', () => {
+describe('the sim movement clock (lastMoveTick): real movement only', () => {
   const BARE: WorldContent = { ...BUILTIN_WORLD, camps: [], npcs: {}, groundObjects: [] };
 
-  it('moving stamps lastMoveTick; standing still does not', () => {
+  function walker() {
     const sim = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true, world: BARE });
     const pid = sim.addPlayer('warrior', 'Walker');
     const meta = sim.meta(pid);
     if (!meta) throw new Error('no meta');
     sim.tick();
+    sim.tick();
+    return { sim, meta };
+  }
+
+  it('walking stamps lastMoveTick; standing still does not', () => {
+    const { sim, meta } = walker();
     expect(meta.lastMoveTick).toBeUndefined();
     meta.moveInput.forward = true;
-    sim.tick();
-    expect(meta.lastMoveTick).toBe(sim.tickCount);
-    expect(meta.lastActiveTick).toBe(sim.tickCount);
+    sim.tick(); // the step that travels
+    sim.tick(); // the tick that sees the travel
+    expect(meta.lastMoveTick).toBe(sim.tickCount - 1);
     meta.moveInput.forward = false;
-    const moved = sim.tickCount;
+    sim.tick(); // sees the last step taken with the key held
+    const moved = meta.lastMoveTick;
     sim.tick();
-    expect(meta.lastMoveTick).toBe(moved);
+    sim.tick();
+    expect(meta.lastMoveTick).toBe(moved); // standing still stamps nothing more
   });
 
-  it('a seated cannon gunner aiming with the movement keys counts as moving', () => {
+  it('turning on the spot is activity but not real movement', () => {
+    const { sim, meta } = walker();
+    meta.moveInput.turnLeft = true;
+    for (let i = 0; i < 10; i++) sim.tick();
+    expect(meta.lastActiveTick).toBe(sim.tickCount);
+    expect(meta.lastMoveTick).toBeUndefined();
+  });
+});
+
+describe('trackRealMovement', () => {
+  function rig() {
+    const ctx = { tickCount: 100 } as any;
+    const e = { pos: { x: 0, z: 0 } } as any;
+    const meta = {} as any;
+    trackRealMovement(ctx, meta, e); // seeds the tracked position
+    return { ctx, e, meta };
+  }
+
+  it('travel with input held counts', () => {
+    const { ctx, e, meta } = rig();
+    meta.moveInputTick = 100;
+    e.pos.x = 0.35;
+    ctx.tickCount = 101;
+    trackRealMovement(ctx, meta, e);
+    expect(meta.lastMoveTick).toBe(100);
+  });
+
+  it('holding a key into a wall (input, no travel) does not count', () => {
+    const { ctx, e, meta } = rig();
+    meta.moveInputTick = 100;
+    e.pos.x = 0.01;
+    ctx.tickCount = 101;
+    trackRealMovement(ctx, meta, e);
+    expect(meta.lastMoveTick).toBeUndefined();
+  });
+
+  it('being knocked back or carried (travel, no input) does not count', () => {
+    const { ctx, e, meta } = rig();
+    e.pos.x = 5;
+    ctx.tickCount = 101;
+    trackRealMovement(ctx, meta, e);
+    expect(meta.lastMoveTick).toBeUndefined();
+  });
+
+  it('jumping straight up (height only) does not count', () => {
+    const { ctx, e, meta } = rig();
+    meta.moveInputTick = 100;
+    e.pos.y = 2;
+    ctx.tickCount = 101;
+    trackRealMovement(ctx, meta, e);
+    expect(meta.lastMoveTick).toBeUndefined();
+  });
+
+  it('a seated cannon gunner aiming is activity, never real movement', () => {
     const ctx = { tickCount: 500, emit: () => {} } as any;
-    const p = { afk: false } as any;
+    const p = { afk: false, pos: { x: 0, z: 0 } } as any;
     const meta = {
       entityId: 1,
       away: null,
       lastActiveTick: 0,
       vehicle: {},
-      moveInput: { forward: false, turnLeft: false },
+      moveInput: { forward: false, turnLeft: true },
     } as any;
+    trackRealMovement(ctx, meta, p);
     expect(advanceExclusiveMovement(ctx, p, meta, {} as any)).toBe(true);
-    expect(meta.lastMoveTick).toBeUndefined(); // seated with no input: not moving
-    meta.moveInput.turnLeft = true;
-    expect(advanceExclusiveMovement(ctx, p, meta, {} as any)).toBe(true);
-    expect(meta.lastMoveTick).toBe(500);
     expect(meta.lastActiveTick).toBe(500);
+    ctx.tickCount = 501;
+    trackRealMovement(ctx, meta, p); // the seat never travels
+    expect(meta.lastMoveTick).toBeUndefined();
   });
 });

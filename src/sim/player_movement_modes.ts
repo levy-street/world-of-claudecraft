@@ -23,8 +23,8 @@ export function advanceExclusiveMovement(
   meta: PlayerMeta,
   motionDeps: PlayerMotionDeps,
 ): boolean {
-  // A seated cannon gunner aims with the movement keys: that is deliberate input too,
-  // so it stamps the activity clocks (the idle logout's countdown included).
+  // A seated cannon gunner aims with the movement keys: deliberate input, so it
+  // counts as activity. The seat never travels, so it never counts as real movement.
   if (meta.vehicle) {
     if (hasLocomotionInput(meta.moveInput)) noteLocomotion(ctx, meta, p);
     return true;

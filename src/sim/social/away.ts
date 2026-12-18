@@ -24,14 +24,25 @@ export interface AwayStatus {
   autoTick?: number;
 }
 
-/** Session-only presence clocks on PlayerMeta. `lastMoveTick` is the tick of
- *  the player's last deliberate locomotion (never a cast or an interact), so a
- *  host can tell "moved" apart from the broader `lastActiveTick`. The server's
- *  idle logout (server/idle_logout.ts) reads it: only moving cancels its
- *  countdown. Undefined until the player first moves. */
+/** Session-only presence clocks on PlayerMeta.
+ *  - `lastMoveTick`: the last tick the character actually travelled on the
+ *    ground plane under the player's own movement input. Holding a key into a
+ *    wall, turning or jumping on the spot, aiming a cannon, or being knocked
+ *    back or carried never stamps it. The server's idle logout
+ *    (server/idle_logout.ts) reads it: only real movement cancels its countdown.
+ *    Undefined until the player first moves.
+ *  - `moveInputTick`: the last tick movement input was held (noteLocomotion).
+ *  - `trackX`/`trackZ`: the position updateAutoAfk saw on the previous tick. */
 export interface AwayPlayerState {
   lastMoveTick?: number;
+  moveInputTick?: number;
+  trackX?: number;
+  trackZ?: number;
 }
+
+/** Ground-plane travel in one tick that counts as really moving: well under a
+ *  walking step (about 0.35 yd per tick) and well over float noise. */
+const REAL_MOVE_MIN_STEP = 0.05;
 
 /** Idle time before a player is flagged AFK on their own: 15 minutes. */
 export const AUTO_AFK_IDLE_SECONDS = 15 * 60;
@@ -61,13 +72,33 @@ export function hasLocomotionInput(mv: MoveInput): boolean {
   );
 }
 
-/** One tick of deliberate locomotion under the player's own input: stamps both
- *  activity clocks and clears an AFK flag. Every movement mode (walking, the
- *  glider, the wisp maze) calls this, so none can drift from the others. */
+/** One tick of deliberate movement input: stamps the activity clock and the
+ *  input tick, and clears an AFK flag. Every movement mode (walking, a cannon
+ *  seat, the glider, the wisp maze) calls this, so none can drift from the
+ *  others. Whether the character really travelled is judged a tick later by
+ *  trackRealMovement, once the movement step has run. */
 export function noteLocomotion(ctx: SimContext, meta: PlayerMeta, e: Entity): void {
   meta.lastActiveTick = ctx.tickCount;
-  meta.lastMoveTick = ctx.tickCount;
+  meta.moveInputTick = ctx.tickCount;
   clearAfkOnMove(ctx, meta, e);
+}
+
+/** Stamp `lastMoveTick` when the character travelled since the previous tick
+ *  AND movement input was held on that tick, so the travel was the player's
+ *  own. Runs once per tick per player from updateAutoAfk (before this tick's
+ *  movement step), comparing against the position it saw last tick. */
+export function trackRealMovement(ctx: SimContext, meta: PlayerMeta, e: Entity): void {
+  const px = meta.trackX;
+  const pz = meta.trackZ;
+  meta.trackX = e.pos.x;
+  meta.trackZ = e.pos.z;
+  if (px === undefined || pz === undefined) return;
+  if (meta.moveInputTick !== ctx.tickCount - 1) return;
+  const dx = e.pos.x - px;
+  const dz = e.pos.z - pz;
+  if (dx * dx + dz * dz >= REAL_MOVE_MIN_STEP * REAL_MOVE_MIN_STEP) {
+    meta.lastMoveTick = ctx.tickCount - 1;
+  }
 }
 
 /** Classic behavior: moving under your own input clears an AFK flag (Do Not
@@ -89,6 +120,7 @@ export function clearAfkOnMove(ctx: SimContext, meta: PlayerMeta, e: Entity): vo
  *  every AFK flag through their own paths. Tick-driven and rng-free, so every
  *  host flags the same player on the same tick. */
 export function updateAutoAfk(ctx: SimContext, meta: PlayerMeta, e: Entity): void {
+  trackRealMovement(ctx, meta, e);
   const away = meta.away;
   if (away) {
     if (away.autoTick !== undefined && meta.lastActiveTick > away.autoTick) {
