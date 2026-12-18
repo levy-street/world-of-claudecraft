@@ -7104,6 +7104,12 @@
     margin-left: 8px;
     margin-top: 4px;
   }
+  /* Hover tips on the Rift Descent lines (rift_floor_tracker_controller.ts): the
+     strip itself lets clicks through, so only these words catch the pointer. */
+  #rift-tracker .rt-tip {
+    pointer-events: auto;
+    cursor: help;
+  }
 
   /* ---------- dungeon objectives tracker ---------- */
   /* The group dungeon a player stands in (src/ui/hud/dungeon/dungeon_tracker_*):

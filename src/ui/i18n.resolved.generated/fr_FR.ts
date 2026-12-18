@@ -2288,6 +2288,20 @@ export const fr_FR: EnTranslations = {
         "rd_horde": "Horde",
         "rd_tyrant": "Tyrant",
         "rd_relentless": "Relentless"
+      },
+      "candlesTipTitle": "Candles",
+      "candlesTip": "A Candle brings you back at the floor entrance with half your health after you die. You start with 1 and can hold up to 2. With none left, your next death ends your run.",
+      "votivesTipTitle": "Votives",
+      "votivesTip": "Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.",
+      "awakeTipTitle": "Awake affixes",
+      "awakeTip": "Affixes make this descent's enemies stronger. One is awake from the start, another wakes every 2 floors, up to 3.",
+      "affixTip": {
+        "rd_bolstered": "Enemies have 20% more health.",
+        "rd_savage": "Enemies hit 15% harder.",
+        "rd_swift": "Enemies move 15% faster.",
+        "rd_horde": "Lesser enemies have 15% more health and hit 10% harder.",
+        "rd_tyrant": "Bosses have 25% more health and their mechanics hit 15% harder.",
+        "rd_relentless": "Bosses hit 15% harder and move 10% faster."
       }
     },
     "riftEntry": {

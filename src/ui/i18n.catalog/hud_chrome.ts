@@ -2176,6 +2176,25 @@ export const hudChromeStrings = {
       rd_tyrant: 'Tyrant',
       rd_relentless: 'Relentless',
     },
+    // Hover text on the Rift Descent lines: Candles, Votives lit, the "Awake:"
+    // label, and each awake affix (numbers from src/sim/content/rift/descent_affixes.ts).
+    candlesTipTitle: 'Candles',
+    candlesTip:
+      'A Candle brings you back at the floor entrance with half your health after you die. You start with 1 and can hold up to 2. With none left, your next death ends your run.',
+    votivesTipTitle: 'Votives',
+    votivesTip:
+      'Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.',
+    awakeTipTitle: 'Awake affixes',
+    awakeTip:
+      "Affixes make this descent's enemies stronger. One is awake from the start, another wakes every 2 floors, up to 3.",
+    affixTip: {
+      rd_bolstered: 'Enemies have 20% more health.',
+      rd_savage: 'Enemies hit 15% harder.',
+      rd_swift: 'Enemies move 15% faster.',
+      rd_horde: 'Lesser enemies have 15% more health and hit 10% harder.',
+      rd_tyrant: 'Bosses have 25% more health and their mechanics hit 15% harder.',
+      rd_relentless: 'Bosses hit 15% harder and move 10% faster.',
+    },
   },
   // The rift portal's menu (hud/rift/rift_entry_controller.ts): the shared race or a
   // Rift Descent of the party's own.

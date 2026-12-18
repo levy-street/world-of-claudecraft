@@ -126,6 +126,32 @@ export class RiftFloorTrackerController {
         this.descentLines(model.descent) +
         (held ? this.heldHtml(held) : '');
     if (held) this.bindHeld(element, held);
+    if (model.descent) this.bindTips(element);
+  }
+
+  /** Hover tips on the Candles, Votives lit and Awake lines (descentLines). */
+  private bindTips(element: HTMLElement): void {
+    const attach = this.deps.attachTooltip;
+    if (!attach) return;
+    const tip = (title: string, body: string): string =>
+      `<div class="tt-title">${esc(title)}</div><div>${esc(body)}</div>`;
+    element.querySelectorAll<HTMLElement>('[data-tip]').forEach((el) => {
+      const [kind, id] = (el.dataset.tip ?? '').split(':');
+      const html =
+        kind === 'candles'
+          ? tip(t('hudChrome.riftTracker.candlesTipTitle'), t('hudChrome.riftTracker.candlesTip'))
+          : kind === 'votives'
+            ? tip(t('hudChrome.riftTracker.votivesTipTitle'), t('hudChrome.riftTracker.votivesTip'))
+            : kind === 'awake'
+              ? tip(t('hudChrome.riftTracker.awakeTipTitle'), t('hudChrome.riftTracker.awakeTip'))
+              : kind === 'affix' && id
+                ? tip(
+                    t(`hudChrome.riftTracker.affix.${id}` as TranslationKey),
+                    t(`hudChrome.riftTracker.affixTip.${id}` as TranslationKey),
+                  )
+                : '';
+      if (html) attach(el, () => html);
+    });
   }
 
   /** The held Votive and Resonance chips, styled as the delve tracker's. */
@@ -163,17 +189,26 @@ export class RiftFloorTrackerController {
     });
   }
 
-  /** A Rift Descent's Candles, Votives and awake affixes (empty on a race run). */
+  /** A Rift Descent's Candles, Votives and awake affixes (empty on a race run).
+   *  Each carries a hover tip (bindTips): the affixes one per name. */
   private descentLines(descent: RiftFloorTrackerModel['descent']): string {
     if (!descent) return '';
-    const affixes = descent.affixes
-      .map((id) => t(`hudChrome.riftTracker.affix.${id}` as TranslationKey))
+    const names = descent.affixes
+      .map(
+        (id) =>
+          `<span class="rt-tip" data-tip="affix:${esc(id)}" tabindex="0">${esc(t(`hudChrome.riftTracker.affix.${id}` as TranslationKey))}</span>`,
+      )
       .join(', ');
+    // "Awake: {list}" in any language: split the template around the list so the
+    // label and each name can carry their own tip.
+    const [before = '', after = ''] = t('hudChrome.riftTracker.affixes', { list: '\u0001' }).split(
+      '\u0001',
+    );
     return (
-      `<div class="rt-obj ui-meta ui-num">${esc(t('delveUi.descent.candles', { count: num(descent.candles) }))}</div>` +
-      `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.riftTracker.votives', { count: num(descent.votives) }))}</div>` +
-      (affixes
-        ? `<div class="rt-obj ui-meta">${esc(t('hudChrome.riftTracker.affixes', { list: affixes }))}</div>`
+      `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="candles" tabindex="0">${esc(t('delveUi.descent.candles', { count: num(descent.candles) }))}</span></div>` +
+      `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="votives" tabindex="0">${esc(t('hudChrome.riftTracker.votives', { count: num(descent.votives) }))}</span></div>` +
+      (names
+        ? `<div class="rt-obj ui-meta"><span class="rt-tip" data-tip="awake" tabindex="0">${esc(before.trimEnd())}</span> ${names}${esc(after)}</div>`
         : '') +
       (descent.endless && descent.pressure > 0
         ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerPressure', { stacks: num(descent.pressure) }))}</div>`
