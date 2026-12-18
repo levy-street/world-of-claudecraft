@@ -374,7 +374,20 @@ export function descentTrackerView(
       run.affixesPending > 0
         ? t('delveUi.descent.affixesPending', { count: num(run.affixesPending) })
         : null,
-    votives: stacks(run.votives).map(({ id, count }) => ({
+    ...heldVotivesView(run.votives, run.resonance, live),
+    omen: run.omen ? { name: omenName(run.omen), description: omenDescription(run.omen) } : null,
+  };
+}
+
+/** The held Votive and Resonance chips (name, text, live "right now" lines) the
+ *  delve tracker and the Rift Descent tracker both list. */
+export function heldVotivesView(
+  votives: readonly string[],
+  resonance: readonly DelveVow[],
+  live: VotiveLiveState,
+): Pick<DescentTrackerView, 'votives' | 'resonance'> {
+  return {
+    votives: stacks(votives).map(({ id, count }) => ({
       id,
       name: stackedName(votiveName(id), count),
       description: votiveDescription(id),
@@ -382,8 +395,7 @@ export function descentTrackerView(
       liveHeader: votiveLiveHeader(count),
       live: votiveIdStatLines(id, count, live),
     })),
-    omen: run.omen ? { name: omenName(run.omen), description: omenDescription(run.omen) } : null,
-    resonance: stacks(run.resonance).map(({ id, count }) => ({
+    resonance: stacks(resonance).map(({ id, count }) => ({
       name: stackedName(resonanceName(id), count),
       description: resonanceDescription(id),
       liveHeader: votiveLiveHeader(count),

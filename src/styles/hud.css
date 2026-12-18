@@ -6910,7 +6910,8 @@
     width: fit-content;
     max-width: calc(100% - 8px);
   }
-  #delve-tracker .dt-affix-label {
+  #delve-tracker .dt-affix-label,
+  #rift-tracker .dt-affix-label {
     margin-right: 2px;
   }
   #delve-tracker .dt-affix-icon {
@@ -6975,7 +6976,8 @@
     width: fit-content;
     cursor: help;
   }
-  #delve-tracker .dt-boons {
+  #delve-tracker .dt-boons,
+  #rift-tracker .dt-boons {
     pointer-events: auto;
     margin: 4px 0 0 8px;
     display: flex;
@@ -6985,7 +6987,8 @@
     width: fit-content;
     max-width: calc(100% - 8px);
   }
-  #delve-tracker .dt-boon {
+  #delve-tracker .dt-boon,
+  #rift-tracker .dt-boon {
     font-size: 11px;
     padding: 1px 6px;
     border-radius: var(--radius-xs);
@@ -6993,7 +6996,8 @@
     background: color-mix(in srgb, var(--color-keyline) 55%, transparent);
     cursor: help;
   }
-  #delve-tracker .dt-boon.dt-resonance {
+  #delve-tracker .dt-boon.dt-resonance,
+  #rift-tracker .dt-boon.dt-resonance {
     color: var(--gold);
     font-weight: bold;
   }

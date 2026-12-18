@@ -10390,6 +10390,7 @@
      offer below. */
   body.mobile-touch #delve-tracker .dt-abandon,
   body.mobile-touch #delve-tracker .dt-boon,
+  body.mobile-touch #rift-tracker .dt-boon,
   body.mobile-touch #delve-votives .dv-actions .btn,
   body.mobile-touch #delve-votives-pill .dvp-open {
     box-sizing: border-box;

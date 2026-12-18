@@ -9,6 +9,12 @@ import type { IWorld } from '../../../world_api';
 import { esc } from '../../esc';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import {
+  type DescentTrackerView,
+  descentLiveState,
+  heldVotivesView,
+  VOW_CATEGORY,
+} from '../delve/descent_view';
+import {
   type RiftFloorTrackerModel,
   riftFloorTrackerModel,
   riftTimerParts,
@@ -18,7 +24,11 @@ export interface RiftFloorTrackerControllerDeps {
   element: HTMLElement;
   world(): Pick<IWorld, 'riftFloor' | 'riftEventMsRemaining'> &
     Partial<Pick<IWorld, 'entities' | 'entityRosterVersion'>>;
+  /** Hover text for a Rift Descent's Votive and Resonance chips (absent: none). */
+  attachTooltip?(element: HTMLElement, html: () => string): void;
 }
+
+type HeldVotives = Pick<DescentTrackerView, 'votives' | 'resonance'>;
 
 const HOARD_GOAL_KEYS = {
   keeper: 'hudChrome.riftTracker.hoardGoal',
@@ -61,6 +71,23 @@ export class RiftFloorTrackerController {
       element.style.display = 'none';
       return;
     }
+    // A Rift Descent lists its Votives as the delve tracker does (descent_view.ts).
+    const d = this.deps.world().riftFloor?.descent;
+    const held: HeldVotives | null =
+      model.descent && d
+        ? heldVotivesView(
+            d.votives,
+            d.resonance,
+            descentLiveState({
+              votives: d.votives,
+              resonance: d.resonance,
+              candles: d.candles,
+              luck: d.luck,
+              luckFloors: d.luckFloors,
+              pressure: d.pressure,
+            }),
+          )
+        : null;
     const signature = JSON.stringify([
       model.floor,
       model.floorCount,
@@ -68,6 +95,7 @@ export class RiftFloorTrackerController {
       model.hoard,
       model.hoardStage,
       model.descent,
+      held,
     ]);
     if (signature === this.lastSignature) return;
     this.lastSignature = signature;
@@ -91,7 +119,44 @@ export class RiftFloorTrackerController {
       : `<div class="rt-header ui-cin">${esc(t(model.descent ? 'hudChrome.riftTracker.descentTitle' : 'hudChrome.riftTracker.title'))}</div>` +
         `<div class="rt-obj ui-meta ui-num">${esc(floorLine)}</div>` +
         timerLine +
-        this.descentLines(model.descent);
+        this.descentLines(model.descent) +
+        (held ? this.heldHtml(held) : '');
+    if (held) this.bindHeld(element, held);
+  }
+
+  /** The held Votive and Resonance chips, styled as the delve tracker's. */
+  private heldHtml(held: HeldVotives): string {
+    const chip = (cls: string, label: string, desc: string, index: number, kind: string): string =>
+      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
+    const chips =
+      held.votives
+        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive'))
+        .join('') +
+      held.resonance
+        .map((r, i) => chip('dt-resonance', r.name, r.description, i, 'resonance'))
+        .join('');
+    return chips
+      ? `<div class="dt-boons"><span class="dt-affix-label ui-meta">${esc(t('delveUi.descent.votivesLabel'))}</span>${chips}</div>`
+      : '';
+  }
+
+  private bindHeld(element: HTMLElement, held: HeldVotives): void {
+    const attach = this.deps.attachTooltip;
+    if (!attach) return;
+    element.querySelectorAll<HTMLElement>('[data-boon]').forEach((boon) => {
+      const [kind, index] = (boon.dataset.boon ?? '').split(':');
+      const entry = kind === 'votive' ? held.votives[Number(index)] : held.resonance[Number(index)];
+      if (!entry) return;
+      attach(
+        boon,
+        () =>
+          `<div class="tt-title">${esc(entry.name)}</div><div>${esc(entry.description)}</div>` +
+          (entry.live.length > 0
+            ? `<div class="tt-green">${esc(entry.liveHeader)}</div>` +
+              entry.live.map((text) => `<div class="tt-green">- ${esc(text)}</div>`).join('')
+            : ''),
+      );
+    });
   }
 
   /** A Rift Descent's Candles, Votives and awake affixes (empty on a race run). */
