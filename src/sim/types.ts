@@ -8522,6 +8522,8 @@ export interface Entity extends ClientMirroredEntityFields {
   // True while this player stands in a Rift Descent's exit portal after it asked
   // "leave?" (rift/runs.ts), so it asks once per step in, not every tick.
   riftExitAsked?: boolean;
+  // The same, for a Rift Descent floor's entry beacon (its other way out).
+  riftBeaconAsked?: boolean;
   // A hard control this mob is CASTING inside a Buried Hoard instead of landing
   // it instantly (src/sim/rift/hoard_control_casts.ts). Sim-only, never wired:
   // the cast bar itself rides castingAbility / castRemaining.

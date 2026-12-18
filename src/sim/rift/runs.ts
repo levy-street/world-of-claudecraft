@@ -584,7 +584,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   }
 
   // The always-available "way out": a beacon at the floor entry. Walking onto it
-  // (or clicking it) returns you to the overworld, so a run is never a trap.
+  // returns you to the overworld, so a run is never a trap (a Rift Descent asks first).
   inst.beaconId = spawnObj(
     inst.vault ? 'hoard_entrance' : 'rift_beacon',
     inst.vault ? 'Buried Hoard entrance' : 'Rift Beacon',
@@ -1357,13 +1357,18 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
     const floor = floorForInstance(inst);
 
     // Way out: the entry beacon returns you to the overworld any time, so a run
-    // is never a dead end (too hard / stuck / lost).
+    // is never a dead end (too hard / stuck / lost). It sits 3 yards from where a
+    // floor starts, so a Rift Descent asks first (as its exit does), once per step
+    // in: brushing past it must not end the run.
     if (inst.beaconId !== null) {
       const beacon = ctx.entities.get(inst.beaconId);
-      if (beacon && dist2d(p.pos, beacon.pos) < BEACON_TRIGGER_RADIUS) {
+      const inside = !!beacon && dist2d(p.pos, beacon.pos) < BEACON_TRIGGER_RADIUS;
+      if (inside && inst.mode !== 'descent') {
         leaveRift(ctx, p.id);
         return;
       }
+      if (inside && !p.riftBeaconAsked) ctx.emit({ type: 'riftExitPrompt', pid: p.id });
+      p.riftBeaconAsked = inside;
     }
     // Exit portal -> leave. A Rift Descent asks first (useRiftExit), once per step in.
     if (inst.exitId !== null) {
