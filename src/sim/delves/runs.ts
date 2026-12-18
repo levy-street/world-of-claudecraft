@@ -739,7 +739,8 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   } else {
     for (const spawn of spawnSet.spawns) spawnMob(spawn.mobId, spawn.x, spawn.z);
   }
-  if (floor?.kind !== 'shrine') spawnDelveInteractables(ctx, run, mod, zBase);
+  // Endless rooms are plain fights: no plates, valves, doors, walls or graves.
+  if (floor?.kind !== 'shrine' && !floor?.endless) spawnDelveInteractables(ctx, run, mod, zBase);
   const isFinale = isDelveFinaleFloor(run);
   if (!isFinale) spawnDelveModuleExit(ctx, run, mod, zBase);
   else if (run.delveId === 'drowned_litany') initDrownedLitanyBossState(run);
@@ -1532,6 +1533,8 @@ export function delveBlackwaterTierAt(
   const moduleId = run.modules[run.moduleIndex];
   const zones = DELVE_MODULES[moduleId]?.hazards;
   if (!moduleId || !zones || zones.length === 0) return null;
+  // Endless rooms carry no environmental mechanics: the water is just water.
+  if (currentDelveFloor(run)?.endless) return null;
   const ox = run.origin.x;
   const oz = run.origin.z + delveModuleZOffset(run);
   const localX = pos.x - ox;
@@ -1553,7 +1556,8 @@ export function delveBlackwaterTierAt(
 }
 
 export function tickDelveBlackwater(ctx: SimContext, run: DelveRun): void {
-  if (currentDelveFloor(run)?.kind === 'shrine') return;
+  const here = currentDelveFloor(run);
+  if (here?.kind === 'shrine' || here?.endless) return;
   const mod = DELVE_MODULES[run.modules[run.moduleIndex]];
   const zones = mod?.hazards;
   if (!zones || zones.length === 0) return;

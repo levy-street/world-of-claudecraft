@@ -89,6 +89,6 @@ export function stageRiftDescentMob(mob: Entity, inst: RiftInstance): void {
     };
   }
   mob.mechanicDamageMult = (mob.mechanicDamageMult ?? 1) * dmg;
-  // Boss kits (add waves, heal absorbs) are sized to the party, not to five.
+  // Boss kits are sized to the party, not to five: no add waves, smaller heal absorbs.
   mob.riftDescentParty = Math.max(1, inst.memberIds.size);
 }

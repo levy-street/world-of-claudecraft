@@ -18,6 +18,7 @@ import type { DescentEndlessBoardPage, DescentEndlessEntry } from '../world_api/
 import { DELVES } from './data';
 import { votiveRuntime } from './delves/votive_core';
 import { DESCENT_DAILY_RIFT_TIERS } from './descent_daily';
+import { ENDLESS_SEED_FLAG } from './rift/vault_seed';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
 import type { DelveBoonState, Entity, RiftTier } from './types';
@@ -114,15 +115,16 @@ export function pressuredHeal(b: DelveBoonState | null | undefined, pct: number)
   return pct * (1 - (b?.pressureCut ?? 0));
 }
 
-/** The seed of an endless rift lap: the run's seed mixed with the lap, kept under
- *  2^30 (out of the hoard namespace), never 0. A Daily stays shared. */
+/** The seed of an endless rift lap: the run's seed mixed with the lap, in the
+ *  Endless namespace (rift/vault_seed.ts ENDLESS_SEED_FLAG), never the bare flag.
+ *  A Daily stays shared. */
 export function endlessLapSeed(baseSeed: number, lap: number): number {
   let h = (baseSeed ^ 0x3e9d1e55) >>> 0;
   h = Math.imul(h ^ (lap + 1), 0x85ebca6b);
   h ^= h >>> 13;
   h = Math.imul(h, 0xc2b2ae35);
   h ^= h >>> 16;
-  return h & 0x3fffffff || 1;
+  return ((h & 0x3fffffff || 1) | ENDLESS_SEED_FLAG) >>> 0;
 }
 
 export function endlessDelveBoardId(delveId: string, tierId: string): string {

@@ -11,7 +11,6 @@
 // mob_desperate_heal / mob_warcry / delves / sloomtooth_drowned /
 // summon_threat_seed), the resetNythraxisEncounter precedent.
 import { isLockedOut, isSilenced } from '../combat/cc';
-import { riftDescentKitCount } from '../content/rift/descent_affixes';
 import { isRiftPos, MOBS } from '../data';
 import { onBossAddsSummonedForDeeds } from '../deeds';
 import { descentEnemyLevel, isDescentRun, stageDescentMob } from '../delves/descent_mob';
@@ -54,12 +53,10 @@ export function updateBossMechanics(ctx: SimContext, mob: Entity): void {
   // Rank-gated rift boss kits: a mechanic listed in the template's
   // rankMechanics past the spawn's budget never fires (rift/ranks.ts).
   // Inert for every non-rift mob (no riftMechanicLimit on the entity).
-  if (tmpl.summonAdds && !riftMechanicSuppressed(mob, 'summonAdds')) {
+  // A Rift Descent boss calls no adds at all (riftDescentParty is set only there).
+  if (tmpl.summonAdds && !mob.riftDescentParty && !riftMechanicSuppressed(mob, 'summonAdds')) {
     const thresholds = tmpl.summonAdds.atHpPct;
-    // A Rift Descent sizes each wave to its party (1 add solo; descent_affixes.ts).
-    const addCount = mob.riftDescentParty
-      ? riftDescentKitCount(mob.riftDescentParty, tmpl.summonAdds.count)
-      : tmpl.summonAdds.count;
+    const addCount = tmpl.summonAdds.count;
     while (mob.firedSummons < thresholds.length && hpFrac <= thresholds[mob.firedSummons]) {
       mob.firedSummons++;
       if (tmpl.yells?.summon) emitMobYell(ctx, mob, tmpl.yells.summon, tmpl.battleYells?.range);

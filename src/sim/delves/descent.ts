@@ -922,8 +922,10 @@ export function nextEndlessDelveFloor(run: DelveRun, n: number): DelveFloorPlan 
   const delve = DELVES[run.delveId];
   const finale = run.floors.find((f) => f.kind === 'finale') ?? run.floors[run.floors.length - 1];
   const prev = run.floors[run.floors.length - 1]?.moduleId;
-  const pool = delve.modules.filter((id) => id !== delve.finaleModuleId && id !== prev);
-  const all = delve.modules.filter((id) => id !== delve.finaleModuleId);
+  // The Litany baptistry is a set-piece room with its own mechanics: Endless skips it.
+  const plain = (id: string): boolean => id !== delve.finaleModuleId && id !== 'litany_baptistry';
+  const pool = delve.modules.filter((id) => plain(id) && id !== prev);
+  const all = delve.modules.filter(plain);
   const deck = pool.length > 0 ? pool : all;
   const rng = new Rng((run.seed ^ ENDLESS_MODULE_SALT ^ Math.imul(n, 0x9e3779b1)) >>> 0);
   return {
