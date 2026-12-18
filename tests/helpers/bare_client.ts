@@ -312,6 +312,7 @@ export function bareClient(pid: number, overrides: BareClientOverrides = {}): Cl
   c.onDisconnect = null;
   c.onConnectionLost = null;
   c.onReconnected = null;
+  c.onIdleLogout = null;
   c.onMovementWireNegotiated = null;
   c.onMovementWireNeutral = null;
 
