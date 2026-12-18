@@ -213,8 +213,11 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
 }
 
 /** The final boss of a Rift Descent fell (rift/runs.ts completeRiftClear pays
- * the rank's clear gear; there is no race to claim). */
+ * the rank's clear gear; there is no race to claim). Its floor banks and offers
+ * a Votive like every other floor (as a delve's last floor does), so a party
+ * that goes on into Endless carries the pick with it. */
 export function onRiftDescentCleared(ctx: SimContext, inst: RiftInstance): void {
+  onRiftDescentFloorCleared(ctx, inst);
   for (const pid of members(ctx, inst)) {
     scoreRiftDaily(ctx, inst, pid, true);
     const votives = inst.boons[pid]?.votives.length ?? 0;

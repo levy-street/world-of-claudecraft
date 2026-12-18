@@ -1921,6 +1921,7 @@ function completeRiftClear(ctx: SimContext, inst: RiftInstance, boss: Entity | n
     inst.finishedAt = ctx.time;
     if (boss) addRiftClearGearLoot(ctx, boss, inst.baseLevel);
     onRiftDescentCleared(ctx, inst);
+    refreshRiftDescentState(ctx, inst);
     return true;
   }
   const claim = claimRiftFirstClear(ctx, inst, participants);
