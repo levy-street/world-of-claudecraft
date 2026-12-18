@@ -1266,6 +1266,20 @@ export function descendRift(ctx: SimContext, pid?: number): void {
   }
 }
 
+/** Using a rift's exit portal (a click or the F key). A Rift Descent asks first,
+ *  since leaving ends the run (the HUD answers with IWorldDungeons.leaveRift);
+ *  every other rift lets the player out at once. */
+export function useRiftExit(ctx: SimContext, pid?: number): void {
+  const r = ctx.resolve(pid);
+  if (!r || r.e.dead) return;
+  const inst = riftInstanceAtPos(ctx, r.e.pos);
+  if (inst?.mode === 'descent') {
+    ctx.emit({ type: 'riftExitPrompt', pid: r.meta.entityId });
+    return;
+  }
+  leaveRift(ctx, pid);
+}
+
 export function leaveRift(ctx: SimContext, pid?: number): void {
   const r = ctx.resolve(pid);
   if (!r || r.e.dead) return;
@@ -1351,13 +1365,16 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
         return;
       }
     }
-    // Exit portal -> leave.
+    // Exit portal -> leave. A Rift Descent asks first (useRiftExit), once per step in.
     if (inst.exitId !== null) {
       const exit = ctx.entities.get(inst.exitId);
-      if (exit && dist2d(p.pos, exit.pos) < PORTAL_TRIGGER_RADIUS) {
+      const inside = !!exit && dist2d(p.pos, exit.pos) < PORTAL_TRIGGER_RADIUS;
+      if (inside && inst.mode !== 'descent') {
         leaveRift(ctx, p.id);
         return;
       }
+      if (inside && !p.riftExitAsked) ctx.emit({ type: 'riftExitPrompt', pid: p.id });
+      p.riftExitAsked = inside;
     }
     // Open descent -> go deeper.
     if (inst.descentOpen && inst.descentId !== null) {

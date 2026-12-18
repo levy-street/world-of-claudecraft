@@ -8519,6 +8519,9 @@ export interface Entity extends ClientMirroredEntityFields {
   // Sim time of the last Standard-or-Descent prompt a rift portal sent this player
   // (rift/runs.ts enterRift), so standing in the walk-in radius asks only now and then.
   riftPromptAt?: number;
+  // True while this player stands in a Rift Descent's exit portal after it asked
+  // "leave?" (rift/runs.ts), so it asks once per step in, not every tick.
+  riftExitAsked?: boolean;
   // A hard control this mob is CASTING inside a Buried Hoard instead of landing
   // it instantly (src/sim/rift/hoard_control_casts.ts). Sim-only, never wired:
   // the cast bar itself rides castingAbility / castRemaining.
@@ -11096,6 +11099,9 @@ export type SimEvent = { pid?: number } & (
   // when cfg.riftRunChoice is on): the HUD opens its Standard-or-Descent menu and
   // answers with IWorldDungeons.enterRiftPortal.
   | { type: 'riftEntryPrompt'; pid: number; portalId: number; tier: RiftTier | null }
+  // A Rift Descent's exit portal asks before it lets a player out (rift/runs.ts
+  // useRiftExit): leaving ends their run. The HUD confirms with IWorldDungeons.leaveRift.
+  | { type: 'riftExitPrompt'; pid: number }
   // A Daily run ended for one player (a clear, a wipe, an abandon): the server keeps
   // their best of the day on the board (server/descent_daily_board.ts).
   // An endless descent's floor fell: the player's last floor completed (server/descent_daily_board.ts).

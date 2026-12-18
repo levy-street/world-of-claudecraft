@@ -203,6 +203,9 @@ export interface IWorldDungeons {
   /** Say yes to Endless after a descent's last floor (the endlessPrompt event): the
    * floors keep coming. The sim checks the run is finished and not endless yet. */
   descentEndlessAccept(): void;
+  /** Leave the rift stood in, back to the open world (the riftExitPrompt event's
+   * yes). The sim ignores it outside a rift. */
+  leaveRift(): void;
   /** An all-time Endless board; offline it holds only the player's own best. */
   descentEndlessLeaderboard(board: string, viewer?: string): Promise<DescentEndlessBoardPage>;
   // The active procedural Rift floor for the local player (null outside a rift).

@@ -2266,6 +2266,10 @@ export const zh_CN: EnTranslations = {
     },
     "riftTracker": {
       "title": "裂隙",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "埋藏的宝藏",
       "hoardGoal": "击败宝藏守护者",
       "hoardChestGoal": "打开宝藏箱",

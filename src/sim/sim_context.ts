@@ -532,6 +532,8 @@ export interface SimContextCallbacks {
     mode?: RiftEntryMode,
   ): void;
   leaveRift(pid?: number): void;
+  /** A rift exit portal used: a Rift Descent asks first (rift/runs.ts useRiftExit). */
+  useRiftExit(pid?: number): void;
   /** Re-send a player's riftState when their Rift Descent changed (a Candle
    *  respawn); rift/rift_descent.ts cannot import rift/runs. */
   refreshRiftStateFor(pid: number): void;
@@ -1696,6 +1698,7 @@ export function createSimContext(host: SimContextHost): SimContext {
     leaveDungeon: host.leaveDungeon,
     enterRift: host.enterRift,
     leaveRift: host.leaveRift,
+    useRiftExit: host.useRiftExit,
     emitRiftDeparture: host.emitRiftDeparture,
     refreshRiftStateFor: host.refreshRiftStateFor,
     riftOpenTreasure: host.riftOpenTreasure,

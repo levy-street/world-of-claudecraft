@@ -2142,6 +2142,12 @@ export const hudChromeStrings = {
   // separator stays a plain colon, like every other HUD clock (vcup, finder).
   riftTracker: {
     title: 'Rift',
+    // A Rift Descent's exit portal asks before it lets the player out (rift/runs.ts).
+    exitTitle: 'Leave the rift?',
+    exitBody:
+      'Are you sure you want to return to the open world? You will not be able to enter again.',
+    exitConfirm: 'Return to the open world',
+    exitCancel: 'Stay',
     // A Buried Hoard (a treasure map's vault) replaces the floor line with its goal.
     hoardTitle: 'Buried Hoard',
     hoardGoal: 'Defeat the hoard keeper',

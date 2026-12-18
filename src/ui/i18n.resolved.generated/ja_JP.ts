@@ -2266,6 +2266,10 @@ export const ja_JP: EnTranslations = {
     },
     "riftTracker": {
       "title": "リフト",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "埋もれた財宝",
       "hoardGoal": "財宝の番人を倒せ",
       "hoardChestGoal": "宝の箱を開けよう",

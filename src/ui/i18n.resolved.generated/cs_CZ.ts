@@ -2266,6 +2266,10 @@ export const cs_CZ: EnTranslations = {
     },
     "riftTracker": {
       "title": "Trhlina",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "Pohřbený poklad",
       "hoardGoal": "Poraz strážce pokladu",
       "hoardChestGoal": "Otevři truhlici pokladu",

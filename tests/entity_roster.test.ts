@@ -288,6 +288,7 @@ function makeCtx() {
     leaveDungeon: vi.fn(),
     enterRift: vi.fn(),
     leaveRift: vi.fn(),
+    useRiftExit: vi.fn(),
     emitRiftDeparture: vi.fn(),
     refreshRiftStateFor: vi.fn(),
     riftOpenTreasure: vi.fn(),

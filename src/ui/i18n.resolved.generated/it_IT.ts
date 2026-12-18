@@ -2266,6 +2266,10 @@ export const it_IT: EnTranslations = {
     },
     "riftTracker": {
       "title": "Squarcio",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "Tesoro Sepolto",
       "hoardGoal": "Sconfiggi il custode del tesoro",
       "hoardChestGoal": "Apri il forziere del tesoro",

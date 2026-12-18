@@ -2266,6 +2266,10 @@ export const fr_CA: EnTranslations = {
     },
     "riftTracker": {
       "title": "Faille",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "Butin enfoui",
       "hoardGoal": "Vaincre le gardien du butin",
       "hoardChestGoal": "Ouvrir le coffre du butin",

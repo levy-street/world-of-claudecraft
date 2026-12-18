@@ -7724,6 +7724,9 @@ export class GameServer {
       case 'endless_accept': // yes to Endless after a descent's last floor (endless_descent.ts)
         sim.descentEndlessAccept(pid);
         break;
+      case 'leave_rift': // yes to a Rift Descent exit's "leave?" (rift/runs.ts useRiftExit)
+        sim.leaveRift(pid);
+        break;
       case 'trick_or_treat': // the seasonal knock (src/sim/seasonal/trick_or_treat.ts)
         if (typeof msg.npcId === 'number') sim.trickOrTreat(msg.npcId, msg.boo === true, pid);
         break;

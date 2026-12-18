@@ -2266,6 +2266,10 @@ export const tr_TR: EnTranslations = {
     },
     "riftTracker": {
       "title": "Yarık",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "Gizli Hazine",
       "hoardGoal": "Hazine koruyucusunu yenilain",
       "hoardChestGoal": "Hazine sandığını aç",

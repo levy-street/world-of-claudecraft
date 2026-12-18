@@ -2266,6 +2266,10 @@ export const de_DE: EnTranslations = {
     },
     "riftTracker": {
       "title": "Riss",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "Vergrabener Schatz",
       "hoardGoal": "Besiege den Schatzhüter",
       "hoardChestGoal": "Öffne die Schatztruhe",

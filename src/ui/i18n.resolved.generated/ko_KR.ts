@@ -2266,6 +2266,10 @@ export const ko_KR: EnTranslations = {
     },
     "riftTracker": {
       "title": "균열",
+      "exitTitle": "Leave the rift?",
+      "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
+      "exitConfirm": "Return to the open world",
+      "exitCancel": "Stay",
       "hoardTitle": "묻힌 보물",
       "hoardGoal": "보물 수호자를 처치하세요",
       "hoardChestGoal": "보물 상자를 여세요",

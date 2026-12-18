@@ -1025,6 +1025,9 @@ export const COMMAND_NAMES = [
   // Yes to Endless after a descent's last floor (IWorldDungeons.descentEndlessAccept;
   // src/sim/endless_descent.ts). Appended at the END, like every wire token.
   'endless_accept',
+  // Leave the rift after a Rift Descent's exit asked (IWorldDungeons.leaveRift;
+  // src/sim/rift/runs.ts). Appended at the END, like every wire token.
+  'leave_rift',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1320,6 +1323,7 @@ export const COMMAND_FACETS = {
   enter_dungeon: 'IWorldDungeons',
   enter_rift: 'IWorldDungeons',
   endless_accept: 'IWorldDungeons',
+  leave_rift: 'IWorldDungeons',
   leave_dungeon: 'IWorldDungeons',
   set_dungeon_difficulty: 'IWorldDungeons',
   heroic_buy: 'IWorldDungeons',

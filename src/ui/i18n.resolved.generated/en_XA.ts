@@ -2266,6 +2266,10 @@ export const en_XA: EnTranslations = {
     },
     "riftTracker": {
       "title": "[Ŕíƒţ]",
+      "exitTitle": "[Ļéáʋé ţĥé ŕíƒţ?]",
+      "exitBody": "[Áŕé ýóú šúŕé ýóú ŵáñţ ţó ŕéţúŕñ ţó ţĥé óþéñ ŵóŕļð? Ýóú ŵíļļ ñóţ ƀé áƀļé ţó éñţéŕ áĝáíñ.]",
+      "exitConfirm": "[Ŕéţúŕñ ţó ţĥé óþéñ ŵóŕļð]",
+      "exitCancel": "[Šţáý]",
       "hoardTitle": "[Ɓúŕíéð Ĥóáŕð]",
       "hoardGoal": "[Ðéƒéáţ ţĥé ĥóáŕð ķééþéŕ]",
       "hoardChestGoal": "[Óþéñ ţĥé ĥóáŕð çĥéšţ]",

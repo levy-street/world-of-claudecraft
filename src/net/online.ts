@@ -4908,6 +4908,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   descentEndlessAccept(): void {
     this.cmd({ cmd: 'endless_accept' });
   }
+  leaveRift(): void {
+    this.cmd({ cmd: 'leave_rift' });
+  }
   delveInteract(objectId: number): Promise<boolean> {
     return this.cmdWithOutcome({ cmd: 'delve_interact', objectId });
   }

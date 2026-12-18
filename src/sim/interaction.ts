@@ -554,7 +554,7 @@ export function interact(
           return;
         }
         if (target.templateId === 'rift_exit') {
-          ctx.leaveRift(p.id);
+          ctx.useRiftExit(p.id);
           return;
         }
         if (target.templateId === 'rift_locked_chest') {
@@ -679,7 +679,7 @@ export function interact(
       return;
     }
     if (obj.templateId === 'rift_exit') {
-      ctx.leaveRift(p.id);
+      ctx.useRiftExit(p.id);
       return;
     }
     if (obj.templateId === 'rift_locked_chest') {

@@ -529,6 +529,7 @@ export const IWORLD_MEMBERS = [
   { name: 'descentDailyLeaderboard', kind: 'method' }, // today's Daily board (a REST read)
   { name: 'descentEndlessLeaderboard', kind: 'method' }, // Endless (src/sim/endless_descent.ts)
   { name: 'descentEndlessAccept', kind: 'method' }, // Endless (src/sim/endless_descent.ts)
+  { name: 'leaveRift', kind: 'method' }, // a Rift Descent exit's "leave?" yes (send-only)
   { name: 'dungeonRun', kind: 'data' }, // the group dungeon run stood in, with boss progress (null outside)
   { name: 'riftFloor', kind: 'data' }, // active procedural rift floor (null outside)
   { name: 'riftCollisionToken', kind: 'data' }, // per-Sim rift collision registry key
@@ -1308,6 +1309,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'leaveCardDuelQueue',
       'leaveDelve',
       'leaveDungeon',
+      'leaveRift',
       'leaveVehicle',
       'lifetimeHonor',
       'lifetimeXp',
@@ -1859,6 +1861,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'leaveCardDuelQueue',
       'leaveDelve',
       'leaveDungeon',
+      'leaveRift',
       'leaveVehicle',
       'lockpickAbort',
       'lockpickAction',
@@ -2551,6 +2554,7 @@ const FACET_DUNGEONS = [
   'descentDailyLeaderboard',
   'descentEndlessLeaderboard',
   'descentEndlessAccept',
+  'leaveRift',
   'riftFloor',
   'riftCollisionToken',
   'riftBossDeathZones',

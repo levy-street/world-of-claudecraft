@@ -12882,6 +12882,15 @@ export class Hud {
         case 'riftEntryPrompt': // a rift portal asks Standard or Descent (rift_entry_controller.ts)
           this.riftEntry.open(ev.portalId, ev.tier);
           break;
+        case 'riftExitPrompt': // a Rift Descent's exit asks before it lets you out (rift/runs.ts)
+          this.confirmDialog(
+            t('hudChrome.riftTracker.exitTitle'),
+            t('hudChrome.riftTracker.exitBody'),
+            t('hudChrome.riftTracker.exitConfirm'),
+            t('hudChrome.riftTracker.exitCancel'),
+            () => this.sim.leaveRift(),
+          );
+          break;
         case 'endlessPrompt': // a descent's last floor fell: keep going? (endless_descent.ts)
           this.confirmDialog(
             t('hudChrome.endless.promptTitle'),

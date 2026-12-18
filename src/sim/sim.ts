@@ -822,6 +822,7 @@ import {
   tickRiftLockpicks as tickRiftLockpicksImpl,
   updateRiftInstances as updateRiftInstancesImpl,
   updateRiftTriggers as updateRiftTriggersImpl,
+  useRiftExit as useRiftExitImpl,
 } from './rift/runs';
 import { riftSaveCorpsePos, riftSavePlacement } from './rift/save_position';
 import type { RiftEvent, RiftInstance } from './rift/types';
@@ -5456,6 +5457,7 @@ export class Sim {
       leaveDungeon: sim.leaveDungeon.bind(sim),
       enterRift: sim.enterRift.bind(sim),
       leaveRift: sim.leaveRift.bind(sim),
+      useRiftExit: sim.useRiftExit.bind(sim),
       emitRiftDeparture: (pid, from) => emitRiftDepartureImpl(sim.ctx, pid, from),
       refreshRiftStateFor: (pid) => refreshRiftStateForImpl(sim.ctx, pid),
       riftOpenTreasure: sim.riftOpenTreasure.bind(sim),
@@ -10323,6 +10325,9 @@ export class Sim {
     return Promise.resolve(descentEndlessPersonalPage(this.primary, board));
   }
 
+  useRiftExit(pid?: number): void {
+    useRiftExitImpl(this.ctx, pid);
+  }
   leaveRift(pid?: number): void {
     leaveRiftImpl(this.ctx, pid);
   }
