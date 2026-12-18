@@ -68,7 +68,8 @@ export function riftFloorTrackerModel(
 ): RiftFloorTrackerModel | null {
   const floor = world.riftFloor;
   if (!floor) return null;
-  const msRemaining = world.riftEventMsRemaining();
+  // A Rift Descent has no clock: the portal closing never ends a party's own run.
+  const msRemaining = floor.mode === 'descent' ? null : world.riftEventMsRemaining();
   const wholeSeconds = msRemaining === null ? null : Math.floor(msRemaining / 1000);
   return {
     floor: floor.floorIndex + 1,

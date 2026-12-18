@@ -2,7 +2,7 @@
 // five-player rank tables (rift/ranks.ts): B, A and S are heroic group content.
 // A Rift Descent is played solo or by a small party, so it ignores them:
 //
-//   stats   the C rank (normal dungeon) line, whatever the portal's rank
+//   stats   the enemies' base stats (no dungeon multipliers), like a delve's
 //   level   the highest level in the party, at most MAX_LEVEL
 //   rank    health and damage +10% (B), +25% (A), +40% (S)
 //   party   each member past the first: +50% health and +10% damage
@@ -19,7 +19,7 @@ import { DESCENT_LEVEL_STEP } from '../delves/descent_mob';
 import { endlessLevelBonus } from '../endless_descent';
 import type { SimContext } from '../sim_context';
 import { type Entity, MAX_LEVEL, type RiftTier } from '../types';
-import { RIFT_NORMAL_TUNING, type RiftRankTuning, riftRankForBaseLevel } from './ranks';
+import { type RiftRankTuning, riftRankForBaseLevel } from './ranks';
 import { riftDescentDepth } from './rift_descent';
 import type { RiftInstance } from './types';
 
@@ -29,9 +29,22 @@ export const RIFT_DESCENT_SCALING = {
   partyDamagePct: 0.1,
 };
 
-/** The stat table a Rift Descent spawns with (every rank). */
+/** The stat table a Rift Descent spawns with (every rank): the identity, so its
+ *  enemies stand on their base stats, the footing delve enemies have. Even the C
+ *  rank line (RIFT_NORMAL_TUNING) is a five-player dungeon's (x2.4 health, x3.7
+ *  damage), far past what one player can carry. */
+const BASE_TUNING: RiftRankTuning = {
+  healthMultiplier: 1,
+  damageMultiplier: 1,
+  bossHealthMultiplier: 1,
+  bossDamageMultiplier: 1,
+  addDamageMultiplier: 1,
+  armorMultiplier: 1,
+  minMoveSpeed: 0,
+};
+
 export function riftDescentTuning(): RiftRankTuning {
-  return RIFT_NORMAL_TUNING;
+  return BASE_TUNING;
 }
 
 /** The level a Rift Descent's enemies spawn at: the party's highest level. */
