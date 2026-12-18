@@ -59,7 +59,7 @@ function view(collapsed: boolean, chip = false): DeedTrackerView {
   v.collapsed = collapsed;
   v.chip = chip;
   v.count = 1;
-  v.lines[0].id = 'pvp_fiesta_first_bout';
+  v.lines[0].id = 'pvp_arena_first_match';
   return v;
 }
 

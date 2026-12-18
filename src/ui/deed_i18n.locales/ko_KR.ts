@@ -407,10 +407,6 @@ export const table: DeedLocaleTable = {
     desc: '이스트브룩 골짜기의 물에서 물고기 한 마리를 낚으십시오.',
   },
   chr_vale_packbreaker: { name: '무리를 흩는 자', desc: '10초 안에 숲늑대 3마리를 처치하십시오.' },
-  chr_vale_cup_debut: {
-    desc: '소필드에서 열리는 베일 컵 경기에 출전해 공을 터치하십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '구리 양동이 도전자',
-  },
   chr_vale_rares: {
     name: '골짜기의 공포',
     desc: '이스트브룩 골짜기의 이름난 공포 다섯을 처치하십시오: 늙은 그레이죠, 모거, 땅굴왕 그릭스, 베를란 대장, 영혼결속자 말드렉.',
@@ -592,75 +588,6 @@ export const table: DeedLocaleTable = {
   },
   pvp_duel_first_win: { name: '결판은 밖에서', desc: '결투에서 승리하십시오.' },
   pvp_duel_grace: { name: '겸손의 가르침', desc: '결투에서 지되, 체면은 그럭저럭 지켜 내십시오.' },
-  pvp_vcup_first_match: {
-    desc: '소필드에서 베일 컵 경기를 승패와 관계없이 끝까지 마치십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '그라운드에 선 첫발',
-  },
-  pvp_vcup_first_win: {
-    name: '첫 우승컵',
-    desc: '평점제 베일 컵 경기에서 승리하십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-  },
-  pvp_vcup_wins_10: {
-    desc: '평점제 베일 컵 경기에서 10회 승리하십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '노련한 멧돼지공 선수',
-  },
-  pvp_vcup_wins_25: {
-    desc: '평점제 베일 컵 경기에서 25회 승리하십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '멧돼지공의 전설',
-    title: '멧돼지공의 전설',
-  },
-  pvp_vcup_first_goal: {
-    name: '마수걸이 골',
-    desc: '평점제 베일 컵 경기에서 골을 넣으십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-  },
-  pvp_vcup_hat_trick: {
-    desc: '3대3 이상 부문의 평점제 베일 컵 경기에서 한 경기 세 골을 넣으십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '해트트릭의 주인공',
-  },
-  pvp_vcup_golden_goal: {
-    desc: '평점제 베일 컵 경기의 승패를 가르는 골든 골을 넣으십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '황금의 순간',
-  },
-  pvp_vcup_first_save: {
-    desc: '3대3 이상 부문의 평점제 베일 컵 경기에서 골키퍼로 선방하십시오. 손아귀를 시험할 만큼 빠른 슛만 인정되며, 살짝 잡은 공은 인정되지 않습니다. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '든든한 두 손',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: '3대3 이상 부문의 평점제 베일 컵 경기에서 골키퍼로 무실점 승리하십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '철벽 수문장',
-  },
-  pvp_vcup_guild_win: {
-    desc: '길드의 깃발을 걸고 참가한 평점제 베일 컵 경기에서 승리하십시오. 베일 컵 경기는 더 이상 플레이할 수 없으므로 새로 획득할 수 없습니다.',
-    name: '깃발을 위하여',
-  },
-  pvp_fiesta_first_bout: {
-    desc: '승패와 관계없이 Fiesta 2대2 경기를 끝까지 치르십시오. Fiesta 경기는 더 이상 투기장 대기열에 나오지 않으므로 새로 획득할 수 없습니다.',
-    name: '잔치의 불청객',
-  },
-  pvp_fiesta_first_win: {
-    desc: 'Fiesta 2대2 경기에서 승리하십시오. Fiesta 경기는 더 이상 투기장 대기열에 나오지 않으므로 새로 획득할 수 없습니다.',
-    name: '피에스타의 주인공',
-  },
-  pvp_fiesta_double: {
-    name: '연달아 둘',
-    desc: '4초 안에 Fiesta 적을 두 번 쓰러뜨리십시오. Fiesta 경기는 더 이상 투기장 대기열에 나오지 않으므로 새로 획득할 수 없습니다.',
-  },
-  pvp_fiesta_shutdown: {
-    desc: '3연승 이상의 기록을 가진 Fiesta 적을 쓰러뜨리십시오. Fiesta 경기는 더 이상 투기장 대기열에 나오지 않으므로 새로 획득할 수 없습니다.',
-    name: '흥을 깨는 자',
-  },
-  pvp_fiesta_full_build: {
-    desc: '세 웨이브 모두에서 강화 하나를 고정한 채 Fiesta 경기에서 승리하십시오. Fiesta 경기는 더 이상 투기장 대기열에 나오지 않으므로 새로 획득할 수 없습니다.',
-    name: '완벽한 채비',
-  },
-  pvp_fiesta_powerups: {
-    desc: '네 가지 링 강화, 속도의 악마, 거상, 달빛 장화, 광전사를 각각 한 번 이상 획득하십시오. Fiesta 경기는 더 이상 투기장 대기열에 나오지 않으므로 새로 획득할 수 없습니다.',
-    name: '하나씩 전부',
-  },
-  pvp_fiesta_five_kills: {
-    desc: '한 번의 Fiesta 경기에서 적을 다섯 번 쓰러뜨리십시오. Fiesta 경기는 더 이상 투기장 대기열에 나오지 않으므로 새로 획득할 수 없습니다.',
-    name: '잔치를 짊어지다',
-  },
   soc_first_party: { name: '함께라면 더 멀리', desc: '다른 플레이어와 함께 파티에 들어가십시오.' },
   soc_full_house: { name: '풀 하우스', desc: '다섯 명이 꽉 찬 파티로 던전을 끝까지 공략하십시오.' },
   soc_guild_joined: { name: '하나의 깃발 아래', desc: '길드의 일원이 되십시오.' },
@@ -730,10 +657,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: '책 한 권을 통째로',
     desc: '업적의 서에 실린 모든 업적을 획득하십시오.',
-  },
-  feat_brightwood_relic: {
-    name: '브라이트우드를 기억하며',
-    desc: '옛 브라이트우드의 유물을 간직하십시오: 가시가죽 저킨 또는 군주의 왕관.',
   },
   hid_saul_footnote: {
     name: '역사의 각주',
@@ -1095,10 +1018,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: '도움의 망치',
     desc: '웜워치에서 대장장이 마라가 방패를 완성하도록 도우십시오.',
-  },
-  exp_last_barricade: {
-    name: '최후의 방벽',
-    desc: '언데드 무리에 맞서 숲길목을 지키십시오.',
   },
   exp_borrowed_face: {
     name: '빌린 얼굴',

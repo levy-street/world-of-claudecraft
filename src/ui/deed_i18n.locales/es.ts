@@ -464,10 +464,6 @@ export const table: DeedLocaleTable = {
     name: 'Rompemanadas',
     desc: 'Mata 3 Lobos del bosque en un lapso de 10 segundos.',
   },
-  chr_vale_cup_debut: {
-    desc: 'Entra al campo y toca el balón en un partido de la Copa del Valle en el El Sembradal. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Aspirante al Balde de Cobre',
-  },
   chr_vale_rares: {
     name: 'Terrores del Valle',
     desc: 'Mata a los cinco terrores con nombre del Valle de Eastbrook: el Viejo Greyjaw, Mogger, Grix el Rey Túnel, el Capitán Verlan y Maldrec el Ataespectros.',
@@ -658,75 +654,6 @@ export const table: DeedLocaleTable = {
     name: 'Una lección de humildad',
     desc: 'Pierde un duelo con la dignidad casi intacta.',
   },
-  pvp_vcup_first_match: {
-    desc: 'Completa un partido entero de la Copa del Valle en el El Sembradal, ganes o pierdas. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Botas en la cancha',
-  },
-  pvp_vcup_first_win: {
-    desc: 'Gana un partido puntuado de la Copa del Valle. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'El primer trofeo',
-  },
-  pvp_vcup_wins_10: {
-    desc: 'Gana 10 partidos puntuados de la Copa del Valle. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Balonjabalista curtido',
-  },
-  pvp_vcup_wins_25: {
-    desc: 'Gana 25 partidos puntuados de la Copa del Valle. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Leyenda del balonjabalí',
-    title: 'Leyenda del balonjabalí',
-  },
-  pvp_vcup_first_goal: {
-    desc: 'Marca un gol en un partido puntuado de la Copa del Valle. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Estreno goleador',
-  },
-  pvp_vcup_hat_trick: {
-    desc: 'Marca tres goles en un mismo partido puntuado de la Copa del Valle, en la categoría de 3 contra 3 o superior. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Héroe del triplete',
-  },
-  pvp_vcup_golden_goal: {
-    desc: 'Marca el gol de oro que decide un partido puntuado de la Copa del Valle. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Momento de oro',
-  },
-  pvp_vcup_first_save: {
-    desc: 'Haz una parada como portero en un partido puntuado de la Copa del Valle, en la categoría de 3 contra 3 o superior. Solo cuenta un disparo lo bastante rápido como para poner a prueba tu agarre; una captura suave no cuenta. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Manos seguras',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: 'Gana como portero un partido puntuado de la Copa del Valle sin encajar goles, en la categoría de 3 contra 3 o superior. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Por aquí no pasa nada',
-  },
-  pvp_vcup_guild_win: {
-    desc: 'Gana un partido puntuado de la Copa del Valle bajo el estandarte de tu hermandad. Los partidos de la Copa del Valle ya no se pueden jugar, así que ya no se puede obtener de nuevo.',
-    name: 'Por el estandarte',
-  },
-  pvp_fiesta_first_bout: {
-    desc: 'Disputa un combate Fiesta completo de 2 contra 2, ganes o pierdas. Los combates Fiesta ya no se ofrecen en la cola de la Arena, así que esto ya no se puede obtener de nuevo.',
-    name: 'Colado en la Fiesta',
-  },
-  pvp_fiesta_first_win: {
-    name: 'El alma de la Fiesta',
-    desc: 'Gana un combate Fiesta de 2 contra 2. Los combates Fiesta ya no se ofrecen en la cola de la Arena, así que esto ya no se puede obtener de nuevo.',
-  },
-  pvp_fiesta_double: {
-    desc: 'Consigue dos derribos en Fiesta en un intervalo de cuatro segundos. Los combates Fiesta ya no se ofrecen en la cola de la Arena, así que esto ya no se puede obtener de nuevo.',
-    name: 'Doble problema',
-  },
-  pvp_fiesta_shutdown: {
-    desc: 'Derriba en Fiesta a un enemigo que lleve una racha de tres o más. Los combates Fiesta ya no se ofrecen en la cola de la Arena, así que esto ya no se puede obtener de nuevo.',
-    name: 'Aguafiestas',
-  },
-  pvp_fiesta_full_build: {
-    desc: 'Gana un combate Fiesta con una mejora fijada en cada una de las tres oleadas. Los combates Fiesta ya no se ofrecen en la cola de la Arena, así que esto ya no se puede obtener de nuevo.',
-    name: 'Vestido para la ocasión',
-  },
-  pvp_fiesta_powerups: {
-    desc: 'Recoge al menos una vez cada una de las cuatro mejoras del anillo: Demonio de la Velocidad, Coloso, Botas Lunares y Berserker. Los combates Fiesta ya no se ofrecen en la cola de la Arena, así que esto ya no se puede obtener de nuevo.',
-    name: 'Uno de cada',
-  },
-  pvp_fiesta_five_kills: {
-    desc: 'Consigue cinco derribos en un mismo combate Fiesta. Los combates Fiesta ya no se ofrecen en la cola de la Arena, así que esto ya no se puede obtener de nuevo.',
-    name: 'Cargando con la Fiesta',
-  },
   soc_first_party: { name: 'Mejor acompañados', desc: 'Únete a un grupo con otro jugador.' },
   soc_full_house: {
     name: 'Casa llena',
@@ -812,10 +739,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: 'El libro completo',
     desc: 'Consigue cada gesta del Libro de Gestas.',
-  },
-  feat_brightwood_relic: {
-    name: 'Brightwood en la memoria',
-    desc: 'Conserva una reliquia del viejo Brightwood: el Jubón de piel de zarza o la Corona del Monarca.',
   },
   hid_saul_footnote: {
     name: 'Una nota al pie de la historia',
@@ -1171,10 +1094,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Un Martillo Servicial',
     desc: 'Ayuda a la Herrera Mara a terminar un escudo en Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: 'La Última Barricada',
-    desc: 'Resiste en el paso del bosque contra la horda de no muertos.',
   },
   exp_borrowed_face: {
     name: 'Un Rostro Prestado',

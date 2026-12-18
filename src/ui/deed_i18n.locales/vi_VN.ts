@@ -392,10 +392,6 @@ export const table: DeedLocaleTable = {
     desc: 'Câu một con cá từ vùng nước của Thung Lũng Đông Khê.',
   },
   chr_vale_packbreaker: { name: 'Kẻ Phá Bầy', desc: 'Hạ 3 Sói Rừng trong vòng 10 giây.' },
-  chr_vale_cup_debut: {
-    desc: 'Ra sân và chạm bóng trong một trận Cúp Vale tại Sân Heo Nái. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Kẻ Tranh Xô Đồng',
-  },
   chr_vale_rares: {
     name: 'Nỗi Kinh Hoàng Thung Lũng',
     desc: 'Hạ năm nỗi kinh hoàng hữu danh của Thung Lũng Đông Khê: Lão Greyjaw, Mogger, Grix Vua Đường Hầm, Đội Trưởng Verlan và Kẻ Buộc Oan Hồn Maldrec.',
@@ -590,75 +586,6 @@ export const table: DeedLocaleTable = {
     name: 'Bài Học Khiêm Nhường',
     desc: 'Thua một trận đấu tay đôi mà thể diện vẫn gần như nguyên vẹn.',
   },
-  pvp_vcup_first_match: {
-    desc: 'Chơi trọn một trận Cúp Vale tại Sân Heo Nái, thắng hay thua đều được. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Đôi Giày Chạm Cỏ',
-  },
-  pvp_vcup_first_win: {
-    desc: 'Thắng một trận Cúp Vale xếp hạng. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Chiếc Cúp Đầu Tay',
-  },
-  pvp_vcup_wins_10: {
-    name: 'Cầu Thủ Dạn Dày',
-    desc: 'Thắng 10 trận Cúp Vale xếp hạng. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-  },
-  pvp_vcup_wins_25: {
-    desc: 'Thắng 25 trận Cúp Vale xếp hạng. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Huyền Thoại Bóng Heo Rừng',
-    title: 'Huyền Thoại Bóng Heo Rừng',
-  },
-  pvp_vcup_first_goal: {
-    desc: 'Ghi bàn trong một trận Cúp Vale xếp hạng. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Khai Nòng',
-  },
-  pvp_vcup_hat_trick: {
-    desc: 'Ghi ba bàn trong cùng một trận Cúp Vale xếp hạng, ở hạng 3v3 trở lên. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Người Hùng Hat-trick',
-  },
-  pvp_vcup_golden_goal: {
-    desc: 'Ghi bàn thắng vàng quyết định một trận Cúp Vale xếp hạng. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Khoảnh Khắc Vàng',
-  },
-  pvp_vcup_first_save: {
-    desc: 'Thực hiện một pha cản phá với vai trò thủ môn trong trận Cúp Vale xếp hạng ở hạng 3v3 trở lên. Chỉ cú sút đủ nhanh để thử thách khả năng bắt bóng mới được tính; bắt bóng nhẹ không được tính. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Đôi Tay Vững Vàng',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: 'Thắng một trận Cúp Vale xếp hạng với vai trò thủ môn mà không để thủng lưới, ở hạng 3v3 trở lên. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Đừng Hòng Qua Được Ta',
-  },
-  pvp_vcup_guild_win: {
-    desc: 'Thắng một trận Cúp Vale xếp hạng dưới lá cờ bang hội của bạn. Các trận Cúp Vale không còn chơi được, nên thành tích này không thể kiếm mới.',
-    name: 'Vì Màu Cờ Sắc Áo',
-  },
-  pvp_fiesta_first_bout: {
-    desc: 'Đấu trọn một trận Fiesta 2v2, thắng hay thua đều được. Các trận Fiesta không còn xuất hiện trong hàng chờ Đấu Trường, nên thành tích này không thể kiếm mới.',
-    name: 'Khách Không Mời',
-  },
-  pvp_fiesta_first_win: {
-    name: 'Linh Hồn Của Bữa Tiệc',
-    desc: 'Thắng một trận Fiesta 2v2. Các trận Fiesta không còn xuất hiện trong hàng chờ Đấu Trường, nên thành tích này không thể kiếm mới.',
-  },
-  pvp_fiesta_double: {
-    desc: 'Hạ hai đối thủ trong Fiesta trong vòng bốn giây. Các trận Fiesta không còn xuất hiện trong hàng chờ Đấu Trường, nên thành tích này không thể kiếm mới.',
-    name: 'Họa Vô Đơn Chí',
-  },
-  pvp_fiesta_shutdown: {
-    desc: 'Hạ một đối thủ Fiesta đang có chuỗi từ ba mạng trở lên. Các trận Fiesta không còn xuất hiện trong hàng chờ Đấu Trường, nên thành tích này không thể kiếm mới.',
-    name: 'Kẻ Phá Đám',
-  },
-  pvp_fiesta_full_build: {
-    desc: 'Thắng một trận Fiesta với một cường hóa được khóa từ cả ba đợt. Các trận Fiesta không còn xuất hiện trong hàng chờ Đấu Trường, nên thành tích này không thể kiếm mới.',
-    name: 'Chỉnh Tề Dự Tiệc',
-  },
-  pvp_fiesta_powerups: {
-    desc: 'Nhặt mỗi cường hóa vòng đấu trong bốn loại ít nhất một lần: Quỷ Tốc Độ, Người Khổng Lồ, Giày Mặt Trăng và Cuồng Sĩ. Các trận Fiesta không còn xuất hiện trong hàng chờ Đấu Trường, nên thành tích này không thể kiếm mới.',
-    name: 'Mỗi Thứ Một Chút',
-  },
-  pvp_fiesta_five_kills: {
-    desc: 'Hạ năm đối thủ trong một trận Fiesta. Các trận Fiesta không còn xuất hiện trong hàng chờ Đấu Trường, nên thành tích này không thể kiếm mới.',
-    name: 'Gánh Cả Bữa Tiệc',
-  },
   soc_first_party: { name: 'Có Nhau Vẫn Hơn', desc: 'Gia nhập một tổ đội cùng người chơi khác.' },
   soc_full_house: { name: 'Kín Đội Hình', desc: 'Dọn sạch một hầm ngục với tổ đội đủ năm người.' },
   soc_guild_joined: { name: 'Dưới Một Ngọn Cờ', desc: 'Trở thành thành viên của một bang hội.' },
@@ -750,10 +677,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: 'Trọn Vẹn Cả Cuốn Sách',
     desc: 'Lập mọi kỳ công trong Sách Kỳ Công.',
-  },
-  feat_brightwood_relic: {
-    name: 'Ký Ức Rừng Sáng',
-    desc: 'Giữ một di vật của Rừng Sáng xưa: Áo Da Gai Góc hoặc Vương Miện Quân Vương.',
   },
   hid_saul_footnote: {
     name: 'Cước Chú Trong Sử Sách',
@@ -1184,10 +1107,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Búa Giúp Đỡ',
     desc: 'Giúp đỡ Thợ Rèn Mara hoàn thành một chiếc khiên tại Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: 'Hàng Rào Cuối Cùng',
-    desc: 'Giữ vững lối vào rừng chống lại đoàn quân tử thần.',
   },
   exp_borrowed_face: {
     name: 'Khuôn Mặt Mượn Của Mình',

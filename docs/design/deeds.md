@@ -14,7 +14,7 @@ content) must follow.
 | Renown | Achievement points, quantized 5, 10, 25, 50. Zero for luck-based deeds and for all Feats. |
 | Chronicle | A per-zone task set, split into Chapters, fronted by a Chronicler NPC. |
 | Chronicler | The in-world NPC face of a zone's Chronicle (Saul, Osric Fenn, Zenzie). |
-| Feat | A deed flagged `feat: true`: legacy, world-first, or unobtainable-by-design records. Every Feat is zero-Renown, but zero Renown does not make a deed a Feat (see Zero-Renown deed). Feats sit outside the completion count entirely. |
+| Feat | A deed flagged `feat: true`: legacy or world-first records that stay earnable in principle (an era cap, a growing-catalog capstone, a quartermaster title, a seasonal event that returns). A deed nobody can earn any more is not a Feat: rule 5 removes it. Every Feat is zero-Renown, but zero Renown does not make a deed a Feat (see Zero-Renown deed). Feats sit outside the completion count entirely. |
 | Zero-Renown deed | A deed authored at Renown 0 under rule 2: luck-based drops (`col_first_rare`), the `col_set_*` armor-set collections, dynamic metas, and hidden luck moments (`hid_roll_hundred`). It counts toward Book completion like any other deed; it never scores on the Renown board. The exact non-feat set is pinned by `tests/deeds_completion.test.ts`, so growing it is a conscious, reviewed act. |
 | Title | A cosmetic name suffix a player can select and display (nameplate, chat, target frame, character panel, boards). |
 | Border | The persisted name for a selectable Deed Heraldry reward. One can be worn at a time from the Book of Deeds: a compact forged seal and name ribbon in the world, the same seal with a quiet name-header pattern on the player frame and valid player targets, a ceremonial inspect banner, and a character-sheet badge. Portraits remain circular and gameplay bars remain standard. |
@@ -97,11 +97,11 @@ server store always canonical.
    gone. The earned RECORD is untouched regardless: the id keeps its `pvp_`
    prefix rather than moving to `feat_` (an off-prefix feat, the
    `col_reliquary_complete` precedent), so `PlayerMeta.deedsEarned` never
-   drops it. Pinned by `tests/deeds_content.test.ts` (the `OFF_PREFIX_FEATS`
-   allowlist and the Fiesta-desc arms); revisit deliberately before retiring
-   another renown-bearing deed, and
-   record the account-side fallout (Renown board entry floor and
-   completion-time tie-break, `server/deeds_board.ts`) in the PR that does it.
+   drops it. Superseded 2026-12-18: the seven Fiesta deeds were removed from
+   the catalog outright under rule 5 (see the removal record there). Any PR
+   that removes a renown-bearing deed still records the account-side fallout
+   (Renown board entry floor and completion-time tie-break,
+   `server/deeds_board.ts`).
 3. **Closed trigger vocabulary.** Every trigger is one of the `DeedTrigger`
    kinds in `src/sim/types.ts`: a predicate over persisted state (`level`,
    `lifetimeXp`, `quest`/`quests`, `arenaRating`, `craftSkill`, `gathering`,
@@ -112,8 +112,48 @@ server store always canonical.
    restriction, and speed tasks). Do not invent a new kind when an existing
    one fits.
 4. **Skill tasks fail only through player error, never RNG.**
-5. **No permanently missable deeds.** Anything tied to seasonal or retired
-   content becomes a Feat, preserved visibly, never deleted. A deed that can
+5. **No deed nobody can earn.** When the content a deed measures leaves the
+   game (a retired mode, minigame, zone, or drop source), the deed leaves the
+   catalog in the SAME change. It is never kept as a visible Feat that no new
+   player can complete: that row sits in every Book and every tab count, and
+   if it carries Renown it hands its earners a permanent lead on the Renown
+   board that nobody can close. Seasonal content that returns is not retired
+   and keeps its deeds. `tests/deeds_content.test.ts` ("every manual deed
+   still has a grant site") reds when a `manual` deed's only grant site is
+   deleted without its deed.
+   Removing a deed (the precedent): delete its `DEEDS` row (`DEED_ORDER`
+   derives from it), its meter or counter if nothing else reads it, its
+   crest under `public/ui/deeds/` and its `DEED_IMAGE_IDS` entry, its
+   `deed_i18n.locales/` rows, and any Steam or Epic achievement map entry
+   (the store-side achievement stays registered and its name is never
+   reused); re-baseline the catalog pins in `tests/deeds_content.test.ts`
+   with the reconstruction proof; and record it below. An earned copy is
+   harmless by construction: the saved day loads verbatim (the Book never
+   drops an earned record), `recomputeRenown` and the Renown board count live
+   catalog ids only, the Book window and every count walk `DEED_ORDER` so no
+   ghost row paints, and a removed title restores as none.
+   Removal record:
+   - 2026-12-18, twenty deeds, none earnable any more: the eleven Vale Cup
+     Feats (`chr_vale_cup_debut` and the ten `pvp_vcup_*`, the minigame
+     retired with the Sowfield), the seven Fiesta Feats (`pvp_fiesta_*`,
+     the bracket pulled from the Arena queue), Brightwood Remembered
+     (`feat_brightwood_relic`, its relics no longer drop), and The Last
+     Barricade (`exp_last_barricade`, renown 5, its horde minigame removed
+     in b358c6c5ac without retiring the deed). Fallout: Barricade earners lose
+     5 Renown on their next load (the only renown-bearing one; the Feats were
+     already at 0), a worn Boarball Legend title (`pvp_vcup_wins_25`) clears,
+     the PvP tab loses 17 rows and Chronicle, Exploration and Feats one each,
+     the Reliquary loses the Boarball Legend title slot (its earners lose that
+     relic entry and every completion denominator drops by one), and eight
+     Steam and Epic achievements stop being pushed. Those eight stay
+     registered in the store portals, so hiding or retiring them there is a
+     maintainer follow-up. The persisted Vale Cup standings (`vcupWins` and
+     its siblings) and old `fiesta:` visit marks stay in the save, unread.
+     The server still accepts an `arena_queue` frame for a Fiesta bout (no
+     client path offers one); such a bout now grants no deeds.
+   Earlier a retired deed became a Feat instead (the Vale Cup and Fiesta
+   sets, Brightwood Remembered); those were the rows this removal cleared.
+   A deed that can
    silently become permanently impossible for an individual character (an
    earning window their level has passed, a pool frozen at the cap, a counter
    whose only feed sits behind consumed one-shot quests) is healed at world
@@ -200,7 +240,7 @@ as the score and tie-break on that row. Cross-surface agreement is pinned by
    changes trigger-relevant state without a counter calls `markDeedsDirty`),
    or call the bespoke grant helper for `manual` deeds. Never ship a counter
    no deed reads, and never ship a deed no site can satisfy (a
-   visible-but-unearnable deed is worse than none).
+   visible-but-unearnable deed is worse than none; rule 5 removes one).
 4. Tests: `tests/deeds_content.test.ts` pins the catalog (ids, renown
    values, trigger integrity against the real content tables);
    `tests/deeds_sites_pin.test.ts` covers grant sites. New counters and sites

@@ -966,8 +966,6 @@ export const METER_DIRTY_KEYS: Record<DeedMeterId, readonly string[]> = {
   // ledger, so no narrow key could name it; the one writer (the casket open
   // site in clue_casket.ts) marks a full pass right after the increment.
   clueCasketsOpened: [],
-  vcupWins: [],
-  vcupGuildWins: [],
   bankPurchasedSlots: [],
   bankSocketsUnlocked: [],
   townFocusPoints: [],
@@ -1085,8 +1083,6 @@ const METERS: Record<DeedMeterId, (meta: PlayerMeta) => number> = {
   standingAutomatons: (m) => m.factions?.automatons ?? 0,
   // Lifetime Treasure Caskets opened. Tolerates a missing field the same way.
   clueCasketsOpened: (m) => m.clueCasketsOpened ?? 0,
-  vcupWins: (m) => m.vcupWins,
-  vcupGuildWins: (m) => m.vcupGuildWins,
   bankPurchasedSlots: (m) => m.bank.purchasedSlots,
   bankSocketsUnlocked: (m) => m.bank.unlockedSockets,
   townFocusPoints: (m) => {
@@ -2054,99 +2050,24 @@ export function onFallDeathForDeeds(ctx: SimContext, e: Entity): void {
 }
 
 // ---------------------------------------------------------------------------
-// Arena / Fiesta sites
+// Arena sites
 // ---------------------------------------------------------------------------
-
-/** A Fiesta bout counts for deeds only when it is a real matchmade bout:
- *  every seated combatant is human. Offline practice bouts are staged with
- *  bots (Sim.fiestaBotPids, exposed as a live seam view); the online server
- *  never seats fiesta bots, so online bouts always pass. */
-export function fiestaBoutCountsForDeeds(ctx: SimContext, match: ArenaMatch): boolean {
-  const pids = [...match.teamA, ...match.teamB];
-  return pids.every((pid) => !ctx.fiestaBotPids.includes(pid));
-}
-
-/** Fiesta takedown moments (real bouts only): the sim-side doublekill window
- *  and shutdown conditions, not the word-cue else-if chain, and the personal
- *  five-takedown bout tally. */
-export function onFiestaTakedownForDeeds(
-  ctx: SimContext,
-  match: ArenaMatch,
-  killerPid: number,
-  opts: { rapid: boolean; victimStreak: number; killerKills: number },
-): void {
-  if (!fiestaBoutCountsForDeeds(ctx, match)) return;
-  const meta = ctx.players.get(killerPid);
-  if (!meta) return;
-  if (opts.rapid) grantDeed(ctx, meta, 'pvp_fiesta_double');
-  if (opts.victimStreak >= 3) grantDeed(ctx, meta, 'pvp_fiesta_shutdown');
-  if (opts.killerKills >= 5) grantDeed(ctx, meta, 'pvp_fiesta_five_kills');
-}
-
-/** A ring power-up grab (real bouts only) feeds the pinned coverage marks. */
-export function onFiestaPowerupForDeeds(
-  ctx: SimContext,
-  match: ArenaMatch,
-  pid: number,
-  defId: string,
-): void {
-  if (!fiestaBoutCountsForDeeds(ctx, match)) return;
-  const meta = ctx.players.get(pid);
-  if (meta) markVisited(ctx, meta, `fiesta:${defId}`);
-}
 
 /** Arena match resolution: ranked standings feed the meter deeds (marked
- *  dirty here so rating bands grant the same tick), the first-match grant
- *  covers draws the win/loss meters cannot see, and the Fiesta end-of-bout
- *  moments resolve while the augment picks are still on the meta.
- *  completedBout is false when the bout ended on a forfeit: the win-family
- *  grants and the ranked branch still count (mirroring the ranked ladder,
- *  so a disconnect cannot grief an earned win), but the full-bout deed
- *  requires the bout to run to completion (a timeout is a completed bout). */
-export function onArenaMatchEndForDeeds(
-  ctx: SimContext,
-  match: ArenaMatch,
-  winnerTeam: 'A' | 'B' | null,
-  completedBout: boolean,
-): void {
-  const ranked = !match.fiesta && !match.yumi;
-  const pids = [...match.teamA, ...match.teamB];
-  if (ranked) {
-    for (const pid of pids) {
-      const meta = ctx.players.get(pid);
-      if (!meta) continue;
-      grantDeed(ctx, meta, 'pvp_arena_first_match');
-      // Ratings and win/loss meters moved before this call: full pass.
-      markDeedsDirty(ctx, pid);
-    }
-    return;
-  }
-  if (match.fiesta && fiestaBoutCountsForDeeds(ctx, match)) {
-    const winners = winnerTeam === 'A' ? match.teamA : winnerTeam === 'B' ? match.teamB : [];
-    if (completedBout) {
-      for (const pid of pids) {
-        const meta = ctx.players.get(pid);
-        if (meta) grantDeed(ctx, meta, 'pvp_fiesta_first_bout');
-      }
-    }
-    for (const pid of winners) {
-      const meta = ctx.players.get(pid);
-      if (!meta) continue;
-      grantDeed(ctx, meta, 'pvp_fiesta_first_win');
-      // One pick per wave, three waves: the structural bout maximum. Picks
-      // are still on the meta here; returnFromArena clears them later.
-      if (meta.fiestaAugments.length === 3) grantDeed(ctx, meta, 'pvp_fiesta_full_build');
-    }
+ *  dirty here so rating bands grant the same tick), and the first-match grant
+ *  covers draws the win/loss meters cannot see. Rated play only: a forfeit
+ *  still counts (mirroring the ranked ladder, so a disconnect cannot grief an
+ *  earned result), and Fiesta and Protect Yumi bouts carry no deeds. */
+export function onArenaMatchEndForDeeds(ctx: SimContext, match: ArenaMatch): void {
+  if (match.fiesta || match.yumi) return;
+  for (const pid of [...match.teamA, ...match.teamB]) {
+    const meta = ctx.players.get(pid);
+    if (!meta) continue;
+    grantDeed(ctx, meta, 'pvp_arena_first_match');
+    // Ratings and win/loss meters moved before this call: full pass.
+    markDeedsDirty(ctx, pid);
   }
 }
-
-// ---------------------------------------------------------------------------
-// Vale Cup sites: REMOVED with the minigame (the New Eastbrook program,
-// docs/design/eastbrook-revamp/master-plan.md). The vale cup deed CATALOG
-// rows stay retired-in-place: their meters persist on PlayerMeta and the
-// meter map below keeps historical progress readable, but no live site
-// grants them anymore.
-// ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
 // Delve sites

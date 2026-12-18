@@ -388,10 +388,6 @@ export const table: DeedLocaleTable = {
     desc: "Doğudere Vadisi'nin sularından bir balık tut.",
   },
   chr_vale_packbreaker: { name: 'Sürü Kıran', desc: '10 saniye içinde 3 Orman Kurdu öldür.' },
-  chr_vale_cup_debut: {
-    desc: "Domuz Tarlası'da bir Vale Kupası maçında sahaya çıkıp topa dokun. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.",
-    name: 'Bakır Kova Adayı',
-  },
   chr_vale_rares: {
     name: "Vadi'nin Dehşetleri",
     desc: "Doğudere Vadisi'nin adı bilinen beş dehşetini öldür: İhtiyar Greyjaw, Mogger, Tünelkral Grix, Kaptan Verlan ve Hayaletbağlayan Maldrec.",
@@ -555,75 +551,6 @@ export const table: DeedLocaleTable = {
     name: 'Tevazu Dersi',
     desc: 'Onurunu büyük ölçüde koruyarak bir düello kaybet.',
   },
-  pvp_vcup_first_match: {
-    desc: "Domuz Tarlası'da bir Vale Kupası maçını kazanarak ya da kaybederek baştan sona tamamla. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.",
-    name: 'Sahaya İlk Adım',
-  },
-  pvp_vcup_first_win: {
-    name: 'İlk Kupa',
-    desc: 'Dereceli bir Vale Kupası maçı kazan. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.',
-  },
-  pvp_vcup_wins_10: {
-    desc: '10 dereceli Vale Kupası maçı kazan. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.',
-    name: 'Domuztopunun Eski Kurdu',
-  },
-  pvp_vcup_wins_25: {
-    desc: '25 dereceli Vale Kupası maçı kazan. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.',
-    name: 'Domuztopu Efsanesi',
-    title: 'Domuztopu Efsanesi',
-  },
-  pvp_vcup_first_goal: {
-    name: 'Siftah',
-    desc: 'Dereceli bir Vale Kupası maçında gol at. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.',
-  },
-  pvp_vcup_hat_trick: {
-    desc: "3'e 3 veya daha büyük kategorideki dereceli bir Vale Kupası maçında tek maçta üç gol at. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.",
-    name: 'Hat-Trick Kahramanı',
-  },
-  pvp_vcup_golden_goal: {
-    desc: 'Dereceli bir Vale Kupası maçını karara bağlayan altın golü at. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.',
-    name: 'Altın An',
-  },
-  pvp_vcup_first_save: {
-    desc: "3'e 3 veya daha büyük kategorideki dereceli bir Vale Kupası maçında kaleci olarak kurtarış yap. Yalnızca tutuşunu sınayacak kadar hızlı bir şut sayılır; yumuşak bir yakalama sayılmaz. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.",
-    name: 'Güvenli Eller',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: "3'e 3 veya daha büyük kategorideki dereceli bir Vale Kupası maçını kaleci olarak gol yemeden kazan. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.",
-    name: 'Bu Kaleden Geçilmez',
-  },
-  pvp_vcup_guild_win: {
-    desc: 'Loncanın sancağı altında girilen dereceli bir Vale Kupası maçı kazan. Vale Kupası maçları artık oynanamadığından bu başarı artık kazanılamaz.',
-    name: 'Sancak İçin',
-  },
-  pvp_fiesta_first_bout: {
-    desc: "Kazansan da kaybetsen de eksiksiz bir 2'ye 2 Fiesta karşılaşmasına katıl. Fiesta karşılaşmaları artık Arena sırasından sunulmadığından bu başarı artık kazanılamaz.",
-    name: 'Davetsiz Misafir',
-  },
-  pvp_fiesta_first_win: {
-    name: "Fiesta'nın Neşesi",
-    desc: "Bir 2'ye 2 Fiesta karşılaşması kazan. Fiesta karşılaşmaları artık Arena sırasından sunulmadığından bu başarı artık kazanılamaz.",
-  },
-  pvp_fiesta_double: {
-    desc: 'Dört saniye içinde iki Fiesta rakibini yere ser. Fiesta karşılaşmaları artık Arena sırasından sunulmadığından bu başarı artık kazanılamaz.',
-    name: 'Çifte Bela',
-  },
-  pvp_fiesta_shutdown: {
-    desc: 'Üç veya daha uzun galibiyet serisi olan bir Fiesta rakibini yere ser. Fiesta karşılaşmaları artık Arena sırasından sunulmadığından bu başarı artık kazanılamaz.',
-    name: 'Oyunbozan',
-  },
-  pvp_fiesta_full_build: {
-    desc: 'Üç dalganın her birinden sabitlenmiş bir güçlendirmeyle bir Fiesta karşılaşması kazan. Fiesta karşılaşmaları artık Arena sırasından sunulmadığından bu başarı artık kazanılamaz.',
-    name: 'Tepeden Tırnağa Hazır',
-  },
-  pvp_fiesta_powerups: {
-    desc: 'Dört çember güçlendirmesinin her birini en az bir kez al: Hız Şeytanı, Dev, Ay Çizmeleri ve Berserker. Fiesta karşılaşmaları artık Arena sırasından sunulmadığından bu başarı artık kazanılamaz.',
-    name: 'Her Şeyden Bir Tane',
-  },
-  pvp_fiesta_five_kills: {
-    desc: 'Tek bir Fiesta karşılaşmasında beş rakibi yere ser. Fiesta karşılaşmaları artık Arena sırasından sunulmadığından bu başarı artık kazanılamaz.',
-    name: 'Partiyi Sırtlayan',
-  },
   soc_first_party: {
     name: 'Birlikten Kuvvet Doğar',
     desc: 'Başka bir oyuncuyla aynı gruba katıl.',
@@ -706,10 +633,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: 'Kitabın Tamamı',
     desc: "Yiğitlikler Kitabı'ndaki her yiğitliği kazan.",
-  },
-  feat_brightwood_relic: {
-    name: "Parlakorman'ın Anısına",
-    desc: "Eski Parlakorman'dan kalma bir yadigârı sakla: Dikenpost Cepken ya da Hükümdar'ın Tacı.",
   },
   hid_saul_footnote: {
     name: 'Tarihe Düşülen Dipnot',
@@ -1128,10 +1051,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Yardımcı Çekiç',
     desc: "Smith Mara'nın Wyrmwatch'de bir kalkanı tamamlamasına yardım et.",
-  },
-  exp_last_barricade: {
-    name: 'Son Barikat',
-    desc: 'Orman geçidini ölü ordusunun saldırısından tut.',
   },
   exp_borrowed_face: {
     name: 'Ödünç Alınmış Yüz',

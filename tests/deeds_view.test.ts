@@ -256,7 +256,8 @@ describe('crest resolution', () => {
     for (const id of DEED_BESPOKE_CRESTS) {
       expect(DEEDS[id], `bespoke crest for unknown deed id ${id}`).toBeDefined();
     }
-    expect(DEED_BESPOKE_CRESTS.size).toBe(21);
+    // 20 since Boarball Legend (pvp_vcup_wins_25) left the game on 2026-12-18.
+    expect(DEED_BESPOKE_CRESTS.size).toBe(20);
   });
 });
 
@@ -888,7 +889,9 @@ describe('real catalog integration', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 314.
     // 317 with Lantern Hall's three contract milestones (visible; its three bought
     // titles are feats).
-    expect(view.summary.visibleTotal).toBe(324);
+    // 323 since The Last Barricade (exp_last_barricade) left the game on 2026-12-18;
+    // the other nineteen removed deeds were feats and never counted here.
+    expect(view.summary.visibleTotal).toBe(323);
     // The bucket sum adds the feat-flagged rows back on top (hidden-unearned
     // deeds never enter a bucket at all, so only the 22 feats separate this
     // from visibleTotal): 268 + 22 = 290, then 298, 305, 307 and 308 by the same
@@ -896,7 +899,8 @@ describe('real catalog integration', () => {
     // the world-boss branch's three.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 336.
     // 342 with Lantern Hall's six (three milestones plus the three title feats).
-    expect(view.categories.reduce((n, c) => n + c.visible, 0)).toBe(359);
+    // 339 since the twenty unobtainable deeds left the game on 2026-12-18.
+    expect(view.categories.reduce((n, c) => n + c.visible, 0)).toBe(339);
   });
 
   it('offers exactly the live catalog border deeds once they are earned', () => {

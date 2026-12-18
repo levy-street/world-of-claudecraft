@@ -36,6 +36,32 @@ function renownOf(deedIds: Iterable<string>): number {
 }
 
 describe('restoreBookOfDeeds (driven directly)', () => {
+  it('a veteran save carrying removed deeds keeps the record but no Renown or title from them', () => {
+    // The twenty unobtainable deeds left the catalog on 2026-12-18
+    // (docs/design/deeds.md rule 5). An earner's save still names them: the
+    // days load verbatim (the Book never drops an earned record), but they
+    // score nothing, and the removed Boarball Legend title lands as none.
+    const { meta, player, state } = rig();
+    restoreBookOfDeeds(meta, player, {
+      ...state,
+      deeds: {
+        pvp_vcup_wins_25: '2026-08-01',
+        exp_last_barricade: '2026-09-10',
+        feat_brightwood_relic: '2026-07-01',
+        soc_meet_bursar: '2026-08-02',
+      },
+      activeTitle: 'pvp_vcup_wins_25',
+    });
+    for (const id of ['pvp_vcup_wins_25', 'exp_last_barricade', 'feat_brightwood_relic']) {
+      expect(Object.hasOwn(DEEDS, id), id).toBe(false);
+      expect(meta.deedsEarned.has(id), id).toBe(true);
+    }
+    // Only the live deed scores: The Last Barricade's old 5 Renown is gone.
+    expect(meta.renown).toBe(DEEDS.soc_meet_bursar.renown);
+    expect(meta.activeTitle).toBeNull();
+    expect(player.title ?? null).toBeNull();
+  });
+
   it('loads earned days verbatim, recomputes renown from the earned set, and lands a stale title as none', () => {
     const { meta, player, state } = rig();
     restoreBookOfDeeds(meta, player, {

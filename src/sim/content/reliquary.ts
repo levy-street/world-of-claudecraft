@@ -464,7 +464,6 @@ export const RELIQUARY_HORIZON_TITLES = [
   'col_discovery_150',
   'col_seven_regalia',
   'pvp_arena_1v1_1900',
-  'pvp_vcup_wins_25',
   'soc_market_magnate',
   'exp_world_traveler',
   'prog_guildsworn',

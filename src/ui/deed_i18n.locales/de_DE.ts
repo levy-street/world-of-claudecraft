@@ -397,10 +397,6 @@ export const table: DeedLocaleTable = {
     name: 'Rudelbrecher',
     desc: 'Erlege 3 Waldwölfe innerhalb von 10 Sekunden.',
   },
-  chr_vale_cup_debut: {
-    name: 'Anwärter auf den Kupfereimer',
-    desc: 'Betritt das Spielfeld und berühre den Ball in einem Talpokalspiel auf dem Saatfeld. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
   chr_vale_rares: {
     name: 'Die Schrecken des Tals',
     desc: 'Erlege die fünf namhaften Schrecken des Eastbrook-Tals: den Alten Greyjaw, Mogger, Grix den Tunnelkönig, Hauptmann Verlan und Maldrec den Geisterbinder.',
@@ -594,75 +590,6 @@ export const table: DeedLocaleTable = {
     name: 'Eine Lektion in Demut',
     desc: 'Verliere ein Duell und bewahre dabei den Großteil deiner Würde.',
   },
-  pvp_vcup_first_match: {
-    name: 'Stiefel auf dem Rasen',
-    desc: 'Spiele ein ganzes Talpokalspiel auf dem Saatfeld zu Ende, ob Sieg oder Niederlage. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_first_win: {
-    name: 'Der erste Pott',
-    desc: 'Gewinne ein gewertetes Talpokalspiel. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_wins_10: {
-    name: 'Keilerball-Routinier',
-    desc: 'Gewinne 10 gewertete Talpokalspiele. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_wins_25: {
-    name: 'Keilerball-Legende',
-    title: 'Keilerball-Legende',
-    desc: 'Gewinne 25 gewertete Talpokalspiele. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_first_goal: {
-    name: 'Der Bann ist gebrochen',
-    desc: 'Erziele ein Tor in einem gewerteten Talpokalspiel. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_hat_trick: {
-    name: 'Hattrick-Held',
-    desc: 'Erziele drei Tore in einem einzigen gewerteten Talpokalspiel im Format 3v3 oder größer. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_golden_goal: {
-    name: 'Goldener Moment',
-    desc: 'Erziele das Golden Goal, das ein gewertetes Talpokalspiel entscheidet. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_first_save: {
-    name: 'Sichere Hände',
-    desc: 'Pariere als Torwart einen Schuss in einem gewerteten Talpokalspiel im Format 3v3 oder größer. Nur ein Schuss, der schnell genug ist, um deinen Griff auf die Probe zu stellen, zählt; ein leichtes Fangen genügt nicht. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_clean_sheet: {
-    name: 'An mir kommt keiner vorbei',
-    desc: 'Gewinne als Torwart ein gewertetes Talpokalspiel im Format 3v3 oder größer, ohne ein Tor zu kassieren. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_vcup_guild_win: {
-    name: 'Für das Banner',
-    desc: 'Gewinne ein gewertetes Talpokalspiel, zu dem du unter dem Banner deiner Gilde angetreten bist. Talpokalspiele sind nicht mehr spielbar; diese Tat kann daher nicht mehr neu verdient werden.',
-  },
-  pvp_fiesta_first_bout: {
-    name: 'Partycrasher',
-    desc: 'Bestreite einen ganzen 2v2-Fiesta-Kampf, ob Sieg oder Niederlage. Fiesta-Kämpfe werden in der Arenawarteschlange nicht mehr angeboten; diese Tat kann nicht mehr neu verdient werden.',
-  },
-  pvp_fiesta_first_win: {
-    name: 'Die Seele der Fiesta',
-    desc: 'Gewinne einen 2v2-Fiesta-Kampf. Fiesta-Kämpfe werden in der Arenawarteschlange nicht mehr angeboten; diese Tat kann nicht mehr neu verdient werden.',
-  },
-  pvp_fiesta_double: {
-    name: 'Doppelter Ärger',
-    desc: 'Erziele zwei Fiesta-Abschüsse innerhalb von vier Sekunden. Fiesta-Kämpfe werden in der Arenawarteschlange nicht mehr angeboten; diese Tat kann nicht mehr neu verdient werden.',
-  },
-  pvp_fiesta_shutdown: {
-    name: 'Spielverderber',
-    desc: 'Besiege einen Fiesta-Gegner mit einer Serie von mindestens drei Abschüssen. Fiesta-Kämpfe werden in der Arenawarteschlange nicht mehr angeboten; diese Tat kann nicht mehr neu verdient werden.',
-  },
-  pvp_fiesta_full_build: {
-    name: 'Passend gekleidet',
-    desc: 'Gewinne einen Fiesta-Kampf mit je einer festgelegten Verstärkung aus allen drei Wellen. Fiesta-Kämpfe werden in der Arenawarteschlange nicht mehr angeboten; diese Tat kann nicht mehr neu verdient werden.',
-  },
-  pvp_fiesta_powerups: {
-    name: 'Von jedem eins',
-    desc: 'Sammle jede der vier Ringverstärkungen mindestens einmal ein: Geschwindigkeitsdämon, Koloss, Mondstiefel und Berserker. Fiesta-Kämpfe werden in der Arenawarteschlange nicht mehr angeboten; diese Tat kann nicht mehr neu verdient werden.',
-  },
-  pvp_fiesta_five_kills: {
-    name: 'Partyträger',
-    desc: 'Erziele fünf Abschüsse in einem einzigen Fiesta-Kampf. Fiesta-Kämpfe werden in der Arenawarteschlange nicht mehr angeboten; diese Tat kann nicht mehr neu verdient werden.',
-  },
   soc_first_party: {
     name: 'Gemeinsam stärker',
     desc: 'Schließe dich mit einem anderen Spieler zu einer Gruppe zusammen.',
@@ -743,10 +670,6 @@ export const table: DeedLocaleTable = {
     desc: 'Stufe 20 erreicht, als die Erste Ära noch im Gange war.',
   },
   feat_book_complete: { name: 'Das ganze Buch', desc: 'Erringe jede Tat im Buch der Taten.' },
-  feat_brightwood_relic: {
-    name: 'Hellholz unvergessen',
-    desc: 'Bewahre ein Relikt des alten Hellholzes: das Dornhaut-Wams oder die Krone des Monarchen.',
-  },
   hid_saul_footnote: {
     name: 'Eine Fußnote der Geschichte',
     desc: 'Saul den Chronisten neunmal ohne Pause belästigt.',
@@ -1167,10 +1090,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Ein helfender Hammer',
     desc: 'Hilf Schmiedin Mara, in Wyrmwatch einen Schild fertigzustellen.',
-  },
-  exp_last_barricade: {
-    name: 'Die letzte Barrikade',
-    desc: 'Halte den Waldpass gegen die Horde der Untoten.',
   },
   exp_borrowed_face: {
     name: 'Ein geliehenes Gesicht',

@@ -75,7 +75,6 @@ export const DEED_BESPOKE_CRESTS: ReadonlySet<string> = new Set([
   'col_discovery_250',
   'col_seven_regalia',
   'pvp_arena_1v1_1900',
-  'pvp_vcup_wins_25',
   'soc_wyrms_hoard',
   'exp_world_traveler',
 ]);

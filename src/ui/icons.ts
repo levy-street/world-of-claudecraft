@@ -4296,7 +4296,6 @@ const CREST_RECIPES: Record<string, IconRecipe> = {
   deed_col_discovery_250: r('treasure', 'gold', ['crate'], ['sparkle', 'glow']),
   deed_col_seven_regalia: r('treasure', 'arcanePink', ['helm', { p: 'gem', ...TL }], ['sparkle']),
   deed_pvp_arena_1v1_1900: r('fury', 'holyGold', [{ p: 'sunburst', ...BIG }, 'sword'], ['glow']),
-  deed_pvp_vcup_wins_25: r('nature', 'gold', ['roar', { p: 'coin', ...BR }]),
   deed_soc_wyrms_hoard: r(
     'treasure',
     'gold',

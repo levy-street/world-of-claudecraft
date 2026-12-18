@@ -400,9 +400,6 @@ export const table: DeedLocaleTable = {
     desc: 'Vang een vis in de wateren van Oostbeekdal.',
   },
   chr_vale_packbreaker: { name: 'Roedelbreker', desc: 'Dood 3 Boswolven binnen 10 seconden.' },
-  chr_vale_cup_debut: {
-    name: 'Kanshebber op de Koperen Emmer',
-  },
   chr_vale_rares: {
     name: 'Verschrikkingen van het Dal',
     desc: 'Dood de vijf naamdragende verschrikkingen van Oostbeekdal: Oude Grijskaak, Mogger, Grix de Tunnelkoning, Kapitein Verlan en Schimbinder Maldrec.',
@@ -599,56 +596,6 @@ export const table: DeedLocaleTable = {
     name: 'Een Les in Nederigheid',
     desc: 'Verlies een duel met je waardigheid grotendeels intact.',
   },
-  pvp_vcup_first_match: {
-    name: 'Het Veld Op',
-  },
-  pvp_vcup_first_win: {
-    name: 'Het Eerste Zilverwerk',
-  },
-  pvp_vcup_wins_10: {
-    name: 'Doorgewinterde Zwijnenballer',
-  },
-  pvp_vcup_wins_25: {
-    name: 'Zwijnenbal-Legende',
-    title: 'Zwijnenbal-Legende',
-  },
-  pvp_vcup_first_goal: {
-    name: 'De Ban Gebroken',
-  },
-  pvp_vcup_hat_trick: {
-    name: 'Hattrickheld',
-  },
-  pvp_vcup_golden_goal: {
-    name: 'Gouden Moment',
-  },
-  pvp_vcup_first_save: {
-    name: 'Veilige Handen',
-  },
-  pvp_vcup_clean_sheet: {
-    name: 'De Nul Gehouden',
-  },
-  pvp_vcup_guild_win: {
-    name: 'Voor het Vaandel',
-  },
-  pvp_fiesta_first_bout: {
-    name: 'Ongenode Gast',
-  },
-  pvp_fiesta_first_win: { name: 'De Gangmaker van de Fiesta' },
-  pvp_fiesta_double: {
-    name: 'Dubbelslag',
-  },
-  pvp_fiesta_shutdown: {
-    name: 'Spelbreker',
-  },
-  pvp_fiesta_full_build: {
-    name: 'Gekleed voor de Gelegenheid',
-  },
-  pvp_fiesta_powerups: {
-    name: 'Van Alles Eén',
-  },
-  pvp_fiesta_five_kills: {
-    name: 'De Kar Trekken',
-  },
   soc_first_party: { name: 'Samen Sterker', desc: 'Vorm een groep met een andere speler.' },
   soc_full_house: {
     name: 'Full House',
@@ -729,10 +676,6 @@ export const table: DeedLocaleTable = {
     desc: 'Bereikte level 20 toen het Eerste Tijdperk nog het huidige was.',
   },
   feat_book_complete: { name: 'Het Hele Boek', desc: 'Behaal elke daad in het Boek der Daden.' },
-  feat_brightwood_relic: {
-    name: 'Helderwoud Herdacht',
-    desc: 'Bewaar een relikwie van het oude Helderwoud: het Doornhuid-Wambuis of de Monarchenkroon.',
-  },
   hid_saul_footnote: {
     name: 'Een Voetnoot in de Geschiedenis',
     desc: 'Viel Saul de Kroniekschrijver negen keer zonder ophouden lastig.',
@@ -1160,10 +1103,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Een Helpend Hamer',
     desc: 'Help Smid Mara een schild af te werken bij Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: 'De Laatste Barricade',
-    desc: 'Houd het boshoos tegen de ondodenhorde.',
   },
   exp_borrowed_face: {
     name: 'Een Geleend Gezicht',

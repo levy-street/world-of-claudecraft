@@ -86,7 +86,6 @@ const batches = [
       'exp_arcane_calligraphy',
       'exp_arcane_calligraphy_gold',
       'exp_forge_helper',
-      'exp_last_barricade',
       'exp_borrowed_face',
       'exp_windrider_slalom',
       'exp_duskweave_dispatches',
@@ -121,7 +120,10 @@ describe.each(batches)('integration 45 deed art: $id', (batch) => {
     const record = JSON.parse(
       readFileSync(`docs/achievements/${batch.id}/accepted-art.json`, 'utf8'),
     );
-    expect(record.assets.map((a: { id: string }) => a.id).sort()).toEqual([...batch.deeds].sort());
+    // The record is history: an asset whose deed later left the game (The Last
+    // Barricade, removed 2026-12-18) stays in the JSON but is no longer live.
+    const liveAssets = record.assets.filter((a: { id: string }) => Object.hasOwn(DEEDS, a.id));
+    expect(liveAssets.map((a: { id: string }) => a.id).sort()).toEqual([...batch.deeds].sort());
     const hashes = new Set<string>();
     for (const id of batch.deeds) {
       expect(DEED_IMAGE_IDS.has(id), id).toBe(true);

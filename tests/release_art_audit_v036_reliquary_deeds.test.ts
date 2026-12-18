@@ -212,8 +212,10 @@ describe('v0.36 release-audit Reliquary deed art', () => {
       'feat_guild_hallsworn',
       'feat_guild_of_lantern_hall',
     ]);
-    expect(DEED_ORDER).toHaveLength(369);
-    expect(DEED_IMAGE_IDS.size).toBe(356);
+    // 349 and 336 since the twenty unobtainable deeds (and their crests) left
+    // the game on 2026-12-18.
+    expect(DEED_ORDER).toHaveLength(349);
+    expect(DEED_IMAGE_IDS.size).toBe(336);
     expect(sorted(DEED_IMAGE_IDS)).toEqual(
       sorted(DEED_ORDER.filter((id) => !DEED_ART_PENDING.has(id))),
     );

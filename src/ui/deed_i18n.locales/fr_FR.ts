@@ -414,10 +414,6 @@ export const table: DeedLocaleTable = {
     name: 'Brise-meute',
     desc: 'Tuer 3 Loups des bois en moins de 10 secondes.',
   },
-  chr_vale_cup_debut: {
-    name: 'Prétendant au Seau de cuivre',
-    desc: 'Entrez sur le terrain et touchez le ballon dans un match de la Coupe du Val au Pré de la Truie. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
   chr_vale_rares: {
     name: 'Les terreurs du Val',
     desc: "Tuer les cinq terreurs nommées du Val d'Eastbrook : Vieux Greyjaw, Mogger, Grix le Roi des tunnels, Capitaine Verlan et Maldrec le Lie-spectres.",
@@ -614,75 +610,6 @@ export const table: DeedLocaleTable = {
     name: "Une leçon d'humilité",
     desc: 'Perdez un duel avec votre dignité à peu près intacte.',
   },
-  pvp_vcup_first_match: {
-    name: 'Crampons sur le pré',
-    desc: 'Terminez un match complet de la Coupe du Val au Pré de la Truie, victoire ou défaite. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_first_win: {
-    name: 'Premier trophée',
-    desc: 'Remportez un match coté de la Coupe du Val. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_wins_10: {
-    name: 'Briscard de la balle au sanglier',
-    desc: 'Remportez 10 matchs cotés de la Coupe du Val. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_wins_25: {
-    name: 'Légende de la balle au sanglier',
-    title: 'Légende de la balle au sanglier',
-    desc: 'Remportez 25 matchs cotés de la Coupe du Val. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_first_goal: {
-    name: 'Compteur débloqué',
-    desc: 'Marquez un but dans un match coté de la Coupe du Val. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_hat_trick: {
-    name: 'Coup du chapeau',
-    desc: 'Marquez trois buts dans un seul match coté de la Coupe du Val, dans la catégorie 3c3 ou supérieure. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_golden_goal: {
-    name: 'Instant en or',
-    desc: "Marquez le but en or qui décide d'un match coté de la Coupe du Val. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.",
-  },
-  pvp_vcup_first_save: {
-    name: 'Des mains sûres',
-    desc: 'Effectuez un arrêt comme gardien dans un match coté de la Coupe du Val, dans la catégorie 3c3 ou supérieure. Seul un tir assez rapide pour éprouver votre prise compte : une réception facile ne compte pas. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_clean_sheet: {
-    name: 'Rien ne passe',
-    desc: 'Remportez un match coté de la Coupe du Val comme gardien sans encaisser de but, dans la catégorie 3c3 ou supérieure. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_vcup_guild_win: {
-    name: 'Pour la bannière',
-    desc: 'Remportez un match coté de la Coupe du Val sous la bannière de votre guilde. Les matchs de la Coupe du Val ne sont plus jouables ; ce haut fait ne peut donc plus être obtenu.',
-  },
-  pvp_fiesta_first_bout: {
-    name: "Taper l'incruste",
-    desc: "Disputez un combat Fiesta complet en 2c2, victoire ou défaite. Les combats Fiesta ne sont plus proposés dans la file d'arène ; ce haut fait ne peut plus être obtenu.",
-  },
-  pvp_fiesta_first_win: {
-    name: "L'âme de la Fiesta",
-    desc: "Remportez un combat Fiesta en 2c2. Les combats Fiesta ne sont plus proposés dans la file d'arène ; ce haut fait ne peut plus être obtenu.",
-  },
-  pvp_fiesta_double: {
-    name: 'Coup double',
-    desc: "Réussissez deux éliminations Fiesta en quatre secondes. Les combats Fiesta ne sont plus proposés dans la file d'arène ; ce haut fait ne peut plus être obtenu.",
-  },
-  pvp_fiesta_shutdown: {
-    name: 'Trouble-fête',
-    desc: "Éliminez un adversaire Fiesta ayant une série d'au moins trois éliminations. Les combats Fiesta ne sont plus proposés dans la file d'arène ; ce haut fait ne peut plus être obtenu.",
-  },
-  pvp_fiesta_full_build: {
-    name: 'Sur son trente-et-un',
-    desc: "Remportez un combat Fiesta avec une augmentation verrouillée pour chacune des trois vagues. Les combats Fiesta ne sont plus proposés dans la file d'arène ; ce haut fait ne peut plus être obtenu.",
-  },
-  pvp_fiesta_powerups: {
-    name: 'Un de chaque',
-    desc: "Ramassez au moins une fois chacun des quatre bonus de l'arène : Démon de vitesse, Colosse, Bottes lunaires et Berserker. Les combats Fiesta ne sont plus proposés dans la file d'arène ; ce haut fait ne peut plus être obtenu.",
-  },
-  pvp_fiesta_five_kills: {
-    name: 'Toute la fête sur le dos',
-    desc: "Réussissez cinq éliminations dans un seul combat Fiesta. Les combats Fiesta ne sont plus proposés dans la file d'arène ; ce haut fait ne peut plus être obtenu.",
-  },
   soc_first_party: {
     name: "L'union fait la force",
     desc: 'Formez un groupe avec un autre joueur.',
@@ -780,10 +707,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: 'Le Livre entier',
     desc: 'Obtenez chaque haut fait du Livre des hauts faits.',
-  },
-  feat_brightwood_relic: {
-    name: 'En souvenir de Brightwood',
-    desc: "Conservez une relique de l'ancienne Brightwood : le Justaucorps en peau de ronces ou la Couronne du Monarque.",
   },
   hid_saul_footnote: {
     name: "Une note de bas de page dans l'Histoire",
@@ -1202,10 +1125,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Un coup de main à la forge',
     desc: 'Aidez la forgeronne Mara à terminer un bouclier à Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: 'La dernière barricade',
-    desc: 'Tenez le col forestier contre la horde de morts-vivants.',
   },
   exp_borrowed_face: {
     name: 'Un visage emprunté',

@@ -94,7 +94,7 @@ const PREFIX_CATEGORY: Record<string, DeedCategory> = {
 };
 
 describe('audited launch totals (literals: update deliberately with the catalog)', () => {
-  it('ships exactly 302 deeds worth 3330 total Renown', () => {
+  it('ships exactly 349 deeds worth 4005 total Renown', () => {
     // Release base (262 / 3145 after the WARFARE lifetime-honor ladder) plus
     // four Reliquary Curator rank bridges and the five Phase 18 completion
     // ladder deeds (all nine renown 0: catalog prestige never scores the
@@ -153,8 +153,12 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, 3810.
     // + Lantern Hall (the Highwatch guild): three contract milestones (5, 10, 25) and the
     // quartermaster's three zero-Renown title feats: 352, 3850.
-    expect(DEED_ORDER.length).toBe(369);
-    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4010);
+    // 2026-12-18: the twenty deeds nobody can earn any more leave the catalog
+    // outright (docs/design/deeds.md rule 5): the eleven Vale Cup and seven
+    // Fiesta Feats and Brightwood Remembered (all renown 0), plus The Last
+    // Barricade (renown 5, its horde minigame removed): 349, 4005.
+    expect(DEED_ORDER.length).toBe(349);
+    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4005);
   });
 
   it('ships the audited per-category counts', () => {
@@ -191,32 +195,38 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       dungeon: 63,
       delve: 13,
       // +4 farming first-harvest chronicles (chr_*_first_harvest).
-      chronicle: 53,
+      // -1 chr_vale_cup_debut, removed with the Vale Cup (2026-12-18).
+      chronicle: 52,
       // +4 Reliquary Curator rank bridges and +5 Phase 18 completion ladder
       // deeds on top of the release collection set, +1 col_golden_harvest,
       // +1 the Roots Bramblehide set collection (col_set_bramblehide) the
       // release side added independently. UNION MERGE: base plus both deltas.
       collection: 41,
       // Release's Thornhollow battlegrounds plus the WARFARE honor ladder.
-      pvp: 40,
+      // -17 the Vale Cup and Fiesta Feats, removed 2026-12-18.
+      pvp: 23,
       // +2 bank socket ladder deeds (soc_strongbox_outfitter,
       // soc_four_bags_deep; Bank Storage phase 06).
       social: 20,
       // +2 the Clue Scroll casket pair (exp_clue_first_casket and
       // exp_clue_ten_caskets, both on the clueCasketsOpened meter).
       // +1 the release's ferry round trip (exp_harbor_to_harbor).
-      exploration: 23,
+      // -1 exp_last_barricade, removed with the barricade horde minigame.
+      exploration: 22,
       // +3 Lantern Hall's quartermaster titles (bought for Lantern Seals).
-      feat: 16,
+      // -1 feat_brightwood_relic, removed 2026-12-18.
+      feat: 15,
       hidden: 10,
     });
   });
 
   it('pins the catalog-refresh additions: ids, order, and renown literals', () => {
-    // The refresh tail appends AFTER the 186-deed launch set; both the launch
-    // block and the tail are order-pinned so any insertion or reorder reds.
-    expect(DEED_ORDER[185]).toBe('hid_codfather');
-    expect(DEED_ORDER.slice(186)).toEqual([
+    // The refresh tail appends AFTER the launch set (186 deeds as shipped, 167
+    // since the nineteen retired Vale Cup, Fiesta and Brightwood launch rows
+    // left the game on 2026-12-18); both the launch block and the tail are
+    // order-pinned so any insertion or reorder reds.
+    expect(DEED_ORDER[166]).toBe('hid_codfather');
+    expect(DEED_ORDER.slice(167)).toEqual([
       'prog_crown_below',
       'prog_mere_at_rest',
       'prog_callused_hands',
@@ -404,7 +414,6 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'exp_arcane_calligraphy',
       'exp_arcane_calligraphy_gold',
       'exp_forge_helper',
-      'exp_last_barricade',
       'exp_borrowed_face',
       'exp_windrider_slalom',
       'exp_duskweave_dispatches',
@@ -876,7 +885,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     });
   });
 
-  it('ships exactly 56 titles and 4 borders', () => {
+  it('ships exactly 65 titles and 4 borders', () => {
     const titles = ALL.filter((d) => d.reward?.kind === 'title');
     const borders = ALL.filter((d) => d.reward?.kind === 'border');
     // Reliquary Curator ranks append 3 titles + 1 border, the WARFARE honor
@@ -891,11 +900,12 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // three more, and the Clue Scroll tenth-casket title (Treasure Hunter)
     // one more, and the Drowned Temple lore guide's Witness of the Choir
     // (dgn_drowned_temple_cantor) one more, and Lantern Hall's quartermaster three more.
-    expect(titles.length).toBe(66);
+    // -1 Boarball Legend, removed with its Vale Cup deed (pvp_vcup_wins_25).
+    expect(titles.length).toBe(65);
     expect(borders.length).toBe(4);
     // Titles and border slugs are unique (one deed per cosmetic).
     const titleTexts = titles.map((d) => (d.reward as { text: string }).text);
-    expect(new Set(titleTexts).size).toBe(66);
+    expect(new Set(titleTexts).size).toBe(65);
     const borderSlugs = borders.map((d) => (d.reward as { slug: string }).slug);
     expect([...borderSlugs].sort()).toEqual([
       'curators_gilt',
@@ -1138,7 +1148,14 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // Release merge: retain the release catalogue first and append integration's
   // 33 deeds. Stripping them reproduces the release's frozen digest below.
   // Main's frozen catalog is preserved as the prefix; Halloween appends ten feats.
-  const FROZEN_CATALOG_SHA256 = '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
+  // Re-baselined 2026-12-18 when the twenty deeds nobody can earn any more left
+  // the catalog (docs/design/deeds.md rule 5): a DELETION, not an append. The
+  // literal is MEASURED off the live table; the deletion was reconstructed
+  // independently (re-inserting the twenty rows at their old indices and
+  // exp_last_barricade into feat_book_complete's derived meta list reproduces
+  // the previous 6209fd36... digest exactly), so no other row's trigger or
+  // renown moved.
+  const FROZEN_CATALOG_SHA256 = 'b3faf63cd021978885a749f8333a57fbb0f4fc2e5efb95a26f6aa1441c8c6dfd';
 
   it('every shipped deed keeps its trigger and renown unchanged', () => {
     const canonical = JSON.stringify(
@@ -1219,8 +1236,15 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   //
   // The hard Wisp Maze deed now appends after the World PvP title ladder.
   // Stripping it reproduces the previous 325-deed mint.
+  //
+  // The 2026-12-18 removal of twenty unobtainable deeds DELETED rows from the
+  // launch block and the world-quest block, so the old f0b1e522... literal can
+  // never reproduce again by stripping the ten Gourdlight feats alone. As at the
+  // v0.42.0 retune, the baseline below is MEASURED fresh off the live table with
+  // those ten removed, folding the deletion into the checkpoint; every append
+  // AFTER it is once again provable the auditable way against it.
   const PRE_APPEND_CATALOG_SHA256 =
-    'f0b1e522f87715f2ffbf812095ea6fb172aa9116d57c706a9fe65f945b1b482d';
+    '2574cf65b258337f6bc0e93e9d1a36c2273e409fa5e5342c84bdc332ca7ba433';
   const APPENDED_SINCE: readonly string[] = [
     'feat_gourdlight_guise',
     'feat_old_thatchgrin',
@@ -1497,13 +1521,10 @@ describe('table shape', () => {
   });
 
   it('every feat has renown 0 and the feat/hidden flags stay on their prefixes, disjoint', () => {
-    // Legacy retired event deeds (the Vale Cup and Fiesta rows below) kept
-    // their authored chr_/pvp_ ids when the OSSBrain candidate side of this
-    // merge retuned them to zero-Renown feats: a retired or casual unranked
-    // activity should not score the Renown board, but renaming a shipped id
-    // is never on the table (root CLAUDE.md content rules), so they stay off
-    // the feat_ prefix.
-    // The Reliquary completion capstone likewise keeps its col_ id and
+    // The retired Vale Cup and Fiesta Feats that once sat here off the feat_
+    // prefix were removed from the game on 2026-12-18 (docs/design/deeds.md
+    // rule 5), so the one off-prefix Feat left is the Reliquary capstone.
+    // The Reliquary completion capstone keeps its col_ id and
     // Collection shelf beside its ladder, but carries feat: true because it
     // is a dynamic meta over a growing catalog (the feat_book_complete
     // class) and the flag is what keeps it out of BOOK_COMPLETE_REQUIREMENTS:
@@ -1512,27 +1533,7 @@ describe('table shape', () => {
     // until the masterwrought Phase 11o un-pend), so a non-feat capstone
     // would dead-end The Whole Book for every player. Growing this set is a
     // deliberate design act; prefer the feat_ prefix for anything new.
-    const OFF_PREFIX_FEATS = new Set([
-      'chr_vale_cup_debut',
-      'pvp_vcup_first_match',
-      'pvp_vcup_first_win',
-      'pvp_vcup_wins_10',
-      'pvp_vcup_wins_25',
-      'pvp_vcup_first_goal',
-      'pvp_vcup_hat_trick',
-      'pvp_vcup_golden_goal',
-      'pvp_vcup_first_save',
-      'pvp_vcup_clean_sheet',
-      'pvp_vcup_guild_win',
-      'pvp_fiesta_first_bout',
-      'pvp_fiesta_first_win',
-      'pvp_fiesta_double',
-      'pvp_fiesta_shutdown',
-      'pvp_fiesta_full_build',
-      'pvp_fiesta_powerups',
-      'pvp_fiesta_five_kills',
-      'col_reliquary_complete',
-    ]);
+    const OFF_PREFIX_FEATS = new Set(['col_reliquary_complete']);
     for (const def of ALL) {
       const expectFeat = def.id.startsWith('feat_') || OFF_PREFIX_FEATS.has(def.id);
       expect(def.feat === true, def.id).toBe(expectFeat);
@@ -1552,13 +1553,6 @@ describe('table shape', () => {
       expect(banned.test(def.name), `${def.id} name`).toBe(false);
       expect(banned.test(def.desc), `${def.id} desc`).toBe(false);
     }
-  });
-
-  it('the Brightwood relic feat desc states the relics can no longer be found', () => {
-    // feat_brightwood_relic is permanently unobtainable by design (both source
-    // items only ever dropped from retired Brightwood content); players who
-    // read a stuck 0/1 without this caveat report it as a broken achievement.
-    expect(DEEDS.feat_brightwood_relic.desc).toContain('no longer drop');
   });
 
   it('the Peaks chapter descs carry the renamed Thornpeak chronicler', () => {
@@ -1843,8 +1837,6 @@ describe('trigger references resolve against the real content tables', () => {
       // clueCasketsOpened meter consumes exactly that item
       // (TREASURE_CASKET_ITEM_ID), so the desc names the RIGHT one.
       'exp_clue_first_casket:Treasure Casket',
-      'feat_brightwood_relic:Bramblehide Jerkin',
-      "feat_brightwood_relic:Monarch's Crown",
       // Reviewed at Gourdlight Eve: the seasonal Feat's trigger is exactly the
       // carved_pumpkin_head item, so naming the Carved Pumpkin Head is right.
       'feat_gourdlight_guise:Carved Pumpkin Head',
@@ -2552,5 +2544,43 @@ describe('col_junk_drawer stays completable after the phase 11l trophy promotion
     if (trigger.kind !== 'meter') throw new Error('col_junk_drawer lost its meter trigger');
     expect(trigger.meter).toBe('poorItemsDiscoveredCount');
     expect(trigger.amount).toBeLessThanOrEqual(reachable.size);
+  });
+});
+
+describe('every manual deed still has a grant site', () => {
+  it('each manual-trigger deed id appears in live sim or server code, not just comments', () => {
+    // A `manual` deed is granted only by an explicit grantDeed call at a
+    // bespoke site, so deleting that site (a minigame or mode leaving the game)
+    // silently strands the deed: visible in every Book, counted toward
+    // completion, impossible to earn. The Last Barricade sat in that state
+    // from its horde minigame's removal until 2026-12-18. docs/design/deeds.md
+    // rule 5 says such a deed leaves the catalog in the SAME change as the
+    // content; this scan makes forgetting it red.
+    const roots = [path.join(__dirname, '..', 'src', 'sim'), path.join(__dirname, '..', 'server')];
+    const catalog = path.join(__dirname, '..', 'src', 'sim', 'content', 'deeds.ts');
+    const code: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name !== 'node_modules') walk(p);
+        } else if (entry.name.endsWith('.ts') && p !== catalog) {
+          // Comment lines do not count: a grant must be live code.
+          const live = fs
+            .readFileSync(p, 'utf8')
+            .split('\n')
+            .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line));
+          code.push(live.join('\n'));
+        }
+      }
+    };
+    for (const root of roots) walk(root);
+    const corpus = code.join('\n');
+    const manual = DEED_ORDER.filter((id) => DEEDS[id].trigger.kind === 'manual');
+    expect(manual.length).toBeGreaterThan(0);
+    const stranded = manual.filter(
+      (id) => !corpus.includes(`'${id}'`) && !corpus.includes(`"${id}"`),
+    );
+    expect(stranded, 'manual deeds with no grant site').toEqual([]);
   });
 });

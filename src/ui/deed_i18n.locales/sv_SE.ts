@@ -453,9 +453,6 @@ export const table: DeedLocaleTable = {
     name: 'Flockbrytare',
     desc: 'Dräp 3 skogsvargar inom 10 sekunder.',
   },
-  chr_vale_cup_debut: {
-    name: 'Kopparspannens utmanare',
-  },
   chr_vale_rares: {
     name: 'Dalens fasor',
     desc: 'Dräp Östbäcksdalens fem namnkunniga fasor: Gamle Gråkäft, Mogger, Grix Tunnelkungen, Kapten Verlan och Vålnadsbindare Maldrec.',
@@ -661,58 +658,6 @@ export const table: DeedLocaleTable = {
     name: 'En läxa i ödmjukhet',
     desc: 'Förlora en duell med värdigheten någorlunda i behåll.',
   },
-  pvp_vcup_first_match: {
-    name: 'Stövlar på planen',
-  },
-  pvp_vcup_first_win: {
-    name: 'Första bucklan',
-  },
-  pvp_vcup_wins_10: {
-    name: 'Rutinerad vildsvinsbollare',
-  },
-  pvp_vcup_wins_25: {
-    name: 'Vildsvinsbollslegend',
-    title: 'Vildsvinsbollslegend',
-  },
-  pvp_vcup_first_goal: {
-    name: 'Målkontot öppnat',
-  },
-  pvp_vcup_hat_trick: {
-    name: 'Hattrickhjälte',
-  },
-  pvp_vcup_golden_goal: {
-    name: 'Gyllene ögonblick',
-  },
-  pvp_vcup_first_save: {
-    name: 'Säkra händer',
-  },
-  pvp_vcup_clean_sheet: {
-    name: 'Här kommer inget förbi',
-  },
-  pvp_vcup_guild_win: {
-    name: 'För baneret',
-  },
-  pvp_fiesta_first_bout: {
-    name: 'Objuden gäst',
-  },
-  pvp_fiesta_first_win: {
-    name: 'Festens medelpunkt',
-  },
-  pvp_fiesta_double: {
-    name: 'Två flugor i en smäll',
-  },
-  pvp_fiesta_shutdown: {
-    name: 'Glädjedödare',
-  },
-  pvp_fiesta_full_build: {
-    name: 'Klädd för tillfället',
-  },
-  pvp_fiesta_powerups: {
-    name: 'En av varje',
-  },
-  pvp_fiesta_five_kills: {
-    name: 'Bär hela festen',
-  },
   soc_first_party: {
     name: 'Bättre tillsammans',
     desc: 'Gå med i en grupp med en annan spelare.',
@@ -822,10 +767,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: 'Hela boken',
     desc: 'Fullborda varenda bedrift i Bedrifternas bok.',
-  },
-  feat_brightwood_relic: {
-    name: 'Till minne av Ljusskogen',
-    desc: 'Bevara en relik från den gamla Ljusskogen: Snårhudsjackan eller Monarkens krona.',
   },
   hid_saul_footnote: {
     name: 'En fotnot i historien',
@@ -1247,10 +1188,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'En hjälpande hammare',
     desc: 'Hjälp Smith Mara att slutföra en skjold vid Drakväxtningen.',
-  },
-  exp_last_barricade: {
-    name: 'Den sista barrikaden',
-    desc: 'Håll skogvägen mot den odöda horden.',
   },
   exp_borrowed_face: {
     name: 'Ett lånat ansikte',

@@ -19,7 +19,6 @@ import {
   onDamageDealtForDeeds,
   onDeathlessRageResolvedForDeeds,
   onDelveClearForDeeds,
-  onFiestaTakedownForDeeds,
   onLockpickSuccessForDeeds,
   onMobKillCreditForDeeds,
   onNpcTalkedForDeeds,
@@ -711,99 +710,7 @@ describe('encounter mechanical arms (onMobKillCreditForDeeds)', () => {
   });
 });
 
-describe('Fiesta sites', () => {
-  it('onArenaMatchEndForDeeds: awards the fiesta bout, win, and full-build tiers', () => {
-    const sim = makeSim();
-    const winner = addMeta(sim, 'Champ');
-    const loser = addMeta(sim, 'Runner');
-    winner.fiestaAugments = ['a', 'b', 'c']; // one pick per wave, three waves
-    onArenaMatchEndForDeeds(
-      sim.ctx,
-      fiestaMatch(sim, [winner.entityId], [loser.entityId]),
-      'A',
-      true,
-    );
-    expect(winner.deedsEarned.has('pvp_fiesta_first_bout')).toBe(true);
-    expect(loser.deedsEarned.has('pvp_fiesta_first_bout')).toBe(true);
-    expect(winner.deedsEarned.has('pvp_fiesta_first_win')).toBe(true);
-    expect(loser.deedsEarned.has('pvp_fiesta_first_win')).toBe(false);
-    expect(winner.deedsEarned.has('pvp_fiesta_full_build')).toBe(true);
-
-    // A winner one pick short earns the win but not the full build.
-    const short = makeSim();
-    const w2 = addMeta(short, 'Champ');
-    const l2 = addMeta(short, 'Runner');
-    w2.fiestaAugments = ['a', 'b'];
-    onArenaMatchEndForDeeds(short.ctx, fiestaMatch(short, [w2.entityId], [l2.entityId]), 'A', true);
-    expect(w2.deedsEarned.has('pvp_fiesta_first_win')).toBe(true);
-    expect(w2.deedsEarned.has('pvp_fiesta_full_build')).toBe(false);
-  });
-
-  it('a forfeit-ended bout grants the full-bout deed to nobody but keeps the win family', () => {
-    const sim = makeSim();
-    const winner = addMeta(sim, 'Champ');
-    const loser = addMeta(sim, 'Quitter');
-    winner.fiestaAugments = ['a', 'b', 'c'];
-    onArenaMatchEndForDeeds(
-      sim.ctx,
-      fiestaMatch(sim, [winner.entityId], [loser.entityId]),
-      'A',
-      false,
-    );
-    // The bout never ran to completion: no one fought a full bout.
-    expect(winner.deedsEarned.has('pvp_fiesta_first_bout')).toBe(false);
-    expect(loser.deedsEarned.has('pvp_fiesta_first_bout')).toBe(false);
-    // The win family still counts (mirrors the ranked ladder on forfeits).
-    expect(winner.deedsEarned.has('pvp_fiesta_first_win')).toBe(true);
-    expect(winner.deedsEarned.has('pvp_fiesta_full_build')).toBe(true);
-    expect(loser.deedsEarned.has('pvp_fiesta_first_win')).toBe(false);
-
-    // A forfeit winner one pick short keeps the win but not the full build.
-    const short = makeSim();
-    const w2 = addMeta(short, 'Champ');
-    const l2 = addMeta(short, 'Quitter');
-    w2.fiestaAugments = ['a', 'b'];
-    onArenaMatchEndForDeeds(
-      short.ctx,
-      fiestaMatch(short, [w2.entityId], [l2.entityId]),
-      'A',
-      false,
-    );
-    expect(w2.deedsEarned.has('pvp_fiesta_first_win')).toBe(true);
-    expect(w2.deedsEarned.has('pvp_fiesta_full_build')).toBe(false);
-  });
-
-  it('endArenaMatch drives the forfeit-vs-completed-bout distinction end to end', () => {
-    // The helper cases above pin onArenaMatchEndForDeeds directly; this drives the
-    // REAL endArenaMatch so the reason -> completedBout wiring (arena.ts: the fourth
-    // argument is reason !== 'forfeit') is exercised end to end. A forfeit reaches the
-    // helper with completedBout false: nobody fought a full bout, but the winner still
-    // banks the win family.
-    const forfeit = makeSim();
-    const winner = addMeta(forfeit, 'Champ');
-    const loser = addMeta(forfeit, 'Quitter');
-    endArenaMatch(
-      forfeit.ctx,
-      fiestaMatch(forfeit, [winner.entityId], [loser.entityId]),
-      'A',
-      'forfeit',
-    );
-    expect(winner.deedsEarned.has('pvp_fiesta_first_bout')).toBe(false);
-    expect(loser.deedsEarned.has('pvp_fiesta_first_bout')).toBe(false);
-    expect(winner.deedsEarned.has('pvp_fiesta_first_win')).toBe(true);
-
-    // A timeout is a completed bout (it ran its full clock): both fighters bank the
-    // full-bout deed. Hardcoding the fourth argument to a constant true would grant it
-    // on the forfeit arm above; a constant false would drop it here.
-    const timeout = makeSim();
-    const w2 = addMeta(timeout, 'Champ');
-    const l2 = addMeta(timeout, 'Runner');
-    endArenaMatch(timeout.ctx, fiestaMatch(timeout, [w2.entityId], [l2.entityId]), 'A', 'timeout');
-    expect(w2.deedsEarned.has('pvp_fiesta_first_bout')).toBe(true);
-    expect(l2.deedsEarned.has('pvp_fiesta_first_bout')).toBe(true);
-    expect(w2.deedsEarned.has('pvp_fiesta_first_win')).toBe(true);
-  });
-
+describe('Arena sites', () => {
   it('a ranked forfeit still grants the first-match deed', () => {
     const sim = makeSim();
     const stayer = addMeta(sim, 'Stayer');
@@ -821,92 +728,28 @@ describe('Fiesta sites', () => {
       ratingB: 1500,
       defeated: new Set(),
     };
-    onArenaMatchEndForDeeds(sim.ctx, match, 'A', false);
+    onArenaMatchEndForDeeds(sim.ctx, match);
     expect(stayer.deedsEarned.has('pvp_arena_first_match')).toBe(true);
     expect(quitter.deedsEarned.has('pvp_arena_first_match')).toBe(true);
   });
 
-  it('a bot-seated bout blocks all fiesta end-of-bout credit', () => {
-    const sim = makeSim();
-    const human = addMeta(sim, 'Human');
-    const bot = addMeta(sim, 'Bot');
-    sim.ctx.fiestaBotPids.push(bot.entityId);
-    onArenaMatchEndForDeeds(sim.ctx, fiestaMatch(sim, [human.entityId], [bot.entityId]), 'A', true);
-    expect(human.deedsEarned.has('pvp_fiesta_first_bout')).toBe(false);
-    expect(human.deedsEarned.has('pvp_fiesta_first_win')).toBe(false);
-  });
-
-  it('pvp_fiesta_double: needs a rapid takedown', () => {
-    const sim = makeSim();
-    const killer = addMeta(sim, 'Ender');
-    const victim = addMeta(sim, 'Fed');
-    const match = fiestaMatch(sim, [killer.entityId], [victim.entityId]);
-    onFiestaTakedownForDeeds(sim.ctx, match, killer.entityId, {
-      rapid: false,
-      victimStreak: 0,
-      killerKills: 0,
-    });
-    expect(killer.deedsEarned.has('pvp_fiesta_double')).toBe(false);
-    onFiestaTakedownForDeeds(sim.ctx, match, killer.entityId, {
-      rapid: true,
-      victimStreak: 0,
-      killerKills: 0,
-    });
-    expect(killer.deedsEarned.has('pvp_fiesta_double')).toBe(true);
-  });
-
-  it('pvp_fiesta_shutdown: needs a victim streak of at least three', () => {
-    const sim = makeSim();
-    const killer = addMeta(sim, 'Ender');
-    const victim = addMeta(sim, 'Fed');
-    const match = fiestaMatch(sim, [killer.entityId], [victim.entityId]);
-    onFiestaTakedownForDeeds(sim.ctx, match, killer.entityId, {
-      rapid: false,
-      victimStreak: 2,
-      killerKills: 0,
-    });
-    expect(killer.deedsEarned.has('pvp_fiesta_shutdown')).toBe(false);
-    onFiestaTakedownForDeeds(sim.ctx, match, killer.entityId, {
-      rapid: false,
-      victimStreak: 3,
-      killerKills: 0,
-    });
-    expect(killer.deedsEarned.has('pvp_fiesta_shutdown')).toBe(true);
-  });
-
-  it('pvp_fiesta_five_kills: needs at least five kills in the bout', () => {
-    const sim = makeSim();
-    const killer = addMeta(sim, 'Ender');
-    const victim = addMeta(sim, 'Fed');
-    const match = fiestaMatch(sim, [killer.entityId], [victim.entityId]);
-    onFiestaTakedownForDeeds(sim.ctx, match, killer.entityId, {
-      rapid: false,
-      victimStreak: 0,
-      killerKills: 4,
-    });
-    expect(killer.deedsEarned.has('pvp_fiesta_five_kills')).toBe(false);
-    onFiestaTakedownForDeeds(sim.ctx, match, killer.entityId, {
-      rapid: false,
-      victimStreak: 0,
-      killerKills: 5,
-    });
-    expect(killer.deedsEarned.has('pvp_fiesta_five_kills')).toBe(true);
-  });
-
-  it('a bot-seated bout blocks all fiesta takedown credit', () => {
-    const sim = makeSim();
-    const killer = addMeta(sim, 'Ender');
-    const bot = addMeta(sim, 'Bot');
-    sim.ctx.fiestaBotPids.push(bot.entityId);
-    const match = fiestaMatch(sim, [killer.entityId], [bot.entityId]);
-    onFiestaTakedownForDeeds(sim.ctx, match, killer.entityId, {
-      rapid: true,
-      victimStreak: 3,
-      killerKills: 5,
-    });
-    expect(killer.deedsEarned.has('pvp_fiesta_double')).toBe(false);
-    expect(killer.deedsEarned.has('pvp_fiesta_shutdown')).toBe(false);
-    expect(killer.deedsEarned.has('pvp_fiesta_five_kills')).toBe(false);
+  it('a Fiesta bout grants no deeds now its Feats have left the game', () => {
+    // The seven Fiesta deeds were removed on 2026-12-18 (docs/design/deeds.md
+    // rule 5). Drive the REAL endArenaMatch on both a completed and a
+    // forfeited bout: nobody earns anything, the ranked first-match deed
+    // included, and no removed id is ever written to an earned set.
+    for (const reason of ['timeout', 'forfeit'] as const) {
+      const sim = makeSim();
+      const winner = addMeta(sim, 'Champ');
+      const loser = addMeta(sim, 'Runner');
+      winner.fiestaAugments = ['a', 'b', 'c'];
+      const before = [winner.deedsEarned.size, loser.deedsEarned.size];
+      endArenaMatch(sim.ctx, fiestaMatch(sim, [winner.entityId], [loser.entityId]), 'A', reason);
+      expect([winner.deedsEarned.size, loser.deedsEarned.size], reason).toEqual(before);
+      for (const id of [...winner.deedsEarned.keys(), ...loser.deedsEarned.keys()]) {
+        expect(id.startsWith('pvp_fiesta_'), id).toBe(false);
+      }
+    }
   });
 });
 

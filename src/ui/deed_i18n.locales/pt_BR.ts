@@ -507,10 +507,6 @@ export const table: DeedLocaleTable = {
     name: 'Quebra-Alcateia',
     desc: 'Mate 3 Lobos da floresta em 10 segundos.',
   },
-  chr_vale_cup_debut: {
-    desc: 'Entre em campo e toque na bola em uma partida da Copa do Vale no Sowfield. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Candidato ao Balde de Cobre',
-  },
   chr_vale_rares: {
     name: 'Terrores do Vale',
     desc: 'Mate os cinco terrores nomeados do Vale de Eastbrook: Velho Greyjaw, Mogger, Grix o Rei dos Túneis, Capitão Verlan e Maldrec o Atador-de-espectros.',
@@ -713,75 +709,6 @@ export const table: DeedLocaleTable = {
     name: 'Uma Lição de Humildade',
     desc: 'Perca um duelo com a dignidade quase intacta.',
   },
-  pvp_vcup_first_match: {
-    desc: 'Conclua uma partida inteira da Copa do Vale no Sowfield, vencendo ou perdendo. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Chuteiras no Gramado',
-  },
-  pvp_vcup_first_win: {
-    desc: 'Vença uma partida ranqueada da Copa do Vale. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'A Primeira Taça',
-  },
-  pvp_vcup_wins_10: {
-    desc: 'Vença 10 partidas ranqueadas da Copa do Vale. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Javalibolista Tarimbado',
-  },
-  pvp_vcup_wins_25: {
-    desc: 'Vença 25 partidas ranqueadas da Copa do Vale. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Lenda do Javalibol',
-    title: 'Lenda do Javalibol',
-  },
-  pvp_vcup_first_goal: {
-    desc: 'Marque um gol em uma partida ranqueada da Copa do Vale. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Estreia no Placar',
-  },
-  pvp_vcup_hat_trick: {
-    desc: 'Marque três gols na mesma partida ranqueada da Copa do Vale, na categoria 3v3 ou superior. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Herói do Hat-Trick',
-  },
-  pvp_vcup_golden_goal: {
-    desc: 'Marque o gol de ouro que decide uma partida ranqueada da Copa do Vale. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Momento de Ouro',
-  },
-  pvp_vcup_first_save: {
-    desc: 'Faça uma defesa como goleiro em uma partida ranqueada da Copa do Vale, na categoria 3v3 ou superior. Só conta um chute rápido o bastante para testar sua pegada; uma defesa fácil não conta. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Mãos Seguras',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: 'Vença uma partida ranqueada da Copa do Vale como goleiro sem sofrer gol, na categoria 3v3 ou superior. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Aqui Não Passa Nada',
-  },
-  pvp_vcup_guild_win: {
-    desc: 'Vença uma partida ranqueada da Copa do Vale sob o estandarte da sua guilda. As partidas da Copa do Vale não podem mais ser jogadas, então isso não pode mais ser obtido.',
-    name: 'Pelo Estandarte',
-  },
-  pvp_fiesta_first_bout: {
-    desc: 'Lute uma partida Fiesta completa de 2v2, vencendo ou perdendo. As lutas Fiesta não são mais oferecidas na fila da Arena, então isso não pode mais ser obtido.',
-    name: 'Penetra na Festa',
-  },
-  pvp_fiesta_first_win: {
-    name: 'A Alma da Fiesta',
-    desc: 'Vença uma luta Fiesta de 2v2. As lutas Fiesta não são mais oferecidas na fila da Arena, então isso não pode mais ser obtido.',
-  },
-  pvp_fiesta_double: {
-    desc: 'Consiga duas quedas na Fiesta em até quatro segundos. As lutas Fiesta não são mais oferecidas na fila da Arena, então isso não pode mais ser obtido.',
-    name: 'Dose Dupla de Encrenca',
-  },
-  pvp_fiesta_shutdown: {
-    desc: 'Derrube um oponente da Fiesta que esteja em uma sequência de três ou mais. As lutas Fiesta não são mais oferecidas na fila da Arena, então isso não pode mais ser obtido.',
-    name: 'Estraga-Prazeres',
-  },
-  pvp_fiesta_full_build: {
-    desc: 'Vença uma luta Fiesta com um aprimoramento fixado nas três ondas. As lutas Fiesta não são mais oferecidas na fila da Arena, então isso não pode mais ser obtido.',
-    name: 'Vestido para a Ocasião',
-  },
-  pvp_fiesta_powerups: {
-    desc: 'Pegue cada um dos quatro aprimoramentos do anel pelo menos uma vez: Demônio da Velocidade, Colosso, Botas Lunares e Berserker. As lutas Fiesta não são mais oferecidas na fila da Arena, então isso não pode mais ser obtido.',
-    name: 'Um de Cada',
-  },
-  pvp_fiesta_five_kills: {
-    desc: 'Consiga cinco quedas em uma única luta Fiesta. As lutas Fiesta não são mais oferecidas na fila da Arena, então isso não pode mais ser obtido.',
-    name: 'Carregando a Festa nas Costas',
-  },
   soc_first_party: {
     name: 'Juntos É Melhor',
     desc: 'Entre em um grupo com outro jogador.',
@@ -891,10 +818,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: 'O Livro Inteiro',
     desc: 'Conquiste cada feito do Livro dos Feitos.',
-  },
-  feat_brightwood_relic: {
-    name: 'Brightwood na Lembrança',
-    desc: 'Guarde uma relíquia da velha Brightwood: o Gibão de couro de sarça ou a Coroa do Monarca.',
   },
   hid_saul_footnote: {
     name: 'Uma Nota de Rodapé na História',
@@ -1253,10 +1176,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Um Martelo que Ajuda',
     desc: 'Ajude a Ferreira Mara a completar um escudo em Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: 'A Última Barricada',
-    desc: 'Segure a passagem da floresta contra a horda de mortos-vivos.',
   },
   exp_borrowed_face: {
     name: 'Um Rosto Emprestado',

@@ -9,12 +9,12 @@ import { DEED_ORDER, DEEDS } from '../src/sim/content/deeds';
 const ACH_NAME_RE = /^ACH_[A-Z0-9_]+$/;
 
 describe('Steam achievement map', () => {
-  it('has exactly the 84 registered entries (68 launch + 4 catalog refresh + 3 professions marquee + 9 reliquary ladder)', () => {
+  it('has exactly the 76 registered entries (68 launch + 4 catalog refresh + 3 professions marquee + 9 reliquary ladder, minus the 8 retired Vale Cup and Fiesta ids)', () => {
     // The three Professions 2.0 marquee deeds
     // (prog_guildsworn, prog_masterwright, prog_master_angler) and the nine
     // Phase 18 Reliquary ladder deeds (four Curator ranks, completion, shelf,
     // three Illuminations) join the map.
-    expect(Object.keys(ACHIEVEMENT_MAP).length).toBe(84);
+    expect(Object.keys(ACHIEVEMENT_MAP).length).toBe(76);
   });
 
   it('covers the whole Reliquary ladder: every col_reliquary_* deed in DEED_ORDER is mapped', () => {
@@ -71,12 +71,12 @@ describe('Steam achievement map', () => {
   it('pins load-bearing entries across catalog files', () => {
     expect(ACHIEVEMENT_MAP.prog_first_steps).toBe('ACH_FIRST_STEPS');
     expect(ACHIEVEMENT_MAP.dgn_deepward).toBe('ACH_DEEPWARD');
-    expect(ACHIEVEMENT_MAP.pvp_vcup_golden_goal).toBe('ACH_VCUP_GOLDEN_GOAL');
+    expect(ACHIEVEMENT_MAP.pvp_duel_first_win).toBe('ACH_DUEL_FIRST_WIN');
     expect(ACHIEVEMENT_MAP.prog_crown_below).toBe('ACH_CROWN_BELOW');
     expect(ACHIEVEMENT_MAP.prog_guildsworn).toBe('ACH_GUILDSWORN');
   });
 
-  it('pins the full 84-entry registered map as a literal (permanent Steam API names)', () => {
+  it('pins the full 76-entry registered map as a literal (permanent Steam API names)', () => {
     // ACH names are permanent once shipped; a bulk regeneration that swapped two
     // deed-to-ACH mappings would keep the count, the shape, and the uniqueness
     // checks above all green. Only a literal snapshot of every pair catches it.
@@ -144,14 +144,6 @@ describe('Steam achievement map', () => {
       pvp_arena_1v1_1900: 'ACH_ARENA_1V1_1900',
       pvp_arena_2v2_1900: 'ACH_ARENA_2V2_1900',
       pvp_duel_first_win: 'ACH_DUEL_FIRST_WIN',
-      pvp_vcup_first_win: 'ACH_VCUP_FIRST_WIN',
-      pvp_vcup_wins_25: 'ACH_VCUP_WINS_25',
-      pvp_vcup_hat_trick: 'ACH_VCUP_HAT_TRICK',
-      pvp_vcup_golden_goal: 'ACH_VCUP_GOLDEN_GOAL',
-      pvp_vcup_clean_sheet: 'ACH_VCUP_CLEAN_SHEET',
-      pvp_fiesta_first_win: 'ACH_FIESTA_FIRST_WIN',
-      pvp_fiesta_double: 'ACH_FIESTA_DOUBLE',
-      pvp_fiesta_full_build: 'ACH_FIESTA_FULL_BUILD',
       soc_first_party: 'ACH_FIRST_PARTY',
       soc_full_house: 'ACH_FULL_HOUSE',
       soc_guild_joined: 'ACH_GUILD_JOINED',
@@ -166,5 +158,29 @@ describe('Steam achievement map', () => {
       hid_bountiful_coffer: 'ACH_BOUNTIFUL_COFFER',
       hid_codfather: 'ACH_CODFATHER',
     });
+  });
+});
+
+describe('retired Vale Cup and Fiesta achievement ids', () => {
+  // The deeds left the game 2026-12-18 (docs/design/deeds.md rule 5). Their
+  // names stay registered in the store portal, so the map must never carry
+  // them again, under their old deed ids or reused for a new deed.
+  const RETIRED: Record<string, string> = {
+    pvp_vcup_first_win: 'ACH_VCUP_FIRST_WIN',
+    pvp_vcup_wins_25: 'ACH_VCUP_WINS_25',
+    pvp_vcup_hat_trick: 'ACH_VCUP_HAT_TRICK',
+    pvp_vcup_golden_goal: 'ACH_VCUP_GOLDEN_GOAL',
+    pvp_vcup_clean_sheet: 'ACH_VCUP_CLEAN_SHEET',
+    pvp_fiesta_first_win: 'ACH_FIESTA_FIRST_WIN',
+    pvp_fiesta_double: 'ACH_FIESTA_DOUBLE',
+    pvp_fiesta_full_build: 'ACH_FIESTA_FULL_BUILD',
+  };
+
+  it('maps none of the retired deed ids and reuses none of their names', () => {
+    const names = new Set(Object.values(ACHIEVEMENT_MAP));
+    for (const [deedId, name] of Object.entries(RETIRED)) {
+      expect(Object.hasOwn(ACHIEVEMENT_MAP, deedId), deedId).toBe(false);
+      expect(names.has(name), name).toBe(false);
+    }
   });
 });

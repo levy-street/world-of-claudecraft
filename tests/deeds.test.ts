@@ -1325,24 +1325,6 @@ describe('meter triggers (negative then positive per resolver)', () => {
         },
       },
       {
-        deedId: 'pvp_vcup_wins_10',
-        below: () => {
-          meta.vcupWins = 9;
-        },
-        at: () => {
-          meta.vcupWins = 10;
-        },
-      },
-      {
-        deedId: 'pvp_vcup_guild_win',
-        below: () => {
-          meta.vcupGuildWins = 0;
-        },
-        at: () => {
-          meta.vcupGuildWins = 1;
-        },
-      },
-      {
         deedId: 'soc_civic_duty',
         below: () => {
           meta.townFocus = {};
