@@ -8,7 +8,7 @@ import { createNpc } from './entity';
 import { createWispMaze, tickWispMaze, type WispMazeDifficulty } from './minigames/wisp_maze';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import { clearAfkOnMove } from './social/away';
+import { noteLocomotion } from './social/away';
 import {
   DT,
   type Entity,
@@ -134,8 +134,8 @@ export function advanceWispMazeMovement(
   player.autoAttack = false;
   player.followTargetId = null;
   if (forward || right || input.turnLeft || input.turnRight) {
-    meta.lastActiveTick = ctx.tickCount;
-    clearAfkOnMove(ctx, meta, player);
+    // Deliberate locomotion: stamps the activity clocks, clears AFK (not DND).
+    noteLocomotion(ctx, meta, player);
   }
   if (state.tick % 4 === 0 || state.feedbackSerial !== serial || state.phase !== phase)
     meta.wireRev++;

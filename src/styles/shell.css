@@ -4745,6 +4745,17 @@
     font-size: 16px;
   }
 
+  /* The idle-logout countdown (src/ui/idle_logout_overlay.ts) shares the
+     fatal-overlay veil, but the player must be able to move to cancel it, so
+     every pointer event passes through to the game underneath. */
+  .idle-logout-overlay {
+    pointer-events: none;
+  }
+
+  .idle-logout-title {
+    font-size: 26px;
+  }
+
   .char-list-message {
     color: var(--color-text-muted);
     font-size: 12px;

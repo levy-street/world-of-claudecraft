@@ -232,6 +232,7 @@ import { applyGroundTelegraphSnapshot } from './ground_telegraph_wire';
 import { GuildBankLogMirror } from './guild_bank_log_mirror';
 import { decodeGuildBoardPage, emptyGuildBoardPage, guildBoardPath } from './guild_board_wire';
 import { decodeGuildRoster } from './guild_roster_wire';
+import { type IdleLogoutNotice, parseIdleLogoutNotice } from './idle_logout_wire';
 import { foldInputAck } from './input_ack';
 import {
   INPUT_SEND_TIMER_INTERVAL_MS,
@@ -1594,6 +1595,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
   onConnectionLost: ((attempt: number, maxAttempts: number, nextRetryAtMs: number) => void) | null =
     null;
   onReconnected: (() => void) | null = null;
+  // Server idle-logout notice (server/idle_logout.ts); main.ts shows the countdown.
+  onIdleLogout: ((notice: IdleLogoutNotice) => void) | null = null;
   // Last value passed to setStopAutoAttackOnTargetSwitch, re-pushed once the
   // client is genuinely able to send commands again (see the hello handler):
   // null means "never set this session", so nothing is re-sent on reconnect.
@@ -2387,6 +2390,13 @@ export class ClientWorld extends ReconWireState implements IWorld {
         this.applyGuildRenamedEvent(ev as SimEvent);
         this.eventQueue.push(ev as SimEvent);
       }
+      return;
+    }
+    if (msg.t === 'idleLogout') {
+      const notice = parseIdleLogoutNotice(msg);
+      // The server leaves right after 'out': end the session so the close is not a drop.
+      if (notice?.phase === 'out') this.endSession();
+      if (notice) this.onIdleLogout?.(notice);
       return;
     }
     if (msg.t === 'referralCards') {

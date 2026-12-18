@@ -57,6 +57,9 @@ export const shellStrings = {
       reconnectingAttempt:
         'Connection lost. Reconnecting... (attempt {attempt}/{maxAttempts}, retrying in {seconds}s)',
       reconnectingNow: 'Connection lost. Reconnecting now... (attempt {attempt}/{maxAttempts})',
+      idleLogoutTitle: 'Are you still there?',
+      idleLogoutBody: "You've been away for 30 minutes. You'll be logged out in {seconds} seconds.",
+      idleLogoutHint: 'Move to stay logged in.',
       slowConnection: 'This is taking longer than usual. Check your internet connection.',
       connectionRejected: 'The server closed the connection.',
       incompatibleWorldVersion:

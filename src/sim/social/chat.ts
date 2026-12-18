@@ -24,7 +24,6 @@ import { graveyardReadout } from '../entity_roster';
 import { livePlaytimeSeconds } from '../playtime';
 import { hillReadoutLine, setWorldPvpFlag, toggleWorldPvpFlag } from '../pvp';
 import {
-  type AwayStatus,
   JOINABLE_CHANNELS,
   type JoinableChannel,
   MAX_CHAT_MESSAGE_LEN,
@@ -35,7 +34,7 @@ import {
 import type { SimContext } from '../sim_context';
 import { dist2d, type Entity, type OverheadEmoteId, type PlayerClass, YELL_RANGE } from '../types';
 import { requestUnstuck } from '../unstuck';
-import { setAwayState } from './away';
+import { type AwayStatus, setAwayState } from './away';
 import { bgActiveFighterPids, bgActiveMatchForFighter } from './battleground';
 import * as readouts from './chat_readouts';
 

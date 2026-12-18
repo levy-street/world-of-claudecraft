@@ -11,7 +11,7 @@ import type { PlayerMotionDeps } from './player_motion';
 import { riftPlayerLift } from './rift/runs';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import { clearAfkOnMove } from './social/away';
+import { noteLocomotion } from './social/away';
 import { stepPassenger } from './transport_ferry';
 import type { Entity } from './types';
 import { advanceGliderMovement } from './world_quest_glider';
@@ -40,9 +40,8 @@ export function advanceExclusiveMovement(
     mv.turnRight ||
     mv.jump
   ) {
-    meta.lastActiveTick = ctx.tickCount;
-    // Deliberate locomotion clears AFK, but not Do Not Disturb.
-    clearAfkOnMove(ctx, meta, p);
+    // Deliberate locomotion: stamps the activity clocks, clears AFK (not DND).
+    noteLocomotion(ctx, meta, p);
   }
   // An encounter carrying the body in the air owns its pose (carried_body.ts).
   if (p.carriedBy !== undefined && advanceCarried(p, ctx.entities.get(p.carriedBy))) return true;

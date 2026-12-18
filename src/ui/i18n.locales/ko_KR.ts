@@ -4698,6 +4698,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '연결이 끊어졌습니다. 다시 연결하는 중...(시도 {attempt}/{maxAttempts}, {seconds}초 후 재시도)',
   'loading.reconnectingNow':
     '연결이 끊어졌습니다. 지금 다시 연결하는 중...(시도 {attempt}/{maxAttempts})',
+  'loading.idleLogoutTitle': '아직 계신가요?',
+  'loading.idleLogoutBody': '30분 동안 자리를 비우셨습니다. {seconds}초 후에 로그아웃됩니다.',
+  'loading.idleLogoutHint': '로그인 상태를 유지하려면 이동하세요.',
   'loading.slowConnection': '로딩이 평소보다 오래 걸리고 있습니다. 인터넷 연결을 확인하세요.',
   'loading.connectionRejected': '서버가 연결을 종료했습니다.',
   'loading.incompatibleWorldVersion':

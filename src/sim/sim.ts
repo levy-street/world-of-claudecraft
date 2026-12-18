@@ -71,6 +71,7 @@ import type { HostArmourAuthority } from './referral_armour';
 import type { ReferralCardsAction, ReferralCardsSnapshot } from './referral_contract';
 import { type ReferralRewardState, referralRewardState } from './referral_reward_state';
 import { applyReferralRewardState as applyReferralRewardStateImpl } from './referral_rewards';
+import { type AwayPlayerState, type AwayStatus, updateAutoAfk } from './social/away';
 import { loadQueueRewards, savedQueueRewards } from './social/queue_rewards';
 import * as treasureVaultMod from './treasure_vault';
 import type { CannonActionId, CannonPoint, VehicleSession } from './types';
@@ -1336,7 +1337,8 @@ export interface PlayerMeta
     HostArmourAuthority,
     lanceTrialMod.LancePlayerState,
     petCommands.PetOwnerRuntimeState,
-    CharacterVaultStorageState {
+    CharacterVaultStorageState,
+    AwayPlayerState {
   courier?: courierMod.CourierState;
   queueRewards?: CharacterState['queueRewards'];
   entityId: number;
@@ -1830,13 +1832,6 @@ export interface PlayerMeta
   // their reveal. Persisted (character_state.ts `buddies`); the ACTIVE buddy
   // stays a session-only entity field (Entity.buddyKey), like the mount.
   buddies: buddiesMod.BuddyCollection;
-}
-
-// Away-from-keyboard / do-not-disturb presence. `afk` still delivers whispers
-// (the sender just gets a heads-up); `dnd` withholds them.
-export interface AwayStatus {
-  mode: 'afk' | 'dnd';
-  message: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -5977,6 +5972,7 @@ export class Sim {
       const p = this.entities.get(meta.entityId);
       if (!p) continue;
       membershipMod.updateMembership(this.ctx, meta, p);
+      updateAutoAfk(this.ctx, meta, p);
       courierMod.updateCourier(this.ctx, meta, p);
       lap?.('p.courier');
       if (p.dead) worldQuestMod.updateWorldQuests(this.ctx, meta, p);

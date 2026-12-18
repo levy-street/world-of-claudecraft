@@ -6168,6 +6168,9 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'loading.reconnectingAttempt':
     '连接已断开。正在重新连接...（第 {attempt}/{maxAttempts} 次尝试，{seconds} 秒后重试）',
   'loading.reconnectingNow': '连接已断开，正在立即重新连接...（第 {attempt}/{maxAttempts} 次尝试）',
+  'loading.idleLogoutTitle': '你还在吗？',
+  'loading.idleLogoutBody': '你已离开 30 分钟。你将在 {seconds} 秒后被登出。',
+  'loading.idleLogoutHint': '移动角色以保持登录。',
   'loading.slowConnection': '加载时间比平时长。请检查您的网络连接。',
   'loading.connectionRejected': '服务器关闭了连接。',
   'loading.incompatibleWorldVersion': '游戏与服务器版本不兼容。请刷新或更新后重试。',

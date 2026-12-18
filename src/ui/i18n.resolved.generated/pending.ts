@@ -9,25 +9,85 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "es_ES": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "fr_FR": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "fr_CA": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "de_DE": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "nl_NL": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "pl_PL": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "id_ID": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "tr_TR": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "sv_SE": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "vi_VN": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ],
+  "da_DK": [
+    "loading.idleLogoutBody",
+    "loading.idleLogoutHint",
+    "loading.idleLogoutTitle"
+  ]
 };

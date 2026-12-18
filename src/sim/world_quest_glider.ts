@@ -18,7 +18,7 @@ import {
 } from './minigames/glider_flight';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import { clearAfkOnMove } from './social/away';
+import { noteLocomotion } from './social/away';
 import { type Entity, INTERACT_RANGE, type WorldQuestProgress } from './types';
 import { gliderCourseForCycle } from './world_quest_glider_generation';
 import { gliderCourseById } from './world_quest_glider_levels';
@@ -273,8 +273,8 @@ export function advanceGliderMovement(ctx: SimContext, player: Entity, meta: Pla
     input.surface ||
     (input.gliderPitch !== undefined && input.gliderPitch !== 0)
   ) {
-    meta.lastActiveTick = ctx.tickCount;
-    clearAfkOnMove(ctx, meta, player);
+    // Deliberate locomotion: stamps the activity clocks, clears AFK (not DND).
+    noteLocomotion(ctx, meta, player);
   }
 
   if (

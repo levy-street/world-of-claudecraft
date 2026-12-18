@@ -6546,6 +6546,9 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Соединение потеряно. Повторное подключение... (попытка {attempt}/{maxAttempts}, повтор через {seconds} с)',
   'loading.reconnectingNow':
     'Соединение потеряно. Повторное подключение сейчас... (попытка {attempt}/{maxAttempts})',
+  'loading.idleLogoutTitle': 'Вы ещё здесь?',
+  'loading.idleLogoutBody': 'Вы отсутствовали 30 минут. Вы выйдете из игры через {seconds} сек.',
+  'loading.idleLogoutHint': 'Двигайтесь, чтобы остаться в игре.',
   'loading.slowConnection':
     'Загрузка занимает больше времени, чем обычно. Проверьте подключение к интернету.',
   'loading.connectionRejected': 'Сервер закрыл соединение.',
