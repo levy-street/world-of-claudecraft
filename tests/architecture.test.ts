@@ -3393,6 +3393,7 @@ const UI_DOM_MODULES = [
   // in store_purchase_intent.ts: that ledger is a pure core whose determinism
   // scan is what lets a caller inject a minter and test it deterministically.
   'src/ui/purchase_intent_key.ts',
+  'src/ui/idle_logout_overlay.ts',
   'src/ui/reconnect_overlay.ts',
   // reliquary_window.ts joined the ledger with the HUD-tracker pin store: the
   // pinned page set persists per character in localStorage (the deeds_window

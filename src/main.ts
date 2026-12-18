@@ -572,6 +572,7 @@ import {
   prewarmIconCache,
 } from './ui/icon_prewarm';
 import { iconDataUrl } from './ui/icons';
+import { applyIdleLogoutNotice } from './ui/idle_logout_overlay';
 import { LoadingBackdropController } from './ui/loading_backdrop';
 import {
   noteLoadingProgress,
@@ -6743,6 +6744,11 @@ async function enterWorld(c: CharacterSummary, button?: HTMLButtonElement): Prom
     console.info('[entry-diag] connection restored');
     hideReconnectOverlay();
   };
+  world.onIdleLogout = (notice) =>
+    applyIdleLogoutNotice(notice, () => {
+      clearPlayMarker(); // an idle logout is not a resumable drop
+      location.reload();
+    });
 }
 
 // CLASS_DETAILS / SIGNATURE_ABILITIES live in a pure module so a Vitest guard

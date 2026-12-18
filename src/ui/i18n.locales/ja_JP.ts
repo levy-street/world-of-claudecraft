@@ -4733,6 +4733,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     'サーバーとの接続が切断されました。再接続しています...（試行 {attempt}/{maxAttempts}、{seconds}秒後に再試行）',
   'loading.reconnectingNow':
     'サーバーとの接続が切断されました。今すぐ再接続しています...（試行 {attempt}/{maxAttempts}）',
+  'loading.idleLogoutTitle': 'まだそこにいますか？',
+  'loading.idleLogoutBody': '30分間操作がありません。{seconds}秒後にログアウトされます。',
+  'loading.idleLogoutHint': 'ログインしたままにするには移動してください。',
   'loading.slowConnection':
     '読み込みに時間がかかっています。インターネット接続を確認してください。',
   'loading.connectionRejected': 'サーバーが接続を閉じました。',

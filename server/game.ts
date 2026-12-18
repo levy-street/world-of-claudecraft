@@ -330,6 +330,7 @@ import { GuildWeaponPurchases } from './guild_weapon_purchase';
 import { heavySelfMarkOnAccept, heavySelfMarkOnReceipt, isHeavySelfEvent } from './heavy_self';
 import { type HotbarLayoutState, HotbarLayoutStore, hotbarLayoutState } from './hotbar_layout';
 import { gameMetricsCounters, type WsDropCause } from './http/game_signals';
+import { sweepIdleLogouts } from './idle_logout';
 import { foldReceivedInputSeq } from './input_seq';
 import { buildSharedInterestCandidates } from './interest_candidates';
 import {
@@ -2546,6 +2547,7 @@ export class GameServer {
           }
           this.recordPerfCaptureCallback(ticksRun);
           this.expireLinkdeadSessions();
+          sweepIdleLogouts(this);
           this.storageRecoverySweep.run();
           // Anchor the achieved-rate meter to the wall clock (hrtime), never to
           // callback counts: late timer fires and the dt clamp are exactly the
@@ -9657,7 +9659,7 @@ export class GameServer {
     }
   }
 
-  private send(session: ClientSession, obj: unknown): void {
+  send(session: ClientSession, obj: unknown): void {
     this.sendRaw(session, JSON.stringify(obj));
   }
   private sendCommandOutcome(session: ClientSession, msg: ClientMessage, succeeded: boolean): void {

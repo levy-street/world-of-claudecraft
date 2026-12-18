@@ -6168,6 +6168,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'loading.reconnectingAttempt':
     '連線已中斷。正在重新連線...（第 {attempt}/{maxAttempts} 次嘗試，{seconds} 秒後重試）',
   'loading.reconnectingNow': '連線已中斷，正在重新連線...（第 {attempt}/{maxAttempts} 次嘗試）',
+  'loading.idleLogoutTitle': '你還在嗎？',
+  'loading.idleLogoutBody': '你已離開 30 分鐘。你將在 {seconds} 秒後被登出。',
+  'loading.idleLogoutHint': '移動角色以保持登入。',
   'loading.slowConnection': '載入時間比平常長。請檢查您的網路連線。',
   'loading.connectionRejected': '伺服器已關閉連線。',
   'loading.incompatibleWorldVersion': '遊戲與伺服器版本不相容。請重新整理或更新後再試一次。',
