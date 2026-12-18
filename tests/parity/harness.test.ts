@@ -246,9 +246,11 @@ describe('exclude lists are pinned and real (anti-loosening guard)', () => {
       'joinedAt',
       'known',
       'lastActiveTick',
+      'lastMoveTick',
       'lastWhisperFrom',
       'marketQuery',
       'moveInput',
+      'moveInputTick',
       'name',
       'openWorldQuestPuzzleId',
       'pendingSkinCatalog',
@@ -258,6 +260,8 @@ describe('exclude lists are pinned and real (anti-loosening guard)', () => {
       'skin',
       'skinCatalog',
       'talentMods',
+      'trackX',
+      'trackZ',
       'vaultWireRev',
       'wireRev',
       'worldQuestAreas',
@@ -278,7 +282,16 @@ describe('exclude lists are pinned and real (anti-loosening guard)', () => {
       'castConsumedEmpower', // set only while a cast that consumed an empower resolves
       'castRadiantResonance', // set only while Dawn's Embrace has reserved the proc
     ]);
-    const optionalMeta = new Set(['characterId', 'lastWhisperFrom', 'petAssistTargetId']);
+    const optionalMeta = new Set([
+      'characterId',
+      'lastWhisperFrom',
+      'petAssistTargetId',
+      // away.ts presence clocks: unset until the first tick (track*) or move.
+      'lastMoveTick',
+      'moveInputTick',
+      'trackX',
+      'trackZ',
+    ]);
     for (const k of ENTITY_EXCLUDE) {
       if (!optionalEntity.has(k)) expect(k in entity, `Entity.${k} missing (renamed?)`).toBe(true);
     }

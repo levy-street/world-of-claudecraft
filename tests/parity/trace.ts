@@ -265,6 +265,11 @@ export const META_EXCLUDE: ReadonlySet<string> = new Set([
   'moveInput', // input, not state
   'joinedAt', // session-only clock
   'lastActiveTick', // session-only
+  // Session-only presence clocks for auto-AFK and the idle logout (social/away.ts).
+  'lastMoveTick',
+  'moveInputTick',
+  'trackX',
+  'trackZ',
   'petAssistTargetId', // session-only; its effect is pinned by the sampled pet + event stream
   'craftThrottle', // inert since the Craft Cast System retired the shared throttle; session-only
   // Session-only sweep bookkeeping for the withered-then-ready correction
