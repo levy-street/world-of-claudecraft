@@ -1797,6 +1797,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
       // Keep the overlay's countdown honest: without this it keeps counting down
       // toward the ORIGINAL backoff delay (which can be tens of seconds at a high
       // attempt count) while the real retry now fires in under a second.
+      this.onIdleLogout?.({ phase: 'clear' }); // the server re-sends an open warning on resume
       this.onConnectionLost?.(this.reconnectAttempts, RECONNECT_MAX_ATTEMPTS, Date.now() + delayMs);
       return;
     }
@@ -1871,6 +1872,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
     // threw before the timer was set, reconnectAttempts would already be
     // incremented with no retry scheduled, no onDisconnect, and no fatal overlay,
     // permanently dead auto-reconnect for the rest of the session.
+    this.onIdleLogout?.({ phase: 'clear' }); // the server re-sends an open warning on resume
     this.onConnectionLost?.(this.reconnectAttempts, RECONNECT_MAX_ATTEMPTS, Date.now() + delayMs);
   }
 

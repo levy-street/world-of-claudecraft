@@ -12,7 +12,7 @@
 
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
-import { DT, type Entity } from '../types';
+import { DT, type Entity, type MoveInput } from '../types';
 
 /** Away-from-keyboard / do-not-disturb presence (`PlayerMeta.away`). `afk`
  *  still delivers whispers (the sender just gets a heads-up); `dnd` withholds
@@ -45,6 +45,20 @@ const NO_LONGER_AFK = 'You are no longer Away From Keyboard.';
 export function setAwayState(e: Entity, meta: PlayerMeta, away: AwayStatus | null): void {
   meta.away = away;
   e.afk = away?.mode === 'afk';
+}
+
+/** True while the player holds any walking control (move, strafe, turn, jump).
+ *  The one definition of "trying to move" for the activity clocks. */
+export function hasLocomotionInput(mv: MoveInput): boolean {
+  return (
+    mv.forward ||
+    mv.back ||
+    mv.strafeLeft ||
+    mv.strafeRight ||
+    mv.turnLeft ||
+    mv.turnRight ||
+    mv.jump
+  );
 }
 
 /** One tick of deliberate locomotion under the player's own input: stamps both

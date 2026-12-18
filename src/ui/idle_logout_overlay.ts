@@ -9,7 +9,7 @@
 // the logout itself); a tick each second repaints the remaining seconds.
 
 import type { IdleLogoutNotice } from '../net/idle_logout_wire';
-import { t } from './i18n';
+import { formatNumber, t } from './i18n';
 import { secondsUntilRetry } from './reconnect_status_core';
 
 const OVERLAY_ID = 'idle-logout-overlay';
@@ -35,7 +35,7 @@ export function showIdleLogoutOverlay(seconds: number): void {
   document.body.appendChild(el);
   const render = () => {
     body.textContent = t('loading.idleLogoutBody', {
-      seconds: secondsUntilRetry(deadlineMs, Date.now()),
+      seconds: formatNumber(secondsUntilRetry(deadlineMs, Date.now())),
     });
   };
   render();

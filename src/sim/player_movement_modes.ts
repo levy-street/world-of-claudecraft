@@ -11,7 +11,7 @@ import type { PlayerMotionDeps } from './player_motion';
 import { riftPlayerLift } from './rift/runs';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import { noteLocomotion } from './social/away';
+import { hasLocomotionInput, noteLocomotion } from './social/away';
 import { stepPassenger } from './transport_ferry';
 import type { Entity } from './types';
 import { advanceGliderMovement } from './world_quest_glider';
@@ -23,7 +23,12 @@ export function advanceExclusiveMovement(
   meta: PlayerMeta,
   motionDeps: PlayerMotionDeps,
 ): boolean {
-  if (meta.vehicle) return true;
+  // A seated cannon gunner aims with the movement keys: that is deliberate input too,
+  // so it stamps the activity clocks (the idle logout's countdown included).
+  if (meta.vehicle) {
+    if (hasLocomotionInput(meta.moveInput)) noteLocomotion(ctx, meta, p);
+    return true;
+  }
   if (advanceWispMazeMovement(ctx, p, meta)) return true;
   if (advanceGliderMovement(ctx, p, meta)) return true;
   // Strip the previous raised-tier lift before any movement integration.
@@ -31,15 +36,7 @@ export function advanceExclusiveMovement(
   const preLift = riftPlayerLift(ctx, p);
   if (preLift !== 0) p.pos.y -= preLift;
   const mv = meta.moveInput;
-  if (
-    mv.forward ||
-    mv.back ||
-    mv.strafeLeft ||
-    mv.strafeRight ||
-    mv.turnLeft ||
-    mv.turnRight ||
-    mv.jump
-  ) {
+  if (hasLocomotionInput(mv)) {
     // Deliberate locomotion: stamps the activity clocks, clears AFK (not DND).
     noteLocomotion(ctx, meta, p);
   }
