@@ -7,7 +7,7 @@
 //   rank    health and damage +10% (B), +25% (A), +40% (S); a solo S run is 20%
 //           weaker than that (1.40 x 0.8 = +12%)
 //   copper  half the descent copper, laddered by rank: C pays least, B 15% more,
-//           A 30% more, S at half (monster drops and banked floor copper)
+//           A 30% more; S monsters 45% more, S floor clears at half (+40%)
 //   party   each member past the first: +50% health and +10% damage
 //   depth   +3% health and damage per floor below the first, and +5% per
 //           former level step (one per 4 floors, one per 3 Endless floors),
@@ -33,8 +33,8 @@ export const RIFT_DESCENT_SCALING = {
   soloRankPct: { C: 0, B: 0.1, A: 0.25, S: 0.12 } as Readonly<Record<RiftTier, number>>,
   /** Monster copper per rank, on top of the descent's own copper multiplier.
    *  Monster copper does not otherwise depend on the rank, so the ladder sits here:
-   *  C 0.5, B 15% above C, A 30% above C, S 0.5. */
-  mobCopperMult: { C: 0.5, B: 0.575, A: 0.65, S: 0.5 } as Readonly<Record<RiftTier, number>>,
+   *  C 0.5, B 15% above C, A 30% above C, S 45% above C. */
+  mobCopperMult: { C: 0.5, B: 0.575, A: 0.65, S: 0.725 } as Readonly<Record<RiftTier, number>>,
   /** Banked floor copper per rank. It already scales with the rank's base level
    *  (C 20, B 22, A 25, S 28), so these land B at 15% and A at 30% above C
    *  (B 0.5 x 1.15 x 20/22, A 0.5 x 1.3 x 20/25) and keep S at half. */
