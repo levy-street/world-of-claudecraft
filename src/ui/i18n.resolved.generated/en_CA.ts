@@ -27504,7 +27504,7 @@ export const en_CA: EnTranslations = {
       },
       "q_farm_intro": {
         "title": "First Furrow",
-        "text": "Take this hoe and a pinch of vale wheat seed, {playerName}. Sow the seed in one of the beds beside me, then go about your business. Come back whenever you like and bring the crop in; I will be here.",
+        "text": "Take this hoe and a pinch of vale wheat seed, {playerName}. Stand by one of the beds beside me and press Interact (F by default) to sow the seed, then go about your business. Come back whenever you like and bring the crop in; I will be here.",
         "completion": "There, your first crop in your own hands. It keeps growing while you are away, and it never spoils. Your Harvest Journal (Shift+K, or the Farming row of your Professions window) lists every planted bed and its timer. Come back for seed whenever the beds call you, {playerName}.",
         "objectives": {
           "0": {
