@@ -11,6 +11,7 @@
 // mob_desperate_heal / mob_warcry / delves / sloomtooth_drowned /
 // summon_threat_seed), the resetNythraxisEncounter precedent.
 import { isLockedOut, isSilenced } from '../combat/cc';
+import { riftDescentKitCount } from '../content/rift/descent_affixes';
 import { isRiftPos, MOBS } from '../data';
 import { onBossAddsSummonedForDeeds } from '../deeds';
 import { descentEnemyLevel, isDescentRun, stageDescentMob } from '../delves/descent_mob';
@@ -55,6 +56,10 @@ export function updateBossMechanics(ctx: SimContext, mob: Entity): void {
   // Inert for every non-rift mob (no riftMechanicLimit on the entity).
   if (tmpl.summonAdds && !riftMechanicSuppressed(mob, 'summonAdds')) {
     const thresholds = tmpl.summonAdds.atHpPct;
+    // A Rift Descent sizes each wave to its party (1 add solo; descent_affixes.ts).
+    const addCount = mob.riftDescentParty
+      ? riftDescentKitCount(mob.riftDescentParty, tmpl.summonAdds.count)
+      : tmpl.summonAdds.count;
     while (mob.firedSummons < thresholds.length && hpFrac <= thresholds[mob.firedSummons]) {
       mob.firedSummons++;
       if (tmpl.yells?.summon) emitMobYell(ctx, mob, tmpl.yells.summon, tmpl.battleYells?.range);
@@ -62,10 +67,10 @@ export function updateBossMechanics(ctx: SimContext, mob: Entity): void {
       if (
         run &&
         findDelveObject(ctx, run, 'cracked_grave') &&
-        ctx.startDelveRaiseDeadChannel(run, mob, tmpl.summonAdds.mobId, tmpl.summonAdds.count)
+        ctx.startDelveRaiseDeadChannel(run, mob, tmpl.summonAdds.mobId, addCount)
       )
         continue;
-      spawnBossAdds(ctx, mob, tmpl.summonAdds.mobId, tmpl.summonAdds.count);
+      spawnBossAdds(ctx, mob, tmpl.summonAdds.mobId, addCount);
     }
   }
   // Delve bosses enrage on Heroic only (PRD delves.md §7.4: "Heroic: optional

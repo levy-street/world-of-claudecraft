@@ -21,6 +21,7 @@
 
 import { isDisarmed } from '../combat/cc';
 import { applyThornsReaction } from '../combat/thorns_charge';
+import { riftDescentKitShare } from '../content/rift/descent_affixes';
 import { MOBS } from '../data';
 import * as deedsMod from '../deeds';
 import { nythraxisGravebreakerOnMobSwing } from '../encounters/nythraxis';
@@ -491,7 +492,10 @@ export function runMobSwingAffixes(
       kind: 'heal_absorb',
       remaining: ha.duration,
       duration: ha.duration,
-      value: ha.amount,
+      // A Rift Descent's blight shrinks with its party (200 of 600 solo).
+      value: mob.riftDescentParty
+        ? Math.round(ha.amount * riftDescentKitShare(mob.riftDescentParty))
+        : ha.amount,
       sourceId: mob.id,
       school: (ha.school as Aura['school']) ?? 'shadow',
     });

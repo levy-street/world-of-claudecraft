@@ -28,6 +28,23 @@ export const RIFT_DESCENT_TUNING = {
   floorCopperSpread: 0.2,
 };
 
+/**
+ * How much of a rift boss's group kit a Rift Descent party faces. The kits are
+ * built for five players sharing them; a descent is often one. Each add wave
+ * brings 1 add solo and 1 more for every 2 further members, never more than the
+ * template's own count, and a heal-absorbing debuff (Necrotic Blight) shrinks by
+ * the same share (200 of 600 solo, the full 600 at five).
+ */
+export function riftDescentKitCount(partySize: number, fullCount: number): number {
+  const extra = Math.max(0, Math.floor(partySize) - 1);
+  return Math.max(1, Math.min(fullCount, 1 + Math.floor(extra / 2)));
+}
+
+/** The share of a full kit (3 adds a wave) a party of this size faces, 1/3 to 1. */
+export function riftDescentKitShare(partySize: number): number {
+  return riftDescentKitCount(partySize, 3) / 3;
+}
+
 export interface RiftDescentAffixDef {
   id: string;
   /** English name and one-line rule, for chat lines and the tracker. */

@@ -136,7 +136,8 @@ export function joinRiftDescent(ctx: SimContext, inst: RiftInstance, pid: number
       type: 'log',
       text:
         `A Rift Descent: this rift is yours alone and no race is run. ` +
-        `Candles: ${inst.candles[pid]}. Awake: ${awake.join(', ') || 'nothing yet'}.`,
+        (riftCandlesLit(inst) ? `Candles: ${inst.candles[pid]}. ` : '') +
+        `Awake: ${awake.join(', ') || 'nothing yet'}.`,
       color: '#f9a',
       pid,
     });
@@ -155,7 +156,15 @@ export function joinRiftDescent(ctx: SimContext, inst: RiftInstance, pid: number
 /** True when `pid` belongs to this Rift Descent and has no Candle left: they
  * may not step back in (rift/runs.ts enterRift denies them). */
 export function riftDescentCandlesOut(inst: RiftInstance, pid: number): boolean {
-  return inst.mode === 'descent' && inst.boons[pid] !== undefined && (inst.candles[pid] ?? 0) <= 0;
+  return riftCandlesLit(inst) && inst.boons[pid] !== undefined && (inst.candles[pid] ?? 0) <= 0;
+}
+
+/** Candles only burn once a Rift Descent goes Endless. Its first floors play as a
+ * normal rift: a death goes to the graveyard and the player walks back in. The
+ * count is still kept (Votives may add to it), so Endless starts with it. A Daily
+ * Rift is a scored board, so its Candles burn from the first floor as before. */
+export function riftCandlesLit(inst: RiftInstance): boolean {
+  return inst.mode === 'descent' && (inst.endless !== null || inst.daily !== null);
 }
 
 /**
@@ -251,7 +260,8 @@ export function releaseSpiritInRiftDescent(ctx: SimContext, pid: number): boolea
       break;
     }
   }
-  if (!inst) return false;
+  // Before Endless a death is a normal rift death: the graveyard, then walk back in.
+  if (!inst || !riftCandlesLit(inst)) return false;
   const have = inst.candles[pid] ?? 0;
   const everyone = members(ctx, inst);
   if (have <= 0) {
@@ -328,6 +338,7 @@ export function riftDescentView(
   const planned = Math.min(RIFT_DESCENT_TUNING.maxAffixes, RIFT_DESCENT_AFFIX_IDS.length);
   return {
     candles: inst.candles[pid] ?? 0,
+    candlesLit: riftCandlesLit(inst),
     party: members(ctx, inst)
       .filter((member) => member !== pid)
       .map((member) => ({ playerId: member, candles: inst.candles[member] ?? 0 })),
@@ -404,7 +415,9 @@ export function startRiftEndless(ctx: SimContext, inst: RiftInstance): boolean {
   for (const pid of members(ctx, inst)) {
     ctx.emit({
       type: 'log',
-      text: 'The rift does not end here. A way down tears open beside the egress.',
+      text:
+        `The rift does not end here. A way down tears open beside the egress. ` +
+        `Your Candles are lit (${inst.candles[pid] ?? 0}): from here, a death spends one.`,
       color: '#d9c7ff',
       pid,
     });

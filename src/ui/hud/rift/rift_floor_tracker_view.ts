@@ -40,6 +40,8 @@ export interface RiftFloorTrackerModel {
   /** A Rift Descent's Candles, Votive count and awake affix ids; null on a race run. */
   descent: {
     candles: number;
+    /** Candles burn (Endless or a Daily); false hides them on a normal-rift stretch. */
+    candlesLit: boolean;
     votives: number;
     affixes: string[];
     /** Endless floor and Abyssal Pressure stacks; null before a yes to Endless. */
@@ -80,6 +82,7 @@ export function riftFloorTrackerModel(
     descent: floor.descent
       ? {
           candles: floor.descent.candles,
+          candlesLit: floor.descent.candlesLit ?? true,
           votives: floor.descent.votives.length,
           affixes: [...floor.descent.affixes],
           endless: floor.descent.endless ?? null,

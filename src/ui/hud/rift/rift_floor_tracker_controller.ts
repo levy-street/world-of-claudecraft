@@ -205,7 +205,10 @@ export class RiftFloorTrackerController {
       '\u0001',
     );
     return (
-      `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="candles" tabindex="0">${esc(t('delveUi.descent.candles', { count: num(descent.candles) }))}</span></div>` +
+      // Candles only burn in Endless; before it the run is a normal rift.
+      (descent.candlesLit
+        ? `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="candles" tabindex="0">${esc(t('delveUi.descent.candles', { count: num(descent.candles) }))}</span></div>`
+        : '') +
       `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="votives" tabindex="0">${esc(t('hudChrome.riftTracker.votives', { count: num(descent.votives) }))}</span></div>` +
       (names
         ? `<div class="rt-obj ui-meta"><span class="rt-tip" data-tip="awake" tabindex="0">${esc(before.trimEnd())}</span> ${names}${esc(after)}</div>`

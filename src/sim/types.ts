@@ -8524,6 +8524,9 @@ export interface Entity extends ClientMirroredEntityFields {
   riftExitAsked?: boolean;
   // The same, for a Rift Descent floor's entry beacon (its other way out).
   riftBeaconAsked?: boolean;
+  // A Rift Descent enemy's party size at spawn (rift/rift_descent_scaling.ts): boss
+  // add waves and heal-absorbing debuffs scale to it (content/rift/descent_affixes.ts).
+  riftDescentParty?: number;
   // A hard control this mob is CASTING inside a Buried Hoard instead of landing
   // it instantly (src/sim/rift/hoard_control_casts.ts). Sim-only, never wired:
   // the cast bar itself rides castingAbility / castRemaining.

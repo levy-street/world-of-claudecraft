@@ -85,6 +85,9 @@ export interface DescentEndlessBoardPage {
 /** A Rift Descent as the HUD sees it (rift/rift_descent.ts riftDescentView). */
 export interface RiftDescentView {
   candles: number;
+  /** False on a descent's own floors, where a death is a normal rift death; Candles
+   *  burn once it goes Endless (and from the start of a Daily). Absent reads true. */
+  candlesLit?: boolean;
   party: { playerId: number; candles: number }[];
   votives: string[];
   resonance: DelveVow[];

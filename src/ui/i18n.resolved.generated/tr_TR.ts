@@ -2290,7 +2290,7 @@ export const tr_TR: EnTranslations = {
         "rd_relentless": "Relentless"
       },
       "candlesTipTitle": "Candles",
-      "candlesTip": "A Candle brings you back at the floor entrance with half your health after you die. You start with 1 and can hold up to 2. With none left, your next death ends your run.",
+      "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
       "votivesTipTitle": "Votives",
       "votivesTip": "Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.",
       "awakeTipTitle": "Awake affixes",
