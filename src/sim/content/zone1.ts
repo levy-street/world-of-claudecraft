@@ -1100,7 +1100,7 @@ export const ZONE1_QUESTS: Record<string, QuestDef> = {
     name: 'First Furrow',
     giverNpcId: 'farmer_jessica',
     turnInNpcId: 'farmer_jessica',
-    text: 'Take this hoe and a pinch of vale wheat seed, $N. Sow the seed in one of the beds beside me, then go about your business. Come back whenever you like and bring the crop in; I will be here.',
+    text: 'Take this hoe and a pinch of vale wheat seed, $N. Stand by one of the beds beside me and press Interact (F by default) to sow the seed, then go about your business. Come back whenever you like and bring the crop in; I will be here.',
     // The two teaching sentences are pinned VERBATIM by
     // tests/farm_intro_quest_content.test.ts (the D20 magic sentence and the
     // Harvest Journal pointer, the same two Jessica's greeting carries).
