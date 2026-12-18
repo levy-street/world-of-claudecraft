@@ -201,8 +201,10 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // delve_shrine_choose to both sets (sent by ClientWorld, routed in game.ts to
 // server/delve_commands.ts): 276/290. The rift portal's Standard-or-Descent answer
 // adds enter_rift (ClientWorld.enterRiftPortal, dispatched to Sim.enterRiftPortal): 277/291.
-const EXPECTED_SEND_COUNT = 277;
-const EXPECTED_DISPATCH_COUNT = 291;
+// Endless's endless_accept and the Rift Descent exit's leave_rift (both sent by
+// ClientWorld and dispatched in game.ts): 279/293.
+const EXPECTED_SEND_COUNT = 279;
+const EXPECTED_DISPATCH_COUNT = 293;
 const EXPECTED_DISPATCH_ONLY_COUNT = 14;
 
 // The chat sub-channel routing switch (server/game.ts `switch

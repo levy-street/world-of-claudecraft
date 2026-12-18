@@ -1047,9 +1047,12 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // delveShrineChoose (methods): 476/142/334. The board's Standard or Descent
     // pick (enterDelveWithMode, a method) makes it 477/142/335, and the rift
     // portal's Standard-or-Descent answer (enterRiftPortal, a method) 478/142/336.
-    expect(IWORLD_MEMBERS.length).toBe(478);
+    // The Daily and Endless boards (descentDailyLeaderboard, descentEndlessLeaderboard),
+    // the Endless yes (descentEndlessAccept) and the Rift Descent exit's leaveRift,
+    // all methods: 482/142/340.
+    expect(IWORLD_MEMBERS.length).toBe(482);
     expect(DATA_MEMBERS.length).toBe(142);
-    expect(METHOD_MEMBERS.length).toBe(336);
+    expect(METHOD_MEMBERS.length).toBe(340);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -2937,8 +2940,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), and the
     // roguelike descent's two data members and three methods.
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(478);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(478);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(482);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(482);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);
