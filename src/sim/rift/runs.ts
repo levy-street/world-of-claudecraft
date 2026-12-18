@@ -796,7 +796,11 @@ export function enterRift(
         candidate.vault?.attemptId === portal.vaultAttemptId
       : eventId !== null
         ? candidate.eventId === eventId
-        : candidate.eventId === null && candidate.seed === seed >>> 0;
+        : candidate.eventId === null &&
+          // A Rift Descent rolled its own seed, so a dev portal's run is found by portal.
+          (candidate.mode === 'descent'
+            ? portal != null && candidate.portalId === portal.id
+            : candidate.seed === seed >>> 0);
   // Death rules (2026-07-21 S-raid playtest): a dead player (ghost) may enter
   // ONLY a run they are already a member of, and only while that run has no
   // mob in combat. That kills the die-and-run-back zerg (a ghost can never
@@ -830,6 +834,48 @@ export function enterRift(
   const liveMatch = (candidate: RiftInstance): boolean =>
     candidate.partyKey !== null && candidate.outcome === 'active' && matchesEvent(candidate);
 
+  // Standard or Descent: a living entrant with no run of their party's to join
+  // is asked first (the HUD answers through enterRiftPortal with a mode). A run
+  // the entrant or a party member already holds is joined as it is. Every open
+  // portal but a vault asks, a /dev-spawned one (no event) included; a decided
+  // event's portal skips the question so its denial below speaks instead.
+  const openEvent =
+    eventId === null ||
+    ctx.riftEvents.some(
+      (candidate) =>
+        candidate.eventId === eventId &&
+        candidate.status !== 'cleared' &&
+        candidate.status !== 'collapsed',
+    );
+  if (
+    mode === undefined &&
+    portal &&
+    portal.vaultOwnerPid === undefined &&
+    !deadEntry &&
+    openEvent &&
+    ctx.cfg.riftRunChoice
+  ) {
+    const partyPids = ctx.partyOf(r.meta.entityId)?.members ?? [];
+    const joinable = ctx.riftInstances.some(
+      (candidate) =>
+        liveMatch(candidate) &&
+        (candidate.partyKey === key ||
+          candidate.memberIds.has(r.meta.entityId) ||
+          partyPids.some((member) => candidate.memberIds.has(member))),
+    );
+    if (!joinable) {
+      if (ctx.time >= (r.e.riftPromptAt ?? -Infinity) + RIFT_PROMPT_COOLDOWN) {
+        r.e.riftPromptAt = ctx.time;
+        ctx.emit({
+          type: 'riftEntryPrompt',
+          pid: r.meta.entityId,
+          portalId: portal.id,
+          tier: portal.riftTier ?? null,
+        });
+      }
+      return;
+    }
+  }
   if (eventId !== null && !deadEntry) {
     // A resolved event denies every LIVING entrant outright, no exemption. A
     // COLLAPSED event's portal is always gone by the time this runs (dropped
@@ -847,31 +893,6 @@ export function enterRift(
         ctx.error(r.meta.entityId, `This rift has already been cleared by ${winner}.`);
       }
       return;
-    }
-    // Standard or Descent: a living entrant with no run of their party's to join
-    // is asked first (the HUD answers through enterRiftPortal with a mode). A
-    // run the entrant or a party member already holds is joined as it is.
-    if (mode === undefined && portal && ctx.cfg.riftRunChoice) {
-      const partyPids = ctx.partyOf(r.meta.entityId)?.members ?? [];
-      const joinable = ctx.riftInstances.some(
-        (candidate) =>
-          liveMatch(candidate) &&
-          (candidate.partyKey === key ||
-            candidate.memberIds.has(r.meta.entityId) ||
-            partyPids.some((member) => candidate.memberIds.has(member))),
-      );
-      if (!joinable) {
-        if (ctx.time >= (r.e.riftPromptAt ?? -Infinity) + RIFT_PROMPT_COOLDOWN) {
-          r.e.riftPromptAt = ctx.time;
-          ctx.emit({
-            type: 'riftEntryPrompt',
-            pid: r.meta.entityId,
-            portalId: portal.id,
-            tier: portal.riftTier ?? null,
-          });
-        }
-        return;
-      }
     }
     // The Daily Rift is solo: every row on its board is one player against the seed.
     if (mode === 'daily' && (ctx.partyOf(r.meta.entityId)?.members.length ?? 1) > 1) {
@@ -1016,12 +1037,13 @@ export function enterRift(
         ? null
         : (ctx.riftEvents.find((candidate) => candidate.eventId === eventId)?.upgrade ?? null);
     inst.seed = seed >>> 0;
-    // A Rift Descent (natural portals only: matching a dev run is by seed) takes
-    // a seed of the party's own and no event manifest, whose floors are
-    // authored for the shared seed. It never enters the race (completeRiftClear).
+    // A Rift Descent takes a seed of the party's own and no event manifest, whose
+    // floors are authored for the shared seed. It never enters the race
+    // (completeRiftClear). Any portal but a vault's offers it, a /dev-spawned one
+    // included (matchesEvent finds that run again by its portal).
     inst.mode =
       (mode === 'descent' || mode === 'daily') &&
-      eventId !== null &&
+      (eventId !== null || portal != null) &&
       portal?.vaultOwnerPid === undefined
         ? 'descent'
         : 'standard';
