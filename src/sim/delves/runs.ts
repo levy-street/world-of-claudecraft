@@ -49,12 +49,7 @@ import {
 } from '../delve_layout';
 import { isLitanyModuleId, litanyModuleGeometry } from '../delve_litany_layout';
 import { dailyDelveBoardId, descentDailySeed } from '../descent_daily';
-import {
-  applyEndlessScaling,
-  descentCopperMult,
-  descentTierCopperMult,
-  setAbyssalPressure,
-} from '../endless_descent';
+import { applyEndlessScaling, descentTierCopperMult, setAbyssalPressure } from '../endless_descent';
 import { createGroundObject, createMob, recalcPlayerStats } from '../entity';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
 import { restorePetFromDelveStash } from '../pet/pet_commands';
@@ -101,6 +96,7 @@ import {
   settleDescentForPlayer,
   sweepStaleDelveBoons,
 } from './descent';
+import { descentEnemyLevel, isDescentRun, stageDescentMob } from './descent_mob';
 import {
   clearDrownedLitanyBossState,
   initDrownedLitanyBossState,
@@ -706,16 +702,17 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     const mob = createMob(
       ctx.nextId++,
       template,
-      Math.min(MAX_LEVEL, template.minLevel + levelBonus),
+      isDescentRun(run)
+        ? descentEnemyLevel(run)
+        : Math.min(MAX_LEVEL, template.minLevel + levelBonus),
       ctx.groundPos(run.origin.x + x, run.origin.z + zBase + z),
     );
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;
-    applyDelveFloorScaling(mob, scalePct);
-    if (floor?.endless) applyEndlessScaling(mob, floor.endless);
-    if (run.mode === 'descent') {
-      mob.copperMult = descentCopperMult(floor?.endless, run.tierId);
-      mob.descentFloor = run.floorIndex + 1;
+    if (isDescentRun(run)) stageDescentMob(mob, run, floor);
+    else {
+      applyDelveFloorScaling(mob, scalePct);
+      if (floor?.endless) applyEndlessScaling(mob, floor.endless);
     }
     if (run.affixes.includes('belligerent_dead') && mobId === 'grave_silt_bulwark') {
       mob.maxHp = Math.round(mob.maxHp * 1.1);
@@ -1601,15 +1598,14 @@ export function tickDelveRestlessGraves(ctx: SimContext, run: DelveRun): void {
     const mob = createMob(
       ctx.nextId++,
       template,
-      Math.min(MAX_LEVEL, template.minLevel + (run.levelLift ?? 0)),
+      isDescentRun(run)
+        ? descentEnemyLevel(run)
+        : Math.min(MAX_LEVEL, template.minLevel + (run.levelLift ?? 0)),
       ctx.groundPos(spawn.x, spawn.z),
     );
     mob.facing = Math.PI;
     mob.affixSpawned = true;
-    if (run.mode === 'descent') {
-      mob.copperMult = descentCopperMult(run.floors[run.floorIndex]?.endless, run.tierId);
-      mob.descentFloor = run.floorIndex + 1;
-    }
+    stageDescentMob(mob, run, run.floors[run.floorIndex] ?? null);
     ctx.addEntity(mob);
     run.mobIds.push(mob.id);
   }

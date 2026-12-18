@@ -1572,6 +1572,8 @@ export function handleDeath(
   ctx.clearNonPlayerStatAuras(e);
   // Death cannot shed persistent death penalties or encounter-owned unbreakable
   // control. The encounter script remains responsible for releasing its markers.
+  // Wildfire Wax spreads the DoTs a mob died with; death sheds them just below.
+  const dyingDots = e.kind === 'mob' ? e.auras.filter((a) => a.kind === 'dot') : [];
   e.auras = aurasSurvivingDeath(e.auras);
   e.ccDr.clear();
   stopChannelVisual(ctx, e);
@@ -1934,7 +1936,7 @@ export function handleDeath(
       const bonus = GROUP_XP_BONUS[Math.min(eligible.length, GROUP_XP_BONUS.length) - 1];
 
       meta.counters.kills++;
-      onVotiveKill(ctx, killer ?? creditEntity, e);
+      onVotiveKill(ctx, killer ?? creditEntity, e, dyingDots);
       if (creditEntity.targetId === e.id) creditEntity.autoAttack = false;
       if (!creditEntity.dead) {
         const killMods = ctx.playerMods(meta).global;

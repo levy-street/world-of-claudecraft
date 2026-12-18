@@ -1676,6 +1676,7 @@ export const en = {
       next: 'Next: {kind}',
       pathAria: 'Descent map: floor {current} of {total}',
       depth: 'Enemies here: +{levels} levels, +{pct} health and damage',
+      depthStats: 'Enemies here: level {level}, +{pct} health and damage',
       affixesPending: 'Affixes still to wake: {count}',
       candles: 'Candles: {count}',
       candlesAlly: '{name}: {count} Candles',
@@ -1757,7 +1758,9 @@ export const en = {
         dodgeHealPct: 'Dodging or parrying heals {v} of your maximum health',
         dodgePerSpeed: '{v} dodge chance (from {n} movement speed)',
         dotSpread:
-          'When an enemy dies, your damage over time spreads at full duration to {v} nearby enemies',
+          'When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards',
+        dotSpreadBoost:
+          'When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage',
         drift: '{v} cast-while-moving charges',
         echoChance: '{v} chance for a hit to echo for half its damage',
         eliteBanePct: '{v} more damage to elites and bosses',
@@ -1837,7 +1840,7 @@ export const en = {
         wardResCut: 'You take {v} less damage ({n} Ward Resonances)',
         wayfarer: 'Every 100 yards travelled restores {v} of your health and mana',
         wheel: '{v} cards in every offer are tier A or better',
-        wickstorm: 'Every 4th cast deals {v} more damage',
+        wickstorm: 'Every 3rd cast deals {v} more damage, and its damage over time effect keeps it',
         windWard: 'Being hit shakes off slows and roots, once every {v} sec',
       },
       luckTip:
@@ -1995,6 +1998,18 @@ export const en = {
           name: 'Pitch Wick',
           desc: 'Your damage over time effects deal 8% more damage.',
         },
+        vot_slow_burn: {
+          name: 'Slow Burn',
+          desc: 'Your damage over time effects deal 10% more damage.',
+        },
+        vot_seething_tallow: {
+          name: 'Seething Tallow',
+          desc: 'Your damage over time effects deal 25% more damage.',
+        },
+        vot_everburning_pitch: {
+          name: 'Everburning Pitch',
+          desc: 'Your damage over time effects deal 50% more damage.',
+        },
         vot_quickmatch: {
           name: 'Quickmatch',
           desc: 'Your auto-attacks are 5% faster.',
@@ -2041,7 +2056,7 @@ export const en = {
         },
         vot_wildfire_wax: {
           name: 'Wildfire Wax',
-          desc: 'When an enemy dies with your damage over time effects on it, the effects jump to the nearest enemy within 8 yards at full duration. More copies reach one more enemy each.',
+          desc: 'When an enemy dies with your damage over time effects on it, all of them spread at full duration to every enemy within 8 yards, refreshing any already there. Each extra copy adds 4 yards and makes the spread effects deal 10% more damage.',
         },
         vot_packfire: {
           name: 'Packfire',
@@ -2149,7 +2164,7 @@ export const en = {
         },
         vot_wickstorm: {
           name: 'Wickstorm',
-          desc: 'Every 3rd ability or spell you cast deals double damage.',
+          desc: 'Every 3rd ability or spell you cast deals double damage, and a damage over time effect it applies keeps the bonus for its whole duration. Each extra copy adds another 100%.',
         },
         vot_waxen_hide: {
           name: 'Waxen Hide',

@@ -97,6 +97,7 @@ export class DelveTrackerController {
       run.affixesPending,
       run.levelBonus,
       run.scalePct,
+      run.enemyLevel,
       run.floorCount,
       run.endlessFloor,
       run.pressure,

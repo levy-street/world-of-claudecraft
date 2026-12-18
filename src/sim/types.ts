@@ -796,6 +796,11 @@ export interface Aura {
   // Permanent auras do not age out. Death cleanup still removes them normally.
   permanent?: boolean;
   value: number; // dot/hot: per tick; slow/haste/speed: multiplier; absorb: remaining; buffs: amount
+  // Descent Votives (delves/votive_effects.ts): a DoT's own tick multiplier
+  // (Wickstorm on the armed cast, Wildfire Wax on a spread copy), and whether
+  // this DoT is a Wildfire Wax copy (copies never take Wickstorm).
+  votiveDmgMult?: number;
+  votiveSpread?: boolean;
   value2?: number; // imbue: judgement min; Greater Invisibility: aftereffect DR
   value3?: number; // imbue: judgement max; Greater Invisibility: aftereffect duration
   tickInterval?: number;

@@ -352,9 +352,11 @@ export function descentTrackerView(
     pathAria: t('delveUi.descent.pathAria', { current: num(current), total: num(total) }),
     nextLine: nextKind ? t('delveUi.descent.next', { kind: floorKindLabel(nextKind) }) : null,
     depthLine:
-      run.levelBonus > 0 || run.scalePct > 0
-        ? t('delveUi.descent.depth', { levels: num(run.levelBonus), pct })
-        : null,
+      run.enemyLevel != null
+        ? t('delveUi.descent.depthStats', { level: num(run.enemyLevel), pct })
+        : run.levelBonus > 0 || run.scalePct > 0
+          ? t('delveUi.descent.depth', { levels: num(run.levelBonus), pct })
+          : null,
     candlesLine: t('delveUi.descent.candles', { count: num(run.candles) }),
     luckLine: t(
       (run.luck ?? 1) >= VOTIVE_RARITY.luckCap

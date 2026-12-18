@@ -105,6 +105,7 @@ import {
   startRiftEndless,
   syncRiftDescentAffixes,
 } from './rift_descent';
+import { riftDescentLevel, riftDescentTuning, stageRiftDescentMob } from './rift_descent_scaling';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
 import type { RiftInstance, RiftRoller } from './types';
@@ -457,7 +458,11 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   const rank = riftRankForBaseLevel(inst.baseLevel);
   // Vault rarity sets a fixed solo or five-player budget.
   // Ordinary rift tuning passes through unchanged.
-  const tuning = vaultScaledTuning(riftRankTuningFor(inst.baseLevel), inst.vault);
+  // A Rift Descent ignores the five-player rank tables (rift_descent_scaling.ts).
+  const descent = inst.mode === 'descent';
+  const tuning = descent
+    ? riftDescentTuning()
+    : vaultScaledTuning(riftRankTuningFor(inst.baseLevel), inst.vault);
   for (const spawn of floor.spawns) {
     const template = MOBS[spawn.templateId];
     if (!template) continue;
@@ -465,7 +470,11 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
     const mob = createMob(
       ctx.nextId++,
       riftRankTemplate(template, tuning, role),
-      inst.vault ? Math.min(spawn.level, inst.vault.level) : spawn.level,
+      descent
+        ? riftDescentLevel(ctx, inst, spawn.level)
+        : inst.vault
+          ? Math.min(spawn.level, inst.vault.level)
+          : spawn.level,
       ctx.groundPos(origin.x + spawn.x, origin.z + spawn.z),
     );
     if (spawn.name) mob.name = spawn.name;
@@ -498,6 +507,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
     mob.scale = (spawn.scale ?? mob.scale) * ctx.rng.range(0.92, 1.12);
     // A Rift Descent's awake affixes stamp on top of the rank (draws no rng).
     if (inst.mode === 'descent') {
+      stageRiftDescentMob(mob, inst);
       applyRiftDescentAffixes(mob, inst.affixes, !!(spawn.boss || spawn.miniboss));
       // Endless: each floor past the finale hits harder (endless_descent.ts).
       if (inst.endless) applyEndlessScaling(mob, inst.endless);

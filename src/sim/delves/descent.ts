@@ -45,6 +45,12 @@ import type {
   Entity,
 } from '../types';
 import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
+import {
+  DESCENT_LEVEL_STEP,
+  descentEnemyLevel,
+  descentLevelSteps,
+  isDescentRun,
+} from './descent_mob';
 import { delveActiveAffixCount } from './floor_plan';
 import {
   bestTier,
@@ -820,6 +826,7 @@ export type DescentWire = Pick<
   | 'pressure'
   | 'levelBonus'
   | 'scalePct'
+  | 'enemyLevel'
   | 'eliteMobId'
   | 'affixesPending'
   | 'candles'
@@ -851,9 +858,18 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     floorKinds: run.floors.map((f) => f.kind),
     endlessFloor: floor?.endless ?? null,
     pressure: floor?.endless ? abyssalPressureStacks(floor.endless) : 0,
-    // The level lift (a descent scaled to its opener's level) counts as depth.
-    levelBonus: (floor?.levelBonus ?? 0) + (run.levelLift ?? 0),
-    scalePct: floor?.scalePct ?? 0,
+    // A descent holds enemies at the opener's level and turns its level steps
+    // into health and damage (descent_mob.ts); a Standard run keeps levels.
+    levelBonus: isDescentRun(run) ? 0 : (floor?.levelBonus ?? 0) + (run.levelLift ?? 0),
+    scalePct: isDescentRun(run)
+      ? Math.round(
+          ((1 + DESCENT_LEVEL_STEP.pct * descentLevelSteps(run, floor)) *
+            (1 + (floor?.scalePct ?? 0)) -
+            1) *
+            1000,
+        ) / 1000
+      : (floor?.scalePct ?? 0),
+    enemyLevel: isDescentRun(run) ? descentEnemyLevel(run) : null,
     eliteMobId: eliteFloor?.eliteMobId ?? null,
     affixesPending: Math.max(0, run.affixPlan.length - run.affixes.length),
     candles: run.candles[pid] ?? 0,

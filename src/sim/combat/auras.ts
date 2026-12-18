@@ -383,7 +383,7 @@ export function updateAuras(ctx: SimContext, e: Entity): void {
           tickHexOfViolence(ctx, e, a);
         } else if (a.kind === 'dot') {
           const dotSource = ctx.entities.get(a.sourceId) ?? null;
-          let tickDamage = a.value;
+          let tickDamage = a.votiveDmgMult ? Math.round(a.value * a.votiveDmgMult) : a.value;
           if (a.school === 'physical') {
             let bleedAmp = 0;
             for (const targetAura of e.auras) {

@@ -56,6 +56,9 @@ export interface DelveRunInfo {
   /** The current floor's enemy level bonus and health/damage scale (0.06 = +6%). */
   levelBonus: number;
   scalePct: number;
+  /** A descent's enemy level (the opener's level; descent_mob.ts). Set on a
+   * descent, where levelBonus is 0 and scalePct folds the former level steps. */
+  enemyLevel?: number | null;
   /** The elite template this descent's elite floor stages (a preview), or null. */
   eliteMobId: string | null;
   /** Planned affixes that have not woken yet (they wake as the descent deepens). */

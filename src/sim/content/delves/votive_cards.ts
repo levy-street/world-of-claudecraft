@@ -380,6 +380,33 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     classes: DOT,
     effect: { global: { dotDmgPct: 0.08 } },
   },
+  vot_slow_burn: {
+    id: 'vot_slow_burn',
+    name: 'Slow Burn',
+    description: 'Your damage over time effects deal 10% more damage.',
+    tier: 'b',
+    vow: 'ember',
+    classes: DOT,
+    effect: { global: { dotDmgPct: 0.1 } },
+  },
+  vot_seething_tallow: {
+    id: 'vot_seething_tallow',
+    name: 'Seething Tallow',
+    description: 'Your damage over time effects deal 25% more damage.',
+    tier: 'a',
+    vow: 'ember',
+    classes: DOT,
+    effect: { global: { dotDmgPct: 0.25 } },
+  },
+  vot_everburning_pitch: {
+    id: 'vot_everburning_pitch',
+    name: 'Everburning Pitch',
+    description: 'Your damage over time effects deal 50% more damage.',
+    tier: 's',
+    vow: 'ember',
+    classes: DOT,
+    effect: { global: { dotDmgPct: 0.5 } },
+  },
   vot_quickmatch: {
     id: 'vot_quickmatch',
     name: 'Quickmatch',
@@ -484,7 +511,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_wildfire_wax',
     name: 'Wildfire Wax',
     description:
-      'When an enemy dies with your damage over time effects on it, the effects jump to the nearest enemy within 8 yards at full duration. More copies reach one more enemy each.',
+      'When an enemy dies with your damage over time effects on it, all of them spread at full duration to every enemy within 8 yards, refreshing any already there. Each extra copy adds 4 yards and makes the spread effects deal 10% more damage.',
     tier: 'a',
     vow: 'ember',
     classes: DOT,
@@ -738,7 +765,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_wickstorm: {
     id: 'vot_wickstorm',
     name: 'Wickstorm',
-    description: 'Every 3rd ability or spell you cast deals double damage.',
+    description:
+      'Every 3rd ability or spell you cast deals double damage, and a damage over time effect it applies keeps the bonus for its whole duration. Each extra copy adds another 100%.',
     tier: 's',
     vow: 'ember',
     effect: {},

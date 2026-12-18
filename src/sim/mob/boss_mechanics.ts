@@ -13,6 +13,7 @@
 import { isLockedOut, isSilenced } from '../combat/cc';
 import { isRiftPos, MOBS } from '../data';
 import { onBossAddsSummonedForDeeds } from '../deeds';
+import { descentEnemyLevel, isDescentRun, stageDescentMob } from '../delves/descent_mob';
 import { findDelveObject } from '../delves/runs';
 import { createMob } from '../entity';
 import {
@@ -21,6 +22,7 @@ import {
   mobTemplateForDungeonDifficulty,
 } from '../instances/difficulty';
 import { riftMechanicSuppressed, riftRankTemplate, riftRankTuningFor } from '../rift/ranks';
+import { riftDescentTuning, stageRiftDescentMob } from '../rift/rift_descent_scaling';
 import { riftInstanceAtPos } from '../rift/runs';
 import type { SimContext } from '../sim_context';
 import { addThreat, SUMMONED_ADD_THREAT_SEED, threatEntries } from '../threat';
@@ -387,7 +389,9 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
   // Inside a Buried Hoard the adds take the room's head-count scaling too: a lone
   // reader's boss must not summon a full party's worth of skeletons.
   const riftTuning = riftInst
-    ? vaultScaledTuning(riftRankTuningFor(riftInst.baseLevel), riftInst.vault)
+    ? riftInst.mode === 'descent'
+      ? riftDescentTuning()
+      : vaultScaledTuning(riftRankTuningFor(riftInst.baseLevel), riftInst.vault)
     : null;
   for (let k = 0; k < count; k++) {
     const ang = (k / count) * Math.PI * 2 + 0.7;
@@ -403,8 +407,10 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
       summonedAdd: true,
     });
     let level = mobLevelForDungeonDifficulty(inst?.dungeonId ?? '', difficulty, rolledLevel);
-    // A descent lifted to the player's level lifts its boss's adds with it.
-    if (delveRun?.levelLift) level = Math.min(60, level + delveRun.levelLift);
+    // A descent lifted to the player's level lifts its boss's adds with it; a
+    // descent run holds them at the opener's level (descent_mob.ts).
+    if (delveRun && isDescentRun(delveRun)) level = descentEnemyLevel(delveRun);
+    else if (delveRun?.levelLift) level = Math.min(60, level + delveRun.levelLift);
     if (riftInst && riftTuning) {
       level = boss.level;
       // The add wave lands on top of the boss's own output, so BOTH its
@@ -418,6 +424,10 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
     if (riftTuning) {
       add.mechanicDamageMult = riftTuning.addDamageMultiplier;
       add.mechanicHealMult = riftTuning.healthMultiplier;
+      if (riftInst?.mode === 'descent') stageRiftDescentMob(add, riftInst);
+    }
+    if (delveRun && isDescentRun(delveRun)) {
+      stageDescentMob(add, delveRun, delveRun.floors[delveRun.floorIndex] ?? null);
     }
     // The add is anchored where it ERUPTED (createMob already set spawnPos to the
     // spawn point beside the boss): a boss kited far from HIS original spawn must

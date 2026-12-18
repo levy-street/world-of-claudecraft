@@ -19,6 +19,7 @@ import { Rng } from '../rng';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import {
+  type Aura,
   type DelveBoonState,
   type DelveVotiveRuntime,
   type DelveVow,
@@ -48,6 +49,9 @@ export const VOTIVE_FX = {
   chainRange: 6,
   explodeRange: 6,
   spreadRange: 8,
+  /** Wildfire Wax: yards and spread-DoT damage each copy past the first adds. */
+  spreadRangePerCopy: 4,
+  spreadDmgPerCopy: 0.1,
   burnSec: 4,
   lanternBaseSec: 5,
   lanternMinSec: 2,
@@ -516,7 +520,13 @@ export function onVotiveAvoid(ctx: SimContext, target: Entity): void {
 // ----- kills ----------------------------------------------------------------------------
 
 /** A player (or their pet) killed a mob inside a descent. */
-export function onVotiveKill(ctx: SimContext, killer: Entity | null, victim: Entity): void {
+export function onVotiveKill(
+  ctx: SimContext,
+  killer: Entity | null,
+  victim: Entity,
+  /** The DoTs the victim died with (death strips them before this runs). */
+  dyingDots: readonly Aura[] = victim.auras,
+): void {
   if (victim.kind !== 'mob' || victim.ownerId !== null) return;
   const b = attackerBoons(ctx, killer);
   if (!b || !killer) return;
@@ -549,24 +559,29 @@ export function onVotiveKill(ctx: SimContext, killer: Entity | null, victim: Ent
       );
     }
   }
+  // Wildfire Wax: every DoT of yours the victim died with lands, at full
+  // duration, on every enemy in range (refreshing one already there). Each copy
+  // past the first adds range and makes the spread copies hit harder.
   if (sp.dotSpread) {
-    const dots = victim.auras.filter(
+    const dots = dyingDots.filter(
       (a) => a.kind === 'dot' && a.sourceId === player.id && a.remaining > 0,
     );
     if (dots.length > 0) {
+      const extra = Math.max(0, Math.round(sp.dotSpread) - 1);
+      const range = VOTIVE_FX.spreadRange + VOTIVE_FX.spreadRangePerCopy * extra;
+      const boost = 1 + VOTIVE_FX.spreadDmgPerCopy * extra;
       const near = ctx
-        .hostilesInRadius(player, victim.pos, VOTIVE_FX.spreadRange)
-        .filter((m) => m.id !== victim.id && !m.dead && m.kind === 'mob')
-        .sort(
-          (a, c) =>
-            Math.hypot(a.pos.x - victim.pos.x, a.pos.z - victim.pos.z) -
-            Math.hypot(c.pos.x - victim.pos.x, c.pos.z - victim.pos.z),
-        )
-        .slice(0, Math.round(sp.dotSpread));
-      // Each effect lands at full duration on the new host (Wildfire Wax).
+        .hostilesInRadius(player, victim.pos, range)
+        .filter((m) => m.id !== victim.id && !m.dead && m.kind === 'mob');
       for (const m of near)
         for (const dot of dots)
-          ctx.applyAura(m, { ...dot, remaining: dot.duration ?? dot.remaining });
+          ctx.applyAura(m, {
+            ...dot,
+            remaining: dot.duration || dot.remaining,
+            tickTimer: undefined,
+            votiveDmgMult: boost > 1 ? boost : undefined,
+            votiveSpread: true,
+          });
     }
   }
   // Lucky Drip: the kill's copper drop is tripled. The kill hook runs before
@@ -627,6 +642,24 @@ export function onVotiveCast(ctx: SimContext, p: Entity, abilityId: string, time
       if (fx.driftAt <= ctx.time) fx.driftAt = ctx.time + driftRecharge(b);
     }
   }
+}
+
+/**
+ * Wickstorm on a DoT: a DoT the armed 3rd cast applies keeps the storm's
+ * multiplier on every tick for its whole duration (a recast replaces it with a
+ * plain one). Called from Sim.applyAura for every DoT; a no-op outside a descent.
+ */
+export function votiveStampDot(
+  b: DelveBoonState | null | undefined,
+  aura: Aura,
+  time: number,
+): void {
+  if (!b || aura.kind !== 'dot' || aura.votiveSpread) return;
+  const sp = b.special;
+  if (!sp.wickstorm) return;
+  const fx = votiveRuntime(b);
+  if (fx.stormAbility !== aura.id || time > fx.stormUntil) return;
+  aura.votiveDmgMult = (aura.votiveDmgMult ?? 1) * (1 + sp.wickstorm);
 }
 
 function driftRecharge(b: DelveBoonState): number {

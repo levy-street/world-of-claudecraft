@@ -45,6 +45,7 @@ const NUM_KEYS = new Set([
   'candleCap',
   'candles',
   'dotSpread',
+  'dotSpreadBoost',
   'drift',
   'eliteMarksBonus',
   'everwick',
@@ -155,6 +156,16 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
       return line(key, Math.max(VOTIVE_FX.lanternMinSec, VOTIVE_FX.lanternBaseSec - (copies - 1)));
     case 'phoenix':
       return line(key, 3 + (copies - 1));
+    case 'dotSpread':
+      return copies > 1
+        ? line(
+            'dotSpreadBoost',
+            VOTIVE_FX.spreadRange + VOTIVE_FX.spreadRangePerCopy * (copies - 1),
+            {
+              d: pct(VOTIVE_FX.spreadDmgPerCopy * (copies - 1)),
+            },
+          )
+        : line(key, VOTIVE_FX.spreadRange);
     case 'bracing':
       return line(key, 8 + 4 * (copies - 1));
     case 'windWard':
