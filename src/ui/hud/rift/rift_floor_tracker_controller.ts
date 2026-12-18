@@ -101,10 +101,14 @@ export class RiftFloorTrackerController {
     this.lastSignature = signature;
     element.style.display = 'block';
 
-    const floorLine = t('hudChrome.riftTracker.floor', {
-      current: num(model.floor),
-      total: num(model.floorCount),
-    });
+    // Endless replays the rift's floors in laps, so "Floor 1 of 3" would restart
+    // every lap: an Endless run shows its true depth ("Floor 7") instead.
+    const floorLine = model.descent?.endless
+      ? t('hudChrome.endless.trackerFloor', { floor: num(model.descent.depth) })
+      : t('hudChrome.riftTracker.floor', {
+          current: num(model.floor),
+          total: num(model.floorCount),
+        });
     // A dev-spawned rift has no backing event (see rift_floor_tracker_view.ts):
     // degrade to floor progress only, never show a zero/bogus countdown.
     const timerLine =
@@ -171,11 +175,8 @@ export class RiftFloorTrackerController {
       (affixes
         ? `<div class="rt-obj ui-meta">${esc(t('hudChrome.riftTracker.affixes', { list: affixes }))}</div>`
         : '') +
-      (descent.endless
-        ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerFloor', { floor: num(descent.depth) }))}</div>` +
-          (descent.pressure > 0
-            ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerPressure', { stacks: num(descent.pressure) }))}</div>`
-            : '')
+      (descent.endless && descent.pressure > 0
+        ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerPressure', { stacks: num(descent.pressure) }))}</div>`
         : '')
     );
   }
