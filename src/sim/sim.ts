@@ -799,6 +799,7 @@ import {
   socketRiftGem as socketRiftGemImpl,
   upgradeRiftItem as upgradeRiftItemImpl,
 } from './rift/progression';
+import { useRiftRestShrine as useRiftRestShrineImpl } from './rift/rift_descent';
 import { buildRiftFloorView, riftEventMsRemainingFor } from './rift/rift_floor_view';
 import {
   riftLockpickAbort as riftLockpickAbortImpl,
@@ -5458,6 +5459,7 @@ export class Sim {
       enterRift: sim.enterRift.bind(sim),
       leaveRift: sim.leaveRift.bind(sim),
       useRiftExit: sim.useRiftExit.bind(sim),
+      useRiftRestShrine: sim.useRiftRestShrine.bind(sim),
       emitRiftDeparture: (pid, from) => emitRiftDepartureImpl(sim.ctx, pid, from),
       refreshRiftStateFor: (pid) => refreshRiftStateForImpl(sim.ctx, pid),
       riftOpenTreasure: sim.riftOpenTreasure.bind(sim),
@@ -10323,6 +10325,10 @@ export class Sim {
   }
   descentEndlessLeaderboard(board: string) {
     return Promise.resolve(descentEndlessPersonalPage(this.primary, board));
+  }
+
+  useRiftRestShrine(pid?: number): void {
+    useRiftRestShrineImpl(this.ctx, pid);
   }
 
   useRiftExit(pid?: number): void {

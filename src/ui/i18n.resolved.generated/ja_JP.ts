@@ -2339,7 +2339,10 @@ export const ja_JP: EnTranslations = {
       "empty": "ここでエンドレスに挑んだ者はまだいない。",
       "floor": "フロア{depth}",
       "trackerFloor": "Floor {floor}",
-      "trackerPressure": "深淵の圧力：{stacks}"
+      "trackerRest": "Rest floor (after floor {floor})",
+      "trackerPressure": "深淵の圧力：{stacks}",
+      "pressureTipTitle": "Abyssal Pressure",
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower."
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",
@@ -15407,7 +15410,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_echo_flame": {
           "name": "Fiz Echo",
-          "desc": "Your direct damage has a 10% chance to strike again for 50% of the damage."
+          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 10% chance to strike again for 50% of the damage."
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",

@@ -1227,6 +1227,7 @@ export function buildDelveInteractable(
       return buildRiteShrine(templateId, entityId);
     // The descent's Wayside Shrine reuses the candle rite shrine's model.
     case 'delve_descent_shrine':
+    case 'rift_rest_shrine':
       return buildRiteShrine('delve_rite_shrine_candle', entityId);
     case 'delve_drowned_reliquary':
       return buildDrownedReliquary(false, entityId);

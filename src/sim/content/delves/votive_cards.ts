@@ -616,7 +616,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_echo_flame: {
     id: 'vot_echo_flame',
     name: 'Fiz Echo',
-    description: 'Your direct damage has a 10% chance to strike again for 50% of the damage.',
+    description:
+      'Any damage you deal, including damage over time, area damage and your pet, has a 10% chance to strike again for 50% of the damage.',
     tier: 's',
     vow: 'ember',
     effect: {},

@@ -2250,8 +2250,14 @@ export const hudChromeStrings = {
     floor: 'Floor {depth}',
     // {floor} is the current floor, counting the descent's own floors and the Endless ones.
     trackerFloor: 'Floor {floor}',
+    // A rest floor after every 10 floors: {floor} is the depth just cleared.
+    trackerRest: 'Rest floor (after floor {floor})',
     // {stacks}: one every five endless floors (+10% enemy damage, -10% Votive healing each).
     trackerPressure: 'Abyssal Pressure: {stacks}',
+    pressureTipTitle: 'Abyssal Pressure',
+    // {every} floors per stack; {dmg}/{cut}/{max} are percents; {nowDmg}/{nowCut} the current totals.
+    pressureTip:
+      'Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower.',
   },
   // The Last Keep interior map (the castle floor plan the minimap / world map
   // show inside the instance). The title composes the localized dungeon name

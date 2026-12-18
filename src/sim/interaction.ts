@@ -557,6 +557,10 @@ export function interact(
           ctx.useRiftExit(p.id);
           return;
         }
+        if (target.templateId === 'rift_rest_shrine') {
+          ctx.useRiftRestShrine(p.id);
+          return;
+        }
         if (target.templateId === 'rift_locked_chest') {
           // Offer the ante selector; the pick itself runs via lockpick_engage.
           // Rate-limited per player so repeated F-key spam does not re-open the UI.
@@ -680,6 +684,10 @@ export function interact(
     }
     if (obj.templateId === 'rift_exit') {
       ctx.useRiftExit(p.id);
+      return;
+    }
+    if (obj.templateId === 'rift_rest_shrine') {
+      ctx.useRiftRestShrine(p.id);
       return;
     }
     if (obj.templateId === 'rift_locked_chest') {

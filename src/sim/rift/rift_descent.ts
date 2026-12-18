@@ -36,7 +36,7 @@ import {
   refreshDelveStats,
   syncCandleMirror,
 } from '../delves/descent';
-import { descentLuck, votiveRuntime } from '../delves/votive_core';
+import { descentLuck, drawShrineChoices, votiveRuntime } from '../delves/votive_core';
 import {
   descentXpBar,
   onVotiveFloorCleared,
@@ -48,6 +48,7 @@ import { dailyRiftBoardId, recordDescentDaily } from '../descent_daily';
 import {
   abyssalPressureStacks,
   descentCopperMult,
+  endlessLapSeed,
   endlessRiftBoardId,
   pressuredHeal,
   recordDescentEndless,
@@ -58,7 +59,8 @@ import { aurasSurvivingDeath } from '../resurrection';
 import { Rng } from '../rng';
 import type { SimContext } from '../sim_context';
 import { emptyMoveInput } from '../types';
-import { generateRiftFloor } from './rift_gen';
+import { riftDescentFloorCopperMult } from './rift_descent_scaling';
+import { generateRiftFloor, isSetPieceRift } from './rift_gen';
 import type { RiftInstance } from './types';
 
 const SEED_SALT = 0x5eedd35c;
@@ -198,7 +200,8 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
           t.floorCopperPerLevel *
           spread *
           fxr.copperMult *
-          descentCopperMult(inst.endless),
+          descentCopperMult(inst.endless) *
+          riftDescentFloorCopperMult(inst),
       ),
     );
     if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
@@ -339,6 +342,7 @@ export function riftDescentView(
   return {
     candles: inst.candles[pid] ?? 0,
     candlesLit: riftCandlesLit(inst),
+    resting: !!inst.rest,
     party: members(ctx, inst)
       .filter((member) => member !== pid)
       .map((member) => ({ playerId: member, candles: inst.candles[member] ?? 0 })),
@@ -433,4 +437,53 @@ export function onRiftDescentFloorEntered(ctx: SimContext, inst: RiftInstance): 
     const e = ctx.entities.get(Number(pid));
     if (e && inst.memberIds.has(e.id)) onVotiveFloorEntered(ctx, e, b);
   }
+}
+
+// ----- rest floors -----------------------------------------------------------
+
+/** A rest floor comes after every this many floors of a Rift Descent's depth. */
+export const RIFT_REST_EVERY = 10;
+/** Who keeps shop on a rest floor (content/faction_vendors.ts). */
+export const RIFT_REST_VENDOR_ID = 'npc_rift_watch_quartermaster';
+
+/** True when leaving this floor should lead to a rest floor first: the depth just
+ *  cleared is a multiple of RIFT_REST_EVERY and has not had its rest yet. */
+export function riftRestDue(inst: RiftInstance): boolean {
+  if (inst.mode !== 'descent' || inst.vault || inst.rest) return false;
+  const depth = riftDescentDepth(inst);
+  return depth > 0 && depth % RIFT_REST_EVERY === 0 && inst.lastRestDepth !== depth;
+}
+
+/** The rest floor's seed: an Endless-namespace seed (so the floor carries no
+ *  environmental mechanics, rift/vault_seed.ts) of its own, never the set piece. */
+export function riftRestSeed(inst: RiftInstance): number {
+  const depth = riftDescentDepth(inst);
+  for (let salt = 0; salt < 16; salt++) {
+    const seed = endlessLapSeed((inst.seed ^ 0x2e57f100 ^ salt) >>> 0, depth);
+    if (!isSetPieceRift(seed, inst.baseLevel)) return seed;
+  }
+  return endlessLapSeed(inst.seed, depth);
+}
+
+/** Kneeling at a rest floor's Wayside Shrine: Rest or an Omen, once per rest
+ *  floor (delves/descent.ts delveShrineChoose resolves the pick). */
+export function useRiftRestShrine(ctx: SimContext, pid?: number): void {
+  const r = ctx.resolve(pid);
+  if (!r || r.e.dead) return;
+  const id = r.meta.entityId;
+  const inst = ctx.riftInstances.find((c) => c.rest && c.boons[id] && c.memberIds.has(id));
+  if (!inst) return;
+  const b = inst.boons[id];
+  if (b.shrineUsed) {
+    ctx.error(id, 'You have already knelt at this shrine.');
+    return;
+  }
+  b.shrine ??= drawShrineChoices(
+    inst.seed,
+    delveMemberSlot(inst, id),
+    riftDescentDepth(inst),
+    delveUnlocksForMeta(r.meta),
+  );
+  b.rev += 1;
+  ctx.emit({ type: 'delveShrineOffer', choices: [...b.shrine], pid: id });
 }

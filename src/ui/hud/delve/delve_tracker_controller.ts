@@ -5,7 +5,12 @@ import { esc } from '../../esc';
 import { captureFocusKey, findFocusKey, restoreFirstEnabled } from '../../focus_restore';
 import { formatNumber, type TranslationKey, t, tOptional } from '../../i18n';
 import { delveAffixImageUrl } from './delve_affix_art';
-import { type DescentTrackerView, descentTrackerView, VOW_CATEGORY } from './descent_view';
+import {
+  abyssalPressureTip,
+  type DescentTrackerView,
+  descentTrackerView,
+  VOW_CATEGORY,
+} from './descent_view';
 
 const DELVE_AFFIX_COLORS: Record<string, string> = {
   restless_graves: 'var(--color-delve-affix-restless-graves)',
@@ -195,7 +200,9 @@ export class DelveTrackerController {
       (d.path.length > 0
         ? `<div class="dt-path" role="img" aria-label="${esc(d.pathAria)}">${pips}</div>`
         : '') +
-      line(d.pressureLine) +
+      (d.pressureLine
+        ? `<div class="dt-obj ui-meta dt-pressure" tabindex="0">- ${esc(d.pressureLine)}</div>`
+        : '') +
       line(d.nextLine) +
       line(d.depthLine) +
       line(d.affixesPendingLine) +
@@ -239,6 +246,11 @@ export class DelveTrackerController {
     });
     element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {
       this.deps.attachTooltip(candles, () => tip(d.candlesLine, t('delveUi.descent.candlesTip')));
+    });
+    element.querySelectorAll<HTMLElement>('.dt-pressure').forEach((pressure) => {
+      this.deps.attachTooltip(pressure, () =>
+        tip(t('hudChrome.endless.pressureTipTitle'), abyssalPressureTip(d.pressureStacks)),
+      );
     });
     element.querySelectorAll<HTMLElement>('.dt-luck').forEach((luck) => {
       this.deps.attachTooltip(luck, () =>

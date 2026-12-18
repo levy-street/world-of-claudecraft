@@ -19,6 +19,7 @@ import {
   VOTIVE_TIER_ORDER,
   votiveTierWeights,
 } from '../../../sim/delves/votive_core';
+import { ENDLESS_TUNING } from '../../../sim/endless_descent';
 import type {
   DelveDef,
   DelveFloorKind,
@@ -291,6 +292,8 @@ export interface DescentTrackerView {
   floorLine: string;
   /** "Abyssal Pressure: N" on an Endless floor that has any, else null. */
   pressureLine: string | null;
+  /** Abyssal Pressure stacks behind pressureLine (0 outside Endless). */
+  pressureStacks: number;
   path: DescentPathStep[];
   pathAria: string;
   nextLine: string | null;
@@ -340,6 +343,7 @@ export function descentTrackerView(
             total: num(total),
             kind: floorKindLabel(kind),
           }),
+    pressureStacks: endless !== null ? (run.pressure ?? 0) : 0,
     pressureLine:
       endless !== null && (run.pressure ?? 0) > 0
         ? t('hudChrome.endless.trackerPressure', { stacks: num(run.pressure ?? 0) })
@@ -614,4 +618,30 @@ export function descentEventLine(ev: SimEvent, names: DescentEventNames): Descen
     default:
       return null;
   }
+}
+
+/** The Abyssal Pressure tooltip body for this many stacks (numbers from
+ *  sim/endless_descent.ts ENDLESS_TUNING). Shared by the delve and rift trackers. */
+export function abyssalPressureTip(stacks: number): string {
+  const pct = (v: number): string =>
+    formatNumber(Math.round(v * 100), { maximumFractionDigits: 0 });
+  const T = ENDLESS_TUNING;
+  return t('hudChrome.endless.pressureTip', {
+    every: formatNumber(T.pressureEvery, { maximumFractionDigits: 0 }),
+    dmg: pct(T.pressureDamagePerStack),
+    cut: pct(T.pressureHealCutPerStack),
+    max: pct(T.pressureHealCutMax),
+    nowDmg: pct(stacks * T.pressureDamagePerStack),
+    nowCut: pct(Math.min(T.pressureHealCutMax, stacks * T.pressureHealCutPerStack)),
+  });
+}
+
+/** The Luck line ("Luck 3", or "(max)" at the cap) for the trackers. */
+export function descentLuckLine(luck: number): string {
+  return t(
+    luck >= VOTIVE_RARITY.luckCap ? 'delveUi.descent.luckLineMax' : 'delveUi.descent.luckLine',
+    {
+      luck: formatNumber(luck, { maximumFractionDigits: 0 }),
+    },
+  );
 }

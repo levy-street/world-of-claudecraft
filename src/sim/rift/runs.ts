@@ -18,6 +18,7 @@ import {
   DUNGEON_FLOOR_Y,
   isRiftPos,
   MOBS,
+  NPCS,
   RIFT_REGION_HALF_X,
   RIFT_REGION_HALF_Z,
   riftInstanceOrigin,
@@ -31,7 +32,7 @@ import {
   endlessLevelBonus,
   setAbyssalPressure,
 } from '../endless_descent';
-import { createGroundObject, createMob } from '../entity';
+import { createGroundObject, createMob, createNpc } from '../entity';
 import { gliderActionsLocked } from '../glider_action_lock';
 import type { LootTier } from '../lockpick';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
@@ -97,15 +98,23 @@ import {
   onRiftDescentCleared,
   onRiftDescentFloorCleared,
   onRiftDescentFloorEntered,
+  RIFT_REST_VENDOR_ID,
   riftDescentCandlesOut,
   riftDescentDepth,
   riftDescentSeed,
   riftDescentView,
+  riftRestDue,
+  riftRestSeed,
   scoreRiftDailyLeftovers,
   startRiftEndless,
   syncRiftDescentAffixes,
 } from './rift_descent';
-import { riftDescentLevel, riftDescentTuning, stageRiftDescentMob } from './rift_descent_scaling';
+import {
+  riftDescentLevel,
+  riftDescentMobCopperMult,
+  riftDescentTuning,
+  stageRiftDescentMob,
+} from './rift_descent_scaling';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
 import type { RiftInstance, RiftRoller } from './types';
@@ -463,7 +472,8 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   const tuning = descent
     ? riftDescentTuning()
     : vaultScaledTuning(riftRankTuningFor(inst.baseLevel), inst.vault);
-  for (const spawn of floor.spawns) {
+  // A rest floor holds no enemies (rift_descent.ts riftRestDue).
+  for (const spawn of inst.rest ? [] : floor.spawns) {
     const template = MOBS[spawn.templateId];
     if (!template) continue;
     const role: RiftSpawnRole = spawn.boss || spawn.miniboss ? 'boss' : 'trash';
@@ -511,7 +521,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
       applyRiftDescentAffixes(mob, inst.affixes, !!(spawn.boss || spawn.miniboss));
       // Endless: each floor past the finale hits harder (endless_descent.ts).
       if (inst.endless) applyEndlessScaling(mob, inst.endless);
-      mob.copperMult = descentCopperMult(inst.endless);
+      mob.copperMult = descentCopperMult(inst.endless) * riftDescentMobCopperMult(inst);
       mob.descentFloor = riftDescentDepth(inst);
     }
     mob.facing = Math.PI;
@@ -533,7 +543,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   };
 
   for (const obj of floor.objects) {
-    if (inst.vault && obj.kind !== 'descent') continue;
+    if ((inst.vault || inst.rest) && obj.kind !== 'descent') continue;
     switch (obj.kind) {
       case 'descent':
         // Spawned only once the floor is cleared (see updateRiftInstances).
@@ -594,6 +604,24 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   if (inst.vault) {
     const hatch = ctx.entities.get(inst.beaconId);
     if (hatch) hatch.vaultRarity = inst.vault.rarity;
+  }
+
+  // A rest floor: Quartermaster Vaelen buys gear and sells his stock, and a
+  // Wayside Shrine offers Rest or an Omen, a few strides in from the entry.
+  if (inst.rest) {
+    const vendorDef = NPCS[RIFT_REST_VENDOR_ID];
+    if (vendorDef) {
+      const npc = createNpc(
+        ctx.nextId++,
+        vendorDef,
+        ctx.groundPos(origin.x + floor.entry.x - 5, origin.z + floor.entry.z + 9),
+      );
+      npc.facing = Math.PI / 2;
+      npc.prevFacing = npc.facing;
+      ctx.addEntity(npc);
+      inst.objectIds.push(npc.id);
+    }
+    spawnObj('rift_rest_shrine', 'Wayside Shrine', floor.entry.x + 5, floor.entry.z + 9);
   }
 
   // Rolling-boulder hazards: one entity per lane, staggered along it by `phase`.
@@ -710,6 +738,8 @@ function freeRiftInstance(ctx: SimContext, inst: RiftInstance): void {
   inst.endless = null;
   inst.endlessLap = 0;
   inst.endlessBaseSeed = 0;
+  inst.rest = null;
+  delete inst.lastRestDepth;
   inst.endlessBaseLevel = 0;
   inst.endlessStartDepth = 0;
   if (eventId !== null) {
@@ -1175,25 +1205,48 @@ export function descendRift(ctx: SimContext, pid?: number): void {
   if (!r) return;
   const inst = riftInstanceAtPos(ctx, r.e.pos);
   if (!inst?.descentOpen) return;
+  // Leaving a rest floor picks the run up where it stood (its floor is then left
+  // as if just cleared); a run due a rest goes to one first (rift_descent.ts).
+  const leavingIndex = inst.floorIndex;
+  // Collect everyone currently standing in this floor's region before we tear it
+  // down (and BEFORE a rest floor hands the run back its own floor index, which
+  // would look for them in the wrong region), so the whole party descends together.
+  const descenders = instancePlayerIds(ctx, inst);
+  if (inst.rest) {
+    inst.seed = inst.rest.seed;
+    inst.floorIndex = inst.rest.floorIndex;
+    inst.floorCount = inst.rest.floorCount;
+    inst.rest = null;
+  }
   // The last floor only goes down on an endless run: a new lap of floors.
   const lapEnd = inst.floorIndex >= inst.floorCount - 1;
   if (lapEnd && inst.endless === null) return;
+  const restNow = riftRestDue(inst);
 
-  // Collect everyone currently standing in this floor's region before we tear it
-  // down, so the whole party descends together.
-  const descenders = instancePlayerIds(ctx, inst);
   // The floor we are about to abandon, captured BEFORE floorIndex advances: it is
   // what decides which corpses belong to it (see the corpse sweep below).
-  const oldOrigin = riftInstanceOrigin(inst.slot, inst.floorIndex);
+  const oldOrigin = riftInstanceOrigin(inst.slot, leavingIndex);
 
   freeRiftFloorEntities(ctx, inst);
-  if (inst.endless !== null) {
+  if (restNow) {
+    inst.rest = { seed: inst.seed, floorIndex: inst.floorIndex, floorCount: inst.floorCount };
+    inst.lastRestDepth = riftDescentDepth(inst);
+    inst.seed = riftRestSeed(inst);
+    inst.floorIndex = 0;
+    inst.floorCount = floorForInstance(inst, 0).floorCount;
+    for (const b of Object.values(inst.boons)) {
+      b.shrineUsed = false;
+      b.shrine = null;
+    }
+  } else if (inst.endless !== null) {
     // Endless: one more floor down, a level every few floors, Pressure every five.
     inst.endless += 1;
     inst.baseLevel = Math.min(60, inst.endlessBaseLevel + endlessLevelBonus(inst.endless));
     setAbyssalPressure(inst.boons, inst.endless);
   }
-  if (lapEnd) {
+  if (restNow) {
+    // The rest floor itself was set up above.
+  } else if (lapEnd) {
     inst.endlessLap += 1;
     inst.seed = endlessLapSeed(inst.endlessBaseSeed, inst.endlessLap);
     inst.floorIndex = 0;
@@ -1202,7 +1255,7 @@ export function descendRift(ctx: SimContext, pid?: number): void {
     inst.floorIndex += 1;
   }
   spawnRiftFloor(ctx, inst);
-  onRiftDescentFloorEntered(ctx, inst);
+  if (!restNow) onRiftDescentFloorEntered(ctx, inst);
 
   // The next floor has its own z-stacked origin: teleport descenders THERE.
   const newOrigin = riftInstanceOrigin(inst.slot, inst.floorIndex);
@@ -1675,6 +1728,19 @@ function trashCleared(ctx: SimContext, inst: RiftInstance): boolean {
 
 function openDescent(ctx: SimContext, inst: RiftInstance): void {
   if (!placeRiftWayDown(ctx, inst)) return;
+  // A rest floor is no floor of the run: no Votive, no banked rewards.
+  if (inst.rest) {
+    for (const pid of instancePlayerIds(ctx, inst)) {
+      ctx.emit({
+        type: 'log',
+        text: 'A quiet hollow in the rift. Rest, trade, and take the way down when ready.',
+        color: '#9fd',
+        pid,
+      });
+    }
+    refreshRiftDescentState(ctx, inst);
+    return;
+  }
   for (const pid of instancePlayerIds(ctx, inst)) {
     ctx.emit({ type: 'log', text: 'The way down tears open.', color: '#b9f', pid });
   }

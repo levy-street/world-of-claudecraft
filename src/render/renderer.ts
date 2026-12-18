@@ -7912,7 +7912,10 @@ export class Renderer {
       body = built.group;
       height = built.height;
       objectMesh = body;
-    } else if (e.kind === 'object' && e.templateId?.startsWith('delve_')) {
+    } else if (
+      e.kind === 'object' &&
+      (e.templateId?.startsWith('delve_') || e.templateId === 'rift_rest_shrine')
+    ) {
       // Delve interactables: skip the object pool (each is unique/stateful) and
       // build a dedicated procedural mesh that matches the crypt aesthetic.
       objectPoolKey = null;

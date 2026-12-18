@@ -291,6 +291,12 @@ export interface RiftInstance {
   descentAt: { x: number; z: number } | null;
   descentId: number | null;
   descentOpen: boolean;
+  /** A Rift Descent's rest floor (rift_descent.ts riftRestDue): set while the party
+   *  stands on it, holding the run's floor to return to. Not a floor of the run:
+   *  no enemies, no clear rewards, the depth does not move. */
+  rest?: { seed: number; floorIndex: number; floorCount: number } | null;
+  /** The depth whose rest floor was last given (one rest per depth). */
+  lastRestDepth?: number;
   pylonIds: number[];
   litPylons: Set<number>;
   pylonTotal: number;

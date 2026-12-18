@@ -9,10 +9,13 @@ import type { IWorld } from '../../../world_api';
 import { esc } from '../../esc';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import {
+  abyssalPressureTip,
   type DescentTrackerView,
   descentLiveState,
+  descentLuckLine,
   heldVotivesView,
   VOW_CATEGORY,
+  votiveOddsLine,
 } from '../delve/descent_view';
 import {
   type RiftFloorTrackerModel,
@@ -103,12 +106,14 @@ export class RiftFloorTrackerController {
 
     // Endless replays the rift's floors in laps, so "Floor 1 of 3" would restart
     // every lap: an Endless run shows its true depth ("Floor 7") instead.
-    const floorLine = model.descent?.endless
-      ? t('hudChrome.endless.trackerFloor', { floor: num(model.descent.depth) })
-      : t('hudChrome.riftTracker.floor', {
-          current: num(model.floor),
-          total: num(model.floorCount),
-        });
+    const floorLine = model.descent?.resting
+      ? t('hudChrome.endless.trackerRest', { floor: num(model.descent.depth) })
+      : model.descent?.endless
+        ? t('hudChrome.endless.trackerFloor', { floor: num(model.descent.depth) })
+        : t('hudChrome.riftTracker.floor', {
+            current: num(model.floor),
+            total: num(model.floorCount),
+          });
     // A dev-spawned rift has no backing event (see rift_floor_tracker_view.ts):
     // degrade to floor progress only, never show a zero/bogus countdown.
     const timerLine =
@@ -126,11 +131,14 @@ export class RiftFloorTrackerController {
         this.descentLines(model.descent) +
         (held ? this.heldHtml(held) : '');
     if (held) this.bindHeld(element, held);
-    if (model.descent) this.bindTips(element);
+    if (model.descent) this.bindTips(element, model.descent);
   }
 
   /** Hover tips on the Candles, Votives lit and Awake lines (descentLines). */
-  private bindTips(element: HTMLElement): void {
+  private bindTips(
+    element: HTMLElement,
+    descent: NonNullable<RiftFloorTrackerModel['descent']>,
+  ): void {
     const attach = this.deps.attachTooltip;
     if (!attach) return;
     const tip = (title: string, body: string): string =>
@@ -138,18 +146,36 @@ export class RiftFloorTrackerController {
     element.querySelectorAll<HTMLElement>('[data-tip]').forEach((el) => {
       const [kind, id] = (el.dataset.tip ?? '').split(':');
       const html =
-        kind === 'candles'
-          ? tip(t('hudChrome.riftTracker.candlesTipTitle'), t('hudChrome.riftTracker.candlesTip'))
-          : kind === 'votives'
-            ? tip(t('hudChrome.riftTracker.votivesTipTitle'), t('hudChrome.riftTracker.votivesTip'))
-            : kind === 'awake'
-              ? tip(t('hudChrome.riftTracker.awakeTipTitle'), t('hudChrome.riftTracker.awakeTip'))
-              : kind === 'affix' && id
+        kind === 'pressure'
+          ? tip(t('hudChrome.endless.pressureTipTitle'), abyssalPressureTip(descent.pressure))
+          : kind === 'luck'
+            ? tip(
+                descentLuckLine(descent.luck),
+                t('delveUi.descent.luckTip', {
+                  odds: votiveOddsLine(descent.luck, descent.luckFloors),
+                }),
+              )
+            : kind === 'candles'
+              ? tip(
+                  t('hudChrome.riftTracker.candlesTipTitle'),
+                  t('hudChrome.riftTracker.candlesTip'),
+                )
+              : kind === 'votives'
                 ? tip(
-                    t(`hudChrome.riftTracker.affix.${id}` as TranslationKey),
-                    t(`hudChrome.riftTracker.affixTip.${id}` as TranslationKey),
+                    t('hudChrome.riftTracker.votivesTipTitle'),
+                    t('hudChrome.riftTracker.votivesTip'),
                   )
-                : '';
+                : kind === 'awake'
+                  ? tip(
+                      t('hudChrome.riftTracker.awakeTipTitle'),
+                      t('hudChrome.riftTracker.awakeTip'),
+                    )
+                  : kind === 'affix' && id
+                    ? tip(
+                        t(`hudChrome.riftTracker.affix.${id}` as TranslationKey),
+                        t(`hudChrome.riftTracker.affixTip.${id}` as TranslationKey),
+                      )
+                    : '';
       if (html) attach(el, () => html);
     });
   }
@@ -214,8 +240,9 @@ export class RiftFloorTrackerController {
         ? `<div class="rt-obj ui-meta"><span class="rt-tip" data-tip="awake" tabindex="0">${esc(before.trimEnd())}</span> ${names}${esc(after)}</div>`
         : '') +
       (descent.endless && descent.pressure > 0
-        ? `<div class="rt-obj ui-meta ui-num">${esc(t('hudChrome.endless.trackerPressure', { stacks: num(descent.pressure) }))}</div>`
-        : '')
+        ? `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="pressure" tabindex="0">${esc(t('hudChrome.endless.trackerPressure', { stacks: num(descent.pressure) }))}</span></div>`
+        : '') +
+      `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="luck" tabindex="0">${esc(descentLuckLine(descent.luck))}</span></div>`
     );
   }
 

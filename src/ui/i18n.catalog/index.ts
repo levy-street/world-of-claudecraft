@@ -2100,7 +2100,7 @@ export const en = {
         },
         vot_echo_flame: {
           name: 'Fiz Echo',
-          desc: 'Your direct damage has a 10% chance to strike again for 50% of the damage.',
+          desc: 'Any damage you deal, including damage over time, area damage and your pet, has a 10% chance to strike again for 50% of the damage.',
         },
         vot_blood_and_wax: {
           name: 'Blood and Wax',

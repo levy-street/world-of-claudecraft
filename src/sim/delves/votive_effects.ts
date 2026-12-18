@@ -351,6 +351,30 @@ export function onVotiveHitDealt(
   const player =
     source.kind === 'player' ? source : (ctx.entities.get(source.ownerId ?? -1) ?? source);
   if (info.direct && !fx.hitEnemies.includes(target.id)) fx.hitEnemies.push(target.id);
+  // Fiz Echo answers ALL of the player's damage: direct, area, damage over time and
+  // their pet's. The echo is Votive damage itself, so it never echoes again (guard above).
+  if (
+    sp.echoChance &&
+    player.kind === 'player' &&
+    !target.dead &&
+    descentProcRoll(b, player.id) < Math.min(1, sp.echoChance)
+  ) {
+    ctx.dealDamage(
+      player,
+      target,
+      Math.round(dealt * VOTIVE_FX.echoFraction),
+      false,
+      info.school,
+      'Fiz Echo',
+      'hit',
+      false,
+      undefined,
+      false,
+      false,
+      true,
+      'votive_echo_flame',
+    );
+  }
   if (source.kind !== 'player') return;
   if (info.crit && sp.critBurnPct && !target.dead) {
     const ticks = VOTIVE_FX.burnSec / 2;
@@ -392,23 +416,6 @@ export function onVotiveHitDealt(
         true,
         'votive_ember_chain',
       );
-  }
-  if (sp.echoChance && !target.dead && descentProcRoll(b, player.id) < Math.min(1, sp.echoChance)) {
-    ctx.dealDamage(
-      player,
-      target,
-      Math.round(dealt * VOTIVE_FX.echoFraction),
-      false,
-      info.school,
-      'Fiz Echo',
-      'hit',
-      false,
-      undefined,
-      false,
-      false,
-      true,
-      'votive_echo_flame',
-    );
   }
 }
 

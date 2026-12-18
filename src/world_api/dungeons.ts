@@ -88,6 +88,8 @@ export interface RiftDescentView {
   /** False on a descent's own floors, where a death is a normal rift death; Candles
    *  burn once it goes Endless (and from the start of a Daily). Absent reads true. */
   candlesLit?: boolean;
+  /** True on a rest floor (no enemies; Vaelen and a Wayside Shrine). */
+  resting?: boolean;
   party: { playerId: number; candles: number }[];
   votives: string[];
   resonance: DelveVow[];

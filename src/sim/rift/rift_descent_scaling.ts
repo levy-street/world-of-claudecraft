@@ -4,7 +4,10 @@
 //
 //   stats   the enemies' base stats (no dungeon multipliers), like a delve's
 //   level   the highest level in the party, at most MAX_LEVEL
-//   rank    health and damage +10% (B), +25% (A), +40% (S)
+//   rank    health and damage +10% (B), +25% (A), +40% (S); a solo S run is 20%
+//           weaker than that (1.40 x 0.8 = +12%)
+//   copper  half the descent copper, laddered by rank: C pays least, B 15% more,
+//           A 30% more, S at half (monster drops and banked floor copper)
 //   party   each member past the first: +50% health and +10% damage
 //   depth   +3% health and damage per floor below the first, and +5% per
 //           former level step (one per 4 floors, one per 3 Endless floors),
@@ -25,6 +28,17 @@ import type { RiftInstance } from './types';
 
 export const RIFT_DESCENT_SCALING = {
   rankPct: { C: 0, B: 0.1, A: 0.25, S: 0.4 } as Readonly<Record<RiftTier, number>>,
+  /** The rank bonus when one player runs it alone: S is 20% weaker than its party
+   *  line (1.40 x 0.8 = 1.12), since S is otherwise a party's climb. */
+  soloRankPct: { C: 0, B: 0.1, A: 0.25, S: 0.12 } as Readonly<Record<RiftTier, number>>,
+  /** Monster copper per rank, on top of the descent's own copper multiplier.
+   *  Monster copper does not otherwise depend on the rank, so the ladder sits here:
+   *  C 0.5, B 15% above C, A 30% above C, S 0.5. */
+  mobCopperMult: { C: 0.5, B: 0.575, A: 0.65, S: 0.5 } as Readonly<Record<RiftTier, number>>,
+  /** Banked floor copper per rank. It already scales with the rank's base level
+   *  (C 20, B 22, A 25, S 28), so these land B at 15% and A at 30% above C
+   *  (B 0.5 x 1.15 x 20/22, A 0.5 x 1.3 x 20/25) and keep S at half. */
+  floorCopperMult: { C: 0.5, B: 0.5227, A: 0.52, S: 0.5 } as Readonly<Record<RiftTier, number>>,
   partyHealthPct: 0.5,
   partyDamagePct: 0.1,
 };
@@ -66,14 +80,26 @@ export function riftDescentMults(inst: RiftInstance): { hp: number; dmg: number 
   const steps =
     Math.floor(floorsBelow / DESCENT_TUNING.levelEvery) +
     (inst.endless ? endlessLevelBonus(inst.endless) : 0);
+  const rankPct =
+    extra === 0 ? RIFT_DESCENT_SCALING.soloRankPct[rank] : RIFT_DESCENT_SCALING.rankPct[rank];
   const shared =
-    (1 + RIFT_DESCENT_SCALING.rankPct[rank]) *
+    (1 + rankPct) *
     (1 + DESCENT_TUNING.scalePerFloor * floorsBelow) *
     (1 + DESCENT_LEVEL_STEP.pct * steps);
   return {
     hp: shared * (1 + RIFT_DESCENT_SCALING.partyHealthPct * extra),
     dmg: shared * (1 + RIFT_DESCENT_SCALING.partyDamagePct * extra),
   };
+}
+
+/** The rank's share of a Rift Descent's monster copper. */
+export function riftDescentMobCopperMult(inst: RiftInstance): number {
+  return RIFT_DESCENT_SCALING.mobCopperMult[riftRankForBaseLevel(inst.baseLevel)];
+}
+
+/** The rank's share of a Rift Descent's banked floor copper. */
+export function riftDescentFloorCopperMult(inst: RiftInstance): number {
+  return RIFT_DESCENT_SCALING.floorCopperMult[riftRankForBaseLevel(inst.baseLevel)];
 }
 
 /** Apply riftDescentMults to a freshly created Rift Descent mob. */

@@ -42,6 +42,11 @@ export interface RiftFloorTrackerModel {
     candles: number;
     /** Candles burn (Endless or a Daily); false hides them on a normal-rift stretch. */
     candlesLit: boolean;
+    /** On a rest floor (no enemies, a merchant and a Wayside Shrine). */
+    resting: boolean;
+    /** Votive Luck and the floors cleared behind its odds (descent_view.ts votiveOddsLine). */
+    luck: number;
+    luckFloors: number;
     votives: number;
     affixes: string[];
     /** Endless floor and Abyssal Pressure stacks; null before a yes to Endless. */
@@ -83,6 +88,9 @@ export function riftFloorTrackerModel(
       ? {
           candles: floor.descent.candles,
           candlesLit: floor.descent.candlesLit ?? true,
+          resting: floor.descent.resting ?? false,
+          luck: floor.descent.luck ?? 1,
+          luckFloors: floor.descent.luckFloors ?? 0,
           votives: floor.descent.votives.length,
           affixes: [...floor.descent.affixes],
           endless: floor.descent.endless ?? null,
