@@ -52,6 +52,9 @@ export const DESCENT_TUNING = {
   affixesAfterElite: 1,
   /** Rekindles (offer rerolls) per run once the Kindling rung is unlocked. */
   rerollsWhenUnlocked: 1,
+  /** Votives a player may ban per run: a ban takes the card out of every later
+   * draw that run and puts a fresh card in its place on the offer. */
+  bansPerRun: 10,
   /** Omens the shrine offers beside Rest, once the First Light rung is unlocked. */
   shrineOmenChoices: 2,
   /** Votive offers a player who joins mid-run receives at once (catch-up). */

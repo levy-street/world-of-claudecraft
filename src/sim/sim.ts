@@ -10973,6 +10973,10 @@ export class Sim {
     descentMod.delveVotiveReroll(this.ctx, pid);
   }
 
+  delveVotiveBan(votiveId: string, pid?: number): void {
+    descentMod.delveVotiveBan(this.ctx, votiveId, pid);
+  }
+
   delveShrineChoose(choiceId: string, pid?: number): void {
     descentMod.delveShrineChoose(this.ctx, choiceId, pid);
   }

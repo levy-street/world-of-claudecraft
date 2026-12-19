@@ -7061,6 +7061,227 @@
     display: flex;
     gap: 8px;
   }
+  /* The Votive reveal (votive_picker_controller.ts): a face-down card's border
+     climbs through the tier colours and stops at its own tier, then the card
+     turns with a glow, a shake and (A and S) a shake of the whole offer. */
+  #delve-votives .dv-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  #delve-votives .dv-slot > .fa-card {
+    flex: 1;
+  }
+  #delve-votives .dv-ban {
+    align-self: center;
+    font-size: 12px;
+    padding: 2px 12px;
+  }
+  #delve-votives .dv-slot.dv-banned > .fa-card {
+    animation: dv-burn 0.45s forwards;
+  }
+  #delve-votives .fa-card.dv-down {
+    border-color: var(--color-border-default);
+    box-shadow: none;
+    background:
+      radial-gradient(circle, transparent 0 24px, var(--color-xp) 25px 27px, transparent 28px),
+      linear-gradient(160deg, var(--panel-bg-strong), var(--color-keyline));
+  }
+  #delve-votives .fa-card.dv-down > * {
+    visibility: hidden;
+  }
+  #delve-votives .fa-card.dv-charging.dv-t-d {
+    animation: dv-flick 0.5s ease-in-out infinite;
+  }
+  #delve-votives .fa-card.dv-charging.dv-t-c {
+    animation: dv-climb-c var(--dv-charge) linear forwards;
+  }
+  #delve-votives .fa-card.dv-charging.dv-t-b {
+    animation: dv-climb-b var(--dv-charge) linear forwards;
+  }
+  #delve-votives .fa-card.dv-charging.dv-t-a {
+    --dv-amp: 1.5px;
+    animation:
+      dv-climb-a var(--dv-charge) linear forwards,
+      dv-tremble 0.09s linear calc(var(--dv-charge) * 0.5) infinite;
+  }
+  #delve-votives .fa-card.dv-charging.dv-t-s {
+    --dv-amp: 3px;
+    animation:
+      dv-climb-s var(--dv-charge) linear forwards,
+      dv-tremble 0.07s linear calc(var(--dv-charge) * 0.4) infinite;
+  }
+  #delve-votives .fa-card.dv-rv-d {
+    --dv-amp: 1px;
+    animation:
+      dv-turn 0.32s ease-out,
+      dv-shake 0.3s 0.12s;
+  }
+  #delve-votives .fa-card.dv-rv-c {
+    --dv-amp: 2px;
+    box-shadow: 0 0 16px 1px color-mix(in srgb, var(--color-quality-uncommon) 40%, transparent);
+    animation:
+      dv-turn 0.32s ease-out,
+      dv-shake 0.35s 0.12s;
+  }
+  #delve-votives .fa-card.dv-rv-b {
+    --dv-amp: 4px;
+    box-shadow: 0 0 26px 3px color-mix(in srgb, var(--color-quality-rare) 55%, transparent);
+    animation:
+      dv-turn 0.32s ease-out,
+      dv-shake 0.45s 0.12s;
+  }
+  #delve-votives .fa-card.dv-rv-a {
+    --dv-amp: 6px;
+    --dv-glow: var(--color-quality-epic);
+    animation:
+      dv-turn 0.32s ease-out,
+      dv-shake 0.6s 0.12s,
+      dv-pulse 1.8s ease-in-out 0.4s infinite;
+  }
+  #delve-votives .fa-card.dv-rv-s {
+    --dv-amp: 10px;
+    --dv-glow: var(--color-quality-legendary);
+    animation:
+      dv-turn 0.32s ease-out,
+      dv-shake 0.85s 0.12s,
+      dv-pulse 1.2s ease-in-out 0.4s infinite;
+  }
+  #delve-votives.dv-quake-a .dv-body {
+    --dv-amp: 3px;
+    animation: dv-shake 0.5s 0.12s;
+  }
+  #delve-votives.dv-quake-s .dv-body {
+    --dv-amp: 7px;
+    animation:
+      dv-shake 0.85s 0.12s,
+      dv-flash 0.9s 0.12s ease-out;
+  }
+  @keyframes dv-flick {
+    50% {
+      border-color: var(--color-text-secondary);
+    }
+  }
+  @keyframes dv-climb-c {
+    0%,
+    45% {
+      border-color: var(--color-border-default);
+    }
+    100% {
+      border-color: var(--color-quality-uncommon);
+    }
+  }
+  @keyframes dv-climb-b {
+    0%,
+    25% {
+      border-color: var(--color-border-default);
+    }
+    45%,
+    60% {
+      border-color: var(--color-quality-uncommon);
+    }
+    100% {
+      border-color: var(--color-quality-rare);
+    }
+  }
+  @keyframes dv-climb-a {
+    0%,
+    18% {
+      border-color: var(--color-border-default);
+    }
+    32%,
+    42% {
+      border-color: var(--color-quality-uncommon);
+    }
+    58%,
+    70% {
+      border-color: var(--color-quality-rare);
+    }
+    100% {
+      border-color: var(--color-quality-epic);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--color-quality-epic) 60%, transparent);
+    }
+  }
+  @keyframes dv-climb-s {
+    0%,
+    12% {
+      border-color: var(--color-border-default);
+    }
+    24%,
+    32% {
+      border-color: var(--color-quality-uncommon);
+    }
+    44%,
+    52% {
+      border-color: var(--color-quality-rare);
+    }
+    64%,
+    74% {
+      border-color: var(--color-quality-epic);
+    }
+    100% {
+      border-color: var(--color-quality-legendary);
+      box-shadow: 0 0 36px 6px color-mix(in srgb, var(--color-quality-legendary) 70%, transparent);
+    }
+  }
+  @keyframes dv-tremble {
+    25% {
+      translate: var(--dv-amp) 0;
+    }
+    75% {
+      translate: calc(var(--dv-amp) * -1) 0;
+    }
+  }
+  @keyframes dv-shake {
+    15% {
+      translate: calc(var(--dv-amp) * -1) var(--dv-amp);
+    }
+    30% {
+      translate: var(--dv-amp) calc(var(--dv-amp) * -1);
+    }
+    45% {
+      translate: calc(var(--dv-amp) * -0.6) 0;
+    }
+    60% {
+      translate: calc(var(--dv-amp) * 0.5) calc(var(--dv-amp) * 0.4);
+    }
+    80% {
+      translate: calc(var(--dv-amp) * -0.2) 0;
+    }
+  }
+  @keyframes dv-turn {
+    from {
+      transform: perspective(700px) rotateY(90deg) scale(0.92);
+    }
+  }
+  @keyframes dv-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 24px 3px color-mix(in srgb, var(--dv-glow) 50%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 46px 9px color-mix(in srgb, var(--dv-glow) 80%, transparent);
+    }
+  }
+  @keyframes dv-flash {
+    10% {
+      filter: brightness(1.8);
+    }
+  }
+  @keyframes dv-burn {
+    to {
+      opacity: 0;
+      scale: 0.85;
+      filter: grayscale(1) brightness(0.4);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #delve-votives .fa-card,
+    #delve-votives .dv-body {
+      animation: none !important;
+    }
+  }
   #delve-votives-pill {
     position: absolute;
     left: 50%;

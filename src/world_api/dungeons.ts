@@ -97,6 +97,8 @@ export interface RiftDescentView {
   offer: DelveVotiveOffer | null;
   offersPending: number;
   rerolls: number;
+  /** Votive bans left this run. */
+  bans?: number;
   /** Awake affix ids (content/rift/descent_affixes.ts) and how many may still wake. */
   affixes: string[];
   affixesPending: number;

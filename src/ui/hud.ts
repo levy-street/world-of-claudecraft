@@ -2369,6 +2369,11 @@ export class Hud {
       document,
       world: () => this.sim,
       click: () => audio.click(),
+      revealFx: {
+        now: () => performance.now(),
+        charge: (tier, ms) => sfx.votiveCharge(tier, ms),
+        reveal: (tier) => sfx.votiveReveal(tier),
+      },
     });
     // The delve + descent event presentation (hud/delve/delve_event_router.ts).
     this.delveEvents = new DelveEventRouter({

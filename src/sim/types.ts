@@ -13852,6 +13852,9 @@ export interface DelveBoonState {
   offers: DelveVotiveOffer[];
   /** Rekindles (offer rerolls) left this run. */
   rerolls: number;
+  /** Votives this player banned this run (DESCENT_TUNING.bansPerRun at most):
+   * no draw offers them again until the run ends. */
+  banned?: string[];
   /** Draws taken from this player's Votive stream, so every redraw differs. */
   draws: number;
   /** Resonance stacks woken this run, one entry per stack. */

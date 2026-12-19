@@ -5065,6 +5065,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   delveVotiveReroll(): void {
     this.cmd({ cmd: 'delve_votive_reroll' });
   }
+  delveVotiveBan(votiveId: string): void {
+    this.cmd({ cmd: 'delve_votive_ban', votiveId });
+  }
   delveShrineChoose(choiceId: string): void {
     this.cmd({ cmd: 'delve_shrine_choose', choiceId });
   }

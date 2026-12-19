@@ -7704,6 +7704,7 @@ export class GameServer {
       case 'collect_delve_chest_loot':
       case 'delve_votive_pick':
       case 'delve_votive_reroll':
+      case 'delve_votive_ban':
       case 'delve_shrine_choose': {
         const resync = () => questSnap.resyncDelves(session);
         const outcome = (ok: boolean) => this.sendCommandOutcome(session, msg, ok);

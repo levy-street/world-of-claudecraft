@@ -49,6 +49,16 @@ import {
 } from './tavern_ambience_core';
 import { type WaterElementalCue, waterElementalSamples } from './water_elemental_audio';
 
+/** Votive reveal synth (votiveCharge / votiveReveal), by tier rank D..S. */
+const VOTIVE_SFX_RANK: Record<string, number> = { d: 0, c: 1, b: 2, a: 3, s: 4 };
+const VOTIVE_SFX_TOP_HZ = [262, 330, 415, 523, 698];
+const VOTIVE_SFX_NOTES = [
+  [262],
+  [330, 415],
+  [415, 523, 659],
+  [523, 659, 784, 1047],
+  [698, 880, 1047, 1397, 1760],
+];
 const SAMPLE_GAIN = 0.85; // base level for sampled clips; each bus volume multiplies this
 /** Per-call level for the movement one-shots (jump / land / splash / swim). */
 const MOVE_GAIN = 0.7;
@@ -2037,6 +2047,76 @@ class Sfx {
     };
     blast(196, 0, 0.5);
     blast(261.6, 0.42, 0.9);
+  }
+
+  /** A face-down Votive card charging before it turns: a rising tone over a low
+   *  rumble, both ending higher and louder the rarer the card. Synthesized and
+   *  non-positional, on the effects volume. */
+  votiveCharge(tier: string, ms: number): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const rank = VOTIVE_SFX_RANK[tier] ?? 0;
+    const t0 = ctx.currentTime;
+    const d = Math.max(0.15, ms / 1000);
+    const tone = ctx.createOscillator();
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(130, t0);
+    tone.frequency.exponentialRampToValueAtTime(VOTIVE_SFX_TOP_HZ[rank], t0 + d);
+    const tg = ctx.createGain();
+    tg.gain.setValueAtTime(0.0001, t0);
+    tg.gain.exponentialRampToValueAtTime(0.07, t0 + d * 0.92);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.06);
+    tone.connect(tg).connect(master);
+    tone.start(t0);
+    tone.stop(t0 + d + 0.1);
+    const rumble = ctx.createOscillator();
+    rumble.type = 'sawtooth';
+    rumble.frequency.value = 42;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 140;
+    const rg = ctx.createGain();
+    rg.gain.setValueAtTime(0.0001, t0);
+    rg.gain.exponentialRampToValueAtTime(0.03 + rank * 0.04, t0 + d);
+    rg.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.25);
+    rumble.connect(lp).connect(rg).connect(master);
+    rumble.start(t0);
+    rumble.stop(t0 + d + 0.3);
+  }
+
+  /** A Votive card turning face up: one chime note for D up to a five-note run
+   *  for S, with a low boom under A and S. */
+  votiveReveal(tier: string): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const rank = VOTIVE_SFX_RANK[tier] ?? 0;
+    const t0 = ctx.currentTime;
+    VOTIVE_SFX_NOTES[rank].forEach((hz, i) => {
+      const at = t0 + i * 0.06;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = hz;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.11, at + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.8 + rank * 0.2);
+      osc.connect(g).connect(master);
+      osc.start(at);
+      osc.stop(at + 1.7);
+    });
+    if (rank < 3) return;
+    const boom = ctx.createOscillator();
+    boom.type = 'sine';
+    boom.frequency.setValueAtTime(90, t0);
+    boom.frequency.exponentialRampToValueAtTime(38, t0 + 0.8);
+    const bg = ctx.createGain();
+    bg.gain.setValueAtTime(rank === 4 ? 0.45 : 0.28, t0);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+    boom.connect(bg).connect(master);
+    boom.start(t0);
+    boom.stop(t0 + 1);
   }
 
   /** Per-frame update of the map-authored point sounds (the editor's Sound

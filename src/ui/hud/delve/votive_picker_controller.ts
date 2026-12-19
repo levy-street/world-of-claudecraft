@@ -5,6 +5,13 @@
 // family (.fa-card + its tier and category classes), so a Votive reads as the
 // same kind of choice players already know.
 //
+// A Votive offer turns its cards over one by one (the Colour Climb): each
+// face-down card's border climbs through the tier colours and stops at its own
+// tier, then the card turns with a glow, a shake and a chime that grow with the
+// tier. The whole offer is face up within VOTIVE_REVEAL_TOTAL_MS; clicking a
+// face-down card turns them all at once. A card already shown never turns again,
+// so a Ban only reveals the card that replaces it.
+//
 // Offers never expire and never block: "Decide later" folds the overlay into a
 // small pill (offers queue on the server until picked), so a player can finish a
 // fight or walk to the next room first.
@@ -17,8 +24,41 @@ import {
   focusKeyAttr,
   restoreFirstEnabled,
 } from '../../focus_restore';
-import { t } from '../../i18n';
-import { type DescentPickerView, descentPickerView, riftDescentPickerSource } from './descent_view';
+import { formatNumber, t } from '../../i18n';
+import {
+  type DescentCardView,
+  type DescentPickerView,
+  descentPickerView,
+  riftDescentPickerSource,
+} from './descent_view';
+
+const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
+
+/** Every card of an offer is face up this long after it appears. */
+export const VOTIVE_REVEAL_TOTAL_MS = 2000;
+/** How long each tier's border climbs before the card turns (capped by the total). */
+const VOTIVE_REVEAL_CHARGE_MS: Record<string, number> = {
+  d: 600,
+  c: 800,
+  b: 1100,
+  a: 1400,
+  s: 1750,
+};
+/** The gap between one card starting to charge and the next. */
+const VOTIVE_REVEAL_STAGGER_MS = 250;
+
+/** The reveal's sounds and clock; a host without it shows offers face up at once. */
+export interface VotiveRevealFx {
+  now(): number;
+  charge(tier: string, ms: number): void;
+  reveal(tier: string): void;
+}
+
+interface RevealSlot {
+  start: number;
+  end: number;
+  tier: string;
+}
 
 export interface VotivePickerDeps {
   document: Document;
@@ -27,15 +67,21 @@ export interface VotivePickerDeps {
     IWorld,
     'delveRun' | 'delveVotivePick' | 'delveVotiveReroll' | 'delveShrineChoose'
   > &
+    Partial<Pick<IWorld, 'delveVotiveBan'>> &
     Partial<Pick<IWorld, 'riftFloor'>>;
   /** UI click sound. */
   click(): void;
+  /** The card reveal; absent, a Votive offer shows face up at once. */
+  revealFx?: VotiveRevealFx;
 }
 
 export class VotivePickerController {
   private signature = '';
   /** The signature the player folded away with "Decide later". */
   private deferred = '';
+  /** When each card of the open offer turns face up, by revealKey + card id. */
+  private reveals = new Map<string, RevealSlot>();
+  private timers: ReturnType<typeof setTimeout>[] = [];
 
   constructor(private readonly deps: VotivePickerDeps) {}
 
@@ -58,6 +104,7 @@ export class VotivePickerController {
     this.signature = sig;
     if (!view) {
       this.deferred = '';
+      this.reveals.clear();
       this.hide('delve-votives');
       this.hide('delve-votives-pill');
       return;
@@ -84,6 +131,7 @@ export class VotivePickerController {
   }
 
   private hide(id: string): void {
+    if (id === 'delve-votives') this.clearTimers();
     const element = this.deps.document.getElementById(id);
     if (!element) return;
     element.style.display = 'none';
@@ -125,13 +173,21 @@ export class VotivePickerController {
     root.style.display = 'flex';
     root.setAttribute('role', 'region');
     root.setAttribute('aria-label', view.title);
-    const pending = view.pending ? `<span class="dv-pending">${esc(view.pending)}</span>` : '';
+    const waiting = view.pending ? `<span class="dv-pending">${esc(view.pending)}</span>` : '';
+    const bans =
+      view.kind === 'votive' && view.bans > 0
+        ? `<span class="dv-pending dv-bans">${esc(t('delveUi.descent.bansLeft', { count: num(view.bans) }))}</span>`
+        : '';
     this.body(root).innerHTML =
-      `<div class="dv-head">${esc(view.title)} <span class="dv-sub">${esc(view.subtitle)}</span>${pending}</div>` +
+      `<div class="dv-head">${esc(view.title)} <span class="dv-sub">${esc(view.subtitle)}</span>${waiting}${bans}</div>` +
       '<div class="fa-cards dv-cards"></div>' +
       '<div class="dv-actions"></div>';
     const cards = root.querySelector('.dv-cards');
+    this.clearTimers();
+    const pending = this.planReveal(view);
     for (const card of view.cards) {
+      const slot = this.deps.document.createElement('div');
+      slot.className = 'dv-slot';
       const button = this.deps.document.createElement('button');
       button.type = 'button';
       button.className = `fa-card ${card.cardClass}`;
@@ -143,16 +199,44 @@ export class VotivePickerController {
         `<span class="fa-cat ${esc(card.chipClass)}">${esc(card.chip)}</span>`;
       button.addEventListener('click', () => {
         this.deps.click();
+        // A click on a card still face down turns the whole offer over at once.
+        if (button.classList.contains('dv-down')) {
+          this.skipReveal(view);
+          return;
+        }
         // One pick per offer: a second click before the snapshot lands would
         // only earn a "not on offer" refusal.
-        for (const other of root.querySelectorAll<HTMLButtonElement>('.fa-card')) {
+        for (const other of root.querySelectorAll<HTMLButtonElement>('.fa-card, .dv-ban')) {
           other.disabled = true;
         }
         const world = this.deps.world();
         if (view.kind === 'shrine') world.delveShrineChoose(card.id);
         else world.delveVotivePick(card.id);
       });
-      cards?.appendChild(button);
+      slot.appendChild(button);
+      if (view.bans > 0 && this.deps.world().delveVotiveBan) {
+        const ban = this.deps.document.createElement('button');
+        ban.type = 'button';
+        ban.className = 'btn dv-ban';
+        ban.dataset.focusKey = `ban:${card.id}`;
+        ban.textContent = t('delveUi.descent.ban');
+        ban.setAttribute(
+          'aria-label',
+          t('delveUi.descent.banAria', { name: card.name, count: num(view.bans) }),
+        );
+        ban.disabled = pending > 0;
+        ban.addEventListener('click', () => {
+          this.deps.click();
+          slot.classList.add('dv-banned');
+          for (const other of root.querySelectorAll<HTMLButtonElement>('.fa-card, .dv-ban')) {
+            other.disabled = true;
+          }
+          this.deps.world().delveVotiveBan?.(card.id);
+        });
+        slot.appendChild(ban);
+      }
+      cards?.appendChild(slot);
+      this.scheduleCard(root, view, card, button);
     }
     const actions = root.querySelector('.dv-actions');
     if (view.reroll) {
@@ -186,5 +270,95 @@ export class VotivePickerController {
       const target = findFocusKey(root, focusKey) as HTMLButtonElement | null;
       restoreFirstEnabled([target, root.querySelector<HTMLButtonElement>('.fa-card')]);
     }
+  }
+
+  private clearTimers(): void {
+    for (const timer of this.timers) clearTimeout(timer);
+    this.timers = [];
+  }
+
+  /** Give every card of this offer not seen before its charge window, in order:
+   *  staggered starts, a charge as long as the tier earns, all face up by the
+   *  total. Returns how many cards are still to turn. */
+  private planReveal(view: DescentPickerView): number {
+    const fx = this.deps.revealFx;
+    if (!fx || !view.revealKey) return 0;
+    const now = fx.now();
+    const fresh = view.cards.filter(
+      (card) => card.tier && !this.reveals.has(`${view.revealKey}:${card.id}`),
+    );
+    fresh.forEach((card, i) => {
+      const start = now + i * VOTIVE_REVEAL_STAGGER_MS;
+      const charge = VOTIVE_REVEAL_CHARGE_MS[card.tier ?? 'd'] ?? 600;
+      const end = Math.min(start + charge, now + VOTIVE_REVEAL_TOTAL_MS);
+      this.reveals.set(`${view.revealKey}:${card.id}`, { start, end, tier: card.tier ?? 'd' });
+    });
+    let pending = 0;
+    for (const card of view.cards) {
+      const slot = this.reveals.get(`${view.revealKey}:${card.id}`);
+      if (slot && slot.end > now) pending += 1;
+    }
+    return pending;
+  }
+
+  /** Face down now, charging from its start, face up at its end. */
+  private scheduleCard(
+    root: HTMLElement,
+    view: DescentPickerView,
+    card: DescentCardView,
+    button: HTMLButtonElement,
+  ): void {
+    const fx = this.deps.revealFx;
+    const slot = fx && view.revealKey ? this.reveals.get(`${view.revealKey}:${card.id}`) : null;
+    if (!fx || !slot) return;
+    const now = fx.now();
+    if (slot.end <= now) return;
+    button.classList.add('dv-down', `dv-t-${slot.tier}`);
+    const charge = (): void => {
+      const ms = Math.max(1, slot.end - fx.now());
+      button.style.setProperty('--dv-charge', `${ms}ms`);
+      button.classList.add('dv-charging');
+      fx.charge(slot.tier, ms);
+    };
+    const turn = (): void => {
+      button.classList.remove('dv-down', 'dv-charging');
+      button.classList.add(`dv-rv-${slot.tier}`);
+      fx.reveal(slot.tier);
+      if (slot.tier === 'a' || slot.tier === 's') {
+        root.classList.remove('dv-quake-a', 'dv-quake-s');
+        void root.offsetWidth;
+        root.classList.add(`dv-quake-${slot.tier}`);
+      }
+      // The last card up frees the Ban buttons.
+      if (!root.querySelector('.fa-card.dv-down')) {
+        for (const ban of root.querySelectorAll<HTMLButtonElement>('.dv-ban')) ban.disabled = false;
+      }
+    };
+    if (slot.start <= now) charge();
+    else this.timers.push(setTimeout(charge, slot.start - now));
+    this.timers.push(setTimeout(turn, slot.end - now));
+  }
+
+  /** Turn every face-down card of this offer at once (a click on one). */
+  private skipReveal(view: DescentPickerView): void {
+    const fx = this.deps.revealFx;
+    if (!fx) return;
+    const now = fx.now();
+    let best = -1;
+    let bestTier = '';
+    for (const card of view.cards) {
+      const slot = this.reveals.get(`${view.revealKey}:${card.id}`);
+      if (!slot || slot.end <= now) continue;
+      slot.start = now;
+      slot.end = now;
+      const rank = 'dcbas'.indexOf(slot.tier);
+      if (rank > best) {
+        best = rank;
+        bestTier = slot.tier;
+      }
+    }
+    if (bestTier) fx.reveal(bestTier);
+    this.signature = '';
+    this.update();
   }
 }

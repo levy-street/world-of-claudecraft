@@ -1849,6 +1849,9 @@ export const en = {
       pickPending: '{count} more offers waiting',
       rekindle: 'Rekindle',
       later: 'Decide Later',
+      ban: 'Ban',
+      banAria: 'Ban {name}: it will not be offered again this descent ({count} bans left)',
+      bansLeft: 'Bans {count}',
       rekindleAria:
         'Rekindle: replace these three Votives with three new ones ({count} left this descent)',
       cardAria: '{name}, tier {tier} {vow} Votive: {description}',

@@ -461,6 +461,7 @@ export const IWORLD_MEMBERS = [
   { name: 'delveDaily', kind: 'data' },
   { name: 'delveVotivePick', kind: 'method' },
   { name: 'delveVotiveReroll', kind: 'method' },
+  { name: 'delveVotiveBan', kind: 'method' },
   { name: 'delveShrineChoose', kind: 'method' },
   { name: 'delveDeepest', kind: 'data' },
   { name: 'delveUnlocks', kind: 'data' },
@@ -1049,10 +1050,10 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // portal's Standard-or-Descent answer (enterRiftPortal, a method) 478/142/336.
     // The Daily and Endless boards (descentDailyLeaderboard, descentEndlessLeaderboard),
     // the Endless yes (descentEndlessAccept) and the Rift Descent exit's leaveRift,
-    // all methods: 482/142/340.
-    expect(IWORLD_MEMBERS.length).toBe(482);
+    // all methods: 482/142/340. The Votive ban (delveVotiveBan, a method): 483/142/341.
+    expect(IWORLD_MEMBERS.length).toBe(483);
     expect(DATA_MEMBERS.length).toBe(142);
-    expect(METHOD_MEMBERS.length).toBe(340);
+    expect(METHOD_MEMBERS.length).toBe(341);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1195,6 +1196,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveShopOffers',
       'delveShrineChoose',
       'delveUnlocks',
+      'delveVotiveBan',
       'delveVotivePick',
       'delveVotiveReroll',
       'descentDailyLeaderboard',
@@ -1778,6 +1780,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveRiteChoose',
       'delveShopOffers',
       'delveShrineChoose',
+      'delveVotiveBan',
       'delveVotivePick',
       'delveVotiveReroll',
       'descentDailyLeaderboard',
@@ -2594,6 +2597,7 @@ const FACET_DELVES = [
   'delveDaily',
   'delveVotivePick',
   'delveVotiveReroll',
+  'delveVotiveBan',
   'delveShrineChoose',
   'delveDeepest',
   'delveUnlocks',

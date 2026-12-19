@@ -355,6 +355,8 @@ function drawInput(
     wheel: Math.round(sp.wheel ?? 0),
     forceTier,
     endless: (votiveRuntime(b).endlessFloor ?? 0) > 0,
+    // A banned Votive never comes back this run.
+    exclude: b.banned ?? [],
   };
 }
 
@@ -481,7 +483,7 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
   const fresh = drawVotiveChoices({
     ...drawInput(run, meta.entityId, meta, b),
     cards: held.choices.length,
-    exclude: held.choices,
+    exclude: [...held.choices, ...(b.banned ?? [])],
   });
   b.draws += 1;
   const choices = fresh.length > 0 ? fresh : held.choices;
@@ -493,6 +495,48 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     tier: held.tier,
     pid: meta.entityId,
   });
+  if (rift) ctx.refreshRiftStateFor(meta.entityId);
+}
+
+/** Votive bans the player has left this run. */
+export function delveBansLeft(b: DelveBoonState | undefined): number {
+  return Math.max(0, DESCENT_TUNING.bansPerRun - (b?.banned?.length ?? 0));
+}
+
+/** Ban one card of the front offer: it leaves the pool for the rest of the run
+ * and a fresh card takes its place (DESCENT_TUNING.bansPerRun a run). */
+export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number): void {
+  const s = boonsFor(ctx, pid);
+  if (!s) return;
+  const { run, b, meta, rift } = s;
+  const offer = b.offers[0];
+  if (!offer) {
+    ctx.error(meta.entityId, 'You have no Votive to choose right now.');
+    return;
+  }
+  if (!offer.choices.includes(votiveId)) {
+    ctx.error(meta.entityId, 'That Votive is not on offer.');
+    return;
+  }
+  if (delveBansLeft(b) <= 0) {
+    ctx.error(meta.entityId, 'You have no bans left this descent.');
+    return;
+  }
+  const banned = [...(b.banned ?? []), votiveId];
+  const fresh = drawVotiveChoices({
+    ...drawInput(run, meta.entityId, meta, b),
+    cards: 1,
+    exclude: [...offer.choices, ...banned],
+  });
+  if (fresh.length === 0 && offer.choices.length === 1) {
+    ctx.error(meta.entityId, 'No other Votive could take its place.');
+    return;
+  }
+  b.banned = banned;
+  b.draws += 1;
+  const choices = offer.choices.flatMap((id) => (id === votiveId ? fresh.slice(0, 1) : [id]));
+  b.offers[0] = { ...offer, tier: bestTier(choices), choices };
+  b.rev += 1;
   if (rift) ctx.refreshRiftStateFor(meta.entityId);
 }
 
@@ -837,6 +881,7 @@ export type DescentWire = Pick<
   | 'offer'
   | 'offersPending'
   | 'rerolls'
+  | 'bans'
   | 'shrine'
   | 'shrineUsed'
   | 'eliteMarks'
@@ -882,6 +927,7 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     offer: b?.offers[0] ? { ...b.offers[0], choices: [...b.offers[0].choices] } : null,
     offersPending: Math.max(0, (b?.offers.length ?? 0) - 1),
     rerolls: b?.rerolls ?? 0,
+    bans: delveBansLeft(b),
     shrine: b?.shrine ? [...b.shrine] : null,
     shrineUsed: b?.shrineUsed ?? false,
     eliteMarks: run.eliteMarks[pid] ?? 0,

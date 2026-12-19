@@ -26,6 +26,7 @@ export const DELVE_COMMAND_NAMES = [
   'collect_delve_chest_loot',
   'delve_votive_pick',
   'delve_votive_reroll',
+  'delve_votive_ban',
   'delve_shrine_choose',
 ] as const satisfies readonly CommandName[];
 
@@ -145,6 +146,11 @@ export function handleDelveCommand(
     }
     case 'delve_votive_reroll': {
       sim.delveVotiveReroll(pid);
+      break;
+    }
+    case 'delve_votive_ban': {
+      const votiveId = descentId(msg.votiveId);
+      if (votiveId) sim.delveVotiveBan(votiveId, pid);
       break;
     }
     case 'delve_shrine_choose': {

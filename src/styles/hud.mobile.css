@@ -10422,6 +10422,13 @@
     padding: 2px 4px 6px;
     scroll-snap-type: x proximity;
   }
+  body.mobile-touch #delve-votives .dv-slot {
+    flex: 0 0 150px;
+    scroll-snap-align: center;
+  }
+  body.mobile-touch #delve-votives .dv-slot > .fa-card {
+    flex: 1 1 auto;
+  }
   body.mobile-touch #delve-votives .fa-card {
     flex: 0 0 150px;
     scroll-snap-align: center;

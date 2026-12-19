@@ -709,6 +709,7 @@ export const COMMAND_NAMES = [
   'delve_rite_choose',
   'delve_votive_pick',
   'delve_votive_reroll',
+  'delve_votive_ban',
   'delve_shrine_choose',
   'telemetry',
   'equip_bag',
@@ -1345,6 +1346,7 @@ export const COMMAND_FACETS = {
   delve_rite_choose: 'IWorldDelves',
   delve_votive_pick: 'IWorldDelves',
   delve_votive_reroll: 'IWorldDelves',
+  delve_votive_ban: 'IWorldDelves',
   delve_shrine_choose: 'IWorldDelves',
   // IWorldBank: the per-character deposit box (snake_case wire strings, by design).
   // bankInfo is a proximity-gated snapshot read (no send, untagged).

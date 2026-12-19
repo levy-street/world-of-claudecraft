@@ -74,6 +74,8 @@ export interface DelveRunInfo {
   offer: DelveVotiveOffer | null;
   offersPending: number;
   rerolls: number;
+  /** Votive bans left this run. */
+  bans?: number;
   /** The shrine's choices while the viewer kneels at it, and whether it is spent. */
   shrine: string[] | null;
   shrineUsed: boolean;
@@ -167,6 +169,9 @@ export interface IWorldDelves {
   delveVotivePick(votiveId: string): void;
   /** The descent: Rekindle the front offer (once per descent, after Kindling). */
   delveVotiveReroll(): void;
+  /** The descent: ban one card of the front offer for the rest of the run; a
+   * fresh card takes its place. */
+  delveVotiveBan(votiveId: string): void;
   /** The descent: choose Rest or an Omen at the Wayside Shrine. */
   delveShrineChoose(choiceId: string): void;
   /** Most floors the viewer has cleared in one descent (the unlock ladder reads it). */

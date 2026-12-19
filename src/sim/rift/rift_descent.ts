@@ -27,6 +27,7 @@ import {
 } from '../content/rift/descent_affixes';
 import { riftInstanceOrigin } from '../data';
 import {
+  delveBansLeft,
   delveMemberSlot,
   delveRespawnPct,
   delveUnlocksForMeta,
@@ -351,6 +352,7 @@ export function riftDescentView(
     offer: b?.offers[0] ? { ...b.offers[0], choices: [...b.offers[0].choices] } : null,
     offersPending: Math.max(0, (b?.offers.length ?? 0) - 1),
     rerolls: b?.rerolls ?? 0,
+    bans: delveBansLeft(b),
     affixes: [...inst.affixes],
     affixesPending: Math.max(0, planned - inst.affixes.length),
     endless: inst.endless,

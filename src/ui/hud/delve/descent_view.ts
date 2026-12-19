@@ -125,6 +125,8 @@ export interface DescentCardView {
   description: string;
   /** The Fiesta card family tier class (silver / gold / prismatic). */
   cardClass: string;
+  /** A Votive's tier (its reveal plays by it); null for a shrine choice. */
+  tier: DelveVotiveTier | null;
   /** The small caption under the description (the Vow, or "Omen"). */
   chip: string;
   /** The Fiesta category class the chip borrows its colour from. */
@@ -141,6 +143,11 @@ export interface DescentPickerView {
   pending: string | null;
   /** Rekindle button text and label, or null when none are left. */
   reroll: { label: string; aria: string } | null;
+  /** Votive bans left this run (0 for the shrine): each card gets a Ban button. */
+  bans: number;
+  /** Names this offer for the reveal (a card already shown under it never turns
+   *  again); null for the shrine, which shows at once. */
+  revealKey: string | null;
   /** Changes whenever anything visible changes (the painter repaints on it). */
   signature: string;
 }
@@ -176,6 +183,7 @@ export function votiveCardView(id: string, held = 0): DescentCardView {
     name,
     description,
     cardClass: VOTIVE_CARD_CLASS[tier],
+    tier,
     chip: t('delveUi.descent.cardChip', { tier: votiveTierLabel(tier), vow: vowLabel(vow) }),
     chipClass: `cat-${VOW_CATEGORY[vow]}`,
     aria: t('delveUi.descent.cardAria', {
@@ -196,6 +204,7 @@ function shrineCardView(id: string): DescentCardView {
     name,
     description,
     cardClass: rest ? 'silver' : 'prismatic',
+    tier: null,
     chip: rest ? floorKindLabel('shrine') : t('delveUi.descent.omenLabel'),
     chipClass: rest ? 'cat-sustain' : 'cat-offense',
     aria: t('delveUi.descent.shrineCardAria', { name, description }),
@@ -214,6 +223,7 @@ export type DescentPickerSource = Pick<
   | 'offer'
   | 'offersPending'
   | 'rerolls'
+  | 'bans'
   | 'votives'
   | 'luck'
   | 'luckFloors'
@@ -232,6 +242,7 @@ export function riftDescentPickerSource(
     offer: d.offer,
     offersPending: d.offersPending,
     rerolls: d.rerolls,
+    bans: d.bans,
     votives: d.votives,
     luck: d.luck,
     luckFloors: d.luckFloors,
@@ -250,6 +261,8 @@ export function descentPickerView(
       cards: run.shrine.map(shrineCardView),
       pending: null,
       reroll: null,
+      bans: 0,
+      revealKey: null,
       signature: `shrine:${run.floorIndex}:${run.shrine.join(',')}`,
     };
   }
@@ -276,7 +289,9 @@ export function descentPickerView(
             aria: t('delveUi.descent.rekindleAria', { count: num(run.rerolls) }),
           }
         : null,
-    signature: `votive:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}:${run.luck ?? 1}`,
+    bans: run.bans ?? 0,
+    revealKey: `votive:${offer.floorIndex}`,
+    signature: `votive:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}:${run.bans ?? 0}:${run.luck ?? 1}`,
   };
 }
 

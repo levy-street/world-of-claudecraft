@@ -202,9 +202,10 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // server/delve_commands.ts): 276/290. The rift portal's Standard-or-Descent answer
 // adds enter_rift (ClientWorld.enterRiftPortal, dispatched to Sim.enterRiftPortal): 277/291.
 // Endless's endless_accept and the Rift Descent exit's leave_rift (both sent by
-// ClientWorld and dispatched in game.ts): 279/293.
-const EXPECTED_SEND_COUNT = 279;
-const EXPECTED_DISPATCH_COUNT = 293;
+// ClientWorld and dispatched in game.ts): 279/293. The Votive ban's
+// delve_votive_ban (ClientWorld.delveVotiveBan, routed to delve_commands.ts): 280/294.
+const EXPECTED_SEND_COUNT = 280;
+const EXPECTED_DISPATCH_COUNT = 294;
 const EXPECTED_DISPATCH_ONLY_COUNT = 14;
 
 // The chat sub-channel routing switch (server/game.ts `switch
