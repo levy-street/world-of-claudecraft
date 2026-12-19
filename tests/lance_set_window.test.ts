@@ -3,7 +3,11 @@
 // it, a slam cannot kick it, and the window still runs out. The bracing phase before the
 // set is the control: the same push and the same slam still move it there.
 import { describe, expect, it } from 'vitest';
-import { LANCE_REST_SECONDS, LANCE_WINDOW_SECONDS } from '../src/sim/lance_balance_core';
+import {
+  LANCE_REST_SECONDS,
+  LANCE_SET_SECONDS,
+  LANCE_WINDOW_SECONDS,
+} from '../src/sim/lance_balance_core';
 import { advanceLanceBrace, shockLanceBraces } from '../src/sim/lance_trial';
 import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
@@ -89,6 +93,32 @@ describe('a set Shardpike is planted', () => {
     expect(endedAt).toBeGreaterThanOrEqual(ticks);
     expect(endedAt).toBeLessThanOrEqual(ticks + 1);
     expect(h.meta.lanceRestUntil).toBeCloseTo(h.sim.time + LANCE_REST_SECONDS, 6);
+  });
+
+  it('end to end: the set tick opens the window and it lasts exactly as long as before', () => {
+    // Drive a real brace from 'bracing', held at dead centre so it never fumbles, through the
+    // set and out the far side. The set tick counts as the window's first tick (as it always
+    // did), so the session ends LANCE_SET_SECONDS + LANCE_WINDOW_SECONDS after the brace.
+    const h = braced();
+    let setAt = -1;
+    let endedAt = -1;
+    const limit = Math.round((LANCE_SET_SECONDS + LANCE_WINDOW_SECONDS) * TICKS_PER_SECOND) + 5;
+    for (let i = 1; i <= limit; i++) {
+      const s = h.meta.lance;
+      if (!s) break;
+      if (s.phase === 'bracing') s.beam = { ...s.beam, balance: 0, velocity: 0 };
+      advanceLanceBrace(h.ctx, h.p, move());
+      if (setAt < 0 && h.meta.lance?.phase === 'steadied') setAt = i;
+      if (!h.meta.lance) {
+        endedAt = i;
+        break;
+      }
+    }
+    const setTicks = Math.round(LANCE_SET_SECONDS * TICKS_PER_SECOND);
+    const windowTicks = Math.round(LANCE_WINDOW_SECONDS * TICKS_PER_SECOND);
+    expect(Math.abs(setAt - setTicks)).toBeLessThanOrEqual(1);
+    expect(endedAt - setAt + 1).toBeGreaterThanOrEqual(windowTicks);
+    expect(endedAt - setAt + 1).toBeLessThanOrEqual(windowTicks + 1);
   });
 
   it('a shove still breaks a set stance', () => {

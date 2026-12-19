@@ -90,7 +90,8 @@ export const LANCE_RAMP_PER_SECOND = 0.12;
  * 2026-12-19: the beam carried far too much momentum). At 0.35 a swing kept two thirds of
  * its speed a second later, so only a player who leaned against where the marker was
  * HEADING could hold it, and a plain reactive player with ordinary reaction time and ping
- * almost never reached the set (about 10 in 1,000 quest holders finished it). The ceiling
+ * almost never reached the set (on the live realm, 13 of the 225 characters that had taken
+ * The Socketwright's Due had finished it). The ceiling
  * is the idle contract in tests/lance_balance_core.test.ts: much more damping and a brace
  * with no hands on it starts coasting through the set.
  */

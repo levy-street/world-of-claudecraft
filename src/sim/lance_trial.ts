@@ -56,7 +56,8 @@ export type LancePhase = 'bracing' | 'steadied';
 export interface LanceSession {
   phase: LancePhase;
   beam: LanceBalance;
-  /** Seconds inside the steadied window (phase timer; beam.t keeps running too). */
+  /** Seconds inside the steadied window (phase timer; the beam, beam.t included, is frozen
+   *  once set, so this is the only clock that runs in the window). */
   windowT: number;
   /** noise seed: the brace tick, unchoosable and reproducible. */
   seed: number;
