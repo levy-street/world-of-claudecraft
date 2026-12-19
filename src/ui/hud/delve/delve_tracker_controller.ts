@@ -11,6 +11,7 @@ import {
   descentTrackerView,
   VOW_CATEGORY,
 } from './descent_view';
+import { paintVotiveTally, votiveDamageTipLine, votiveTally } from './votive_tally';
 
 const DELVE_AFFIX_COLORS: Record<string, string> = {
   restless_graves: 'var(--color-delve-affix-restless-graves)',
@@ -79,6 +80,7 @@ export class DelveTrackerController {
       return;
     }
     if (run.rite && run.rite.phase !== 'choose') this.deps.closeRitePanel(false);
+    votiveTally.sync(run.votives.length);
     const signature = JSON.stringify([
       run.delveId,
       run.tierId,
@@ -110,7 +112,10 @@ export class DelveTrackerController {
       // first paint, and the Candles line must then repaint off "?".
       run.party.map((ally) => world.entities.get(ally.playerId)?.name ?? ''),
     ]);
-    if (signature === this.lastSignature) return;
+    if (signature === this.lastSignature) {
+      paintVotiveTally(element);
+      return;
+    }
     this.lastSignature = signature;
     // The descent block holds focusable chips and Abandon: keep keyboard focus
     // across a mid-fight rebuild (a Candle or Marks change).
@@ -166,6 +171,7 @@ export class DelveTrackerController {
       this.attachAffixIcon(icon);
     });
     this.bindDescent(element, descent);
+    paintVotiveTally(element);
     if (focusKey)
       restoreFirstEnabled([findFocusKey(element, focusKey) as HTMLButtonElement | null]);
   }
@@ -183,11 +189,18 @@ export class DelveTrackerController {
       text ? `<div class="dt-obj ui-meta">- ${esc(text)}</div>` : '';
     // Each chip names itself AND its effect for assistive tech (the tooltip is
     // pointer-only), and carries a focus key so a rebuild keeps focus on it.
-    const chip = (cls: string, label: string, desc: string, index: number, kind: string): string =>
-      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" data-focus-key="boon:${kind}:${index}" role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
+    const chip = (
+      cls: string,
+      label: string,
+      desc: string,
+      index: number,
+      kind: string,
+      votiveId = '',
+    ): string =>
+      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" data-focus-key="boon:${kind}:${index}"${votiveId ? ` data-votive-id="${esc(votiveId)}"` : ''} role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
     const boons =
       d.votives
-        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive'))
+        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive', v.id))
         .join('') +
       d.resonance
         .map((r, i) => chip('dt-resonance', r.name, r.description, i, 'resonance'))
@@ -214,6 +227,8 @@ export class DelveTrackerController {
       (boons
         ? `<div class="dt-boons"><span class="dt-affix-label ui-meta">${esc(t('delveUi.descent.votivesLabel'))}</span>${boons}</div>`
         : '') +
+      // Patched in place by paintVotiveTally (votive_tally.ts), never rebuilt per hit.
+      '<div class="dt-obj ui-meta dt-votive-dmg" tabindex="0" hidden></div>' +
       `<button type="button" class="btn dt-abandon" data-focus-key="abandon">${esc(t('delveUi.descent.abandon'))}</button>`
     );
   }
@@ -241,7 +256,13 @@ export class DelveTrackerController {
           (held && held.live.length > 0
             ? `<div class="tt-green">${esc(held.liveHeader)}</div>` +
               held.live.map((text) => `<div class="tt-green">- ${esc(text)}</div>`).join('')
-            : ''),
+            : '') +
+          votiveDamageTipLine(kind === 'votive' ? d.votives[at]?.id : undefined),
+      );
+    });
+    element.querySelectorAll<HTMLElement>('.dt-votive-dmg').forEach((line) => {
+      this.deps.attachTooltip(line, () =>
+        tip(votiveTally.line() ?? '', t('delveUi.descent.votiveDamageTip')),
       );
     });
     element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {

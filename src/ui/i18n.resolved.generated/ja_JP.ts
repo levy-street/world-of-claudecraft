@@ -15020,6 +15020,9 @@ export const ja_JP: EnTranslations = {
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
       "claimKicker": "Votive lit",
+      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
       "luckLineMax": "Luck {luck} (max)",
@@ -15201,6 +15204,8 @@ export const ja_JP: EnTranslations = {
       },
       "log": {
         "floorCleared": "第{current}階層を制圧：XP+{xp}、{money}を蓄えた。",
+        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
         "floorClearedElite": "第{current}階層を制圧：XP+{xp}、{money}を蓄えた。精鋭が倒れ、踏破時のためにデルヴの刻印{count}個が蓄えられた。",
         "affixAdded": "デルヴがざわめく：{affix}が目覚める。",
         "candleSelf": "あなたの蝋燭が燃え尽きる。残りの蝋燭：{count}。",

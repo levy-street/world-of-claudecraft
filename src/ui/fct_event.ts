@@ -77,6 +77,8 @@ export interface FctSpawnShape {
   readonly delaySec?: number;
   /** The raw amount of an outgoing hit (for the big-hit emphasis); outgoing hits only. */
   readonly amount?: number;
+  /** A descent Votive's own damage (the damage event's `votive` tag); outgoing hits only. */
+  readonly votive?: boolean;
 }
 
 /**
@@ -86,6 +88,8 @@ export interface FctSpawnShape {
  */
 export interface FctDamageFlavorSource {
   readonly amount?: number;
+  /** The descent Votive a hit is credited to (sim damage event), if any. */
+  readonly votive?: string;
 }
 
 /**
@@ -111,7 +115,9 @@ export function withDamageFlavor(
   ) {
     return shape;
   }
-  return { ...shape, amount: ev.amount };
+  return ev.votive
+    ? { ...shape, amount: ev.amount, votive: true }
+    : { ...shape, amount: ev.amount };
 }
 
 /**

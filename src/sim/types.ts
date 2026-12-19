@@ -9473,6 +9473,12 @@ export type SimEvent = { pid?: number } & (
       abilityId?: string | null;
       kind: DamageEventKind;
       absorbed?: number;
+      // Descent Votives (delves/votive_effects.ts): the Votive card this whole
+      // hit is credited to (a proc such as Fiz Echo, or a Wildfire Wax spread
+      // tick), and the part of the hit the conditional Votive bonuses added.
+      // Presentation only: the HUD colours the number and counts the damage.
+      votive?: string;
+      votiveBonus?: number;
       // Presentation-only correlation: this hit belongs to a ranged shot whose
       // one-shot animation already began at projectile launch.
       attackAnimationStarted?: true;

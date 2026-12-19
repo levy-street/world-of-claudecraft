@@ -15020,6 +15020,9 @@ export const ko_KR: EnTranslations = {
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
       "claimKicker": "Votive lit",
+      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
       "luckLineMax": "Luck {luck} (max)",
@@ -15201,6 +15204,8 @@ export const ko_KR: EnTranslations = {
       },
       "log": {
         "floorCleared": "{current}층 정리: 경험치 +{xp}, {money} 적립.",
+        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
         "floorClearedElite": "{current}층 정리: 경험치 +{xp}, {money} 적립. 정예가 쓰러졌고, 완료 시 받을 탐굴 증표 {count}개가 적립됩니다.",
         "affixAdded": "탐굴이 꿈틀거립니다: {affix}이(가) 깨어납니다.",
         "candleSelf": "당신의 양초가 꺼집니다. 남은 양초: {count}개.",

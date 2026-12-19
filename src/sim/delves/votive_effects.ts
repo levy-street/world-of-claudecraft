@@ -189,6 +189,30 @@ export interface VotiveHitInfo {
   aoe: boolean;
 }
 
+/** The Votive card each of the descent's own damage sources is credited to. */
+const VOTIVE_DAMAGE_CARD: Readonly<Record<string, string>> = {
+  votive_echo_flame: 'vot_echo_flame',
+  votive_ember_chain: 'vot_ember_chain',
+  votive_thornwick: 'vot_thornwick',
+  votive_vengeful_ward: 'vot_vengeful_ward',
+  votive_conflagration: 'vot_conflagration',
+  votive_radiant_overflow: 'vot_radiant_overflow',
+  votive_blazing_path: 'vot_blazing_path',
+};
+
+/** The Votive a hit by this ability id is credited to, or null. */
+export function votiveCreditForAbility(abilityId: string | null): string | null {
+  return abilityId ? (VOTIVE_DAMAGE_CARD[abilityId] ?? null) : null;
+}
+
+/** The Votive a DoT's ticks are credited to: a Wildfire Wax spread copy, or
+ *  Sparkcatch's burn. Null for every other DoT. */
+export function votiveDotCredit(aura: Aura): string | null {
+  if (aura.votiveSpread) return 'vot_wildfire_wax';
+  if (aura.id.startsWith('votive_sparkcatch_')) return 'vot_sparkcatch';
+  return null;
+}
+
 /** True for the descent's own follow-up damage, which never re-triggers Votives. */
 function isVotiveDamage(abilityId: string | null): boolean {
   return !!abilityId && abilityId.startsWith('votive_');

@@ -1708,6 +1708,13 @@ export const en = {
       synergyResonanceStack: 'Adds a stack of {name}.',
       // The banner over the screen when a Votive is claimed; the card name follows.
       claimKicker: 'Votive lit',
+      // The tracker's Votive damage line (votive_tally.ts): {amount} is the damage the
+      // Votives added since the first one, {pct} their share of all the player's damage.
+      votiveDamageLine: 'Votive damage: {amount} ({pct} of yours)',
+      votiveDamageTip:
+        'Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.',
+      // A held Votive's tooltip: the damage its own hits dealt this run.
+      votiveCardDamage: 'This run: {amount} damage',
       cardChip: '{tier} · {vow}',
       luckLine: 'Luck {luck}',
       luckLineMax: 'Luck {luck} (max)',
@@ -1895,6 +1902,10 @@ export const en = {
       },
       log: {
         floorCleared: 'Floor {current} cleared: +{xp} XP, +{money} banked.',
+        // The run's Votive recap when it ends (votive_tally.ts): {pct} is the Votive
+        // share of all the player's damage; the second line names the top Votive.
+        votiveRecap: 'Your Votives added {amount} damage this run, {pct} of yours.',
+        votiveRecapTop: 'Top Votive: {name}, {amount} damage of its own.',
         floorClearedElite:
           'Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.',
         affixAdded: 'The delve stirs: {affix} wakes.',

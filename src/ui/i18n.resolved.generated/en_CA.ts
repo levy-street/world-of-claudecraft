@@ -15020,6 +15020,9 @@ export const en_CA: EnTranslations = {
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
       "claimKicker": "Votive lit",
+      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
       "luckLineMax": "Luck {luck} (max)",
@@ -15201,6 +15204,8 @@ export const en_CA: EnTranslations = {
       },
       "log": {
         "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
+        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
         "floorClearedElite": "Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.",
         "affixAdded": "The delve stirs: {affix} wakes.",
         "candleSelf": "Your Candle gutters out. Candles left: {count}.",

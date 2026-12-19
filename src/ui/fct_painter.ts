@@ -179,6 +179,8 @@ const FCT_OUT_LANE_CLASSES: ReadonlyArray<readonly [FctDriftLane, string]> = (
   ['l', 'r', 'll', 'rr'] as const
 ).map((lane) => [lane, `${FCT_OUT_CLASS_PREFIX}${lane}`] as const);
 const FCT_BIG_CLASS = 'fct-big';
+// A descent Votive's own damage floats in the Votive colour (hud.css .fct-votive).
+const FCT_VOTIVE_CLASS = 'fct-votive';
 // The colour token becomes the class `fct-<token>` (e.g. 'fct-heal'); hud.css maps each to
 // the live hex. Deriving it from the token keeps the painter and the descriptor's token
 // vocabulary (fct_core) in one place rather than duplicating the per-token table.
@@ -425,6 +427,7 @@ export class FctPainter {
     slot.ttlMs = d.ttlMs * fctTtlScale(tier);
     this.applyContent(slot, d);
     this.applyVivid(slot.node, d, classic, bigHit);
+    this.applyVotive(slot.node, event);
     this.position(slot.node, v, d.jitterOffset, this.getScale());
     this.mount.appendChild(slot.node); // a detached node becomes visible on attach...
     if (evicted) this.restartAnimation(slot.node); // ...an evicted (attached) one needs the restart.
@@ -555,6 +558,11 @@ export class FctPainter {
       slot.colorClass = cls;
     }
     this.writers.toggleClass(slot.node, FCT_CRIT_CLASS, d.crit);
+  }
+
+  /** The Votive colour on a Votive's own hit; off for every other floater. */
+  private applyVotive(node: HTMLElement, event: FctEvent): void {
+    this.writers.toggleClass(node, FCT_VOTIVE_CLASS, event.votive === true);
   }
 
   /** The vivid-look classes, all through the elided toggleClass (each class its own cache

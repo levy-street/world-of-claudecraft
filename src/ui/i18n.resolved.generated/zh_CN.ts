@@ -15020,6 +15020,9 @@ export const zh_CN: EnTranslations = {
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
       "claimKicker": "Votive lit",
+      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
       "luckLineMax": "Luck {luck} (max)",
@@ -15201,6 +15204,8 @@ export const zh_CN: EnTranslations = {
       },
       "log": {
         "floorCleared": "第 {current} 层已清空：经验值+{xp}，存下+{money}。",
+        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
         "floorClearedElite": "第 {current} 层已清空：经验值+{xp}，存下+{money}。精英倒下了，{count} 枚探秘印记已为通关存下。",
         "affixAdded": "探秘躁动起来：{affix}苏醒了。",
         "candleSelf": "你的命烛摇曳熄灭。剩余命烛：{count}。",

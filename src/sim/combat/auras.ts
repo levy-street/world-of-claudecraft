@@ -39,7 +39,7 @@
 import { shouldFireConsumeTickSfx } from '../consume_sfx';
 import { updateDawnBattleStandards } from '../content/faction_rewards';
 import { TRINKET_AURA } from '../content/trinkets';
-import { votiveConsumableHealMult } from '../delves/votive_effects';
+import { votiveConsumableHealMult, votiveDotCredit } from '../delves/votive_effects';
 import { pctValue, recalcPlayerStats } from '../entity';
 import { manaRegenPer2s } from '../mana_regen';
 import { CHEATER_MARK_AURA_ID } from '../moderation';
@@ -402,8 +402,11 @@ export function updateAuras(ctx: SimContext, e: Entity): void {
             a.school === 'shadow' && !a.finalDamage
               ? shadowPeriodicHit(ctx, dotSource, a.id, tickDamage)
               : { amount: tickDamage, crit: false };
+          const votiveCredit = votiveDotCredit(a);
           const resolution: DamageResolution | undefined =
-            a.id === 'vampiric_touch' ? { landedHpLoss: 0 } : undefined;
+            a.id === 'vampiric_touch' || votiveCredit
+              ? { landedHpLoss: 0, votiveCredit: votiveCredit ?? undefined }
+              : undefined;
           const tickLanded = ctx.dealDamage(
             dotSource,
             e,

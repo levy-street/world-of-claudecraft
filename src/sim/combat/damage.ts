@@ -34,6 +34,7 @@ import {
   onVotiveHitTaken,
   onVotiveKill,
   type VotiveHitInfo,
+  votiveCreditForAbility,
   votiveDamageDealtMult,
   votiveDamageTakenMult,
   votiveLanternReady,
@@ -493,9 +494,14 @@ export function dealDamage(
     crit = true;
     votiveInfo.crit = true;
   }
+  let votiveBonus = 0;
   if (!alreadyFinal && amount > 0) {
     const dealtMult = votiveDamageDealtMult(ctx, source, target, votiveInfo);
-    if (dealtMult !== 1) amount = Math.round(amount * dealtMult);
+    if (dealtMult !== 1) {
+      const before = amount;
+      amount = Math.round(amount * dealtMult);
+      votiveBonus = Math.max(0, amount - before);
+    }
   }
   if (!resolvedHpLoss && amount > 0) {
     const takenMult = votiveDamageTakenMult(ctx, source, target, votiveInfo);
@@ -1125,6 +1131,8 @@ export function dealDamage(
     abilityId,
     kind,
     absorbed: totalAbsorbed || undefined,
+    votive: resolution?.votiveCredit ?? votiveCreditForAbility(abilityId) ?? undefined,
+    votiveBonus: votiveBonus > 0 ? Math.min(votiveBonus, amount) : undefined,
     ...attackAnimation,
   });
   if (guardianWardRestore > 0) {

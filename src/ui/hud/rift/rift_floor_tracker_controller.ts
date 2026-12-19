@@ -17,6 +17,7 @@ import {
   VOW_CATEGORY,
   votiveOddsLine,
 } from '../delve/descent_view';
+import { paintVotiveTally, votiveDamageTipLine, votiveTally } from '../delve/votive_tally';
 import {
   type RiftFloorTrackerModel,
   riftFloorTrackerModel,
@@ -100,7 +101,11 @@ export class RiftFloorTrackerController {
       model.descent,
       held,
     ]);
-    if (signature === this.lastSignature) return;
+    if (d) votiveTally.sync(d.votives.length);
+    if (signature === this.lastSignature) {
+      paintVotiveTally(element);
+      return;
+    }
     this.lastSignature = signature;
     element.style.display = 'block';
 
@@ -132,6 +137,7 @@ export class RiftFloorTrackerController {
         (held ? this.heldHtml(held) : '');
     if (held) this.bindHeld(element, held);
     if (model.descent) this.bindTips(element, model.descent);
+    paintVotiveTally(element);
   }
 
   /** Hover tips on the Candles, Votives lit and Awake lines (descentLines). */
@@ -182,17 +188,26 @@ export class RiftFloorTrackerController {
 
   /** The held Votive and Resonance chips, styled as the delve tracker's. */
   private heldHtml(held: HeldVotives): string {
-    const chip = (cls: string, label: string, desc: string, index: number, kind: string): string =>
-      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
+    const chip = (
+      cls: string,
+      label: string,
+      desc: string,
+      index: number,
+      kind: string,
+      votiveId = '',
+    ): string =>
+      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}"${votiveId ? ` data-votive-id="${esc(votiveId)}"` : ''} role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
     const chips =
       held.votives
-        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive'))
+        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive', v.id))
         .join('') +
       held.resonance
         .map((r, i) => chip('dt-resonance', r.name, r.description, i, 'resonance'))
         .join('');
     return chips
-      ? `<div class="dt-boons"><span class="dt-affix-label ui-meta">${esc(t('delveUi.descent.votivesLabel'))}</span>${chips}</div>`
+      ? `<div class="dt-boons"><span class="dt-affix-label ui-meta">${esc(t('delveUi.descent.votivesLabel'))}</span>${chips}</div>` +
+          // Patched in place by paintVotiveTally (votive_tally.ts), never rebuilt per hit.
+          '<div class="rt-obj ui-meta dt-votive-dmg" tabindex="0" hidden></div>'
       : '';
   }
 
@@ -210,7 +225,15 @@ export class RiftFloorTrackerController {
           (entry.live.length > 0
             ? `<div class="tt-green">${esc(entry.liveHeader)}</div>` +
               entry.live.map((text) => `<div class="tt-green">- ${esc(text)}</div>`).join('')
-            : ''),
+            : '') +
+          votiveDamageTipLine(kind === 'votive' ? held.votives[Number(index)]?.id : undefined),
+      );
+    });
+    element.querySelectorAll<HTMLElement>('.dt-votive-dmg').forEach((line) => {
+      attach(
+        line,
+        () =>
+          `<div class="tt-title">${esc(votiveTally.line() ?? '')}</div><div>${esc(t('delveUi.descent.votiveDamageTip'))}</div>`,
       );
     });
   }

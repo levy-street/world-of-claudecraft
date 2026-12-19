@@ -8,7 +8,8 @@
 import type { StepResult } from '../../../sim/lockpick';
 import type { SimEvent } from '../../../sim/types';
 import { type TranslationKey, t } from '../../i18n';
-import { descentEventLine } from './descent_view';
+import { descentEventLine, votiveName } from './descent_view';
+import { votiveTally } from './votive_tally';
 
 /** Log tones, supplied by the Hud from its HUD_LOG palette. */
 export interface DelveEventTones {
@@ -72,6 +73,10 @@ export class DelveEventRouter {
   handle(ev: SimEvent): boolean {
     const port = this.port;
     switch (ev.type) {
+      case 'damage':
+        // Count what the Votives did (votive_tally.ts); the Hud still floats the number.
+        votiveTally.onDamage(ev, port.playerId());
+        return false;
       case 'lockpickOffer':
         port.openLockpickAnte(ev.objectId, ev.bountiful);
         return true;
@@ -110,10 +115,12 @@ export class DelveEventRouter {
         return true;
       case 'delveComplete':
         port.banner(t('delveUi.summary.title'));
+        this.votiveRecap();
         return true;
       case 'delveFailed':
         port.banner(t('delveUi.run.failed'));
         this.descentLine(ev);
+        this.votiveRecap();
         return true;
       case 'companionBark':
         this.companionBark(ev);
@@ -147,6 +154,11 @@ export class DelveEventRouter {
       default:
         return false;
     }
+  }
+
+  /** The run's Votive recap in chat: what they dealt, and the top card. */
+  private votiveRecap(): void {
+    for (const text of votiveTally.recap(votiveName)) this.port.log(text, this.port.tones.gain);
   }
 
   private descentLine(ev: SimEvent): void {

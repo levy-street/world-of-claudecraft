@@ -15020,6 +15020,9 @@ export const en_XA: EnTranslations = {
       "synergyResonance": "[Ýóúŕ ţĥíŕð óƒ ţĥíš Ʋóŵ: ŵáķéš {name}.]",
       "synergyResonanceStack": "[Áððš á šţáçķ óƒ {name}.]",
       "claimKicker": "[Ʋóţíʋé ļíţ]",
+      "votiveDamageLine": "[Ʋóţíʋé ðáɱáĝé: {amount} ({pct} óƒ ýóúŕš)]",
+      "votiveDamageTip": "[Ðáɱáĝé ýóúŕ Ʋóţíʋéš áððéð ţĥíš ŕúñ: ţĥéíŕ óŵñ ĥíţš, šúçĥ áš Ƒíž Éçĥó, Çóñƒļáĝŕáţíóñ áñð Ŵíļðƒíŕé Ŵáẋ šþŕéáðš, áñð ţĥé éẋţŕá ƒŕóɱ ƀóñúšéš ţĥáţ ðéþéñð óñ ţĥé ƒíĝĥţ. Ʋóţíʋéš ţĥáţ óñļý ŕáíšé á šţáţ áŕé ñóţ çóúñţéð.]",
+      "votiveCardDamage": "[Ţĥíš ŕúñ: {amount} ðáɱáĝé]",
       "cardChip": "[{tier} · {vow}]",
       "luckLine": "[Ļúçķ {luck}]",
       "luckLineMax": "[Ļúçķ {luck} (ɱáẋ)]",
@@ -15201,6 +15204,8 @@ export const en_XA: EnTranslations = {
       },
       "log": {
         "floorCleared": "[Ƒļóóŕ {current} çļéáŕéð: +{xp} ẊÞ, +{money} ƀáñķéð.]",
+        "votiveRecap": "[Ýóúŕ Ʋóţíʋéš áððéð {amount} ðáɱáĝé ţĥíš ŕúñ, {pct} óƒ ýóúŕš.]",
+        "votiveRecapTop": "[Ţóþ Ʋóţíʋé: {name}, {amount} ðáɱáĝé óƒ íţš óŵñ.]",
         "floorClearedElite": "[Ƒļóóŕ {current} çļéáŕéð: +{xp} ẊÞ, +{money} ƀáñķéð. Ţĥé éļíţé ƒáļļš, áñð {count} Ðéļʋé Ɱáŕķš áŕé ƀáñķéð ƒóŕ ţĥé ƒíñíšĥ.]",
         "affixAdded": "[Ţĥé ðéļʋé šţíŕš: {affix} ŵáķéš.]",
         "candleSelf": "[Ýóúŕ Çáñðļé ĝúţţéŕš óúţ. Çáñðļéš ļéƒţ: {count}.]",

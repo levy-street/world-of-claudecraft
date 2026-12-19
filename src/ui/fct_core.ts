@@ -144,6 +144,9 @@ export interface FctEvent {
    * own running average. describeFct ignores it.
    */
   readonly amount?: number;
+  /** A descent Votive's own damage (the damage event's `votive` tag): the painter
+   *  floats it in the Votive colour. describeFct ignores it. */
+  readonly votive?: boolean;
 }
 
 /** Output: the resolved, world-space-plus-screen-offset spawn descriptor the painter draws. */

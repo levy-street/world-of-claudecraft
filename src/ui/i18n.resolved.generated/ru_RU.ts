@@ -15020,6 +15020,9 @@ export const ru_RU: EnTranslations = {
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
       "claimKicker": "Votive lit",
+      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
       "luckLineMax": "Luck {luck} (max)",
@@ -15201,6 +15204,8 @@ export const ru_RU: EnTranslations = {
       },
       "log": {
         "floorCleared": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено.",
+        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
         "floorClearedElite": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено. Элита повержена, и до конца спуска отложено Меток Вылазок: {count}.",
         "affixAdded": "Глубины шевелятся: пробуждается «{affix}».",
         "candleSelf": "Ваша свеча гаснет. Осталось свечей: {count}.",

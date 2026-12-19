@@ -7492,7 +7492,11 @@
     padding: 16px 44px;
     text-align: center;
     pointer-events: none;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-keyline) 60%, transparent), transparent);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-keyline) 60%, transparent),
+      transparent
+    );
     animation: dv-lit-in 2.6s ease-out forwards;
   }
   .dv-lit .dv-lit-kicker {
@@ -7567,6 +7571,27 @@
   body.reduce-motion .dv-lit-glow,
   body.reduce-motion .dv-arrive {
     animation: none !important;
+  }
+  /* A held Votive struck (votive_tally.ts paintVotiveTally): its chip flares once. */
+  .dt-boon.dv-proc {
+    animation: dv-proc 0.6s ease-out;
+  }
+  @keyframes dv-proc {
+    25% {
+      filter: brightness(1.9);
+      box-shadow: 0 0 10px 2px color-mix(in srgb, var(--color-votive-back-soul) 70%, transparent);
+    }
+  }
+  .tt-votive-dmg {
+    color: var(--gold);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dt-boon.dv-proc {
+      animation: none;
+    }
+  }
+  body.reduce-motion .dt-boon.dv-proc {
+    animation: none;
   }
   #delve-votives-pill {
     position: absolute;
@@ -10753,6 +10778,11 @@
   }
   .fct-damage-taken {
     color: var(--color-fct-damage-taken);
+  }
+  /* A descent Votive's own hit (fct_painter.ts applyVotive): the Grave Flame violet. */
+  .fct.fct-votive,
+  .fct.fct-vivid.fct-votive {
+    color: var(--color-votive-back-soul);
   }
   .fct-damage-done-block {
     color: var(--color-fct-damage-done-block);
