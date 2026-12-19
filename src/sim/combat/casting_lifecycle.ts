@@ -1300,11 +1300,14 @@ export function castAbility(
       warspiritPosture(p),
       stormcastArmedForAbility,
     );
+  // The descent cost Votives (Inferno Heart, Tidewax) count toward what is
+  // affordable, so a free or cheaper cast is not refused at a low bar.
+  const votiveMult = votiveCostMult(meta, p, ctx.time);
   const payableCost = stonehearthFree
     ? 0
     : p.resourceType === 'mana'
-      ? Math.ceil(shamanAdjustedCost * paladinManaCostMultiplier(p))
-      : shamanAdjustedCost;
+      ? Math.ceil(shamanAdjustedCost * paladinManaCostMultiplier(p) * votiveMult)
+      : Math.ceil(shamanAdjustedCost * votiveMult);
   // A form-entry press (Lunge from Bruin Form) is billed AFTER its shift, so
   // the live bar here is not the one that pays: it is weighed against the pool
   // the shift hands over (a full Cat bar out of combat, the parked energy
@@ -2212,15 +2215,17 @@ function spendAbilityCost(
     // (moonkin/shadow) keeps the live mana bar, and recalc would overwrite
     // savedMana on the next resource-shift entry anyway, so bill live mana.
     const parked = p.auras.some((a) => isResourceShiftFormAuraKind(a.kind));
+    const crossCost = Math.round(res.cost * votiveCostMult(meta, p, ctx.time));
     if (parked) {
-      p.savedMana = Math.max(0, p.savedMana - res.cost);
+      p.savedMana = Math.max(0, p.savedMana - crossCost);
     } else {
-      spendResource(p, res.cost);
+      spendResource(p, crossCost);
     }
     return;
   }
   spendRuin(ctx, p, res.def.ruinCost ?? 0);
-  // Inferno Heart and Tidewax (descent Votives): a cheaper cost, 1 outside a descent.
+  // Inferno Heart and Tidewax (descent Votives): a cheaper or free cost for every
+  // resource, 1 outside a descent.
   const paidCost = shamanManaCost(ctx, p, Math.round(res.cost * votiveCostMult(meta, p, ctx.time)));
   spendResource(p, paidCost);
   onShamanManaSpent(ctx, p, paidCost, res.cost > 0);

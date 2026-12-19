@@ -803,9 +803,8 @@ export function onVotiveKill(
 /** Resource cost multiplier for a player's abilities (Inferno Heart, Tidewax). */
 export function votiveCostMult(meta: PlayerMeta | undefined, p?: Entity, time = 0): number {
   const b = meta?.delveBoons;
-  // Tidewax: mana costs nothing for a moment after a kill.
-  if (b?.special.killFreeCastSec && p?.resourceType === 'mana' && time < (b.fx?.freeCastUntil ?? 0))
-    return 0;
+  // Tidewax: abilities cost nothing (mana, rage, energy, Focus) for a moment after a kill.
+  if (b?.special.killFreeCastSec && p && time < (b.fx?.freeCastUntil ?? 0)) return 0;
   const cut = b?.special.costCut ?? 0;
   return cut > 0 ? 1 - Math.min(0.9, cut) : 1;
 }

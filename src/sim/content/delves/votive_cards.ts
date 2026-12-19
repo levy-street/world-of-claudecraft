@@ -1255,7 +1255,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_tidewax: {
     id: 'vot_tidewax',
     name: 'Tidewax',
-    description: 'Gain 25% maximum mana. For 4 sec after a kill, your abilities cost no mana.',
+    description:
+      'Gain 25% maximum mana. For 4 sec after a kill, your abilities cost no mana, rage, energy or Focus.',
     tier: 's',
     vow: 'grace',
     classes: CASTERS,

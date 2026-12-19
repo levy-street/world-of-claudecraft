@@ -15116,7 +15116,7 @@ export const it_IT: EnTranslations = {
         "hoard": "Gave {v} B tier Votives when lit",
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
-        "killFreeCastSec": "For {v} sec after a kill, your abilities cost no mana",
+        "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
         "killRestorePct": "Kills restore {v} of your health and mana",
         "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
@@ -15707,7 +15707,7 @@ export const it_IT: EnTranslations = {
         },
         "vot_tidewax": {
           "name": "Tidewax",
-          "desc": "Gain 25% maximum mana. For 4 sec after a kill, your abilities cost no mana."
+          "desc": "Gain 25% maximum mana. For 4 sec after a kill, your abilities cost no mana, rage, energy or Focus."
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",

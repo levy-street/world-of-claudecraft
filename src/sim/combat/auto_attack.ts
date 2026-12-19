@@ -1,4 +1,4 @@
-import { onVotiveAvoid } from '../delves/votive_effects';
+import { onVotiveAvoid, votiveCostMult } from '../delves/votive_effects';
 import { gliderActionsLocked } from '../glider_action_lock';
 import { shadowActionsLocked } from '../shadow_action_lock';
 // Player auto-attack + the melee/ranged white-hit table, extracted from the Sim
@@ -321,7 +321,11 @@ export function tryPlayerSwing(ctx: SimContext, p: Entity, meta: PlayerMeta): vo
         const queuedCost =
           p.queuedOnSwingFree === true
             ? 0
-            : Math.ceil(queued.cost * (p.queuedOnSwingCostMultiplier ?? 1));
+            : Math.ceil(
+                queued.cost *
+                  (p.queuedOnSwingCostMultiplier ?? 1) *
+                  votiveCostMult(meta, p, ctx.time),
+              );
         if (p.resource >= queuedCost && eff && eff.type === 'weaponDamage') {
           spendResource(p, queuedCost);
           applyRageSpendCooldownRefund(ctx, p, meta, p.resourceType === 'rage' ? queuedCost : 0);
