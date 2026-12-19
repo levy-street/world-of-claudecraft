@@ -8,10 +8,16 @@
 // A Votive offer arrives face down, showing the Nythraxis card back
 // (votive_card_back.ts). Clicking a card turns it (the Colour Climb):
 // its border climbs through the tier colours and stops at its own tier, then the
-// card turns with a glow, a shake and a chime that grow with the tier. "Reveal
-// all" turns the rest one after another, all face up within
-// VOTIVE_REVEAL_TOTAL_MS. A card already shown never turns again, so a Ban only
-// leaves its replacement face down.
+// card turns with a glow, a shake and a chime that grow with the tier. D and C
+// cards just flip: the climb, the rumble and the shake are kept for B and up,
+// so a rare card stands out. "Reveal all" turns the rest one after another, all
+// face up within VOTIVE_REVEAL_TOTAL_MS. A card already shown never turns
+// again, so a Ban only leaves its replacement face down.
+//
+// A face-up card that fits the build says so (descent_view.ts
+// votiveSynergyLines). Taking a card is the big moment: the card lifts, flies
+// into the tracker's Votive list and stamps in with a chord, the screen glows
+// in the tier colour, and a banner names the Votive and what it does.
 //
 // Offers never expire and never block: "Decide later" folds the overlay into a
 // small pill (offers queue on the server until picked), so a player can finish a
@@ -40,12 +46,19 @@ const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 })
 export const VOTIVE_REVEAL_TOTAL_MS = 2000;
 /** How long each tier's border climbs before the card turns (capped by the total). */
 const VOTIVE_REVEAL_CHARGE_MS: Record<string, number> = {
-  d: 600,
-  c: 800,
+  d: 150,
+  c: 250,
   b: 1100,
   a: 1400,
   s: 1750,
 };
+/** Tiers that only flip: no climb, no rumble. */
+const VOTIVE_QUIET_TIERS = new Set(['d', 'c']);
+/** The claim: the card's flight into the Votive list, and the banner's stay. */
+const VOTIVE_CLAIM_FLIGHT_MS = 900;
+const VOTIVE_CLAIM_BANNER_MS = 2600;
+/** Where a claimed card flies: the tracker's Votive list, else the tracker. */
+const VOTIVE_CLAIM_TARGETS = ['.dt-boons', '#delve-body', '#rift-body'];
 /** The gap between one card starting to charge and the next. */
 const VOTIVE_REVEAL_STAGGER_MS = 250;
 
@@ -54,6 +67,8 @@ export interface VotiveRevealFx {
   now(): number;
   charge(tier: string, ms: number): void;
   reveal(tier: string): void;
+  /** The claim chord (optional: a host without it claims in silence). */
+  claim?(tier: string): void;
 }
 
 interface RevealSlot {
@@ -199,7 +214,11 @@ export class VotivePickerController {
       button.innerHTML =
         `<span class="fa-name">${esc(card.name)}</span>` +
         `<span class="fa-desc">${esc(card.description)}</span>` +
-        `<span class="fa-cat ${esc(card.chipClass)}">${esc(card.chip)}</span>`;
+        `<span class="fa-cat ${esc(card.chipClass)}">${esc(card.chip)}</span>` +
+        (card.synergy.length > 0
+          ? `<span class="dv-synergy">${card.synergy.map((line) => `<span>${esc(line)}</span>`).join('')}</span>`
+          : '');
+      if (card.synergy.length > 0) button.classList.add('dv-fits');
       button.addEventListener('click', () => {
         this.deps.click();
         // A face-down card turns on its first click; a charging one waits.
@@ -214,7 +233,10 @@ export class VotivePickerController {
         }
         const world = this.deps.world();
         if (view.kind === 'shrine') world.delveShrineChoose(card.id);
-        else world.delveVotivePick(card.id);
+        else {
+          this.claim(button, card);
+          world.delveVotivePick(card.id);
+        }
       });
       slot.appendChild(button);
       if (view.bans > 0 && this.deps.world().delveVotiveBan) {
@@ -331,7 +353,7 @@ export class VotivePickerController {
       const ms = Math.max(1, slot.end - fx.now());
       button.style.setProperty('--dv-charge', `${ms}ms`);
       button.classList.add('dv-charging');
-      fx.charge(slot.tier, ms);
+      if (!VOTIVE_QUIET_TIERS.has(slot.tier)) fx.charge(slot.tier, ms);
     };
     const turn = (): void => {
       button.classList.remove('dv-down', 'dv-charging');
@@ -352,6 +374,81 @@ export class VotivePickerController {
     if (slot.start <= now) charge();
     else this.timers.push(setTimeout(charge, slot.start - now));
     this.timers.push(setTimeout(turn, slot.end - now));
+  }
+
+  /** The claim: a copy of the card lifts and flies into the Votive list, the
+   *  screen glows in the tier colour, and a banner names what was lit. Purely
+   *  cosmetic: the pick itself is the server's, and these elements live outside
+   *  the picker, so the offer closing under them does not cut them short. */
+  private claim(button: HTMLButtonElement, card: DescentCardView): void {
+    const fx = this.deps.revealFx;
+    const tier = card.tier;
+    if (!fx || !tier) return;
+    fx.claim?.(tier);
+    const doc = this.deps.document;
+    const host = doc.getElementById('ui') ?? doc.body;
+    const still =
+      doc.body.classList.contains('reduce-motion') ||
+      !!doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const glow = doc.createElement('div');
+    glow.className = `dv-lit-glow dv-lit-${tier}`;
+    glow.setAttribute('aria-hidden', 'true');
+    const banner = doc.createElement('div');
+    banner.className = `dv-lit dv-lit-${tier}`;
+    banner.setAttribute('role', 'status');
+    banner.innerHTML =
+      `<div class="dv-lit-kicker">${esc(t('delveUi.descent.claimKicker'))}</div>` +
+      `<div class="dv-lit-name">${esc(card.litName)}</div>` +
+      `<div class="dv-lit-desc">${esc(card.description)}</div>`;
+    host.append(glow, banner);
+    setTimeout(() => {
+      glow.remove();
+      banner.remove();
+    }, VOTIVE_CLAIM_BANNER_MS);
+
+    const from = button.getBoundingClientRect();
+    const ghost = button.cloneNode(true) as HTMLElement;
+    if (still || typeof ghost.animate !== 'function') return;
+    ghost.removeAttribute('data-focus-key');
+    // The callout is styled for the picker only; the flying copy is the card alone.
+    ghost.querySelector('.dv-synergy')?.remove();
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.classList.add('dv-claim', `dv-lit-${tier}`);
+    ghost.style.left = `${from.left}px`;
+    ghost.style.top = `${from.top}px`;
+    ghost.style.width = `${from.width}px`;
+    ghost.style.height = `${from.height}px`;
+    host.appendChild(ghost);
+    const target = this.claimTarget();
+    const to = target?.getBoundingClientRect();
+    const dx = to ? to.left + to.width / 2 - (from.left + from.width / 2) : 0;
+    const dy = to ? to.top + to.height / 2 - (from.top + from.height / 2) : -from.top - from.height;
+    const flight = ghost.animate(
+      [
+        { transform: 'translate(0, 0) scale(1)', opacity: 1, easing: 'ease-out' },
+        { transform: 'translate(0, -18px) scale(1.1)', opacity: 1, offset: 0.3, easing: 'ease-in' },
+        { transform: `translate(${dx}px, ${dy}px) scale(0.1)`, opacity: 0.3 },
+      ],
+      { duration: VOTIVE_CLAIM_FLIGHT_MS, fill: 'forwards' },
+    );
+    flight.onfinish = () => {
+      ghost.remove();
+      if (!target) return;
+      target.classList.remove('dv-arrive');
+      void target.offsetWidth;
+      target.classList.add('dv-arrive');
+      setTimeout(() => target.classList.remove('dv-arrive'), 900);
+    };
+  }
+
+  /** The first claim target on screen. */
+  private claimTarget(): HTMLElement | null {
+    for (const selector of VOTIVE_CLAIM_TARGETS) {
+      const element = this.deps.document.querySelector<HTMLElement>(selector);
+      if (element && element.getBoundingClientRect().width > 0) return element;
+    }
+    return null;
   }
 
   /** Start these face-down cards turning, one after another, every one face

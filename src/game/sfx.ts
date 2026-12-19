@@ -2119,6 +2119,40 @@ class Sfx {
     boom.stop(t0 + 1);
   }
 
+  /** A Votive card claimed: a low stamp, then the tier's notes struck together
+   *  as one chord that rings longer and brighter the rarer the card. */
+  votiveClaim(tier: string): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const rank = VOTIVE_SFX_RANK[tier] ?? 0;
+    const t0 = ctx.currentTime;
+    const stamp = ctx.createOscillator();
+    stamp.type = 'sine';
+    stamp.frequency.setValueAtTime(150, t0);
+    stamp.frequency.exponentialRampToValueAtTime(45, t0 + 0.18);
+    const sg = ctx.createGain();
+    sg.gain.setValueAtTime(0.25 + rank * 0.06, t0);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
+    stamp.connect(sg).connect(master);
+    stamp.start(t0);
+    stamp.stop(t0 + 0.3);
+    const ring = 0.6 + rank * 0.35;
+    for (const hz of VOTIVE_SFX_NOTES[rank]) {
+      const at = t0 + 0.08;
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.value = hz;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.06, at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + ring);
+      osc.connect(g).connect(master);
+      osc.start(at);
+      osc.stop(at + ring + 0.05);
+    }
+  }
+
   /** Per-frame update of the map-authored point sounds (the editor's Sound
    *  tool). Each node is one positional loop whose panner falls off over the
    *  authored radius, so it rides the same pool as world ambience: lazy clip

@@ -94,6 +94,29 @@ describe('descent view core', () => {
     expect(descentPickerView(run({ shrine: ['rest'], shrineUsed: true }))).toBeNull();
   });
 
+  it('a Votive that fits the build says what it adds', () => {
+    const view = descentPickerView(
+      run({
+        votives: ['vot_bright_brand', 'vot_searing_wick'],
+        offer: {
+          floorIndex: 3,
+          tier: 'b',
+          choices: ['vot_bright_brand', 'vot_warded_vigil'],
+        },
+      }),
+    )!;
+    const [brand, vigil] = view.cards;
+    // A second Bright Brand: the stack line, then what both copies give together,
+    // then the third Ember Votive waking Ember Resonance.
+    expect(brand.synergy[0]).toBe(t('delveUi.descent.synergyStack', { held: '1', count: '2' }));
+    expect(brand.synergy.length).toBeGreaterThan(2);
+    expect(brand.synergy.at(-1)).toContain('Ember Resonance');
+    expect(brand.litName).toBe(t('delveUi.descent.stacked', { count: '2', name: 'Bright Brand' }));
+    // A Ward card with no Ward held fits nothing yet.
+    expect(vigil.synergy).toEqual([]);
+    expect(vigil.litName).toBe('Warded Vigil');
+  });
+
   it('maps Votive tiers onto the Fiesta card family classes', () => {
     expect(votiveCardView('vot_keen_flame').cardClass).toBe('silver');
     expect(votiveCardView('vot_pyre_heart').cardClass).toBe('prismatic');

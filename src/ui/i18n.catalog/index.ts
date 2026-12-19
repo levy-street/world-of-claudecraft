@@ -1698,6 +1698,16 @@ export const en = {
       abandonCancel: 'Keep Going',
       pickTitle: 'Light a Votive',
       pickLuck: 'Luck {luck}. Best card in this offer: tier {tier}.',
+      // On a face-up Votive that fits the build (descent_view.ts votiveSynergyLines).
+      // {held} is how many copies the player holds and {count} the total with this
+      // one; the stat lines after synergyStack are what all the copies give together.
+      synergyStack: 'Stacks with the {held} you hold. With this one:',
+      synergyStackPlain: 'Stacks with the {held} you hold: this makes {count}.',
+      // {name} is a Resonance name, such as Ember Resonance.
+      synergyResonance: 'Your third of this Vow: wakes {name}.',
+      synergyResonanceStack: 'Adds a stack of {name}.',
+      // The banner over the screen when a Votive is claimed; the card name follows.
+      claimKicker: 'Votive lit',
       cardChip: '{tier} · {vow}',
       luckLine: 'Luck {luck}',
       luckLineMax: 'Luck {luck} (max)',

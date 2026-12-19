@@ -8,6 +8,7 @@
 // Every visible string comes from a delveUi.descent.* t() key; the sim sends ids.
 
 import {
+  DELVE_RESONANCE_THRESHOLD,
   DELVE_RESONANCES,
   DELVE_SHRINE_REST,
   DELVE_VOTIVES,
@@ -132,6 +133,11 @@ export interface DescentCardView {
   /** The Fiesta category class the chip borrows its colour from. */
   chipClass: string;
   aria: string;
+  /** The name the claim banner shows ("3× Wildfire Wax" for a third copy). */
+  litName: string;
+  /** How this card fits what the player holds: what the next copy adds, or the
+   *  Resonance it wakes. Empty when it fits nothing. */
+  synergy: string[];
 }
 
 export interface DescentPickerView {
@@ -168,7 +174,11 @@ function stacks<T extends string>(ids: readonly T[]): { id: T; count: number }[]
   return out;
 }
 
-export function votiveCardView(id: string, held = 0): DescentCardView {
+export function votiveCardView(
+  id: string,
+  held = 0,
+  live: VotiveLiveState | null = null,
+): DescentCardView {
   const def = DELVE_VOTIVES[id];
   const tier: DelveVotiveTier = def?.tier ?? 'd';
   const vow: DelveVow = def?.vow ?? 'ember';
@@ -192,7 +202,45 @@ export function votiveCardView(id: string, held = 0): DescentCardView {
       vow: vowLabel(vow),
       description,
     }),
+    litName:
+      held > 0
+        ? t('delveUi.descent.stacked', { count: num(held + 1), name: votiveName(id) })
+        : votiveName(id),
+    synergy: live ? votiveSynergyLines(id, vow, held, live) : [],
   };
+}
+
+/** What taking this card adds to the build: the stats every copy grants once
+ *  this one joins the ones held, and the Resonance a Vow wakes or stacks. */
+export function votiveSynergyLines(
+  id: string,
+  vow: DelveVow,
+  held: number,
+  live: VotiveLiveState,
+): string[] {
+  const out: string[] = [];
+  if (held > 0) {
+    const lines = votiveIdStatLines(id, held + 1, live).slice(0, 3);
+    out.push(
+      t(lines.length > 0 ? 'delveUi.descent.synergyStack' : 'delveUi.descent.synergyStackPlain', {
+        held: num(held),
+        count: num(held + 1),
+      }),
+      ...lines,
+    );
+  }
+  const vowAfter = (live.vowCards[vow] ?? 0) + 1;
+  if (vowAfter % DELVE_RESONANCE_THRESHOLD === 0) {
+    out.push(
+      t(
+        vowAfter === DELVE_RESONANCE_THRESHOLD
+          ? 'delveUi.descent.synergyResonance'
+          : 'delveUi.descent.synergyResonanceStack',
+        { name: resonanceName(vow) },
+      ),
+    );
+  }
+  return out;
 }
 
 function shrineCardView(id: string): DescentCardView {
@@ -208,6 +256,8 @@ function shrineCardView(id: string): DescentCardView {
     chip: rest ? floorKindLabel('shrine') : t('delveUi.descent.omenLabel'),
     chipClass: rest ? 'cat-sustain' : 'cat-offense',
     aria: t('delveUi.descent.shrineCardAria', { name, description }),
+    litName: name,
+    synergy: [],
   };
 }
 
@@ -227,7 +277,13 @@ export type DescentPickerSource = Pick<
   | 'votives'
   | 'luck'
   | 'luckFloors'
->;
+> &
+  Partial<
+    Pick<
+      DelveRunInfo,
+      'resonance' | 'candles' | 'candlesSpent' | 'eliteKills' | 'stride' | 'pressure'
+    >
+  >;
 
 /** A Rift Descent's Votive offer as a picker source (no shrine in a rift). */
 export function riftDescentPickerSource(
@@ -246,6 +302,9 @@ export function riftDescentPickerSource(
     votives: d.votives,
     luck: d.luck,
     luckFloors: d.luckFloors,
+    resonance: d.resonance,
+    candles: d.candles,
+    pressure: d.pressure,
   };
 }
 
@@ -268,6 +327,13 @@ export function descentPickerView(
   }
   const offer = run.offer;
   if (!offer || offer.choices.length === 0) return null;
+  const held = run.votives ?? [];
+  const live = descentLiveState({
+    ...run,
+    votives: held,
+    resonance: run.resonance ?? [],
+    candles: run.candles ?? 0,
+  });
   return {
     kind: 'votive',
     title: t('delveUi.descent.pickTitle'),
@@ -275,9 +341,7 @@ export function descentPickerView(
       luck: num(run.luck ?? 1),
       tier: votiveTierLabel(offer.tier),
     }),
-    cards: offer.choices.map((id) =>
-      votiveCardView(id, (run.votives ?? []).filter((held) => held === id).length),
-    ),
+    cards: offer.choices.map((id) => votiveCardView(id, held.filter((h) => h === id).length, live)),
     pending:
       run.offersPending > 0
         ? t('delveUi.descent.pickPending', { count: num(run.offersPending) })

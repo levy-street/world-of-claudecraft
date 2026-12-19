@@ -502,6 +502,7 @@ import { DelveTrackerController } from './hud/delve/delve_tracker_controller';
 import { LockpickController } from './hud/delve/lockpick_controller';
 import { RiteController } from './hud/delve/rite_controller';
 import { VotivePickerController } from './hud/delve/votive_picker_controller';
+import { votiveRevealFx } from './hud/delve/votive_reveal_fx';
 import { DungeonPrompts, fctAvoidanceText, wardHitText } from './hud/dungeon';
 import { applyDungeonGuideSpeech } from './hud/dungeon/dungeon_guide_speech';
 import { DungeonTrackerPainter } from './hud/dungeon/dungeon_tracker_painter';
@@ -2369,11 +2370,7 @@ export class Hud {
       document,
       world: () => this.sim,
       click: () => audio.click(),
-      revealFx: {
-        now: () => performance.now(),
-        charge: (tier, ms) => sfx.votiveCharge(tier, ms),
-        reveal: (tier) => sfx.votiveReveal(tier),
-      },
+      revealFx: votiveRevealFx(),
     });
     // The delve + descent event presentation (hud/delve/delve_event_router.ts).
     this.delveEvents = new DelveEventRouter({
