@@ -452,8 +452,8 @@ export const RELIQUARY_HORIZON_TITLES = [
   'prog_veteran',
   'prog_champion',
   'prog_paragon',
-  'prog_mythic',
-  'prog_eternal',
+  // Mythic, Eternal, and Titan (the lifetime-XP rungs past 1,000,000) are
+  // hidden deeds, so by the rule above they have no page here.
   'dgn_korzul_flawless',
   'dgn_nythraxis_deathless',
   'cmb_thunzharr_unbroken',
@@ -530,9 +530,6 @@ export const RELIQUARY_HORIZON_TITLES = [
   'feat_guild_writ_runner',
   'feat_guild_hallsworn',
   'feat_guild_of_lantern_hall',
-  // The sixth lifetime-XP rung (10,000,000 lifetime experience): Titan
-  // pages here per the locked titles-page rule.
-  'prog_titan',
   // World PvP streak titles page here per the locked titles-page rule.
   'pvp_flag_1h',
   'pvp_flag_3h',

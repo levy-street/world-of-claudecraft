@@ -8,8 +8,10 @@
 // Masking rules (the design contract):
 // - A hidden deed contributes NOTHING (no entry, no counts, no search hits)
 //   until earned; once earned it renders with an earned-only badge.
-// - Hidden deeds carry category 'hidden' and no home-category data, so they
-//   surface in the Feats display bucket (their authoring home); unlike feats
+// - Most hidden deeds carry category 'hidden' and no home-category data, so
+//   they surface in the Feats display bucket (their authoring home); a hidden
+//   deed with a real category (the lifetime-XP rungs past 1,000,000) reveals
+//   on that category's shelf instead. Unlike feats
 //   they count toward completion once earned (and MAY bear Renown; the two
 //   luck-based ones carry none).
 // - Feats always render, marked, and never count toward completion or appear

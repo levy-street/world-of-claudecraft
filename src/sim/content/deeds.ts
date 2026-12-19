@@ -138,6 +138,13 @@ export const DEEDS: Record<string, DeedDef> = {
     trigger: { kind: 'lifetimeXp', amount: 1000000 },
     reward: { kind: 'title', text: 'Paragon' },
   },
+  // The lifetime-XP rungs past 1,000,000 (Mythic, Eternal, Titan) are hidden:
+  // the ladder visibly ends at Paragon, and the rungs beyond it reveal only
+  // when earned, as a surprise for the longest-playing characters. They keep
+  // their prog_ ids, Progression shelf, trigger, Renown, and title (ids and
+  // triggers are frozen), so an earned one shows on its own shelf beside its
+  // siblings. Hidden also drops them from BOOK_COMPLETE_REQUIREMENTS and from
+  // the Reliquary titles page (docs/design/deeds.md rule 8).
   prog_mythic: {
     id: 'prog_mythic',
     name: 'Mythic',
@@ -146,6 +153,7 @@ export const DEEDS: Record<string, DeedDef> = {
     renown: 50,
     trigger: { kind: 'lifetimeXp', amount: 2500000 },
     reward: { kind: 'title', text: 'Mythic' },
+    hidden: true,
   },
   prog_eternal: {
     id: 'prog_eternal',
@@ -155,6 +163,7 @@ export const DEEDS: Record<string, DeedDef> = {
     renown: 50,
     trigger: { kind: 'lifetimeXp', amount: 5000000 },
     reward: { kind: 'title', text: 'Eternal' },
+    hidden: true,
   },
   prog_prestige: {
     id: 'prog_prestige',
@@ -3613,6 +3622,7 @@ export const DEEDS: Record<string, DeedDef> = {
   // no legacy milestone id: MILESTONE_DEED_TO_LEGACY is a frozen one-release
   // mirror of the retired milestone system, so this rung is a deed title only
   // (picked from the Book of Deeds like every post-unification title).
+  // Hidden until earned, like Mythic and Eternal (see the note at prog_mythic).
   prog_titan: {
     id: 'prog_titan',
     name: 'Titan',
@@ -3621,6 +3631,7 @@ export const DEEDS: Record<string, DeedDef> = {
     renown: 50,
     trigger: { kind: 'lifetimeXp', amount: 10_000_000 },
     reward: { kind: 'title', text: 'Titan' },
+    hidden: true,
   },
   pvp_flag_1h: {
     id: 'pvp_flag_1h',

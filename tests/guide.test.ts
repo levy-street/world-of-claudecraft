@@ -185,7 +185,7 @@ import {
   FINDER_DECLINE_COOLDOWN_SECONDS,
   FINDER_PROPOSAL_SECONDS,
 } from '../src/sim/social/dungeon_finder';
-import { CONSUME_DURATION, type DeedDef, DT } from '../src/sim/types';
+import { CONSUME_DURATION, DT } from '../src/sim/types';
 import { SYSTEM_EVENTS } from '../src/ui/calendar_view';
 import { DEED_IMAGE_IDS } from '../src/ui/deed_image_ids';
 import { entityTranslationKey } from '../src/ui/entity_i18n';
@@ -215,6 +215,7 @@ import type {
   MapWindowMode,
   OverworldMapModel,
 } from '../src/ui/map_window_view';
+import { hiddenDeedProse, publicWordProseIsAnchored } from './helpers/hidden_deed_prose';
 import { recipeInputValue } from './helpers/reagent_unit_value';
 import { EMPTY_TEST_WORLD } from './sim_shared';
 
@@ -252,11 +253,6 @@ const generatedSource = readFileSync(
 // scope because it spoils as much as the name and it is what actually leaked: the deeds arm
 // filtered hidden defs, but a Reliquary title relic published the reward text anyway. Callers
 // that also forbid the bare id prepend it; the module scan below deliberately does not.
-const hiddenDeedProse = (d: DeedDef): string[] => [
-  d.name,
-  d.desc,
-  ...(d.reward?.kind === 'title' ? [d.reward.text] : []),
-];
 
 describe('Guide routes', () => {
   it('treats the base and empty sub as the home route', () => {
@@ -758,6 +754,10 @@ describe('Guide bestiary completeness', () => {
 // encounter mechanics) may be baked. These gates fail the build instead of silently leaking a
 // secret if a future catalog edit or a generator change drops the hidden filter or emits desc.
 describe('Guide deeds spoiler safety', () => {
+  it('exempts only common words that name a live hidden deed', () => {
+    expect(publicWordProseIsAnchored()).toBe(true);
+  });
+
   it('excludes every hidden deed from the generated content entirely', () => {
     // Iterate the SIM table (not the already-filtered guide list): if the generator's hidden
     // filter were deleted, a hidden deed's id and name would appear here and fail the assert.

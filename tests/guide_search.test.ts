@@ -10,8 +10,8 @@ import { GUIDE_CLASSES, GUIDE_DEEDS, GUIDE_RELIQUARY } from '../src/guide/conten
 import { reliquaryCatalogSections } from '../src/guide/pages/reliquary';
 import { buildIndex, groupByType, rank, type SearchEntry } from '../src/guide/search';
 import { DEEDS } from '../src/sim/content/deeds';
-import type { DeedDef } from '../src/sim/types';
 import { setLanguage, t } from '../src/ui/i18n';
+import { hiddenDeedProse, publicWordProseIsAnchored } from './helpers/hidden_deed_prose';
 
 const entry = (label: string, type = 'T', href = '#'): SearchEntry => ({
   label,
@@ -202,11 +202,8 @@ describe('guide search index contents', () => {
   // hiddenDeedProse guard). Sweep the built corpus itself, not just the generated data.
   it('keeps every hidden deed out of the search corpus', () => {
     const index = buildIndex();
-    const secretsOf = (d: DeedDef): string[] => [
-      d.name,
-      d.desc,
-      ...(d.reward?.kind === 'title' ? [d.reward.text] : []),
-    ];
+    expect(publicWordProseIsAnchored()).toBe(true);
+    const secretsOf = hiddenDeedProse;
     const hidden = Object.values(DEEDS).filter((d) => d.hidden);
     expect(hidden.length, 'the catalog has hidden deeds; this guard is meaningful').toBeGreaterThan(
       0,
