@@ -7073,6 +7073,21 @@
   #delve-votives .dv-slot > .fa-card {
     flex: 1;
   }
+  #delve-votives .dv-top:empty {
+    display: none;
+  }
+  #delve-votives .dv-reveal-all {
+    font-size: 13px;
+    padding: 3px 16px;
+  }
+  #delve-votives .fa-card.dv-down.dv-wait {
+    cursor: pointer;
+  }
+  #delve-votives .fa-card.dv-down.dv-wait:hover,
+  #delve-votives .fa-card.dv-down.dv-wait:focus-visible {
+    border-color: var(--color-text-secondary);
+    translate: 0 -3px;
+  }
   #delve-votives .dv-ban {
     align-self: center;
     font-size: 12px;

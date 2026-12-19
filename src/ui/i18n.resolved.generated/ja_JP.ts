@@ -15164,6 +15164,8 @@ export const ja_JP: EnTranslations = {
       "ban": "Ban",
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
+      "revealAll": "Reveal All",
+      "faceDown": "Face-down Votive: select it to reveal",
       "rekindleAria": "灯し直す：この3つの奉灯を新しい3つと入れ替える（この降下で残り{count}回）",
       "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
       "shrineTitle": "路傍の祠",

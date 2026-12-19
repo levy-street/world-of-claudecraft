@@ -15164,6 +15164,8 @@ export const ru_RU: EnTranslations = {
       "ban": "Ban",
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
+      "revealAll": "Reveal All",
+      "faceDown": "Face-down Votive: select it to reveal",
       "rekindleAria": "Разжечь вновь: заменить эти три лампады тремя новыми (осталось на этот спуск: {count})",
       "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
       "shrineTitle": "Придорожное святилище",

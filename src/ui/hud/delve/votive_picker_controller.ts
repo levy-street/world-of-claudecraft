@@ -5,12 +5,12 @@
 // family (.fa-card + its tier and category classes), so a Votive reads as the
 // same kind of choice players already know.
 //
-// A Votive offer turns its cards over one by one (the Colour Climb): each
-// face-down card's border climbs through the tier colours and stops at its own
-// tier, then the card turns with a glow, a shake and a chime that grow with the
-// tier. The whole offer is face up within VOTIVE_REVEAL_TOTAL_MS; clicking a
-// face-down card turns them all at once. A card already shown never turns again,
-// so a Ban only reveals the card that replaces it.
+// A Votive offer arrives face down. Clicking a card turns it (the Colour Climb):
+// its border climbs through the tier colours and stops at its own tier, then the
+// card turns with a glow, a shake and a chime that grow with the tier. "Reveal
+// all" turns the rest one after another, all face up within
+// VOTIVE_REVEAL_TOTAL_MS. A card already shown never turns again, so a Ban only
+// leaves its replacement face down.
 //
 // Offers never expire and never block: "Decide later" folds the overlay into a
 // small pill (offers queue on the server until picked), so a player can finish a
@@ -180,6 +180,7 @@ export class VotivePickerController {
         : '';
     this.body(root).innerHTML =
       `<div class="dv-head">${esc(view.title)} <span class="dv-sub">${esc(view.subtitle)}</span>${waiting}${bans}</div>` +
+      '<div class="dv-top"></div>' +
       '<div class="fa-cards dv-cards"></div>' +
       '<div class="dv-actions"></div>';
     const cards = root.querySelector('.dv-cards');
@@ -199,9 +200,9 @@ export class VotivePickerController {
         `<span class="fa-cat ${esc(card.chipClass)}">${esc(card.chip)}</span>`;
       button.addEventListener('click', () => {
         this.deps.click();
-        // A click on a card still face down turns the whole offer over at once.
+        // A face-down card turns on its first click; a charging one waits.
         if (button.classList.contains('dv-down')) {
-          this.skipReveal(view);
+          if (button.classList.contains('dv-wait')) this.startReveal(root, view, [card]);
           return;
         }
         // One pick per offer: a second click before the snapshot lands would
@@ -238,6 +239,7 @@ export class VotivePickerController {
       cards?.appendChild(slot);
       this.scheduleCard(root, view, card, button);
     }
+    this.paintRevealAll(root, view);
     const actions = root.querySelector('.dv-actions');
     if (view.reroll) {
       const reroll = this.deps.document.createElement('button');
@@ -277,9 +279,8 @@ export class VotivePickerController {
     this.timers = [];
   }
 
-  /** Give every card of this offer not seen before its charge window, in order:
-   *  staggered starts, a charge as long as the tier earns, all face up by the
-   *  total. Returns how many cards are still to turn. */
+  /** Register every card of this offer not seen before as face down, waiting
+   *  for a click. Returns how many cards are not face up yet. */
   private planReveal(view: DescentPickerView): number {
     const fx = this.deps.revealFx;
     if (!fx || !view.revealKey) return 0;
@@ -287,12 +288,13 @@ export class VotivePickerController {
     const fresh = view.cards.filter(
       (card) => card.tier && !this.reveals.has(`${view.revealKey}:${card.id}`),
     );
-    fresh.forEach((card, i) => {
-      const start = now + i * VOTIVE_REVEAL_STAGGER_MS;
-      const charge = VOTIVE_REVEAL_CHARGE_MS[card.tier ?? 'd'] ?? 600;
-      const end = Math.min(start + charge, now + VOTIVE_REVEAL_TOTAL_MS);
-      this.reveals.set(`${view.revealKey}:${card.id}`, { start, end, tier: card.tier ?? 'd' });
-    });
+    for (const card of fresh) {
+      this.reveals.set(`${view.revealKey}:${card.id}`, {
+        start: Number.POSITIVE_INFINITY,
+        end: Number.POSITIVE_INFINITY,
+        tier: card.tier ?? 'd',
+      });
+    }
     let pending = 0;
     for (const card of view.cards) {
       const slot = this.reveals.get(`${view.revealKey}:${card.id}`);
@@ -301,7 +303,8 @@ export class VotivePickerController {
     return pending;
   }
 
-  /** Face down now, charging from its start, face up at its end. */
+  /** Face down now (waiting for a click while its start is unset), charging
+   *  from its start, face up at its end. */
   private scheduleCard(
     root: HTMLElement,
     view: DescentPickerView,
@@ -314,6 +317,12 @@ export class VotivePickerController {
     const now = fx.now();
     if (slot.end <= now) return;
     button.classList.add('dv-down', `dv-t-${slot.tier}`);
+    if (slot.start === Number.POSITIVE_INFINITY) {
+      button.classList.add('dv-wait');
+      button.setAttribute('aria-label', t('delveUi.descent.faceDown'));
+      return;
+    }
+    button.classList.remove('dv-wait');
     const charge = (): void => {
       const ms = Math.max(1, slot.end - fx.now());
       button.style.setProperty('--dv-charge', `${ms}ms`);
@@ -323,6 +332,7 @@ export class VotivePickerController {
     const turn = (): void => {
       button.classList.remove('dv-down', 'dv-charging');
       button.classList.add(`dv-rv-${slot.tier}`);
+      button.setAttribute('aria-label', card.aria);
       fx.reveal(slot.tier);
       if (slot.tier === 'a' || slot.tier === 's') {
         root.classList.remove('dv-quake-a', 'dv-quake-s');
@@ -339,26 +349,48 @@ export class VotivePickerController {
     this.timers.push(setTimeout(turn, slot.end - now));
   }
 
-  /** Turn every face-down card of this offer at once (a click on one). */
-  private skipReveal(view: DescentPickerView): void {
+  /** Start these face-down cards turning, one after another, every one face
+   *  up within VOTIVE_REVEAL_TOTAL_MS. */
+  private startReveal(root: HTMLElement, view: DescentPickerView, cards: DescentCardView[]): void {
     const fx = this.deps.revealFx;
-    if (!fx) return;
+    if (!fx || !view.revealKey) return;
     const now = fx.now();
-    let best = -1;
-    let bestTier = '';
-    for (const card of view.cards) {
+    let i = 0;
+    for (const card of cards) {
       const slot = this.reveals.get(`${view.revealKey}:${card.id}`);
-      if (!slot || slot.end <= now) continue;
-      slot.start = now;
-      slot.end = now;
-      const rank = 'dcbas'.indexOf(slot.tier);
-      if (rank > best) {
-        best = rank;
-        bestTier = slot.tier;
-      }
+      if (!slot || slot.start !== Number.POSITIVE_INFINITY) continue;
+      slot.start = now + i * VOTIVE_REVEAL_STAGGER_MS;
+      slot.end = Math.min(
+        slot.start + (VOTIVE_REVEAL_CHARGE_MS[slot.tier] ?? 600),
+        now + VOTIVE_REVEAL_TOTAL_MS,
+      );
+      i += 1;
+      const button = findFocusKey(root, `card:${card.id}`) as HTMLButtonElement | null;
+      if (button) this.scheduleCard(root, view, card, button);
     }
-    if (bestTier) fx.reveal(bestTier);
-    this.signature = '';
-    this.update();
+    this.paintRevealAll(root, view);
+  }
+
+  /** "Reveal all" above the cards while any card still waits face down. */
+  private paintRevealAll(root: HTMLElement, view: DescentPickerView): void {
+    const top = root.querySelector<HTMLElement>('.dv-top');
+    if (!top) return;
+    const waiting = view.cards.filter(
+      (card) =>
+        this.reveals.get(`${view.revealKey}:${card.id}`)?.start === Number.POSITIVE_INFINITY,
+    );
+    top.innerHTML = '';
+    if (waiting.length === 0) return;
+    const all = this.deps.document.createElement('button');
+    all.type = 'button';
+    all.className = 'btn dv-reveal-all';
+    all.dataset.focusKey = 'reveal-all';
+    all.textContent = t('delveUi.descent.revealAll');
+    all.addEventListener('click', () => {
+      this.deps.click();
+      this.startReveal(root, view, waiting);
+      restoreFirstEnabled([root.querySelector<HTMLButtonElement>('.fa-card')]);
+    });
+    top.appendChild(all);
   }
 }

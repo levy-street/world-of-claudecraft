@@ -15164,6 +15164,8 @@ export const nl_NL: EnTranslations = {
       "ban": "Ban",
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
+      "revealAll": "Reveal All",
+      "faceDown": "Face-down Votive: select it to reveal",
       "rekindleAria": "Rekindle: replace these three Votives with three new ones ({count} left this descent)",
       "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
       "shrineTitle": "Wayside Shrine",

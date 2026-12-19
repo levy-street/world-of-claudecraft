@@ -15164,6 +15164,8 @@ export const zh_TW: EnTranslations = {
       "ban": "Ban",
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
+      "revealAll": "Reveal All",
+      "faceDown": "Face-down Votive: select it to reveal",
       "rekindleAria": "重燃：以三盞新的願燭替換這三盞（本次下探剩餘 {count} 次）",
       "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
       "shrineTitle": "道旁神龕",

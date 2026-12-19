@@ -15164,6 +15164,8 @@ export const ko_KR: EnTranslations = {
       "ban": "Ban",
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
+      "revealAll": "Reveal All",
+      "faceDown": "Face-down Votive: select it to reveal",
       "rekindleAria": "재점화: 이 봉헌초 3개를 새 봉헌초 3개로 교체 (이번 하강에서 {count}회 남음)",
       "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
       "shrineTitle": "길가 성소",

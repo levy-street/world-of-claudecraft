@@ -15164,6 +15164,8 @@ export const en_XA: EnTranslations = {
       "ban": "[Ɓáñ]",
       "banAria": "[Ɓáñ {name}: íţ ŵíļļ ñóţ ƀé óƒƒéŕéð áĝáíñ ţĥíš ðéšçéñţ ({count} ƀáñš ļéƒţ)]",
       "bansLeft": "[Ɓáñš {count}]",
+      "revealAll": "[Ŕéʋéáļ Áļļ]",
+      "faceDown": "[Ƒáçé-ðóŵñ Ʋóţíʋé: šéļéçţ íţ ţó ŕéʋéáļ]",
       "rekindleAria": "[Ŕéķíñðļé: ŕéþļáçé ţĥéšé ţĥŕéé Ʋóţíʋéš ŵíţĥ ţĥŕéé ñéŵ óñéš ({count} ļéƒţ ţĥíš ðéšçéñţ)]",
       "cardAria": "[{name}, ţíéŕ {tier} {vow} Ʋóţíʋé: {description}]",
       "shrineTitle": "[Ŵáýšíðé Šĥŕíñé]",
