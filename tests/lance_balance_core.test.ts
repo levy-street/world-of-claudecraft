@@ -9,8 +9,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   freshLanceBalance,
+  LANCE_LEAN_ACCEL,
   LANCE_SET_SECONDS,
-  LANCE_WINDOW_SECONDS,
+  LANCE_TIP_ACCEL,
   lanceFumbled,
   shockLanceBalance,
   stepLanceBalance,
@@ -72,12 +73,43 @@ describe('the tuning contract', () => {
   const SEEDS = Array.from({ length: 40 }, (_, i) => 1000 + i * 977);
 
   it('a reactive player survives the full set on every seed', () => {
+    // The set only: since the 2026-12-19 retune a set pike is planted and the thrust window
+    // never steps the beam (tests/lance_set_window.test.ts).
     for (const seed of SEEDS) {
-      const survived = playSet(seed, LANCE_SET_SECONDS + LANCE_WINDOW_SECONDS);
-      expect(survived, `seed ${seed} fumbled at ${survived}s`).toBe(
-        LANCE_SET_SECONDS + LANCE_WINDOW_SECONDS,
-      );
+      const survived = playSet(seed, LANCE_SET_SECONDS);
+      expect(survived, `seed ${seed} fumbled at ${survived}s`).toBe(LANCE_SET_SECONDS);
     }
+  });
+
+  it('a held lean outpulls the tip at full displacement', () => {
+    // The lean is a feel knob (eased 3.4 to 2.8 in the 2026-12-19 retune); the invariant it
+    // must keep is that it beats the inverted-pendulum pull at full displacement.
+    expect(LANCE_LEAN_ACCEL).toBeGreaterThan(LANCE_TIP_ACCEL);
+  });
+
+  it('a player who reacts to where the marker IS (not where it is heading) mostly sets it', () => {
+    // The 2026-12-19 retune (owner: "way way way too much momentum"). The controller above
+    // reads the marker's velocity; most players do not, they push against where the marker
+    // sits, and they see it late (reaction plus ping). At the old damping (0.35) this
+    // controller set the pike on about 1 seed in 12 at 200ms and almost never at 300ms;
+    // the live quest completion matched. Hold the new feel to that player instead.
+    const setByPosition = (seed: number, delayTicks: number): boolean => {
+      let s = freshLanceBalance(seed);
+      const seen: number[] = [];
+      for (let i = 0; i < LANCE_SET_SECONDS * TICKS; i++) {
+        seen.push(s.balance);
+        const b = seen[Math.max(0, seen.length - 1 - delayTicks)];
+        s = stepLanceBalance(s, b > 0.1 ? -1 : b < -0.1 ? 1 : 0, seed);
+        if (lanceFumbled(s)) return false;
+      }
+      return true;
+    };
+    const rate = (delayTicks: number) =>
+      SEEDS.filter((seed) => setByPosition(seed, delayTicks)).length / SEEDS.length;
+    expect(rate(4), '200ms positional player').toBeGreaterThanOrEqual(0.85);
+    expect(rate(6), '300ms positional player').toBeGreaterThanOrEqual(0.5);
+    // Online, reaction plus a round trip plus the 20Hz snapshot is often nearer 400ms.
+    expect(rate(8), '400ms positional player').toBeGreaterThanOrEqual(0.3);
   });
 
   it('an idle brace is not a strategy: nearly every seed fails, and fails early', () => {

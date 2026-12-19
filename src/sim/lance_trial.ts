@@ -56,7 +56,8 @@ export type LancePhase = 'bracing' | 'steadied';
 export interface LanceSession {
   phase: LancePhase;
   beam: LanceBalance;
-  /** Seconds inside the steadied window (phase timer; beam.t keeps running too). */
+  /** Seconds inside the steadied window (phase timer; the beam, beam.t included, is frozen
+   *  once set, so this is the only clock that runs in the window). */
   windowT: number;
   /** noise seed: the brace tick, unchoosable and reproducible. */
   seed: number;
@@ -266,6 +267,14 @@ export function advanceLanceBrace(ctx: SimContext, p: Entity, mv: MoveInput): bo
     endSession(meta, p);
     return false;
   }
+  // A SET pike is planted: the beam stops (owner call, 2026-12-19). The balance is the
+  // test that earns the set, and the thrust window is the reward for passing it, so the
+  // window only counts down; it is never a second balance test. The stance can still be
+  // broken by a shove (above), and the window can still run out (below).
+  if (session.phase === 'steadied') {
+    advanceThrustWindow(ctx, meta, p, session);
+    return true;
+  }
   const lean = lanceLeanFromMove(mv);
   session.beam = stepLanceBalance(session.beam, lean, session.seed);
   if (lanceFumbled(session.beam)) {
@@ -277,16 +286,25 @@ export function advanceLanceBrace(ctx: SimContext, p: Entity, mv: MoveInput): bo
   if (session.phase === 'bracing' && session.beam.t >= LANCE_SET_SECONDS) {
     session.phase = 'steadied';
     ctx.notice(p.id, 'The pike is set. STRIKE!');
-  }
-  if (session.phase === 'steadied') {
-    session.windowT += DT;
-    if (session.windowT >= LANCE_WINDOW_SECONDS) {
-      endSession(meta, p);
-      meta.lanceRestUntil = ctx.time + LANCE_REST_SECONDS;
-      ctx.error(p.id, 'The moment passes.');
-    }
+    // The tick that sets the pike is the window's first tick, as it always was.
+    advanceThrustWindow(ctx, meta, p, session);
   }
   return true;
+}
+
+/** One tick of the thrust window: count it down, and rest the pike if it runs out. */
+function advanceThrustWindow(
+  ctx: SimContext,
+  meta: LancePlayerState,
+  p: Entity,
+  session: LanceSession,
+): void {
+  session.windowT += DT;
+  if (session.windowT >= LANCE_WINDOW_SECONDS) {
+    endSession(meta, p);
+    meta.lanceRestUntil = ctx.time + LANCE_REST_SECONDS;
+    ctx.error(p.id, 'The moment passes.');
+  }
 }
 
 /**
@@ -325,7 +343,8 @@ export function shockLanceBraces(
   const reach = radius * LANCE_SHOCK_REACH;
   for (const meta of ctx.players.values()) {
     const session = meta.lance;
-    if (!session) continue;
+    // A set pike is planted and its beam no longer moves, so a slam has nothing to kick.
+    if (!session || session.phase === 'steadied') continue;
     if (only && !only(meta.entityId)) continue;
     const p = ctx.entities.get(meta.entityId);
     if (!p || p.dead) continue;
