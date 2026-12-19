@@ -1,7 +1,7 @@
 // The back of a Votive card: what a face-down card shows until it turns (the
 // Colour Climb, votive_picker_controller.ts). It is the Nythraxis seal: the
 // raid's violet Grave Flame inside a binding sigil, under a crown of thorns
-// for Thornpeak, with the boss's name engraved below.
+// for Thornpeak.
 //
 // The art is drawn to fit any card size. The frame lines are inset shadows on
 // .dv-back (hud.css), the four bone corners are pinned to the card's corners,
@@ -9,14 +9,6 @@
 // from hud.css classes over the --color-votive-back-* tokens, and the rim
 // pieces take currentColor, so the climb's colour animation recolours the seal
 // together with the border.
-
-import { mobDisplayName } from '../../entity_display_core';
-import { esc } from '../../esc';
-
-const NYTHRAXIS_MOB_ID = 'nythraxis_scourge_of_thornpeak';
-
-/** A longer epithet than this is squeezed to the seal's width. */
-const TITLE_FIT_CHARS = 22;
 
 const CORNER_ART =
   '<path class="vb-bone-line" d="M13 62V22Q13 13 22 13H62"/>' +
@@ -54,22 +46,8 @@ const VEINS =
   'M88 196L66 220L58 258L36 286L30 318M58 258L44 262M162 144L188 118L194 86L218 60M194 86L212 90' +
   'M86 140L58 124L44 92L26 76M164 198L190 226L196 266L222 292';
 
-/** "Nythraxis, Scourge of Thornpeak" as the engraved name and the epithet under it. */
-function engraving(): { name: string; title: string } {
-  const full = mobDisplayName(NYTHRAXIS_MOB_ID);
-  const comma = full.indexOf(',');
-  if (comma < 0) return { name: full, title: '' };
-  return { name: full.slice(0, comma).trim(), title: full.slice(comma + 1).trim() };
-}
-
 /** The card back's markup, decorative only (the card keeps its own aria-label). */
 export function votiveCardBackHtml(): string {
-  const { name, title } = engraving();
-  const fit =
-    title.length > TITLE_FIT_CHARS ? ' textLength="146" lengthAdjust="spacingAndGlyphs"' : '';
-  const titleText = title
-    ? `<text class="vb-title" x="125" y="302" text-anchor="middle"${fit}>${esc(title.toLocaleUpperCase())}</text>`
-    : '';
   return (
     '<span class="dv-back" aria-hidden="true">' +
     '<svg class="vb-art" width="100%" height="100%" focusable="false">' +
@@ -79,10 +57,8 @@ export function votiveCardBackHtml(): string {
     corner('100%', '0', -1, 1) +
     corner('0', '100%', 1, -1) +
     corner('100%', '100%', -1, -1) +
-    '<svg x="6%" y="5%" width="88%" height="90%" viewBox="50 34 150 276" overflow="visible">' +
+    '<svg x="6%" y="5%" width="88%" height="90%" viewBox="50 30 150 238" overflow="visible">' +
     SEAL_ART +
-    `<text class="vb-name" x="125" y="285" text-anchor="middle">${esc(name.toLocaleUpperCase())}</text>` +
-    titleText +
     '</svg></svg></span>'
   );
 }

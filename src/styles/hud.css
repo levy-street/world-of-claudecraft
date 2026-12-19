@@ -7211,19 +7211,6 @@
   #delve-votives .dv-back .vb-gem {
     fill: var(--color-votive-back-soul);
   }
-  #delve-votives .dv-back .vb-name {
-    fill: var(--color-votive-back-bone);
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 3px;
-  }
-  #delve-votives .dv-back .vb-title {
-    fill: var(--color-text-secondary);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-  }
   #delve-votives .fa-card.dv-charging.dv-t-d {
     animation: dv-flick 0.5s ease-in-out infinite;
   }
