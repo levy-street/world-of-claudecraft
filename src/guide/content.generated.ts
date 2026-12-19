@@ -3693,24 +3693,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "crest": "/ui/deeds/prog_paragon.webp"
   },
   {
-    "id": "prog_mythic",
-    "name": "Mythic",
-    "category": "progression",
-    "renown": 50,
-    "feat": false,
-    "rewardTitle": "Mythic",
-    "crest": "/ui/deeds/prog_mythic.webp"
-  },
-  {
-    "id": "prog_eternal",
-    "name": "Eternal",
-    "category": "progression",
-    "renown": 50,
-    "feat": false,
-    "rewardTitle": "Eternal",
-    "crest": "/ui/deeds/prog_eternal.webp"
-  },
-  {
     "id": "prog_prestige",
     "name": "Begin Again",
     "category": "progression",
@@ -5910,14 +5892,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "crest": "/ui/deeds/exp_harbor_to_harbor.webp"
   },
   {
-    "id": "prog_titan",
-    "name": "Titan",
-    "category": "progression",
-    "renown": 50,
-    "feat": false,
-    "rewardTitle": "Titan"
-  },
-  {
     "id": "pvp_flag_1h",
     "name": "Bold",
     "category": "pvp",
@@ -7773,14 +7747,6 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       },
       {
         "kind": "title",
-        "name": "Mythic"
-      },
-      {
-        "kind": "title",
-        "name": "Eternal"
-      },
-      {
-        "kind": "title",
         "name": "Wyrmfeller"
       },
       {
@@ -7966,10 +7932,6 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "of Lantern Hall"
-      },
-      {
-        "kind": "title",
-        "name": "Titan"
       },
       {
         "kind": "title",

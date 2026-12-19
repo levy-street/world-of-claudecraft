@@ -196,7 +196,6 @@ describe('title relics resolve the deed crest', () => {
       'feat_guild_writ_runner',
       'feat_guild_hallsworn',
       'feat_guild_of_lantern_hall',
-      'prog_titan',
       'pvp_flag_1h',
       'pvp_flag_3h',
       'pvp_flag_6h',

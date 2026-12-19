@@ -180,7 +180,14 @@ server store always canonical.
 8. **Hidden deeds are a small delight/spoiler set**, fully invisible until
    earned, and stripped from every public surface (the wiki generator, the
    rarity endpoint, third-party character sheets). Everything else shows its
-   criteria and progress.
+   criteria and progress. A hidden deed normally takes the `hid_` prefix and
+   the `hidden` category; the one exception is the top of the lifetime-XP
+   ladder (`prog_mythic`, `prog_eternal`, `prog_titan`, every rung past
+   1,000,000), hidden in place on 2026-12-19 so the visible ladder ends at
+   Paragon and the rungs beyond it are a surprise. They keep their frozen
+   ids, Progression shelf, trigger, Renown, and title, so earners lose
+   nothing; hiding them drops them from The Whole Book and from the
+   Reliquary titles page. The set is pinned in `tests/deeds_content.test.ts`.
 9. **Never retro-edit an existing trigger.** Widening a trigger list changes
    mid-progress fractions and re-scopes what an earned deed meant; new
    coverage lands as NEW deeds. Earned records are append-only.

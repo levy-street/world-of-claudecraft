@@ -891,7 +891,8 @@ describe('real catalog integration', () => {
     // titles are feats).
     // 323 since The Last Barricade (exp_last_barricade) left the game on 2026-12-18;
     // the other nineteen removed deeds were feats and never counted here.
-    expect(view.summary.visibleTotal).toBe(323);
+    // 320 once Mythic, Eternal, and Titan (lifetime XP past 1,000,000) are hidden.
+    expect(view.summary.visibleTotal).toBe(320);
     // The bucket sum adds the feat-flagged rows back on top (hidden-unearned
     // deeds never enter a bucket at all, so only the 22 feats separate this
     // from visibleTotal): 268 + 22 = 290, then 298, 305, 307 and 308 by the same
@@ -899,8 +900,47 @@ describe('real catalog integration', () => {
     // the world-boss branch's three.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 336.
     // 342 with Lantern Hall's six (three milestones plus the three title feats).
-    // 339 since the twenty unobtainable deeds left the game on 2026-12-18.
-    expect(view.categories.reduce((n, c) => n + c.visible, 0)).toBe(339);
+    // 336 with Mythic, Eternal, and Titan hidden; 339 since the twenty unobtainable deeds left the game on 2026-12-18.
+    expect(view.categories.reduce((n, c) => n + c.visible, 0)).toBe(336);
+  });
+
+  it('keeps the lifetime-XP rungs past 1,000,000 secret until earned, then shows them on Progression', () => {
+    const secret = ['prog_mythic', 'prog_eternal', 'prog_titan'];
+    const fresh = buildDeedsView(
+      makeInput({ deeds: DEEDS, order: DEED_ORDER, category: 'progression' }),
+    );
+    const freshIds = fresh.entries.map((e) => e.id);
+    for (const id of secret) expect(freshIds, id).not.toContain(id);
+    // The visible ladder still ends at Paragon.
+    expect(freshIds).toContain('prog_paragon');
+
+    const earned = buildDeedsView(
+      makeInput({
+        deeds: DEEDS,
+        order: DEED_ORDER,
+        category: 'progression',
+        deedsEarned: new Map([['prog_titan', '2026-12-19']]),
+      }),
+    );
+    const titan = earned.entries.find((e) => e.id === 'prog_titan');
+    expect(titan?.earned).toBe(true);
+    expect(titan?.hiddenBadge).toBe(true);
+    // Entries are the selected shelf's: it reveals on Progression, not on the
+    // Feats shelf where hid_-prefixed hidden deeds surface.
+    const featShelf = buildDeedsView(
+      makeInput({
+        deeds: DEEDS,
+        order: DEED_ORDER,
+        category: 'feat',
+        deedsEarned: new Map([['prog_titan', '2026-12-19']]),
+      }),
+    );
+    expect(featShelf.entries.map((e) => e.id)).not.toContain('prog_titan');
+    expect(titan?.titleReward).toBe(true);
+    // Earning one reveals only that one, and it joins the completion total.
+    const earnedIds = earned.entries.map((e) => e.id);
+    expect(earnedIds).not.toContain('prog_mythic');
+    expect(earned.summary.visibleTotal).toBe(fresh.summary.visibleTotal + 1);
   });
 
   it('offers exactly the live catalog border deeds once they are earned', () => {

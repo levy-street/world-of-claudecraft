@@ -31,6 +31,7 @@ import {
   GATHERING_PROFESSIONS,
 } from '../src/sim/content/professions';
 import { ALL_RECIPES } from '../src/sim/content/recipes';
+import { RELIQUARY_HORIZON_TITLES } from '../src/sim/content/reliquary';
 import {
   RIFT_EPIC_ITEM_IDS,
   RIFT_GEAR_ITEM_IDS,
@@ -1155,7 +1156,13 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // exp_last_barricade into feat_book_complete's derived meta list reproduces
   // the previous 6209fd36... digest exactly), so no other row's trigger or
   // renown moved.
-  const FROZEN_CATALOG_SHA256 = 'b3faf63cd021978885a749f8333a57fbb0f4fc2e5efb95a26f6aa1441c8c6dfd';
+  // Re-minted 2026-12-19 when the lifetime-XP rungs past 1,000,000 (prog_mythic,
+  // prog_eternal, prog_titan) became hidden in place: no row's own trigger or
+  // Renown changed, only feat_book_complete's derived deedIds dropped the three
+  // (hidden deeds never gate The Whole Book). The pre-append proof below
+  // re-derives that list with HIDDEN_IN_PLACE counted as visible and still
+  // reproduces its 2574cf65... literal exactly.
+  const FROZEN_CATALOG_SHA256 = 'ef60c66b7af68fa702b9d7485a61727b21b57019e990840b8dfb1c7e5cd4750f';
 
   it('every shipped deed keeps its trigger and renown unchanged', () => {
     const canonical = JSON.stringify(
@@ -1245,6 +1252,15 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // AFTER it is once again provable the auditable way against it.
   const PRE_APPEND_CATALOG_SHA256 =
     '2574cf65b258337f6bc0e93e9d1a36c2273e409fa5e5342c84bdc332ca7ba433';
+  // The lifetime-XP rungs past 1,000,000 were then hidden in place (no
+  // append, no trigger or Renown edit). Hiding only shrinks the derived
+  // feat_book_complete list, so the rebuild below counts HIDDEN_IN_PLACE as
+  // visible again and must still reproduce the same pre-append literal.
+  const HIDDEN_IN_PLACE: ReadonlySet<string> = new Set([
+    'prog_mythic',
+    'prog_eternal',
+    'prog_titan',
+  ]);
   const APPENDED_SINCE: readonly string[] = [
     'feat_gourdlight_guise',
     'feat_old_thatchgrin',
@@ -1271,11 +1287,27 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
       'feat_guild_of_lantern_hall',
       ...APPENDED_SINCE,
     ]);
+    for (const id of HIDDEN_IN_PLACE) expect(DEEDS[id].hidden, id).toBe(true);
     const priorRows = DEED_ORDER.filter((id) => !appended.has(id)).map((id) => {
       const trigger = DEEDS[id].trigger;
+      // The Whole Book's list is derived (every non-feat, non-hidden deed), so
+      // its prior form re-derives with HIDDEN_IN_PLACE counted as visible.
+      const bookPrior = (): string[] =>
+        DEED_ORDER.filter(
+          (dep) =>
+            !appended.has(dep) &&
+            !DEEDS[dep].feat &&
+            (!DEEDS[dep].hidden || HIDDEN_IN_PLACE.has(dep)),
+        );
       const priorTrigger =
         trigger.kind === 'meta'
-          ? { ...trigger, deedIds: trigger.deedIds.filter((dep) => !appended.has(dep)) }
+          ? {
+              ...trigger,
+              deedIds:
+                id === 'feat_book_complete'
+                  ? bookPrior()
+                  : trigger.deedIds.filter((dep) => !appended.has(dep)),
+            }
           : trigger;
       return [id, priorTrigger, DEEDS[id].renown];
     });
@@ -1533,11 +1565,17 @@ describe('table shape', () => {
     // until the masterwrought Phase 11o un-pend), so a non-feat capstone
     // would dead-end The Whole Book for every player. Growing this set is a
     // deliberate design act; prefer the feat_ prefix for anything new.
+    // The lifetime-XP rungs past 1,000,000 keep their frozen prog_ ids and
+    // Progression shelf but are hidden until earned (a surprise at the top of
+    // the ladder); prefer the hid_ prefix for any new hidden deed.
+    const OFF_PREFIX_HIDDEN = new Set(['prog_mythic', 'prog_eternal', 'prog_titan']);
     const OFF_PREFIX_FEATS = new Set(['col_reliquary_complete']);
     for (const def of ALL) {
       const expectFeat = def.id.startsWith('feat_') || OFF_PREFIX_FEATS.has(def.id);
       expect(def.feat === true, def.id).toBe(expectFeat);
-      expect(def.hidden === true, def.id).toBe(def.id.startsWith('hid_'));
+      expect(def.hidden === true, def.id).toBe(
+        def.id.startsWith('hid_') || OFF_PREFIX_HIDDEN.has(def.id),
+      );
       if (def.feat) expect(def.renown, def.id).toBe(0);
       expect(def.feat === true && def.hidden === true, `${def.id} both feat and hidden`).toBe(
         false,
@@ -2285,13 +2323,32 @@ describe('milestone unification', () => {
     expect(DEEDS.prog_eternal.reward).toEqual({ kind: 'title', text: 'Eternal' });
   });
 
+  it('the lifetime-XP rungs past 1,000,000 are hidden, the rest visible', () => {
+    const hidden = ALL.filter((d) => d.trigger.kind === 'lifetimeXp' && d.hidden === true).map(
+      (d) => d.id,
+    );
+    expect(hidden).toEqual(['prog_mythic', 'prog_eternal', 'prog_titan']);
+    for (const id of ['prog_veteran', 'prog_champion', 'prog_paragon']) {
+      expect(DEEDS[id].hidden ?? false, id).toBe(false);
+    }
+    // They keep their Progression shelf (an earned one shows beside its
+    // siblings), their Renown, and stay out of the Reliquary titles page.
+    for (const id of hidden) {
+      expect(DEEDS[id].category, id).toBe('progression');
+      expect(DEEDS[id].renown, id).toBe(50);
+      expect(RELIQUARY_HORIZON_TITLES as readonly string[], id).not.toContain(id);
+    }
+  });
+
   it('the sixth rung (Titan) is a deed-only title at 10,000,000 lifetime XP', () => {
     const deed = DEEDS.prog_titan;
     expect(deed.category).toBe('progression');
     expect(deed.renown).toBe(50);
     expect(deed.trigger).toEqual({ kind: 'lifetimeXp', amount: 10_000_000 });
     expect(deed.reward).toEqual({ kind: 'title', text: 'Titan' });
-    expect(deed.hidden).toBeFalsy();
+    // Hidden until earned, with Mythic and Eternal: the rungs past 1,000,000
+    // lifetime XP are a surprise, so the visible ladder ends at Paragon.
+    expect(deed.hidden).toBe(true);
     expect(deed.feat).toBeFalsy();
     // Deed-only: the frozen legacy milestone mirror does not grow.
     expect(MILESTONE_DEED_TO_LEGACY.prog_titan).toBeUndefined();
