@@ -388,9 +388,6 @@ export const table: DeedLocaleTable = {
     desc: 'Chyť rybu ve vodách Eastbrookského údolí.',
   },
   chr_vale_packbreaker: { name: 'Postrach smeček', desc: 'Zab 3 Lesní vlky během 10 sekund.' },
-  chr_vale_cup_debut: {
-    name: 'Uchazeč o Měděné vědro',
-  },
   chr_vale_rares: {
     name: 'Hrůzy Údolí',
     desc: 'Zab pět pojmenovaných hrůz Eastbrookského údolí: Starého Šedočelista, Moggera, Grixe Tunelového krále, Kapitána Verlana a Maldreca, poutače přízraků.',
@@ -573,54 +570,6 @@ export const table: DeedLocaleTable = {
   },
   pvp_duel_first_win: { name: 'Vyřídíme si to venku', desc: 'Vyhraj duel.' },
   pvp_duel_grace: { name: 'Lekce pokory', desc: 'Prohraj duel s důstojností víceméně nedotčenou.' },
-  pvp_vcup_first_match: {
-    name: 'Kopačky na hřišti',
-  },
-  pvp_vcup_first_win: { name: 'První trofej' },
-  pvp_vcup_wins_10: {
-    name: 'Ostřílený kančbalista',
-  },
-  pvp_vcup_wins_25: {
-    name: 'Legenda kančbalu',
-    title: 'Legenda kančbalu',
-  },
-  pvp_vcup_first_goal: {
-    name: 'Střelecký účet otevřen',
-  },
-  pvp_vcup_hat_trick: {
-    name: 'Hrdina hattricku',
-  },
-  pvp_vcup_golden_goal: {
-    name: 'Zlatý okamžik',
-  },
-  pvp_vcup_first_save: {
-    name: 'Jisté ruce',
-  },
-  pvp_vcup_clean_sheet: {
-    name: 'Přese mě nic neprojde',
-  },
-  pvp_vcup_guild_win: {
-    name: 'Za zástavu',
-  },
-  pvp_fiesta_first_bout: {
-    name: 'Nezvaný host',
-  },
-  pvp_fiesta_first_win: { name: 'Duše Fiesty' },
-  pvp_fiesta_double: {
-    name: 'Dvojitý malér',
-  },
-  pvp_fiesta_shutdown: {
-    name: 'Kazič zábavy',
-  },
-  pvp_fiesta_full_build: {
-    name: 'Ve velké parádě',
-  },
-  pvp_fiesta_powerups: {
-    name: 'Od každého jednou',
-  },
-  pvp_fiesta_five_kills: {
-    name: 'Tahoun párty',
-  },
   soc_first_party: {
     name: 'Ve dvou se to lépe táhne',
     desc: 'Připoj se do skupiny s dalším hráčem.',
@@ -698,10 +647,6 @@ export const table: DeedLocaleTable = {
     desc: 'Dosáhl(a) jsi úrovně 20 v době, kdy trvala První éra.',
   },
   feat_book_complete: { name: 'Celá kniha', desc: 'Vykonej každý skutek v Knize skutků.' },
-  feat_brightwood_relic: {
-    name: 'Vzpomínka na Brightwood',
-    desc: 'Uchovej relikvii starého Brightwoodu: Kazajku z trnité kůže nebo Korunu monarchy.',
-  },
   hid_saul_footnote: {
     name: 'Poznámka pod čarou dějin',
     desc: 'Devětkrát bez přestávky jsi otravoval(a) kronikáře Saula.',
@@ -1130,10 +1075,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Pomocné kladivo',
     desc: 'Pomoz Kovářce Maře dokončit štít ve Wyrmwatchi.',
-  },
-  exp_last_barricade: {
-    name: 'Poslední barikáda',
-    desc: 'Udrž lesní průsmyk proti hordě nemrtvých.',
   },
   exp_borrowed_face: {
     name: 'Vypůjčená tvář',

@@ -444,10 +444,6 @@ export const table: DeedLocaleTable = {
   chr_vale_gatherer: { name: '靠山吃山', desc: '在東溪谷採集一處礦脈、一處林木與一叢草藥。' },
   chr_vale_first_cast: { name: '鏡湖有物', desc: '在東溪谷的水域釣起一條魚。' },
   chr_vale_packbreaker: { name: '狼群剋星', desc: '在 10 秒內斬殺 3 隻森林狼。' },
-  chr_vale_cup_debut: {
-    name: '銅桶新秀',
-    desc: '在母豬場參加一場野豬球比賽並觸球。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
   chr_vale_rares: {
     name: '溪谷惡煞',
     desc: '斬殺東溪谷五個有名有姓的惡煞：老灰顎、莫格、隧道之王葛瑞克斯、維爾蘭隊長與縛魂者瑪爾德雷克。',
@@ -550,75 +546,6 @@ export const table: DeedLocaleTable = {
   pvp_arena_2v2_1900: { name: '天作之合', desc: '在 2v2 競技場組別達到 1900 積分。' },
   pvp_duel_first_win: { name: '到外頭解決', desc: '贏得一場決鬥。' },
   pvp_duel_grace: { name: '謙遜的一課', desc: '輸掉一場決鬥，尊嚴大致無損。' },
-  pvp_vcup_first_match: {
-    name: '踏上球場',
-    desc: '在母豬場打完一場野豬球比賽，不論勝負。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
-  pvp_vcup_first_win: {
-    name: '首座獎盃',
-    desc: '贏得一場評級野豬球比賽。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
-  pvp_vcup_wins_10: {
-    name: '野豬球老手',
-    desc: '贏得 10 場評級野豬球比賽。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
-  pvp_vcup_wins_25: {
-    name: '野豬球傳奇',
-    title: '野豬球傳奇',
-    desc: '贏得 25 場評級野豬球比賽。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
-  pvp_vcup_first_goal: {
-    name: '首開紀錄',
-    desc: '在評級野豬球比賽中射入一球。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
-  pvp_vcup_hat_trick: {
-    desc: '在一場 3v3 或更高組別的評級野豬球比賽中射入三球。野豬球比賽已不再開放，因此無法再新取得此成就。',
-    name: '帽子戲法英雄',
-  },
-  pvp_vcup_golden_goal: {
-    name: '黃金時刻',
-    desc: '射入決定評級野豬球比賽勝負的金球。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
-  pvp_vcup_first_save: {
-    name: '穩健雙手',
-    desc: '在一場 3v3 或更高組別的評級野豬球比賽中擔任守門員並完成一次撲救。只有足以考驗接球手感的快速射門才計入，輕柔接球不計入。野豬球比賽已不再開放，因此無法再新取得此成就。',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: '在一場 3v3 或更高組別的評級野豬球比賽中擔任守門員，零封對手並獲勝。野豬球比賽已不再開放，因此無法再新取得此成就。',
-    name: '一夫當關',
-  },
-  pvp_vcup_guild_win: {
-    desc: '在公會旗幟下參加並贏得一場評級野豬球比賽。野豬球比賽已不再開放，因此無法再新取得此成就。',
-    name: '為了旗幟',
-  },
-  pvp_fiesta_first_bout: {
-    name: '不請自來',
-    desc: '完成一場 Fiesta 2v2 對局，不論勝負。Fiesta 對局已不再出現在競技場佇列中，因此無法再新取得此成就。',
-  },
-  pvp_fiesta_first_win: {
-    name: '嘉年華的靈魂人物',
-    desc: '贏得一場 Fiesta 2v2 對局。Fiesta 對局已不再出現在競技場佇列中，因此無法再新取得此成就。',
-  },
-  pvp_fiesta_double: {
-    name: '雙重打擊',
-    desc: '在四秒內完成兩次 Fiesta 擊倒。Fiesta 對局已不再出現在競技場佇列中，因此無法再新取得此成就。',
-  },
-  pvp_fiesta_shutdown: {
-    name: '掃興鬼',
-    desc: '擊倒一名連勝三場或以上的 Fiesta 對手。Fiesta 對局已不再出現在競技場佇列中，因此無法再新取得此成就。',
-  },
-  pvp_fiesta_full_build: {
-    desc: '在三波中都鎖定一項強化，並贏得一場 Fiesta 對局。Fiesta 對局已不再出現在競技場佇列中，因此無法再新取得此成就。',
-    name: '盛裝赴會',
-  },
-  pvp_fiesta_powerups: {
-    desc: '至少各拾取一次四種圓環強化：速度惡魔、巨像、月靴和狂戰士。Fiesta 對局已不再出現在競技場佇列中，因此無法再新取得此成就。',
-    name: '樣樣來一份',
-  },
-  pvp_fiesta_five_kills: {
-    name: '全場我來扛',
-    desc: '在一場 Fiesta 對局中完成五次擊倒。Fiesta 對局已不再出現在競技場佇列中，因此無法再新取得此成就。',
-  },
   soc_first_party: { name: '結伴同行', desc: '與另一名玩家組成隊伍。' },
   soc_full_house: { name: '五人滿座', desc: '以五人滿編隊伍通關一座地城。' },
   soc_guild_joined: { name: '同旗之下', desc: '成為公會的一員。' },
@@ -661,10 +588,6 @@ export const table: DeedLocaleTable = {
   exp_first_herb: { name: '綠手指', desc: '採集你的第一處草藥採集點。' },
   feat_era_cap: { name: '第一紀元之子', desc: '於第一紀元尚為當世紀元時達到 20 級。' },
   feat_book_complete: { name: '全書在握', desc: '贏得功績之書中的每一項功績。' },
-  feat_brightwood_relic: {
-    name: '猶記明木',
-    desc: '保有一件昔日明木林地的遺物：棘皮皮衣或君主之冠。',
-  },
   hid_saul_footnote: {
     name: '歷史的註腳',
     desc: '不停歇地糾纏了編年史者紹爾九次。',
@@ -993,10 +916,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: '助鎚之手',
     desc: '在望龍哨幫助鐵匠瑪拉完成一面盾牌。',
-  },
-  exp_last_barricade: {
-    name: '最後的路障',
-    desc: '守住森林隘口的路障，擋下不死敵群。',
   },
   exp_borrowed_face: {
     name: '借來的臉',

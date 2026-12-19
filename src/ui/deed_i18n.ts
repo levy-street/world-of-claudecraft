@@ -30,27 +30,7 @@ export type DeedLocaleTable = Record<string, DeedLocaleEntry>;
 // fallback. Their old locale descs described retired or removed requirements;
 // names and title rewards remain localized, but desc rows stay outside the
 // release-fill manifest until updated translations are authored.
-export const RETIRED_DEED_DESCRIPTION_FALLBACK_IDS = [
-  'chr_vale_chapter_ii',
-  'chr_vale_cup_debut',
-  'pvp_vcup_first_match',
-  'pvp_vcup_first_win',
-  'pvp_vcup_wins_10',
-  'pvp_vcup_wins_25',
-  'pvp_vcup_first_goal',
-  'pvp_vcup_hat_trick',
-  'pvp_vcup_golden_goal',
-  'pvp_vcup_first_save',
-  'pvp_vcup_clean_sheet',
-  'pvp_vcup_guild_win',
-  'pvp_fiesta_first_bout',
-  'pvp_fiesta_first_win',
-  'pvp_fiesta_double',
-  'pvp_fiesta_shutdown',
-  'pvp_fiesta_full_build',
-  'pvp_fiesta_powerups',
-  'pvp_fiesta_five_kills',
-] as const;
+export const RETIRED_DEED_DESCRIPTION_FALLBACK_IDS = ['chr_vale_chapter_ii'] as const;
 
 const RETIRED_DEED_DESCRIPTION_FALLBACK_SET = new Set<string>(
   RETIRED_DEED_DESCRIPTION_FALLBACK_IDS,

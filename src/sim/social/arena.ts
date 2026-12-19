@@ -1259,10 +1259,8 @@ export function endArenaMatch(
   scoreTeam('A', deltaA, wonA);
   scoreTeam('B', -deltaA, wonB);
 
-  // Ranked standings feed the meter deeds; the Fiesta end-of-bout moments
-  // resolve while augment picks are still on the meta. A forfeit is not a
-  // completed bout (a timeout is: the bout ran its full clock).
-  deedsMod.onArenaMatchEndForDeeds(ctx, match, winnerTeam, reason !== 'forfeit');
+  // Ranked standings feed the meter deeds (forfeits included).
+  deedsMod.onArenaMatchEndForDeeds(ctx, match);
 
   if (reason === 'forfeit') {
     returnFromArena(ctx, match);

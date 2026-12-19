@@ -10,8 +10,8 @@ import { DEED_ORDER, DEEDS } from '../src/sim/content/deeds';
 const ACH_NAME_RE = /^ACH_[A-Z0-9_]+$/;
 
 describe('Epic achievement map', () => {
-  it('has exactly the 84 registered entries (same launch set as Steam)', () => {
-    expect(Object.keys(ACHIEVEMENT_MAP).length).toBe(84);
+  it('has exactly the 76 registered entries (same set as Steam, after the 8 retired Vale Cup and Fiesta ids)', () => {
+    expect(Object.keys(ACHIEVEMENT_MAP).length).toBe(76);
   });
 
   it('covers the whole Reliquary ladder: every col_reliquary_* deed in DEED_ORDER is mapped', () => {
@@ -49,14 +49,14 @@ describe('Epic achievement map', () => {
   it('pins load-bearing entries across catalog files', () => {
     expect(ACHIEVEMENT_MAP.prog_first_steps).toBe('ACH_FIRST_STEPS');
     expect(ACHIEVEMENT_MAP.dgn_deepward).toBe('ACH_DEEPWARD');
-    expect(ACHIEVEMENT_MAP.pvp_vcup_golden_goal).toBe('ACH_VCUP_GOLDEN_GOAL');
+    expect(ACHIEVEMENT_MAP.pvp_duel_first_win).toBe('ACH_DUEL_FIRST_WIN');
     expect(ACHIEVEMENT_MAP.prog_crown_below).toBe('ACH_CROWN_BELOW');
     expect(ACHIEVEMENT_MAP.prog_guildsworn).toBe('ACH_GUILDSWORN');
   });
 
   it('carries the exact same table as the Steam twin (the shared launch set)', () => {
     // The LAUNCH SET is one id vocabulary across both storefronts (the Epic
-    // header's claim), and each side carries its own independent 84-line
+    // header's claim), and each side carries its own independent 76-line
     // literal. The full-literal pins in each file already red any one-map
     // edit; what this cross-pin adds is the twin-awareness step in the
     // routine flow where a map and its own literal are updated together.
@@ -67,7 +67,7 @@ describe('Epic achievement map', () => {
     expect(ACHIEVEMENT_MAP).toEqual(STEAM_ACHIEVEMENT_MAP);
   });
 
-  it('pins the full 84-entry registered map as a literal (permanent Epic achievement ids)', () => {
+  it('pins the full 76-entry registered map as a literal (permanent Epic achievement ids)', () => {
     expect(ACHIEVEMENT_MAP).toEqual({
       prog_first_steps: 'ACH_FIRST_STEPS',
       prog_double_digits: 'ACH_DOUBLE_DIGITS',
@@ -132,14 +132,6 @@ describe('Epic achievement map', () => {
       pvp_arena_1v1_1900: 'ACH_ARENA_1V1_1900',
       pvp_arena_2v2_1900: 'ACH_ARENA_2V2_1900',
       pvp_duel_first_win: 'ACH_DUEL_FIRST_WIN',
-      pvp_vcup_first_win: 'ACH_VCUP_FIRST_WIN',
-      pvp_vcup_wins_25: 'ACH_VCUP_WINS_25',
-      pvp_vcup_hat_trick: 'ACH_VCUP_HAT_TRICK',
-      pvp_vcup_golden_goal: 'ACH_VCUP_GOLDEN_GOAL',
-      pvp_vcup_clean_sheet: 'ACH_VCUP_CLEAN_SHEET',
-      pvp_fiesta_first_win: 'ACH_FIESTA_FIRST_WIN',
-      pvp_fiesta_double: 'ACH_FIESTA_DOUBLE',
-      pvp_fiesta_full_build: 'ACH_FIESTA_FULL_BUILD',
       soc_first_party: 'ACH_FIRST_PARTY',
       soc_full_house: 'ACH_FULL_HOUSE',
       soc_guild_joined: 'ACH_GUILD_JOINED',
@@ -154,5 +146,29 @@ describe('Epic achievement map', () => {
       hid_bountiful_coffer: 'ACH_BOUNTIFUL_COFFER',
       hid_codfather: 'ACH_CODFATHER',
     });
+  });
+});
+
+describe('retired Vale Cup and Fiesta achievement ids', () => {
+  // The deeds left the game 2026-12-18 (docs/design/deeds.md rule 5). Their
+  // names stay registered in the store portal, so the map must never carry
+  // them again, under their old deed ids or reused for a new deed.
+  const RETIRED: Record<string, string> = {
+    pvp_vcup_first_win: 'ACH_VCUP_FIRST_WIN',
+    pvp_vcup_wins_25: 'ACH_VCUP_WINS_25',
+    pvp_vcup_hat_trick: 'ACH_VCUP_HAT_TRICK',
+    pvp_vcup_golden_goal: 'ACH_VCUP_GOLDEN_GOAL',
+    pvp_vcup_clean_sheet: 'ACH_VCUP_CLEAN_SHEET',
+    pvp_fiesta_first_win: 'ACH_FIESTA_FIRST_WIN',
+    pvp_fiesta_double: 'ACH_FIESTA_DOUBLE',
+    pvp_fiesta_full_build: 'ACH_FIESTA_FULL_BUILD',
+  };
+
+  it('maps none of the retired deed ids and reuses none of their names', () => {
+    const names = new Set(Object.values(ACHIEVEMENT_MAP));
+    for (const [deedId, name] of Object.entries(RETIRED)) {
+      expect(Object.hasOwn(ACHIEVEMENT_MAP, deedId), deedId).toBe(false);
+      expect(names.has(name), name).toBe(false);
+    }
   });
 });

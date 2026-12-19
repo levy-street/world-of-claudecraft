@@ -476,10 +476,6 @@ export const table: DeedLocaleTable = {
     name: 'Spezzabranco',
     desc: 'Uccidi 3 Lupi della foresta entro 10 secondi.',
   },
-  chr_vale_cup_debut: {
-    desc: 'Scendi in campo e tocca la palla in una partita della Coppa della Valle al Il Campo della Scrofa. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Contendente del Secchio di Rame',
-  },
   chr_vale_rares: {
     name: 'I Terrori della Valle',
     desc: 'Uccidi i cinque terrori famigerati della Valle di Eastbrook: il Vecchio Greyjaw, Mogger, Grix il Re dei Cunicoli, il Capitano Verlan e Maldrec il Legaspettri.',
@@ -670,75 +666,6 @@ export const table: DeedLocaleTable = {
     name: 'Una Lezione di Umiltà',
     desc: 'Perdi un duello con la dignità quasi intatta.',
   },
-  pvp_vcup_first_match: {
-    desc: 'Porta a termine una partita completa della Coppa della Valle al Il Campo della Scrofa, vincendo o perdendo. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Scarpini in Campo',
-  },
-  pvp_vcup_first_win: {
-    desc: 'Vinci una partita classificata della Coppa della Valle. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Primo Trofeo in Bacheca',
-  },
-  pvp_vcup_wins_10: {
-    desc: 'Vinci 10 partite classificate della Coppa della Valle. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Vecchia Volpe del Boarball',
-  },
-  pvp_vcup_wins_25: {
-    desc: 'Vinci 25 partite classificate della Coppa della Valle. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Leggenda del Boarball',
-    title: 'Leggenda del Boarball',
-  },
-  pvp_vcup_first_goal: {
-    desc: 'Segna un gol in una partita classificata della Coppa della Valle. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'A Segno',
-  },
-  pvp_vcup_hat_trick: {
-    desc: 'Segna tre gol nella stessa partita classificata della Coppa della Valle, nella categoria 3 contro 3 o superiore. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Eroe della Tripletta',
-  },
-  pvp_vcup_golden_goal: {
-    desc: 'Segna il golden goal che decide una partita classificata della Coppa della Valle. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: "Momento d'Oro",
-  },
-  pvp_vcup_first_save: {
-    desc: 'Effettua una parata come portiere in una partita classificata della Coppa della Valle, nella categoria 3 contro 3 o superiore. Conta solo un tiro abbastanza veloce da mettere alla prova la presa; una presa morbida non conta. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Mani Sicure',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: 'Vinci una partita classificata della Coppa della Valle come portiere senza subire gol, nella categoria 3 contro 3 o superiore. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Di Qui Non Si Passa',
-  },
-  pvp_vcup_guild_win: {
-    desc: 'Vinci una partita classificata della Coppa della Valle sotto lo stendardo della tua gilda. Le partite della Coppa della Valle non sono più giocabili, quindi questo non può più essere ottenuto.',
-    name: 'Per il Vessillo',
-  },
-  pvp_fiesta_first_bout: {
-    desc: 'Combatti in un incontro Fiesta completo 2 contro 2, vincendo o perdendo. Gli incontri Fiesta non sono più offerti nella coda dell’Arena, quindi questo non può più essere ottenuto.',
-    name: 'Imbucato alla Fiesta',
-  },
-  pvp_fiesta_first_win: {
-    name: "L'Anima della Fiesta",
-    desc: 'Vinci un incontro Fiesta 2 contro 2. Gli incontri Fiesta non sono più offerti nella coda dell’Arena, quindi questo non può più essere ottenuto.',
-  },
-  pvp_fiesta_double: {
-    desc: 'Metti a segno due atterramenti in Fiesta entro quattro secondi. Gli incontri Fiesta non sono più offerti nella coda dell’Arena, quindi questo non può più essere ottenuto.',
-    name: 'Doppio Guaio',
-  },
-  pvp_fiesta_shutdown: {
-    desc: 'Abbatti un avversario di Fiesta con una serie di almeno tre. Gli incontri Fiesta non sono più offerti nella coda dell’Arena, quindi questo non può più essere ottenuto.',
-    name: 'Guastafeste',
-  },
-  pvp_fiesta_full_build: {
-    desc: 'Vinci un incontro Fiesta con un potenziamento bloccato in tutte e tre le ondate. Gli incontri Fiesta non sono più offerti nella coda dell’Arena, quindi questo non può più essere ottenuto.',
-    name: "In Tiro per l'Occasione",
-  },
-  pvp_fiesta_powerups: {
-    desc: 'Raccogli almeno una volta ciascuno dei quattro potenziamenti dell’anello: Demone della Velocità, Colosso, Stivali Lunari e Berserker. Gli incontri Fiesta non sono più offerti nella coda dell’Arena, quindi questo non può più essere ottenuto.',
-    name: 'Uno per Tipo',
-  },
-  pvp_fiesta_five_kills: {
-    desc: 'Metti a segno cinque atterramenti in un singolo incontro Fiesta. Gli incontri Fiesta non sono più offerti nella coda dell’Arena, quindi questo non può più essere ottenuto.',
-    name: 'Squadra in Spalla',
-  },
   soc_first_party: {
     name: 'Meglio in Compagnia',
     desc: 'Unisciti a un gruppo con un altro giocatore.',
@@ -836,10 +763,6 @@ export const table: DeedLocaleTable = {
   feat_book_complete: {
     name: 'Il Libro Intero',
     desc: 'Ottieni ogni impresa del Libro delle Imprese.',
-  },
-  feat_brightwood_relic: {
-    name: 'In Ricordo di Brightwood',
-    desc: 'Conserva una reliquia della vecchia Brightwood: il Giubbotto di pelle di rovo o la Corona del Monarca.',
   },
   hid_saul_footnote: {
     name: 'Una Postilla nella Storia',
@@ -1198,10 +1121,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: "Un Martello d'Aiuto",
     desc: 'Aiuta Fabbro Mara a completare uno scudo a Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: "L'Ultima Barricata",
-    desc: "Difendi il passo nella foresta dall'orda di non morti.",
   },
   exp_borrowed_face: {
     name: 'Un Volto in Prestito',

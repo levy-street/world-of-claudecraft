@@ -1578,8 +1578,8 @@ export interface PlayerMeta
   // The retired Vale Cup's persisted standings (the minigame left with the
   // New Eastbrook program; docs/design/eastbrook-revamp/master-plan.md). The
   // W/L/D standing persists in CharacterState, absent until the first result,
-  // so historical earners keep their record and the retired deed catalog rows
-  // keep reading real progress.
+  // so historical players keep their record (the Vale Cup deeds that read it
+  // left the catalog on 2026-12-18; docs/design/deeds.md rule 5).
   vcupWins: number;
   vcupLosses: number;
   vcupDraws: number;

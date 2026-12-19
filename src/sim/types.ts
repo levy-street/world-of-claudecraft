@@ -13150,8 +13150,6 @@ export type DeedMeterId =
   | 'arenaRankedWins'
   | 'bgWins'
   | 'bgCaptures'
-  | 'vcupWins'
-  | 'vcupGuildWins'
   | 'bankPurchasedSlots'
   // Gold-bought bank bag sockets unlocked (BankState.unlockedSockets, phase 06;
   // monotonic: an unlock never reverts).

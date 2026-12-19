@@ -1378,7 +1378,7 @@ frozen).
 | Grimfire | KEEP | flagged vs World of Warcraft; kept under the R15 bar (see audit body) | augment:1 |
 | Grix the Tunnelking | KEEP | flagged vs World of Warcraft; kept under the R15 bar (see audit body) | mob:grix_the_tunnelking |
 | Groveheart | KEEP | flagged vs World of Warcraft; kept under the R15 bar (see audit body) | talentSpec:restoration |
-| Hat Trick Hero | KEEP | flagged vs Hat Trick Hero (Taito); kept under the R15 bar (see audit body) | deed:pvp_vcup_hat_trick |
+| Hat Trick Hero | KEEP | flagged vs Hat Trick Hero (Taito); kept under the R15 bar (see audit body); removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_hat_trick |
 | Hot Streak | KEEP | flagged vs World of Warcraft; kept under the R15 bar (see audit body) | ability:hot_streak |
 | Ice Floes | KEEP | flagged vs World of Warcraft; kept under the R15 bar (see audit body) | ability:ice_floes choiceRow:mag_r5_ice_floes |
 | Ice Lance | KEEP | flagged vs World of Warcraft; kept under the R15 bar (see audit body) | ability:ice_lance |
@@ -1446,7 +1446,7 @@ frozen).
 | Blackrot | CLEAR |  | ability:corruption |
 | Bloodglass Fields | CLEAR |  | poi:4.5 |
 | Boarball | CLEAR |  | mob:vale_cup_ball |
-| Boarball Legend | CLEAR |  | deed:pvp_vcup_wins_25 deedTitle:pvp_vcup_wins_25 |
+| Boarball Legend | CLEAR | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_wins_25 deedTitle:pvp_vcup_wins_25 |
 | Bogshine Pools | CLEAR |  | poi:7.3 |
 | Bonelord Xarreth | CLEAR |  | mob:rift_boss_necro |
 | Breadbind | CLEAR |  | ability:conjure_food |
@@ -1619,7 +1619,7 @@ frozen).
 | Scout Yerrin | CLEAR |  | npc:scout_yerrin |
 | Seal of the Nine Oaths | CLEAR |  | item:seal_of_the_nine_oaths |
 | Sealbreak Shockwave | CLEAR |  | mobMechanic:bound_guardian.aoePulse |
-| Seasoned Boarballer | CLEAR |  | deed:pvp_vcup_wins_10 |
+| Seasoned Boarballer | CLEAR | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_wins_10 |
 | Selthe's Sea-Striders | CLEAR |  | item:selthes_seastriders item:heroic_selthes_seastriders |
 | Sethrael the Palecoil | CLEAR |  | mob:sethrael_palecoil quest:q_palecoil |
 | Sethrael's Heartscale | CLEAR |  | item:palecoil_heartscale |
@@ -1911,7 +1911,7 @@ frozen).
 | Bonewrought Regalia | GENERIC |  | itemSet:crownforged deed:col_set_crownforged |
 | Boneyard | GENERIC |  | riftTheme:3 |
 | Boot | GENERIC |  | ability:kick |
-| Boots on the Pitch | GENERIC |  | deed:pvp_vcup_first_match |
+| Boots on the Pitch | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_first_match |
 | Born to the Purple | GENERIC |  | deed:col_first_epic |
 | Borrowed Breath | GENERIC |  | choiceRow:rog_r17_cheat_death |
 | Borrowed Tempo | GENERIC |  | choiceRow:rog_r11_improved_slice_and_dice |
@@ -1937,7 +1937,7 @@ frozen).
 | Bridgemere | GENERIC |  | poi:7.0 |
 | Bridgewright Alden | GENERIC |  | npc:bridgewright_alden |
 | Brightwood Glade | GENERIC |  | poi:0.9 |
-| Brightwood Remembered | GENERIC |  | deed:feat_brightwood_relic |
+| Brightwood Remembered | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:feat_brightwood_relic |
 | Brightwood Venison | GENERIC |  | item:brightwood_venison |
 | Briny Idol | GENERIC |  | item:briny_idol |
 | Bristled Hide | GENERIC |  | mobMechanic:wild_boar.thorns |
@@ -1979,7 +1979,7 @@ frozen).
 | Caravan Quilted Vest | GENERIC |  | item:caravan_quilted_vest |
 | Caravan Warden Dirk | GENERIC |  | item:caravan_warden_dirk |
 | Card Master | GENERIC |  | npc:card_master |
-| Carrying the Party | GENERIC |  | deed:pvp_fiesta_five_kills |
+| Carrying the Party | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_fiesta_five_kills |
 | Casting the Sapphire Lagoon | GENERIC |  | deed:chr_palmreach_first_cast |
 | Caustic Spores | GENERIC |  | mobMechanic:bog_bloat.deathThroes |
 | Cave-In | GENERIC |  | mobMechanic:grix_the_tunnelking.aoePulse |
@@ -2058,7 +2058,7 @@ frozen).
 | Copper Flanged Mace | GENERIC |  | item:copper_flanged_mace |
 | Copper Mining Pick | GENERIC |  | item:copper_mining_pick |
 | Copper Ore | GENERIC |  | item:copper_ore |
-| Copper Pail Contender | GENERIC |  | deed:chr_vale_cup_debut |
+| Copper Pail Contender | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:chr_vale_cup_debut |
 | Coppermail Gauntlets | GENERIC |  | item:coppermail_gauntlets |
 | Coppermail Sabatons | GENERIC |  | item:coppermail_sabatons |
 | Core Meltdown | GENERIC |  | mobMechanic:rift_boss_ember.deathZoneStrike |
@@ -2163,7 +2163,7 @@ frozen).
 | Double Blink | GENERIC |  | choiceRow:mag_r5_double_blink |
 | Double Charge | GENERIC |  | choiceRow:war_row_double_charge |
 | Double Digits | GENERIC |  | deed:prog_double_digits |
-| Double Trouble | GENERIC |  | deed:pvp_fiesta_double |
+| Double Trouble | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_fiesta_double |
 | Doused Storm-Lantern | GENERIC |  | item:shear_storm_lantern |
 | Down the Windway | GENERIC |  | quest:q_gc_down_the_windway |
 | Downs Bandit | GENERIC |  | mob:downs_bandit |
@@ -2178,7 +2178,7 @@ frozen).
 | Dread Aspect | GENERIC |  | ability:metamorphosis |
 | Dread Chorus | GENERIC |  | ability:howl_of_terror choiceRow:wlk_r8_howl_of_terror |
 | Dread Stalker | GENERIC |  | mob:rift_dread_stalker |
-| Dressed for the Occasion | GENERIC |  | deed:pvp_fiesta_full_build |
+| Dressed for the Occasion | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_fiesta_full_build |
 | Dressed to the Elevens | GENERIC |  | deed:col_all_slots |
 | Drover's Staff | GENERIC |  | item:drovers_staff |
 | Drown | GENERIC |  | mobMechanic:rift_tide_thrall.lifeleech |
@@ -2384,7 +2384,7 @@ frozen).
 | First Cut, Last Word | GENERIC |  | choiceRow:rog_r20_master_assassin |
 | First Ice on the Tarn | GENERIC |  | deed:chr_frostveil_first_cast |
 | First of the Herd | GENERIC |  | quest:q_hollow_first_of_the_herd |
-| First Silverware | GENERIC |  | deed:pvp_vcup_first_win |
+| First Silverware | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_first_win |
 | First Steps | GENERIC |  | deed:prog_first_steps |
 | First-Blood Razor | GENERIC |  | item:first_blood_razor |
 | Fisher Bram | GENERIC |  | mob:fisher_bram |
@@ -2399,7 +2399,7 @@ frozen).
 | Fletcher's Guild Bow | GENERIC |  | weaponSkin:fletcher_s_guild_bow |
 | Flooded Paths | GENERIC |  | delveAffix:flooded_paths |
 | Flotsam Crate | GENERIC |  | item:wreckfield_flotsam_crate |
-| For the Banner | GENERIC |  | deed:pvp_vcup_guild_win |
+| For the Banner | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_guild_win |
 | Foreman Odell | GENERIC |  | npc:foreman_odell |
 | Forest Pink | GENERIC |  | item:forest_pink_armor_plate |
 | Forest Wolf | GENERIC |  | mob:forest_wolf |
@@ -2476,7 +2476,7 @@ frozen).
 | Gloom Bolt | GENERIC |  | ability:shadow_bolt |
 | Glowing Wax | GENERIC |  | item:glowing_wax |
 | Goad | GENERIC |  | ability:taunt |
-| Golden Moment | GENERIC |  | deed:pvp_vcup_golden_goal |
+| Golden Moment | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_golden_goal |
 | Goldleaf Game Stew | GENERIC |  | item:goldleaf_game_stew |
 | Goldleaf Healing Draught | GENERIC |  | item:goldleaf_healing_draught |
 | Goldleaf Herb | GENERIC |  | item:goldleaf_herb |
@@ -2721,7 +2721,7 @@ frozen).
 | Lesser Healing Potion | GENERIC |  | item:lesser_healing_potion |
 | Lesser Mana Potion | GENERIC |  | item:lesser_mana_potion |
 | Levyman's Tunic | GENERIC |  | item:recruit_tunic |
-| Life of the Fiesta | GENERIC |  | deed:pvp_fiesta_first_win |
+| Life of the Fiesta | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_fiesta_first_win |
 | Light on the Water | GENERIC |  | quest:q_glimmermere_light |
 | Lightning Rod | GENERIC |  | mobMechanic:rift_boss_storm.deathZoneCast |
 | Lights of the Shallows | GENERIC |  | quest:q_wisp_lights |
@@ -2920,7 +2920,7 @@ frozen).
 | No Thrall of Mine | GENERIC |  | deed:dgn_vael_thralls |
 | None More Deathless | GENERIC |  | deed:dgn_nythraxis_deathless |
 | Not on Her Watch | GENERIC |  | deed:hid_companion_save |
-| Nothing Gets Past Me | GENERIC |  | deed:pvp_vcup_clean_sheet |
+| Nothing Gets Past Me | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_clean_sheet |
 | Numbing Chill | GENERIC |  | mobMechanic:stormcrag_elemental.chillOnHit |
 | Oaken Reflex | GENERIC |  | choiceRow:dru_r17_improved_barkskin |
 | Oakhide | GENERIC |  | ability:barkskin |
@@ -2930,7 +2930,7 @@ frozen).
 | Oathbound Greaves | GENERIC |  | item:oathbound_greaves |
 | of the Mirefen | GENERIC |  | deedTitle:chr_marsh_chapter_iii |
 | of the Vale | GENERIC |  | deedTitle:chr_vale_chapter_iii |
-| Off the Mark | GENERIC |  | deed:pvp_vcup_first_goal |
+| Off the Mark | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_first_goal |
 | Off-Balance | GENERIC |  | mobMechanic:deeprock_kobold.staggerHit |
 | Ogre Bonecharm Staff | GENERIC |  | item:ogre_bonecharm_staff |
 | Ogre Foothills | GENERIC |  | poi:2.3 |
@@ -2945,7 +2945,7 @@ frozen).
 | Old Marrowshell | GENERIC |  | mob:old_marrowshell |
 | Old Mechanisms | GENERIC |  | delveAffix:old_mechanisms |
 | Old Salt | GENERIC |  | npcTitle:fisherman_brandt deed:prog_fishing_100 |
-| One of Everything | GENERIC |  | deed:pvp_fiesta_powerups |
+| One of Everything | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_fiesta_powerups |
 | Onrush | GENERIC |  | mobMechanic:crypt_shambler.charge mobMechanic:sexton_marrow.charge mobMechanic:bastion_revenant.charge mobMechanic:drowned_thrall.charge mobMechanic:knight_commander_olen.charge mobMechanic:sanctum_boneguard.charge mobMechanic:raised_bonewalker.charge mobMechanic:drowned_templeguard.charge mobMechanic:pearlguard_sentinel.charge ability:charge |
 | Onyx Gold | GENERIC |  | item:onyx_gold_armor_plate |
 | Open for Business | GENERIC |  | deed:soc_first_sale |
@@ -2987,8 +2987,8 @@ frozen).
 | Palmreach Rest | GENERIC |  | graveyard:gy_palmreach |
 | Pan-Seared River Perch | GENERIC |  | item:pan_seared_perch |
 | Paragon | GENERIC |  | deed:prog_paragon deedTitle:prog_paragon |
-| Party Crasher | GENERIC |  | deed:pvp_fiesta_first_bout |
-| Party Pooper | GENERIC |  | deed:pvp_fiesta_shutdown |
+| Party Crasher | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_fiesta_first_bout |
+| Party Pooper | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_fiesta_shutdown |
 | Pass | GENERIC |  | ability:sport_pass sportAbility:sport_pass |
 | Patch Up | GENERIC |  | ability:revive_pet ability:mend_pet choiceRow:hun_r11_mend_pet |
 | Peaks Chronicle, Chapter I | GENERIC |  | deed:chr_peaks_chapter_i |
@@ -3172,7 +3172,7 @@ frozen).
 | Sacrament | GENERIC |  | talentSpec:holy |
 | Sacred Bulwark | GENERIC |  | ability:sacred_bulwark |
 | Sacred Goad | GENERIC |  | ability:holy_taunt |
-| Safe Hands | GENERIC |  | deed:pvp_vcup_first_save |
+| Safe Hands | GENERIC | removed from the game 2026-12-18 (could no longer be earned) | deed:pvp_vcup_first_save |
 | Saint's Ire | GENERIC |  | ability:holy_wrath choiceRow:pal_r14_holy_wrath |
 | Saintless Effigy | GENERIC |  | mob:reliquary_saintless_effigy |
 | Salted Jerky | GENERIC |  | item:tough_jerky |

@@ -398,9 +398,6 @@ export const table: DeedLocaleTable = {
     desc: 'Złów rybę w wodach Doliny Wschodniego Strumienia.',
   },
   chr_vale_packbreaker: { name: 'Pogromca Watahy', desc: 'Zabij 3 Leśne Wilki w ciągu 10 sekund.' },
-  chr_vale_cup_debut: {
-    name: 'Pretendent do Miedzianego Wiadra',
-  },
   chr_vale_rares: {
     name: 'Zgrozy Doliny',
     desc: 'Zabij pięć osławionych zgróz Doliny Wschodniego Strumienia: Starego Szaropaszczego, Moggera, Grixa Tunelowego Króla, Kapitana Verlana i Widmowiąża Maldreca.',
@@ -589,54 +586,6 @@ export const table: DeedLocaleTable = {
     name: 'Lekcja pokory',
     desc: 'Przegraj pojedynek, ocalając niemal całą godność.',
   },
-  pvp_vcup_first_match: {
-    name: 'Buty na murawie',
-  },
-  pvp_vcup_first_win: { name: 'Pierwsze trofeum' },
-  pvp_vcup_wins_10: {
-    name: 'Wyjadacz dziczego balonu',
-  },
-  pvp_vcup_wins_25: {
-    name: 'Legenda dziczego balonu',
-    title: 'Legenda dziczego balonu',
-  },
-  pvp_vcup_first_goal: {
-    name: 'Na listę strzelców',
-  },
-  pvp_vcup_hat_trick: {
-    name: 'Bohater hat-tricka',
-  },
-  pvp_vcup_golden_goal: {
-    name: 'Złota chwila',
-  },
-  pvp_vcup_first_save: {
-    name: 'Pewne ręce',
-  },
-  pvp_vcup_clean_sheet: {
-    name: 'Mur nie do przebicia',
-  },
-  pvp_vcup_guild_win: {
-    name: 'Za sztandar!',
-  },
-  pvp_fiesta_first_bout: {
-    name: 'Nieproszony gość',
-  },
-  pvp_fiesta_first_win: { name: 'Dusza Fiesty' },
-  pvp_fiesta_double: {
-    name: 'Podwójny kłopot',
-  },
-  pvp_fiesta_shutdown: {
-    name: 'Koniec imprezy',
-  },
-  pvp_fiesta_full_build: {
-    name: 'Strój na okazję',
-  },
-  pvp_fiesta_powerups: {
-    name: 'Po jednym z każdego',
-  },
-  pvp_fiesta_five_kills: {
-    name: 'Cała impreza na barkach',
-  },
   soc_first_party: { name: 'Razem raźniej', desc: 'Dołącz do drużyny z innym graczem.' },
   soc_full_house: { name: 'Pełen skład', desc: 'Ukończ loch w pełnej, pięcioosobowej drużynie.' },
   soc_guild_joined: { name: 'Pod jednym sztandarem', desc: 'Zostań członkiem gildii.' },
@@ -720,10 +669,6 @@ export const table: DeedLocaleTable = {
     desc: 'Poziom 20 osiągnięty, gdy trwała jeszcze Pierwsza Era.',
   },
   feat_book_complete: { name: 'Od deski do deski', desc: 'Zdobądź każdy czyn w Księdze Czynów.' },
-  feat_brightwood_relic: {
-    name: 'Pamięci Jasnego Boru',
-    desc: 'Zachowaj relikt dawnego Jasnego Boru: Kaftan z ciernistej skóry lub Koronę monarchy.',
-  },
   hid_saul_footnote: {
     name: 'Przypis do historii',
     desc: 'Saul Kronikarz zniósł od ciebie dziewięć zaczepek bez chwili przerwy.',
@@ -1152,10 +1097,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Pomocniczy Młotek',
     desc: 'Pomóż Kowi Marze ukończyć tarczę w Varkhul.',
-  },
-  exp_last_barricade: {
-    name: 'Ostatnia Barykada',
-    desc: 'Utrzymuj przełęcz leśną przed hordą nieumarłych.',
   },
   exp_borrowed_face: {
     name: 'Pożyczona Twarz',

@@ -375,9 +375,6 @@ export const table: DeedLocaleTable = {
   },
   chr_vale_first_cast: { name: 'Noget i Spejlsøen', desc: 'Fang en fisk i Østbæk Dals vande.' },
   chr_vale_packbreaker: { name: 'Flokbryder', desc: 'Dræb 3 Skovulve inden for 10 sekunder.' },
-  chr_vale_cup_debut: {
-    name: 'Kobberspandens Kandidat',
-  },
   chr_vale_rares: {
     name: 'Dalens Rædsler',
     desc: 'Dræb de fem navngivne rædsler i Østbæk Dal: Gamle Gråkæft, Mogger, Grix Tunnelkongen, Kaptajn Verlan og Genfærdsbinder Maldrec.',
@@ -536,52 +533,6 @@ export const table: DeedLocaleTable = {
     name: 'En Lektion i Ydmyghed',
     desc: 'Tab en duel med værdigheden nogenlunde i behold.',
   },
-  pvp_vcup_first_match: {
-    name: 'Støvler på Banen',
-  },
-  pvp_vcup_first_win: { name: 'Det Første Sølvtøj' },
-  pvp_vcup_wins_10: {
-    name: 'Garvet Vildsvineboldspiller',
-  },
-  pvp_vcup_wins_25: {
-    name: 'Vildsvinebold-Legende',
-    title: 'Vildsvinebold-Legende',
-  },
-  pvp_vcup_first_goal: { name: 'På Måltavlen' },
-  pvp_vcup_hat_trick: {
-    name: 'Hattrick-Helt',
-  },
-  pvp_vcup_golden_goal: {
-    name: 'Gyldent Øjeblik',
-  },
-  pvp_vcup_first_save: {
-    name: 'Sikre Hænder',
-  },
-  pvp_vcup_clean_sheet: {
-    name: 'Intet Slipper Forbi Mig',
-  },
-  pvp_vcup_guild_win: {
-    name: 'For Banneret',
-  },
-  pvp_fiesta_first_bout: {
-    name: 'Ubuden Gæst',
-  },
-  pvp_fiesta_first_win: { name: 'Festens Midtpunkt' },
-  pvp_fiesta_double: {
-    name: 'Dobbelt Ballade',
-  },
-  pvp_fiesta_shutdown: {
-    name: 'Lyseslukker',
-  },
-  pvp_fiesta_full_build: {
-    name: 'Klædt på til Lejligheden',
-  },
-  pvp_fiesta_powerups: {
-    name: 'En af Hver',
-  },
-  pvp_fiesta_five_kills: {
-    name: 'Bærer Hele Festen',
-  },
   soc_first_party: { name: 'Bedre Sammen', desc: 'Slut dig til en gruppe med en anden spiller.' },
   soc_full_house: {
     name: 'Fuldt Hus',
@@ -668,10 +619,6 @@ export const table: DeedLocaleTable = {
     desc: 'Nåede niveau 20, mens Den Første Æra stod på.',
   },
   feat_book_complete: { name: 'Hele Bogen', desc: 'Opnå hver eneste bedrift i Bedrifternes Bog.' },
-  feat_brightwood_relic: {
-    name: 'Til Minde om Lysskoven',
-    desc: 'Gem et relikvie fra den gamle Lysskov: Tornehude-Vams eller Monarkens Krone.',
-  },
   hid_saul_footnote: {
     name: 'En Fodnote i Historien',
     desc: 'Plagede krønikeskriveren Saul ni gange uden ophold.',
@@ -1094,10 +1041,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'En Hjalp Hammer',
     desc: 'Hjælp Smed Mara med at fuldføre et skjold ved Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: 'Den Sidste Barrikade',
-    desc: 'Hold skovpas imod udødes hord.',
   },
   exp_borrowed_face: {
     name: 'En Lånt Ansigt',

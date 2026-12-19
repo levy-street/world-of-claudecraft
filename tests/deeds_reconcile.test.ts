@@ -116,6 +116,24 @@ describe('reconcileCharacterDeeds', () => {
     expect([...ids].sort()).toEqual(['prog_first_steps', 'prog_veteran']);
   });
 
+  it('replays live catalog ids only: a removed deed in the earned blob writes no row', async () => {
+    // exp_last_barricade and pvp_vcup_wins_25 left the catalog on 2026-12-18
+    // (docs/design/deeds.md rule 5) but stay in a veteran's earned blob.
+    reconcileCharacterDeeds({ characterId: 42, accountId: 7 }, [
+      'exp_last_barricade',
+      'prog_veteran',
+      'pvp_vcup_wins_25',
+    ]);
+    await settle();
+    expect(insertDeedsMock).toHaveBeenCalledTimes(1);
+    expect([...insertDeedsMock.mock.calls[0][1]]).toEqual(['prog_veteran']);
+    // A blob holding ONLY removed ids enqueues nothing at all.
+    insertDeedsMock.mockClear();
+    reconcileCharacterDeeds({ characterId: 42, accountId: 7 }, ['exp_last_barricade']);
+    await settle();
+    expect(insertDeedsMock).not.toHaveBeenCalled();
+  });
+
   it("busts the account's cached public-sheet ledger keys once the batch lands", async () => {
     let reads = 0;
     setAccountLedgerKeysReaderForTests(async () => {
@@ -157,9 +175,11 @@ describe('reconcileCharacterDeeds', () => {
   it('a rejected batch logs, never throws into the caller, and never faults the chain', async () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     insertDeedsMock.mockRejectedValueOnce(new Error('db down'));
-    expect(() => reconcileCharacterDeeds({ characterId: 1, accountId: 1 }, ['a'])).not.toThrow();
+    expect(() =>
+      reconcileCharacterDeeds({ characterId: 1, accountId: 1 }, ['prog_veteran']),
+    ).not.toThrow();
     // A later reconcile still runs: the rejection did not stall the FIFO tail.
-    reconcileCharacterDeeds({ characterId: 1, accountId: 1 }, ['b']);
+    reconcileCharacterDeeds({ characterId: 1, accountId: 1 }, ['prog_first_steps']);
     await settle();
     expect(errorSpy).toHaveBeenCalledWith('character_deeds reconcile failed:', expect.any(Error));
     expect(insertDeedsMock).toHaveBeenCalledTimes(2);

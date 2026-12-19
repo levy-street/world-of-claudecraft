@@ -398,10 +398,6 @@ export const table: DeedLocaleTable = {
     name: 'Pemecah Kawanan',
     desc: 'Bantai 3 Serigala Hutan dalam waktu 10 detik.',
   },
-  chr_vale_cup_debut: {
-    desc: 'Masuki lapangan dan sentuh bola dalam pertandingan Piala Vale di Sowfield. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Penantang Ember Tembaga',
-  },
   chr_vale_rares: {
     name: 'Teror-Teror Lembah',
     desc: 'Bantai lima teror bernama di Lembah Eastbrook: Greyjaw Tua, Mogger, Grix sang Raja Terowongan, Kapten Verlan, dan Pengikat Arwah Maldrec.',
@@ -586,75 +582,6 @@ export const table: DeedLocaleTable = {
     name: 'Pelajaran Kerendahan Hati',
     desc: 'Kalah dalam duel dengan martabat yang sebagian besar masih utuh.',
   },
-  pvp_vcup_first_match: {
-    desc: 'Selesaikan pertandingan Piala Vale penuh di Sowfield, menang atau kalah. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Turun ke Lapangan',
-  },
-  pvp_vcup_first_win: {
-    desc: 'Menangkan pertandingan Piala Vale berperingkat. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Trofi Pertama',
-  },
-  pvp_vcup_wins_10: {
-    desc: 'Menangkan 10 pertandingan Piala Vale berperingkat. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Pebola Babi Hutan Kawakan',
-  },
-  pvp_vcup_wins_25: {
-    desc: 'Menangkan 25 pertandingan Piala Vale berperingkat. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Legenda Bola Babi Hutan',
-    title: 'Legenda Bola Babi Hutan',
-  },
-  pvp_vcup_first_goal: {
-    desc: 'Cetak gol dalam pertandingan Piala Vale berperingkat. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Pecah Telur',
-  },
-  pvp_vcup_hat_trick: {
-    desc: 'Cetak tiga gol dalam satu pertandingan Piala Vale berperingkat, di kelompok 3v3 atau lebih besar. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Pahlawan Hat-trick',
-  },
-  pvp_vcup_golden_goal: {
-    desc: 'Cetak gol emas yang menentukan pertandingan Piala Vale berperingkat. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Momen Emas',
-  },
-  pvp_vcup_first_save: {
-    desc: 'Lakukan penyelamatan sebagai penjaga gawang dalam pertandingan Piala Vale berperingkat di kelompok 3v3 atau lebih besar. Hanya tembakan yang cukup cepat untuk menguji peganganmu yang dihitung; tangkapan lembut tidak dihitung. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Tangan Andal',
-  },
-  pvp_vcup_clean_sheet: {
-    desc: 'Menangkan pertandingan Piala Vale berperingkat sebagai penjaga gawang tanpa kebobolan, di kelompok 3v3 atau lebih besar. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Tak Satu Pun Lolos',
-  },
-  pvp_vcup_guild_win: {
-    desc: 'Menangkan pertandingan Piala Vale berperingkat dengan panji guild-mu. Pertandingan Piala Vale tidak lagi dapat dimainkan, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Demi Sang Panji',
-  },
-  pvp_fiesta_first_bout: {
-    desc: 'Jalani pertarungan Fiesta 2v2 penuh, menang atau kalah. Pertarungan Fiesta tidak lagi ditawarkan dalam antrean Arena, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Penyusup Pesta',
-  },
-  pvp_fiesta_first_win: {
-    name: 'Bintang Fiesta',
-    desc: 'Menangkan pertarungan Fiesta 2v2. Pertarungan Fiesta tidak lagi ditawarkan dalam antrean Arena, jadi ini tidak dapat diperoleh lagi.',
-  },
-  pvp_fiesta_double: {
-    desc: 'Jatuhkan dua lawan dalam Fiesta dalam waktu empat detik. Pertarungan Fiesta tidak lagi ditawarkan dalam antrean Arena, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Sekali Dayung, Dua Tumbang',
-  },
-  pvp_fiesta_shutdown: {
-    desc: 'Jatuhkan lawan Fiesta yang sedang memiliki rentetan tiga atau lebih. Pertarungan Fiesta tidak lagi ditawarkan dalam antrean Arena, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Perusak Pesta',
-  },
-  pvp_fiesta_full_build: {
-    desc: 'Menangkan pertarungan Fiesta dengan satu penguatan terkunci dari ketiga gelombang. Pertarungan Fiesta tidak lagi ditawarkan dalam antrean Arena, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Berdandan untuk Pesta',
-  },
-  pvp_fiesta_powerups: {
-    desc: 'Ambil keempat peningkat kekuatan cincin setidaknya sekali: Speed Demon, Colossus, Moon Boots, dan Berserker. Pertarungan Fiesta tidak lagi ditawarkan dalam antrean Arena, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Cicipi Semuanya',
-  },
-  pvp_fiesta_five_kills: {
-    desc: 'Jatuhkan lima lawan dalam satu pertarungan Fiesta. Pertarungan Fiesta tidak lagi ditawarkan dalam antrean Arena, jadi ini tidak dapat diperoleh lagi.',
-    name: 'Tulang Punggung Pesta',
-  },
   soc_first_party: {
     name: 'Lebih Baik Bersama',
     desc: 'Bergabunglah dalam satu party bersama pemain lain.',
@@ -744,10 +671,6 @@ export const table: DeedLocaleTable = {
     desc: 'Mencapai level 20 selagi Era Pertama masih berjalan.',
   },
   feat_book_complete: { name: 'Seisi Kitab', desc: 'Raih setiap jasa dalam Kitab Jasa.' },
-  feat_brightwood_relic: {
-    name: 'Mengenang Brightwood',
-    desc: 'Simpan sebuah relik dari Brightwood lama: Jaket Kulit Berduri atau Mahkota Sang Raja.',
-  },
   hid_saul_footnote: {
     name: 'Catatan Kaki Sejarah',
     desc: 'Mengusik Saul sang Juru Kronik sembilan kali tanpa jeda.',
@@ -1168,10 +1091,6 @@ export const table: DeedLocaleTable = {
   exp_forge_helper: {
     name: 'Palu Pembantu',
     desc: 'Bantu Pandai Smith Mara menyelesaikan perisai di Wyrmwatch.',
-  },
-  exp_last_barricade: {
-    name: 'Barrikade Terakhir',
-    desc: 'Bertahan di jalur hutan melawan gerombolan mayat hidup.',
   },
   exp_borrowed_face: {
     name: 'Wajah yang Dipinjam',

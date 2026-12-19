@@ -223,8 +223,12 @@ export function recordDeedUnlocks(
  *  every join. */
 export function reconcileCharacterDeeds(
   who: { characterId: number; accountId: number },
-  deedIds: readonly string[],
+  earnedIds: readonly string[],
 ): void {
+  // Replay live catalog ids only. A removed deed (docs/design/deeds.md rule 5)
+  // stays in the earned blob verbatim, and replaying it would keep writing a
+  // dead character_deeds row on every join. Every reader skips such rows anyway.
+  const deedIds = earnedIds.filter((id) => Object.hasOwn(DEEDS, id));
   if (deedIds.length === 0) return;
   try {
     tail = tail

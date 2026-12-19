@@ -82,14 +82,12 @@ export const ACHIEVEMENT_MAP: Record<string, string> = {
   pvp_arena_1v1_1900: 'ACH_ARENA_1V1_1900',
   pvp_arena_2v2_1900: 'ACH_ARENA_2V2_1900',
   pvp_duel_first_win: 'ACH_DUEL_FIRST_WIN',
-  pvp_vcup_first_win: 'ACH_VCUP_FIRST_WIN',
-  pvp_vcup_wins_25: 'ACH_VCUP_WINS_25',
-  pvp_vcup_hat_trick: 'ACH_VCUP_HAT_TRICK',
-  pvp_vcup_golden_goal: 'ACH_VCUP_GOLDEN_GOAL',
-  pvp_vcup_clean_sheet: 'ACH_VCUP_CLEAN_SHEET',
-  pvp_fiesta_first_win: 'ACH_FIESTA_FIRST_WIN',
-  pvp_fiesta_double: 'ACH_FIESTA_DOUBLE',
-  pvp_fiesta_full_build: 'ACH_FIESTA_FULL_BUILD',
+  // Retired 2026-12-18 with their deeds (docs/design/deeds.md rule 5): the
+  // Vale Cup and Fiesta modes left the game, so these eight ids leave the map.
+  // Their ACH names stay registered in the store portal and must never be
+  // reused: ACH_VCUP_FIRST_WIN, ACH_VCUP_WINS_25, ACH_VCUP_HAT_TRICK,
+  // ACH_VCUP_GOLDEN_GOAL, ACH_VCUP_CLEAN_SHEET, ACH_FIESTA_FIRST_WIN,
+  // ACH_FIESTA_DOUBLE, ACH_FIESTA_FULL_BUILD.
   soc_first_party: 'ACH_FIRST_PARTY',
   soc_full_house: 'ACH_FULL_HOUSE',
   soc_guild_joined: 'ACH_GUILD_JOINED',

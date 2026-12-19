@@ -3693,24 +3693,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "crest": "/ui/deeds/prog_paragon.webp"
   },
   {
-    "id": "prog_mythic",
-    "name": "Mythic",
-    "category": "progression",
-    "renown": 50,
-    "feat": false,
-    "rewardTitle": "Mythic",
-    "crest": "/ui/deeds/prog_mythic.webp"
-  },
-  {
-    "id": "prog_eternal",
-    "name": "Eternal",
-    "category": "progression",
-    "renown": 50,
-    "feat": false,
-    "rewardTitle": "Eternal",
-    "crest": "/ui/deeds/prog_eternal.webp"
-  },
-  {
     "id": "prog_prestige",
     "name": "Begin Again",
     "category": "progression",
@@ -4246,14 +4228,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "crest": "/ui/deeds/chr_vale_packbreaker.webp"
   },
   {
-    "id": "chr_vale_cup_debut",
-    "name": "Copper Pail Contender",
-    "category": "chronicle",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/chr_vale_cup_debut.webp"
-  },
-  {
     "id": "chr_vale_rares",
     "name": "Terrors of the Vale",
     "category": "chronicle",
@@ -4660,143 +4634,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "crest": "/ui/deeds/pvp_duel_grace.webp"
   },
   {
-    "id": "pvp_vcup_first_match",
-    "name": "Boots on the Pitch",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_first_match.webp"
-  },
-  {
-    "id": "pvp_vcup_first_win",
-    "name": "First Silverware",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_first_win.webp"
-  },
-  {
-    "id": "pvp_vcup_wins_10",
-    "name": "Seasoned Boarballer",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_wins_10.webp"
-  },
-  {
-    "id": "pvp_vcup_wins_25",
-    "name": "Boarball Legend",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "rewardTitle": "Boarball Legend",
-    "crest": "/ui/deeds/pvp_vcup_wins_25.webp"
-  },
-  {
-    "id": "pvp_vcup_first_goal",
-    "name": "Off the Mark",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_first_goal.webp"
-  },
-  {
-    "id": "pvp_vcup_hat_trick",
-    "name": "Hat Trick Hero",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_hat_trick.webp"
-  },
-  {
-    "id": "pvp_vcup_golden_goal",
-    "name": "Golden Moment",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_golden_goal.webp"
-  },
-  {
-    "id": "pvp_vcup_first_save",
-    "name": "Safe Hands",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_first_save.webp"
-  },
-  {
-    "id": "pvp_vcup_clean_sheet",
-    "name": "Nothing Gets Past Me",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_clean_sheet.webp"
-  },
-  {
-    "id": "pvp_vcup_guild_win",
-    "name": "For the Banner",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_vcup_guild_win.webp"
-  },
-  {
-    "id": "pvp_fiesta_first_bout",
-    "name": "Party Crasher",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_fiesta_first_bout.webp"
-  },
-  {
-    "id": "pvp_fiesta_first_win",
-    "name": "Life of the Fiesta",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_fiesta_first_win.webp"
-  },
-  {
-    "id": "pvp_fiesta_double",
-    "name": "Double Trouble",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_fiesta_double.webp"
-  },
-  {
-    "id": "pvp_fiesta_shutdown",
-    "name": "Party Pooper",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_fiesta_shutdown.webp"
-  },
-  {
-    "id": "pvp_fiesta_full_build",
-    "name": "Dressed for the Occasion",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_fiesta_full_build.webp"
-  },
-  {
-    "id": "pvp_fiesta_powerups",
-    "name": "One of Everything",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_fiesta_powerups.webp"
-  },
-  {
-    "id": "pvp_fiesta_five_kills",
-    "name": "Carrying the Party",
-    "category": "pvp",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/pvp_fiesta_five_kills.webp"
-  },
-  {
     "id": "soc_first_party",
     "name": "Better Together",
     "category": "social",
@@ -5013,14 +4850,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "renown": 0,
     "feat": true,
     "crest": "/ui/deeds/feat_book_complete.webp"
-  },
-  {
-    "id": "feat_brightwood_relic",
-    "name": "Brightwood Remembered",
-    "category": "feat",
-    "renown": 0,
-    "feat": true,
-    "crest": "/ui/deeds/feat_brightwood_relic.webp"
   },
   {
     "id": "prog_crown_below",
@@ -5939,14 +5768,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "crest": "/ui/deeds/exp_forge_helper.webp"
   },
   {
-    "id": "exp_last_barricade",
-    "name": "The Last Barricade",
-    "category": "exploration",
-    "renown": 5,
-    "feat": false,
-    "crest": "/ui/deeds/exp_last_barricade.webp"
-  },
-  {
     "id": "exp_borrowed_face",
     "name": "A Borrowed Face",
     "category": "exploration",
@@ -6069,14 +5890,6 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "renown": 5,
     "feat": false,
     "crest": "/ui/deeds/exp_harbor_to_harbor.webp"
-  },
-  {
-    "id": "prog_titan",
-    "name": "Titan",
-    "category": "progression",
-    "renown": 50,
-    "feat": false,
-    "rewardTitle": "Titan"
   },
   {
     "id": "pvp_flag_1h",
@@ -7934,14 +7747,6 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       },
       {
         "kind": "title",
-        "name": "Mythic"
-      },
-      {
-        "kind": "title",
-        "name": "Eternal"
-      },
-      {
-        "kind": "title",
         "name": "Wyrmfeller"
       },
       {
@@ -7979,10 +7784,6 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "Gladiator"
-      },
-      {
-        "kind": "title",
-        "name": "Boarball Legend"
       },
       {
         "kind": "title",
@@ -8131,10 +7932,6 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "title",
         "name": "of Lantern Hall"
-      },
-      {
-        "kind": "title",
-        "name": "Titan"
       },
       {
         "kind": "title",
