@@ -36,9 +36,11 @@ export const SHARDPIKE_ITEM_ID = 'skerrits_shardpike';
  * How close to a rail counts as "about to fumble".
  *
  * The beam runs -1..1 and either rail drops the pike, so the warning has to arrive with
- * enough travel left to correct. 0.62 is roughly a third of the remaining span.
+ * enough travel left to correct. Moved in from 0.62 with the 2026-12-19 retune (softer
+ * lean): measured against the live beam, a perfect correction starting at 0.62 still lost
+ * the pike about a third of the time late in the set, against about a tenth from 0.5.
  */
-export const SHARDPIKE_DANGER_BALANCE = 0.62;
+export const SHARDPIKE_DANGER_BALANCE = 0.5;
 
 /** One button's live state. `action` is the verb the painter calls. */
 export interface ShardpikeButtonState {

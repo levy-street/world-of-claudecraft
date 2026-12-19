@@ -74,10 +74,13 @@ export function isShardpikeItem(itemId: string | null | undefined): boolean {
 }
 
 export const LANCE_TIP_ACCEL = 2.6;
-/** What a held lean is worth. Stronger than the tip at full displacement, so a
- *  correction always CAN win; the contest is reaction time, not arithmetic. Kept only
- *  a little above the tip (owner call, 2026-12-19): a harder push overshoots, and a
- *  player who corrects late then loses the pike off the OTHER rail. */
+/** What a held lean is worth. Stronger than the tip at full displacement (pinned in
+ *  tests/lance_balance_core.test.ts), so the pendulum alone can never outpull a correction;
+ *  with the wander added, a late correction can still lose, which is why the HUD warns
+ *  early (SHARDPIKE_DANGER_BALANCE). Eased from 3.4 to sit just above the tip (2026-12-19
+ *  retune): a softer push overshoots less, which mostly helps laggy players (a 400 to 500ms
+ *  positional player sets the pike about twice as often); the damping below is what made
+ *  the beam easy. */
 export const LANCE_LEAN_ACCEL = 2.8;
 /** Peak wander acceleration at brace start, before the ramp. */
 export const LANCE_DRIFT_ACCEL = 1.15;

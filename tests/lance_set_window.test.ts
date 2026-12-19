@@ -11,9 +11,20 @@ import {
 import { advanceLanceBrace, shockLanceBraces } from '../src/sim/lance_trial';
 import { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
-import { DT, type MoveInput } from '../src/sim/types';
+import { DT, type Entity, type MoveInput } from '../src/sim/types';
 
 const TICKS_PER_SECOND = Math.round(1 / DT);
+
+/** Ticks a timer takes to reach `seconds`, accumulating DT exactly as the sim does. */
+function ticksToReach(seconds: number): number {
+  let t = 0;
+  let n = 0;
+  while (t < seconds) {
+    t += DT;
+    n++;
+  }
+  return n;
+}
 
 function move(over: Partial<MoveInput> = {}): MoveInput {
   return {
@@ -80,8 +91,7 @@ describe('a set Shardpike is planted', () => {
     const session = h.meta.lance;
     if (!session) throw new Error('no session');
     session.phase = 'steadied';
-    // Float accumulation of DT can land the boundary one tick either side of the exact count.
-    const ticks = Math.round(LANCE_WINDOW_SECONDS * TICKS_PER_SECOND);
+    const ticks = ticksToReach(LANCE_WINDOW_SECONDS);
     let endedAt = -1;
     for (let i = 1; i <= ticks + 2; i++) {
       advanceLanceBrace(h.ctx, h.p, move());
@@ -90,8 +100,7 @@ describe('a set Shardpike is planted', () => {
         break;
       }
     }
-    expect(endedAt).toBeGreaterThanOrEqual(ticks);
-    expect(endedAt).toBeLessThanOrEqual(ticks + 1);
+    expect(endedAt).toBe(ticks);
     expect(h.meta.lanceRestUntil).toBeCloseTo(h.sim.time + LANCE_REST_SECONDS, 6);
   });
 
@@ -114,21 +123,43 @@ describe('a set Shardpike is planted', () => {
         break;
       }
     }
-    const setTicks = Math.round(LANCE_SET_SECONDS * TICKS_PER_SECOND);
-    const windowTicks = Math.round(LANCE_WINDOW_SECONDS * TICKS_PER_SECOND);
-    expect(Math.abs(setAt - setTicks)).toBeLessThanOrEqual(1);
-    expect(endedAt - setAt + 1).toBeGreaterThanOrEqual(windowTicks);
-    expect(endedAt - setAt + 1).toBeLessThanOrEqual(windowTicks + 1);
+    expect(setAt).toBe(ticksToReach(LANCE_SET_SECONDS));
+    // Exact: counting the set tick twice (or not at all) moves this by one.
+    expect(endedAt - setAt + 1).toBe(ticksToReach(LANCE_WINDOW_SECONDS));
   });
 
-  it('a shove still breaks a set stance', () => {
+  it('the set and window lengths are the approved ones', () => {
+    // The end-to-end test measures against these constants, so pin them to their numbers.
+    expect(LANCE_SET_SECONDS).toBe(5);
+    expect(LANCE_WINDOW_SECONDS).toBe(6);
+  });
+
+  const shoves: [string, (p: Entity, anchor: { x: number; z: number }) => void][] = [
+    ['knocked into the air', (p) => (p.onGround = false)],
+    ['carried by an outside velocity', (p) => (p.vx = 4)],
+    ['dragged off the anchor', (p, a) => (p.pos = { ...p.pos, x: a.x + 1 })],
+  ];
+  for (const [how, shove] of shoves) {
+    it(`a shove still breaks a set stance: ${how}`, () => {
+      const h = braced();
+      const session = h.meta.lance;
+      if (!session) throw new Error('no session');
+      session.phase = 'steadied';
+      shove(h.p, { x: session.anchorX, z: session.anchorZ });
+      expect(advanceLanceBrace(h.ctx, h.p, move())).toBe(false);
+      expect(h.meta.lance).toBeUndefined();
+      expect(h.meta.lanceRestUntil).toBeCloseTo(h.sim.time + LANCE_REST_SECONDS, 6);
+    });
+  }
+
+  it('jumping out of a set stance is still a clean release with no rest', () => {
     const h = braced();
     const session = h.meta.lance;
     if (!session) throw new Error('no session');
     session.phase = 'steadied';
-    h.p.vx = 4;
-    expect(advanceLanceBrace(h.ctx, h.p, move())).toBe(false);
+    expect(advanceLanceBrace(h.ctx, h.p, move({ jump: true }))).toBe(false);
     expect(h.meta.lance).toBeUndefined();
+    expect(h.meta.lanceRestUntil ?? 0).toBe(0);
   });
 
   it('while still bracing, the same push walks the beam onto the rail', () => {
