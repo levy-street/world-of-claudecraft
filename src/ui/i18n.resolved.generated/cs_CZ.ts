@@ -15070,6 +15070,7 @@ export const cs_CZ: EnTranslations = {
         "cdrPct": "Cooldowns {v} shorter",
         "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
         "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
+        "comet": "Every {n} yards you move, your next hit deals {v} more damage",
         "consumablePct": "Potions, food, bandages and abilities heal you {v} more",
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
@@ -15077,11 +15078,12 @@ export const cs_CZ: EnTranslations = {
         "critPer3Luck": "{v} critical strike chance (from {n} Luck)",
         "crown": "{v} more Luck",
         "cutPerLuck": "You take {v} less damage (from {n} Luck)",
-        "dmgCut": "You take {v} less damage",
+        "depthBurnPct": "Your hits burn for another {v} of the hit over 4 sec ({n} floors cleared)",
         "dmgPerLuck": "{v} more damage (from {n} Luck)",
         "dmgPerSpeed": "{v} more damage (from {n} movement speed)",
         "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
         "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
+        "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
         "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
         "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
         "drift": "{v} cast-while-moving charges",
@@ -15089,6 +15091,8 @@ export const cs_CZ: EnTranslations = {
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
+        "emberCritBlast": "With 5 or more Ember Votives, critical strikes explode for {v} of the hit ({n} held)",
+        "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
         "emberResPct": "{v} more damage ({n} Ember Resonances)",
         "everwick": "{v} Candles every 5 floors cleared",
         "executePct": "{v} more damage to enemies below 30% health",
@@ -15098,6 +15102,7 @@ export const cs_CZ: EnTranslations = {
         "finishXpPct": "{v} more XP for finishing the descent",
         "firstHitCut": "The first hit from each enemy deals {v} less",
         "firstHitPct": "{v} more damage on your first hit against each enemy",
+        "flicker": "After you move {v} yards, the next hit on you deals no damage",
         "floorCdrSec": "Clearing a floor takes {v} sec off your cooldowns",
         "floorCopperBonus": "{v} more copper from cleared floors",
         "floorHealPct": "Clearing a fight floor restores {v} of your health and mana",
@@ -15111,6 +15116,7 @@ export const cs_CZ: EnTranslations = {
         "hoard": "Gave {v} B tier Votives when lit",
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
+        "killFreeCastSec": "For {v} sec after a kill, your abilities cost no mana",
         "killRestorePct": "Kills restore {v} of your health and mana",
         "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
@@ -15118,27 +15124,26 @@ export const cs_CZ: EnTranslations = {
         "ledger": "Each B tier or better Votive you light gives {v} Luck",
         "leechPct": "Heal for {v} of the damage you deal",
         "lootChance": "{v} chance for ordinary kills to drop triple copper",
-        "lowHpGuard": "Below 50% health: {v} more armor and {d} dodge chance",
+        "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
         "luck": "{v} Luck",
         "luckPerSpeed": "{v} Luck (from {n} movement speed)",
         "martyr": "Survive {v} killing blows with no Candles left",
         "missingHpCap": "Up to {v} more damage as you lose health",
-        "movingCut": "You take {v} less damage while moving",
-        "movingPct": "{v} more damage while moving",
         "movingRegen": "Regain {v} of your maximum health every second while moving",
         "nextOfferSmall": "Made {v} offers smaller",
         "oocRegenPct": "Out of combat, regain {v} of your maximum health every second",
         "oocStride": "{v} more movement speed out of combat",
         "overflowCap": "Overhealing on yourself becomes a shield, up to {v} of your maximum health",
+        "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
         "perCandleDmg": "{v} more damage ({n} Candles held)",
         "perCandleHp": "{v} maximum health ({n} Candles held)",
         "perEmberPct": "{v} more damage ({n} Ember Votives held)",
-        "perFloorCut": "You take {v} less damage ({n} floors cleared)",
         "perFloorHp": "{v} maximum health ({n} floors cleared)",
         "perFloorPct": "{v} more damage ({n} floors cleared)",
-        "perGraceDmg": "{v} more damage ({n} Grace Votives held)",
+        "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
         "perGraceHeal": "{v} more healing done ({n} Grace Votives held)",
         "phoenix": "Rise where you fell, immune to damage for {v} sec",
+        "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
         "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
         "pressureSeal": "Abyssal Pressure's extra enemy damage is {v} weaker",
         "pyreDealt": "{v} more damage",
@@ -15157,8 +15162,9 @@ export const cs_CZ: EnTranslations = {
         "trailPct": "Moving in combat burns nearby enemies for {v} of your attack power or intellect every second",
         "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
         "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
+        "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
         "vsDottedPct": "{v} more damage to enemies with your damage over time on them",
-        "wardResCut": "You take {v} less damage ({n} Ward Resonances)",
+        "wardResShield": "A shield of {v} of your maximum health every 15 sec ({n} Ward Resonances)",
         "wayfarer": "Every 100 yards travelled restores {v} of your health and mana",
         "wheel": "{v} cards in every offer are tier A or better",
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
@@ -15261,7 +15267,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_ember_tithe": {
           "name": "Ember Tithe",
-          "desc": "Heal for 10% of the damage you and your pet deal to enemies in the descent."
+          "desc": "Heal for 15% of the damage you and your pet deal to enemies in the descent."
         },
         "vot_tallow_skin": {
           "name": "Tallow Skin",
@@ -15333,7 +15339,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_everburning_pitch": {
           "name": "Everburning Pitch",
-          "desc": "Your damage over time effects deal 50% more damage."
+          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage."
         },
         "vot_quickmatch": {
           "name": "Quickmatch",
@@ -15413,11 +15419,11 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_conflagration": {
           "name": "Conflagration",
-          "desc": "Enemies you kill explode, dealing 25% of their maximum health as fire damage to enemies within 6 yards."
+          "desc": "Enemies you kill explode, dealing 25% of their maximum health as fire damage to enemies within 10 yards."
         },
         "vot_living_pyre": {
           "name": "Living Fury",
-          "desc": "Deal 5% more damage for each Ember Votive you hold, up to 100%."
+          "desc": "Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards."
         },
         "vot_bonfire_stance": {
           "name": "Bonfire Stance",
@@ -15425,7 +15431,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_echo_flame": {
           "name": "Fiz Echo",
-          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 10% chance to strike again for 50% of the damage."
+          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage."
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",
@@ -15433,7 +15439,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_kindled_pact": {
           "name": "Kindled Pact",
-          "desc": "Each Ember Resonance stack also makes you deal 4% more damage."
+          "desc": "Each Ember Resonance stack also makes you deal 5% more damage, and makes your critical strikes burn the target for another 10% of the hit over 4 sec."
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
@@ -15441,7 +15447,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
-          "desc": "Every 5 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 2 sec."
+          "desc": "Every 5 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 1 sec."
         },
         "vot_pyrebound": {
           "name": "Pyrebound",
@@ -15481,11 +15487,11 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_depthfire": {
           "name": "Depthfire",
-          "desc": "Deal 3% more damage for every floor cleared this descent, Endless floors included."
+          "desc": "Deal 2% more damage for every floor cleared this descent, Endless floors included. Every 5th floor cleared also makes your hits burn for another 5% of the hit over 4 sec."
         },
         "vot_abyss_eater": {
           "name": "Abyss Eater",
-          "desc": "Deal 10% more damage for each stack of Abyssal Pressure on the floor."
+          "desc": "Deal 10% more damage for each stack of Abyssal Pressure on the floor. With any Pressure, enemies you kill explode for 10% of their maximum health per stack to enemies within 6 yards."
         },
         "vot_wickstorm": {
           "name": "Wickstorm",
@@ -15533,7 +15539,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_hardening_shell": {
           "name": "Hardening Shell",
-          "desc": "Below 50% health, gain 15% armor and 15% dodge chance."
+          "desc": "Once per floor, dropping below 50% health makes you immune to damage for 2 sec and heals you for 25% of your maximum health."
         },
         "vot_guttering_guard": {
           "name": "Guttering Guard",
@@ -15573,11 +15579,11 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_unbroken_vigil": {
           "name": "Unbroken Vigil",
-          "desc": "Take 10% less damage from every source. More copies multiply."
+          "desc": "Every 8 sec, a ward absorbs the next hit on you in full. More copies make it 1 sec sooner each, down to every 4 sec."
         },
         "vot_martyrs_candle": {
           "name": "Martyr's Candle",
-          "desc": "Once per descent, a killing blow while you have no Candles leaves you at 1 health and immune to damage for 2 sec."
+          "desc": "Once per descent, a killing blow while you have no Candles leaves you at 1 health and immune to damage for 5 sec."
         },
         "vot_twin_wicks": {
           "name": "Twin Wicks",
@@ -15585,7 +15591,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_phoenix_rise": {
           "name": "Phoenix Rise",
-          "desc": "Rising from a Candle happens where you fell, with 3 sec of immunity to damage."
+          "desc": "Rising from a Candle happens where you fell, with 5 sec of immunity to damage."
         },
         "vot_bastion_flame": {
           "name": "Bastion Flame",
@@ -15593,7 +15599,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_ironheart_pact": {
           "name": "Ironheart Pact",
-          "desc": "Each Ward Resonance stack also makes you take 4% less damage."
+          "desc": "Each Ward Resonance stack gives you a shield that absorbs 10% of your maximum health every 15 sec."
         },
         "vot_renewing_bulwark": {
           "name": "Renewing Bulwark",
@@ -15645,7 +15651,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_depthbound_ward": {
           "name": "Dubbed Ward",
-          "desc": "Take 0.5% less damage for every floor cleared this descent, up to 15%."
+          "desc": "Each floor starts with a shield that absorbs 2% of your maximum health for every floor cleared this descent."
         },
         "vot_everwick": {
           "name": "Everwick",
@@ -15701,7 +15707,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_tidewax": {
           "name": "Tidewax",
-          "desc": "Gain 25% maximum mana, and your mana regeneration is 50% faster."
+          "desc": "Gain 25% maximum mana. For 4 sec after a kill, your abilities cost no mana."
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
@@ -15709,7 +15715,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
-          "desc": "Finish this descent for 100% more clear experience and 2 extra Delve Marks (within the daily three full clears)."
+          "desc": "Finish this descent for 100% more clear experience and 2 extra Delve Marks (within the daily three full clears). Each extra copy pays its Marks past that limit."
         },
         "vot_endless_wick": {
           "name": "Endless Wick",
@@ -15725,7 +15731,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
-          "desc": "For each Grace Votive you hold, heal for 10% more (up to 60%) and deal 5% more damage (up to 40%)."
+          "desc": "For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
         },
         "vot_radiant_overflow": {
           "name": "Radiant Overflow",
@@ -15809,7 +15815,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_comet_trail": {
           "name": "Comet Trail",
-          "desc": "Gain 10% movement speed, and deal 15% more damage while moving."
+          "desc": "Gain 10% movement speed. Every 20 yards you move charges a Comet: your next hit deals 100% more damage."
         },
         "vot_blazing_path": {
           "name": "Blazing Path",
@@ -15833,7 +15839,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_flicker": {
           "name": "Flicker",
-          "desc": "Gain 10% movement speed, and take 15% less damage while moving."
+          "desc": "Gain 10% movement speed. After you move 10 yards, the next hit on you deals no damage."
         },
         "vot_light_step": {
           "name": "Light Step",

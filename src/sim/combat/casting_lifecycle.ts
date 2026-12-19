@@ -2220,8 +2220,8 @@ function spendAbilityCost(
     return;
   }
   spendRuin(ctx, p, res.def.ruinCost ?? 0);
-  // Inferno Heart (descent Votive): a cheaper cost, 1 outside a descent.
-  const paidCost = shamanManaCost(ctx, p, Math.round(res.cost * votiveCostMult(meta)));
+  // Inferno Heart and Tidewax (descent Votives): a cheaper cost, 1 outside a descent.
+  const paidCost = shamanManaCost(ctx, p, Math.round(res.cost * votiveCostMult(meta, p, ctx.time)));
   spendResource(p, paidCost);
   onShamanManaSpent(ctx, p, paidCost, res.cost > 0);
   noteHunterFocusSpend(ctx, p, meta, res);

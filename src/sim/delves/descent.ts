@@ -59,6 +59,7 @@ import {
   descentUnlocksFor,
   drawShrineChoices,
   drawVotiveChoices,
+  heldCount,
   leadingVow,
   missingResonance,
   sumBoonSpecial,
@@ -810,8 +811,13 @@ export function grantDescentFinish(
   // came back to finish, still collects every other finish extra.
   const elite = run.settled.includes(pid) ? 0 : (run.eliteMarks[pid] ?? 0);
   if (!run.settled.includes(pid)) run.settled.push(pid);
-  const sp = run.boons[pid]?.special ?? {};
-  const marks = delveBonusMarksFor(meta, elite + (sp.finishMarks ?? 0));
+  const boons = run.boons[pid];
+  const sp = boons?.special ?? {};
+  // Golden Hour: every copy past the first pays its Marks past the daily limit.
+  const goldenExtra = boons ? Math.max(0, heldCount(boons, 'vot_golden_hour') - 1) : 0;
+  const pastLimit = goldenExtra * (DELVE_VOTIVES.vot_golden_hour?.special?.finishMarks ?? 0);
+  const marks =
+    delveBonusMarksFor(meta, elite + Math.max(0, (sp.finishMarks ?? 0) - pastLimit)) + pastLimit;
   meta.delveMarks += marks;
   const xp = Math.round(base.xp * (sp.finishXpPct ?? 0));
   if (xp > 0) ctx.grantXp(xp, meta);

@@ -29,15 +29,21 @@ describe('Votive damage credit (sim)', () => {
   it('credits a Votive proc to its card and nothing else', () => {
     expect(votiveCreditForAbility('votive_echo_flame')).toBe('vot_echo_flame');
     expect(votiveCreditForAbility('votive_conflagration')).toBe('vot_conflagration');
+    expect(votiveCreditForAbility('votive_living_fury')).toBe('vot_living_pyre');
+    expect(votiveCreditForAbility('votive_abyss_eater')).toBe('vot_abyss_eater');
+    expect(votiveCreditForAbility('votive_everburning_pitch')).toBe('vot_everburning_pitch');
+    expect(votiveCreditForAbility('votive_grace_ascendant')).toBe('vot_grace_ascendant');
     expect(votiveCreditForAbility('fireball')).toBeNull();
     expect(votiveCreditForAbility(null)).toBeNull();
   });
 
-  it('credits Wildfire Wax spread ticks and Sparkcatch burns', () => {
+  it('credits Wildfire Wax spread ticks and the Votive burns', () => {
     const dot = { id: 'corruption', kind: 'dot' } as Aura;
     expect(votiveDotCredit(dot)).toBeNull();
     expect(votiveDotCredit({ ...dot, votiveSpread: true })).toBe('vot_wildfire_wax');
     expect(votiveDotCredit({ ...dot, id: 'votive_sparkcatch_7' })).toBe('vot_sparkcatch');
+    expect(votiveDotCredit({ ...dot, id: 'votive_kindled_7' })).toBe('vot_kindled_pact');
+    expect(votiveDotCredit({ ...dot, id: 'votive_depthfire_7' })).toBe('vot_depthfire');
   });
 });
 

@@ -33,6 +33,7 @@ import {
   onVotiveHitDealt,
   onVotiveHitTaken,
   onVotiveKill,
+  VOTIVE_ONE_HIT_WARDS,
   type VotiveHitInfo,
   votiveCreditForAbility,
   votiveDamageDealtMult,
@@ -728,8 +729,9 @@ export function dealDamage(
       emitAbsorbCredit(ctx, a, target, soaked);
       // Unleash Weapon protects against one damage event only. Any unused
       // protection falls away after that hit instead of behaving like a
-      // conventional multi-hit absorb shield.
-      if (a.id === UNLEASH_WEAPON_GUARD_ID) a.value = 0;
+      // conventional multi-hit absorb shield. The one-hit descent Votive wards
+      // (Unbroken Vigil, Flicker) take a whole hit the same way.
+      if (a.id === UNLEASH_WEAPON_GUARD_ID || VOTIVE_ONE_HIT_WARDS.has(a.id)) a.value = 0;
       if (a.value <= 0) {
         target.auras.splice(i, 1);
         ctx.emit({ type: 'aura', targetId: target.id, name: a.name, gained: false });

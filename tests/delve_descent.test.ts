@@ -650,7 +650,7 @@ describe('Votives, Resonance and Omens', () => {
     const mob = sim.entities.get(run.mobIds[0])!;
     sim.player.hp = 10;
     (sim as any).dealDamage(sim.player, mob, 50, false, 'physical', null, 'hit', true);
-    expect(sim.player.hp).toBe(10 + Math.round(50 * 0.06));
+    expect(sim.player.hp).toBe(10 + Math.round(50 * 0.15));
   });
 });
 

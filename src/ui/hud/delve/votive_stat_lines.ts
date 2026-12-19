@@ -51,6 +51,7 @@ const NUM_KEYS = new Set([
   'everwick',
   'extraCards',
   'finishMarks',
+  'flicker',
   'gutter',
   'hoard',
   'jackpot',
@@ -69,8 +70,10 @@ const SEC_KEYS = new Set([
   'critCdrSec',
   'floorCdrSec',
   'bracing',
+  'killFreeCastSec',
   'lantern',
   'phoenix',
+  'vigilWard',
   'windWard',
 ]);
 /** Flags and one-shots with nothing to sum: no "right now" line. */
@@ -99,8 +102,10 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
     case 'perFloorPct':
     case 'perFloorHp':
       return line(key, v * s.floors, { n: n(s.floors) });
-    case 'perFloorCut':
-      return line(key, Math.min(0.15 * copies, v * s.floors), { n: n(s.floors) });
+    case 'perFloorShield':
+      return line(key, v * s.floors, { n: n(s.floors) });
+    case 'depthBurnPct':
+      return line(key, v * Math.floor(s.floors / VOTIVE_FX.depthBurnEvery), { n: n(s.floors) });
     case 'eliteKillPct':
       return line(key, v * s.eliteKills, { n: n(s.eliteKills) });
     case 'dmgPerLuck':
@@ -115,39 +120,28 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
         n: n(s.luck),
       });
     case 'perEmberPct':
-      return line(
-        key,
-        Math.min(VOTIVE_FX.livingPyreCapPerCopy * copies, v * (s.vowCards.ember ?? 0)),
-        {
-          n: n(s.vowCards.ember ?? 0),
-        },
-      );
-    case 'perGraceDmg':
-      return line(key, Math.min(0.4 * copies, v * (s.vowCards.grace ?? 0)), {
-        n: n(s.vowCards.grace ?? 0),
-      });
+    case 'emberCritBlast':
+      return line(key, v * (s.vowCards.ember ?? 0), { n: n(s.vowCards.ember ?? 0) });
     case 'perGraceHeal':
-      return line(key, Math.min(0.6 * copies, v * (s.vowCards.grace ?? 0)), {
-        n: n(s.vowCards.grace ?? 0),
-      });
+      return line(key, v * (s.vowCards.grace ?? 0), { n: n(s.vowCards.grace ?? 0) });
     case 'emberResPct':
+    case 'emberResBurnPct':
       return line(key, v * (s.resonance.ember ?? 0), { n: n(s.resonance.ember ?? 0) });
-    case 'wardResCut':
-      return line(key, 1 - (1 - v) ** (s.resonance.ward ?? 0), {
-        n: n(s.resonance.ward ?? 0),
-      });
+    case 'wardResShield':
+      return line(key, v * (s.resonance.ward ?? 0), { n: n(s.resonance.ward ?? 0) });
     case 'perCandleDmg':
     case 'perCandleHp':
       return line(key, v * s.candles, { n: n(s.candles) });
     case 'candleSpentPct':
       return line(key, v * s.candlesSpent, { n: n(s.candlesSpent) });
     case 'pressurePct':
+    case 'pressureExplodePct':
       return line(key, v * s.pressure, { n: n(s.pressure) });
     case 'dmgPerSpeed':
     case 'dodgePerSpeed':
       return line(key, v * s.stride, { n: pct(s.stride) });
     case 'luckPerSpeed':
-      return line(key, Math.floor(Math.min(VOTIVE_RARITY.strideCap, s.stride) * 100 * v + 1e-9), {
+      return line(key, Math.floor(s.stride * 100 * v + 1e-9), {
         n: pct(s.stride),
       });
     case 'killStackPct':
@@ -155,7 +149,16 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
     case 'lantern':
       return line(key, Math.max(VOTIVE_FX.lanternMinSec, VOTIVE_FX.lanternBaseSec - (copies - 1)));
     case 'phoenix':
-      return line(key, 3 + (copies - 1));
+      return line(key, VOTIVE_FX.phoenixImmuneSec + (copies - 1));
+    case 'vigilWard':
+      return line(
+        key,
+        Math.max(VOTIVE_FX.vigilWardMinSec, VOTIVE_FX.vigilWardBaseSec - (copies - 1)),
+      );
+    case 'flicker':
+      return line(key, VOTIVE_FX.flickerYards);
+    case 'comet':
+      return line(key, v, { n: n(VOTIVE_FX.cometYards) });
     case 'dotSpread':
       return copies > 1
         ? line(
@@ -171,7 +174,7 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
     case 'windWard':
       return line(key, Math.max(4, 10 - 2 * (copies - 1)));
     case 'lowHpGuard':
-      return line(key, VOTIVE_FX.lowHpArmorPct * copies, { d: pct(VOTIVE_FX.lowHpDodge * copies) });
+      return line(key, VOTIVE_FX.shellHealPct, { n: n(copies) });
     default:
       return line(key, v);
   }

@@ -13822,6 +13822,16 @@ export interface DelveVotiveRuntime {
   endlessFloor?: number;
   /** Procs drawn from this player's run-local stream (never the shared rng). */
   procs: number;
+  /** Hardening Shell saves used on the current floor. */
+  shellUsed?: number;
+  /** Next sim time Unbroken Vigil's ward and Ironheart Pact's shield come back. */
+  vigilAt?: number;
+  ironAt?: number;
+  /** Yards moved toward the next Comet Trail charge and Flicker ward. */
+  cometTravel?: number;
+  flickerTravel?: number;
+  /** Tidewax: abilities cost no mana until this sim time. */
+  freeCastUntil?: number;
 }
 
 /** One queued pick-one-of-three Votive offer. */

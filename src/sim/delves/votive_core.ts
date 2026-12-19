@@ -52,8 +52,6 @@ export const VOTIVE_RARITY = {
   luckCap: 20,
   /** Luck at which Snake Eyes adds its card. */
   snakeEyesLuck: 10,
-  /** Votive movement speed never goes past this (Votive Stride). */
-  strideCap: 0.5,
   /** Fortune Runner: the most speed one copy gives. */
   speedPerLuckCapPerCopy: 0.15,
 };
@@ -171,15 +169,13 @@ function flatStride(b: BoonView): number {
 export function descentLuck(b: BoonView): number {
   const sp = b.special;
   // Gilded Wings: luckPerSpeed is Luck per 1% of card movement speed (0.2 = 1 per 5%).
-  const wings = Math.floor(
-    Math.min(VOTIVE_RARITY.strideCap, flatStride(b)) * 100 * (sp.luckPerSpeed ?? 0) + 1e-9,
-  );
+  const wings = Math.floor(flatStride(b) * 100 * (sp.luckPerSpeed ?? 0) + 1e-9);
   const raw = 1 + (sp.luck ?? 0) + (b.luckEarned ?? 0) + wings;
   const luck = Math.floor(raw * (1 + (sp.crown ?? 0)) + 1e-9);
   return Math.max(1, Math.min(VOTIVE_RARITY.luckCap, luck));
 }
 
-/** Votive movement speed (the Votive Stride aura's bonus), capped. */
+/** Votive movement speed (the Votive Stride aura's bonus), uncapped. */
 export function votiveStride(b: BoonView): number {
   const sp = b.special;
   let stride = flatStride(b);
@@ -188,7 +184,7 @@ export function votiveStride(b: BoonView): number {
     const fromLuck = sp.speedPerLuck * descentLuck(b);
     stride += Math.min(VOTIVE_RARITY.speedPerLuckCapPerCopy * copies, fromLuck);
   }
-  return Math.min(VOTIVE_RARITY.strideCap, Math.round(stride * 1000) / 1000);
+  return Math.round(stride * 1000) / 1000;
 }
 
 /** Each tier's share of the rarity roll for this Luck and depth (sums to 1). */
@@ -441,8 +437,7 @@ function runStateMods(b: DelveBoonState): {
   if (sp.perFloorHp && fx) hp += sp.perFloorHp * fx.floorsCleared;
   if (hp) stats.maxHpPct = hp;
   if (sp.perGraceHeal) {
-    const copies = heldCount(b, 'vot_grace_ascendant');
-    global.healPct = Math.min(0.6 * copies, sp.perGraceHeal * vowCount(b.votives, 'grace'));
+    global.healPct = sp.perGraceHeal * vowCount(b.votives, 'grace');
   }
   return { stats, global };
 }

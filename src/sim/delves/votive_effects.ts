@@ -42,19 +42,26 @@ const PROC_SALT = 0x5eed70f;
 export const VOTIVE_FX = {
   executeBelow: 0.3,
   risingHeatMaxStacks: 5,
-  livingPyreCapPerCopy: 1,
-  graceDmgCapPerCopy: 0.4,
   stillAfterSec: 2,
   echoFraction: 0.5,
   chainRange: 6,
-  explodeRange: 6,
+  explodeRange: 10,
+  /** Abyss Eater: kills explode within this many yards. */
+  abyssExplodeRange: 6,
+  /** Living Fury: Ember Votives needed before crits explode, and the blast radius. */
+  emberBlastAt: 5,
+  emberBlastRange: 5,
+  /** Everburning Pitch: share of a tick its echo deals. */
+  dotEchoFraction: 0.5,
+  /** Depthfire: floors cleared per step of its burn. */
+  depthBurnEvery: 5,
   spreadRange: 8,
   /** Wildfire Wax: yards and spread-DoT damage each copy past the first adds. */
   spreadRangePerCopy: 4,
   spreadDmgPerCopy: 0.1,
   burnSec: 4,
   lanternBaseSec: 5,
-  lanternMinSec: 2,
+  lanternMinSec: 1,
   wickstormEvery: 3,
   stormWindowSec: 1.5,
   pressureDmgPerStack: 0.1,
@@ -63,8 +70,8 @@ export const VOTIVE_FX = {
   gutterBelow: 0.25,
   gutterSec: 6,
   bigHitFrac: 0.15,
-  martyrImmuneSec: 2,
-  phoenixImmuneSec: 3,
+  martyrImmuneSec: 5,
+  phoenixImmuneSec: 5,
   bracingBaseSec: 8,
   bracingPerCopySec: 4,
   bracingCut: 0.5,
@@ -73,10 +80,18 @@ export const VOTIVE_FX = {
   critCdrIcd: 1,
   floorShieldSec: 10,
   lowHpGuardBelow: 0.5,
-  lowHpArmorPct: 0.15,
-  lowHpDodge: 0.15,
+  /** Hardening Shell: immunity and the heal it gives. */
+  shellImmuneSec: 2,
+  shellHealPct: 0.25,
+  /** Unbroken Vigil: seconds between wards, one sooner per copy. */
+  vigilWardBaseSec: 8,
+  vigilWardMinSec: 4,
+  /** Ironheart Pact: seconds between shields. */
+  ironEverySec: 15,
+  /** Comet Trail and Flicker: yards moved per charge. */
+  cometYards: 20,
+  flickerYards: 10,
   cutPerLuckCap: 0.2,
-  perFloorCutCapPerCopy: 0.15,
   driftBaseSec: 10,
   driftPerCopySec: 2,
   driftMinSec: 5,
@@ -90,8 +105,13 @@ export const VOTIVE_FX = {
 const STRIDE_AURA = 'votive_stride';
 const DRIFT_AURA = 'votive_drifting_wick';
 const WALKING_AURA = 'votive_walking_flame';
-const GUARD_AURA = 'votive_hardening_shell';
-const GUARD_DODGE_AURA = 'votive_hardening_shell_dodge';
+const VIGIL_AURA = 'votive_unbroken_vigil';
+const FLICKER_AURA = 'votive_flicker';
+const COMET_AURA = 'votive_comet';
+const TIDEWAX_AURA = 'votive_tidewax';
+
+/** One-hit wards: absorbs that take a whole hit, then fall away (combat/damage.ts). */
+export const VOTIVE_ONE_HIT_WARDS: ReadonlySet<string> = new Set([VIGIL_AURA, FLICKER_AURA]);
 
 // ----- lookups ------------------------------------------------------------------------
 
@@ -174,6 +194,80 @@ function ward(
   });
 }
 
+/** A ward that takes the whole of the next hit (Unbroken Vigil, Flicker). The
+ *  absorb is far past any one hit; damage.ts drops it after the hit it took. */
+function oneHitWard(ctx: SimContext, e: Entity, id: string, name: string): void {
+  shield(ctx, e, id, name, e.maxHp * 10, 3600);
+}
+
+/** A buff-bar marker with no effect of its own (Comet charge, Tidewax). */
+function marker(ctx: SimContext, e: Entity, id: string, name: string, sec: number): void {
+  e.auras = e.auras.filter((a) => a.id !== id);
+  ctx.applyAura(e, {
+    id,
+    name,
+    kind: 'internal_cd',
+    value: 0,
+    remaining: sec,
+    duration: sec,
+    sourceId: e.id,
+    school: 'fire',
+  });
+}
+
+/** A Votive burn: `total` fire damage over VOTIVE_FX.burnSec, replacing the last one. */
+function burn(
+  ctx: SimContext,
+  source: Entity,
+  target: Entity,
+  id: string,
+  name: string,
+  total: number,
+): void {
+  const ticks = VOTIVE_FX.burnSec / 2;
+  ctx.applyAura(target, {
+    id,
+    name,
+    kind: 'dot',
+    value: Math.max(1, Math.round(total / ticks)),
+    remaining: VOTIVE_FX.burnSec,
+    duration: VOTIVE_FX.burnSec,
+    tickInterval: 2,
+    tickTimer: 2,
+    sourceId: source.id,
+    school: 'fire',
+  });
+}
+
+/** Votive follow-up damage from `player` to `target`, credited to `abilityId`. */
+function votiveStrike(
+  ctx: SimContext,
+  player: Entity,
+  target: Entity,
+  amount: number,
+  school: string,
+  name: string,
+  abilityId: string,
+  aoe = false,
+): void {
+  ctx.dealDamage(
+    player,
+    target,
+    Math.max(1, Math.round(amount)),
+    false,
+    school,
+    name,
+    'hit',
+    false,
+    undefined,
+    false,
+    false,
+    true,
+    abilityId,
+    aoe,
+  );
+}
+
 /** A Vow's Resonance stacks (Kindled Pact, Ironheart Pact). */
 function stacksOf(b: DelveBoonState, vow: DelveVow): number {
   return resonanceStacks(b.votives, vow);
@@ -196,6 +290,10 @@ const VOTIVE_DAMAGE_CARD: Readonly<Record<string, string>> = {
   votive_thornwick: 'vot_thornwick',
   votive_vengeful_ward: 'vot_vengeful_ward',
   votive_conflagration: 'vot_conflagration',
+  votive_living_fury: 'vot_living_pyre',
+  votive_abyss_eater: 'vot_abyss_eater',
+  votive_everburning_pitch: 'vot_everburning_pitch',
+  votive_grace_ascendant: 'vot_grace_ascendant',
   votive_radiant_overflow: 'vot_radiant_overflow',
   votive_blazing_path: 'vot_blazing_path',
 };
@@ -210,6 +308,8 @@ export function votiveCreditForAbility(abilityId: string | null): string | null 
 export function votiveDotCredit(aura: Aura): string | null {
   if (aura.votiveSpread) return 'vot_wildfire_wax';
   if (aura.id.startsWith('votive_sparkcatch_')) return 'vot_sparkcatch';
+  if (aura.id.startsWith('votive_kindled_')) return 'vot_kindled_pact';
+  if (aura.id.startsWith('votive_depthfire_')) return 'vot_depthfire';
   return null;
 }
 
@@ -252,11 +352,7 @@ export function votiveDamageDealtMult(
     add += sp.vsDottedPct;
   if (sp.killStackPct)
     add += sp.killStackPct * Math.min(VOTIVE_FX.risingHeatMaxStacks, fx.floorKills);
-  if (sp.perEmberPct)
-    add += Math.min(
-      VOTIVE_FX.livingPyreCapPerCopy * heldCount(b, 'vot_living_pyre'),
-      sp.perEmberPct * vowCount(b.votives, 'ember'),
-    );
+  if (sp.perEmberPct) add += sp.perEmberPct * vowCount(b.votives, 'ember');
   if (sp.stillPct && player && !fx.moving && ctx.time - fx.movedAt >= VOTIVE_FX.stillAfterSec)
     add += sp.stillPct;
   if (sp.missingHpCap && player && player.maxHp > 0) {
@@ -271,14 +367,17 @@ export function votiveDamageDealtMult(
   if (sp.pressurePct) add += sp.pressurePct * fx.pressure;
   if (sp.dmgPerLuck) add += sp.dmgPerLuck * descentLuck(b);
   if (sp.dmgPerSpeed) add += sp.dmgPerSpeed * votiveStride(b);
-  if (sp.movingPct && fx.moving) add += sp.movingPct;
   if (sp.perCandleDmg) add += sp.perCandleDmg * fx.candles;
-  if (sp.perGraceDmg)
-    add += Math.min(
-      VOTIVE_FX.graceDmgCapPerCopy * heldCount(b, 'vot_grace_ascendant'),
-      sp.perGraceDmg * vowCount(b.votives, 'grace'),
-    );
   let mult = 1 + add;
+  // Comet Trail: a charged Comet doubles the next direct hit, then is spent.
+  if (sp.comet && info.direct && source?.kind === 'player') {
+    const comet = source.auras.findIndex((a) => a.id === COMET_AURA);
+    if (comet >= 0) {
+      source.auras.splice(comet, 1);
+      ctx.emit({ type: 'aura', targetId: source.id, name: 'Comet', gained: false });
+      mult *= 1 + sp.comet;
+    }
+  }
   // Wickstorm: the cast that armed it lands double (more copies add 100% each).
   if (
     sp.wickstorm &&
@@ -306,15 +405,6 @@ export function votiveDamageTakenMult(
   const cut = (pct: number | undefined): void => {
     if (pct && pct > 0) mult *= 1 - Math.min(0.95, pct);
   };
-  cut(sp.dmgCut);
-  if (sp.wardResCut) cut(1 - (1 - sp.wardResCut) ** stacksOf(b, 'ward'));
-  if (sp.perFloorCut)
-    cut(
-      Math.min(
-        VOTIVE_FX.perFloorCutCapPerCopy * heldCount(b, 'vot_depthbound_ward'),
-        sp.perFloorCut * fx.floorsCleared,
-      ),
-    );
   if (sp.cutPerLuck)
     cut(
       Math.min(
@@ -326,7 +416,6 @@ export function votiveDamageTakenMult(
     const steps = Math.floor((ctx.time - fx.combatSince) / VOTIVE_FX.vigilEverySec);
     cut(Math.min(sp.vigilCap, steps * VOTIVE_FX.vigilStepPct));
   }
-  if (sp.movingCut && fx.moving) cut(sp.movingCut);
   if (sp.aoeCut && info.aoe) cut(sp.aoeCut);
   if (sp.firstHitCut && source && info.direct && !fx.struckBy.includes(source.id))
     cut(sp.firstHitCut);
@@ -399,22 +488,66 @@ export function onVotiveHitDealt(
       'votive_echo_flame',
     );
   }
-  if (source.kind !== 'player') return;
-  if (info.crit && sp.critBurnPct && !target.dead) {
-    const ticks = VOTIVE_FX.burnSec / 2;
-    ctx.applyAura(target, {
-      id: `votive_sparkcatch_${source.id}`,
-      name: 'Sparkcatch',
-      kind: 'dot',
-      value: Math.max(1, Math.round((dealt * sp.critBurnPct) / ticks)),
-      remaining: VOTIVE_FX.burnSec,
-      duration: VOTIVE_FX.burnSec,
-      tickInterval: 2,
-      tickTimer: 2,
-      sourceId: source.id,
-      school: 'fire',
-    });
+  // Everburning Pitch: a damage over time tick may strike again.
+  if (
+    sp.dotEchoChance &&
+    player.kind === 'player' &&
+    !info.direct &&
+    !info.aoe &&
+    !target.dead &&
+    descentProcRoll(b, player.id) < Math.min(1, sp.dotEchoChance)
+  ) {
+    votiveStrike(
+      ctx,
+      player,
+      target,
+      dealt * VOTIVE_FX.dotEchoFraction,
+      info.school,
+      'Everburning Pitch',
+      'votive_everburning_pitch',
+    );
   }
+  if (source.kind !== 'player') return;
+  if (info.crit && sp.critBurnPct && !target.dead)
+    burn(
+      ctx,
+      source,
+      target,
+      `votive_sparkcatch_${source.id}`,
+      'Sparkcatch',
+      dealt * sp.critBurnPct,
+    );
+  // Kindled Pact: crits burn for a share per Ember Resonance stack.
+  const emberStacks = sp.emberResBurnPct ? stacksOf(b, 'ember') : 0;
+  if (info.crit && emberStacks > 0 && !target.dead)
+    burn(
+      ctx,
+      source,
+      target,
+      `votive_kindled_${source.id}`,
+      'Kindled Pact',
+      dealt * (sp.emberResBurnPct ?? 0) * emberStacks,
+    );
+  // Living Fury: with enough Ember Votives, crits explode around the target.
+  const embers = sp.emberCritBlast ? vowCount(b.votives, 'ember') : 0;
+  if (info.crit && embers >= VOTIVE_FX.emberBlastAt) {
+    const blast = dealt * (sp.emberCritBlast ?? 0) * embers;
+    for (const m of ctx.hostilesInRadius(source, target.pos, VOTIVE_FX.emberBlastRange)) {
+      if (m.id === target.id || m.dead || m.kind !== 'mob') continue;
+      votiveStrike(ctx, source, m, blast, 'fire', 'Living Fury', 'votive_living_fury', true);
+    }
+  }
+  // Depthfire: every 5th floor cleared adds a step to the burn on direct hits.
+  const depthSteps = sp.depthBurnPct ? Math.floor(fx.floorsCleared / VOTIVE_FX.depthBurnEvery) : 0;
+  if (info.direct && depthSteps > 0 && !target.dead)
+    burn(
+      ctx,
+      source,
+      target,
+      `votive_depthfire_${source.id}`,
+      'Depthfire',
+      dealt * (sp.depthBurnPct ?? 0) * depthSteps,
+    );
   if (info.crit && sp.critCdrSec && ctx.time >= fx.critCdrAt) {
     fx.critCdrAt = ctx.time + VOTIVE_FX.critCdrIcd;
     shaveCooldowns(player, sp.critCdrSec);
@@ -517,6 +650,24 @@ export function onVotiveHitTaken(
     fx.windAt = ctx.time + Math.max(4, VOTIVE_FX.windWardIcd - 2 * (copies - 1));
     target.auras = target.auras.filter((a) => a.kind !== 'slow' && a.kind !== 'root');
   }
+  // Hardening Shell: dropping below half health, once per floor per copy.
+  if (
+    sp.lowHpGuard &&
+    (fx.shellUsed ?? 0) < sp.lowHpGuard &&
+    !target.dead &&
+    target.hp < target.maxHp * VOTIVE_FX.lowHpGuardBelow
+  ) {
+    fx.shellUsed = (fx.shellUsed ?? 0) + 1;
+    ward(ctx, target, 'votive_hardening_shell', 'Hardening Shell', 1, VOTIVE_FX.shellImmuneSec);
+    const heal = Math.min(
+      target.maxHp - target.hp,
+      Math.round(target.maxHp * pressuredHeal(b, VOTIVE_FX.shellHealPct)),
+    );
+    if (heal > 0) {
+      target.hp += heal;
+      ctx.emit({ type: 'heal', targetId: target.id, amount: heal });
+    }
+  }
 }
 
 /** Martyr's Candle: a killing blow with no Candles left. Returns the amount the
@@ -590,6 +741,19 @@ export function onVotiveKill(
       );
     }
   }
+  // Abyss Eater: with any Pressure, kills explode harder per stack.
+  if (sp.pressureExplodePct && fx.pressure > 0) {
+    const blast = victim.maxHp * sp.pressureExplodePct * fx.pressure;
+    for (const m of ctx.hostilesInRadius(player, victim.pos, VOTIVE_FX.abyssExplodeRange)) {
+      if (m.id === victim.id || m.dead || m.kind !== 'mob') continue;
+      votiveStrike(ctx, player, m, blast, 'shadow', 'Abyss Eater', 'votive_abyss_eater', true);
+    }
+  }
+  // Tidewax: abilities cost no mana for a few seconds after a kill.
+  if (sp.killFreeCastSec && !player.dead) {
+    fx.freeCastUntil = ctx.time + sp.killFreeCastSec;
+    marker(ctx, player, TIDEWAX_AURA, 'Tidewax', sp.killFreeCastSec);
+  }
   // Wildfire Wax: every DoT of yours the victim died with lands, at full
   // duration, on every enemy in range (refreshing one already there). Each copy
   // past the first adds range and makes the spread copies hit harder.
@@ -636,9 +800,13 @@ export function onVotiveKill(
 
 // ----- casting ----------------------------------------------------------------------------
 
-/** Resource cost multiplier for a player's abilities (Inferno Heart). */
-export function votiveCostMult(meta: PlayerMeta | undefined): number {
-  const cut = meta?.delveBoons?.special.costCut ?? 0;
+/** Resource cost multiplier for a player's abilities (Inferno Heart, Tidewax). */
+export function votiveCostMult(meta: PlayerMeta | undefined, p?: Entity, time = 0): number {
+  const b = meta?.delveBoons;
+  // Tidewax: mana costs nothing for a moment after a kill.
+  if (b?.special.killFreeCastSec && p?.resourceType === 'mana' && time < (b.fx?.freeCastUntil ?? 0))
+    return 0;
+  const cut = b?.special.costCut ?? 0;
   return cut > 0 ? 1 - Math.min(0.9, cut) : 1;
 }
 
@@ -732,6 +900,29 @@ export function onVotiveHeal(
     const value = Math.min(cap, held + overheal);
     if (value > held) shield(ctx, healer, 'votive_overflow', 'Overflow', value, 10);
   }
+  // Grace Ascendant: half of every overheal strikes the nearest enemy in combat.
+  if (sp.overhealStrike && overheal > 0) {
+    let foe: Entity | null = null;
+    let best = Number.POSITIVE_INFINITY;
+    for (const m of ctx.hostilesInRadius(healer, healer.pos, 30)) {
+      if (m.dead || m.kind !== 'mob' || !m.inCombat) continue;
+      const d = Math.hypot(m.pos.x - healer.pos.x, m.pos.z - healer.pos.z);
+      if (d < best) {
+        best = d;
+        foe = m;
+      }
+    }
+    if (foe)
+      votiveStrike(
+        ctx,
+        healer,
+        foe,
+        overheal * sp.overhealStrike,
+        'holy',
+        'Grace Ascendant',
+        'votive_grace_ascendant',
+      );
+  }
   if (sp.radiantPct && effective > 0) {
     const foe = ctx
       .hostilesInRadius(healer, healer.pos, 30)
@@ -774,7 +965,19 @@ export function onVotiveFloorEntered(ctx: SimContext, e: Entity, b: DelveBoonSta
   fx.struckBy = [];
   fx.floorKills = 0;
   fx.gutterUsed = 0;
+  fx.shellUsed = 0;
   fx.diedOnFloor = false;
+  // Dubbed Ward: a shield that grows with every floor cleared, held all floor.
+  if (b.special.perFloorShield && fx.floorsCleared > 0) {
+    shield(
+      ctx,
+      e,
+      'votive_dubbed_ward',
+      'Dubbed Ward',
+      e.maxHp * b.special.perFloorShield * fx.floorsCleared,
+      3600,
+    );
+  }
   if (b.special.floorShieldPct) {
     shield(
       ctx,
@@ -928,7 +1131,7 @@ export function clearVotiveAuras(e: Entity): void {
  * Once a second for every player holding descent boons: movement tracking,
  * Votive Stride and the cast-while-moving auras, Long Vigil's combat clock,
  * Hearthwatch, Runner's Breath, Wayfarer's Grace, Renewing Bulwark, Blazing
- * Path, Hardening Shell, Drifting Wick recharges and Bracing Wick after a
+ * Path, Unbroken Vigil, Ironheart Pact, Comet Trail, Flicker, Drifting Wick recharges and Bracing Wick after a
  * Phoenix Rise.
  */
 export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
@@ -960,7 +1163,7 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
   }
   if (e.dead) return;
   // Votive Stride (Pilgrim's Pace adds more out of combat).
-  const stride = Math.min(0.5, votiveStride(b) + (e.inCombat ? 0 : (sp.oocStride ?? 0)));
+  const stride = votiveStride(b) + (e.inCombat ? 0 : (sp.oocStride ?? 0));
   syncAura(ctx, e, STRIDE_AURA, 'Votive Stride', 'votive_stride', Math.round(stride * 1000) / 1000);
   // Cast while moving: Walking Flame always, Drifting Wick while it has charges.
   syncAura(ctx, e, WALKING_AURA, 'Walking Flame', 'processional_grace', sp.walkingFlame ? 1 : 0);
@@ -973,25 +1176,49 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
       fx.driftAt = have + 1 < charges ? ctx.time + driftRecharge(b) : 0;
     }
   } else syncAura(ctx, e, DRIFT_AURA, 'Drifting Wick', 'processional_grace', 0);
-  // Hardening Shell below half health.
-  const low = (sp.lowHpGuard ?? 0) > 0 && e.hp < e.maxHp * VOTIVE_FX.lowHpGuardBelow;
-  const guards = sp.lowHpGuard ?? 0;
-  syncAura(
-    ctx,
-    e,
-    GUARD_AURA,
-    'Hardening Shell',
-    'buff_armor',
-    low ? Math.round(e.stats.armor * VOTIVE_FX.lowHpArmorPct * guards) : 0,
-  );
-  syncAura(
-    ctx,
-    e,
-    GUARD_DODGE_AURA,
-    'Hardening Shell',
-    'buff_dodge',
-    low ? VOTIVE_FX.lowHpDodge * guards : 0,
-  );
+  // Unbroken Vigil: a one-hit ward, back a while after it took a hit
+  // (vigilAt -1 = the ward is up; undefined = never raised, so it starts up).
+  if (sp.vigilWard) {
+    const up = e.auras.some((a) => a.id === VIGIL_AURA);
+    if (!up && fx.vigilAt === -1) {
+      const every = Math.max(
+        VOTIVE_FX.vigilWardMinSec,
+        VOTIVE_FX.vigilWardBaseSec - (heldCount(b, 'vot_unbroken_vigil') - 1),
+      );
+      fx.vigilAt = ctx.time + every;
+    } else if (!up && ctx.time >= (fx.vigilAt ?? 0)) {
+      oneHitWard(ctx, e, VIGIL_AURA, 'Unbroken Vigil');
+      fx.vigilAt = -1;
+    }
+  }
+  // Ironheart Pact: a shield per Ward Resonance stack, every 15 sec.
+  const wardStacks = sp.wardResShield ? stacksOf(b, 'ward') : 0;
+  if (wardStacks > 0 && ctx.time >= (fx.ironAt ?? 0)) {
+    fx.ironAt = ctx.time + VOTIVE_FX.ironEverySec;
+    shield(
+      ctx,
+      e,
+      'votive_ironheart_pact',
+      'Ironheart Pact',
+      e.maxHp * (sp.wardResShield ?? 0) * wardStacks,
+      VOTIVE_FX.ironEverySec,
+    );
+  }
+  // Comet Trail and Flicker: yards moved charge the next hit, dealt or taken.
+  if (sp.comet && fx.moving && !e.auras.some((a) => a.id === COMET_AURA)) {
+    fx.cometTravel = (fx.cometTravel ?? 0) + dist;
+    if (fx.cometTravel >= VOTIVE_FX.cometYards) {
+      fx.cometTravel = 0;
+      marker(ctx, e, COMET_AURA, 'Comet', 3600);
+    }
+  }
+  if (sp.flicker && fx.moving && !e.auras.some((a) => a.id === FLICKER_AURA)) {
+    fx.flickerTravel = (fx.flickerTravel ?? 0) + dist;
+    if (fx.flickerTravel >= VOTIVE_FX.flickerYards) {
+      fx.flickerTravel = 0;
+      oneHitWard(ctx, e, FLICKER_AURA, 'Flicker');
+    }
+  }
   // Regeneration.
   let regen = 0;
   if (sp.oocRegenPct && !e.inCombat) regen += sp.oocRegenPct;
