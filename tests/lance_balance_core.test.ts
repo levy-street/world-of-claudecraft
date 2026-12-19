@@ -80,6 +80,29 @@ describe('the tuning contract', () => {
     }
   });
 
+  it('a player who reacts to where the marker IS (not where it is heading) mostly sets it', () => {
+    // The 2026-12-19 retune (owner: "way way way too much momentum"). The controller above
+    // reads the marker's velocity; most players do not, they push against where the marker
+    // sits, and they see it late (reaction plus ping). At the old damping (0.35) this
+    // controller set the pike on about 1 seed in 12 at 200ms and almost never at 300ms;
+    // the live quest completion matched. Hold the new feel to that player instead.
+    const setByPosition = (seed: number, delayTicks: number): boolean => {
+      let s = freshLanceBalance(seed);
+      const seen: number[] = [];
+      for (let i = 0; i < LANCE_SET_SECONDS * TICKS; i++) {
+        seen.push(s.balance);
+        const b = seen[Math.max(0, seen.length - 1 - delayTicks)];
+        s = stepLanceBalance(s, b > 0.1 ? -1 : b < -0.1 ? 1 : 0, seed);
+        if (lanceFumbled(s)) return false;
+      }
+      return true;
+    };
+    const rate = (delayTicks: number) =>
+      SEEDS.filter((seed) => setByPosition(seed, delayTicks)).length / SEEDS.length;
+    expect(rate(4), '200ms positional player').toBeGreaterThanOrEqual(0.85);
+    expect(rate(6), '300ms positional player').toBeGreaterThanOrEqual(0.5);
+  });
+
   it('an idle brace is not a strategy: nearly every seed fails, and fails early', () => {
     // The contract is deliberately STATISTICAL, not absolute. The wander is a value noise,
     // and one seed in a few dozen produces a stretch that happens to act as a stabilizing

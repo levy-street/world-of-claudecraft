@@ -1,0 +1,117 @@
+// A SET Shardpike is planted (src/sim/lance_trial.ts advanceLanceBrace): once the balance
+// earns the set, the thrust window only counts down. The beam stops, a lean cannot fumble
+// it, a slam cannot kick it, and the window still runs out. The bracing phase before the
+// set is the control: the same push and the same slam still move it there.
+import { describe, expect, it } from 'vitest';
+import { LANCE_REST_SECONDS, LANCE_WINDOW_SECONDS } from '../src/sim/lance_balance_core';
+import { advanceLanceBrace, shockLanceBraces } from '../src/sim/lance_trial';
+import { Sim } from '../src/sim/sim';
+import type { SimContext } from '../src/sim/sim_context';
+import { DT, type MoveInput } from '../src/sim/types';
+
+const TICKS_PER_SECOND = Math.round(1 / DT);
+
+function move(over: Partial<MoveInput> = {}): MoveInput {
+  return {
+    forward: false,
+    back: false,
+    turnLeft: false,
+    turnRight: false,
+    strafeLeft: false,
+    strafeRight: false,
+    jump: false,
+    dive: false,
+    surface: false,
+    ...over,
+  } as MoveInput;
+}
+
+function braced() {
+  const sim = new Sim({ seed: 91, playerClass: 'warrior', autoEquip: true });
+  const ctx = (sim as unknown as { ctx: SimContext }).ctx;
+  sim.player.onGround = true;
+  sim.player.vx = 0;
+  sim.player.vy = 0;
+  sim.player.vz = 0;
+  sim.addItem('skerrits_shardpike', 1, sim.playerId);
+  sim.equipItem('skerrits_shardpike');
+  sim.lanceBrace();
+  const meta = sim.players.get(sim.playerId);
+  if (!meta?.lance) throw new Error('Brace failed');
+  return { sim, ctx, meta, p: sim.player };
+}
+
+describe('a set Shardpike is planted', () => {
+  it('a lean toward the rail neither moves the beam nor fumbles the pike', () => {
+    const h = braced();
+    const session = h.meta.lance;
+    if (!session) throw new Error('no session');
+    session.phase = 'steadied';
+    session.beam = { balance: 0.9, velocity: 2, t: 5 };
+    for (let i = 0; i < 2 * TICKS_PER_SECOND; i++) {
+      expect(advanceLanceBrace(h.ctx, h.p, move({ strafeRight: true }))).toBe(true);
+    }
+    expect(h.meta.lance?.phase).toBe('steadied');
+    expect(h.meta.lance?.beam).toEqual({ balance: 0.9, velocity: 2, t: 5 });
+    expect(h.meta.lanceRestUntil ?? 0).toBe(0);
+  });
+
+  it('a slam does not kick a set beam, but still kicks one that is bracing', () => {
+    const h = braced();
+    const session = h.meta.lance;
+    if (!session) throw new Error('no session');
+    const at = { x: h.p.pos.x + 3, z: h.p.pos.z };
+    const before = { ...session.beam };
+    shockLanceBraces(h.ctx, at.x, at.z, 6);
+    expect(h.meta.lance?.beam.velocity).not.toBe(before.velocity);
+
+    session.phase = 'steadied';
+    const set = { ...session.beam };
+    shockLanceBraces(h.ctx, at.x, at.z, 6);
+    expect(h.meta.lance?.beam).toEqual(set);
+  });
+
+  it('the window still runs out and rests the pike', () => {
+    const h = braced();
+    const session = h.meta.lance;
+    if (!session) throw new Error('no session');
+    session.phase = 'steadied';
+    // Float accumulation of DT can land the boundary one tick either side of the exact count.
+    const ticks = Math.round(LANCE_WINDOW_SECONDS * TICKS_PER_SECOND);
+    let endedAt = -1;
+    for (let i = 1; i <= ticks + 2; i++) {
+      advanceLanceBrace(h.ctx, h.p, move());
+      if (!h.meta.lance) {
+        endedAt = i;
+        break;
+      }
+    }
+    expect(endedAt).toBeGreaterThanOrEqual(ticks);
+    expect(endedAt).toBeLessThanOrEqual(ticks + 1);
+    expect(h.meta.lanceRestUntil).toBeCloseTo(h.sim.time + LANCE_REST_SECONDS, 6);
+  });
+
+  it('a shove still breaks a set stance', () => {
+    const h = braced();
+    const session = h.meta.lance;
+    if (!session) throw new Error('no session');
+    session.phase = 'steadied';
+    h.p.vx = 4;
+    expect(advanceLanceBrace(h.ctx, h.p, move())).toBe(false);
+    expect(h.meta.lance).toBeUndefined();
+  });
+
+  it('while still bracing, the same push walks the beam onto the rail', () => {
+    const h = braced();
+    let fumbled = false;
+    for (let i = 0; i < 5 * TICKS_PER_SECOND; i++) {
+      advanceLanceBrace(h.ctx, h.p, move({ strafeRight: true }));
+      if (!h.meta.lance) {
+        fumbled = true;
+        break;
+      }
+    }
+    expect(fumbled).toBe(true);
+    expect(h.meta.lanceRestUntil ?? 0).toBeGreaterThan(0);
+  });
+});

@@ -75,16 +75,26 @@ export function isShardpikeItem(itemId: string | null | undefined): boolean {
 
 export const LANCE_TIP_ACCEL = 2.6;
 /** What a held lean is worth. Stronger than the tip at full displacement, so a
- *  correction always CAN win; the contest is reaction time, not arithmetic. */
-export const LANCE_LEAN_ACCEL = 3.4;
+ *  correction always CAN win; the contest is reaction time, not arithmetic. Kept only
+ *  a little above the tip (owner call, 2026-12-19): a harder push overshoots, and a
+ *  player who corrects late then loses the pike off the OTHER rail. */
+export const LANCE_LEAN_ACCEL = 2.8;
 /** Peak wander acceleration at brace start, before the ramp. */
 export const LANCE_DRIFT_ACCEL = 1.15;
 /** The wander's frequency in cycles per second: slow swells, not jitter. */
 export const LANCE_DRIFT_HZ = 0.55;
 /** How much harder the beam wanders per second under tension. */
 export const LANCE_RAMP_PER_SECOND = 0.12;
-/** Light damping so momentum decays instead of ringing forever. */
-export const LANCE_DAMPING = 0.35;
+/**
+ * Damping, so momentum bleeds off once the player lets go. Raised from 0.35 (owner call,
+ * 2026-12-19: the beam carried far too much momentum). At 0.35 a swing kept two thirds of
+ * its speed a second later, so only a player who leaned against where the marker was
+ * HEADING could hold it, and a plain reactive player with ordinary reaction time and ping
+ * almost never reached the set (about 10 in 1,000 quest holders finished it). The ceiling
+ * is the idle contract in tests/lance_balance_core.test.ts: much more damping and a brace
+ * with no hands on it starts coasting through the set.
+ */
+export const LANCE_DAMPING = 1.5;
 
 export interface LanceBalance {
   /** Beam position, -1..1; either rail is a fumble. */

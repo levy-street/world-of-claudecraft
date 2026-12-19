@@ -188,7 +188,9 @@ export function shardpikeBarState(input: ShardpikeBarInput): ShardpikeBarState {
     // -1..1 to 0..1. Clamped: the sim clamps too, but the painter writes this straight
     // into a CSS position and a stray value would push the pip out of its own track.
     balanceFrac: trial ? Math.min(1, Math.max(0, (trial.balance + 1) / 2)) : 0.5,
-    danger: !!trial && Math.abs(trial.balance) >= SHARDPIKE_DANGER_BALANCE,
+    // A set pike is planted and can no longer fumble (src/sim/lance_trial.ts), so a beam
+    // that froze near a rail is not a warning.
+    danger: !!trial && !steadied && Math.abs(trial.balance) >= SHARDPIKE_DANGER_BALANCE,
     setFrac: trial ? Math.min(1, Math.max(0, trial.setProgress)) : 0,
     windowRemaining: steadied ? Math.max(0, trial.windowRemaining) : 0,
     buttons: [brace, thrust, release],

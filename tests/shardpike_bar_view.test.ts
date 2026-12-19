@@ -172,6 +172,11 @@ describe('the balance beam', () => {
     expect(SHARDPIKE_DANGER_BALANCE).toBeGreaterThan(0.3);
   });
 
+  it('never warns once the pike is set: a planted beam cannot fumble', () => {
+    const set = trial({ phase: 'steadied', balance: 0.95, setProgress: 1, windowRemaining: 4 });
+    expect(shardpikeBarState(input({ trial: set })).danger).toBe(false);
+  });
+
   it('reports no beam at all with nothing couched, so the meter is not drawn idle', () => {
     const idle = shardpikeBarState(input());
     expect(idle.bracing).toBe(false);
