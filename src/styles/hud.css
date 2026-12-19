@@ -7072,6 +7072,8 @@
   }
   #delve-votives .dv-slot > .fa-card {
     flex: 1;
+    position: relative;
+    min-height: 240px;
   }
   #delve-votives .dv-top:empty {
     display: none;
@@ -7085,7 +7087,9 @@
   }
   #delve-votives .fa-card.dv-down.dv-wait:hover,
   #delve-votives .fa-card.dv-down.dv-wait:focus-visible {
-    border-color: var(--color-text-secondary);
+    border-color: var(--color-votive-back-rim);
+    color: var(--color-votive-back-rim-hi);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-votive-back-rim) 45%, transparent);
     translate: 0 -3px;
   }
   #delve-votives .dv-ban {
@@ -7099,12 +7103,126 @@
   #delve-votives .fa-card.dv-down {
     border-color: var(--color-border-default);
     box-shadow: none;
-    background:
-      radial-gradient(circle, transparent 0 24px, var(--color-xp) 25px 27px, transparent 28px),
-      linear-gradient(160deg, var(--panel-bg-strong), var(--color-keyline));
+    color: var(--color-votive-back-rim);
+    background: var(--color-votive-back-stone);
   }
-  #delve-votives .fa-card.dv-down > * {
+  #delve-votives .fa-card.dv-down > :not(.dv-back) {
     visibility: hidden;
+  }
+  /* The card back (votive_card_back.ts): the Nythraxis seal on crypt stone. The
+     frame is two inset lines, bone outside and the rim (currentColor) inside;
+     ::before is the seal's breathing glow. */
+  #delve-votives .dv-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at 50% 48%,
+      color-mix(in srgb, var(--color-votive-back-rim) 20%, var(--color-votive-back-stone)),
+      var(--color-votive-back-stone) 75%
+    );
+    box-shadow:
+      inset 0 0 0 4px var(--color-votive-back-stone),
+      inset 0 0 0 5px color-mix(in srgb, var(--color-votive-back-bone) 45%, transparent),
+      inset 0 0 0 9px var(--color-votive-back-stone),
+      inset 0 0 0 10px color-mix(in srgb, currentColor 60%, transparent);
+  }
+  #delve-votives .dv-back::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 49%,
+      color-mix(in srgb, var(--color-votive-back-rim) 50%, transparent) 0,
+      transparent 44%
+    );
+    animation: dv-nyx-breathe 3.2s ease-in-out infinite;
+  }
+  #delve-votives .dv-back .vb-art {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  #delve-votives .dv-back .vb-bone,
+  #delve-votives .dv-back .vb-crown {
+    fill: var(--color-votive-back-bone);
+  }
+  #delve-votives .dv-back .vb-crown {
+    stroke: var(--color-votive-back-stone);
+    stroke-width: 0.6;
+  }
+  #delve-votives .dv-back .vb-bone-line {
+    fill: none;
+    stroke: var(--color-votive-back-bone);
+    stroke-width: 2;
+  }
+  #delve-votives .dv-back .vb-line {
+    stroke: color-mix(in srgb, var(--color-votive-back-bone) 50%, transparent);
+  }
+  #delve-votives .dv-back .vb-vein {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-votive-back-rim) 30%, transparent);
+    stroke-width: 0.8;
+  }
+  #delve-votives .dv-back .vb-rim-fill {
+    fill: currentColor;
+  }
+  #delve-votives .dv-back .vb-ring,
+  #delve-votives .dv-back .vb-ticks,
+  #delve-votives .dv-back .vb-ring-in {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  #delve-votives .dv-back .vb-ticks {
+    stroke-width: 6;
+    stroke-dasharray: 1.4 8.81;
+    stroke-opacity: 0.55;
+    transform-origin: 125px 170px;
+    animation: dv-nyx-spin 60s linear infinite;
+  }
+  #delve-votives .dv-back .vb-ring-in {
+    stroke: color-mix(in srgb, var(--color-votive-back-rim-hi) 35%, transparent);
+    stroke-width: 0.7;
+  }
+  #delve-votives .dv-back .vb-star {
+    fill: color-mix(in srgb, var(--color-votive-back-rim) 10%, var(--color-votive-back-stone));
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+  #delve-votives .dv-back .vb-hub {
+    fill: var(--color-votive-back-stone);
+    stroke: color-mix(in srgb, currentColor 50%, transparent);
+  }
+  #delve-votives .dv-back .vb-flame {
+    fill: var(--color-votive-back-soul);
+    animation: dv-nyx-flicker 1.1s ease-in-out infinite;
+  }
+  #delve-votives .dv-back .vb-tongue {
+    fill: color-mix(in srgb, var(--color-votive-back-soul) 25%, var(--color-white));
+  }
+  #delve-votives .dv-back .vb-core {
+    fill: var(--color-white);
+    fill-opacity: 0.85;
+  }
+  #delve-votives .dv-back .vb-gem {
+    fill: var(--color-votive-back-soul);
+  }
+  #delve-votives .dv-back .vb-name {
+    fill: var(--color-votive-back-bone);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
+  #delve-votives .dv-back .vb-title {
+    fill: var(--color-text-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
   }
   #delve-votives .fa-card.dv-charging.dv-t-d {
     animation: dv-flick 0.5s ease-in-out infinite;
@@ -7176,45 +7294,55 @@
   @keyframes dv-flick {
     50% {
       border-color: var(--color-text-secondary);
+      color: var(--color-text-secondary);
     }
   }
   @keyframes dv-climb-c {
     0%,
     45% {
       border-color: var(--color-border-default);
+      color: var(--color-votive-back-rim);
     }
     100% {
       border-color: var(--color-quality-uncommon);
+      color: var(--color-quality-uncommon);
     }
   }
   @keyframes dv-climb-b {
     0%,
     25% {
       border-color: var(--color-border-default);
+      color: var(--color-votive-back-rim);
     }
     45%,
     60% {
       border-color: var(--color-quality-uncommon);
+      color: var(--color-quality-uncommon);
     }
     100% {
       border-color: var(--color-quality-rare);
+      color: var(--color-quality-rare);
     }
   }
   @keyframes dv-climb-a {
     0%,
     18% {
       border-color: var(--color-border-default);
+      color: var(--color-votive-back-rim);
     }
     32%,
     42% {
       border-color: var(--color-quality-uncommon);
+      color: var(--color-quality-uncommon);
     }
     58%,
     70% {
       border-color: var(--color-quality-rare);
+      color: var(--color-quality-rare);
     }
     100% {
       border-color: var(--color-quality-epic);
+      color: var(--color-quality-epic);
       box-shadow: 0 0 24px color-mix(in srgb, var(--color-quality-epic) 60%, transparent);
     }
   }
@@ -7222,21 +7350,26 @@
     0%,
     12% {
       border-color: var(--color-border-default);
+      color: var(--color-votive-back-rim);
     }
     24%,
     32% {
       border-color: var(--color-quality-uncommon);
+      color: var(--color-quality-uncommon);
     }
     44%,
     52% {
       border-color: var(--color-quality-rare);
+      color: var(--color-quality-rare);
     }
     64%,
     74% {
       border-color: var(--color-quality-epic);
+      color: var(--color-quality-epic);
     }
     100% {
       border-color: var(--color-quality-legendary);
+      color: var(--color-quality-legendary);
       box-shadow: 0 0 36px 6px color-mix(in srgb, var(--color-quality-legendary) 70%, transparent);
     }
   }
@@ -7284,6 +7417,35 @@
       filter: brightness(1.8);
     }
   }
+  @keyframes dv-nyx-breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes dv-nyx-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes dv-nyx-flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 0.82;
+    }
+    60% {
+      opacity: 0.95;
+    }
+    80% {
+      opacity: 0.86;
+    }
+  }
   @keyframes dv-burn {
     to {
       opacity: 0;
@@ -7293,7 +7455,9 @@
   }
   @media (prefers-reduced-motion: reduce) {
     #delve-votives .fa-card,
-    #delve-votives .dv-body {
+    #delve-votives .dv-body,
+    #delve-votives .dv-back::before,
+    #delve-votives .dv-back * {
       animation: none !important;
     }
   }

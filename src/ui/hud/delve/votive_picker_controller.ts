@@ -5,7 +5,8 @@
 // family (.fa-card + its tier and category classes), so a Votive reads as the
 // same kind of choice players already know.
 //
-// A Votive offer arrives face down. Clicking a card turns it (the Colour Climb):
+// A Votive offer arrives face down, showing the Nythraxis card back
+// (votive_card_back.ts). Clicking a card turns it (the Colour Climb):
 // its border climbs through the tier colours and stops at its own tier, then the
 // card turns with a glow, a shake and a chime that grow with the tier. "Reveal
 // all" turns the rest one after another, all face up within
@@ -31,6 +32,7 @@ import {
   descentPickerView,
   riftDescentPickerSource,
 } from './descent_view';
+import { votiveCardBackHtml } from './votive_card_back';
 
 const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
 
@@ -317,6 +319,8 @@ export class VotivePickerController {
     const now = fx.now();
     if (slot.end <= now) return;
     button.classList.add('dv-down', `dv-t-${slot.tier}`);
+    if (!button.querySelector('.dv-back'))
+      button.insertAdjacentHTML('beforeend', votiveCardBackHtml());
     if (slot.start === Number.POSITIVE_INFINITY) {
       button.classList.add('dv-wait');
       button.setAttribute('aria-label', t('delveUi.descent.faceDown'));
@@ -331,6 +335,7 @@ export class VotivePickerController {
     };
     const turn = (): void => {
       button.classList.remove('dv-down', 'dv-charging');
+      button.querySelector('.dv-back')?.remove();
       button.classList.add(`dv-rv-${slot.tier}`);
       button.setAttribute('aria-label', card.aria);
       fx.reveal(slot.tier);

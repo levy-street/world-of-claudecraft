@@ -920,6 +920,14 @@
     --color-quality-rare: #0070dd;
     --color-quality-epic: #a335ee;
     --color-quality-legendary: #ff8000;
+    /* The Votive card back (hud.css "#delve-votives", votive_card_back.ts): the
+       Nythraxis seal, in the raid's own Grave Flame and Soulfire violets
+       (src/render/nythraxis_grave_core.ts) over crypt stone. */
+    --color-votive-back-stone: #07040b;
+    --color-votive-back-rim: #8a5cf0;
+    --color-votive-back-rim-hi: #b48cff;
+    --color-votive-back-bone: #d9d2b8;
+    --color-votive-back-soul: #c84fff;
     /* Collections window (components.css "Collections (buddies, mounts, item
        sets)") and the Book of Deeds buddy shelf's icon frame: the values those
        sections shipped with, homed here so the sections compose tokens. */
