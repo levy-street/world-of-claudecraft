@@ -49,7 +49,7 @@ import {
 } from './tavern_ambience_core';
 import { type WaterElementalCue, waterElementalSamples } from './water_elemental_audio';
 
-/** Votive reveal synth (votiveCharge / votiveReveal), by tier rank D..S. */
+/** Votive reveal synth (votiveCharge / votiveStep / votiveReveal), by tier rank D..S. */
 const VOTIVE_SFX_RANK: Record<string, number> = { d: 0, c: 1, b: 2, a: 3, s: 4 };
 const VOTIVE_SFX_TOP_HZ = [262, 330, 415, 523, 698];
 const VOTIVE_SFX_NOTES = [
@@ -2049,7 +2049,7 @@ class Sfx {
     blast(261.6, 0.42, 0.9);
   }
 
-  /** A face-down Votive card charging before it turns: a rising tone over a low
+  /** The rumble under a spinning A or S Votive card: a rising tone over a low
    *  rumble, both ending higher and louder the rarer the card. Synthesized and
    *  non-positional, on the effects volume. */
   votiveCharge(tier: string, ms: number): void {
@@ -2083,6 +2083,32 @@ class Sfx {
     rumble.connect(lp).connect(rg).connect(master);
     rumble.start(t0);
     rumble.stop(t0 + d + 0.3);
+  }
+
+  /** One colour step of a spinning Votive card: a short bright tick, pitched
+   *  higher for each tier the card back climbs to. */
+  votiveStep(tier: string): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const hz = VOTIVE_SFX_TOP_HZ[VOTIVE_SFX_RANK[tier] ?? 0];
+    const t0 = ctx.currentTime;
+    const parts: [number, OscillatorType, number, number][] = [
+      [hz * 2, 'square', 0.03, 0.07],
+      [hz, 'triangle', 0.1, 0.17],
+    ];
+    for (const [freq, type, level, dur] of parts) {
+      const osc = ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(level, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g).connect(master);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.05);
+    }
   }
 
   /** A Votive card turning face up: one chime note for D up to a five-note run

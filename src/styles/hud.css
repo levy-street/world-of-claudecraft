@@ -7228,134 +7228,50 @@
   #delve-votives .dv-back .vb-gem {
     fill: var(--color-votive-back-soul);
   }
-  #delve-votives .fa-card.dv-charging.dv-t-b {
-    animation: dv-climb-b var(--dv-charge) linear forwards;
+  /* The Spin Climb (votive_picker_controller.ts scheduleCard): the script
+     turns the card every frame and sets --dv-rim to the colour the back has
+     climbed to, and --dv-blur to a glow that grows with the spin's speed. */
+  #delve-votives .fa-card.dv-spinning {
+    transition: none;
+    box-shadow: 0 0 var(--dv-blur, 0px) calc(var(--dv-blur, 0px) / 5)
+      color-mix(in srgb, var(--dv-rim, var(--color-votive-back-rim)) 70%, transparent);
   }
-  #delve-votives .fa-card.dv-charging.dv-t-a {
-    --dv-amp: 1.5px;
-    animation:
-      dv-climb-a var(--dv-charge) linear forwards,
-      dv-tremble 0.09s linear calc(var(--dv-charge) * 0.5) infinite;
+  #delve-votives .fa-card.dv-down.dv-spinning {
+    border-color: var(--dv-rim, var(--color-border-default));
+    color: var(--dv-rim, var(--color-votive-back-rim));
   }
-  #delve-votives .fa-card.dv-charging.dv-t-s {
-    --dv-amp: 3px;
-    animation:
-      dv-climb-s var(--dv-charge) linear forwards,
-      dv-tremble 0.07s linear calc(var(--dv-charge) * 0.4) infinite;
-  }
-  /* D and C just flip; the climb, rumble and shake are kept for B and up. */
-  #delve-votives .fa-card.dv-rv-d {
-    animation: dv-turn 0.22s ease-out;
-  }
+  /* The landing: the glow, shake and pulse grow with the tier. */
   #delve-votives .fa-card.dv-rv-c {
     box-shadow: 0 0 12px color-mix(in srgb, var(--color-quality-uncommon) 30%, transparent);
-    animation: dv-turn 0.22s ease-out;
   }
   #delve-votives .fa-card.dv-rv-b {
     --dv-amp: 4px;
     box-shadow: 0 0 26px 3px color-mix(in srgb, var(--color-quality-rare) 55%, transparent);
-    animation:
-      dv-turn 0.32s ease-out,
-      dv-shake 0.45s 0.12s;
+    animation: dv-shake 0.45s;
   }
   #delve-votives .fa-card.dv-rv-a {
     --dv-amp: 6px;
     --dv-glow: var(--color-quality-epic);
     animation:
-      dv-turn 0.32s ease-out,
-      dv-shake 0.6s 0.12s,
+      dv-shake 0.6s,
       dv-pulse 1.8s ease-in-out 0.4s infinite;
   }
   #delve-votives .fa-card.dv-rv-s {
     --dv-amp: 10px;
     --dv-glow: var(--color-quality-legendary);
     animation:
-      dv-turn 0.32s ease-out,
-      dv-shake 0.85s 0.12s,
+      dv-shake 0.85s,
       dv-pulse 1.2s ease-in-out 0.4s infinite;
   }
   #delve-votives.dv-quake-a .dv-body {
     --dv-amp: 3px;
-    animation: dv-shake 0.5s 0.12s;
+    animation: dv-shake 0.5s;
   }
   #delve-votives.dv-quake-s .dv-body {
     --dv-amp: 7px;
     animation:
-      dv-shake 0.85s 0.12s,
-      dv-flash 0.9s 0.12s ease-out;
-  }
-  @keyframes dv-climb-b {
-    0%,
-    25% {
-      border-color: var(--color-border-default);
-      color: var(--color-votive-back-rim);
-    }
-    45%,
-    60% {
-      border-color: var(--color-quality-uncommon);
-      color: var(--color-quality-uncommon);
-    }
-    100% {
-      border-color: var(--color-quality-rare);
-      color: var(--color-quality-rare);
-    }
-  }
-  @keyframes dv-climb-a {
-    0%,
-    18% {
-      border-color: var(--color-border-default);
-      color: var(--color-votive-back-rim);
-    }
-    32%,
-    42% {
-      border-color: var(--color-quality-uncommon);
-      color: var(--color-quality-uncommon);
-    }
-    58%,
-    70% {
-      border-color: var(--color-quality-rare);
-      color: var(--color-quality-rare);
-    }
-    100% {
-      border-color: var(--color-quality-epic);
-      color: var(--color-quality-epic);
-      box-shadow: 0 0 24px color-mix(in srgb, var(--color-quality-epic) 60%, transparent);
-    }
-  }
-  @keyframes dv-climb-s {
-    0%,
-    12% {
-      border-color: var(--color-border-default);
-      color: var(--color-votive-back-rim);
-    }
-    24%,
-    32% {
-      border-color: var(--color-quality-uncommon);
-      color: var(--color-quality-uncommon);
-    }
-    44%,
-    52% {
-      border-color: var(--color-quality-rare);
-      color: var(--color-quality-rare);
-    }
-    64%,
-    74% {
-      border-color: var(--color-quality-epic);
-      color: var(--color-quality-epic);
-    }
-    100% {
-      border-color: var(--color-quality-legendary);
-      color: var(--color-quality-legendary);
-      box-shadow: 0 0 36px 6px color-mix(in srgb, var(--color-quality-legendary) 70%, transparent);
-    }
-  }
-  @keyframes dv-tremble {
-    25% {
-      translate: var(--dv-amp) 0;
-    }
-    75% {
-      translate: calc(var(--dv-amp) * -1) 0;
-    }
+      dv-shake 0.85s,
+      dv-flash 0.9s ease-out;
   }
   @keyframes dv-shake {
     15% {
@@ -7372,11 +7288,6 @@
     }
     80% {
       translate: calc(var(--dv-amp) * -0.2) 0;
-    }
-  }
-  @keyframes dv-turn {
-    from {
-      transform: perspective(700px) rotateY(90deg) scale(0.92);
     }
   }
   @keyframes dv-pulse {

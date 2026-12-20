@@ -6,12 +6,14 @@
 // same kind of choice players already know.
 //
 // A Votive offer arrives face down, showing the Nythraxis card back
-// (votive_card_back.ts). Clicking a card turns it (the Colour Climb):
-// its border climbs through the tier colours and stops at its own tier, then the
-// card turns with a glow, a shake and a chime that grow with the tier. D and C
-// cards just flip: the climb, the rumble and the shake are kept for B and up,
-// so a rare card stands out. "Reveal all" turns the rest one after another, all
-// face up within VOTIVE_REVEAL_TOTAL_MS. A card already shown never turns
+// (votive_card_back.ts). Clicking a card turns it (the Spin Climb): the card
+// spins like a coin, and each time it passes edge-on its back takes the next
+// tier colour, with a tick, up to its own tier; the spin then slows and the
+// card lands face up with a glow, a shake and a chime that grow with the tier.
+// A D card just flips once; an S card spins through green, blue, purple and
+// orange. The last colour seen on the back is always the card's tier. "Reveal
+// all" turns the rest one after another, all face up within
+// VOTIVE_REVEAL_TOTAL_MS. A card already shown never turns
 // again, so a Ban only leaves its replacement face down.
 //
 // A face-up card that fits the build says so (descent_view.ts
@@ -44,16 +46,49 @@ const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 })
 
 /** Every card of an offer is face up this long after it appears. */
 export const VOTIVE_REVEAL_TOTAL_MS = 2000;
-/** How long each tier's border climbs before the card turns (capped by the total). */
-const VOTIVE_REVEAL_CHARGE_MS: Record<string, number> = {
-  d: 150,
-  c: 250,
+/** How long each tier's card spins before it lands face up (capped by the total). */
+const VOTIVE_SPIN_MS: Record<string, number> = {
+  d: 320,
+  c: 700,
   b: 1100,
-  a: 1400,
-  s: 1750,
+  a: 1500,
+  s: 1900,
 };
-/** Tiers that only flip: no climb, no rumble. */
-const VOTIVE_QUIET_TIERS = new Set(['d', 'c']);
+const VOTIVE_RANK: Record<string, number> = { d: 0, c: 1, b: 2, a: 3, s: 4 };
+/** The colours the card back climbs through, one per half turn: a card stops
+ *  at its own tier, so a D card shows none and an S card shows all four. */
+const VOTIVE_CLIMB = ['c', 'b', 'a', 's'];
+const VOTIVE_RIM: Record<string, string> = {
+  c: 'var(--color-quality-uncommon)',
+  b: 'var(--color-quality-rare)',
+  a: 'var(--color-quality-epic)',
+  s: 'var(--color-quality-legendary)',
+};
+/** Tiers whose spin rumbles. */
+const VOTIVE_RUMBLE_TIERS = new Set(['a', 's']);
+
+/** A spinning card at progress p (0 to 1): its turn in degrees, kept within a
+ *  quarter turn either side so the face never shows mirrored; which half turn
+ *  it is on (0 the plain back, then one per climb colour, and `halves` the
+ *  face); and how far it lifts. Higher tiers spin more half turns, speeding up
+ *  and then slowing to land; a D card only eases out of one flip. */
+export function votiveSpinPose(
+  tier: string,
+  p: number,
+): { angle: number; half: number; halves: number; lift: number } {
+  const rank = VOTIVE_RANK[tier] ?? 0;
+  const halves = rank + 1;
+  const q = Math.min(1, Math.max(0, p));
+  const eased = rank === 0 ? 1 - (1 - q) ** 2 : q < 0.5 ? 4 * q ** 3 : 1 - (-2 * q + 2) ** 3 / 2;
+  const turned = halves * 180 * eased;
+  const half = Math.min(halves, Math.floor((turned + 90) / 180));
+  return {
+    angle: turned - half * 180,
+    half,
+    halves,
+    lift: 1 + 0.06 * Math.sin(Math.PI * q) * (rank / 4),
+  };
+}
 /** The claim: the card's flight into the Votive list, and the banner's stay. */
 const VOTIVE_CLAIM_FLIGHT_MS = 900;
 const VOTIVE_CLAIM_BANNER_MS = 2600;
@@ -65,7 +100,10 @@ const VOTIVE_REVEAL_STAGGER_MS = 250;
 /** The reveal's sounds and clock; a host without it shows offers face up at once. */
 export interface VotiveRevealFx {
   now(): number;
+  /** The rumble under an A or S card's spin. */
   charge(tier: string, ms: number): void;
+  /** One colour step of the spin (optional): a tick that climbs with the tier. */
+  step?(tier: string): void;
   reveal(tier: string): void;
   /** The claim chord (optional: a host without it claims in silence). */
   claim?(tier: string): void;
@@ -221,8 +259,8 @@ export class VotivePickerController {
       if (card.synergy.length > 0) button.classList.add('dv-fits');
       button.addEventListener('click', () => {
         this.deps.click();
-        // A face-down card turns on its first click; a charging one waits.
-        if (button.classList.contains('dv-down')) {
+        // A face-down card turns on its first click; a spinning one waits.
+        if (button.classList.contains('dv-down') || button.classList.contains('dv-spinning')) {
           if (button.classList.contains('dv-wait')) this.startReveal(root, view, [card]);
           return;
         }
@@ -327,8 +365,9 @@ export class VotivePickerController {
     return pending;
   }
 
-  /** Face down now (waiting for a click while its start is unset), charging
-   *  from its start, face up at its end. */
+  /** Face down now (waiting for a click while its start is unset), spinning
+   *  from its start, face up at its end. The spin is placed from the clock on
+   *  every frame, so a card repainted mid-spin picks up where it was. */
   private scheduleCard(
     root: HTMLElement,
     view: DescentPickerView,
@@ -349,17 +388,25 @@ export class VotivePickerController {
       return;
     }
     button.classList.remove('dv-wait');
-    const charge = (): void => {
-      const ms = Math.max(1, slot.end - fx.now());
-      button.style.setProperty('--dv-charge', `${ms}ms`);
-      button.classList.add('dv-charging');
-      if (!VOTIVE_QUIET_TIERS.has(slot.tier)) fx.charge(slot.tier, ms);
+    const win = this.deps.document.defaultView;
+    const still = !!win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const climb = VOTIVE_CLIMB.slice(0, VOTIVE_RANK[slot.tier] ?? 0);
+    const rim = (step: number): void => {
+      const tier = climb[step - 1];
+      if (tier) button.style.setProperty('--dv-rim', VOTIVE_RIM[tier]);
     };
-    const turn = (): void => {
-      button.classList.remove('dv-down', 'dv-charging');
+    // The face shows from the last half turn on; the card lands at the end.
+    const faceUp = (): void => {
+      if (!button.classList.contains('dv-down')) return;
+      button.classList.remove('dv-down');
       button.querySelector('.dv-back')?.remove();
-      button.classList.add(`dv-rv-${slot.tier}`);
       button.setAttribute('aria-label', card.aria);
+    };
+    const land = (): void => {
+      faceUp();
+      button.classList.remove('dv-spinning');
+      for (const prop of ['transform', '--dv-rim', '--dv-blur']) button.style.removeProperty(prop);
+      button.classList.add(`dv-rv-${slot.tier}`);
       fx.reveal(slot.tier);
       if (slot.tier === 'a' || slot.tier === 's') {
         root.classList.remove('dv-quake-a', 'dv-quake-s');
@@ -367,13 +414,53 @@ export class VotivePickerController {
         root.classList.add(`dv-quake-${slot.tier}`);
       }
       // The last card up frees the Ban buttons.
-      if (!root.querySelector('.fa-card.dv-down')) {
+      if (!root.querySelector('.fa-card.dv-down, .fa-card.dv-spinning')) {
         for (const ban of root.querySelectorAll<HTMLButtonElement>('.dv-ban')) ban.disabled = false;
       }
     };
-    if (slot.start <= now) charge();
-    else this.timers.push(setTimeout(charge, slot.start - now));
-    this.timers.push(setTimeout(turn, slot.end - now));
+    let half = -1;
+    let turnedBefore = -1;
+    const spin = (): void => {
+      // A repaint or a closed picker empties the body: this card is gone.
+      if (!button.isConnected) return;
+      const p = (fx.now() - slot.start) / Math.max(1, slot.end - slot.start);
+      if (p >= 1) {
+        land();
+        return;
+      }
+      const pose = votiveSpinPose(slot.tier, p);
+      if (pose.half !== half) {
+        // A card picked up mid-spin shows its colour without replaying the tick.
+        const resumed = half === -1;
+        half = pose.half;
+        if (half >= pose.halves) faceUp();
+        else if (half > 0) {
+          rim(half);
+          if (!resumed) fx.step?.(climb[half - 1]);
+        }
+      }
+      const turned = pose.angle + half * 180;
+      const speed = turnedBefore < 0 ? 0 : turned - turnedBefore;
+      turnedBefore = turned;
+      button.style.setProperty('--dv-blur', `${Math.min(40, speed * 1.4).toFixed(1)}px`);
+      button.style.transform = `perspective(700px) rotateY(${pose.angle.toFixed(1)}deg) scale(${pose.lift.toFixed(3)})`;
+      if (win?.requestAnimationFrame) win.requestAnimationFrame(spin);
+      else this.timers.push(setTimeout(spin, 16));
+    };
+    const begin = (): void => {
+      button.classList.add('dv-spinning');
+      const ms = Math.max(1, slot.end - fx.now());
+      if (VOTIVE_RUMBLE_TIERS.has(slot.tier)) fx.charge(slot.tier, ms);
+      if (!still) {
+        spin();
+        return;
+      }
+      // Reduced motion: no spin, the back just takes the card's colour.
+      rim(climb.length);
+      this.timers.push(setTimeout(land, ms));
+    };
+    if (slot.start <= now) begin();
+    else this.timers.push(setTimeout(begin, slot.start - now));
   }
 
   /** The claim: a copy of the card lifts and flies into the Votive list, the
@@ -463,7 +550,7 @@ export class VotivePickerController {
       if (!slot || slot.start !== Number.POSITIVE_INFINITY) continue;
       slot.start = now + i * VOTIVE_REVEAL_STAGGER_MS;
       slot.end = Math.min(
-        slot.start + (VOTIVE_REVEAL_CHARGE_MS[slot.tier] ?? 600),
+        slot.start + (VOTIVE_SPIN_MS[slot.tier] ?? 600),
         now + VOTIVE_REVEAL_TOTAL_MS,
       );
       i += 1;
