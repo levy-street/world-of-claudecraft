@@ -60,9 +60,9 @@ describe('the rift vault material list', () => {
     for (const id of RIFT_GEM_IDS) expect(RIFT_VAULT_MATERIAL_ITEM_IDS).toContain(id);
     expect(RIFT_VAULT_MATERIAL_ITEM_IDS).toContain(RANKED_GEM);
     expect(new Set(RIFT_VAULT_MATERIAL_ITEM_IDS).size).toBe(RIFT_VAULT_MATERIAL_ITEM_IDS.length);
-    // Essence plus the 50 gems: the 51 behind the 118 -> 169 material-count pins
+    // Essence plus the 60 gems: the 61 behind the 118 -> 179 material-count pins
     // in bags / materials_vault_bootstrap / material_taxonomy_bootstrap tests.
-    expect(RIFT_VAULT_MATERIAL_ITEM_IDS.length).toBe(51);
+    expect(RIFT_VAULT_MATERIAL_ITEM_IDS.length).toBe(61);
     for (const id of RIFT_VAULT_MATERIAL_ITEM_IDS) {
       expect(ITEMS[id]?.kind, id).toBe('tool');
       expect(isMaterialItemId(id), id).toBe(true);

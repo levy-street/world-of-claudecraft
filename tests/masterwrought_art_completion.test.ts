@@ -843,10 +843,10 @@ describe('Masterwrought art completion evidence', () => {
     // + the sprite buddy's whistle render: 2,184.
     // Restored feral staff and eight Season 2 jewelry paintings add nine owners.
     // Halloween adds 27 item-art owners outside the sealed historical set.
-    // RE-MEASURED for the Riftforged Band rows: its 66 derived paintings
+    // RE-MEASURED for the Riftforged Band rows: its 78 derived paintings
     // (riftforged-band-derived-icons-2026-12-11: the band, its reagents, the
-    // rift gems and transmute patterns) add 66 owners outside it: 2,257.
-    expect(currentOwnerIds).toHaveLength(2257);
+    // rift gems and transmute patterns) add 78 owners outside it: 2,269.
+    expect(currentOwnerIds).toHaveLength(2269);
     for (const id of datedIds) {
       expect(currentOwnerIds.includes(id), `${id} still has a current mapping owner`).toBe(true);
     }
@@ -1266,10 +1266,10 @@ describe('Masterwrought art completion evidence', () => {
     );
     expect(riftforgedBandBatches).toHaveLength(1);
     const riftforgedBandIds = new Set(riftforgedBandBatches[0].itemIds);
-    expect(riftforgedBandIds.size).toBe(66);
+    expect(riftforgedBandIds.size).toBe(78);
     expect(riftforgedBandIds.has('riftforged_band')).toBe(true);
     expect(datedIds.filter((id) => riftforgedBandIds.has(id))).toEqual([]);
-    expect(currentOwnerIds.filter((id) => riftforgedBandIds.has(id))).toHaveLength(66);
+    expect(currentOwnerIds.filter((id) => riftforgedBandIds.has(id))).toHaveLength(78);
 
     const completionOwnerIds = currentOwnerIds.filter(
       (id) =>

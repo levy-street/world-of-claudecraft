@@ -5469,7 +5469,9 @@ export const id_ID: EnTranslations = {
           "onyx": "Oniks",
           "crimson": "Merah Tua",
           "azure": "Biru Langit",
-          "verdant": "Hijau Subur"
+          "verdant": "Hijau Subur",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Item itu tidak ada di tasmu.",
@@ -24884,6 +24886,12 @@ export const id_ID: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Pola: Transmutasi ke Hijau Subur"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Permata Rift Amber Retak"
       },
@@ -24938,6 +24946,12 @@ export const id_ID: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Permata Rift Hijau Subur Mentah"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Permata Rift Amber"
       },
@@ -24952,6 +24966,12 @@ export const id_ID: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Permata Rift Oniks"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Permata Rift Amber Istimewa"
@@ -24977,6 +24997,12 @@ export const id_ID: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Permata Rift Hijau Subur Istimewa"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Permata Rift Amber Megah"
       },
@@ -25001,6 +25027,12 @@ export const id_ID: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Permata Rift Hijau Subur Megah"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Permata Rift Amber Transenden"
       },
@@ -25024,6 +25056,12 @@ export const id_ID: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Permata Rift Hijau Subur Transenden"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Tongkat Perubahan"

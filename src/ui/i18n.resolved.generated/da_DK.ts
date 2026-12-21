@@ -5469,7 +5469,9 @@ export const da_DK: EnTranslations = {
           "onyx": "Onyx",
           "crimson": "Karmoisin",
           "azure": "Azurblå",
-          "verdant": "Løvgrøn"
+          "verdant": "Løvgrøn",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Den genstand er ikke i dine tasker.",
@@ -24884,6 +24886,12 @@ export const da_DK: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Mønster: Omdan til Løvgrøn"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Revnet ravgul Rift-Juvel"
       },
@@ -24938,6 +24946,12 @@ export const da_DK: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Uslebet løvgrøn Rift-Juvel"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Ravgul Rift-Juvel"
       },
@@ -24952,6 +24966,12 @@ export const da_DK: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Onyxsort Rift-Juvel"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Enestående ravgul Rift-Juvel"
@@ -24977,6 +24997,12 @@ export const da_DK: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Enestående løvgrøn Rift-Juvel"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Storslået ravgul Rift-Juvel"
       },
@@ -25001,6 +25027,12 @@ export const da_DK: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Storslået løvgrøn Rift-Juvel"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Transcendent ravgul Rift-Juvel"
       },
@@ -25024,6 +25056,12 @@ export const da_DK: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Transcendent løvgrøn Rift-Juvel"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Forandringens stav"

@@ -5469,7 +5469,9 @@ export const tr_TR: EnTranslations = {
           "onyx": "Oniks",
           "crimson": "Kızıl",
           "azure": "Gök Mavisi",
-          "verdant": "Yeşil"
+          "verdant": "Yeşil",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "O eşya çantalarında değil.",
@@ -24884,6 +24886,12 @@ export const tr_TR: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Desen: Yeşile Dönüştür"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Çatlak Kehribar Yarık Mücevheri"
       },
@@ -24938,6 +24946,12 @@ export const tr_TR: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Kesilmemiş Yeşil Yarık Mücevheri"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Kehribar Yarık Mücevheri"
       },
@@ -24952,6 +24966,12 @@ export const tr_TR: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Oniks Yarık Mücevheri"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "İstisnai Kehribar Yarık Mücevheri"
@@ -24977,6 +24997,12 @@ export const tr_TR: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "İstisnai Yeşil Yarık Mücevheri"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Muhteşem Kehribar Yarık Mücevheri"
       },
@@ -25001,6 +25027,12 @@ export const tr_TR: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Muhteşem Yeşil Yarık Mücevheri"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Aşkın Kehribar Yarık Mücevheri"
       },
@@ -25024,6 +25056,12 @@ export const tr_TR: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Aşkın Yeşil Yarık Mücevheri"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Değişim Asası"

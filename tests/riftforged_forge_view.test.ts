@@ -331,7 +331,7 @@ describe('buildRiftforgedForgeView: transmute and the pattern shop', () => {
     expect(v.patterns.every((p) => p.known)).toBe(true);
   });
 
-  it('sells all eight patterns at the Riftwright price, gated on essence', () => {
+  it('sells all ten patterns at the Riftwright price, gated on essence', () => {
     const at = (essence: number) =>
       buildRiftforgedForgeView(
         input([{ itemId: RIFT_ESSENCE_ITEM_ID, count: essence }], {

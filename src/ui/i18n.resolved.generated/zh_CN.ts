@@ -5469,7 +5469,9 @@ export const zh_CN: EnTranslations = {
           "onyx": "黑玛瑙",
           "crimson": "猩红",
           "azure": "蔚蓝",
-          "verdant": "翠绿"
+          "verdant": "翠绿",
+          "sapphire": "蓝宝石",
+          "pearl": "珍珠"
         },
         "reason": {
           "notFound": "那件物品不在你的背包里。",
@@ -10693,7 +10695,7 @@ export const zh_CN: EnTranslations = {
       "rewardsHeading": "你能带走什么",
       "rewardsBody": "只有率先封印裂隙的队伍才能拿到竞速奖励。等级越高，挑战越难，奖励也越好。每位胜者都能获得裂隙精华，并有机会获得裂隙宝石。首领有时还会掉落转化设计图或一件宝库装备。队伍也可以用撬开探秘宝箱时学会的锁簧之径技巧，打开归途旁的密封宝箱，获得额外战利品。落败的队伍只能带走沿途怪物掉落的物品。无论输赢，功绩之书都会记录通关。首次封印裂隙和通关 S 级裂隙各有一项功绩。",
       "forgeHeading": "裂隙熔炉",
-      "forgeBody": "达到 20 级后，从鸥港沿岸前往远滩的守望草甸，找裂隙锻匠梅莉丝接取任务。赢得 C 级裂隙竞速后，回去领取裂隙核心。带上珠宝匠制作的戒环框架，就能锻造裂隙锻造之戒。每次升级都需要下一级竞速任务奖励的核心，以及铭文师制作的同级裂隙镶座。佩戴传说品质的超凡之戒可施放裂隙穿行，回到熔炉旁。梅莉丝还能更换框架，或帮你按原等级重铸遗失的戒指。每枚戒指都有两个主属性插槽和两个战斗评级插槽。赢得裂隙竞速有机会获得从破裂到超凡各级的裂隙宝石，均可交易。镶嵌宝石消耗宝石托扣，取下宝石消耗释放符印。所需的裂隙精华数量取决于宝石等级。学会转化设计图后，梅莉丝可以将宝石变为图中指定的颜色。每个角色只能拥有一枚裂隙锻造之戒，且戒指与角色绑定。旧的裂隙之戒仍可使用，也能镶嵌原来的三种宝石。请先卸下戒指放进背包，再到梅莉丝的熔炉旁操作。",
+      "forgeBody": "达到 20 级后，从鸥港沿岸前往远滩的守望草甸，找裂隙锻匠梅莉丝接取任务。赢得 C 级裂隙竞速后，回去领取裂隙核心。带上珠宝匠制作的戒环框架，就能锻造裂隙锻造之戒。每次升级都需要下一级竞速任务奖励的核心，以及铭文师制作的同级裂隙镶座。佩戴传说品质的超凡之戒可施放裂隙穿行，回到熔炉旁。梅莉丝还能更换框架，或帮你按原等级重铸遗失的戒指。每枚戒指都有两个主属性插槽和两个次要属性插槽。赢得裂隙竞速有机会获得从破裂到超凡各级的裂隙宝石，均可交易。镶嵌宝石消耗宝石托扣，取下宝石消耗释放符印。所需的裂隙精华数量取决于宝石等级。学会转化设计图后，梅莉丝可以将宝石变为图中指定的颜色。每个角色只能拥有一枚裂隙锻造之戒，且戒指与角色绑定。旧的裂隙之戒仍可使用，也能镶嵌原来的三种宝石。请先卸下戒指放进背包，再到梅莉丝的熔炉旁操作。",
       "trackerHeading": "屏幕上的追踪条",
       "trackerBody": "在里面时，屏幕上的一小条会帮你保持方向：你在第几层、总共几层，以及一个实时倒计时。这个倒计时要看仔细，因为它数的不是你这一趟剩下的时间，而是外面世界里的入口对新队伍关闭的时间。只要你已经进来了，你的小队就能按自己的节奏把这道裂隙打完，花多久都行。"
     },
@@ -24884,6 +24886,12 @@ export const zh_CN: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "设计：转化为翠绿宝石"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "设计：转化为蓝宝石宝石"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "设计：转化为珍珠宝石"
+      },
       "rift_gem_amber_d": {
         "name": "碎裂的琥珀裂隙宝石"
       },
@@ -24938,6 +24946,12 @@ export const zh_CN: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "未切割的翠绿裂隙宝石"
       },
+      "rift_gem_sapphire_b": {
+        "name": "未切割的蓝宝石裂隙宝石"
+      },
+      "rift_gem_pearl_b": {
+        "name": "未切割的珍珠裂隙宝石"
+      },
       "rift_gem_amber": {
         "name": "琥珀裂隙宝石"
       },
@@ -24952,6 +24966,12 @@ export const zh_CN: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "黑玛瑙裂隙宝石"
+      },
+      "rift_gem_sapphire": {
+        "name": "蓝宝石裂隙宝石"
+      },
+      "rift_gem_pearl": {
+        "name": "珍珠裂隙宝石"
       },
       "rift_gem_amber_s": {
         "name": "非凡的琥珀裂隙宝石"
@@ -24977,6 +24997,12 @@ export const zh_CN: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "非凡的翠绿裂隙宝石"
       },
+      "rift_gem_sapphire_s": {
+        "name": "非凡的蓝宝石裂隙宝石"
+      },
+      "rift_gem_pearl_s": {
+        "name": "非凡的珍珠裂隙宝石"
+      },
       "rift_gem_amber_ss": {
         "name": "华美的琥珀裂隙宝石"
       },
@@ -25001,6 +25027,12 @@ export const zh_CN: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "华美的翠绿裂隙宝石"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "华美的蓝宝石裂隙宝石"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "华美的珍珠裂隙宝石"
+      },
       "rift_gem_amber_sss": {
         "name": "超凡的琥珀裂隙宝石"
       },
@@ -25024,6 +25056,12 @@ export const zh_CN: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "超凡的翠绿裂隙宝石"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "超凡的蓝宝石裂隙宝石"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "超凡的珍珠裂隙宝石"
       },
       "membership_staff": {
         "name": "万变法杖"

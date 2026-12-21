@@ -145,6 +145,8 @@ describe('riftforged band: design table literals', () => {
       crimson: 'critRating',
       azure: 'hasteRating',
       verdant: 'hitRating',
+      sapphire: 'spellPower',
+      pearl: 'healingPower',
     });
     // Rank order D C B A S SS SSS; null where the gem does not exist.
     const table: Record<string, (number | null)[]> = {
@@ -156,6 +158,8 @@ describe('riftforged band: design table literals', () => {
       crimson: [null, null, 9, 12, 14, 17, 21],
       azure: [null, null, 9, 12, 14, 17, 21],
       verdant: [null, null, 9, 12, 14, 17, 21],
+      sapphire: [null, null, 3, 4, 5, 6, 7],
+      pearl: [null, null, 6, 8, 10, 12, 14],
     };
     const ranks = ['D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] as const;
     let pinned = 0;
@@ -173,7 +177,7 @@ describe('riftforged band: design table literals', () => {
       });
     }
     expect(pinned).toBe(RIFT_GEM_DEFS.length);
-    expect(RIFT_GEM_DEFS.length).toBe(5 * 7 + 3 * 5);
+    expect(RIFT_GEM_DEFS.length).toBe(5 * 7 + 5 * 5);
   });
 
   it('pins the rank prefix on the display name (A has none)', () => {
@@ -194,6 +198,8 @@ describe('riftforged band: design table literals', () => {
     expect(ITEMS.rift_gem_azure_s?.name).toBe('Exceptional Azure Rift Gem');
     expect(ITEMS.rift_gem_golden_ss?.name).toBe('Magnificent Golden Rift Gem');
     expect(ITEMS.rift_gem_verdant_sss?.name).toBe('Transcendent Verdant Rift Gem');
+    expect(ITEMS.rift_gem_sapphire?.name).toBe('Sapphire Rift Gem');
+    expect(ITEMS.rift_gem_pearl_sss?.name).toBe('Transcendent Pearl Rift Gem');
   });
 });
 
@@ -300,6 +306,68 @@ function restore(sim: Sim, mutate?: (state: Record<string, unknown>) => void) {
 }
 
 describe('riftforged band: character load round trips', () => {
+  it('applies Spell Power and Healing Power gems when equipped and preserves them on load', () => {
+    const sim = freshSim();
+    const beforeSpellPower = sim.player.spellPower;
+    const beforeHealingPower = sim.player.healPower;
+    const band = sanitizeRiftforgedBandInstance(
+      {
+        riftBand: {
+          rank: 'A',
+          gems: [null, null, 'rift_gem_sapphire', 'rift_gem_pearl'],
+        },
+      },
+      sim.player.id,
+    );
+    if (!band) throw new Error('fixture band refused');
+    sim.addItemInstance(BAND, band);
+    sim.equipItem(BAND);
+
+    expect(sim.player.spellPower).toBe(beforeSpellPower + 4);
+    expect(sim.player.healPower).toBe(beforeHealingPower + 12);
+    const savedSpellPower = sim.player.spellPower;
+    const savedHealingPower = sim.player.healPower;
+
+    const loaded = restore(sim);
+    const restored = loaded.restored.entities.get(loaded.pid);
+    expect(restored?.spellPower).toBe(savedSpellPower);
+    expect(restored?.healPower).toBe(savedHealingPower);
+    expect(loaded.meta.equipmentInstance.ring1?.riftBand?.gems).toEqual([
+      null,
+      null,
+      'rift_gem_sapphire',
+      'rift_gem_pearl',
+    ]);
+  });
+
+  it('keeps Healing Power healing-only while Spell Power feeds both power totals', () => {
+    const pearlSim = freshSim();
+    const pearlSpellPower = pearlSim.player.spellPower;
+    const pearlHealingPower = pearlSim.player.healPower;
+    const pearlBand = sanitizeRiftforgedBandInstance(
+      { riftBand: { rank: 'A', gems: [null, null, null, 'rift_gem_pearl'] } },
+      pearlSim.player.id,
+    );
+    if (!pearlBand) throw new Error('pearl fixture band refused');
+    pearlSim.addItemInstance(BAND, pearlBand);
+    pearlSim.equipItem(BAND);
+    expect(pearlSim.player.spellPower).toBe(pearlSpellPower);
+    expect(pearlSim.player.healPower).toBe(pearlHealingPower + 8);
+
+    const sapphireSim = freshSim();
+    const sapphireSpellPower = sapphireSim.player.spellPower;
+    const sapphireHealingPower = sapphireSim.player.healPower;
+    const sapphireBand = sanitizeRiftforgedBandInstance(
+      { riftBand: { rank: 'A', gems: [null, null, 'rift_gem_sapphire', null] } },
+      sapphireSim.player.id,
+    );
+    if (!sapphireBand) throw new Error('sapphire fixture band refused');
+    sapphireSim.addItemInstance(BAND, sapphireBand);
+    sapphireSim.equipItem(BAND);
+    expect(sapphireSim.player.spellPower).toBe(sapphireSpellPower + 4);
+    expect(sapphireSim.player.healPower).toBe(sapphireHealingPower + 4);
+  });
+
   it('restores a worn band with identical stats and rebuilds a corrupt one empty', () => {
     const sim = freshSim();
     const band = rankABand(sim.player.id, { lootQuality: QUALITY_TIER_2 });

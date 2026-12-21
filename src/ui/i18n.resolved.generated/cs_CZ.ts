@@ -5469,7 +5469,9 @@ export const cs_CZ: EnTranslations = {
           "onyx": "Onyxová",
           "crimson": "Karmínová",
           "azure": "Blankytná",
-          "verdant": "Zelenavá"
+          "verdant": "Zelenavá",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Ten předmět není ve tvých batozích.",
@@ -24884,6 +24886,12 @@ export const cs_CZ: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Vzor: Přeměna na zelenavou"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Prasklý jantarový drahokam trhliny"
       },
@@ -24938,6 +24946,12 @@ export const cs_CZ: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Nebroušený zelenavý drahokam trhliny"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Jantarový drahokam trhliny"
       },
@@ -24952,6 +24966,12 @@ export const cs_CZ: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Onyxový drahokam trhliny"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Výjimečný jantarový drahokam trhliny"
@@ -24977,6 +24997,12 @@ export const cs_CZ: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Výjimečný zelenavý drahokam trhliny"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Velkolepý jantarový drahokam trhliny"
       },
@@ -25001,6 +25027,12 @@ export const cs_CZ: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Velkolepý zelenavý drahokam trhliny"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Transcendentní jantarový drahokam trhliny"
       },
@@ -25024,6 +25056,12 @@ export const cs_CZ: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Transcendentní zelenavý drahokam trhliny"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Hůl proměny"

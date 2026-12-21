@@ -5469,7 +5469,9 @@ export const fr_FR: EnTranslations = {
           "onyx": "Onyx",
           "crimson": "Cramoisi",
           "azure": "Azur",
-          "verdant": "Vert"
+          "verdant": "Vert",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Cet objet n'est pas dans vos sacs.",
@@ -24884,6 +24886,12 @@ export const fr_FR: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Patron : transmutation en vert"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Gemme de faille ambre fêlée"
       },
@@ -24938,6 +24946,12 @@ export const fr_FR: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Gemme de faille verte brute"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Gemme de faille ambre"
       },
@@ -24952,6 +24966,12 @@ export const fr_FR: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Gemme de faille onyx"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Gemme de faille ambre exceptionnelle"
@@ -24977,6 +24997,12 @@ export const fr_FR: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Gemme de faille verte exceptionnelle"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Gemme de faille ambre magnifique"
       },
@@ -25001,6 +25027,12 @@ export const fr_FR: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Gemme de faille verte magnifique"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Gemme de faille ambre transcendante"
       },
@@ -25024,6 +25056,12 @@ export const fr_FR: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Gemme de faille verte transcendante"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Bâton du changement"

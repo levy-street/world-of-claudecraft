@@ -34,7 +34,13 @@ export const RIFT_GEM_RANKS = ['D', 'C', 'B', 'A', 'S', 'SS', 'SSS'] as const;
 export type RiftGemRank = (typeof RIFT_GEM_RANKS)[number];
 
 export const RIFT_MAIN_GEM_COLOURS = ['amber', 'ivory', 'violet', 'golden', 'onyx'] as const;
-export const RIFT_SECONDARY_GEM_COLOURS = ['crimson', 'azure', 'verdant'] as const;
+export const RIFT_SECONDARY_GEM_COLOURS = [
+  'crimson',
+  'azure',
+  'verdant',
+  'sapphire',
+  'pearl',
+] as const;
 export const RIFT_GEM_COLOURS = [...RIFT_MAIN_GEM_COLOURS, ...RIFT_SECONDARY_GEM_COLOURS] as const;
 export type RiftGemColour = (typeof RIFT_GEM_COLOURS)[number];
 export type RiftGemKind = 'main' | 'secondary';
@@ -47,7 +53,9 @@ export type RiftGemStat =
   | 'sta'
   | 'critRating'
   | 'hasteRating'
-  | 'hitRating';
+  | 'hitRating'
+  | 'spellPower'
+  | 'healingPower';
 
 export const RIFT_GEM_COLOUR_STAT: Readonly<Record<RiftGemColour, RiftGemStat>> = {
   amber: 'str',
@@ -58,6 +66,8 @@ export const RIFT_GEM_COLOUR_STAT: Readonly<Record<RiftGemColour, RiftGemStat>> 
   crimson: 'critRating',
   azure: 'hasteRating',
   verdant: 'hitRating',
+  sapphire: 'spellPower',
+  pearl: 'healingPower',
 };
 
 /** Display name prefix per rank; A has none (its gems keep the plain name). */
@@ -92,7 +102,7 @@ const CASTER_VALUE: Readonly<Record<RiftGemRank, number>> = {
   SS: 10,
   SSS: 12,
 };
-/** Rating gems; D and C secondary gems do not exist. */
+/** Rating gem values. D and C rating gems do not exist. */
 const RATING_VALUE: Readonly<Record<RiftGemRank, number>> = {
   D: 0,
   C: 0,
@@ -101,6 +111,33 @@ const RATING_VALUE: Readonly<Record<RiftGemRank, number>> = {
   S: 14,
   SS: 17,
   SSS: 21,
+};
+
+/** Direct Spell Power gem values. Like the rating gems, this secondary lane
+ * starts at B rank. The A-rank value matches the four Spell Power carried by
+ * an endgame ring, while Intellect remains the route that also supplies mana
+ * and spell critical chance. */
+const SPELL_POWER_VALUE: Readonly<Record<RiftGemRank, number>> = {
+  D: 0,
+  C: 0,
+  B: 3,
+  A: 4,
+  S: 5,
+  SS: 6,
+  SSS: 7,
+};
+
+/** Direct Healing Power gem values. Healing Power is a healing-only affix and
+ * follows the existing two-for-one jewelry precedent against Spell Power.
+ * This secondary lane starts at B rank. */
+const HEALING_POWER_VALUE: Readonly<Record<RiftGemRank, number>> = {
+  D: 0,
+  C: 0,
+  B: 6,
+  A: 8,
+  S: 10,
+  SS: 12,
+  SSS: 14,
 };
 
 /** Item levels one socketed gem adds to the band's shown level (colour-blind). */
@@ -181,13 +218,16 @@ export function riftGemItemId(colour: RiftGemColour, rank: RiftGemRank): string 
   return rank === 'A' ? `rift_gem_${colour}` : `rift_gem_${colour}_${rank.toLowerCase()}`;
 }
 
-/** Whether `colour` exists at `rank` (no D or C secondary gems). */
+/** Whether `colour` exists at `rank`. All secondary lanes begin at B. */
 export function riftGemExists(colour: RiftGemColour, rank: RiftGemRank): boolean {
-  return riftGemKindOf(colour) === 'main' || RATING_VALUE[rank] > 0;
+  if (riftGemKindOf(colour) === 'main') return true;
+  return RATING_VALUE[rank] > 0;
 }
 
 function gemValue(colour: RiftGemColour, rank: RiftGemRank): number {
   const stat = RIFT_GEM_COLOUR_STAT[colour];
+  if (stat === 'spellPower') return SPELL_POWER_VALUE[rank];
+  if (stat === 'healingPower') return HEALING_POWER_VALUE[rank];
   if (riftGemKindOf(colour) === 'secondary') return RATING_VALUE[rank];
   return stat === 'int' || stat === 'spi' ? CASTER_VALUE[rank] : PHYSICAL_VALUE[rank];
 }

@@ -22,7 +22,7 @@ describe('Riftwalk socket colours and ceremony', () => {
       { color: 0x179eff, edge: 0x179eff, tier: 3 },
       { color: 0x179eff, edge: 0x179eff, tier: 3 },
     ]);
-    expect(new Set(Object.values(RIFTWALK_SHADES)).size).toBe(8);
+    expect(new Set(Object.values(RIFTWALK_SHADES)).size).toBe(10);
   });
 
   it('forms a fracture, summons stones, circles the player and converges', () => {

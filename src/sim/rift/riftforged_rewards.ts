@@ -88,11 +88,13 @@ export function rollRiftFirstClearGems(
     if (rank === null || (row.sOnly && tier !== 'S')) continue;
     const chance = row.perKill ? row.chance / Math.max(1, winnerCount) : row.chance;
     if (!rng.chance(chance)) continue;
-    const hasSecondary = riftGemExists(RIFT_SECONDARY_GEM_COLOURS[0], rank);
+    const mainColours = RIFT_MAIN_GEM_COLOURS.filter((colour) => riftGemExists(colour, rank));
+    const secondaryColours = RIFT_SECONDARY_GEM_COLOURS.filter((colour) =>
+      riftGemExists(colour, rank),
+    );
+    const hasSecondary = secondaryColours.length > 0;
     const main = hasSecondary ? rng.chance(0.5) : true;
-    const colours: readonly RiftGemColour[] = main
-      ? RIFT_MAIN_GEM_COLOURS
-      : RIFT_SECONDARY_GEM_COLOURS;
+    const colours: readonly RiftGemColour[] = main ? mainColours : secondaryColours;
     gems.push(riftGemItemId(colours[rng.int(0, colours.length - 1)], rank));
   }
   return gems;
@@ -129,7 +131,7 @@ export function awardRiftFirstClearRewards(
   }
 
   const firstNewSlot = loot.items.length;
-  // Draw 4: one exclusive group over the eight patterns.
+  // Draw 4: one exclusive group over the ten patterns.
   const patternRoll = ctx.rng.next();
   const patternIndex = Math.floor(patternRoll / RIFT_TRANSMUTE_PATTERN_CHANCE);
   if (patternIndex < RIFT_TRANSMUTE_PATTERN_ITEM_IDS.length) {

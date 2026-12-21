@@ -718,9 +718,9 @@ describe('the no-fourth-channel sweep (masterwrought R8: three pillars, no fourt
     }
     expect(personal.size).toBeGreaterThanOrEqual(20);
     expect([...personal].filter((id) => isPatternId(id))).toEqual([]);
-    // Its one corpse pattern roll draws ONLY from the eight transmute
+    // Its one corpse pattern roll draws ONLY from the ten transmute
     // patterns, and every one of them is a real def that teaches its colour.
-    expect(RIFT_TRANSMUTE_PATTERN_ITEM_IDS.length).toBe(8);
+    expect(RIFT_TRANSMUTE_PATTERN_ITEM_IDS.length).toBe(10);
     for (const id of RIFT_TRANSMUTE_PATTERN_ITEM_IDS) {
       expect(id.startsWith('pattern_rift_transmute_'), id).toBe(true);
       const colour = riftTransmutePatternColour(id);

@@ -5469,7 +5469,9 @@ export const pt_BR: EnTranslations = {
           "onyx": "Ônix",
           "crimson": "Carmesim",
           "azure": "Azul",
-          "verdant": "Verdejante"
+          "verdant": "Verdejante",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Esse item não está nas suas bolsas.",
@@ -24884,6 +24886,12 @@ export const pt_BR: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Padrão: Transmutar em Verdejante"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Gema Âmbar Rachada da Fenda"
       },
@@ -24938,6 +24946,12 @@ export const pt_BR: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Gema Verdejante Bruta da Fenda"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Gema Âmbar da Fenda"
       },
@@ -24952,6 +24966,12 @@ export const pt_BR: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Gema Ônix da Fenda"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Gema Âmbar Excepcional da Fenda"
@@ -24977,6 +24997,12 @@ export const pt_BR: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Gema Verdejante Excepcional da Fenda"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Gema Âmbar Magnífica da Fenda"
       },
@@ -25001,6 +25027,12 @@ export const pt_BR: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Gema Verdejante Magnífica da Fenda"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Gema Âmbar Transcendente da Fenda"
       },
@@ -25024,6 +25056,12 @@ export const pt_BR: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Gema Verdejante Transcendente da Fenda"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Cajado da mudança"

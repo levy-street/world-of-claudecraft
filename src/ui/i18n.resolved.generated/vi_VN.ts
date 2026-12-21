@@ -5469,7 +5469,9 @@ export const vi_VN: EnTranslations = {
           "onyx": "Mã Não Đen",
           "crimson": "Đỏ Thẫm",
           "azure": "Xanh Lam",
-          "verdant": "Xanh Lục"
+          "verdant": "Xanh Lục",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Vật phẩm đó không có trong túi của bạn.",
@@ -24884,6 +24886,12 @@ export const vi_VN: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Mẫu: Biến Đổi Thành Xanh Lục"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Đá Quý Rạn Nứt Hổ Phách Nứt Vỡ"
       },
@@ -24938,6 +24946,12 @@ export const vi_VN: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Đá Quý Rạn Nứt Xanh Lục Thô"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Đá Quý Rạn Nứt Hổ Phách"
       },
@@ -24952,6 +24966,12 @@ export const vi_VN: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Đá Quý Rạn Nứt Mã Não Đen"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Đá Quý Rạn Nứt Hổ Phách Xuất Sắc"
@@ -24977,6 +24997,12 @@ export const vi_VN: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Đá Quý Rạn Nứt Xanh Lục Xuất Sắc"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Đá Quý Rạn Nứt Hổ Phách Lộng Lẫy"
       },
@@ -25001,6 +25027,12 @@ export const vi_VN: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Đá Quý Rạn Nứt Xanh Lục Lộng Lẫy"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Đá Quý Rạn Nứt Hổ Phách Siêu Việt"
       },
@@ -25024,6 +25056,12 @@ export const vi_VN: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Đá Quý Rạn Nứt Xanh Lục Siêu Việt"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Trượng Biến Đổi"
