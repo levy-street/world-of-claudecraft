@@ -25829,7 +25829,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.vow.grace': '恩寵',
   'delveUi.descent.vow.ward': '護り',
   'delveUi.objective.shrine': '路傍の祠に跪き、先へ進め',
-  'delveUi.objective.rest': '休息：祠に跪き、需品係ヴェイレンと取引してから先へ進め',
+  'delveUi.objective.rest': '休息：契約を結び、蝋燭を灯してから先へ進め',
   'entities.mobs.litany_drowned_precentor.name': '溺れし先唱者',
   'entities.mobs.litany_silt_colossus.name': '泥土の巨像',
   'entities.mobs.reliquary_gravecall_hierophant.name': '墓呼びの秘儀司祭',

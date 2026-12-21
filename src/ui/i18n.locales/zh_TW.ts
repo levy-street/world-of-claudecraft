@@ -24519,7 +24519,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.vow.grace': '恩典',
   'delveUi.descent.vow.ward': '庇護',
   'delveUi.objective.shrine': '在道旁神龕前跪拜，然後繼續前進',
-  'delveUi.objective.rest': '休整：在神龕前跪拜，與軍需官維倫交易，然後繼續前進',
+  'delveUi.objective.rest': '休整：締結契約，點亮命燭，然後繼續前進',
   'entities.mobs.litany_drowned_precentor.name': '溺亡領唱者',
   'entities.mobs.litany_silt_colossus.name': '淤泥巨像',
   'entities.mobs.reliquary_gravecall_hierophant.name': '喚墓大祭司',

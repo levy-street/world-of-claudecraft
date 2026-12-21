@@ -14949,7 +14949,7 @@ export const es: EnTranslations = {
       "recover_artifact": "Recupera el registro funerario",
       "clear_room": "Despeja la sala",
       "shrine": "Kneel at the Wayside Shrine, then go on",
-      "rest": "Rest: kneel at the shrine, trade with Quartermaster Vaelen, then go on"
+      "rest": "Rest: seal a Pact and light a Candle, then go on"
     },
     "summary": {
       "title": "Expedición completada",

@@ -14949,7 +14949,7 @@ export const ja_JP: EnTranslations = {
       "recover_artifact": "埋葬台帳を取り戻せ",
       "clear_room": "部屋を制圧せよ",
       "shrine": "路傍の祠に跪き、先へ進め",
-      "rest": "休息：祠に跪き、需品係ヴェイレンと取引してから先へ進め"
+      "rest": "休息：契約を結び、蝋燭を灯してから先へ進め"
     },
     "summary": {
       "title": "デルヴ踏破",

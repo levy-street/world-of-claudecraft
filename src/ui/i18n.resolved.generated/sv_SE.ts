@@ -14949,7 +14949,7 @@ export const sv_SE: EnTranslations = {
       "recover_artifact": "Återbörda begravningsliggaren",
       "clear_room": "Rensa rummet",
       "shrine": "Kneel at the Wayside Shrine, then go on",
-      "rest": "Rest: kneel at the shrine, trade with Quartermaster Vaelen, then go on"
+      "rest": "Rest: seal a Pact and light a Candle, then go on"
     },
     "summary": {
       "title": "Delve slutförd",

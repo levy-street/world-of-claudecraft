@@ -25831,7 +25831,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.vow.grace': '은총',
   'delveUi.descent.vow.ward': '수호',
   'delveUi.objective.shrine': '길가 성소에 무릎 꿇은 뒤 계속 나아가세요',
-  'delveUi.objective.rest': '휴식: 성소에 무릎 꿇고 병참관 바엘렌과 거래한 뒤 계속 나아가세요',
+  'delveUi.objective.rest': '휴식: 계약을 맺고 양초를 밝힌 뒤 계속 나아가세요',
   'entities.mobs.litany_drowned_precentor.name': '익사한 성가대장',
   'entities.mobs.litany_silt_colossus.name': '진흙 거상',
   'entities.mobs.reliquary_gravecall_hierophant.name': '무덤부름 대신관',

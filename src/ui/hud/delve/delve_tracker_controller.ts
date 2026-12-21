@@ -335,7 +335,7 @@ export class DelveTrackerController {
     if (kind === 'shrine') return t('delveUi.objective.shrine');
     if (kind === 'rest') return t('delveUi.objective.rest');
     if (kind === 'boss') {
-      const bossId = DELVES[run.delveId]?.bosses[0] ?? 'deacon_varric';
+      const bossId = run.bossMobId ?? DELVES[run.delveId]?.bosses[0] ?? 'deacon_varric';
       return t('delveUi.objective.kill_boss', { boss: this.deps.mobName(bossId) });
     }
     if (!isFinale) return t('delveUi.objective.clear_room');

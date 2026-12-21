@@ -956,6 +956,7 @@ export type DescentWire = Pick<
   | 'scalePct'
   | 'enemyLevel'
   | 'eliteMobId'
+  | 'bossMobId'
   | 'affixesPending'
   | 'candles'
   | 'party'
@@ -1001,6 +1002,7 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
       : (floor?.scalePct ?? 0),
     enemyLevel: isDescentRun(run) ? descentEnemyLevel(run) : null,
     eliteMobId: eliteFloor?.eliteMobId ?? null,
+    bossMobId: floor?.kind === 'boss' ? (floor.bossMobId ?? null) : null,
     affixesPending: Math.max(0, run.affixPlan.length - run.affixes.length),
     candles: run.candles[pid] ?? 0,
     party: runMembers(ctx, run)

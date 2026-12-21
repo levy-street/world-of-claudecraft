@@ -26292,7 +26292,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.vow.grace': 'Благодать',
   'delveUi.descent.vow.ward': 'Оберег',
   'delveUi.objective.shrine': 'Преклоните колени у придорожного святилища, затем идите дальше',
-  'delveUi.objective.rest': 'Привал: преклоните колени у святилища, поторгуйте с интендантом Ваэленом, затем идите дальше',
+  'delveUi.objective.rest': 'Привал: заключите Сделку и зажгите свечу, затем идите дальше',
   'entities.mobs.litany_drowned_precentor.name': 'Утопший регент хора',
   'entities.mobs.litany_silt_colossus.name': 'Илистый колосс',
   'entities.mobs.reliquary_gravecall_hierophant.name': 'Иерофант могильного зова',

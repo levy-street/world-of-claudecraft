@@ -64,6 +64,8 @@ export interface DelveRunInfo {
   enemyLevel?: number | null;
   /** The elite template this descent's elite floor stages (a preview), or null. */
   eliteMobId: string | null;
+  /** The boss a boss floor stages (a random rift boss), or null off a boss floor. */
+  bossMobId?: string | null;
   /** Planned affixes that have not woken yet (they wake as the descent deepens). */
   affixesPending: number;
   /** The viewer's Candles (spare lives) and their party's. */

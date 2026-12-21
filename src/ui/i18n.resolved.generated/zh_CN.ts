@@ -14949,7 +14949,7 @@ export const zh_CN: EnTranslations = {
       "recover_artifact": "找回葬礼名册",
       "clear_room": "清空房间",
       "shrine": "在路旁神龛前跪拜，然后继续前进",
-      "rest": "休整：在神龛前跪拜，与军需官维伦交易，然后继续前进"
+      "rest": "休整：缔结契约，点亮命烛，然后继续前进"
     },
     "summary": {
       "title": "探秘完成",

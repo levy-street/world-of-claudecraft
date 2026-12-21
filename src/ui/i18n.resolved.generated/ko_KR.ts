@@ -14949,7 +14949,7 @@ export const ko_KR: EnTranslations = {
       "recover_artifact": "매장 명부 회수",
       "clear_room": "방 정리",
       "shrine": "길가 성소에 무릎 꿇은 뒤 계속 나아가세요",
-      "rest": "휴식: 성소에 무릎 꿇고 병참관 바엘렌과 거래한 뒤 계속 나아가세요"
+      "rest": "휴식: 계약을 맺고 양초를 밝힌 뒤 계속 나아가세요"
     },
     "summary": {
       "title": "탐굴 완료",

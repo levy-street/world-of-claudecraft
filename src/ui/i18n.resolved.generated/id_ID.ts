@@ -14949,7 +14949,7 @@ export const id_ID: EnTranslations = {
       "recover_artifact": "Temukan kembali buku catatan pemakaman",
       "clear_room": "Bersihkan ruangan",
       "shrine": "Kneel at the Wayside Shrine, then go on",
-      "rest": "Rest: kneel at the shrine, trade with Quartermaster Vaelen, then go on"
+      "rest": "Rest: seal a Pact and light a Candle, then go on"
     },
     "summary": {
       "title": "Delve Selesai",
