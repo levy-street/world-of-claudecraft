@@ -61,6 +61,9 @@ export class RiftEntryController {
     if (this.portalId === portalId) return;
     this.portalId = portalId;
     this.tier = tier;
+    // Read the Daily and Endless boards fresh for this opening.
+    this.daily.refresh();
+    this.endless.refresh();
     this.render();
     this.deps.element.style.display = 'block';
     this.deps.element.querySelector<HTMLButtonElement>('[data-rift-entry-enter]')?.focus();

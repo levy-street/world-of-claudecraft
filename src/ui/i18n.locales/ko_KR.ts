@@ -25865,6 +25865,15 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.delve.objectiveShrine': '성소에 무릎 꿇으세요.',
   'sim.delve.shrineEmpty': '성소가 당신에게 내어줄 것이 없습니다.',
   'sim.delve.shrineNotOnOffer': '성소에서 제공하는 것이 아닙니다.',
+  'sim.delve.endlessDeeper':
+    '하강은 여기서 끝나지 않습니다. 바닥이 꺼지며 더 깊은 전당으로 이어집니다.',
+  'sim.delve.riftRestFloor':
+    '균열 속의 고요한 쉼터입니다. 쉬고, 거래하고, 준비되면 아래로 내려가세요.',
+  'sim.delve.dailySolo': '일일 하강은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.',
+  'sim.delve.riftDailySolo': '일일 균열은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.',
+  'sim.delve.riftCandlesSpent':
+    '양초를 모두 태웠습니다. 이 균열 하강은 더 이상 당신을 받아들이지 않습니다.',
+  'sim.delve.riftTooFar': '균열에서 너무 멀리 떨어져 있습니다.',
   'sim.delve.shrineUsed': '이미 이 성소에 무릎 꿇었습니다.',
   'sim.delve.votiveNotOnOffer': '제안된 봉헌초가 아닙니다.',
 };

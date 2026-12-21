@@ -1,7 +1,8 @@
 // Today's Daily board as the delve board and the rift portal menu show it: the
 // top runs, deepest first then fastest, and the viewer's own best when it sits
-// below them. One loader per menu fetches each board at most once per refresh
-// window and repaints its menu when the answer lands.
+// below them. One loader per menu fetches each board once per opening of the
+// menu and repaints it when the answer lands; the menu clears it on open, so the
+// loader needs no clock.
 
 import type {
   DescentDailyBoardPage,
@@ -14,7 +15,6 @@ import { formatNumber, t } from '../i18n';
 
 /** Rows the menus show before "your best". */
 export const DESCENT_DAILY_SHOWN = 5;
-const REFRESH_MS = 30_000;
 
 /** A run's clock: m:ss, or h:mm:ss past the hour (the rift tracker's templates). */
 export function descentDailyClock(totalSeconds: number): string {
@@ -77,7 +77,7 @@ export function descentDailyBoardHtml(page: DescentDailyBoardPage | null, viewer
 
 /** Fetches one menu's boards (Daily or Endless) and repaints the menu when an answer lands. */
 export class DescentBoardLoader<T> {
-  private readonly pages = new Map<string, { page: T; at: number }>();
+  private readonly pages = new Map<string, T>();
   private readonly inFlight = new Set<string>();
 
   constructor(
@@ -86,25 +86,30 @@ export class DescentBoardLoader<T> {
     private readonly repaint: () => void,
   ) {}
 
-  /** The cached board (null until the first answer); starts a read when stale. */
+  /** Forget every cached board, so the next read fetches it fresh (the menu calls this on open). */
+  refresh(): void {
+    this.pages.clear();
+  }
+
+  /** The cached board (null until the first answer); starts a read when none is cached. */
   page(board: string, viewer: string): T | null {
     const hit = this.pages.get(board);
-    if ((!hit || Date.now() - hit.at > REFRESH_MS) && !this.inFlight.has(board)) {
+    if (hit === undefined && !this.inFlight.has(board)) {
       this.inFlight.add(board);
       void this.fetchBoard(board, viewer)
         .then((page) => {
-          this.pages.set(board, { page, at: Date.now() });
+          this.pages.set(board, page);
         })
         .catch(() => {
-          // Never retry in a loop: a failed read shows an empty board until the next window.
-          this.pages.set(board, { page: this.empty(board), at: Date.now() });
+          // Never retry in a loop: a failed read shows an empty board until the menu reopens.
+          this.pages.set(board, this.empty(board));
         })
         .finally(() => {
           this.inFlight.delete(board);
           this.repaint();
         });
     }
-    return hit?.page ?? null;
+    return hit ?? null;
   }
 }
 

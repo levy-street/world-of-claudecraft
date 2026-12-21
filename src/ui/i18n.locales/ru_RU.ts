@@ -26324,6 +26324,12 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'sim.delve.objectiveShrine': 'Преклоните колени у святилища.',
   'sim.delve.shrineEmpty': 'Святилищу нечего вам предложить.',
   'sim.delve.shrineNotOnOffer': 'Святилище этого не предлагает.',
+  'sim.delve.endlessDeeper': 'Спуск здесь не кончается. Пол уходит вниз, к ещё более глубоким залам.',
+  'sim.delve.riftRestFloor': 'Тихая лощина в разломе. Отдохните, поторгуйте и спускайтесь, когда будете готовы.',
+  'sim.delve.dailySolo': 'Ежедневный спуск проходится в одиночку. Покиньте группу, чтобы войти.',
+  'sim.delve.riftDailySolo': 'Ежедневный разлом проходится в одиночку. Покиньте группу, чтобы войти.',
+  'sim.delve.riftCandlesSpent': 'Ваши свечи догорели. Этот спуск в разлом больше вас не примет.',
+  'sim.delve.riftTooFar': 'Вы слишком далеко от разлома.',
   'sim.delve.shrineUsed': 'Вы уже преклоняли колени у этого святилища.',
   'sim.delve.votiveNotOnOffer': 'Эта лампада сейчас не предлагается.',
 };

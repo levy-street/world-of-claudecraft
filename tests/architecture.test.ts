@@ -413,6 +413,8 @@ const UI_PURE_CORES = [
   'src/ui/quest_marker_tags.ts',
   'src/ui/hud/delve/delve_map.ts',
   'src/ui/hud/delve/descent_view.ts',
+  // The Daily and Endless board blocks and their per-opening loader (no clock).
+  'src/ui/hud/descent_daily_view.ts',
   'src/ui/hud/rift/rift_map_core.ts',
   'src/ui/hud/battleground/battleground_map_view.ts',
   'src/ui/hud/battleground/battleground_kill_feed_view.ts',
@@ -3272,6 +3274,8 @@ const UI_DOM_MODULES = [
   'src/ui/hud/delve/rite_controller.ts',
   'src/ui/hud/delve/rite_window.ts',
   'src/ui/hud/delve/votive_picker_controller.ts',
+  // The Votive picker's host adapter: the clock and the synthesized sounds it injects.
+  'src/ui/hud/delve/votive_reveal_fx.ts',
   'src/ui/hud/fiesta/fiesta_controller.ts',
   'src/ui/hud/loot/corpse_harvest_window.ts',
   'src/ui/hud/loot/loot_roll_controller.ts',

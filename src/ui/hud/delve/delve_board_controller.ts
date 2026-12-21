@@ -94,6 +94,9 @@ export class DelveBoardController {
       (candidate) => candidate.boardNpcId === npc.templateId,
     );
     if (!delve) return;
+    // Read the Daily and Endless boards fresh for this opening.
+    this.daily.refresh();
+    this.endless.refresh();
     if (this.deps.element.style.display !== 'block') this.trap = this.deps.openFocusTrap();
     this.openNpcId = npcId;
     this.selectedTier = 'normal';

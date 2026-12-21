@@ -24533,6 +24533,12 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'sim.delve.objectiveShrine': '在神龛前跪拜。',
   'sim.delve.shrineEmpty': '神龛没有什么可以给你的。',
   'sim.delve.shrineNotOnOffer': '神龛并未提供此项。',
+  'sim.delve.endlessDeeper': '下探并未在此结束。地面塌陷，通往更深的厅堂。',
+  'sim.delve.riftRestFloor': '裂隙中的一处静谧凹地。休息、交易，准备好后再走下去。',
+  'sim.delve.dailySolo': '每日下探只能单人进行。请离开队伍后再进入。',
+  'sim.delve.riftDailySolo': '每日裂隙只能单人进行。请离开队伍后再进入。',
+  'sim.delve.riftCandlesSpent': '你的命烛已经燃尽。这次裂隙下探不会再接纳你。',
+  'sim.delve.riftTooFar': '你离裂隙太远了。',
   'sim.delve.shrineUsed': '你已经在这座神龛前跪拜过了。',
   'sim.delve.votiveNotOnOffer': '该许愿烛不在可选之列。',
 };
