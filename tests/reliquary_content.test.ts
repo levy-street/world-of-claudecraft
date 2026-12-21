@@ -3246,7 +3246,14 @@ const SOURCE_PENDING_RULING: Readonly<Record<string, readonly string[]>> = {
   // avian_strider left this list when the Rift Watch quartermaster's Champion
   // row gave it a route (content/faction_vendors.ts), and drakemaw_raptor when
   // Balgath's table did (MOUNT_SOURCES hints both).
-  horizons_mounts: ['lanternback_troll', 'referral_tank', 'terrorspark_groundshaker'],
+  // riftbound_boulder: its one source is the secret Endless floor 250 deed
+  // (src/sim/deeds.ts), and naming it here would spoil the secret.
+  horizons_mounts: [
+    'lanternback_troll',
+    'referral_tank',
+    'riftbound_boulder',
+    'terrorspark_groundshaker',
+  ],
   // masterwork:engineering rode here as unearnable (QA ruling 2026-08-07,
   // R1 suppression on the craft's only stats-bearing output) until
   // masterwrought Phase 11o (2026-08-25) shipped copperlens_ocular, a
@@ -4379,9 +4386,11 @@ describe('Reliquary source hint coverage', () => {
     // 11o's stats-bearing ocular un-pended it; see the pending-table comment.
     // drakemaw_raptor left it when the Mirefen world boss took its reins.)
     expect(Object.keys(SOURCE_PENDING_RULING)).toEqual(['horizons_mounts']);
+    // (riftbound_boulder joined: a secret deed is its one door, deliberately unnamed.)
     expect(SOURCE_PENDING_RULING.horizons_mounts).toEqual([
       'lanternback_troll',
       'referral_tank',
+      'riftbound_boulder',
       'terrorspark_groundshaker',
     ]);
     // All are still live catalog slots, so the exclusion cannot outlive them.

@@ -409,7 +409,7 @@ export const BASE_ITEMS: Record<string, ItemDef> = {
     noVendorSell: true,
     sellValue: 0,
   },
-  // Collectible mount: Rift S clears and the secret Endless floor 250 deed.
+  // Collectible mount: the secret Endless floor 250 deed is its one source.
   // Owning the reins IS owning the mount, and it stays valid from the bank.
   reins_riftbound_boulder: {
     id: 'reins_riftbound_boulder',
