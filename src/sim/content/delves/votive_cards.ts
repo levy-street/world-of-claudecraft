@@ -144,7 +144,16 @@ export interface DelveVotiveEffect {
   global?: GlobalModEffect;
 }
 
-export type DescentUnlockId = 'kindling' | 'first_light' | 'candlewatch' | 'hallowed_ground';
+export type DescentUnlockId =
+  | 'kindling'
+  | 'first_light'
+  | 'candlewatch'
+  | 'hallowed_ground'
+  // Endless milestones (ENDLESS_MILESTONES): earned by the milestone deeds.
+  | 'deep_25'
+  | 'deep_50'
+  | 'deep_75'
+  | 'deep_100';
 
 export interface DelveVotiveDef {
   id: string;
@@ -1080,6 +1089,99 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     special: { pressureSeal: 0.25 },
     endlessOnly: true,
   },
+  // Endless milestone Pacts: Endless only, two per milestone deed (ENDLESS_MILESTONES).
+  vot_long_exhale: {
+    id: 'vot_long_exhale',
+    name: 'Long Exhale',
+    description: 'Clearing a fight floor restores 30% of your maximum health and mana.',
+    tier: 'b',
+    vow: 'grace',
+    effect: {},
+    special: { floorHealPct: 0.3 },
+    requires: 'deep_25',
+    endlessOnly: true,
+  },
+  vot_abyssal_hide: {
+    id: 'vot_abyssal_hide',
+    name: 'Abyssal Hide',
+    description: 'Each floor you clear grants 1.5% maximum health for the rest of the run.',
+    tier: 'b',
+    vow: 'ward',
+    effect: {},
+    special: { perFloorHp: 0.015 },
+    requires: 'deep_25',
+    endlessOnly: true,
+  },
+  vot_pressure_diver: {
+    id: 'vot_pressure_diver',
+    name: 'Pressure Diver',
+    description: 'Deal 8% more damage for each stack of Abyssal Pressure on the floor.',
+    tier: 'a',
+    vow: 'ember',
+    effect: {},
+    special: { pressurePct: 0.08 },
+    requires: 'deep_50',
+    endlessOnly: true,
+  },
+  vot_lantern_hoard: {
+    id: 'vot_lantern_hoard',
+    name: 'Lantern Hoard',
+    description: 'Gain 3 Luck.',
+    tier: 'a',
+    vow: 'fortune',
+    effect: {},
+    special: { luck: 3 },
+    requires: 'deep_50',
+    endlessOnly: true,
+  },
+  vot_drowned_crown: {
+    id: 'vot_drowned_crown',
+    name: 'Drowned Crown',
+    description:
+      'Deal 12% more damage for each stack of Abyssal Pressure on the floor. With any Pressure, enemies you kill explode for 15% of their maximum health per stack to enemies within 6 yards.',
+    tier: 's',
+    vow: 'ember',
+    effect: {},
+    special: { pressurePct: 0.12, pressureExplodePct: 0.15 },
+    requires: 'deep_75',
+    endlessOnly: true,
+  },
+  vot_deepward_shell: {
+    id: 'vot_deepward_shell',
+    name: 'Deepward Shell',
+    description:
+      'Each floor starts with a shield that absorbs 3% of your maximum health for every floor cleared this descent.',
+    tier: 's',
+    vow: 'ward',
+    effect: {},
+    special: { perFloorShield: 0.03 },
+    requires: 'deep_75',
+    endlessOnly: true,
+  },
+  vot_riftheart: {
+    id: 'vot_riftheart',
+    name: 'Riftheart',
+    description:
+      'Deal 3% more damage for every floor cleared this descent, Endless floors included.',
+    tier: 's',
+    vow: 'ember',
+    effect: {},
+    special: { perFloorPct: 0.03 },
+    requires: 'deep_100',
+    endlessOnly: true,
+  },
+  vot_last_lantern: {
+    id: 'vot_last_lantern',
+    name: 'Last Lantern',
+    description:
+      'Gain a Candle now. Clearing a fight floor restores 25% of your maximum health and mana.',
+    tier: 's',
+    vow: 'grace',
+    effect: {},
+    special: { candles: 1, floorHealPct: 0.25 },
+    requires: 'deep_100',
+    endlessOnly: true,
+  },
   vot_stoneset: {
     id: 'vot_stoneset',
     name: 'Stoneset',
@@ -1266,7 +1368,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_shrine_blessing: {
     id: 'vot_shrine_blessing',
     name: 'Shrine Blessing',
-    description: 'Resting at the shrine also gives you a B tier Pact offer.',
+    description: 'Each rest floor also gives you a B tier Pact offer.',
     tier: 'b',
     vow: 'grace',
     effect: {},
@@ -1404,7 +1506,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_wishing_well: {
     id: 'vot_wishing_well',
     name: 'Wishing Well',
-    description: 'Resting at the shrine gives you 2 Luck.',
+    description: 'Each rest floor gives you 2 Luck.',
     tier: 'b',
     vow: 'fortune',
     effect: {},

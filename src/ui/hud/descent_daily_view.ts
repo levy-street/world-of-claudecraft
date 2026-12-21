@@ -4,6 +4,7 @@
 // menu and repaints it when the answer lands; the menu clears it on open, so the
 // loader needs no clock.
 
+import { ENDLESS_MILESTONES } from '../../sim/content/delves/escalation';
 import type {
   DescentDailyBoardPage,
   DescentDailyEntry,
@@ -146,6 +147,21 @@ export function endlessBoardLoader(
 }
 
 /** The all-time Endless board block: top runs by last floor completed. */
+/** The Endless milestone a depth has passed (25, 50, 75, 100), for the board's
+ *  badge; 0 below the first. */
+export function endlessBadgeDepth(depth: number): number {
+  let at = 0;
+  for (const m of ENDLESS_MILESTONES) if (depth >= m.depth) at = m.depth;
+  return at;
+}
+
+function endlessBadgeHtml(depth: number): string {
+  const at = endlessBadgeDepth(depth);
+  if (at === 0) return '';
+  const label = t('hudChrome.endless.badge', { depth: formatNumber(at) });
+  return `<span class="descent-depth-badge" data-depth="${at}" title="${esc(label)}" aria-label="${esc(label)}"></span>`;
+}
+
 export function descentEndlessBoardHtml(
   page: DescentEndlessBoardPage | null,
   viewer: string,
@@ -167,7 +183,7 @@ export function descentEndlessBoardHtml(
       (entry) =>
         `<li class="descent-daily-row${entry.name.toLowerCase() === me ? ' self' : ''}">` +
         `<span class="descent-daily-rank">${esc(formatNumber(entry.rank))}</span>` +
-        `<span class="descent-daily-name">${esc(entry.name)}</span>` +
+        `<span class="descent-daily-name">${endlessBadgeHtml(entry.depth)}${esc(entry.name)}</span>` +
         `<span class="descent-daily-result">${esc(floor(entry.depth))}</span></li>`,
     )
     .join('');

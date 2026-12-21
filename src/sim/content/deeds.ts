@@ -4192,13 +4192,41 @@ export const DEEDS: Record<string, DeedDef> = {
   // Endless (src/sim/endless_descent.ts): clear floor 100 of an Endless descent.
   // Granted from the Endless board record (delves/descent.ts); the same call hands
   // over the Riftbound Boulder's reins (src/sim/deeds.ts onDescentEndlessDepthForDeeds).
+  dlv_endless_25: {
+    id: 'dlv_endless_25',
+    name: 'Into the Deep',
+    desc: 'Clear floor 25 of an Endless descent. Every descent after: one more Pact ban, and two new Endless Pacts.',
+    category: 'delve',
+    renown: 5,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'Deepdelver' },
+  },
+  dlv_endless_50: {
+    id: 'dlv_endless_50',
+    name: 'Below the Below',
+    desc: 'Clear floor 50 of an Endless descent. Every descent after: one more Rekindle, and two new Endless Pacts.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'the Unfathomed' },
+  },
+  dlv_endless_75: {
+    id: 'dlv_endless_75',
+    name: 'No Light Remains',
+    desc: 'Clear floor 75 of an Endless descent. Every descent after: start with a second Candle, and two new Endless Pacts.',
+    category: 'delve',
+    renown: 25,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'Abyssbound' },
+  },
   dlv_endless_hundred: {
     id: 'dlv_endless_hundred',
     name: 'Riftbound',
-    desc: 'Clear floor 100 of an Endless descent. Reward: the Riftbound Boulder mount.',
+    desc: 'Clear floor 100 of an Endless descent. Reward: the Riftbound Boulder mount and nameplate border. Every descent after: a four-card first Pact offer, and two new Endless Pacts.',
     category: 'delve',
     renown: 50,
     trigger: { kind: 'manual' },
+    reward: { kind: 'border', slug: 'riftbound' },
   },
 };
 

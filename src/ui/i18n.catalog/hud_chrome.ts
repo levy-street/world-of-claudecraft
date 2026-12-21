@@ -2190,6 +2190,8 @@ export const hudChromeStrings = {
     summary:
       'Clear the last floor and you may go Endless. The deepest floor reached stands on the all-time board. Endless floors drop no loot, gold or experience.',
     boardTitle: 'Endless board (all time)',
+    // {depth}: the Endless milestone this player has passed (25, 50, 75 or 100).
+    badge: 'Reached floor {depth} in Endless',
     empty: 'No one has gone Endless here yet.',
     // {depth} is the last floor completed, counting the descent's own floors.
     floor: 'Floor {depth}',

@@ -5915,6 +5915,9 @@ export const DEED_ART_PENDING: ReadonlySet<string> = new Set([
   'dlv_omen_finish',
   'dlv_heroic_unscathed',
   'dlv_descent_ladder',
+  'dlv_endless_25',
+  'dlv_endless_50',
+  'dlv_endless_75',
   'dlv_endless_hundred',
 ]);
 /** Static URL of a deed crest's painted art, or null when the crest id has no committed image. */

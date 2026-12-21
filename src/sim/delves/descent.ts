@@ -15,6 +15,7 @@ import {
   DESCENT_FLOOR_CYCLE,
   DESCENT_RANK_TUNING,
   DESCENT_TUNING,
+  ENDLESS_MILESTONES,
   STANDARD_DELVE_CANDLES,
 } from '../content/delves/escalation';
 import {
@@ -136,6 +137,14 @@ export function stageDelveFloors(run: DelveRun, moduleIds: readonly string[]): v
 // ----- unlocks ---------------------------------------------------------------
 
 export function delveUnlocksForMeta(meta: PlayerMeta): DescentUnlockId[] {
+  const out = ladderUnlocksForMeta(meta);
+  // The Endless milestones ride on their deeds.
+  for (const m of ENDLESS_MILESTONES) if (meta.deedsEarned?.has(m.deedId)) out.push(m.unlock);
+  return out;
+}
+
+/** The descent ladder's rungs alone (DESCENT_UNLOCKS), without the milestones. */
+function ladderUnlocksForMeta(meta: PlayerMeta): DescentUnlockId[] {
   return descentUnlocksFor({ delveDeepest: meta.delveDeepest, delveClears: meta.delveClears });
 }
 
@@ -145,7 +154,7 @@ function announceNewUnlocks(
   meta: PlayerMeta,
   before: readonly DescentUnlockId[],
 ): void {
-  const now = delveUnlocksForMeta(meta);
+  const now = ladderUnlocksForMeta(meta);
   for (const id of now) {
     if (!before.includes(id)) ctx.emit({ type: 'delveUnlock', unlockId: id, pid: meta.entityId });
   }
@@ -186,7 +195,12 @@ export function newBoonState(
     votives: [],
     omen: null,
     offers: [],
-    rerolls: unlocks.includes('kindling') ? DESCENT_TUNING.rerollsWhenUnlocked : 0,
+    rerolls:
+      (unlocks.includes('kindling') ? DESCENT_TUNING.rerollsWhenUnlocked : 0) +
+      (unlocks.includes('deep_50') ? 1 : 0),
+    // Endless milestones: Into the Deep's extra ban, Riftbound's four-card first offer.
+    ...(unlocks.includes('deep_25') ? { extraBans: 1 } : {}),
+    ...(unlocks.includes('deep_100') ? { firstOfferCards: 4 } : {}),
     draws: 0,
     resonance: [],
     shrine: null,
@@ -229,7 +243,8 @@ export function joinDelveDescent(ctx: SimContext, run: DelveRun, pid: number): v
     b = newBoonState(run, unlocks);
     run.boons[pid] = b;
     if (!run.memberOrder.includes(pid)) run.memberOrder.push(pid);
-    run.candles[pid] ??= DESCENT_TUNING.startingCandles;
+    // No Light Remains (Endless 75): a second starting Candle.
+    run.candles[pid] ??= DESCENT_TUNING.startingCandles + (unlocks.includes('deep_75') ? 1 : 0);
     if (run.floorIndex === 0 && unlocks.includes('candlewatch')) {
       queueVotiveOffer(ctx, run, pid, 0);
     }
@@ -329,6 +344,8 @@ function drawInput(
   let cards = VOTIVE_RARITY.cards + Math.round(sp.extraCards ?? 0);
   if (sp.snakeEyes && luck >= VOTIVE_RARITY.snakeEyesLuck) cards += Math.round(sp.snakeEyes);
   if ((b.smallOffers ?? 0) > 0) cards = 2;
+  // Riftbound (Endless 100): the run's first offer shows four cards.
+  if (b.draws === 0 && b.firstOfferCards) cards = Math.max(cards, b.firstOfferCards);
   return {
     seed: votiveDrawSeed(run.seed, delveMemberSlot(run, pid), b.draws),
     cls: meta.cls,
@@ -489,7 +506,7 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
 
 /** Votive bans the player has left this run. */
 export function delveBansLeft(b: DelveBoonState | undefined): number {
-  return Math.max(0, DESCENT_TUNING.bansPerRun - (b?.banned?.length ?? 0));
+  return Math.max(0, DESCENT_TUNING.bansPerRun + (b?.extraBans ?? 0) - (b?.banned?.length ?? 0));
 }
 
 /** Ban one card of the front offer: it leaves the pool for the rest of the run
@@ -795,6 +812,16 @@ export function grantRestFloorRewards(ctx: SimContext, run: DelveRun, pid: numbe
   grantCandles(run, pid, 1);
   const e = ctx.entities.get(pid);
   if (e && !e.dead) restorePct(e, 1);
+  const b = run.boons[pid];
+  if (b.special.restLuck) {
+    b.luckEarned = (b.luckEarned ?? 0) + Math.round(b.special.restLuck);
+    b.rev += 1;
+    const meta = ctx.players.get(pid);
+    if (meta) refreshDelveStats(ctx, meta);
+  }
+  for (let i = 0; i < Math.round(b.special.restOffer ?? 0); i++) {
+    queueVotiveOffer(ctx, run, pid, run.floorIndex, 'b');
+  }
   ctx.emit({
     type: 'log',
     text:

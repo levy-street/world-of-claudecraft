@@ -50,6 +50,29 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* Endless milestone badge: bronze 25, silver 50, gold 75, rift violet 100. */
+  .descent-depth-badge {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    transform: rotate(45deg);
+    border: 1px solid #1a1410;
+    vertical-align: 1px;
+  }
+  .descent-depth-badge[data-depth="25"] {
+    background: #b4793f;
+  }
+  .descent-depth-badge[data-depth="50"] {
+    background: #c3ccd6;
+  }
+  .descent-depth-badge[data-depth="75"] {
+    background: #e8b93a;
+  }
+  .descent-depth-badge[data-depth="100"] {
+    background: #9a6cf0;
+    box-shadow: 0 0 4px #d3c0ff;
+  }
   .descent-daily-you {
     margin-top: 4px;
     color: var(--gold);

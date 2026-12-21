@@ -6597,11 +6597,36 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": false
   },
   {
+    "id": "dlv_endless_25",
+    "name": "Into the Deep",
+    "category": "delve",
+    "renown": 5,
+    "feat": false,
+    "rewardTitle": "Deepdelver"
+  },
+  {
+    "id": "dlv_endless_50",
+    "name": "Below the Below",
+    "category": "delve",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "the Unfathomed"
+  },
+  {
+    "id": "dlv_endless_75",
+    "name": "No Light Remains",
+    "category": "delve",
+    "renown": 25,
+    "feat": false,
+    "rewardTitle": "Abyssbound"
+  },
+  {
     "id": "dlv_endless_hundred",
     "name": "Riftbound",
     "category": "delve",
     "renown": 50,
-    "feat": false
+    "feat": false,
+    "rewardBorder": true
   }
 ];
 

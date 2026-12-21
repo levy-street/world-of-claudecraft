@@ -13832,6 +13832,10 @@ export interface DelveVotiveOffer {
  * the run, so the stat pass can read it without a run lookup. In-memory only:
  * nothing here is ever saved. */
 export interface DelveBoonState {
+  /** Pact bans on top of DESCENT_TUNING.bansPerRun (Into the Deep). */
+  extraBans?: number;
+  /** Cards the run's first offer shows (Riftbound); absent: the usual count. */
+  firstOfferCards?: number;
   /** Abyssal Pressure (endless_descent.ts): the share of Votive healing and leech
    * taken away on the current endless floor. */
   pressureCut?: number;

@@ -30,6 +30,7 @@ import { recordAccountDeed, selfEarner } from './account_ledger';
 import { grantBuddy } from './buddies';
 import { BUDDY_DEED_REWARDS } from './content/buddy_sources';
 import { DEED_ORDER, DEEDS, DEEDS_ERA } from './content/deeds';
+import { ENDLESS_MILESTONES } from './content/delves/escalation';
 import { FARM_CROP_IDS } from './content/farm_crops';
 import { GOURDLIGHT_THATCHGRIN_MARK } from './content/gourdlight_eve_deeds';
 import { THATCHGRIN_ID } from './content/gourdlight_eve_scarecrow';
@@ -2216,6 +2217,9 @@ export function onDescentEndlessDepthForDeeds(
   meta: PlayerMeta,
   depth: number,
 ): void {
+  for (const m of ENDLESS_MILESTONES) {
+    if (depth >= m.depth && m.depth < ENDLESS_BOULDER_DEPTH) grantDeed(ctx, meta, m.deedId);
+  }
   if (depth < ENDLESS_BOULDER_DEPTH) return;
   if (!grantDeed(ctx, meta, 'dlv_endless_hundred')) return;
   if (!ITEMS[ENDLESS_BOULDER_REINS]) return;

@@ -2296,6 +2296,7 @@ export const ko_KR: EnTranslations = {
       "decline": "이번엔 그만",
       "summary": "마지막 층을 공략하면 무한 모드에 도전할 수 있습니다. 도달한 가장 깊은 층이 역대 순위표에 남습니다. 무한 층에서는 전리품, 골드, 경험치를 얻을 수 없습니다.",
       "boardTitle": "무한 순위표 (역대)",
+      "badge": "Reached floor {depth} in Endless",
       "empty": "아직 이곳에서 무한 모드에 도전한 사람이 없습니다.",
       "floor": "{depth}층",
       "trackerPressure": "심연의 압박: {stacks}",
@@ -15599,6 +15600,38 @@ export const ko_KR: EnTranslations = {
           "name": "Pressure Seal",
           "desc": "Abyssal Pressure's extra enemy damage is 25% weaker against you."
         },
+        "vot_long_exhale": {
+          "name": "Long Exhale",
+          "desc": "Clearing a fight floor restores 30% of your maximum health and mana."
+        },
+        "vot_abyssal_hide": {
+          "name": "Abyssal Hide",
+          "desc": "Each floor you clear grants 1.5% maximum health for the rest of the run."
+        },
+        "vot_pressure_diver": {
+          "name": "Pressure Diver",
+          "desc": "Deal 8% more damage for each stack of Abyssal Pressure on the floor."
+        },
+        "vot_lantern_hoard": {
+          "name": "Lantern Hoard",
+          "desc": "Gain 3 Luck."
+        },
+        "vot_drowned_crown": {
+          "name": "Drowned Crown",
+          "desc": "Deal 12% more damage for each stack of Abyssal Pressure on the floor. With any Pressure, enemies you kill explode for 15% of their maximum health per stack to enemies within 6 yards."
+        },
+        "vot_deepward_shell": {
+          "name": "Deepward Shell",
+          "desc": "Each floor starts with a shield that absorbs 3% of your maximum health for every floor cleared this descent."
+        },
+        "vot_riftheart": {
+          "name": "Riftheart",
+          "desc": "Deal 3% more damage for every floor cleared this descent, Endless floors included."
+        },
+        "vot_last_lantern": {
+          "name": "Last Lantern",
+          "desc": "Gain a Candle now. Clearing a fight floor restores 25% of your maximum health and mana."
+        },
         "vot_stoneset": {
           "name": "Stoneset",
           "desc": "Gain 12% armor and 6% maximum health."
@@ -15681,7 +15714,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
-          "desc": "Resting at the shrine also gives you a B tier Pact offer."
+          "desc": "Each rest floor also gives you a B tier Pact offer."
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
@@ -15741,7 +15774,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_wishing_well": {
           "name": "Wishing Well",
-          "desc": "Resting at the shrine gives you 2 Luck."
+          "desc": "Each rest floor gives you 2 Luck."
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
