@@ -99,7 +99,10 @@ export function syncRiftDescentAffixes(ctx: SimContext, inst: RiftInstance): voi
   const plan = riftDescentAffixPlan(inst.seed);
   const want = Math.min(plan.length, riftDescentAffixCountForFloor(inst.floorIndex));
   while (inst.affixes.length < want) {
-    const id = plan[inst.affixes.length];
+    // The seed changes on a rest floor and every Endless lap, which reshuffles the
+    // plan: take the first affix not already awake, never the same one twice.
+    const id = plan.find((affix) => !inst.affixes.includes(affix));
+    if (!id) break;
     inst.affixes.push(id);
     const def = RIFT_DESCENT_AFFIXES[id];
     if (inst.affixes.length === 1 || !def) continue; // the first is told on entry
