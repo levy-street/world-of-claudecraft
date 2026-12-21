@@ -1,8 +1,8 @@
 {
   "format": "woc-sfx-runtime-pack",
   "version": 1,
-  "bundleId": "6ae5c59e328b2f09bfe4c434d28d84f20eccbb806d5263fa45766d2f5b2da3b9",
-  "catalogHash": "f99bd919389d3f6da682ca4e7abcf80c9b7502f1948dea464c76f429f0602863",
+  "bundleId": "a7988c924aeed659a9355cc3080c85be7f3b5d166b9c3bff34599988a3a73c95",
+  "catalogHash": "9e7c72ce32bcf2b5b4709ee72c4cb0a8a59dc010eb160ed1e26607335a420322",
   "clips": {
     "amb_birds": {
       "variants": [
@@ -4463,6 +4463,18 @@
           "url": "/audio/sfx/mount_loop_rickshaw_mount.mp3?v=90fafb2c1bb7",
           "bytes": 187497,
           "sha256": "90fafb2c1bb702068d31a596b5e2758605c089f4c2c0b95547eb5e520f824f00"
+        }
+      ],
+      "gain": 1,
+      "playbackRate": 1
+    },
+    "mount_loop_riftbound_boulder": {
+      "variants": [
+        {
+          "id": "main",
+          "url": "/audio/sfx/mount_loop_riftbound_boulder.mp3?v=f4f1a33d22df",
+          "bytes": 145493,
+          "sha256": "f4f1a33d22df5e3a9c7dfad537ef15d56700c195a1a920046ffb019490ce161f"
         }
       ],
       "gain": 1,

@@ -44,6 +44,7 @@ const EVICTABLE_KEYS = [
   'mount_land_mech_bird',
   'mount_land_rallycart_rxt',
   'mount_loop_rickshaw_mount',
+  'mount_loop_riftbound_boulder',
   'mount_neigh_lantern_hall_destrier',
   'mount_run_aether_hover_cycle',
   'mount_run_avian_strider',

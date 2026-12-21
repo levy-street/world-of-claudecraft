@@ -326,6 +326,14 @@ export const SFX = [
     loop: true,
   },
   {
+    // The Riftbound Boulder's rolling bed: a seamless 6s loop cut from rift_boulder_roll
+    // (the rolling-lane hazard), played through the same loop()/unloop() path as the
+    // rickshaw, so the stone grinds continuously while it rolls instead of in strides.
+    key: 'mount_loop_riftbound_boulder',
+    custom: true,
+    loop: true,
+  },
+  {
     // The Bonebound Rickshaw's summon call, fired once when the summon channel
     // completes and the mount appears. Never on dismount, and never for a rider
     // already mounted when they come into view. Silent for any mount without an

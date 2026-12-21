@@ -391,10 +391,10 @@ export const MOUNT_VISUAL_SPECS: Record<MountKey, MountVisualSpec> = {
   // the subtle hover engages only under thrust, while the rider rests directly
   // on the authored cushion when parked.
 
-  // Rolls instead of walking; the rider stands on the crown (seat 1.6 = 2 * radius).
-  riftbound_boulder: spec('mount_riftbound_boulder', 1.6, false, undefined, 0, null, [], null, {
+  // Rolls instead of walking; the rider stands on the crown (seat 1.92 = 2 * radius).
+  riftbound_boulder: spec('mount_riftbound_boulder', 1.92, false, undefined, 0, null, [], null, {
     ridePose: 'tread',
-    rollRadius: 0.8,
+    rollRadius: 0.96,
   }),
   terrorspark_groundshaker: spec('mount_terrorspark_groundshaker', 2.38, true, undefined, -0.3),
   referral_tank: spec('mount_terrorspark_groundshaker', 2.38, true, undefined, -0.3),
