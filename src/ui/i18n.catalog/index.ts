@@ -1703,7 +1703,6 @@ export const en = {
       abandonConfirm: 'Abandon',
       abandonCancel: 'Keep Going',
       pickTitle: 'Light a Votive',
-      pickLuck: 'Luck {luck}. Best card in this offer: tier {tier}.',
       // On a face-up Votive that fits the build (descent_view.ts votiveSynergyLines).
       // {held} is how many copies the player holds and {count} the total with this
       // one; the stat lines after synergyStack are what all the copies give together.

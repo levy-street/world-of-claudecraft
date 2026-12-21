@@ -337,10 +337,8 @@ export function descentPickerView(
   return {
     kind: 'votive',
     title: t('delveUi.descent.pickTitle'),
-    subtitle: t('delveUi.descent.pickLuck', {
-      luck: num(run.luck ?? 1),
-      tier: votiveTierLabel(offer.tier),
-    }),
+    // Luck only: naming the offer's best tier here would spoil the face-down reveal.
+    subtitle: descentLuckLine(run.luck ?? 1),
     cards: offer.choices.map((id) => votiveCardView(id, held.filter((h) => h === id).length, live)),
     pending:
       run.offersPending > 0
