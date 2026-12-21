@@ -64,6 +64,55 @@
     flex: 1;
     min-height: 36px;
   }
+  /* ---------- Rift Descent detail (hud/rift/rift_descent_detail.ts) ---------- */
+  /* Opened from the compact Rift Descent tracker button: every line the old strip
+     packed into hover tips, spelled out and scrollable. */
+  #rift-descent-detail {
+    width: 360px;
+    --window-pad: 14px;
+  }
+  #rift-descent-detail .rdd-body {
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  #rift-descent-detail .rdd-section {
+    margin: 0 0 10px;
+    padding: 6px 8px;
+    border-radius: var(--radius-xs);
+    background: color-mix(in srgb, var(--color-keyline) 40%, transparent);
+  }
+  #rift-descent-detail .rdd-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 2px;
+    color: var(--gold);
+    font-size: 13px;
+  }
+  #rift-descent-detail .rdd-note {
+    margin-top: 2px;
+  }
+  #rift-descent-detail .rdd-entry {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--gold) 15%, transparent);
+  }
+  #rift-descent-detail .rdd-name {
+    font-weight: 600;
+  }
+  #rift-descent-detail .rdd-name.dt-resonance {
+    color: var(--color-quality-legendary);
+  }
+  #rift-descent-detail .rdd-live {
+    color: var(--color-text-success);
+  }
+  #rift-descent-detail .dt-votive-dmg {
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
   /* Today's Daily board (hud/descent_daily_view.ts), on the delve board and the rift menu. */
   .descent-daily-board {
     margin-top: 6px;

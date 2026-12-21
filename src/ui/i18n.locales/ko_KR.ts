@@ -7943,6 +7943,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftTracker.clockMs': '{minutes}:{seconds}',
   'hudChrome.riftTracker.clockHms': '{hours}:{minutes}:{seconds}',
   'hudChrome.riftTracker.descentTitle': '균열 하강',
+  'hudChrome.riftTracker.details': '상세',
+  'hudChrome.riftTracker.detailsOpen': '이 균열 하강의 모든 정보 보기',
+  'hudChrome.riftTracker.votivesDetail':
+    '층을 정리할 때마다 고르는 강화 효과. 이번 하강이 끝날 때까지 유지된다.',
   'hudChrome.riftTracker.votives': '밝힌 봉헌초: {count}',
   'hudChrome.riftTracker.affixes': '깨어남: {list}',
   'hudChrome.riftTracker.affix.rd_bolstered': '강화',

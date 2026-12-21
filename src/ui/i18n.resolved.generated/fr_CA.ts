@@ -2279,6 +2279,8 @@ export const fr_CA: EnTranslations = {
       "clockMs": "{minutes}:{seconds}",
       "clockHms": "{hours}:{minutes}:{seconds}",
       "descentTitle": "Rift Descent",
+      "details": "Details",
+      "detailsOpen": "Show everything about this Rift Descent",
       "votives": "Votives lit: {count}",
       "affixes": "Awake: {list}",
       "affix": {
@@ -2293,6 +2295,7 @@ export const fr_CA: EnTranslations = {
       "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
       "votivesTipTitle": "Votives",
       "votivesTip": "Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.",
+      "votivesDetail": "Boons you choose after each cleared floor. They last until this descent ends.",
       "awakeTipTitle": "Awake affixes",
       "awakeTip": "Affixes make this descent's enemies stronger. One is awake from the start, another wakes every 2 floors, up to 3.",
       "affixTip": {
@@ -15020,7 +15023,6 @@ export const fr_CA: EnTranslations = {
       "abandonConfirm": "Abandon",
       "abandonCancel": "Keep Going",
       "pickTitle": "Light a Votive",
-      "pickLuck": "Luck {luck}. Best card in this offer: tier {tier}.",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",

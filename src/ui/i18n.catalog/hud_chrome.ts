@@ -2165,6 +2165,9 @@ export const hudChromeStrings = {
     // A Rift Descent (a rift of the party's own, no race): its title, Votive count and
     // awake affixes. The Candles line reuses delveUi.descent.candles.
     descentTitle: 'Rift Descent',
+    // The compact Rift Descent tracker button: its cue, and the label a screen reader speaks.
+    details: 'Details',
+    detailsOpen: 'Show everything about this Rift Descent',
     votives: 'Votives lit: {count}',
     // {list} is a comma-joined list of the affix names below.
     affixes: 'Awake: {list}',
@@ -2184,6 +2187,8 @@ export const hudChromeStrings = {
     votivesTipTitle: 'Votives',
     votivesTip:
       'Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.',
+    // The same note in the Rift Descent detail window, which lists every Votive in full.
+    votivesDetail: 'Boons you choose after each cleared floor. They last until this descent ends.',
     awakeTipTitle: 'Awake affixes',
     awakeTip:
       "Affixes make this descent's enemies stronger. One is awake from the start, another wakes every 2 floors, up to 3.",

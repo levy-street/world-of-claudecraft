@@ -7986,6 +7986,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftTracker.clockMs': '{minutes}:{seconds}',
   'hudChrome.riftTracker.clockHms': '{hours}:{minutes}:{seconds}',
   'hudChrome.riftTracker.descentTitle': 'リフト降下',
+  'hudChrome.riftTracker.details': '詳細',
+  'hudChrome.riftTracker.detailsOpen': 'このリフト降下のすべてを表示',
+  'hudChrome.riftTracker.votivesDetail':
+    'フロアを踏破するたびに選ぶ恩恵。この降下が終わるまで続く。',
   'hudChrome.riftTracker.votives': '灯した奉灯：{count}',
   'hudChrome.riftTracker.affixes': '覚醒中：{list}',
   'hudChrome.riftTracker.affix.rd_bolstered': '強靭',

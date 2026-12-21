@@ -4817,6 +4817,7 @@
   body.mobile-touch #card-duel-window,
   body.mobile-touch #delve-board,
   body.mobile-touch #rift-entry,
+  body.mobile-touch #rift-descent-detail,
   body.mobile-touch #leaderboard-window,
   body.mobile-touch #world-quest-leaderboard-window,
   body.mobile-touch #guild-board-window,
@@ -10388,6 +10389,22 @@
      pointer tooltip (the path's own label carries the same facts), so they step
      out of the touch layer. The Votive picker seats and scrolls like the Fiesta
      offer below. */
+  /* The Rift Descent button (rift_floor_tracker_controller.ts) keeps to two short
+     lines on a phone, title and floor, so it stays clear of the right-hand action
+     buttons; the stats and the Details cue are in the window it opens. */
+  body.mobile-touch #rift-tracker .rt-descent-stats,
+  body.mobile-touch #rift-tracker .rt-descent-more {
+    display: none;
+  }
+  body.mobile-touch #rift-tracker .rt-descent-btn {
+    min-height: 40px;
+  }
+  body.mobile-touch #rift-tracker .rt-descent-btn .rt-header {
+    white-space: nowrap;
+  }
+  body.mobile-touch #rift-tracker .rt-descent-btn .rt-header::after {
+    content: "\203A";
+  }
   body.mobile-touch #delve-tracker .dt-abandon,
   body.mobile-touch #delve-tracker .dt-boon,
   body.mobile-touch #rift-tracker .dt-boon,

@@ -2279,6 +2279,8 @@ export const ko_KR: EnTranslations = {
       "clockMs": "{minutes}:{seconds}",
       "clockHms": "{hours}:{minutes}:{seconds}",
       "descentTitle": "균열 하강",
+      "details": "상세",
+      "detailsOpen": "이 균열 하강의 모든 정보 보기",
       "votives": "밝힌 봉헌초: {count}",
       "affixes": "깨어남: {list}",
       "affix": {
@@ -2293,6 +2295,7 @@ export const ko_KR: EnTranslations = {
       "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
       "votivesTipTitle": "Votives",
       "votivesTip": "Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.",
+      "votivesDetail": "층을 정리할 때마다 고르는 강화 효과. 이번 하강이 끝날 때까지 유지된다.",
       "awakeTipTitle": "Awake affixes",
       "awakeTip": "Affixes make this descent's enemies stronger. One is awake from the start, another wakes every 2 floors, up to 3.",
       "affixTip": {
@@ -15020,7 +15023,6 @@ export const ko_KR: EnTranslations = {
       "abandonConfirm": "포기",
       "abandonCancel": "계속 진행",
       "pickTitle": "봉헌초 밝히기",
-      "pickLuck": "Luck {luck}. Best card in this offer: tier {tier}.",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",

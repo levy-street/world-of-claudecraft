@@ -557,8 +557,10 @@ const MONOLITHS: MonolithRow[] = [
     // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve event router
     // (src/ui/hud/delve/delve_event_router.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
     // Later descent commits (rift mode choice, Endless, tracker Votives, exit prompt, Votive
-    // reveal and bans) wired their HUD hooks here; 17674 by wc -l, still under the release/v0.46.0 pin of 17736. Exact count.
-    ceiling: 17674,
+    // reveal and bans) wired their HUD hooks here; 17674 by wc -l, still under the release/v0.46.0 pin of 17736.
+    // LOWERED 17674 -> 17673: the Rift Descent tracker dropped its tooltip hook (details
+    // moved to hud/rift/rift_descent_detail.ts). wc -l, exact count.
+    ceiling: 17673,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {

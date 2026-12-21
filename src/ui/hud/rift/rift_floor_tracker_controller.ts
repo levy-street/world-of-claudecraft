@@ -7,32 +7,24 @@
 
 import type { IWorld } from '../../../world_api';
 import { esc } from '../../esc';
-import { formatNumber, type TranslationKey, t } from '../../i18n';
+import { formatNumber, t } from '../../i18n';
+import { descentLiveState, descentLuckLine, heldVotivesView } from '../delve/descent_view';
+import { votiveTally } from '../delve/votive_tally';
 import {
-  abyssalPressureTip,
-  type DescentTrackerView,
-  descentLiveState,
-  descentLuckLine,
-  heldVotivesView,
-  VOW_CATEGORY,
-  votiveOddsLine,
-} from '../delve/descent_view';
-import { paintVotiveTally, votiveDamageTipLine, votiveTally } from '../delve/votive_tally';
-import {
-  type RiftFloorTrackerModel,
-  riftFloorTrackerModel,
-  riftTimerParts,
-} from './rift_floor_tracker_view';
+  RiftDescentDetail,
+  type RiftDescentDetailState,
+  type RiftDescentHeld,
+  type RiftDescentModel,
+} from './rift_descent_detail';
+import { riftFloorTrackerModel, riftTimerParts } from './rift_floor_tracker_view';
 
 export interface RiftFloorTrackerControllerDeps {
   element: HTMLElement;
   world(): Pick<IWorld, 'riftFloor' | 'riftEventMsRemaining'> &
     Partial<Pick<IWorld, 'entities' | 'entityRosterVersion'>>;
-  /** Hover text for a Rift Descent's Votive and Resonance chips (absent: none). */
-  attachTooltip?(element: HTMLElement, html: () => string): void;
+  /** The Rift Descent detail window; looked up by id beside the tracker when absent. */
+  detailElement?: HTMLElement | null;
 }
-
-type HeldVotives = Pick<DescentTrackerView, 'votives' | 'resonance'>;
 
 const HOARD_GOAL_KEYS = {
   keeper: 'hudChrome.riftTracker.hoardGoal',
@@ -49,6 +41,7 @@ export class RiftFloorTrackerController {
   private lastSignature = '';
   private chestRoster = -1;
   private chestId: number | null = null;
+  private detail: RiftDescentDetail | null = null;
 
   constructor(private readonly deps: RiftFloorTrackerControllerDeps) {}
 
@@ -70,6 +63,7 @@ export class RiftFloorTrackerController {
     const { element } = this.deps;
     const model = riftFloorTrackerModel(this.deps.world(), this.hoardChest());
     if (!model) {
+      this.detail?.close();
       this.lastSignature = '';
       if (element.innerHTML !== '') element.innerHTML = '';
       element.style.display = 'none';
@@ -77,7 +71,7 @@ export class RiftFloorTrackerController {
     }
     // A Rift Descent lists its Votives as the delve tracker does (descent_view.ts).
     const d = this.deps.world().riftFloor?.descent;
-    const held: HeldVotives | null =
+    const held: RiftDescentHeld | null =
       model.descent && d
         ? heldVotivesView(
             d.votives,
@@ -92,6 +86,19 @@ export class RiftFloorTrackerController {
             }),
           )
         : null;
+    // Endless replays the rift's floors in laps, so "Floor 1 of 3" would restart
+    // every lap: an Endless run shows its true depth ("Floor 7") instead.
+    const floorLine = model.descent?.resting
+      ? t('hudChrome.endless.trackerRest', { floor: num(model.descent.depth) })
+      : model.descent?.endless
+        ? t('hudChrome.endless.trackerFloor', { floor: num(model.descent.depth) })
+        : t('hudChrome.riftTracker.floor', {
+            current: num(model.floor),
+            total: num(model.floorCount),
+          });
+    const detailState: RiftDescentDetailState | null =
+      model.descent && !model.hoard ? { descent: model.descent, held, floorLine } : null;
+    if (!detailState) this.detail?.close();
     const signature = JSON.stringify([
       model.floor,
       model.floorCount,
@@ -103,22 +110,12 @@ export class RiftFloorTrackerController {
     ]);
     if (d) votiveTally.sync(d.votives.length);
     if (signature === this.lastSignature) {
-      paintVotiveTally(element);
+      if (this.detail?.isOpen) this.detail.tally();
       return;
     }
     this.lastSignature = signature;
     element.style.display = 'block';
 
-    // Endless replays the rift's floors in laps, so "Floor 1 of 3" would restart
-    // every lap: an Endless run shows its true depth ("Floor 7") instead.
-    const floorLine = model.descent?.resting
-      ? t('hudChrome.endless.trackerRest', { floor: num(model.descent.depth) })
-      : model.descent?.endless
-        ? t('hudChrome.endless.trackerFloor', { floor: num(model.descent.depth) })
-        : t('hudChrome.riftTracker.floor', {
-            current: num(model.floor),
-            total: num(model.floorCount),
-          });
     // A dev-spawned rift has no backing event (see rift_floor_tracker_view.ts):
     // degrade to floor progress only, never show a zero/bogus countdown.
     const timerLine =
@@ -127,146 +124,57 @@ export class RiftFloorTrackerController {
         : `<div class="rt-obj ui-meta ui-num">${esc(
             t('hudChrome.riftTracker.closesIn', { time: this.clockText(model.timerSeconds) }),
           )}</div>`;
+    if (detailState) {
+      // A Rift Descent is one compact button; everything else lives in its window.
+      element.innerHTML = this.descentButtonHtml(detailState.descent, floorLine, timerLine);
+      element
+        .querySelector('[data-rdd-open]')
+        ?.addEventListener('click', () => this.detailWindow()?.show(detailState));
+      this.detail?.paint(detailState);
+      return;
+    }
     element.innerHTML = model.hoard
       ? `<div class="rt-header ui-cin">${esc(t('hudChrome.riftTracker.hoardTitle'))}</div>` +
         `<div class="rt-obj ui-meta">${esc(t(HOARD_GOAL_KEYS[model.hoardStage]))}</div>`
-      : `<div class="rt-header ui-cin">${esc(t(model.descent ? 'hudChrome.riftTracker.descentTitle' : 'hudChrome.riftTracker.title'))}</div>` +
+      : `<div class="rt-header ui-cin">${esc(t('hudChrome.riftTracker.title'))}</div>` +
         `<div class="rt-obj ui-meta ui-num">${esc(floorLine)}</div>` +
-        timerLine +
-        this.descentLines(model.descent) +
-        (held ? this.heldHtml(held) : '');
-    if (held) this.bindHeld(element, held);
-    if (model.descent) this.bindTips(element, model.descent);
-    paintVotiveTally(element);
+        timerLine;
   }
 
-  /** Hover tips on the Candles, Votives lit and Awake lines (descentLines). */
-  private bindTips(
-    element: HTMLElement,
-    descent: NonNullable<RiftFloorTrackerModel['descent']>,
-  ): void {
-    const attach = this.deps.attachTooltip;
-    if (!attach) return;
-    const tip = (title: string, body: string): string =>
-      `<div class="tt-title">${esc(title)}</div><div>${esc(body)}</div>`;
-    element.querySelectorAll<HTMLElement>('[data-tip]').forEach((el) => {
-      const [kind, id] = (el.dataset.tip ?? '').split(':');
-      const html =
-        kind === 'pressure'
-          ? tip(t('hudChrome.endless.pressureTipTitle'), abyssalPressureTip(descent.pressure))
-          : kind === 'luck'
-            ? tip(
-                descentLuckLine(descent.luck),
-                t('delveUi.descent.luckTip', {
-                  odds: votiveOddsLine(descent.luck, descent.luckFloors),
-                }),
-              )
-            : kind === 'candles'
-              ? tip(
-                  t('hudChrome.riftTracker.candlesTipTitle'),
-                  t('hudChrome.riftTracker.candlesTip'),
-                )
-              : kind === 'votives'
-                ? tip(
-                    t('hudChrome.riftTracker.votivesTipTitle'),
-                    t('hudChrome.riftTracker.votivesTip'),
-                  )
-                : kind === 'awake'
-                  ? tip(
-                      t('hudChrome.riftTracker.awakeTipTitle'),
-                      t('hudChrome.riftTracker.awakeTip'),
-                    )
-                  : kind === 'affix' && id
-                    ? tip(
-                        t(`hudChrome.riftTracker.affix.${id}` as TranslationKey),
-                        t(`hudChrome.riftTracker.affixTip.${id}` as TranslationKey),
-                      )
-                    : '';
-      if (html) attach(el, () => html);
-    });
-  }
-
-  /** The held Votive and Resonance chips, styled as the delve tracker's. */
-  private heldHtml(held: HeldVotives): string {
-    const chip = (
-      cls: string,
-      label: string,
-      desc: string,
-      index: number,
-      kind: string,
-      votiveId = '',
-    ): string =>
-      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}"${votiveId ? ` data-votive-id="${esc(votiveId)}"` : ''} role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
-    const chips =
-      held.votives
-        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive', v.id))
-        .join('') +
-      held.resonance
-        .map((r, i) => chip('dt-resonance', r.name, r.description, i, 'resonance'))
-        .join('');
-    return chips
-      ? `<div class="dt-boons"><span class="dt-affix-label ui-meta">${esc(t('delveUi.descent.votivesLabel'))}</span>${chips}</div>` +
-          // Patched in place by paintVotiveTally (votive_tally.ts), never rebuilt per hit.
-          '<div class="rt-obj ui-meta dt-votive-dmg" tabindex="0" hidden></div>'
-      : '';
-  }
-
-  private bindHeld(element: HTMLElement, held: HeldVotives): void {
-    const attach = this.deps.attachTooltip;
-    if (!attach) return;
-    element.querySelectorAll<HTMLElement>('[data-boon]').forEach((boon) => {
-      const [kind, index] = (boon.dataset.boon ?? '').split(':');
-      const entry = kind === 'votive' ? held.votives[Number(index)] : held.resonance[Number(index)];
-      if (!entry) return;
-      attach(
-        boon,
-        () =>
-          `<div class="tt-title">${esc(entry.name)}</div><div>${esc(entry.description)}</div>` +
-          (entry.live.length > 0
-            ? `<div class="tt-green">${esc(entry.liveHeader)}</div>` +
-              entry.live.map((text) => `<div class="tt-green">- ${esc(text)}</div>`).join('')
-            : '') +
-          votiveDamageTipLine(kind === 'votive' ? held.votives[Number(index)]?.id : undefined),
-      );
-    });
-    element.querySelectorAll<HTMLElement>('.dt-votive-dmg').forEach((line) => {
-      attach(
-        line,
-        () =>
-          `<div class="tt-title">${esc(votiveTally.line() ?? '')}</div><div>${esc(t('delveUi.descent.votiveDamageTip'))}</div>`,
-      );
-    });
-  }
-
-  /** A Rift Descent's Candles, Votives and awake affixes (empty on a race run).
-   *  Each carries a hover tip (bindTips): the affixes one per name. */
-  private descentLines(descent: RiftFloorTrackerModel['descent']): string {
-    if (!descent) return '';
-    const names = descent.affixes
-      .map(
-        (id) =>
-          `<span class="rt-tip" data-tip="affix:${esc(id)}" tabindex="0">${esc(t(`hudChrome.riftTracker.affix.${id}` as TranslationKey))}</span>`,
-      )
-      .join(', ');
-    // "Awake: {list}" in any language: split the template around the list so the
-    // label and each name can carry their own tip.
-    const [before = '', after = ''] = t('hudChrome.riftTracker.affixes', { list: '\u0001' }).split(
-      '\u0001',
-    );
+  /** The Rift Descent tracker: title, floor, a one-line summary and a Details cue. */
+  private descentButtonHtml(
+    descent: RiftDescentModel,
+    floorLine: string,
+    timerLine: string,
+  ): string {
+    const stats = [
+      t('hudChrome.riftTracker.votives', { count: num(descent.votives) }),
+      descentLuckLine(descent.luck),
+      ...(descent.candlesLit
+        ? [t('delveUi.descent.candles', { count: num(descent.candles) })]
+        : []),
+    ].join(' \u00b7 ');
     return (
-      // Candles only burn in Endless; before it the run is a normal rift.
-      (descent.candlesLit
-        ? `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="candles" tabindex="0">${esc(t('delveUi.descent.candles', { count: num(descent.candles) }))}</span></div>`
-        : '') +
-      `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="votives" tabindex="0">${esc(t('hudChrome.riftTracker.votives', { count: num(descent.votives) }))}</span></div>` +
-      (names
-        ? `<div class="rt-obj ui-meta"><span class="rt-tip" data-tip="awake" tabindex="0">${esc(before.trimEnd())}</span> ${names}${esc(after)}</div>`
-        : '') +
-      (descent.endless && descent.pressure > 0
-        ? `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="pressure" tabindex="0">${esc(t('hudChrome.endless.trackerPressure', { stacks: num(descent.pressure) }))}</span></div>`
-        : '') +
-      `<div class="rt-obj ui-meta ui-num"><span class="rt-tip" data-tip="luck" tabindex="0">${esc(descentLuckLine(descent.luck))}</span></div>`
+      `<button type="button" class="rt-descent-btn" data-rdd-open aria-haspopup="dialog" aria-label="${esc(t('hudChrome.riftTracker.detailsOpen'))}">` +
+      `<div class="rt-header ui-cin">${esc(t('hudChrome.riftTracker.descentTitle'))}<span class="rt-descent-more ui-meta">${esc(t('hudChrome.riftTracker.details'))}</span></div>` +
+      `<div class="rt-obj ui-meta ui-num">${esc(floorLine)}</div>` +
+      timerLine +
+      `<div class="rt-obj rt-descent-stats ui-meta ui-num">${esc(stats)}</div>` +
+      '</button>'
     );
+  }
+
+  /** The detail window, built on first use from the element beside the tracker. */
+  private detailWindow(): RiftDescentDetail | null {
+    if (this.detail) return this.detail;
+    const host =
+      this.deps.detailElement ??
+      this.deps.element.ownerDocument?.getElementById('rift-descent-detail');
+    if (!host) return null;
+    this.detail = new RiftDescentDetail(host, () =>
+      this.deps.element.querySelector<HTMLElement>('[data-rdd-open]'),
+    );
+    return this.detail;
   }
 
   /** The run's reward chest as this client sees it. The roster is walked only

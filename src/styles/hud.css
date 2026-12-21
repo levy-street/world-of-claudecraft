@@ -7547,6 +7547,38 @@
     margin-left: 8px;
     margin-top: 4px;
   }
+  /* A Rift Descent shows as one button (rift_floor_tracker_controller.ts) that opens
+     #rift-descent-detail; the strip itself lets clicks through, the button does not. */
+  #rift-tracker .rt-descent-btn {
+    display: block;
+    width: 100%;
+    padding: 0 0 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  #rift-tracker .rt-descent-btn:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 2px;
+  }
+  #rift-tracker .rt-descent-btn .rt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  #rift-tracker .rt-descent-more {
+    font-size: 11px;
+    opacity: 0.8;
+  }
+  #rift-tracker .rt-descent-btn:hover .rt-descent-more {
+    opacity: 1;
+    text-decoration: underline;
+  }
   /* Hover tips on the Rift Descent lines (rift_floor_tracker_controller.ts): the
      strip itself lets clicks through, so only these words catch the pointer. */
   #rift-tracker .rt-tip {

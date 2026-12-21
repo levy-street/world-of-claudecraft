@@ -2407,7 +2407,6 @@ export class Hud {
     this.riftTracker = new RiftFloorTrackerController({
       element: $('#rift-body'), // same reason as #delve-body above
       world: () => this.sim,
-      attachTooltip: (el, html) => this.attachTooltip(el, html),
     });
     this.riftEntry = new RiftEntryController({
       element: $('#rift-entry'),

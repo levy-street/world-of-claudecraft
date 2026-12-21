@@ -2279,6 +2279,8 @@ export const zh_TW: EnTranslations = {
       "clockMs": "{minutes}:{seconds}",
       "clockHms": "{hours}:{minutes}:{seconds}",
       "descentTitle": "裂隙下探",
+      "details": "詳情",
+      "detailsOpen": "查看本次裂隙下探的全部資訊",
       "votives": "已點亮願燭：{count}",
       "affixes": "已甦醒：{list}",
       "affix": {
@@ -2293,6 +2295,7 @@ export const zh_TW: EnTranslations = {
       "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
       "votivesTipTitle": "Votives",
       "votivesTip": "Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.",
+      "votivesDetail": "每清理一層後選擇的增益，持續到本次下探結束。",
       "awakeTipTitle": "Awake affixes",
       "awakeTip": "Affixes make this descent's enemies stronger. One is awake from the start, another wakes every 2 floors, up to 3.",
       "affixTip": {
@@ -15020,7 +15023,6 @@ export const zh_TW: EnTranslations = {
       "abandonConfirm": "放棄",
       "abandonCancel": "繼續前進",
       "pickTitle": "點亮一盞願燭",
-      "pickLuck": "Luck {luck}. Best card in this offer: tier {tier}.",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",
