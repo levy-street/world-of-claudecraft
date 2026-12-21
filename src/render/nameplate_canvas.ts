@@ -37,6 +37,7 @@ import {
   drawNameplateComboPips,
   drawNameplateImage,
   NAMEPLATE_BADGE_CAPTION_H,
+  NAMEPLATE_BADGE_CAPTION_LIFT,
   type NameplateBadge,
   roundedRect,
 } from './nameplate_paint_primitives';
@@ -382,6 +383,8 @@ export class NameplateCanvasSurface {
     }
     if (state.title) y -= NAMEPLATE_HERALDRY_TITLE_STEP;
     y -= this.heraldryLift(state);
+    // A captioned badge (the Descent Sigil's floor) lifts the name row clear of the bars.
+    y -= this.badgeCaptionLift(state);
 
     const rowHeight = this.drawNameRow(state, screenX, y);
     y -= rowHeight;
@@ -465,6 +468,7 @@ export class NameplateCanvasSurface {
     if (state.dots.count > 0) y -= nameplateDotRowHeight(state.dots.count, state.dots.scale);
     y -= nameplateSubRowsLift(!!state.guild, state.currentTarget, !!state.title);
     y -= this.heraldryLift(state);
+    y -= this.badgeCaptionLift(state);
     y -= this.nameRowHeight(state);
     y -= cooldownRow.nameplateCooldownRowHeight(state.cooldowns);
     y -= NAMEPLATE_MARKER_ROW_HEIGHT;
@@ -514,6 +518,12 @@ export class NameplateCanvasSurface {
 
   private heraldryLift(state: NameplateCanvasState): number {
     return nameplateHeraldryLift(state.border);
+  }
+
+  /** Extra gap under the name row when a badge prints a caption under itself. */
+  private badgeCaptionLift(state: NameplateCanvasState): number {
+    for (const badge of state.badges) if (badge.caption) return NAMEPLATE_BADGE_CAPTION_LIFT;
+    return 0;
   }
 
   private nameRowHeight(state: NameplateCanvasState): number {
