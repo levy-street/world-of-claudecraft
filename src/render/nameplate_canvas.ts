@@ -19,6 +19,7 @@ import {
   type NameplateHeraldryInput,
   nameplateHeraldryInto,
   nameplateHeraldryLift,
+  nameplateHeraldryTitleDrop,
   nameplateSubRowsLift,
 } from './nameplate_heraldry_core';
 import {
@@ -382,6 +383,7 @@ export class NameplateCanvasSurface {
       );
     }
     if (state.title) y -= NAMEPLATE_HERALDRY_TITLE_STEP;
+    y -= nameplateHeraldryTitleDrop(state.border, !!state.title);
     y -= this.heraldryLift(state);
     // A captioned badge (the Descent Sigil's floor) lifts the name row clear of the bars.
     y -= this.badgeCaptionLift(state);
@@ -467,6 +469,7 @@ export class NameplateCanvasSurface {
     // Mirrors drawBase's dot row exactly (same core, same count).
     if (state.dots.count > 0) y -= nameplateDotRowHeight(state.dots.count, state.dots.scale);
     y -= nameplateSubRowsLift(!!state.guild, state.currentTarget, !!state.title);
+    y -= nameplateHeraldryTitleDrop(state.border, !!state.title);
     y -= this.heraldryLift(state);
     y -= this.badgeCaptionLift(state);
     y -= this.nameRowHeight(state);
