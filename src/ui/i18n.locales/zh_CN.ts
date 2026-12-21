@@ -9327,7 +9327,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '你已通关全部 {depth} 层。继续前进吗？楼层永无尽头：每层都更难，每五层叠加一层深渊压迫。你到达的最深楼层将记入历代无尽排行。无尽楼层不会掉落战利品、金币或经验。选择否则照常从出口离开。一旦进入，唯一的出路就是“放弃下探”。',
   'hudChrome.endless.accept': '进入无尽',
   'hudChrome.endless.decline': '这次算了',
-  'hudChrome.endless.summary': '通关最后一层即可进入无尽模式。到达的最深楼层将留在历代排行上。无尽楼层不会掉落战利品、金币或经验。',
+  'hudChrome.endless.summary':
+    '通关最后一层即可进入无尽模式。到达的最深楼层将留在历代排行上。无尽楼层不会掉落战利品、金币或经验。',
   'hudChrome.endless.boardTitle': '无尽排行（历代）',
   'hudChrome.endless.empty': '这里还没有人进入过无尽模式。',
   'hudChrome.endless.floor': '第 {depth} 层',
