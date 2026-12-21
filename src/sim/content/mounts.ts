@@ -20,6 +20,7 @@ export type MountKey =
   | 'avian_strider'
   | 'lanternback_troll'
   | 'wobbles_slime'
+  | 'riftbound_boulder'
   | 'terrorspark_groundshaker'
   | 'nightwing_chimera'
   | 'lantern_hall_destrier'
@@ -123,6 +124,12 @@ export const MOUNTS: Record<MountKey, MountDef> = {
   wobbles_slime: {
     key: 'wobbles_slime',
     name: 'Wobbles the Slime',
+    rarity: 'epic',
+  },
+  // A Rift boulder stopped mid-charge and bound to a rider (PR #3696).
+  riftbound_boulder: {
+    key: 'riftbound_boulder',
+    name: 'Riftbound Boulder',
     rarity: 'epic',
   },
   terrorspark_groundshaker: {

@@ -3710,6 +3710,17 @@ export const VISUALS: Record<string, VisualDef> = {
     runRef: 12.6,
     lazyPreload: true,
   },
+  // The Riftbound Boulder (PR #3696): clipless, 930 flat triangles. The exporter
+  // makes the stone exactly 2.0 tall and origin-centred, so height 1.6 scales it to a
+  // 0.8 radius and hover -0.8 puts its centre on the visual root; the presentation
+  // pass lifts it one radius and rolls it about that centre.
+  mount_riftbound_boulder: {
+    url: `${MOUNTS_DIR}/riftbound_boulder.glb`,
+    height: 1.6,
+    hover: -0.8,
+    clips: MOUNT_RIGGED,
+    lazyPreload: true,
+  },
   // Developer-only Halloween cart (image-to-glb static prop, no clips of its
   // own): height is the measured shipped bbox (npx gltf-transform inspect).
   // The puller is a SEPARATE visual (skel_rickshaw_puller) composed at

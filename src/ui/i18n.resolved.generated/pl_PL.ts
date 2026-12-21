@@ -2645,6 +2645,8 @@ export const pl_PL: EnTranslations = {
       "desc_referral_tank": "Dawna nagroda karty pieczątek za polecenie.",
       "desc_referral_raptor": "Zdobyte za pomoc pierwszemu powiązanemu znajomemu w ukończeniu karty pieczątek.",
       "desc_drakemaw_raptor": "Ujeżdżony wylęgowy raptor z Kaldery Smoczej Paszczy: same ścięgna i pęd, wciąż pachnący z lekka popiołem.",
+      "name_riftbound_boulder": "Riftbound Boulder",
+      "desc_riftbound_boulder": "A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.",
       "desc_avian_strider": "Wysoki ptak siodłowy, którego ciężkie pazury i złożone skrzydła zamieniają każdą podróż w dudniący spurt.",
       "desc_mech_bird": "Ręcznie zbudowany mechaniczny kurczak bojowy, który biegnie na pstrykających serwach, a nakręcany klucz wciąż się obraca.",
       "desc_lanternback_troll": "Hill troll złamany do jarzma przez latarników, niosący na ramionach żelazny tron z latarniami burzowymi płonącymi na obu ramionach.",
@@ -26433,6 +26435,9 @@ export const pl_PL: EnTranslations = {
       },
       "reins_thunderstrut_gobbler": {
         "name": "Wodze Gromostępa, Wielkiego Indora"
+      },
+      "reins_riftbound_boulder": {
+        "name": "Bindstone of the Riftbound Boulder"
       },
       "varkhul_forgebreaker": {
         "name": "Łamacz Kuźni, Machina Varkhula"

@@ -2645,6 +2645,8 @@ export const ru_RU: EnTranslations = {
       "desc_referral_tank": "Прежняя награда за заполнение карты приглашения друзей.",
       "desc_referral_raptor": "Награда за помощь первому связанному другу в завершении карточки с отметками.",
       "desc_drakemaw_raptor": "Приученный к седлу выводковый раптор из кальдеры Дрейкмо: сплошные жилы и бег, и от него всё ещё едва пахнет пеплом.",
+      "name_riftbound_boulder": "Riftbound Boulder",
+      "desc_riftbound_boulder": "A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.",
       "desc_avian_strider": "Огромная верховая птица, чьи тяжёлые когти и сложенные крылья превращают любое путешествие в громоподобный бросок.",
       "desc_mech_bird": "Заводная боевая курица ручной сборки: несётся на щёлкающих сервоприводах, а заводной ключ всё ещё крутится.",
       "desc_lanternback_troll": "Холмовой тролль, укрощённый фонарщиками: на плечах он несёт железный трон, а на обоих подлокотниках горит по штормовому фонарю.",
@@ -26433,6 +26435,9 @@ export const ru_RU: EnTranslations = {
       },
       "reins_thunderstrut_gobbler": {
         "name": "Поводья Громоступа, великого индюка"
+      },
+      "reins_riftbound_boulder": {
+        "name": "Bindstone of the Riftbound Boulder"
       },
       "varkhul_forgebreaker": {
         "name": "Горнолом, машина Варкула"

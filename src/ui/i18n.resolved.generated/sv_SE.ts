@@ -2645,6 +2645,8 @@ export const sv_SE: EnTranslations = {
       "desc_referral_tank": "Tidigare belöning från värvningens stämpelkort.",
       "desc_referral_raptor": "Förtjänas genom att hjälpa din första bundna vän att slutföra ett stämpelkort.",
       "desc_drakemaw_raptor": "En sadeltämjd kullraptor från Drakgapets kaldera, ren sena och sprint, som fortfarande doftar svagt av aska.",
+      "name_riftbound_boulder": "Riftbound Boulder",
+      "desc_riftbound_boulder": "A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.",
       "desc_avian_strider": "En höga sadelbåge vars tunga klor och veckade vingar förvandlar varje färd till en dunderande sprint.",
       "desc_mech_bird": "En handbyggd urverkshöna som sprintar på knäppande servon medan upprullningsnyckeln fortfarande vrider sig.",
       "desc_lanternback_troll": "Ett kulletroll bröts till oket av lamptändare, bärande en järntron över sina axlar med en stormlykta som brinner på vardera arm.",
@@ -26433,6 +26435,9 @@ export const sv_SE: EnTranslations = {
       },
       "reins_thunderstrut_gobbler": {
         "name": "Tyglar till Åskstoltseraren, den stora kalkonen"
+      },
+      "reins_riftbound_boulder": {
+        "name": "Bindstone of the Riftbound Boulder"
       },
       "varkhul_forgebreaker": {
         "name": "Forgebrytaren, Varkhuls maskin"

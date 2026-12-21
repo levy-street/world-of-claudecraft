@@ -2645,6 +2645,8 @@ export const es_ES: EnTranslations = {
       "desc_referral_tank": "Antigua recompensa de tarjeta de sellos por invitación.",
       "desc_referral_raptor": "Se consigue ayudando a tu primer amigo vinculado a completar una tarjeta de sellos.",
       "desc_drakemaw_raptor": "Un raptor de cría domado para la silla, procedente de la Caldera de Drakemaw, puro tendón y arranque, que aún huele ligeramente a ceniza.",
+      "name_riftbound_boulder": "Riftbound Boulder",
+      "desc_riftbound_boulder": "A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.",
       "desc_avian_strider": "Un ave de monta imponente cuyas pesadas garras y alas plegadas convierten cada viaje en una carrera atronadora.",
       "desc_mech_bird": "Un pollo de guerra mecánico hecho a mano que corre con servos chasqueantes y la llave de cuerda sigue girando.",
       "desc_lanternback_troll": "Un troll de las colinas sometido al yugo de los faroleros, que lleva un trono de hierro sobre los hombros y una linterna de tormenta encendida en cada brazo.",
@@ -26433,6 +26435,9 @@ export const es_ES: EnTranslations = {
       },
       "reins_thunderstrut_gobbler": {
         "name": "Riendas de Pavoneatruenos, el Gran Pavo"
+      },
+      "reins_riftbound_boulder": {
+        "name": "Bindstone of the Riftbound Boulder"
       },
       "varkhul_forgebreaker": {
         "name": "Rompeforjas, Motor de Varkhul"

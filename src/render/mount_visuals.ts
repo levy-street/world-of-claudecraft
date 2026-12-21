@@ -179,6 +179,12 @@ export interface MountVisualSpec {
   /** Rears up on a standing jump (mount_rear_core.ts): the mount's flourish clip plays and the
    *  in-place hop is held to the ground. False for every mount without a rear clip. */
   rear: boolean;
+  /** How the rider is posed: seated, or standing on the crown treading it
+   *  backward (the Riftbound Boulder, which has no saddle). */
+  ridePose: 'sit' | 'tread';
+  /** Radius of a mount that ROLLS instead of walking (0 = it does not). It lifts
+   *  the sphere's centre off the ground and turns travel into spin at v / r. */
+  rollRadius: number;
 }
 
 const spec = (
@@ -201,6 +207,8 @@ const spec = (
     embers?: MountEmberSpec;
     summonFx?: 'shimmer' | 'lanternBurst';
     rear?: boolean;
+    ridePose?: 'sit' | 'tread';
+    rollRadius?: number;
   } = {},
 ): MountVisualSpec => ({
   visualKey,
@@ -221,6 +229,8 @@ const spec = (
   ride: extra.ride ?? null,
   jumpTips: extra.jumpTips ?? false,
   rear: extra.rear ?? false,
+  ridePose: extra.ridePose ?? 'sit',
+  rollRadius: extra.rollRadius ?? 0,
 });
 
 // The Lanternback's two storm lanterns. Each hangs from the TOP of its chain
@@ -381,6 +391,11 @@ export const MOUNT_VISUAL_SPECS: Record<MountKey, MountVisualSpec> = {
   // the subtle hover engages only under thrust, while the rider rests directly
   // on the authored cushion when parked.
 
+  // Rolls instead of walking; the rider stands on the crown (seat 1.6 = 2 * radius).
+  riftbound_boulder: spec('mount_riftbound_boulder', 1.6, false, undefined, 0, null, [], null, {
+    ridePose: 'tread',
+    rollRadius: 0.8,
+  }),
   terrorspark_groundshaker: spec('mount_terrorspark_groundshaker', 2.38, true, undefined, -0.3),
   referral_tank: spec('mount_terrorspark_groundshaker', 2.38, true, undefined, -0.3),
   referral_raptor: spec(
@@ -848,4 +863,24 @@ export function rocketSledRiderPivot(
   const cos = Math.cos(pitch);
   const sin = Math.sin(pitch);
   return { y: seatY * cos + seatFwd * sin, z: seatFwd * cos - seatY * sin };
+}
+
+const TAU = Math.PI * 2;
+
+/** True when this mount's rider stands and treads instead of sitting. */
+export function mountRiderTreads(mountKey: string | null | undefined): boolean {
+  return !!mountKey && mountVisualSpec(mountKey)?.ridePose === 'tread';
+}
+
+/** Advance a rolling mount's spin by one frame of ground travel (omega = v / r),
+ *  wrapped into [0, TAU) so a long ride never loses float precision. */
+export function advanceMountRoll(
+  angle: number,
+  spec: MountVisualSpec,
+  distance: number,
+  backwards: boolean,
+): number {
+  if (spec.rollRadius <= 0) return 0;
+  const next = (angle + (backwards ? -distance : distance) / spec.rollRadius) % TAU;
+  return next < 0 ? next + TAU : next;
 }

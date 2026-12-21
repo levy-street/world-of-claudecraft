@@ -2695,6 +2695,9 @@ export const hudChromeStrings = {
     desc_referral_raptor: 'Earned by helping your first bound friend complete a stamp card.',
     desc_drakemaw_raptor:
       'A saddle-broken brood raptor from the Drakemaw Caldera, all sinew and sprint, still smelling faintly of ash.',
+    name_riftbound_boulder: 'Riftbound Boulder',
+    desc_riftbound_boulder:
+      'A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.',
     desc_avian_strider:
       'A towering saddle-bird whose heavy talons and folded wings turn every journey into a thundering sprint.',
     desc_mech_bird:
