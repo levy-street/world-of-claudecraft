@@ -13839,6 +13839,9 @@ export interface DelveVotiveOffer {
   floorIndex: number;
   tier: DelveVotiveTier;
   choices: string[];
+  /** S tier cards this offer guarantees (a Rift Descent boss's), kept through a
+   * Rekindle or a ban. Absent: none. */
+  guaranteedS?: number;
 }
 
 /** A player's run-scoped roguelike state. Lives on `DelveRun.boons[pid]`; the

@@ -153,6 +153,27 @@ describe('the offer core', () => {
     expect(seeds.size).toBe(3);
   });
 
+  it('a boss offer shows at least its guaranteed S cards, in shuffled places', () => {
+    const firstTwoAlwaysS: boolean[] = [];
+    for (let seed = 1; seed <= 40; seed++) {
+      const cards = drawVotiveChoices({
+        seed,
+        cls: 'warlock',
+        role: null,
+        luck: 1,
+        floorsCleared: 0,
+        owned: [],
+        unlocks: [],
+        guaranteedS: 2,
+      });
+      expect(cards).toHaveLength(3);
+      expect(cards.filter((id) => DELVE_VOTIVES[id].tier === 's').length).toBeGreaterThanOrEqual(2);
+      firstTwoAlwaysS.push(cards.slice(0, 2).every((id) => DELVE_VOTIVES[id].tier === 's'));
+    }
+    // The shuffle moves the S cards around, so they are not always the first two.
+    expect(firstTwoAlwaysS).toContain(false);
+  });
+
   it('never re-offers a held Votive', () => {
     const owned = ['vot_tallow_skin', 'vot_iron_wick'];
     for (let seed = 1; seed <= 30; seed++) {

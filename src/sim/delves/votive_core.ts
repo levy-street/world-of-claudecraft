@@ -48,6 +48,8 @@ export const VOTIVE_RARITY = {
   /** Cards in a normal offer, and the most any offer can show. */
   cards: 3,
   maxCards: 6,
+  /** S tier cards a Rift Descent boss's offer always shows. */
+  bossSCards: 2,
   /** Luck never goes past this, Fortune's Crown and Gilded Wings included. */
   luckCap: 20,
   /** Luck at which Snake Eyes adds its card. */
@@ -230,6 +232,9 @@ export interface VotiveDrawInput {
   wheel?: number;
   /** Every card is this tier (Shrine Blessing, Votive Hoard). */
   forceTier?: DelveVotiveTier;
+  /** Cards that are S tier whatever they roll (a boss's offer); the hand is then
+   * shuffled so the face-down S cards do not always sit first. */
+  guaranteedS?: number;
   /** True on an Endless floor (Endless-only cards join the pool). */
   endless?: boolean;
 }
@@ -318,10 +323,17 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
       tierAt = rollTier(rng, weights);
       if (slot < (input.jackpot ?? 0)) tierAt = Math.max(tierAt, rollTier(rng, weights));
       if (slot < (input.wheel ?? 0)) tierAt = Math.max(tierAt, 3);
+      if (slot < (input.guaranteedS ?? 0)) tierAt = VOTIVE_TIER_ORDER.length - 1;
     }
     const leadSlot = slot === 0 && lead !== null;
     if (leadSlot && takeNear(tierAt, (id) => DELVE_VOTIVES[id].vow === lead)) continue;
     if (!takeNear(tierAt, () => true)) break;
+  }
+  if ((input.guaranteedS ?? 0) > 0) {
+    for (let i = picks.length - 1; i > 0; i--) {
+      const j = rng.int(0, i);
+      [picks[i], picks[j]] = [picks[j], picks[i]];
+    }
   }
   return picks;
 }

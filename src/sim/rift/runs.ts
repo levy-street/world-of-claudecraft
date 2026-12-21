@@ -2565,7 +2565,7 @@ export function updateRiftInstances(ctx: SimContext): void {
     if (inst.endless !== null && inst.endless > 0) {
       openExit(ctx, inst, false);
       placeEndlessWayDown(ctx, inst);
-      onRiftDescentFloorCleared(ctx, inst);
+      onRiftDescentFloorCleared(ctx, inst, true);
       refreshRiftDescentState(ctx, inst);
       continue;
     }

@@ -320,11 +320,12 @@ export function queueVotiveOffer(
   pid: number,
   floorIndex: number,
   forceTier?: DelveVotiveTier,
+  guaranteedS = 0,
 ): void {
   const meta = ctx.players.get(pid);
   const b = run.boons[pid];
   if (!meta || !b) return;
-  const offer = drawOffer(run, pid, meta, b, Math.max(0, floorIndex), forceTier);
+  const offer = drawOffer(run, pid, meta, b, Math.max(0, floorIndex), forceTier, guaranteedS);
   if (offer.choices.length === 0) return;
   b.offers.push(offer);
   ctx.emit({ type: 'delveVotiveOffer', floorIndex: offer.floorIndex, tier: offer.tier, pid });
@@ -368,13 +369,19 @@ function drawOffer(
   b: DelveBoonState,
   floorIndex: number,
   forceTier?: DelveVotiveTier,
+  guaranteedS = 0,
 ): DelveVotiveOffer {
   const input = drawInput(run, pid, meta, b, forceTier);
-  const choices = drawVotiveChoices(input);
+  const choices = drawVotiveChoices({ ...input, guaranteedS });
   b.draws += 1;
   // Loaded Wick: the small offer is spent once it is drawn.
   if ((b.smallOffers ?? 0) > 0 && !forceTier) b.smallOffers = (b.smallOffers ?? 0) - 1;
-  return { floorIndex, tier: bestTier(choices), choices };
+  return {
+    floorIndex,
+    tier: bestTier(choices),
+    choices,
+    ...(guaranteedS > 0 ? { guaranteedS } : {}),
+  };
 }
 
 function boonsFor(
@@ -485,6 +492,7 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     ...drawInput(run, meta.entityId, meta, b),
     cards: held.choices.length,
     exclude: [...held.choices, ...(b.banned ?? [])],
+    guaranteedS: held.guaranteedS ?? 0,
   });
   b.draws += 1;
   const choices = fresh.length > 0 ? fresh : held.choices;
@@ -524,10 +532,15 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
     return;
   }
   const banned = [...(b.banned ?? []), votiveId];
+  // A boss's offer keeps its S cards: banning one draws another S in its place.
+  const sLeft = offer.choices.filter(
+    (id) => id !== votiveId && DELVE_VOTIVES[id]?.tier === 's',
+  ).length;
   const fresh = drawVotiveChoices({
     ...drawInput(run, meta.entityId, meta, b),
     cards: 1,
     exclude: [...offer.choices, ...banned],
+    guaranteedS: sLeft < (offer.guaranteedS ?? 0) ? 1 : 0,
   });
   if (fresh.length === 0 && offer.choices.length === 1) {
     ctx.error(meta.entityId, 'No other Votive could take its place.');

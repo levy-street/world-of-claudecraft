@@ -37,7 +37,13 @@ import {
   refreshDelveStats,
   syncCandleMirror,
 } from '../delves/descent';
-import { descentLuck, drawShrineChoices, votiveRuntime, votiveStride } from '../delves/votive_core';
+import {
+  descentLuck,
+  drawShrineChoices,
+  VOTIVE_RARITY,
+  votiveRuntime,
+  votiveStride,
+} from '../delves/votive_core';
 import {
   descentXpBar,
   onVotiveFloorCleared,
@@ -178,7 +184,7 @@ export function riftCandlesLit(inst: RiftInstance): boolean {
  * XP (living members only) and copper, the floor-heal Votives restore, and each
  * player is offered a Votive for the next floor.
  */
-export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): void {
+export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance, boss = false): void {
   if (inst.mode !== 'descent') return;
   const t = RIFT_DESCENT_TUNING;
   for (const pid of members(ctx, inst)) {
@@ -223,7 +229,15 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
       color: '#f9a',
       pid,
     });
-    queueVotiveOffer(ctx, inst, pid, inst.floorIndex);
+    // A boss's offer always shows VOTIVE_RARITY.bossSCards S tier cards.
+    queueVotiveOffer(
+      ctx,
+      inst,
+      pid,
+      inst.floorIndex,
+      undefined,
+      boss ? VOTIVE_RARITY.bossSCards : 0,
+    );
   }
   scoreRiftEndless(ctx, inst);
 }
@@ -233,7 +247,7 @@ export function onRiftDescentFloorCleared(ctx: SimContext, inst: RiftInstance): 
  * a Votive like every other floor (as a delve's last floor does), so a party
  * that goes on into Endless carries the pick with it. */
 export function onRiftDescentCleared(ctx: SimContext, inst: RiftInstance): void {
-  onRiftDescentFloorCleared(ctx, inst);
+  onRiftDescentFloorCleared(ctx, inst, true);
   for (const pid of members(ctx, inst)) {
     scoreRiftDaily(ctx, inst, pid, true);
     const votives = inst.boons[pid]?.votives.length ?? 0;
