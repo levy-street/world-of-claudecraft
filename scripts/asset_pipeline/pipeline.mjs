@@ -1,4 +1,4 @@
-// World of ClaudeCraft asset-creation pipeline (Tripo API + optional gpt-image-2).
+// World of ClaudeCraft asset-creation pipeline (Tripo, Meshy skin models, gpt-image-2).
 //
 // Generates game-ready assets that match the shipped conventions exactly:
 // weapons (grip-at-origin variant GLB + HUD icon + registry wiring), props
@@ -20,7 +20,8 @@
 //     (or --recolor hue=..[,sat=..][,light=..] fallback, or --prompt with OPENAI_API_KEY)
 //   node scripts/asset_pipeline/pipeline.mjs skinset --set prismatic|chrome [--tripo] [--apply]
 //   node scripts/asset_pipeline/pipeline.mjs skinmodel --class hunter --theme "pool party" \
-//     --name pool_party_hunter [--face-limit 8000] [--grip-rot deg] [--apply]  (League-style skin)
+//     --name pool_party_hunter [--mesh-backend tripo|meshy] [--apply] [--job id]
+//     Meshy: [--faces 8000]; Tripo: [--face-limit 8000] [--grip-rot deg]
 //   node scripts/asset_pipeline/pipeline.mjs rig-manual --raw <raw.glb> --name <key>  (free local rig,
 //     KayKit skeleton + all 22 native clips; see CLAUDE.md)
 //   node scripts/asset_pipeline/pipeline.mjs validate --file x.glb --kind weapon|prop|creature [--family sword]
@@ -30,21 +31,28 @@
 //     hair/piercings; Save writes tmp/modular/anchors.json for the Blender rebuild)
 //   node scripts/asset_pipeline/pipeline.mjs status [--job id]
 //
-// Keys: TRIPO_API_KEY (required), OPENAI_API_KEY (optional gpt-image-2 concepts).
-// Jobs are resumable: tmp/asset_pipeline/<job>/job.json records every Tripo task
+// Keys: TRIPO_API_KEY or MESHY_API_KEY; OPENAI_API_KEY enables gpt-image-2 concepts.
+// Jobs are resumable: tmp/asset_pipeline/<job>/job.json records every provider task
 // id, so a rerun with --job <id> skips finished stages and reconnects to
 // in-flight generate/rig tasks instead of re-paying.
 // See scripts/asset_pipeline/CLAUDE.md for the full agent workflow.
 import { copyFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { hasOpenAi, REPO_ROOT } from './lib/env.mjs';
-import { BIPED_CLIP_PLAN, CATEGORY_SPECS, quadClipPlan, weaponFamilyFor } from './lib/families.mjs';
+import { hasOpenAi, meshyKey, REPO_ROOT } from './lib/env.mjs';
+import {
+  BIPED_CLIP_PLAN,
+  CATEGORY_SPECS,
+  KAYKIT_REQUIRED_CLIPS,
+  quadClipPlan,
+  weaponFamilyFor,
+} from './lib/families.mjs';
 import {
   assembleRiggedModel,
   checkInPlace,
   inspectGlb,
   normalizeProp,
   normalizeWeapon,
+  openGlb,
   propNormalizeVariant,
 } from './lib/glb.mjs';
 import {
@@ -56,6 +64,7 @@ import {
   visualDefSnippet,
 } from './lib/integrate.mjs';
 import { JOBS_ROOT, Job } from './lib/job.mjs';
+import * as meshy from './lib/meshy.mjs';
 import { editImages, generateConceptImage } from './lib/openai_image.mjs';
 import {
   closePreview,
@@ -163,6 +172,7 @@ const STEP_ORDER = {
     'assemble',
     'handslots',
     'handslot_align',
+    'manual_rig',
     'preview',
     'preview_held',
   ],
@@ -291,6 +301,8 @@ async function conceptStage(job, { kind, description, family, image, rigType }) 
 async function reconnectTask(job, label) {
   const prior = job.state.tasks?.[label];
   if (!prior) return null;
+  const provider = job.state.taskProviders?.[label] ?? 'tripo';
+  if (provider !== 'tripo') throw new Error(`Cannot resume a ${provider} task as Tripo`);
   job.log(`step ${label}: reconnecting to task ${prior} from an interrupted run`);
   try {
     return await tripo.pollTask(prior, { timeoutMs: 5 * 60 * 1000 });
@@ -923,11 +935,20 @@ async function cmdSkinmodel() {
   const baseGlb = resolve(REPO_ROOT, `public/models/chars/players/${model}.glb`);
 
   const job = Job.open({ job: opt('job'), kind: 'skinmodel', name });
+  const savedBackend = job.state.meshBackend ?? (opt('job') ? 'tripo' : null);
+  const backend = flag('mesh-backend') ? opt('mesh-backend') : (savedBackend ?? 'tripo');
+  if (!['tripo', 'meshy'].includes(backend))
+    throw new Error('--mesh-backend must be tripo or meshy');
+  if (savedBackend && backend !== savedBackend) {
+    throw new Error(`Job uses ${savedBackend}; start a new job to change mesh backend`);
+  }
+  if (backend === 'meshy') meshyKey();
   applyRedo(job, 'skinmodel');
   job.set('kind', 'skinmodel');
   job.set('name', name);
   job.set('theme', theme);
   job.set('class', cls);
+  job.set('meshBackend', backend);
 
   // 1. Render the REAL base model from several angles: these are the identity
   //    + style references the redesign is grounded in.
@@ -956,7 +977,102 @@ async function cmdSkinmodel() {
     return { dest, usage: r.usage };
   });
 
-  // 3. Best-quality Tripo build: v3.1 + smart_low_poly (clean topology at a
+  const built = job.path(`${name}.glb`);
+  const { clips, slots } =
+    backend === 'meshy'
+      ? await rigMeshySkin(job, concept.dest, built)
+      : await rigTripoSkin(job, concept.dest, built);
+
+  const check = await validateCreature(built, {
+    requiredClips: KAYKIT_REQUIRED_CLIPS,
+    spec: CATEGORY_SPECS.skinmodel,
+  });
+  job.set('validation', check);
+  for (const w of check.warnings) job.log(`WARN: ${w}`);
+  if (!check.ok) {
+    for (const e of check.errors) job.log(`ERROR: ${e}`);
+    printReport(job, { ok: false, errors: check.errors });
+    throw new Error('skinmodel failed validation');
+  }
+
+  await previewStage(job, built);
+  await job.step('preview_held', async () => {
+    if (!slots.r?.slot) return { skipped: 'no right handslot' };
+    const files = await renderHeldPreviews(
+      resolve(REPO_ROOT, 'public/models/weapons/sword_a.glb'),
+      job.path('preview'),
+      { character: built, lift: 0.04, maxHeight: 2.0 },
+    );
+    return { files };
+  });
+
+  const actions = [];
+  if (flag('apply')) {
+    const destRel = `models/chars/skins/${name}.glb`;
+    const dest = resolve(REPO_ROOT, `public/${destRel}`);
+    const { mkdirSync: mk } = await import('node:fs');
+    mk(resolve(REPO_ROOT, 'public/models/chars/skins'), { recursive: true });
+    copyFileSync(built, dest);
+    actions.push(`copied ${name}.glb -> public/${destRel}`);
+    const source =
+      backend === 'meshy' ? 'Meshy build + local KayKit rig' : 'Tripo build/rig/retarget';
+    actions.push(
+      ...appendCreditsRow({
+        assets: `Generated skin-model character (${name}, "${theme}" ${cls})`,
+        source: `Project-generated via scripts/asset_pipeline (gpt-image-2 redesign + ${source})`,
+      }),
+    );
+  }
+
+  const { skinModelSnippet } = await import('./lib/integrate.mjs');
+  console.log(
+    `\n${skinModelSnippet({ name, cls, theme, hasRightSlot: !!slots.r?.slot, hasLeftSlot: !!slots.l?.slot })}`,
+  );
+  printReport(job, { ok: true, glb: built, theme, class: cls, clips, handslots: slots, actions });
+}
+
+async function rigMeshySkin(job, image, built) {
+  const gen = await job.step('generate', async () => {
+    const raw = job.path('raw.glb');
+    const onProgress = (p, status) => job.log(`  Meshy generation ${status} ${p}%`);
+    const prior = job.state.tasks?.generate;
+    if (prior && job.state.taskProviders?.generate !== 'meshy') {
+      throw new Error('Cannot resume a non-Meshy generation task as Meshy');
+    }
+    const { taskId, task } = prior
+      ? { taskId: prior, task: await meshy.pollTask(prior, { onProgress }) }
+      : await meshy.generateModel({
+          image,
+          faceLimit: Number(opt('faces', opt('face-limit', 8000))),
+          onProgress,
+          onTaskCreated: (id) => job.noteTask('generate', id, 'meshy'),
+        });
+    await meshy.downloadGlb(task, raw);
+    return { taskId, raw };
+  });
+
+  job.set('rigMethod', 'manual');
+  return job.step('manual_rig', async () => {
+    const { manualRigOntoReference } = await import('./lib/manual_rig.mjs');
+    const reference = resolve(REPO_ROOT, 'public/models/chars/players/knight.glb');
+    const fit = await manualRigOntoReference(gen.raw, reference, built, { validatePose: true });
+    job.log(
+      `manual rig: scale ${fit.scale}, ${fit.verts} verts skinned, ${fit.clips} native clips`,
+    );
+    const root = (await openGlb(built)).getRoot();
+    const nodes = new Set(root.listNodes().map((node) => node.getName()));
+    return {
+      clips: root.listAnimations().map((clip) => clip.getName()),
+      slots: {
+        r: { slot: nodes.has('handslot.r') },
+        l: { slot: nodes.has('handslot.l') },
+      },
+    };
+  });
+}
+
+async function rigTripoSkin(job, image, built) {
+  // Best-quality Tripo build: v3.1 + smart_low_poly (clean topology at a
   //    game-appropriate budget).
   const gen = await job.step('generate', async () => {
     const prior = await reconnectTask(job, 'generate');
@@ -970,7 +1086,7 @@ async function cmdSkinmodel() {
       }
     }
     const { taskId, task } = await tripo.generateModel({
-      image: concept.dest,
+      image,
       model: tripo.MODEL_HIFI,
       smartLowPoly: true,
       faceLimit: faceLimitOpt(8000),
@@ -998,7 +1114,7 @@ async function cmdSkinmodel() {
 
   // 5. Retarget the FULL KayKit clip vocabulary (in-place) so the game's
   //    kaykit() ClipMap drives this body exactly like a shipped class.
-  const { KAYKIT_CLIP_PLAN, KAYKIT_REQUIRED_CLIPS } = await import('./lib/families.mjs');
+  const { KAYKIT_CLIP_PLAN } = await import('./lib/families.mjs');
   const anims = await job.step('retarget', async () => {
     const presets = KAYKIT_CLIP_PLAN.map((c) => c.presets[0]);
     const results = await tripo.retargetAnimations({
@@ -1023,7 +1139,6 @@ async function cmdSkinmodel() {
 
   // 6. Assemble with KayKit clip names (array entries copy one clip under
   //    several names, e.g. sit -> Sit_Floor_Down + Sit_Floor_Idle).
-  const built = job.path(`${name}.glb`);
   const assembled = await job.step('assemble', async () => {
     const byPreset = new Map(anims.downloaded.map((d) => [d.preset, d.path]));
     const clips = [];
@@ -1076,63 +1191,7 @@ async function cmdSkinmodel() {
     );
   }
 
-  // 8. Validate: KayKit-required clips present, rigged, in-place.
-  const { CATEGORY_SPECS: SPECS } = await import('./lib/families.mjs');
-  const check = await validateCreature(built, {
-    requiredClips: KAYKIT_REQUIRED_CLIPS,
-    spec: SPECS.skinmodel,
-  });
-  job.set('validation', check);
-  for (const w of check.warnings) job.log(`WARN: ${w}`);
-  if (!check.ok) {
-    for (const e of check.errors) job.log(`ERROR: ${e}`);
-    printReport(job, { ok: false, errors: check.errors });
-    throw new Error('skinmodel failed validation');
-  }
-
-  // 9. Previews: turntable + every clip, plus a held-weapon proof (a shipped
-  //    variant sword gripped by THIS body through the injected handslot).
-  await previewStage(job, built);
-  await job.step('preview_held', async () => {
-    if (!slots.r?.slot) return { skipped: 'no right handslot' };
-    const files = await renderHeldPreviews(
-      resolve(REPO_ROOT, 'public/models/weapons/sword_a.glb'),
-      job.path('preview'),
-      { character: built, lift: 0.04, maxHeight: 2.0 },
-    );
-    return { files };
-  });
-
-  const actions = [];
-  if (flag('apply')) {
-    const destRel = `models/chars/skins/${name}.glb`;
-    const dest = resolve(REPO_ROOT, `public/${destRel}`);
-    const { mkdirSync: mk } = await import('node:fs');
-    mk(resolve(REPO_ROOT, 'public/models/chars/skins'), { recursive: true });
-    copyFileSync(built, dest);
-    actions.push(`copied ${name}.glb -> public/${destRel}`);
-    actions.push(
-      ...appendCreditsRow({
-        assets: `Generated skin-model character (${name}, "${theme}" ${cls})`,
-        source:
-          'Project-generated via scripts/asset_pipeline (gpt-image-2 redesign + Tripo build/rig/retarget)',
-      }),
-    );
-  }
-
-  const { skinModelSnippet } = await import('./lib/integrate.mjs');
-  console.log(
-    `\n${skinModelSnippet({ name, cls, theme, hasRightSlot: !!slots.r?.slot, hasLeftSlot: !!slots.l?.slot })}`,
-  );
-  printReport(job, {
-    ok: true,
-    glb: built,
-    theme,
-    class: cls,
-    clips: assembled.added.filter((a) => a.ok).map((a) => a.game),
-    handslots: slots,
-    actions,
-  });
+  return { clips: assembled.added.filter((a) => a.ok).map((a) => a.game), slots };
 }
 
 /** Manual (code-computed) rigging: bind a raw generated mesh onto the KayKit

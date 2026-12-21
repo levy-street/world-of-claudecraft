@@ -20,6 +20,7 @@ import * as cost from '../scripts/asset_pipeline/lib/cost.mjs';
 import * as families from '../scripts/asset_pipeline/lib/families.mjs';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
 import * as glb from '../scripts/asset_pipeline/lib/glb.mjs';
+import { Document } from '@gltf-transform/core';
 import { transformMesh } from '@gltf-transform/functions';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
 import * as integrate from '../scripts/asset_pipeline/lib/integrate.mjs';
@@ -28,11 +29,17 @@ import * as jobs from '../scripts/asset_pipeline/lib/job.mjs';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
 import * as library from '../scripts/asset_pipeline/lib/library.mjs';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
+import * as manualRig from '../scripts/asset_pipeline/lib/manual_rig.mjs';
+// @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
+import * as meshy from '../scripts/asset_pipeline/lib/meshy.mjs';
+// @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
 import * as preview from '../scripts/asset_pipeline/lib/preview.mjs';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
 import * as prompts from '../scripts/asset_pipeline/lib/prompts.mjs';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
 import * as qa from '../scripts/asset_pipeline/lib/qa.mjs';
+// @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
+import * as skinPose from '../scripts/asset_pipeline/lib/skin_pose.mjs';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
 import * as tripo from '../scripts/asset_pipeline/lib/tripo.mjs';
 // @ts-expect-error untyped zero-dep pipeline tool (scripts/*.mjs convention)
@@ -199,6 +206,232 @@ describe('Tripo task detail requests', () => {
 
   it('warns when QA cannot retrieve real task pricing', () => {
     expect(qa.qaVerdict([{ status: 'pass' }], { unpriced: 1 })).toBe('WARN');
+  });
+});
+
+describe('Meshy Image to 3D v2', () => {
+  const base = 'https://api.meshy.ai/openapi/v2';
+  const asset = 'https://example.test/character.glb';
+  const completed = {
+    status: 'SUCCEEDED',
+    progress: 100,
+    output: { model_urls: { glb: asset } },
+    consumed_credits: 30,
+  };
+
+  it('sends the local concept, records the task ID before polling, and downloads its GLB', async () => {
+    vi.stubEnv('MESHY_API_KEY', 'test-meshy-key');
+    const retry = { headers: { 'Retry-After': '0.001' } };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ id: 'mesh-1', status: 'PENDING' }, retry))
+      .mockResolvedValueOnce(Response.json({ status: 'IN_PROGRESS', progress: 20 }, retry))
+      .mockResolvedValueOnce(Response.json(completed))
+      .mockResolvedValueOnce(new Response('glTF'));
+    vi.stubGlobal('fetch', fetchMock);
+    const dir = join(TMP, 'meshy-http');
+    try {
+      mkdirSync(dir, { recursive: true });
+      const image = join(dir, 'concept.png');
+      const raw = join(dir, 'raw.glb');
+      writeFileSync(image, 'test-image');
+      const onProgress = vi.fn();
+      const onTaskCreated = vi.fn(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+      const { taskId, task } = await meshy.generateModel({
+        image,
+        faceLimit: 7000,
+        onProgress,
+        onTaskCreated,
+      });
+      expect(taskId).toBe('mesh-1');
+      expect(task).toEqual(completed);
+      expect(onTaskCreated).toHaveBeenCalledExactlyOnceWith('mesh-1');
+      expect(onProgress.mock.calls).toEqual([
+        [20, 'IN_PROGRESS'],
+        [100, 'SUCCEEDED'],
+      ]);
+      await meshy.downloadGlb(task, raw);
+      expect(readFileSync(raw, 'utf8')).toBe('glTF');
+      expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+        `${base}/image-to-3d`,
+        `${base}/tasks/mesh-1`,
+        `${base}/tasks/mesh-1`,
+        asset,
+      ]);
+      const post = fetchMock.mock.calls[0][1];
+      const version = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
+      expect(new Headers(post.headers).get('User-Agent')).toBe(`world-of-claudecraft/${version}`);
+      expect(new Headers(post.headers).get('Authorization')).toBe('Bearer test-meshy-key');
+      expect(JSON.parse(post.body)).toEqual({
+        image_url: `data:image/png;base64,${Buffer.from('test-image').toString('base64')}`,
+        ai_model: 'latest',
+        pose_mode: 't-pose',
+        should_remesh: true,
+        target_polycount: 7000,
+        target_formats: ['glb'],
+        should_texture: true,
+        texture_model: 'meshy-7',
+      });
+      expect(new Headers(fetchMock.mock.calls[3][1].headers).has('Authorization')).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('submits a public image URL without texture options for mesh-only mode', async () => {
+    vi.stubEnv('MESHY_API_KEY', 'test-meshy-key');
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        Response.json({ id: 'mesh-2' }, { headers: { 'Retry-After': '0.001' } }),
+      )
+      .mockResolvedValueOnce(Response.json(completed));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const image = 'https://example.test/front.png';
+      await meshy.generateModel({ image, shouldTexture: false });
+      const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+      expect(body).toMatchObject({
+        image_url: image,
+        target_polycount: 8000,
+        should_texture: false,
+      });
+      expect(body).not.toHaveProperty('texture_model');
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('reconnects by ID without a POST and reports failures without resubmitting', async () => {
+    vi.stubEnv('MESHY_API_KEY', 'test-meshy-key');
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(completed))
+      .mockResolvedValueOnce(
+        Response.json({
+          status: 'FAILED',
+          task_error: { message: 'invalid image' },
+        }),
+      )
+      .mockResolvedValueOnce(Response.json({ code: 'rate_limit' }, { status: 429 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      await expect(meshy.pollTask('mesh-1')).resolves.toEqual(completed);
+      await expect(meshy.pollTask('failed')).rejects.toThrow('FAILED (invalid image)');
+      await expect(meshy.getTask('limited')).rejects.toThrow('HTTP 429 (rate_limit)');
+      await expect(meshy.downloadGlb({ output: {} }, 'unused.glb')).rejects.toThrow('return a GLB');
+      expect(fetchMock.mock.calls.map(([url, init]) => [url, init.method])).toEqual([
+        [`${base}/tasks/mesh-1`, 'GET'],
+        [`${base}/tasks/failed`, 'GET'],
+        [`${base}/tasks/limited`, 'GET'],
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
+  });
+});
+
+describe('provider-aware asset job costs', () => {
+  it('reads a legacy ledger, retains Meshy identity across redo, and keeps credit units separate', async () => {
+    const job = new jobs.Job('provider-cost-test');
+    vi.stubEnv('TRIPO_API_KEY', 'test-tripo-key');
+    vi.stubEnv('MESHY_API_KEY', 'test-meshy-key');
+    const fetchMock = vi.fn(async (url: string) =>
+      url.endsWith('/active') || url.endsWith('/superseded')
+        ? Response.json({ status: 'SUCCEEDED', consumed_credits: 30 })
+        : Response.json({ code: 0, data: { status: 'success', credits_consumed: 12 } }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      writeFileSync(job.file, JSON.stringify({ id: job.id, steps: {}, tasks: { rig: 'legacy' } }));
+      const resumed = jobs.Job.open({ job: job.id });
+      resumed.noteTask('generate', 'superseded', 'meshy');
+      resumed.clearSteps(['generate']);
+      resumed.noteTask('generate', 'active', 'meshy');
+      const state = jobs.Job.open({ job: job.id }).state;
+      expect(state.tasksSuperseded).toEqual([
+        { label: 'generate', taskId: 'superseded', provider: 'meshy' },
+      ]);
+      expect(state.taskProviders).toEqual({ generate: 'meshy' });
+      const result = await cost.jobCost(state);
+      expect(result).toMatchObject({
+        creditsByProvider: { tripo: 12, meshy: 60 },
+        totalCredits: 12,
+        totalUsd: 0.12,
+        unpriced: 0,
+      });
+      expect(result.items.map((i: { kind: string; label: string }) => [i.kind, i.label])).toEqual([
+        ['tripo', 'rig'],
+        ['meshy', 'generate'],
+        ['meshy', 'generate (superseded)'],
+      ]);
+      expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+        `${tripo.TRIPO_BASE}/tasks/legacy`,
+        'https://api.meshy.ai/openapi/v2/tasks/active',
+        'https://api.meshy.ai/openapi/v2/tasks/superseded',
+      ]);
+      await expect(cost.jobCost({})).resolves.toMatchObject({ items: [], creditsByProvider: {} });
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+      rmSync(job.dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('Meshy pre-bind pose validation', () => {
+  const standing = [
+    -0.16, 0, -0.07, 0.16, 0.06, 0.2, -0.16, 0.15, -0.07, 0.15, 0.17, 0.07, -0.16, 0.35, -0.08,
+    0.16, 0.35, 0.08, -0.54, 0.6, 0.0, 0.54, 0.6, 0.0, 0.0, 1.0, 0.0,
+  ];
+
+  it('identifies a horizontal T-pose and both positive and negative facing', () => {
+    expect(skinPose.validateSkinPose([standing])).toBe('+Z');
+    const rotated = standing.map((point, i) => {
+      if (i % 3 === 0) return -standing[i + 2];
+      if (i % 3 === 2) return standing[i - 2];
+      return point;
+    });
+    expect(skinPose.validateSkinPose([rotated])).toBe('-X');
+  });
+
+  it('rejects an empty or ambiguous model', () => {
+    expect(() => skinPose.validateSkinPose([])).toThrow('no upright body');
+    const symmetric = standing.map((point, i) => (i === 5 ? 0.07 : point));
+    expect(() => skinPose.validateSkinPose([symmetric])).toThrow('determine Meshy mesh facing');
+  });
+
+  it('rejects lowered arms before the manual binder writes an output', async () => {
+    const dir = join(TMP, 'meshy-pose');
+    mkdirSync(dir, { recursive: true });
+    const doc = new Document();
+    const buffer = doc.createBuffer();
+    const lowered = standing.map((point, i) => (i === 19 || i === 22 ? 0.4 : point));
+    const positions = doc
+      .createAccessor()
+      .setType('VEC3')
+      .setArray(new Float32Array(lowered))
+      .setBuffer(buffer);
+    const mesh = doc
+      .createMesh()
+      .addPrimitive(doc.createPrimitive().setAttribute('POSITION', positions));
+    doc.createScene().addChild(doc.createNode().setMesh(mesh));
+    const input = join(dir, 'raw.glb');
+    const output = join(dir, 'rigged.glb');
+    try {
+      await glb.saveGlb(doc, input);
+      const reference = join(ROOT, 'public/models/chars/players/knight.glb');
+      await expect(
+        manualRig.manualRigOntoReference(input, reference, output, { validatePose: true }),
+      ).rejects.toThrow('both arms extended horizontally');
+      expect(existsSync(output)).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

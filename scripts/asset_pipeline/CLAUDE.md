@@ -33,8 +33,10 @@ player-grade bodies carry the EXACT KayKit clip vocabulary (`KAYKIT_CLIP_PLAN`)
 so animation style matches the shipped set by construction.
 
 ## Keys
-- `TRIPO_API_KEY` (required): repo-root `.env`, gitignored, same pattern as
+- `TRIPO_API_KEY` (required for Tripo): repo-root `.env`, gitignored, same pattern as
   `ELEVENLABS_API_KEY`. Offline tooling only; the game server and client never read it.
+- `MESHY_API_KEY`: export it or put it in the gitignored repo-root `.env` for
+  `skinmodel --mesh-backend meshy`. This lane does not require a Tripo key.
 - `OPENAI_API_KEY` (optional): enables the gpt-image-2 concept stage and the skin `--prompt`
   repaint. Without it, concepts fall back to Tripo text-to-image.
 - Never commit keys or `.env` (root invariant). Keys are never logged.
@@ -166,6 +168,27 @@ measures and corrects this, and the held-sword preview renders prove it);
 the VisualDef snippet (instant NPC/MOB wiring; a PLAYER cosmetic body still
 requires the SkinCatalog union work, see the snippet). ~200 credits + a few
 cents of gpt-image-2.
+
+Optionally build the mesh with Meshy instead (Tripo remains the default):
+
+```
+node scripts/asset_pipeline/pipeline.mjs skinmodel --class hunter \
+  --theme "pool party, swim trunks, floatie ring" --name pool_party_hunter \
+  --mesh-backend meshy [--faces 8000] [--apply] [--job id]
+```
+
+Meshy uses v2 Image to 3D with `latest` geometry and a T-pose request. It
+remeshes toward `--faces` (default 8000) and includes texture. The pipeline
+checks the raw mesh for horizontal arms and identifiable facing before
+binding it to the local KayKit reference rig. It retains the native clips
+and handslots, then runs the same validation and previews. Review the
+character's style and poses before using `--apply`.
+
+On resume, the backend is read from the job. Meshy reconnects to the recorded
+task rather than purchasing another on a polling or download failure. Use
+`--redo generate` only when you intend to create a new paid task. QA reports
+Meshy and Tripo credits separately; the USD subtotal excludes Meshy because
+its credit value depends on the operator's plan.
 
 ### 7. rig-manual (zero-cost local rigging onto the KayKit skeleton)
 ```
