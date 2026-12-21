@@ -2644,7 +2644,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
         e.mainhandItemId = w.mh ?? null; // equipped mainhand → held weapon model (render-only)
         e.offhandItemId = w.oh ?? null; // equipped offhand → held weapon model (render-only)
         e.weaponSkinId = w.wsk ?? null; // active weapon-skin cosmetic (render-only)
-        e.mountSkinId = w.msk ?? null; // worn mount skin cosmetic (render-only, like wsk)
+        Object.assign(e, { mountSkinId: w.msk ?? null, mountForm: w.mfm ?? 0 }); // render-only
         e.equippedItems = w.eq ?? {}; // full worn set (render-only), for the inspect window
         // Worn per-slot public payloads (terse `eqi`) plus the worn tracked
         // copies' public history (`eqh`), for the inspect window; both sparse

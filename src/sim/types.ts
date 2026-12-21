@@ -8769,6 +8769,11 @@ export interface Entity extends ClientMirroredEntityFields {
   // reads it for gameplay (speed stays on mountKey). Set by Sim.setMountSkin and
   // synced in identity fields (terse `msk`), like `wsk`.
   mountSkinId: string | null;
+  // The Riftbound Boulder's form for this summon, an index into
+  // RIFTBOUND_BOULDER_FORMS (content/riftbound_boulder_forms.ts), rolled at
+  // random on every Boulder summon (mounts.ts rollMountForm). Render-only;
+  // synced in identity fields (terse `mfm`). Absent reads as 0.
+  mountForm?: number;
   // Full worn equipment (players only; empty otherwise). Render-only mirror of
   // PlayerMeta.equipment, recomputed in recalcPlayerStats and synced in identity
   // fields (terse `eq`) so another player can be inspected. Like mainhandItemId,

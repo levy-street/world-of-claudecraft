@@ -784,6 +784,7 @@ import { FOOT_RUN_SPEED, updateRiddenMountAudio } from './ridden_mount_audio';
 import { createRiderAnchor, syncRiderAnchor } from './rider_anchor';
 import { createRiftAwareGroundSampler } from './rift_ground_sample';
 import { buildRiftRankBadge } from './rift_rank';
+import { updateRiftboundBoulderFx } from './riftbound_boulder_fx';
 import { syncRigMatrixFreeze, unfreezeRigMatrices } from './rig_visibility_freeze';
 import { RingOfFrostVisuals } from './ring_of_frost_visual';
 import { entityDisplayScale, ScarecrowFx } from './scarecrow_fx';
@@ -10937,6 +10938,15 @@ export class Renderer {
         st.speed,
         this.reducedMotion(),
         mountShown && !v.mountCompilePending && runCharacterPresentation,
+        mountShown && !v.mountCompilePending && runCharacterPresentation ? this.vfx : null,
+      );
+      updateRiftboundBoulderFx(
+        v,
+        e.mountForm,
+        dt,
+        st.speed,
+        airborne,
+        this.reducedMotion(),
         mountShown && !v.mountCompilePending && runCharacterPresentation ? this.vfx : null,
       );
 
