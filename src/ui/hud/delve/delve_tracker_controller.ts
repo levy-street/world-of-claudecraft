@@ -1,4 +1,5 @@
 import { DELVE_AFFIXES, DELVES } from '../../../sim/data';
+import type { DelveVotiveTier } from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
 import { currencyIconHtml } from '../../currency_art';
 import { esc } from '../../esc';
@@ -10,6 +11,7 @@ import {
   type DescentTrackerView,
   descentTrackerView,
   VOW_CATEGORY,
+  votiveTierBadge,
 } from './descent_view';
 import { paintVotiveTally, votiveDamageTipLine, votiveTally } from './votive_tally';
 
@@ -196,11 +198,26 @@ export class DelveTrackerController {
       index: number,
       kind: string,
       votiveId = '',
+      tier: DelveVotiveTier | null = null,
+      tierLabel = '',
     ): string =>
-      `<span class="dt-boon ${cls}" data-boon="${kind}:${index}" data-focus-key="boon:${kind}:${index}"${votiveId ? ` data-votive-id="${esc(votiveId)}"` : ''} role="img" tabindex="0" aria-label="${esc(`${label}: ${desc}`)}">${esc(label)}</span>`;
+      `<span class="dt-boon ${cls}${tier ? ` vt-chip-${tier}` : ''}" data-boon="${kind}:${index}" data-focus-key="boon:${kind}:${index}"${votiveId ? ` data-votive-id="${esc(votiveId)}"` : ''} role="img" tabindex="0" aria-label="${esc(`${tierLabel ? `${tierLabel} ` : ''}${label}: ${desc}`)}">` +
+      (tier ? votiveTierBadge(tier, tierLabel) : '') +
+      `${esc(label)}</span>`;
     const boons =
       d.votives
-        .map((v, i) => chip(`cat-${VOW_CATEGORY[v.vow]}`, v.name, v.description, i, 'votive', v.id))
+        .map((v, i) =>
+          chip(
+            `cat-${VOW_CATEGORY[v.vow]}`,
+            v.name,
+            v.description,
+            i,
+            'votive',
+            v.id,
+            v.tier,
+            v.tierLabel,
+          ),
+        )
         .join('') +
       d.resonance
         .map((r, i) => chip('dt-resonance', r.name, r.description, i, 'resonance'))

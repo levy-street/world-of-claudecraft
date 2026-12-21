@@ -15,6 +15,7 @@ import {
   descentLuckLine,
   VOW_CATEGORY,
   votiveOddsLine,
+  votiveTierBadge,
 } from '../delve/descent_view';
 import { paintVotiveTally, votiveDamageTipLine } from '../delve/votive_tally';
 import type { RiftFloorTrackerModel } from './rift_floor_tracker_view';
@@ -98,7 +99,9 @@ export function riftDescentDetailHtml(state: RiftDescentDetailState): string {
     v: RiftDescentHeld['votives'][number] | RiftDescentHeld['resonance'][number],
     votiveId?: string,
   ): string =>
-    `<div class="rdd-entry"><div class="rdd-name ${cls}">${esc(v.name)}</div>` +
+    `<div class="rdd-entry"><div class="rdd-name ${cls}">` +
+    ('tier' in v ? votiveTierBadge(v.tier, v.tierLabel) : '') +
+    `${esc(v.name)}</div>` +
     `<div class="rdd-line">${esc(v.description)}</div>` +
     (v.live.length > 0
       ? `<div class="rdd-live">${esc(v.liveHeader)}</div>` +

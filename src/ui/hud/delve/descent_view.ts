@@ -30,6 +30,7 @@ import type {
 } from '../../../sim/types';
 import type { DelveRunInfo } from '../../../world_api';
 import type { RiftFloorView } from '../../../world_api/dungeons';
+import { esc } from '../../esc';
 import {
   formatList,
   formatMoney,
@@ -107,6 +108,10 @@ export function vowLabel(vow: DelveVow): string {
 }
 export function votiveTierLabel(tier: DelveVotiveTier): string {
   return t(`delveUi.descent.tier.${tier}` as TranslationKey);
+}
+/** A held Votive's tier as a small letter badge in its quality colour (hud.css .vt-badge). */
+export function votiveTierBadge(tier: DelveVotiveTier, label: string): string {
+  return `<span class="vt-badge vt-badge-${tier}" aria-hidden="true">${esc(label)}</span>`;
 }
 export function floorKindLabel(kind: DelveFloorKind): string {
   return t(`delveUi.descent.kind.${kind}` as TranslationKey);
@@ -390,6 +395,10 @@ export interface DescentTrackerView {
     name: string;
     description: string;
     vow: DelveVow;
+    /** The card's tier, drawn as a letter badge in its quality colour. */
+    tier: DelveVotiveTier;
+    /** That letter as shown ("S"), from votiveTierLabel. */
+    tierLabel: string;
     /** "Right now" header and the stats every held copy grants at this moment. */
     liveHeader: string;
     live: string[];
@@ -464,21 +473,29 @@ export function descentTrackerView(
 }
 
 /** The held Votive and Resonance chips (name, text, live "right now" lines) the
- *  delve tracker and the Rift Descent tracker both list. */
+ *  delve tracker and the Rift Descent detail window both list. Votives run best
+ *  tier first (S to D), keeping pick order within a tier. */
 export function heldVotivesView(
   votives: readonly string[],
   resonance: readonly DelveVow[],
   live: VotiveLiveState,
 ): Pick<DescentTrackerView, 'votives' | 'resonance'> {
   return {
-    votives: stacks(votives).map(({ id, count }) => ({
-      id,
-      name: stackedName(votiveName(id), count),
-      description: votiveDescription(id),
-      vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
-      liveHeader: votiveLiveHeader(count),
-      live: votiveIdStatLines(id, count, live),
-    })),
+    votives: stacks(votives)
+      .map(({ id, count }) => {
+        const tier = DELVE_VOTIVES[id]?.tier ?? 'd';
+        return {
+          id,
+          name: stackedName(votiveName(id), count),
+          description: votiveDescription(id),
+          vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
+          tier,
+          tierLabel: votiveTierLabel(tier),
+          liveHeader: votiveLiveHeader(count),
+          live: votiveIdStatLines(id, count, live),
+        };
+      })
+      .sort((a, b) => VOTIVE_TIER_ORDER.indexOf(b.tier) - VOTIVE_TIER_ORDER.indexOf(a.tier)),
     resonance: stacks(resonance).map(({ id, count }) => ({
       name: stackedName(resonanceName(id), count),
       description: resonanceDescription(id),
