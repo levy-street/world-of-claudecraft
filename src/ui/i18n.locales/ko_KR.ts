@@ -10751,6 +10751,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.tracker.affix': '고난 요소',
   'delveUi.tracker.complete': '완료',
   'delveUi.tracker.exitHintLocked': '북쪽 통로를 열려면 잡몹을 정리하세요',
+  'delveUi.tracker.exitHintBoss': '북쪽 통로를 열려면 우두머리를 처치하세요',
   'delveUi.tracker.riteChoose': '가라앉은 성물함에 다가가 F를 눌러 의식을 시작하세요',
   'delveUi.tracker.ritePlayback': '제단을 지켜보세요: 빛나는 순서를 기억하세요',
   'delveUi.tracker.riteInput': '빛난 순서대로 각 제단에서 F를 누르세요 ({current}/{total})',

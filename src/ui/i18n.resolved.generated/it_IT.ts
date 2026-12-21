@@ -14923,6 +14923,7 @@ export const it_IT: EnTranslations = {
       "marks": "Sigilli d'Incursione: {count}",
       "exitHintOpen": "Entra nel passaggio della lapide (a nord)",
       "exitHintLocked": "Ripulisci i nemici per aprire il passaggio a nord",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Avvicinati al Reliquiario Annegato e premi F per iniziare il rito",
       "ritePlayback": "Osserva i santuari: memorizza l'ordine in cui si illuminano",
       "riteInput": "Premi F a ogni santuario nell'ordine in cui si sono illuminati ({current}/{total})",

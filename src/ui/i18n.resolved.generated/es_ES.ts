@@ -14923,6 +14923,7 @@ export const es_ES: EnTranslations = {
       "marks": "Marcas de Profundidad: {count}",
       "exitHintOpen": "Entra al pasaje de lápida (norte)",
       "exitHintLocked": "Despeja a los enemigos para abrir el pasaje al norte",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Acércate al Relicario Ahogado y pulsa F para comenzar el rito",
       "ritePlayback": "Observa los santuarios: memoriza el orden en que se iluminan",
       "riteInput": "Pulsa F en cada santuario en el orden en que se iluminaron ({current}/{total})",

@@ -14923,6 +14923,7 @@ export const id_ID: EnTranslations = {
       "marks": "Tanda Delve: {count}",
       "exitHintOpen": "Masuki lorong batu nisan (utara)",
       "exitHintLocked": "Bersihkan gerombolan musuh untuk membuka lorong di utara",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Dekati Relikuari Tenggelam dan tekan F untuk memulai ritus",
       "ritePlayback": "Perhatikan altar-altar itu: hafalkan urutan menyalanya",
       "riteInput": "Tekan F di setiap altar sesuai urutan menyalanya ({current}/{total})",

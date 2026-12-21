@@ -14923,6 +14923,7 @@ export const fr_FR: EnTranslations = {
       "marks": "Marques de plongée : {count}",
       "exitHintOpen": "Avancez dans le passage en pierre tombale (nord)",
       "exitHintLocked": "Éliminez les sbires pour ouvrir le passage au nord",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Approchez-vous du Reliquaire noyé et appuyez sur F pour commencer le rite",
       "ritePlayback": "Observez les autels : mémorisez l'ordre dans lequel ils s'illuminent",
       "riteInput": "Appuyez sur F à chaque autel, dans l'ordre où ils se sont illuminés ({current}/{total})",

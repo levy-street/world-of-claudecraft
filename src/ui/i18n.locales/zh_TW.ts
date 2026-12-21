@@ -11982,6 +11982,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.tracker.affix': '詞綴',
   'delveUi.tracker.complete': '完成',
   'delveUi.tracker.exitHintLocked': '清除雜兵以開啟北方通道',
+  'delveUi.tracker.exitHintBoss': '擊敗首領以開啟北方通道',
   'delveUi.tracker.riteChoose': '靠近沉溺聖物匣並按 F 開始儀式',
   'delveUi.tracker.ritePlayback': '注視神龕：記住它們亮起的順序',
   'delveUi.tracker.riteInput': '按亮起的順序在每座神龕前按 F（{current}/{total}）',

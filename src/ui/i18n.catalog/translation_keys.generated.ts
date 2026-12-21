@@ -2454,6 +2454,7 @@ export type TranslationKeyFlat =
   | 'delveUi.summary.title'
   | 'delveUi.tracker.affix'
   | 'delveUi.tracker.complete'
+  | 'delveUi.tracker.exitHintBoss'
   | 'delveUi.tracker.exitHintLocked'
   | 'delveUi.tracker.exitHintOpen'
   | 'delveUi.tracker.marks'

@@ -14923,6 +14923,7 @@ export const nl_NL: EnTranslations = {
       "marks": "Delve-Tekens: {count}",
       "exitHintOpen": "Loop de grafsteendoorgang in (noord)",
       "exitHintLocked": "Ruim de gewone vijanden op om de noordelijke doorgang te openen",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Ga naar het Verdronken Reliekschrijn en druk op F om het ritueel te beginnen",
       "ritePlayback": "Kijk naar de schrijnen: onthoud de volgorde waarin ze oplichten",
       "riteInput": "Druk op F bij elk schrijn in de volgorde waarin ze oplichtten ({current}/{total})",

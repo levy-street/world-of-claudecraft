@@ -166,7 +166,13 @@ export class DelveTrackerController {
     if (run.floorIndex < run.floorCount - 1) {
       exitHint = run.exitPortalOpen
         ? `<div class="dt-obj dt-hint ui-meta">-> ${esc(t('delveUi.tracker.exitHintOpen'))}</div>`
-        : `<div class="dt-obj dt-hint ui-meta">${esc(t('delveUi.tracker.exitHintLocked'))}</div>`;
+        : `<div class="dt-obj dt-hint ui-meta">${esc(
+            t(
+              run.floorKinds[run.floorIndex] === 'boss'
+                ? 'delveUi.tracker.exitHintBoss'
+                : 'delveUi.tracker.exitHintLocked',
+            ),
+          )}</div>`;
     }
     element.innerHTML =
       `<div class="dt-header ui-cin">${esc(t('delveUi.tracker.title'))}</div>` +

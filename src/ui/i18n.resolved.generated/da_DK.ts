@@ -14923,6 +14923,7 @@ export const da_DK: EnTranslations = {
       "marks": "Delve-Mærker: {count}",
       "exitHintOpen": "Gå ind i gravstenspassagen (nord)",
       "exitHintLocked": "Ryd skidtmonstrene for at åbne passagen mod nord",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Gå hen til Det Druknede Relikvarium, og tryk på F for at begynde riten",
       "ritePlayback": "Hold øje med skrinene: husk den rækkefølge, de lyser op i",
       "riteInput": "Tryk på F ved hvert skrin i den rækkefølge, de lyste op ({current}/{total})",

@@ -14923,6 +14923,7 @@ export const en_CA: EnTranslations = {
       "marks": "Delve Marks: {count}",
       "exitHintOpen": "Walk into the tombstone passage (north)",
       "exitHintLocked": "Clear trash mobs to open the passage north",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Approach the Drowned Reliquary and press F to begin the rite",
       "ritePlayback": "Watch the shrines: memorize the order they light up",
       "riteInput": "Press F at each shrine in the order they lit ({current}/{total})",

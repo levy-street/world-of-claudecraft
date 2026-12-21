@@ -14923,6 +14923,7 @@ export const ja_JP: EnTranslations = {
       "marks": "デルヴの刻印: {count}",
       "exitHintOpen": "墓石の通路へ歩み入れ(北)",
       "exitHintLocked": "雑魚を一掃して北の通路を開け",
+      "exitHintBoss": "ボスを倒して北の通路を開け",
       "riteChoose": "沈んだ聖遺物匣に近づき、Fで儀式を始める",
       "ritePlayback": "祠を見よ：光る順番を覚えること",
       "riteInput": "光った順に各祠の前でFを押す（{current}/{total}）",

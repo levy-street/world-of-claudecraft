@@ -14923,6 +14923,7 @@ export const pl_PL: EnTranslations = {
       "marks": "Znaki Wypraw: {count}",
       "exitHintOpen": "Wejdź w nagrobne przejście (północ)",
       "exitHintLocked": "Oczyść pomniejsze potwory, aby otworzyć przejście na północ",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Podejdź do Utopionego Relikwiarza i naciśnij F, aby rozpocząć obrzęd",
       "ritePlayback": "Obserwuj kapliczki: zapamiętaj kolejność, w jakiej się rozświetlają",
       "riteInput": "Naciśnij F przy każdej kapliczce w kolejności, w jakiej się rozświetliły ({current}/{total})",

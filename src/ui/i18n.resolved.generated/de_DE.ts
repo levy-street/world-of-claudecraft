@@ -14923,6 +14923,7 @@ export const de_DE: EnTranslations = {
       "marks": "Tiefgang-Marken: {count}",
       "exitHintOpen": "Geh in den Grabstein-Durchgang (Norden)",
       "exitHintLocked": "Räume die Gegner, um den Durchgang nach Norden zu öffnen",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Nähere dich dem Ertrunkenen Reliquiar und drücke F, um den Ritus zu beginnen",
       "ritePlayback": "Beobachte die Schreine: Präge dir die Reihenfolge ein, in der sie aufleuchten",
       "riteInput": "Drücke F an jedem Schrein in der Reihenfolge, in der sie aufgeleuchtet sind ({current}/{total})",

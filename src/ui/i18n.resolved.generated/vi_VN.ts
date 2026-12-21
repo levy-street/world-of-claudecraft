@@ -14923,6 +14923,7 @@ export const vi_VN: EnTranslations = {
       "marks": "Huy Hiệu Hang Sâu: {count}",
       "exitHintOpen": "Bước vào lối đi bia mộ (hướng bắc)",
       "exitHintLocked": "Dọn sạch quái lính để mở lối đi về hướng bắc",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Lại gần Hộp Thánh Tích Chết Chìm và nhấn F để bắt đầu nghi lễ",
       "ritePlayback": "Quan sát các miếu thờ: ghi nhớ thứ tự chúng sáng lên",
       "riteInput": "Nhấn F tại từng miếu thờ theo thứ tự chúng đã sáng ({current}/{total})",

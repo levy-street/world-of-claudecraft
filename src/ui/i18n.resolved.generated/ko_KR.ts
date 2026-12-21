@@ -14923,6 +14923,7 @@ export const ko_KR: EnTranslations = {
       "marks": "탐굴 증표: {count}",
       "exitHintOpen": "묘비 통로로 걸어 들어가세요 (북쪽)",
       "exitHintLocked": "북쪽 통로를 열려면 잡몹을 정리하세요",
+      "exitHintBoss": "북쪽 통로를 열려면 우두머리를 처치하세요",
       "riteChoose": "가라앉은 성물함에 다가가 F를 눌러 의식을 시작하세요",
       "ritePlayback": "제단을 지켜보세요: 빛나는 순서를 기억하세요",
       "riteInput": "빛난 순서대로 각 제단에서 F를 누르세요 ({current}/{total})",

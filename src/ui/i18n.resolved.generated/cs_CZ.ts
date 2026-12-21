@@ -14923,6 +14923,7 @@ export const cs_CZ: EnTranslations = {
       "marks": "Známky výprav: {count}",
       "exitHintOpen": "Vejdi do náhrobního průchodu (sever)",
       "exitHintLocked": "Vyčisti běžné nepřátele a otevři průchod na sever",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Přistup k Utopenému relikviáři a stiskni F pro zahájení rituálu",
       "ritePlayback": "Sleduj svatyně: zapamatuj si pořadí, v jakém se rozsvítí",
       "riteInput": "Stiskni F u každé svatyně v pořadí, v jakém se rozsvítily ({current}/{total})",

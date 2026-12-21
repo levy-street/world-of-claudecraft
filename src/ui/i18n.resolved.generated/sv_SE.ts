@@ -14923,6 +14923,7 @@ export const sv_SE: EnTranslations = {
       "marks": "Delve-märken: {count}",
       "exitHintOpen": "Gå in i gravstenspassagen (norrut)",
       "exitHintLocked": "Rensa fiendepacket för att öppna passagen norrut",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Gå fram till Det dränkta relikvariet och tryck på F för att inleda riten",
       "ritePlayback": "Se på helgedomarna: memorera ordningen de tänds i",
       "riteInput": "Tryck på F vid varje helgedom i den ordning de tändes ({current}/{total})",

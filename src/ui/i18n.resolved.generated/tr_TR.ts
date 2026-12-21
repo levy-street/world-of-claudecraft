@@ -14923,6 +14923,7 @@ export const tr_TR: EnTranslations = {
       "marks": "Mağara Nişanları: {count}",
       "exitHintOpen": "Mezar taşı geçidine yürü (kuzey)",
       "exitHintLocked": "Kuzeydeki geçidi açmak için çöp yaratıkları temizle",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Boğulmuş Emanetlik'e yaklaş ve ayini başlatmak için F'ye bas",
       "ritePlayback": "Sunakları izle: yanma sırasını ezberle",
       "riteInput": "Her sunakta, yandıkları sırayla F'ye bas ({current}/{total})",

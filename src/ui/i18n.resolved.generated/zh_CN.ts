@@ -14923,6 +14923,7 @@ export const zh_CN: EnTranslations = {
       "marks": "探秘印记：{count}",
       "exitHintOpen": "走进墓碑通道（北面）",
       "exitHintLocked": "清空杂兵以开启向北的通道",
+      "exitHintBoss": "击败首领以开启向北的通道",
       "riteChoose": "靠近沉溺圣物匣并按 F 开始仪式",
       "ritePlayback": "注视神龛：记住它们亮起的顺序",
       "riteInput": "按亮起的顺序在每座神龛前按 F（{current}/{total}）",

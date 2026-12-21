@@ -14923,6 +14923,7 @@ export const pt_BR: EnTranslations = {
       "marks": "Selos de Incursão: {count}",
       "exitHintOpen": "Entre na passagem de lápide (ao norte)",
       "exitHintLocked": "Elimine os lacaios para abrir a passagem ao norte",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Aproxime-se do Relicário Afogado e pressione F para iniciar o rito",
       "ritePlayback": "Observe os santuários: memorize a ordem em que acendem",
       "riteInput": "Pressione F em cada santuário na ordem em que acenderam ({current}/{total})",

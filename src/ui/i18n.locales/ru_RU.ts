@@ -12743,6 +12743,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'delveUi.tracker.affix': 'Аффиксы',
   'delveUi.tracker.complete': 'Завершено',
   'delveUi.tracker.exitHintLocked': 'Зачистите врагов, чтобы открыть проход на север',
+  'delveUi.tracker.exitHintBoss': 'Победите босса, чтобы открыть проход на север',
   'delveUi.tracker.riteChoose': 'Подойдите к Утопшему реликварию и нажмите F, чтобы начать обряд',
   'delveUi.tracker.ritePlayback':
     'Следите за святилищами: запомните порядок, в котором они загораются',

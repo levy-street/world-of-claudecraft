@@ -10784,6 +10784,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.tracker.affix': 'アフィックス',
   'delveUi.tracker.complete': '完了',
   'delveUi.tracker.exitHintLocked': '雑魚を一掃して北の通路を開け',
+  'delveUi.tracker.exitHintBoss': 'ボスを倒して北の通路を開け',
   'delveUi.tracker.riteChoose': '沈んだ聖遺物匣に近づき、Fで儀式を始める',
   'delveUi.tracker.ritePlayback': '祠を見よ：光る順番を覚えること',
   'delveUi.tracker.riteInput': '光った順に各祠の前でFを押す（{current}/{total}）',
