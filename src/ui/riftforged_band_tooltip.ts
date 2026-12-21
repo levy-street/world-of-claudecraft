@@ -150,6 +150,8 @@ export const RIFT_GEM_COLOUR_KEY: Readonly<Record<RiftGemColour, TranslationKey>
   crimson: 'hudChrome.riftForge.band.colour.crimson',
   azure: 'hudChrome.riftForge.band.colour.azure',
   verdant: 'hudChrome.riftForge.band.colour.verdant',
+  sapphire: 'hudChrome.riftForge.band.colour.sapphire',
+  pearl: 'hudChrome.riftForge.band.colour.pearl',
 };
 
 /** The essence fee line: the cheapest and dearest gem rank of a fee table. */

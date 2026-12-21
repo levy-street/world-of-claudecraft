@@ -56,7 +56,7 @@ const SMALL: VaultInfo = {
 };
 
 function maximalProjection(): VaultInfo {
-  // The independent review's real every-material, 1000-source fixture (169
+  // The independent review's real every-material, 1000-source fixture (179
   // materials since the Rift Forge currency joined the registry). Exercise
   // production normalization AND banker projection, not a made-up wire blob.
   const rows = [...materialItemIds()].map((itemId) => ({
@@ -192,7 +192,7 @@ describe('bounded Materials Vault transport', () => {
         const before = sourceReads;
         emitVaultSelfKeys(emit, sim, owner, 1);
         expect(sourceReads - before).toBeLessThanOrEqual(VAULT_TRANSFER_TOKEN_LIMIT + 1);
-        expect(sourceReads - before).toBeLessThan(shape === 'current-cap' ? 169000 : 20000);
+        expect(sourceReads - before).toBeLessThan(shape === 'current-cap' ? 179000 : 20000);
         if (owner.vaultTransfer) expect(client.vaultInfo).toBe(SMALL);
       } while (owner.vaultTransfer);
       expect(builds).toBe(1);
@@ -248,7 +248,7 @@ describe('bounded Materials Vault transport', () => {
     expect(owner.vaultTransfer).toBeUndefined();
   });
 
-  it('adopts all 169000 source units atomically through actual owner emission and client mirror', () => {
+  it('adopts all 179000 source units atomically through actual owner emission and client mirror', () => {
     expect(Buffer.byteLength(original)).toBeGreaterThan(11_000_000);
     expect(decodeVaultInfoWire(projection)).not.toBeNull();
     const owner = session();
@@ -285,7 +285,7 @@ describe('bounded Materials Vault transport', () => {
     expect(vaultPackets).toBeGreaterThan(40);
     expect(largest).toBeLessThanOrEqual(VAULT_TRANSFER_FRAME_BYTES);
     expect(client.vaultInfo).toEqual(projection);
-    expect(client.vaultInfo?.special.reduce((n, row) => n + row.count, 0)).toBe(169000);
+    expect(client.vaultInfo?.special.reduce((n, row) => n + row.count, 0)).toBe(179000);
     emitVaultSelfKeys(emit, sim, owner, 1);
     expect(builds).toBe(1);
     expect(vaultPackets).toBe(passes);

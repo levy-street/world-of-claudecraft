@@ -5469,7 +5469,9 @@ export const zh_TW: EnTranslations = {
           "onyx": "黑瑪瑙",
           "crimson": "緋紅",
           "azure": "蔚藍",
-          "verdant": "翠綠"
+          "verdant": "翠綠",
+          "sapphire": "藍寶石",
+          "pearl": "珍珠"
         },
         "reason": {
           "notFound": "那件物品不在你的背包裡。",
@@ -10693,7 +10695,7 @@ export const zh_TW: EnTranslations = {
       "rewardsHeading": "你帶得出來的東西",
       "rewardsBody": "只有率先封印裂隙的隊伍才能拿到競速獎勵。等級越高，挑戰越難，獎勵也越好。每位勝者都能獲得裂隙精華，並有機會獲得裂隙寶石。首領有時還會掉落轉化設計圖或一件寶庫裝備。隊伍也可以用撬開秘探寶箱時學會的轉珠之路技巧，打開歸途旁的密封寶箱，獲得額外戰利品。落敗的隊伍只能帶走沿途怪物掉落的物品。無論輸贏，功績之書都會記錄通關。首次封印裂隙和通關 S 級裂隙各有一項功績。",
       "forgeHeading": "裂隙熔爐",
-      "forgeBody": "達到 20 級後，從鷗港沿岸前往遠灘的守望草甸，找裂隙鍛匠梅莉絲接取任務。贏得 C 級裂隙競速後，回去領取裂隙核心。帶上珠寶匠製作的戒環框架，就能鍛造裂隙鍛造之戒。每次升級都需要下一級競速任務獎勵的核心，以及銘文師製作的同級裂隙鑲座。佩戴傳說品質的超凡之戒可施放裂隙穿行，回到熔爐旁。梅莉絲還能更換框架，或幫你按原等級重鑄遺失的戒指。每枚戒指都有兩個主屬性插槽和兩個戰鬥評級插槽。贏得裂隙競速有機會獲得從破裂到超凡各級的裂隙寶石，均可交易。鑲嵌寶石消耗寶石托扣，取下寶石消耗釋放符印。所需的裂隙精華數量取決於寶石等級。學會轉化設計圖後，梅莉絲可以將寶石變為圖中指定的顏色。每個角色只能擁有一枚裂隙鍛造之戒，且戒指與角色綁定。舊的裂隙之戒仍可使用，也能鑲嵌原來的三種寶石。請先卸下戒指放進背包，再到梅莉絲的熔爐旁操作。",
+      "forgeBody": "達到 20 級後，從鷗港沿岸前往遠灘的守望草甸，找裂隙鍛匠梅莉絲接取任務。贏得 C 級裂隙競速後，回去領取裂隙核心。帶上珠寶匠製作的戒環框架，就能鍛造裂隙鍛造之戒。每次升級都需要下一級競速任務獎勵的核心，以及銘文師製作的同級裂隙鑲座。佩戴傳說品質的超凡之戒可施放裂隙穿行，回到熔爐旁。梅莉絲還能更換框架，或幫你按原等級重鑄遺失的戒指。每枚戒指都有兩個主屬性插槽和兩個次要屬性插槽。贏得裂隙競速有機會獲得從破裂到超凡各級的裂隙寶石，均可交易。鑲嵌寶石消耗寶石托扣，取下寶石消耗釋放符印。所需的裂隙精華數量取決於寶石等級。學會轉化設計圖後，梅莉絲可以將寶石變為圖中指定的顏色。每個角色只能擁有一枚裂隙鍛造之戒，且戒指與角色綁定。舊的裂隙之戒仍可使用，也能鑲嵌原來的三種寶石。請先卸下戒指放進背包，再到梅莉絲的熔爐旁操作。",
       "trackerHeading": "螢幕上的追蹤條",
       "trackerBody": "在裡頭的時候，螢幕上一小條資訊會讓你隨時掌握方位：你在第幾層、總共幾層，以及一個即時倒數。仔細讀那個倒數，因為它並不是你的旅程剩下的時間。它是外面世界那道入口對新隊伍關閉的時間。只要你已經進來了，你的隊伍就能照自己的節奏把這道裂隙走完，不論花多久。"
     },
@@ -24884,6 +24886,12 @@ export const zh_TW: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "設計：轉化為翠綠寶石"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "設計：轉化為藍寶石寶石"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "設計：轉化為珍珠寶石"
+      },
       "rift_gem_amber_d": {
         "name": "碎裂的琥珀裂隙寶石"
       },
@@ -24938,6 +24946,12 @@ export const zh_TW: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "未切割的翠綠裂隙寶石"
       },
+      "rift_gem_sapphire_b": {
+        "name": "未切割的藍寶石裂隙寶石"
+      },
+      "rift_gem_pearl_b": {
+        "name": "未切割的珍珠裂隙寶石"
+      },
       "rift_gem_amber": {
         "name": "琥珀裂隙寶石"
       },
@@ -24952,6 +24966,12 @@ export const zh_TW: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "黑瑪瑙裂隙寶石"
+      },
+      "rift_gem_sapphire": {
+        "name": "藍寶石裂隙寶石"
+      },
+      "rift_gem_pearl": {
+        "name": "珍珠裂隙寶石"
       },
       "rift_gem_amber_s": {
         "name": "非凡的琥珀裂隙寶石"
@@ -24977,6 +24997,12 @@ export const zh_TW: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "非凡的翠綠裂隙寶石"
       },
+      "rift_gem_sapphire_s": {
+        "name": "非凡的藍寶石裂隙寶石"
+      },
+      "rift_gem_pearl_s": {
+        "name": "非凡的珍珠裂隙寶石"
+      },
       "rift_gem_amber_ss": {
         "name": "華美的琥珀裂隙寶石"
       },
@@ -25001,6 +25027,12 @@ export const zh_TW: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "華美的翠綠裂隙寶石"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "華美的 藍寶石裂隙寶石"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "華美的 珍珠裂隙寶石"
+      },
       "rift_gem_amber_sss": {
         "name": "超凡的琥珀裂隙寶石"
       },
@@ -25024,6 +25056,12 @@ export const zh_TW: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "超凡的翠綠裂隙寶石"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "超凡的藍寶石裂隙寶石"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "超凡的珍珠裂隙寶石"
       },
       "membership_staff": {
         "name": "萬變法杖"

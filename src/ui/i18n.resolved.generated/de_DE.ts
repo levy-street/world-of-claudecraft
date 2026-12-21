@@ -5469,7 +5469,9 @@ export const de_DE: EnTranslations = {
           "onyx": "Onyx",
           "crimson": "Karmin",
           "azure": "Azur",
-          "verdant": "Grün"
+          "verdant": "Grün",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Dieser Gegenstand ist nicht in deinen Taschen.",
@@ -24884,6 +24886,12 @@ export const de_DE: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Muster: Umwandlung zu Grün"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Gesprungener bernsteinfarbener Riss-Edelstein"
       },
@@ -24938,6 +24946,12 @@ export const de_DE: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Ungeschliffener grüner Riss-Edelstein"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Bernsteinfarbener Riss-Edelstein"
       },
@@ -24952,6 +24966,12 @@ export const de_DE: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Onyxschwarzer Riss-Edelstein"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Außergewöhnlicher bernsteinfarbener Riss-Edelstein"
@@ -24977,6 +24997,12 @@ export const de_DE: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Außergewöhnlicher grüner Riss-Edelstein"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Prächtiger bernsteinfarbener Riss-Edelstein"
       },
@@ -25001,6 +25027,12 @@ export const de_DE: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Prächtiger grüner Riss-Edelstein"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Transzendenter bernsteinfarbener Riss-Edelstein"
       },
@@ -25024,6 +25056,12 @@ export const de_DE: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Transzendenter grüner Riss-Edelstein"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Stab des Wandels"

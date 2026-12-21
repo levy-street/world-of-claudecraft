@@ -7103,6 +7103,8 @@ export const hudChromeStrings = {
         crimson: 'Crimson',
         azure: 'Azure',
         verdant: 'Verdant',
+        sapphire: 'Sapphire',
+        pearl: 'Pearl',
       },
       // The sim's structured riftBandForgeResult reasons
       // (src/sim/rift/riftforged_forge_types.ts RiftBandForgeReason); dead,

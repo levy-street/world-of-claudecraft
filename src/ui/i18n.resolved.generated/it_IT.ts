@@ -5469,7 +5469,9 @@ export const it_IT: EnTranslations = {
           "onyx": "Onice",
           "crimson": "Cremisi",
           "azure": "Azzurro",
-          "verdant": "Verdeggiante"
+          "verdant": "Verdeggiante",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Quell'oggetto non è nelle tue borse.",
@@ -24884,6 +24886,12 @@ export const it_IT: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Schema: Trasmuta in Verdeggiante"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Gemma Ambra dello Squarcio Incrinata"
       },
@@ -24938,6 +24946,12 @@ export const it_IT: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Gemma Verdeggiante dello Squarcio Grezza"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Gemma Ambra dello Squarcio"
       },
@@ -24952,6 +24966,12 @@ export const it_IT: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Gemma Onice dello Squarcio"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Gemma Ambra dello Squarcio Eccezionale"
@@ -24977,6 +24997,12 @@ export const it_IT: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Gemma Verdeggiante dello Squarcio Eccezionale"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Gemma Ambra dello Squarcio Magnifica"
       },
@@ -25001,6 +25027,12 @@ export const it_IT: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Gemma Verdeggiante dello Squarcio Magnifica"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Gemma Ambra dello Squarcio Trascendente"
       },
@@ -25024,6 +25056,12 @@ export const it_IT: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Gemma Verdeggiante dello Squarcio Trascendente"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Bastone del mutamento"

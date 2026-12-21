@@ -1,6 +1,6 @@
 // Riftforged Band content (docs/design/riftforged-band.md): the band, its Rift
 // Core and Band Frame, the rank-up Settings, the two Forge consumables, the
-// eight transmute patterns and every new rift gem. The numbers behind these
+// ten transmute patterns and every new rift gem. The numbers behind these
 // records (gem values, fees, caps) live in rift/riftforged_band.ts; this file
 // only declares the items.
 //
@@ -35,6 +35,8 @@ const COLOUR_NAME: Readonly<Record<string, string>> = {
   crimson: 'Crimson',
   azure: 'Azure',
   verdant: 'Verdant',
+  sapphire: 'Sapphire',
+  pearl: 'Pearl',
 };
 
 const GEM_QUALITY: Readonly<Record<RiftGemRank, NonNullable<ItemDef['quality']>>> = {

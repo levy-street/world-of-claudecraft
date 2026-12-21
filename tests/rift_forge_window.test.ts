@@ -614,7 +614,7 @@ describe('RiftForgeWindow', () => {
         ...(root.querySelector<HTMLSelectElement>('[data-band-tm-colour]')?.options ?? []),
       ];
       expect(after.map((o) => o.value)).not.toContain('crimson');
-      expect(after).toHaveLength(7);
+      expect(after).toHaveLength(9);
       expect(btn('[data-band-transmute]')?.disabled).toBe(false);
       btn('[data-band-transmute]')?.click();
       await Promise.resolve();
@@ -635,12 +635,12 @@ describe('RiftForgeWindow', () => {
       expect(text()).toContain('No Rift gems in your bags to transmute.');
     });
 
-    it('sells the eight patterns for 40 essence and sends the colour', async () => {
+    it('sells the ten patterns for 40 essence and sends the colour', async () => {
       knownRecipes = [riftTransmuteKnownKey('violet')];
       inventory = [{ itemId: RIFT_ESSENCE_ITEM_ID, count: 40 }];
       win.open();
       const rows = root.querySelectorAll('.rf-band-pattern');
-      expect(rows).toHaveLength(8);
+      expect(rows).toHaveLength(10);
       expect(rows[0]?.textContent).toContain('Pattern: Transmute to Amber');
       expect(rows[0]?.textContent).toContain('40 essence');
       const learned = [...rows].filter((r) => r.textContent?.includes('Learned'));

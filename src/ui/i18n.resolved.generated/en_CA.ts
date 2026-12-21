@@ -5469,7 +5469,9 @@ export const en_CA: EnTranslations = {
           "onyx": "Onyx",
           "crimson": "Crimson",
           "azure": "Azure",
-          "verdant": "Verdant"
+          "verdant": "Verdant",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "That item is not in your bags.",
@@ -10693,7 +10695,7 @@ export const en_CA: EnTranslations = {
       "rewardsHeading": "What you carry out",
       "rewardsBody": "Sealing a rift, not merely surviving one, is what pays. Bring the rift down first and it pays like the instanced content its rank stands beside, so the harder ranks are worth the harder run. Each winner earns Rift Essence and a chance at rift gems. The boss sometimes leaves a transmute pattern or a piece of the boss's hoard on the corpse. Beside the way home, the thing at the bottom leaves a sealed cache your group can pick open for extra spoils, using the same Tumbler's Path lockpicking you know from delve chests, so a clean, patient job pays better than a rushed one. None of that reaches a group that came second: a lost race leaves you only what dropped off the mobs on the way down. The Book of Deeds is the exception, and it counts your clear either way, with a deed for closing your first rift and another for taking down an S-rank one.",
       "forgeHeading": "The Rift Forge",
-      "forgeBody": "At level 20, speak to Riftwright Maelis in the Watch Meadow on the Farshore, up the shore from Gullhaven. Take her quest, win a C-rank rift race and return for a Rift Core. Bring a Band Frame from a jewelcrafter to forge your Riftforged Band. Each upgrade needs a Core from the next race quest and a matching Rift Setting from a scribe. The Legendary Band of Transcendence grants Riftwalk, which brings you back to the Forge. Maelis can replace your Frame or help you recover a lost band at its former rank. Every band has four sockets, two for gems of the main attributes and two for gems of the combat ratings. Rift gems come from winning rift races, in ranks that run from Cracked up to Transcendent, and they trade freely. Setting a gem spends a Bezel Clasp and taking one back out spends a Releasing Sigil, with a Rift Essence fee that depends on gem rank. Once you have learned a transmute pattern she can turn a gem into that pattern's colour. A band is yours alone, one to a character. The older Riftbound bands still work and still take the three original gems. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
+      "forgeBody": "At level 20, speak to Riftwright Maelis in the Watch Meadow on the Farshore, up the shore from Gullhaven. Take her quest, win a C-rank rift race and return for a Rift Core. Bring a Band Frame from a jewelcrafter to forge your Riftforged Band. Each upgrade needs a Core from the next race quest and a matching Rift Setting from a scribe. The Legendary Band of Transcendence grants Riftwalk, which brings you back to the Forge. Maelis can replace your Frame or help you recover a lost band at its former rank. Every band has four sockets, two for gems of the main attributes and two for gems of the secondary stats. Rift gems come from winning rift races, in ranks that run from Cracked up to Transcendent, and they trade freely. Setting a gem spends a Bezel Clasp and taking one back out spends a Releasing Sigil, with a Rift Essence fee that depends on gem rank. Once you have learned a transmute pattern she can turn a gem into that pattern's colour. A band is yours alone, one to a character. The older Riftbound bands still work and still take the three original gems. Take the band off before you bring it to her: she works on what is in your bags, and she does nothing at all unless you are standing at her forge.",
       "trackerHeading": "The tracker on your screen",
       "trackerBody": "While you are inside, a small strip on your screen keeps you oriented: which floor you are on out of how many, and a live countdown. Read that countdown carefully, because it is not your run running out. It is the entrance back in the world closing. Once you are through, your group plays the rift out at its own pace, however long that takes, but when that clock reaches zero the way in is gone for everybody, so think twice about stepping outside near the end of it."
     },
@@ -24884,6 +24886,12 @@ export const en_CA: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Pattern: Transmute to Verdant"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Cracked Amber Rift Gem"
       },
@@ -24938,6 +24946,12 @@ export const en_CA: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Uncut Verdant Rift Gem"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Amber Rift Gem"
       },
@@ -24952,6 +24966,12 @@ export const en_CA: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Onyx Rift Gem"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Exceptional Amber Rift Gem"
@@ -24977,6 +24997,12 @@ export const en_CA: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Exceptional Verdant Rift Gem"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Magnificent Amber Rift Gem"
       },
@@ -25001,6 +25027,12 @@ export const en_CA: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Magnificent Verdant Rift Gem"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Transcendent Amber Rift Gem"
       },
@@ -25024,6 +25056,12 @@ export const en_CA: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Transcendent Verdant Rift Gem"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Staff of Changing"

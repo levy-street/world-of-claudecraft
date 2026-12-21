@@ -221,12 +221,22 @@ describe('first clear: gem rolls', () => {
     const { rng, chances, ints } = scripted([true, false]);
     const gems = rollRiftFirstClearGems(rng, 'A', 1);
     expect(chances.slice(0, 2)).toEqual([0.5, 0.5]);
-    expect(ints[0]).toEqual([0, 2]);
-    expect(gems).toEqual(['rift_gem_verdant_b']);
+    expect(ints[0]).toEqual([0, 4]);
+    expect(gems).toEqual(['rift_gem_pearl_b']);
     // Main arm: kind draw true, five main colours.
     const main = scripted([true, true]);
     expect(rollRiftFirstClearGems(main.rng, 'A', 1)).toEqual(['rift_gem_onyx_b']);
     expect(main.ints[0]).toEqual([0, 4]);
+  });
+
+  it('includes Sapphire in the secondary reward colour draw', () => {
+    const hits = [true, false];
+    const rng = {
+      chance: () => hits.shift() ?? false,
+      int: () => 3,
+      next: () => 0.99,
+    };
+    expect(rollRiftFirstClearGems(rng, 'A', 1)).toEqual(['rift_gem_sapphire_b']);
   });
 
   it('D and C gems are main only: no kind draw', () => {
@@ -274,7 +284,9 @@ describe('first clear: pattern and vault gear on the corpse', () => {
       [0.0249, RIFT_TRANSMUTE_PATTERN_ITEM_IDS[0]],
       [0.025, RIFT_TRANSMUTE_PATTERN_ITEM_IDS[1]],
       [0.1999, RIFT_TRANSMUTE_PATTERN_ITEM_IDS[7]],
-      [0.2, undefined],
+      [0.2249, RIFT_TRANSMUTE_PATTERN_ITEM_IDS[8]],
+      [0.225, RIFT_TRANSMUTE_PATTERN_ITEM_IDS[9]],
+      [0.25, undefined],
     ] as const) {
       const { sim, pids, boss } = setup();
       vi.spyOn(sim.ctx.rng, 'chance').mockReturnValue(false);
@@ -287,7 +299,7 @@ describe('first clear: pattern and vault gear on the corpse', () => {
       expect(items.every((s) => s.personalFor === undefined)).toBe(true);
       vi.restoreAllMocks();
     }
-    expect(RIFT_TRANSMUTE_PATTERN_ITEM_IDS).toHaveLength(8);
+    expect(RIFT_TRANSMUTE_PATTERN_ITEM_IDS).toHaveLength(10);
   });
 
   it.each([

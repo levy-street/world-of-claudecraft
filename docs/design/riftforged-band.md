@@ -28,17 +28,18 @@ A-rank gems keep the plain id (`rift_gem_<colour>`). The three legacy gems
 
 ## Gems
 Colours. Main: amber (Strength), ivory (Agility), violet (Intellect), golden (Spirit),
-onyx (Stamina). Secondary: crimson (crit rating), azure (haste rating), verdant (hit rating).
+onyx (Stamina). Secondary: crimson (crit rating), azure (haste rating), verdant (hit rating),
+sapphire (Spell Power), pearl (Healing Power).
 
-| Rank | Prefix | Str / Agi / Sta | Int / Spi | Rating | Item level step |
-|---|---|---|---|---|---|
-| D | Cracked | 2 | 3 | none (main only) | 1 |
-| C | Clouded | 3 | 5 | none (main only) | 1 |
-| B | Uncut | 4 | 6 | 9 | 1 |
-| A | (none) | 5 | 8 | 12 | 2 |
-| S | Exceptional | 6 | 9 | 14 | 2 |
-| SS | Magnificent | 7 | 10 | 17 | 3 |
-| SSS | Transcendent | 8 | 12 | 21 | 4 |
+| Rank | Prefix | Str / Agi / Sta | Int / Spi | Crit / Haste / Hit | Spell Power | Healing Power | Item level step |
+|---|---|---|---|---|---|---|---|
+| D | Cracked | 2 | 3 | none (main only) | none (secondary only) | none (secondary only) | 1 |
+| C | Clouded | 3 | 5 | none (main only) | none (secondary only) | none (secondary only) | 1 |
+| B | Uncut | 4 | 6 | 9 | 3 | 6 | 1 |
+| A | (none) | 5 | 8 | 12 | 4 | 8 | 2 |
+| S | Exceptional | 6 | 9 | 14 | 5 | 10 | 2 |
+| SS | Magnificent | 7 | 10 | 17 | 6 | 12 | 3 |
+| SSS | Transcendent | 8 | 12 | 21 | 7 | 14 | 4 |
 
 All gems trade. No class restriction on any gem.
 
@@ -149,7 +150,7 @@ A dropped gem is main or secondary 50/50 (D and C always main), colour uniform w
 kind. Each roll is independent.
 
 First clear, on the boss corpse (ordinary need/greed loot):
-- One transmute pattern roll: one exclusive group, 2.5% for each of the 8 patterns.
+- One transmute pattern roll: one exclusive group, 2.5% for each of the 10 patterns.
 - One vault-boss gear roll: 20%, one piece from the boss theme's hoard table at the rank's tier
   (C Tarnished, B and A plain, S Sovereign).
 

@@ -5469,7 +5469,9 @@ export const pl_PL: EnTranslations = {
           "onyx": "Onyks",
           "crimson": "Karmazyn",
           "azure": "Lazur",
-          "verdant": "Zieleń"
+          "verdant": "Zieleń",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Tego przedmiotu nie ma w twoich torbach.",
@@ -24884,6 +24886,12 @@ export const pl_PL: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Wzór: Transmutacja w Zieleń"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Pęknięty Bursztynowy Klejnot Szczeliny"
       },
@@ -24938,6 +24946,12 @@ export const pl_PL: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Nieoszlifowany Zielony Klejnot Szczeliny"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Bursztynowy Klejnot Szczeliny"
       },
@@ -24952,6 +24966,12 @@ export const pl_PL: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Onyksowy Klejnot Szczeliny"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Wyjątkowy Bursztynowy Klejnot Szczeliny"
@@ -24977,6 +24997,12 @@ export const pl_PL: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Wyjątkowy Zielony Klejnot Szczeliny"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Wspaniały Bursztynowy Klejnot Szczeliny"
       },
@@ -25001,6 +25027,12 @@ export const pl_PL: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Wspaniały Zielony Klejnot Szczeliny"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Transcendentny Bursztynowy Klejnot Szczeliny"
       },
@@ -25024,6 +25056,12 @@ export const pl_PL: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Transcendentny Zielony Klejnot Szczeliny"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Kostur Przemiany"

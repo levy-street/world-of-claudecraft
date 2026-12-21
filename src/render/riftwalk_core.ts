@@ -13,6 +13,8 @@ export const RIFTWALK_SHADES: Record<RiftGemColour, number> = {
   crimson: 0xf31a46,
   azure: 0x179eff,
   verdant: 0x10e271,
+  sapphire: 0x4c7dff,
+  pearl: 0xffb8dc,
 };
 
 export interface Crystal {

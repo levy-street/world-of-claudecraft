@@ -899,8 +899,8 @@ describe('item-art consistency accepted-art provenance', () => {
     // All five referral rewards now own paintings; only the retired Phoenix remains pending.
     // Wobbles the Slime's reins (reins_wobbles_slime, a render of the shipped mount): 2,213.
     // + the sprite buddy's whistle (whistle_sprites): 2,214.
-    // + the Riftforged Band rework (riftforged-band-derived-icons-2026-12-11): 66 items, 2,287.
-    expect(Object.keys(ITEMS)).toHaveLength(2287);
+    // + the Riftforged Band rework (riftforged-band-derived-icons-2026-12-11): 78 items, 2,299.
+    expect(Object.keys(ITEMS)).toHaveLength(2299);
     expect(Object.values(verdict.auditScope.groups).reduce((sum, count) => sum + count, 0)).toBe(
       1255,
     );
@@ -1147,13 +1147,13 @@ describe('item-art consistency accepted-art provenance', () => {
     // Icon backlog adds 135 Season 2 armour icons, five referral icons, the Horse Whistle, and Nightwing Chimaera.
     // Wobbles the Slime's reins (reins_wobbles_slime, a render of the shipped mount): 2,183.
     // + the sprite buddy's whistle: 2,184 owners / 2,214 items.
-    // + the Riftforged Band rework (riftforged-band-derived-icons-2026-12-11): 66 more owners.
-    expect(new Set(currentOwnerIds).size).toBe(2257);
-    expect(shippingIds).toHaveLength(2257);
+    // + the Riftforged Band rework (riftforged-band-derived-icons-2026-12-11): 78 more owners.
+    expect(new Set(currentOwnerIds).size).toBe(2269);
+    expect(shippingIds).toHaveLength(2269);
     // The restored legacy whistle and charm definitions add 36 item ids.
     // All five referral rewards now own paintings; only the retired Phoenix remains pending.
     // Wobbles the Slime's reins (reins_wobbles_slime, a render of the shipped mount): 2,213.
-    expect(Object.keys(ITEMS)).toHaveLength(2287);
+    expect(Object.keys(ITEMS)).toHaveLength(2299);
 
     const datedVerdict = readJson<FinalAuditVerdict>(CURRENT_VERDICT_PATH);
     const oldPassIds = sorted(datedVerdict.visualVerdict.passIds);
@@ -1707,8 +1707,8 @@ describe('item-art consistency accepted-art provenance', () => {
     // Staff of Changing batch (PR 4281) adds one: 1510.
     // Backlog adds 141 files; replacements preserve the remaining owner count.
     // + the sprite buddy's whistle render (buddy-whistle-icons batch): 1,652.
-    // + the Riftforged Band derived icons (66): 1,723.
-    expect(priorGeneratedIds).toHaveLength(1723);
+    // + the Riftforged Band derived icons (78): 1,735.
+    expect(priorGeneratedIds).toHaveLength(1735);
     const allCurrentOwnerIds = [
       ...mapping.entries.map(({ itemId }) => itemId),
       ...mapping.generatedBatches.flatMap(({ itemIds }) => itemIds),
@@ -1717,9 +1717,9 @@ describe('item-art consistency accepted-art provenance', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 2005 + Nightwing Chimaera mount: 2182.
     // Wobbles the Slime's reins (reins_wobbles_slime, a render of the shipped mount) adds one ordinary entry: 2,183.
     // + the sprite buddy's whistle render: 2,184.
-    // + the Riftforged Band derived icons (66): 2,257.
-    expect(allCurrentOwnerIds).toHaveLength(2257);
-    expect(new Set(allCurrentOwnerIds).size).toBe(2257);
+    // + the Riftforged Band derived icons (78): 2,269.
+    expect(allCurrentOwnerIds).toHaveLength(2269);
+    expect(new Set(allCurrentOwnerIds).size).toBe(2269);
     expect({
       entries: mapping.entries.length,
       priorGenerated: priorGeneratedIds.length,
@@ -1742,8 +1742,8 @@ describe('item-art consistency accepted-art provenance', () => {
       // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 1475.
       // Plus 34 restored buddy provenance owners, and the membership staff: 1510.
       // Restored feral staff and eight Season 2 jewelry paintings.
-      // + the Riftforged Band derived icons (66): 1,723.
-      priorGenerated: 1723,
+      // + the Riftforged Band derived icons (78): 1,735.
+      priorGenerated: 1735,
       historicalAudit: 274,
       masterwroughtCompletion: 165,
       crucibleProfessions: 46,
@@ -2032,10 +2032,10 @@ describe('item-art consistency accepted-art provenance', () => {
     // Plus the Mirefen world-boss branch and Balgath's loot (15 items) = 1890.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 2005.
     // Wobbles the Slime's reins: 2,183.
-    // + the Riftforged Band derived icons (66): 2,257.
-    if (ownerIds.length !== 2257)
-      violations.push(`mapping owner count: ${ownerIds.length} != 2257`);
-    if (fileIds.length !== 2257) violations.push(`shipping WebP count: ${fileIds.length} != 2257`);
+    // + the Riftforged Band derived icons (78): 2,269.
+    if (ownerIds.length !== 2269)
+      violations.push(`mapping owner count: ${ownerIds.length} != 2269`);
+    if (fileIds.length !== 2269) violations.push(`shipping WebP count: ${fileIds.length} != 2269`);
     for (const id of ids) {
       const ownerCount = ownerCountById.get(id) ?? 0;
       if (ownerCount !== 1) violations.push(`${id}: current owner count ${ownerCount} != 1`);

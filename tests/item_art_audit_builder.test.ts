@@ -903,15 +903,15 @@ describe('item-art audit builder', () => {
       // + the sprite buddy's whistle render: 2186 / 2215, re-measured with --verify-only.
       // Release adds five painted owners; measured with --verify-only on the combined tree.
       // Restored feral staff and eight jewelry paintings; measured with --verify-only.
-      // RE-MEASURED for the Riftforged Band rows: its 66 derived paintings
-      // (riftforged-band-derived-icons-2026-12-11) make 2257 / 2286 on 46 sheet
+      // RE-MEASURED for the Riftforged Band rows: its 78 derived paintings
+      // (riftforged-band-derived-icons-2026-12-11) make 2269 / 2298 on 46 sheet
       // pages, sha and bytes straight from `--verify-only` on this tree.
       // Then the Voidsong mace artwork and name, re-measured with --verify-only.
-      catalogSha256: '28c5729a31816f5af0ea2b8996ea89b138e54acaa7aae03a2e1eabcc4e37a461',
-      catalogBytes: 1232110,
+      catalogSha256: '52dfb34a0a289cd3292d701b4be8f6edfefbe60933a465ba083fbdcbb0b310e2',
+      catalogBytes: 1238424,
       rendererFingerprint: '41f5404c4d6d9643c8f03b9d88a8546e44564cc03a1baabdd4a72cb9258a2da7',
-      catalogCount: 2257,
-      liveItemCount: 2286,
+      catalogCount: 2269,
+      liveItemCount: 2298,
       generatedHeroicDefinitions: 116,
       heroicDefinitionsWithOwnWebp: 86,
       heroicWeaponArtAliases: 30,
@@ -929,7 +929,7 @@ describe('item-art audit builder', () => {
         identity: 46,
       },
       sheetSetSha256: null,
-      shippingCatalogSha256: 'bcc5018313985957a44afe40fa2553cdbde2502c9129535c4d40ce3d18c04ff5',
+      shippingCatalogSha256: '047d66db8a6d960256be41ad49265f68430018a6c4e125143780e69203583153',
       machineChecksPassed: true,
       verdict: null,
     });

@@ -5469,7 +5469,9 @@ export const sv_SE: EnTranslations = {
           "onyx": "Onyxsvart",
           "crimson": "Karmosinröd",
           "azure": "Azurblå",
-          "verdant": "Grönskande"
+          "verdant": "Grönskande",
+          "sapphire": "Sapphire",
+          "pearl": "Pearl"
         },
         "reason": {
           "notFound": "Det föremålet finns inte i dina väskor.",
@@ -24884,6 +24886,12 @@ export const sv_SE: EnTranslations = {
       "pattern_rift_transmute_verdant": {
         "name": "Mönster: Omvandla till grönskande"
       },
+      "pattern_rift_transmute_sapphire": {
+        "name": "Pattern: Transmute to Sapphire"
+      },
+      "pattern_rift_transmute_pearl": {
+        "name": "Pattern: Transmute to Pearl"
+      },
       "rift_gem_amber_d": {
         "name": "Sprucken bärnstensgul revsten"
       },
@@ -24938,6 +24946,12 @@ export const sv_SE: EnTranslations = {
       "rift_gem_verdant_b": {
         "name": "Oslipad grönskande revsten"
       },
+      "rift_gem_sapphire_b": {
+        "name": "Uncut Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_b": {
+        "name": "Uncut Pearl Rift Gem"
+      },
       "rift_gem_amber": {
         "name": "Bärnstensgul revsten"
       },
@@ -24952,6 +24966,12 @@ export const sv_SE: EnTranslations = {
       },
       "rift_gem_onyx": {
         "name": "Onyxsvart revsten"
+      },
+      "rift_gem_sapphire": {
+        "name": "Sapphire Rift Gem"
+      },
+      "rift_gem_pearl": {
+        "name": "Pearl Rift Gem"
       },
       "rift_gem_amber_s": {
         "name": "Exceptionell bärnstensgul revsten"
@@ -24977,6 +24997,12 @@ export const sv_SE: EnTranslations = {
       "rift_gem_verdant_s": {
         "name": "Exceptionell grönskande revsten"
       },
+      "rift_gem_sapphire_s": {
+        "name": "Exceptional Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_s": {
+        "name": "Exceptional Pearl Rift Gem"
+      },
       "rift_gem_amber_ss": {
         "name": "Magnifik bärnstensgul revsten"
       },
@@ -25001,6 +25027,12 @@ export const sv_SE: EnTranslations = {
       "rift_gem_verdant_ss": {
         "name": "Magnifik grönskande revsten"
       },
+      "rift_gem_sapphire_ss": {
+        "name": "Magnificent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_ss": {
+        "name": "Magnificent Pearl Rift Gem"
+      },
       "rift_gem_amber_sss": {
         "name": "Transcendent bärnstensgul revsten"
       },
@@ -25024,6 +25056,12 @@ export const sv_SE: EnTranslations = {
       },
       "rift_gem_verdant_sss": {
         "name": "Transcendent grönskande revsten"
+      },
+      "rift_gem_sapphire_sss": {
+        "name": "Transcendent Sapphire Rift Gem"
+      },
+      "rift_gem_pearl_sss": {
+        "name": "Transcendent Pearl Rift Gem"
       },
       "membership_staff": {
         "name": "Förändringens stav"

@@ -1,6 +1,6 @@
 // Deterministic item art for the Riftforged Band content (docs/design/riftforged-band.md):
 // the band ranks, Riftwalk, Rift Cores and Band Frame, the three rank-up Settings, the Bezel Clasp, the
-// Releasing Sigil, the eight transmute patterns and every new rift gem
+// Releasing Sigil, the ten transmute patterns and every new rift gem
 // (src/sim/content/rift/band_items.ts).
 //
 // Every icon is DERIVED from committed project art under public/ui (no text-to-image
@@ -222,6 +222,8 @@ const GEM_COLOURS = {
   crimson: { source: 'rift_gem_crimson', native: true, glow: '#ff4048' },
   azure: { source: 'rift_gem_azure', native: true, glow: '#4c8cff' },
   verdant: { source: 'rift_gem_verdant', native: true, glow: '#40e060' },
+  sapphire: { source: 'rift_gem_crimson', hue: 220, sat: 0.95, val: 1.1, glow: '#6e9dff' },
+  pearl: { source: 'rift_gem_azure', hue: 330, sat: 0.3, val: 1.2, gamma: 0.9, glow: '#ffd6ea' },
 };
 
 const RANK_SUFFIX = { D: '_d', C: '_c', B: '_b', A: '', S: '_s', SS: '_ss', SSS: '_sss' };

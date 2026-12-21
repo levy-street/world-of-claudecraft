@@ -94,7 +94,7 @@ describe('riftforged band items: tooltip use lines', () => {
 
   it('transmute patterns: name the colour, the Jewelcrafting gate, the fee and the low-rank bar', () => {
     expect(RIFT_TRANSMUTE_PATTERN_ITEM_IDS).toHaveLength(RIFT_GEM_COLOURS.length);
-    const secondary = new Set(['crimson', 'azure', 'verdant']);
+    const secondary = new Set(['crimson', 'azure', 'verdant', 'sapphire', 'pearl']);
     for (const colour of RIFT_GEM_COLOURS) {
       const id = riftTransmutePatternItemId(colour);
       const html = lines(id);
