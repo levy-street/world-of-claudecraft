@@ -11,6 +11,7 @@ import type {
   DescentEndlessBoardPage,
   IWorld,
 } from '../../world_api';
+import { descentTierBadgeDataUrl, descentTierForBest, descentTierName } from '../descent_tier';
 import { esc } from '../esc';
 import { formatNumber, t } from '../i18n';
 
@@ -156,10 +157,13 @@ export function endlessBadgeDepth(depth: number): number {
 }
 
 function endlessBadgeHtml(depth: number): string {
-  const at = endlessBadgeDepth(depth);
-  if (at === 0) return '';
-  const label = t('hudChrome.endless.badge', { depth: formatNumber(at) });
-  return `<span class="descent-depth-badge" data-depth="${at}" title="${esc(label)}" aria-label="${esc(label)}"></span>`;
+  const tier = descentTierForBest(depth);
+  if (!tier) return '';
+  const label = t('hudChrome.descentSigil.tooltip', {
+    name: descentTierName(tier),
+    depth: formatNumber(depth),
+  });
+  return `<img class="descent-sigil-img" src="${descentTierBadgeDataUrl(tier, 32)}" alt="${esc(label)}" title="${esc(label)}" draggable="false">`;
 }
 
 export function descentEndlessBoardHtml(

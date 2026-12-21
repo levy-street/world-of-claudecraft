@@ -56,6 +56,7 @@ import {
 } from '../delve_layout';
 import { isLitanyModuleId, litanyModuleGeometry } from '../delve_litany_layout';
 import { dailyDelveBoardId, descentDailySeed } from '../descent_daily';
+import { stampDescentBest } from '../descent_tier';
 import { applyEndlessScaling, descentTierCopperMult, setAbyssalPressure } from '../endless_descent';
 import { createGroundObject, createMob, createNpc, recalcPlayerStats } from '../entity';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
@@ -1141,6 +1142,7 @@ export function grantDelveClearTo(
   const unlocksBefore = delveUnlocksForMeta(meta);
   meta.delveClears[clearKey] = (meta.delveClears[clearKey] ?? 0) + 1;
   meta.delveDeepest = Math.max(meta.delveDeepest, run.floors.length);
+  stampDescentBest(ctx.entities.get(meta.entityId), meta.delveDeepest);
   ctx.grantXp(xp, meta);
   // A descent's clear pays the tier's descent copper multiplier (same single draw).
   const copper = Math.round(

@@ -2695,6 +2695,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
           this.rememberFlair(e.name, flair.aiAccount, flair.streamerLinks ?? {});
         }
         e.cheaterMark = flair.cheaterMark;
+        e.descentBest = flair.descentBest;
         e.scale = w.sc ?? 1;
         e.color = w.c ?? 0xffffff;
         e.dungeonId = w.dgn ?? null;

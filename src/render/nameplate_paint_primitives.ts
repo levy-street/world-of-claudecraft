@@ -10,7 +10,13 @@ export interface NameplateBadge {
   circular?: boolean;
   border?: string;
   glow?: string;
+  /** Text printed under the badge (the Descent Sigil's floor), and its color. */
+  caption?: string;
+  captionFill?: string;
 }
+
+/** Height a badge's caption adds under it (CSS pixels). */
+export const NAMEPLATE_BADGE_CAPTION_H = 11;
 
 export function roundedRect(
   ctx: CanvasRenderingContext2D,

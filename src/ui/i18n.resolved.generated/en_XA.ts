@@ -2303,6 +2303,15 @@ export const en_XA: EnTranslations = {
       "pressureTipTitle": "[Áƀýššáļ Þŕéššúŕé]",
       "pressureTip": "[Éʋéŕý {every} Éñðļéšš ƒļóóŕš áðð á šţáçķ. Éáçĥ šţáçķ ɱáķéš éñéɱíéš ðéáļ {dmg}% ɱóŕé ðáɱáĝé áñð çúţš ýóúŕ Þáçţ ĥéáļíñĝ áñð ļééçĥ ƀý {cut}%, úþ ţó {max}%. Ñóŵ: éñéɱíéš ðéáļ {nowDmg}% ɱóŕé, ýóúŕ Þáçţ ĥéáļíñĝ íš {nowCut}% ļóŵéŕ.]"
     },
+    "descentSigil": {
+      "delver": "[Ðéļʋéŕ]",
+      "deepdelver": "[Ðééþðéļʋéŕ]",
+      "unfathomed": "[Úñƒáţĥóɱéð]",
+      "abyssbound": "[Áƀýššƀóúñð]",
+      "riftbound": "[Ŕíƒţƀóúñð]",
+      "voidwalker": "[Ʋóíðŵáļķéŕ]",
+      "tooltip": "[{name}: ðééþéšţ ðéšçéñţ ƒļóóŕ {depth}]"
+    },
     "lastkeepMap": {
       "title": "[{keep}: {story}]",
       "story": {

@@ -29,6 +29,7 @@ import {
 import { DELVES, isDelvePos } from '../data';
 import * as deedsMod from '../deeds';
 import { dailyDelveBoardId, recordDescentDaily } from '../descent_daily';
+import { stampDescentBest } from '../descent_tier';
 import {
   abyssalPressureStacks,
   descentCopperMult,
@@ -711,6 +712,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     if (!meta || !e) continue;
     const before = delveUnlocksForMeta(meta);
     meta.delveDeepest = Math.max(meta.delveDeepest, depth);
+    stampDescentBest(e, meta.delveDeepest);
     // Everyone the run holds shares the floor (copper, elite Marks, depth); XP
     // follows the classic kill-credit rule and skips a member who is dead.
     let xp = 0;

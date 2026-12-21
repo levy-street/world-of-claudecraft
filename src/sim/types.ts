@@ -8808,6 +8808,10 @@ export interface Entity extends ClientMirroredEntityFields {
   devTier?: number;
   devMergedPrs?: number;
   githubLogin?: string;
+  // Descent Sigil (cosmetic; the sim stamps it from PlayerMeta.delveDeepest and
+  // never reads it back): the deepest descent floor ever reached, which picks
+  // the sigil rung (src/sim/descent_tier.ts) and prints under the badge.
+  descentBest?: number;
   // Curator standing flair (cosmetic, server-set from the character's LIVE
   // Reliquary ownership; the sim never reads any of it): the Curator rank
   // (0/undefined = unranked, 1-5 = Apprentice…Eternal Curator) and the

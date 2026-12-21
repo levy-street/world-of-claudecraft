@@ -71,6 +71,7 @@ export function identityFields(e: Entity): Record<string, unknown> {
   if (e.devTier) out.dvt = e.devTier; // developer-badge tier (cosmetic)
   if (e.devMergedPrs) out.dvc = e.devMergedPrs; // merged-PR count, for inspect/card
   if (e.githubLogin) out.dgl = e.githubLogin; // GitHub login (inspect readout + profile link)
+  if (e.descentBest) out.dsb = e.descentBest; // Descent Sigil: deepest descent floor (cosmetic)
   // Curator standing (cosmetic): rank plus the character-scoped completion pair
   // behind it, for the inspect card's Reliquary line and the rank-5 sigil.
   // Sparse like the flair above: refreshCuratorStanding only stamps them for a

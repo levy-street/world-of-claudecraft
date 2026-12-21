@@ -2202,6 +2202,17 @@ export const hudChromeStrings = {
     pressureTip:
       'Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower.',
   },
+  // Descent Sigil rungs (src/ui/descent_tier.ts), by deepest floor ever reached.
+  descentSigil: {
+    delver: 'Delver',
+    deepdelver: 'Deepdelver',
+    unfathomed: 'Unfathomed',
+    abyssbound: 'Abyssbound',
+    riftbound: 'Riftbound',
+    voidwalker: 'Voidwalker',
+    // {name}: the rung name; {depth}: the deepest floor ever reached.
+    tooltip: '{name}: deepest descent floor {depth}',
+  },
   // The Last Keep interior map (the castle floor plan the minimap / world map
   // show inside the instance). The title composes the localized dungeon name
   // (entities.dungeons.the_last_keep.name, via dungeonDisplayName) with the

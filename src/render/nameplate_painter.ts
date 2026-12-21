@@ -23,6 +23,7 @@ import { castDisplayName } from '../ui/cast_display_name';
 import { cheaterTagLabel } from '../ui/cheater_tag';
 import { deedBorderSlug } from '../ui/deed_border_view';
 import { deedTitleText } from '../ui/deed_i18n';
+import { descentTierBadgeDataUrl, descentTierForBest, descentTierLook } from '../ui/descent_tier';
 import { devTierBadgeDataUrl, devTierByIndex, devTierNameOutlineColor } from '../ui/dev_tier';
 import { discordRoleTagLabel } from '../ui/discord_role_tag';
 import { entityDisplayName } from '../ui/entity_display_core';
@@ -161,6 +162,8 @@ function setBadge(
   circular: boolean,
   border: string | undefined,
   glow: string | undefined,
+  caption?: string,
+  captionFill?: string,
 ): number {
   const current = badges[index] ?? { url, size };
   current.url = url;
@@ -168,6 +171,8 @@ function setBadge(
   current.circular = circular;
   current.border = border;
   current.glow = glow;
+  current.caption = caption;
+  current.captionFill = captionFill;
   badges[index] = current;
   return index + 1;
 }
@@ -878,6 +883,22 @@ export class NameplatePainter {
           false,
           undefined,
           developer.glow,
+        );
+      }
+      // Descent Sigil: the rung's badge with the deepest floor printed under it.
+      const sigil = descentTierForBest(entity.descentBest);
+      if (sigil && entity.descentBest) {
+        const look = descentTierLook(sigil.key);
+        badgeCount = setBadge(
+          state.badges,
+          badgeCount,
+          descentTierBadgeDataUrl(sigil, 32),
+          17,
+          false,
+          undefined,
+          look.ring,
+          String(entity.descentBest),
+          look.lite,
         );
       }
       if (entity.discordAvatar) {
