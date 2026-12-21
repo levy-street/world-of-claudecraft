@@ -13822,8 +13822,8 @@ export interface DelveVotiveOffer {
   /** S tier cards this offer guarantees (a boss floor's), kept through a
    * Rekindle or a ban. Absent: none. */
   guaranteedS?: number;
-  /** A rest floor's offer: one card per Vow, least held first (kept through a
-   * Rekindle or a ban). */
+  /** A rest floor's offer: one card per Vow, least held first, the last from
+   * the leading Vow (kept through a Rekindle or a ban). */
   spread?: boolean;
 }
 

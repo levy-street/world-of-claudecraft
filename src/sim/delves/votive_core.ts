@@ -296,7 +296,8 @@ export function bestTier(ids: readonly string[]): DelveVotiveTier {
  * VOTIVE_REPEAT_COPIES times is drawn half as often. Build coherence: when the
  * player is one Votive short of their leading Vow's next Resonance, the first
  * card comes from that Vow, so a build can always close it. A rest floor's
- * offer (spread) instead deals one card per Vow, the least held first. Jackpot
+ * offer (spread) instead deals one card per Vow, the least held first, and its
+ * last card from the leading Vow. Jackpot
  * and Wheel of Fate improve the first rolls.
  */
 export function drawVotiveChoices(input: VotiveDrawInput): string[] {
@@ -320,8 +321,9 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
     vowCount(input.owned, leader) % DELVE_RESONANCE_THRESHOLD === DELVE_RESONANCE_THRESHOLD - 1
       ? leader
       : null;
-  // A rest floor's Vows, least held first (ties keep the Vow order).
-  const spreadOrder = [...DELVE_VOWS].sort(
+  // A rest floor's Vows: the others least held first (ties keep the Vow order),
+  // and the last card from the leading Vow, so the build can still grow there.
+  const spreadOrder = DELVE_VOWS.filter((v) => v !== leader).sort(
     (a, b) => vowCount(input.owned, a) - vowCount(input.owned, b),
   );
   const copies = (id: string): number => input.owned.filter((o) => o === id).length;
@@ -359,7 +361,8 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
       if (slot < (input.guaranteedS ?? 0)) tierAt = VOTIVE_TIER_ORDER.length - 1;
     }
     if (input.spread) {
-      const vow = spreadOrder[slot % spreadOrder.length];
+      const vow =
+        leader !== null && slot === want - 1 ? leader : spreadOrder[slot % spreadOrder.length];
       if (takeNear(tierAt, (id) => DELVE_VOTIVES[id].vow === vow)) continue;
     } else if (slot === 0 && lead !== null) {
       if (takeNear(tierAt, (id) => DELVE_VOTIVES[id].vow === lead)) continue;
