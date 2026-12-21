@@ -51,7 +51,7 @@ describe('descent view core', () => {
     expect(descentPickerView(run())).toBeNull();
   });
 
-  it('builds a Votive picker from the front offer, with Rekindle only when one is left', () => {
+  it('builds a Pact picker from the front offer, with Rekindle only when one is left', () => {
     const view = descentPickerView(
       run({
         offer: {
@@ -81,7 +81,7 @@ describe('descent view core', () => {
     expect(noReroll.signature).not.toBe(view.signature);
   });
 
-  it('a pending shrine choice wins over a queued Votive', () => {
+  it('a pending shrine choice wins over a queued Pact', () => {
     const view = descentPickerView(
       run({
         offer: { floorIndex: 2, tier: 'c', choices: ['vot_bright_brand'] },
@@ -94,7 +94,7 @@ describe('descent view core', () => {
     expect(descentPickerView(run({ shrine: ['rest'], shrineUsed: true }))).toBeNull();
   });
 
-  it('a Votive that fits the build says what it adds', () => {
+  it('a Pact that fits the build says what it adds', () => {
     const view = descentPickerView(
       run({
         votives: ['vot_bright_brand', 'vot_searing_wick'],
@@ -117,7 +117,7 @@ describe('descent view core', () => {
     expect(vigil.litName).toBe('Warded Vigil');
   });
 
-  it('maps Votive tiers onto the Fiesta card family classes', () => {
+  it('maps Pact tiers onto the Fiesta card family classes', () => {
     expect(votiveCardView('vot_keen_flame').cardClass).toBe('silver');
     expect(votiveCardView('vot_pyre_heart').cardClass).toBe('prismatic');
     expect(votiveCardView('vot_pyre_heart').chipClass).toBe('cat-offense');
@@ -252,7 +252,7 @@ describe('server delve commands', () => {
     }
   });
 
-  it('forwards a well-formed Votive pick, reroll and shrine choice for the sender', () => {
+  it('forwards a well-formed Pact pick, reroll and shrine choice for the sender', () => {
     const p = port();
     handleDelveCommand(p, 'delve_votive_pick', { votiveId: 'vot_keen_flame' });
     handleDelveCommand(p, 'delve_votive_reroll', {});

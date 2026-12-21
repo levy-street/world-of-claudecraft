@@ -385,11 +385,11 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
   const { run, b, meta, members } = s;
   const offer = b.offers[0];
   if (!offer) {
-    ctx.error(meta.entityId, 'You have no Votive to choose right now.');
+    ctx.error(meta.entityId, 'You have no Pact to choose right now.');
     return;
   }
   if (!offer.choices.includes(votiveId) || !DELVE_VOTIVES[votiveId]) {
-    ctx.error(meta.entityId, 'That Votive is not on offer.');
+    ctx.error(meta.entityId, 'That Pact is not on offer.');
     return;
   }
   b.offers.shift();
@@ -444,7 +444,7 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
   const { run, b, meta } = s;
   const offer = b.offers[0];
   if (!offer) {
-    ctx.error(meta.entityId, 'You have no Votive to choose right now.');
+    ctx.error(meta.entityId, 'You have no Pact to choose right now.');
     return;
   }
   if (b.rerolls <= 0) {
@@ -485,11 +485,11 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
   const { run, b, meta } = s;
   const offer = b.offers[0];
   if (!offer) {
-    ctx.error(meta.entityId, 'You have no Votive to choose right now.');
+    ctx.error(meta.entityId, 'You have no Pact to choose right now.');
     return;
   }
   if (!offer.choices.includes(votiveId)) {
-    ctx.error(meta.entityId, 'That Votive is not on offer.');
+    ctx.error(meta.entityId, 'That Pact is not on offer.');
     return;
   }
   if (delveBansLeft(b) <= 0) {
@@ -508,7 +508,7 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
     guaranteedS: sLeft < (offer.guaranteedS ?? 0) ? 1 : 0,
   });
   if (fresh.length === 0 && offer.choices.length === 1) {
-    ctx.error(meta.entityId, 'No other Votive could take its place.');
+    ctx.error(meta.entityId, 'No other Pact could take its place.');
     return;
   }
   b.banned = banned;

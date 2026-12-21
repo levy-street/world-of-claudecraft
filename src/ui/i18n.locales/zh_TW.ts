@@ -12076,7 +12076,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.mode.descent': '下探',
   'delveUi.board.mode.daily': '每日',
   'delveUi.board.mode.standardSummary':
-    '{count}個房間後進入終局。沒有願燭、神龕與精英，第二次死亡即告失敗。',
+    '{count}個房間後進入終局。沒有契約、神龕與精英，第二次死亡即告失敗。',
   'lockpickUi.pickTitle': '撬開鎖具',
   'lockpickUi.cofferTitle': '豐饒寶櫃',
   'lockpickUi.cache': '{tier}戰利品',
@@ -24417,13 +24417,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'delveUi.descent.abandon': '放棄下探',
   'delveUi.descent.abandonBody':
-    '你會保留每層已存入的經驗值與銅幣。已存入的精英印記會在每日三次完整通關的額度內發放，並佔用其中一次。你的願燭、凶兆與終局寶箱將會失去。',
+    '你會保留每層已存入的經驗值與銅幣。已存入的精英印記會在每日三次完整通關的額度內發放，並佔用其中一次。你的契約、凶兆與終局寶箱將會失去。',
   'delveUi.descent.abandonCancel': '繼續前進',
   'delveUi.descent.abandonConfirm': '放棄',
   'delveUi.descent.abandonTitle': '要放棄這趟下探嗎？',
   'delveUi.descent.affixesPending': '尚待甦醒的詞綴：{count}',
   'delveUi.descent.banner.floor': '第 {current} 層：{kind}',
-  'delveUi.descent.banner.offer': '一盞願燭正等待著你',
+  'delveUi.descent.banner.offer': '一份契約正等待著你',
   'delveUi.descent.banner.resonance': '{vow}共鳴',
   'delveUi.descent.banner.unlock': '下探解鎖：{name}',
   'delveUi.descent.board.deepest': '最深下探：{count} 層',
@@ -24463,8 +24463,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.log.restSelf': '你在神龕旁歇息。',
   'delveUi.descent.log.settled': '已發放 {count} 枚存入的秘探印記。',
   'delveUi.descent.log.unlock': '獲得下探解鎖：{name}。{description}',
-  'delveUi.descent.log.votiveAlly': '{player} 點亮了{name}。',
-  'delveUi.descent.log.votiveSelf': '你點亮了{name}。',
+  'delveUi.descent.log.votiveAlly': '{player} 締結了{name}。',
+  'delveUi.descent.log.votiveSelf': '你締結了{name}。',
   'delveUi.descent.next': '下一層：{kind}',
   'delveUi.descent.omen.omen_heavy_hands.desc':
     '你的技能、法術與治療效果減弱 10%。完成下探可額外獲得 2 枚秘探印記（以每日三次完整通關為限），且通關經驗值增加 50%。',
@@ -24481,9 +24481,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '凶兆',
   'delveUi.descent.pathAria': '下探地圖：第 {current} 層，共 {total} 層',
   'delveUi.descent.pickPending': '還有 {count} 組選擇等待中',
-  'delveUi.descent.pickTitle': '點亮一盞願燭',
+  'delveUi.descent.pickTitle': '締結一份契約',
   'delveUi.descent.rekindle': '重燃',
-  'delveUi.descent.rekindleAria': '重燃：以三盞新的願燭替換這三盞（本次下探剩餘 {count} 次）',
+  'delveUi.descent.rekindleAria': '重燃：以三份新的契約替換這三份（本次下探剩餘 {count} 次）',
   'delveUi.descent.resonance.ember.desc':
     '你的暴擊額外造成普通命中 10% 的傷害：攻擊與技能從 200% 提升至 210%，法術從 150% 提升至 160%。',
   'delveUi.descent.resonance.ember.name': '餘燼共鳴',
@@ -24506,9 +24506,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.unlock.first_light.name': '初光',
   'delveUi.descent.unlock.hallowed_ground.name': '聖化之地',
   'delveUi.descent.unlock.kindling.desc':
-    '清除一個精英層：每次下探可重燃一次願燭選擇，換來三個新選項。',
+    '清除一個精英層：每次下探可重燃一次契約選擇，換來三個新選項。',
   'delveUi.descent.unlock.kindling.name': '引火',
-  'delveUi.descent.votivesLabel': '願燭',
+  'delveUi.descent.votivesLabel': '契約',
   'delveUi.descent.stacked': '{count}× {name}',
   'delveUi.descent.cardHeld': '{name}（已有：{count}）',
   'delveUi.descent.vow.ember': '餘燼',
@@ -24521,7 +24521,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.mobs.reliquary_gravecall_hierophant.name': '喚墓大祭司',
   'entities.mobs.reliquary_ossuary_castellan.name': '葬骨堂堡主',
   'guide.delvesPage.candlesBody':
-    '你會帶著一支命燭向下深入。倒下時，它會熄滅並讓你在房間起點重新起身；若命燭耗盡後再次倒下，這趟下探便告結束。部分願燭會增加命燭，而途中的神龕能讓你歇息，並在命燭全部熄滅時重新點燃一支。老練的秘探者也會在那座神龕發現凶兆：讓剩餘旅程更加艱難的詛咒，以換取更豐厚的終局獎勵，前提是你能活著領取。',
+    '你會帶著一支命燭向下深入。倒下時，它會熄滅並讓你在房間起點重新起身；若命燭耗盡後再次倒下，這趟下探便告結束。部分契約會增加命燭，而途中的神龕能讓你歇息，並在命燭全部熄滅時重新點燃一支。老練的秘探者也會在那座神龕發現凶兆：讓剩餘旅程更加艱難的詛咒，以換取更豐厚的終局獎勵，前提是你能活著領取。',
   'guide.delvesPage.candlesHeading': '命燭、神龕與凶兆',
   'guide.delvesPage.descentBody':
     '每趟旅程都是一場全新的下探，每次深入都會重新佈局：幾場戰鬥、在三分之一處把守去路的精英、一座讓你喘口氣的寧靜神龕，以及盤踞底層的守護者。房間、其中的敵人與它們出現的順序每趟都不同，而你越往深處走，秘探的反撲就越猛烈。',
@@ -24533,13 +24533,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'guide.delvesPage.floorsFmt': '{tier}：{floors}',
   'guide.delvesPage.floorsLabel': '下探',
   'guide.delvesPage.keepBody':
-    '每清除一個房間都會當場給予少量經驗值與錢幣，精英則會為你存入秘探印記，因此即使下探提前結束也絕不白費。守護者與其後的戰利品只屬於走完全程的人。隨著你越走越深、完成越多次下探，看守人會給你更多可運用的手段：重燃一次選擇的機會、神龕中的凶兆、第一場戰鬥前的一盞願燭，以及最深處選項中更稀有的願燭。',
+    '每清除一個房間都會當場給予少量經驗值與錢幣，精英則會為你存入秘探印記，因此即使下探提前結束也絕不白費。守護者與其後的戰利品只屬於走完全程的人。隨著你越走越深、完成越多次下探，看守人會給你更多可運用的手段：重燃一次選擇的機會、神龕中的凶兆、第一場戰鬥前的一份契約，以及最深處選項中更稀有的契約。',
   'guide.delvesPage.keepHeading': '你能保留什麼',
   'guide.delvesPage.votivesBody':
-    '每贏下一場戰鬥，你就能點亮一盞願燭：從三項賜福中選擇一項，效果持續到你爬回地面為止。願燭分屬三種誓約：餘燼主掌更猛烈的攻擊，庇護主掌存活，恩典主掌治癒與財運；點亮同一誓約的三盞願燭會喚醒其共鳴，帶來額外加成。沒有兩趟下探會給你相同的選擇，因此也不會出現兩套相同的組合。',
-  'guide.delvesPage.votivesHeading': '願燭',
+    '每贏下一場戰鬥，你就能締結一份契約：從三項賜福中選擇一項，效果持續到你爬回地面為止。契約分屬三種誓約：餘燼主掌更猛烈的攻擊，庇護主掌存活，恩典主掌治癒與財運；締結同一誓約的三份契約會喚醒其共鳴，帶來額外加成。沒有兩趟下探會給你相同的選擇，因此也不會出現兩套相同的組合。',
+  'guide.delvesPage.votivesHeading': '契約',
   'sim.delve.noRekindle': '本次下探你無法再重燃。',
-  'sim.delve.noVotive': '你目前沒有可選擇的願燭。',
+  'sim.delve.noVotive': '你目前沒有可選擇的契約。',
   'sim.delve.objectiveShrine': '在神龕前跪拜。',
   'sim.delve.shrineEmpty': '神龕沒有任何可給予你的事物。',
   'sim.delve.shrineNotOnOffer': '神龕並未提供該選項。',
@@ -24547,5 +24547,5 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.delve.dailySolo': '每日下探只能單人進行。請離開隊伍後再進入。',
   'sim.delve.riftRestCandle': '你稍作休整，點燃了一支命燭。',
   'sim.delve.shrineUsed': '你已經在這座神龕前跪拜過了。',
-  'sim.delve.votiveNotOnOffer': '該願燭不在可選之列。',
+  'sim.delve.votiveNotOnOffer': '該契約不在可選之列。',
 };

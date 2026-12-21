@@ -10883,7 +10883,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.mode.descent': '降下',
   'delveUi.board.mode.daily': 'デイリー',
   'delveUi.board.mode.standardSummary':
-    '{count}部屋の後に終幕。奉灯・祠・精鋭はなく、2度目の死で挑戦は終わる。',
+    '{count}部屋の後に終幕。契約・祠・精鋭はなく、2度目の死で挑戦は終わる。',
   'lockpickUi.pickTitle': '錠を開ける',
   'lockpickUi.cofferTitle': '豊穣の宝庫',
   'lockpickUi.cache': '{tier}の宝庫',
@@ -25727,13 +25727,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'delveUi.descent.abandon': '降下を放棄',
   'delveUi.descent.abandonBody':
-    '各階層で蓄えたXPと銅貨は保持される。蓄えた精鋭の刻印は1日3回の完全踏破枠の範囲で支払われ、その枠を1つ消費する。奉灯、凶兆、終幕の宝箱は失われる。',
+    '各階層で蓄えたXPと銅貨は保持される。蓄えた精鋭の刻印は1日3回の完全踏破枠の範囲で支払われ、その枠を1つ消費する。契約、凶兆、終幕の宝箱は失われる。',
   'delveUi.descent.abandonCancel': '続ける',
   'delveUi.descent.abandonConfirm': '放棄',
   'delveUi.descent.abandonTitle': '降下を放棄しますか？',
   'delveUi.descent.affixesPending': 'まだ目覚めていない修飾効果：{count}',
   'delveUi.descent.banner.floor': '第{current}階層：{kind}',
-  'delveUi.descent.banner.offer': '奉灯が待っている',
+  'delveUi.descent.banner.offer': '契約が待っている',
   'delveUi.descent.banner.resonance': '{vow}の共鳴',
   'delveUi.descent.banner.unlock': '降下の解放：{name}',
   'delveUi.descent.board.deepest': '最深の降下：{count}階層',
@@ -25773,8 +25773,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.log.restSelf': 'あなたは祠で休息する。',
   'delveUi.descent.log.settled': '蓄えたデルヴの刻印{count}個が支払われた。',
   'delveUi.descent.log.unlock': '降下の解放を獲得：{name}。{description}',
-  'delveUi.descent.log.votiveAlly': '{player}が{name}を灯す。',
-  'delveUi.descent.log.votiveSelf': 'あなたは{name}を灯す。',
+  'delveUi.descent.log.votiveAlly': '{player}が{name}の契約を結ぶ。',
+  'delveUi.descent.log.votiveSelf': 'あなたは{name}の契約を結ぶ。',
   'delveUi.descent.next': '次：{kind}',
   'delveUi.descent.omen.omen_heavy_hands.desc':
     'アビリティ、呪文、回復の効果が10%弱まる。降下を踏破するとデルヴの刻印が2個追加され（1日3回の完全踏破枠の範囲内）、踏破XPが50%増える。',
@@ -25791,10 +25791,10 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '凶兆',
   'delveUi.descent.pathAria': '降下の地図：第{current}階層／全{total}階層',
   'delveUi.descent.pickPending': '残りの選択肢：あと{count}件',
-  'delveUi.descent.pickTitle': '奉灯を灯す',
+  'delveUi.descent.pickTitle': '契約を結ぶ',
   'delveUi.descent.rekindle': '灯し直す',
   'delveUi.descent.rekindleAria':
-    '灯し直す：この3つの奉灯を新しい3つと入れ替える（この降下で残り{count}回）',
+    '灯し直す：この3つの契約を新しい3つと入れ替える（この降下で残り{count}回）',
   'delveUi.descent.resonance.ember.desc':
     'クリティカルのダメージが通常命中の10%分上乗せされる：攻撃とアビリティは200%から210%に、呪文は150%から160%になる。',
   'delveUi.descent.resonance.ember.name': '熾火の共鳴',
@@ -25817,9 +25817,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.unlock.first_light.name': '初灯',
   'delveUi.descent.unlock.hallowed_ground.name': '聖別の地',
   'delveUi.descent.unlock.kindling.desc':
-    '精鋭階層を制圧する：降下ごとに1回、奉灯の選択肢を灯し直して新たな3つにできる。',
+    '精鋭階層を制圧する：降下ごとに1回、契約の選択肢を灯し直して新たな3つにできる。',
   'delveUi.descent.unlock.kindling.name': '焚きつけ',
-  'delveUi.descent.votivesLabel': '奉灯',
+  'delveUi.descent.votivesLabel': '契約',
   'delveUi.descent.stacked': '{count}× {name}',
   'delveUi.descent.cardHeld': '{name}（所持: {count}）',
   'delveUi.descent.vow.ember': '熾火',
@@ -25832,7 +25832,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.mobs.reliquary_gravecall_hierophant.name': '墓呼びの秘儀司祭',
   'entities.mobs.reliquary_ossuary_castellan.name': '納骨堂の城代',
   'guide.delvesPage.candlesBody':
-    '降下には蝋燭を1本携えていく。倒れると蝋燭が燃え尽き、部屋の入口で蘇る。蝋燭がないまま再び倒れれば、降下はそこで終わりだ。蝋燭を増やしてくれる奉灯もあり、途中にある祠では休息して、蝋燭がすべて消えていれば1本を灯し直せる。熟練のデルヴ探索者は、その祠で凶兆にも出会う。残りのランを厳しくする代わりに、生きて帰れればより豊かな報酬をもたらす呪いだ。',
+    '降下には蝋燭を1本携えていく。倒れると蝋燭が燃え尽き、部屋の入口で蘇る。蝋燭がないまま再び倒れれば、降下はそこで終わりだ。蝋燭を増やしてくれる契約もあり、途中にある祠では休息して、蝋燭がすべて消えていれば1本を灯し直せる。熟練のデルヴ探索者は、その祠で凶兆にも出会う。残りのランを厳しくする代わりに、生きて帰れればより豊かな報酬をもたらす呪いだ。',
   'guide.delvesPage.candlesHeading': '蝋燭、祠、凶兆',
   'guide.delvesPage.descentBody':
     'どのランも新たな降下であり、潜るたびに構成が組み直される。いくつかの戦闘、道のりの3分の1ほどで行く手を阻む精鋭、ひと息つける静かな祠、そして最下層に待つ守護者。部屋も、そこにいる敵も、その順番もランごとに変わり、深く潜るほどデルヴは激しく抗ってくる。',
@@ -25844,13 +25844,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.delvesPage.floorsFmt': '{tier}：{floors}',
   'guide.delvesPage.floorsLabel': '降下',
   'guide.delvesPage.keepBody':
-    '部屋を制圧するたびにその場でわずかな経験値と硬貨が得られ、精鋭はデルヴの刻印を蓄えてくれる。だから途中で終わった降下も決して無駄にはならない。守護者とその奥の戦利品は、最後までたどり着いた者だけのものだ。深く潜り、降下を踏破するほど、番人はより多くの手段を授けてくれる。選択肢を灯し直す機会、祠の凶兆、最初の戦闘前の奉灯、そして最深部の選択肢に現れる希少な奉灯。',
+    '部屋を制圧するたびにその場でわずかな経験値と硬貨が得られ、精鋭はデルヴの刻印を蓄えてくれる。だから途中で終わった降下も決して無駄にはならない。守護者とその奥の戦利品は、最後までたどり着いた者だけのものだ。深く潜り、降下を踏破するほど、番人はより多くの手段を授けてくれる。選択肢を灯し直す機会、祠の凶兆、最初の戦闘前の契約、そして最深部の選択肢に現れる希少な契約。',
   'guide.delvesPage.keepHeading': '持ち帰れるもの',
   'guide.delvesPage.votivesBody':
-    '戦闘に勝つたびに奉灯を1つ灯せる。3つの祝福から1つを選び、その効果は地上に戻るまで続く。奉灯は3つの誓いに属する。より強く打つための熾火、生き延びるための護り、癒しと幸運のための恩寵だ。同じ誓いの奉灯を3つ灯すと、その共鳴が目覚め、さらなるボーナスが加わる。同じ選択肢が出る降下は二度となく、同じビルドが生まれることもない。',
-  'guide.delvesPage.votivesHeading': '奉灯',
+    '戦闘に勝つたびに契約を1つ結べる。3つの祝福から1つを選び、その効果は地上に戻るまで続く。契約は3つの誓いに属する。より強く打つための熾火、生き延びるための護り、癒しと幸運のための恩寵だ。同じ誓いの契約を3つ結ぶと、その共鳴が目覚め、さらなるボーナスが加わる。同じ選択肢が出る降下は二度となく、同じビルドが生まれることもない。',
+  'guide.delvesPage.votivesHeading': '契約',
   'sim.delve.noRekindle': 'この降下ではもう灯し直せない。',
-  'sim.delve.noVotive': '今選べる奉灯はない。',
+  'sim.delve.noVotive': '今選べる契約はない。',
   'sim.delve.objectiveShrine': '祠に跪け。',
   'sim.delve.shrineEmpty': '祠があなたに差し出せるものはない。',
   'sim.delve.shrineNotOnOffer': 'それは祠に差し出されていない。',
@@ -25858,5 +25858,5 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.delve.dailySolo': 'デイリー降下はソロ専用だ。パーティを抜けてから入ろう。',
   'sim.delve.riftRestCandle': '休息して蝋燭を一本灯した。',
   'sim.delve.shrineUsed': 'この祠にはすでに跪いた。',
-  'sim.delve.votiveNotOnOffer': 'その奉灯は選択肢にない。',
+  'sim.delve.votiveNotOnOffer': 'その契約は選択肢にない。',
 };

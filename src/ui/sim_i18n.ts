@@ -30867,8 +30867,8 @@ const RULES: Rule[] = [
       }),
   },
   // The descent's refusals (src/sim/delves/descent.ts).
-  { re: /^You have no Votive to choose right now\.$/, build: () => t('sim.delve.noVotive') },
-  { re: /^That Votive is not on offer\.$/, build: () => t('sim.delve.votiveNotOnOffer') },
+  { re: /^You have no Pact to choose right now\.$/, build: () => t('sim.delve.noVotive') },
+  { re: /^That Pact is not on offer\.$/, build: () => t('sim.delve.votiveNotOnOffer') },
   { re: /^You cannot Rekindle again this descent\.$/, build: () => t('sim.delve.noRekindle') },
   { re: /^You have already knelt at this shrine\.$/, build: () => t('sim.delve.shrineUsed') },
   { re: /^The shrine has nothing to offer you\.$/, build: () => t('sim.delve.shrineEmpty') },

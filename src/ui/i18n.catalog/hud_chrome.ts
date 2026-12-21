@@ -2194,7 +2194,7 @@ export const hudChromeStrings = {
     pressureTipTitle: 'Abyssal Pressure',
     // {every} floors per stack; {dmg}/{cut}/{max} are percents; {nowDmg}/{nowCut} the current totals.
     pressureTip:
-      'Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower.',
+      'Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower.',
   },
   // The Last Keep interior map (the castle floor plan the minimap / world map
   // show inside the instance). The title composes the localized dungeon name
@@ -6692,7 +6692,7 @@ export const hudChromeStrings = {
       // invisible box in play, so its chip is what names the placeholder.
       // Wordy (M16): the five non-Latin fills land in this same change.
       unitTooltip: 'Tooltip',
-      votivePicker: 'Votive Offer',
+      votivePicker: 'Pact Offer',
     },
     // The frames settings dropdown beside the floating Lock Interface button:
     // a show/hide sub-menu plus the frame-behavior toggles that used to live

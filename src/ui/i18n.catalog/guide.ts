@@ -790,7 +790,7 @@ export const guideStrings = {
     // along.
     // The descent's Votive offer window ('votivePicker').
     framesGovernedVotivePicker:
-      'In a delve descent, Edit Frames also loosens the Votive offer window, so the cards you pick from can open anywhere on screen and at any size.',
+      'In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.',
     framesGovernedUnitTooltip:
       "Edit Frames also loosens the Tooltip frame, the spot where the card for whatever your mouse rests on appears: a creature's level and kind, or another player's title, guild, level and class, and specialization with its role. Drag it anywhere and the card grows from there, away from the nearest edges of the screen. Untick Tooltip under Show or Hide Frames in Frames Settings to hide that card altogether.",
     // The detachable resource bar ('playerResource') and the King of the Hill
@@ -2182,15 +2182,15 @@ export const guideStrings = {
     descentHeading: 'The descent',
     descentBody:
       'Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.',
-    votivesHeading: 'Votives',
+    votivesHeading: 'Pacts',
     votivesBody:
-      'Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.',
+      'Each fight you win lets you seal a Pact: pick one of three blessings that last until you climb back out. Pacts belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and sealing three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.',
     candlesHeading: 'Candles, the shrine and Omens',
     candlesBody:
-      'You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.',
+      'You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Pacts add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.',
     keepHeading: 'What you keep',
     keepBody:
-      'Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.',
+      'Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Pact before the first fight, and rarer Pacts in the deepest offers.',
     // Deprecated: the run-modifier section renders affixesHeading/affixesBody plus an
     // unlabeled tag row, so this label is referenced nowhere. Kept only so existing locale
     // overlays stay valid; removing it plus its overlay rows is a maintainer chore.

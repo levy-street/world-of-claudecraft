@@ -2297,7 +2297,7 @@ export const zh_TW: EnTranslations = {
       "floor": "第 {depth} 層",
       "trackerPressure": "深淵壓迫：{stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower."
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",
@@ -5203,7 +5203,7 @@ export const zh_TW: EnTranslations = {
         "dungeonTracker": "地城追蹤器",
         "swingBarOffhand": "副手",
         "unitTooltip": "提示框",
-        "votivePicker": "Votive Offer"
+        "votivePicker": "Pact Offer"
       },
       "framesMenu": "框體設定",
       "framesMenuTitle": "顯示或隱藏各個框體。取消勾選的框體會一直隱藏，直到你重新勾選或還原預設值。",
@@ -9691,7 +9691,7 @@ export const zh_TW: EnTranslations = {
       "frameGroups": "{trackers}可合併任務、功績、裂隙、地下探索、採集目標及聖物匣追蹤。{auras}可合併目標持續傷害與六種光環追蹤。在框架設定中分別啟用合併，關閉後可個別移動。{tot}具有資源條。{focus}的三個目標可獨立移動：Shift+F1至F3設定，Ctrl+F1至F3選取。傷害與威脅統計即使在框架鎖定時，也可拖曳按鈕以外的區域移動，拖曳邊緣調整大小。解鎖後，獨立的框架顯示選單依群組控制顯示。右鍵點擊框架可重設大小或開啟相關設定。介面中的框架頁也包含共用設定及可摺疊的隊伍設定。關閉「將目標的目標鎖定至目標」即可獨立移動，重新啟用仍會保留獨立位置。設定焦點後，設定按鈕與說明會隱藏。右鍵選擇「清除焦點」可恢復預設狀態。滑鼠懸停施法同樣適用於焦點框架。",
       "framesGovernedTalkingHead": "「編輯框體」也會解鎖對話面板：當某個 NPC 不在你的視野內時，它承載該 NPC 說出的台詞；處於解鎖狀態時它會顯示自己的名稱標籤。",
       "framesGovernedShardpike": "「編輯框體」也會解鎖碎晶長矛欄：這一小排任務道具動作只在你攜帶碎晶長矛時才會出現在動作列旁；處於解鎖狀態時它會顯示自己的名稱標籤，因此你可以在戰鬥開始前就把它撺好，而不必臨陣調整。",
-      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Votive offer window, so the cards you pick from can open anywhere on screen and at any size.",
+      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.",
       "framesGovernedUnitTooltip": "「編輯框體」也會解鎖提示框框體，也就是滑鼠所停留對象的資訊卡出現的位置：生物的等級與種類，或其他玩家的頭銜、公會、等級與職業，以及專精和對應定位。把它拖到任意位置，資訊卡就會從那裡朝遠離螢幕最近邊緣的方向展開。在「框體設定」的「顯示或隱藏框體」中取消勾選「提示框」，即可完全隱藏這張資訊卡。",
       "framesGovernedPriest": "編輯框架還可移動暗影牧師顯示幽暗什一與獻納靈魂炸彈的徽章。",
       "framesGovernedResourceAndHill": "在「頭像框」分頁中開啟「分離資源條」後，「編輯框體」也會解鎖你的資源條，讓你的法力、能量或怒氣可以單獨放在任意位置；同一分頁中的「資源條寬度」和「資源條高度」可調整它的大小。「編輯框體」也會解鎖山丘之王條，同一分頁中的「山丘之王背景透明度」可淡化它的面板，而文字保持清晰。",
@@ -10524,12 +10524,12 @@ export const zh_TW: EnTranslations = {
       },
       "descentHeading": "下探",
       "descentBody": "每趟旅程都是一場全新的下探，每次深入都會重新佈局：幾場戰鬥、在三分之一處把守去路的精英、一座讓你喘口氣的寧靜神龕，以及盤踞底層的守護者。房間、其中的敵人與它們出現的順序每趟都不同，而你越往深處走，秘探的反撲就越猛烈。",
-      "votivesHeading": "願燭",
-      "votivesBody": "每贏下一場戰鬥，你就能點亮一盞願燭：從三項賜福中選擇一項，效果持續到你爬回地面為止。願燭分屬三種誓約：餘燼主掌更猛烈的攻擊，庇護主掌存活，恩典主掌治癒與財運；點亮同一誓約的三盞願燭會喚醒其共鳴，帶來額外加成。沒有兩趟下探會給你相同的選擇，因此也不會出現兩套相同的組合。",
+      "votivesHeading": "契約",
+      "votivesBody": "每贏下一場戰鬥，你就能締結一份契約：從三項賜福中選擇一項，效果持續到你爬回地面為止。契約分屬三種誓約：餘燼主掌更猛烈的攻擊，庇護主掌存活，恩典主掌治癒與財運；締結同一誓約的三份契約會喚醒其共鳴，帶來額外加成。沒有兩趟下探會給你相同的選擇，因此也不會出現兩套相同的組合。",
       "candlesHeading": "命燭、神龕與凶兆",
-      "candlesBody": "你會帶著一支命燭向下深入。倒下時，它會熄滅並讓你在房間起點重新起身；若命燭耗盡後再次倒下，這趟下探便告結束。部分願燭會增加命燭，而途中的神龕能讓你歇息，並在命燭全部熄滅時重新點燃一支。老練的秘探者也會在那座神龕發現凶兆：讓剩餘旅程更加艱難的詛咒，以換取更豐厚的終局獎勵，前提是你能活著領取。",
+      "candlesBody": "你會帶著一支命燭向下深入。倒下時，它會熄滅並讓你在房間起點重新起身；若命燭耗盡後再次倒下，這趟下探便告結束。部分契約會增加命燭，而途中的神龕能讓你歇息，並在命燭全部熄滅時重新點燃一支。老練的秘探者也會在那座神龕發現凶兆：讓剩餘旅程更加艱難的詛咒，以換取更豐厚的終局獎勵，前提是你能活著領取。",
       "keepHeading": "你能保留什麼",
-      "keepBody": "每清除一個房間都會當場給予少量經驗值與錢幣，精英則會為你存入秘探印記，因此即使下探提前結束也絕不白費。守護者與其後的戰利品只屬於走完全程的人。隨著你越走越深、完成越多次下探，看守人會給你更多可運用的手段：重燃一次選擇的機會、神龕中的凶兆、第一場戰鬥前的一盞願燭，以及最深處選項中更稀有的願燭。",
+      "keepBody": "每清除一個房間都會當場給予少量經驗值與錢幣，精英則會為你存入秘探印記，因此即使下探提前結束也絕不白費。守護者與其後的戰利品只屬於走完全程的人。隨著你越走越深、完成越多次下探，看守人會給你更多可運用的手段：重燃一次選擇的機會、神龕中的凶兆、第一場戰鬥前的一份契約，以及最深處選項中更稀有的契約。",
       "affixesLabel": "可能出現的詞綴",
       "whatHeading": "何謂秘探",
       "whatBody": "秘探是一處小型的獨立地城，只為你和至多一位盟友而生成，是一份不會被人打擾的私人副本。你從世界中由秘探守護者看管的告示板啟動它，往下潛入，一路打穿幾間屋子，最後終結於唯一一名守衛。那名守衛之後等著什麼，各處秘探並不相同：有的把戰利品封在一把鎖後面，有的則要你完成一場儀式。每趟都很快，而且本就為重複而設，因此每當開放世界枯竭時，秘探都是一份可靠的進展。",
@@ -14695,8 +14695,8 @@ export const zh_TW: EnTranslations = {
       "objectiveClearRoom": "清空房間。",
       "objectiveDefeatBoss": "擊敗首領。",
       "objectiveShrine": "在神龕前跪拜。",
-      "noVotive": "你目前沒有可選擇的願燭。",
-      "votiveNotOnOffer": "該願燭不在可選之列。",
+      "noVotive": "你目前沒有可選擇的契約。",
+      "votiveNotOnOffer": "該契約不在可選之列。",
       "noRekindle": "本次下探你無法再重燃。",
       "shrineUsed": "你已經在這座神龕前跪拜過了。",
       "shrineEmpty": "神龕沒有任何可給予你的事物。",
@@ -14898,7 +14898,7 @@ export const zh_TW: EnTranslations = {
         "label": "秘探方式",
         "standard": "標準秘探",
         "descent": "下探",
-        "standardSummary": "{count}個房間後進入終局。沒有願燭、神龕與精英，第二次死亡即告失敗。",
+        "standardSummary": "{count}個房間後進入終局。沒有契約、神龕與精英，第二次死亡即告失敗。",
         "daily": "每日"
       }
     },
@@ -14969,24 +14969,24 @@ export const zh_TW: EnTranslations = {
       "candlesTip": "命燭能讓你在死亡後於該層入口重新起身。命燭耗盡時，你的下一次死亡將使整個隊伍的下探結束。",
       "eliteMarks": "已存入印記：{count}",
       "eliteMarksTip": "精英層為你存入的秘探印記。完成下探即可領取。團滅或放棄時仍會在每日三次完整通關的額度內發放，但會佔用其中一次。",
-      "votivesLabel": "願燭",
+      "votivesLabel": "契約",
       "stacked": "{count}× {name}",
       "cardHeld": "{name}（已有：{count}）",
       "omenLabel": "凶兆",
       "resonanceLabel": "共鳴",
       "abandon": "放棄下探",
       "abandonTitle": "要放棄這趟下探嗎？",
-      "abandonBody": "你會保留每層已存入的經驗值與銅幣。已存入的精英印記會在每日三次完整通關的額度內發放，並佔用其中一次。你的願燭、凶兆與終局寶箱將會失去。",
+      "abandonBody": "你會保留每層已存入的經驗值與銅幣。已存入的精英印記會在每日三次完整通關的額度內發放，並佔用其中一次。你的契約、凶兆與終局寶箱將會失去。",
       "abandonConfirm": "放棄",
       "abandonCancel": "繼續前進",
-      "pickTitle": "點亮一盞願燭",
+      "pickTitle": "締結一份契約",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
-      "claimKicker": "Votive lit",
-      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
-      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "claimKicker": "Pact sealed",
+      "votiveDamageLine": "Pact damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.",
       "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
@@ -15056,12 +15056,12 @@ export const zh_TW: EnTranslations = {
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
-        "emberCritBlast": "With 5 or more Ember Votives, critical strikes explode for {v} of the hit ({n} held)",
+        "emberCritBlast": "With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)",
         "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
         "emberResPct": "{v} more damage ({n} Ember Resonances)",
         "everwick": "{v} Candles every 5 floors cleared",
         "executePct": "{v} more damage to enemies below 30% health",
-        "extraCards": "{v} more cards in every Votive offer",
+        "extraCards": "{v} more cards in every Pact offer",
         "finishCopperPct": "{v} more copper for finishing the descent",
         "finishMarks": "{v} more Delve Marks for finishing the descent",
         "finishXpPct": "{v} more XP for finishing the descent",
@@ -15078,7 +15078,7 @@ export const zh_TW: EnTranslations = {
         "gamblerTaken": "You take {v} more damage",
         "gutter": "{v} emergency shields per floor when you drop below 25% health",
         "hazardCut": "You take {v} less damage from hazards and affixes",
-        "hoard": "Gave {v} B tier Votives when lit",
+        "hoard": "Gave {v} B tier Pacts when sealed",
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
         "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
@@ -15086,7 +15086,7 @@ export const zh_TW: EnTranslations = {
         "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
         "lantern": "A guaranteed critical hit every {v} sec",
-        "ledger": "Each B tier or better Votive you light gives {v} Luck",
+        "ledger": "Each B tier or better Pact you seal gives {v} Luck",
         "leechPct": "Heal for {v} of the damage you deal",
         "lootChance": "{v} chance for ordinary kills to drop triple copper",
         "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
@@ -15102,11 +15102,11 @@ export const zh_TW: EnTranslations = {
         "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
         "perCandleDmg": "{v} more damage ({n} Candles held)",
         "perCandleHp": "{v} maximum health ({n} Candles held)",
-        "perEmberPct": "{v} more damage ({n} Ember Votives held)",
+        "perEmberPct": "{v} more damage ({n} Ember Pacts held)",
         "perFloorHp": "{v} maximum health ({n} floors cleared)",
         "perFloorPct": "{v} more damage ({n} floors cleared)",
         "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
-        "perGraceHeal": "{v} more healing done ({n} Grace Votives held)",
+        "perGraceHeal": "{v} more healing done ({n} Grace Pacts held)",
         "phoenix": "Rise where you fell, immune to damage for {v} sec",
         "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
         "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
@@ -15117,7 +15117,7 @@ export const zh_TW: EnTranslations = {
         "rerolls": "Gave {v} Rekindles when lit",
         "respawnBonus": "Candle respawns restore {v} more health and mana",
         "restLuck": "Resting at a shrine gives {v} Luck",
-        "restOffer": "Resting at a shrine gives {v} B tier Votive offers",
+        "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
         "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
@@ -15135,7 +15135,7 @@ export const zh_TW: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "還有 {count} 組選擇等待中",
       "rekindle": "重燃",
@@ -15144,9 +15144,9 @@ export const zh_TW: EnTranslations = {
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
       "revealAll": "Reveal All",
-      "faceDown": "Face-down Votive: select it to reveal",
-      "rekindleAria": "重燃：以三盞新的願燭替換這三盞（本次下探剩餘 {count} 次）",
-      "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
+      "faceDown": "Face-down Pact: select it to reveal",
+      "rekindleAria": "重燃：以三份新的契約替換這三份（本次下探剩餘 {count} 次）",
+      "cardAria": "{name}, tier {tier} {vow} Pact: {description}",
       "shrineTitle": "道旁神龕",
       "shrineSub": "歇息，或接受凶兆以換取更豐厚的終局獎勵。",
       "shrineCardAria": "{name}：{description}",
@@ -15169,20 +15169,20 @@ export const zh_TW: EnTranslations = {
       },
       "banner": {
         "floor": "第 {current} 層：{kind}",
-        "offer": "一盞願燭正等待著你",
+        "offer": "一份契約正等待著你",
         "resonance": "{vow}共鳴",
         "unlock": "下探解鎖：{name}"
       },
       "log": {
         "floorCleared": "第 {current} 層已清除：+{xp} 經驗值，存入 +{money}。",
-        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
-        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
+        "votiveRecap": "Your Pacts added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Pact: {name}, {amount} damage of its own.",
         "floorClearedElite": "第 {current} 層已清除：+{xp} 經驗值，存入 +{money}。精英倒下了，{count} 枚秘探印記已存入，待完成時領取。",
         "affixAdded": "秘探騷動起來：{affix}甦醒了。",
         "candleSelf": "你的命燭熄滅了。剩餘命燭：{count}。",
         "candleAlly": "{name}的命燭熄滅了。剩餘命燭：{count}。",
-        "votiveSelf": "你點亮了{name}。",
-        "votiveAlly": "{player} 點亮了{name}。",
+        "votiveSelf": "你締結了{name}。",
+        "votiveAlly": "{player} 締結了{name}。",
         "resonanceSelf": "你的{vow}共鳴甦醒了：{description}",
         "resonanceAlly": "{player}的{vow}共鳴甦醒了。",
         "restSelf": "你在神龕旁歇息。",
@@ -15388,7 +15388,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_living_pyre": {
           "name": "Living Fury",
-          "desc": "Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards."
+          "desc": "Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards."
         },
         "vot_bonfire_stance": {
           "name": "Bonfire Stance",
@@ -15660,7 +15660,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Votive offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 6."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -15676,7 +15676,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
-          "desc": "Resting at the shrine also gives you a B tier Votive offer."
+          "desc": "Resting at the shrine also gives you a B tier Pact offer."
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
@@ -15687,8 +15687,8 @@ export const zh_TW: EnTranslations = {
           "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
         },
         "vot_votive_hoard": {
-          "name": "Votive Hoard",
-          "desc": "Gain a random B tier Votive of your leading Vow right away."
+          "name": "Pact Hoard",
+          "desc": "Gain a random B tier Pact of your leading Vow right away."
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
@@ -15696,7 +15696,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
-          "desc": "For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
+          "desc": "For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
         },
         "vot_radiant_overflow": {
           "name": "Radiant Overflow",
@@ -15708,7 +15708,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_loaded_wick": {
           "name": "Loaded Wick",
-          "desc": "Gain 3 Luck, but your next Votive offer shows only 2 cards."
+          "desc": "Gain 3 Luck, but your next Pact offer shows only 2 cards."
         },
         "vot_coin_toss": {
           "name": "Coin Toss",
@@ -15740,11 +15740,11 @@ export const zh_TW: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card."
+          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
-          "desc": "One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
+          "desc": "One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
         },
         "vot_golden_thread": {
           "name": "Golden Thread",
@@ -15752,7 +15752,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_fates_ledger": {
           "name": "Fate's Ledger",
-          "desc": "Each B tier or better Votive you pick gives you 1 Luck."
+          "desc": "Each B tier or better Pact you pick gives you 1 Luck."
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
@@ -15764,7 +15764,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
-          "desc": "Gain 3 Luck, and one card in every Votive offer is A tier or better."
+          "desc": "Gain 3 Luck, and one card in every Pact offer is A tier or better."
         },
         "vot_quickflame": {
           "name": "Quickflame",
@@ -15776,7 +15776,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_momentum_wick": {
           "name": "Momentum Wick",
-          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have."
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have."
         },
         "vot_comet_trail": {
           "name": "Comet Trail",
@@ -15796,7 +15796,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_untouchable_wax": {
           "name": "Untouchable Wax",
-          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have."
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have."
         },
         "vot_wind_ward": {
           "name": "Wind Ward",
@@ -15840,7 +15840,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_gilded_wings": {
           "name": "Gilded Wings",
-          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have."
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have."
         },
         "vot_drifting_wick": {
           "name": "Drifting Wick",
@@ -15890,7 +15890,7 @@ export const zh_TW: EnTranslations = {
       "unlock": {
         "kindling": {
           "name": "引火",
-          "desc": "清除一個精英層：每次下探可重燃一次願燭選擇，換來三個新選項。"
+          "desc": "清除一個精英層：每次下探可重燃一次契約選擇，換來三個新選項。"
         },
         "first_light": {
           "name": "初光",
@@ -15898,11 +15898,11 @@ export const zh_TW: EnTranslations = {
         },
         "candlewatch": {
           "name": "守燭夜",
-          "desc": "Finish 5 descents: begin every descent with a Votive offer."
+          "desc": "Finish 5 descents: begin every descent with a Pact offer."
         },
         "hallowed_ground": {
           "name": "聖化之地",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool."
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool."
         }
       },
       "shrineName": "道旁神龕"

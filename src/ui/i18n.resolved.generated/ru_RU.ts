@@ -2297,7 +2297,7 @@ export const ru_RU: EnTranslations = {
       "floor": "Этаж {depth}",
       "trackerPressure": "Давление бездны: {stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower."
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",
@@ -5203,7 +5203,7 @@ export const ru_RU: EnTranslations = {
         "dungeonTracker": "Трекер подземелья",
         "swingBarOffhand": "Левая рука",
         "unitTooltip": "Подсказка",
-        "votivePicker": "Votive Offer"
+        "votivePicker": "Pact Offer"
       },
       "framesMenu": "Настройки фреймов",
       "framesMenuTitle": "Показать или скрыть отдельные фреймы. Снятый флажок скрывает фрейм, пока вы не включите его снова или не сбросите настройки.",
@@ -9691,7 +9691,7 @@ export const ru_RU: EnTranslations = {
       "frameGroups": "{trackers} объединяет задания, достижения, разломы, вылазки, цели сбора и Реликварий. {auras} объединяет периодический урон по цели и шесть полос аур. Включите нужное объединение в настройках рамок или оставьте рамки раздельными. У {tot} есть полоса ресурса. Три цели {focus} перемещаются отдельно: Shift+F1–F3 назначает их, Ctrl+F1–F3 выбирает. Счётчики урона и угрозы можно перемещать за любую область вне кнопок и менять размер за края даже при заблокированных рамках. После разблокировки доступно отдельное меню видимости с группами. Правый щелчок по рамке открывает сброс размера и её настройки. В разделе «Интерфейс → Рамки» также есть общие настройки и сворачиваемые настройки группы. Отключите привязку цели цели к цели, чтобы перемещать её отдельно; повторное включение сохраняет отдельную позицию на будущее. После назначения фокуса кнопка и подсказка скрываются. Правый щелчок и пункт «Снять фокус» возвращают исходный вид. Применение при наведении работает и на рамках фокуса.",
       "framesGovernedTalkingHead": "«Редактировать фреймы» также освобождает панель диалога: она показывает реплику NPC, пока тот находится вне вашего поля зрения, и носит свою табличку с именем, пока откреплена.",
       "framesGovernedShardpike": "«Редактировать фреймы» также освобождает панель Осколочной пики: это короткий ряд действий квестового предмета, который появляется рядом с панелями команд, только пока вы несёте саму Осколочную пику. Она носит свою табличку с именем, пока откреплена, так что её можно поставить на место до боя, а не во время него.",
-      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Votive offer window, so the cards you pick from can open anywhere on screen and at any size.",
+      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.",
       "framesGovernedUnitTooltip": "«Редактирование фреймов» также освобождает фрейм подсказки: место, где появляется карточка того, на что наведён курсор. Для существа это уровень и вид, для другого игрока: звание, гильдия, уровень и класс, а также специализация с её ролью. Перетащите фрейм куда угодно, и карточка будет раскрываться оттуда в сторону от ближайших краёв экрана. Снимите флажок «Подсказка» в разделе «Показать или скрыть фреймы» в «Настройках фреймов», чтобы совсем скрыть эту карточку.",
       "framesGovernedPriest": "Редактирование рамок также позволяет перемещать медальон жреца Тьмы с Мрачной десятиной и Бомбой подношения.",
       "framesGovernedResourceAndHill": "Включите «Отделить полосу ресурса» на вкладке «Рамки», и «Редактирование фреймов» освободит и полосу ресурса: ману, энергию или ярость можно поставить куда угодно отдельно, а «Ширина полосы ресурса» и «Высота полосы ресурса» на той же вкладке задают её размер. «Редактирование фреймов» освобождает и полосу «Короля горы», а «Прозрачность фона „Короля горы“» на той же вкладке приглушает её панель, не трогая текст.",
@@ -10524,12 +10524,12 @@ export const ru_RU: EnTranslations = {
       },
       "descentHeading": "Спуск",
       "descentBody": "Каждый раз вас ждёт новый спуск, выстроенный заново: несколько боёв, элита, преграждающая путь на первой трети пути, тихое святилище, где можно перевести дух, и страж на самом дне. Комнаты, враги в них и порядок, в котором они идут, меняются от раза к разу, и чем глубже вы спускаетесь, тем яростнее сопротивляется вылазка.",
-      "votivesHeading": "Лампады",
-      "votivesBody": "Каждый выигранный бой позволяет зажечь лампаду: выберите одно из трёх благословений, которое действует, пока вы не выберетесь наверх. Лампады принадлежат трём обетам: Жар, чтобы бить сильнее, Оберег, чтобы выжить, и Благодать для исцеления и удачи. Три лампады одного обета пробуждают его Созвучие, дополнительный бонус сверху. Ни один спуск не повторяет выбор другого, поэтому и сборки никогда не совпадают.",
+      "votivesHeading": "Сделки",
+      "votivesBody": "Каждый выигранный бой позволяет заключить сделку: выберите одно из трёх благословений, которое действует, пока вы не выберетесь наверх. Сделки принадлежат трём обетам: Жар, чтобы бить сильнее, Оберег, чтобы выжить, и Благодать для исцеления и удачи. Три сделки одного обета пробуждают его Созвучие, дополнительный бонус сверху. Ни один спуск не повторяет выбор другого, поэтому и сборки никогда не совпадают.",
       "candlesHeading": "Свечи, святилище и знамения",
-      "candlesBody": "Вы берёте с собой вниз свечу. Падёте, и она догорит, чтобы вернуть вас к началу комнаты; падёте снова, когда свечей не останется, и спуск окончен. Некоторые лампады дают ещё одну свечу, а святилище на полпути позволяет отдохнуть и зажечь свечу заново, если все ваши погасли. Опытные искатели находят в этом святилище и знамения: проклятия, которые усложняют остаток пути в обмен на более богатую награду в финале, если вы доживёте до неё.",
+      "candlesBody": "Вы берёте с собой вниз свечу. Падёте, и она догорит, чтобы вернуть вас к началу комнаты; падёте снова, когда свечей не останется, и спуск окончен. Некоторые сделки дают ещё одну свечу, а святилище на полпути позволяет отдохнуть и зажечь свечу заново, если все ваши погасли. Опытные искатели находят в этом святилище и знамения: проклятия, которые усложняют остаток пути в обмен на более богатую награду в финале, если вы доживёте до неё.",
       "keepHeading": "Что остаётся у вас",
-      "keepBody": "Каждая зачищенная комната сразу приносит немного опыта и монет, а элита откладывает для вас Метки Вылазок, так что даже рано оборвавшийся спуск не бывает напрасным. Страж и добыча за ним достаются тем, кто дойдёт до конца. Чем глубже вы спускаетесь и чем больше спусков завершаете, тем больше возможностей даёт хранитель: шанс разжечь выбор лампад вновь, знамения в святилище, лампаду перед первым боем и более редкие лампады в самых глубоких предложениях.",
+      "keepBody": "Каждая зачищенная комната сразу приносит немного опыта и монет, а элита откладывает для вас Метки Вылазок, так что даже рано оборвавшийся спуск не бывает напрасным. Страж и добыча за ним достаются тем, кто дойдёт до конца. Чем глубже вы спускаетесь и чем больше спусков завершаете, тем больше возможностей даёт хранитель: шанс разжечь выбор сделок вновь, знамения в святилище, сделку перед первым боем и более редкие сделки в самых глубоких предложениях.",
       "affixesLabel": "Возможные модификаторы",
       "whatHeading": "Что такое вылазка",
       "whatBody": "Вылазка — это небольшое отдельное подземелье, созданное лишь для вас и не более чем одного союзника, личная копия, в которой вас не потревожат. Вы начинаете её с доски, которую держит хранитель вылазок в мире, спускаетесь вниз, пробиваетесь через горстку залов и заканчиваете на единственном страже. Что ждёт за этим стражем, разнится от вылазки к вылазке: одна запирает свои трофеи за замком, другая требует от вас обряда. Проходы быстры и задуманы для повторения, поэтому вылазка — надёжный кусочек продвижения всякий раз, когда открытый мир иссякает.",
@@ -14695,8 +14695,8 @@ export const ru_RU: EnTranslations = {
       "objectiveClearRoom": "Зачистите комнату.",
       "objectiveDefeatBoss": "Победите босса.",
       "objectiveShrine": "Преклоните колени у святилища.",
-      "noVotive": "Сейчас вам не из чего выбрать лампаду.",
-      "votiveNotOnOffer": "Эта лампада сейчас не предлагается.",
+      "noVotive": "Сейчас вам не из чего выбрать сделку.",
+      "votiveNotOnOffer": "Эта сделка сейчас не предлагается.",
       "noRekindle": "На этом спуске вы больше не можете разжечь выбор вновь.",
       "shrineUsed": "Вы уже преклоняли колени у этого святилища.",
       "shrineEmpty": "Святилищу нечего вам предложить.",
@@ -14898,7 +14898,7 @@ export const ru_RU: EnTranslations = {
         "label": "Тип вылазки",
         "standard": "Обычная вылазка",
         "descent": "Спуск",
-        "standardSummary": "Комнат: {count}, затем финал. Без лампад, святилища и элиты; вторая смерть завершает вылазку.",
+        "standardSummary": "Комнат: {count}, затем финал. Без сделок, святилища и элиты; вторая смерть завершает вылазку.",
         "daily": "Ежедневный"
       }
     },
@@ -14969,24 +14969,24 @@ export const ru_RU: EnTranslations = {
       "candlesTip": "Свеча позволяет после смерти снова подняться у входа на ярус. Если свечей не осталось, следующая смерть завершит спуск для всей группы.",
       "eliteMarks": "Меток в запасе: {count}",
       "eliteMarksTip": "Метки Вылазок, отложенные для вас на ярусе элиты. Завершите спуск, чтобы получить их. Если группа погибнет или вы покинете спуск, они всё равно будут выплачены в пределах трёх полных прохождений в день, но израсходуют одно из них.",
-      "votivesLabel": "Лампады",
+      "votivesLabel": "Сделки",
       "stacked": "{count}× {name}",
       "cardHeld": "{name} (есть: {count})",
       "omenLabel": "Знамение",
       "resonanceLabel": "Созвучие",
       "abandon": "Покинуть спуск",
       "abandonTitle": "Покинуть спуск?",
-      "abandonBody": "Опыт и медь, отложенные за каждый ярус, останутся у вас. Отложенные Метки Вылазок с элиты выплачиваются в пределах трёх полных прохождений в день и расходуют одно из них. Ваши лампады, знамение и финальный сундук будут потеряны.",
+      "abandonBody": "Опыт и медь, отложенные за каждый ярус, останутся у вас. Отложенные Метки Вылазок с элиты выплачиваются в пределах трёх полных прохождений в день и расходуют одно из них. Ваши сделки, знамение и финальный сундук будут потеряны.",
       "abandonConfirm": "Покинуть",
       "abandonCancel": "Продолжить",
-      "pickTitle": "Зажгите лампаду",
+      "pickTitle": "Заключите сделку",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
-      "claimKicker": "Votive lit",
-      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
-      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "claimKicker": "Pact sealed",
+      "votiveDamageLine": "Pact damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.",
       "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
@@ -15056,12 +15056,12 @@ export const ru_RU: EnTranslations = {
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
-        "emberCritBlast": "With 5 or more Ember Votives, critical strikes explode for {v} of the hit ({n} held)",
+        "emberCritBlast": "With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)",
         "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
         "emberResPct": "{v} more damage ({n} Ember Resonances)",
         "everwick": "{v} Candles every 5 floors cleared",
         "executePct": "{v} more damage to enemies below 30% health",
-        "extraCards": "{v} more cards in every Votive offer",
+        "extraCards": "{v} more cards in every Pact offer",
         "finishCopperPct": "{v} more copper for finishing the descent",
         "finishMarks": "{v} more Delve Marks for finishing the descent",
         "finishXpPct": "{v} more XP for finishing the descent",
@@ -15078,7 +15078,7 @@ export const ru_RU: EnTranslations = {
         "gamblerTaken": "You take {v} more damage",
         "gutter": "{v} emergency shields per floor when you drop below 25% health",
         "hazardCut": "You take {v} less damage from hazards and affixes",
-        "hoard": "Gave {v} B tier Votives when lit",
+        "hoard": "Gave {v} B tier Pacts when sealed",
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
         "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
@@ -15086,7 +15086,7 @@ export const ru_RU: EnTranslations = {
         "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
         "lantern": "A guaranteed critical hit every {v} sec",
-        "ledger": "Each B tier or better Votive you light gives {v} Luck",
+        "ledger": "Each B tier or better Pact you seal gives {v} Luck",
         "leechPct": "Heal for {v} of the damage you deal",
         "lootChance": "{v} chance for ordinary kills to drop triple copper",
         "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
@@ -15102,11 +15102,11 @@ export const ru_RU: EnTranslations = {
         "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
         "perCandleDmg": "{v} more damage ({n} Candles held)",
         "perCandleHp": "{v} maximum health ({n} Candles held)",
-        "perEmberPct": "{v} more damage ({n} Ember Votives held)",
+        "perEmberPct": "{v} more damage ({n} Ember Pacts held)",
         "perFloorHp": "{v} maximum health ({n} floors cleared)",
         "perFloorPct": "{v} more damage ({n} floors cleared)",
         "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
-        "perGraceHeal": "{v} more healing done ({n} Grace Votives held)",
+        "perGraceHeal": "{v} more healing done ({n} Grace Pacts held)",
         "phoenix": "Rise where you fell, immune to damage for {v} sec",
         "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
         "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
@@ -15117,7 +15117,7 @@ export const ru_RU: EnTranslations = {
         "rerolls": "Gave {v} Rekindles when lit",
         "respawnBonus": "Candle respawns restore {v} more health and mana",
         "restLuck": "Resting at a shrine gives {v} Luck",
-        "restOffer": "Resting at a shrine gives {v} B tier Votive offers",
+        "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
         "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
@@ -15135,7 +15135,7 @@ export const ru_RU: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "Ожидает ещё предложений: {count}",
       "rekindle": "Разжечь вновь",
@@ -15144,9 +15144,9 @@ export const ru_RU: EnTranslations = {
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
       "revealAll": "Reveal All",
-      "faceDown": "Face-down Votive: select it to reveal",
-      "rekindleAria": "Разжечь вновь: заменить эти три лампады тремя новыми (осталось на этот спуск: {count})",
-      "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
+      "faceDown": "Face-down Pact: select it to reveal",
+      "rekindleAria": "Разжечь вновь: заменить эти три сделки тремя новыми (осталось на этот спуск: {count})",
+      "cardAria": "{name}, tier {tier} {vow} Pact: {description}",
       "shrineTitle": "Придорожное святилище",
       "shrineSub": "Отдохните или примите знамение ради более богатой награды в финале.",
       "shrineCardAria": "{name}. {description}",
@@ -15169,20 +15169,20 @@ export const ru_RU: EnTranslations = {
       },
       "banner": {
         "floor": "Ярус {current}: {kind}",
-        "offer": "Вас ждёт лампада",
+        "offer": "Вас ждёт сделка",
         "resonance": "Созвучие: {vow}",
         "unlock": "Открыто для спуска: {name}"
       },
       "log": {
         "floorCleared": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено.",
-        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
-        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
+        "votiveRecap": "Your Pacts added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Pact: {name}, {amount} damage of its own.",
         "floorClearedElite": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено. Элита повержена, и до конца спуска отложено Меток Вылазок: {count}.",
         "affixAdded": "Глубины шевелятся: пробуждается «{affix}».",
         "candleSelf": "Ваша свеча гаснет. Осталось свечей: {count}.",
         "candleAlly": "{name}: свеча гаснет. Осталось свечей: {count}.",
-        "votiveSelf": "Вы зажигаете лампаду «{name}».",
-        "votiveAlly": "{player} зажигает лампаду «{name}».",
+        "votiveSelf": "Вы заключаете сделку «{name}».",
+        "votiveAlly": "{player} заключает сделку «{name}».",
         "resonanceSelf": "Пробуждается ваше Созвучие обета «{vow}»: {description}",
         "resonanceAlly": "{player}: пробуждается Созвучие обета «{vow}».",
         "restSelf": "Вы отдыхаете у святилища.",
@@ -15388,7 +15388,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_living_pyre": {
           "name": "Living Fury",
-          "desc": "Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards."
+          "desc": "Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards."
         },
         "vot_bonfire_stance": {
           "name": "Bonfire Stance",
@@ -15660,7 +15660,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Votive offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 6."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -15676,7 +15676,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
-          "desc": "Resting at the shrine also gives you a B tier Votive offer."
+          "desc": "Resting at the shrine also gives you a B tier Pact offer."
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
@@ -15687,8 +15687,8 @@ export const ru_RU: EnTranslations = {
           "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
         },
         "vot_votive_hoard": {
-          "name": "Votive Hoard",
-          "desc": "Gain a random B tier Votive of your leading Vow right away."
+          "name": "Pact Hoard",
+          "desc": "Gain a random B tier Pact of your leading Vow right away."
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
@@ -15696,7 +15696,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
-          "desc": "For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
+          "desc": "For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
         },
         "vot_radiant_overflow": {
           "name": "Radiant Overflow",
@@ -15708,7 +15708,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_loaded_wick": {
           "name": "Loaded Wick",
-          "desc": "Gain 3 Luck, but your next Votive offer shows only 2 cards."
+          "desc": "Gain 3 Luck, but your next Pact offer shows only 2 cards."
         },
         "vot_coin_toss": {
           "name": "Coin Toss",
@@ -15740,11 +15740,11 @@ export const ru_RU: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card."
+          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
-          "desc": "One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
+          "desc": "One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
         },
         "vot_golden_thread": {
           "name": "Golden Thread",
@@ -15752,7 +15752,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_fates_ledger": {
           "name": "Fate's Ledger",
-          "desc": "Each B tier or better Votive you pick gives you 1 Luck."
+          "desc": "Each B tier or better Pact you pick gives you 1 Luck."
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
@@ -15764,7 +15764,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
-          "desc": "Gain 3 Luck, and one card in every Votive offer is A tier or better."
+          "desc": "Gain 3 Luck, and one card in every Pact offer is A tier or better."
         },
         "vot_quickflame": {
           "name": "Quickflame",
@@ -15776,7 +15776,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_momentum_wick": {
           "name": "Momentum Wick",
-          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have."
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have."
         },
         "vot_comet_trail": {
           "name": "Comet Trail",
@@ -15796,7 +15796,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_untouchable_wax": {
           "name": "Untouchable Wax",
-          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have."
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have."
         },
         "vot_wind_ward": {
           "name": "Wind Ward",
@@ -15840,7 +15840,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_gilded_wings": {
           "name": "Gilded Wings",
-          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have."
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have."
         },
         "vot_drifting_wick": {
           "name": "Drifting Wick",
@@ -15890,7 +15890,7 @@ export const ru_RU: EnTranslations = {
       "unlock": {
         "kindling": {
           "name": "Растопка",
-          "desc": "Зачистите ярус элиты: раз за спуск можно разжечь выбор лампад вновь и получить три новых варианта."
+          "desc": "Зачистите ярус элиты: раз за спуск можно разжечь выбор сделок вновь и получить три новых варианта."
         },
         "first_light": {
           "name": "Первый свет",
@@ -15898,11 +15898,11 @@ export const ru_RU: EnTranslations = {
         },
         "candlewatch": {
           "name": "Свечной дозор",
-          "desc": "Finish 5 descents: begin every descent with a Votive offer."
+          "desc": "Finish 5 descents: begin every descent with a Pact offer."
         },
         "hallowed_ground": {
           "name": "Освящённая земля",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool."
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool."
         }
       },
       "shrineName": "Придорожное святилище"

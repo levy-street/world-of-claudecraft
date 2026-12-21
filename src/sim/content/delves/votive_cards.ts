@@ -605,7 +605,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_living_pyre',
     name: 'Living Fury',
     description:
-      'Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards.',
+      'Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards.',
     tier: 's',
     vow: 'ember',
     effect: {},
@@ -1227,7 +1227,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_fortunes_wick: {
     id: 'vot_fortunes_wick',
     name: 'Dual Fortune',
-    description: 'Every later Votive offer shows one more card, up to 6.',
+    description: 'Every later Pact offer shows one more card, up to 6.',
     tier: 's',
     vow: 'grace',
     effect: {},
@@ -1266,7 +1266,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_shrine_blessing: {
     id: 'vot_shrine_blessing',
     name: 'Shrine Blessing',
-    description: 'Resting at the shrine also gives you a B tier Votive offer.',
+    description: 'Resting at the shrine also gives you a B tier Pact offer.',
     tier: 'b',
     vow: 'grace',
     effect: {},
@@ -1293,8 +1293,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   },
   vot_votive_hoard: {
     id: 'vot_votive_hoard',
-    name: 'Votive Hoard',
-    description: 'Gain a random B tier Votive of your leading Vow right away.',
+    name: 'Pact Hoard',
+    description: 'Gain a random B tier Pact of your leading Vow right away.',
     tier: 's',
     vow: 'grace',
     effect: {},
@@ -1313,7 +1313,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_grace_ascendant',
     name: 'Grace Ascendant',
     description:
-      'For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage.',
+      'For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage.',
     tier: 's',
     vow: 'grace',
     effect: {},
@@ -1341,7 +1341,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_loaded_wick: {
     id: 'vot_loaded_wick',
     name: 'Loaded Wick',
-    description: 'Gain 3 Luck, but your next Votive offer shows only 2 cards.',
+    description: 'Gain 3 Luck, but your next Pact offer shows only 2 cards.',
     tier: 'd',
     vow: 'fortune',
     effect: {},
@@ -1413,7 +1413,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_snake_eyes: {
     id: 'vot_snake_eyes',
     name: 'Snake Eyes',
-    description: 'Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card.',
+    description: 'Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card.',
     tier: 'a',
     vow: 'fortune',
     effect: {},
@@ -1423,7 +1423,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_jackpot',
     name: 'Jackpot',
     description:
-      'One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card.',
+      'One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card.',
     tier: 'a',
     vow: 'fortune',
     effect: {},
@@ -1441,7 +1441,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_fates_ledger: {
     id: 'vot_fates_ledger',
     name: "Fate's Ledger",
-    description: 'Each B tier or better Votive you pick gives you 1 Luck.',
+    description: 'Each B tier or better Pact you pick gives you 1 Luck.',
     tier: 'a',
     vow: 'fortune',
     effect: {},
@@ -1469,7 +1469,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_wheel_of_fate: {
     id: 'vot_wheel_of_fate',
     name: 'Wheel of Fate',
-    description: 'Gain 3 Luck, and one card in every Votive offer is A tier or better.',
+    description: 'Gain 3 Luck, and one card in every Pact offer is A tier or better.',
     tier: 's',
     vow: 'fortune',
     effect: {},
@@ -1497,7 +1497,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_momentum_wick',
     name: 'Momentum Wick',
     description:
-      'Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have.',
+      'Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have.',
     tier: 'b',
     vow: 'ember',
     effect: {},
@@ -1545,7 +1545,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_untouchable_wax',
     name: 'Untouchable Wax',
     description:
-      'Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have.',
+      'Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have.',
     tier: 'b',
     vow: 'ward',
     effect: {},
@@ -1650,7 +1650,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_gilded_wings',
     name: 'Gilded Wings',
     description:
-      'Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have.',
+      'Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have.',
     tier: 's',
     vow: 'fortune',
     effect: {},

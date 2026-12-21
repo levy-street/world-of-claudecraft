@@ -2297,7 +2297,7 @@ export const vi_VN: EnTranslations = {
       "floor": "Floor {depth}",
       "trackerPressure": "Abyssal Pressure: {stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower."
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",
@@ -5203,7 +5203,7 @@ export const vi_VN: EnTranslations = {
         "dungeonTracker": "Theo Dõi Hầm Ngục",
         "swingBarOffhand": "Tay Phụ",
         "unitTooltip": "Tooltip",
-        "votivePicker": "Votive Offer"
+        "votivePicker": "Pact Offer"
       },
       "framesMenu": "Cài Đặt Khung",
       "framesMenuTitle": "Hiện hoặc ẩn từng khung riêng lẻ. Một khung chưa được đánh dấu sẽ vẫn ẩn cho đến khi bạn đánh dấu lại hoặc đặt lại về mặc định.",
@@ -9691,7 +9691,7 @@ export const vi_VN: EnTranslations = {
       "frameGroups": "{trackers} có thể kết hợp các nhiệm vụ, công tích, vết nứt, đào sâu, mục tiêu thu thập, và theo dõi Reliquary. {auras} có thể kết hợp các chấm Mục tiêu và sáu rãnh hào quang. Bật một trong hai nhóm trong Cài đặt Khung, hoặc bỏ nó để di chuyển từng khung riêng biệt. {tot} bao gồm một thanh tài nguyên. {focus} có ba mục tiêu có thể di chuyển độc lập: Shift+F1 qua Shift+F3 gán chúng; Ctrl+F1 qua Ctrl+F3 chọn chúng. Kéo mét thiệt hại hoặc mối đe dọa bất kỳ nơi nào bên ngoài các nút của nó để di chuyển nó, và kéo các cạnh của nó để thay đổi kích thước nó, thậm chí khi các khung bị khóa. Trong khi các khung bị mở khóa, Hiển thị hoặc Ẩn Khung có trình đơn được nhóm riêng. Nhấp chuột phải một khung bị mở khóa để Kích thước Đặt lại hoặc Tùy chọn Khung. Giao diện > Khung cũng chứa Cài đặt Khung và Tùy chọn Khung Đảng có thể thu gọn. Khóa Mục tiêu Mục tiêu với Mục tiêu giữ các khung đó cùng nhau. Tắt nó để di chuyển Mục tiêu của Mục tiêu riêng biệt; bật nó trở lại bảo tồn vị trí riêng biệt cho sau này. Các khung tiêu điểm được gán ẩn các điều khiển thiết lập của chúng; nhấp chuột phải và chọn Bỏ đặt Tiêu điểm để khôi phục chúng. Khả năng đúc chuột qua cũng hoạt động trên các khung tiêu điểm.",
       "framesGovernedTalkingHead": "Chỉnh sửa Khung cũng nới lỏng bảng Đối thoại, bảng này mang lời thoại của NPC trong khi NPC đó nằm ngoài tầm nhìn của bạn; nó đeo chip tên khi nó bị lỏng.",
       "framesGovernedShardpike": "Sửa Khung cũng mở khóa thanh Thương Mảnh Vỡ, hàng ngắn gồm thao tác công cụ nhiệm vụ cạnh thanh hành động chỉ khi bạn mang thương. Khi mở khóa nó có nhãn tên, để bạn đặt trước trận thay vì trong trận.",
-      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Votive offer window, so the cards you pick from can open anywhere on screen and at any size.",
+      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Chỉnh sửa Khung cũng cho phép di chuyển huy hiệu Thuế Bóng Tối và Bom Thập Phân của tư tế Bóng tối.",
       "framesGovernedResourceAndHill": "Bật Tách thanh tài nguyên trong thẻ Khung để Chỉnh Sửa Khung cũng mở khóa thanh tài nguyên, cho phép đặt thanh năng lượng phép, năng lượng hoặc nộ riêng ở bất kỳ đâu. Chiều rộng thanh tài nguyên và Chiều cao thanh tài nguyên trong cùng thẻ sẽ điều chỉnh kích thước của thanh. Chỉnh Sửa Khung cũng mở khóa thanh Vua của Đồi. Độ đục nền Vua của Đồi trong thẻ đó làm mờ nền bảng trong khi chữ vẫn rõ ràng.",
@@ -10524,12 +10524,12 @@ export const vi_VN: EnTranslations = {
       },
       "descentHeading": "The descent",
       "descentBody": "Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.",
-      "votivesHeading": "Votives",
-      "votivesBody": "Each fight you win lets you light a Votive: pick one of three blessings that last until you climb back out. Votives belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and lighting three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
+      "votivesHeading": "Pacts",
+      "votivesBody": "Each fight you win lets you seal a Pact: pick one of three blessings that last until you climb back out. Pacts belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and sealing three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
       "candlesHeading": "Candles, the shrine and Omens",
-      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Votives add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
+      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Pacts add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
       "keepHeading": "What you keep",
-      "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Votive before the first fight, and rarer Votives in the deepest offers.",
+      "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Pact before the first fight, and rarer Pacts in the deepest offers.",
       "affixesLabel": "Đặc tính có thể gặp",
       "whatHeading": "Hang sâu là gì",
       "whatBody": "Hang sâu là một hầm ngục nhỏ theo thực thể riêng, làm ra chỉ cho bạn và nhiều nhất một đồng minh, một bản sao riêng tư nơi bạn không thể bị quấy rầy. Bạn khởi động nó từ một tấm bảng do người giữ hang sâu trông coi ngoài thế giới, bạn đi xuống, đánh qua một nhúm phòng và kết lại ở một người gác duy nhất. Thứ chờ bên kia người gác ấy khác nhau tùy từng hang: cái này niêm phong chiến lợi phẩm sau một ổ khóa, cái kia đòi ở bạn một nghi thức. Các lượt chạy nhanh gọn và sinh ra để lặp lại, nên hang sâu là một mẩu tiến bộ đáng tin cậy mỗi khi thế giới mở cạn khô.",
@@ -14695,8 +14695,8 @@ export const vi_VN: EnTranslations = {
       "objectiveClearRoom": "Quét sạch căn phòng.",
       "objectiveDefeatBoss": "Đánh bại trùm.",
       "objectiveShrine": "Kneel at the shrine.",
-      "noVotive": "You have no Votive to choose right now.",
-      "votiveNotOnOffer": "That Votive is not on offer.",
+      "noVotive": "You have no Pact to choose right now.",
+      "votiveNotOnOffer": "That Pact is not on offer.",
       "noRekindle": "You cannot Rekindle again this descent.",
       "shrineUsed": "You have already knelt at this shrine.",
       "shrineEmpty": "The shrine has nothing to offer you.",
@@ -14898,7 +14898,7 @@ export const vi_VN: EnTranslations = {
         "label": "Run type",
         "standard": "Standard delve",
         "descent": "Descent",
-        "standardSummary": "{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run.",
+        "standardSummary": "{count} rooms, then the finale. No Pacts, shrine or elite, and a second death ends the run.",
         "daily": "Daily"
       }
     },
@@ -14969,24 +14969,24 @@ export const vi_VN: EnTranslations = {
       "candlesTip": "A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.",
       "eliteMarks": "Banked Marks: {count}",
       "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them. A wipe or an abandon still pays them within the daily three full clears, but uses one of those three.",
-      "votivesLabel": "Votives",
+      "votivesLabel": "Pacts",
       "stacked": "{count}× {name}",
       "cardHeld": "{name} (held: {count})",
       "omenLabel": "Omen",
       "resonanceLabel": "Resonance",
       "abandon": "Abandon Descent",
       "abandonTitle": "Abandon the descent?",
-      "abandonBody": "You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Votives, your Omen and the finale chest are lost.",
+      "abandonBody": "You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Pacts, your Omen and the finale chest are lost.",
       "abandonConfirm": "Abandon",
       "abandonCancel": "Keep Going",
-      "pickTitle": "Light a Votive",
+      "pickTitle": "Seal a Pact",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
-      "claimKicker": "Votive lit",
-      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
-      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "claimKicker": "Pact sealed",
+      "votiveDamageLine": "Pact damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.",
       "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
@@ -15056,12 +15056,12 @@ export const vi_VN: EnTranslations = {
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
-        "emberCritBlast": "With 5 or more Ember Votives, critical strikes explode for {v} of the hit ({n} held)",
+        "emberCritBlast": "With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)",
         "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
         "emberResPct": "{v} more damage ({n} Ember Resonances)",
         "everwick": "{v} Candles every 5 floors cleared",
         "executePct": "{v} more damage to enemies below 30% health",
-        "extraCards": "{v} more cards in every Votive offer",
+        "extraCards": "{v} more cards in every Pact offer",
         "finishCopperPct": "{v} more copper for finishing the descent",
         "finishMarks": "{v} more Delve Marks for finishing the descent",
         "finishXpPct": "{v} more XP for finishing the descent",
@@ -15078,7 +15078,7 @@ export const vi_VN: EnTranslations = {
         "gamblerTaken": "You take {v} more damage",
         "gutter": "{v} emergency shields per floor when you drop below 25% health",
         "hazardCut": "You take {v} less damage from hazards and affixes",
-        "hoard": "Gave {v} B tier Votives when lit",
+        "hoard": "Gave {v} B tier Pacts when sealed",
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
         "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
@@ -15086,7 +15086,7 @@ export const vi_VN: EnTranslations = {
         "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
         "lantern": "A guaranteed critical hit every {v} sec",
-        "ledger": "Each B tier or better Votive you light gives {v} Luck",
+        "ledger": "Each B tier or better Pact you seal gives {v} Luck",
         "leechPct": "Heal for {v} of the damage you deal",
         "lootChance": "{v} chance for ordinary kills to drop triple copper",
         "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
@@ -15102,11 +15102,11 @@ export const vi_VN: EnTranslations = {
         "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
         "perCandleDmg": "{v} more damage ({n} Candles held)",
         "perCandleHp": "{v} maximum health ({n} Candles held)",
-        "perEmberPct": "{v} more damage ({n} Ember Votives held)",
+        "perEmberPct": "{v} more damage ({n} Ember Pacts held)",
         "perFloorHp": "{v} maximum health ({n} floors cleared)",
         "perFloorPct": "{v} more damage ({n} floors cleared)",
         "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
-        "perGraceHeal": "{v} more healing done ({n} Grace Votives held)",
+        "perGraceHeal": "{v} more healing done ({n} Grace Pacts held)",
         "phoenix": "Rise where you fell, immune to damage for {v} sec",
         "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
         "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
@@ -15117,7 +15117,7 @@ export const vi_VN: EnTranslations = {
         "rerolls": "Gave {v} Rekindles when lit",
         "respawnBonus": "Candle respawns restore {v} more health and mana",
         "restLuck": "Resting at a shrine gives {v} Luck",
-        "restOffer": "Resting at a shrine gives {v} B tier Votive offers",
+        "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
         "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
@@ -15135,7 +15135,7 @@ export const vi_VN: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "{count} more offers waiting",
       "rekindle": "Rekindle",
@@ -15144,9 +15144,9 @@ export const vi_VN: EnTranslations = {
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
       "revealAll": "Reveal All",
-      "faceDown": "Face-down Votive: select it to reveal",
-      "rekindleAria": "Rekindle: replace these three Votives with three new ones ({count} left this descent)",
-      "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
+      "faceDown": "Face-down Pact: select it to reveal",
+      "rekindleAria": "Rekindle: replace these three Pacts with three new ones ({count} left this descent)",
+      "cardAria": "{name}, tier {tier} {vow} Pact: {description}",
       "shrineTitle": "Wayside Shrine",
       "shrineSub": "Rest, or take an Omen for a richer finish.",
       "shrineCardAria": "{name}: {description}",
@@ -15169,20 +15169,20 @@ export const vi_VN: EnTranslations = {
       },
       "banner": {
         "floor": "Floor {current}: {kind}",
-        "offer": "A Votive awaits",
+        "offer": "A Pact awaits",
         "resonance": "{vow} Resonance",
         "unlock": "Descent unlock: {name}"
       },
       "log": {
         "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
-        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
-        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
+        "votiveRecap": "Your Pacts added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Pact: {name}, {amount} damage of its own.",
         "floorClearedElite": "Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.",
         "affixAdded": "The delve stirs: {affix} wakes.",
         "candleSelf": "Your Candle gutters out. Candles left: {count}.",
         "candleAlly": "{name}'s Candle gutters out. Candles left: {count}.",
-        "votiveSelf": "You light {name}.",
-        "votiveAlly": "{player} lights {name}.",
+        "votiveSelf": "You seal {name}.",
+        "votiveAlly": "{player} seals {name}.",
         "resonanceSelf": "Your {vow} Resonance wakes: {description}",
         "resonanceAlly": "{player}'s {vow} Resonance wakes.",
         "restSelf": "You rest at the shrine.",
@@ -15388,7 +15388,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_living_pyre": {
           "name": "Living Fury",
-          "desc": "Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards."
+          "desc": "Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards."
         },
         "vot_bonfire_stance": {
           "name": "Bonfire Stance",
@@ -15660,7 +15660,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Votive offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 6."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -15676,7 +15676,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
-          "desc": "Resting at the shrine also gives you a B tier Votive offer."
+          "desc": "Resting at the shrine also gives you a B tier Pact offer."
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
@@ -15687,8 +15687,8 @@ export const vi_VN: EnTranslations = {
           "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
         },
         "vot_votive_hoard": {
-          "name": "Votive Hoard",
-          "desc": "Gain a random B tier Votive of your leading Vow right away."
+          "name": "Pact Hoard",
+          "desc": "Gain a random B tier Pact of your leading Vow right away."
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
@@ -15696,7 +15696,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
-          "desc": "For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
+          "desc": "For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
         },
         "vot_radiant_overflow": {
           "name": "Radiant Overflow",
@@ -15708,7 +15708,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_loaded_wick": {
           "name": "Loaded Wick",
-          "desc": "Gain 3 Luck, but your next Votive offer shows only 2 cards."
+          "desc": "Gain 3 Luck, but your next Pact offer shows only 2 cards."
         },
         "vot_coin_toss": {
           "name": "Coin Toss",
@@ -15740,11 +15740,11 @@ export const vi_VN: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card."
+          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
-          "desc": "One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
+          "desc": "One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
         },
         "vot_golden_thread": {
           "name": "Golden Thread",
@@ -15752,7 +15752,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_fates_ledger": {
           "name": "Fate's Ledger",
-          "desc": "Each B tier or better Votive you pick gives you 1 Luck."
+          "desc": "Each B tier or better Pact you pick gives you 1 Luck."
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
@@ -15764,7 +15764,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
-          "desc": "Gain 3 Luck, and one card in every Votive offer is A tier or better."
+          "desc": "Gain 3 Luck, and one card in every Pact offer is A tier or better."
         },
         "vot_quickflame": {
           "name": "Quickflame",
@@ -15776,7 +15776,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_momentum_wick": {
           "name": "Momentum Wick",
-          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have."
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have."
         },
         "vot_comet_trail": {
           "name": "Comet Trail",
@@ -15796,7 +15796,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_untouchable_wax": {
           "name": "Untouchable Wax",
-          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have."
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have."
         },
         "vot_wind_ward": {
           "name": "Wind Ward",
@@ -15840,7 +15840,7 @@ export const vi_VN: EnTranslations = {
         },
         "vot_gilded_wings": {
           "name": "Gilded Wings",
-          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have."
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have."
         },
         "vot_drifting_wick": {
           "name": "Drifting Wick",
@@ -15890,7 +15890,7 @@ export const vi_VN: EnTranslations = {
       "unlock": {
         "kindling": {
           "name": "Kindling",
-          "desc": "Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices."
+          "desc": "Clear an elite floor: once per descent, Rekindle a Pact offer for three new choices."
         },
         "first_light": {
           "name": "First Light",
@@ -15898,11 +15898,11 @@ export const vi_VN: EnTranslations = {
         },
         "candlewatch": {
           "name": "Candlewatch",
-          "desc": "Finish 5 descents: begin every descent with a Votive offer."
+          "desc": "Finish 5 descents: begin every descent with a Pact offer."
         },
         "hallowed_ground": {
           "name": "Hallowed Ground",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool."
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool."
         }
       },
       "shrineName": "Wayside Shrine"

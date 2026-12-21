@@ -4160,7 +4160,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dlv_resonance: {
     id: 'dlv_resonance',
     name: 'Resonant',
-    desc: 'Wake a Resonance by lighting three Votives of one Vow in a single descent.',
+    desc: 'Wake a Resonance by sealing three Pacts of one Vow in a single descent.',
     category: 'delve',
     renown: 10,
     trigger: { kind: 'manual' },

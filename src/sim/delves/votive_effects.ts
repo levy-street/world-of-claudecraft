@@ -1163,7 +1163,7 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
   if (e.dead) return;
   // Votive Stride (Pilgrim's Pace adds more out of combat).
   const stride = votiveStride(b) + (e.inCombat ? 0 : (sp.oocStride ?? 0));
-  syncAura(ctx, e, STRIDE_AURA, 'Votive Stride', 'votive_stride', Math.round(stride * 1000) / 1000);
+  syncAura(ctx, e, STRIDE_AURA, 'Pact Stride', 'votive_stride', Math.round(stride * 1000) / 1000);
   // Cast while moving: Walking Flame always, Drifting Wick while it has charges.
   syncAura(ctx, e, WALKING_AURA, 'Walking Flame', 'processional_grace', sp.walkingFlame ? 1 : 0);
   if (sp.drift && !sp.walkingFlame) {

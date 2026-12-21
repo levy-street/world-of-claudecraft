@@ -10852,7 +10852,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.mode.descent': '하강',
   'delveUi.board.mode.daily': '일일',
   'delveUi.board.mode.standardSummary':
-    '방 {count}개를 지나 결전으로. 봉헌초, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다.',
+    '방 {count}개를 지나 결전으로. 계약, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다.',
   'lockpickUi.pickTitle': '자물쇠 따기',
   'lockpickUi.cofferTitle': '풍요의 금고',
   'lockpickUi.cache': '{tier} 상자',
@@ -25728,13 +25728,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}: {current}/{total}',
   'delveUi.descent.abandon': '하강 포기',
   'delveUi.descent.abandonBody':
-    '각 층에서 적립한 경험치와 동화는 유지됩니다. 적립된 정예 증표는 일일 완전 클리어 3회 한도 내에서 지급되며, 그 3회 중 1회를 소모합니다. 봉헌초, 흉조, 결전 상자는 잃게 됩니다.',
+    '각 층에서 적립한 경험치와 동화는 유지됩니다. 적립된 정예 증표는 일일 완전 클리어 3회 한도 내에서 지급되며, 그 3회 중 1회를 소모합니다. 계약, 흉조, 결전 상자는 잃게 됩니다.',
   'delveUi.descent.abandonCancel': '계속 진행',
   'delveUi.descent.abandonConfirm': '포기',
   'delveUi.descent.abandonTitle': '하강을 포기하시겠습니까?',
   'delveUi.descent.affixesPending': '아직 깨어나지 않은 고난 요소: {count}',
   'delveUi.descent.banner.floor': '{current}층: {kind}',
-  'delveUi.descent.banner.offer': '봉헌초가 기다립니다',
+  'delveUi.descent.banner.offer': '계약이 기다립니다',
   'delveUi.descent.banner.resonance': '{vow} 공명',
   'delveUi.descent.banner.unlock': '하강 해금: {name}',
   'delveUi.descent.board.deepest': '최고 하강 기록: {count}층',
@@ -25774,8 +25774,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.log.restSelf': '성소에서 휴식합니다.',
   'delveUi.descent.log.settled': '적립된 탐굴 증표 {count}개가 지급되었습니다.',
   'delveUi.descent.log.unlock': '하강 해금 획득: {name}. {description}',
-  'delveUi.descent.log.votiveAlly': '{player} 님이 {name}에 불을 밝힙니다.',
-  'delveUi.descent.log.votiveSelf': '{name}에 불을 밝힙니다.',
+  'delveUi.descent.log.votiveAlly': '{player} 님이 {name} 계약을 맺습니다.',
+  'delveUi.descent.log.votiveSelf': '{name} 계약을 맺습니다.',
   'delveUi.descent.next': '다음: {kind}',
   'delveUi.descent.omen.omen_heavy_hands.desc':
     '능력, 주문, 치유 효과가 10% 약해집니다. 하강을 완료하면 탐굴 증표 2개를 추가로 받고(일일 완전 클리어 3회 한도 내) 클리어 경험치가 50% 증가합니다.',
@@ -25792,10 +25792,10 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '흉조',
   'delveUi.descent.pathAria': '하강 지도: {total}층 중 {current}층',
   'delveUi.descent.pickPending': '대기 중인 제안 {count}개 더',
-  'delveUi.descent.pickTitle': '봉헌초 밝히기',
+  'delveUi.descent.pickTitle': '계약 맺기',
   'delveUi.descent.rekindle': '재점화',
   'delveUi.descent.rekindleAria':
-    '재점화: 이 봉헌초 3개를 새 봉헌초 3개로 교체 (이번 하강에서 {count}회 남음)',
+    '재점화: 이 계약 3개를 새 계약 3개로 교체 (이번 하강에서 {count}회 남음)',
   'delveUi.descent.resonance.ember.desc':
     '치명타가 일반 적중의 10%만큼 추가 피해를 입힙니다. 공격과 능력은 200%에서 210%로, 주문은 150%에서 160%로 증가합니다.',
   'delveUi.descent.resonance.ember.name': '잉걸불 공명',
@@ -25819,9 +25819,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.unlock.first_light.name': '첫 불빛',
   'delveUi.descent.unlock.hallowed_ground.name': '축성된 땅',
   'delveUi.descent.unlock.kindling.desc':
-    '정예 층 정리: 하강마다 한 번, 봉헌초 제안을 재점화해 새로운 선택지 3개를 받습니다.',
+    '정예 층 정리: 하강마다 한 번, 계약 제안을 재점화해 새로운 선택지 3개를 받습니다.',
   'delveUi.descent.unlock.kindling.name': '불쏘시개',
-  'delveUi.descent.votivesLabel': '봉헌초',
+  'delveUi.descent.votivesLabel': '계약',
   'delveUi.descent.stacked': '{count}× {name}',
   'delveUi.descent.cardHeld': '{name} (보유: {count})',
   'delveUi.descent.vow.ember': '잉걸불',
@@ -25834,7 +25834,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.mobs.reliquary_gravecall_hierophant.name': '무덤부름 대신관',
   'entities.mobs.reliquary_ossuary_castellan.name': '납골당 성주',
   'guide.delvesPage.candlesBody':
-    '하강할 때는 양초 하나를 지니고 내려갑니다. 쓰러지면 양초가 꺼지면서 방의 입구에서 되살아나고, 남은 양초 없이 다시 쓰러지면 하강은 끝납니다. 일부 봉헌초는 양초를 더해 주며, 중간쯤의 성소에서는 휴식할 수 있고 양초가 모두 꺼졌다면 하나를 다시 밝힐 수 있습니다. 노련한 탐굴자는 그 성소에서 흉조도 찾아냅니다. 남은 여정을 더 어렵게 만드는 대신, 살아서 거둘 수만 있다면 더 풍성한 보상을 안겨 주는 저주입니다.',
+    '하강할 때는 양초 하나를 지니고 내려갑니다. 쓰러지면 양초가 꺼지면서 방의 입구에서 되살아나고, 남은 양초 없이 다시 쓰러지면 하강은 끝납니다. 일부 계약은 양초를 더해 주며, 중간쯤의 성소에서는 휴식할 수 있고 양초가 모두 꺼졌다면 하나를 다시 밝힐 수 있습니다. 노련한 탐굴자는 그 성소에서 흉조도 찾아냅니다. 남은 여정을 더 어렵게 만드는 대신, 살아서 거둘 수만 있다면 더 풍성한 보상을 안겨 주는 저주입니다.',
   'guide.delvesPage.candlesHeading': '양초, 성소, 그리고 흉조',
   'guide.delvesPage.descentBody':
     '모든 탐굴은 내려갈 때마다 새로 짜이는 새로운 하강입니다. 몇 차례의 전투, 3분의 1 지점에서 길을 지키는 정예, 숨을 고를 고요한 성소, 그리고 맨 아래의 수호자가 기다립니다. 방과 그 안의 적, 그리고 그들이 나타나는 순서는 매번 달라지며, 깊이 내려갈수록 탐굴은 더 거세게 저항합니다.',
@@ -25846,13 +25846,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.delvesPage.floorsFmt': '{tier} 난이도: {floors}',
   'guide.delvesPage.floorsLabel': '하강',
   'guide.delvesPage.keepBody':
-    '정리한 방마다 그 자리에서 약간의 경험치와 돈을 받고, 정예는 탐굴 증표를 적립해 주므로 일찍 끝난 하강도 결코 헛되지 않습니다. 수호자와 그 뒤의 전리품은 끝까지 내려간 이들의 몫입니다. 더 깊이 내려가고 더 많은 하강을 완료할수록 관리인이 더 많은 것을 내어줍니다. 제안을 재점화할 기회, 성소의 흉조, 첫 전투 전의 봉헌초, 그리고 가장 깊은 곳의 제안에 나오는 더 희귀한 봉헌초까지.',
+    '정리한 방마다 그 자리에서 약간의 경험치와 돈을 받고, 정예는 탐굴 증표를 적립해 주므로 일찍 끝난 하강도 결코 헛되지 않습니다. 수호자와 그 뒤의 전리품은 끝까지 내려간 이들의 몫입니다. 더 깊이 내려가고 더 많은 하강을 완료할수록 관리인이 더 많은 것을 내어줍니다. 제안을 재점화할 기회, 성소의 흉조, 첫 전투 전의 계약, 그리고 가장 깊은 곳의 제안에 나오는 더 희귀한 계약까지.',
   'guide.delvesPage.keepHeading': '얻어 가는 것',
   'guide.delvesPage.votivesBody':
-    '전투에서 승리할 때마다 봉헌초 하나를 밝힐 수 있습니다. 세 가지 축복 중 하나를 고르면 다시 지상으로 올라갈 때까지 유지됩니다. 봉헌초는 세 서약에 속합니다. 더 강한 공격을 위한 잉걸불, 생존을 위한 수호, 치유와 행운을 위한 은총이며, 한 서약의 봉헌초를 셋 밝히면 그 서약의 공명이 깨어나 추가 보너스를 줍니다. 같은 선택지를 주는 하강은 없으니, 같은 빌드도 나오지 않습니다.',
-  'guide.delvesPage.votivesHeading': '봉헌초',
+    '전투에서 승리할 때마다 계약 하나를 맺을 수 있습니다. 세 가지 축복 중 하나를 고르면 다시 지상으로 올라갈 때까지 유지됩니다. 계약은 세 서약에 속합니다. 더 강한 공격을 위한 잉걸불, 생존을 위한 수호, 치유와 행운을 위한 은총이며, 한 서약의 계약을 셋 맺으면 그 서약의 공명이 깨어나 추가 보너스를 줍니다. 같은 선택지를 주는 하강은 없으니, 같은 빌드도 나오지 않습니다.',
+  'guide.delvesPage.votivesHeading': '계약',
   'sim.delve.noRekindle': '이번 하강에서는 더 이상 재점화할 수 없습니다.',
-  'sim.delve.noVotive': '지금은 선택할 봉헌초가 없습니다.',
+  'sim.delve.noVotive': '지금은 선택할 계약이 없습니다.',
   'sim.delve.objectiveShrine': '성소에 무릎 꿇으세요.',
   'sim.delve.shrineEmpty': '성소가 당신에게 내어줄 것이 없습니다.',
   'sim.delve.shrineNotOnOffer': '성소에서 제공하는 것이 아닙니다.',
@@ -25861,5 +25861,5 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.delve.dailySolo': '일일 하강은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.',
   'sim.delve.riftRestCandle': '휴식을 취하며 양초 하나를 밝혔습니다.',
   'sim.delve.shrineUsed': '이미 이 성소에 무릎 꿇었습니다.',
-  'sim.delve.votiveNotOnOffer': '제안된 봉헌초가 아닙니다.',
+  'sim.delve.votiveNotOnOffer': '제안된 계약이 아닙니다.',
 };

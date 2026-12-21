@@ -31,7 +31,7 @@ import { tOptional } from '../src/ui/i18n';
 const ALL_CLASSES = Object.keys(CLASSES) as PlayerClass[];
 const TIERS: DelveVotiveTier[] = ['d', 'c', 'b', 'a', 's'];
 
-describe('the Votive catalog', () => {
+describe('the Pact catalog', () => {
   it('keys every record by its own id', () => {
     for (const [id, def] of Object.entries(DELVE_VOTIVES)) expect(def.id).toBe(id);
     for (const [id, def] of Object.entries(DELVE_OMENS)) expect(def.id).toBe(id);
@@ -55,7 +55,7 @@ describe('the Votive catalog', () => {
     }
   });
 
-  it('gives every Vow at least one Votive in every tier', () => {
+  it('gives every Vow at least one Pact in every tier', () => {
     for (const vow of DELVE_VOWS) {
       for (const tier of TIERS) {
         expect(
@@ -90,7 +90,7 @@ describe('the Votive catalog', () => {
     }
   });
 
-  it('keeps unlock-gated Votives out of the pool until their rung is earned', () => {
+  it('keeps unlock-gated Pacts out of the pool until their rung is earned', () => {
     const gated = DELVE_VOTIVE_IDS.filter((id) => DELVE_VOTIVES[id].requires);
     expect(gated.length).toBeGreaterThan(0);
     for (const id of gated) {
@@ -120,7 +120,7 @@ describe('the Votive catalog', () => {
     }
   });
 
-  it('states each modifier Votive number in its description (tooltip-writing rule)', () => {
+  it('states each modifier Pact number in its description (tooltip-writing rule)', () => {
     const pct = (n: number): string => `${Math.round(Math.abs(n) * 100)}%`;
     for (const def of Object.values(DELVE_VOTIVES)) {
       const numbers = [
@@ -174,7 +174,7 @@ describe('the offer core', () => {
     expect(firstTwoAlwaysS).toContain(false);
   });
 
-  it('never re-offers a held Votive', () => {
+  it('never re-offers a held Pact', () => {
     const owned = ['vot_tallow_skin', 'vot_iron_wick'];
     for (let seed = 1; seed <= 30; seed++) {
       const cards = drawVotiveChoices({

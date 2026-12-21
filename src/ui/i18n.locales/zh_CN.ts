@@ -12076,7 +12076,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.board.mode.descent': '下探之旅',
   'delveUi.board.mode.daily': '每日',
   'delveUi.board.mode.standardSummary':
-    '{count}个房间后进入终局。没有许愿烛、神龛和精英，第二次死亡即告失败。',
+    '{count}个房间后进入终局。没有契约、神龛和精英，第二次死亡即告失败。',
   'lockpickUi.pickTitle': '撬开锁',
   'lockpickUi.cofferTitle': '丰饶宝匣',
   'lockpickUi.cache': '{tier}储藏',
@@ -24398,13 +24398,13 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'seasonal.pumpkins.progress': '{label}：{current}/{total}',
   'delveUi.descent.abandon': '放弃下探',
   'delveUi.descent.abandonBody':
-    '你会保留每层已存下的经验值和铜币。已存下的精英印记会在每日三次完整通关的额度内发放，并占用其中一次。你的许愿烛、凶兆和终局宝箱将会失去。',
+    '你会保留每层已存下的经验值和铜币。已存下的精英印记会在每日三次完整通关的额度内发放，并占用其中一次。你的契约、凶兆和终局宝箱将会失去。',
   'delveUi.descent.abandonCancel': '继续前进',
   'delveUi.descent.abandonConfirm': '放弃',
   'delveUi.descent.abandonTitle': '放弃此次下探？',
   'delveUi.descent.affixesPending': '尚待苏醒的词缀：{count}',
   'delveUi.descent.banner.floor': '第 {current} 层：{kind}',
-  'delveUi.descent.banner.offer': '一支许愿烛正等待点燃',
+  'delveUi.descent.banner.offer': '一份契约正等待缔结',
   'delveUi.descent.banner.resonance': '{vow}共鸣',
   'delveUi.descent.banner.unlock': '下探解锁：{name}',
   'delveUi.descent.board.deepest': '最深下探：{count} 层',
@@ -24444,8 +24444,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.log.restSelf': '你在神龛旁歇息。',
   'delveUi.descent.log.settled': '已发放 {count} 枚存下的探秘印记。',
   'delveUi.descent.log.unlock': '获得下探解锁：{name}。{description}',
-  'delveUi.descent.log.votiveAlly': '{player}点燃了{name}。',
-  'delveUi.descent.log.votiveSelf': '你点燃了{name}。',
+  'delveUi.descent.log.votiveAlly': '{player}缔结了{name}。',
+  'delveUi.descent.log.votiveSelf': '你缔结了{name}。',
   'delveUi.descent.next': '下一层：{kind}',
   'delveUi.descent.omen.omen_heavy_hands.desc':
     '你的技能、法术和治疗效果降低10%。完成此次下探可额外获得2枚探秘印记（在每日三次完整通关的额度内），且通关经验值提高50%。',
@@ -24462,9 +24462,9 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.omenLabel': '凶兆',
   'delveUi.descent.pathAria': '下探地图：第 {current} / {total} 层',
   'delveUi.descent.pickPending': '还有 {count} 次选择在等待',
-  'delveUi.descent.pickTitle': '点燃一支许愿烛',
+  'delveUi.descent.pickTitle': '缔结一份契约',
   'delveUi.descent.rekindle': '重燃',
-  'delveUi.descent.rekindleAria': '重燃：将这三支许愿烛换成三支新的（本次下探剩余 {count} 次）',
+  'delveUi.descent.rekindleAria': '重燃：将这三份契约换成三份新的（本次下探剩余 {count} 次）',
   'delveUi.descent.resonance.ember.desc':
     '你的暴击额外造成相当于普通命中10%的伤害：攻击和技能从200%提高到210%，法术从150%提高到160%。',
   'delveUi.descent.resonance.ember.name': '余烬共鸣',
@@ -24487,9 +24487,9 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.unlock.first_light.name': '初光',
   'delveUi.descent.unlock.hallowed_ground.name': '圣化之地',
   'delveUi.descent.unlock.kindling.desc':
-    '清空一个精英层：每次下探可重燃一次许愿烛选择，换成三个新选项。',
+    '清空一个精英层：每次下探可重燃一次契约选择，换成三个新选项。',
   'delveUi.descent.unlock.kindling.name': '引火',
-  'delveUi.descent.votivesLabel': '许愿烛',
+  'delveUi.descent.votivesLabel': '契约',
   'delveUi.descent.stacked': '{count}× {name}',
   'delveUi.descent.cardHeld': '{name}（已有：{count}）',
   'delveUi.descent.vow.ember': '余烬',
@@ -24502,7 +24502,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'entities.mobs.reliquary_gravecall_hierophant.name': '唤墓大祭司',
   'entities.mobs.reliquary_ossuary_castellan.name': '藏骨堂堡主',
   'guide.delvesPage.candlesBody':
-    '你随身带着一支命烛下行。倒下时，它会摇曳熄灭，让你在房间起点重新站起；若命烛耗尽后再次倒下，此次下探便宣告结束。有些许愿烛会增加命烛，而半途中的神龛能让你歇息，并在你的命烛全部熄灭时重新点燃一支。老练的探秘者还会在那座神龛找到凶兆：这些诅咒会让余下的旅程更加艰难，换来更丰厚的终局奖励，前提是你能活着去领取。',
+    '你随身带着一支命烛下行。倒下时，它会摇曳熄灭，让你在房间起点重新站起；若命烛耗尽后再次倒下，此次下探便宣告结束。有些契约会增加命烛，而半途中的神龛能让你歇息，并在你的命烛全部熄灭时重新点燃一支。老练的探秘者还会在那座神龛找到凶兆：这些诅咒会让余下的旅程更加艰难，换来更丰厚的终局奖励，前提是你能活着去领取。',
   'guide.delvesPage.candlesHeading': '命烛、神龛与凶兆',
   'guide.delvesPage.descentBody':
     '每一次都是全新的下探，每次下行都会重新布局：几场战斗，一名在约三分之一处把守去路的精英，一座让你喘口气的静谧神龛，以及最底层的守护者。房间、其中的敌人以及它们出现的顺序每次都不相同，而你走得越深，探秘的反扑就越猛烈。',
@@ -24514,13 +24514,13 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.delvesPage.floorsFmt': '{tier}：{floors}',
   'guide.delvesPage.floorsLabel': '下探',
   'guide.delvesPage.keepBody':
-    '每清空一个房间都会当场给予少量经验值和钱币，精英还会为你存下探秘印记，所以即使下探提前结束也绝不会白费。守护者及其身后的战利品只属于走到底的人。随着你越走越深、完成的下探越来越多，看守人会给你更多助力：重燃一次选择的机会、神龛中的凶兆、第一场战斗前的一支许愿烛，以及最深处选择中更稀有的许愿烛。',
+    '每清空一个房间都会当场给予少量经验值和钱币，精英还会为你存下探秘印记，所以即使下探提前结束也绝不会白费。守护者及其身后的战利品只属于走到底的人。随着你越走越深、完成的下探越来越多，看守人会给你更多助力：重燃一次选择的机会、神龛中的凶兆、第一场战斗前的一份契约，以及最深处选择中更稀有的契约。',
   'guide.delvesPage.keepHeading': '你能保留什么',
   'guide.delvesPage.votivesBody':
-    '每赢下一场战斗，你都能点燃一支许愿烛：从三项祝福中选择一项，效果持续到你重返地面。许愿烛分属三种誓约：余烬主打更强的攻势，守护主打生存，恩典主打治疗与财运；点燃同一誓约的三支许愿烛会唤醒它的共鸣，带来额外加成。没有两次下探会给你相同的选择，因此也不会有两套相同的构筑。',
-  'guide.delvesPage.votivesHeading': '许愿烛',
+    '每赢下一场战斗，你都能缔结一份契约：从三项祝福中选择一项，效果持续到你重返地面。契约分属三种誓约：余烬主打更强的攻势，守护主打生存，恩典主打治疗与财运；缔结同一誓约的三份契约会唤醒它的共鸣，带来额外加成。没有两次下探会给你相同的选择，因此也不会有两套相同的构筑。',
+  'guide.delvesPage.votivesHeading': '契约',
   'sim.delve.noRekindle': '本次下探中你无法再次重燃。',
-  'sim.delve.noVotive': '你现在没有可选择的许愿烛。',
+  'sim.delve.noVotive': '你现在没有可选择的契约。',
   'sim.delve.objectiveShrine': '在神龛前跪拜。',
   'sim.delve.shrineEmpty': '神龛没有什么可以给你的。',
   'sim.delve.shrineNotOnOffer': '神龛并未提供此项。',
@@ -24528,5 +24528,5 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'sim.delve.dailySolo': '每日下探只能单人进行。请离开队伍后再进入。',
   'sim.delve.riftRestCandle': '你稍作休整，点燃了一支命烛。',
   'sim.delve.shrineUsed': '你已经在这座神龛前跪拜过了。',
-  'sim.delve.votiveNotOnOffer': '该许愿烛不在可选之列。',
+  'sim.delve.votiveNotOnOffer': '该契约不在可选之列。',
 };

@@ -116,7 +116,7 @@ describe('VotivePickerController', () => {
     expect(document.querySelector('#delve-votives .dv-reroll')).toBeNull();
   });
 
-  it('shows the shrine choice over a queued Votive and forwards the choice', () => {
+  it('shows the shrine choice over a queued Pact and forwards the choice', () => {
     const { world, picker } = setup(run({ offer: OFFER, shrine: ['rest', 'omen_thin_blood'] }));
     picker.update();
     const cards = [...document.querySelectorAll<HTMLButtonElement>('#delve-votives .fa-card')];

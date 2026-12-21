@@ -1364,8 +1364,8 @@ export const en = {
       objectiveClearRoom: 'Clear the room.',
       objectiveDefeatBoss: 'Defeat the boss.',
       objectiveShrine: 'Kneel at the shrine.',
-      noVotive: 'You have no Votive to choose right now.',
-      votiveNotOnOffer: 'That Votive is not on offer.',
+      noVotive: 'You have no Pact to choose right now.',
+      votiveNotOnOffer: 'That Pact is not on offer.',
       noRekindle: 'You cannot Rekindle again this descent.',
       shrineUsed: 'You have already knelt at this shrine.',
       shrineEmpty: 'The shrine has nothing to offer you.',
@@ -1621,7 +1621,7 @@ export const en = {
         standard: 'Standard delve',
         descent: 'Descent',
         standardSummary:
-          '{count} rooms, then the finale. No Votives, shrine or elite, and a second death ends the run.',
+          '{count} rooms, then the finale. No Pacts, shrine or elite, and a second death ends the run.',
         // The Daily: a descent on the day's shared seed, solo, with a daily board.
         daily: 'Daily',
       },
@@ -1703,7 +1703,7 @@ export const en = {
       eliteMarks: 'Banked Marks: {count}',
       eliteMarksTip:
         'Delve Marks the elite floor banked for you. Finish the descent to collect them. A wipe or an abandon still pays them within the daily three full clears, but uses one of those three.',
-      votivesLabel: 'Votives',
+      votivesLabel: 'Pacts',
       stacked: '{count}× {name}',
       cardHeld: '{name} (held: {count})',
       omenLabel: 'Omen',
@@ -1711,10 +1711,10 @@ export const en = {
       abandon: 'Abandon Descent',
       abandonTitle: 'Abandon the descent?',
       abandonBody:
-        'You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Votives, your Omen and the finale chest are lost.',
+        'You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Pacts, your Omen and the finale chest are lost.',
       abandonConfirm: 'Abandon',
       abandonCancel: 'Keep Going',
-      pickTitle: 'Light a Votive',
+      pickTitle: 'Seal a Pact',
       // On a face-up Votive that fits the build (descent_view.ts votiveSynergyLines).
       // {held} is how many copies the player holds and {count} the total with this
       // one; the stat lines after synergyStack are what all the copies give together.
@@ -1724,12 +1724,12 @@ export const en = {
       synergyResonance: 'Your third of this Vow: wakes {name}.',
       synergyResonanceStack: 'Adds a stack of {name}.',
       // The banner over the screen when a Votive is claimed; the card name follows.
-      claimKicker: 'Votive lit',
+      claimKicker: 'Pact sealed',
       // The tracker's Votive damage line (votive_tally.ts): {amount} is the damage the
       // Votives added since the first one, {pct} their share of all the player's damage.
-      votiveDamageLine: 'Votive damage: {amount} ({pct} of yours)',
+      votiveDamageLine: 'Pact damage: {amount} ({pct} of yours)',
       votiveDamageTip:
-        'Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.',
+        'Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.',
       // A held Votive's tooltip: the damage its own hits dealt this run.
       votiveCardDamage: 'This run: {amount} damage',
       cardChip: '{tier} · {vow}',
@@ -1803,13 +1803,13 @@ export const en = {
         eliteKillPct: '{v} more damage ({n} elites killed)',
         eliteMarksBonus: '{v} more Delve Marks from the elite floor',
         emberCritBlast:
-          'With 5 or more Ember Votives, critical strikes explode for {v} of the hit ({n} held)',
+          'With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)',
         emberResBurnPct:
           'Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)',
         emberResPct: '{v} more damage ({n} Ember Resonances)',
         everwick: '{v} Candles every 5 floors cleared',
         executePct: '{v} more damage to enemies below 30% health',
-        extraCards: '{v} more cards in every Votive offer',
+        extraCards: '{v} more cards in every Pact offer',
         finishCopperPct: '{v} more copper for finishing the descent',
         finishMarks: '{v} more Delve Marks for finishing the descent',
         finishXpPct: '{v} more XP for finishing the descent',
@@ -1827,7 +1827,7 @@ export const en = {
         gamblerTaken: 'You take {v} more damage',
         gutter: '{v} emergency shields per floor when you drop below 25% health',
         hazardCut: 'You take {v} less damage from hazards and affixes',
-        hoard: 'Gave {v} B tier Votives when lit',
+        hoard: 'Gave {v} B tier Pacts when sealed',
         jackpot: '{v} cards in every offer roll their tier twice',
         killExplodePct: "Kills explode for {v} of the enemy's maximum health",
         killFreeCastSec: 'For {v} sec after a kill, your abilities cost nothing',
@@ -1835,7 +1835,7 @@ export const en = {
         killSpeedPct: '{v} movement speed for 10 sec after a kill',
         killStackPct: 'Up to {v} more damage after 5 kills on a floor',
         lantern: 'A guaranteed critical hit every {v} sec',
-        ledger: 'Each B tier or better Votive you light gives {v} Luck',
+        ledger: 'Each B tier or better Pact you seal gives {v} Luck',
         leechPct: 'Heal for {v} of the damage you deal',
         lootChance: '{v} chance for ordinary kills to drop triple copper',
         lowHpGuard:
@@ -1852,12 +1852,12 @@ export const en = {
         overhealStrike: '{v} of your overhealing strikes the nearest enemy',
         perCandleDmg: '{v} more damage ({n} Candles held)',
         perCandleHp: '{v} maximum health ({n} Candles held)',
-        perEmberPct: '{v} more damage ({n} Ember Votives held)',
+        perEmberPct: '{v} more damage ({n} Ember Pacts held)',
         perFloorHp: '{v} maximum health ({n} floors cleared)',
         perFloorPct: '{v} more damage ({n} floors cleared)',
         perFloorShield:
           'Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)',
-        perGraceHeal: '{v} more healing done ({n} Grace Votives held)',
+        perGraceHeal: '{v} more healing done ({n} Grace Pacts held)',
         phoenix: 'Rise where you fell, immune to damage for {v} sec',
         pressureExplodePct:
           "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
@@ -1869,7 +1869,7 @@ export const en = {
         rerolls: 'Gave {v} Rekindles when lit',
         respawnBonus: 'Candle respawns restore {v} more health and mana',
         restLuck: 'Resting at a shrine gives {v} Luck',
-        restOffer: 'Resting at a shrine gives {v} B tier Votive offers',
+        restOffer: 'Resting at a shrine gives {v} B tier Pact offers',
         slowCut: 'Slows and roots on you last {v} less',
         snakeEyes: 'At 10 Luck or more, offers show {v} more cards',
         speedPerLuck: '{v} movement speed (from {n} Luck)',
@@ -1889,7 +1889,7 @@ export const en = {
         windWard: 'Being hit shakes off slows and roots, once every {v} sec',
       },
       luckTip:
-        'Luck raises the odds of rarer Votives. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.',
+        'Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.',
       oddsEntry: '{tier} {pct}',
       pickPending: '{count} more offers waiting',
       rekindle: 'Rekindle',
@@ -1898,10 +1898,10 @@ export const en = {
       banAria: 'Ban {name}: it will not be offered again this descent ({count} bans left)',
       bansLeft: 'Bans {count}',
       revealAll: 'Reveal All',
-      faceDown: 'Face-down Votive: select it to reveal',
+      faceDown: 'Face-down Pact: select it to reveal',
       rekindleAria:
-        'Rekindle: replace these three Votives with three new ones ({count} left this descent)',
-      cardAria: '{name}, tier {tier} {vow} Votive: {description}',
+        'Rekindle: replace these three Pacts with three new ones ({count} left this descent)',
+      cardAria: '{name}, tier {tier} {vow} Pact: {description}',
       shrineTitle: 'Wayside Shrine',
       shrineSub: 'Rest, or take an Omen for a richer finish.',
       shrineCardAria: '{name}: {description}',
@@ -1924,7 +1924,7 @@ export const en = {
       },
       banner: {
         floor: 'Floor {current}: {kind}',
-        offer: 'A Votive awaits',
+        offer: 'A Pact awaits',
         resonance: '{vow} Resonance',
         unlock: 'Descent unlock: {name}',
       },
@@ -1932,15 +1932,15 @@ export const en = {
         floorCleared: 'Floor {current} cleared: +{xp} XP, +{money} banked.',
         // The run's Votive recap when it ends (votive_tally.ts): {pct} is the Votive
         // share of all the player's damage; the second line names the top Votive.
-        votiveRecap: 'Your Votives added {amount} damage this run, {pct} of yours.',
-        votiveRecapTop: 'Top Votive: {name}, {amount} damage of its own.',
+        votiveRecap: 'Your Pacts added {amount} damage this run, {pct} of yours.',
+        votiveRecapTop: 'Top Pact: {name}, {amount} damage of its own.',
         floorClearedElite:
           'Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.',
         affixAdded: 'The delve stirs: {affix} wakes.',
         candleSelf: 'Your Candle gutters out. Candles left: {count}.',
         candleAlly: "{name}'s Candle gutters out. Candles left: {count}.",
-        votiveSelf: 'You light {name}.',
-        votiveAlly: '{player} lights {name}.',
+        votiveSelf: 'You seal {name}.',
+        votiveAlly: '{player} seals {name}.',
         resonanceSelf: 'Your {vow} Resonance wakes: {description}',
         resonanceAlly: "{player}'s {vow} Resonance wakes.",
         restSelf: 'You rest at the shrine.',
@@ -2146,7 +2146,7 @@ export const en = {
         },
         vot_living_pyre: {
           name: 'Living Fury',
-          desc: 'Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards.',
+          desc: 'Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards.',
         },
         vot_bonfire_stance: {
           name: 'Bonfire Stance',
@@ -2418,7 +2418,7 @@ export const en = {
         },
         vot_fortunes_wick: {
           name: 'Dual Fortune',
-          desc: 'Every later Votive offer shows one more card, up to 6.',
+          desc: 'Every later Pact offer shows one more card, up to 6.',
         },
         vot_overflow: {
           name: 'Overflow',
@@ -2434,7 +2434,7 @@ export const en = {
         },
         vot_shrine_blessing: {
           name: 'Shrine Blessing',
-          desc: 'Resting at the shrine also gives you a B tier Votive offer.',
+          desc: 'Resting at the shrine also gives you a B tier Pact offer.',
         },
         vot_golden_hour: {
           name: 'Golden Hour',
@@ -2445,8 +2445,8 @@ export const en = {
           desc: 'Clearing a fight floor restores 100% of your maximum health and mana.',
         },
         vot_votive_hoard: {
-          name: 'Votive Hoard',
-          desc: 'Gain a random B tier Votive of your leading Vow right away.',
+          name: 'Pact Hoard',
+          desc: 'Gain a random B tier Pact of your leading Vow right away.',
         },
         vot_strong_brew: {
           name: 'Strong Brew',
@@ -2454,7 +2454,7 @@ export const en = {
         },
         vot_grace_ascendant: {
           name: 'Grace Ascendant',
-          desc: 'For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage.',
+          desc: 'For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage.',
         },
         vot_radiant_overflow: {
           name: 'Radiant Overflow',
@@ -2466,7 +2466,7 @@ export const en = {
         },
         vot_loaded_wick: {
           name: 'Loaded Wick',
-          desc: 'Gain 3 Luck, but your next Votive offer shows only 2 cards.',
+          desc: 'Gain 3 Luck, but your next Pact offer shows only 2 cards.',
         },
         vot_coin_toss: {
           name: 'Coin Toss',
@@ -2498,11 +2498,11 @@ export const en = {
         },
         vot_snake_eyes: {
           name: 'Snake Eyes',
-          desc: 'Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card.',
+          desc: 'Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card.',
         },
         vot_jackpot: {
           name: 'Jackpot',
-          desc: 'One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card.',
+          desc: 'One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card.',
         },
         vot_golden_thread: {
           name: 'Golden Thread',
@@ -2510,7 +2510,7 @@ export const en = {
         },
         vot_fates_ledger: {
           name: "Fate's Ledger",
-          desc: 'Each B tier or better Votive you pick gives you 1 Luck.',
+          desc: 'Each B tier or better Pact you pick gives you 1 Luck.',
         },
         vot_ladys_grace: {
           name: 'Eerie Grace',
@@ -2522,7 +2522,7 @@ export const en = {
         },
         vot_wheel_of_fate: {
           name: 'Wheel of Fate',
-          desc: 'Gain 3 Luck, and one card in every Votive offer is A tier or better.',
+          desc: 'Gain 3 Luck, and one card in every Pact offer is A tier or better.',
         },
         vot_quickflame: {
           name: 'Quickflame',
@@ -2534,7 +2534,7 @@ export const en = {
         },
         vot_momentum_wick: {
           name: 'Momentum Wick',
-          desc: 'Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have.',
+          desc: 'Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have.',
         },
         vot_comet_trail: {
           name: 'Comet Trail',
@@ -2554,7 +2554,7 @@ export const en = {
         },
         vot_untouchable_wax: {
           name: 'Untouchable Wax',
-          desc: 'Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have.',
+          desc: 'Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have.',
         },
         vot_wind_ward: {
           name: 'Wind Ward',
@@ -2598,7 +2598,7 @@ export const en = {
         },
         vot_gilded_wings: {
           name: 'Gilded Wings',
-          desc: 'Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have.',
+          desc: 'Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have.',
         },
         vot_drifting_wick: {
           name: 'Drifting Wick',
@@ -2648,7 +2648,7 @@ export const en = {
       unlock: {
         kindling: {
           name: 'Kindling',
-          desc: 'Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices.',
+          desc: 'Clear an elite floor: once per descent, Rekindle a Pact offer for three new choices.',
         },
         first_light: {
           name: 'First Light',
@@ -2656,11 +2656,11 @@ export const en = {
         },
         candlewatch: {
           name: 'Candlewatch',
-          desc: 'Finish 5 descents: begin every descent with a Votive offer.',
+          desc: 'Finish 5 descents: begin every descent with a Pact offer.',
         },
         hallowed_ground: {
           name: 'Hallowed Ground',
-          desc: 'Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool.',
+          desc: 'Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool.',
         },
       },
       shrineName: 'Wayside Shrine',

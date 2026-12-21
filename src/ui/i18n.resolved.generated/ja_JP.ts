@@ -2297,7 +2297,7 @@ export const ja_JP: EnTranslations = {
       "floor": "フロア{depth}",
       "trackerPressure": "深淵の圧力：{stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower."
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
     "lastkeepMap": {
       "title": "{keep}：{story}",
@@ -5203,7 +5203,7 @@ export const ja_JP: EnTranslations = {
         "dungeonTracker": "ダンジョントラッカー",
         "swingBarOffhand": "オフハンド",
         "unitTooltip": "ツールチップ",
-        "votivePicker": "Votive Offer"
+        "votivePicker": "Pact Offer"
       },
       "framesMenu": "フレーム設定",
       "framesMenuTitle": "各フレームの表示・非表示を切り替えます。チェックを外したフレームは、再度チェックするか初期設定に戻すまで非表示のままです。",
@@ -9691,7 +9691,7 @@ export const ja_JP: EnTranslations = {
       "frameGroups": "{trackers} はクエスト、功績、リフト、地下探索、採集目標、聖遺物の追跡をまとめられます。{auras} は対象の継続ダメージと6種のオーラ追跡をまとめられます。フレーム設定で有効にするとまとめて移動でき、無効なら個別に移動できます。{tot} にはリソースバーがあります。{focus} の3つの対象は個別に移動できます。Shift+F1～F3で設定し、Ctrl+F1～F3で選択します。ダメージと脅威メーターはロック中でも、ボタン以外をドラッグして移動し、端をドラッグしてサイズ変更できます。ロック解除中は専用のグループ別メニューで表示を切り替えられます。フレームを右クリックするとサイズのリセットや関連設定を開けます。インターフェースのフレームタブには共通設定と折りたたみ可能なパーティ設定があります。「ターゲットのターゲットをターゲットに固定」をオフにすると個別に移動でき、オンに戻しても個別の位置は保存されます。フォーカスを設定すると設定ボタンと説明が隠れます。右クリックして「フォーカスを解除」を選ぶと元に戻ります。マウスオーバーキャストはフォーカスフレームでも使えます。",
       "framesGovernedTalkingHead": "「フレームを編集」では会話パネルも動かせるようになります。会話パネルは、話しているNPCが視界の外にいるときにそのセリフを表示するもので、ロック解除中は名前チップを表示します。",
       "framesGovernedShardpike": "「フレームを編集」ではシャードパイクバーも動かせるようになります。シャードパイクバーは、シャードパイクを持っているあいだだけアクションバーの横に現れるクエスト道具の短い列で、ロック解除中は名前チップを表示します。戦闘中ではなく戦闘前に配置しておけます。",
-      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Votive offer window, so the cards you pick from can open anywhere on screen and at any size.",
+      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.",
       "framesGovernedUnitTooltip": "「フレーム編集」ではツールチップフレームも動かせるようになります。マウスを合わせた対象のカードが表示される位置で、クリーチャーならレベルと種類、ほかのプレイヤーなら称号、ギルド、レベルとクラス、そして専門化とその役割が表示されます。好きな場所へドラッグすると、カードはそこから画面の近い端を避ける向きに広がります。「フレーム設定」の「フレームの表示・非表示」でツールチップのチェックを外すと、このカードを完全に非表示にできます。",
       "framesGovernedPriest": "フレーム編集では、シャドウプリーストの闇の献納と献納の爆弾を表示するメダリオンも移動できます。",
       "framesGovernedResourceAndHill": "「フレーム」タブで「リソースバーを分離」をオンにすると、「フレーム編集」でリソースバーも動かせるようになり、マナ、エネルギー、怒りを好きな場所に単独で置けます。同じタブの「リソースバーの幅」と「リソースバーの高さ」でサイズを変えられます。「フレーム編集」では丘の王のバーも動かせ、同じタブの「丘の王の背景の不透明度」で文字はそのままにパネルを薄くできます。",
@@ -10524,12 +10524,12 @@ export const ja_JP: EnTranslations = {
       },
       "descentHeading": "降下",
       "descentBody": "どのランも新たな降下であり、潜るたびに構成が組み直される。いくつかの戦闘、道のりの3分の1ほどで行く手を阻む精鋭、ひと息つける静かな祠、そして最下層に待つ守護者。部屋も、そこにいる敵も、その順番もランごとに変わり、深く潜るほどデルヴは激しく抗ってくる。",
-      "votivesHeading": "奉灯",
-      "votivesBody": "戦闘に勝つたびに奉灯を1つ灯せる。3つの祝福から1つを選び、その効果は地上に戻るまで続く。奉灯は3つの誓いに属する。より強く打つための熾火、生き延びるための護り、癒しと幸運のための恩寵だ。同じ誓いの奉灯を3つ灯すと、その共鳴が目覚め、さらなるボーナスが加わる。同じ選択肢が出る降下は二度となく、同じビルドが生まれることもない。",
+      "votivesHeading": "契約",
+      "votivesBody": "戦闘に勝つたびに契約を1つ結べる。3つの祝福から1つを選び、その効果は地上に戻るまで続く。契約は3つの誓いに属する。より強く打つための熾火、生き延びるための護り、癒しと幸運のための恩寵だ。同じ誓いの契約を3つ結ぶと、その共鳴が目覚め、さらなるボーナスが加わる。同じ選択肢が出る降下は二度となく、同じビルドが生まれることもない。",
       "candlesHeading": "蝋燭、祠、凶兆",
-      "candlesBody": "降下には蝋燭を1本携えていく。倒れると蝋燭が燃え尽き、部屋の入口で蘇る。蝋燭がないまま再び倒れれば、降下はそこで終わりだ。蝋燭を増やしてくれる奉灯もあり、途中にある祠では休息して、蝋燭がすべて消えていれば1本を灯し直せる。熟練のデルヴ探索者は、その祠で凶兆にも出会う。残りのランを厳しくする代わりに、生きて帰れればより豊かな報酬をもたらす呪いだ。",
+      "candlesBody": "降下には蝋燭を1本携えていく。倒れると蝋燭が燃え尽き、部屋の入口で蘇る。蝋燭がないまま再び倒れれば、降下はそこで終わりだ。蝋燭を増やしてくれる契約もあり、途中にある祠では休息して、蝋燭がすべて消えていれば1本を灯し直せる。熟練のデルヴ探索者は、その祠で凶兆にも出会う。残りのランを厳しくする代わりに、生きて帰れればより豊かな報酬をもたらす呪いだ。",
       "keepHeading": "持ち帰れるもの",
-      "keepBody": "部屋を制圧するたびにその場でわずかな経験値と硬貨が得られ、精鋭はデルヴの刻印を蓄えてくれる。だから途中で終わった降下も決して無駄にはならない。守護者とその奥の戦利品は、最後までたどり着いた者だけのものだ。深く潜り、降下を踏破するほど、番人はより多くの手段を授けてくれる。選択肢を灯し直す機会、祠の凶兆、最初の戦闘前の奉灯、そして最深部の選択肢に現れる希少な奉灯。",
+      "keepBody": "部屋を制圧するたびにその場でわずかな経験値と硬貨が得られ、精鋭はデルヴの刻印を蓄えてくれる。だから途中で終わった降下も決して無駄にはならない。守護者とその奥の戦利品は、最後までたどり着いた者だけのものだ。深く潜り、降下を踏破するほど、番人はより多くの手段を授けてくれる。選択肢を灯し直す機会、祠の凶兆、最初の戦闘前の契約、そして最深部の選択肢に現れる希少な契約。",
       "affixesLabel": "発生しうる修飾効果",
       "whatHeading": "デルヴとは",
       "whatBody": "デルヴは、あなたと最大一人の味方のためだけに作られる小さなインスタンスダンジョンで、邪魔されることのない専用の複製です。世界に立つデルヴの守り手が管理する掲示板から始め、降りていき、いくつかの部屋を戦い抜き、ただ一体の守護者で締めくくります。その守護者の先に何が待つかはデルヴごとに異なり、あるものは戦利品を錠の向こうに封じ、あるものはあなたに儀式を求めます。周回は短く、繰り返すことを前提としているので、オープンワールドが枯れたときにはいつでも、デルヴが頼れる前進になります。",
@@ -14695,8 +14695,8 @@ export const ja_JP: EnTranslations = {
       "objectiveClearRoom": "部屋を制圧せよ。",
       "objectiveDefeatBoss": "ボスを討て。",
       "objectiveShrine": "祠に跪け。",
-      "noVotive": "今選べる奉灯はない。",
-      "votiveNotOnOffer": "その奉灯は選択肢にない。",
+      "noVotive": "今選べる契約はない。",
+      "votiveNotOnOffer": "その契約は選択肢にない。",
       "noRekindle": "この降下ではもう灯し直せない。",
       "shrineUsed": "この祠にはすでに跪いた。",
       "shrineEmpty": "祠があなたに差し出せるものはない。",
@@ -14898,7 +14898,7 @@ export const ja_JP: EnTranslations = {
         "label": "挑戦の種類",
         "standard": "通常デルヴ",
         "descent": "降下",
-        "standardSummary": "{count}部屋の後に終幕。奉灯・祠・精鋭はなく、2度目の死で挑戦は終わる。",
+        "standardSummary": "{count}部屋の後に終幕。契約・祠・精鋭はなく、2度目の死で挑戦は終わる。",
         "daily": "デイリー"
       }
     },
@@ -14969,24 +14969,24 @@ export const ja_JP: EnTranslations = {
       "candlesTip": "蝋燭があれば、死んでも階層の入口で再び立ち上がれる。蝋燭が尽きると、次の死でパーティーの降下は終わる。",
       "eliteMarks": "蓄えた刻印：{count}",
       "eliteMarksTip": "精鋭階層で蓄えたデルヴの刻印。降下を踏破すると受け取れる。全滅や放棄の場合も1日3回の完全踏破枠の範囲で支払われるが、その枠を1つ消費する。",
-      "votivesLabel": "奉灯",
+      "votivesLabel": "契約",
       "stacked": "{count}× {name}",
       "cardHeld": "{name}（所持: {count}）",
       "omenLabel": "凶兆",
       "resonanceLabel": "共鳴",
       "abandon": "降下を放棄",
       "abandonTitle": "降下を放棄しますか？",
-      "abandonBody": "各階層で蓄えたXPと銅貨は保持される。蓄えた精鋭の刻印は1日3回の完全踏破枠の範囲で支払われ、その枠を1つ消費する。奉灯、凶兆、終幕の宝箱は失われる。",
+      "abandonBody": "各階層で蓄えたXPと銅貨は保持される。蓄えた精鋭の刻印は1日3回の完全踏破枠の範囲で支払われ、その枠を1つ消費する。契約、凶兆、終幕の宝箱は失われる。",
       "abandonConfirm": "放棄",
       "abandonCancel": "続ける",
-      "pickTitle": "奉灯を灯す",
+      "pickTitle": "契約を結ぶ",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
-      "claimKicker": "Votive lit",
-      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
-      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "claimKicker": "Pact sealed",
+      "votiveDamageLine": "Pact damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.",
       "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
@@ -15056,12 +15056,12 @@ export const ja_JP: EnTranslations = {
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
-        "emberCritBlast": "With 5 or more Ember Votives, critical strikes explode for {v} of the hit ({n} held)",
+        "emberCritBlast": "With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)",
         "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
         "emberResPct": "{v} more damage ({n} Ember Resonances)",
         "everwick": "{v} Candles every 5 floors cleared",
         "executePct": "{v} more damage to enemies below 30% health",
-        "extraCards": "{v} more cards in every Votive offer",
+        "extraCards": "{v} more cards in every Pact offer",
         "finishCopperPct": "{v} more copper for finishing the descent",
         "finishMarks": "{v} more Delve Marks for finishing the descent",
         "finishXpPct": "{v} more XP for finishing the descent",
@@ -15078,7 +15078,7 @@ export const ja_JP: EnTranslations = {
         "gamblerTaken": "You take {v} more damage",
         "gutter": "{v} emergency shields per floor when you drop below 25% health",
         "hazardCut": "You take {v} less damage from hazards and affixes",
-        "hoard": "Gave {v} B tier Votives when lit",
+        "hoard": "Gave {v} B tier Pacts when sealed",
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
         "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
@@ -15086,7 +15086,7 @@ export const ja_JP: EnTranslations = {
         "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
         "lantern": "A guaranteed critical hit every {v} sec",
-        "ledger": "Each B tier or better Votive you light gives {v} Luck",
+        "ledger": "Each B tier or better Pact you seal gives {v} Luck",
         "leechPct": "Heal for {v} of the damage you deal",
         "lootChance": "{v} chance for ordinary kills to drop triple copper",
         "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
@@ -15102,11 +15102,11 @@ export const ja_JP: EnTranslations = {
         "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
         "perCandleDmg": "{v} more damage ({n} Candles held)",
         "perCandleHp": "{v} maximum health ({n} Candles held)",
-        "perEmberPct": "{v} more damage ({n} Ember Votives held)",
+        "perEmberPct": "{v} more damage ({n} Ember Pacts held)",
         "perFloorHp": "{v} maximum health ({n} floors cleared)",
         "perFloorPct": "{v} more damage ({n} floors cleared)",
         "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
-        "perGraceHeal": "{v} more healing done ({n} Grace Votives held)",
+        "perGraceHeal": "{v} more healing done ({n} Grace Pacts held)",
         "phoenix": "Rise where you fell, immune to damage for {v} sec",
         "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
         "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
@@ -15117,7 +15117,7 @@ export const ja_JP: EnTranslations = {
         "rerolls": "Gave {v} Rekindles when lit",
         "respawnBonus": "Candle respawns restore {v} more health and mana",
         "restLuck": "Resting at a shrine gives {v} Luck",
-        "restOffer": "Resting at a shrine gives {v} B tier Votive offers",
+        "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
         "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
@@ -15135,7 +15135,7 @@ export const ja_JP: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "残りの選択肢：あと{count}件",
       "rekindle": "灯し直す",
@@ -15144,9 +15144,9 @@ export const ja_JP: EnTranslations = {
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
       "revealAll": "Reveal All",
-      "faceDown": "Face-down Votive: select it to reveal",
-      "rekindleAria": "灯し直す：この3つの奉灯を新しい3つと入れ替える（この降下で残り{count}回）",
-      "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
+      "faceDown": "Face-down Pact: select it to reveal",
+      "rekindleAria": "灯し直す：この3つの契約を新しい3つと入れ替える（この降下で残り{count}回）",
+      "cardAria": "{name}, tier {tier} {vow} Pact: {description}",
       "shrineTitle": "路傍の祠",
       "shrineSub": "休息するか、より豊かな報酬のために凶兆を受けるか。",
       "shrineCardAria": "{name}：{description}",
@@ -15169,20 +15169,20 @@ export const ja_JP: EnTranslations = {
       },
       "banner": {
         "floor": "第{current}階層：{kind}",
-        "offer": "奉灯が待っている",
+        "offer": "契約が待っている",
         "resonance": "{vow}の共鳴",
         "unlock": "降下の解放：{name}"
       },
       "log": {
         "floorCleared": "第{current}階層を制圧：XP+{xp}、{money}を蓄えた。",
-        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
-        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
+        "votiveRecap": "Your Pacts added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Pact: {name}, {amount} damage of its own.",
         "floorClearedElite": "第{current}階層を制圧：XP+{xp}、{money}を蓄えた。精鋭が倒れ、踏破時のためにデルヴの刻印{count}個が蓄えられた。",
         "affixAdded": "デルヴがざわめく：{affix}が目覚める。",
         "candleSelf": "あなたの蝋燭が燃え尽きる。残りの蝋燭：{count}。",
         "candleAlly": "{name}の蝋燭が燃え尽きる。残りの蝋燭：{count}。",
-        "votiveSelf": "あなたは{name}を灯す。",
-        "votiveAlly": "{player}が{name}を灯す。",
+        "votiveSelf": "あなたは{name}の契約を結ぶ。",
+        "votiveAlly": "{player}が{name}の契約を結ぶ。",
         "resonanceSelf": "あなたの{vow}の共鳴が目覚める：{description}",
         "resonanceAlly": "{player}の{vow}の共鳴が目覚める。",
         "restSelf": "あなたは祠で休息する。",
@@ -15388,7 +15388,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_living_pyre": {
           "name": "Living Fury",
-          "desc": "Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards."
+          "desc": "Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards."
         },
         "vot_bonfire_stance": {
           "name": "Bonfire Stance",
@@ -15660,7 +15660,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Votive offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 6."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -15676,7 +15676,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
-          "desc": "Resting at the shrine also gives you a B tier Votive offer."
+          "desc": "Resting at the shrine also gives you a B tier Pact offer."
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
@@ -15687,8 +15687,8 @@ export const ja_JP: EnTranslations = {
           "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
         },
         "vot_votive_hoard": {
-          "name": "Votive Hoard",
-          "desc": "Gain a random B tier Votive of your leading Vow right away."
+          "name": "Pact Hoard",
+          "desc": "Gain a random B tier Pact of your leading Vow right away."
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
@@ -15696,7 +15696,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
-          "desc": "For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
+          "desc": "For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
         },
         "vot_radiant_overflow": {
           "name": "Radiant Overflow",
@@ -15708,7 +15708,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_loaded_wick": {
           "name": "Loaded Wick",
-          "desc": "Gain 3 Luck, but your next Votive offer shows only 2 cards."
+          "desc": "Gain 3 Luck, but your next Pact offer shows only 2 cards."
         },
         "vot_coin_toss": {
           "name": "Coin Toss",
@@ -15740,11 +15740,11 @@ export const ja_JP: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card."
+          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
-          "desc": "One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
+          "desc": "One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
         },
         "vot_golden_thread": {
           "name": "Golden Thread",
@@ -15752,7 +15752,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_fates_ledger": {
           "name": "Fate's Ledger",
-          "desc": "Each B tier or better Votive you pick gives you 1 Luck."
+          "desc": "Each B tier or better Pact you pick gives you 1 Luck."
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
@@ -15764,7 +15764,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
-          "desc": "Gain 3 Luck, and one card in every Votive offer is A tier or better."
+          "desc": "Gain 3 Luck, and one card in every Pact offer is A tier or better."
         },
         "vot_quickflame": {
           "name": "Quickflame",
@@ -15776,7 +15776,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_momentum_wick": {
           "name": "Momentum Wick",
-          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have."
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have."
         },
         "vot_comet_trail": {
           "name": "Comet Trail",
@@ -15796,7 +15796,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_untouchable_wax": {
           "name": "Untouchable Wax",
-          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have."
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have."
         },
         "vot_wind_ward": {
           "name": "Wind Ward",
@@ -15840,7 +15840,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_gilded_wings": {
           "name": "Gilded Wings",
-          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have."
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have."
         },
         "vot_drifting_wick": {
           "name": "Drifting Wick",
@@ -15890,7 +15890,7 @@ export const ja_JP: EnTranslations = {
       "unlock": {
         "kindling": {
           "name": "焚きつけ",
-          "desc": "精鋭階層を制圧する：降下ごとに1回、奉灯の選択肢を灯し直して新たな3つにできる。"
+          "desc": "精鋭階層を制圧する：降下ごとに1回、契約の選択肢を灯し直して新たな3つにできる。"
         },
         "first_light": {
           "name": "初灯",
@@ -15898,11 +15898,11 @@ export const ja_JP: EnTranslations = {
         },
         "candlewatch": {
           "name": "灯火の夜番",
-          "desc": "Finish 5 descents: begin every descent with a Votive offer."
+          "desc": "Finish 5 descents: begin every descent with a Pact offer."
         },
         "hallowed_ground": {
           "name": "聖別の地",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool."
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool."
         }
       },
       "shrineName": "路傍の祠"

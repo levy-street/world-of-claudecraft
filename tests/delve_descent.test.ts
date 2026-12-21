@@ -302,7 +302,7 @@ describe('a descent through the live Sim', () => {
     expect(sim.delveRun!.offer?.choices).toEqual(offer0.choices);
   });
 
-  it('lighting a Votive applies it through playerMods and rejects anything not on offer', () => {
+  it('sealing a Pact applies it through playerMods and rejects anything not on offer', () => {
     const sim = makeSim();
     const run = enter(sim);
     const pid = sim.playerId;
@@ -451,7 +451,7 @@ describe('Candles', () => {
     expect(sim.player.hp).toBe(sim.player.maxHp);
   });
 
-  it('a Votive survives a Candle respawn (the respawn re-bakes stats through playerMods)', () => {
+  it('a Pact survives a Candle respawn (the respawn re-bakes stats through playerMods)', () => {
     const sim = makeSim();
     const run = enter(sim);
     offer(run, sim.playerId, ['vot_tallow_skin', 'vot_keen_flame', 'vot_iron_wick']);
@@ -499,7 +499,7 @@ describe('settlement and abandon', () => {
     expect(m.delveMarks).toBe(marks0);
   });
 
-  it('Abandon settles, drops the Votives and frees a solo run', () => {
+  it('Abandon settles, drops the Pacts and frees a solo run', () => {
     const sim = makeSim();
     const run = enter(sim);
     offer(run, sim.playerId, ['vot_tallow_skin', 'vot_keen_flame', 'vot_iron_wick']);
@@ -527,7 +527,7 @@ describe('settlement and abandon', () => {
   });
 });
 
-describe('Votives, Resonance and Omens', () => {
+describe('Pacts, Resonance and Omens', () => {
   it('leans offers toward the Vow the player has chosen (one card from it when one is left)', () => {
     const sim = makeSim();
     const run = enter(sim);
@@ -542,7 +542,7 @@ describe('Votives, Resonance and Omens', () => {
     }
   });
 
-  it('three Votives of one Vow wake its Resonance once (Ward: a Candle and the deed)', () => {
+  it('three Pacts of one Vow wake its Resonance once (Ward: a Candle and the deed)', () => {
     const sim = makeSim();
     const run = enter(sim);
     const pid = sim.playerId;
@@ -712,7 +712,7 @@ describe('review regressions', () => {
     expect(sim.player.maxHp).toBeLessThan(hp0);
   });
 
-  it('a recalc from a stripped aura keeps the Votives (playerMods, not raw talents)', () => {
+  it('a recalc from a stripped aura keeps the Pacts (playerMods, not raw talents)', () => {
     const sim = makeSim();
     const run = enter(sim);
     offer(run, sim.playerId, ['vot_tallow_skin', 'vot_keen_flame', 'vot_iron_wick']);

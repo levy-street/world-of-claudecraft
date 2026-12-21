@@ -25,8 +25,8 @@ function hit(amount: number, extra: Partial<DamageEvent> = {}): DamageEvent {
   };
 }
 
-describe('Votive damage credit (sim)', () => {
-  it('credits a Votive proc to its card and nothing else', () => {
+describe('Pact damage credit (sim)', () => {
+  it('credits a Pact proc to its card and nothing else', () => {
     expect(votiveCreditForAbility('votive_echo_flame')).toBe('vot_echo_flame');
     expect(votiveCreditForAbility('votive_conflagration')).toBe('vot_conflagration');
     expect(votiveCreditForAbility('votive_living_fury')).toBe('vot_living_pyre');
@@ -37,7 +37,7 @@ describe('Votive damage credit (sim)', () => {
     expect(votiveCreditForAbility(null)).toBeNull();
   });
 
-  it('credits Wildfire Wax spread ticks and the Votive burns', () => {
+  it('credits Wildfire Wax spread ticks and the Pact burns', () => {
     const dot = { id: 'corruption', kind: 'dot' } as Aura;
     expect(votiveDotCredit(dot)).toBeNull();
     expect(votiveDotCredit({ ...dot, votiveSpread: true })).toBe('vot_wildfire_wax');
@@ -50,14 +50,14 @@ describe('Votive damage credit (sim)', () => {
 describe('VotiveTally', () => {
   setLanguage('en');
 
-  it('counts nothing until the player holds a Votive', () => {
+  it('counts nothing until the player holds a Pact', () => {
     const tally = new VotiveTally();
     tally.onDamage(hit(500, { votive: 'vot_echo_flame' }), ME);
     expect(tally.votiveDamage()).toBe(0);
     expect(tally.line()).toBeNull();
   });
 
-  it('counts the player and pet, card hits and bonuses, and resets with no Votives', () => {
+  it('counts the player and pet, card hits and bonuses, and resets with no Pacts', () => {
     const tally = new VotiveTally();
     tally.sync(1);
     tally.onDamage(hit(600), ME);

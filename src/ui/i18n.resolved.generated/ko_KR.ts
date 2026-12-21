@@ -2297,7 +2297,7 @@ export const ko_KR: EnTranslations = {
       "floor": "{depth}층",
       "trackerPressure": "심연의 압박: {stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Votive healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Votive healing is {nowCut}% lower."
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",
@@ -5203,7 +5203,7 @@ export const ko_KR: EnTranslations = {
         "dungeonTracker": "던전 추적기",
         "swingBarOffhand": "보조 장비",
         "unitTooltip": "툴팁",
-        "votivePicker": "Votive Offer"
+        "votivePicker": "Pact Offer"
       },
       "framesMenu": "프레임 설정",
       "framesMenuTitle": "각 프레임을 표시하거나 숨깁니다. 선택을 해제한 프레임은 다시 선택하거나 기본값으로 초기화할 때까지 숨겨진 상태로 유지됩니다.",
@@ -9691,7 +9691,7 @@ export const ko_KR: EnTranslations = {
       "frameGroups": "{trackers}는 퀘스트, 업적, 균열, 탐험, 채집 목표, 성유물 추적을 합칠 수 있습니다. {auras}는 대상 지속 피해와 여섯 오라 추적을 합칠 수 있습니다. 프레임 설정에서 각각 활성화하거나 꺼서 개별 이동하세요. {tot}에는 자원 막대가 있습니다. {focus}의 세 대상은 개별 이동하며 Shift+F1~F3으로 지정하고 Ctrl+F1~F3으로 선택합니다. 피해 및 위협 미터는 잠긴 상태에서도 버튼 이외의 영역을 끌어 이동하고 가장자리를 끌어 크기를 조절할 수 있습니다. 잠금 해제 시 프레임 표시 메뉴에서 그룹별로 표시를 바꾸고, 프레임을 우클릭해 크기를 초기화하거나 관련 설정을 열 수 있습니다. 인터페이스의 프레임 탭에는 공통 설정과 접을 수 있는 파티 설정도 있습니다. 대상의 대상을 대상에 고정하는 옵션을 끄면 따로 이동할 수 있고, 다시 켜도 개별 위치는 보관됩니다. 주시 대상을 지정하면 설정 버튼과 안내가 숨겨집니다. 우클릭하여 주시 해제를 선택하면 기본 상태로 돌아갑니다. 마우스오버 시전은 주시 프레임에서도 작동합니다.",
       "framesGovernedTalkingHead": "프레임 편집은 대화 패널도 해제합니다. 대화 패널은 말하는 NPC가 시야 밖에 있을 때 그 NPC의 대사를 담으며, 해제된 동안에는 자신의 이름 칩을 표시합니다.",
       "framesGovernedShardpike": "프레임 편집은 조각창 바도 해제합니다. 조각창 바는 조각창을 들고 있는 동안에만 행동 단축바 옆에 나타나는 퀵스트 도구 행동의 짧은 줄이며, 해제된 동안에는 자신의 이름 칩을 표시합니다. 덕분에 전투 중이 아니라 전투 전에 자리를 잡아 둘 수 있습니다.",
-      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Votive offer window, so the cards you pick from can open anywhere on screen and at any size.",
+      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.",
       "framesGovernedUnitTooltip": "\"프레임 편집\"은 툴팁 프레임도 풀어 줍니다. 마우스를 올린 대상의 카드가 나타나는 자리로, 생물이면 레벨과 종류, 다른 플레이어면 칭호, 길드, 레벨과 직업, 그리고 전문화와 그 역할이 표시됩니다. 원하는 곳으로 끌어 놓으면 카드는 그 자리에서 가장 가까운 화면 가장자리를 피하는 방향으로 펼쳐집니다. \"프레임 설정\"의 \"프레임 표시 및 숨기기\"에서 툴팁 체크를 해제하면 이 카드를 완전히 숨길 수 있습니다.",
       "framesGovernedPriest": "프레임 편집으로 암흑 사제의 암흑 십일조와 헌납 폭탄 메달도 이동할 수 있습니다.",
       "framesGovernedResourceAndHill": "프레임 탭에서 자원 바 분리를 켜면 프레임 편집으로 자원 바도 풀려, 마나, 기력, 분노를 원하는 곳에 따로 둘 수 있습니다. 같은 탭의 자원 바 너비와 자원 바 높이로 크기를 조절합니다. 프레임 편집은 언덕의 왕 바도 풀어 주며, 같은 탭의 언덕의 왕 배경 투명도로 글자는 선명하게 둔 채 패널을 흐리게 할 수 있습니다.",
@@ -10524,12 +10524,12 @@ export const ko_KR: EnTranslations = {
       },
       "descentHeading": "하강",
       "descentBody": "모든 탐굴은 내려갈 때마다 새로 짜이는 새로운 하강입니다. 몇 차례의 전투, 3분의 1 지점에서 길을 지키는 정예, 숨을 고를 고요한 성소, 그리고 맨 아래의 수호자가 기다립니다. 방과 그 안의 적, 그리고 그들이 나타나는 순서는 매번 달라지며, 깊이 내려갈수록 탐굴은 더 거세게 저항합니다.",
-      "votivesHeading": "봉헌초",
-      "votivesBody": "전투에서 승리할 때마다 봉헌초 하나를 밝힐 수 있습니다. 세 가지 축복 중 하나를 고르면 다시 지상으로 올라갈 때까지 유지됩니다. 봉헌초는 세 서약에 속합니다. 더 강한 공격을 위한 잉걸불, 생존을 위한 수호, 치유와 행운을 위한 은총이며, 한 서약의 봉헌초를 셋 밝히면 그 서약의 공명이 깨어나 추가 보너스를 줍니다. 같은 선택지를 주는 하강은 없으니, 같은 빌드도 나오지 않습니다.",
+      "votivesHeading": "계약",
+      "votivesBody": "전투에서 승리할 때마다 계약 하나를 맺을 수 있습니다. 세 가지 축복 중 하나를 고르면 다시 지상으로 올라갈 때까지 유지됩니다. 계약은 세 서약에 속합니다. 더 강한 공격을 위한 잉걸불, 생존을 위한 수호, 치유와 행운을 위한 은총이며, 한 서약의 계약을 셋 맺으면 그 서약의 공명이 깨어나 추가 보너스를 줍니다. 같은 선택지를 주는 하강은 없으니, 같은 빌드도 나오지 않습니다.",
       "candlesHeading": "양초, 성소, 그리고 흉조",
-      "candlesBody": "하강할 때는 양초 하나를 지니고 내려갑니다. 쓰러지면 양초가 꺼지면서 방의 입구에서 되살아나고, 남은 양초 없이 다시 쓰러지면 하강은 끝납니다. 일부 봉헌초는 양초를 더해 주며, 중간쯤의 성소에서는 휴식할 수 있고 양초가 모두 꺼졌다면 하나를 다시 밝힐 수 있습니다. 노련한 탐굴자는 그 성소에서 흉조도 찾아냅니다. 남은 여정을 더 어렵게 만드는 대신, 살아서 거둘 수만 있다면 더 풍성한 보상을 안겨 주는 저주입니다.",
+      "candlesBody": "하강할 때는 양초 하나를 지니고 내려갑니다. 쓰러지면 양초가 꺼지면서 방의 입구에서 되살아나고, 남은 양초 없이 다시 쓰러지면 하강은 끝납니다. 일부 계약은 양초를 더해 주며, 중간쯤의 성소에서는 휴식할 수 있고 양초가 모두 꺼졌다면 하나를 다시 밝힐 수 있습니다. 노련한 탐굴자는 그 성소에서 흉조도 찾아냅니다. 남은 여정을 더 어렵게 만드는 대신, 살아서 거둘 수만 있다면 더 풍성한 보상을 안겨 주는 저주입니다.",
       "keepHeading": "얻어 가는 것",
-      "keepBody": "정리한 방마다 그 자리에서 약간의 경험치와 돈을 받고, 정예는 탐굴 증표를 적립해 주므로 일찍 끝난 하강도 결코 헛되지 않습니다. 수호자와 그 뒤의 전리품은 끝까지 내려간 이들의 몫입니다. 더 깊이 내려가고 더 많은 하강을 완료할수록 관리인이 더 많은 것을 내어줍니다. 제안을 재점화할 기회, 성소의 흉조, 첫 전투 전의 봉헌초, 그리고 가장 깊은 곳의 제안에 나오는 더 희귀한 봉헌초까지.",
+      "keepBody": "정리한 방마다 그 자리에서 약간의 경험치와 돈을 받고, 정예는 탐굴 증표를 적립해 주므로 일찍 끝난 하강도 결코 헛되지 않습니다. 수호자와 그 뒤의 전리품은 끝까지 내려간 이들의 몫입니다. 더 깊이 내려가고 더 많은 하강을 완료할수록 관리인이 더 많은 것을 내어줍니다. 제안을 재점화할 기회, 성소의 흉조, 첫 전투 전의 계약, 그리고 가장 깊은 곳의 제안에 나오는 더 희귀한 계약까지.",
       "affixesLabel": "나타날 수 있는 고난 요소",
       "whatHeading": "탐굴이란",
       "whatBody": "탐굴은 당신과 많아야 한 명의 동료만을 위해 만들어지는 작은 인스턴스 던전으로, 방해받지 않는 개인 사본입니다. 세계에 선 탐굴 관리인이 지키는 게시판에서 시작해 아래로 내려가, 몇 개의 방을 싸워 지나고, 단 하나의 수호자로 끝을 맺습니다. 그 수호자 너머에 무엇이 기다리는지는 탐굴마다 다릅니다. 어떤 곳은 전리품을 자물쇠 뒤에 봉하고, 어떤 곳은 당신에게 의식을 요구합니다. 여정은 짧고 되풀이하도록 만들어졌으니, 열린 세계가 메마를 때마다 탐굴은 믿음직한 진전이 되어 줍니다.",
@@ -14695,8 +14695,8 @@ export const ko_KR: EnTranslations = {
       "objectiveClearRoom": "방을 정리하세요.",
       "objectiveDefeatBoss": "우두머리를 처치하세요.",
       "objectiveShrine": "성소에 무릎 꿇으세요.",
-      "noVotive": "지금은 선택할 봉헌초가 없습니다.",
-      "votiveNotOnOffer": "제안된 봉헌초가 아닙니다.",
+      "noVotive": "지금은 선택할 계약이 없습니다.",
+      "votiveNotOnOffer": "제안된 계약이 아닙니다.",
       "noRekindle": "이번 하강에서는 더 이상 재점화할 수 없습니다.",
       "shrineUsed": "이미 이 성소에 무릎 꿇었습니다.",
       "shrineEmpty": "성소가 당신에게 내어줄 것이 없습니다.",
@@ -14898,7 +14898,7 @@ export const ko_KR: EnTranslations = {
         "label": "진행 방식",
         "standard": "일반 탐굴",
         "descent": "하강",
-        "standardSummary": "방 {count}개를 지나 결전으로. 봉헌초, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다.",
+        "standardSummary": "방 {count}개를 지나 결전으로. 계약, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다.",
         "daily": "일일"
       }
     },
@@ -14969,24 +14969,24 @@ export const ko_KR: EnTranslations = {
       "candlesTip": "양초가 있으면 죽은 뒤 층 입구에서 다시 일어날 수 있습니다. 남은 양초가 없으면 다음 죽음으로 파티의 하강이 끝납니다.",
       "eliteMarks": "적립된 증표: {count}",
       "eliteMarksTip": "정예 층에서 적립된 탐굴 증표입니다. 하강을 완료하면 받을 수 있습니다. 전멸하거나 포기해도 일일 완전 클리어 3회 한도 내에서 지급되지만, 그 3회 중 1회를 소모합니다.",
-      "votivesLabel": "봉헌초",
+      "votivesLabel": "계약",
       "stacked": "{count}× {name}",
       "cardHeld": "{name} (보유: {count})",
       "omenLabel": "흉조",
       "resonanceLabel": "공명",
       "abandon": "하강 포기",
       "abandonTitle": "하강을 포기하시겠습니까?",
-      "abandonBody": "각 층에서 적립한 경험치와 동화는 유지됩니다. 적립된 정예 증표는 일일 완전 클리어 3회 한도 내에서 지급되며, 그 3회 중 1회를 소모합니다. 봉헌초, 흉조, 결전 상자는 잃게 됩니다.",
+      "abandonBody": "각 층에서 적립한 경험치와 동화는 유지됩니다. 적립된 정예 증표는 일일 완전 클리어 3회 한도 내에서 지급되며, 그 3회 중 1회를 소모합니다. 계약, 흉조, 결전 상자는 잃게 됩니다.",
       "abandonConfirm": "포기",
       "abandonCancel": "계속 진행",
-      "pickTitle": "봉헌초 밝히기",
+      "pickTitle": "계약 맺기",
       "synergyStack": "Stacks with the {held} you hold. With this one:",
       "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
       "synergyResonance": "Your third of this Vow: wakes {name}.",
       "synergyResonanceStack": "Adds a stack of {name}.",
-      "claimKicker": "Votive lit",
-      "votiveDamageLine": "Votive damage: {amount} ({pct} of yours)",
-      "votiveDamageTip": "Damage your Votives added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Votives that only raise a stat are not counted.",
+      "claimKicker": "Pact sealed",
+      "votiveDamageLine": "Pact damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.",
       "votiveCardDamage": "This run: {amount} damage",
       "cardChip": "{tier} · {vow}",
       "luckLine": "Luck {luck}",
@@ -15056,12 +15056,12 @@ export const ko_KR: EnTranslations = {
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
-        "emberCritBlast": "With 5 or more Ember Votives, critical strikes explode for {v} of the hit ({n} held)",
+        "emberCritBlast": "With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)",
         "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
         "emberResPct": "{v} more damage ({n} Ember Resonances)",
         "everwick": "{v} Candles every 5 floors cleared",
         "executePct": "{v} more damage to enemies below 30% health",
-        "extraCards": "{v} more cards in every Votive offer",
+        "extraCards": "{v} more cards in every Pact offer",
         "finishCopperPct": "{v} more copper for finishing the descent",
         "finishMarks": "{v} more Delve Marks for finishing the descent",
         "finishXpPct": "{v} more XP for finishing the descent",
@@ -15078,7 +15078,7 @@ export const ko_KR: EnTranslations = {
         "gamblerTaken": "You take {v} more damage",
         "gutter": "{v} emergency shields per floor when you drop below 25% health",
         "hazardCut": "You take {v} less damage from hazards and affixes",
-        "hoard": "Gave {v} B tier Votives when lit",
+        "hoard": "Gave {v} B tier Pacts when sealed",
         "jackpot": "{v} cards in every offer roll their tier twice",
         "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
         "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
@@ -15086,7 +15086,7 @@ export const ko_KR: EnTranslations = {
         "killSpeedPct": "{v} movement speed for 10 sec after a kill",
         "killStackPct": "Up to {v} more damage after 5 kills on a floor",
         "lantern": "A guaranteed critical hit every {v} sec",
-        "ledger": "Each B tier or better Votive you light gives {v} Luck",
+        "ledger": "Each B tier or better Pact you seal gives {v} Luck",
         "leechPct": "Heal for {v} of the damage you deal",
         "lootChance": "{v} chance for ordinary kills to drop triple copper",
         "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
@@ -15102,11 +15102,11 @@ export const ko_KR: EnTranslations = {
         "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
         "perCandleDmg": "{v} more damage ({n} Candles held)",
         "perCandleHp": "{v} maximum health ({n} Candles held)",
-        "perEmberPct": "{v} more damage ({n} Ember Votives held)",
+        "perEmberPct": "{v} more damage ({n} Ember Pacts held)",
         "perFloorHp": "{v} maximum health ({n} floors cleared)",
         "perFloorPct": "{v} more damage ({n} floors cleared)",
         "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
-        "perGraceHeal": "{v} more healing done ({n} Grace Votives held)",
+        "perGraceHeal": "{v} more healing done ({n} Grace Pacts held)",
         "phoenix": "Rise where you fell, immune to damage for {v} sec",
         "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
         "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
@@ -15117,7 +15117,7 @@ export const ko_KR: EnTranslations = {
         "rerolls": "Gave {v} Rekindles when lit",
         "respawnBonus": "Candle respawns restore {v} more health and mana",
         "restLuck": "Resting at a shrine gives {v} Luck",
-        "restOffer": "Resting at a shrine gives {v} B tier Votive offers",
+        "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
         "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
@@ -15135,7 +15135,7 @@ export const ko_KR: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Votives. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "대기 중인 제안 {count}개 더",
       "rekindle": "재점화",
@@ -15144,9 +15144,9 @@ export const ko_KR: EnTranslations = {
       "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
       "bansLeft": "Bans {count}",
       "revealAll": "Reveal All",
-      "faceDown": "Face-down Votive: select it to reveal",
-      "rekindleAria": "재점화: 이 봉헌초 3개를 새 봉헌초 3개로 교체 (이번 하강에서 {count}회 남음)",
-      "cardAria": "{name}, tier {tier} {vow} Votive: {description}",
+      "faceDown": "Face-down Pact: select it to reveal",
+      "rekindleAria": "재점화: 이 계약 3개를 새 계약 3개로 교체 (이번 하강에서 {count}회 남음)",
+      "cardAria": "{name}, tier {tier} {vow} Pact: {description}",
       "shrineTitle": "길가 성소",
       "shrineSub": "휴식하거나, 더 풍성한 완료 보상을 위해 흉조를 받아들이세요.",
       "shrineCardAria": "{name} 선택지: {description}",
@@ -15169,20 +15169,20 @@ export const ko_KR: EnTranslations = {
       },
       "banner": {
         "floor": "{current}층: {kind}",
-        "offer": "봉헌초가 기다립니다",
+        "offer": "계약이 기다립니다",
         "resonance": "{vow} 공명",
         "unlock": "하강 해금: {name}"
       },
       "log": {
         "floorCleared": "{current}층 정리: 경험치 +{xp}, {money} 적립.",
-        "votiveRecap": "Your Votives added {amount} damage this run, {pct} of yours.",
-        "votiveRecapTop": "Top Votive: {name}, {amount} damage of its own.",
+        "votiveRecap": "Your Pacts added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Pact: {name}, {amount} damage of its own.",
         "floorClearedElite": "{current}층 정리: 경험치 +{xp}, {money} 적립. 정예가 쓰러졌고, 완료 시 받을 탐굴 증표 {count}개가 적립됩니다.",
         "affixAdded": "탐굴이 꿈틀거립니다: {affix}이(가) 깨어납니다.",
         "candleSelf": "당신의 양초가 꺼집니다. 남은 양초: {count}개.",
         "candleAlly": "{name}의 양초가 꺼집니다. 남은 양초: {count}개.",
-        "votiveSelf": "{name}에 불을 밝힙니다.",
-        "votiveAlly": "{player} 님이 {name}에 불을 밝힙니다.",
+        "votiveSelf": "{name} 계약을 맺습니다.",
+        "votiveAlly": "{player} 님이 {name} 계약을 맺습니다.",
         "resonanceSelf": "{vow} 공명이 깨어납니다: {description}",
         "resonanceAlly": "{player} 님의 {vow} 공명이 깨어납니다.",
         "restSelf": "성소에서 휴식합니다.",
@@ -15388,7 +15388,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_living_pyre": {
           "name": "Living Fury",
-          "desc": "Deal 5% more damage for each Ember Votive you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Votive to enemies within 5 yards."
+          "desc": "Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards."
         },
         "vot_bonfire_stance": {
           "name": "Bonfire Stance",
@@ -15660,7 +15660,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Votive offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 6."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -15676,7 +15676,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_shrine_blessing": {
           "name": "Shrine Blessing",
-          "desc": "Resting at the shrine also gives you a B tier Votive offer."
+          "desc": "Resting at the shrine also gives you a B tier Pact offer."
         },
         "vot_golden_hour": {
           "name": "Golden Hour",
@@ -15687,8 +15687,8 @@ export const ko_KR: EnTranslations = {
           "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
         },
         "vot_votive_hoard": {
-          "name": "Votive Hoard",
-          "desc": "Gain a random B tier Votive of your leading Vow right away."
+          "name": "Pact Hoard",
+          "desc": "Gain a random B tier Pact of your leading Vow right away."
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
@@ -15696,7 +15696,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
-          "desc": "For each Grace Votive you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
+          "desc": "For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
         },
         "vot_radiant_overflow": {
           "name": "Radiant Overflow",
@@ -15708,7 +15708,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_loaded_wick": {
           "name": "Loaded Wick",
-          "desc": "Gain 3 Luck, but your next Votive offer shows only 2 cards."
+          "desc": "Gain 3 Luck, but your next Pact offer shows only 2 cards."
         },
         "vot_coin_toss": {
           "name": "Coin Toss",
@@ -15740,11 +15740,11 @@ export const ko_KR: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Votive offers show one more card."
+          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
-          "desc": "One card in every Votive offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
+          "desc": "One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
         },
         "vot_golden_thread": {
           "name": "Golden Thread",
@@ -15752,7 +15752,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_fates_ledger": {
           "name": "Fate's Ledger",
-          "desc": "Each B tier or better Votive you pick gives you 1 Luck."
+          "desc": "Each B tier or better Pact you pick gives you 1 Luck."
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
@@ -15764,7 +15764,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
-          "desc": "Gain 3 Luck, and one card in every Votive offer is A tier or better."
+          "desc": "Gain 3 Luck, and one card in every Pact offer is A tier or better."
         },
         "vot_quickflame": {
           "name": "Quickflame",
@@ -15776,7 +15776,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_momentum_wick": {
           "name": "Momentum Wick",
-          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Votive movement speed you have."
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have."
         },
         "vot_comet_trail": {
           "name": "Comet Trail",
@@ -15796,7 +15796,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_untouchable_wax": {
           "name": "Untouchable Wax",
-          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Votive movement speed you have."
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have."
         },
         "vot_wind_ward": {
           "name": "Wind Ward",
@@ -15840,7 +15840,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_gilded_wings": {
           "name": "Gilded Wings",
-          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Votive movement speed you have."
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have."
         },
         "vot_drifting_wick": {
           "name": "Drifting Wick",
@@ -15890,7 +15890,7 @@ export const ko_KR: EnTranslations = {
       "unlock": {
         "kindling": {
           "name": "불쏘시개",
-          "desc": "정예 층 정리: 하강마다 한 번, 봉헌초 제안을 재점화해 새로운 선택지 3개를 받습니다."
+          "desc": "정예 층 정리: 하강마다 한 번, 계약 제안을 재점화해 새로운 선택지 3개를 받습니다."
         },
         "first_light": {
           "name": "첫 불빛",
@@ -15898,11 +15898,11 @@ export const ko_KR: EnTranslations = {
         },
         "candlewatch": {
           "name": "촛불 파수",
-          "desc": "Finish 5 descents: begin every descent with a Votive offer."
+          "desc": "Finish 5 descents: begin every descent with a Pact offer."
         },
         "hallowed_ground": {
           "name": "축성된 땅",
-          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool."
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool."
         }
       },
       "shrineName": "길가 성소"

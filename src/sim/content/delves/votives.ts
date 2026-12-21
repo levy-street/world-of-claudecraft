@@ -153,7 +153,7 @@ export const DESCENT_UNLOCKS: DescentUnlockDef[] = [
     id: 'kindling',
     name: 'Kindling',
     description:
-      'Clear an elite floor: once per descent, Rekindle a Votive offer for three new choices.',
+      'Clear an elite floor: once per descent, Rekindle a Pact offer for three new choices.',
     requirement: { kind: 'deepest', floors: 3 },
   },
   {
@@ -165,13 +165,13 @@ export const DESCENT_UNLOCKS: DescentUnlockDef[] = [
   {
     id: 'candlewatch',
     name: 'Candlewatch',
-    description: 'Finish 5 descents: begin every descent with a Votive offer.',
+    description: 'Finish 5 descents: begin every descent with a Pact offer.',
     requirement: { kind: 'clears', count: 5 },
   },
   {
     id: 'hallowed_ground',
     name: 'Hallowed Ground',
-    description: 'Finish a Heroic descent: Ember Tithe and Last Light join the Votive pool.',
+    description: 'Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool.',
     requirement: { kind: 'clears', count: 1, tier: 'heroic' },
   },
 ];
