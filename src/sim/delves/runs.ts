@@ -23,6 +23,7 @@ import type { DelveCompanionInfo } from '../../world_api';
 import { bagsFullError } from '../bags';
 import {
   DESCENT_RANK_TUNING,
+  DESCENT_RIFT_BOSS_BUDGET,
   DESCENT_TUNING,
   parseDescentRankToken,
 } from '../content/delves/escalation';
@@ -58,6 +59,7 @@ import { dailyDelveBoardId, descentDailySeed } from '../descent_daily';
 import { applyEndlessScaling, descentTierCopperMult, setAbyssalPressure } from '../endless_descent';
 import { createGroundObject, createMob, createNpc, recalcPlayerStats } from '../entity';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
+import { RIFT_MECHANIC_SPACING_SEC } from '../mob/mechanic_spacing';
 import { restorePetFromDelveStash } from '../pet/pet_commands';
 import { restorePetOnOwnerRevive } from '../pet/pet_owner_revive';
 import { cancelProfessionSessionOnDisplacement } from '../professions/session_teardown';
@@ -91,17 +93,16 @@ import {
   announceDescentUnlocks,
   currentDelveFloor,
   delveBayWindow,
-  delveRestDueAfter,
-  delveRestFloor,
   delveUnlocksForMeta,
   descentWire,
   grantDescentFinish,
+  grantRestFloorRewards,
   isDelveFinaleFloor,
   joinDelveDescent,
-  nextEndlessDelveFloor,
   onDelveFloorCleared,
   onDelveFloorEntered,
   openDelveShrine,
+  planNextEndlessFloor,
   releaseDelveBoons,
   settleDescentForPlayer,
   sweepStaleDelveBoons,
@@ -131,6 +132,7 @@ import {
   buildDelveFloorPlan,
   buildStandardDelveFloorPlan,
   DELVE_IMPLEMENTED_AFFIXES,
+  delveDepthAt,
 } from './floor_plan';
 import {
   clampDelveDoorSolids,
@@ -544,6 +546,8 @@ export function enterDelve(
   }
   joinDelveDescent(ctx, run, r.meta.entityId);
   ctx.emit({ type: 'log', text: delve.enterText, color: '#b9f', pid: r.meta.entityId });
+  // A descent opens on a rest floor: its Pact, Candle and heal land now.
+  if (isDescentRun(run)) grantRestFloorRewards(ctx, run, r.meta.entityId);
   ctx.emit({ type: 'delveEntered', delveId, tierId, pid: r.meta.entityId });
 }
 
@@ -722,7 +726,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   const scalePct = floor?.scalePct ?? 0;
   const spawnSet = pickDelveSpawnSet(mod, run.seed, run.floorIndex);
   if (!spawnSet) return;
-  const spawnMob = (mobId: string, x: number, z: number): void => {
+  const spawnMob = (mobId: string, x: number, z: number, prep?: (mob: Entity) => void): void => {
     const template = MOBS[mobId];
     if (!template) return;
     const mob = createMob(
@@ -735,6 +739,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     );
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;
+    prep?.(mob);
     if (isDescentRun(run)) stageDescentMob(mob, run, floor);
     else {
       applyDelveFloorScaling(mob, scalePct);
@@ -752,16 +757,28 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     // A quiet floor: no enemies, no room puzzle, one shrine at the room's heart.
     spawnDescentShrine(ctx, run, zBase);
   } else if (floor?.kind === 'rest') {
-    // A rest floor: the shrine, and Quartermaster Vaelen to sell to and repair
-    // with (the Candle is lit on entry, descent.ts onDelveFloorEntered).
-    spawnDescentShrine(ctx, run, zBase);
-    spawnDelveRestVendor(ctx, run, zBase);
+    // A rest floor: no enemies. Its Pact offer, Candle and full heal land on
+    // entry (descent.ts onDelveFloorEntered).
   } else if (floor?.kind === 'boss') {
-    // A boss floor: the delve's own boss alone where the room's last pack
-    // stood, scaled like the floor (its finale-room script does not run here).
-    const bossId = DELVES[run.delveId]?.bosses[0];
+    // A boss floor: a random rift boss alone where the room's last pack stood.
+    // Its health and weapon are the delve's own boss's at this level, so the
+    // floor keeps the tuned difficulty and only the kit changes; then it is
+    // scaled like the floor. Its rift kit runs to the rank's budget.
+    const delveBossId = DELVES[run.delveId]?.bosses[0];
+    const bossId = floor.bossMobId ?? delveBossId;
     const anchor = spawnSet.spawns[spawnSet.spawns.length - 1] ?? { x: 0, z: 40 };
-    if (bossId) spawnMob(bossId, anchor.x, anchor.z);
+    if (bossId) {
+      spawnMob(bossId, anchor.x, anchor.z, (mob) => {
+        const ref = delveBossId ? MOBS[delveBossId] : undefined;
+        if (!ref || bossId === delveBossId) return;
+        const twin = createMob(-1, ref, mob.level, mob.pos);
+        mob.maxHp = twin.maxHp;
+        mob.hp = twin.maxHp;
+        if (twin.weapon) mob.weapon = { ...twin.weapon };
+        mob.riftMechanicLimit = DESCENT_RIFT_BOSS_BUDGET[run.rank ?? 'C'];
+        mob.riftMechanicSpacing = RIFT_MECHANIC_SPACING_SEC;
+      });
+    }
   } else if (floor?.kind === 'elite' && floor.eliteMobId) {
     // The elite stands where the room's last pack stood; the first two of the
     // room's mobs are its escort.
@@ -781,9 +798,10 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
       spawnMob(swap && i === swap.index ? swap.mobId : spawn.mobId, spawn.x, spawn.z);
     });
   }
-  // Endless rooms are plain fights: no plates, valves, doors, walls or graves.
+  // A descent's rooms are plain fights: no plates, valves, doors, walls or graves
+  // (the floor hazards stay). Only a Standard delve stages its room puzzles.
   const quiet = floor?.kind === 'shrine' || floor?.kind === 'rest' || floor?.kind === 'boss';
-  if (!quiet && !floor?.endless) spawnDelveInteractables(ctx, run, mod, zBase);
+  if (!quiet && !isDescentRun(run)) spawnDelveInteractables(ctx, run, mod, zBase);
   const isFinale = isDelveFinaleFloor(run);
   if (!isFinale) spawnDelveModuleExit(ctx, run, mod, zBase);
   else if (run.delveId === 'drowned_litany') initDrownedLitanyBossState(run);
@@ -1192,31 +1210,18 @@ export function openDelveSurfaceExit(ctx: SimContext, run: DelveRun): void {
     });
     // Endless: a descent's finale is done, so the party may keep going (the HUD asks).
     if (run.mode === 'descent' && !run.endless) {
-      ctx.emit({ type: 'endlessPrompt', pid, kind: 'delve', depth: run.floors.length });
+      ctx.emit({
+        type: 'endlessPrompt',
+        pid,
+        kind: 'delve',
+        depth: delveDepthAt(run.floors, run.floors.length - 1),
+      });
     }
   }
 }
 
 /** Place the shrine floor's Wayside Shrine at the room's heart (descent.ts
  * owns what kneeling at it offers). */
-/** Quartermaster Vaelen on a rest floor, across the aisle from the shrine. */
-function spawnDelveRestVendor(ctx: SimContext, run: DelveRun, zBase: number): void {
-  const def = NPCS[DESCENT_TUNING.restVendorId];
-  if (!def) return;
-  const moduleId = run.modules[run.moduleIndex] as DelveModuleId;
-  const layout = DELVE_MODULE_LAYOUTS[moduleId];
-  const entry = layout ? delveLayoutEntry(layout) : { x: 0, z: 8 };
-  const npc = createNpc(
-    ctx.nextId++,
-    def,
-    ctx.groundPos(run.origin.x + entry.x - 5, run.origin.z + zBase + entry.z + 9),
-  );
-  npc.facing = Math.PI / 2;
-  npc.prevFacing = npc.facing;
-  ctx.addEntity(npc);
-  run.objectIds.push(npc.id);
-}
-
 function spawnDescentShrine(ctx: SimContext, run: DelveRun, zBase: number): void {
   const moduleId = run.modules[run.moduleIndex] as DelveModuleId;
   const layout = DELVE_MODULE_LAYOUTS[moduleId];
@@ -1436,10 +1441,8 @@ export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
   // (delveBayWindow); the bay just left is re-staged with the floor after it.
   // Endless keeps one floor planned past the one being entered, so the exit opens.
   while (run.endless && run.floors.length < run.floorIndex + 3) {
-    const n = (run.floors[run.floors.length - 1]?.endless ?? 0) + 1;
-    run.floors.push(nextEndlessDelveFloor(run, n));
-    // Every DESCENT_TUNING.restEvery floors of depth, a rest floor follows.
-    if (delveRestDueAfter(run, n)) run.floors.push(delveRestFloor(run, n));
+    // The next slot of the descent cycle: rest, fight, elite, fight, boss.
+    run.floors.push(planNextEndlessFloor(run));
   }
   run.floorIndex += 1;
   const entering = run.floors[run.floorIndex];
@@ -1620,8 +1623,6 @@ export function delveBlackwaterTierAt(
   const moduleId = run.modules[run.moduleIndex];
   const zones = DELVE_MODULES[moduleId]?.hazards;
   if (!moduleId || !zones || zones.length === 0) return null;
-  // Endless rooms carry no environmental mechanics: the water is just water.
-  if (currentDelveFloor(run)?.endless) return null;
   const ox = run.origin.x;
   const oz = run.origin.z + delveModuleZOffset(run);
   const localX = pos.x - ox;
@@ -1644,7 +1645,7 @@ export function delveBlackwaterTierAt(
 
 export function tickDelveBlackwater(ctx: SimContext, run: DelveRun): void {
   const here = currentDelveFloor(run);
-  if (here?.kind === 'shrine' || here?.kind === 'rest' || here?.endless) return;
+  if (here?.kind === 'shrine' || here?.kind === 'rest') return;
   const mod = DELVE_MODULES[run.modules[run.moduleIndex]];
   const zones = mod?.hazards;
   if (!zones || zones.length === 0) return;
@@ -2239,8 +2240,9 @@ export function delveEndlessAccept(ctx: SimContext, pid: number): boolean {
   const run = delveRunForPlayer(ctx, pid);
   if (!run || run.mode !== 'descent' || run.endless || !run.completed) return false;
   if (run.surfaceExitId === null || !isDelveFinaleFloor(run)) return false;
-  run.endless = { floor: 0, startDepth: run.floors.length };
-  run.floors.push(nextEndlessDelveFloor(run, 1));
+  // Depth counts fights only (rest floors are not depth), so the board agrees.
+  run.endless = { floor: 0, startDepth: delveDepthAt(run.floors, run.floors.length - 1) };
+  run.floors.push(planNextEndlessFloor(run));
   run.exitPortalOpen = true;
   for (const member of run.partyKey ? ctx.partyMembersForKey(run.partyKey) : []) {
     ctx.emit({

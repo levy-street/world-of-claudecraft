@@ -3555,22 +3555,24 @@ export const GUIDE_DELVES: GuideDelve[] = [
       {
         "tier": "Normal",
         "floors": [
-          "combat",
+          "rest",
           "combat",
           "elite",
-          "shrine",
-          "boss",
+          "combat",
           "finale"
         ]
       },
       {
         "tier": "Heroic",
         "floors": [
-          "combat",
+          "rest",
           "combat",
           "elite",
-          "shrine",
+          "combat",
           "boss",
+          "rest",
+          "combat",
+          "elite",
           "combat",
           "finale"
         ]
@@ -3613,22 +3615,24 @@ export const GUIDE_DELVES: GuideDelve[] = [
       {
         "tier": "Normal",
         "floors": [
-          "combat",
+          "rest",
           "combat",
           "elite",
-          "shrine",
-          "boss",
+          "combat",
           "finale"
         ]
       },
       {
         "tier": "Heroic",
         "floors": [
-          "combat",
+          "rest",
           "combat",
           "elite",
-          "shrine",
+          "combat",
           "boss",
+          "rest",
+          "combat",
+          "elite",
           "combat",
           "finale"
         ]

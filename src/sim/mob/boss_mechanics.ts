@@ -10,7 +10,9 @@
 // methods on the facade by cast (mob_rally / mob_ward_allies / mob_mend_ally /
 // mob_desperate_heal / mob_warcry / delves / sloomtooth_drowned /
 // summon_threat_seed), the resetNythraxisEncounter precedent.
+
 import { isLockedOut, isSilenced } from '../combat/cc';
+import { RIFT_BOSS_IDS } from '../content/rift/mobs';
 import { isRiftPos, MOBS } from '../data';
 import { onBossAddsSummonedForDeeds } from '../deeds';
 import { descentEnemyLevel, isDescentRun, stageDescentMob } from '../delves/descent_mob';
@@ -356,6 +358,8 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
   });
   // adds spawned inside a claimed instance despawn with it
   const delveRun = ctx.delveRunForMob(boss.id);
+  // A rift boss on a descent boss floor fights alone: no add waves.
+  if (delveRun && isDescentRun(delveRun) && RIFT_BOSS_IDS.includes(boss.templateId)) return;
   const inst = ctx.instances.find((i) => {
     if (i.partyKey === null) return false;
     const o = ctx.instanceOriginOf(i);

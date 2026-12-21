@@ -9,6 +9,15 @@ import type { DelveFloorKind, DescentRank } from '../../types';
 /** The ranks a descent can be opened at, easiest first. */
 export const DESCENT_RANKS: readonly DescentRank[] = ['D', 'C', 'B', 'A', 'S'];
 
+/** How much of a rift boss's kit (its rankMechanics) runs on a descent boss floor, by rank. */
+export const DESCENT_RIFT_BOSS_BUDGET: Readonly<Record<DescentRank, number>> = {
+  D: 1,
+  C: 1,
+  B: 2,
+  A: 3,
+  S: 4,
+};
+
 /**
  * What a descent rank changes. tierId is the delve tier it runs on (A and S are
  * Heroic: its floor schedule, level 9 gate, clear rewards and deeds); the
@@ -51,9 +60,32 @@ export function parseDescentRankToken(tierId: string): DescentRank | null {
  * the shrine.
  */
 export const DESCENT_FLOOR_SCHEDULE: Record<string, DelveFloorKind[]> = {
-  normal: ['combat', 'combat', 'elite', 'shrine', 'boss', 'finale'],
-  heroic: ['combat', 'combat', 'elite', 'shrine', 'boss', 'combat', 'finale'],
+  // One cycle of DESCENT_FLOOR_CYCLE, its boss slot the delve's finale; Heroic runs two.
+  normal: ['rest', 'combat', 'elite', 'combat', 'finale'],
+  heroic: [
+    'rest',
+    'combat',
+    'elite',
+    'combat',
+    'boss',
+    'rest',
+    'combat',
+    'elite',
+    'combat',
+    'finale',
+  ],
 };
+
+/** The floor cycle a descent repeats, Endless included: a rest floor (a Pact, a
+ *  Candle, a full heal), a fight, the elite floor, a fight, then a boss (a random
+ *  rift boss; the delve's own boss on the finale slot). */
+export const DESCENT_FLOOR_CYCLE: readonly DelveFloorKind[] = [
+  'rest',
+  'combat',
+  'elite',
+  'combat',
+  'boss',
+];
 
 /**
  * Depth tuning. Enemy LEVEL is the primary lever because the classic hit, crit

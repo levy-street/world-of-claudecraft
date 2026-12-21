@@ -13737,6 +13737,8 @@ export interface DelveFloorPlan {
   scalePct: number;
   /** The elite template an `elite` floor stages; absent on every other kind. */
   eliteMobId?: string;
+  /** The rift boss a `boss` floor stages (a random rift boss); absent elsewhere. */
+  bossMobId?: string;
   /** An endless floor's number past the finale (endless_descent.ts scaling). */
   endless?: number;
 }
@@ -13908,6 +13910,8 @@ export interface DelveCompanionState {
 }
 
 export interface DelveRun {
+  /** Rest floors already paid, as "floorIndex:pid" (descent.ts grantRestFloorRewards). */
+  restPaid?: string[];
   delveId: string;
   slot: number;
   partyKey: string | null;

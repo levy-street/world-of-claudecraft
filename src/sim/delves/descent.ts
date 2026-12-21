@@ -12,6 +12,7 @@
 
 import type { DelveRunInfo } from '../../world_api';
 import {
+  DESCENT_FLOOR_CYCLE,
   DESCENT_RANK_TUNING,
   DESCENT_TUNING,
   STANDARD_DELVE_CANDLES,
@@ -41,6 +42,7 @@ import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type {
   DelveBoonState,
+  DelveFloorKind,
   DelveFloorPlan,
   DelveRun,
   DelveVotiveOffer,
@@ -54,7 +56,7 @@ import {
   descentLevelSteps,
   isDescentRun,
 } from './descent_mob';
-import { delveActiveAffixCount, delveDepthAt } from './floor_plan';
+import { delveActiveAffixCount, delveDepthAt, descentFloorBoss } from './floor_plan';
 import {
   bestTier,
   boonsTouchMods,
@@ -764,6 +766,33 @@ export function wakeDelveAffixes(ctx: SimContext, run: DelveRun, floorsCleared: 
 }
 
 /** A fresh floor began: reset each player's shrine use for it. */
+/**
+ * A rest floor's rewards for one player, once per rest floor: a Candle (up to
+ * the cap), health and mana to full, and a Pact offer. Runs on entering the
+ * floor, and for a player who starts or joins the run standing on one.
+ */
+export function grantRestFloorRewards(ctx: SimContext, run: DelveRun, pid: number): void {
+  if (currentDelveFloor(run)?.kind !== 'rest' || !run.boons[pid]) return;
+  const key = `${run.floorIndex}:${pid}`;
+  run.restPaid ??= [];
+  if (run.restPaid.includes(key)) return;
+  run.restPaid.push(key);
+  const before = run.candles[pid] ?? 0;
+  grantCandles(run, pid, 1);
+  const e = ctx.entities.get(pid);
+  if (e && !e.dead) restorePct(e, 1);
+  ctx.emit({
+    type: 'log',
+    text:
+      (run.candles[pid] ?? 0) > before
+        ? 'You rest, light a Candle and recover in full.'
+        : 'You rest and recover in full.',
+    color: '#ffd27a',
+    pid,
+  });
+  queueVotiveOffer(ctx, run, pid, run.floorIndex);
+}
+
 export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
   const floor = currentDelveFloor(run);
   if (!floor) return;
@@ -773,14 +802,10 @@ export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
     const e = ctx.entities.get(Number(pid));
     if (e) onVotiveFloorEntered(ctx, e, b);
   }
-  // A rest floor lights a Candle for each member, up to their cap.
+  // A rest floor lights a Candle for each member (up to their cap), heals them to
+  // full and deals them a Pact offer.
   if (floor.kind === 'rest') {
-    for (const pid of runMembers(ctx, run)) {
-      const before = run.candles[pid] ?? 0;
-      grantCandles(run, pid, 1);
-      if ((run.candles[pid] ?? 0) > before)
-        ctx.emit({ type: 'log', text: 'You rest and light a Candle.', color: '#ffd27a', pid });
-    }
+    for (const pid of runMembers(ctx, run)) grantRestFloorRewards(ctx, run, pid);
   }
   for (const pid of runMembers(ctx, run)) {
     ctx.emit({
@@ -988,12 +1013,26 @@ export function delveRestDueAfter(run: DelveRun, n: number): boolean {
 /** A rest floor after Endless floor `n`: a quiet room (shrine, vendor, a Candle). */
 export function delveRestFloor(run: DelveRun, n: number): DelveFloorPlan {
   // Its depth stats are the floor just cleared; its room is drawn on a stream of its own.
-  const base = nextEndlessDelveFloor(run, n);
+  const base = nextEndlessDelveFloor(run, Math.max(1, n));
   const room = nextEndlessDelveFloor(run, n + 0x10000);
   return { ...base, kind: 'rest', moduleId: room.moduleId, endless: n };
 }
 
-export function nextEndlessDelveFloor(run: DelveRun, n: number): DelveFloorPlan {
+/** Plan the floor after the last one planned: the next slot of DESCENT_FLOOR_CYCLE.
+ *  A rest floor keeps the last fight's number (rest floors are not depth). */
+export function planNextEndlessFloor(run: DelveRun): DelveFloorPlan {
+  const slot = run.floors.length;
+  const kind = DESCENT_FLOOR_CYCLE[slot % DESCENT_FLOOR_CYCLE.length] ?? 'combat';
+  const last = run.floors[run.floors.length - 1]?.endless ?? 0;
+  if (kind === 'rest') return delveRestFloor(run, last);
+  return nextEndlessDelveFloor(run, last + 1, kind);
+}
+
+export function nextEndlessDelveFloor(
+  run: DelveRun,
+  n: number,
+  kind: DelveFloorKind = 'combat',
+): DelveFloorPlan {
   const delve = DELVES[run.delveId];
   const finale = run.floors.find((f) => f.kind === 'finale') ?? run.floors[run.floors.length - 1];
   const prev = run.floors[run.floors.length - 1]?.moduleId;
@@ -1003,13 +1042,19 @@ export function nextEndlessDelveFloor(run: DelveRun, n: number): DelveFloorPlan 
   const all = delve.modules.filter(plain);
   const deck = pool.length > 0 ? pool : all;
   const rng = new Rng((run.seed ^ ENDLESS_MODULE_SALT ^ Math.imul(n, 0x9e3779b1)) >>> 0);
-  // Depth past the descent's own floors (the finale is the last of those).
-  const depth = run.floors.findIndex((f) => f.kind === 'finale') + 1 + n;
-  return {
-    kind: depth % DESCENT_TUNING.bossEvery === 0 ? 'boss' : 'combat',
+  const plan: DelveFloorPlan = {
+    kind,
     moduleId: deck[rng.int(0, deck.length - 1)] ?? delve.finaleModuleId,
     levelBonus: (finale?.levelBonus ?? 0) + endlessLevelBonus(n),
     scalePct: finale?.scalePct ?? 0,
     endless: n,
   };
+  if (kind === 'elite' && delve.elitePool.length > 0) {
+    plan.eliteMobId = delve.elitePool[rng.int(0, delve.elitePool.length - 1)];
+  }
+  if (kind === 'boss') {
+    const bossMobId = descentFloorBoss(run.seed, run.floors.length);
+    if (bossMobId) plan.bossMobId = bossMobId;
+  }
+  return plan;
 }

@@ -7,6 +7,7 @@
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
 import { DESCENT_TUNING } from '../content/delves/escalation';
+import { RIFT_BOSS_IDS } from '../content/rift/mobs';
 import { DELVE_AFFIXES, DELVE_MODULES } from '../data';
 import { Rng } from '../rng';
 import type { DelveDef, DelveFloorKind, DelveFloorPlan, Entity } from '../types';
@@ -17,6 +18,15 @@ const FLOOR_PLAN_SALT = 0x0f1a2b3c;
 /** Salt for the affix plan, kept equal to the pre-descent affix roll so a
  * Heroic run's first affix for a given seed is unchanged. */
 const AFFIX_SALT = 0x5a11c0de;
+/** Salt for a boss floor's rift boss draw (its own stream, per floor). */
+const DESCENT_BOSS_SALT = 0x0b055f17;
+
+/** The rift boss a descent's boss floor stages: seeded per run and floor slot. */
+export function descentFloorBoss(seed: number, slot: number): string | undefined {
+  if (RIFT_BOSS_IDS.length === 0) return undefined;
+  const rng = new Rng((seed ^ DESCENT_BOSS_SALT ^ Math.imul(slot + 1, 0x9e3779b1)) >>> 0);
+  return RIFT_BOSS_IDS[rng.int(0, RIFT_BOSS_IDS.length - 1)];
+}
 
 // Affixes that actually have a sim hook; the plan only ever draws from these so
 // a run never reveals an inert affix. (grave_tax / unstable_roof / cult_remnants
@@ -76,7 +86,10 @@ export function buildDelveFloorPlan(
   const schedule = delveFloorSchedule(delve, tierId);
   const tier = delve.tiers.find((t) => t.id === tierId) ?? delve.tiers[0];
   const rng = new Rng((seed ^ FLOOR_PLAN_SALT) >>> 0);
-  const pool = delve.modules.filter((id) => id !== delve.finaleModuleId);
+  // The Litany Baptistry is a scripted set piece: a descent has no room mechanics.
+  const pool = delve.modules.filter(
+    (id) => id !== delve.finaleModuleId && id !== 'litany_baptistry',
+  );
   let deck: string[] = shuffled(rng, pool);
   let prev: string | null = null;
   const deal = (kind: DelveFloorKind): string => {
@@ -104,6 +117,10 @@ export function buildDelveFloorPlan(
       scalePct: delveFloorScalePct(i),
     };
     if (kind === 'elite' && eliteMobId) plan.eliteMobId = eliteMobId;
+    if (kind === 'boss') {
+      const bossMobId = descentFloorBoss(seed, i);
+      if (bossMobId) plan.bossMobId = bossMobId;
+    }
     return plan;
   });
 }
