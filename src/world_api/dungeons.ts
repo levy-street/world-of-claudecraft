@@ -109,6 +109,11 @@ export interface RiftDescentView {
   /** Descent Luck and floors cleared (the Votive rarity roll's levers). */
   luck?: number;
   luckFloors?: number;
+  /** Counters some Votives scale on (elites killed, Candles spent, movement speed
+   * from Votives), so their live tooltip lines show the real bonus. */
+  eliteKills?: number;
+  candlesSpent?: number;
+  stride?: number;
   /** The current floor counting the rift's own floors and the Endless ones. */
   depth?: number;
 }

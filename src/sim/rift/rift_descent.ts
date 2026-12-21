@@ -37,7 +37,7 @@ import {
   refreshDelveStats,
   syncCandleMirror,
 } from '../delves/descent';
-import { descentLuck, drawShrineChoices, votiveRuntime } from '../delves/votive_core';
+import { descentLuck, drawShrineChoices, votiveRuntime, votiveStride } from '../delves/votive_core';
 import {
   descentXpBar,
   onVotiveFloorCleared,
@@ -359,6 +359,11 @@ export function riftDescentView(
     pressure: abyssalPressureStacks(inst.endless ?? 0),
     luck: b ? descentLuck(b) : 1,
     luckFloors: b ? votiveRuntime(b).floorsCleared : 0,
+    // The counters some Votives scale on, for their live tooltip lines (a delve
+    // sends the same three in descentWire).
+    eliteKills: b ? votiveRuntime(b).eliteKills : 0,
+    candlesSpent: inst.candlesSpent[pid] ?? 0,
+    stride: b ? votiveStride(b) : 0,
     depth: riftDescentDepth(inst),
   };
 }

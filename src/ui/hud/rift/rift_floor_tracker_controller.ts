@@ -83,6 +83,9 @@ export class RiftFloorTrackerController {
               luck: d.luck,
               luckFloors: d.luckFloors,
               pressure: d.pressure,
+              eliteKills: d.eliteKills,
+              candlesSpent: d.candlesSpent,
+              stride: d.stride,
             }),
           )
         : null;

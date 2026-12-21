@@ -305,6 +305,9 @@ export function riftDescentPickerSource(
     resonance: d.resonance,
     candles: d.candles,
     pressure: d.pressure,
+    eliteKills: d.eliteKills,
+    candlesSpent: d.candlesSpent,
+    stride: d.stride,
   };
 }
 
