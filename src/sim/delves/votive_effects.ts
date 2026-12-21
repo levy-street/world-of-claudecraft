@@ -1252,6 +1252,18 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
     }
   }
   if (sp.trailPct && fx.moving && e.inCombat) {
+    // Blazing Path's burn, drawn as the hunter's Phosphor Flask pool sized to the
+    // trail's reach, once per burn. No sourceId: a nova with one flies a thrown
+    // flask from the caster's hands, and this fire starts at their feet.
+    ctx.emit({
+      type: 'spellfxAt',
+      x: e.pos.x,
+      z: e.pos.z,
+      school: 'fire',
+      fx: 'nova',
+      radius: VOTIVE_FX.trailRange,
+      ability: 'phosphor_flask',
+    });
     const power = Math.max(effectiveAttackPowerOf(e), e.stats.int);
     const dmg = Math.max(1, Math.round(power * sp.trailPct));
     for (const m of ctx.hostilesInRadius(e, e.pos, VOTIVE_FX.trailRange)) {
