@@ -8003,11 +8003,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.offline': 'オフラインでは自分の記録のみ残る。',
   'hudChrome.endless.promptTitle': 'エンドレスに挑む？',
   'hudChrome.endless.promptBody':
-    '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
+    '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。エンドレスのフロアでは戦利品もゴールドも経験値も手に入らない。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
   'hudChrome.endless.accept': 'エンドレスへ',
   'hudChrome.endless.decline': '今回はやめる',
   'hudChrome.endless.summary':
-    '最終フロアを踏破するとエンドレスに挑める。到達した最深フロアが歴代ランキングに残る。',
+    '最終フロアを踏破するとエンドレスに挑める。到達した最深フロアが歴代ランキングに残る。エンドレスのフロアでは戦利品もゴールドも経験値も手に入らない。',
   'hudChrome.endless.boardTitle': 'エンドレスランキング（歴代）',
   'hudChrome.endless.empty': 'ここでエンドレスに挑んだ者はまだいない。',
   'hudChrome.endless.floor': 'フロア{depth}',
@@ -20723,6 +20723,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '印のついた範囲内を狙う。マナ消費なし。ダメージは装備やタレントの影響を受けない。',
   'hudChrome.leaderboard.tabWorldQuests': 'ワールドクエスト',
   'hudChrome.leaderboard.wqBoardsLabel': 'ワールドクエストのスコアボード',
+  'hudChrome.leaderboard.tabDescents': '降下',
+  'hudChrome.leaderboard.descentDelvesLabel': '降下するデルヴ',
+  'hudChrome.leaderboard.descentRanksLabel': '降下ランク',
   'hudChrome.leaderboard.wqMedal': 'メダル',
   'hudChrome.leaderboard.wqWaves': '耐えたウェーブ',
   'hudChrome.leaderboard.wqPoints': 'スコア',

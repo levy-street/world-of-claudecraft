@@ -15,6 +15,8 @@ import { formatNumber, t } from '../i18n';
 
 /** Rows the menus show before "your best". */
 export const DESCENT_DAILY_SHOWN = 5;
+/** Rows the Leaderboard window's Descents tab shows before "your best". */
+export const DESCENT_LEADERBOARD_SHOWN = 10;
 
 /** A run's clock: m:ss, or h:mm:ss past the hour (the rift tracker's templates). */
 export function descentDailyClock(totalSeconds: number): string {
@@ -54,7 +56,11 @@ function rowHtml(entry: DescentDailyEntry, self: boolean): string {
 }
 
 /** The board block; `page` null while the first read is in flight. */
-export function descentDailyBoardHtml(page: DescentDailyBoardPage | null, viewer: string): string {
+export function descentDailyBoardHtml(
+  page: DescentDailyBoardPage | null,
+  viewer: string,
+  shown = DESCENT_DAILY_SHOWN,
+): string {
   const title = `<div class="descent-daily-title">${esc(t('hudChrome.descentDaily.boardTitle'))}</div>`;
   if (!page) {
     return `<div class="descent-daily-board">${title}<div class="quest-muted">${esc(t('hudChrome.descentDaily.loading'))}</div></div>`;
@@ -63,10 +69,12 @@ export function descentDailyBoardHtml(page: DescentDailyBoardPage | null, viewer
     return `<div class="descent-daily-board">${title}<div class="quest-muted">${esc(t('hudChrome.descentDaily.empty'))}</div></div>`;
   }
   const me = viewer.toLowerCase();
-  const shown = page.leaders.slice(0, DESCENT_DAILY_SHOWN);
-  const rows = shown.map((entry) => rowHtml(entry, entry.name.toLowerCase() === me)).join('');
+  const rows = page.leaders
+    .slice(0, shown)
+    .map((entry) => rowHtml(entry, entry.name.toLowerCase() === me))
+    .join('');
   const selfBelow =
-    page.self && page.self.rank > DESCENT_DAILY_SHOWN
+    page.self && page.self.rank > shown
       ? `<div class="descent-daily-you">${esc(t('hudChrome.descentDaily.yourBest', { rank: formatNumber(page.self.rank), result: descentDailyResult(page.self) }))}</div>`
       : '';
   const note = page.personal
@@ -141,6 +149,7 @@ export function endlessBoardLoader(
 export function descentEndlessBoardHtml(
   page: DescentEndlessBoardPage | null,
   viewer: string,
+  shown = DESCENT_DAILY_SHOWN,
 ): string {
   const title = `<div class="descent-daily-title">${esc(t('hudChrome.endless.boardTitle'))}</div>`;
   if (!page) {
@@ -153,7 +162,7 @@ export function descentEndlessBoardHtml(
   const floor = (depth: number): string =>
     t('hudChrome.endless.floor', { depth: formatNumber(depth) });
   const rows = page.leaders
-    .slice(0, DESCENT_DAILY_SHOWN)
+    .slice(0, shown)
     .map(
       (entry) =>
         `<li class="descent-daily-row${entry.name.toLowerCase() === me ? ' self' : ''}">` +
@@ -163,7 +172,7 @@ export function descentEndlessBoardHtml(
     )
     .join('');
   const selfBelow =
-    page.self && page.self.rank > DESCENT_DAILY_SHOWN
+    page.self && page.self.rank > shown
       ? `<div class="descent-daily-you">${esc(t('hudChrome.descentDaily.yourBest', { rank: formatNumber(page.self.rank), result: floor(page.self.depth) }))}</div>`
       : '';
   const note = page.personal

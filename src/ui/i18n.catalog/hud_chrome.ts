@@ -1878,6 +1878,10 @@ export const hudChromeStrings = {
     // the board's own number (waves held, seconds, or points).
     tabWorldQuests: 'World Quests',
     wqBoardsLabel: 'World quest scoreboards',
+    // The Descents tab: today's Daily and the all-time Endless board per delve and rank.
+    tabDescents: 'Descents',
+    descentDelvesLabel: 'Descent delves',
+    descentRanksLabel: 'Descent rank',
     wqMedal: 'Medal',
     wqWaves: 'Waves held',
     wqTime: 'Time',
@@ -2180,11 +2184,11 @@ export const hudChromeStrings = {
     promptTitle: 'Go Endless?',
     // {depth} is how many floors the descent had.
     promptBody:
-      'You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. Your deepest floor goes on the all-time Endless board. Say no to leave by the usual way out. Once you are in, Abandon Descent is the only way out.',
+      'You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. Your deepest floor goes on the all-time Endless board. Endless floors drop no loot, gold or experience. Say no to leave by the usual way out. Once you are in, Abandon Descent is the only way out.',
     accept: 'Go Endless',
     decline: 'Not this time',
     summary:
-      'Clear the last floor and you may go Endless. The deepest floor reached stands on the all-time board.',
+      'Clear the last floor and you may go Endless. The deepest floor reached stands on the all-time board. Endless floors drop no loot, gold or experience.',
     boardTitle: 'Endless board (all time)',
     empty: 'No one has gone Endless here yet.',
     // {depth} is the last floor completed, counting the descent's own floors.
