@@ -2285,12 +2285,12 @@ export const ru_RU: EnTranslations = {
       "votives": "Зажжено лампад: {count}",
       "affixes": "Пробудились: {list}",
       "affix": {
-        "rd_bolstered": "Укреплённые",
-        "rd_savage": "Свирепые",
-        "rd_swift": "Быстрые",
-        "rd_horde": "Орда",
-        "rd_tyrant": "Тиран",
-        "rd_relentless": "Неумолимые"
+        "rd_bolstered": "Bolstered",
+        "rd_savage": "Savage",
+        "rd_swift": "Swift",
+        "rd_horde": "Horde",
+        "rd_tyrant": "Tyrant",
+        "rd_relentless": "Relentless"
       },
       "candlesTipTitle": "Candles",
       "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
@@ -14931,6 +14931,10 @@ export const ru_RU: EnTranslations = {
         "normal": "Обычная",
         "heroic": "Героическая"
       },
+      "rank": "Ранг {rank}",
+      "rankLabel": "Ранг спуска",
+      "tierLabel": "Сложность",
+      "rankLine": "Ранг {rank}: здоровье и урон врагов {stats}, с начала пробуждено аффиксов: {affixes}, медь x{copper}. Проходится как {tier}.",
       "companion": {
         "pick": "Выберите спутника",
         "tessa": "Послушница Тесса",
@@ -14981,7 +14985,8 @@ export const ru_RU: EnTranslations = {
       "kill_boss": "Убейте: {boss}",
       "recover_artifact": "Вернуть погребальную книгу",
       "clear_room": "Зачистите комнату",
-      "shrine": "Преклоните колени у придорожного святилища, затем идите дальше"
+      "shrine": "Преклоните колени у придорожного святилища, затем идите дальше",
+      "rest": "Привал: преклоните колени у святилища, поторгуйте с интендантом Ваэленом, затем идите дальше"
     },
     "summary": {
       "title": "Вылазка завершена",
@@ -15002,6 +15007,8 @@ export const ru_RU: EnTranslations = {
         "combat": "Бой",
         "elite": "Элита",
         "shrine": "Святилище",
+        "boss": "Босс",
+        "rest": "Привал",
         "finale": "Финал"
       },
       "next": "Далее: {kind}",
@@ -15453,7 +15460,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
@@ -16074,7 +16081,13 @@ export const ru_RU: EnTranslations = {
       "cult_remnants": "Остатки культа",
       "high_water": "Высокая Вода",
       "lively_choir": "Оживлённый Хор",
-      "belligerent_dead": "Воинственные Мертвецы"
+      "belligerent_dead": "Воинственные Мертвецы",
+      "bolstered": "Укреплённые",
+      "savage": "Свирепые",
+      "swift": "Быстрые",
+      "horde": "Орда",
+      "tyrant": "Тиран",
+      "relentless": "Неумолимые"
     },
     "affixDesc": {
       "restless_graves": "Когда умирает обычный враг, через 3 секунды из земли выползает костеход реликвария.",
@@ -16082,7 +16095,13 @@ export const ru_RU: EnTranslations = {
       "candleblind": "Тьма скрывает вас: враги замечают вас лишь на 65% обычной дистанции.",
       "high_water": "Лужи Черноводья и метки Черноводья наносят на 35% больше урона.",
       "lively_choir": "Босс Утонувшей литании призывает на 2 рабов хора больше в каждой фазе канторов и при последнем ударе колокола.",
-      "belligerent_dead": "У могильно-иловых заслонов на 10% больше здоровья."
+      "belligerent_dead": "У могильно-иловых заслонов на 10% больше здоровья.",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "Часовенная свеча: вылазка безопаснее, но на одну Метку меньше при завершении."

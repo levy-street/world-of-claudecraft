@@ -1,9 +1,15 @@
+import {
+  DESCENT_RANK_TUNING,
+  DESCENT_RANKS,
+  descentRankTierToken,
+} from '../../../sim/content/delves/escalation';
 import { COMPANION_UPGRADE_COSTS, DELVES, ITEMS } from '../../../sim/data';
 import { dailyDelveBoardId } from '../../../sim/descent_daily';
 import { endlessDelveBoardId } from '../../../sim/endless_descent';
 import {
   DELVE_ENTRY_MODES,
   type DelveEntryMode,
+  type DescentRank,
   type ItemDef,
   type SimEvent,
 } from '../../../sim/types';
@@ -60,6 +66,8 @@ export interface DelveBoardControllerDeps {
 export class DelveBoardController {
   private openNpcId: number | null = null;
   private selectedTier: DelveTier = 'normal';
+  // A Descent's (and the Daily's) rank, D to S; kept across openings.
+  private selectedRank: DescentRank = 'C';
   // The run type the board enters as. Kept across openings, so a player who
   // prefers the classic run does not re-pick it every time.
   private selectedMode: DelveEntryMode = 'descent';
@@ -214,14 +222,40 @@ export class DelveBoardController {
         ` aria-label="${esc(t('delveUi.board.companion.upgradeAria', { name: companionName, rank: nextRankLabel, marks: costMarks }))}"` +
         `${affordable ? '' : ' disabled'}>${currencyIconHtml('delve_mark')}${esc(t('delveUi.board.companion.upgrade', { rank: nextRankLabel, marks: costMarks }))}</button>`;
     }
-    const tierRow = (['normal', 'heroic'] as const)
-      .map((tier) => {
-        const label = tier === 'heroic' ? heroicLabel : normalLabel;
-        const selected = this.selectedTier === tier ? ' selected' : '';
-        return `<button type="button" class="delve-tier-btn${selected}" data-tier-pick="${tier}" aria-pressed="${this.selectedTier === tier}">${esc(label)}</button>`;
-      })
-      .join('');
-    const tierLabel = this.selectedTier === 'heroic' ? heroicLabel : normalLabel;
+    // A Standard run picks Normal or Heroic; a Descent and the Daily pick a rank,
+    // D to S (A and S run on Heroic: its floors, level gate and rewards).
+    const ranked = this.selectedMode !== 'standard';
+    const rankTier = DESCENT_RANK_TUNING[this.selectedRank].tierId;
+    const tierRow = ranked
+      ? DESCENT_RANKS.map((rank) => {
+          const on = this.selectedRank === rank;
+          const label = t('delveUi.board.rank', { rank });
+          return `<button type="button" class="delve-tier-btn delve-rank-btn${on ? ' selected' : ''}" data-rank-pick="${rank}" aria-pressed="${on}" aria-label="${esc(label)}">${esc(rank)}</button>`;
+        }).join('')
+      : (['normal', 'heroic'] as const)
+          .map((tier) => {
+            const label = tier === 'heroic' ? heroicLabel : normalLabel;
+            const selected = this.selectedTier === tier ? ' selected' : '';
+            return `<button type="button" class="delve-tier-btn${selected}" data-tier-pick="${tier}" aria-pressed="${this.selectedTier === tier}">${esc(label)}</button>`;
+          })
+          .join('');
+    const tierLabel = ranked
+      ? t('delveUi.board.rank', { rank: this.selectedRank })
+      : this.selectedTier === 'heroic'
+        ? heroicLabel
+        : normalLabel;
+    const rankTune = DESCENT_RANK_TUNING[this.selectedRank];
+    const rankLine = ranked
+      ? `<div class="delve-rank-line quest-muted">${esc(
+          t('delveUi.board.rankLine', {
+            rank: this.selectedRank,
+            stats: `${rankTune.statPct >= 0 ? '+' : ''}${formatNumber(rankTune.statPct * 100, { maximumFractionDigits: 0 })}%`,
+            affixes: formatNumber(rankTune.startAffixes, { maximumFractionDigits: 0 }),
+            copper: formatNumber(rankTune.copperMult, { maximumFractionDigits: 1 }),
+            tier: rankTier === 'heroic' ? heroicLabel : normalLabel,
+          }),
+        )}</div>`
+      : '';
     // The run type: the classic fixed run, or the roguelike descent. Reuses the
     // tier row's toggle styling; a labelled group so a screen reader hears the pair.
     const modeLabel = (mode: DelveEntryMode): string =>
@@ -245,25 +279,26 @@ export class DelveBoardController {
     } else if (delveDef) {
       if (this.selectedMode === 'daily') {
         // The Daily: the day's shared seed, solo, and today's board for this delve and tier.
-        const board = dailyDelveBoardId(delveId, this.selectedTier);
+        const board = dailyDelveBoardId(delveId, this.selectedRank);
         summaryHtml =
           `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('hudChrome.descentDaily.delveTitle'))}</div>` +
           `<div class="quest-muted">${esc(t('hudChrome.descentDaily.summary'))}</div>` +
-          `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
+          `<div class="quest-muted">${esc(descentScheduleLine(delveDef, rankTier))}</div>` +
           `${descentDailyBoardHtml(this.daily.page(board, world.player.name), world.player.name)}</div>`;
       } else {
         summaryHtml =
           `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
-          `<div class="quest-muted">${esc(descentScheduleLine(delveDef, this.selectedTier))}</div>` +
+          `<div class="quest-muted">${esc(descentScheduleLine(delveDef, rankTier))}</div>` +
           `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div>` +
           `<div class="quest-muted">${esc(t('hudChrome.endless.summary'))}</div>` +
-          `${descentEndlessBoardHtml(this.endless.page(endlessDelveBoardId(delveId, this.selectedTier), world.player.name), world.player.name)}</div>`;
+          `${descentEndlessBoardHtml(this.endless.page(endlessDelveBoardId(delveId, this.selectedRank), world.player.name), world.player.name)}</div>`;
       }
     }
     return (
       `<div class="delve-board-greeting">${esc(t(delveId === 'drowned_litany' ? 'delveUi.npc.halvenMarsh.greeting' : 'delveUi.npc.halven.greeting', { playerName: world.player.name }))}</div>` +
       `<div class="delve-tier-row delve-mode-row" role="group" aria-label="${esc(t('delveUi.board.mode.label'))}">${modeRow}</div>` +
-      `<div class="delve-tier-row">${tierRow}</div>` +
+      `<div class="delve-tier-row${ranked ? ' delve-rank-row' : ''}" role="group" aria-label="${esc(t(ranked ? 'delveUi.board.rankLabel' : 'delveUi.board.tierLabel'))}">${tierRow}</div>` +
+      rankLine +
       summaryHtml +
       `<div class="delve-companion-row"><div class="delve-companion-label">${esc(t('delveUi.board.companion.pick'))}</div>` +
       `<div class="delve-companion-name">${esc(companionName)} <span class="quest-muted">(${esc(rankLabel)})</span></div>` +
@@ -367,6 +402,13 @@ export class DelveBoardController {
         this.render(true);
       });
     });
+    this.deps.element.querySelectorAll<HTMLElement>('[data-rank-pick]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const rank = DESCENT_RANKS.find((r) => r === button.dataset.rankPick);
+        if (rank) this.selectedRank = rank;
+        this.render(true);
+      });
+    });
     this.deps.element.querySelectorAll<HTMLElement>('[data-tier-pick]').forEach((button) => {
       button.addEventListener('click', () => {
         this.selectedTier = button.dataset.tierPick as DelveTier;
@@ -382,8 +424,11 @@ export class DelveBoardController {
         this.render(true);
       });
     this.deps.element.querySelector('[data-delve-enter]')?.addEventListener('click', () => {
-      const tierId = this.selectedTier;
-      this.deps.world().enterDelveWithMode(delveId, tierId, this.selectedMode);
+      // A ranked run sends its rank as the tier ("rank_S"); the sim runs it on the rank's tier.
+      const ranked = this.selectedMode !== 'standard';
+      const tierId = ranked ? DESCENT_RANK_TUNING[this.selectedRank].tierId : this.selectedTier;
+      const pick = ranked ? descentRankTierToken(this.selectedRank) : tierId;
+      this.deps.world().enterDelveWithMode(delveId, pick, this.selectedMode);
       this.deps.preloadInterior({ type: 'delveEntered', delveId, tierId });
       this.close();
     });

@@ -2285,12 +2285,12 @@ export const ko_KR: EnTranslations = {
       "votives": "밝힌 봉헌초: {count}",
       "affixes": "깨어남: {list}",
       "affix": {
-        "rd_bolstered": "강화",
-        "rd_savage": "흉포",
-        "rd_swift": "신속",
-        "rd_horde": "무리",
-        "rd_tyrant": "폭군",
-        "rd_relentless": "끈질김"
+        "rd_bolstered": "Bolstered",
+        "rd_savage": "Savage",
+        "rd_swift": "Swift",
+        "rd_horde": "Horde",
+        "rd_tyrant": "Tyrant",
+        "rd_relentless": "Relentless"
       },
       "candlesTipTitle": "Candles",
       "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
@@ -14931,6 +14931,10 @@ export const ko_KR: EnTranslations = {
         "normal": "일반",
         "heroic": "영웅"
       },
+      "rank": "{rank} 등급",
+      "rankLabel": "하강 등급",
+      "tierLabel": "난이도",
+      "rankLine": "{rank} 등급: 적 생명력과 피해 {stats}, 시작부터 깨어난 고난 요소 {affixes}개, 동화 {copper}배. {tier} 난이도로 진행됩니다.",
       "companion": {
         "pick": "동료 선택",
         "tessa": "수련사제 테사",
@@ -14981,7 +14985,8 @@ export const ko_KR: EnTranslations = {
       "kill_boss": "{boss} 처치",
       "recover_artifact": "매장 명부 회수",
       "clear_room": "방 정리",
-      "shrine": "길가 성소에 무릎 꿇은 뒤 계속 나아가세요"
+      "shrine": "길가 성소에 무릎 꿇은 뒤 계속 나아가세요",
+      "rest": "휴식: 성소에 무릎 꿇고 병참관 바엘렌과 거래한 뒤 계속 나아가세요"
     },
     "summary": {
       "title": "탐굴 완료",
@@ -15002,6 +15007,8 @@ export const ko_KR: EnTranslations = {
         "combat": "전투",
         "elite": "정예",
         "shrine": "성소",
+        "boss": "우두머리",
+        "rest": "휴식",
         "finale": "결전"
       },
       "next": "다음: {kind}",
@@ -15453,7 +15460,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
@@ -16074,7 +16081,13 @@ export const ko_KR: EnTranslations = {
       "cult_remnants": "교단의 잔당",
       "high_water": "불어난 물",
       "lively_choir": "활기찬 성가대",
-      "belligerent_dead": "호전적인 사자"
+      "belligerent_dead": "호전적인 사자",
+      "bolstered": "강화",
+      "savage": "흉포",
+      "swift": "신속",
+      "horde": "무리",
+      "tyrant": "폭군",
+      "relentless": "끈질김"
     },
     "affixDesc": {
       "restless_graves": "일반 적이 죽으면 3초 뒤 성유물함 해골보행자가 땅을 뚫고 기어 나온다.",
@@ -16082,7 +16095,13 @@ export const ko_KR: EnTranslations = {
       "candleblind": "어둠이 당신을 숨긴다: 적은 평소 거리의 65% 안에서만 당신을 알아챈다.",
       "high_water": "검은물 웅덩이와 검은물 낙인의 피해가 35% 증가한다.",
       "lively_choir": "익사한 연도 우두머리가 칸토르 단계마다, 그리고 마지막 종소리에 성가대 노예를 2명 더 부른다.",
-      "belligerent_dead": "무덤진흙 방벽의 생명력이 10% 증가한다."
+      "belligerent_dead": "무덤진흙 방벽의 생명력이 10% 증가한다.",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "예배당 촛불: 더 안전한 진행, 완료 시 탐굴 증표 1개 감소."

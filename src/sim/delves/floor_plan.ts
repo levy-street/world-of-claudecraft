@@ -30,6 +30,11 @@ export const DELVE_IMPLEMENTED_AFFIXES = new Set<string>([
   'belligerent_dead',
 ]);
 
+/** An affix a plan may draw: one with a sim hook above, or a descent stat affix. */
+export function isPlannableDelveAffix(id: string): boolean {
+  return DELVE_IMPLEMENTED_AFFIXES.has(id) || !!DELVE_AFFIXES[id]?.stats;
+}
+
 /** The schedule a tier runs (unknown tiers fall back to Normal's). */
 export function delveFloorSchedule(delve: DelveDef, tierId: string): DelveFloorKind[] {
   return delve.floorSchedule[tierId] ?? delve.floorSchedule.normal ?? ['finale'];
@@ -65,6 +70,8 @@ export function buildDelveFloorPlan(
   delve: DelveDef,
   tierId: string,
   seed: number,
+  /** A ranked descent drops the tier's level bonus: the rank's stats replace it. */
+  ranked = false,
 ): DelveFloorPlan[] {
   const schedule = delveFloorSchedule(delve, tierId);
   const tier = delve.tiers.find((t) => t.id === tierId) ?? delve.tiers[0];
@@ -93,7 +100,7 @@ export function buildDelveFloorPlan(
     const plan: DelveFloorPlan = {
       kind,
       moduleId,
-      levelBonus: delveFloorLevelBonus(tier.enemyLevelBonus, i),
+      levelBonus: delveFloorLevelBonus(ranked ? 0 : tier.enemyLevelBonus, i),
       scalePct: delveFloorScalePct(i),
     };
     if (kind === 'elite' && eliteMobId) plan.eliteMobId = eliteMobId;
@@ -131,11 +138,23 @@ export function buildStandardDelveFloorPlan(
  * first, then `affixesAfterElite` more that wake when the elite floor falls.
  * Drawn from the delve theme's implemented, non-blessing affixes only.
  */
-export function buildDelveAffixPlan(delve: DelveDef, tierId: string, seed: number): string[] {
+export function buildDelveAffixPlan(
+  delve: DelveDef,
+  tierId: string,
+  seed: number,
+  descent = true,
+  /** Affixes awake from the start (a ranked descent's); the tier's count otherwise. */
+  startAffixes?: number,
+): string[] {
   const tier = delve.tiers.find((t) => t.id === tierId) ?? delve.tiers[0];
-  const count = Math.max(0, tier.affixCount) + DESCENT_TUNING.affixesAfterElite;
+  const count = Math.max(0, startAffixes ?? tier.affixCount) + DESCENT_TUNING.affixesAfterElite;
+  // The stat affixes are a descent's alone: a Standard run keeps the classic pool.
   const pool = Object.values(DELVE_AFFIXES).filter(
-    (a) => !a.blessing && a.themes.includes(delve.theme) && DELVE_IMPLEMENTED_AFFIXES.has(a.id),
+    (a) =>
+      !a.blessing &&
+      (descent || !a.stats) &&
+      a.themes.includes(delve.theme) &&
+      isPlannableDelveAffix(a.id),
   );
   if (!pool.length || count <= 0) return [];
   const rng = new Rng(seed ^ AFFIX_SALT);
@@ -150,13 +169,52 @@ export function delveActiveAffixCount(
   tierId: string,
   floors: readonly DelveFloorPlan[],
   floorsCleared: number,
+  startAffixes?: number,
 ): number {
   const tier = delve.tiers.find((t) => t.id === tierId) ?? delve.tiers[0];
-  let n = Math.max(0, tier.affixCount);
+  let n = Math.max(0, startAffixes ?? tier.affixCount);
   for (let i = 0; i < Math.min(floorsCleared, floors.length); i++) {
     if (floors[i].kind === 'elite') n += DESCENT_TUNING.affixesAfterElite;
   }
   return n;
+}
+
+/** The descent depth of a floor (1-based): rest floors do not count. */
+export function delveDepthAt(floors: readonly DelveFloorPlan[], floorIndex: number): number {
+  let depth = 0;
+  for (let i = 0; i <= floorIndex && i < floors.length; i++) {
+    if (floors[i].kind !== 'rest') depth += 1;
+  }
+  return Math.max(1, depth);
+}
+
+/** Stamp the awake stat affixes on a freshly created descent mob (before addEntity). */
+export function applyDelveStatAffixes(
+  mob: Entity,
+  affixIds: readonly string[],
+  isBossOrElite: boolean,
+): void {
+  for (const id of affixIds) {
+    const st = DELVE_AFFIXES[id]?.stats;
+    if (!st) continue;
+    if (st.targets === 'trash' && isBossOrElite) continue;
+    if (st.targets === 'boss' && !isBossOrElite) continue;
+    if (st.healthMult && st.healthMult !== 1) {
+      mob.maxHp = Math.max(1, Math.round(mob.maxHp * st.healthMult));
+      mob.hp = mob.maxHp;
+    }
+    if (st.damageMult && st.damageMult !== 1 && mob.weapon) {
+      mob.weapon = {
+        ...mob.weapon,
+        min: Math.max(1, Math.round(mob.weapon.min * st.damageMult)),
+        max: Math.max(1, Math.round(mob.weapon.max * st.damageMult)),
+      };
+    }
+    if (st.moveSpeedMult && st.moveSpeedMult !== 1) mob.moveSpeed *= st.moveSpeedMult;
+    if (st.mechanicDamageMult && st.mechanicDamageMult !== 1) {
+      mob.mechanicDamageMult = (mob.mechanicDamageMult ?? 1) * st.mechanicDamageMult;
+    }
+  }
 }
 
 /** Apply a floor's depth scaling to a freshly created mob (health and weapon). */

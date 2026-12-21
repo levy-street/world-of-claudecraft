@@ -1778,6 +1778,7 @@ export function handleDeath(
       run &&
       template &&
       DELVES[run.delveId]?.bosses.includes(template.id) &&
+      run.floors[run.floorIndex]?.kind !== 'boss' &&
       !run.completed &&
       !run.objective.complete
     ) {

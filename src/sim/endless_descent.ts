@@ -15,13 +15,14 @@
 // Host-agnostic: no DOM; the server keeps the board (server/descent_daily_board.ts).
 
 import type { DescentEndlessBoardPage, DescentEndlessEntry } from '../world_api/dungeons';
+import { DESCENT_RANK_TUNING, DESCENT_RANKS } from './content/delves/escalation';
 import { DELVES } from './data';
 import { votiveRuntime } from './delves/votive_core';
 import { DESCENT_DAILY_RIFT_TIERS } from './descent_daily';
 import { ENDLESS_SEED_FLAG } from './rift/vault_seed';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import type { DelveBoonState, Entity, RiftTier } from './types';
+import type { DelveBoonState, DescentRank, Entity, RiftTier } from './types';
 
 export const ENDLESS_TUNING = {
   healthPerFloor: 0.06,
@@ -42,7 +43,8 @@ export const DESCENT_COPPER_MULT = 15;
 export const DESCENT_COPPER_MULT_BY_TIER: Readonly<Record<string, number>> = { normal: 7.5 };
 
 /** The descent copper multiplier for a delve tier id (a rift passes none). */
-export function descentTierCopperMult(tierId?: string): number {
+export function descentTierCopperMult(tierId?: string, rank?: DescentRank | null): number {
+  if (rank) return DESCENT_RANK_TUNING[rank].copperMult;
   return (tierId && DESCENT_COPPER_MULT_BY_TIER[tierId]) || DESCENT_COPPER_MULT;
 }
 
@@ -55,8 +57,9 @@ export function endlessCopperMult(endlessFloor: number | null | undefined): numb
 export function descentCopperMult(
   endlessFloor: number | null | undefined,
   tierId?: string,
+  rank?: DescentRank | null,
 ): number {
-  return descentTierCopperMult(tierId) * endlessCopperMult(endlessFloor);
+  return descentTierCopperMult(tierId, rank) * endlessCopperMult(endlessFloor);
 }
 
 export function endlessLevelBonus(endlessFloor: number): number {
@@ -140,7 +143,11 @@ export function parseEndlessBoard(id: string): string | null {
   if (typeof id !== 'string' || id.length > 96) return null;
   const parts = id.split(':');
   if (parts[0] === 'endless_delve' && parts.length === 3) {
-    return DELVES[parts[1]]?.tiers.some((t) => t.id === parts[2]) ? id : null;
+    const delve = DELVES[parts[1]];
+    if (!delve) return null;
+    const known =
+      delve.tiers.some((t) => t.id === parts[2]) || DESCENT_RANKS.includes(parts[2] as DescentRank);
+    return known ? id : null;
   }
   if (parts[0] === 'endless_rift' && parts.length === 2) {
     return DESCENT_DAILY_RIFT_TIERS.some((t) => t === parts[1]) ? id : null;

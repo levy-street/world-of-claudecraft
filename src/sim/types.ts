@@ -13730,7 +13730,12 @@ export interface DelveModuleDef {
 // fight, a quiet shrine, or the delve's finale boss.
 // ---------------------------------------------------------------------------
 
-export type DelveFloorKind = 'combat' | 'elite' | 'shrine' | 'finale';
+/** A descent's rank at the delve board, easiest to hardest. */
+export type DescentRank = 'D' | 'C' | 'B' | 'A' | 'S';
+/** A descent floor: a fight, an elite, a shrine, a boss (every
+ * DESCENT_TUNING.bossEvery floors of depth), a rest floor (after every
+ * restEvery; not counted as depth) or the delve's finale. */
+export type DelveFloorKind = 'combat' | 'elite' | 'shrine' | 'boss' | 'rest' | 'finale';
 /** How a delve run is played, chosen at the board: the classic fixed run of the
  * delve's rooms and finale (`standard`), or the roguelike descent (`descent`,
  * docs/prd/delves-roguelike.md). */
@@ -13954,6 +13959,10 @@ export interface DelveRun {
   affixes: string[];
   /** Every affix this run will reveal, rolled once at claim from the run seed. */
   affixPlan: string[];
+  /** A descent's chosen rank, D (easiest) to S (content/delves/escalation.ts
+   * DESCENT_RANK_TUNING); null on a Standard run. tierId keeps the rank's base
+   * tier (A and S are Heroic) for deeds, rewards and the level gate. */
+  rank?: DescentRank | null;
   /** The PHYSICAL bay chain: the module standing in each of the slot's two bays.
    * The current floor's module is at moduleIndex; the other bay is pre-staged with
    * the next floor's module so its interior is built before the party arrives. */
@@ -14046,6 +14055,16 @@ export interface DelveAffixDef {
   name: string;
   themes: DelveTheme[];
   blessing?: boolean;
+  /** A descent-only stat affix: multipliers stamped on each matching mob as its
+   * floor spawns (delves/floor_plan.ts applyDelveStatAffixes). 'boss' means
+   * bosses and elites, 'trash' everything else. */
+  stats?: {
+    targets: 'all' | 'trash' | 'boss';
+    healthMult?: number;
+    damageMult?: number;
+    moveSpeedMult?: number;
+    mechanicDamageMult?: number;
+  };
 }
 
 export interface DelveObjectState {

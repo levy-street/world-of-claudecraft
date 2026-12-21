@@ -7,6 +7,7 @@ import type {
   DelveRunMode,
   DelveVotiveOffer,
   DelveVow,
+  DescentRank,
   RiteIntensity,
 } from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
@@ -43,6 +44,8 @@ export interface DelveRunInfo {
   // ---- the roguelike descent (docs/prd/delves-roguelike.md) ----
   /** Standard (the classic fixed run) or the descent, as the run was claimed. */
   mode: DelveRunMode;
+  /** A descent's rank, D to S (null on a Standard run). */
+  rank?: DescentRank | null;
   /** The floor the party is on (0-based) and the descent's length. */
   floorIndex: number;
   floorCount: number;

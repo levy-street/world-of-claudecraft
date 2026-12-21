@@ -6960,6 +6960,11 @@
     border-radius: 2px;
     border-color: var(--color-xp);
   }
+  #delve-tracker .dt-pip.kind-boss {
+    border-radius: 2px;
+    border-width: 2px;
+    border-color: var(--color-hostile);
+  }
   /* Floor state reads by fill alone, which forced colors flatten: give the
      current floor a system-colour ring and the cleared ones a solid fill. */
   @media (forced-colors: active) {

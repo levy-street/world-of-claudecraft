@@ -28,6 +28,12 @@ const DELVE_AFFIX_COLORS: Record<string, string> = {
   high_water: 'var(--color-delve-affix-high-water)',
   lively_choir: 'var(--color-delve-affix-lively-choir)',
   belligerent_dead: 'var(--color-delve-affix-belligerent-dead)',
+  bolstered: 'var(--color-delve-affix-bolstered)',
+  savage: 'var(--color-delve-affix-savage)',
+  swift: 'var(--color-delve-affix-swift)',
+  horde: 'var(--color-delve-affix-horde)',
+  tyrant: 'var(--color-delve-affix-tyrant)',
+  relentless: 'var(--color-delve-affix-relentless)',
 };
 
 /** The IWorld slice the tracker reads (and Abandon writes). */
@@ -125,8 +131,11 @@ export class DelveTrackerController {
     element.style.display = 'block';
 
     const delveName = this.deps.delveName(run.delveId);
-    const tierLabel =
-      run.tierId === 'heroic' ? t('delveUi.board.tier.heroic') : t('delveUi.board.tier.normal');
+    const tierLabel = run.rank
+      ? t('delveUi.board.rank', { rank: run.rank })
+      : run.tierId === 'heroic'
+        ? t('delveUi.board.tier.heroic')
+        : t('delveUi.board.tier.normal');
     const moduleId = run.modules[run.moduleIndex];
     const moduleName = moduleId ? t(`delveUi.moduleName.${moduleId}` as TranslationKey) : '';
     const descent = descentTrackerView(run, (id) => world.entities.get(id)?.name ?? '?');
@@ -316,7 +325,13 @@ export class DelveTrackerController {
 
   private objectiveLine(run: NonNullable<IWorld['delveRun']>): string {
     const isFinale = run.floorIndex >= run.floorCount - 1;
-    if (run.floorKinds[run.floorIndex] === 'shrine') return t('delveUi.objective.shrine');
+    const kind = run.floorKinds[run.floorIndex];
+    if (kind === 'shrine') return t('delveUi.objective.shrine');
+    if (kind === 'rest') return t('delveUi.objective.rest');
+    if (kind === 'boss') {
+      const bossId = DELVES[run.delveId]?.bosses[0] ?? 'deacon_varric';
+      return t('delveUi.objective.kill_boss', { boss: this.deps.mobName(bossId) });
+    }
     if (!isFinale) return t('delveUi.objective.clear_room');
     if (run.objective.kind === 'kill_boss') {
       const bossId = DELVES[run.delveId]?.bosses[0] ?? 'deacon_varric';

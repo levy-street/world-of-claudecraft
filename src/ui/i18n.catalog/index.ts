@@ -1598,6 +1598,15 @@ export const en = {
         normal: 'Normal',
         heroic: 'Heroic',
       },
+      // A Descent's rank, D (easiest) to S: {rank} is the letter.
+      rank: 'Rank {rank}',
+      rankLabel: 'Descent rank',
+      tierLabel: 'Difficulty',
+      // {stats} is the enemy health and damage change ("+40%"), {affixes} the affixes
+      // awake from the first floor, {copper} the descent copper multiplier, {tier}
+      // the tier the rank plays on (Normal or Heroic: its floors, level gate and rewards).
+      rankLine:
+        'Rank {rank}: enemies {stats} health and damage, {affixes} affixes awake from the start, {copper}x copper. Plays as {tier}.',
       companion: {
         pick: 'Choose a companion',
         tessa: 'Acolyte Tessa',
@@ -1654,6 +1663,8 @@ export const en = {
       recover_artifact: 'Recover the burial ledger',
       clear_room: 'Clear the room',
       shrine: 'Kneel at the Wayside Shrine, then go on',
+      // A rest floor: the shrine, a vendor who buys and repairs, and a free Candle.
+      rest: 'Rest: kneel at the shrine, trade with Quartermaster Vaelen, then go on',
     },
     summary: {
       title: 'Delve Complete',
@@ -1678,6 +1689,8 @@ export const en = {
         combat: 'Fight',
         elite: 'Elite',
         shrine: 'Shrine',
+        boss: 'Boss',
+        rest: 'Rest',
         finale: 'Finale',
       },
       next: 'Next: {kind}',
@@ -2155,7 +2168,7 @@ export const en = {
         },
         vot_crown_of_cinders: {
           name: 'Crown of Cinders',
-          desc: 'Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it.',
+          desc: 'Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it.',
         },
         vot_lantern_strike: {
           name: 'Lantern Strike',
@@ -2789,6 +2802,12 @@ export const en = {
       high_water: 'High Water',
       lively_choir: 'Lively Choir',
       belligerent_dead: 'Belligerent Dead',
+      bolstered: 'Bolstered',
+      savage: 'Savage',
+      swift: 'Swift',
+      horde: 'Horde',
+      tyrant: 'Tyrant',
+      relentless: 'Relentless',
     },
     affixDesc: {
       restless_graves:
@@ -2800,6 +2819,12 @@ export const en = {
       lively_choir:
         'The Drowned Litany boss calls 2 extra Choir Thralls at each Cantor phase and at the final bell.',
       belligerent_dead: 'Grave-silt Bulwarks have 10% more health.',
+      bolstered: 'Enemies have 20% more health.',
+      savage: 'Enemies hit 15% harder.',
+      swift: 'Enemies move 15% faster.',
+      horde: 'Ordinary enemies have 15% more health and hit 10% harder.',
+      tyrant: 'Bosses and elites have 25% more health and their mechanics hit 15% harder.',
+      relentless: 'Bosses and elites hit 15% harder and move 10% faster.',
     },
     blessing: {
       chapel_candle: 'Chapel Candle: safer run, one fewer Mark on completion.',

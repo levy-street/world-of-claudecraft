@@ -14931,6 +14931,10 @@ export const da_DK: EnTranslations = {
         "normal": "Normal",
         "heroic": "Heroisk"
       },
+      "rank": "Rank {rank}",
+      "rankLabel": "Descent rank",
+      "tierLabel": "Difficulty",
+      "rankLine": "Rank {rank}: enemies {stats} health and damage, {affixes} affixes awake from the start, {copper}x copper. Plays as {tier}.",
       "companion": {
         "pick": "Vælg en ledsager",
         "tessa": "Akolyt Tessa",
@@ -14981,7 +14985,8 @@ export const da_DK: EnTranslations = {
       "kill_boss": "Dræb {boss}",
       "recover_artifact": "Genfind gravprotokollen",
       "clear_room": "Ryd rummet",
-      "shrine": "Kneel at the Wayside Shrine, then go on"
+      "shrine": "Kneel at the Wayside Shrine, then go on",
+      "rest": "Rest: kneel at the shrine, trade with Quartermaster Vaelen, then go on"
     },
     "summary": {
       "title": "Delve Gennemført",
@@ -15002,6 +15007,8 @@ export const da_DK: EnTranslations = {
         "combat": "Fight",
         "elite": "Elite",
         "shrine": "Shrine",
+        "boss": "Boss",
+        "rest": "Rest",
         "finale": "Finale"
       },
       "next": "Next: {kind}",
@@ -15453,7 +15460,7 @@ export const da_DK: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
@@ -16074,7 +16081,13 @@ export const da_DK: EnTranslations = {
       "cult_remnants": "Kultrester",
       "high_water": "Højvande",
       "lively_choir": "Livligt Kor",
-      "belligerent_dead": "Stridslystne Døde"
+      "belligerent_dead": "Stridslystne Døde",
+      "bolstered": "Bolstered",
+      "savage": "Savage",
+      "swift": "Swift",
+      "horde": "Horde",
+      "tyrant": "Tyrant",
+      "relentless": "Relentless"
     },
     "affixDesc": {
       "restless_graves": "When an ordinary enemy dies, a Reliquary Bonewalker claws out of the ground 3 seconds later.",
@@ -16082,7 +16095,13 @@ export const da_DK: EnTranslations = {
       "candleblind": "The dark hides you: enemies notice you only within 65% of their usual range.",
       "high_water": "Blackwater pools and the Blackwater marks hit 35% harder.",
       "lively_choir": "The Drowned Litany boss calls 2 extra Choir Thralls at each Cantor phase and at the final bell.",
-      "belligerent_dead": "Grave-silt Bulwarks have 10% more health."
+      "belligerent_dead": "Grave-silt Bulwarks have 10% more health.",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "Kapellys: en sikrere tur, ét Mærke mindre ved fuldførelse."

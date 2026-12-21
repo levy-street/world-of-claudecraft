@@ -424,7 +424,9 @@ export function descentTrackerView(
     floorLine:
       endless !== null
         ? t('delveUi.descent.endlessFloorLine', {
-            floor: num(run.floorIndex + 1),
+            floor: num(
+              run.floorKinds.slice(0, run.floorIndex + 1).filter((k) => k !== 'rest').length,
+            ),
             kind: floorKindLabel(kind),
           })
         : t('delveUi.descent.floorLine', {
@@ -600,7 +602,7 @@ export interface DescentEventNames {
 export function descentEventLine(ev: SimEvent, names: DescentEventNames): DescentEventLine | null {
   switch (ev.type) {
     case 'delveFloorCleared': {
-      if (ev.floorKind === 'shrine') return null;
+      if (ev.floorKind === 'shrine' || ev.floorKind === 'rest') return null;
       const vars = {
         current: num(ev.floorIndex + 1),
         xp: num(ev.xp),

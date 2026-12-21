@@ -15,10 +15,11 @@
 //
 // src/sim-pure: no DOM/Three, no Math.random/Date.now.
 
-import { DELVES } from '../data';
+import { DESCENT_RANK_TUNING } from '../content/delves/escalation';
+import { DELVES, MOBS } from '../data';
 import { applyEndlessScaling, descentCopperMult } from '../endless_descent';
 import { type DelveFloorPlan, type DelveRun, type Entity, MAX_LEVEL } from '../types';
-import { applyDelveFloorScaling } from './floor_plan';
+import { applyDelveFloorScaling, applyDelveStatAffixes, delveDepthAt } from './floor_plan';
 
 export const DESCENT_LEVEL_STEP = {
   /** Health and damage one former enemy level is worth (one level is ~4.7%). */
@@ -52,6 +53,22 @@ export function applyDescentLevelSteps(mob: Entity, steps: number): void {
   mob.mechanicDamageMult = (mob.mechanicDamageMult ?? 1) * mult;
 }
 
+/** A descent rank's health and damage (negative: a D rank is weaker). */
+export function applyDescentRankStats(mob: Entity, pct: number): void {
+  if (pct === 0) return;
+  const mult = Math.max(0.1, 1 + pct);
+  mob.maxHp = Math.max(1, Math.round(mob.maxHp * mult));
+  mob.hp = mob.maxHp;
+  if (mob.weapon) {
+    mob.weapon = {
+      ...mob.weapon,
+      min: Math.max(1, Math.round(mob.weapon.min * mult)),
+      max: Math.max(1, Math.round(mob.weapon.max * mult)),
+    };
+  }
+  mob.mechanicDamageMult = (mob.mechanicDamageMult ?? 1) * mult;
+}
+
 /** The level steps of the floor the run is on (tier, depth and Endless). */
 export function descentLevelSteps(run: DelveRun, floor: DelveFloorPlan | null): number {
   if (floor) return floor.levelBonus;
@@ -66,8 +83,11 @@ export function descentLevelSteps(run: DelveRun, floor: DelveFloorPlan | null): 
 export function stageDescentMob(mob: Entity, run: DelveRun, floor: DelveFloorPlan | null): void {
   if (!isDescentRun(run)) return;
   applyDescentLevelSteps(mob, descentLevelSteps(run, floor));
+  if (run.rank) applyDescentRankStats(mob, DESCENT_RANK_TUNING[run.rank].statPct);
   applyDelveFloorScaling(mob, floor?.scalePct ?? 0);
   if (floor?.endless) applyEndlessScaling(mob, floor.endless);
-  mob.copperMult = descentCopperMult(floor?.endless, run.tierId);
-  mob.descentFloor = run.floorIndex + 1;
+  const tmpl = MOBS[mob.templateId];
+  applyDelveStatAffixes(mob, run.affixes, !!(tmpl?.elite || tmpl?.boss));
+  mob.copperMult = descentCopperMult(floor?.endless, run.tierId, run.rank);
+  mob.descentFloor = delveDepthAt(run.floors, run.floorIndex);
 }

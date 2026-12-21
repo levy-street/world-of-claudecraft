@@ -2285,12 +2285,12 @@ export const zh_CN: EnTranslations = {
       "votives": "已点燃许愿烛：{count}",
       "affixes": "已苏醒：{list}",
       "affix": {
-        "rd_bolstered": "强韧",
-        "rd_savage": "凶猛",
-        "rd_swift": "迅捷",
-        "rd_horde": "成群",
-        "rd_tyrant": "暴君",
-        "rd_relentless": "无情"
+        "rd_bolstered": "Bolstered",
+        "rd_savage": "Savage",
+        "rd_swift": "Swift",
+        "rd_horde": "Horde",
+        "rd_tyrant": "Tyrant",
+        "rd_relentless": "Relentless"
       },
       "candlesTipTitle": "Candles",
       "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
@@ -14931,6 +14931,10 @@ export const zh_CN: EnTranslations = {
         "normal": "普通",
         "heroic": "英雄"
       },
+      "rank": "{rank} 级",
+      "rankLabel": "深入等级",
+      "tierLabel": "难度",
+      "rankLine": "{rank} 级：敌人生命和伤害 {stats}，开局觉醒 {affixes} 个词缀，铜币 {copper} 倍。按{tier}难度进行。",
       "companion": {
         "pick": "选择一名同伴",
         "tessa": "侍僧泰莎",
@@ -14981,7 +14985,8 @@ export const zh_CN: EnTranslations = {
       "kill_boss": "击杀{boss}",
       "recover_artifact": "找回葬礼名册",
       "clear_room": "清空房间",
-      "shrine": "在路旁神龛前跪拜，然后继续前进"
+      "shrine": "在路旁神龛前跪拜，然后继续前进",
+      "rest": "休整：在神龛前跪拜，与军需官维伦交易，然后继续前进"
     },
     "summary": {
       "title": "探秘完成",
@@ -15002,6 +15007,8 @@ export const zh_CN: EnTranslations = {
         "combat": "战斗",
         "elite": "精英",
         "shrine": "神龛",
+        "boss": "首领",
+        "rest": "休整",
         "finale": "终局"
       },
       "next": "下一层：{kind}",
@@ -15453,7 +15460,7 @@ export const zh_CN: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
@@ -16074,7 +16081,13 @@ export const zh_CN: EnTranslations = {
       "cult_remnants": "教派残党",
       "high_water": "水位高涨",
       "lively_choir": "活跃唱诗队",
-      "belligerent_dead": "好战亡者"
+      "belligerent_dead": "好战亡者",
+      "bolstered": "强韧",
+      "savage": "凶猛",
+      "swift": "迅捷",
+      "horde": "成群",
+      "tyrant": "暴君",
+      "relentless": "无情"
     },
     "affixDesc": {
       "restless_graves": "普通敌人死亡后，3秒后会有一具圣骨堂骨行者从地下爬出。",
@@ -16082,7 +16095,13 @@ export const zh_CN: EnTranslations = {
       "candleblind": "黑暗掩护着你：敌人只能在其正常距离的65%内发现你。",
       "high_water": "黑水池与黑水印记造成的伤害提高35%。",
       "lively_choir": "溺亡祷文首领在每个领唱阶段和最后的钟声时额外召唤2名唱诗班奴仆。",
-      "belligerent_dead": "墓泥壁垒的生命值提高10%。"
+      "belligerent_dead": "墓泥壁垒的生命值提高10%。",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "礼拜堂烛火：旅程更安全，但通关时少得一枚印记。"

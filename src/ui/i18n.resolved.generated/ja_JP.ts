@@ -2285,12 +2285,12 @@ export const ja_JP: EnTranslations = {
       "votives": "灯した奉灯：{count}",
       "affixes": "覚醒中：{list}",
       "affix": {
-        "rd_bolstered": "強靭",
-        "rd_savage": "獰猛",
-        "rd_swift": "俊敏",
-        "rd_horde": "大群",
-        "rd_tyrant": "暴君",
-        "rd_relentless": "執拗"
+        "rd_bolstered": "Bolstered",
+        "rd_savage": "Savage",
+        "rd_swift": "Swift",
+        "rd_horde": "Horde",
+        "rd_tyrant": "Tyrant",
+        "rd_relentless": "Relentless"
       },
       "candlesTipTitle": "Candles",
       "candlesTip": "Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.",
@@ -14931,6 +14931,10 @@ export const ja_JP: EnTranslations = {
         "normal": "ノーマル",
         "heroic": "ヒロイック"
       },
+      "rank": "ランク{rank}",
+      "rankLabel": "ディセントのランク",
+      "tierLabel": "難易度",
+      "rankLine": "ランク{rank}：敵の体力とダメージ {stats}、開始時に目覚めるアフィックス {affixes} 個、銅貨 {copper} 倍。{tier}として進行します。",
       "companion": {
         "pick": "仲間を選ぶ",
         "tessa": "侍祭テッサ",
@@ -14981,7 +14985,8 @@ export const ja_JP: EnTranslations = {
       "kill_boss": "{boss}を討て",
       "recover_artifact": "埋葬台帳を取り戻せ",
       "clear_room": "部屋を制圧せよ",
-      "shrine": "路傍の祠に跪き、先へ進め"
+      "shrine": "路傍の祠に跪き、先へ進め",
+      "rest": "休息：祠に跪き、需品係ヴェイレンと取引してから先へ進め"
     },
     "summary": {
       "title": "デルヴ踏破",
@@ -15002,6 +15007,8 @@ export const ja_JP: EnTranslations = {
         "combat": "戦闘",
         "elite": "精鋭",
         "shrine": "祠",
+        "boss": "ボス",
+        "rest": "休息",
         "finale": "終幕"
       },
       "next": "次：{kind}",
@@ -15453,7 +15460,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
@@ -16074,7 +16081,13 @@ export const ja_JP: EnTranslations = {
       "cult_remnants": "カルトの残党",
       "high_water": "増水",
       "lively_choir": "活発な聖歌隊",
-      "belligerent_dead": "好戦的な死者"
+      "belligerent_dead": "好戦的な死者",
+      "bolstered": "強靭",
+      "savage": "獰猛",
+      "swift": "俊敏",
+      "horde": "大群",
+      "tyrant": "暴君",
+      "relentless": "執拗"
     },
     "affixDesc": {
       "restless_graves": "通常の敵が倒れると、3秒後に聖骨堂の骨歩きが地面から這い出てくる。",
@@ -16082,7 +16095,13 @@ export const ja_JP: EnTranslations = {
       "candleblind": "闇が身を隠す: 敵は通常の65%の距離まで近づかないと気づかない。",
       "high_water": "黒水の淵と黒水の刻印のダメージが35%増加する。",
       "lively_choir": "溺れた連祷のボスが、各カントルの段階と最後の鐘で聖歌隊の隷属者を2体多く呼ぶ。",
-      "belligerent_dead": "墓泥の防壁の体力が10%増加する。"
+      "belligerent_dead": "墓泥の防壁の体力が10%増加する。",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "礼拝堂の蝋燭。より安全な攻略になるが、踏破時の刻印が1つ減る。"

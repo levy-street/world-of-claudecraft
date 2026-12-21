@@ -12,10 +12,11 @@
 // best (PlayerMeta.descentDailyBests).
 
 import type { DescentDailyBoardPage, DescentDailyEntry } from '../world_api/dungeons';
+import { DESCENT_RANKS } from './content/delves/escalation';
 import { DELVES } from './data';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import type { RiftTier } from './types';
+import type { DescentRank, RiftTier } from './types';
 
 export const DESCENT_DAILY_RIFT_TIERS: readonly RiftTier[] = ['C', 'B', 'A', 'S'];
 /** Seconds past this all read the same (a run left open for a day). */
@@ -49,7 +50,10 @@ export function parseDescentDailyBoard(id: string): DescentDailyBoard | null {
   const parts = id.split(':');
   if (parts[0] === 'daily_delve' && parts.length === 3) {
     const delve = DELVES[parts[1]];
-    if (!delve?.tiers.some((t) => t.id === parts[2])) return null;
+    const known =
+      delve?.tiers.some((t) => t.id === parts[2]) ||
+      DESCENT_RANKS.includes(parts[2] as DescentRank);
+    if (!delve || !known) return null;
     return { kind: 'delve', id, delveId: parts[1], tierId: parts[2] };
   }
   if (parts[0] === 'daily_rift' && parts.length === 2) {

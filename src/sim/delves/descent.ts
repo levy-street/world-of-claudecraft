@@ -11,7 +11,11 @@
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
 import type { DelveRunInfo } from '../../world_api';
-import { DESCENT_TUNING, STANDARD_DELVE_CANDLES } from '../content/delves/escalation';
+import {
+  DESCENT_RANK_TUNING,
+  DESCENT_TUNING,
+  STANDARD_DELVE_CANDLES,
+} from '../content/delves/escalation';
 import {
   DELVE_OMENS,
   DELVE_RESONANCES,
@@ -51,7 +55,7 @@ import {
   descentLevelSteps,
   isDescentRun,
 } from './descent_mob';
-import { delveActiveAffixCount } from './floor_plan';
+import { delveActiveAffixCount, delveDepthAt } from './floor_plan';
 import {
   bestTier,
   boonsTouchMods,
@@ -702,7 +706,9 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
   if (!floor || floor.kind === 'finale' || run.mode === 'standard') return;
   const delve = DELVES[run.delveId];
   const tier = delve.tiers.find((t) => t.id === run.tierId) ?? delve.tiers[0];
-  const fight = floor.kind === 'combat' || floor.kind === 'elite';
+  const fight = floor.kind === 'combat' || floor.kind === 'elite' || floor.kind === 'boss';
+  const bigFloor = floor.kind === 'elite' || floor.kind === 'boss';
+  const depth = delveDepthAt(run.floors, run.floorIndex);
   const copperMin = tier.copperMin ?? delve.baseRewards.copperMin;
   const copperMax = tier.copperMax ?? delve.baseRewards.copperMax;
   const doubled = run.delveId === 'drowned_litany' ? 2 : 1;
@@ -711,7 +717,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     const e = ctx.entities.get(pid);
     if (!meta || !e) continue;
     const before = delveUnlocksForMeta(meta);
-    meta.delveDeepest = Math.max(meta.delveDeepest, run.floorIndex + 1);
+    meta.delveDeepest = Math.max(meta.delveDeepest, depth);
     // Everyone the run holds shares the floor (copper, elite Marks, depth); XP
     // follows the classic kill-credit rule and skips a member who is dead.
     let xp = 0;
@@ -719,7 +725,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     let eliteMarks = 0;
     const boons = run.boons[pid];
     const fxr = boons
-      ? onVotiveFloorCleared(ctx, e, boons, fight, floor.kind === 'elite')
+      ? onVotiveFloorCleared(ctx, e, boons, fight, bigFloor)
       : { xpMult: 1, copperMult: 1, extraEliteMarks: 0, candles: 0 };
     if (fxr.candles > 0) grantCandles(run, pid, fxr.candles);
     if (boons) refreshDelveStats(ctx, meta);
@@ -736,12 +742,12 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
         rng.int(copperMin, copperMax) *
           DESCENT_TUNING.floorCopperPct *
           fxr.copperMult *
-          descentCopperMult(floor.endless, run.tierId),
+          descentCopperMult(floor.endless, run.tierId, run.rank),
       );
       if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
       meta.copper += copper;
       restorePct(e, pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0));
-      if (floor.kind === 'elite') {
+      if (bigFloor) {
         eliteMarks = (DESCENT_TUNING.eliteMarks[run.tierId] ?? 1) * doubled + fxr.extraEliteMarks;
         run.eliteMarks[pid] = (run.eliteMarks[pid] ?? 0) + eliteMarks;
         if (floor.eliteMobId) deedsMod.onDescentEliteClearedForDeeds(ctx, meta, floor.eliteMobId);
@@ -750,17 +756,22 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     ctx.emit({
       type: 'delveFloorCleared',
       delveId: run.delveId,
-      floorIndex: run.floorIndex,
+      // The depth, not the plan index: rest floors are not counted.
+      floorIndex: depth - 1,
       floorKind: floor.kind,
       xp,
       copper,
       eliteMarks,
       pid,
     });
-    if (fight) queueVotiveOffer(ctx, run, pid, run.floorIndex);
+    // A boss floor's offer always holds VOTIVE_RARITY.bossSCards S cards.
+    if (fight) {
+      const sCards = floor.kind === 'boss' ? VOTIVE_RARITY.bossSCards : 0;
+      queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, sCards);
+    }
     // Endless: the last floor completed goes to the delve and tier's Endless board.
     if (floor.endless && run.endless) {
-      const board = endlessDelveBoardId(run.delveId, run.tierId);
+      const board = endlessDelveBoardId(run.delveId, run.rank ?? run.tierId);
       recordDescentEndless(ctx, meta, board, run.endless.startDepth + floor.endless);
     }
     announceNewUnlocks(ctx, meta, before);
@@ -770,7 +781,13 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
 
 /** Bring the active affixes up to what the plan allows after `floorsCleared`. */
 export function wakeDelveAffixes(ctx: SimContext, run: DelveRun, floorsCleared: number): void {
-  const want = delveActiveAffixCount(DELVES[run.delveId], run.tierId, run.floors, floorsCleared);
+  const want = delveActiveAffixCount(
+    DELVES[run.delveId],
+    run.tierId,
+    run.floors,
+    floorsCleared,
+    run.rank ? DESCENT_RANK_TUNING[run.rank].startAffixes : undefined,
+  );
   while (run.affixes.length < Math.min(want, run.affixPlan.length)) {
     const affixId = run.affixPlan[run.affixes.length];
     run.affixes.push(affixId);
@@ -788,10 +805,19 @@ export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
     const e = ctx.entities.get(Number(pid));
     if (e) onVotiveFloorEntered(ctx, e, b);
   }
+  // A rest floor lights a Candle for each member, up to their cap.
+  if (floor.kind === 'rest') {
+    for (const pid of runMembers(ctx, run)) {
+      const before = run.candles[pid] ?? 0;
+      grantCandles(run, pid, 1);
+      if ((run.candles[pid] ?? 0) > before)
+        ctx.emit({ type: 'log', text: 'You rest and light a Candle.', color: '#ffd27a', pid });
+    }
+  }
   for (const pid of runMembers(ctx, run)) {
     ctx.emit({
       type: 'delveFloorEntered',
-      floorIndex: run.floorIndex,
+      floorIndex: delveDepthAt(run.floors, run.floorIndex) - 1,
       floorCount: run.floors.length,
       floorKind: floor.kind,
       pid,
@@ -867,7 +893,7 @@ export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: numb
 /** A Daily run ended for this player: its depth and time go on the day's board. */
 function scoreDelveDaily(ctx: SimContext, run: DelveRun, meta: PlayerMeta, cleared: boolean): void {
   if (!run.daily) return;
-  recordDescentDaily(ctx, meta, dailyDelveBoardId(run.delveId, run.tierId), run.daily, {
+  recordDescentDaily(ctx, meta, dailyDelveBoardId(run.delveId, run.rank ?? run.tierId), run.daily, {
     depth: cleared ? run.floors.length : run.floorIndex,
     floors: run.floors.length,
     seconds: ctx.time - (run.startedAt ?? ctx.time),
@@ -882,6 +908,7 @@ function scoreDelveDaily(ctx: SimContext, run: DelveRun, meta: PlayerMeta, clear
 export type DescentWire = Pick<
   DelveRunInfo,
   | 'mode'
+  | 'rank'
   | 'floorIndex'
   | 'floorCount'
   | 'floorKinds'
@@ -917,6 +944,7 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
   const eliteFloor = run.floors.find((f) => f.kind === 'elite');
   return {
     mode: run.mode,
+    rank: run.rank ?? null,
     floorIndex: run.floorIndex,
     floorCount: run.floors.length,
     floorKinds: run.floors.map((f) => f.kind),
@@ -983,6 +1011,20 @@ const ENDLESS_MODULE_SALT = 0x3e7d1e55;
  * just left), at the finale's level and depth scale plus the endless climb
  * (endless_descent.ts scales the mobs as they spawn).
  */
+/** True when the Endless floor `n` is deep enough to be followed by a rest floor. */
+export function delveRestDueAfter(run: DelveRun, n: number): boolean {
+  const depth = run.floors.findIndex((f) => f.kind === 'finale') + 1 + n;
+  return depth % DESCENT_TUNING.restEvery === 0;
+}
+
+/** A rest floor after Endless floor `n`: a quiet room (shrine, vendor, a Candle). */
+export function delveRestFloor(run: DelveRun, n: number): DelveFloorPlan {
+  // Its depth stats are the floor just cleared; its room is drawn on a stream of its own.
+  const base = nextEndlessDelveFloor(run, n);
+  const room = nextEndlessDelveFloor(run, n + 0x10000);
+  return { ...base, kind: 'rest', moduleId: room.moduleId, endless: n };
+}
+
 export function nextEndlessDelveFloor(run: DelveRun, n: number): DelveFloorPlan {
   const delve = DELVES[run.delveId];
   const finale = run.floors.find((f) => f.kind === 'finale') ?? run.floors[run.floors.length - 1];
@@ -993,8 +1035,10 @@ export function nextEndlessDelveFloor(run: DelveRun, n: number): DelveFloorPlan 
   const all = delve.modules.filter(plain);
   const deck = pool.length > 0 ? pool : all;
   const rng = new Rng((run.seed ^ ENDLESS_MODULE_SALT ^ Math.imul(n, 0x9e3779b1)) >>> 0);
+  // Depth past the descent's own floors (the finale is the last of those).
+  const depth = run.floors.findIndex((f) => f.kind === 'finale') + 1 + n;
   return {
-    kind: 'combat',
+    kind: depth % DESCENT_TUNING.bossEvery === 0 ? 'boss' : 'combat',
     moduleId: deck[rng.int(0, deck.length - 1)] ?? delve.finaleModuleId,
     levelBonus: (finale?.levelBonus ?? 0) + endlessLevelBonus(n),
     scalePct: finale?.scalePct ?? 0,

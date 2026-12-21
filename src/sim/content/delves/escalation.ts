@@ -4,7 +4,44 @@
 // src/sim/delves/descent.ts are the code that reads these tables.
 // ---------------------------------------------------------------------------
 
-import type { DelveFloorKind } from '../../types';
+import type { DelveFloorKind, DescentRank } from '../../types';
+
+/** The ranks a descent can be opened at, easiest first. */
+export const DESCENT_RANKS: readonly DescentRank[] = ['D', 'C', 'B', 'A', 'S'];
+
+/**
+ * What a descent rank changes. tierId is the delve tier it runs on (A and S are
+ * Heroic: its floor schedule, level 9 gate, clear rewards and deeds); the
+ * tier's own enemy level bonus is dropped, the rank's statPct replaces it.
+ *
+ *   statPct       enemy health, weapon and mechanic damage (-0.15 = 15% weaker)
+ *   startAffixes  affixes awake from the first floor (one more wakes per elite floor)
+ *   copperMult    descent copper multiplier (C = the old Normal 7.5, A = the old Heroic 15)
+ */
+export const DESCENT_RANK_TUNING: Readonly<
+  Record<
+    DescentRank,
+    { tierId: 'normal' | 'heroic'; statPct: number; startAffixes: number; copperMult: number }
+  >
+> = {
+  D: { tierId: 'normal', statPct: -0.15, startAffixes: 0, copperMult: 6 },
+  C: { tierId: 'normal', statPct: 0, startAffixes: 0, copperMult: 7.5 },
+  B: { tierId: 'normal', statPct: 0.1, startAffixes: 1, copperMult: 11 },
+  A: { tierId: 'heroic', statPct: 0.25, startAffixes: 1, copperMult: 15 },
+  S: { tierId: 'heroic', statPct: 0.4, startAffixes: 2, copperMult: 18 },
+};
+
+/** A rank rides the board's tierId over the wire as "rank_S" (no new command field). */
+export function descentRankTierToken(rank: DescentRank): string {
+  return `rank_${rank}`;
+}
+
+/** The rank a "rank_X" tier token names, or null for a plain tier id. */
+export function parseDescentRankToken(tierId: string): DescentRank | null {
+  if (!tierId.startsWith('rank_')) return null;
+  const rank = tierId.slice(5);
+  return DESCENT_RANKS.find((r) => r === rank) ?? null;
+}
 
 /**
  * Floors per starting tier. Both delves share the shape: two warm-up fights, an
@@ -14,8 +51,8 @@ import type { DelveFloorKind } from '../../types';
  * the shrine.
  */
 export const DESCENT_FLOOR_SCHEDULE: Record<string, DelveFloorKind[]> = {
-  normal: ['combat', 'combat', 'elite', 'shrine', 'combat', 'finale'],
-  heroic: ['combat', 'combat', 'elite', 'combat', 'shrine', 'combat', 'finale'],
+  normal: ['combat', 'combat', 'elite', 'shrine', 'boss', 'finale'],
+  heroic: ['combat', 'combat', 'elite', 'shrine', 'boss', 'combat', 'finale'],
 };
 
 /**
@@ -50,6 +87,14 @@ export const DESCENT_TUNING = {
   eliteMarks: { normal: 1, heroic: 2 } as Record<string, number>,
   /** Affixes that wake once the elite floor falls. */
   affixesAfterElite: 1,
+  /** Every this many floors of depth is a boss floor: the delve's own boss,
+   * scaled like the rest of the floor, whose Votive offer holds 2 S cards. */
+  bossEvery: 5,
+  /** After every this many floors of depth comes a rest floor (not counted as
+   * depth): the Wayside Shrine, Quartermaster Vaelen (sells and repairs), and a
+   * Candle for everyone. */
+  restEvery: 10,
+  restVendorId: 'npc_rift_watch_quartermaster',
   /** Rekindles (offer rerolls) per run once the Kindling rung is unlocked. */
   rerollsWhenUnlocked: 1,
   /** Votives a player may ban per run: a ban takes the card out of every later

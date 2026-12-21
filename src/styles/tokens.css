@@ -1418,6 +1418,12 @@
     --color-delve-affix-high-water: #2f718c; /* High Water fallback tile. */
     --color-delve-affix-lively-choir: #5f70a5; /* Lively Choir fallback tile. */
     --color-delve-affix-belligerent-dead: #6f5a46; /* Belligerent Dead fallback tile. */
+    --color-delve-affix-bolstered: #8a5a3a; /* Bolstered fallback tile. */
+    --color-delve-affix-savage: #a83a2a; /* Savage fallback tile. */
+    --color-delve-affix-swift: #3a8a7a; /* Swift fallback tile. */
+    --color-delve-affix-horde: #7a6a3a; /* Horde fallback tile. */
+    --color-delve-affix-tyrant: #8a2a5a; /* Tyrant fallback tile. */
+    --color-delve-affix-relentless: #6a3a8a; /* Relentless fallback tile. */
     --color-delve-affix-unknown: #888; /* Accessible neutral tile for future affixes. */
     /* The community tray's plate is deliberately preset-independent: it floats
        over the 3D world, and its ink contrast is pinned against these two stops

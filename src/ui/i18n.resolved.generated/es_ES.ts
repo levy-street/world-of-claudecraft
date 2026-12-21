@@ -14931,6 +14931,10 @@ export const es_ES: EnTranslations = {
         "normal": "Normal",
         "heroic": "Heroico"
       },
+      "rank": "Rank {rank}",
+      "rankLabel": "Descent rank",
+      "tierLabel": "Difficulty",
+      "rankLine": "Rank {rank}: enemies {stats} health and damage, {affixes} affixes awake from the start, {copper}x copper. Plays as {tier}.",
       "companion": {
         "pick": "Elige un compañero",
         "tessa": "Acólita Tessa",
@@ -14981,7 +14985,8 @@ export const es_ES: EnTranslations = {
       "kill_boss": "Da muerte a {boss}",
       "recover_artifact": "Recupera el registro funerario",
       "clear_room": "Despeja la sala",
-      "shrine": "Kneel at the Wayside Shrine, then go on"
+      "shrine": "Kneel at the Wayside Shrine, then go on",
+      "rest": "Rest: kneel at the shrine, trade with Quartermaster Vaelen, then go on"
     },
     "summary": {
       "title": "Profundidad completada",
@@ -15002,6 +15007,8 @@ export const es_ES: EnTranslations = {
         "combat": "Fight",
         "elite": "Elite",
         "shrine": "Shrine",
+        "boss": "Boss",
+        "rest": "Rest",
         "finale": "Finale"
       },
       "next": "Next: {kind}",
@@ -15453,7 +15460,7 @@ export const es_ES: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
@@ -16074,7 +16081,13 @@ export const es_ES: EnTranslations = {
       "cult_remnants": "Vestigios del culto",
       "high_water": "Aguas Altas",
       "lively_choir": "Coro Animado",
-      "belligerent_dead": "Muertos Beligerantes"
+      "belligerent_dead": "Muertos Beligerantes",
+      "bolstered": "Bolstered",
+      "savage": "Savage",
+      "swift": "Swift",
+      "horde": "Horde",
+      "tyrant": "Tyrant",
+      "relentless": "Relentless"
     },
     "affixDesc": {
       "restless_graves": "When an ordinary enemy dies, a Reliquary Bonewalker claws out of the ground 3 seconds later.",
@@ -16082,7 +16095,13 @@ export const es_ES: EnTranslations = {
       "candleblind": "The dark hides you: enemies notice you only within 65% of their usual range.",
       "high_water": "Blackwater pools and the Blackwater marks hit 35% harder.",
       "lively_choir": "The Drowned Litany boss calls 2 extra Choir Thralls at each Cantor phase and at the final bell.",
-      "belligerent_dead": "Grave-silt Bulwarks have 10% more health."
+      "belligerent_dead": "Grave-silt Bulwarks have 10% more health.",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "Vela de capilla: incursión más segura, una Marca menos al completarla."
