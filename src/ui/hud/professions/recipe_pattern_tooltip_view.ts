@@ -64,6 +64,7 @@ import type { ItemDef } from '../../../sim/types';
 import { itemDisplayName } from '../../entity_i18n';
 import { formatList, formatNumber, type TranslationKey, t } from '../../i18n';
 import { itemNumber, itemStatName } from '../../item_instance_tooltip';
+import { riftTransmutePatternTooltipLines } from '../../riftforged_band_tooltip';
 import { tooltipLine } from '../../tooltip_line_core';
 import { craftNameKey } from './craft_name_view';
 import { enchantNameKey } from './enchant_apply_view';
@@ -274,6 +275,9 @@ export function recipePatternTooltipLines(
   viewer: RecipePatternViewerInput,
   productCard?: RecipeProductCard,
 ): string {
+  // A rift transmute pattern is a 'tool' that teaches a Forge operation, not a
+  // recipe record, so it has no model here; its own module owns its lines.
+  if (item.teachesRiftTransmute) return riftTransmutePatternTooltipLines(item, viewer);
   const model = recipePatternTooltipModel(item, viewer);
   if (!model) return '';
   return patternGateLines(model, viewer) + patternProductLines(model, productCard);

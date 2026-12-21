@@ -6567,7 +6567,7 @@ export class Hud {
     html += factionRewardTooltipLines(item, this.sim.alliedHearthstoneAttunement);
     // Recipe patterns: what it teaches, its gates, then each product's card and materials.
     const card = (p: ItemDef, noSet: boolean) => this.itemTooltip(p, noSet ? 'noset' : 'embedded');
-    if (item.kind === 'recipe')
+    if (item.kind === 'recipe' || item.teachesRiftTransmute)
       html += recipePatternTooltipLines(item, this.sim.craftingIdentity, card);
     html += feastTooltipLines(item);
     html += skullBagTooltipLines(item);
