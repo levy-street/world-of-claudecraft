@@ -35,6 +35,7 @@ import {
   riftGemDef,
   riftGemExists,
   riftGemKindOf,
+  riftTransmuteKnownKey,
   riftTransmutePatternColour,
 } from '../sim/rift/riftforged_band';
 import type { ItemDef, ItemInstancePayload, RiftTier } from '../sim/types';
@@ -42,6 +43,7 @@ import { itemDisplayName } from './entity_i18n';
 import { esc } from './esc';
 import { type TranslationKey, t } from './i18n';
 import { itemNumber, itemStatName } from './item_instance_tooltip';
+import { tooltipLine } from './tooltip_line_core';
 
 function subLine(text: string): string {
   return `<div class="tt-sub">${esc(text)}</div>`;
@@ -174,7 +176,8 @@ function settingStep(itemId: string): { from: RiftTier; to: RiftTier } | null {
 
 /** The use lines of every Riftforged Band item that is not the band or a gem:
  *  the Rift Core, the Band Frame, the rank-up Settings, the Bezel Clasp, the
- *  Releasing Sigil and the transmute patterns ('' for any other item). */
+ *  Releasing Sigil ('' for any other item; a transmute pattern answers off the
+ *  viewer, in riftTransmutePatternTooltipLines below). */
 export function riftforgedItemTooltipLines(item: ItemDef): string {
   const id = item.id;
   const rank = RIFT_BAND_RANKS.find((r) => RIFT_CORE_IDS[r] === id);
@@ -234,22 +237,47 @@ export function riftforgedItemTooltipLines(item: ItemDef): string {
       )
     );
   }
-  const colour = riftTransmutePatternColour(id);
-  if (colour) {
-    const name = t(RIFT_GEM_COLOUR_KEY[colour]);
-    // A D or C gem has no secondary colour to become (riftTransmuteResult).
-    const lowRankBarred =
-      riftGemKindOf(colour) === 'secondary' &&
-      !riftGemExists(colour, 'D') &&
-      !riftGemExists(colour, 'C');
-    return (
-      descLine(t('hudChrome.itemTooltip.riftforgedPatternUse', { colour: name })) +
-      subLine(t('hudChrome.itemTooltip.riftforgedPatternRequires')) +
-      (lowRankBarred
-        ? subLine(t('hudChrome.itemTooltip.riftforgedPatternNoLowRank', { colour: name }))
-        : '') +
-      essenceFeeLine('hudChrome.itemTooltip.riftforgedTransmuteFee', RIFT_GEM_TRANSMUTE_FEE)
-    );
-  }
   return '';
+}
+
+/** What a transmute pattern's gate lines read off the viewer, satisfied
+ *  structurally by IWorld's `craftingIdentity` from BOTH worlds. */
+export interface RiftTransmuteViewer {
+  /** False until an online client's first crafting snapshot lands: the two
+   *  fields below are empty defaults until then, so neither gate may answer. */
+  synced: boolean;
+  knownRecipes: readonly string[];
+  craftSkills: Readonly<Record<string, number>>;
+}
+
+/** A transmute pattern's lines ('' for any other item), in the order every
+ *  other pattern reads (hud/professions/recipe_pattern_tooltip_view.ts): what
+ *  it teaches, the craft gate (red when it would refuse), the red known line,
+ *  then what a transmute costs. The gates mirror learnRiftTransmutePattern. */
+export function riftTransmutePatternTooltipLines(
+  item: ItemDef,
+  viewer: RiftTransmuteViewer,
+): string {
+  const colour = riftTransmutePatternColour(item.id);
+  if (!colour) return '';
+  const name = t(RIFT_GEM_COLOUR_KEY[colour]);
+  const unpracticed = viewer.synced && (viewer.craftSkills.jewelcrafting ?? 0) <= 0;
+  const known = viewer.synced && viewer.knownRecipes.includes(riftTransmuteKnownKey(colour));
+  // A D or C gem has no secondary colour to become (riftTransmuteResult).
+  const lowRankBarred =
+    riftGemKindOf(colour) === 'secondary' &&
+    !riftGemExists(colour, 'D') &&
+    !riftGemExists(colour, 'C');
+  return (
+    descLine(t('hudChrome.itemTooltip.riftforgedPatternUse', { colour: name })) +
+    tooltipLine(
+      unpracticed ? 'tt-red' : 'tt-sub',
+      t('hudChrome.itemTooltip.riftforgedPatternRequires'),
+    ) +
+    (known ? tooltipLine('tt-red', t('hudChrome.training.alreadyKnown')) : '') +
+    (lowRankBarred
+      ? subLine(t('hudChrome.itemTooltip.riftforgedPatternNoLowRank', { colour: name }))
+      : '') +
+    essenceFeeLine('hudChrome.itemTooltip.riftforgedTransmuteFee', RIFT_GEM_TRANSMUTE_FEE)
+  );
 }

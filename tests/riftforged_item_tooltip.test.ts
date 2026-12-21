@@ -4,6 +4,7 @@
 // live fee, Stamina and gem-cap values the Forge (rift/riftforged_forge.ts)
 // applies. Rendered through the shared combat-tooltip composer the HUD calls,
 // so a missing wire-up fails here too.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ITEMS } from '../src/sim/data';
 import {
@@ -15,10 +16,15 @@ import {
   RIFT_TRANSMUTE_PATTERN_ITEM_IDS,
   RIFTFORGED_BAND_FRAME_ITEM_ID,
   RIFTFORGED_BAND_ITEM_ID,
+  riftTransmuteKnownKey,
   riftTransmutePatternItemId,
 } from '../src/sim/rift/riftforged_band';
 import { createRiftforgedBandInstance } from '../src/sim/rift/riftforged_instance';
 import { esc } from '../src/ui/esc';
+import {
+  type RecipePatternViewerInput,
+  recipePatternTooltipLines,
+} from '../src/ui/hud/professions/recipe_pattern_tooltip_view';
 import { t } from '../src/ui/i18n';
 import { itemCombatTooltipLines } from '../src/ui/item_combat_tooltip_view';
 import {
@@ -30,6 +36,19 @@ function lines(itemId: string): string {
   const item = ITEMS[itemId];
   expect(item, itemId).toBeDefined();
   return itemCombatTooltipLines(item);
+}
+
+const JEWELER: RecipePatternViewerInput = {
+  synced: true,
+  knownRecipes: [],
+  craftSkills: { jewelcrafting: 1 },
+};
+const KNOWN_LINE = '<div class="tt-red">You already know that recipe.</div>';
+const REQUIRES = 'Requires Jewelcrafting to learn. Once learned, it works forever.';
+
+/** A transmute pattern's lines through the shared pattern builder the HUD calls. */
+function patternLines(itemId: string, viewer = JEWELER): string {
+  return recipePatternTooltipLines(ITEMS[itemId], viewer);
 }
 
 describe('riftforged band items: tooltip use lines', () => {
@@ -97,7 +116,7 @@ describe('riftforged band items: tooltip use lines', () => {
     const secondary = new Set(['crimson', 'azure', 'verdant']);
     for (const colour of RIFT_GEM_COLOURS) {
       const id = riftTransmutePatternItemId(colour);
-      const html = lines(id);
+      const html = patternLines(id);
       const name = t(`hudChrome.riftForge.band.colour.${colour}`);
       expect(html, id).toContain(
         esc(
@@ -115,6 +134,44 @@ describe('riftforged band items: tooltip use lines', () => {
         secondary.has(colour),
       );
     }
+  });
+
+  it('transmute patterns: say a learned colour is known, and only that colour', () => {
+    for (const colour of RIFT_GEM_COLOURS) {
+      const viewer = { ...JEWELER, knownRecipes: [riftTransmuteKnownKey(colour)] };
+      for (const other of RIFT_GEM_COLOURS) {
+        const html = patternLines(riftTransmutePatternItemId(other), viewer);
+        expect(html.includes(KNOWN_LINE), `${colour} known, ${other} hovered`).toBe(
+          other === colour,
+        );
+      }
+    }
+  });
+
+  it('transmute patterns: the Jewelcrafting gate is red only for an unpracticed character', () => {
+    const id = riftTransmutePatternItemId('amber');
+    expect(patternLines(id)).toContain(`<div class="tt-sub">${REQUIRES}</div>`);
+    for (const craftSkills of [{}, { jewelcrafting: 0 }] as Record<string, number>[])
+      expect(patternLines(id, { ...JEWELER, craftSkills })).toContain(
+        `<div class="tt-red">${REQUIRES}</div>`,
+      );
+  });
+
+  it('transmute patterns: neither gate answers before the first crafting snapshot', () => {
+    const html = patternLines(riftTransmutePatternItemId('amber'), {
+      synced: false,
+      knownRecipes: [riftTransmuteKnownKey('amber')],
+      craftSkills: {},
+    });
+    expect(html).toContain(REQUIRES);
+    expect(html).not.toContain('tt-red');
+  });
+
+  it('transmute patterns: the HUD item tooltip routes them to the pattern lines', () => {
+    const hud = readFileSync(new URL('../src/ui/hud.ts', import.meta.url), 'utf8');
+    expect(hud.replace(/\s+/g, ' ')).toContain(
+      "if (item.kind === 'recipe' || item.teachesRiftTransmute) html += recipePatternTooltipLines(item, this.sim.craftingIdentity, card);",
+    );
   });
 
   it('Riftforged Band: states one per character under its Soulbound line', () => {
