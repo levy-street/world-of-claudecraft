@@ -4,7 +4,7 @@ import {
   descentRankTierToken,
 } from '../../../sim/content/delves/escalation';
 import { COMPANION_UPGRADE_COSTS, DELVES, ITEMS } from '../../../sim/data';
-import { dailyDelveBoardId } from '../../../sim/descent_daily';
+import { dailyDelveBoardId, weeklyDelveBoardId } from '../../../sim/descent_daily';
 import { endlessDelveBoardId } from '../../../sim/endless_descent';
 import {
   DELVE_ENTRY_MODES,
@@ -29,15 +29,17 @@ import {
   descentEndlessBoardHtml,
   endlessBoardLoader,
 } from '../descent_daily_view';
+import { twistView } from './descent_extras_view';
 import {
   descentDeepestLine,
   descentScheduleLine,
   descentUnlockViews,
   standardDelveSummaryLine,
 } from './descent_view';
+import { codexTooltip, pactCodexHtml } from './pact_codex_view';
 
 type DelveTier = 'normal' | 'heroic';
-type DelveBoardTab = 'delve' | 'shop' | 'unlocks';
+type DelveBoardTab = 'delve' | 'shop' | 'unlocks' | 'codex';
 
 export interface DelveBoardControllerDeps {
   element: HTMLElement;
@@ -75,7 +77,8 @@ export class DelveBoardController {
   private readonly daily = dailyBoardLoader(
     () => this.deps.world(),
     () => {
-      if (this.isOpen && this.tab === 'delve' && this.selectedMode === 'daily') this.render(true);
+      const raced = this.selectedMode === 'daily' || this.selectedMode === 'weekly';
+      if (this.isOpen && this.tab === 'delve' && raced) this.render(true);
     },
   );
   // The all-time Endless board, shown under the Descent's summary.
@@ -144,18 +147,20 @@ export class DelveBoardController {
     const tabButton = (id: DelveBoardTab, label: string): string =>
       `<button type="button" class="delve-tab${this.tab === id ? ' active' : ''}" role="tab" aria-selected="${this.tab === id}" data-board-tab="${id}">${esc(label)}</button>`;
     const body =
-      this.tab === 'unlocks'
-        ? this.unlocksBodyHtml()
-        : this.tab === 'shop'
-          ? this.shopBodyHtml(delve.id)
-          : this.delveBodyHtml(
-              delve.id,
-              delve.autoCompanionId ?? 'companion_tessa',
-              delveName,
-              normalLabel,
-              heroicLabel,
-              canEnter,
-            );
+      this.tab === 'codex'
+        ? pactCodexHtml(world.descentJournal)
+        : this.tab === 'unlocks'
+          ? this.unlocksBodyHtml()
+          : this.tab === 'shop'
+            ? this.shopBodyHtml(delve.id)
+            : this.delveBodyHtml(
+                delve.id,
+                delve.autoCompanionId ?? 'companion_tessa',
+                delveName,
+                normalLabel,
+                heroicLabel,
+                canEnter,
+              );
     // A standalone focus-trapped window (open() arms a FocusTrapHandle):
     // announce it as a labeled dialog for the focus contract.
     markDialogRoot(element, { label: t('delveUi.board.title') });
@@ -165,7 +170,7 @@ export class DelveBoardController {
       `<div class="delve-board-meta">${currencyIconHtml('delve_mark')}${esc(t('delveUi.board.marks', { count: marks }))}</div>` +
       `<div class="delve-board-req${world.player.level >= delve.minLevel ? '' : ' req-unmet'}">${esc(t('delveUi.board.minLevel', { level: formatNumber(delve.minLevel, { maximumFractionDigits: 0 }) }))}</div>` +
       `<div class="delve-board-req${partyTooLarge ? ' req-unmet' : ''}">${esc(t('delveUi.board.partyTooLarge', { max: formatNumber(delve.maxPlayers, { maximumFractionDigits: 0 }) }))}</div>` +
-      `<div class="delve-tabs" role="tablist" aria-label="${esc(t('delveUi.board.title'))}">${tabButton('delve', t('delveUi.board.tabDelve'))}${tabButton('shop', t('delveUi.board.tabShop'))}${tabButton('unlocks', t('delveUi.descent.board.unlocksTitle'))}</div>` +
+      `<div class="delve-tabs" role="tablist" aria-label="${esc(t('delveUi.board.title'))}">${tabButton('delve', t('delveUi.board.tabDelve'))}${tabButton('shop', t('delveUi.board.tabShop'))}${tabButton('unlocks', t('delveUi.descent.board.unlocksTitle'))}${tabButton('codex', t('hudChrome.pactCodex.tab'))}</div>` +
       `<div class="delve-board-body" role="tabpanel">${body}</div>`;
 
     element.querySelectorAll<HTMLElement>('[data-board-tab]').forEach((button) => {
@@ -180,7 +185,8 @@ export class DelveBoardController {
     else this.bindDelveHandlers(delve.id);
     element.querySelector('[data-close]')?.addEventListener('click', () => this.close());
     if (focus) {
-      this.trap?.focusFirst(this.tab === 'shop' ? '.delve-shop-buy' : '.delve-enter-btn');
+      const first = { shop: '.delve-shop-buy', codex: '[data-board-tab="codex"]' };
+      this.trap?.focusFirst(first[this.tab as keyof typeof first] ?? '.delve-enter-btn');
     }
   }
 
@@ -264,7 +270,9 @@ export class DelveBoardController {
           ? 'delveUi.board.mode.standard'
           : mode === 'daily'
             ? 'delveUi.board.mode.daily'
-            : 'delveUi.board.mode.descent',
+            : mode === 'weekly'
+              ? 'delveUi.board.mode.weekly'
+              : 'delveUi.board.mode.descent',
       );
     const modeRow = DELVE_ENTRY_MODES.map((mode) => {
       const on = this.selectedMode === mode;
@@ -285,6 +293,17 @@ export class DelveBoardController {
           `<div class="quest-muted">${esc(t('hudChrome.descentDaily.summary'))}</div>` +
           `<div class="quest-muted">${esc(descentScheduleLine(delveDef, rankTier))}</div>` +
           `${descentDailyBoardHtml(this.daily.page(board, world.player.name), world.player.name)}</div>`;
+      } else if (this.selectedMode === 'weekly') {
+        // The Weekly: one seed and one rule twist for the week, solo, on its own board.
+        const board = weeklyDelveBoardId(delveId, this.selectedRank);
+        const twist = twistView(world.descentJournal.twist);
+        summaryHtml =
+          `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('hudChrome.descentExtras.weeklyTitle'))}</div>` +
+          (twist
+            ? `<div class="delve-twist"><b>${esc(t('hudChrome.descentExtras.twistLine', { name: twist.name }))}</b><span>${esc(twist.desc)}</span></div>`
+            : '') +
+          `<div class="quest-muted">${esc(t('hudChrome.descentExtras.weeklySummary'))}</div>` +
+          `${descentDailyBoardHtml(this.daily.page(board, world.player.name), world.player.name, undefined, true)}</div>`;
       } else {
         summaryHtml =
           `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
@@ -296,6 +315,7 @@ export class DelveBoardController {
     }
     return (
       `<div class="delve-board-greeting">${esc(t(delveId === 'drowned_litany' ? 'delveUi.npc.halvenMarsh.greeting' : 'delveUi.npc.halven.greeting', { playerName: world.player.name }))}</div>` +
+      this.savedDescentHtml(delveId) +
       `<div class="delve-tier-row delve-mode-row" role="group" aria-label="${esc(t('delveUi.board.mode.label'))}">${modeRow}</div>` +
       `<div class="delve-tier-row${ranked ? ' delve-rank-row' : ''}" role="group" aria-label="${esc(t(ranked ? 'delveUi.board.rankLabel' : 'delveUi.board.tierLabel'))}">${tierRow}</div>` +
       rankLine +
@@ -305,6 +325,30 @@ export class DelveBoardController {
       `<div class="delve-companion-boon quest-muted">${esc(t('delveUi.board.companion.boon'))}</div>` +
       `${companionAction}</div>` +
       `<button type="button" class="btn delve-enter-btn" data-delve-enter aria-label="${esc(t('delveUi.board.enterAria', { delve: delveName, tier: tierLabel }))}"${canEnter ? '' : ' disabled'}>${esc(t('delveUi.board.enter'))}</button>`
+    );
+  }
+
+  /** The saved descent, above the run types: continue it here, or where it waits. */
+  private savedDescentHtml(delveId: string): string {
+    const saved = this.deps.world().descentJournal.saved;
+    if (!saved) return '';
+    if (saved.delveId !== delveId) {
+      const line = t('hudChrome.descentExtras.savedElsewhere', {
+        delve: this.deps.delveName(saved.delveId),
+      });
+      return `<div class="delve-saved quest-muted">${esc(line)}</div>`;
+    }
+    const n = (value: number): string => formatNumber(value, { maximumFractionDigits: 0 });
+    const line = t('hudChrome.descentExtras.savedLine', {
+      rank: saved.rank,
+      depth: n(saved.depth),
+      pacts: n(saved.pacts),
+      candles: n(saved.candles),
+    });
+    return (
+      `<div class="delve-saved"><div class="delve-descent-title">${esc(t('hudChrome.descentExtras.savedTitle'))}</div>` +
+      `<div class="quest-muted">${esc(line)}</div>` +
+      `<button type="button" class="btn delve-resume-btn" data-delve-resume>${esc(t('hudChrome.descentExtras.savedContinue'))}</button></div>`
     );
   }
 
@@ -398,7 +442,7 @@ export class DelveBoardController {
     this.deps.element.querySelectorAll<HTMLElement>('[data-mode-pick]').forEach((button) => {
       button.addEventListener('click', () => {
         const pick = button.dataset.modePick;
-        this.selectedMode = pick === 'standard' || pick === 'daily' ? pick : 'descent';
+        this.selectedMode = DELVE_ENTRY_MODES.find((mode) => mode === pick) ?? 'descent';
         this.render(true);
       });
     });
@@ -423,6 +467,18 @@ export class DelveBoardController {
         this.deps.world().companionUpgrade(companionId);
         this.render(true);
       });
+    this.deps.element.querySelectorAll<HTMLElement>('[data-codex]').forEach((chip) => {
+      const id = chip.dataset.codex ?? '';
+      this.deps.attachTooltip(chip, () => codexTooltip(id, this.deps.world().descentJournal));
+    });
+    this.deps.element.querySelector('[data-delve-resume]')?.addEventListener('click', () => {
+      const saved = this.deps.world().descentJournal.saved;
+      if (!saved) return;
+      const tierId = DESCENT_RANK_TUNING[saved.rank].tierId;
+      this.deps.world().enterDelveWithMode(delveId, descentRankTierToken(saved.rank), 'resume');
+      this.deps.preloadInterior({ type: 'delveEntered', delveId, tierId });
+      this.close();
+    });
     this.deps.element.querySelector('[data-delve-enter]')?.addEventListener('click', () => {
       // A ranked run sends its rank as the tier ("rank_S"); the sim runs it on the rank's tier.
       const ranked = this.selectedMode !== 'standard';

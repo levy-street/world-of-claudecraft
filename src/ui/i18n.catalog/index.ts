@@ -1372,6 +1372,11 @@ export const en = {
       shrineNotOnOffer: 'That is not on offer at the shrine.',
       endlessDeeper: 'The descent does not end here. The floor gives way to deeper halls.',
       dailySolo: 'The Daily Descent is a solo run. Leave your party to enter.',
+      weeklySolo: 'The Weekly Descent is a solo run. Leave your party to enter.',
+      savedSolo: 'A saved descent is a solo run. Leave your party to continue it.',
+      noSavedRun: 'You have no saved descent here.',
+      saveRestOnly: 'You can only save a solo descent on a rest floor.',
+      descentSaved: 'Your descent is saved. Continue it at the delve board.',
       riftRestCandle: 'You rest and light a Candle.',
       tombstoneHint: 'A tombstone passage opens to the north when the room is cleared.',
       tombstoneOpen:
@@ -1624,6 +1629,8 @@ export const en = {
           '{count} rooms, then the finale. No Pacts, shrine or elite, and a second death ends the run.',
         // The Daily: a descent on the day's shared seed, solo, with a daily board.
         daily: 'Daily',
+        // The Weekly: the same with a week's seed and a rule twist.
+        weekly: 'Weekly',
       },
     },
     shop: {

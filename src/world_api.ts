@@ -380,6 +380,7 @@ export type {
   DelveDailyInfo,
   DelveRunInfo,
   DelveShopOfferView,
+  DescentJournalInfo,
   LockpickView,
 } from './world_api/delves';
 export type {

@@ -10555,7 +10555,14 @@ export type SimEvent = { pid?: number } & (
       copper: number;
       eliteMarks: number;
     }
-  | { type: 'delveFloorEntered'; floorIndex: number; floorCount: number; floorKind: DelveFloorKind }
+  | {
+      type: 'delveFloorEntered';
+      floorIndex: number;
+      floorCount: number;
+      floorKind: DelveFloorKind;
+      /** A rest floor that also holds a Cursed Altar. */
+      cursed?: true;
+    }
   | { type: 'delveVotiveOffer'; floorIndex: number; tier: DelveVotiveTier }
   | { type: 'delveVotiveChosen'; votiveId: string; playerId: number }
   | { type: 'delveResonance'; vow: DelveVow; playerId: number }
@@ -10565,6 +10572,26 @@ export type SimEvent = { pid?: number } & (
   | { type: 'delveShrineChosen'; choiceId: string; playerId: number }
   | { type: 'delveUnlock'; unlockId: string }
   | { type: 'delveSettled'; marks: number }
+  // Two Pacts woke a named combo (`first`: new to this character's Codex).
+  | { type: 'descentCombo'; comboId: string; first: boolean; playerId: number }
+  // A descent is over for this player: everything the end-of-run screen shows.
+  | {
+      type: 'descentEnded';
+      delveId: string;
+      tierId: string;
+      rank: DescentRank | null;
+      entry: 'descent' | 'daily' | 'weekly';
+      outcome: DescentOutcome;
+      depth: number;
+      best: number;
+      newBest: boolean;
+      seconds: number;
+      kills: number;
+      /** Pacts held as [id, copies]. */
+      pacts: [string, number][];
+      curses: string[];
+      found: number;
+    }
   // Lockpicking minigame ("Tumbler's Path"). All personal (pid-scoped). The sim
   // emits structured data only, the client builds every visible string. Cells
   // are always limited to the fog window (anti-cheat: the full lock is never
@@ -13734,8 +13761,16 @@ export const DELVE_RUN_MODES: readonly DelveRunMode[] = ['standard', 'descent'];
 /** What the delve board offers: a run mode, or the Daily (a
  * descent on the day's shared seed, solo, ranked on a daily board: descent_daily.ts).
  * A Daily run is stored as a descent with `daily` set to its reset day. */
-export type DelveEntryMode = DelveRunMode | 'daily';
-export const DELVE_ENTRY_MODES: readonly DelveEntryMode[] = ['standard', 'descent', 'daily'];
+export type DelveEntryMode = DelveRunMode | 'daily' | 'weekly' | 'resume';
+/** The run types the board shows as buttons. 'resume' continues a saved descent. */
+export const DELVE_ENTRY_MODES: readonly DelveEntryMode[] = [
+  'standard',
+  'descent',
+  'daily',
+  'weekly',
+];
+/** How a descent ended for one player. */
+export type DescentOutcome = 'cleared' | 'fallen' | 'left';
 
 export interface DelveFloorPlan {
   kind: DelveFloorKind;
@@ -13750,6 +13785,8 @@ export interface DelveFloorPlan {
   bossMobId?: string;
   /** An endless floor's number past the finale (endless_descent.ts scaling). */
   endless?: number;
+  /** A rest floor that also holds a Cursed Altar (delves/descent_extras.ts). */
+  cursed?: boolean;
 }
 
 /** The four Vows a Votive belongs to; every three of one Vow wake a Resonance stack. */
@@ -13769,6 +13806,8 @@ export interface DelveVotiveRuntime {
   floorKills: number;
   /** Elites and bosses killed this descent (Crown of Cinders). */
   eliteKills: number;
+  /** Every enemy killed this descent (the end-of-run screen). */
+  kills?: number;
   /** Floors cleared this descent, Endless floors included. */
   floorsCleared: number;
   /** Abyssal Pressure stacks on the current floor (Abyss Eater). */
@@ -13861,6 +13900,14 @@ export interface DelveBoonState {
   delveId: string;
   votives: string[];
   omen: string | null;
+  /** Curses taken at a Cursed Altar, for the rest of the run. */
+  curses?: string[];
+  /** Floors cleared this run, the character's best before it, and the Pacts and combos
+   * it added to their Codex; reported once at the end (descent_end.ts). */
+  depth?: number;
+  bestBefore?: number;
+  found?: number;
+  reported?: boolean;
   offers: DelveVotiveOffer[];
   /** Rekindles (offer rerolls) left this run. */
   rerolls: number;
@@ -13935,8 +13982,10 @@ export interface DelveRun {
   tierId: string;
   /** Standard (the classic fixed run) or the descent; set by whoever claims the run. */
   mode: DelveRunMode;
-  /** The reset day of a Daily run (the day's shared seed), null otherwise. */
+  /** The period of a raced run: a Daily's reset day or a Weekly's week key; else null. */
   daily?: string | null;
+  /** The Weekly's rule twist (content/delves/descent_extras.ts), null otherwise. */
+  twist?: string | null;
   /** Sim time the run was claimed (a Daily's clock). */
   startedAt?: number;
   /** Levels every enemy is lifted by so a descent meets the player at their own

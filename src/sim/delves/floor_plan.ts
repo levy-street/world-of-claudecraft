@@ -11,6 +11,7 @@ import { RIFT_BOSS_IDS } from '../content/rift/mobs';
 import { DELVE_AFFIXES, DELVE_MODULES } from '../data';
 import { Rng } from '../rng';
 import type { DelveDef, DelveFloorKind, DelveFloorPlan, Entity } from '../types';
+import { isCursedRest } from './descent_extras';
 
 /** Salt for the floor-plan stream (distinct from the module, spawn-set, affix,
  * Bountiful, rite and lock-board streams already derived from the run seed). */
@@ -116,6 +117,7 @@ export function buildDelveFloorPlan(
       levelBonus: delveFloorLevelBonus(ranked ? 0 : tier.enemyLevelBonus, i),
       scalePct: delveFloorScalePct(i),
     };
+    if (kind === 'rest' && isCursedRest(seed, i)) plan.cursed = true;
     if (kind === 'elite' && eliteMobId) plan.eliteMobId = eliteMobId;
     if (kind === 'boss') {
       const bossMobId = descentFloorBoss(seed, i);

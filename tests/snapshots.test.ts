@@ -5855,6 +5855,7 @@ const ALL_DELTA_KEYS = [
   'df',
   'dfb',
   'dgrun',
+  'dlog',
   'dmarks',
   'dodge',
   'drun',
@@ -6017,6 +6018,7 @@ const TERSE_TO_IWORLD: Record<string, string> = {
   df: 'dungeonFinderInfo',
   dfb: 'dungeonFinderBoard',
   dgrun: 'dungeonRun',
+  dlog: 'descentJournal',
   dmarks: 'delveMarks',
   dodge: 'dodgeChance',
   drun: 'delveRun',
@@ -7647,8 +7649,9 @@ describe('delta-key contract pins (anti-drift)', () => {
     // Courier vault and other-character stores add one owner delta key.
     // +1: the portrait menu's unapplied claim tier udiff (server/self_scalar_wire.ts).
     // +1: the roguelike descent's deepest-run key ddeep (server/game.ts), for 137.
-    expect(ALL_DELTA_KEYS).toHaveLength(137);
-    expect(new Set(ALL_DELTA_KEYS).size).toBe(137);
+    // +1: the descent journal dlog (server/dungeon_run_wire.ts), for 138.
+    expect(ALL_DELTA_KEYS).toHaveLength(138);
+    expect(new Set(ALL_DELTA_KEYS).size).toBe(138);
     expect([...ALL_DELTA_KEYS]).toEqual([...ALL_DELTA_KEYS].sort());
   });
 
@@ -7829,8 +7832,8 @@ describe('delta-key contract pins (anti-drift)', () => {
     // Lantern Hall's contract board gcon (quest_snapshot_wire.ts) makes 125.
     // Courier vault and other-character stores add one owner delta key.
     // The unapplied claim tier udiff (self_scalar_wire.ts) adds one more.
-    // The roguelike descent's deepest-run key ddeep adds one more.
-    expect(scraped.size).toBe(137);
+    // The roguelike descent's deepest-run key ddeep adds one more, and its journal dlog another.
+    expect(scraped.size).toBe(138);
     expect([...scraped].sort()).toEqual([...ALL_DELTA_KEYS].sort());
   });
 

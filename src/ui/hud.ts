@@ -2370,8 +2370,8 @@ export class Hud {
       click: () => audio.click(),
       revealFx: votiveRevealFx(),
     });
-    // The delve + descent event presentation (hud/delve/delve_event_router.ts).
     this.delveEvents = new DelveEventRouter({
+      world: () => this.sim, // delve + descent event presentation (delve_event_router.ts)
       playerId: () => this.sim.playerId,
       playerName: () => this.sim.player.name,
       entityName: (id) => this.sim.entities.get(id)?.name ?? '?',

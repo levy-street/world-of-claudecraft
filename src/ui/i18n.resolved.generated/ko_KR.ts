@@ -2303,6 +2303,174 @@ export const ko_KR: EnTranslations = {
       "pressureTipTitle": "Abyssal Pressure",
       "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
+    "descentExtras": {
+      "combo": {
+        "combo_open_flame": {
+          "name": "드러난 불꽃",
+          "desc": "각 적에게 가하는 첫 공격의 피해가 25% 증가합니다."
+        },
+        "combo_headsman": {
+          "name": "사형 집행인",
+          "desc": "생명력이 30% 미만인 적에게 주는 피해가 15% 증가합니다."
+        },
+        "combo_iron_maiden": {
+          "name": "철의 처녀",
+          "desc": "근접 공격으로 당신을 때린 적은 그 피해의 6%를 되돌려받습니다."
+        },
+        "combo_waxen_fortress": {
+          "name": "밀랍 요새",
+          "desc": "각 층을 시작할 때 최대 생명력의 10%만큼 보호막을 얻습니다."
+        },
+        "combo_house_wins": {
+          "name": "하우스의 승리",
+          "desc": "행운을 4 얻습니다."
+        },
+        "combo_second_wind": {
+          "name": "재정비",
+          "desc": "회피하면 최대 생명력의 5%를 회복합니다."
+        },
+        "combo_blood_price": {
+          "name": "피의 대가",
+          "desc": "가한 피해의 5%만큼 회복합니다."
+        },
+        "combo_jackpot_run": {
+          "name": "연승 행진",
+          "desc": "행운을 5 얻습니다."
+        },
+        "combo_ring_of_fire": {
+          "name": "불의 고리",
+          "desc": "이동 속도가 10% 증가합니다."
+        },
+        "combo_firestorm": {
+          "name": "화염 폭풍",
+          "desc": "처치한 적이 폭발하여 그 적 최대 생명력의 15%만큼 피해를 줍니다."
+        },
+        "combo_deep_devotion": {
+          "name": "깊은 헌신",
+          "desc": "이번 하강에서 돌파한 층마다 피해가 2% 증가합니다."
+        },
+        "combo_eternal_flame": {
+          "name": "영원한 불꽃",
+          "desc": "양초를 하나 밝히고, 하나 더 지닐 수 있습니다."
+        }
+      },
+      "curse": {
+        "curse_brittle": {
+          "name": "부서지기 쉬운 뼈",
+          "desc": "최대 생명력이 12% 감소합니다."
+        },
+        "curse_rust": {
+          "name": "번지는 녹",
+          "desc": "방어도가 25% 감소합니다."
+        },
+        "curse_dull": {
+          "name": "무뎌진 날",
+          "desc": "능력, 주문, 치유 효과가 8% 감소합니다."
+        },
+        "curse_ill_luck": {
+          "name": "불운",
+          "desc": "행운을 3 잃습니다."
+        },
+        "curse_cold_wick": {
+          "name": "식은 심지",
+          "desc": "양초 하나가 즉시 꺼집니다."
+        }
+      },
+      "twist": {
+        "ember_week": {
+          "name": "오직 잉걸불",
+          "desc": "제시되는 모든 계약이 잉걸불 계약입니다."
+        },
+        "twice_the_elites": {
+          "name": "정예 두 배",
+          "desc": "일반 전투 층마다 정예가 2명 있습니다. 제시되는 카드가 1장 늘어납니다."
+        },
+        "last_wick": {
+          "name": "마지막 심지",
+          "desc": "양초 없이 시작하며 휴식 층에서도 양초가 켜지지 않습니다. 제시되는 카드가 1장 늘어납니다."
+        },
+        "boss_rush": {
+          "name": "우두머리 연전",
+          "desc": "모든 정예 층이 우두머리 층이 됩니다."
+        },
+        "high_stakes": {
+          "name": "큰 판",
+          "desc": "행운을 5 더 가지고 시작합니다. 적의 생명력과 피해가 25% 증가합니다."
+        },
+        "restless_depths": {
+          "name": "잠들지 않는 심연",
+          "desc": "첫 층부터 고난 요소가 두 개 더 깨어 있습니다. 제시되는 카드가 1장 늘어납니다."
+        }
+      },
+      "altarName": "저주받은 제단",
+      "altarSub": "S등급 계약과 그 저주를 받거나, 떠나세요.",
+      "altarLeave": "떠나기",
+      "altarLeaveDesc": "아무것도 얻지 않고, 아무것도 잃지 않습니다.",
+      "curseChip": "저주",
+      "bargain": "하강이 끝날 때까지: {curse}. {effect}",
+      "bargainSelf": "저주를 받았습니다: {curse}. {effect}",
+      "bargainAlly": "{player} 님이 저주받은 제단에서 거래했습니다.",
+      "leaveSelf": "제단에서 물러났습니다.",
+      "leaveAlly": "{player} 님이 제단에서 물러났습니다.",
+      "comboBanner": "조합: {name}!",
+      "comboSelf": "조합 발동: {name}. {effect}",
+      "comboFirst": "새 조합 발견: {name}. {effect}",
+      "comboAlly": "{player} 님이 {name} 조합을 발동했습니다.",
+      "synergyCombo": "{name} 완성: {effect}",
+      "synergyUnknown": "아직 발견하지 못한 조합을 완성합니다",
+      "twistLine": "이번 주: {name}",
+      "save": "저장하고 나가기",
+      "saveTitle": "이 하강을 저장하시겠습니까?",
+      "saveBody": "지금 나가고, 나중에 게시판에서 이 휴식 층부터 이어서 할 수 있습니다. 하강은 하나만 저장할 수 있으며, 저장하면 기존 저장을 덮어씁니다.",
+      "saveCancel": "계속하기",
+      "savedTitle": "저장된 하강",
+      "savedLine": "{rank}등급, {depth}층. 계약: {pacts}. 양초: {candles}.",
+      "savedContinue": "하강 이어하기",
+      "savedElsewhere": "저장된 하강이 {delve}에서 기다리고 있습니다.",
+      "weeklyTitle": "주간 하강",
+      "weeklySummary": "이번 주의 시드와 규칙은 모든 플레이어가 같습니다. 솔로 전용. 무한 층을 포함해 주간 최고 기록이 남습니다. 역대 기록에는 포함되지 않습니다.",
+      "weeklyBoardTitle": "주간 순위표",
+      "weeklyEmpty": "이번 주 기록이 아직 없습니다. 첫 번째가 되어 보세요.",
+      "weeklyResult": "{depth}층 ({time})"
+    },
+    "descentEnd": {
+      "fallen": "심연이 당신을 삼켰습니다",
+      "cleared": "하강 완료",
+      "left": "하강 종료",
+      "floor": "{depth}층",
+      "newBest": "개인 최고 기록 경신!",
+      "best": "개인 최고 기록: {depth}층",
+      "killedBy": "{name}에게 쓰러짐",
+      "killedWith": "{name}에게 쓰러짐: {ability}",
+      "time": "시간",
+      "kills": "처치",
+      "damage": "가한 피해",
+      "pactShare": "계약 비중",
+      "biggestHit": "최대 일격",
+      "build": "당신의 빌드",
+      "more": "외 {count}개",
+      "topPact": "최고의 계약: {name}, 피해 {amount}",
+      "next": "{name}까지 남은 층: {count}",
+      "rival": "{name} 님을 넘어서기까지 남은 층: {count}",
+      "found": "도감 신규 등록: {count}",
+      "again": "다시 하강하기",
+      "close": "닫기"
+    },
+    "pactCodex": {
+      "tab": "도감",
+      "progress": "발견한 계약: {count}/{total}",
+      "combos": "발견한 조합: {count}/{total}",
+      "unknown": "아직 발견하지 못함",
+      "comboHint": "알맞은 두 계약을 함께 지니면 발동합니다.",
+      "stats": "선택: {taken}. 완료: {clears}. 가장 깊은 층: {depth}.",
+      "pair": "{first} + {second}"
+    },
+    "descentRivals": {
+      "passed": "{name} 님을 넘어섰습니다!",
+      "passedMore": "{name} 님 외 {count}명을 넘어섰습니다!",
+      "lead": "이제 무한 순위표의 선두입니다!",
+      "newBest": "개인 최고 기록 경신: {depth}층"
+    },
     "descentSigil": {
       "delver": "Delver",
       "deepdelver": "Deepdelver",
@@ -14718,6 +14886,11 @@ export const ko_KR: EnTranslations = {
       "shrineNotOnOffer": "성소에서 제공하는 것이 아닙니다.",
       "endlessDeeper": "하강은 여기서 끝나지 않습니다. 바닥이 꺼지며 더 깊은 전당으로 이어집니다.",
       "dailySolo": "일일 하강은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.",
+      "weeklySolo": "주간 하강은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.",
+      "savedSolo": "저장된 하강은 혼자서만 이어서 할 수 있습니다. 파티를 떠난 뒤 계속하세요.",
+      "noSavedRun": "여기에 저장된 하강이 없습니다.",
+      "saveRestOnly": "휴식 층에서 혼자 진행 중인 하강만 저장할 수 있습니다.",
+      "descentSaved": "하강이 저장되었습니다. 게시판에서 이어서 할 수 있습니다.",
       "riftRestCandle": "휴식을 취하며 양초 하나를 밝혔습니다.",
       "tombstoneHint": "방을 정리하면 북쪽으로 묘비 통로가 열립니다.",
       "tombstoneOpen": "봉인된 묘비 통로가 북쪽으로 갈리며 열립니다. 그 안으로 걸어 들어가 계속 진행하세요.",
@@ -14914,7 +15087,8 @@ export const ko_KR: EnTranslations = {
         "standard": "일반 탐굴",
         "descent": "하강",
         "standardSummary": "방 {count}개를 지나 결전으로. 계약, 성소, 정예는 없으며, 두 번째로 죽으면 도전이 끝납니다.",
-        "daily": "일일"
+        "daily": "일일",
+        "weekly": "주간"
       }
     },
     "shop": {

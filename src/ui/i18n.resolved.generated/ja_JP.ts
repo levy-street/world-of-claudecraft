@@ -2303,6 +2303,174 @@ export const ja_JP: EnTranslations = {
       "pressureTipTitle": "Abyssal Pressure",
       "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
+    "descentExtras": {
+      "combo": {
+        "combo_open_flame": {
+          "name": "裸火",
+          "desc": "各敵への最初の一撃のダメージが25%増加する。"
+        },
+        "combo_headsman": {
+          "name": "首切り役人",
+          "desc": "体力30%未満の敵へのダメージが15%増加する。"
+        },
+        "combo_iron_maiden": {
+          "name": "鉄の処女",
+          "desc": "近接攻撃をしてきた敵に、受けたダメージの6%を跳ね返す。"
+        },
+        "combo_waxen_fortress": {
+          "name": "蝋の要塞",
+          "desc": "各階層の開始時に、最大体力の10%分のシールドを得る。"
+        },
+        "combo_house_wins": {
+          "name": "胴元の勝ち",
+          "desc": "幸運を4得る。"
+        },
+        "combo_second_wind": {
+          "name": "息継ぎ",
+          "desc": "回避すると最大体力の5%を回復する。"
+        },
+        "combo_blood_price": {
+          "name": "血の代価",
+          "desc": "与えたダメージの5%を回復する。"
+        },
+        "combo_jackpot_run": {
+          "name": "幸運続き",
+          "desc": "幸運を5得る。"
+        },
+        "combo_ring_of_fire": {
+          "name": "炎の輪",
+          "desc": "移動速度が10%上がる。"
+        },
+        "combo_firestorm": {
+          "name": "火炎嵐",
+          "desc": "倒した敵が爆発し、その最大体力の15%のダメージを与える。"
+        },
+        "combo_deep_devotion": {
+          "name": "深き献身",
+          "desc": "この降下で突破した階層ごとに、ダメージが2%増加する。"
+        },
+        "combo_eternal_flame": {
+          "name": "永遠の炎",
+          "desc": "蝋燭を1本灯し、持てる本数が1本増える。"
+        }
+      },
+      "curse": {
+        "curse_brittle": {
+          "name": "もろい骨",
+          "desc": "最大体力が12%減少する。"
+        },
+        "curse_rust": {
+          "name": "這い寄る錆",
+          "desc": "防御力が25%減少する。"
+        },
+        "curse_dull": {
+          "name": "鈍った刃",
+          "desc": "技、呪文、回復の効果が8%低下する。"
+        },
+        "curse_ill_luck": {
+          "name": "不運",
+          "desc": "幸運を3失う。"
+        },
+        "curse_cold_wick": {
+          "name": "冷えた芯",
+          "desc": "蝋燭が1本、すぐに消える。"
+        }
+      },
+      "twist": {
+        "ember_week": {
+          "name": "熾火のみ",
+          "desc": "提示される契約はすべて熾火の契約になる。"
+        },
+        "twice_the_elites": {
+          "name": "精鋭二倍",
+          "desc": "通常の戦闘階層に精鋭が2体いる。提示される契約が1枚増える。"
+        },
+        "last_wick": {
+          "name": "最後の芯",
+          "desc": "蝋燭なしで始まり、休息階層でも灯らない。提示される契約が1枚増える。"
+        },
+        "boss_rush": {
+          "name": "ボスラッシュ",
+          "desc": "精鋭の階層がすべてボスの階層になる。"
+        },
+        "high_stakes": {
+          "name": "大きな賭け",
+          "desc": "幸運が5多い状態で始まる。敵の体力とダメージが25%増加する。"
+        },
+        "restless_depths": {
+          "name": "眠らぬ深淵",
+          "desc": "最初の階層からアフィックスが2つ多く目覚めている。提示される契約が1枚増える。"
+        }
+      },
+      "altarName": "呪われた祭壇",
+      "altarSub": "S級の契約と呪いを受けるか、立ち去るか。",
+      "altarLeave": "立ち去る",
+      "altarLeaveDesc": "何も得ず、何も失わない。",
+      "curseChip": "呪い",
+      "bargain": "降下が終わるまで：{curse}。{effect}",
+      "bargainSelf": "呪われた：{curse}。{effect}",
+      "bargainAlly": "{player}が呪われた祭壇で取引した。",
+      "leaveSelf": "祭壇から立ち去った。",
+      "leaveAlly": "{player}が祭壇から立ち去った。",
+      "comboBanner": "コンボ：{name}！",
+      "comboSelf": "コンボ発動：{name}。{effect}",
+      "comboFirst": "新しいコンボを発見：{name}。{effect}",
+      "comboAlly": "{player}がコンボ「{name}」を発動した。",
+      "synergyCombo": "{name}が完成：{effect}",
+      "synergyUnknown": "まだ見つけていないコンボが完成する",
+      "twistLine": "今週：{name}",
+      "save": "保存して離れる",
+      "saveTitle": "この降下を保存しますか？",
+      "saveBody": "今は離れ、あとで掲示板からこの休息階層の続きを始められる。保存できる降下は1つだけで、保存すると前のものは上書きされる。",
+      "saveCancel": "続ける",
+      "savedTitle": "保存した降下",
+      "savedLine": "ランク{rank}、第{depth}階層。契約：{pacts}。蝋燭：{candles}。",
+      "savedContinue": "降下を再開",
+      "savedElsewhere": "保存した降下は{delve}で待っている。",
+      "weeklyTitle": "ウィークリー降下",
+      "weeklySummary": "今週のシードとルールは全プレイヤー共通。ソロ専用。エンドレスの階層も含め、週の最高記録が残る。歴代記録には数えられない。",
+      "weeklyBoardTitle": "週間ランキング",
+      "weeklyEmpty": "今週の記録はまだない。最初の一人になろう。",
+      "weeklyResult": "第{depth}階層（{time}）"
+    },
+    "descentEnd": {
+      "fallen": "深淵に呑まれた",
+      "cleared": "降下達成",
+      "left": "降下終了",
+      "floor": "第{depth}階層",
+      "newBest": "自己ベスト更新！",
+      "best": "自己ベスト：第{depth}階層",
+      "killedBy": "{name}に倒された",
+      "killedWith": "{name}に倒された：{ability}",
+      "time": "時間",
+      "kills": "撃破数",
+      "damage": "与ダメージ",
+      "pactShare": "契約の割合",
+      "biggestHit": "最大の一撃",
+      "build": "今回のビルド",
+      "more": "ほか{count}",
+      "topPact": "最優秀の契約：{name}（{amount}ダメージ）",
+      "next": "{name}まであと{count}階層",
+      "rival": "{name}を抜くまであと{count}階層",
+      "found": "図鑑の新登録：{count}",
+      "again": "もう一度降下する",
+      "close": "閉じる"
+    },
+    "pactCodex": {
+      "tab": "図鑑",
+      "progress": "発見した契約：{count}/{total}",
+      "combos": "発見したコンボ：{count}/{total}",
+      "unknown": "未発見",
+      "comboHint": "正しい2つの契約を同時に持つと発動する。",
+      "stats": "締結：{taken}回。踏破：{clears}回。最深：第{depth}階層。",
+      "pair": "{first} + {second}"
+    },
+    "descentRivals": {
+      "passed": "{name}を抜いた！",
+      "passedMore": "{name}ほか{count}人を抜いた！",
+      "lead": "エンドレスランキングの首位に立った！",
+      "newBest": "自己ベスト更新：第{depth}階層"
+    },
     "descentSigil": {
       "delver": "Delver",
       "deepdelver": "Deepdelver",
@@ -14718,6 +14886,11 @@ export const ja_JP: EnTranslations = {
       "shrineNotOnOffer": "それは祠に差し出されていない。",
       "endlessDeeper": "降下はここで終わらない。床が崩れ、さらに深い広間へと続く。",
       "dailySolo": "デイリー降下はソロ専用だ。パーティを抜けてから入ろう。",
+      "weeklySolo": "ウィークリー降下はソロ専用だ。パーティを抜けてから入ろう。",
+      "savedSolo": "保存した降下はソロ専用だ。パーティを抜けてから再開しよう。",
+      "noSavedRun": "ここに保存した降下はない。",
+      "saveRestOnly": "保存できるのは休息階層でのソロ降下だけだ。",
+      "descentSaved": "降下を保存した。掲示板から再開できる。",
       "riftRestCandle": "休息して蝋燭を一本灯した。",
       "tombstoneHint": "部屋を制圧すると、北へ墓石の通路が開く。",
       "tombstoneOpen": "封じられた墓石の通路が北へきしみながら開く。中へ歩み入って進め。",
@@ -14914,7 +15087,8 @@ export const ja_JP: EnTranslations = {
         "standard": "通常デルヴ",
         "descent": "降下",
         "standardSummary": "{count}部屋の後に終幕。契約・祠・精鋭はなく、2度目の死で挑戦は終わる。",
-        "daily": "デイリー"
+        "daily": "デイリー",
+        "weekly": "ウィークリー"
       }
     },
     "shop": {

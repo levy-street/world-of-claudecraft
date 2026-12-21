@@ -717,6 +717,7 @@ export function onVotiveKill(
   const sp = b.special;
   const fx = votiveRuntime(b);
   fx.floorKills += 1;
+  fx.kills = (fx.kills ?? 0) + 1;
   const elite = isEliteOrBoss(victim);
   if (elite) fx.eliteKills += 1;
   if (sp.killRestorePct) restorePct(player, pressuredHeal(b, sp.killRestorePct));

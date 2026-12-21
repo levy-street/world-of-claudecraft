@@ -15,6 +15,7 @@ import {
   DESCENT_UNLOCKS,
   type DescentUnlockId,
 } from '../../../sim/content/delves/votives';
+import { activeCombos, parseBargain } from '../../../sim/delves/descent_extras';
 import {
   VOTIVE_RARITY,
   VOTIVE_TIER_ORDER,
@@ -38,6 +39,16 @@ import {
   t,
   tOptional,
 } from '../../i18n';
+import {
+  comboDescription,
+  comboName,
+  comboSynergyLine,
+  curseDescription,
+  curseName,
+  descentExtraEventLine,
+  isAltarOffer,
+  twistView,
+} from './descent_extras_view';
 import {
   type VotiveLiveState,
   votiveIdStatLines,
@@ -247,6 +258,43 @@ export function votiveSynergyLines(
   return out;
 }
 
+/** A Cursed Altar's card: walk away, or an S tier Pact with its price in the text. */
+function altarCardView(id: string): DescentCardView {
+  const bargain = parseBargain(id);
+  if (!bargain) {
+    const name = t('hudChrome.descentExtras.altarLeave');
+    const description = t('hudChrome.descentExtras.altarLeaveDesc');
+    return {
+      id,
+      name,
+      description,
+      cardClass: 'silver',
+      tier: null,
+      chip: t('hudChrome.descentExtras.altarName'),
+      chipClass: 'cat-sustain',
+      aria: t('delveUi.descent.shrineCardAria', { name, description }),
+      litName: name,
+      synergy: [],
+    };
+  }
+  const pact = votiveCardView(bargain.votiveId);
+  const price = t('hudChrome.descentExtras.bargain', {
+    curse: curseName(bargain.curseId),
+    effect: curseDescription(bargain.curseId),
+  });
+  const description = `${pact.description} ${price}`;
+  return {
+    ...pact,
+    id,
+    cardClass: `${pact.cardClass} dv-cursed`,
+    synergy: [price],
+    tier: null,
+    chip: t('hudChrome.descentExtras.curseChip'),
+    chipClass: 'cat-offense',
+    aria: t('delveUi.descent.shrineCardAria', { name: pact.name, description }),
+  };
+}
+
 function shrineCardView(id: string): DescentCardView {
   const rest = id === DELVE_SHRINE_REST;
   const name = shrineChoiceName(id);
@@ -290,14 +338,17 @@ export type DescentPickerSource = Pick<
 
 export function descentPickerView(
   run: DescentPickerSource | null | undefined,
+  /** Combos in the viewer's Codex: a card completing one of these names it. */
+  foundCombos: readonly string[] = [],
 ): DescentPickerView | null {
   if (!run) return null;
   if (run.shrine && run.shrine.length > 0 && !run.shrineUsed) {
+    const altar = isAltarOffer(run.shrine);
     return {
       kind: 'shrine',
-      title: t('delveUi.descent.shrineTitle'),
-      subtitle: t('delveUi.descent.shrineSub'),
-      cards: run.shrine.map(shrineCardView),
+      title: altar ? t('hudChrome.descentExtras.altarName') : t('delveUi.descent.shrineTitle'),
+      subtitle: altar ? t('hudChrome.descentExtras.altarSub') : t('delveUi.descent.shrineSub'),
+      cards: run.shrine.map(altar ? altarCardView : shrineCardView),
       pending: null,
       reroll: null,
       bans: 0,
@@ -319,7 +370,11 @@ export function descentPickerView(
     title: t('delveUi.descent.pickTitle'),
     // Luck only: naming the offer's best tier here would spoil the face-down reveal.
     subtitle: descentLuckLine(run.luck ?? 1),
-    cards: offer.choices.map((id) => votiveCardView(id, held.filter((h) => h === id).length, live)),
+    cards: offer.choices.map((id) => {
+      const card = votiveCardView(id, held.filter((h) => h === id).length, live);
+      const combo = comboSynergyLine(id, held, foundCombos);
+      return combo ? { ...card, synergy: [combo, ...card.synergy] } : card;
+    }),
     pending:
       run.offersPending > 0
         ? t('delveUi.descent.pickPending', { count: num(run.offersPending) })
@@ -376,6 +431,11 @@ export interface DescentTrackerView {
     live: string[];
   }[];
   omen: { name: string; description: string } | null;
+  /** Curses carried and combos woken, each a chip. */
+  curses: { name: string; description: string }[];
+  combos: { name: string; description: string }[];
+  /** The Weekly's twist, or null. */
+  twist: { line: string; name: string; desc: string } | null;
   resonance: { name: string; description: string; liveHeader: string; live: string[] }[];
 }
 
@@ -392,6 +452,7 @@ export function descentTrackerView(
   // tracker names the endless floor and the Abyssal Pressure instead.
   const endless = run.endlessFloor ?? null;
   const live = descentLiveState(run);
+  const twist = twistView(run.twist);
   return {
     floorLine:
       endless !== null
@@ -442,6 +503,18 @@ export function descentTrackerView(
         ? t('delveUi.descent.affixesPending', { count: num(run.affixesPending) })
         : null,
     ...heldVotivesView(run.votives, run.resonance, live),
+    curses: (run.curses ?? []).map((id) => ({
+      name: curseName(id),
+      description: curseDescription(id),
+    })),
+    combos: activeCombos(run.votives).map((c) => ({
+      name: comboName(c.id),
+      description: comboDescription(c.id),
+    })),
+    twist: twist && {
+      ...twist,
+      line: t('hudChrome.descentExtras.twistLine', { name: twist.name }),
+    },
     omen: run.omen ? { name: omenName(run.omen), description: omenDescription(run.omen) } : null,
   };
 }
@@ -593,7 +666,8 @@ export function descentEventLine(ev: SimEvent, names: DescentEventNames): Descen
         tone: 'info',
         banner: t('delveUi.descent.banner.floor', {
           current: num(ev.floorIndex + 1),
-          kind: floorKindLabel(ev.floorKind),
+          // An altar is worth walking over to: the banner names it.
+          kind: ev.cursed ? t('hudChrome.descentExtras.altarName') : floorKindLabel(ev.floorKind),
         }),
       };
     case 'delveVotiveOffer':
@@ -646,7 +720,11 @@ export function descentEventLine(ev: SimEvent, names: DescentEventNames): Descen
             }),
             tone: 'warn',
           };
+    case 'descentCombo':
+      return descentExtraEventLine(ev, names);
     case 'delveShrineChosen': {
+      const extra = descentExtraEventLine(ev, names);
+      if (extra) return extra;
       const self = ev.playerId === names.me;
       if (ev.choiceId === DELVE_SHRINE_REST) {
         return self

@@ -2303,6 +2303,174 @@ export const tr_TR: EnTranslations = {
       "pressureTipTitle": "Abyssal Pressure",
       "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
+    "descentExtras": {
+      "combo": {
+        "combo_open_flame": {
+          "name": "Open Flame",
+          "desc": "Your first hit on each enemy deals 25% more damage."
+        },
+        "combo_headsman": {
+          "name": "The Headsman",
+          "desc": "You deal 15% more damage to enemies below 30% health."
+        },
+        "combo_iron_maiden": {
+          "name": "Iron Maiden",
+          "desc": "Enemies that strike you in melee take 6% of the damage back."
+        },
+        "combo_waxen_fortress": {
+          "name": "Waxen Fortress",
+          "desc": "Start each floor with a shield worth 10% of your maximum health."
+        },
+        "combo_house_wins": {
+          "name": "The House Wins",
+          "desc": "Gain 4 Luck."
+        },
+        "combo_second_wind": {
+          "name": "Second Wind",
+          "desc": "Dodging heals you for 5% of your maximum health."
+        },
+        "combo_blood_price": {
+          "name": "Blood Price",
+          "desc": "Heal for 5% of the damage you deal."
+        },
+        "combo_jackpot_run": {
+          "name": "Lucky Streak",
+          "desc": "Gain 5 Luck."
+        },
+        "combo_ring_of_fire": {
+          "name": "Ring of Fire",
+          "desc": "Move 10% faster."
+        },
+        "combo_firestorm": {
+          "name": "Firestorm",
+          "desc": "Enemies you kill explode for 15% of their maximum health."
+        },
+        "combo_deep_devotion": {
+          "name": "Deep Devotion",
+          "desc": "Deal 2% more damage for each floor cleared this descent."
+        },
+        "combo_eternal_flame": {
+          "name": "Eternal Flame",
+          "desc": "Light a Candle, and hold one more than usual."
+        }
+      },
+      "curse": {
+        "curse_brittle": {
+          "name": "Brittle Bones",
+          "desc": "You have 12% less maximum health."
+        },
+        "curse_rust": {
+          "name": "Creeping Rust",
+          "desc": "You have 25% less armor."
+        },
+        "curse_dull": {
+          "name": "Dulled Edge",
+          "desc": "Your abilities, spells and healing are 8% weaker."
+        },
+        "curse_ill_luck": {
+          "name": "Ill Luck",
+          "desc": "You lose 3 Luck."
+        },
+        "curse_cold_wick": {
+          "name": "Cold Wick",
+          "desc": "One of your Candles goes out at once."
+        }
+      },
+      "twist": {
+        "ember_week": {
+          "name": "Nothing but Embers",
+          "desc": "Every Pact offered is an Ember Pact."
+        },
+        "twice_the_elites": {
+          "name": "Twice the Elites",
+          "desc": "Every plain fight holds 2 elites. Offers show 1 more card."
+        },
+        "last_wick": {
+          "name": "The Last Wick",
+          "desc": "You start with no Candles and rest floors light none. Offers show 1 more card."
+        },
+        "boss_rush": {
+          "name": "Boss Rush",
+          "desc": "Every elite floor is a boss floor."
+        },
+        "high_stakes": {
+          "name": "High Stakes",
+          "desc": "You start with 5 extra Luck. Enemies have 25% more health and damage."
+        },
+        "restless_depths": {
+          "name": "Restless Depths",
+          "desc": "Two more affixes are awake from the first floor. Offers show 1 more card."
+        }
+      },
+      "altarName": "Cursed Altar",
+      "altarSub": "Take an S tier Pact and its curse, or walk away.",
+      "altarLeave": "Walk Away",
+      "altarLeaveDesc": "Take nothing and lose nothing.",
+      "curseChip": "Cursed",
+      "bargain": "Until the descent ends: {curse}. {effect}",
+      "bargainSelf": "You are cursed: {curse}. {effect}",
+      "bargainAlly": "{player} struck a bargain at the Cursed Altar.",
+      "leaveSelf": "You walk away from the altar.",
+      "leaveAlly": "{player} walks away from the altar.",
+      "comboBanner": "Combo: {name}!",
+      "comboSelf": "Combo woken: {name}. {effect}",
+      "comboFirst": "New combo found: {name}. {effect}",
+      "comboAlly": "{player} woke the combo {name}.",
+      "synergyCombo": "Completes {name}: {effect}",
+      "synergyUnknown": "Completes a combo you have not found yet",
+      "twistLine": "This week: {name}",
+      "save": "Save and Leave",
+      "saveTitle": "Save this descent?",
+      "saveBody": "You leave now and continue from this rest floor later, at the delve board. You can keep one saved descent. Saving replaces the one you have.",
+      "saveCancel": "Keep Going",
+      "savedTitle": "Saved Descent",
+      "savedLine": "Rank {rank}, floor {depth}. Pacts: {pacts}. Candles: {candles}.",
+      "savedContinue": "Continue Descent",
+      "savedElsewhere": "Your saved descent waits at {delve}.",
+      "weeklyTitle": "Weekly Descent",
+      "weeklySummary": "This week's seed and rule are the same for every player. Solo only. Your best run of the week counts, Endless floors included. It does not count toward all-time records.",
+      "weeklyBoardTitle": "Weekly Leaderboard",
+      "weeklyEmpty": "No runs yet this week. Be the first.",
+      "weeklyResult": "Floor {depth} in {time}"
+    },
+    "descentEnd": {
+      "fallen": "The Depths Claim You",
+      "cleared": "Descent Cleared",
+      "left": "Descent Over",
+      "floor": "Floor {depth}",
+      "newBest": "New personal best!",
+      "best": "Personal best: floor {depth}",
+      "killedBy": "Killed by {name}",
+      "killedWith": "Killed by {name}: {ability}",
+      "time": "Time",
+      "kills": "Kills",
+      "damage": "Damage dealt",
+      "pactShare": "From Pacts",
+      "biggestHit": "Biggest hit",
+      "build": "Your build",
+      "more": "+{count} more",
+      "topPact": "Best Pact: {name}, {amount} damage",
+      "next": "Floors to {name}: {count}",
+      "rival": "Floors to pass {name}: {count}",
+      "found": "New in your Codex: {count}",
+      "again": "Descend Again",
+      "close": "Close"
+    },
+    "pactCodex": {
+      "tab": "Codex",
+      "progress": "Pacts found: {count} of {total}",
+      "combos": "Combos found: {count} of {total}",
+      "unknown": "Not found yet",
+      "comboHint": "Hold the right two Pacts together to wake it.",
+      "stats": "Taken: {taken}. Clears: {clears}. Deepest floor: {depth}.",
+      "pair": "{first} + {second}"
+    },
+    "descentRivals": {
+      "passed": "You passed {name}!",
+      "passedMore": "You passed {name} and {count} more!",
+      "lead": "You now lead the Endless board!",
+      "newBest": "New personal best: floor {depth}"
+    },
     "descentSigil": {
       "delver": "Delver",
       "deepdelver": "Deepdelver",
@@ -14718,6 +14886,11 @@ export const tr_TR: EnTranslations = {
       "shrineNotOnOffer": "That is not on offer at the shrine.",
       "endlessDeeper": "The descent does not end here. The floor gives way to deeper halls.",
       "dailySolo": "The Daily Descent is a solo run. Leave your party to enter.",
+      "weeklySolo": "The Weekly Descent is a solo run. Leave your party to enter.",
+      "savedSolo": "A saved descent is a solo run. Leave your party to continue it.",
+      "noSavedRun": "You have no saved descent here.",
+      "saveRestOnly": "You can only save a solo descent on a rest floor.",
+      "descentSaved": "Your descent is saved. Continue it at the delve board.",
       "riftRestCandle": "You rest and light a Candle.",
       "tombstoneHint": "Oda temizlendiğinde kuzeye doğru bir mezar taşı geçidi açılır.",
       "tombstoneOpen": "Mühürlü bir mezar taşı geçidi kuzeye doğru gıcırdayarak açılır. Devam etmek için içine yürü.",
@@ -14914,7 +15087,8 @@ export const tr_TR: EnTranslations = {
         "standard": "Standard delve",
         "descent": "Descent",
         "standardSummary": "{count} rooms, then the finale. No Pacts, shrine or elite, and a second death ends the run.",
-        "daily": "Daily"
+        "daily": "Daily",
+        "weekly": "Weekly"
       }
     },
     "shop": {

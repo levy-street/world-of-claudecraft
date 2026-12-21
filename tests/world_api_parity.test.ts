@@ -465,6 +465,8 @@ export const IWORLD_MEMBERS = [
   { name: 'delveShrineChoose', kind: 'method' },
   { name: 'delveDeepest', kind: 'data' },
   { name: 'delveUnlocks', kind: 'data' },
+  { name: 'descentJournal', kind: 'data' },
+  { name: 'saveDescent', kind: 'method' },
   { name: 'professionsState', kind: 'data' },
   { name: 'stationPlacements', kind: 'data' },
   { name: 'craftingIdentity', kind: 'data' },
@@ -1047,10 +1049,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // pick (enterDelveWithMode, a method) makes it 477/142/335. The Daily and Endless
     // boards (descentDailyLeaderboard, descentEndlessLeaderboard) and the Endless yes
     // (descentEndlessAccept), all methods: 480/142/338. The Votive ban
-    // (delveVotiveBan, a method): 481/142/339.
-    expect(IWORLD_MEMBERS.length).toBe(481);
-    expect(DATA_MEMBERS.length).toBe(142);
-    expect(METHOD_MEMBERS.length).toBe(339);
+    // (delveVotiveBan, a method): 481/142/339. The descent journal (descentJournal,
+    // data) and save and leave (saveDescent, a method): 483/143/340.
+    expect(IWORLD_MEMBERS.length).toBe(483);
+    expect(DATA_MEMBERS.length).toBe(143);
+    expect(METHOD_MEMBERS.length).toBe(340);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1199,6 +1202,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'descentDailyLeaderboard',
       'descentEndlessAccept',
       'descentEndlessLeaderboard',
+      'descentJournal',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -1435,6 +1439,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
       'saveActionBarLayout',
+      'saveDescent',
       'saveLoadout',
       'searchCharacters',
       'selectAccountBank',
@@ -1598,6 +1603,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveMarks',
       'delveRun',
       'delveUnlocks',
+      'descentJournal',
       'duelInfo',
       'dungeonFinderBoard',
       'dungeonFinderInfo',
@@ -1954,6 +1960,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
       'saveActionBarLayout',
+      'saveDescent',
       'saveLoadout',
       'searchCharacters',
       'selectAccountBank',
@@ -2592,6 +2599,8 @@ const FACET_DELVES = [
   'delveShrineChoose',
   'delveDeepest',
   'delveUnlocks',
+  'descentJournal',
+  'saveDescent',
 ] as const satisfies readonly (keyof IWorldDelves)[];
 type _ExhaustDelves = AssertNever<Exclude<keyof IWorldDelves, (typeof FACET_DELVES)[number]>>;
 
@@ -2935,8 +2944,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), and the
     // roguelike descent's two data members and three methods.
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(481);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(481);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(483);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(483);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

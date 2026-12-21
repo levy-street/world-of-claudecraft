@@ -15,6 +15,7 @@
 //
 // src/sim-pure: no DOM/Three, no Math.random/Date.now.
 
+import { weeklyTwist } from '../content/delves/descent_extras';
 import { DESCENT_RANK_TUNING } from '../content/delves/escalation';
 import { DELVES, MOBS } from '../data';
 import { applyEndlessScaling, descentCopperMult } from '../endless_descent';
@@ -84,6 +85,7 @@ export function stageDescentMob(mob: Entity, run: DelveRun, floor: DelveFloorPla
   if (!isDescentRun(run)) return;
   applyDescentLevelSteps(mob, descentLevelSteps(run, floor));
   if (run.rank) applyDescentRankStats(mob, DESCENT_RANK_TUNING[run.rank].statPct);
+  applyDescentRankStats(mob, weeklyTwist(run.twist)?.enemyPct ?? 0);
   applyDelveFloorScaling(mob, floor?.scalePct ?? 0);
   if (floor?.endless) applyEndlessScaling(mob, floor.endless);
   const tmpl = MOBS[mob.templateId];

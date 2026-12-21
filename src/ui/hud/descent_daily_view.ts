@@ -38,8 +38,12 @@ export function descentDailyClock(totalSeconds: number): string {
 }
 
 /** "Cleared in 12:40" or "3 of 6 floors in 4:12". */
-export function descentDailyResult(entry: DescentDailyEntry): string {
+export function descentDailyResult(entry: DescentDailyEntry, weekly = false): string {
   const time = descentDailyClock(entry.seconds);
+  // A Weekly runs on into Endless, so its depth has no "of N".
+  if (weekly) {
+    return t('hudChrome.descentExtras.weeklyResult', { depth: formatNumber(entry.depth), time });
+  }
   if (entry.cleared) return t('hudChrome.descentDaily.cleared', { time });
   return t('hudChrome.descentDaily.depth', {
     depth: formatNumber(entry.depth),
@@ -48,12 +52,12 @@ export function descentDailyResult(entry: DescentDailyEntry): string {
   });
 }
 
-function rowHtml(entry: DescentDailyEntry, self: boolean): string {
+function rowHtml(entry: DescentDailyEntry, self: boolean, weekly: boolean): string {
   return (
     `<li class="descent-daily-row${self ? ' self' : ''}">` +
     `<span class="descent-daily-rank">${esc(formatNumber(entry.rank))}</span>` +
     `<span class="descent-daily-name">${esc(entry.name)}</span>` +
-    `<span class="descent-daily-result">${esc(descentDailyResult(entry))}</span></li>`
+    `<span class="descent-daily-result">${esc(descentDailyResult(entry, weekly))}</span></li>`
   );
 }
 
@@ -62,22 +66,26 @@ export function descentDailyBoardHtml(
   page: DescentDailyBoardPage | null,
   viewer: string,
   shown = DESCENT_DAILY_SHOWN,
+  weekly = false,
 ): string {
-  const title = `<div class="descent-daily-title">${esc(t('hudChrome.descentDaily.boardTitle'))}</div>`;
+  const heading = weekly
+    ? t('hudChrome.descentExtras.weeklyBoardTitle')
+    : t('hudChrome.descentDaily.boardTitle');
+  const title = `<div class="descent-daily-title">${esc(heading)}</div>`;
   if (!page) {
     return `<div class="descent-daily-board">${title}<div class="quest-muted">${esc(t('hudChrome.descentDaily.loading'))}</div></div>`;
   }
   if (page.leaders.length === 0) {
-    return `<div class="descent-daily-board">${title}<div class="quest-muted">${esc(t('hudChrome.descentDaily.empty'))}</div></div>`;
+    return `<div class="descent-daily-board">${title}<div class="quest-muted">${esc(weekly ? t('hudChrome.descentExtras.weeklyEmpty') : t('hudChrome.descentDaily.empty'))}</div></div>`;
   }
   const me = viewer.toLowerCase();
   const rows = page.leaders
     .slice(0, shown)
-    .map((entry) => rowHtml(entry, entry.name.toLowerCase() === me))
+    .map((entry) => rowHtml(entry, entry.name.toLowerCase() === me, weekly))
     .join('');
   const selfBelow =
     page.self && page.self.rank > shown
-      ? `<div class="descent-daily-you">${esc(t('hudChrome.descentDaily.yourBest', { rank: formatNumber(page.self.rank), result: descentDailyResult(page.self) }))}</div>`
+      ? `<div class="descent-daily-you">${esc(t('hudChrome.descentDaily.yourBest', { rank: formatNumber(page.self.rank), result: descentDailyResult(page.self, weekly) }))}</div>`
       : '';
   const note = page.personal
     ? `<div class="quest-muted">${esc(t('hudChrome.descentDaily.offline'))}</div>`

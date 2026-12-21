@@ -37,7 +37,11 @@ const DELVE_AFFIX_COLORS: Record<string, string> = {
 };
 
 /** The IWorld slice the tracker reads (and Abandon writes). */
-export type DelveTrackerWorld = Pick<IWorld, 'delveRun' | 'delveMarks' | 'leaveDelve' | 'entities'>;
+export type DelveTrackerWorld = Pick<
+  IWorld,
+  'delveRun' | 'delveMarks' | 'leaveDelve' | 'entities'
+> &
+  Partial<Pick<IWorld, 'saveDescent'>>;
 
 export interface DelveTrackerControllerDeps {
   element: HTMLElement;
@@ -107,6 +111,9 @@ export class DelveTrackerController {
       run.party,
       run.votives,
       run.omen,
+      run.curses,
+      run.twist,
+      run.canSave,
       run.resonance,
       run.eliteMarks,
       run.affixesPending,
@@ -183,7 +190,7 @@ export class DelveTrackerController {
       exitHint +
       `<div class="dt-obj ui-meta ui-num">- ${currencyIconHtml('delve_mark')}${esc(t('delveUi.tracker.marks', { count: marks }))}</div>` +
       affixHtml +
-      this.descentHtml(descent);
+      this.descentHtml(descent, !!run.canSave);
     element.querySelectorAll<HTMLElement>('.dt-affix-icon').forEach((icon) => {
       this.attachAffixIcon(icon);
     });
@@ -195,7 +202,7 @@ export class DelveTrackerController {
 
   /** The descent block: the floor map, depth, Candles, banked Marks, and the
    * player's Votives, Omen and Resonances (strings from descent_view.ts). */
-  private descentHtml(d: DescentTrackerView): string {
+  private descentHtml(d: DescentTrackerView, canSave: boolean): string {
     const pips = d.path
       .map(
         (step, i) =>
@@ -237,13 +244,18 @@ export class DelveTrackerController {
       d.resonance
         .map((r, i) => chip('dt-resonance', r.name, r.description, i, 'resonance'))
         .join('') +
-      (d.omen ? chip('dt-omen', d.omen.name, d.omen.description, 0, 'omen') : '');
+      d.combos.map((c, i) => chip('dt-combo', c.name, c.description, i, 'combo')).join('') +
+      (d.omen ? chip('dt-omen', d.omen.name, d.omen.description, 0, 'omen') : '') +
+      d.curses.map((c, i) => chip('dt-omen', c.name, c.description, i, 'curse')).join('');
     const allies = d.allyCandles
       .map((a) => ` <span class="quest-muted">(${esc(a)})</span>`)
       .join('');
     return (
       (d.path.length > 0
         ? `<div class="dt-path" role="img" aria-label="${esc(d.pathAria)}">${pips}</div>`
+        : '') +
+      (d.twist
+        ? `<div class="dt-obj ui-meta dt-twist" tabindex="0">- ${esc(d.twist.line)}</div>`
         : '') +
       (d.pressureLine
         ? `<div class="dt-obj ui-meta dt-pressure" tabindex="0">- ${esc(d.pressureLine)}</div>`
@@ -261,7 +273,11 @@ export class DelveTrackerController {
         : '') +
       // Patched in place by paintVotiveTally (votive_tally.ts), never rebuilt per hit.
       '<div class="dt-obj ui-meta dt-votive-dmg" tabindex="0" hidden></div>' +
-      `<button type="button" class="btn dt-abandon" data-focus-key="abandon">${esc(t('delveUi.descent.abandon'))}</button>`
+      '<div class="dt-actions">' +
+      (canSave
+        ? `<button type="button" class="btn dt-save" data-focus-key="save">${esc(t('hudChrome.descentExtras.save'))}</button>`
+        : '') +
+      `<button type="button" class="btn dt-abandon" data-focus-key="abandon">${esc(t('delveUi.descent.abandon'))}</button></div>`
     );
   }
 
@@ -277,7 +293,15 @@ export class DelveTrackerController {
       const [kind, index] = (boon.dataset.boon ?? '').split(':');
       const at = Number(index);
       const entry =
-        kind === 'votive' ? d.votives[at] : kind === 'resonance' ? d.resonance[at] : d.omen;
+        kind === 'votive'
+          ? d.votives[at]
+          : kind === 'resonance'
+            ? d.resonance[at]
+            : kind === 'combo'
+              ? d.combos[at]
+              : kind === 'curse'
+                ? d.curses[at]
+                : d.omen;
       if (!entry) return;
       const held =
         kind === 'votive' ? d.votives[at] : kind === 'resonance' ? d.resonance[at] : null;
@@ -299,6 +323,21 @@ export class DelveTrackerController {
     });
     element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {
       this.deps.attachTooltip(candles, () => tip(d.candlesLine, t('delveUi.descent.candlesTip')));
+    });
+    const { twist } = d;
+    element.querySelectorAll<HTMLElement>('.dt-twist').forEach((line) => {
+      if (twist) this.deps.attachTooltip(line, () => tip(twist.name, twist.desc));
+    });
+    element.querySelectorAll<HTMLElement>('.dt-save').forEach((button) => {
+      button.addEventListener('click', () => {
+        this.deps.confirmDialog(
+          t('hudChrome.descentExtras.saveTitle'),
+          t('hudChrome.descentExtras.saveBody'),
+          t('hudChrome.descentExtras.save'),
+          t('hudChrome.descentExtras.saveCancel'),
+          () => this.deps.world().saveDescent?.(),
+        );
+      });
     });
     element.querySelectorAll<HTMLElement>('.dt-pressure').forEach((pressure) => {
       this.deps.attachTooltip(pressure, () =>

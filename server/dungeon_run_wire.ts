@@ -12,6 +12,7 @@
 // boss falls, so the JSON is built once per change per claim, never per
 // session and never per tick; the WeakMap lets a freed claim's view go.
 
+import { descentJournalJson } from '../src/sim/delves/descent_journal';
 import { dungeonRunForPlayer } from '../src/sim/instances/dungeon_run';
 import type { Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
@@ -33,11 +34,14 @@ export function dungeonRunWireJson(ctx: SimContext, pid: number): string {
 
 /** The run readouts of the self record, in their wire order: the delve run
  *  (`drun`), the group dungeon run (`dgrun`), the delve companion
- *  (`dcompanion`) and the delve marks (`dmarks`). The emission moved here from
+ *  (`dcompanion`), the delve marks (`dmarks`) and the descent journal (`dlog`). The emission moved here from
  *  selfWireJson (server/game.ts) under the monolith ratchet; the keys and their
  *  order are unchanged (ALL_DELTA_KEYS, tests/snapshots.test.ts). */
 export function appendRunSelfWire(
-  sim: Pick<Sim, 'ctx' | 'delveRunWire' | 'delveCompanionWire' | 'delveMarksFor'>,
+  sim: Pick<
+    Sim,
+    'ctx' | 'delveRunWire' | 'delveCompanionWire' | 'delveMarksFor' | 'players' | 'resetDay'
+  >,
   pid: number,
   maybe: (key: string, value: unknown) => void,
   maybeSerialized: (key: string, serialized: string) => void,
@@ -46,4 +50,6 @@ export function appendRunSelfWire(
   maybeSerialized('dgrun', dungeonRunWireJson(sim.ctx, pid));
   maybe('dcompanion', sim.delveCompanionWire(pid));
   maybe('dmarks', sim.delveMarksFor(pid));
+  // The descent journal: Pact Codex, saved descent, this week's twist.
+  maybeSerialized('dlog', descentJournalJson(sim.players.get(pid), sim.resetDay));
 }

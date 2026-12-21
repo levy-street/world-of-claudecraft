@@ -12,6 +12,7 @@
 import type { SimEvent } from '../../../sim/types';
 import { esc } from '../../esc';
 import { formatNumber, t } from '../../i18n';
+import type { DescentRunTally } from './descent_end_view';
 
 type DamageEvent = Extract<SimEvent, { type: 'damage' }>;
 
@@ -26,13 +27,26 @@ export class VotiveTally {
   readonly byCard = new Map<string, number>();
   /** Bumps on every tagged hit, so a tracker can pulse the card's chip. */
   readonly procs = new Map<string, number>();
+  /** The player's hardest single hit, and the last blow that landed on them. */
+  biggestHit = 0;
+  killer: DescentRunTally['killer'] = null;
   private holding = false;
+  /** The run just reset, for an end-of-run report that lands after the reset. */
+  private previous: DescentRunTally | null = null;
 
   /** Count one damage event if the local player (or their pet) dealt it. */
-  onDamage(ev: DamageEvent, me: number): void {
+  onDamage(
+    ev: DamageEvent,
+    me: number,
+    blow?: (ev: DamageEvent) => DescentRunTally['killer'],
+  ): void {
+    if (this.holding && ev.targetId === me && ev.amount > 0 && blow) {
+      this.killer = blow(ev) ?? this.killer;
+    }
     if (!this.holding || ev.amount <= 0 || ev.targetId === me) return;
     if (ev.sourceId !== me && ev.sourceOwnerId !== me) return;
     this.total += ev.amount;
+    this.biggestHit = Math.max(this.biggestHit, ev.amount);
     if (ev.votiveBonus) this.bonus += ev.votiveBonus;
     if (ev.votive) {
       this.byCard.set(ev.votive, (this.byCard.get(ev.votive) ?? 0) + ev.amount);
@@ -43,15 +57,38 @@ export class VotiveTally {
   /** Follow the Votives held: none held means no run (or one not yet started). */
   sync(held: number): void {
     if (held > 0) {
+      if (!this.holding) this.previous = null;
       this.holding = true;
       return;
     }
     if (!this.holding && this.total === 0) return;
+    this.previous = this.report();
     this.holding = false;
+    this.biggestHit = 0;
+    this.killer = null;
     this.total = 0;
     this.bonus = 0;
     this.byCard.clear();
     this.procs.clear();
+  }
+
+  /** This run for the end-of-run screen (the run just reset, once it has been). */
+  report(): DescentRunTally {
+    if (!this.holding && this.previous) return this.previous;
+    return {
+      damage: this.total,
+      pactShare: this.share(),
+      biggestHit: this.biggestHit,
+      topPact: this.top(),
+      killer: this.killer,
+    };
+  }
+
+  /** The card with the most damage of its own. */
+  private top(): { id: string; amount: number } | null {
+    let top: { id: string; amount: number } | null = null;
+    for (const [id, amount] of this.byCard) if (!top || amount > top.amount) top = { id, amount };
+    return top;
   }
 
   /** Damage the Votives added: their own hits plus the bonus share. */
@@ -86,11 +123,13 @@ export class VotiveTally {
     const out = [
       t('delveUi.descent.log.votiveRecap', { amount: num(amount), pct: pct(this.share()) }),
     ];
-    let top: [string, number] | null = null;
-    for (const entry of this.byCard) if (!top || entry[1] > top[1]) top = entry;
+    const top = this.top();
     if (top)
       out.push(
-        t('delveUi.descent.log.votiveRecapTop', { name: cardName(top[0]), amount: num(top[1]) }),
+        t('delveUi.descent.log.votiveRecapTop', {
+          name: cardName(top.id),
+          amount: num(top.amount),
+        }),
       );
     return out;
   }

@@ -11,6 +11,7 @@
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
 import type { DelveRunInfo } from '../../world_api';
+import { CURSED_ALTAR, PACT_CURSES, weeklyTwist } from '../content/delves/descent_extras';
 import {
   DESCENT_FLOOR_CYCLE,
   DESCENT_RANK_TUNING,
@@ -28,7 +29,7 @@ import {
 } from '../content/delves/votives';
 import { DELVES, isDelvePos } from '../data';
 import * as deedsMod from '../deeds';
-import { dailyDelveBoardId, recordDescentDaily } from '../descent_daily';
+import { dailyDelveBoardId, recordDescentDaily, weeklyDelveBoardId } from '../descent_daily';
 import { stampDescentBest } from '../descent_tier';
 import {
   abyssalPressureStacks,
@@ -49,15 +50,25 @@ import type {
   DelveRun,
   DelveVotiveOffer,
   DelveVotiveTier,
+  DescentRank,
   Entity,
 } from '../types';
 import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
+import {
+  ALTAR_LEAVE,
+  activeCombos,
+  altarChoices,
+  isCursedRest,
+  parseBargain,
+} from './descent_extras';
+import { codexCleared, codexCombo, codexDepth, codexTaken } from './descent_journal';
 import {
   DESCENT_LEVEL_STEP,
   descentEnemyLevel,
   descentLevelSteps,
   isDescentRun,
 } from './descent_mob';
+import { canSaveDescent } from './descent_save';
 import { delveActiveAffixCount, delveDepthAt, descentFloorBoss } from './floor_plan';
 import {
   bestTier,
@@ -178,7 +189,7 @@ export function announceDescentUnlocks(
 /** What the Votive offers, picks and Candles need from a delve run. */
 export type VotiveHost = Pick<
   DelveRun,
-  'seed' | 'boons' | 'candles' | 'candlesSpent' | 'memberOrder'
+  'seed' | 'boons' | 'candles' | 'candlesSpent' | 'memberOrder' | 'twist'
 >;
 
 /** A player's join slot in the run (stable across party reshuffles). */
@@ -247,7 +258,12 @@ export function joinDelveDescent(ctx: SimContext, run: DelveRun, pid: number): v
     run.boons[pid] = b;
     if (!run.memberOrder.includes(pid)) run.memberOrder.push(pid);
     // No Light Remains (Endless 75): a second starting Candle.
-    run.candles[pid] ??= DESCENT_TUNING.startingCandles + (unlocks.includes('deep_75') ? 1 : 0);
+    const twist = weeklyTwist(run.twist);
+    run.candles[pid] ??= twist?.noCandles
+      ? 0
+      : DESCENT_TUNING.startingCandles + (unlocks.includes('deep_75') ? 1 : 0);
+    if (twist?.luck) b.luckEarned = twist.luck;
+    b.bestBefore = meta.delveDeepest;
     if (run.floorIndex === 0 && unlocks.includes('candlewatch')) {
       queueVotiveOffer(ctx, run, pid, 0);
     }
@@ -344,7 +360,8 @@ function drawInput(
 ): VotiveDrawInput {
   const sp = b.special;
   const luck = descentLuck(b);
-  let cards = VOTIVE_RARITY.cards + Math.round(sp.extraCards ?? 0);
+  const twist = weeklyTwist(run.twist);
+  let cards = VOTIVE_RARITY.cards + Math.round(sp.extraCards ?? 0) + (twist?.extraCards ?? 0);
   if (sp.snakeEyes && luck >= VOTIVE_RARITY.snakeEyesLuck) cards += Math.round(sp.snakeEyes);
   if ((b.smallOffers ?? 0) > 0) cards = 2;
   // Riftbound (Endless 100): the run's first offer shows four cards.
@@ -364,6 +381,7 @@ function drawInput(
     endless: (votiveRuntime(b).endlessFloor ?? 0) > 0,
     // A banned Votive never comes back this run.
     exclude: b.banned ?? [],
+    vow: twist?.vow,
   };
 }
 
@@ -416,7 +434,7 @@ function boonsFor(
 export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number): void {
   const s = boonsFor(ctx, pid);
   if (!s) return;
-  const { run, b, meta, members } = s;
+  const { b, meta } = s;
   const offer = b.offers[0];
   if (!offer) {
     ctx.error(meta.entityId, 'You have no Pact to choose right now.');
@@ -427,6 +445,22 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
     return;
   }
   b.offers.shift();
+  takePact(ctx, s, votiveId);
+}
+
+interface PactTaker {
+  run: VotiveHost;
+  members: number[];
+  b: DelveBoonState;
+  meta: PlayerMeta;
+}
+
+/** Add one Pact to a player's build: its grants, any Resonance or combo it wakes, the
+ *  Codex, the stat re-bake, and the events the party hears. */
+function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
+  const { run, b, meta, members } = taker;
+  const combosBefore = activeCombos(b.votives).map((c) => c.id);
+  if (codexTaken(meta, votiveId)) b.found = (b.found ?? 0) + 1;
   b.votives.push(votiveId);
   const picked = DELVE_VOTIVES[votiveId].special ?? {};
   // Recompute first so the Candle cap and Fate's Ledger read the new card.
@@ -449,6 +483,7 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
     b.draws += 1;
     const gift = pool[seed % pool.length];
     b.votives.push(gift.id);
+    if (codexTaken(meta, gift.id)) b.found = (b.found ?? 0) + 1;
     grantCandles(run, meta.entityId, gift.special?.candles ?? 0);
   }
   // Resonance stacks too: one more per three Votives of a Vow.
@@ -458,14 +493,28 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
     grantCandles(run, meta.entityId, DELVE_RESONANCES[vow].special?.candles ?? 0);
     deedsMod.onDescentResonanceForDeeds(ctx, meta);
   }
+  const combos = activeCombos(b.votives).filter((c) => !combosBefore.includes(c.id));
   b.special = sumBoonSpecial(b);
+  for (const combo of combos) grantCandles(run, meta.entityId, combo.special.candles ?? 0);
   syncCandleMirror(run, meta.entityId);
   b.rev += 1;
   refreshDelveStats(ctx, meta);
+  const firsts = combos.filter((c) => codexCombo(meta, c.id)).map((c) => c.id);
+  b.found = (b.found ?? 0) + firsts.length;
   for (const member of members) {
     ctx.emit({ type: 'delveVotiveChosen', votiveId, playerId: meta.entityId, pid: member });
     for (const vow of woke) {
       ctx.emit({ type: 'delveResonance', vow, playerId: meta.entityId, pid: member });
+    }
+    for (const { id } of combos) {
+      const first = firsts.includes(id);
+      ctx.emit({
+        type: 'descentCombo',
+        comboId: id,
+        first,
+        playerId: meta.entityId,
+        pid: member,
+      });
     }
   }
 }
@@ -613,18 +662,56 @@ export function openDelveShrine(ctx: SimContext, run: DelveRun, pid: number): bo
     ctx.error(pid, 'You have already knelt at this shrine.');
     return false;
   }
-  b.shrine ??= drawShrineChoices(
-    run.seed,
-    delveMemberSlot(run, pid),
-    run.floorIndex,
-    delveUnlocksForMeta(meta),
-  );
+  b.shrine ??= currentDelveFloor(run)?.cursed
+    ? drawAltarChoices(run, pid, meta, b)
+    : drawShrineChoices(
+        run.seed,
+        delveMemberSlot(run, pid),
+        run.floorIndex,
+        delveUnlocksForMeta(meta),
+      );
   b.rev += 1;
   ctx.emit({ type: 'delveShrineOffer', choices: [...b.shrine], pid });
   return true;
 }
 
-/** Choose Rest or an Omen at the shrine. */
+const ALTAR_PACT_SALT = 0x2c0ffee5;
+
+/** A Cursed Altar's bargains: S tier Pacts on a stream of their own (never the
+ *  player's offer stream), each priced with a curse. */
+function drawAltarChoices(
+  run: DelveRun,
+  pid: number,
+  meta: PlayerMeta,
+  b: DelveBoonState,
+): string[] {
+  const slot = delveMemberSlot(run, pid);
+  const pacts = drawVotiveChoices({
+    ...drawInput(run, pid, meta, b, 's'),
+    seed: votiveDrawSeed((run.seed ^ ALTAR_PACT_SALT) >>> 0, slot, run.floorIndex),
+    cards: CURSED_ALTAR.bargains,
+    jackpot: 0,
+    wheel: 0,
+  }).filter((id) => DELVE_VOTIVES[id].tier === 's');
+  return altarChoices(run.seed, slot, run.floorIndex, pacts, b.curses ?? []);
+}
+
+/** Strike a bargain: the curse first, then its Pact, for the rest of the run. */
+function takeBargain(
+  ctx: SimContext,
+  taker: PactTaker,
+  bargain: { curseId: string; votiveId: string },
+): void {
+  const { run, b, meta } = taker;
+  const curse = PACT_CURSES[bargain.curseId];
+  b.curses = [...(b.curses ?? []), curse.id];
+  if (curse.snuff) {
+    run.candles[meta.entityId] = Math.max(0, (run.candles[meta.entityId] ?? 0) - curse.snuff);
+  }
+  takePact(ctx, taker, bargain.votiveId);
+}
+
+/** Choose Rest or an Omen at the shrine, or a bargain at a Cursed Altar. */
 export function delveShrineChoose(ctx: SimContext, choiceId: string, pid?: number): void {
   const s = boonsFor(ctx, pid);
   if (!s) return;
@@ -637,9 +724,14 @@ export function delveShrineChoose(ctx: SimContext, choiceId: string, pid?: numbe
     ctx.error(meta.entityId, 'That is not on offer at the shrine.');
     return;
   }
+  const bargain = parseBargain(choiceId);
   b.shrineUsed = true;
   b.shrine = null;
-  if (choiceId === DELVE_SHRINE_REST) {
+  if (bargain) {
+    takeBargain(ctx, s, bargain);
+  } else if (choiceId === ALTAR_LEAVE) {
+    // Walking away from an altar costs nothing and gives nothing.
+  } else if (choiceId === DELVE_SHRINE_REST) {
     // Rest: a full restore, and a Candle relit if every Candle had gone out.
     if (!e.dead) {
       e.hp = e.maxHp;
@@ -713,14 +805,21 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     const e = ctx.entities.get(pid);
     if (!meta || !e) continue;
     const before = delveUnlocksForMeta(meta);
-    meta.delveDeepest = Math.max(meta.delveDeepest, depth);
-    stampDescentBest(e, meta.delveDeepest);
+    // A Weekly plays by its own rules: it never moves the all-time records.
+    if (!run.twist) {
+      meta.delveDeepest = Math.max(meta.delveDeepest, depth);
+      stampDescentBest(e, meta.delveDeepest);
+    }
     // Everyone the run holds shares the floor (copper, elite Marks, depth); XP
     // follows the classic kill-credit rule and skips a member who is dead.
     let xp = 0;
     let copper = 0;
     let eliteMarks = 0;
     const boons = run.boons[pid];
+    if (boons) {
+      boons.depth = Math.max(boons.depth ?? 0, depth);
+      codexDepth(meta, boons.votives, depth);
+    }
     const fxr = boons
       ? onVotiveFloorCleared(ctx, e, boons, fight, bigFloor)
       : { xpMult: 1, copperMult: 1, extraEliteMarks: 0, candles: 0 };
@@ -773,7 +872,9 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, sCards);
     }
     // Endless: the last floor completed goes to the delve and tier's Endless board.
-    if (floor.endless && run.endless) {
+    if (floor.endless && run.endless && run.twist) {
+      scoreRacedRun(ctx, run, meta, false);
+    } else if (floor.endless && run.endless) {
       const board = endlessDelveBoardId(run.delveId, run.rank ?? run.tierId);
       const endlessDepth = run.endless.startDepth + floor.endless;
       recordDescentEndless(ctx, meta, board, endlessDepth);
@@ -784,6 +885,11 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
   if (floor.kind === 'elite') wakeDelveAffixes(ctx, run, run.floorIndex + 1);
 }
 
+/** Affixes awake from a ranked descent's first floor: the rank's, plus the twist's. */
+export function descentStartAffixes(rank: DescentRank, twist?: string | null): number {
+  return DESCENT_RANK_TUNING[rank].startAffixes + (weeklyTwist(twist)?.extraAffixes ?? 0);
+}
+
 /** Bring the active affixes up to what the plan allows after `floorsCleared`. */
 export function wakeDelveAffixes(ctx: SimContext, run: DelveRun, floorsCleared: number): void {
   const want = delveActiveAffixCount(
@@ -791,7 +897,7 @@ export function wakeDelveAffixes(ctx: SimContext, run: DelveRun, floorsCleared: 
     run.tierId,
     run.floors,
     floorsCleared,
-    run.rank ? DESCENT_RANK_TUNING[run.rank].startAffixes : undefined,
+    run.rank ? descentStartAffixes(run.rank, run.twist) : undefined,
   );
   while (run.affixes.length < Math.min(want, run.affixPlan.length)) {
     const affixId = run.affixPlan[run.affixes.length];
@@ -813,7 +919,7 @@ export function grantRestFloorRewards(ctx: SimContext, run: DelveRun, pid: numbe
   if (run.restPaid.includes(key)) return;
   run.restPaid.push(key);
   const before = run.candles[pid] ?? 0;
-  grantCandles(run, pid, 1);
+  if (!weeklyTwist(run.twist)?.noCandles) grantCandles(run, pid, 1);
   const e = ctx.entities.get(pid);
   if (e && !e.dead) restorePct(e, 1);
   const b = run.boons[pid];
@@ -858,6 +964,7 @@ export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
       floorIndex: delveDepthAt(run.floors, run.floorIndex) - 1,
       floorCount: run.floors.length,
       floorKind: floor.kind,
+      ...(floor.cursed ? { cursed: true as const } : {}),
       pid,
     });
   }
@@ -881,7 +988,13 @@ export function grantDescentFinish(
 ): void {
   if (run.finished.includes(pid)) return;
   run.finished.push(pid);
-  scoreDelveDaily(ctx, run, meta, true);
+  scoreRacedRun(ctx, run, meta, true);
+  const held = run.boons[pid];
+  if (held) {
+    held.depth = Math.max(held.depth ?? 0, delveDepthAt(run.floors, run.floorIndex));
+    codexDepth(meta, held.votives, held.depth);
+    codexCleared(meta, held.votives);
+  }
   // A Standard delve's finish is the shipped clear payout alone.
   if (run.mode === 'standard') return;
   // Banked elite Marks pay once: a player who abandoned (and settled them), then
@@ -918,7 +1031,7 @@ export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: numb
   if (run.settled.includes(pid)) return;
   run.settled.push(pid);
   const meta = ctx.players.get(pid);
-  if (meta && !run.finished.includes(pid)) scoreDelveDaily(ctx, run, meta, false);
+  if (meta && !run.finished.includes(pid)) scoreRacedRun(ctx, run, meta, false);
   const banked = run.eliteMarks[pid] ?? 0;
   if (!meta || banked <= 0) return;
   refreshDelveDaily(ctx, meta);
@@ -928,9 +1041,28 @@ export function settleDescentForPlayer(ctx: SimContext, run: DelveRun, pid: numb
   ctx.emit({ type: 'delveSettled', marks: banked, pid });
 }
 
-/** A Daily run ended for this player: its depth and time go on the day's board. */
-function scoreDelveDaily(ctx: SimContext, run: DelveRun, meta: PlayerMeta, cleared: boolean): void {
+/** A raced run scored: a Daily as it ends, a Weekly then and on each Endless floor too
+ *  (its board counts fight floors, so Endless carries on from the finale). */
+function scoreRacedRun(ctx: SimContext, run: DelveRun, meta: PlayerMeta, cleared: boolean): void {
   if (!run.daily) return;
+  if (run.twist) {
+    const depth = cleared
+      ? delveDepthAt(run.floors, run.floorIndex)
+      : (run.boons[meta.entityId]?.depth ?? 0);
+    recordDescentDaily(
+      ctx,
+      meta,
+      weeklyDelveBoardId(run.delveId, run.rank ?? run.tierId),
+      run.daily,
+      {
+        depth,
+        floors: depth,
+        seconds: ctx.time - (run.startedAt ?? ctx.time),
+        cleared,
+      },
+    );
+    return;
+  }
   recordDescentDaily(ctx, meta, dailyDelveBoardId(run.delveId, run.rank ?? run.tierId), run.daily, {
     depth: cleared ? run.floors.length : run.floorIndex,
     floors: run.floors.length,
@@ -962,6 +1094,9 @@ export type DescentWire = Pick<
   | 'party'
   | 'votives'
   | 'omen'
+  | 'curses'
+  | 'twist'
+  | 'canSave'
   | 'resonance'
   | 'offer'
   | 'offersPending'
@@ -1010,6 +1145,9 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
       .map((member) => ({ playerId: member, candles: run.candles[member] ?? 0 })),
     votives: b ? [...b.votives] : [],
     omen: b?.omen ?? null,
+    curses: b?.curses ? [...b.curses] : [],
+    twist: run.twist ?? null,
+    canSave: canSaveDescent(ctx, run, pid),
     resonance: b ? [...b.resonance] : [],
     offer: b?.offers[0] ? { ...b.offers[0], choices: [...b.offers[0].choices] } : null,
     offersPending: Math.max(0, (b?.offers.length ?? 0) - 1),
@@ -1062,14 +1200,22 @@ export function delveRestFloor(run: DelveRun, n: number): DelveFloorPlan {
   // Its depth stats are the floor just cleared; its room is drawn on a stream of its own.
   const base = nextEndlessDelveFloor(run, Math.max(1, n));
   const room = nextEndlessDelveFloor(run, n + 0x10000);
-  return { ...base, kind: 'rest', moduleId: room.moduleId, endless: n };
+  const cursed = isCursedRest(run.seed, run.floors.length);
+  return {
+    ...base,
+    kind: 'rest',
+    moduleId: room.moduleId,
+    endless: n,
+    ...(cursed ? { cursed } : {}),
+  };
 }
 
 /** Plan the floor after the last one planned: the next slot of DESCENT_FLOOR_CYCLE.
  *  A rest floor keeps the last fight's number (rest floors are not depth). */
 export function planNextEndlessFloor(run: DelveRun): DelveFloorPlan {
   const slot = run.floors.length;
-  const kind = DESCENT_FLOOR_CYCLE[slot % DESCENT_FLOOR_CYCLE.length] ?? 'combat';
+  const cycle = DESCENT_FLOOR_CYCLE[slot % DESCENT_FLOOR_CYCLE.length] ?? 'combat';
+  const kind = cycle === 'elite' && weeklyTwist(run.twist)?.bossRush ? 'boss' : cycle;
   const last = run.floors[run.floors.length - 1]?.endless ?? 0;
   if (kind === 'rest') return delveRestFloor(run, last);
   return nextEndlessDelveFloor(run, last + 1, kind);

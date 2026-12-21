@@ -43,6 +43,7 @@ function makeHarness(validNpc = true) {
     partyInfo: null,
     delveMarks: 10,
     companionUpgrades: {},
+    descentJournal: { codex: {}, combos: [], saved: null, twist: 'boss_rush' },
     delveShopOffers,
     delveBuyShopItem,
     companionUpgrade,

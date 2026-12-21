@@ -257,6 +257,7 @@ import { createDeedRuntime, type DeedRuntime, freshDeedStats } from './deeds';
 import { restoreBookOfDeeds, runBookOfDeedsJoinRetro, savedBookOfDeeds } from './deeds_restore';
 import * as companionMod from './delves/companion';
 import * as descentMod from './delves/descent';
+import { descentJournalWire, savedDescentProgress } from './delves/descent_journal';
 import * as lockpickMod from './delves/lockpick_controller';
 import * as runsMod from './delves/runs';
 import { delveBoonMods } from './delves/votive_core';
@@ -1744,24 +1745,17 @@ export interface PlayerMeta
   // characters. Persisted in CharacterState so no later load can re-fire it
   // (the guildLetterSent idiom).
   tutorialGreetingSent: boolean;
-  // In-memory trend-nudge cadence (Professions 2.0). TRANSIENT: never
-  // serialized (a restart reopens the window, deliberately: the nudge is a hint,
-  // not an award), and empty at construction and on load, so the parity sampler
+  // Trend-nudge cadence (Professions 2.0). TRANSIENT, never serialized: a restart reopens the
+  // window on purpose (a hint, not an award), and it is empty on load, so the parity sampler
   // sees an inert `[]`. Keyed by professions/prof_nudges.ts TREND_NUDGE_KEY.
   profNudgeCadence: CadenceMap;
-  // Per-player farm plot state (Farming): bed id -> the full PlotState record
-  // (professions/farm_projection.ts). A Map so an empty default canonicalizes
-  // to an inert `[]` in the parity sampler (no golden churn). Persisted in
-  // CharacterState with zero-default omission through
-  // professions/farm_persist.ts; render/ui and the wire see only the
-  // FarmPlotView projection, never this record.
+  // Farm plots (Farming): bed id -> full PlotState (professions/farm_projection.ts). A Map
+  // so an empty default is an inert `[]` in the parity sampler. Persisted, omitted while
+  // empty (professions/farm_persist.ts); render/ui and the wire see only FarmPlotView.
   farmPlots: Map<string, PlotState>;
-  // Bed ids whose LAST ready notice said withered (professions/farm_ready.ts,
-  // the withered-then-ready correction). TRANSIENT: never serialized, and
-  // reconstructed by the sweep itself from farmPlots + notified + current
-  // proficiency (a notified plot that reads withered was announced withered:
-  // status is monotone in skill), so a relog loses nothing. Excluded from the
-  // parity sampler (tests/parity/trace.ts META_EXCLUDE: derived bookkeeping).
+  // Bed ids whose LAST ready notice said withered (professions/farm_ready.ts). TRANSIENT:
+  // the sweep rebuilds it from farmPlots + notified + proficiency (status is monotone in
+  // skill), so a relog loses nothing. Not in the parity sampler (trace.ts META_EXCLUDE).
   farmWitheredAnnounced: Set<string>;
   // Delve meta progression (persisted in CharacterState).
   delveMarks: number;
@@ -1769,12 +1763,11 @@ export interface PlayerMeta
   companionUpgrades: Record<string, number>;
   delveLoreUnlocked: Set<string>;
   delveDaily: { date: string; firstClearXp: Set<string>; markClears: number };
-  // The descent: most floors cleared in one run (persisted, the unlock ladder reads
-  // it) and the live run's Votives (in-memory pointer into DelveRun.boons).
+  // The descent: deepest run and journal (persisted), live Votives (points into DelveRun.boons).
   delveDeepest: number;
+  descentJournal?: import('./delves/descent_journal').DescentJournal;
   delveBoons: DelveBoonState | null;
-  // The Daily: this character's best per board for the current reset day (in-memory;
-  // the server's board is the record, this answers the offline world and "your best").
+  // Daily and Weekly bests this period (in-memory; the server's board is the record).
   descentDailyBests?: Record<string, import('./descent_daily').DescentDailyBest>;
   // Endless: this character's deepest last-floor-completed per Endless board (in-memory).
   descentEndlessBests?: Record<string, number>;
@@ -3312,7 +3305,8 @@ export class Sim {
       meta.delveMarks = s.delveMarks ?? 0;
       meta.delveClears = { ...(s.delveClears ?? {}) };
       meta.companionUpgrades = { ...(s.companionUpgrades ?? {}) };
-      meta.delveDeepest = runsMod.restoreDelveDeepest(this.entities, meta, s.delveDeepest);
+      const { delveDeepest: deepest, descentJournal: journal } = s;
+      meta.delveDeepest = runsMod.restoreDelveDeepest(this.entities, meta, deepest, journal);
       loadGatheringSettings(meta, s, this.time);
       // Intentional Gathering PR4: absent/undefined stays absent (no goal); a
       // valid saved goal is restored verbatim; a malformed one loads the
@@ -3985,7 +3979,7 @@ export class Sim {
       companionUpgrades: { ...meta.companionUpgrades },
       delveLoreUnlocked: [...meta.delveLoreUnlocked],
       ...savedCharacterCalendar(meta),
-      ...(meta.delveDeepest > 0 ? { delveDeepest: meta.delveDeepest } : {}),
+      ...savedDescentProgress(meta),
       mailWelcomed: meta.mailWelcomed,
       guildLetterSent: meta.guildLetterSent,
       // All three written only when non-empty/true (zero-default
@@ -10710,6 +10704,9 @@ export class Sim {
   leaveDelve(pid?: number): void {
     runsMod.leaveDelve(this.ctx, pid);
   }
+  saveDescent(pid?: number): void {
+    runsMod.saveDescent(this.ctx, pid);
+  }
 
   private claimDelveRun(run: DelveRun, key: string, delveId: string, tierId: string): void {
     runsMod.claimDelveRun(this.ctx, run, key, delveId, tierId);
@@ -11424,6 +11421,9 @@ export class Sim {
 
   get delveDeepest(): number {
     return this.players.get(this.primaryId)?.delveDeepest ?? 0;
+  }
+  get descentJournal() {
+    return descentJournalWire(this.players.get(this.primaryId), this.resetDay);
   }
 
   get delveUnlocks(): DescentUnlockId[] {

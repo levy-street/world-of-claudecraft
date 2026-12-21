@@ -413,6 +413,9 @@ const UI_PURE_CORES = [
   'src/ui/quest_marker_tags.ts',
   'src/ui/hud/delve/delve_map.ts',
   'src/ui/hud/delve/descent_view.ts',
+  'src/ui/hud/delve/descent_extras_view.ts',
+  'src/ui/hud/delve/descent_end_view.ts',
+  'src/ui/hud/delve/pact_codex_view.ts',
   // The Daily and Endless board blocks and their per-opening loader (no clock).
   'src/ui/hud/descent_daily_view.ts',
   'src/ui/hud/rift/rift_map_core.ts',

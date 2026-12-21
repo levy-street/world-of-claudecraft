@@ -116,7 +116,7 @@ export interface VotivePickerDeps {
     IWorld,
     'delveRun' | 'delveVotivePick' | 'delveVotiveReroll' | 'delveShrineChoose'
   > &
-    Partial<Pick<IWorld, 'delveVotiveBan'>>;
+    Partial<Pick<IWorld, 'delveVotiveBan' | 'descentJournal'>>;
   /** UI click sound. */
   click(): void;
   /** The card reveal; absent, a Votive offer shows face up at once. */
@@ -141,7 +141,7 @@ export class VotivePickerController {
 
   update(): void {
     const world = this.deps.world();
-    const view = descentPickerView(world.delveRun);
+    const view = descentPickerView(world.delveRun, world.descentJournal?.combos);
     const folded = !!view && view.signature === this.deferred;
     const sig = view ? `${folded ? 'folded' : 'open'}|${view.signature}|${view.title}` : '';
     if (sig === this.signature) return;

@@ -8,6 +8,7 @@
 //
 // src/sim-pure: no DOM/Three, no Math.random/Date.now (tests/architecture.test.ts).
 
+import { PACT_CURSES } from '../content/delves/descent_extras';
 import { DESCENT_TUNING } from '../content/delves/escalation';
 import {
   DELVE_OMENS,
@@ -31,6 +32,7 @@ import type {
   DelveVow,
   PlayerClass,
 } from '../types';
+import { activeCombos } from './descent_extras';
 
 const VOTIVE_SALT = 0x7e117e5;
 const SHRINE_SALT = 0x5b21e7;
@@ -235,6 +237,8 @@ export interface VotiveDrawInput {
   /** Cards that are S tier whatever they roll (a boss's offer); the hand is then
    * shuffled so the face-down S cards do not always sit first. */
   guaranteedS?: number;
+  /** Only this Vow's cards are offered (a Weekly twist). */
+  vow?: DelveVow;
   /** True on an Endless floor (Endless-only cards join the pool). */
   endless?: boolean;
   /** A rest floor's offer: each card comes from a different Vow, the ones the
@@ -306,6 +310,7 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
   const eligible = DELVE_VOTIVE_IDS.filter(
     (id) =>
       !exclude.includes(id) &&
+      (!input.vow || DELVE_VOTIVES[id].vow === input.vow) &&
       votiveEligible(id, input.cls, input.role, input.unlocks, input.owned, input.endless),
   );
   const byTier = VOTIVE_TIER_ORDER.map((tier) =>
@@ -439,9 +444,11 @@ export function stackCounts<T extends string>(ids: readonly T[]): { id: T; count
 
 // ----- the fold -------------------------------------------------------------------------
 
+type BoonSourceView = Pick<DelveBoonState, 'votives' | 'resonance' | 'omen' | 'curses'>;
+
 /** Every effect source a boon state holds, in a stable order. */
 function boonSources(
-  b: Pick<DelveBoonState, 'votives' | 'resonance' | 'omen'>,
+  b: BoonSourceView,
 ): { effect: DelveVotiveEffect; special?: DelveVotiveSpecial }[] {
   const out: { effect: DelveVotiveEffect; special?: DelveVotiveSpecial }[] = [];
   for (const id of b.votives) {
@@ -450,6 +457,8 @@ function boonSources(
   }
   for (const vow of b.resonance) out.push(DELVE_RESONANCES[vow]);
   if (b.omen && DELVE_OMENS[b.omen]) out.push(DELVE_OMENS[b.omen]);
+  for (const combo of activeCombos(b.votives)) out.push(combo);
+  for (const id of b.curses ?? []) if (PACT_CURSES[id]) out.push(PACT_CURSES[id]);
   return out;
 }
 
@@ -457,9 +466,7 @@ function boonSources(
  * the damage, cost, cooldown and crowd-control cuts multiply (so they can
  * never reach 100%). Candle grants are applied at pick time and only summed
  * here for the record. */
-export function sumBoonSpecial(
-  b: Pick<DelveBoonState, 'votives' | 'resonance' | 'omen'>,
-): DelveVotiveSpecial {
+export function sumBoonSpecial(b: BoonSourceView): DelveVotiveSpecial {
   const sp: Record<string, number> = {};
   for (const src of boonSources(b)) {
     for (const [k, v] of Object.entries(src.special ?? {})) {
@@ -500,7 +507,7 @@ function runStateMods(b: DelveBoonState): {
 }
 
 /** True when the state holds anything that changes the player's modifiers. */
-export function boonsTouchMods(b: Pick<DelveBoonState, 'votives' | 'resonance' | 'omen'>): boolean {
+export function boonsTouchMods(b: BoonSourceView): boolean {
   return boonSources(b).some((src) => !!src.effect.stats || !!src.effect.global);
 }
 

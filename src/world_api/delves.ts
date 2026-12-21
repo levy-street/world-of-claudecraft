@@ -71,6 +71,12 @@ export interface DelveRunInfo {
   /** The viewer's Candles (spare lives) and their party's. */
   candles: number;
   party: { playerId: number; candles: number }[];
+  /** Curses the viewer carries from a Cursed Altar. */
+  curses?: string[];
+  /** The Weekly's rule twist on this run, or null. */
+  twist?: string | null;
+  /** The viewer may save this descent and leave (a solo rest floor). */
+  canSave?: boolean;
   /** The viewer's held Votives, Omen and woken Resonances. */
   votives: string[];
   omen: string | null;
@@ -145,12 +151,35 @@ export interface DelveShopOfferView {
   requiresClears: number; // >0 for a `clears:N` gate; 0 otherwise
 }
 
+/** A descent saved on a rest floor, as the board offers it. */
+export interface SavedDescentInfo {
+  delveId: string;
+  rank: DescentRank;
+  /** Floors cleared, Pacts held and Candles left when it was saved. */
+  depth: number;
+  pacts: number;
+  candles: number;
+}
+
+/** The viewer's descent journal: their Pact Codex, saved descent and this week's twist. */
+export interface DescentJournalInfo {
+  /** Pact id to [times taken, descents cleared with it, deepest floor with it]. */
+  codex: Readonly<Record<string, readonly [number, number, number]>>;
+  /** Combos found. */
+  combos: readonly string[];
+  saved: SavedDescentInfo | null;
+  /** The Weekly's rule twist (content/delves/descent_extras.ts WEEKLY_TWISTS). */
+  twist: string;
+}
+
 export interface IWorldDelves {
   enterDelve(delveId: string, tierId: string): void;
   /** Enter as the chosen run type (the board's Standard, Descent or Daily pick). A run
    * the party already holds keeps the mode it was claimed with. */
   enterDelveWithMode(delveId: string, tierId: string, mode: DelveEntryMode): void;
   leaveDelve(): void;
+  /** Save a solo descent on a rest floor and leave; the board resumes it. */
+  saveDescent(): void;
   delveInteract(objectId: number): WorldInteractionOutcome;
   companionUpgrade(companionId: string): void;
   delveBuyShopItem(delveId: string, itemId: string): void;
@@ -184,4 +213,5 @@ export interface IWorldDelves {
   /** The descent unlock rungs the viewer has earned, in ladder order. Both worlds
    * derive it from the same pure rule (votive_core.ts descentUnlocksFor). */
   readonly delveUnlocks: DescentUnlockId[];
+  readonly descentJournal: DescentJournalInfo;
 }

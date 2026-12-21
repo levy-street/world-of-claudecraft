@@ -3,12 +3,17 @@
 // and lore cases verbatim; `this.X` became a port callback), plus the roguelike
 // descent's events (docs/prd/delves-roguelike.md), whose strings come from the
 // pure descent_view.ts core. No DOM and no browser globals here: every effect
-// goes through the narrow port the Hud hands in.
+// goes through the narrow port the Hud hands in, or the end-of-run screen and rival
+// callouts it owns (descent_end_screen.ts, rival_watch.ts).
 
 import type { StepResult } from '../../../sim/lockpick';
 import type { SimEvent } from '../../../sim/types';
+import type { IWorld } from '../../../world_api';
+import { combatAbilityName, delveDisplayName, entityDisplayName } from '../../entity_display_core';
 import { type TranslationKey, t } from '../../i18n';
+import { DescentEndScreen, type DescentEndWorld } from './descent_end_screen';
 import { descentEventLine, votiveName } from './descent_view';
+import { RivalWatch, type RivalWorld } from './rival_watch';
 import { votiveTally } from './votive_tally';
 
 /** Log tones, supplied by the Hud from its HUD_LOG palette. */
@@ -23,6 +28,9 @@ export interface DelveEventTones {
 }
 
 export interface DelveEventPort {
+  /** The world the end-of-run screen and rival callouts read; a host without one
+   *  shows neither. */
+  world?(): DescentEndWorld & RivalWorld & Pick<IWorld, 'entities'>;
   /** The local player's entity id and name. */
   playerId(): number;
   playerName(): string;
@@ -66,8 +74,23 @@ const KNOWN_BARKS = [
 export class DelveEventRouter {
   /** The last 'advanced' lockpick cue, so two steps in a row never repeat it. */
   private lpAdvancedLast = -1;
+  private readonly endScreen: DescentEndScreen | null;
+  private readonly rivals: RivalWatch | null;
+  /** A rival callout just took the banner: the floor's offer must not replace it (the
+   *  cards show themselves). */
+  private rivalBanner = false;
 
-  constructor(private readonly port: DelveEventPort) {}
+  constructor(private readonly port: DelveEventPort) {
+    const world = port.world;
+    this.endScreen = world ? new DescentEndScreen(world, delveDisplayName) : null;
+    this.rivals = world
+      ? new RivalWatch(world, (text) => {
+          port.banner(text);
+          this.rivalBanner = true;
+          port.log(text, port.tones.gain);
+        })
+      : null;
+  }
 
   /** Present one event; true when it was a delve event (the Hud skips its switch). */
   handle(ev: SimEvent): boolean {
@@ -75,7 +98,12 @@ export class DelveEventRouter {
     switch (ev.type) {
       case 'damage':
         // Count what the Votives did (votive_tally.ts); the Hud still floats the number.
-        votiveTally.onDamage(ev, port.playerId());
+        votiveTally.onDamage(ev, port.playerId(), (blow) => {
+          const source = port.world?.().entities.get(blow.sourceId);
+          if (!source) return null;
+          const ability = blow.ability ? combatAbilityName(blow.ability) : null;
+          return { name: entityDisplayName(source), ability };
+        });
         return false;
       case 'lockpickOffer':
         port.openLockpickAnte(ev.objectId, ev.bountiful);
@@ -130,9 +158,24 @@ export class DelveEventRouter {
         port.combatLog(t('delveUi.summary.loreUnlock', { title }), port.tones.lore);
         return true;
       }
+      case 'descentEnded':
+        this.rivals?.reset();
+        this.endScreen?.show(ev, votiveTally.report());
+        return true;
+      case 'descentCombo':
+        if (ev.playerId === port.playerId()) port.chime();
+        this.descentLine(ev);
+        return true;
       case 'delveFloorCleared':
-      case 'delveFloorEntered':
+        this.rivalBanner = false;
+        this.rivals?.cleared(ev.floorIndex + 1);
+        this.descentLine(ev);
+        return true;
       case 'delveVotiveOffer':
+        if (!this.rivalBanner) this.descentLine(ev);
+        this.rivalBanner = false;
+        return true;
+      case 'delveFloorEntered':
       case 'delveAffixAdded':
       case 'delveShrineChosen':
       case 'delveUnlock':

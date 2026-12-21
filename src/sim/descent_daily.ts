@@ -12,6 +12,7 @@
 import type { DescentDailyBoardPage, DescentDailyEntry } from '../world_api/dungeons';
 import { DESCENT_RANKS } from './content/delves/escalation';
 import { DELVES } from './data';
+import { descentWeekKey } from './delves/descent_extras';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
 import type { DescentRank } from './types';
@@ -40,11 +41,22 @@ export function dailyDelveBoardId(delveId: string, tierId: string): string {
   return `daily_delve:${delveId}:${tierId}`;
 }
 
+/** The Weekly shares the Daily's shape: one seed for everyone, one board per delve and
+ *  rank, a week instead of a day, and a rule twist (content/delves/descent_extras.ts). */
+export function weeklyDelveBoardId(delveId: string, tierId: string): string {
+  return `weekly_delve:${delveId}:${tierId}`;
+}
+
+/** The period a raced board is on: the week for a Weekly board, else the reset day. */
+export function descentBoardPeriod(boardId: string, resetDay: string): string {
+  return boardId.startsWith('weekly_delve:') ? descentWeekKey(resetDay) : resetDay;
+}
+
 /** A board id from the wire, checked against the content it names. */
 export function parseDescentDailyBoard(id: string): DescentDailyBoard | null {
   if (typeof id !== 'string' || id.length > 96) return null;
   const parts = id.split(':');
-  if (parts[0] === 'daily_delve' && parts.length === 3) {
+  if ((parts[0] === 'daily_delve' || parts[0] === 'weekly_delve') && parts.length === 3) {
     const delve = DELVES[parts[1]];
     const known =
       delve?.tiers.some((t) => t.id === parts[2]) ||
@@ -85,12 +97,14 @@ export function recordDescentDaily(
   day: string,
   result: { depth: number; floors: number; seconds: number; cleared: boolean },
 ): void {
-  // A run that began before the reset belongs to that day's board, which is closed.
-  if (day !== ctx.resetDay) return;
+  // A run that began before the reset belongs to that period's board, which is closed.
+  if (day !== descentBoardPeriod(boardId, ctx.resetDay)) return;
   const seconds = Math.max(0, Math.min(DESCENT_DAILY_MAX_SECONDS, Math.round(result.seconds)));
   const depth = Math.max(0, Math.floor(result.depth));
   const bests = meta.descentDailyBests ?? {};
-  for (const [board, best] of Object.entries(bests)) if (best.day !== day) delete bests[board];
+  for (const [board, best] of Object.entries(bests)) {
+    if (best.day !== descentBoardPeriod(board, ctx.resetDay)) delete bests[board];
+  }
   const prev = bests[boardId];
   if (!prev || descentDailySortKey(depth, seconds) > descentDailySortKey(prev.depth, prev.seconds))
     bests[boardId] = { day, depth, floors: result.floors, seconds, cleared: result.cleared };
@@ -111,8 +125,9 @@ export function recordDescentDaily(
 export function descentDailyPersonalPage(
   meta: Pick<PlayerMeta, 'name' | 'descentDailyBests'>,
   board: string,
-  day: string,
+  resetDay: string,
 ): DescentDailyBoardPage {
+  const day = descentBoardPeriod(board, resetDay);
   const best = meta.descentDailyBests?.[board];
   const self: DescentDailyEntry | null =
     best && best.day === day

@@ -15,6 +15,7 @@
 // this module (the Phase 18 frontend review round), and were deleted with that
 // last import; every consumer names this path.
 import { isNecromancyUndead } from '../sim/combat/necromancy';
+import { CURSED_ALTAR_NAME } from '../sim/content/delves/descent_extras';
 import { GURGLEGREEN_CAULDRON_ID } from '../sim/content/gourdlight_eve';
 import { HAUNTED_PUMPKIN_TEMPLATE } from '../sim/content/gourdlight_pumpkins';
 import { DUNGEON_LIST, ITEMS, MOBS, QUESTS } from '../sim/data';
@@ -195,7 +196,10 @@ export function entityDisplayName(entity: Entity): string {
       return vehicleStationDisplayName(entity.templateId);
     const flagName = flagObjectDisplayName(entity.templateId, entity.name);
     if (flagName !== null) return flagName;
-    if (entity.templateId === 'delve_descent_shrine') return t('delveUi.descent.shrineName');
+    if (entity.templateId === 'delve_descent_shrine')
+      return entity.name === CURSED_ALTAR_NAME
+        ? t('hudChrome.descentExtras.altarName')
+        : t('delveUi.descent.shrineName');
   }
   if (entity.kind === 'mob') {
     if (isBuddyMob(entity))

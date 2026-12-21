@@ -22,6 +22,7 @@
 import { resetDayKey } from '../src/reset_calendar';
 import {
   DESCENT_DAILY_BOARD_MAX,
+  descentBoardPeriod,
   descentDailySortKey,
   parseDescentDailyBoard,
 } from '../src/sim/descent_daily';
@@ -118,8 +119,11 @@ let pending = 0;
 let shedRows = 0;
 let lastShedLogAt = 0;
 
-function today(): string {
-  return resetDayKey(Date.now(), REALM_RESET_TIME_ZONE);
+/** The period a board is on now: today for a Daily, this week for a Weekly. Weekly rows
+ *  keep their week key in reset_day; a week's row is at most 7 days old when it closes,
+ *  inside the retention window. */
+function currentPeriod(board: string): string {
+  return descentBoardPeriod(board, resetDayKey(Date.now(), REALM_RESET_TIME_ZONE));
 }
 
 /** Keep the better of the stored row and this run (a worse run changes nothing). */
@@ -194,8 +198,8 @@ function cacheFor(board: string, day: string): CachedRead<DailyRow[]> {
   const key = `${board}|${day}`;
   let cache = caches.get(key);
   if (!cache) {
-    // Yesterday's caches go when a new day's first read arrives.
-    for (const old of caches.keys()) if (!old.endsWith(`|${day}`)) caches.delete(old);
+    // A board's old period goes when its new one is first read.
+    for (const old of caches.keys()) if (old.startsWith(`${board}|`)) caches.delete(old);
     cache = createCachedRead(
       () =>
         runWithStatementTimeout(DESCENT_DAILY_READ_TIMEOUT_MS, (query) =>
@@ -233,7 +237,7 @@ export function recordDescentDailyScoreEvent(
   const who = clients.get(ev.pid);
   const score = ev as DescentDailyObservation;
   if (!who || !parseDescentDailyBoard(score.board)) return;
-  if (score.resetDay !== today()) return;
+  if (score.resetDay !== currentPeriod(score.board)) return;
   if (![score.depth, score.floors, score.seconds].every(Number.isFinite)) return;
   if (pending >= MAX_PENDING_DESCENT_DAILY_SCORES) {
     shedRows += 1;
@@ -263,7 +267,7 @@ export async function descentDailyBoardPage(
   board: string,
   viewer?: string,
 ): Promise<DescentDailyBoardPage> {
-  const day = today();
+  const day = currentPeriod(board);
   const rows = await cacheFor(board, day).read();
   const leaders: DescentDailyEntry[] = rows.map((row, i) => ({ rank: i + 1, ...row }));
   const wanted = (viewer ?? '').trim().toLowerCase();

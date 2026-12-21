@@ -8,7 +8,7 @@
 
 import { DELVES } from '../src/sim/data';
 import type { Sim } from '../src/sim/sim';
-import type { DelveEntryMode } from '../src/sim/types';
+import { DELVE_ENTRY_MODES, type DelveEntryMode } from '../src/sim/types';
 import type { CommandName } from '../src/world_api';
 import { isPickAction } from './lockpick_action';
 
@@ -34,6 +34,8 @@ export type DelveCommandName = (typeof DELVE_COMMAND_NAMES)[number];
 
 /** Board-side commands (enter, buy, rank a companion) only work at the door. */
 const DELVE_DOOR_RANGE = 12;
+/** The run types a client may ask for ('resume' continues its own saved descent). */
+const ENTRY_MODES: readonly DelveEntryMode[] = [...DELVE_ENTRY_MODES, 'resume'];
 /** Votive, Omen and shrine ids are short catalog keys; anything longer is junk. */
 const MAX_DESCENT_ID_LENGTH = 48;
 
@@ -68,8 +70,7 @@ export function handleDelveCommand(
         break;
       // An optional run type (the board's pick); anything else is a Descent, the
       // mode an older client that sends none always got.
-      const mode: DelveEntryMode =
-        msg.mode === 'standard' || msg.mode === 'daily' ? msg.mode : 'descent';
+      const mode: DelveEntryMode = ENTRY_MODES.find((known) => known === msg.mode) ?? 'descent';
       sim.enterDelveWithMode(msg.delveId, msg.tierId, mode, pid);
       port.resync();
       break;
@@ -77,7 +78,9 @@ export function handleDelveCommand(
     case 'leave_delve': {
       const e = sim.entities.get(pid);
       if (!e || !sim.delveRunForPlayer(pid)) break;
-      sim.leaveDelve(pid);
+      // Save and leave rides the same command; the sim checks a save is allowed.
+      if (msg.save === true) sim.saveDescent(pid);
+      else sim.leaveDelve(pid);
       port.resync();
       break;
     }

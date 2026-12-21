@@ -30879,6 +30879,11 @@ const RULES: Rule[] = [
   // Descent entry, Endless and rest floor lines (delves/runs.ts, delves/descent.ts).
   { re: /^The descent does not end here\. The floor gives way to deeper halls\.$/, build: () => t('sim.delve.endlessDeeper') },
   { re: /^The Daily Descent is a solo run\. Leave your party to enter\.$/, build: () => t('sim.delve.dailySolo') },
+  { re: /^The Weekly Descent is a solo run\. Leave your party to enter\.$/, build: () => t('sim.delve.weeklySolo') },
+  { re: /^A saved descent is a solo run\. Leave your party to continue it\.$/, build: () => t('sim.delve.savedSolo') },
+  { re: /^You have no saved descent here\.$/, build: () => t('sim.delve.noSavedRun') },
+  { re: /^You can only save a solo descent on a rest floor\.$/, build: () => t('sim.delve.saveRestOnly') },
+  { re: /^Your descent is saved\. Continue it at the delve board\.$/, build: () => t('sim.delve.descentSaved') },
   { re: /^You rest and light a Candle\.$/, build: () => t('sim.delve.riftRestCandle') },
   // 2v2 Fiesta. The leader/premade rules are wildcards so they catch both the
   // '2v2' and 'Fiesta' label variants (the ranked exact rules above match first

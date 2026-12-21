@@ -2303,6 +2303,174 @@ export const zh_CN: EnTranslations = {
       "pressureTipTitle": "Abyssal Pressure",
       "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
     },
+    "descentExtras": {
+      "combo": {
+        "combo_open_flame": {
+          "name": "明火",
+          "desc": "你对每个敌人的首次命中伤害提高25%。"
+        },
+        "combo_headsman": {
+          "name": "刽子手",
+          "desc": "你对生命值低于30%的敌人造成的伤害提高15%。"
+        },
+        "combo_iron_maiden": {
+          "name": "铁处女",
+          "desc": "近战击中你的敌人会受到其伤害6%的反伤。"
+        },
+        "combo_waxen_fortress": {
+          "name": "蜡之堡垒",
+          "desc": "每层开始时获得相当于最大生命值10%的护盾。"
+        },
+        "combo_house_wins": {
+          "name": "庄家通吃",
+          "desc": "获得4点幸运。"
+        },
+        "combo_second_wind": {
+          "name": "回气",
+          "desc": "闪避时恢复最大生命值的5%。"
+        },
+        "combo_blood_price": {
+          "name": "血之代价",
+          "desc": "恢复相当于所造成伤害5%的生命值。"
+        },
+        "combo_jackpot_run": {
+          "name": "连连好运",
+          "desc": "获得5点幸运。"
+        },
+        "combo_ring_of_fire": {
+          "name": "火环",
+          "desc": "移动速度提高10%。"
+        },
+        "combo_firestorm": {
+          "name": "火焰风暴",
+          "desc": "你击杀的敌人会爆炸，造成其最大生命值15%的伤害。"
+        },
+        "combo_deep_devotion": {
+          "name": "深渊虔信",
+          "desc": "本次下探每清理一层，伤害提高2%。"
+        },
+        "combo_eternal_flame": {
+          "name": "永恒之火",
+          "desc": "点亮一支命烛，且命烛上限增加一支。"
+        }
+      },
+      "curse": {
+        "curse_brittle": {
+          "name": "脆骨",
+          "desc": "你的最大生命值降低12%。"
+        },
+        "curse_rust": {
+          "name": "蔓延锈蚀",
+          "desc": "你的护甲降低25%。"
+        },
+        "curse_dull": {
+          "name": "钝刃",
+          "desc": "你的技能、法术和治疗效果降低8%。"
+        },
+        "curse_ill_luck": {
+          "name": "厄运",
+          "desc": "你失去3点幸运。"
+        },
+        "curse_cold_wick": {
+          "name": "冷芯",
+          "desc": "你的一支命烛立即熄灭。"
+        }
+      },
+      "twist": {
+        "ember_week": {
+          "name": "唯有余烬",
+          "desc": "提供的每份契约都是余烬契约。"
+        },
+        "twice_the_elites": {
+          "name": "双倍精英",
+          "desc": "每个普通战斗层有2名精英。每次提供的契约多1张。"
+        },
+        "last_wick": {
+          "name": "最后的烛芯",
+          "desc": "你开始时没有命烛，休整层也不会点亮命烛。每次提供的契约多1张。"
+        },
+        "boss_rush": {
+          "name": "首领连战",
+          "desc": "每个精英层都变为首领层。"
+        },
+        "high_stakes": {
+          "name": "高额赌注",
+          "desc": "你开始时额外拥有5点幸运。敌人的生命值和伤害提高25%。"
+        },
+        "restless_depths": {
+          "name": "躁动深渊",
+          "desc": "从第一层起额外激活两个词缀。每次提供的契约多1张。"
+        }
+      },
+      "altarName": "诅咒祭坛",
+      "altarSub": "接受一份S级契约及其诅咒，或者离开。",
+      "altarLeave": "离开",
+      "altarLeaveDesc": "不得不失。",
+      "curseChip": "诅咒",
+      "bargain": "直到下探结束：{curse}。{effect}",
+      "bargainSelf": "你受到诅咒：{curse}。{effect}",
+      "bargainAlly": "{player}在诅咒祭坛达成了交易。",
+      "leaveSelf": "你离开了祭坛。",
+      "leaveAlly": "{player}离开了祭坛。",
+      "comboBanner": "组合：{name}！",
+      "comboSelf": "组合觉醒：{name}。{effect}",
+      "comboFirst": "发现新组合：{name}。{effect}",
+      "comboAlly": "{player}觉醒了组合“{name}”。",
+      "synergyCombo": "完成组合{name}：{effect}",
+      "synergyUnknown": "完成一个你尚未发现的组合",
+      "twistLine": "本周：{name}",
+      "save": "保存并离开",
+      "saveTitle": "保存此次下探？",
+      "saveBody": "你现在离开，之后可在地下堡公告板从这个休整层继续。只能保留一次已保存的下探，保存会覆盖原有的。",
+      "saveCancel": "继续前进",
+      "savedTitle": "已保存的下探",
+      "savedLine": "{rank}级，第{depth}层。契约：{pacts}。命烛：{candles}。",
+      "savedContinue": "继续下探",
+      "savedElsewhere": "你保存的下探在{delve}等待着你。",
+      "weeklyTitle": "每周下探",
+      "weeklySummary": "本周的种子和规则对所有玩家相同。仅限单人。计入本周最佳成绩，包括无尽层。不计入历史记录。",
+      "weeklyBoardTitle": "每周排行榜",
+      "weeklyEmpty": "本周尚无记录。来当第一个吧。",
+      "weeklyResult": "第{depth}层，用时{time}"
+    },
+    "descentEnd": {
+      "fallen": "深渊吞噬了你",
+      "cleared": "下探完成",
+      "left": "下探结束",
+      "floor": "第{depth}层",
+      "newBest": "新的个人最佳！",
+      "best": "个人最佳：第{depth}层",
+      "killedBy": "被{name}击杀",
+      "killedWith": "被{name}击杀：{ability}",
+      "time": "用时",
+      "kills": "击杀",
+      "damage": "造成伤害",
+      "pactShare": "来自契约",
+      "biggestHit": "最高一击",
+      "build": "你的构筑",
+      "more": "另有{count}份",
+      "topPact": "最佳契约：{name}，{amount}伤害",
+      "next": "距离{name}还差层数：{count}",
+      "rival": "超越{name}还差层数：{count}",
+      "found": "图鉴新增：{count}",
+      "again": "再次下探",
+      "close": "关闭"
+    },
+    "pactCodex": {
+      "tab": "图鉴",
+      "progress": "已发现契约：{count}/{total}",
+      "combos": "已发现组合：{count}/{total}",
+      "unknown": "尚未发现",
+      "comboHint": "同时持有正确的两份契约即可觉醒。",
+      "stats": "缔结次数：{taken}。通关：{clears}。最深层数：{depth}。",
+      "pair": "{first} + {second}"
+    },
+    "descentRivals": {
+      "passed": "你超越了{name}！",
+      "passedMore": "你超越了{name}和另外{count}人！",
+      "lead": "你现在位居无尽榜首！",
+      "newBest": "新的个人最佳：第{depth}层"
+    },
     "descentSigil": {
       "delver": "Delver",
       "deepdelver": "Deepdelver",
@@ -14718,6 +14886,11 @@ export const zh_CN: EnTranslations = {
       "shrineNotOnOffer": "神龛并未提供此项。",
       "endlessDeeper": "下探并未在此结束。地面塌陷，通往更深的厅堂。",
       "dailySolo": "每日下探只能单人进行。请离开队伍后再进入。",
+      "weeklySolo": "每周下探只能单人进行。请离开队伍后再进入。",
+      "savedSolo": "已保存的下探只能单人进行。请离开队伍后再继续。",
+      "noSavedRun": "你在这里没有已保存的下探。",
+      "saveRestOnly": "只能在休整层保存单人下探。",
+      "descentSaved": "你的下探已保存。可在地下堡公告板继续。",
       "riftRestCandle": "你稍作休整，点燃了一支命烛。",
       "tombstoneHint": "房间清空后，一条墓碑通道将向北敞开。",
       "tombstoneOpen": "一条封闭的墓碑通道向北轰然开启。走进去即可继续前行。",
@@ -14914,7 +15087,8 @@ export const zh_CN: EnTranslations = {
         "standard": "标准探秘",
         "descent": "下探之旅",
         "standardSummary": "{count}个房间后进入终局。没有契约、神龛和精英，第二次死亡即告失败。",
-        "daily": "每日"
+        "daily": "每日",
+        "weekly": "每周"
       }
     },
     "shop": {

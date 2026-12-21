@@ -19,7 +19,7 @@
 
 import { DESCENT_RANKS } from '../sim/content/delves/escalation';
 import { DELVE_LIST } from '../sim/data';
-import { dailyDelveBoardId } from '../sim/descent_daily';
+import { dailyDelveBoardId, weeklyDelveBoardId } from '../sim/descent_daily';
 import { endlessDelveBoardId } from '../sim/endless_descent';
 import { LEADERBOARD_PAGE_SIZE } from '../sim/leaderboard_page';
 import type { DescentRank } from '../sim/types';
@@ -621,8 +621,9 @@ export class LeaderboardWindow {
     const viewer = world.player.name;
     const delve = this.descentDelve;
     const rank = this.descentRank;
-    const [daily, endless] = await Promise.all([
+    const [daily, weekly, endless] = await Promise.all([
       world.descentDailyLeaderboard(dailyDelveBoardId(delve, rank), viewer).catch(() => null),
+      world.descentDailyLeaderboard(weeklyDelveBoardId(delve, rank), viewer).catch(() => null),
       world.descentEndlessLeaderboard(endlessDelveBoardId(delve, rank), viewer).catch(() => null),
     ]);
     if (seq !== this.renderSeq || el.style.display !== 'flex') return;
@@ -644,6 +645,12 @@ export class LeaderboardWindow {
         daily ?? { board: '', day: '', leaders: [], total: 0, self: null },
         viewer,
         DESCENT_LEADERBOARD_SHOWN,
+      ) +
+      descentDailyBoardHtml(
+        weekly ?? { board: '', day: '', leaders: [], total: 0, self: null },
+        viewer,
+        DESCENT_LEADERBOARD_SHOWN,
+        true,
       ) +
       descentEndlessBoardHtml(
         endless ?? { board: '', leaders: [], total: 0, self: null },

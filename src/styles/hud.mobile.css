@@ -10387,6 +10387,7 @@
      pointer tooltip (the path's own label carries the same facts), so they step
      out of the touch layer. The Votive picker seats and scrolls like the Fiesta
      offer below. */
+  body.mobile-touch #delve-tracker .dt-save,
   body.mobile-touch #delve-tracker .dt-abandon,
   body.mobile-touch #delve-tracker .dt-boon,
   body.mobile-touch #delve-votives .dv-actions .btn,
@@ -10395,8 +10396,36 @@
     min-width: 40px;
     min-height: 40px;
   }
+  /* The tracker runs off a landscape phone, so leaving (and saving) sits in the free
+     top-left corner instead of at its foot. */
+  body.mobile-touch #delve-tracker .dt-actions {
+    position: fixed;
+    top: calc(6px + env(safe-area-inset-top));
+    left: calc(6px + env(safe-area-inset-left));
+    z-index: 17;
+    display: flex;
+    gap: 6px;
+  }
+  body.mobile-touch #delve-tracker .dt-actions .btn {
+    margin: 0;
+  }
   body.mobile-touch #delve-tracker .dt-pip {
     pointer-events: none;
+  }
+  /* A landscape phone is short: tighten the end-of-run card so both buttons show. */
+  body.mobile-touch #descent-end .de-card {
+    padding: 8px 14px;
+  }
+  body.mobile-touch #descent-end .de-floor {
+    font-size: 28px;
+  }
+  body.mobile-touch #descent-end .de-stats {
+    margin: 6px 0;
+  }
+  body.mobile-touch #descent-end .de-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: 8px;
   }
   body.mobile-touch #delve-votives,
   body.mobile-touch #delve-votives-pill {

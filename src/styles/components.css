@@ -210,6 +210,69 @@
     outline: 2px solid var(--color-border-focus);
     outline-offset: -2px;
   }
+  /* A saved descent, and the Weekly's rule for the week. */
+  #delve-board .delve-saved,
+  #delve-board .delve-twist {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 3px;
+    background: #2a2010;
+  }
+  #delve-board .delve-twist {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 4px 0 6px;
+  }
+  #delve-board .delve-twist b {
+    font-size: 14px;
+    color: var(--gold);
+  }
+  /* The Pact Codex tab (hud/delve/pact_codex_view.ts). */
+  #delve-board .codex {
+    max-height: 420px;
+    overflow-y: auto;
+  }
+  #delve-board .codex-progress {
+    margin: 4px 0;
+    font-family: var(--title-font);
+    font-size: 14px;
+    color: var(--gold);
+  }
+  #delve-board .codex-vow {
+    margin: 8px 0 4px;
+    font-size: 13px;
+    color: #c9b27a;
+  }
+  #delve-board .codex-pacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #delve-board .codex-pact {
+    padding: 2px 6px 2px 2px;
+    font-size: 11px;
+    border: 1px solid var(--color-border-showcase);
+    border-radius: 3px;
+    background: #1a1410;
+    cursor: help;
+  }
+  #delve-board .codex-pact.unknown {
+    opacity: 0.45;
+  }
+  #delve-board .codex-pact.vt-chip-s {
+    border-color: var(--color-quality-legendary);
+  }
+  #delve-board .codex-pact:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+  }
+  #delve-board .codex-combo {
+    padding: 3px 8px;
+    color: var(--gold);
+    border-color: var(--gold-dim);
+  }
   #delve-board .delve-shop-list {
     display: flex;
     flex-direction: column;

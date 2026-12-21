@@ -12,6 +12,7 @@ import type {
 } from '../sim/types';
 import type { ActivityChoice } from '../sim/world_quest_activity';
 import type { NearbyWorldQuestTrace } from '../sim/world_quest_trace_public';
+import type { DescentJournalInfo } from '../world_api/delves';
 import type { DungeonRunView, HoardBossCueView } from '../world_api/dungeons';
 import { fetchDescentDailyBoard, fetchDescentEndlessBoard } from './descent_daily_wire';
 import { nextDungeonRun } from './dungeon_run_wire';
@@ -23,6 +24,7 @@ import { fetchWorldQuestLeaderboard } from './world_quest_leaderboard_wire';
 import { decodeNearbyWorldQuestTraces } from './world_quest_trace_public_wire';
 
 export type QuestWorldCommand =
+  | { cmd: 'leave_delve'; save: true }
   | { cmd: 'vehicle_enter'; station: string }
   | { cmd: 'vehicle_action'; action: CannonActionId; x: number; z: number }
   | { cmd: 'vehicle_leave' }
@@ -102,6 +104,14 @@ export class QuestWorldWireState {
     return fetchWorldQuestLeaderboard(this.questWorldRestBase, board, page, pageSize, viewer);
   }
 
+  /** The descent journal mirrored from the `dlog` self key. */
+  descentJournal: DescentJournalInfo = { codex: {}, combos: [], saved: null, twist: '' };
+
+  /** Save a solo descent on a rest floor and leave (IWorldDelves.saveDescent). */
+  saveDescent(): void {
+    this.sendQuestWorldCommand({ cmd: 'leave_delve', save: true });
+  }
+
   /** Today's Daily board (IWorldDungeons.descentDailyLeaderboard). */
   descentDailyLeaderboard(board: string, viewer?: string) {
     return fetchDescentDailyBoard(this.questWorldRestBase, board, viewer);
@@ -122,6 +132,7 @@ export class QuestWorldWireState {
       vehicle?: unknown;
       dgrun?: unknown;
       hmarks?: unknown;
+      dlog?: unknown;
     },
     simTime?: unknown,
   ): boolean {
@@ -129,6 +140,7 @@ export class QuestWorldWireState {
     if (self.wba !== undefined) this.applyWorldBossWire(self.wba);
     if (self.vehicle !== undefined) this.applyVehicleWire(self.vehicle);
     if (self.dgrun !== undefined) this.dungeonRun = nextDungeonRun(this.dungeonRun, self.dgrun);
+    if (self.dlog) this.descentJournal = self.dlog as DescentJournalInfo;
     if (self.hmarks === undefined) return false;
     const marks = sanitizeHeroicMarks(self.hmarks);
     const moved = marks !== this.heroicMarks;

@@ -7040,11 +7040,185 @@
   #delve-tracker .dt-boon.dt-omen {
     color: var(--color-hostile);
   }
+  /* Two Pacts held together (sim/content/delves/descent_extras.ts). */
+  #delve-tracker .dt-boon.dt-combo {
+    color: var(--color-gold-300);
+    border-style: double;
+    border-width: 3px;
+    font-weight: bold;
+  }
+  #delve-tracker .dt-twist {
+    color: var(--gold);
+    cursor: help;
+  }
+  #delve-tracker .dt-save,
   #delve-tracker .dt-abandon {
     pointer-events: auto;
     margin: 6px 0 0 8px;
     font-size: 11px;
     padding: 2px 8px;
+  }
+
+  /* The end-of-run screen (hud/delve/descent_end_screen.ts): the whole run on one
+     card, over a dimmed world. */
+  #descent-end {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgb(4 3 8 / 72%);
+    pointer-events: auto;
+    outline: none;
+  }
+  #descent-end .de-card {
+    --de-accent: var(--color-gold-500);
+    box-sizing: border-box;
+    width: min(560px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 20px 24px;
+    text-align: center;
+    color: var(--color-text-light);
+    background: var(--panel-bg);
+    border: 1px solid var(--de-accent);
+    border-radius: 6px;
+    box-shadow: 0 0 44px color-mix(in srgb, var(--de-accent) 35%, transparent);
+  }
+  #descent-end .de-fallen {
+    --de-accent: var(--color-hostile);
+  }
+  #descent-end .de-new-best {
+    --de-accent: var(--color-gold-400);
+  }
+  #descent-end .de-title {
+    font-family: var(--title-font);
+    font-size: 24px;
+    color: var(--de-accent);
+  }
+  #descent-end .de-delve {
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+  #descent-end .de-floor {
+    margin-top: 6px;
+    font-family: var(--title-font);
+    font-size: 46px;
+    line-height: 1.1;
+    color: var(--color-gold-300);
+  }
+  #descent-end .de-record {
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+  #descent-end .de-record-new {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-gold-400);
+  }
+  #descent-end .de-killer {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--color-text-error);
+  }
+  #descent-end .de-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    margin: 14px 0;
+  }
+  #descent-end .de-stat {
+    display: flex;
+    flex-direction: column;
+    min-width: 72px;
+  }
+  #descent-end .de-stat-value {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  #descent-end .de-stat-label,
+  #descent-end .de-section {
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+  #descent-end .de-pacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin: 4px 0 8px;
+  }
+  #descent-end .de-pact {
+    padding: 2px 7px;
+    font-size: 12px;
+    border: 1px solid var(--color-border-showcase);
+    border-radius: 3px;
+    background: rgb(0 0 0 / 35%);
+  }
+  #descent-end .de-pact.vt-chip-s {
+    border-color: var(--color-quality-legendary);
+  }
+  #descent-end .de-pact.de-curse {
+    color: var(--color-hostile);
+    border-color: currentColor;
+  }
+  #descent-end .de-more {
+    align-self: center;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+  #descent-end .de-top {
+    font-size: 13px;
+  }
+  #descent-end .de-hooks {
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    list-style: none;
+    font-size: 14px;
+    color: var(--color-gold-300);
+    border-top: 1px solid var(--color-border-showcase);
+    border-bottom: 1px solid var(--color-border-showcase);
+  }
+  #descent-end .de-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  #descent-end .de-actions .btn {
+    flex: 1;
+    min-height: 42px;
+    margin: 0;
+  }
+  #descent-end .de-again {
+    flex: 2;
+    font-size: 15px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #descent-end.de-enter .de-card {
+      animation: de-rise 0.35s ease-out;
+    }
+    #descent-end.de-enter .de-floor {
+      animation: de-land 0.6s ease-out;
+    }
+  }
+  @keyframes de-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes de-land {
+    0% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.95);
+    }
   }
 
   /* The descent's pick-one-of-three overlay (votive_picker_controller.ts). The
@@ -7144,6 +7318,14 @@
   #delve-votives .dv-synergy > :first-child {
     color: var(--gold);
     font-weight: 700;
+  }
+  /* A Cursed Altar's price, in the same box but in warning red. */
+  #delve-votives .dv-cursed .dv-synergy {
+    background: color-mix(in srgb, var(--color-hostile) 16%, transparent);
+    border-left-color: var(--color-hostile);
+  }
+  #delve-votives .dv-cursed .dv-synergy > :first-child {
+    color: var(--color-hostile);
   }
   #delve-votives .dv-ban {
     align-self: center;
