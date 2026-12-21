@@ -9323,14 +9323,18 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftEntry.modeLabel': '進入方式',
   'hudChrome.riftEntry.standard': '標準裂隙',
   'hudChrome.riftEntry.descent': '裂隙下探',
-  'hudChrome.riftEntry.standardSummary': '與此傳送門的所有隊伍在同一裂隙中競速。最先通關的隊伍贏得競速獎勵。',
-  'hudChrome.riftEntry.descentSummary': '只屬於你們的裂隙，沒有競速。每層之後點亮一盞願燭，攜帶一支命燭作為備用生命，並面對隨深入而甦醒的詞綴。',
+  'hudChrome.riftEntry.standardSummary':
+    '與此傳送門的所有隊伍在同一裂隙中競速。最先通關的隊伍贏得競速獎勵。',
+  'hudChrome.riftEntry.descentSummary':
+    '只屬於你們的裂隙，沒有競速。每層之後點亮一盞願燭，攜帶一支命燭作為備用生命，並面對隨深入而甦醒的詞綴。',
   'hudChrome.riftEntry.enter': '進入',
   'hudChrome.riftEntry.cancel': '暫不',
   'hudChrome.riftEntry.daily': '每日裂隙',
-  'hudChrome.riftEntry.dailySummary': '今日的裂隙下探，該等級所有玩家共享同一種子。僅限單人。按深度排名，其次按時間，計入當天最佳成績。',
+  'hudChrome.riftEntry.dailySummary':
+    '今日的裂隙下探，該等級所有玩家共享同一種子。僅限單人。按深度排名，其次按時間，計入當天最佳成績。',
   'hudChrome.descentDaily.delveTitle': '每日下探',
-  'hudChrome.descentDaily.summary': '今日種子所有玩家相同。僅限單人。按深度排名，其次按時間，計入當天最佳成績。',
+  'hudChrome.descentDaily.summary':
+    '今日種子所有玩家相同。僅限單人。按深度排名，其次按時間，計入當天最佳成績。',
   'hudChrome.descentDaily.boardTitle': '今日排行',
   'hudChrome.descentDaily.loading': '正在讀取排行...',
   'hudChrome.descentDaily.empty': '今天還沒有紀錄。來當第一個吧。',
@@ -9339,7 +9343,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.yourBest': '你的最佳：第 {rank} 名，{result}',
   'hudChrome.descentDaily.offline': '離線模式只保留你自己的紀錄。',
   'hudChrome.endless.promptTitle': '進入無盡模式？',
-  'hudChrome.endless.promptBody': '你已通關全部 {depth} 層。繼續前進嗎？樓層永無盡頭：每層都更難，每五層疊加一層深淵壓迫。你到達的最深樓層將記入歷代無盡排行。選擇否則照常從出口離開。一旦進入，唯一的出路就是「放棄下探」。',
+  'hudChrome.endless.promptBody':
+    '你已通關全部 {depth} 層。繼續前進嗎？樓層永無盡頭：每層都更難，每五層疊加一層深淵壓迫。你到達的最深樓層將記入歷代無盡排行。選擇否則照常從出口離開。一旦進入，唯一的出路就是「放棄下探」。',
   'hudChrome.endless.accept': '進入無盡',
   'hudChrome.endless.decline': '這次算了',
   'hudChrome.endless.summary': '通關最後一層即可進入無盡模式。到達的最深樓層將留在歷代排行上。',
@@ -13631,10 +13636,12 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.affix.lively_choir': '活躍唱詩隊',
   'delveUi.affix.belligerent_dead': '好戰亡者',
   'delveUi.affixDesc.restless_graves': '普通敵人死亡後，3秒後會有一具聖骨堂骨行者從地下爬出。',
-  'delveUi.affixDesc.bad_air': '每8秒汙濁的空氣會使你中毒，在4秒內造成6點自然傷害。聖祠樓層不受影響。',
+  'delveUi.affixDesc.bad_air':
+    '每8秒汙濁的空氣會使你中毒，在4秒內造成6點自然傷害。聖祠樓層不受影響。',
   'delveUi.affixDesc.candleblind': '黑暗掩護著你：敵人只能在其正常距離的65%內發現你。',
   'delveUi.affixDesc.high_water': '黑水池與黑水印記造成的傷害提高35%。',
-  'delveUi.affixDesc.lively_choir': '溺亡禱文首領在每個領唱階段和最後的鐘聲時額外召喚2名唱詩班奴僕。',
+  'delveUi.affixDesc.lively_choir':
+    '溺亡禱文首領在每個領唱階段和最後的鐘聲時額外召喚2名唱詩班奴僕。',
   'delveUi.affixDesc.belligerent_dead': '墓泥壁壘的生命值提高10%。',
   'entities.items.siltguard_helm.name': '淤衛頭盔',
   'entities.items.bulwark_rusted_pauldrons.name': '壁壘鏽蝕肩甲',

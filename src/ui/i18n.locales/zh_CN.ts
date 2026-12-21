@@ -9321,14 +9321,18 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftEntry.modeLabel': '进入方式',
   'hudChrome.riftEntry.standard': '标准裂隙',
   'hudChrome.riftEntry.descent': '裂隙下探',
-  'hudChrome.riftEntry.standardSummary': '与此传送门的所有队伍在同一裂隙中竞速。最先通关的队伍赢得竞速奖励。',
-  'hudChrome.riftEntry.descentSummary': '只属于你们的裂隙，没有竞速。每层之后点燃一支许愿烛，携带一支命烛作为备用生命，并面对随深入而苏醒的词缀。',
+  'hudChrome.riftEntry.standardSummary':
+    '与此传送门的所有队伍在同一裂隙中竞速。最先通关的队伍赢得竞速奖励。',
+  'hudChrome.riftEntry.descentSummary':
+    '只属于你们的裂隙，没有竞速。每层之后点燃一支许愿烛，携带一支命烛作为备用生命，并面对随深入而苏醒的词缀。',
   'hudChrome.riftEntry.enter': '进入',
   'hudChrome.riftEntry.cancel': '暂不',
   'hudChrome.riftEntry.daily': '每日裂隙',
-  'hudChrome.riftEntry.dailySummary': '今日的裂隙下探，该等级所有玩家共享同一种子。仅限单人。按深度排名，其次按时间，计入当天最佳成绩。',
+  'hudChrome.riftEntry.dailySummary':
+    '今日的裂隙下探，该等级所有玩家共享同一种子。仅限单人。按深度排名，其次按时间，计入当天最佳成绩。',
   'hudChrome.descentDaily.delveTitle': '每日下探',
-  'hudChrome.descentDaily.summary': '今日种子所有玩家相同。仅限单人。按深度排名，其次按时间，计入当天最佳成绩。',
+  'hudChrome.descentDaily.summary':
+    '今日种子所有玩家相同。仅限单人。按深度排名，其次按时间，计入当天最佳成绩。',
   'hudChrome.descentDaily.boardTitle': '今日排行',
   'hudChrome.descentDaily.loading': '正在读取排行...',
   'hudChrome.descentDaily.empty': '今天还没有记录。来当第一个吧。',
@@ -9337,7 +9341,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.yourBest': '你的最佳：第 {rank} 名，{result}',
   'hudChrome.descentDaily.offline': '离线模式只保留你自己的记录。',
   'hudChrome.endless.promptTitle': '进入无尽模式？',
-  'hudChrome.endless.promptBody': '你已通关全部 {depth} 层。继续前进吗？楼层永无尽头：每层都更难，每五层叠加一层深渊压迫。你到达的最深楼层将记入历代无尽排行。选择否则照常从出口离开。一旦进入，唯一的出路就是“放弃下探”。',
+  'hudChrome.endless.promptBody':
+    '你已通关全部 {depth} 层。继续前进吗？楼层永无尽头：每层都更难，每五层叠加一层深渊压迫。你到达的最深楼层将记入历代无尽排行。选择否则照常从出口离开。一旦进入，唯一的出路就是“放弃下探”。',
   'hudChrome.endless.accept': '进入无尽',
   'hudChrome.endless.decline': '这次算了',
   'hudChrome.endless.summary': '通关最后一层即可进入无尽模式。到达的最深楼层将留在历代排行上。',
@@ -13631,10 +13636,12 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.affix.lively_choir': '活跃唱诗队',
   'delveUi.affix.belligerent_dead': '好战亡者',
   'delveUi.affixDesc.restless_graves': '普通敌人死亡后，3秒后会有一具圣骨堂骨行者从地下爬出。',
-  'delveUi.affixDesc.bad_air': '每8秒污浊的空气会使你中毒，在4秒内造成6点自然伤害。圣祠楼层不受影响。',
+  'delveUi.affixDesc.bad_air':
+    '每8秒污浊的空气会使你中毒，在4秒内造成6点自然伤害。圣祠楼层不受影响。',
   'delveUi.affixDesc.candleblind': '黑暗掩护着你：敌人只能在其正常距离的65%内发现你。',
   'delveUi.affixDesc.high_water': '黑水池与黑水印记造成的伤害提高35%。',
-  'delveUi.affixDesc.lively_choir': '溺亡祷文首领在每个领唱阶段和最后的钟声时额外召唤2名唱诗班奴仆。',
+  'delveUi.affixDesc.lively_choir':
+    '溺亡祷文首领在每个领唱阶段和最后的钟声时额外召唤2名唱诗班奴仆。',
   'delveUi.affixDesc.belligerent_dead': '墓泥壁垒的生命值提高10%。',
   'entities.items.siltguard_helm.name': '淤卫头盔',
   'entities.items.bulwark_rusted_pauldrons.name': '壁垒锈蚀肩甲',

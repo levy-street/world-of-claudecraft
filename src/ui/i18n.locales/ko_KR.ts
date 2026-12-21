@@ -7957,14 +7957,18 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftEntry.modeLabel': '진행 방식',
   'hudChrome.riftEntry.standard': '일반 균열',
   'hudChrome.riftEntry.descent': '균열 하강',
-  'hudChrome.riftEntry.standardSummary': '이 차원문의 모든 파티와 같은 균열에서 경주합니다. 가장 먼저 공략한 파티가 경주 보상을 얻습니다.',
-  'hudChrome.riftEntry.descentSummary': '경주 없는 우리만의 균열입니다. 층마다 봉헌초를 밝히고, 여분의 목숨으로 양초 하나를 지니며, 깊이 갈수록 깨어나는 변형에 맞서세요.',
+  'hudChrome.riftEntry.standardSummary':
+    '이 차원문의 모든 파티와 같은 균열에서 경주합니다. 가장 먼저 공략한 파티가 경주 보상을 얻습니다.',
+  'hudChrome.riftEntry.descentSummary':
+    '경주 없는 우리만의 균열입니다. 층마다 봉헌초를 밝히고, 여분의 목숨으로 양초 하나를 지니며, 깊이 갈수록 깨어나는 변형에 맞서세요.',
   'hudChrome.riftEntry.enter': '입장',
   'hudChrome.riftEntry.cancel': '나중에',
   'hudChrome.riftEntry.daily': '일일 균열',
-  'hudChrome.riftEntry.dailySummary': '오늘의 균열 하강입니다. 이 등급의 모든 플레이어가 같은 시드에 도전합니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.',
+  'hudChrome.riftEntry.dailySummary':
+    '오늘의 균열 하강입니다. 이 등급의 모든 플레이어가 같은 시드에 도전합니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.',
   'hudChrome.descentDaily.delveTitle': '일일 하강',
-  'hudChrome.descentDaily.summary': '오늘의 시드는 모든 플레이어가 같습니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.',
+  'hudChrome.descentDaily.summary':
+    '오늘의 시드는 모든 플레이어가 같습니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.',
   'hudChrome.descentDaily.boardTitle': '오늘의 순위표',
   'hudChrome.descentDaily.loading': '순위표를 불러오는 중...',
   'hudChrome.descentDaily.empty': '오늘은 아직 기록이 없습니다. 첫 번째가 되어 보세요.',
@@ -7973,10 +7977,12 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.yourBest': '내 최고 기록: {rank}위, {result}',
   'hudChrome.descentDaily.offline': '오프라인에서는 내 기록만 남습니다.',
   'hudChrome.endless.promptTitle': '무한 모드에 도전할까요?',
-  'hudChrome.endless.promptBody': '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 그만두려면 평소처럼 출구로 나가세요. 한번 들어가면 나가는 길은 ‘하강 포기’뿐입니다.',
+  'hudChrome.endless.promptBody':
+    '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 그만두려면 평소처럼 출구로 나가세요. 한번 들어가면 나가는 길은 ‘하강 포기’뿐입니다.',
   'hudChrome.endless.accept': '무한 모드로',
   'hudChrome.endless.decline': '이번엔 그만',
-  'hudChrome.endless.summary': '마지막 층을 공략하면 무한 모드에 도전할 수 있습니다. 도달한 가장 깊은 층이 역대 순위표에 남습니다.',
+  'hudChrome.endless.summary':
+    '마지막 층을 공략하면 무한 모드에 도전할 수 있습니다. 도달한 가장 깊은 층이 역대 순위표에 남습니다.',
   'hudChrome.endless.boardTitle': '무한 순위표 (역대)',
   'hudChrome.endless.empty': '아직 이곳에서 무한 모드에 도전한 사람이 없습니다.',
   'hudChrome.endless.floor': '{depth}층',
@@ -12501,11 +12507,15 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.affix.high_water': '불어난 물',
   'delveUi.affix.lively_choir': '활기찬 성가대',
   'delveUi.affix.belligerent_dead': '호전적인 사자',
-  'delveUi.affixDesc.restless_graves': '일반 적이 죽으면 3초 뒤 성유물함 해골보행자가 땅을 뚫고 기어 나온다.',
-  'delveUi.affixDesc.bad_air': '8초마다 탁한 공기가 중독시켜 4초 동안 자연 피해 6을 입힌다. 성소 층은 안전하다.',
-  'delveUi.affixDesc.candleblind': '어둠이 당신을 숨긴다: 적은 평소 거리의 65% 안에서만 당신을 알아챈다.',
+  'delveUi.affixDesc.restless_graves':
+    '일반 적이 죽으면 3초 뒤 성유물함 해골보행자가 땅을 뚫고 기어 나온다.',
+  'delveUi.affixDesc.bad_air':
+    '8초마다 탁한 공기가 중독시켜 4초 동안 자연 피해 6을 입힌다. 성소 층은 안전하다.',
+  'delveUi.affixDesc.candleblind':
+    '어둠이 당신을 숨긴다: 적은 평소 거리의 65% 안에서만 당신을 알아챈다.',
   'delveUi.affixDesc.high_water': '검은물 웅덩이와 검은물 낙인의 피해가 35% 증가한다.',
-  'delveUi.affixDesc.lively_choir': '익사한 연도 우두머리가 칸토르 단계마다, 그리고 마지막 종소리에 성가대 노예를 2명 더 부른다.',
+  'delveUi.affixDesc.lively_choir':
+    '익사한 연도 우두머리가 칸토르 단계마다, 그리고 마지막 종소리에 성가대 노예를 2명 더 부른다.',
   'delveUi.affixDesc.belligerent_dead': '무덤진흙 방벽의 생명력이 10% 증가한다.',
   'entities.items.siltguard_helm.name': '진흙수호 투구',
   'entities.items.bulwark_rusted_pauldrons.name': '방벽의 녹슨 어깨보호구',

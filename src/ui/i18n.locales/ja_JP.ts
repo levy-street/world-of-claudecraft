@@ -8000,14 +8000,18 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftEntry.modeLabel': '挑戦の種類',
   'hudChrome.riftEntry.standard': '通常リフト',
   'hudChrome.riftEntry.descent': 'リフト降下',
-  'hudChrome.riftEntry.standardSummary': 'このポータルの全パーティが同じリフトで競う。最初に攻略したパーティがレースの報酬を得る。',
-  'hudChrome.riftEntry.descentSummary': 'レースのない自分たちだけのリフト。各フロアの後に奉灯を灯し、予備の命として蝋燭を1本持ち、深く進むほど目覚める呪いに挑む。',
+  'hudChrome.riftEntry.standardSummary':
+    'このポータルの全パーティが同じリフトで競う。最初に攻略したパーティがレースの報酬を得る。',
+  'hudChrome.riftEntry.descentSummary':
+    'レースのない自分たちだけのリフト。各フロアの後に奉灯を灯し、予備の命として蝋燭を1本持ち、深く進むほど目覚める呪いに挑む。',
   'hudChrome.riftEntry.enter': '入る',
   'hudChrome.riftEntry.cancel': '今はやめる',
   'hudChrome.riftEntry.daily': 'デイリーリフト',
-  'hudChrome.riftEntry.dailySummary': '今日のリフト降下。このランクの全プレイヤーが同じシードに挑む。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。',
+  'hudChrome.riftEntry.dailySummary':
+    '今日のリフト降下。このランクの全プレイヤーが同じシードに挑む。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。',
   'hudChrome.descentDaily.delveTitle': 'デイリー降下',
-  'hudChrome.descentDaily.summary': '今日のシードは全プレイヤー共通。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。',
+  'hudChrome.descentDaily.summary':
+    '今日のシードは全プレイヤー共通。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。',
   'hudChrome.descentDaily.boardTitle': '今日のランキング',
   'hudChrome.descentDaily.loading': 'ランキングを読み込み中...',
   'hudChrome.descentDaily.empty': '今日の記録はまだない。最初の挑戦者になろう。',
@@ -8016,10 +8020,12 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.yourBest': '自己ベスト：{rank}位、{result}',
   'hudChrome.descentDaily.offline': 'オフラインでは自分の記録のみ残る。',
   'hudChrome.endless.promptTitle': 'エンドレスに挑む？',
-  'hudChrome.endless.promptBody': '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
+  'hudChrome.endless.promptBody':
+    '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
   'hudChrome.endless.accept': 'エンドレスへ',
   'hudChrome.endless.decline': '今回はやめる',
-  'hudChrome.endless.summary': '最終フロアを踏破するとエンドレスに挑める。到達した最深フロアが歴代ランキングに残る。',
+  'hudChrome.endless.summary':
+    '最終フロアを踏破するとエンドレスに挑める。到達した最深フロアが歴代ランキングに残る。',
   'hudChrome.endless.boardTitle': 'エンドレスランキング（歴代）',
   'hudChrome.endless.empty': 'ここでエンドレスに挑んだ者はまだいない。',
   'hudChrome.endless.floor': 'フロア{depth}',
@@ -12540,11 +12546,14 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.affix.high_water': '増水',
   'delveUi.affix.lively_choir': '活発な聖歌隊',
   'delveUi.affix.belligerent_dead': '好戦的な死者',
-  'delveUi.affixDesc.restless_graves': '通常の敵が倒れると、3秒後に聖骨堂の骨歩きが地面から這い出てくる。',
-  'delveUi.affixDesc.bad_air': '8秒ごとに淀んだ空気が毒となり、4秒かけて自然ダメージ6を与える。祠のフロアは安全。',
+  'delveUi.affixDesc.restless_graves':
+    '通常の敵が倒れると、3秒後に聖骨堂の骨歩きが地面から這い出てくる。',
+  'delveUi.affixDesc.bad_air':
+    '8秒ごとに淀んだ空気が毒となり、4秒かけて自然ダメージ6を与える。祠のフロアは安全。',
   'delveUi.affixDesc.candleblind': '闇が身を隠す: 敵は通常の65%の距離まで近づかないと気づかない。',
   'delveUi.affixDesc.high_water': '黒水の淵と黒水の刻印のダメージが35%増加する。',
-  'delveUi.affixDesc.lively_choir': '溺れた連祷のボスが、各カントルの段階と最後の鐘で聖歌隊の隷属者を2体多く呼ぶ。',
+  'delveUi.affixDesc.lively_choir':
+    '溺れた連祷のボスが、各カントルの段階と最後の鐘で聖歌隊の隷属者を2体多く呼ぶ。',
   'delveUi.affixDesc.belligerent_dead': '墓泥の防壁の体力が10%増加する。',
   'entities.items.siltguard_helm.name': '泥衛の兜',
   'entities.items.bulwark_rusted_pauldrons.name': '防壁の錆びた肩当て',
