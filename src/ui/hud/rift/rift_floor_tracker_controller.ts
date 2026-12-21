@@ -24,6 +24,8 @@ export interface RiftFloorTrackerControllerDeps {
     Partial<Pick<IWorld, 'entities' | 'entityRosterVersion'>>;
   /** The Rift Descent detail window; looked up by id beside the tracker when absent. */
   detailElement?: HTMLElement | null;
+  /** Exit Descent: asks to leave the rift, as its exit portal does (hud.ts). */
+  exitDescent?(): void;
 }
 
 const HOARD_GOAL_KEYS = {
@@ -133,6 +135,9 @@ export class RiftFloorTrackerController {
       element
         .querySelector('[data-rdd-open]')
         ?.addEventListener('click', () => this.detailWindow()?.show(detailState));
+      element
+        .querySelector('[data-rift-exit]')
+        ?.addEventListener('click', () => this.deps.exitDescent?.());
       this.detail?.paint(detailState);
       return;
     }
@@ -163,7 +168,10 @@ export class RiftFloorTrackerController {
       `<div class="rt-obj ui-meta ui-num">${esc(floorLine)}</div>` +
       timerLine +
       `<div class="rt-obj rt-descent-stats ui-meta ui-num">${esc(stats)}</div>` +
-      '</button>'
+      '</button>' +
+      (this.deps.exitDescent
+        ? `<button type="button" class="btn rt-exit" data-rift-exit>${esc(t('hudChrome.riftTracker.exitDescent'))}</button>`
+        : '')
     );
   }
 
@@ -174,8 +182,10 @@ export class RiftFloorTrackerController {
       this.deps.detailElement ??
       this.deps.element.ownerDocument?.getElementById('rift-descent-detail');
     if (!host) return null;
-    this.detail = new RiftDescentDetail(host, () =>
-      this.deps.element.querySelector<HTMLElement>('[data-rdd-open]'),
+    this.detail = new RiftDescentDetail(
+      host,
+      () => this.deps.element.querySelector<HTMLElement>('[data-rdd-open]'),
+      this.deps.exitDescent ? () => this.deps.exitDescent?.() : undefined,
     );
     return this.detail;
   }

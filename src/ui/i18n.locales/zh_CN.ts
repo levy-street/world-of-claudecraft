@@ -9306,6 +9306,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftTracker.closesIn': '裂隙将在 {time} 后关闭',
   'hudChrome.riftTracker.clockMs': '{minutes}:{seconds}',
   'hudChrome.riftTracker.clockHms': '{hours}:{minutes}:{seconds}',
+  'hudChrome.riftTracker.exitDescent': '退出下探',
   'hudChrome.riftTracker.descentTitle': '裂隙下探',
   'hudChrome.riftTracker.details': '详情',
   'hudChrome.riftTracker.detailsOpen': '查看本次裂隙下探的全部信息',

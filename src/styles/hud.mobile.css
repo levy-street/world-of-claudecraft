@@ -10391,12 +10391,14 @@
      offer below. */
   /* The Rift Descent button (rift_floor_tracker_controller.ts) keeps to two short
      lines on a phone, title and floor, so it stays clear of the right-hand action
-     buttons; the stats and the Details cue are in the window it opens. */
+     buttons; the stats, the Details cue and Exit Descent are in the window it opens. */
   body.mobile-touch #rift-tracker .rt-descent-stats,
-  body.mobile-touch #rift-tracker .rt-descent-more {
+  body.mobile-touch #rift-tracker .rt-descent-more,
+  body.mobile-touch #rift-tracker .rt-exit {
     display: none;
   }
-  body.mobile-touch #rift-tracker .rt-descent-btn {
+  body.mobile-touch #rift-tracker .rt-descent-btn,
+  body.mobile-touch #rift-descent-detail .rdd-actions .btn {
     min-height: 40px;
   }
   body.mobile-touch #rift-tracker .rt-descent-btn .rt-header {

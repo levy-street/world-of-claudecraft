@@ -2266,6 +2266,7 @@ export const ja_JP: EnTranslations = {
     },
     "riftTracker": {
       "title": "リフト",
+      "exitDescent": "降下を離脱",
       "exitTitle": "Leave the rift?",
       "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
       "exitConfirm": "Return to the open world",

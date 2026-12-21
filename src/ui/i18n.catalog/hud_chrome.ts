@@ -2143,6 +2143,8 @@ export const hudChromeStrings = {
   riftTracker: {
     title: 'Rift',
     // A Rift Descent's exit portal asks before it lets the player out (rift/runs.ts).
+    // The button under the Rift Descent tracker; it opens the exit question below.
+    exitDescent: 'Exit Descent',
     exitTitle: 'Leave the rift?',
     exitBody:
       'Are you sure you want to return to the open world? You will not be able to enter again.',

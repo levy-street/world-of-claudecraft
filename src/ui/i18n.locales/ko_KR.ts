@@ -7942,6 +7942,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftTracker.closesIn': '균열이 {time} 후 닫힙니다',
   'hudChrome.riftTracker.clockMs': '{minutes}:{seconds}',
   'hudChrome.riftTracker.clockHms': '{hours}:{minutes}:{seconds}',
+  'hudChrome.riftTracker.exitDescent': '하강 종료',
   'hudChrome.riftTracker.descentTitle': '균열 하강',
   'hudChrome.riftTracker.details': '상세',
   'hudChrome.riftTracker.detailsOpen': '이 균열 하강의 모든 정보 보기',

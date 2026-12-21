@@ -2407,6 +2407,7 @@ export class Hud {
     this.riftTracker = new RiftFloorTrackerController({
       element: $('#rift-body'), // same reason as #delve-body above
       world: () => this.sim,
+      exitDescent: () => this.confirmRiftExit(),
     });
     this.riftEntry = new RiftEntryController({
       element: $('#rift-entry'),
@@ -12884,13 +12885,7 @@ export class Hud {
           this.riftEntry.open(ev.portalId, ev.tier);
           break;
         case 'riftExitPrompt': // a Rift Descent's exit asks before it lets you out (rift/runs.ts)
-          this.confirmDialog(
-            t('hudChrome.riftTracker.exitTitle'),
-            t('hudChrome.riftTracker.exitBody'),
-            t('hudChrome.riftTracker.exitConfirm'),
-            t('hudChrome.riftTracker.exitCancel'),
-            () => this.sim.leaveRift(),
-          );
+          this.confirmRiftExit();
           break;
         case 'endlessPrompt': // a descent's last floor fell: keep going? (endless_descent.ts)
           this.confirmDialog(
@@ -17612,6 +17607,17 @@ export class Hud {
   }
 
   // Closes the topmost UI. Returns true if something was closed.
+  /** "Leave the rift?" for a Rift Descent: its exit portal and the tracker's Exit Descent. */
+  private confirmRiftExit(): void {
+    this.confirmDialog(
+      t('hudChrome.riftTracker.exitTitle'),
+      t('hudChrome.riftTracker.exitBody'),
+      t('hudChrome.riftTracker.exitConfirm'),
+      t('hudChrome.riftTracker.exitCancel'),
+      () => this.sim.leaveRift(),
+    );
+  }
+
   closeAll(): boolean {
     if (clearOpenStoreResult()) return true;
     if (closeMaterialSourcesDialog()) return true;

@@ -18324,6 +18324,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.riftTracker.exitBody'
   | 'hudChrome.riftTracker.exitCancel'
   | 'hudChrome.riftTracker.exitConfirm'
+  | 'hudChrome.riftTracker.exitDescent'
   | 'hudChrome.riftTracker.exitTitle'
   | 'hudChrome.riftTracker.floor'
   | 'hudChrome.riftTracker.hoardChestGoal'

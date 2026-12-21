@@ -108,6 +108,14 @@
   #rift-descent-detail .rdd-live {
     color: var(--color-text-success);
   }
+  #rift-descent-detail .rdd-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+  #rift-descent-detail .rdd-actions .btn {
+    min-height: 36px;
+  }
   #rift-descent-detail .dt-votive-dmg {
     color: var(--gold);
     margin-top: 4px;

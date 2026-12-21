@@ -9813,6 +9813,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftTracker.closesIn': 'Разлом закроется через {time}',
   'hudChrome.riftTracker.clockMs': '{minutes}:{seconds}',
   'hudChrome.riftTracker.clockHms': '{hours}:{minutes}:{seconds}',
+  'hudChrome.riftTracker.exitDescent': 'Покинуть спуск',
   'hudChrome.riftTracker.descentTitle': 'Спуск в разлом',
   'hudChrome.riftTracker.details': 'Подробнее',
   'hudChrome.riftTracker.detailsOpen': 'Показать всё об этом спуске в разлом',

@@ -2266,6 +2266,7 @@ export const es: EnTranslations = {
     },
     "riftTracker": {
       "title": "Brecha",
+      "exitDescent": "Exit Descent",
       "exitTitle": "Leave the rift?",
       "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
       "exitConfirm": "Return to the open world",

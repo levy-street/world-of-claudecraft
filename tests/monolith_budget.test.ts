@@ -560,7 +560,9 @@ const MONOLITHS: MonolithRow[] = [
     // reveal and bans) wired their HUD hooks here; 17674 by wc -l, still under the release/v0.46.0 pin of 17736.
     // LOWERED 17674 -> 17673: the Rift Descent tracker dropped its tooltip hook (details
     // moved to hud/rift/rift_descent_detail.ts). wc -l, exact count.
-    ceiling: 17673,
+    // RAISED 17673 -> 17679: Exit Descent under the Rift Descent tracker shares the
+    // exit portal's question through confirmRiftExit. wc -l, exact count.
+    ceiling: 17679,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {

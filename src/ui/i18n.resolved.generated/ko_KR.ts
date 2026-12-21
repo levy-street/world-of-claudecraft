@@ -2266,6 +2266,7 @@ export const ko_KR: EnTranslations = {
     },
     "riftTracker": {
       "title": "균열",
+      "exitDescent": "하강 종료",
       "exitTitle": "Leave the rift?",
       "exitBody": "Are you sure you want to return to the open world? You will not be able to enter again.",
       "exitConfirm": "Return to the open world",

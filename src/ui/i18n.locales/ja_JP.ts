@@ -7985,6 +7985,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftTracker.closesIn': 'リフトは{time}後に閉じます',
   'hudChrome.riftTracker.clockMs': '{minutes}:{seconds}',
   'hudChrome.riftTracker.clockHms': '{hours}:{minutes}:{seconds}',
+  'hudChrome.riftTracker.exitDescent': '降下を離脱',
   'hudChrome.riftTracker.descentTitle': 'リフト降下',
   'hudChrome.riftTracker.details': '詳細',
   'hudChrome.riftTracker.detailsOpen': 'このリフト降下のすべてを表示',

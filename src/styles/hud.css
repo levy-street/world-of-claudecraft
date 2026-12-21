@@ -7039,7 +7039,8 @@
   #delve-tracker .dt-boon.dt-omen {
     color: var(--color-hostile);
   }
-  #delve-tracker .dt-abandon {
+  #delve-tracker .dt-abandon,
+  #rift-tracker .rt-exit {
     pointer-events: auto;
     margin: 6px 0 0 8px;
     font-size: 11px;

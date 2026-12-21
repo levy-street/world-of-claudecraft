@@ -133,6 +133,8 @@ export class RiftDescentDetail {
   constructor(
     private readonly element: HTMLElement,
     private readonly opener: () => HTMLElement | null,
+    /** Exit Descent at the foot of the window (the tracker's own button hides on touch). */
+    private readonly exitDescent?: () => void,
   ) {}
 
   /** Open and showing. Escape goes through the HUD's one path (hud.closeAll), which
@@ -175,8 +177,15 @@ export class RiftDescentDetail {
       this.element.innerHTML =
         `<div class="panel-title"><span>${esc(t('hudChrome.riftTracker.descentTitle'))}</span>` +
         `<button type="button" class="x-btn" data-rdd-close aria-label="${esc(t('questUi.dialog.close'))}">${svgIcon('close')}</button></div>` +
-        `<div class="rdd-body">${body}</div>`;
+        `<div class="rdd-body">${body}</div>` +
+        (this.exitDescent
+          ? `<div class="rdd-actions"><button type="button" class="btn" data-rdd-exit>${esc(t('hudChrome.riftTracker.exitDescent'))}</button></div>`
+          : '');
       this.element.querySelector('[data-rdd-close]')?.addEventListener('click', () => this.close());
+      this.element.querySelector('[data-rdd-exit]')?.addEventListener('click', () => {
+        this.close();
+        this.exitDescent?.();
+      });
     }
     paintVotiveTally(this.element);
   }
