@@ -321,11 +321,16 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
     vowCount(input.owned, leader) % DELVE_RESONANCE_THRESHOLD === DELVE_RESONANCE_THRESHOLD - 1
       ? leader
       : null;
-  // A rest floor's Vows: the others least held first (ties keep the Vow order),
+  // A rest floor's Vows: the others least held first (ties in a random order),
   // and the last card from the leading Vow, so the build can still grow there.
-  const spreadOrder = DELVE_VOWS.filter((v) => v !== leader).sort(
-    (a, b) => vowCount(input.owned, a) - vowCount(input.owned, b),
-  );
+  const others = DELVE_VOWS.filter((v) => v !== leader);
+  if (input.spread) {
+    for (let i = others.length - 1; i > 0; i--) {
+      const j = rng.int(0, i);
+      [others[i], others[j]] = [others[j], others[i]];
+    }
+  }
+  const spreadOrder = others.sort((a, b) => vowCount(input.owned, a) - vowCount(input.owned, b));
   const copies = (id: string): number => input.owned.filter((o) => o === id).length;
   const weightOf = (id: string): number =>
     copies(id) >= VOTIVE_REPEAT_COPIES ? VOTIVE_REPEAT_WEIGHT : 1;
