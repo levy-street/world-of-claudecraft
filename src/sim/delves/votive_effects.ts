@@ -1044,6 +1044,8 @@ export function descentXpBar(e: Entity): number {
  */
 export function descentKillXp(ctx: SimContext, member: Entity, victim: Entity): number | null {
   if (!boonsOf(ctx, member)) return null;
+  // Endless pays no XP: depth and the board are the prize.
+  if (victim.descentEndless) return 0;
   const pct = isEliteOrBoss(victim) ? DESCENT_TUNING.eliteKillXpPct : DESCENT_TUNING.killXpPct;
   return Math.round(descentXpBar(member) * pct);
 }

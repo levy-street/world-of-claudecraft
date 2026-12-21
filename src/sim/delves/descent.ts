@@ -689,6 +689,8 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       : { xpMult: 1, copperMult: 1, extraEliteMarks: 0, candles: 0 };
     if (fxr.candles > 0) grantCandles(run, pid, fxr.candles);
     if (boons) refreshDelveStats(ctx, meta);
+    // Endless floors pay no XP or copper (the copper draw still happens).
+    const paid = !floor.endless;
     if (fight) {
       xp = Math.round(descentXpBar(e) * DESCENT_TUNING.floorXpPct * fxr.xpMult);
       const rng = new Rng(
@@ -704,6 +706,10 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
           fxr.copperMult *
           descentCopperMult(floor.endless, run.tierId, run.rank),
       );
+      if (!paid) {
+        xp = 0;
+        copper = 0;
+      }
       if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
       meta.copper += copper;
       restorePct(e, pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0));

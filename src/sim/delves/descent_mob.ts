@@ -90,4 +90,5 @@ export function stageDescentMob(mob: Entity, run: DelveRun, floor: DelveFloorPla
   applyDelveStatAffixes(mob, run.affixes, !!(tmpl?.elite || tmpl?.boss));
   mob.copperMult = descentCopperMult(floor?.endless, run.tierId, run.rank);
   mob.descentFloor = delveDepthAt(run.floors, run.floorIndex);
+  if (floor?.endless) mob.descentEndless = true;
 }

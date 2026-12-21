@@ -401,6 +401,11 @@ export function rollLoot(
   // Descent monsters pay more copper, more again on deeper Endless floors
   // (a value scale after the roll, no extra draw).
   if (mob.copperMult) copper = Math.round(copper * mob.copperMult);
+  // Endless floors pay nothing: the rolls above still drew, so streams stay in step.
+  if (mob.descentEndless) {
+    copper = 0;
+    items.length = 0;
+  }
   // Buddies are deliberately NOT corpse loot: the per-player companion roll
   // rides the boss death site instead (src/sim/buddy_drops.ts, content/
   // buddy_sources.ts), so no kill anywhere draws for one here.
