@@ -518,7 +518,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     name: 'Wildfire Wax',
     description:
       'When an enemy dies with your damage over time effects on it, all of them spread at full duration to every enemy within 8 yards, refreshing any already there. Each extra copy adds 4 yards and makes the spread effects deal 10% more damage.',
-    tier: 'a',
+    tier: 's',
     vow: 'ember',
     classes: DOT,
     effect: {},
