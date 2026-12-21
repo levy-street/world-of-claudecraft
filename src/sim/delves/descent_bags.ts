@@ -1,4 +1,4 @@
-// Bags inside a descent (delve or Rift Descent). A rare kill leaves one bag on
+// Bags inside a delve descent. A rare kill leaves one bag on
 // the corpse, and deeper floors open bigger ones:
 //
 //   chance  0.5% per kill, 3% for elites and bosses, one bag

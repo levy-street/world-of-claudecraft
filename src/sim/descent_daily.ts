@@ -1,7 +1,5 @@
 // The Daily: one descent a day on a seed everyone shares, solo, ranked on a daily
-// board. Two flavours share these rules: the Daily Descent at a delve board (one
-// board per delve and tier) and the Daily Rift at a natural rift portal (one board
-// per rift rank). The seed is the reset day mixed with the board, so every player
+// board: the Daily Descent at a delve board (one board per delve and rank). The seed is the reset day mixed with the board, so every player
 // meets the same floors, Votive offers and affixes that day.
 //
 // Ranking: deepest floor first, then the faster time; a full clear is simply the
@@ -16,9 +14,8 @@ import { DESCENT_RANKS } from './content/delves/escalation';
 import { DELVES } from './data';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import type { DescentRank, RiftTier } from './types';
+import type { DescentRank } from './types';
 
-export const DESCENT_DAILY_RIFT_TIERS: readonly RiftTier[] = ['C', 'B', 'A', 'S'];
 /** Seconds past this all read the same (a run left open for a day). */
 export const DESCENT_DAILY_MAX_SECONDS = 99_999;
 /** How deep the public board goes. */
@@ -32,16 +29,15 @@ export interface DescentDailyBest {
   cleared: boolean;
 }
 
-export type DescentDailyBoard =
-  | { kind: 'delve'; id: string; delveId: string; tierId: string }
-  | { kind: 'rift'; id: string; tier: RiftTier };
+export interface DescentDailyBoard {
+  kind: 'delve';
+  id: string;
+  delveId: string;
+  tierId: string;
+}
 
 export function dailyDelveBoardId(delveId: string, tierId: string): string {
   return `daily_delve:${delveId}:${tierId}`;
-}
-
-export function dailyRiftBoardId(tier: RiftTier): string {
-  return `daily_rift:${tier}`;
 }
 
 /** A board id from the wire, checked against the content it names. */
@@ -55,10 +51,6 @@ export function parseDescentDailyBoard(id: string): DescentDailyBoard | null {
       DESCENT_RANKS.includes(parts[2] as DescentRank);
     if (!delve || !known) return null;
     return { kind: 'delve', id, delveId: parts[1], tierId: parts[2] };
-  }
-  if (parts[0] === 'daily_rift' && parts.length === 2) {
-    const tier = DESCENT_DAILY_RIFT_TIERS.find((t) => t === parts[1]);
-    return tier ? { kind: 'rift', id, tier } : null;
   }
   return null;
 }

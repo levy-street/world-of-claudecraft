@@ -1371,11 +1371,7 @@ export const en = {
       shrineEmpty: 'The shrine has nothing to offer you.',
       shrineNotOnOffer: 'That is not on offer at the shrine.',
       endlessDeeper: 'The descent does not end here. The floor gives way to deeper halls.',
-      riftRestFloor: 'A quiet hollow in the rift. Rest, trade, and take the way down when ready.',
       dailySolo: 'The Daily Descent is a solo run. Leave your party to enter.',
-      riftDailySolo: 'The Daily Rift is a solo run. Leave your party to enter.',
-      riftCandlesSpent: 'Your Candles are spent. This Rift Descent will not take you back.',
-      riftTooFar: 'You are too far from the rift.',
       riftRestCandle: 'You rest and light a Candle.',
       tombstoneHint: 'A tombstone passage opens to the north when the room is cleared.',
       tombstoneOpen:

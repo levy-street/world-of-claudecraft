@@ -645,7 +645,10 @@ export function claimDelveRun(
   run.affixes =
     runMode === 'standard'
       ? rollDelveAffixes(delve, tierId, run.seed)
-      : run.affixPlan.slice(0, startAffixes ?? 0);
+      : run.affixPlan.slice(
+          0,
+          startAffixes ?? (delve.tiers.find((t) => t.id === tierId) ?? delve.tiers[0]).affixCount,
+        );
   run.modules = delveBayWindow(run.floors, 0);
   run.moduleIndex = 0;
   run.candles = {};

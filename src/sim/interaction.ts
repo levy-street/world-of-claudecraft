@@ -554,11 +554,7 @@ export function interact(
           return;
         }
         if (target.templateId === 'rift_exit') {
-          ctx.useRiftExit(p.id);
-          return;
-        }
-        if (target.templateId === 'rift_rest_shrine') {
-          ctx.useRiftRestShrine(p.id);
+          ctx.leaveRift(p.id);
           return;
         }
         if (target.templateId === 'rift_locked_chest') {
@@ -683,11 +679,7 @@ export function interact(
       return;
     }
     if (obj.templateId === 'rift_exit') {
-      ctx.useRiftExit(p.id);
-      return;
-    }
-    if (obj.templateId === 'rift_rest_shrine') {
-      ctx.useRiftRestShrine(p.id);
+      ctx.leaveRift(p.id);
       return;
     }
     if (obj.templateId === 'rift_locked_chest') {

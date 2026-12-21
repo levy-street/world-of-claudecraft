@@ -30876,13 +30876,9 @@ const RULES: Rule[] = [
     re: /^That is not on offer at the shrine\.$/,
     build: () => t('sim.delve.shrineNotOnOffer'),
   },
-  // Descent and Rift Descent entry, Endless and rest floor lines (delves/runs.ts, rift/runs.ts).
+  // Descent entry, Endless and rest floor lines (delves/runs.ts, delves/descent.ts).
   { re: /^The descent does not end here\. The floor gives way to deeper halls\.$/, build: () => t('sim.delve.endlessDeeper') },
-  { re: /^A quiet hollow in the rift\. Rest, trade, and take the way down when ready\.$/, build: () => t('sim.delve.riftRestFloor') },
   { re: /^The Daily Descent is a solo run\. Leave your party to enter\.$/, build: () => t('sim.delve.dailySolo') },
-  { re: /^The Daily Rift is a solo run\. Leave your party to enter\.$/, build: () => t('sim.delve.riftDailySolo') },
-  { re: /^Your Candles are spent\. This Rift Descent will not take you back\.$/, build: () => t('sim.delve.riftCandlesSpent') },
-  { re: /^You are too far from the rift\.$/, build: () => t('sim.delve.riftTooFar') },
   { re: /^You rest and light a Candle\.$/, build: () => t('sim.delve.riftRestCandle') },
   // 2v2 Fiesta. The leader/premade rules are wildcards so they catch both the
   // '2v2' and 'Fiesta' label variants (the ranked exact rules above match first

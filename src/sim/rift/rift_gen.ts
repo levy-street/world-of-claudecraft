@@ -44,7 +44,6 @@ import type {
 } from './types';
 import { applyRiftUpgrade } from './upgrade';
 import {
-  isEndlessRiftSeed,
   type VaultSizeTier,
   vaultSeedCaveBoss,
   vaultSeedOpen,
@@ -923,30 +922,20 @@ export function generateRiftFloor(
       : buildLayout(rng, clampedIndex, isBoss, vault);
   const style = buildStyle(rng, theme);
   const floorLevel = floorLevelFor(baseLevel, clampedIndex);
-  // An Endless floor (its seed says so, on every host) is a plain fight: no puzzle,
-  // lava, ice, rolling boulders, lift or gate, so nothing on it can softlock a run.
-  const calm = isEndlessRiftSeed(seed);
-  const puzzle: RiftPuzzle = calm ? { kind: 'none', pylonCount: 0 } : planPuzzle(rng, isBoss);
+  const puzzle = planPuzzle(rng, isBoss);
   const iceZone = puzzle.kind === 'ice_slide' ? iceZoneFor(geo) : null;
   // Ice-maze rocks go in BEFORE spawns/objects so both place onto clear tiles.
   if (iceZone) addIceBlockers(rng, geo, iceZone);
   const spawns = planSpawns(rng, theme, geo, floorLevel, isBoss, vault);
   const objects = planObjects(rng, geo, isBoss, puzzle, iceZone);
-  const hazards = calm ? [] : planHazards(rng, geo, isBoss, iceZone !== null);
-  const rollers = calm ? [] : planRollers(rng, geo, isBoss, iceZone !== null, hazards.length > 0);
-  const platform =
-    outdoorZone || calm
-      ? null
-      : planPlatform(
-          rng,
-          geo,
-          isBoss,
-          rollers.length > 0 || iceZone !== null || hazards.length > 0,
-        );
+  const hazards = planHazards(rng, geo, isBoss, iceZone !== null);
+  const rollers = planRollers(rng, geo, isBoss, iceZone !== null, hazards.length > 0);
+  const platform = outdoorZone
+    ? null
+    : planPlatform(rng, geo, isBoss, rollers.length > 0 || iceZone !== null || hazards.length > 0);
   // A switch-gate is the mechanic for a subset of otherwise-plain floors (no puzzle,
   // hazard, roller, ice, or platform), so exactly one headline mechanic reads.
   const gate =
-    !calm &&
     !isBoss &&
     puzzle.kind === 'none' &&
     rollers.length === 0 &&

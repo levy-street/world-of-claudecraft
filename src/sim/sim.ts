@@ -799,7 +799,6 @@ import {
   socketRiftGem as socketRiftGemImpl,
   upgradeRiftItem as upgradeRiftItemImpl,
 } from './rift/progression';
-import { useRiftRestShrine as useRiftRestShrineImpl } from './rift/rift_descent';
 import { buildRiftFloorView, riftEventMsRemainingFor } from './rift/rift_floor_view';
 import {
   riftLockpickAbort as riftLockpickAbortImpl,
@@ -811,19 +810,15 @@ import {
   advanceRiftRollers as advanceRiftRollersImpl,
   emitRiftDeparture as emitRiftDepartureImpl,
   enterRift as enterRiftImpl,
-  enterRiftPortal as enterRiftPortalImpl,
   hoardBossCueViewsForPlayer,
   leaveRift as leaveRiftImpl,
   liftRiftEntities as liftRiftEntitiesImpl,
-  refreshRiftStateFor as refreshRiftStateForImpl,
-  riftEndlessAccept as riftEndlessAcceptImpl,
   riftInstanceAtPos,
   riftOpenTreasure as riftOpenTreasureImpl,
   tickRiftBossDeathZones as tickRiftBossDeathZonesImpl,
   tickRiftLockpicks as tickRiftLockpicksImpl,
   updateRiftInstances as updateRiftInstancesImpl,
   updateRiftTriggers as updateRiftTriggersImpl,
-  useRiftExit as useRiftExitImpl,
 } from './rift/runs';
 import { riftSaveCorpsePos, riftSavePlacement } from './rift/save_position';
 import type { RiftEvent, RiftInstance } from './rift/types';
@@ -946,7 +941,6 @@ import {
   REVENGE_FREE_CHANCE,
   REVENGE_FREE_DURATION,
   type ReadyCheck,
-  type RiftEntryMode,
   type RiteIntensity,
   RUN_SPEED,
   type SetProc,
@@ -5458,10 +5452,7 @@ export class Sim {
       leaveDungeon: sim.leaveDungeon.bind(sim),
       enterRift: sim.enterRift.bind(sim),
       leaveRift: sim.leaveRift.bind(sim),
-      useRiftExit: sim.useRiftExit.bind(sim),
-      useRiftRestShrine: sim.useRiftRestShrine.bind(sim),
       emitRiftDeparture: (pid, from) => emitRiftDepartureImpl(sim.ctx, pid, from),
-      refreshRiftStateFor: (pid) => refreshRiftStateForImpl(sim.ctx, pid),
       riftOpenTreasure: sim.riftOpenTreasure.bind(sim),
       resetDungeonInstances: sim.resetDungeonInstances.bind(sim),
       inheritDungeonResetLocks: sim.inheritDungeonResetLocks.bind(sim),
@@ -10307,33 +10298,21 @@ export class Sim {
     pid?: number,
     returnPos?: { x: number; z: number },
     portal?: Entity,
-    mode?: RiftEntryMode,
   ): void {
-    enterRiftImpl(this.ctx, seed, baseLevel, pid, returnPos, portal, mode);
+    enterRiftImpl(this.ctx, seed, baseLevel, pid, returnPos, portal);
   }
 
-  enterRiftPortal(portalId: number, mode: RiftEntryMode, pid?: number): void {
-    enterRiftPortalImpl(this.ctx, portalId, mode, pid);
-  }
   descentDailyLeaderboard(board: string) {
     return Promise.resolve(descentDailyPersonalPage(this.primary, board, this.resetDay));
   }
   descentEndlessAccept(pid?: number): void {
     const id = this.ctx.resolve(pid)?.meta.entityId;
-    if (id !== undefined && !runsMod.delveEndlessAccept(this.ctx, id))
-      riftEndlessAcceptImpl(this.ctx, id);
+    if (id !== undefined) runsMod.delveEndlessAccept(this.ctx, id);
   }
   descentEndlessLeaderboard(board: string) {
     return Promise.resolve(descentEndlessPersonalPage(this.primary, board));
   }
 
-  useRiftRestShrine(pid?: number): void {
-    useRiftRestShrineImpl(this.ctx, pid);
-  }
-
-  useRiftExit(pid?: number): void {
-    useRiftExitImpl(this.ctx, pid);
-  }
   leaveRift(pid?: number): void {
     leaveRiftImpl(this.ctx, pid);
   }

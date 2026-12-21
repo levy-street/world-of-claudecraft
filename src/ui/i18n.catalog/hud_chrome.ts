@@ -2142,14 +2142,6 @@ export const hudChromeStrings = {
   // separator stays a plain colon, like every other HUD clock (vcup, finder).
   riftTracker: {
     title: 'Rift',
-    // A Rift Descent's exit portal asks before it lets the player out (rift/runs.ts).
-    // The button under the Rift Descent tracker; it opens the exit question below.
-    exitDescent: 'Exit Descent',
-    exitTitle: 'Leave the rift?',
-    exitBody:
-      'Are you sure you want to return to the open world? You will not be able to enter again.',
-    exitConfirm: 'Return to the open world',
-    exitCancel: 'Stay',
     // A Buried Hoard (a treasure map's vault) replaces the floor line with its goal.
     hoardTitle: 'Buried Hoard',
     hoardGoal: 'Defeat the hoard keeper',
@@ -2164,67 +2156,9 @@ export const hudChromeStrings = {
     closesIn: 'Closes in {time}',
     clockMs: '{minutes}:{seconds}',
     clockHms: '{hours}:{minutes}:{seconds}',
-    // A Rift Descent (a rift of the party's own, no race): its title, Votive count and
-    // awake affixes. The Candles line reuses delveUi.descent.candles.
-    descentTitle: 'Rift Descent',
-    // The compact Rift Descent tracker button: its cue, and the label a screen reader speaks.
-    details: 'Details',
-    detailsOpen: 'Show everything about this Rift Descent',
-    votives: 'Votives lit: {count}',
-    // {list} is a comma-joined list of the affix names below.
-    affixes: 'Awake: {list}',
-    affix: {
-      rd_bolstered: 'Bolstered',
-      rd_savage: 'Savage',
-      rd_swift: 'Swift',
-      rd_horde: 'Horde',
-      rd_tyrant: 'Tyrant',
-      rd_relentless: 'Relentless',
-    },
-    // Hover text on the Rift Descent lines: Candles, Votives lit, the "Awake:"
-    // label, and each awake affix (numbers from src/sim/content/rift/descent_affixes.ts).
-    candlesTipTitle: 'Candles',
-    candlesTip:
-      'Candles burn once you go Endless; before that, a death sends you to the graveyard and you walk back in. In Endless a Candle brings you back at the floor entrance with half your health. You hold 1, up to 2. With none left, your next death ends your run.',
-    votivesTipTitle: 'Votives',
-    votivesTip:
-      'Boons you choose after each cleared floor. They last until this descent ends. Hover a Votive below to see what it does.',
-    // The same note in the Rift Descent detail window, which lists every Votive in full.
-    votivesDetail: 'Boons you choose after each cleared floor. They last until this descent ends.',
-    awakeTipTitle: 'Awake affixes',
-    awakeTip:
-      "Affixes make this descent's enemies stronger. One is awake from the start, another wakes every 2 floors, up to 3.",
-    affixTip: {
-      rd_bolstered: 'Enemies have 20% more health.',
-      rd_savage: 'Enemies hit 15% harder.',
-      rd_swift: 'Enemies move 15% faster.',
-      rd_horde: 'Lesser enemies have 15% more health and hit 10% harder.',
-      rd_tyrant: 'Bosses have 25% more health and their mechanics hit 15% harder.',
-      rd_relentless: 'Bosses hit 15% harder and move 10% faster.',
-    },
   },
-  // The rift portal's menu (hud/rift/rift_entry_controller.ts): the shared race or a
-  // Rift Descent of the party's own.
-  riftEntry: {
-    title: 'The Rift Stirs',
-    subtitle: 'Choose how to go in.',
-    // {tier} is the portal's rank letter (C, B, A or S).
-    rankSubtitle: 'A rank {tier} rift. Choose how to go in.',
-    modeLabel: 'Run type',
-    standard: 'Standard rift',
-    descent: 'Rift Descent',
-    standardSummary:
-      'Race every party at this portal through the same rift. The first party to clear it wins the race prizes.',
-    descentSummary:
-      'A rift of your own, with no race. Light a Votive after each floor, carry one Candle as a spare life, and face affixes that wake as you go deeper.',
-    daily: 'Daily Rift',
-    dailySummary:
-      "Today's Rift Descent, on a seed every player shares for this rank. Solo only. Ranked by depth, then time, and your best run of the day counts.",
-    enter: 'Enter',
-    cancel: 'Not now',
-  },
-  // The Daily boards (src/ui/hud/descent_daily_view.ts) on the delve board and the
-  // rift portal menu: deepest floor first, then the faster time.
+  // The Daily boards (src/ui/hud/descent_daily_view.ts) on the delve board:
+  // deepest floor first, then the faster time.
   descentDaily: {
     delveTitle: 'Daily Descent',
     summary:
@@ -2255,10 +2189,6 @@ export const hudChromeStrings = {
     empty: 'No one has gone Endless here yet.',
     // {depth} is the last floor completed, counting the descent's own floors.
     floor: 'Floor {depth}',
-    // {floor} is the current floor, counting the descent's own floors and the Endless ones.
-    trackerFloor: 'Floor {floor}',
-    // A rest floor after every 10 floors: {floor} is the depth just cleared.
-    trackerRest: 'Rest floor (after floor {floor})',
     // {stacks}: one every five endless floors (+10% enemy damage, -10% Votive healing each).
     trackerPressure: 'Abyssal Pressure: {stacks}',
     pressureTipTitle: 'Abyssal Pressure',

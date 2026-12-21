@@ -26,10 +26,9 @@ import {
   isBgPos,
   isDelvePos,
   MOBS,
-  RIFT_BAND_X_MIN,
   zoneAt,
 } from '../src/sim/data';
-import { delveRunWhoSuffix, riftRunWhoSuffix } from '../src/sim/delves/descent_presence';
+import { delveRunWhoSuffix } from '../src/sim/delves/descent_presence';
 import { devTierIndexForMergedPrs } from '../src/sim/dev_tier';
 import { gmHiddenFrom } from '../src/sim/gm_presence';
 import type { GuildBankOpDelta } from '../src/sim/guild_bank';
@@ -1760,8 +1759,6 @@ export class GameServer {
         ),
       ),
     );
-    // Natural rift portals ask Standard or Descent before entry (rift/runs.ts enterRift).
-    this.sim.cfg.riftRunChoice = true;
     this.vault = new VaultGameServices({
       sim: () => this.sim,
       session: (pid) => this.clients.get(pid),
@@ -2216,11 +2213,6 @@ export class GameServer {
       const name = delveAt(pos.x)?.name ?? null;
       const run = this.sim.delveRunForPlayer(e.id);
       return name && run ? `${name}: ${delveRunWhoSuffix(run)}` : name;
-    }
-    if (pos.x >= RIFT_BAND_X_MIN) {
-      // Rifts used to fall through to the overworld zone under them.
-      const inst = this.sim.riftInstances.find((i) => i.memberIds.has(e.id));
-      if (inst) return `Rift: ${riftRunWhoSuffix(inst)}`;
     }
     if (pos.x > DUNGEON_X_THRESHOLD) return dungeonAt(pos.x)?.name ?? null;
     return null;
@@ -7711,22 +7703,8 @@ export class GameServer {
         handleDelveCommand({ sim, pid, resync, outcome }, command, msg);
         break;
       }
-      case 'enter_rift': {
-        // A rift portal's Standard, Descent or Daily answer. The sim re-checks the portal,
-        // reach and every entry gate; an unknown mode enters the race.
-        if (typeof msg.portalId !== 'number') break;
-        sim.enterRiftPortal(
-          msg.portalId,
-          msg.mode === 'descent' || msg.mode === 'daily' ? msg.mode : 'standard',
-          pid,
-        );
-        break;
-      }
       case 'endless_accept': // yes to Endless after a descent's last floor (endless_descent.ts)
         sim.descentEndlessAccept(pid);
-        break;
-      case 'leave_rift': // yes to a Rift Descent exit's "leave?" (rift/runs.ts useRiftExit)
-        sim.leaveRift(pid);
         break;
       case 'trick_or_treat': // the seasonal knock (src/sim/seasonal/trick_or_treat.ts)
         if (typeof msg.npcId === 'number') sim.trickOrTreat(msg.npcId, msg.boo === true, pid);

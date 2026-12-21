@@ -5091,8 +5091,6 @@ async function startOffline(
       ),
   );
   sim.setPlayerSkin(sim.playerId, skin);
-  // Natural rift portals ask Standard or Descent before entry (rift/runs.ts enterRift).
-  sim.cfg.riftRunChoice = true;
   // Offline has no account and no character row, so the local draft IS this
   // character's authored look and the creator's toggle IS its helm choice.
   // Stamped onto the entity because that is where every consumer reads a look

@@ -1,10 +1,4 @@
-import type {
-  DelveVotiveOffer,
-  DelveVow,
-  DungeonDifficulty,
-  RiftEntryMode,
-  RiftRunMode,
-} from '../sim/types';
+import type { DungeonDifficulty } from '../sim/types';
 import type { WorldInteractionOutcome } from './interaction';
 
 // One raid's lockout as projected to the HUD: the dungeon id plus the time left
@@ -34,11 +28,6 @@ export interface RiftFloorView {
   themeName: string;
   /** C/B/A/S rank of the run (null for dev-portal runs), for the minimap label. */
   tier: import('../sim/types').RiftTier | null;
-  /** Standard (the race) or a Rift Descent, as the run was claimed at the portal. */
-  mode?: RiftRunMode;
-  /** The Rift Descent's Votives, Candles and affixes for the local player; null or
-   * absent on a Standard run. Re-sent whenever any of it changes. */
-  descent?: RiftDescentView | null;
 }
 
 /** One row of a Daily board (src/sim/descent_daily.ts): deepest floor first, then time. */
@@ -52,7 +41,7 @@ export interface DescentDailyEntry {
   cleared: boolean;
 }
 
-/** Today's board for one Daily (a delve and tier, or a rift rank). */
+/** Today's board for one Daily (a delve and rank). */
 export interface DescentDailyBoardPage {
   board: string;
   /** The reset day the board belongs to. */
@@ -72,7 +61,7 @@ export interface DescentEndlessEntry {
   depth: number;
 }
 
-/** An all-time Endless board (a delve and tier, or a rift rank). */
+/** An all-time Endless board (a delve and rank). */
 export interface DescentEndlessBoardPage {
   board: string;
   leaders: DescentEndlessEntry[];
@@ -80,42 +69,6 @@ export interface DescentEndlessBoardPage {
   self: DescentEndlessEntry | null;
   /** True offline: the board holds only this character's own best. */
   personal?: boolean;
-}
-
-/** A Rift Descent as the HUD sees it (rift/rift_descent.ts riftDescentView). */
-export interface RiftDescentView {
-  candles: number;
-  /** False on a descent's own floors, where a death is a normal rift death; Candles
-   *  burn once it goes Endless (and from the start of a Daily). Absent reads true. */
-  candlesLit?: boolean;
-  /** True on a rest floor (no enemies; Vaelen and a Wayside Shrine). */
-  resting?: boolean;
-  party: { playerId: number; candles: number }[];
-  votives: string[];
-  resonance: DelveVow[];
-  /** The front Votive offer (pick one of its choices), or null. */
-  offer: DelveVotiveOffer | null;
-  offersPending: number;
-  rerolls: number;
-  /** Votive bans left this run. */
-  bans?: number;
-  /** Awake affix ids (content/rift/descent_affixes.ts) and how many may still wake. */
-  affixes: string[];
-  affixesPending: number;
-  /** Endless: the endless floor the party is on (null before a yes) and the Abyssal
-   * Pressure stacks on it. Optional so older fixtures and mirrors stay valid. */
-  endless?: number | null;
-  pressure?: number;
-  /** Descent Luck and floors cleared (the Votive rarity roll's levers). */
-  luck?: number;
-  luckFloors?: number;
-  /** Counters some Votives scale on (elites killed, Candles spent, movement speed
-   * from Votives), so their live tooltip lines show the real bonus. */
-  eliteKills?: number;
-  candlesSpent?: number;
-  stride?: number;
-  /** The current floor counting the rift's own floors and the Endless ones. */
-  depth?: number;
 }
 
 /** A live lethal boss death zone on the current rift boss floor. Players inside
@@ -205,19 +158,12 @@ export interface IWorldDungeons {
   // claim, in reach, offer still open); the guide's state rides his entity
   // (`guideState`), so this is a send with no return.
   answerDungeonGuide(npcId: number, accept: boolean): void;
-  // Step through a natural rift portal as the run type picked in its prompt (the
-  // riftEntryPrompt event): the shared race or a Rift Descent. The sim re-checks
-  // range, level and the portal's state; a party run already under way keeps its mode.
-  enterRiftPortal(portalId: number, mode: RiftEntryMode): void;
   /** Today's board for a Daily (board ids from src/sim/descent_daily.ts), with the
    * viewer's own standing; offline it holds only the player's own best. */
   descentDailyLeaderboard(board: string, viewer?: string): Promise<DescentDailyBoardPage>;
   /** Say yes to Endless after a descent's last floor (the endlessPrompt event): the
    * floors keep coming. The sim checks the run is finished and not endless yet. */
   descentEndlessAccept(): void;
-  /** Leave the rift stood in, back to the open world (the riftExitPrompt event's
-   * yes). The sim ignores it outside a rift. */
-  leaveRift(): void;
   /** An all-time Endless board; offline it holds only the player's own best. */
   descentEndlessLeaderboard(board: string, viewer?: string): Promise<DescentEndlessBoardPage>;
   // The active procedural Rift floor for the local player (null outside a rift).

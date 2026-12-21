@@ -34,12 +34,7 @@ import {
   restoreFirstEnabled,
 } from '../../focus_restore';
 import { formatNumber, t } from '../../i18n';
-import {
-  type DescentCardView,
-  type DescentPickerView,
-  descentPickerView,
-  riftDescentPickerSource,
-} from './descent_view';
+import { type DescentCardView, type DescentPickerView, descentPickerView } from './descent_view';
 import { votiveCardBackHtml } from './votive_card_back';
 
 const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
@@ -117,13 +112,11 @@ interface RevealSlot {
 
 export interface VotivePickerDeps {
   document: Document;
-  // riftFloor is optional: a host with no rifts just never shows a Rift Descent offer.
   world(): Pick<
     IWorld,
     'delveRun' | 'delveVotivePick' | 'delveVotiveReroll' | 'delveShrineChoose'
   > &
-    Partial<Pick<IWorld, 'delveVotiveBan'>> &
-    Partial<Pick<IWorld, 'riftFloor'>>;
+    Partial<Pick<IWorld, 'delveVotiveBan'>>;
   /** UI click sound. */
   click(): void;
   /** The card reveal; absent, a Votive offer shows face up at once. */
@@ -147,12 +140,8 @@ export class VotivePickerController {
   }
 
   update(): void {
-    // A delve descent first; else a Rift Descent's offer (the same Votive pool,
-    // picked through the same delveVotivePick, which the sim routes to the rift).
     const world = this.deps.world();
-    const view =
-      descentPickerView(world.delveRun) ??
-      descentPickerView(riftDescentPickerSource(world.riftFloor));
+    const view = descentPickerView(world.delveRun);
     const folded = !!view && view.signature === this.deferred;
     const sig = view ? `${folded ? 'folded' : 'open'}|${view.signature}|${view.title}` : '';
     if (sig === this.signature) return;

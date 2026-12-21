@@ -29,7 +29,6 @@ import type {
   SimEvent,
 } from '../../../sim/types';
 import type { DelveRunInfo } from '../../../world_api';
-import type { RiftFloorView } from '../../../world_api/dungeons';
 import { esc } from '../../esc';
 import {
   formatList,
@@ -268,8 +267,7 @@ function shrineCardView(id: string): DescentCardView {
 
 /** What the picker should show, or null when nothing is on offer. A pending
  * shrine choice wins over a queued Votive (the shrine is the floor's moment). */
-/** What the picker reads: a delve descent's run, or a Rift Descent's view shaped
- * the same way (riftDescentPickerSource below). */
+/** What the picker reads: a delve descent's run. */
 export type DescentPickerSource = Pick<
   DelveRunInfo,
   | 'shrine'
@@ -289,32 +287,6 @@ export type DescentPickerSource = Pick<
       'resonance' | 'candles' | 'candlesSpent' | 'eliteKills' | 'stride' | 'pressure'
     >
   >;
-
-/** A Rift Descent's Votive offer as a picker source (no shrine in a rift). */
-export function riftDescentPickerSource(
-  floor: RiftFloorView | null | undefined,
-): DescentPickerSource | null {
-  const d = floor?.descent;
-  if (!floor || !d) return null;
-  return {
-    shrine: null,
-    shrineUsed: false,
-    floorIndex: floor.floorIndex,
-    offer: d.offer,
-    offersPending: d.offersPending,
-    rerolls: d.rerolls,
-    bans: d.bans,
-    votives: d.votives,
-    luck: d.luck,
-    luckFloors: d.luckFloors,
-    resonance: d.resonance,
-    candles: d.candles,
-    pressure: d.pressure,
-    eliteKills: d.eliteKills,
-    candlesSpent: d.candlesSpent,
-    stride: d.stride,
-  };
-}
 
 export function descentPickerView(
   run: DescentPickerSource | null | undefined,
@@ -475,7 +447,7 @@ export function descentTrackerView(
 }
 
 /** The held Votive and Resonance chips (name, text, live "right now" lines) the
- *  delve tracker and the Rift Descent detail window both list. Votives run best
+ *  delve tracker lists. Votives run best
  *  tier first (S to D), keeping pick order within a tier. */
 export function heldVotivesView(
   votives: readonly string[],

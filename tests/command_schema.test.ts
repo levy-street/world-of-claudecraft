@@ -199,13 +199,11 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // Main commands plus Gourdlight Eve trick-or-treat.
 // The roguelike descent adds delve_votive_pick, delve_votive_reroll and
 // delve_shrine_choose to both sets (sent by ClientWorld, routed in game.ts to
-// server/delve_commands.ts): 276/290. The rift portal's Standard-or-Descent answer
-// adds enter_rift (ClientWorld.enterRiftPortal, dispatched to Sim.enterRiftPortal): 277/291.
-// Endless's endless_accept and the Rift Descent exit's leave_rift (both sent by
-// ClientWorld and dispatched in game.ts): 279/293. The Votive ban's
-// delve_votive_ban (ClientWorld.delveVotiveBan, routed to delve_commands.ts): 280/294.
-const EXPECTED_SEND_COUNT = 280;
-const EXPECTED_DISPATCH_COUNT = 294;
+// server/delve_commands.ts): 276/290. Endless's endless_accept (sent by ClientWorld
+// and dispatched in game.ts): 277/291. The Votive ban's delve_votive_ban
+// (ClientWorld.delveVotiveBan, routed to delve_commands.ts): 278/292.
+const EXPECTED_SEND_COUNT = 278;
+const EXPECTED_DISPATCH_COUNT = 292;
 const EXPECTED_DISPATCH_ONLY_COUNT = 14;
 
 // The chat sub-channel routing switch (server/game.ts `switch
@@ -351,7 +349,7 @@ describe('command schema parity (W0b)', () => {
       'sit_seat',
       'guild_buy_cosmetic',
       'trick_or_treat',
-      'enter_rift',
+      'endless_accept',
     ]);
     expect(sendSet.has('guild_buy_cosmetic')).toBe(true);
     expect(dispatchSet.has('guild_buy_cosmetic')).toBe(true);

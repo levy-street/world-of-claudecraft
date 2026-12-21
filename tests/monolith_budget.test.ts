@@ -560,9 +560,9 @@ const MONOLITHS: MonolithRow[] = [
     // reveal and bans) wired their HUD hooks here; 17674 by wc -l, still under the release/v0.46.0 pin of 17736.
     // LOWERED 17674 -> 17673: the Rift Descent tracker dropped its tooltip hook (details
     // moved to hud/rift/rift_descent_detail.ts). wc -l, exact count.
-    // RAISED 17673 -> 17679: Exit Descent under the Rift Descent tracker shares the
-    // exit portal's question through confirmRiftExit. wc -l, exact count.
-    ceiling: 17679,
+    // LOWERED 17679 -> 17653: Rift Descents were removed (descent is delve only), taking
+    // the rift run menu, its exit question and the tracker hooks with them. wc -l, exact count.
+    ceiling: 17653,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1329,10 +1329,11 @@ const MONOLITHS: MonolithRow[] = [
     // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve run-pool factory
     // (src/sim/delves/runs.ts createDelveRunPool) and wired its own descent hooks; wc -l on the merged tree, exact count.
     // RAISED 11410 -> 11468 (+58 over the release/v0.46.0 pin), justified in the PR body: the
-    // descent adds eleven World API commands (delve mode entry, Votive pick, reroll, ban, shrine,
-    // Endless accept, Rift Descent entry, exit and rest shrine, the Daily and Endless boards) whose thin delegates must live on
-    // Sim, plus the Votive aura hooks. The logic itself sits in delves/ and rift/. wc -l, exact count.
-    ceiling: 11468,
+    // descent adds World API commands (delve mode entry, Votive pick, reroll, ban, shrine,
+    // Endless accept, the Daily and Endless boards) whose thin delegates must live on
+    // Sim, plus the Votive aura hooks. The logic itself sits in delves/. LOWERED 11468 -> 11447
+    // when Rift Descents were removed. wc -l, exact count.
+    ceiling: 11447,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {
@@ -1879,7 +1880,8 @@ const MONOLITHS: MonolithRow[] = [
     // (server/delve_commands.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
     // Later descent commits (rift mode choice, Daily and Endless boards, Who labels, Votive bans,
     // Rift Descent exit) wired their server hooks here; 9672 by wc -l, still under the release/v0.46.0 pin of 9696. Exact count.
-    ceiling: 9672,
+    // LOWERED 9672 -> 9650: Rift Descents removed (rift menu and exit commands, rift Who label).
+    ceiling: 9650,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {
@@ -2085,7 +2087,8 @@ const MONOLITHS: MonolithRow[] = [
     // (src/net/delve_mirror.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
     // Later descent commits (delve and rift mode choice, Daily and Endless boards, Votive bans,
     // Rift Descent exit) wired their client sends here; 5304 by wc -l, still under the release/v0.46.0 pin of 5330. Exact count.
-    ceiling: 5304,
+    // LOWERED 5304 -> 5297: Rift Descents removed (enterRiftPortal, leaveRift sends).
+    ceiling: 5297,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {

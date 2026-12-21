@@ -37,24 +37,6 @@ export interface RiftFloorTrackerModel {
   /** What a hoard asks right now: kill its keeper, open the chest the keeper
    *  left, or nothing more (the chest is open). Always 'keeper' outside a hoard. */
   hoardStage: HoardTrackerStage;
-  /** A Rift Descent's Candles, Votive count and awake affix ids; null on a race run. */
-  descent: {
-    candles: number;
-    /** Candles burn (Endless or a Daily); false hides them on a normal-rift stretch. */
-    candlesLit: boolean;
-    /** On a rest floor (no enemies, a merchant and a Wayside Shrine). */
-    resting: boolean;
-    /** Votive Luck and the floors cleared behind its odds (descent_view.ts votiveOddsLine). */
-    luck: number;
-    luckFloors: number;
-    votives: number;
-    affixes: string[];
-    /** Endless floor and Abyssal Pressure stacks; null before a yes to Endless. */
-    endless: number | null;
-    pressure: number;
-    /** The current floor counting the rift's own floors and the Endless ones. */
-    depth: number;
-  } | null;
 }
 
 export type HoardTrackerStage = 'keeper' | 'chest' | 'claimed';
@@ -75,8 +57,7 @@ export function riftFloorTrackerModel(
 ): RiftFloorTrackerModel | null {
   const floor = world.riftFloor;
   if (!floor) return null;
-  // A Rift Descent has no clock: the portal closing never ends a party's own run.
-  const msRemaining = floor.mode === 'descent' ? null : world.riftEventMsRemaining();
+  const msRemaining = world.riftEventMsRemaining();
   const wholeSeconds = msRemaining === null ? null : Math.floor(msRemaining / 1000);
   return {
     floor: floor.floorIndex + 1,
@@ -84,20 +65,6 @@ export function riftFloorTrackerModel(
     timerSeconds: wholeSeconds === null || wholeSeconds <= 0 ? null : wholeSeconds,
     hoard: vaultSeedTier(floor.seed) !== null,
     hoardStage: hoardTrackerStage(hoardChest),
-    descent: floor.descent
-      ? {
-          candles: floor.descent.candles,
-          candlesLit: floor.descent.candlesLit ?? true,
-          resting: floor.descent.resting ?? false,
-          luck: floor.descent.luck ?? 1,
-          luckFloors: floor.descent.luckFloors ?? 0,
-          votives: floor.descent.votives.length,
-          affixes: [...floor.descent.affixes],
-          endless: floor.descent.endless ?? null,
-          pressure: floor.descent.pressure ?? 0,
-          depth: floor.descent.depth ?? floor.floorIndex + 1,
-        }
-      : null,
   };
 }
 

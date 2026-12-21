@@ -22,7 +22,6 @@ import {
   mobTemplateForDungeonDifficulty,
 } from '../instances/difficulty';
 import { riftMechanicSuppressed, riftRankTemplate, riftRankTuningFor } from '../rift/ranks';
-import { riftDescentTuning, stageRiftDescentMob } from '../rift/rift_descent_scaling';
 import { riftInstanceAtPos } from '../rift/runs';
 import type { SimContext } from '../sim_context';
 import { addThreat, SUMMONED_ADD_THREAT_SEED, threatEntries } from '../threat';
@@ -53,8 +52,7 @@ export function updateBossMechanics(ctx: SimContext, mob: Entity): void {
   // Rank-gated rift boss kits: a mechanic listed in the template's
   // rankMechanics past the spawn's budget never fires (rift/ranks.ts).
   // Inert for every non-rift mob (no riftMechanicLimit on the entity).
-  // A Rift Descent boss calls no adds at all (riftDescentParty is set only there).
-  if (tmpl.summonAdds && !mob.riftDescentParty && !riftMechanicSuppressed(mob, 'summonAdds')) {
+  if (tmpl.summonAdds && !riftMechanicSuppressed(mob, 'summonAdds')) {
     const thresholds = tmpl.summonAdds.atHpPct;
     const addCount = tmpl.summonAdds.count;
     while (mob.firedSummons < thresholds.length && hpFrac <= thresholds[mob.firedSummons]) {
@@ -391,9 +389,7 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
   // Inside a Buried Hoard the adds take the room's head-count scaling too: a lone
   // reader's boss must not summon a full party's worth of skeletons.
   const riftTuning = riftInst
-    ? riftInst.mode === 'descent'
-      ? riftDescentTuning()
-      : vaultScaledTuning(riftRankTuningFor(riftInst.baseLevel), riftInst.vault)
+    ? vaultScaledTuning(riftRankTuningFor(riftInst.baseLevel), riftInst.vault)
     : null;
   for (let k = 0; k < count; k++) {
     const ang = (k / count) * Math.PI * 2 + 0.7;
@@ -426,7 +422,6 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
     if (riftTuning) {
       add.mechanicDamageMult = riftTuning.addDamageMultiplier;
       add.mechanicHealMult = riftTuning.healthMultiplier;
-      if (riftInst?.mode === 'descent') stageRiftDescentMob(add, riftInst);
     }
     if (delveRun && isDescentRun(delveRun)) {
       stageDescentMob(add, delveRun, delveRun.floors[delveRun.floorIndex] ?? null);

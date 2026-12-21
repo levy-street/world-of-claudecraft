@@ -5,7 +5,7 @@
 // and carry no tag, so they are not counted; the tracker's tip says so.
 //
 // One tally per client. The delve event router feeds it every damage event;
-// both trackers (the delve tracker and the Rift Descent tracker) read it and
+// the delve tracker reads it and
 // call paintVotiveTally each repaint. It starts over whenever the player holds
 // no Votive, so a new run counts from its first Votive.
 

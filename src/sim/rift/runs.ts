@@ -12,27 +12,17 @@
 
 import { clearRiftRegion, resolveMovement, setRiftRegion } from '../colliders';
 import { delveChestItemsForTier } from '../content/delves/lockpick_tiers';
-import { applyRiftDescentAffixes } from '../content/rift/descent_affixes';
 import { HOARD_MIN_LEVEL, HOARD_SUGGESTED_PLAYERS } from '../content/treasure_maps';
 import {
   DUNGEON_FLOOR_Y,
   isRiftPos,
   MOBS,
-  NPCS,
   RIFT_REGION_HALF_X,
   RIFT_REGION_HALF_Z,
   riftInstanceOrigin,
 } from '../data';
-import { dailyRiftBoardId, descentDailySeed } from '../descent_daily';
 import { layoutColliders } from '../dungeon_layout';
-import {
-  applyEndlessScaling,
-  descentCopperMult,
-  endlessLapSeed,
-  endlessLevelBonus,
-  setAbyssalPressure,
-} from '../endless_descent';
-import { createGroundObject, createMob, createNpc } from '../entity';
+import { createGroundObject, createMob } from '../entity';
 import { gliderActionsLocked } from '../glider_action_lock';
 import type { LootTier } from '../lockpick';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
@@ -51,7 +41,7 @@ import {
   vaultForPortal,
   vaultScaledTuning,
 } from '../treasure_vault';
-import { DT, dist2d, type Entity, type RiftEntryMode, type SimEvent, type Vec3 } from '../types';
+import { DT, dist2d, type Entity, type SimEvent, type Vec3 } from '../types';
 import { recordVaultBossKill } from '../vault_lifecycle';
 import { vaultPortalVisibleToPlayer } from '../vault_visibility';
 import { wispMazeActionsLocked } from '../wisp_maze_action_lock';
@@ -93,29 +83,6 @@ import {
   riftRoleDamageMultiplier,
   riftRoleHealthMultiplier,
 } from './ranks';
-import {
-  grantRiftRestCandle,
-  joinRiftDescent,
-  onRiftDescentCleared,
-  onRiftDescentFloorCleared,
-  onRiftDescentFloorEntered,
-  RIFT_REST_VENDOR_ID,
-  riftDescentCandlesOut,
-  riftDescentDepth,
-  riftDescentSeed,
-  riftDescentView,
-  riftRestDue,
-  riftRestSeed,
-  scoreRiftDailyLeftovers,
-  startRiftEndless,
-  syncRiftDescentAffixes,
-} from './rift_descent';
-import {
-  riftDescentLevel,
-  riftDescentMobCopperMult,
-  riftDescentTuning,
-  stageRiftDescentMob,
-} from './rift_descent_scaling';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
 import type { RiftInstance, RiftRoller } from './types';
@@ -131,11 +98,6 @@ const ORB_TRIGGER_RADIUS = 3.2;
 const ORB_NOTICE_COOLDOWN = 6; // seconds between "the orb is sealed" nudges
 const SEQ_RESET_NOTICE_COOLDOWN = 4; // seconds between "the runes go dark" reset notices
 const POOL_FULL_NOTICE_COOLDOWN = 4; // seconds between "all rifts are unstable" / "already cleared" denials on walk-in
-// Seconds between Standard-or-Descent prompts while a player stands in a portal's
-// walk-in radius (the HUD keeps one menu open; this only re-asks after a cancel).
-const RIFT_PROMPT_COOLDOWN = 6;
-// How far past the walk-in radius a prompt's answer may still arrive from.
-const RIFT_PROMPT_REACH = 8;
 // Concurrent instances one shared event may hold. The global pool (RIFT_SLOT_COUNT)
 // backs every event together; this cap keeps a single hyped portal from draining it.
 export const RIFT_EVENT_INSTANCE_CAP = 32;
@@ -333,28 +295,11 @@ function buildRiftStateEvent(
     tier: inst.tier,
     hoardCues: active && hoardBossCueViews(inst).length ? hoardBossCueViews(inst) : undefined,
     expiresAtMs,
-    mode: inst.mode,
-    descent: active ? riftDescentView(ctx, inst, pid) : null,
   };
 }
 
 function emitRiftState(ctx: SimContext, pid: number, inst: RiftInstance, active: boolean): void {
   ctx.emit(buildRiftStateEvent(ctx, pid, inst, active));
-}
-
-/** Re-send the riftState of everyone standing in a Rift Descent (its Votive
- * offers, Candles or affixes changed). A no-op on a Standard run. */
-function refreshRiftDescentState(ctx: SimContext, inst: RiftInstance): void {
-  if (inst.mode !== 'descent') return;
-  for (const pid of instancePlayerIds(ctx, inst)) emitRiftState(ctx, pid, inst, true);
-}
-
-/** Re-send one player's riftState after their Votive pick or reroll (Sim's
- * delveVotivePick / delveVotiveReroll call this; a no-op outside a rift). */
-export function refreshRiftStateFor(ctx: SimContext, pid?: number): void {
-  const r = ctx.resolve(pid);
-  const ev = r ? riftStateEventFor(ctx, r.meta.entityId) : null;
-  if (ev?.mode === 'descent') ctx.emit(ev);
 }
 
 /** The riftState descriptor for a player already living inside a rift instance
@@ -426,8 +371,6 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
 
   // Publish the generated collision so movement, pathing, and LoS respect it.
   setRiftRegion(ctx.riftCollisionToken, origin.x, origin.z, layoutColliders(floor.layout));
-  // A Rift Descent wakes its next affix as the deeper floor forms (rift_descent.ts).
-  syncRiftDescentAffixes(ctx, inst);
 
   inst.mobIds = [];
   inst.objectIds = [];
@@ -468,24 +411,15 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   const rank = riftRankForBaseLevel(inst.baseLevel);
   // Vault rarity sets a fixed solo or five-player budget.
   // Ordinary rift tuning passes through unchanged.
-  // A Rift Descent ignores the five-player rank tables (rift_descent_scaling.ts).
-  const descent = inst.mode === 'descent';
-  const tuning = descent
-    ? riftDescentTuning()
-    : vaultScaledTuning(riftRankTuningFor(inst.baseLevel), inst.vault);
-  // A rest floor holds no enemies (rift_descent.ts riftRestDue).
-  for (const spawn of inst.rest ? [] : floor.spawns) {
+  const tuning = vaultScaledTuning(riftRankTuningFor(inst.baseLevel), inst.vault);
+  for (const spawn of floor.spawns) {
     const template = MOBS[spawn.templateId];
     if (!template) continue;
     const role: RiftSpawnRole = spawn.boss || spawn.miniboss ? 'boss' : 'trash';
     const mob = createMob(
       ctx.nextId++,
       riftRankTemplate(template, tuning, role),
-      descent
-        ? riftDescentLevel(ctx, inst, spawn.level)
-        : inst.vault
-          ? Math.min(spawn.level, inst.vault.level)
-          : spawn.level,
+      inst.vault ? Math.min(spawn.level, inst.vault.level) : spawn.level,
       ctx.groundPos(origin.x + spawn.x, origin.z + spawn.z),
     );
     if (spawn.name) mob.name = spawn.name;
@@ -516,15 +450,6 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
     // unchanged (both read from the static template by id).
     mob.color = jitterColor(ctx, spawn.color ?? mob.color, 0.14);
     mob.scale = (spawn.scale ?? mob.scale) * ctx.rng.range(0.92, 1.12);
-    // A Rift Descent's awake affixes stamp on top of the rank (draws no rng).
-    if (inst.mode === 'descent') {
-      stageRiftDescentMob(mob, inst);
-      applyRiftDescentAffixes(mob, inst.affixes, !!(spawn.boss || spawn.miniboss));
-      // Endless: each floor past the finale hits harder (endless_descent.ts).
-      if (inst.endless) applyEndlessScaling(mob, inst.endless);
-      mob.copperMult = descentCopperMult(inst.endless) * riftDescentMobCopperMult(inst);
-      mob.descentFloor = riftDescentDepth(inst);
-    }
     mob.facing = Math.PI;
     mob.prevFacing = mob.facing;
     ctx.addEntity(mob);
@@ -544,7 +469,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   };
 
   for (const obj of floor.objects) {
-    if ((inst.vault || inst.rest) && obj.kind !== 'descent') continue;
+    if (inst.vault && obj.kind !== 'descent') continue;
     switch (obj.kind) {
       case 'descent':
         // Spawned only once the floor is cleared (see updateRiftInstances).
@@ -595,7 +520,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   }
 
   // The always-available "way out": a beacon at the floor entry. Walking onto it
-  // returns you to the overworld, so a run is never a trap (a Rift Descent asks first).
+  // (or clicking it) returns you to the overworld, so a run is never a trap.
   inst.beaconId = spawnObj(
     inst.vault ? 'hoard_entrance' : 'rift_beacon',
     inst.vault ? 'Buried Hoard entrance' : 'Rift Beacon',
@@ -605,24 +530,6 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   if (inst.vault) {
     const hatch = ctx.entities.get(inst.beaconId);
     if (hatch) hatch.vaultRarity = inst.vault.rarity;
-  }
-
-  // A rest floor: Quartermaster Vaelen buys gear and sells his stock, and a
-  // Wayside Shrine offers Rest or an Omen, a few strides in from the entry.
-  if (inst.rest) {
-    const vendorDef = NPCS[RIFT_REST_VENDOR_ID];
-    if (vendorDef) {
-      const npc = createNpc(
-        ctx.nextId++,
-        vendorDef,
-        ctx.groundPos(origin.x + floor.entry.x - 5, origin.z + floor.entry.z + 9),
-      );
-      npc.facing = Math.PI / 2;
-      npc.prevFacing = npc.facing;
-      ctx.addEntity(npc);
-      inst.objectIds.push(npc.id);
-    }
-    spawnObj('rift_rest_shrine', 'Wayside Shrine', floor.entry.x + 5, floor.entry.z + 9);
   }
 
   // Rolling-boulder hazards: one entity per lane, staggered along it by `phase`.
@@ -708,7 +615,6 @@ function freeRiftFloorEntities(ctx: SimContext, inst: RiftInstance): void {
 
 function freeRiftInstance(ctx: SimContext, inst: RiftInstance): void {
   const eventId = inst.eventId;
-  scoreRiftDailyLeftovers(ctx, inst);
   freeRiftFloorEntities(ctx, inst);
   inst.instanceId = 0;
   inst.eventId = null;
@@ -728,21 +634,6 @@ function freeRiftInstance(ctx: SimContext, inst: RiftInstance): void {
   inst.progressed = false;
   inst.bossDeathZones = [];
   inst.vault = null;
-  inst.mode = 'standard';
-  inst.boons = {};
-  inst.candles = {};
-  inst.candlesSpent = {};
-  inst.memberOrder = [];
-  inst.affixes = [];
-  inst.daily = null;
-  inst.dailyScored = [];
-  inst.endless = null;
-  inst.endlessLap = 0;
-  inst.endlessBaseSeed = 0;
-  inst.rest = null;
-  delete inst.lastRestDepth;
-  inst.endlessBaseLevel = 0;
-  inst.endlessStartDepth = 0;
   if (eventId !== null) {
     const event = ctx.riftEvents.find((candidate) => candidate.eventId === eventId);
     const anotherRun = ctx.riftInstances.some(
@@ -763,9 +654,6 @@ export function enterRift(
   pid?: number,
   returnPos?: { x: number; z: number },
   portal?: Entity,
-  /** The run type picked in the portal's prompt. Undefined = walk-in or click,
-   * which asks first when cfg.riftRunChoice is on (else enters the race). */
-  mode?: RiftEntryMode,
 ): void {
   const r = ctx.resolve(pid);
   if (!r) return;
@@ -827,11 +715,7 @@ export function enterRift(
         candidate.vault?.attemptId === portal.vaultAttemptId
       : eventId !== null
         ? candidate.eventId === eventId
-        : candidate.eventId === null &&
-          // A Rift Descent rolled its own seed, so a dev portal's run is found by portal.
-          (candidate.mode === 'descent'
-            ? portal != null && candidate.portalId === portal.id
-            : candidate.seed === seed >>> 0);
+        : candidate.eventId === null && candidate.seed === seed >>> 0;
   // Death rules (2026-07-21 S-raid playtest): a dead player (ghost) may enter
   // ONLY a run they are already a member of, and only while that run has no
   // mob in combat. That kills the die-and-run-back zerg (a ghost can never
@@ -865,48 +749,6 @@ export function enterRift(
   const liveMatch = (candidate: RiftInstance): boolean =>
     candidate.partyKey !== null && candidate.outcome === 'active' && matchesEvent(candidate);
 
-  // Standard or Descent: a living entrant with no run of their party's to join
-  // is asked first (the HUD answers through enterRiftPortal with a mode). A run
-  // the entrant or a party member already holds is joined as it is. Every open
-  // portal but a vault asks, a /dev-spawned one (no event) included; a decided
-  // event's portal skips the question so its denial below speaks instead.
-  const openEvent =
-    eventId === null ||
-    ctx.riftEvents.some(
-      (candidate) =>
-        candidate.eventId === eventId &&
-        candidate.status !== 'cleared' &&
-        candidate.status !== 'collapsed',
-    );
-  if (
-    mode === undefined &&
-    portal &&
-    portal.vaultOwnerPid === undefined &&
-    !deadEntry &&
-    openEvent &&
-    ctx.cfg.riftRunChoice
-  ) {
-    const partyPids = ctx.partyOf(r.meta.entityId)?.members ?? [];
-    const joinable = ctx.riftInstances.some(
-      (candidate) =>
-        liveMatch(candidate) &&
-        (candidate.partyKey === key ||
-          candidate.memberIds.has(r.meta.entityId) ||
-          partyPids.some((member) => candidate.memberIds.has(member))),
-    );
-    if (!joinable) {
-      if (ctx.time >= (r.e.riftPromptAt ?? -Infinity) + RIFT_PROMPT_COOLDOWN) {
-        r.e.riftPromptAt = ctx.time;
-        ctx.emit({
-          type: 'riftEntryPrompt',
-          pid: r.meta.entityId,
-          portalId: portal.id,
-          tier: portal.riftTier ?? null,
-        });
-      }
-      return;
-    }
-  }
   if (eventId !== null && !deadEntry) {
     // A resolved event denies every LIVING entrant outright, no exemption. A
     // COLLAPSED event's portal is always gone by the time this runs (dropped
@@ -923,11 +765,6 @@ export function enterRift(
         const winner = event?.firstClear?.memberNames.join(', ') || 'another party';
         ctx.error(r.meta.entityId, `This rift has already been cleared by ${winner}.`);
       }
-      return;
-    }
-    // The Daily Rift is solo: every row on its board is one player against the seed.
-    if (mode === 'daily' && (ctx.partyOf(r.meta.entityId)?.members.length ?? 1) > 1) {
-      ctx.error(r.meta.entityId, 'The Daily Rift is a solo run. Leave your party to enter.');
       return;
     }
     if (event.upgradeStatus === 'pending') event.upgradeStatus = 'fallback';
@@ -1068,27 +905,6 @@ export function enterRift(
         ? null
         : (ctx.riftEvents.find((candidate) => candidate.eventId === eventId)?.upgrade ?? null);
     inst.seed = seed >>> 0;
-    // A Rift Descent takes a seed of the party's own and no event manifest, whose
-    // floors are authored for the shared seed. It never enters the race
-    // (completeRiftClear). Any portal but a vault's offers it, a /dev-spawned one
-    // included (matchesEvent finds that run again by its portal).
-    inst.mode =
-      (mode === 'descent' || mode === 'daily') &&
-      (eventId !== null || portal != null) &&
-      portal?.vaultOwnerPid === undefined
-        ? 'descent'
-        : 'standard';
-    // The Daily Rift: a descent on the rank's shared seed for the day (descent_daily.ts).
-    const dailyTier =
-      mode === 'daily' && inst.mode === 'descent' ? (portal?.riftTier ?? null) : null;
-    inst.daily = dailyTier ? ctx.resetDay : null;
-    inst.dailyScored = [];
-    if (inst.mode === 'descent') {
-      inst.upgrade = null;
-      inst.seed = dailyTier
-        ? descentDailySeed(ctx.resetDay, dailyRiftBoardId(dailyTier))
-        : riftDescentSeed(seed >>> 0, inst.instanceId);
-    }
     inst.baseLevel = Math.max(1, Math.min(60, Math.round(baseLevel)));
     inst.floorIndex = 0;
     inst.floorCount = floorForInstance(inst, 0).floorCount;
@@ -1132,19 +948,7 @@ export function enterRift(
     ctx.error(r.meta.entityId, 'This hoard has already admitted five adventurers.');
     return;
   }
-  // A Rift Descent member whose Candles are all spent is lost to it for good.
-  if (riftDescentCandlesOut(inst, r.meta.entityId)) {
-    if (ctx.time >= (r.e.riftDeniedAt ?? -Infinity) + 4) {
-      r.e.riftDeniedAt = ctx.time;
-      ctx.error(
-        r.meta.entityId,
-        'Your Candles are spent. This Rift Descent will not take you back.',
-      );
-    }
-    return;
-  }
   inst.memberIds.add(r.meta.entityId);
-  joinRiftDescent(ctx, inst, r.meta.entityId);
   rememberVaultEntrant(ctx, inst, r.meta.entityId);
   // The map owner can have a frozen claim without ever stepping into the
   // room. On a post-clear return, make that already-entitled share clickable.
@@ -1206,58 +1010,18 @@ export function descendRift(ctx: SimContext, pid?: number): void {
   if (!r) return;
   const inst = riftInstanceAtPos(ctx, r.e.pos);
   if (!inst?.descentOpen) return;
-  // Leaving a rest floor picks the run up where it stood (its floor is then left
-  // as if just cleared); a run due a rest goes to one first (rift_descent.ts).
-  const leavingIndex = inst.floorIndex;
-  // Collect everyone currently standing in this floor's region before we tear it
-  // down (and BEFORE a rest floor hands the run back its own floor index, which
-  // would look for them in the wrong region), so the whole party descends together.
-  const descenders = instancePlayerIds(ctx, inst);
-  if (inst.rest) {
-    inst.seed = inst.rest.seed;
-    inst.floorIndex = inst.rest.floorIndex;
-    inst.floorCount = inst.rest.floorCount;
-    inst.rest = null;
-  }
-  // The last floor only goes down on an endless run: a new lap of floors.
-  const lapEnd = inst.floorIndex >= inst.floorCount - 1;
-  if (lapEnd && inst.endless === null) return;
-  const restNow = riftRestDue(inst);
+  if (inst.floorIndex >= inst.floorCount - 1) return;
 
+  // Collect everyone currently standing in this floor's region before we tear it
+  // down, so the whole party descends together.
+  const descenders = instancePlayerIds(ctx, inst);
   // The floor we are about to abandon, captured BEFORE floorIndex advances: it is
   // what decides which corpses belong to it (see the corpse sweep below).
-  const oldOrigin = riftInstanceOrigin(inst.slot, leavingIndex);
+  const oldOrigin = riftInstanceOrigin(inst.slot, inst.floorIndex);
 
   freeRiftFloorEntities(ctx, inst);
-  if (restNow) {
-    inst.rest = { seed: inst.seed, floorIndex: inst.floorIndex, floorCount: inst.floorCount };
-    inst.lastRestDepth = riftDescentDepth(inst);
-    inst.seed = riftRestSeed(inst);
-    inst.floorIndex = 0;
-    inst.floorCount = floorForInstance(inst, 0).floorCount;
-    for (const b of Object.values(inst.boons)) {
-      b.shrineUsed = false;
-      b.shrine = null;
-    }
-    grantRiftRestCandle(ctx, inst);
-  } else if (inst.endless !== null) {
-    // Endless: one more floor down, a level every few floors, Pressure every five.
-    inst.endless += 1;
-    inst.baseLevel = Math.min(60, inst.endlessBaseLevel + endlessLevelBonus(inst.endless));
-    setAbyssalPressure(inst.boons, inst.endless);
-  }
-  if (restNow) {
-    // The rest floor itself was set up above.
-  } else if (lapEnd) {
-    inst.endlessLap += 1;
-    inst.seed = endlessLapSeed(inst.endlessBaseSeed, inst.endlessLap);
-    inst.floorIndex = 0;
-    inst.floorCount = floorForInstance(inst, 0).floorCount;
-  } else {
-    inst.floorIndex += 1;
-  }
+  inst.floorIndex += 1;
   spawnRiftFloor(ctx, inst);
-  if (!restNow) onRiftDescentFloorEntered(ctx, inst);
 
   // The next floor has its own z-stacked origin: teleport descenders THERE.
   const newOrigin = riftInstanceOrigin(inst.slot, inst.floorIndex);
@@ -1319,20 +1083,6 @@ export function descendRift(ctx: SimContext, pid?: number): void {
       if (narrative) ctx.emit({ type: 'log', text: narrative, color: '#d9c7ff', pid: id });
     }
   }
-}
-
-/** Using a rift's exit portal (a click or the F key). A Rift Descent asks first,
- *  since leaving ends the run (the HUD answers with IWorldDungeons.leaveRift);
- *  every other rift lets the player out at once. */
-export function useRiftExit(ctx: SimContext, pid?: number): void {
-  const r = ctx.resolve(pid);
-  if (!r || r.e.dead) return;
-  const inst = riftInstanceAtPos(ctx, r.e.pos);
-  if (inst?.mode === 'descent') {
-    ctx.emit({ type: 'riftExitPrompt', pid: r.meta.entityId });
-    return;
-  }
-  leaveRift(ctx, pid);
 }
 
 export function leaveRift(ctx: SimContext, pid?: number): void {
@@ -1412,29 +1162,21 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
     const floor = floorForInstance(inst);
 
     // Way out: the entry beacon returns you to the overworld any time, so a run
-    // is never a dead end (too hard / stuck / lost). It sits 3 yards from where a
-    // floor starts, so a Rift Descent asks first (as its exit does), once per step
-    // in: brushing past it must not end the run.
+    // is never a dead end (too hard / stuck / lost).
     if (inst.beaconId !== null) {
       const beacon = ctx.entities.get(inst.beaconId);
-      const inside = !!beacon && dist2d(p.pos, beacon.pos) < BEACON_TRIGGER_RADIUS;
-      if (inside && inst.mode !== 'descent') {
+      if (beacon && dist2d(p.pos, beacon.pos) < BEACON_TRIGGER_RADIUS) {
         leaveRift(ctx, p.id);
         return;
       }
-      if (inside && !p.riftBeaconAsked) ctx.emit({ type: 'riftExitPrompt', pid: p.id });
-      p.riftBeaconAsked = inside;
     }
-    // Exit portal -> leave. A Rift Descent asks first (useRiftExit), once per step in.
+    // Exit portal -> leave.
     if (inst.exitId !== null) {
       const exit = ctx.entities.get(inst.exitId);
-      const inside = !!exit && dist2d(p.pos, exit.pos) < PORTAL_TRIGGER_RADIUS;
-      if (inside && inst.mode !== 'descent') {
+      if (exit && dist2d(p.pos, exit.pos) < PORTAL_TRIGGER_RADIUS) {
         leaveRift(ctx, p.id);
         return;
       }
-      if (inside && !p.riftExitAsked) ctx.emit({ type: 'riftExitPrompt', pid: p.id });
-      p.riftExitAsked = inside;
     }
     // Open descent -> go deeper.
     if (inst.descentOpen && inst.descentId !== null) {
@@ -1729,33 +1471,7 @@ function trashCleared(ctx: SimContext, inst: RiftInstance): boolean {
 }
 
 function openDescent(ctx: SimContext, inst: RiftInstance): void {
-  if (!placeRiftWayDown(ctx, inst)) return;
-  // A rest floor is no floor of the run: no Votive, no banked rewards.
-  if (inst.rest) {
-    for (const pid of instancePlayerIds(ctx, inst)) {
-      ctx.emit({
-        type: 'log',
-        text: 'A quiet hollow in the rift. Rest, trade, and take the way down when ready.',
-        color: '#9fd',
-        pid,
-      });
-    }
-    refreshRiftDescentState(ctx, inst);
-    return;
-  }
-  for (const pid of instancePlayerIds(ctx, inst)) {
-    ctx.emit({ type: 'log', text: 'The way down tears open.', color: '#b9f', pid });
-  }
-  // A Rift Descent banks the floor and offers each player a Votive.
-  if (inst.mode === 'descent') {
-    onRiftDescentFloorCleared(ctx, inst);
-    refreshRiftDescentState(ctx, inst);
-  }
-}
-
-/** Raise the floor's way down at descentAt; false when already open or unplaced. */
-function placeRiftWayDown(ctx: SimContext, inst: RiftInstance): boolean {
-  if (inst.descentOpen || !inst.descentAt) return false;
+  if (inst.descentOpen || !inst.descentAt) return;
   const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
   const desc = createGroundObject(
     ctx.nextId++,
@@ -1769,61 +1485,9 @@ function placeRiftWayDown(ctx: SimContext, inst: RiftInstance): boolean {
   ctx.addEntity(desc);
   inst.descentId = desc.id;
   inst.descentOpen = true;
-  return true;
-}
-
-/** Endless: put the way down beside the floor's egress (the boss floor has no
- * planned descent spot). */
-function placeEndlessWayDown(ctx: SimContext, inst: RiftInstance): void {
-  const exit = inst.exitId !== null ? ctx.entities.get(inst.exitId) : undefined;
-  const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
-  inst.descentOpen = false;
-  inst.descentAt = exit
-    ? { x: exit.pos.x - origin.x + 4, z: exit.pos.z - origin.z }
-    : { x: 4, z: floorForInstance(inst).layout.dais.z + 6 };
-  placeRiftWayDown(ctx, inst);
-}
-
-/** Yes to Endless (IWorldDungeons.descentEndlessAccept) from a member standing in
- * their cleared Rift Descent. False when there is no such run. */
-export function riftEndlessAccept(ctx: SimContext, pid: number): boolean {
-  const e = ctx.entities.get(pid);
-  const inst = e ? riftInstanceAtPos(ctx, e.pos) : null;
-  if (!inst?.memberIds.has(pid) || !startRiftEndless(ctx, inst)) return false;
-  placeEndlessWayDown(ctx, inst);
-  refreshRiftDescentState(ctx, inst);
-  return true;
-}
-
-/** Answer a portal's Standard-or-Descent prompt: step through `portalId` as the
- * picked run type. Re-checks the portal and the player's reach; enterRift then
- * re-runs every gate (level, quest locks, cleared event, pool, binding). */
-export function enterRiftPortal(
-  ctx: SimContext,
-  portalId: number,
-  mode: RiftEntryMode,
-  pid?: number,
-): void {
-  const r = ctx.resolve(pid);
-  if (!r) return;
-  const portal = ctx.entities.get(portalId);
-  if (!portal || !isRiftEntranceTemplate(portal.templateId) || portal.riftSeed === undefined) {
-    return;
+  for (const pid of instancePlayerIds(ctx, inst)) {
+    ctx.emit({ type: 'log', text: 'The way down tears open.', color: '#b9f', pid });
   }
-  if (!vaultPortalVisibleToPlayer(ctx, portal, r.meta.entityId)) return;
-  if (dist2d(r.e.pos, portal.pos) > PORTAL_TRIGGER_RADIUS + RIFT_PROMPT_REACH) {
-    ctx.error(r.meta.entityId, 'You are too far from the rift.');
-    return;
-  }
-  enterRift(
-    ctx,
-    portal.riftSeed,
-    portal.riftBaseLevel ?? r.e.level,
-    r.meta.entityId,
-    undefined,
-    portal,
-    mode === 'descent' || mode === 'daily' ? mode : 'standard',
-  );
 }
 
 /** Open an off-path treasure chest on interact: roll real item loot (scaled
@@ -1863,7 +1527,7 @@ export function riftOpenTreasure(ctx: SimContext, objectId: number, pid?: number
   });
 }
 
-function openExit(ctx: SimContext, inst: RiftInstance, cache = true): void {
+function openExit(ctx: SimContext, inst: RiftInstance): void {
   if (inst.exitId !== null) return;
   if (inst.vault) {
     inst.exitId = inst.beaconId;
@@ -1902,7 +1566,7 @@ function openExit(ctx: SimContext, inst: RiftInstance, cache = true): void {
   // COMPLETION loot, so race losers get the egress but no cache (maintainer
   // decision, 2026-07-30: a loser keeps only what dropped off the mobs).
   // A vault's payout is the boss's alone: no sealed lockpick cache either.
-  if (cache && inst.outcome !== 'lost' && !inst.vault) {
+  if (inst.outcome !== 'lost' && !inst.vault) {
     const cache = createGroundObject(
       ctx.nextId++,
       '',
@@ -2001,19 +1665,6 @@ function completeRiftClear(ctx: SimContext, inst: RiftInstance, boss: Entity | n
       ? present
       : [...inst.memberIds];
   creditRiftClearDeeds(ctx, inst, participants);
-  // A Rift Descent runs on a seed of its own and never enters the race: its
-  // clear pays the rank's clear gear (and the sealed cache openExit leaves),
-  // but no first-clear extras, no portal seal and no race result.
-  if (inst.mode === 'descent') {
-    grantRiftClearEmbers(ctx, riftRankForBaseLevel(inst.baseLevel), participants, inst.eventId);
-    inst.rewarded = true;
-    inst.outcome = 'won';
-    inst.finishedAt = ctx.time;
-    if (boss) addRiftClearGearLoot(ctx, boss, inst.baseLevel);
-    onRiftDescentCleared(ctx, inst);
-    refreshRiftDescentState(ctx, inst);
-    return true;
-  }
   const claim = claimRiftFirstClear(ctx, inst, participants);
   if (!claim.won) {
     // Masterwrought (phase 04): losing the race forfeits the first-clear
@@ -2560,15 +2211,6 @@ export function updateRiftInstances(ctx: SimContext): void {
     // Safety only: nothing tears down competitors mid-sweep anymore, but a
     // freed slot must never be completed.
     if (inst.partyKey === null) continue;
-    // An endless lap's boss: no second clear and no sealed cache, just the egress,
-    // the way on down and the floor's bank (endless_descent.ts).
-    if (inst.endless !== null && inst.endless > 0) {
-      openExit(ctx, inst, false);
-      placeEndlessWayDown(ctx, inst);
-      onRiftDescentFloorCleared(ctx, inst, true);
-      refreshRiftDescentState(ctx, inst);
-      continue;
-    }
     const boss = inst.bossId !== null ? ctx.entities.get(inst.bossId) : null;
     if (!completeRiftClear(ctx, inst, boss ?? null)) continue;
     openExit(ctx, inst);

@@ -6910,8 +6910,7 @@
     width: fit-content;
     max-width: calc(100% - 8px);
   }
-  #delve-tracker .dt-affix-label,
-  #rift-tracker .dt-affix-label {
+  #delve-tracker .dt-affix-label {
     margin-right: 2px;
   }
   #delve-tracker .dt-affix-icon {
@@ -6981,8 +6980,7 @@
     width: fit-content;
     cursor: help;
   }
-  #delve-tracker .dt-boons,
-  #rift-tracker .dt-boons {
+  #delve-tracker .dt-boons {
     pointer-events: auto;
     margin: 4px 0 0 8px;
     display: flex;
@@ -6992,8 +6990,7 @@
     width: fit-content;
     max-width: calc(100% - 8px);
   }
-  #delve-tracker .dt-boon,
-  #rift-tracker .dt-boon {
+  #delve-tracker .dt-boon {
     font-size: 11px;
     padding: 1px 6px;
     border-radius: var(--radius-xs);
@@ -7036,16 +7033,14 @@
   #delve-tracker .dt-boon.vt-chip-s {
     box-shadow: 0 0 0 1px var(--color-quality-legendary);
   }
-  #delve-tracker .dt-boon.dt-resonance,
-  #rift-tracker .dt-boon.dt-resonance {
+  #delve-tracker .dt-boon.dt-resonance {
     color: var(--gold);
     font-weight: bold;
   }
   #delve-tracker .dt-boon.dt-omen {
     color: var(--color-hostile);
   }
-  #delve-tracker .dt-abandon,
-  #rift-tracker .rt-exit {
+  #delve-tracker .dt-abandon {
     pointer-events: auto;
     margin: 6px 0 0 8px;
     font-size: 11px;
@@ -7475,8 +7470,7 @@
     text-shadow: 0 1px 4px var(--color-keyline);
   }
   .dt-boons.dv-arrive,
-  #delve-body.dv-arrive,
-  #rift-body.dv-arrive {
+  #delve-body.dv-arrive {
     animation: dv-arrive 0.9s ease-out;
   }
   @keyframes dv-lit-glow {
@@ -7587,44 +7581,6 @@
   #rift-tracker .rt-obj {
     margin-left: 8px;
     margin-top: 4px;
-  }
-  /* A Rift Descent shows as one button (rift_floor_tracker_controller.ts) that opens
-     #rift-descent-detail; the strip itself lets clicks through, the button does not. */
-  #rift-tracker .rt-descent-btn {
-    display: block;
-    width: 100%;
-    padding: 0 0 4px;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    pointer-events: auto;
-    cursor: pointer;
-  }
-  #rift-tracker .rt-descent-btn:focus-visible {
-    outline: 1px solid var(--gold);
-    outline-offset: 2px;
-  }
-  #rift-tracker .rt-descent-btn .rt-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-  }
-  #rift-tracker .rt-descent-more {
-    font-size: 11px;
-    opacity: 0.8;
-  }
-  #rift-tracker .rt-descent-btn:hover .rt-descent-more {
-    opacity: 1;
-    text-decoration: underline;
-  }
-  /* Hover tips on the Rift Descent lines (rift_floor_tracker_controller.ts): the
-     strip itself lets clicks through, so only these words catch the pointer. */
-  #rift-tracker .rt-tip {
-    pointer-events: auto;
-    cursor: help;
   }
 
   /* ---------- dungeon objectives tracker ---------- */

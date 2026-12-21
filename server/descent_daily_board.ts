@@ -1,5 +1,5 @@
-// The Daily boards (src/sim/descent_daily.ts): the Daily Descent per delve and tier,
-// the Daily Rift per rank. One row per character per board per reset day, holding
+// The Daily boards (src/sim/descent_daily.ts): the Daily Descent per delve and rank.
+// One row per character per board per reset day, holding
 // that character's best run of the day: deepest floor first, then the faster time.
 //
 //   GET /api/descent-daily/leaderboard?board=<id>&viewer=<name>

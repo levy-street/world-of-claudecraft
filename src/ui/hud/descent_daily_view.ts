@@ -1,4 +1,4 @@
-// Today's Daily board as the delve board and the rift portal menu show it: the
+// Today's Daily board as the delve board shows it: the
 // top runs, deepest first then fastest, and the viewer's own best when it sits
 // below them. One loader per menu fetches each board once per opening of the
 // menu and repaints it when the answer lands; the menu clears it on open, so the

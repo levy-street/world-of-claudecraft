@@ -637,7 +637,6 @@ import { createReferralCardsHud } from './hud/referral_cards/referral_cards_hud_
 import { paintFactionTierCelebrations } from './hud/reputation/faction_tier_celebration_painter';
 import { advanceFactionTierObservation } from './hud/reputation/faction_tier_celebration_view';
 import { RiftMapPainter } from './hud/rift';
-import { RiftEntryController } from './hud/rift/rift_entry_controller';
 import { RiftFloorTrackerController } from './hud/rift/rift_floor_tracker_controller';
 import { RiftForgeWindow, riftForgeInReach } from './hud/rift_forge';
 import { createShardpikeBar, shardpikeBlindFeedback } from './hud/shardpike';
@@ -1918,7 +1917,6 @@ export class Hud {
   private readonly votivePicker: VotivePickerController;
   private readonly delveEvents: DelveEventRouter;
   private readonly riftTracker: RiftFloorTrackerController;
-  private readonly riftEntry: RiftEntryController;
   private readonly gatheringGoalController: GatheringGoalController;
   private readonly lockpickController: LockpickController;
   private readonly riteController: RiteController;
@@ -2407,12 +2405,6 @@ export class Hud {
     this.riftTracker = new RiftFloorTrackerController({
       element: $('#rift-body'), // same reason as #delve-body above
       world: () => this.sim,
-      exitDescent: () => this.confirmRiftExit(),
-    });
-    this.riftEntry = new RiftEntryController({
-      element: $('#rift-entry'),
-      world: () => this.sim,
-      click: () => audio.click(),
     });
     // The gathering goal tracker (Intentional Gathering PR4): a persistent
     // #right-tracker-stack member like the two above; `this.sim` (typed
@@ -6851,7 +6843,6 @@ export class Hud {
     // clears it for exactly one rebuild (#2529).
     this.delveTracker.relocalize();
     this.votivePicker.relocalize();
-    this.riftEntry.relocalize();
     // Same reason as delveTracker above: the rift floor tracker's signature is
     // floor/timer numbers, none of which move with the locale.
     this.riftTracker.relocalize();
@@ -12881,12 +12872,6 @@ export class Hud {
         case 'mountRaceEnd':
           this.endMountRace(ev.outcome, ev.timeTicks);
           break;
-        case 'riftEntryPrompt': // a rift portal asks Standard or Descent (rift_entry_controller.ts)
-          this.riftEntry.open(ev.portalId, ev.tier);
-          break;
-        case 'riftExitPrompt': // a Rift Descent's exit asks before it lets you out (rift/runs.ts)
-          this.confirmRiftExit();
-          break;
         case 'endlessPrompt': // a descent's last floor fell: keep going? (endless_descent.ts)
           this.confirmDialog(
             t('hudChrome.endless.promptTitle'),
@@ -17607,17 +17592,6 @@ export class Hud {
   }
 
   // Closes the topmost UI. Returns true if something was closed.
-  /** "Leave the rift?" for a Rift Descent: its exit portal and the tracker's Exit Descent. */
-  private confirmRiftExit(): void {
-    this.confirmDialog(
-      t('hudChrome.riftTracker.exitTitle'),
-      t('hudChrome.riftTracker.exitBody'),
-      t('hudChrome.riftTracker.exitConfirm'),
-      t('hudChrome.riftTracker.exitCancel'),
-      () => this.sim.leaveRift(),
-    );
-  }
-
   closeAll(): boolean {
     if (clearOpenStoreResult()) return true;
     if (closeMaterialSourcesDialog()) return true;

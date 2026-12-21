@@ -1,4 +1,4 @@
-// Crafting resources inside a descent (delve or Rift Descent). Every kill has a
+// Crafting resources inside a delve descent. Every kill has a
 // small chance to leave one batch of a raw resource on the corpse, and deeper
 // floors open rarer tiers:
 //

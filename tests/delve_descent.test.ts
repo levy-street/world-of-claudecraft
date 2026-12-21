@@ -21,9 +21,9 @@ import {
   applyDelveFloorScaling,
   buildDelveAffixPlan,
   buildDelveFloorPlan,
-  DELVE_IMPLEMENTED_AFFIXES,
   delveFloorLevelBonus,
   delveFloorScalePct,
+  isPlannableDelveAffix,
 } from '../src/sim/delves/floor_plan';
 import {
   freeDelveRun,
@@ -250,8 +250,8 @@ describe('the floor plan (pure)', () => {
       expect(normal.length).toBe(DESCENT_TUNING.affixesAfterElite);
       expect(heroic.length).toBe(1 + DESCENT_TUNING.affixesAfterElite);
       expect(new Set(heroic).size).toBe(heroic.length);
-      for (const id of [...normal, ...heroic]) expect(DELVE_IMPLEMENTED_AFFIXES.has(id)).toBe(true);
-      expect(rollDelveAffixes(RELIQUARY, 'heroic', seed)).toEqual(heroic.slice(0, 1));
+      for (const id of [...normal, ...heroic]) expect(isPlannableDelveAffix(id)).toBe(true);
+      expect(rollDelveAffixes(RELIQUARY, 'heroic', seed, true)).toEqual(heroic.slice(0, 1));
       expect(rollDelveAffixes(RELIQUARY, 'normal', seed)).toEqual([]);
     }
   });

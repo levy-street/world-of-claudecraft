@@ -100,7 +100,6 @@ import {
   type MoveInput,
   type PlayerClass,
   type QuestState,
-  type RiftEntryMode,
   type RiftTier,
   type RiteIntensity,
   type SimEvent,
@@ -4902,14 +4901,8 @@ export class ClientWorld extends ReconWireState implements IWorld {
   leaveDelve(): void {
     this.cmd({ cmd: 'leave_delve' });
   }
-  enterRiftPortal(portalId: number, mode: RiftEntryMode): void {
-    this.cmd({ cmd: 'enter_rift', portalId, mode });
-  }
   descentEndlessAccept(): void {
     this.cmd({ cmd: 'endless_accept' });
-  }
-  leaveRift(): void {
-    this.cmd({ cmd: 'leave_rift' });
   }
   delveInteract(objectId: number): Promise<boolean> {
     return this.cmdWithOutcome({ cmd: 'delve_interact', objectId });

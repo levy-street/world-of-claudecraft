@@ -55,17 +55,6 @@ export function vaultSeedCaveBoss(seed: number): boolean {
 }
 
 /** The vault size tier a seed encodes, or null for an ordinary rift seed. */
-/** Endless rift lap seeds (endless_descent.ts endlessLapSeed) take the top-bits
- *  `10` namespace, which natural and dev portals (`00`) and hoards (`01`, `11`)
- *  never use, so every host can tell an Endless floor from its seed alone. */
-export const ENDLESS_SEED_FLAG = 0x80000000;
-
-/** True for an Endless lap seed: the floor generator leaves out the environmental
- *  mechanics there (puzzles, lava, ice, rolling boulders, lifts, gates). */
-export function isEndlessRiftSeed(seed: number): boolean {
-  return ((seed >>> 0) & SEED_NAMESPACE_MASK) >>> 0 === ENDLESS_SEED_FLAG;
-}
-
 export function vaultSeedTier(seed: number): VaultSizeTier | null {
   const s = seed >>> 0;
   const namespace = ((s & SEED_NAMESPACE_MASK) >>> 0) as number;

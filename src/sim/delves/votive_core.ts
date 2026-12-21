@@ -48,7 +48,7 @@ export const VOTIVE_RARITY = {
   /** Cards in a normal offer, and the most any offer can show. */
   cards: 3,
   maxCards: 6,
-  /** S tier cards a Rift Descent boss's offer always shows. */
+  /** S tier cards a boss floor's offer always shows. */
   bossSCards: 2,
   /** Luck never goes past this, Fortune's Crown and Gilded Wings included. */
   luckCap: 20,

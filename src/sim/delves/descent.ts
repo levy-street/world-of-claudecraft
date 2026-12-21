@@ -24,7 +24,7 @@ import {
   DESCENT_UNLOCKS,
   type DescentUnlockId,
 } from '../content/delves/votives';
-import { DELVES, isDelvePos, isRiftPos } from '../data';
+import { DELVES, isDelvePos } from '../data';
 import * as deedsMod from '../deeds';
 import { dailyDelveBoardId, recordDescentDaily } from '../descent_daily';
 import {
@@ -36,7 +36,6 @@ import {
   recordDescentEndless,
 } from '../endless_descent';
 import { recalcPlayerStats } from '../entity';
-import type { RiftInstance } from '../rift/types';
 import { Rng } from '../rng';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
@@ -162,24 +161,11 @@ export function announceDescentUnlocks(
 
 // ----- per-player state --------------------------------------------------------
 
-/** What the Votive offers, picks and Candles need from a run: a delve descent's
- * DelveRun, or a Rift Descent's RiftInstance (rift/rift_descent.ts), which
- * carries the same fields so one Votive system serves both. */
+/** What the Votive offers, picks and Candles need from a delve run. */
 export type VotiveHost = Pick<
   DelveRun,
   'seed' | 'boons' | 'candles' | 'candlesSpent' | 'memberOrder'
 >;
-
-/** The live Rift Descent holding `pid`'s Votive state, if any. Read off
- * ctx.riftInstances so this module never imports rift/runs. */
-export function riftDescentForPlayer(ctx: SimContext, pid: number): RiftInstance | null {
-  for (const inst of ctx.riftInstances) {
-    if (inst.partyKey !== null && inst.mode === 'descent' && inst.boons[pid]) {
-      if (inst.memberIds.has(pid)) return inst;
-    }
-  }
-  return null;
-}
 
 /** A player's join slot in the run (stable across party reshuffles). */
 export function delveMemberSlot(run: VotiveHost, pid: number): number {
@@ -276,23 +262,6 @@ export function releaseDelveBoons(ctx: SimContext, meta: PlayerMeta): void {
 export function sweepStaleDelveBoons(ctx: SimContext): void {
   for (const meta of ctx.players.values()) {
     const b = meta.delveBoons;
-    // A Rift Descent's Votives hold only while the player stands in that rift
-    // (rift/rift_descent.ts): re-attach on a reconnect, release once they leave.
-    const e0 = ctx.entities.get(meta.entityId);
-    const inRift = !!e0 && isRiftPos(e0.pos.x);
-    const rift = inRift ? riftDescentForPlayer(ctx, meta.entityId) : null;
-    if (b?.riftInstanceId !== undefined || (!b && rift)) {
-      const held = rift?.boons[meta.entityId];
-      if (held && held.riftInstanceId === rift?.instanceId) {
-        if (b !== held) {
-          meta.delveBoons = held;
-          if (boonsTouchMods(held)) refreshDelveStats(ctx, meta);
-        }
-      } else if (b) {
-        releaseDelveBoons(ctx, meta);
-      }
-      continue;
-    }
     if (!b) {
       // Re-attach a player the run still holds but whose pointer was lost (a
       // reconnect rebuilds PlayerMeta, a party rebind skips enterDelve).
@@ -394,8 +363,6 @@ function boonsFor(
 ): {
   run: VotiveHost;
   members: number[];
-  /** True for a Rift Descent: its riftState is re-sent after a change. */
-  rift: boolean;
   b: DelveBoonState;
   meta: PlayerMeta;
   e: Entity;
@@ -406,20 +373,16 @@ function boonsFor(
   const run = ctx.delveRunForPlayer(id);
   const b = run?.boons[id];
   if (run && b) {
-    return { run, members: runMembers(ctx, run), rift: false, b, meta: r.meta, e: r.e };
+    return { run, members: runMembers(ctx, run), b, meta: r.meta, e: r.e };
   }
-  // A Rift Descent picks from the same Votive pool (rift/rift_descent.ts).
-  const inst = riftDescentForPlayer(ctx, id);
-  if (!inst) return null;
-  const members = [...inst.memberIds].filter((member) => ctx.players.has(member));
-  return { run: inst, members, rift: true, b: inst.boons[id], meta: r.meta, e: r.e };
+  return null;
 }
 
 /** Light one Votive from the front offer. */
 export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number): void {
   const s = boonsFor(ctx, pid);
   if (!s) return;
-  const { run, b, meta, members, rift } = s;
+  const { run, b, meta, members } = s;
   const offer = b.offers[0];
   if (!offer) {
     ctx.error(meta.entityId, 'You have no Votive to choose right now.');
@@ -471,7 +434,6 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
       ctx.emit({ type: 'delveResonance', vow, playerId: meta.entityId, pid: member });
     }
   }
-  if (rift) ctx.refreshRiftStateFor(meta.entityId);
 }
 
 /** Rekindle: replace the front offer with three fresh cards (once per run,
@@ -479,7 +441,7 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
 export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
   const s = boonsFor(ctx, pid);
   if (!s) return;
-  const { run, b, meta, rift } = s;
+  const { run, b, meta } = s;
   const offer = b.offers[0];
   if (!offer) {
     ctx.error(meta.entityId, 'You have no Votive to choose right now.');
@@ -508,7 +470,6 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     tier: held.tier,
     pid: meta.entityId,
   });
-  if (rift) ctx.refreshRiftStateFor(meta.entityId);
 }
 
 /** Votive bans the player has left this run. */
@@ -521,7 +482,7 @@ export function delveBansLeft(b: DelveBoonState | undefined): number {
 export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number): void {
   const s = boonsFor(ctx, pid);
   if (!s) return;
-  const { run, b, meta, rift } = s;
+  const { run, b, meta } = s;
   const offer = b.offers[0];
   if (!offer) {
     ctx.error(meta.entityId, 'You have no Votive to choose right now.');
@@ -555,7 +516,6 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
   const choices = offer.choices.flatMap((id) => (id === votiveId ? fresh.slice(0, 1) : [id]));
   b.offers[0] = { ...offer, tier: bestTier(choices), choices };
   b.rev += 1;
-  if (rift) ctx.refreshRiftStateFor(meta.entityId);
 }
 
 // ----- candles -----------------------------------------------------------------

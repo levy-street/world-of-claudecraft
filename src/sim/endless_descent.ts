@@ -1,5 +1,4 @@
-// Endless: past a descent's last floor (a delve Descent or a Rift Descent, Daily
-// runs included), the party may say yes and keep going. Floors keep coming, each
+// Endless: past a delve descent's last floor (Daily runs included), the party may say yes and keep going. Floors keep coming, each
 // harder than the last, and every fifth one adds a stack of Abyssal Pressure.
 //
 // Scaling, endless floor n (n = 1 is the first floor past the finale):
@@ -9,7 +8,7 @@
 // damage, and Votive healing and leech cut by 10% (capped at 50%).
 //
 // The Endless board is all-time, one row per character per board (a delve and
-// tier, or a rift rank), ranked only by the last floor completed: the descent's
+// rank), ranked only by the last floor completed: the descent's
 // own floors plus every endless floor cleared. No clock.
 //
 // Host-agnostic: no DOM; the server keeps the board (server/descent_daily_board.ts).
@@ -18,11 +17,9 @@ import type { DescentEndlessBoardPage, DescentEndlessEntry } from '../world_api/
 import { DESCENT_RANK_TUNING, DESCENT_RANKS } from './content/delves/escalation';
 import { DELVES } from './data';
 import { votiveRuntime } from './delves/votive_core';
-import { DESCENT_DAILY_RIFT_TIERS } from './descent_daily';
-import { ENDLESS_SEED_FLAG } from './rift/vault_seed';
 import type { PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
-import type { DelveBoonState, DescentRank, Entity, RiftTier } from './types';
+import type { DelveBoonState, DescentRank, Entity } from './types';
 
 export const ENDLESS_TUNING = {
   healthPerFloor: 0.06,
@@ -118,24 +115,8 @@ export function pressuredHeal(b: DelveBoonState | null | undefined, pct: number)
   return pct * (1 - (b?.pressureCut ?? 0));
 }
 
-/** The seed of an endless rift lap: the run's seed mixed with the lap, in the
- *  Endless namespace (rift/vault_seed.ts ENDLESS_SEED_FLAG), never the bare flag.
- *  A Daily stays shared. */
-export function endlessLapSeed(baseSeed: number, lap: number): number {
-  let h = (baseSeed ^ 0x3e9d1e55) >>> 0;
-  h = Math.imul(h ^ (lap + 1), 0x85ebca6b);
-  h ^= h >>> 13;
-  h = Math.imul(h, 0xc2b2ae35);
-  h ^= h >>> 16;
-  return ((h & 0x3fffffff || 1) | ENDLESS_SEED_FLAG) >>> 0;
-}
-
 export function endlessDelveBoardId(delveId: string, tierId: string): string {
   return `endless_delve:${delveId}:${tierId}`;
-}
-
-export function endlessRiftBoardId(tier: RiftTier): string {
-  return `endless_rift:${tier}`;
 }
 
 /** A board id from the wire, checked against the content it names. */
@@ -148,9 +129,6 @@ export function parseEndlessBoard(id: string): string | null {
     const known =
       delve.tiers.some((t) => t.id === parts[2]) || DESCENT_RANKS.includes(parts[2] as DescentRank);
     return known ? id : null;
-  }
-  if (parts[0] === 'endless_rift' && parts.length === 2) {
-    return DESCENT_DAILY_RIFT_TIERS.some((t) => t === parts[1]) ? id : null;
   }
   return null;
 }

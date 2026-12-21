@@ -34,6 +34,7 @@ import {
   LITANY_PUZZLE_KINDS,
   litanyHatchlingSpawnClear,
 } from '../src/sim/delves/drowned_litany_rooms';
+import { isPlannableDelveAffix } from '../src/sim/delves/floor_plan';
 import {
   clampDelveModuleBounds,
   grantDelveRewards,
@@ -44,7 +45,7 @@ import { polygonContainsPoint } from '../src/sim/geometry2d';
 import { solveLockActions } from '../src/sim/lockpick';
 import { PLAYER_BODY_RADIUS } from '../src/sim/pathfind';
 import { Rng } from '../src/sim/rng';
-import { DELVE_IMPLEMENTED_AFFIXES, Sim } from '../src/sim/sim';
+import { Sim } from '../src/sim/sim';
 import { type DelveRun, DT, INSTANCE_EMPTY_TIMEOUT, type WorldContent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 
@@ -1017,7 +1018,7 @@ describe('delve interactables and affixes', () => {
     for (let i = 0; i < 60; i++) {
       enterReliquary(sim, 'heroic');
       const run = sim.delveRunForPlayer(sim.playerId)!;
-      for (const id of run.affixes) expect(DELVE_IMPLEMENTED_AFFIXES.has(id)).toBe(true);
+      for (const id of run.affixes) expect(isPlannableDelveAffix(id)).toBe(true);
       expect(run.affixes.length).toBe(1); // Heroic affixCount = 1
       sim.leaveDelve();
       expect(run.partyKey).toBeNull();

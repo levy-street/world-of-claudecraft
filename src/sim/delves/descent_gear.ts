@@ -1,4 +1,4 @@
-// Level-matched gear drops inside a descent (delve or Rift Descent). Descent
+// Level-matched gear drops inside a delve descent. Descent
 // enemies drop only copper, and Endless has no chest, so a player who walks in
 // ungeared never finds an upgrade. Every kill now has a small chance to leave
 // one piece of existing at-level gear on the corpse, for the killer's own armor

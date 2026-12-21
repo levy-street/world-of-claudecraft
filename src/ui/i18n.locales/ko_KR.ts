@@ -7942,35 +7942,12 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftTracker.closesIn': '균열이 {time} 후 닫힙니다',
   'hudChrome.riftTracker.clockMs': '{minutes}:{seconds}',
   'hudChrome.riftTracker.clockHms': '{hours}:{minutes}:{seconds}',
-  'hudChrome.riftTracker.exitDescent': '하강 종료',
-  'hudChrome.riftTracker.descentTitle': '균열 하강',
-  'hudChrome.riftTracker.details': '상세',
-  'hudChrome.riftTracker.detailsOpen': '이 균열 하강의 모든 정보 보기',
-  'hudChrome.riftTracker.votivesDetail':
-    '층을 정리할 때마다 고르는 강화 효과. 이번 하강이 끝날 때까지 유지된다.',
-  'hudChrome.riftTracker.votives': '밝힌 봉헌초: {count}',
-  'hudChrome.riftTracker.affixes': '깨어남: {list}',
   'delveUi.affix.bolstered': '강화',
   'delveUi.affix.savage': '흉포',
   'delveUi.affix.swift': '신속',
   'delveUi.affix.horde': '무리',
   'delveUi.affix.tyrant': '폭군',
   'delveUi.affix.relentless': '끈질김',
-  'hudChrome.riftEntry.title': '균열이 꿈틀댑니다',
-  'hudChrome.riftEntry.subtitle': '들어갈 방식을 고르세요.',
-  'hudChrome.riftEntry.rankSubtitle': '{tier} 등급 균열입니다. 들어갈 방식을 고르세요.',
-  'hudChrome.riftEntry.modeLabel': '진행 방식',
-  'hudChrome.riftEntry.standard': '일반 균열',
-  'hudChrome.riftEntry.descent': '균열 하강',
-  'hudChrome.riftEntry.standardSummary':
-    '이 차원문의 모든 파티와 같은 균열에서 경주합니다. 가장 먼저 공략한 파티가 경주 보상을 얻습니다.',
-  'hudChrome.riftEntry.descentSummary':
-    '경주 없는 우리만의 균열입니다. 층마다 봉헌초를 밝히고, 여분의 목숨으로 양초 하나를 지니며, 깊이 갈수록 깨어나는 변형에 맞서세요.',
-  'hudChrome.riftEntry.enter': '입장',
-  'hudChrome.riftEntry.cancel': '나중에',
-  'hudChrome.riftEntry.daily': '일일 균열',
-  'hudChrome.riftEntry.dailySummary':
-    '오늘의 균열 하강입니다. 이 등급의 모든 플레이어가 같은 시드에 도전합니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.',
   'hudChrome.descentDaily.delveTitle': '일일 하강',
   'hudChrome.descentDaily.summary':
     '오늘의 시드는 모든 플레이어가 같습니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.',
@@ -25880,14 +25857,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.delve.shrineNotOnOffer': '성소에서 제공하는 것이 아닙니다.',
   'sim.delve.endlessDeeper':
     '하강은 여기서 끝나지 않습니다. 바닥이 꺼지며 더 깊은 전당으로 이어집니다.',
-  'sim.delve.riftRestFloor':
-    '균열 속의 고요한 쉼터입니다. 쉬고, 거래하고, 준비되면 아래로 내려가세요.',
   'sim.delve.dailySolo': '일일 하강은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.',
-  'sim.delve.riftDailySolo': '일일 균열은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.',
-  'sim.delve.riftCandlesSpent':
-    '양초를 모두 태웠습니다. 이 균열 하강은 더 이상 당신을 받아들이지 않습니다.',
   'sim.delve.riftRestCandle': '휴식을 취하며 양초 하나를 밝혔습니다.',
-  'sim.delve.riftTooFar': '균열에서 너무 멀리 떨어져 있습니다.',
   'sim.delve.shrineUsed': '이미 이 성소에 무릎 꿇었습니다.',
   'sim.delve.votiveNotOnOffer': '제안된 봉헌초가 아닙니다.',
 };

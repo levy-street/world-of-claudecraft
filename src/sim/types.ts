@@ -8516,17 +8516,6 @@ export interface Entity extends ClientMirroredEntityFields {
   // Sim time of the last "level too low" rift denial shown to this player, so
   // standing inside the portal trigger radius does not spam the toast per tick.
   riftDeniedAt?: number;
-  // Sim time of the last Standard-or-Descent prompt a rift portal sent this player
-  // (rift/runs.ts enterRift), so standing in the walk-in radius asks only now and then.
-  riftPromptAt?: number;
-  // True while this player stands in a Rift Descent's exit portal after it asked
-  // "leave?" (rift/runs.ts), so it asks once per step in, not every tick.
-  riftExitAsked?: boolean;
-  // The same, for a Rift Descent floor's entry beacon (its other way out).
-  riftBeaconAsked?: boolean;
-  // A Rift Descent enemy's party size at spawn (rift/rift_descent_scaling.ts): boss
-  // add waves are off and heal-absorbing debuffs scale to it (content/rift/descent_affixes.ts).
-  riftDescentParty?: number;
   // A hard control this mob is CASTING inside a Buried Hoard instead of landing
   // it instantly (src/sim/rift/hoard_control_casts.ts). Sim-only, never wired:
   // the cast bar itself rides castingAbility / castRemaining.
@@ -11101,25 +11090,14 @@ export type SimEvent = { pid?: number } & (
       // this verbatim and derives a locally-ticking "closes in" countdown from
       // it, so it never needs a snapshot round trip once a second.
       expiresAtMs: number | null;
-      // Standard (the race) or a Rift Descent, and the Descent's per-player view
-      // (rift/rift_descent.ts riftDescentView; null on a Standard run).
-      mode?: RiftRunMode;
-      descent?: import('../world_api/dungeons').RiftDescentView | null;
     }
-  // A natural rift portal asks the player which run to take (rift/runs.ts enterRift,
-  // when cfg.riftRunChoice is on): the HUD opens its Standard-or-Descent menu and
-  // answers with IWorldDungeons.enterRiftPortal.
-  | { type: 'riftEntryPrompt'; pid: number; portalId: number; tier: RiftTier | null }
-  // A Rift Descent's exit portal asks before it lets a player out (rift/runs.ts
-  // useRiftExit): leaving ends their run. The HUD confirms with IWorldDungeons.leaveRift.
-  | { type: 'riftExitPrompt'; pid: number }
   // A Daily run ended for one player (a clear, a wipe, an abandon): the server keeps
   // their best of the day on the board (server/descent_daily_board.ts).
   // An endless descent's floor fell: the player's last floor completed (server/descent_daily_board.ts).
   | { type: 'descentEndlessScore'; pid: number; board: string; depth: number }
   // A descent's last floor fell: go endless? (endless_descent.ts; the HUD asks, yes answers
   // IWorldDungeons.descentEndlessAccept, no just leaves by the usual way out.)
-  | { type: 'endlessPrompt'; pid: number; kind: 'delve' | 'rift'; depth: number }
+  | { type: 'endlessPrompt'; pid: number; kind: 'delve'; depth: number }
   | {
       type: 'descentDailyScore';
       pid: number;
@@ -13741,19 +13719,11 @@ export type DelveFloorKind = 'combat' | 'elite' | 'shrine' | 'boss' | 'rest' | '
  * docs/prd/delves-roguelike.md). */
 export type DelveRunMode = 'standard' | 'descent';
 export const DELVE_RUN_MODES: readonly DelveRunMode[] = ['standard', 'descent'];
-/** How a rift run is played, chosen at the portal: the shared race (`standard`)
- * or the Rift Descent (`descent`): a seed of the party's own, Votives between
- * floors, Candles as lives and affixes that wake with depth (rift/rift_descent.ts). */
-export type RiftRunMode = 'standard' | 'descent';
-export const RIFT_RUN_MODES: readonly RiftRunMode[] = ['standard', 'descent'];
-
-/** What the delve board and the rift portal menu offer: a run mode, or the Daily (a
+/** What the delve board offers: a run mode, or the Daily (a
  * descent on the day's shared seed, solo, ranked on a daily board: descent_daily.ts).
  * A Daily run is stored as a descent with `daily` set to its reset day. */
 export type DelveEntryMode = DelveRunMode | 'daily';
 export const DELVE_ENTRY_MODES: readonly DelveEntryMode[] = ['standard', 'descent', 'daily'];
-export type RiftEntryMode = RiftRunMode | 'daily';
-export const RIFT_ENTRY_MODES: readonly RiftEntryMode[] = ['standard', 'descent', 'daily'];
 
 export interface DelveFloorPlan {
   kind: DelveFloorKind;
@@ -13844,7 +13814,7 @@ export interface DelveVotiveOffer {
   floorIndex: number;
   tier: DelveVotiveTier;
   choices: string[];
-  /** S tier cards this offer guarantees (a Rift Descent boss's), kept through a
+  /** S tier cards this offer guarantees (a boss floor's), kept through a
    * Rekindle or a ban. Absent: none. */
   guaranteedS?: number;
 }
@@ -13865,9 +13835,6 @@ export interface DelveBoonState {
   /** Combat and movement bookkeeping for the reactive Votives. */
   fx?: DelveVotiveRuntime;
   /** Identity of the owning run (slot + seed), checked by the stale sweep. */
-  /** Set when a Rift Descent owns this state (RiftInstance.boons), not a delve:
-   * the runtime identity of that instance, checked by the same sweep. */
-  riftInstanceId?: number;
   runSeed: number;
   runSlot: number;
   delveId: string;
