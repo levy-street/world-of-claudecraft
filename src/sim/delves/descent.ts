@@ -296,11 +296,21 @@ export function queueVotiveOffer(
   floorIndex: number,
   forceTier?: DelveVotiveTier,
   guaranteedS = 0,
+  spread = false,
 ): void {
   const meta = ctx.players.get(pid);
   const b = run.boons[pid];
   if (!meta || !b) return;
-  const offer = drawOffer(run, pid, meta, b, Math.max(0, floorIndex), forceTier, guaranteedS);
+  const offer = drawOffer(
+    run,
+    pid,
+    meta,
+    b,
+    Math.max(0, floorIndex),
+    forceTier,
+    guaranteedS,
+    spread,
+  );
   if (offer.choices.length === 0) return;
   b.offers.push(offer);
   ctx.emit({ type: 'delveVotiveOffer', floorIndex: offer.floorIndex, tier: offer.tier, pid });
@@ -345,9 +355,10 @@ function drawOffer(
   floorIndex: number,
   forceTier?: DelveVotiveTier,
   guaranteedS = 0,
+  spread = false,
 ): DelveVotiveOffer {
   const input = drawInput(run, pid, meta, b, forceTier);
-  const choices = drawVotiveChoices({ ...input, guaranteedS });
+  const choices = drawVotiveChoices({ ...input, guaranteedS, spread });
   b.draws += 1;
   // Loaded Wick: the small offer is spent once it is drawn.
   if ((b.smallOffers ?? 0) > 0 && !forceTier) b.smallOffers = (b.smallOffers ?? 0) - 1;
@@ -356,6 +367,7 @@ function drawOffer(
     tier: bestTier(choices),
     choices,
     ...(guaranteedS > 0 ? { guaranteedS } : {}),
+    ...(spread ? { spread } : {}),
   };
 }
 
@@ -461,6 +473,7 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     cards: held.choices.length,
     exclude: [...held.choices, ...(b.banned ?? [])],
     guaranteedS: held.guaranteedS ?? 0,
+    spread: held.spread,
   });
   b.draws += 1;
   const choices = fresh.length > 0 ? fresh : held.choices;
@@ -508,6 +521,7 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
     cards: 1,
     exclude: [...offer.choices, ...banned],
     guaranteedS: sLeft < (offer.guaranteedS ?? 0) ? 1 : 0,
+    spread: offer.spread,
   });
   if (fresh.length === 0 && offer.choices.length === 1) {
     ctx.error(meta.entityId, 'No other Pact could take its place.');
@@ -790,7 +804,7 @@ export function grantRestFloorRewards(ctx: SimContext, run: DelveRun, pid: numbe
     color: '#ffd27a',
     pid,
   });
-  queueVotiveOffer(ctx, run, pid, run.floorIndex);
+  queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, 0, true);
 }
 
 export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {

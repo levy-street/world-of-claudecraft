@@ -237,7 +237,15 @@ export interface VotiveDrawInput {
   guaranteedS?: number;
   /** True on an Endless floor (Endless-only cards join the pool). */
   endless?: boolean;
+  /** A rest floor's offer: each card comes from a different Vow, the ones the
+   * player holds least first. */
+  spread?: boolean;
 }
+
+/** Copies of one card held before it starts showing up less often. */
+export const VOTIVE_REPEAT_COPIES = 3;
+/** Draw weight of a card held VOTIVE_REPEAT_COPIES times or more (others 1). */
+export const VOTIVE_REPEAT_WEIGHT = 0.5;
 
 /** True when the player may be offered this Votive at all (class, role, rung). */
 export function votiveEligible(
@@ -284,10 +292,12 @@ export function bestTier(ids: readonly string[]): DelveVotiveTier {
 /**
  * Draw one Votive offer. Every card first rolls a tier from Luck and depth, then
  * draws a card of that tier; a tier with nothing left to offer steps down, then
- * up. Votives stack, so a held card can come back. Build coherence: once the
- * player holds a Votive, the first card comes from their leading Vow when any
- * eligible card of that Vow exists, so a build can always reach its next
- * Resonance. Jackpot and Wheel of Fate improve the first rolls.
+ * up. Votives stack, so a held card can come back, though a card held
+ * VOTIVE_REPEAT_COPIES times is drawn half as often. Build coherence: when the
+ * player is one Votive short of their leading Vow's next Resonance, the first
+ * card comes from that Vow, so a build can always close it. A rest floor's
+ * offer (spread) instead deals one card per Vow, the least held first. Jackpot
+ * and Wheel of Fate improve the first rolls.
  */
 export function drawVotiveChoices(input: VotiveDrawInput): string[] {
   const rng = new Rng(input.seed);
@@ -303,7 +313,20 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
   const weights = votiveTierWeights(input.luck, input.floorsCleared);
   const want = Math.max(1, Math.min(VOTIVE_RARITY.maxCards, input.cards ?? VOTIVE_RARITY.cards));
   const picks: string[] = [];
-  const lead = leadingVow(input.owned);
+  const leader = leadingVow(input.owned);
+  // The leading Vow only claims the first card when one more closes a Resonance.
+  const lead =
+    leader !== null &&
+    vowCount(input.owned, leader) % DELVE_RESONANCE_THRESHOLD === DELVE_RESONANCE_THRESHOLD - 1
+      ? leader
+      : null;
+  // A rest floor's Vows, least held first (ties keep the Vow order).
+  const spreadOrder = [...DELVE_VOWS].sort(
+    (a, b) => vowCount(input.owned, a) - vowCount(input.owned, b),
+  );
+  const copies = (id: string): number => input.owned.filter((o) => o === id).length;
+  const weightOf = (id: string): number =>
+    copies(id) >= VOTIVE_REPEAT_COPIES ? VOTIVE_REPEAT_WEIGHT : 1;
   /** Search outward from a tier (down first, then up) for a card that passes. */
   const takeNear = (tierAt: number, ok: (id: string) => boolean): boolean => {
     const order = [tierAt];
@@ -311,7 +334,17 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
     for (const t of order) {
       const left = (byTier[t] ?? []).filter((id) => !picks.includes(id) && ok(id));
       if (left.length === 0) continue;
-      picks.push(left[rng.int(0, left.length - 1)]);
+      const total = left.reduce((sum, id) => sum + weightOf(id), 0);
+      let r = rng.next() * total;
+      let pick = left[left.length - 1];
+      for (const id of left) {
+        r -= weightOf(id);
+        if (r < 0) {
+          pick = id;
+          break;
+        }
+      }
+      picks.push(pick);
       return true;
     }
     return false;
@@ -325,8 +358,12 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
       if (slot < (input.wheel ?? 0)) tierAt = Math.max(tierAt, 3);
       if (slot < (input.guaranteedS ?? 0)) tierAt = VOTIVE_TIER_ORDER.length - 1;
     }
-    const leadSlot = slot === 0 && lead !== null;
-    if (leadSlot && takeNear(tierAt, (id) => DELVE_VOTIVES[id].vow === lead)) continue;
+    if (input.spread) {
+      const vow = spreadOrder[slot % spreadOrder.length];
+      if (takeNear(tierAt, (id) => DELVE_VOTIVES[id].vow === vow)) continue;
+    } else if (slot === 0 && lead !== null) {
+      if (takeNear(tierAt, (id) => DELVE_VOTIVES[id].vow === lead)) continue;
+    }
     if (!takeNear(tierAt, () => true)) break;
   }
   if ((input.guaranteedS ?? 0) > 0) {
