@@ -103,13 +103,14 @@ describe('deed_i18n English resolution', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346.
     // 352 with Lantern Hall's six (three contract milestones, three bought titles).
     // 377 with the roguelike descent's eight delve deeds (a name and a desc each).
-    expect(manifest.filter((row) => row.field === 'name').length).toBe(377);
+    // 378 with the Endless floor 100 deed.
+    expect(manifest.filter((row) => row.field === 'name').length).toBe(378);
     // 289 descs at the release/v0.43.0 merge: plus the eight world-quest deeds.
     // 296 with the seven faction standing deeds. 298 with the two Clue Scroll
     // casket deeds. 300 with the Coinsack deed, 303 with the Mirefen three.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 327.
-    // 333 with Lantern Hall's six. 358 with the descent's eight.
-    expect(manifest.filter((row) => row.field === 'desc').length).toBe(358);
+    // 333 with Lantern Hall's six. 358 with the descent's eight. 359 with Riftbound.
+    expect(manifest.filter((row) => row.field === 'desc').length).toBe(359);
     // 668 rows: 318 names + 299 descs + 51 titles (the three faction Champion
     // titles Riftwarden, Dawnkeeper and Forgemaster join the 47, then the
     // Clue Scroll Treasure Hunter title); 670 with the Coinsack deed's name and desc;

@@ -22,6 +22,7 @@ import {
   restoreServerTime,
   setServerTimePhase,
 } from './dev/day_night_override';
+import { handleDescentDevChat } from './dev/descent_dev';
 import { displacePlayerForDev } from './dev/dev_displace';
 import { handleDrownedTempleDevChat } from './dev/drowned_temple_dev';
 import { handleFerryDevChat } from './dev/ferry_dev';
@@ -207,6 +208,7 @@ export function handleDevChat(
     return null;
   }
   if (handleFerryDevChat(ctx, raw, pid)) return null; // /dev ferry (dev/ferry_dev.ts)
+  if (handleDescentDevChat(ctx, raw, pid)) return null; // /dev endless (dev/descent_dev.ts)
   if (handleSeasonalDevChat(ctx, raw, pid)) return null; // /dev season (seasonal/seasonal_dev.ts)
   if (handleScarecrowDevChat(ctx, raw, pid)) return null; // /dev scarecrow (seasonal/scarecrow_dev.ts)
   if (handleHollowCryptDevChat(ctx, raw, pid)) return null; // /dev crypt (dev/hollow_crypt_dev.ts)

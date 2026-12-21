@@ -2204,6 +2204,24 @@ export function onDescentFinishForDeeds(
   }
 }
 
+/** The Endless floor that earns Riftbound, and the mount it hands over. */
+export const ENDLESS_BOULDER_DEPTH = 100;
+const ENDLESS_BOULDER_REINS = 'reins_riftbound_boulder';
+
+/** A player cleared an Endless floor at this overall depth (the board's number).
+ *  Floor 100 earns Riftbound, and the first time it does, the Riftbound Boulder's
+ *  reins. A build without the mount grants the deed alone. */
+export function onDescentEndlessDepthForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  depth: number,
+): void {
+  if (depth < ENDLESS_BOULDER_DEPTH) return;
+  if (!grantDeed(ctx, meta, 'dlv_endless_hundred')) return;
+  if (!ITEMS[ENDLESS_BOULDER_REINS]) return;
+  ctx.addItem(ENDLESS_BOULDER_REINS, 1, meta.entityId, { source: 'deed:dlv_endless_hundred' });
+}
+
 /** A player's earned descent unlocks changed: the whole-ladder deed. */
 export function onDescentUnlocksForDeeds(
   ctx: SimContext,

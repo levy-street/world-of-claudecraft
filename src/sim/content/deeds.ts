@@ -4189,6 +4189,17 @@ export const DEEDS: Record<string, DeedDef> = {
     renown: 25,
     trigger: { kind: 'manual' },
   },
+  // Endless (src/sim/endless_descent.ts): clear floor 100 of an Endless descent.
+  // Granted from the Endless board record (delves/descent.ts); the same call hands
+  // over the Riftbound Boulder's reins (src/sim/deeds.ts onDescentEndlessDepthForDeeds).
+  dlv_endless_hundred: {
+    id: 'dlv_endless_hundred',
+    name: 'Riftbound',
+    desc: 'Clear floor 100 of an Endless descent. Reward: the Riftbound Boulder mount.',
+    category: 'delve',
+    renown: 50,
+    trigger: { kind: 'manual' },
+  },
 };
 
 for (const def of Object.values(DEEDS)) {

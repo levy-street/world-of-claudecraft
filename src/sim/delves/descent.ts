@@ -738,7 +738,9 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     // Endless: the last floor completed goes to the delve and tier's Endless board.
     if (floor.endless && run.endless) {
       const board = endlessDelveBoardId(run.delveId, run.rank ?? run.tierId);
-      recordDescentEndless(ctx, meta, board, run.endless.startDepth + floor.endless);
+      const endlessDepth = run.endless.startDepth + floor.endless;
+      recordDescentEndless(ctx, meta, board, endlessDepth);
+      deedsMod.onDescentEndlessDepthForDeeds(ctx, meta, endlessDepth);
     }
     announceNewUnlocks(ctx, meta, before);
   }

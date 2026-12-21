@@ -3559,7 +3559,7 @@ export const GUIDE_DELVES: GuideDelve[] = [
           "combat",
           "elite",
           "shrine",
-          "combat",
+          "boss",
           "finale"
         ]
       },
@@ -3569,8 +3569,8 @@ export const GUIDE_DELVES: GuideDelve[] = [
           "combat",
           "combat",
           "elite",
-          "combat",
           "shrine",
+          "boss",
           "combat",
           "finale"
         ]
@@ -3582,7 +3582,13 @@ export const GUIDE_DELVES: GuideDelve[] = [
       "Candleblind",
       "Grave Tax",
       "Unstable Roof",
-      "Cult Remnants"
+      "Cult Remnants",
+      "Bolstered",
+      "Savage",
+      "Swift",
+      "Horde",
+      "Tyrant",
+      "Relentless"
     ]
   },
   {
@@ -3611,7 +3617,7 @@ export const GUIDE_DELVES: GuideDelve[] = [
           "combat",
           "elite",
           "shrine",
-          "combat",
+          "boss",
           "finale"
         ]
       },
@@ -3621,8 +3627,8 @@ export const GUIDE_DELVES: GuideDelve[] = [
           "combat",
           "combat",
           "elite",
-          "combat",
           "shrine",
+          "boss",
           "combat",
           "finale"
         ]
@@ -3631,7 +3637,13 @@ export const GUIDE_DELVES: GuideDelve[] = [
     "affixes": [
       "High Water",
       "Lively Choir",
-      "Belligerent Dead"
+      "Belligerent Dead",
+      "Bolstered",
+      "Savage",
+      "Swift",
+      "Horde",
+      "Tyrant",
+      "Relentless"
     ]
   }
 ];
@@ -6578,6 +6590,13 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "name": "Keeper of the Descent",
     "category": "delve",
     "renown": 25,
+    "feat": false
+  },
+  {
+    "id": "dlv_endless_hundred",
+    "name": "Riftbound",
+    "category": "delve",
+    "renown": 50,
     "feat": false
   }
 ];

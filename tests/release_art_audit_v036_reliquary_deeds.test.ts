@@ -220,9 +220,11 @@ describe('v0.36 release-audit Reliquary deed art', () => {
       'dlv_omen_finish',
       'dlv_heroic_unscathed',
       'dlv_descent_ladder',
+      'dlv_endless_hundred',
     ]);
     // 377 with the roguelike descent's eight delve deeds, all pending: still 356 painted.
-    expect(DEED_ORDER).toHaveLength(377);
+    // 378 with the Endless floor 100 deed, also pending.
+    expect(DEED_ORDER).toHaveLength(378);
     expect(DEED_IMAGE_IDS.size).toBe(356);
     expect(sorted(DEED_IMAGE_IDS)).toEqual(
       sorted(DEED_ORDER.filter((id) => !DEED_ART_PENDING.has(id))),
