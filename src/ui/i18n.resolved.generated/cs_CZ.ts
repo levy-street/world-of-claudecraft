@@ -14755,6 +14755,7 @@ export const cs_CZ: EnTranslations = {
       "riftDailySolo": "The Daily Rift is a solo run. Leave your party to enter.",
       "riftCandlesSpent": "Your Candles are spent. This Rift Descent will not take you back.",
       "riftTooFar": "You are too far from the rift.",
+      "riftRestCandle": "You rest and light a Candle.",
       "tombstoneHint": "Po vyčištění místnosti se na sever otevře náhrobní průchod.",
       "tombstoneOpen": "Zapečetěný náhrobní průchod se skřípěním otevírá na sever. Vejdi do něj a pokračuj.",
       "tombstoneInto": "Procházíš náhrobkem do {name}.",

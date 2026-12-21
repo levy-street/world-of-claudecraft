@@ -14755,6 +14755,7 @@ export const da_DK: EnTranslations = {
       "riftDailySolo": "The Daily Rift is a solo run. Leave your party to enter.",
       "riftCandlesSpent": "Your Candles are spent. This Rift Descent will not take you back.",
       "riftTooFar": "You are too far from the rift.",
+      "riftRestCandle": "You rest and light a Candle.",
       "tombstoneHint": "En gravstenspassage åbner mod nord, når rummet er ryddet.",
       "tombstoneOpen": "En forseglet gravstenspassage maler sig op mod nord. Gå ind i den for at fortsætte.",
       "tombstoneInto": "Du går gennem gravstenen ind i {name}.",

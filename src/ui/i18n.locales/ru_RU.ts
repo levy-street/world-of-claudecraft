@@ -26332,6 +26332,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'sim.delve.dailySolo': 'Ежедневный спуск проходится в одиночку. Покиньте группу, чтобы войти.',
   'sim.delve.riftDailySolo': 'Ежедневный разлом проходится в одиночку. Покиньте группу, чтобы войти.',
   'sim.delve.riftCandlesSpent': 'Ваши свечи догорели. Этот спуск в разлом больше вас не примет.',
+  'sim.delve.riftRestCandle': 'Вы отдыхаете и зажигаете Свечу.',
   'sim.delve.riftTooFar': 'Вы слишком далеко от разлома.',
   'sim.delve.shrineUsed': 'Вы уже преклоняли колени у этого святилища.',
   'sim.delve.votiveNotOnOffer': 'Эта лампада сейчас не предлагается.',

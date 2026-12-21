@@ -25872,6 +25872,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.delve.dailySolo': 'デイリー降下はソロ専用だ。パーティを抜けてから入ろう。',
   'sim.delve.riftDailySolo': 'デイリーリフトはソロ専用だ。パーティを抜けてから入ろう。',
   'sim.delve.riftCandlesSpent': '蝋燭は燃え尽きた。このリフト降下はもうあなたを迎え入れない。',
+  'sim.delve.riftRestCandle': '休息して蝋燭を一本灯した。',
   'sim.delve.riftTooFar': 'リフトから離れすぎている。',
   'sim.delve.shrineUsed': 'この祠にはすでに跪いた。',
   'sim.delve.votiveNotOnOffer': 'その奉灯は選択肢にない。',

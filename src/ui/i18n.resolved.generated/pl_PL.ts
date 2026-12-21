@@ -14755,6 +14755,7 @@ export const pl_PL: EnTranslations = {
       "riftDailySolo": "The Daily Rift is a solo run. Leave your party to enter.",
       "riftCandlesSpent": "Your Candles are spent. This Rift Descent will not take you back.",
       "riftTooFar": "You are too far from the rift.",
+      "riftRestCandle": "You rest and light a Candle.",
       "tombstoneHint": "Po oczyszczeniu komnaty na północy otwiera się nagrobne przejście.",
       "tombstoneOpen": "Zapieczętowane nagrobne przejście otwiera się ze zgrzytem na północy. Wejdź w nie, aby kontynuować.",
       "tombstoneInto": "Przechodzisz przez nagrobek do {name}.",

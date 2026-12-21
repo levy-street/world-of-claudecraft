@@ -464,6 +464,18 @@ export function riftRestDue(inst: RiftInstance): boolean {
   return depth > 0 && depth % RIFT_REST_EVERY === 0 && inst.lastRestDepth !== depth;
 }
 
+/** A rest floor lights one Candle for each member, up to their Candle cap; only
+ *  someone who actually gained one hears about it. */
+export function grantRiftRestCandle(ctx: SimContext, inst: RiftInstance): void {
+  if (inst.mode !== 'descent') return;
+  for (const pid of members(ctx, inst)) {
+    const before = inst.candles[pid] ?? 0;
+    grantCandles(inst, pid, 1);
+    if ((inst.candles[pid] ?? 0) > before)
+      ctx.emit({ type: 'log', text: 'You rest and light a Candle.', color: '#ffd27a', pid });
+  }
+}
+
 /** The rest floor's seed: an Endless-namespace seed (so the floor carries no
  *  environmental mechanics, rift/vault_seed.ts) of its own, never the set piece. */
 export function riftRestSeed(inst: RiftInstance): number {

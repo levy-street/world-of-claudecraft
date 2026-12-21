@@ -20937,6 +20937,7 @@ export type TranslationKeyFlat =
   | 'sim.delve.raiseDead'
   | 'sim.delve.riftCandlesSpent'
   | 'sim.delve.riftDailySolo'
+  | 'sim.delve.riftRestCandle'
   | 'sim.delve.riftRestFloor'
   | 'sim.delve.riftTooFar'
   | 'sim.delve.riteCorrect'

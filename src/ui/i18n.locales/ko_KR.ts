@@ -25877,6 +25877,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.delve.riftDailySolo': '일일 균열은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.',
   'sim.delve.riftCandlesSpent':
     '양초를 모두 태웠습니다. 이 균열 하강은 더 이상 당신을 받아들이지 않습니다.',
+  'sim.delve.riftRestCandle': '휴식을 취하며 양초 하나를 밝혔습니다.',
   'sim.delve.riftTooFar': '균열에서 너무 멀리 떨어져 있습니다.',
   'sim.delve.shrineUsed': '이미 이 성소에 무릎 꿇었습니다.',
   'sim.delve.votiveNotOnOffer': '제안된 봉헌초가 아닙니다.',

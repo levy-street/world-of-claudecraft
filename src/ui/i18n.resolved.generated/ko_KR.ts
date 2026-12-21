@@ -14755,6 +14755,7 @@ export const ko_KR: EnTranslations = {
       "riftDailySolo": "일일 균열은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.",
       "riftCandlesSpent": "양초를 모두 태웠습니다. 이 균열 하강은 더 이상 당신을 받아들이지 않습니다.",
       "riftTooFar": "균열에서 너무 멀리 떨어져 있습니다.",
+      "riftRestCandle": "휴식을 취하며 양초 하나를 밝혔습니다.",
       "tombstoneHint": "방을 정리하면 북쪽으로 묘비 통로가 열립니다.",
       "tombstoneOpen": "봉인된 묘비 통로가 북쪽으로 갈리며 열립니다. 그 안으로 걸어 들어가 계속 진행하세요.",
       "tombstoneInto": "묘비를 통과해 {name}(으)로 들어갑니다.",

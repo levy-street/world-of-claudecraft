@@ -24541,6 +24541,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'sim.delve.dailySolo': '每日下探只能单人进行。请离开队伍后再进入。',
   'sim.delve.riftDailySolo': '每日裂隙只能单人进行。请离开队伍后再进入。',
   'sim.delve.riftCandlesSpent': '你的命烛已经燃尽。这次裂隙下探不会再接纳你。',
+  'sim.delve.riftRestCandle': '你稍作休整，点燃了一支命烛。',
   'sim.delve.riftTooFar': '你离裂隙太远了。',
   'sim.delve.shrineUsed': '你已经在这座神龛前跪拜过了。',
   'sim.delve.votiveNotOnOffer': '该许愿烛不在可选之列。',

@@ -14755,6 +14755,7 @@ export const ja_JP: EnTranslations = {
       "riftDailySolo": "デイリーリフトはソロ専用だ。パーティを抜けてから入ろう。",
       "riftCandlesSpent": "蝋燭は燃え尽きた。このリフト降下はもうあなたを迎え入れない。",
       "riftTooFar": "リフトから離れすぎている。",
+      "riftRestCandle": "休息して蝋燭を一本灯した。",
       "tombstoneHint": "部屋を制圧すると、北へ墓石の通路が開く。",
       "tombstoneOpen": "封じられた墓石の通路が北へきしみながら開く。中へ歩み入って進め。",
       "tombstoneInto": "あなたは墓石を抜けて{name}へ入る。",

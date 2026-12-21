@@ -94,6 +94,7 @@ import {
   riftRoleHealthMultiplier,
 } from './ranks';
 import {
+  grantRiftRestCandle,
   joinRiftDescent,
   onRiftDescentCleared,
   onRiftDescentFloorCleared,
@@ -1238,6 +1239,7 @@ export function descendRift(ctx: SimContext, pid?: number): void {
       b.shrineUsed = false;
       b.shrine = null;
     }
+    grantRiftRestCandle(ctx, inst);
   } else if (inst.endless !== null) {
     // Endless: one more floor down, a level every few floors, Pressure every five.
     inst.endless += 1;

@@ -14755,6 +14755,7 @@ export const zh_CN: EnTranslations = {
       "riftDailySolo": "每日裂隙只能单人进行。请离开队伍后再进入。",
       "riftCandlesSpent": "你的命烛已经燃尽。这次裂隙下探不会再接纳你。",
       "riftTooFar": "你离裂隙太远了。",
+      "riftRestCandle": "你稍作休整，点燃了一支命烛。",
       "tombstoneHint": "房间清空后，一条墓碑通道将向北敞开。",
       "tombstoneOpen": "一条封闭的墓碑通道向北轰然开启。走进去即可继续前行。",
       "tombstoneInto": "你穿过墓碑进入{name}。",

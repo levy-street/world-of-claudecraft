@@ -30883,6 +30883,7 @@ const RULES: Rule[] = [
   { re: /^The Daily Rift is a solo run\. Leave your party to enter\.$/, build: () => t('sim.delve.riftDailySolo') },
   { re: /^Your Candles are spent\. This Rift Descent will not take you back\.$/, build: () => t('sim.delve.riftCandlesSpent') },
   { re: /^You are too far from the rift\.$/, build: () => t('sim.delve.riftTooFar') },
+  { re: /^You rest and light a Candle\.$/, build: () => t('sim.delve.riftRestCandle') },
   // 2v2 Fiesta. The leader/premade rules are wildcards so they catch both the
   // '2v2' and 'Fiesta' label variants (the ranked exact rules above match first
   // at runtime; this picks up Fiesta and the i18n guard's placeholder token).
