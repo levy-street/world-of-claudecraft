@@ -9,25 +9,55 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "es_ES": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "fr_FR": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "fr_CA": [
+    "guide.worldPvpPage.hillIdle"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "de_DE": [
+    "guide.worldPvpPage.hillIdle"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "guide.worldPvpPage.hillIdle"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "nl_NL": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "pl_PL": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "id_ID": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "tr_TR": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "sv_SE": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "vi_VN": [
+    "guide.worldPvpPage.hillIdle"
+  ],
+  "da_DK": [
+    "guide.worldPvpPage.hillIdle"
+  ]
 };

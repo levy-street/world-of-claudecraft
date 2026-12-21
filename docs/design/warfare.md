@@ -747,6 +747,18 @@ the clock is lost only when the group has nobody counted inside, so a death
 their members across a group change (`hillSuccessorKey`): a lone holder who
 forms or joins a party keeps the hill and every bank, and a holding
 party that disbands leaves it with the member still inside.
+An idle player holds, but does not defend (owner spec 2026-12-21, `hill_idle.ts`).
+After `HILL_IDLE_SECONDS` (300) without movement input, a cast, an attack, a pet
+command or a chat line, a player is idle. They keep the hill and keep earning its
+Honor, but are left out of the headcount while an ACTIVE player of any other group
+stands inside (`hillContestCounts`): a lone passer-by can take the hill in the
+ordinary 30 seconds, and a 2v1 with one of the two idle is contested as a 1v1.
+Their clock is paused, not lost. Once no active rival is inside they count again
+and can take the hill back. Stealth is never broken and an active stealther counts
+as normal, but an idle one inside the circle gives off a breath plume every
+`HILL_PLUME_SECONDS` (30), seen by everyone in the zone (`HillInfo.plumes`: a
+rounded spot, never whose it is).
+
 Eligible entrants are flagged inside the risen circle. Outside it, the ordinary
 mutual-flag rule applies, and approaching players see the entry warning.
 

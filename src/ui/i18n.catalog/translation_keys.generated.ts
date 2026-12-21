@@ -11758,6 +11758,7 @@ export type TranslationKeyFlat =
   | 'guide.worldPvpPage.hillBodyRamp'
   | 'guide.worldPvpPage.hillBodyTwoHour'
   | 'guide.worldPvpPage.hillHeading'
+  | 'guide.worldPvpPage.hillIdle'
   | 'guide.worldPvpPage.intro'
   | 'guide.worldPvpPage.introZones'
   | 'guide.worldPvpPage.limitsBody'

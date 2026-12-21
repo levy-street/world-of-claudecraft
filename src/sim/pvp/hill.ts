@@ -57,6 +57,14 @@ import {
   syncHillBountyBadges,
 } from './hill_bounty';
 import {
+  type HillPlumeBook,
+  hillContestCounts,
+  hillIdleInside,
+  hillPlumeReadout,
+  hillPresentCounts,
+  updateHillPlumes,
+} from './hill_idle';
+import {
   HILL_RANKING_SHOWN,
   type HillHoldRecord,
   hillRanking,
@@ -120,7 +128,9 @@ export interface ActiveHill extends HillTimes {
    *  group keeps its row while it has a member counted inside
    *  (hillProgressStep). */
   progress: Map<string, number>;
-  /** Last presence pass: group key -> counted members inside; pid -> key. */
+  /** Last presence pass: group key -> members the contest counts (an idle
+   *  member is left out while an active rival stands inside, hill_idle.ts);
+   *  pid -> key for everyone standing inside, idle or not. */
   counts: Map<string, number>;
   insideKeys: Map<number, string>;
   /** pid -> seconds of paid presence banked toward the next payout. */
@@ -135,6 +145,9 @@ export interface ActiveHill extends HillTimes {
   /** Kill and death streaks, repeat counts and the latest callout
    *  (hill_bounty.ts), created on the hill's first hill kill. */
   bounty?: HillBountyBook;
+  /** The breath plumes idle stealthers give off (hill_idle.ts), created on
+   *  the hill's first one. */
+  plumes?: HillPlumeBook;
 }
 
 /** The Weekly Vault's PvP credit for one player, injected by the host (the Sim
@@ -523,11 +536,11 @@ function updateSchedule(ctx: SimContext, credit: HillVaultCredit): void {
 }
 
 /** The presence pass: who stands inside, by party. The dead and raid members
- *  are not counted. Returns the previous pass's pid -> key map, which
+ *  are not counted, and an idle player is present without counting while an
+ *  active rival is inside (hillContestCounts). Returns the previous pass's pid -> key map, which
  *  carryProgress reads to follow a group whose key changed. */
 function countInside(ctx: SimContext, hill: ActiveHill): Map<number, string> {
   const previous = hill.insideKeys;
-  hill.counts.clear();
   hill.insideKeys = new Map();
   for (const meta of ctx.players.values()) {
     const e = ctx.entities.get(meta.entityId);
@@ -538,8 +551,10 @@ function countInside(ctx: SimContext, hill: ActiveHill): Map<number, string> {
     const key = hillGroupKey(e.id, party);
     if (key === null) continue;
     hill.insideKeys.set(e.id, key);
-    hill.counts.set(key, (hill.counts.get(key) ?? 0) + 1);
   }
+  const idle = hillIdleInside(ctx, hill.insideKeys);
+  hill.counts = hillContestCounts(hill.insideKeys, idle);
+  updateHillPlumes(ctx, hill, idle);
   return previous;
 }
 
@@ -612,8 +627,9 @@ function reconcileHolder(
  *  (standingGroups) brings nothing with them. */
 function carryProgress(hill: ActiveHill, previous: ReadonlyMap<number, string>): void {
   const standing = standingGroups(previous);
+  const present = hillPresentCounts(hill.insideKeys);
   for (const [key, seconds] of [...hill.progress]) {
-    if ((hill.counts.get(key) ?? 0) > 0) continue;
+    if ((present.get(key) ?? 0) > 0) continue;
     const members: { key: string; inside: boolean }[] = [];
     for (const [pid, oldKey] of previous) {
       if (oldKey !== key) continue;
@@ -636,7 +652,9 @@ function updateContest(ctx: SimContext, hill: ActiveHill, dt: number): void {
     leader && leader.key !== hill.holder && hillChallengeStands(leader.count, holderCount)
       ? leader.key
       : null;
-  hill.progress = hillProgressStep(hill.progress, hill.counts, challenger, hill.holder, dt);
+  // Presence, not the contest count, keeps a clock: an idle group's is paused.
+  const present = hillPresentCounts(hill.insideKeys);
+  hill.progress = hillProgressStep(hill.progress, present, challenger, hill.holder, dt);
   hill.challenger = challenger;
   if (challenger === null || (hill.progress.get(challenger) ?? 0) < HILL_CAPTURE_SECONDS) return;
   const ousted = hill.holder;
@@ -791,8 +809,10 @@ export function hillInfoFor(
   for (const [group, count] of hill.counts) {
     if (group !== key && count > rivalCount) rivalCount = count;
   }
+  const plumes = hillPlumeReadout(hill);
   return {
     ...base,
+    ...(plumes ? { plumes } : {}),
     inside: hillContains(hill, e.pos.x, e.pos.z),
     holderCount: hill.holder === null ? 0 : (hill.counts.get(hill.holder) ?? 0),
     yourCount: key === null ? 0 : (hill.counts.get(key) ?? 0),

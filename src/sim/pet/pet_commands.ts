@@ -1079,6 +1079,9 @@ export interface PetOwnerRuntimeState {
   // aggressive pet auto-pull (see PET_OWNER_IDLE_TICKS) so an idle owner's pet
   // cannot farm the area alone.
   lastActiveTick: number;
+  // Tick of the last chat line (social/chat_activity.ts): kept apart from the
+  // clock above so chatting never satisfies the pet gate.
+  lastChatTick?: number;
   // The enemy this player's last committed cast was aimed at (session-only): what
   // an Assist-stance pet may attack, while it is still the active target.
   petAssistTargetId?: number | null;

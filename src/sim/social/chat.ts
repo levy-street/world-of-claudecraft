@@ -121,6 +121,7 @@ export function chat(ctx: SimContext, text: string, pid?: number): SentChat | nu
     requestUnstuck(ctx, r.meta.entityId);
     return null;
   }
+  r.meta.lastChatTick = ctx.tickCount;
 
   if (!chatAllowed(ctx, r.meta.entityId)) {
     ctx.error(r.meta.entityId, 'You are sending messages too quickly.');
