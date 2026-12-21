@@ -135,6 +135,16 @@ export interface HillInfo {
   /** The latest announcer call, for a viewer in the zone while it is risen;
    *  absent or null when there is none fresh. */
   callout?: HillCalloutInfo | null;
+  /** Breath plumes over idle stealthed players inside the circle
+   *  (src/sim/pvp/hill_idle.ts), for a viewer in the zone while one shows: the
+   *  spot only, never whose it is. `seq` is unique within the hill. */
+  plumes?: readonly HillPlumeInfo[];
+}
+
+export interface HillPlumeInfo {
+  seq: number;
+  x: number;
+  z: number;
 }
 
 export interface IWorldWorldPvp {

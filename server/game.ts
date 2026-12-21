@@ -63,6 +63,7 @@ import { loadRiftWorldState, serializeRiftWorldState } from '../src/sim/rift/per
 import type { CharacterState, InstanceSlot, MailSave, PetState, PlayerMeta } from '../src/sim/sim';
 import { MAX_CHAT_MESSAGE_LEN, Sim } from '../src/sim/sim';
 import { drainBgOutcomes } from '../src/sim/social/battleground_outcomes';
+import { noteChatLine } from '../src/sim/social/chat_activity';
 import { RAID_MAX } from '../src/sim/social/party';
 import {
   parseTalentAllocation,
@@ -6754,12 +6755,11 @@ export class GameServer {
         break;
       case 'chat': {
         if (typeof msg.text !== 'string') break;
-        const text = msg.text.trim();
-        // Staff moderation is COMMAND work riding the chat case (target
-        // resolution plus an audited DB write per action): a claimed
-        // moderation text pays the command lane exactly like /unstuck
-        // below, so a compromised staff account cannot flood /kick or
-        // /ban at wire rate with zero tokens drawn on any lane. The parse
+        const text = noteChatLine(sim, pid, msg.text);
+        // Staff moderation is COMMAND work (target resolution plus an audited
+        // DB write per action): a claimed moderation text pays the command lane
+        // exactly like /unstuck below, so a compromised staff account cannot
+        // flood /kick or /ban at wire rate with zero tokens drawn on any lane. The parse
         // predicate claims the SAME texts handleChatCommand claims, so
         // ordinary chat (and /who, /unstuck) never pays this draw.
         if (canAttemptModerationCommands(session) && parseModerationChatCommand(text)) {

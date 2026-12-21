@@ -30,6 +30,7 @@ import * as THREE from 'three';
 import type { HillInfo } from '../world_api/world_pvp';
 import { isGpuQueueShutdown } from './background_gpu_queue';
 import { floorVfxRenderOrder } from './floor_vfx_layer';
+import { HillPlumeVisuals } from './hill_plumes';
 import {
   HILL_RADIAL_STEP_YARDS,
   HILL_RIM_INNER_T,
@@ -69,6 +70,7 @@ export class HillRingVisuals {
   private visual: { key: string; ring: RingVisual } | null = null;
   private twin: THREE.Group | null = null;
   private failedTwinKey: string | null = null;
+  private plumes: HillPlumeVisuals | null = null;
 
   constructor(
     private readonly scene: THREE.Scene,
@@ -78,6 +80,10 @@ export class HillRingVisuals {
 
   /** Called each frame with IWorld.hillInfo (null while no hill stands). */
   sync(info: HillInfo | null): void {
+    if (info?.plumes && !this.plumes) {
+      this.plumes = new HillPlumeVisuals(this.scene, this.compileGate, this.groundY);
+    }
+    this.plumes?.sync(info?.plumes);
     if (!info) {
       this.clear();
       return;
@@ -99,6 +105,7 @@ export class HillRingVisuals {
 
   /** Called each frame with the elapsed frame time in seconds. */
   update(dt: number): void {
+    this.plumes?.update(dt);
     const ring = this.visual?.ring;
     if (!ring) return;
     const contested = ring.challenger !== 'none';

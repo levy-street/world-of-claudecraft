@@ -169,4 +169,44 @@ describe('hill ring programs on a real WebGL driver', () => {
       expect(programIds(renderer)).toEqual(afterTwin);
     },
   );
+
+  it('draws an idle stealther plume, linking its program only through the gate', async () => {
+    const { renderer, target, scene, camera } = setup();
+    scene.fog = null;
+    const compiled: Promise<unknown>[] = [];
+    const gate = (root: THREE.Object3D) => {
+      renderer.setRenderTarget(target);
+      const linked = renderer.compileAsync(root, camera, scene);
+      renderer.setRenderTarget(null);
+      compiled.push(linked);
+      return linked;
+    };
+    const visuals = new HillRingVisuals(scene, gate, () => 0);
+    // The plume over the circle's centre, seen from a few yards away.
+    camera.position.set(0, 2, 6);
+    camera.lookAt(0, 1.6, 0);
+    camera.updateMatrixWorld();
+    const info = hill({ x: 0, z: 0, plumes: [{ seq: 1, x: 0, z: 0 }] });
+    visuals.sync(info);
+    await Promise.all(compiled);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    scene.getObjectByName('hill-ring')?.removeFromParent();
+    const linked = programIds(renderer);
+    const brightness = () => {
+      const pixel = new Uint16Array(4);
+      renderer.setRenderTarget(target);
+      renderer.render(scene, camera);
+      renderer.readRenderTargetPixels(target, WIDTH / 2, HEIGHT / 2, 1, 1, pixel);
+      renderer.setRenderTarget(null);
+      return pixel[0];
+    };
+    expect(brightness()).toBe(0);
+    visuals.update(0.05);
+    expect(brightness()).toBeGreaterThan(0);
+    expect(programIds(renderer)).toEqual(linked);
+    visuals.sync(hill({ x: 0, z: 0 }));
+    visuals.update(4);
+    scene.getObjectByName('hill-ring')?.removeFromParent();
+    expect(brightness()).toBe(0);
+  });
 });

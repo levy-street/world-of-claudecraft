@@ -280,6 +280,13 @@ ratings.
   realm switch (`ctx.worldPvpDisabled`) drops a standing hill and announces none
   (no standings, no credit). Pinned by `tests/hill.test.ts`,
   `tests/hill_rules.test.ts` and `tests/hill_ranking.test.ts`.
+- `hill_idle.ts` owns the idle rule: who is idle (`hillPlayerIdle`, the later of
+  `lastActiveTick` and `lastChatTick`), the headcount the contest reads
+  (`hillContestCounts`: an idle player is out only while an active rival group
+  stands inside; `hill.insideKeys` stays everyone present, and the payouts, the
+  ranking and the paused clocks read that), and the idle stealther's breath plumes
+  (`updateHillPlumes`, `hillPlumeReadout`; the readout never says whose). Pinned
+  by `tests/hill_idle.test.ts`.
 - `hill_ranking.ts` owns the PURE hold ranking over the per-group records on
   `ActiveHill.holds` (`HillHoldRecord`: seconds held over the whole stand, the
   leader's or lone player's name, the payees): `hillRanking` (longest first,
