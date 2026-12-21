@@ -4189,9 +4189,10 @@ export const DEEDS: Record<string, DeedDef> = {
     renown: 25,
     trigger: { kind: 'manual' },
   },
-  // Endless (src/sim/endless_descent.ts): clear floor 100 of an Endless descent.
-  // Granted from the Endless board record (delves/descent.ts); the same call hands
-  // over the Riftbound Boulder's reins (src/sim/deeds.ts onDescentEndlessDepthForDeeds).
+  // Endless milestones (src/sim/endless_descent.ts): clear floor 25, 50, 75, 100 or
+  // 250 of an Endless descent. Granted from the Endless board record
+  // (delves/descent.ts) through src/sim/deeds.ts onDescentEndlessDepthForDeeds,
+  // which at floor 250 also grants the secret hid_riftbound_boulder below.
   dlv_endless_25: {
     id: 'dlv_endless_25',
     name: 'Into the Deep',
@@ -4222,7 +4223,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dlv_endless_hundred: {
     id: 'dlv_endless_hundred',
     name: 'Riftbound',
-    desc: 'Clear floor 100 of an Endless descent. Reward: the Riftbound Boulder mount and nameplate border. Every descent after: a four-card first Pact offer, and two new Endless Pacts.',
+    desc: 'Clear floor 100 of an Endless descent. Reward: the Riftbound nameplate border. Every descent after: a four-card first Pact offer, and two new Endless Pacts.',
     category: 'delve',
     renown: 50,
     trigger: { kind: 'manual' },
@@ -4236,6 +4237,18 @@ export const DEEDS: Record<string, DeedDef> = {
     renown: 50,
     trigger: { kind: 'manual' },
     reward: { kind: 'title', text: 'the Infinite' },
+  },
+  // Secret: earned beside Beyond the Count at Endless floor 250, and only shown
+  // once earned. The same grant hands over the Riftbound Boulder's reins
+  // (src/sim/deeds.ts onDescentEndlessDepthForDeeds).
+  hid_riftbound_boulder: {
+    id: 'hid_riftbound_boulder',
+    name: 'The Boulder Answers',
+    desc: 'Cleared floor 250 of an Endless descent and claimed the Riftbound Boulder.',
+    category: 'hidden',
+    renown: 0,
+    trigger: { kind: 'manual' },
+    hidden: true,
   },
 };
 

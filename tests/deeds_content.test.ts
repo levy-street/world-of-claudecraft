@@ -157,8 +157,10 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // Omen finish at 10, the Heroic no-Candle finish and the full unlock ladder at 25:
     // +110): 377, 4120.
     // + the Endless floor 100 deed (dlv_endless_hundred, 50): 378, 4170.
-    expect(DEED_ORDER.length).toBe(378);
-    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4170);
+    // + the Endless floor 25, 50, 75 and 250 deeds (5, 10, 25, 50) and the secret
+    // Riftbound Boulder deed (hid_riftbound_boulder, 0): 383, 4260.
+    expect(DEED_ORDER.length).toBe(383);
+    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4260);
   });
 
   it('ships the audited per-category counts', () => {
@@ -195,7 +197,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       dungeon: 63,
       // +8 the roguelike descent (four elites, Resonance, the Omen finish, the
       // Heroic no-Candle finish, the unlock ladder), +1 the Endless floor 100 deed.
-      delve: 22,
+      delve: 26,
       // +4 farming first-harvest chronicles (chr_*_first_harvest).
       chronicle: 53,
       // +4 Reliquary Curator rank bridges and +5 Phase 18 completion ladder
@@ -214,7 +216,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       exploration: 23,
       // +3 Lantern Hall's quartermaster titles (bought for Lantern Seals).
       feat: 16,
-      hidden: 10,
+      hidden: 11,
     });
   });
 
@@ -508,7 +510,12 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'dlv_omen_finish',
       'dlv_heroic_unscathed',
       'dlv_descent_ladder',
+      'dlv_endless_25',
+      'dlv_endless_50',
+      'dlv_endless_75',
       'dlv_endless_hundred',
+      'dlv_endless_250',
+      'hid_riftbound_boulder',
     ]);
     expect(DEEDS.dgn_wildheart_basin.renown).toBe(10);
     expect(DEEDS.dgn_wildheart_basin_heroic.renown).toBe(10);
@@ -1254,7 +1261,12 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
     'dlv_omen_finish',
     'dlv_heroic_unscathed',
     'dlv_descent_ladder',
+    'dlv_endless_25',
+    'dlv_endless_50',
+    'dlv_endless_75',
     'dlv_endless_hundred',
+    'dlv_endless_250',
+    'hid_riftbound_boulder',
   ];
 
   it('the catalog minus the ids appended since the previous mint reproduces the previous digest', () => {
@@ -1498,15 +1510,17 @@ describe('table shape', () => {
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
     // quartermaster's third title, Gourdlight Eve's ten feats.
-    expect(DEED_ORDER[DEED_ORDER.length - 60]).toBe('exp_harbor_to_harbor');
-    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('cmb_balgath_ten');
-    expect(DEED_ORDER[DEED_ORDER.length - 50]).toBe('cmb_point_taken');
-    expect(DEED_ORDER[DEED_ORDER.length - 26]).toBe('dgn_morthen_candlelight');
-    expect(DEED_ORDER[DEED_ORDER.length - 20]).toBe('feat_guild_of_lantern_hall');
-    expect(DEED_ORDER[DEED_ORDER.length - 10]).toBe('feat_gourdlight_eve_complete');
-    // The roguelike descent's eight delve deeds then append, then the Endless floor 100 deed.
-    expect(DEED_ORDER.at(-2)).toBe('dlv_descent_ladder');
-    expect(DEED_ORDER.at(-1)).toBe('dlv_endless_hundred');
+    expect(DEED_ORDER[DEED_ORDER.length - 65]).toBe('exp_harbor_to_harbor');
+    expect(DEED_ORDER[DEED_ORDER.length - 56]).toBe('cmb_balgath_ten');
+    expect(DEED_ORDER[DEED_ORDER.length - 55]).toBe('cmb_point_taken');
+    expect(DEED_ORDER[DEED_ORDER.length - 31]).toBe('dgn_morthen_candlelight');
+    expect(DEED_ORDER[DEED_ORDER.length - 25]).toBe('feat_guild_of_lantern_hall');
+    expect(DEED_ORDER[DEED_ORDER.length - 15]).toBe('feat_gourdlight_eve_complete');
+    // The roguelike descent's eight delve deeds then append, then the Endless
+    // milestones (floors 25, 50, 75, 100, 250) and the secret Riftbound Boulder deed.
+    expect(DEED_ORDER.at(-7)).toBe('dlv_descent_ladder');
+    expect(DEED_ORDER.at(-3)).toBe('dlv_endless_hundred');
+    expect(DEED_ORDER.at(-1)).toBe('hid_riftbound_boulder');
   });
 
   it('every entry key matches its id and its prefix matches its category', () => {

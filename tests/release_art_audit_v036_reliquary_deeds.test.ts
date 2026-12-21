@@ -220,11 +220,17 @@ describe('v0.36 release-audit Reliquary deed art', () => {
       'dlv_omen_finish',
       'dlv_heroic_unscathed',
       'dlv_descent_ladder',
+      'dlv_endless_25',
+      'dlv_endless_50',
+      'dlv_endless_75',
       'dlv_endless_hundred',
+      'dlv_endless_250',
+      'hid_riftbound_boulder',
     ]);
     // 377 with the roguelike descent's eight delve deeds, all pending: still 356 painted.
-    // 378 with the Endless floor 100 deed, also pending.
-    expect(DEED_ORDER).toHaveLength(378);
+    // 378 with the Endless floor 100 deed, also pending. 383 with the floor 25, 50, 75
+    // and 250 deeds and the secret Riftbound Boulder deed, all pending.
+    expect(DEED_ORDER).toHaveLength(383);
     expect(DEED_IMAGE_IDS.size).toBe(356);
     expect(sorted(DEED_IMAGE_IDS)).toEqual(
       sorted(DEED_ORDER.filter((id) => !DEED_ART_PENDING.has(id))),
