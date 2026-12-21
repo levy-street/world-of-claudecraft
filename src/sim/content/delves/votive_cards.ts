@@ -653,11 +653,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_crown_of_cinders',
     name: 'Crown of Cinders',
     description:
-      'Deal 8% more damage for every elite you have killed this descent, counting the ones you killed before you lit it.',
+      'Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it.',
     tier: 'a',
     vow: 'ember',
     effect: {},
-    special: { eliteKillPct: 0.08 },
+    special: { eliteKillPct: 0.05 },
   },
   vot_lantern_strike: {
     id: 'vot_lantern_strike',

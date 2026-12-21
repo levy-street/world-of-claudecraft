@@ -15451,7 +15451,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 8% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",
