@@ -233,11 +233,26 @@ export function createDelveRunPool(): DelveRun[] {
   return pool;
 }
 
+/** Highest deepest-descent floor a save may hold. Endless has no last floor and the Descent
+ * Sigil ladder reads this count past 150, so the bound only stops a tampered row. */
+export const DELVE_DEEPEST_MAX = 1_000_000;
+
 /** Load hardening for the persisted deepest-descent count (a tampered row
- * loads as 0, never NaN or a huge number that would unlock everything). */
+ * loads as 0, never NaN or past DELVE_DEEPEST_MAX). */
 export function sanitizeDelveDeepest(value: unknown): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
-  return Math.max(0, Math.min(64, Math.floor(value)));
+  return Math.max(0, Math.min(DELVE_DEEPEST_MAX, Math.floor(value)));
+}
+
+/** Restore the saved deepest floor on load and stamp the Descent Sigil on the entity. */
+export function restoreDelveDeepest(
+  entities: ReadonlyMap<number, { descentBest?: number }>,
+  meta: { entityId: number },
+  value: unknown,
+): number {
+  const deepest = sanitizeDelveDeepest(value);
+  stampDescentBest(entities.get(meta.entityId), deepest);
+  return deepest;
 }
 
 // ----- geometry / lookup helpers ---------------------------------------------

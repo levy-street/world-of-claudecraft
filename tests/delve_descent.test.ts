@@ -688,7 +688,8 @@ describe('the unlock ladder and persistence', () => {
     expect((sim2 as any).players.get(pid2).delveDeepest).toBe(4);
     expect(sanitizeDelveDeepest(Number.NaN)).toBe(0);
     expect(sanitizeDelveDeepest(-5)).toBe(0);
-    expect(sanitizeDelveDeepest(1e9)).toBe(64);
+    expect(sanitizeDelveDeepest(150)).toBe(150);
+    expect(sanitizeDelveDeepest(1e9)).toBe(1_000_000);
     expect(sanitizeDelveDeepest('3')).toBe(0);
   });
 

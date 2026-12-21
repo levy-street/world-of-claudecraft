@@ -25,14 +25,11 @@ export const NAMEPLATE_HERALDRY_TITLE_BASELINE = 9;
 export const NAMEPLATE_HERALDRY_TITLE_BORDER_DROP = 4;
 export const NAMEPLATE_HERALDRY_NAME_BASELINE_FROM_CENTER = 5;
 
-/** Extra anchor lift for a slug that can paint world heraldry. */
-export function nameplateHeraldryLift(slug: string): number {
-  return borderAccent(slug) ? NAMEPLATE_HERALDRY_EXTRA_LIFT : 0;
-}
-
-/** Extra room a titled nameplate keeps under a deed border for the dropped title. */
-export function nameplateHeraldryTitleDrop(slug: string, title: boolean): number {
-  return title && borderAccent(slug) ? NAMEPLATE_HERALDRY_TITLE_BORDER_DROP : 0;
+/** Extra anchor lift for a slug that can paint world heraldry, plus the room a titled
+ * nameplate keeps under the border for its dropped title. */
+export function nameplateHeraldryLift(slug: string, title = false): number {
+  if (!borderAccent(slug)) return 0;
+  return NAMEPLATE_HERALDRY_EXTRA_LIFT + (title ? NAMEPLATE_HERALDRY_TITLE_BORDER_DROP : 0);
 }
 
 /** The `<guild>` / `<role>` row's step under the name row (taller on the current target's

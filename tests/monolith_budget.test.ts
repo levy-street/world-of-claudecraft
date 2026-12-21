@@ -2088,7 +2088,9 @@ const MONOLITHS: MonolithRow[] = [
     // Later descent commits (delve and rift mode choice, Daily and Endless boards, Votive bans,
     // Rift Descent exit) wired their client sends here; 5304 by wc -l, still under the release/v0.46.0 pin of 5330. Exact count.
     // LOWERED 5304 -> 5297: Rift Descents removed (enterRiftPortal, leaveRift sends).
-    ceiling: 5297,
+    // 5298: the Descent Sigil's deepest floor rides the snapshot flair beside cheaterMark (one
+    // line), still under the release/v0.46.0 pin of 5330. Exact count.
+    ceiling: 5298,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {

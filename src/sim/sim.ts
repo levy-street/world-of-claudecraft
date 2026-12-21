@@ -57,7 +57,6 @@ import {
 import type { TreasureMapProgress } from './content/treasure_maps';
 import * as courierMod from './courier';
 import { votiveCcDurationMult, votiveStampDot } from './delves/votive_effects';
-import { stampDescentBest } from './descent_tier';
 import type { FactionId } from './factions';
 import {
   type PendingDifficultyChange,
@@ -3313,8 +3312,7 @@ export class Sim {
       meta.delveMarks = s.delveMarks ?? 0;
       meta.delveClears = { ...(s.delveClears ?? {}) };
       meta.companionUpgrades = { ...(s.companionUpgrades ?? {}) };
-      meta.delveDeepest = runsMod.sanitizeDelveDeepest(s.delveDeepest);
-      stampDescentBest(this.entities.get(meta.entityId), meta.delveDeepest);
+      meta.delveDeepest = runsMod.restoreDelveDeepest(this.entities, meta, s.delveDeepest);
       loadGatheringSettings(meta, s, this.time);
       // Intentional Gathering PR4: absent/undefined stays absent (no goal); a
       // valid saved goal is restored verbatim; a malformed one loads the

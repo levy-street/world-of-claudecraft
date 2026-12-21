@@ -19,7 +19,6 @@ import {
   type NameplateHeraldryInput,
   nameplateHeraldryInto,
   nameplateHeraldryLift,
-  nameplateHeraldryTitleDrop,
   nameplateSubRowsLift,
 } from './nameplate_heraldry_core';
 import {
@@ -32,13 +31,12 @@ import {
 // surface, where its callers and tests have always read it.
 export { NAMEPLATE_IMAGE_CACHE_LIMIT, NAMEPLATE_IMAGE_RETRY_BASE_FRAMES };
 
+import * as badgeRow from './nameplate_badge_row';
 import { drawNameplateCorpseIcon, type NameplateMarkerTone } from './nameplate_markers';
 import {
   drawNameplateBadge,
   drawNameplateComboPips,
   drawNameplateImage,
-  NAMEPLATE_BADGE_CAPTION_H,
-  NAMEPLATE_BADGE_CAPTION_LIFT,
   type NameplateBadge,
   roundedRect,
 } from './nameplate_paint_primitives';
@@ -55,7 +53,6 @@ import {
 } from './nameplate_target_highlight';
 import {
   AI_STYLE,
-  BADGE_CAPTION_STYLE,
   CAST_STYLE,
   CHEATER_STYLE,
   configureNameplateTextStyle,
@@ -224,7 +221,6 @@ export class NameplateCanvasSurface {
   private readonly aiStyle: TextSpriteStyle = { ...AI_STYLE };
   private readonly cheaterStyle: TextSpriteStyle = { ...CHEATER_STYLE };
   private readonly titleStyle: TextSpriteStyle = { ...TITLE_STYLE };
-  private readonly badgeCaptionStyle: TextSpriteStyle = { ...BADGE_CAPTION_STYLE };
   private readonly guildStyle: TextSpriteStyle = { ...GUILD_STYLE };
   private readonly targetGuildStyle: TextSpriteStyle = { ...TARGET_GUILD_STYLE };
   private readonly markerStyle: TextSpriteStyle = { ...MARKER_STYLE };
@@ -383,10 +379,7 @@ export class NameplateCanvasSurface {
       );
     }
     if (state.title) y -= NAMEPLATE_HERALDRY_TITLE_STEP;
-    y -= nameplateHeraldryTitleDrop(state.border, !!state.title);
     y -= this.heraldryLift(state);
-    // A captioned badge (the Descent Sigil's floor) lifts the name row clear of the bars.
-    y -= this.badgeCaptionLift(state);
 
     const rowHeight = this.drawNameRow(state, screenX, y);
     y -= rowHeight;
@@ -469,10 +462,8 @@ export class NameplateCanvasSurface {
     // Mirrors drawBase's dot row exactly (same core, same count).
     if (state.dots.count > 0) y -= nameplateDotRowHeight(state.dots.count, state.dots.scale);
     y -= nameplateSubRowsLift(!!state.guild, state.currentTarget, !!state.title);
-    y -= nameplateHeraldryTitleDrop(state.border, !!state.title);
     y -= this.heraldryLift(state);
-    y -= this.badgeCaptionLift(state);
-    y -= this.nameRowHeight(state);
+    y -= badgeRow.badgeRowHeight(state.currentTarget, state.badges);
     y -= cooldownRow.nameplateCooldownRowHeight(state.cooldowns);
     y -= NAMEPLATE_MARKER_ROW_HEIGHT;
     if (state.comboPips > 0) y -= 9;
@@ -520,25 +511,12 @@ export class NameplateCanvasSurface {
   };
 
   private heraldryLift(state: NameplateCanvasState): number {
-    return nameplateHeraldryLift(state.border);
-  }
-
-  /** Extra gap under the name row when a badge prints a caption under itself. */
-  private badgeCaptionLift(state: NameplateCanvasState): number {
-    for (const badge of state.badges) if (badge.caption) return NAMEPLATE_BADGE_CAPTION_LIFT;
-    return 0;
-  }
-
-  private nameRowHeight(state: NameplateCanvasState): number {
-    let height = state.currentTarget ? 18 : 16;
-    for (const badge of state.badges) {
-      height = Math.max(height, badge.size + (badge.caption ? NAMEPLATE_BADGE_CAPTION_H : 0));
-    }
-    return height;
+    const lift = nameplateHeraldryLift(state.border, !!state.title);
+    return lift + badgeRow.badgeRowCaptionLift(state.badges);
   }
 
   private drawNameRow(state: NameplateCanvasState, screenX: number, bottomY: number): number {
-    const rowHeight = this.nameRowHeight(state);
+    const rowHeight = badgeRow.badgeRowHeight(state.currentTarget, state.badges);
     const nameStyle = state.currentTarget ? this.targetNameStyle : this.nameStyle;
     this.configureTextStyle(nameStyle, nameplateNameFill(state));
     this.configureTextStyle(this.levelStyle, bountyFill(state.bounty, state.levelColor));
@@ -555,7 +533,7 @@ export class NameplateCanvasSurface {
       ? this.text.measureAdvance(state.cheaterLabel, this.cheaterStyle) + 3
       : 0;
     let badgeWidth = 0;
-    for (const badge of state.badges) badgeWidth += this.badgeSlotWidth(badge) + 3;
+    for (const badge of state.badges) badgeWidth += badgeRow.badgeSlotWidth(badge, this.text) + 3;
     const rowWidth = badgeWidth + cheaterWidth + aiWidth + levelWidth + nameWidth;
     const input = this.heraldryInput;
     input.screenX = screenX;
@@ -569,23 +547,11 @@ export class NameplateCanvasSurface {
     const topY = heraldry.nameRowTop;
     const nameBaseline = heraldry.nameBaseline;
     for (const badge of state.badges) {
-      const slot = this.badgeSlotWidth(badge);
-      const blockH = badge.size + (badge.caption ? NAMEPLATE_BADGE_CAPTION_H : 0);
-      const badgeY = topY + (rowHeight - blockH) / 2;
+      const slot = badgeRow.badgeSlotWidth(badge, this.text);
+      const badgeY = badgeRow.badgeTop(badge, topY, rowHeight);
       this.drawBadge(badge, x + (slot - badge.size) / 2, badgeY);
-      if (badge.caption) {
-        const style = this.configureTextStyle(
-          this.badgeCaptionStyle,
-          badge.captionFill ?? BADGE_CAPTION_STYLE.fill,
-        );
-        this.text.draw(
-          this.ctx,
-          badge.caption,
-          x + slot / 2,
-          badgeY + badge.size + NAMEPLATE_BADGE_CAPTION_H - 1,
-          style,
-        );
-      }
+      const forced = this.forcedColorsActive();
+      badgeRow.drawBadgeCaption(this.ctx, this.text, badge, x + slot / 2, badgeY, forced);
       x += slot + 3;
     }
     // Leftmost text in the row, ahead of the AI chip and the level: a public
@@ -808,12 +774,6 @@ export class NameplateCanvasSurface {
 
   private drawCombo(count: number, centerX: number, y: number): void {
     drawNameplateComboPips(this.ctx, count, centerX, y, this.forcedColorsActive());
-  }
-
-  /** A badge's slot in the row: its own width, or its caption's when wider. */
-  private badgeSlotWidth(badge: NameplateBadge): number {
-    if (!badge.caption) return badge.size;
-    return Math.max(badge.size, this.text.measureAdvance(badge.caption, this.badgeCaptionStyle));
   }
 
   private drawBadge(badge: NameplateBadge, x: number, y: number): void {

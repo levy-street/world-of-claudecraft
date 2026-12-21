@@ -4,6 +4,7 @@
 // floor keep their strength; the floors planned after it shift to follow the new
 // number. Needs an Endless floor first.
 
+import { DELVE_DEEPEST_MAX } from '../delves/runs';
 import { stampDescentBest } from '../descent_tier';
 import { setAbyssalPressure } from '../endless_descent';
 import type { SimContext } from '../sim_context';
@@ -48,7 +49,7 @@ function handleDescentBestDev(ctx: SimContext, raw: string, pid: number): boolea
     ctx.emit({ type: 'log', text: '[dev] Usage: /dev descentbest <floor> (0 clears it).', pid });
     return true;
   }
-  meta.delveDeepest = Math.min(1_000_000, Number(m[1]));
+  meta.delveDeepest = Math.min(DELVE_DEEPEST_MAX, Number(m[1]));
   stampDescentBest(ctx.entities.get(pid), meta.delveDeepest);
   ctx.emit({ type: 'log', text: `[dev] Deepest descent floor set to ${meta.delveDeepest}.`, pid });
   return true;
