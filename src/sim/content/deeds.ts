@@ -4228,6 +4228,15 @@ export const DEEDS: Record<string, DeedDef> = {
     trigger: { kind: 'manual' },
     reward: { kind: 'border', slug: 'riftbound' },
   },
+  dlv_endless_250: {
+    id: 'dlv_endless_250',
+    name: 'Beyond the Count',
+    desc: 'Clear floor 250 of an Endless descent. Reward: the title the Infinite.',
+    category: 'delve',
+    renown: 50,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'the Infinite' },
+  },
 };
 
 for (const def of Object.values(DEEDS)) {

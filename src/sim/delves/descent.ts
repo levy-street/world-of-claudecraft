@@ -140,7 +140,9 @@ export function stageDelveFloors(run: DelveRun, moduleIds: readonly string[]): v
 export function delveUnlocksForMeta(meta: PlayerMeta): DescentUnlockId[] {
   const out = ladderUnlocksForMeta(meta);
   // The Endless milestones ride on their deeds.
-  for (const m of ENDLESS_MILESTONES) if (meta.deedsEarned?.has(m.deedId)) out.push(m.unlock);
+  for (const m of ENDLESS_MILESTONES) {
+    if (m.unlock && meta.deedsEarned?.has(m.deedId)) out.push(m.unlock);
+  }
   return out;
 }
 

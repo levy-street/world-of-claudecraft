@@ -6627,6 +6627,14 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "renown": 50,
     "feat": false,
     "rewardBorder": true
+  },
+  {
+    "id": "dlv_endless_250",
+    "name": "Beyond the Count",
+    "category": "delve",
+    "renown": 50,
+    "feat": false,
+    "rewardTitle": "the Infinite"
   }
 ];
 

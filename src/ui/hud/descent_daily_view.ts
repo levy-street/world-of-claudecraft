@@ -148,7 +148,7 @@ export function endlessBoardLoader(
 }
 
 /** The all-time Endless board block: top runs by last floor completed. */
-/** The Endless milestone a depth has passed (25, 50, 75, 100), for the board's
+/** The Endless milestone a depth has passed (25, 50, 75, 100, 250), for the board's
  *  badge; 0 below the first. */
 export function endlessBadgeDepth(depth: number): number {
   let at = 0;

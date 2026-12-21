@@ -2218,7 +2218,7 @@ export function onDescentEndlessDepthForDeeds(
   depth: number,
 ): void {
   for (const m of ENDLESS_MILESTONES) {
-    if (depth >= m.depth && m.depth < ENDLESS_BOULDER_DEPTH) grantDeed(ctx, meta, m.deedId);
+    if (depth >= m.depth && m.depth !== ENDLESS_BOULDER_DEPTH) grantDeed(ctx, meta, m.deedId);
   }
   if (depth < ENDLESS_BOULDER_DEPTH) return;
   if (!grantDeed(ctx, meta, 'dlv_endless_hundred')) return;

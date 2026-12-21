@@ -8,17 +8,18 @@ import type { DelveFloorKind, DescentRank } from '../../types';
 import type { DescentUnlockId } from './votive_cards';
 
 /** Endless milestones, by board depth (the descent's own floors count). Each one
- *  is a deed (Renown, and a title or the Riftbound border), a perk on every later
- *  descent, and two Endless-only Pacts that join the pool. */
+ *  is a deed (Renown, and a title or the Riftbound border); the first four also add
+ *  a perk on every later descent and two Endless-only Pacts that join the pool. */
 export const ENDLESS_MILESTONES: readonly {
   depth: number;
   deedId: string;
-  unlock: DescentUnlockId;
+  unlock?: DescentUnlockId;
 }[] = [
   { depth: 25, deedId: 'dlv_endless_25', unlock: 'deep_25' },
   { depth: 50, deedId: 'dlv_endless_50', unlock: 'deep_50' },
   { depth: 75, deedId: 'dlv_endless_75', unlock: 'deep_75' },
   { depth: 100, deedId: 'dlv_endless_hundred', unlock: 'deep_100' },
+  { depth: 250, deedId: 'dlv_endless_250' },
 ];
 
 /** The ranks a descent can be opened at, easiest first. */
