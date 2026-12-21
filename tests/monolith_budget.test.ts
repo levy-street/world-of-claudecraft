@@ -556,7 +556,9 @@ const MONOLITHS: MonolithRow[] = [
     // Exact combined count; the three seasonal wiring lines are preserved.
     // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve event router
     // (src/ui/hud/delve/delve_event_router.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
-    ceiling: 17642,
+    // Later descent commits (rift mode choice, Endless, tracker Votives, exit prompt, Votive
+    // reveal and bans) wired their HUD hooks here; 17674 by wc -l, still under the release/v0.46.0 pin of 17736. Exact count.
+    ceiling: 17674,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1322,7 +1324,11 @@ const MONOLITHS: MonolithRow[] = [
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
     // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve run-pool factory
     // (src/sim/delves/runs.ts createDelveRunPool) and wired its own descent hooks; wc -l on the merged tree, exact count.
-    ceiling: 11407,
+    // RAISED 11410 -> 11468 (+58 over the release/v0.46.0 pin), justified in the PR body: the
+    // descent adds eleven World API commands (delve mode entry, Votive pick, reroll, ban, shrine,
+    // Endless accept, Rift Descent entry, exit and rest shrine, the Daily and Endless boards) whose thin delegates must live on
+    // Sim, plus the Votive aura hooks. The logic itself sits in delves/ and rift/. wc -l, exact count.
+    ceiling: 11468,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {
@@ -1867,7 +1873,9 @@ const MONOLITHS: MonolithRow[] = [
     // Exact combined count; the three seasonal wiring lines are preserved.
     // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve command family
     // (server/delve_commands.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
-    ceiling: 9638,
+    // Later descent commits (rift mode choice, Daily and Endless boards, Who labels, Votive bans,
+    // Rift Descent exit) wired their server hooks here; 9672 by wc -l, still under the release/v0.46.0 pin of 9696. Exact count.
+    ceiling: 9672,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {
@@ -2071,7 +2079,9 @@ const MONOLITHS: MonolithRow[] = [
     // tavern's resting getter and sitOnSeat send. wc -l. Exact count.
     // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the lockpick mirror
     // (src/net/delve_mirror.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
-    ceiling: 5287,
+    // Later descent commits (delve and rift mode choice, Daily and Endless boards, Votive bans,
+    // Rift Descent exit) wired their client sends here; 5304 by wc -l, still under the release/v0.46.0 pin of 5330. Exact count.
+    ceiling: 5304,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {
