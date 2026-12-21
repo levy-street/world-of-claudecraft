@@ -9840,7 +9840,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.riftEntry.dailySummary': 'Сегодняшний спуск в разлом на общем для всех игроков этого ранга зерне. Только в одиночку. Рейтинг по глубине, затем по времени; засчитывается лучший забег дня.',
   'hudChrome.descentDaily.delveTitle': 'Ежедневный спуск',
   'hudChrome.descentDaily.summary': 'Сегодняшнее зерно одно для всех игроков. Только в одиночку. Рейтинг по глубине, затем по времени; засчитывается лучший забег дня.',
-  'hudChrome.descentDaily.boardTitle': 'Рейтинг дня',
+  'hudChrome.descentDaily.boardTitle': 'Рейтинг спуска',
   'hudChrome.descentDaily.loading': 'Загрузка рейтинга...',
   'hudChrome.descentDaily.empty': 'Сегодня забегов ещё нет. Будьте первым.',
   'hudChrome.descentDaily.cleared': 'Пройдено за {time}',

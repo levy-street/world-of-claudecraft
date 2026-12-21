@@ -9339,7 +9339,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.delveTitle': '每日下探',
   'hudChrome.descentDaily.summary':
     '今日種子所有玩家相同。僅限單人。按深度排名，其次按時間，計入當天最佳成績。',
-  'hudChrome.descentDaily.boardTitle': '今日排行',
+  'hudChrome.descentDaily.boardTitle': '下探排行榜',
   'hudChrome.descentDaily.loading': '正在讀取排行...',
   'hudChrome.descentDaily.empty': '今天還沒有紀錄。來當第一個吧。',
   'hudChrome.descentDaily.cleared': '{time} 通關',

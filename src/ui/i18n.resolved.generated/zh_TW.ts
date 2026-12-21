@@ -2325,7 +2325,7 @@ export const zh_TW: EnTranslations = {
     "descentDaily": {
       "delveTitle": "每日下探",
       "summary": "今日種子所有玩家相同。僅限單人。按深度排名，其次按時間，計入當天最佳成績。",
-      "boardTitle": "今日排行",
+      "boardTitle": "下探排行榜",
       "loading": "正在讀取排行...",
       "empty": "今天還沒有紀錄。來當第一個吧。",
       "cleared": "{time} 通關",

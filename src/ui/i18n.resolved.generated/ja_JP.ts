@@ -2325,7 +2325,7 @@ export const ja_JP: EnTranslations = {
     "descentDaily": {
       "delveTitle": "デイリー降下",
       "summary": "今日のシードは全プレイヤー共通。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。",
-      "boardTitle": "今日のランキング",
+      "boardTitle": "降下ランキング",
       "loading": "ランキングを読み込み中...",
       "empty": "今日の記録はまだない。最初の挑戦者になろう。",
       "cleared": "{time}で踏破",

@@ -2229,7 +2229,7 @@ export const hudChromeStrings = {
     delveTitle: 'Daily Descent',
     summary:
       "Today's seed, the same for every player. Solo only. Ranked by depth, then time, and your best run of the day counts.",
-    boardTitle: "Today's board",
+    boardTitle: 'Descent Leaderboard',
     loading: 'Reading the board...',
     empty: 'No runs yet today. Be the first.',
     // {time} is a run clock (m:ss or h:mm:ss).

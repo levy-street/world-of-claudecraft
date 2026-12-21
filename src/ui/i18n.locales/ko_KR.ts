@@ -7974,7 +7974,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.delveTitle': '일일 하강',
   'hudChrome.descentDaily.summary':
     '오늘의 시드는 모든 플레이어가 같습니다. 솔로 전용. 도달한 깊이, 그다음 시간으로 순위가 정해지며 그날의 최고 기록이 남습니다.',
-  'hudChrome.descentDaily.boardTitle': '오늘의 순위표',
+  'hudChrome.descentDaily.boardTitle': '하강 순위표',
   'hudChrome.descentDaily.loading': '순위표를 불러오는 중...',
   'hudChrome.descentDaily.empty': '오늘은 아직 기록이 없습니다. 첫 번째가 되어 보세요.',
   'hudChrome.descentDaily.cleared': '{time}에 완주',

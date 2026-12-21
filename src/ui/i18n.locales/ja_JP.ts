@@ -8017,7 +8017,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.delveTitle': 'デイリー降下',
   'hudChrome.descentDaily.summary':
     '今日のシードは全プレイヤー共通。ソロ専用。到達した深さ、次に時間で順位が決まり、その日の最高記録が残る。',
-  'hudChrome.descentDaily.boardTitle': '今日のランキング',
+  'hudChrome.descentDaily.boardTitle': '降下ランキング',
   'hudChrome.descentDaily.loading': 'ランキングを読み込み中...',
   'hudChrome.descentDaily.empty': '今日の記録はまだない。最初の挑戦者になろう。',
   'hudChrome.descentDaily.cleared': '{time}で踏破',
