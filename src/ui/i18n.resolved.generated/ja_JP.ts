@@ -15239,10 +15239,14 @@ export const ja_JP: EnTranslations = {
         "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
         "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
         "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
+        "dotEchoSure": "継続ダメージの全ティックがダメージの{a}で再び命中する",
+        "dotEchoPast": "継続ダメージの全ティックがダメージの{a}で再び命中し、{v}の確率で代わりに{b}になる",
         "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
         "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
         "drift": "{v} cast-while-moving charges",
         "echoChance": "{v} chance for a hit to echo for half its damage",
+        "echoSure": "すべての命中がダメージの{a}で残響する",
+        "echoPast": "すべての命中がダメージの{a}で残響し、{v}の確率で代わりに{b}になる",
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
@@ -15494,7 +15498,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_everburning_pitch": {
           "name": "Everburning Pitch",
-          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage."
+          "desc": "継続ダメージ効果のダメージが50%増加し、各ティックは20%の確率でそのダメージの50%で再び命中する。100%を超えた確率は追撃をさらに1回加える。"
         },
         "vot_quickmatch": {
           "name": "Quickmatch",
@@ -15586,7 +15590,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_echo_flame": {
           "name": "Fiz Echo",
-          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage."
+          "desc": "継続ダメージ、範囲ダメージ、ペットを含むあらゆるダメージが、50%の確率でそのダメージの50%で再び命中する。100%を超えた確率は残響をさらに1回加える。"
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",

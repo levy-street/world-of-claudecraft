@@ -25942,6 +25942,16 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.luckTip':
     '계약 카드의 등급은 행운으로 정해지며, 행운이 높을수록 A등급과 S등급 카드가 많아집니다. 완료한 층도 도움이 됩니다. 행운은 장비가 더 자주, 더 자주 파란색으로 나오게 하며 일부 계약도 함께 강해집니다. 하강마다 1에서 시작하고 최대 20입니다. 현재 카드마다: {odds}.',
   'delveUi.descent.stat.trailPct': '4미터 안의 적이 매초 전투력 또는 지능의 {v}만큼 불탑니다',
+  'delveUi.descent.votive.vot_echo_flame.desc':
+    '지속 피해, 광역 피해, 소환수를 포함해 주는 모든 피해가 50% 확률로 피해의 50%만큼 다시 적중합니다. 100%를 넘는 확률은 메아리를 한 번 더 더합니다.',
+  'delveUi.descent.votive.vot_everburning_pitch.desc':
+    '지속 피해 효과의 피해가 50% 증가하고, 매 주기마다 20% 확률로 피해의 50%만큼 다시 적중합니다. 100%를 넘는 확률은 타격을 한 번 더 더합니다.',
+  'delveUi.descent.stat.echoSure': '모든 적중이 피해의 {a}만큼 메아리칩니다',
+  'delveUi.descent.stat.echoPast':
+    '모든 적중이 피해의 {a}만큼 메아리치며, {v} 확률로 대신 {b}만큼 메아리칩니다',
+  'delveUi.descent.stat.dotEchoSure': '지속 피해가 매 주기마다 피해의 {a}만큼 다시 적중합니다',
+  'delveUi.descent.stat.dotEchoPast':
+    '지속 피해가 매 주기마다 피해의 {a}만큼 다시 적중하며, {v} 확률로 대신 {b}만큼 적중합니다',
   'delveUi.descent.votive.vot_blazing_path.desc':
     '이동 속도가 10% 증가합니다. 지나간 자리에 항상 불길을 남깁니다. 전투 여부와 관계없이 매초 4미터 안의 적을 태워 전투력 또는 지능의 10%만큼 피해를 줍니다.',
   'delveUi.descent.unlock.first_light.desc':

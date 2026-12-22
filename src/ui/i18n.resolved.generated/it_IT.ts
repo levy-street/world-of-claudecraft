@@ -15239,10 +15239,14 @@ export const it_IT: EnTranslations = {
         "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
         "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
         "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
+        "dotEchoSure": "Every damage over time tick strikes again for {a} of its damage",
+        "dotEchoPast": "Every damage over time tick strikes again for {a} of its damage, with a {v} chance for {b} instead",
         "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
         "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
         "drift": "{v} cast-while-moving charges",
         "echoChance": "{v} chance for a hit to echo for half its damage",
+        "echoSure": "Every hit echoes for {a} of its damage",
+        "echoPast": "Every hit echoes for {a} of its damage, with a {v} chance for {b} instead",
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
@@ -15494,7 +15498,7 @@ export const it_IT: EnTranslations = {
         },
         "vot_everburning_pitch": {
           "name": "Everburning Pitch",
-          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage."
+          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage. Chance past 100% adds another strike."
         },
         "vot_quickmatch": {
           "name": "Quickmatch",
@@ -15586,7 +15590,7 @@ export const it_IT: EnTranslations = {
         },
         "vot_echo_flame": {
           "name": "Fiz Echo",
-          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage."
+          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage. Chance past 100% adds another echo."
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",

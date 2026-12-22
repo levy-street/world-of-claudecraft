@@ -11,7 +11,7 @@ import {
 import type { DelveVotiveSpecial } from '../../../sim/content/delves/votives';
 import { DELVE_VOTIVES } from '../../../sim/content/delves/votives';
 import { VOTIVE_RARITY } from '../../../sim/delves/votive_core';
-import { VOTIVE_FX } from '../../../sim/delves/votive_effects';
+import { echoCount, VOTIVE_FX } from '../../../sim/delves/votive_effects';
 import type { DelveVow } from '../../../sim/types';
 import { formatNumber, type TranslationKey, t, tOptional } from '../../i18n';
 
@@ -92,6 +92,15 @@ function summed(perCopy: number, copies: number, mult: boolean): number {
   return mult ? 1 - (1 - perCopy) ** copies : perCopy * copies;
 }
 
+/** An echo chance: plain below 100%, then the sure share and the odds of the next echo. */
+function echoLine(key: string, prefix: 'echo' | 'dotEcho', v: number, share: number) {
+  const sure = echoCount(v, 1);
+  if (sure === 0) return line(key, v);
+  const rest = v - sure;
+  if (rest < 0.001) return line(`${prefix}Sure`, v, { a: pct(sure * share) });
+  return line(`${prefix}Past`, rest, { a: pct(sure * share), b: pct((sure + 1) * share) });
+}
+
 /**
  * One special key's live value and extra placeholders, given its summed
  * per-copy value `v` and the copy count. Null when the key shows no line.
@@ -144,6 +153,10 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
       return line(key, Math.floor(s.stride * 100 * v + 1e-9), {
         n: pct(s.stride),
       });
+    case 'echoChance':
+      return echoLine(key, 'echo', v, VOTIVE_FX.echoFraction);
+    case 'dotEchoChance':
+      return echoLine(key, 'dotEcho', v, VOTIVE_FX.dotEchoFraction);
     case 'killStackPct':
       return line(key, v * 5);
     case 'lantern':

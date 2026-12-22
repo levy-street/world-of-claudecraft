@@ -24606,6 +24606,15 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.luckTip':
     '每张契约卡的等级都由你的幸运决定，幸运越高，A级和S级卡牌越多。通过的层数也有帮助。幸运还会让装备掉落得更频繁、更常为蓝色品质，部分契约也会随之增强。每次下探从1开始，最高为20。当前每张卡牌：{odds}。',
   'delveUi.descent.stat.trailPct': '4码内的敌人每秒受到相当于你攻击强度或智力{v}的灼烧伤害',
+  'delveUi.descent.votive.vot_echo_flame.desc':
+    '你造成的任何伤害（包括持续伤害、范围伤害和宠物伤害）有50%的几率再次命中，造成50%的伤害。超过100%的几率会增加一次额外回响。',
+  'delveUi.descent.votive.vot_everburning_pitch.desc':
+    '你的持续伤害效果造成的伤害提高50%，每次跳动有20%的几率再次命中，造成其50%的伤害。超过100%的几率会增加一次额外命中。',
+  'delveUi.descent.stat.echoSure': '每次命中都会回响，造成其伤害的{a}',
+  'delveUi.descent.stat.echoPast': '每次命中都会回响，造成其伤害的{a}，并有{v}的几率改为{b}',
+  'delveUi.descent.stat.dotEchoSure': '每次持续伤害跳动都会再次命中，造成其伤害的{a}',
+  'delveUi.descent.stat.dotEchoPast':
+    '每次持续伤害跳动都会再次命中，造成其伤害的{a}，并有{v}的几率改为{b}',
   'delveUi.descent.votive.vot_blazing_path.desc':
     '移动速度提高10%。你所到之处都会留下火焰轨迹。无论是否处于战斗中，它每秒灼烧4码内的敌人，造成相当于你攻击强度或智力10%的伤害。',
   'delveUi.descent.unlock.first_light.desc':

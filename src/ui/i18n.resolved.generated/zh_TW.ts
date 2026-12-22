@@ -15239,10 +15239,14 @@ export const zh_TW: EnTranslations = {
         "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
         "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
         "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
+        "dotEchoSure": "每次持續傷害跳動都會再次命中，造成其傷害的{a}",
+        "dotEchoPast": "每次持續傷害跳動都會再次命中，造成其傷害的{a}，並有{v}的機率改為{b}",
         "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
         "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
         "drift": "{v} cast-while-moving charges",
         "echoChance": "{v} chance for a hit to echo for half its damage",
+        "echoSure": "每次命中都會迴響，造成其傷害的{a}",
+        "echoPast": "每次命中都會迴響，造成其傷害的{a}，並有{v}的機率改為{b}",
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
@@ -15494,7 +15498,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_everburning_pitch": {
           "name": "Everburning Pitch",
-          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage."
+          "desc": "你的持續傷害效果造成的傷害提高50%，每次跳動有20%的機率再次命中，造成其50%的傷害。超過100%的機率會增加一次額外命中。"
         },
         "vot_quickmatch": {
           "name": "Quickmatch",
@@ -15586,7 +15590,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_echo_flame": {
           "name": "Fiz Echo",
-          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage."
+          "desc": "你造成的任何傷害（包括持續傷害、範圍傷害和寵物傷害）有50%的機率再次命中，造成50%的傷害。超過100%的機率會增加一次額外迴響。"
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DELVES } from '../src/sim/data';
-import { BLAZING_PATH_AURA, clearVotiveAuras } from '../src/sim/delves/votive_effects';
+import { BLAZING_PATH_AURA, clearVotiveAuras, echoCount } from '../src/sim/delves/votive_effects';
 import { Sim } from '../src/sim/sim';
 import type { Entity, SimEvent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
@@ -72,6 +72,31 @@ describe('Blazing Path', () => {
     const plain = onFightFloor(['vot_whetted_wick'], 50).sim;
     for (let i = 0; i < 25; i++) plain.tick();
     expect(plain.player.auras.some((a) => a.id === BLAZING_PATH_AURA)).toBe(false);
+  });
+});
+
+describe('echo Pacts past 100%', () => {
+  it('turn every full 100% into a sure echo and roll the rest', () => {
+    expect([echoCount(0.5, 0.49), echoCount(0.5, 0.5)]).toEqual([1, 0]);
+    expect([echoCount(1, 0), echoCount(1, 0.99)]).toEqual([1, 1]);
+    expect([echoCount(1.5, 0.49), echoCount(1.5, 0.5)]).toEqual([2, 1]);
+    expect(echoCount(0.2 * 5, 0.99)).toBe(1);
+  });
+
+  it('deal the third Fiz Echo copy', () => {
+    const { sim, mob } = onFightFloor(['vot_echo_flame', 'vot_echo_flame', 'vot_echo_flame'], 20);
+    mob.maxHp = mob.hp = 1e6;
+    const dealt: number[] = [];
+    for (let i = 0; i < 200; i++) {
+      sim.ctx.dealDamage(sim.player, mob, 100, false, 'fire', 'Fireball', 'hit', true);
+      const events = sim.drainEvents().filter((e) => e.type === 'damage' && e.targetId === mob.id);
+      const hit = events.find((e) => e.type === 'damage' && !e.votive);
+      const echo = events.find((e) => e.type === 'damage' && e.votive === 'vot_echo_flame');
+      if (hit?.type !== 'damage' || echo?.type !== 'damage') throw new Error('no echo');
+      dealt.push(Math.round((echo.amount / hit.amount) * 2));
+    }
+    expect([...new Set(dealt)].sort()).toEqual([1, 2]);
+    expect(dealt.filter((n) => n === 2).length / dealt.length).toBeCloseTo(0.5, 0);
   });
 });
 

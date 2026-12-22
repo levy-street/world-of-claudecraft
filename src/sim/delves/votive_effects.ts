@@ -145,6 +145,14 @@ export function descentProcRoll(b: DelveBoonState, pid: number): number {
   ).next();
 }
 
+/** How many times a hit strikes again at this chance, copies summed: every full 100%
+ *  is a sure echo and the rest rolls for one more (150% = one, half the time two).
+ *  One roll per hit whatever the chance, so the stream never depends on the copies. */
+export function echoCount(chance: number, roll: number): number {
+  const sure = Math.floor(chance + 1e-9);
+  return sure + (roll < chance - sure ? 1 : 0);
+}
+
 function restorePct(e: Entity, pct: number): void {
   if (pct <= 0 || e.dead) return;
   e.hp = Math.min(e.maxHp, e.hp + Math.round(e.maxHp * pct));
@@ -468,16 +476,16 @@ export function onVotiveHitDealt(
   if (info.direct && !fx.hitEnemies.includes(target.id)) fx.hitEnemies.push(target.id);
   // Fiz Echo answers ALL of the player's damage: direct, area, damage over time and
   // their pet's. The echo is Votive damage itself, so it never echoes again (guard above).
-  if (
-    sp.echoChance &&
-    player.kind === 'player' &&
-    !target.dead &&
-    descentProcRoll(b, player.id) < Math.min(1, sp.echoChance)
-  ) {
+  // Several echoes land as one hit, so a deep stack does not flood the screen.
+  const echoes =
+    sp.echoChance && player.kind === 'player' && !target.dead
+      ? echoCount(sp.echoChance, descentProcRoll(b, player.id))
+      : 0;
+  if (echoes > 0) {
     ctx.dealDamage(
       player,
       target,
-      Math.round(dealt * VOTIVE_FX.echoFraction),
+      Math.round(dealt * VOTIVE_FX.echoFraction * echoes),
       false,
       info.school,
       'Fiz Echo',
@@ -491,19 +499,16 @@ export function onVotiveHitDealt(
     );
   }
   // Everburning Pitch: a damage over time tick may strike again.
-  if (
-    sp.dotEchoChance &&
-    player.kind === 'player' &&
-    !info.direct &&
-    !info.aoe &&
-    !target.dead &&
-    descentProcRoll(b, player.id) < Math.min(1, sp.dotEchoChance)
-  ) {
+  const tickEchoes =
+    sp.dotEchoChance && player.kind === 'player' && !info.direct && !info.aoe && !target.dead
+      ? echoCount(sp.dotEchoChance, descentProcRoll(b, player.id))
+      : 0;
+  if (tickEchoes > 0) {
     votiveStrike(
       ctx,
       player,
       target,
-      dealt * VOTIVE_FX.dotEchoFraction,
+      dealt * VOTIVE_FX.dotEchoFraction * tickEchoes,
       info.school,
       'Everburning Pitch',
       'votive_everburning_pitch',

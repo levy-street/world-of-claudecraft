@@ -415,7 +415,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_everburning_pitch',
     name: 'Everburning Pitch',
     description:
-      'Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage.',
+      'Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage. Chance past 100% adds another strike.',
     tier: 's',
     vow: 'ember',
     classes: DOT,
@@ -633,7 +633,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_echo_flame',
     name: 'Fiz Echo',
     description:
-      'Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage.',
+      'Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage. Chance past 100% adds another echo.',
     tier: 's',
     vow: 'ember',
     effect: {},

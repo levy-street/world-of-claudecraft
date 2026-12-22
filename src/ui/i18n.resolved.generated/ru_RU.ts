@@ -15239,10 +15239,14 @@ export const ru_RU: EnTranslations = {
         "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
         "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
         "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
+        "dotEchoSure": "Каждый тик периодического урона срабатывает повторно на {a} урона",
+        "dotEchoPast": "Каждый тик периодического урона срабатывает повторно на {a} урона, а с вероятностью {v} вместо этого на {b}",
         "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
         "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
         "drift": "{v} cast-while-moving charges",
         "echoChance": "{v} chance for a hit to echo for half its damage",
+        "echoSure": "Каждый удар отдаётся эхом на {a} урона",
+        "echoPast": "Каждый удар отдаётся эхом на {a} урона, а с вероятностью {v} вместо этого на {b}",
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
@@ -15494,7 +15498,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_everburning_pitch": {
           "name": "Everburning Pitch",
-          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage."
+          "desc": "Ваши эффекты периодического урона наносят на 50% больше урона, а каждый тик с вероятностью 20% срабатывает повторно на 50% урона. Вероятность сверх 100% добавляет ещё один удар."
         },
         "vot_quickmatch": {
           "name": "Quickmatch",
@@ -15586,7 +15590,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_echo_flame": {
           "name": "Fiz Echo",
-          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage."
+          "desc": "Любой ваш урон, включая периодический, урон по области и урон питомца, с вероятностью 50% наносится повторно в размере 50%. Вероятность сверх 100% добавляет ещё одно эхо."
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",

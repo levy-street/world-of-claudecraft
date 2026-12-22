@@ -15239,10 +15239,14 @@ export const ko_KR: EnTranslations = {
         "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
         "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
         "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
+        "dotEchoSure": "지속 피해가 매 주기마다 피해의 {a}만큼 다시 적중합니다",
+        "dotEchoPast": "지속 피해가 매 주기마다 피해의 {a}만큼 다시 적중하며, {v} 확률로 대신 {b}만큼 적중합니다",
         "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
         "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
         "drift": "{v} cast-while-moving charges",
         "echoChance": "{v} chance for a hit to echo for half its damage",
+        "echoSure": "모든 적중이 피해의 {a}만큼 메아리칩니다",
+        "echoPast": "모든 적중이 피해의 {a}만큼 메아리치며, {v} 확률로 대신 {b}만큼 메아리칩니다",
         "eliteBanePct": "{v} more damage to elites and bosses",
         "eliteKillPct": "{v} more damage ({n} elites killed)",
         "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
@@ -15494,7 +15498,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_everburning_pitch": {
           "name": "Everburning Pitch",
-          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage."
+          "desc": "지속 피해 효과의 피해가 50% 증가하고, 매 주기마다 20% 확률로 피해의 50%만큼 다시 적중합니다. 100%를 넘는 확률은 타격을 한 번 더 더합니다."
         },
         "vot_quickmatch": {
           "name": "Quickmatch",
@@ -15586,7 +15590,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_echo_flame": {
           "name": "Fiz Echo",
-          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage."
+          "desc": "지속 피해, 광역 피해, 소환수를 포함해 주는 모든 피해가 50% 확률로 피해의 50%만큼 다시 적중합니다. 100%를 넘는 확률은 메아리를 한 번 더 더합니다."
         },
         "vot_blood_and_wax": {
           "name": "Blood and Wax",
