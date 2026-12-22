@@ -13884,8 +13884,8 @@ export interface DelveBoonState {
   extraBans?: number;
   /** Cards the run's first offer shows (Riftbound); absent: the usual count. */
   firstOfferCards?: number;
-  /** Abyssal Pressure (endless_descent.ts): the share of Votive healing and leech
-   * taken away on the current endless floor. */
+  /** Abyssal Pressure (endless_descent.ts): the share of Votive healing, leech and
+   * shields taken away on the current endless floor. */
   pressureCut?: number;
   /** Luck gained during the run (Coin Toss, Wishing Well, Fate's Ledger), on top
    * of the base 1 and the held cards (votive_core.ts descentLuck). */

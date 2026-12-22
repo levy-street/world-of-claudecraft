@@ -2,10 +2,10 @@
 // harder than the last, and every fifth one adds a stack of Abyssal Pressure.
 //
 // Scaling, endless floor n (n = 1 is the first floor past the finale):
-//   enemy health x 1.08^n, enemy damage x 1.04^n (compounding),
+//   enemy health x 1.08^n, enemy damage x 1.05^n (compounding),
 //   +1 enemy level every 3 endless floors.
 // Abyssal Pressure: one stack every 5 endless floors. Each stack: +10% enemy
-// damage, and Votive healing and leech cut by 10% (capped at 50%).
+// damage, and Votive healing, leech and shields cut by 10% (capped at 50%).
 //
 // The Endless board is all-time, one row per character per board (a delve and
 // rank), ranked only by the last floor completed: the descent's
@@ -23,7 +23,7 @@ import type { DelveBoonState, DescentRank, Entity } from './types';
 
 export const ENDLESS_TUNING = {
   healthPerFloor: 0.08,
-  damagePerFloor: 0.04,
+  damagePerFloor: 0.05,
   levelEvery: 3,
   pressureEvery: 5,
   pressureDamagePerStack: 0.1,
@@ -67,7 +67,7 @@ export function abyssalPressureStacks(endlessFloor: number): number {
   return Math.floor(Math.max(0, endlessFloor) / ENDLESS_TUNING.pressureEvery);
 }
 
-/** The share of Votive healing and leech Abyssal Pressure takes away. */
+/** The share of Votive healing, leech and shields Abyssal Pressure takes away. */
 export function abyssalPressureHealCut(endlessFloor: number): number {
   return Math.min(
     ENDLESS_TUNING.pressureHealCutMax,
@@ -110,7 +110,7 @@ export function setAbyssalPressure(
   }
 }
 
-/** A Votive heal or leech after Abyssal Pressure. */
+/** A Votive heal, leech or shield after Abyssal Pressure. */
 export function pressuredHeal(b: DelveBoonState | null | undefined, pct: number): number {
   return pct * (1 - (b?.pressureCut ?? 0));
 }

@@ -8132,6 +8132,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.boardTitle': 'エンドレスランキング（歴代）',
   'hudChrome.endless.empty': 'ここでエンドレスに挑んだ者はまだいない。',
   'hudChrome.endless.floor': 'フロア{depth}',
+  'hudChrome.endless.pressureTip':
+    'エンドレスの{every}階層ごとに1つ重なる。1つごとに敵の与ダメージが{dmg}%増え、契約による回復、吸収、シールドが{cut}%減る（最大{max}%）。現在：敵の与ダメージ{nowDmg}%増、契約の回復とシールド{nowCut}%減。',
   'hudChrome.endless.trackerPressure': '深淵の圧力：{stacks}',
   'entities.items.morthens_cryptforged_hauberk.name': 'モルセンの墓鋳ホーバーク',
   'entities.items.shadowpulse_handwraps.name': 'シャドウパルスの手巻き',

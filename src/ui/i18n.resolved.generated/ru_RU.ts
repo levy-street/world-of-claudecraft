@@ -2301,7 +2301,7 @@ export const ru_RU: EnTranslations = {
       "floor": "Этаж {depth}",
       "trackerPressure": "Давление бездны: {stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
+      "pressureTip": "Каждые {every} бесконечных ярусов добавляют заряд. Каждый заряд увеличивает урон врагов на {dmg}% и ослабляет исцеление, вампиризм и щиты от Сделок на {cut}%, но не более чем на {max}%. Сейчас: урон врагов выше на {nowDmg}%, исцеление и щиты от Сделок слабее на {nowCut}%."
     },
     "descentExtras": {
       "combo": {

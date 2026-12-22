@@ -183,6 +183,18 @@ function shield(
   });
 }
 
+/** A shield sized by a Pact, thinned by Abyssal Pressure like a Pact heal. */
+function pactShield(
+  ctx: SimContext,
+  e: Entity,
+  id: string,
+  name: string,
+  amount: number,
+  sec: number,
+): void {
+  shield(ctx, e, id, name, pressuredHeal(boonsOf(ctx, e), amount), sec);
+}
+
 function ward(
   ctx: SimContext,
   e: Entity,
@@ -639,7 +651,7 @@ export function onVotiveHitTaken(
     target.hp < target.maxHp * VOTIVE_FX.gutterBelow
   ) {
     fx.gutterUsed += 1;
-    shield(
+    pactShield(
       ctx,
       target,
       'votive_guttering_guard',
@@ -909,7 +921,7 @@ export function onVotiveHeal(
   if (!b) return;
   const sp = b.special;
   if (sp.overflowCap && overheal > 0 && target.id === healer.id) {
-    const cap = healer.maxHp * sp.overflowCap;
+    const cap = pressuredHeal(b, healer.maxHp * sp.overflowCap);
     const held = healer.auras.find((a) => a.id === 'votive_overflow')?.value ?? 0;
     const value = Math.min(cap, held + overheal);
     if (value > held) shield(ctx, healer, 'votive_overflow', 'Overflow', value, 10);
@@ -983,7 +995,7 @@ export function onVotiveFloorEntered(ctx: SimContext, e: Entity, b: DelveBoonSta
   fx.diedOnFloor = false;
   // Dubbed Ward: a shield that grows with every floor cleared, held all floor.
   if (b.special.perFloorShield && fx.floorsCleared > 0) {
-    shield(
+    pactShield(
       ctx,
       e,
       'votive_dubbed_ward',
@@ -993,7 +1005,7 @@ export function onVotiveFloorEntered(ctx: SimContext, e: Entity, b: DelveBoonSta
     );
   }
   if (b.special.floorShieldPct) {
-    shield(
+    pactShield(
       ctx,
       e,
       'votive_pilot_light',
@@ -1211,7 +1223,7 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
   const wardStacks = sp.wardResShield ? stacksOf(b, 'ward') : 0;
   if (wardStacks > 0 && ctx.time >= (fx.ironAt ?? 0)) {
     fx.ironAt = ctx.time + VOTIVE_FX.ironEverySec;
-    shield(
+    pactShield(
       ctx,
       e,
       'votive_ironheart_pact',
@@ -1258,7 +1270,7 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
   if (sp.bulwarkPct && ctx.time >= fx.bulwarkAt) {
     fx.bulwarkAt = ctx.time + VOTIVE_FX.bulwarkEverySec;
     if (!e.auras.some((a) => a.id === 'votive_renewing_bulwark')) {
-      shield(
+      pactShield(
         ctx,
         e,
         'votive_renewing_bulwark',

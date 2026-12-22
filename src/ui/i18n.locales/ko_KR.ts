@@ -8089,6 +8089,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.boardTitle': '무한 순위표 (역대)',
   'hudChrome.endless.empty': '아직 이곳에서 무한 모드에 도전한 사람이 없습니다.',
   'hudChrome.endless.floor': '{depth}층',
+  'hudChrome.endless.pressureTip':
+    '무한 층 {every}개마다 중첩이 하나 쌓입니다. 중첩마다 적의 피해가 {dmg}% 증가하고 계약의 치유, 흡혈, 보호막이 {cut}% 감소합니다(최대 {max}%). 현재: 적의 피해 {nowDmg}% 증가, 계약의 치유와 보호막 {nowCut}% 감소.',
   'hudChrome.endless.trackerPressure': '심연의 압박: {stacks}',
   'entities.items.morthens_cryptforged_hauberk.name': '모르텐의 묘지주조 사슬갑옷',
   'entities.items.shadowpulse_handwraps.name': '어둠파동 손싸개',

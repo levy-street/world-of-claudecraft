@@ -2195,12 +2195,12 @@ export const hudChromeStrings = {
     empty: 'No one has gone Endless here yet.',
     // {depth} is the last floor completed, counting the descent's own floors.
     floor: 'Floor {depth}',
-    // {stacks}: one every five endless floors (+10% enemy damage, -10% Votive healing each).
+    // {stacks}: one every five endless floors (+10% enemy damage, -10% Votive healing and shields each).
     trackerPressure: 'Abyssal Pressure: {stacks}',
     pressureTipTitle: 'Abyssal Pressure',
     // {every} floors per stack; {dmg}/{cut}/{max} are percents; {nowDmg}/{nowCut} the current totals.
     pressureTip:
-      'Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower.',
+      'Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing, leech and shields by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing and shields are {nowCut}% weaker.',
   },
   // Named Pact combos, the Cursed Altar, the Weekly's twists and save and leave
   // (sim/content/delves/descent_extras.ts), the end-of-run screen

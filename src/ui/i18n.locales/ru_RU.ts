@@ -9944,6 +9944,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.boardTitle': 'Рейтинг бесконечности (за всё время)',
   'hudChrome.endless.empty': 'Здесь ещё никто не уходил в бесконечность.',
   'hudChrome.endless.floor': 'Этаж {depth}',
+  'hudChrome.endless.pressureTip':
+    'Каждые {every} бесконечных ярусов добавляют заряд. Каждый заряд увеличивает урон врагов на {dmg}% и ослабляет исцеление, вампиризм и щиты от Сделок на {cut}%, но не более чем на {max}%. Сейчас: урон врагов выше на {nowDmg}%, исцеление и щиты от Сделок слабее на {nowCut}%.',
   'hudChrome.endless.trackerPressure': 'Давление бездны: {stacks}',
   'entities.items.morthens_cryptforged_hauberk.name': 'Кольчуга Мортена из гробничной стали',
   'entities.items.shadowpulse_handwraps.name': 'Обмотки теневого пульса',

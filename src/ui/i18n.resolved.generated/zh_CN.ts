@@ -2301,7 +2301,7 @@ export const zh_CN: EnTranslations = {
       "floor": "第 {depth} 层",
       "trackerPressure": "深渊压迫：{stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
+      "pressureTip": "每{every}层无尽楼层增加一层效果。每层效果使敌人造成的伤害提高{dmg}%，并使你的契约治疗、吸血和护盾降低{cut}%，最多{max}%。当前：敌人伤害提高{nowDmg}%，你的契约治疗和护盾降低{nowCut}%。"
     },
     "descentExtras": {
       "combo": {

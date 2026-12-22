@@ -2301,7 +2301,7 @@ export const ko_KR: EnTranslations = {
       "floor": "{depth}층",
       "trackerPressure": "심연의 압박: {stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
+      "pressureTip": "무한 층 {every}개마다 중첩이 하나 쌓입니다. 중첩마다 적의 피해가 {dmg}% 증가하고 계약의 치유, 흡혈, 보호막이 {cut}% 감소합니다(최대 {max}%). 현재: 적의 피해 {nowDmg}% 증가, 계약의 치유와 보호막 {nowCut}% 감소."
     },
     "descentExtras": {
       "combo": {

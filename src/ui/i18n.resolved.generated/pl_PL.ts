@@ -2301,7 +2301,7 @@ export const pl_PL: EnTranslations = {
       "floor": "Floor {depth}",
       "trackerPressure": "Abyssal Pressure: {stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing, leech and shields by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing and shields are {nowCut}% weaker."
     },
     "descentExtras": {
       "combo": {

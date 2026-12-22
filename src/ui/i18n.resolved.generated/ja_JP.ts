@@ -2301,7 +2301,7 @@ export const ja_JP: EnTranslations = {
       "floor": "フロア{depth}",
       "trackerPressure": "深淵の圧力：{stacks}",
       "pressureTipTitle": "Abyssal Pressure",
-      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing and leech by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing is {nowCut}% lower."
+      "pressureTip": "エンドレスの{every}階層ごとに1つ重なる。1つごとに敵の与ダメージが{dmg}%増え、契約による回復、吸収、シールドが{cut}%減る（最大{max}%）。現在：敵の与ダメージ{nowDmg}%増、契約の回復とシールド{nowCut}%減。"
     },
     "descentExtras": {
       "combo": {

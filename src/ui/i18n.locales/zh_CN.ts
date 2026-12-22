@@ -9448,6 +9448,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.boardTitle': '无尽排行（历代）',
   'hudChrome.endless.empty': '这里还没有人进入过无尽模式。',
   'hudChrome.endless.floor': '第 {depth} 层',
+  'hudChrome.endless.pressureTip':
+    '每{every}层无尽楼层增加一层效果。每层效果使敌人造成的伤害提高{dmg}%，并使你的契约治疗、吸血和护盾降低{cut}%，最多{max}%。当前：敌人伤害提高{nowDmg}%，你的契约治疗和护盾降低{nowCut}%。',
   'hudChrome.endless.trackerPressure': '深渊压迫：{stacks}',
   'entities.items.morthens_cryptforged_hauberk.name': '莫尔森的墓铸锁甲',
   'entities.items.shadowpulse_handwraps.name': '暗影脉冲裹手',

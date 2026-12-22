@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { gainDoom, resolveSentence } from '../src/sim/combat/affliction';
 import { DELVES } from '../src/sim/data';
+import { votiveRuntime } from '../src/sim/delves/votive_core';
 import { BLAZING_PATH_AURA, clearVotiveAuras, echoCount } from '../src/sim/delves/votive_effects';
+import { setAbyssalPressure } from '../src/sim/endless_descent';
 import { Sim } from '../src/sim/sim';
 import type { Entity, SimEvent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
@@ -168,6 +170,29 @@ describe('Inferno Heart', () => {
       const left = sim.player.auras.find((a) => a.kind === 'affliction_doom')?.stacks ?? 0;
       expect(left).toBe(back);
       expect(mob.hp).toBeLessThan(mob.maxHp);
+    }
+  });
+});
+
+describe('Abyssal Pressure on Pact shields', () => {
+  it('thins them by a tenth a stack, to half at most, and leaves one-hit wards whole', () => {
+    for (const [endless, share] of [
+      [0, 1],
+      [5, 0.9],
+      [15, 0.7],
+      [60, 0.5],
+    ]) {
+      const { sim } = onFightFloor(['vot_renewing_bulwark', 'vot_unbroken_vigil'], 50);
+      const run = sim.delveRunForPlayer(sim.playerId);
+      if (!run) throw new Error('no run');
+      clearVotiveAuras(sim.player);
+      votiveRuntime(run.boons[sim.playerId]).bulwarkAt = 0;
+      votiveRuntime(run.boons[sim.playerId]).vigilAt = 0;
+      setAbyssalPressure(run.boons, endless);
+      for (let i = 0; i < 25; i++) sim.tick();
+      const value = (id: string) => sim.player.auras.find((a) => a.id === id)?.value ?? 0;
+      expect(value('votive_renewing_bulwark') / (sim.player.maxHp * 0.1)).toBeCloseTo(share, 1);
+      expect(value('votive_unbroken_vigil')).toBe(sim.player.maxHp * 10);
     }
   });
 });
