@@ -371,6 +371,8 @@ describe('a descent through the live Sim', () => {
   it('the shrine floor is quiet: no enemies, a shrine, an open passage, and Rest restores', () => {
     const sim = makeSim();
     const run = enter(sim);
+    // No schedule deals a shrine floor any more; stage one to cover its code path.
+    run.floors[3].kind = 'shrine';
     for (let i = 0; i < 3; i++) {
       clearFloor(sim, run);
       descend(sim, run);
@@ -588,6 +590,8 @@ describe('Pacts, Resonance and Omens', () => {
     const sim = makeSim();
     meta(sim).delveClears['collapsed_reliquary:normal'] = 1;
     const run = enter(sim, 'collapsed_reliquary', 'normal', 20);
+    // No schedule deals a shrine floor any more; stage one to cover its code path.
+    run.floors[3].kind = 'shrine';
     const pid = sim.playerId;
     for (let i = 0; i < 3; i++) {
       clearFloor(sim, run);

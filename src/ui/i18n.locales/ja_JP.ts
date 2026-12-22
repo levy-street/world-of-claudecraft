@@ -25938,7 +25938,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.title': '降下',
   'delveUi.descent.unlock.candlewatch.name': '灯火の夜番',
   'delveUi.descent.unlock.first_light.desc':
-    '降下を踏破する：祠が凶兆を差し出すようになる。踏破時に報酬をもたらす呪いだ。',
+    '降下を踏破する：一部の休息階層に呪われた祭壇が現れ、呪いと引き換えにS級の契約を授ける。',
   'delveUi.descent.unlock.first_light.name': '初灯',
   'delveUi.descent.unlock.hallowed_ground.name': '聖別の地',
   'delveUi.descent.unlock.kindling.desc':
@@ -25977,6 +25977,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.delve.noRekindle': 'この降下ではもう灯し直せない。',
   'sim.delve.noVotive': '今選べる契約はない。',
   'sim.delve.objectiveShrine': '祠に跪け。',
+  'sim.delve.altarAsleep': '祭壇はあなたには応えない。降下を踏破して「初灯」を得よう。',
   'sim.delve.shrineEmpty': '祠があなたに差し出せるものはない。',
   'sim.delve.shrineNotOnOffer': 'それは祠に差し出されていない。',
   'sim.delve.endlessDeeper': '降下はここで終わらない。床が崩れ、さらに深い広間へと続く。',

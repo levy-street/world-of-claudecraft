@@ -30872,6 +30872,7 @@ const RULES: Rule[] = [
   { re: /^You cannot Rekindle again this descent\.$/, build: () => t('sim.delve.noRekindle') },
   { re: /^You have already knelt at this shrine\.$/, build: () => t('sim.delve.shrineUsed') },
   { re: /^The shrine has nothing to offer you\.$/, build: () => t('sim.delve.shrineEmpty') },
+  { re: /^The altar stays dark for you\. Finish a descent to earn First Light\.$/, build: () => t('sim.delve.altarAsleep') },
   {
     re: /^That is not on offer at the shrine\.$/,
     build: () => t('sim.delve.shrineNotOnOffer'),

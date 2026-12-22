@@ -95,6 +95,7 @@ import { bringPetToOwner, stowPetUnlessKept } from './delve_pet';
 import {
   announceDescentUnlocks,
   currentDelveFloor,
+  cursedAltarStands,
   delveBayWindow,
   delveUnlocksForMeta,
   descentStartAffixes,
@@ -853,8 +854,8 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   } else if (floor?.kind === 'rest') {
     // A rest floor: no enemies. Its Pact offer, Candle and full heal land on
     // entry (descent.ts onDelveFloorEntered). About one in three also holds a
-    // Cursed Altar: an S tier Pact for a curse that lasts the run.
-    if (floor.cursed) spawnDescentShrine(ctx, run, zBase, CURSED_ALTAR_NAME);
+    // Cursed Altar once First Light is earned: an S tier Pact for a curse that lasts the run.
+    if (cursedAltarStands(ctx, run)) spawnDescentShrine(ctx, run, zBase, CURSED_ALTAR_NAME);
   } else if (floor?.kind === 'boss') {
     // A boss floor: a random rift boss alone where the room's last pack stood.
     // Its health and weapon are the delve's own boss's at this level, so the
@@ -1457,7 +1458,7 @@ export function emitDelveModuleEnter(ctx: SimContext, run: DelveRun, mod: DelveM
   // A boss floor reads like the finale. A rest floor has a shrine to kneel at only when
   // it holds a Cursed Altar; otherwise resting says it all.
   const isFinale = isDelveFinaleFloor(run) || hereKind === 'boss';
-  const isShrine = hereKind === 'shrine' || !!here?.cursed;
+  const isShrine = hereKind === 'shrine' || cursedAltarStands(ctx, run);
   const quiet = hereKind === 'rest' && !isShrine;
   for (const pid of ctx.partyMembersForKey(run.partyKey)) {
     // Keep the objective as a literal at each emit site (not a variable) so the

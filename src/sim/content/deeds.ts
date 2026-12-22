@@ -4168,7 +4168,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dlv_omen_finish: {
     id: 'dlv_omen_finish',
     name: 'Ill-Omened, Undeterred',
-    desc: 'Finish a descent while carrying an Omen.',
+    desc: "Finish a descent while carrying a Cursed Altar's curse.",
     category: 'delve',
     renown: 10,
     trigger: { kind: 'manual' },

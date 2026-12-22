@@ -159,7 +159,8 @@ export const DESCENT_UNLOCKS: DescentUnlockDef[] = [
   {
     id: 'first_light',
     name: 'First Light',
-    description: 'Finish a descent: the shrine offers Omens, curses that pay out at the finish.',
+    description:
+      'Finish a descent: Cursed Altars wake on some rest floors, trading an S Pact for a curse.',
     requirement: { kind: 'clears', count: 1 },
   },
   {

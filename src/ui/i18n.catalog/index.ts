@@ -1369,6 +1369,7 @@ export const en = {
       noRekindle: 'You cannot Rekindle again this descent.',
       shrineUsed: 'You have already knelt at this shrine.',
       shrineEmpty: 'The shrine has nothing to offer you.',
+      altarAsleep: 'The altar stays dark for you. Finish a descent to earn First Light.',
       shrineNotOnOffer: 'That is not on offer at the shrine.',
       endlessDeeper: 'The descent does not end here. The floor gives way to deeper halls.',
       dailySolo: 'The Daily Descent is a solo run. Leave your party to enter.',
@@ -2691,7 +2692,7 @@ export const en = {
         },
         first_light: {
           name: 'First Light',
-          desc: 'Finish a descent: the shrine offers Omens, curses that pay out at the finish.',
+          desc: 'Finish a descent: Cursed Altars wake on some rest floors, trading an S Pact for a curse.',
         },
         candlewatch: {
           name: 'Candlewatch',

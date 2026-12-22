@@ -26388,7 +26388,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.title': 'Спуск',
   'delveUi.descent.unlock.candlewatch.name': 'Свечной дозор',
   'delveUi.descent.unlock.first_light.desc':
-    'Завершите спуск: святилище предлагает знамения, проклятия, которые окупаются в финале.',
+    'Завершите спуск: на некоторых привалах появляются Проклятые алтари, дающие Сделку ранга S в обмен на проклятие.',
   'delveUi.descent.unlock.first_light.name': 'Первый свет',
   'delveUi.descent.unlock.hallowed_ground.name': 'Освящённая земля',
   'delveUi.descent.unlock.kindling.desc':
@@ -26427,6 +26427,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'sim.delve.noRekindle': 'На этом спуске вы больше не можете разжечь выбор вновь.',
   'sim.delve.noVotive': 'Сейчас вам не из чего выбрать сделку.',
   'sim.delve.objectiveShrine': 'Преклоните колени у святилища.',
+  'sim.delve.altarAsleep': 'Алтарь не откликается вам. Завершите спуск, чтобы получить «Первый свет».',
   'sim.delve.shrineEmpty': 'Святилищу нечего вам предложить.',
   'sim.delve.shrineNotOnOffer': 'Святилище этого не предлагает.',
   'sim.delve.endlessDeeper': 'Спуск здесь не кончается. Пол уходит вниз, к ещё более глубоким залам.',

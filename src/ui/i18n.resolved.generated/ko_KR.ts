@@ -14883,6 +14883,7 @@ export const ko_KR: EnTranslations = {
       "noRekindle": "이번 하강에서는 더 이상 재점화할 수 없습니다.",
       "shrineUsed": "이미 이 성소에 무릎 꿇었습니다.",
       "shrineEmpty": "성소가 당신에게 내어줄 것이 없습니다.",
+      "altarAsleep": "제단이 당신에게 반응하지 않습니다. 하강을 완료해 첫 불빛을 얻으세요.",
       "shrineNotOnOffer": "성소에서 제공하는 것이 아닙니다.",
       "endlessDeeper": "하강은 여기서 끝나지 않습니다. 바닥이 꺼지며 더 깊은 전당으로 이어집니다.",
       "dailySolo": "일일 하강은 혼자서만 할 수 있습니다. 파티를 떠난 뒤 입장하세요.",
@@ -16115,7 +16116,7 @@ export const ko_KR: EnTranslations = {
         },
         "first_light": {
           "name": "첫 불빛",
-          "desc": "하강 1회 완료: 성소에서 완료 시 보상을 주는 저주, 흉조를 제안합니다."
+          "desc": "하강 1회 완료: 일부 휴식 층에 저주를 대가로 S등급 계약을 주는 저주받은 제단이 나타납니다."
         },
         "candlewatch": {
           "name": "촛불 파수",

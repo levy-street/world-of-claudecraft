@@ -21003,6 +21003,7 @@ export type TranslationKeyFlat =
   | 'settings.languageLoadUnavailable'
   | 'settings.languageLoading'
   | 'sim.delve.alreadyInDelve'
+  | 'sim.delve.altarAsleep'
   | 'sim.delve.baptistryEggs'
   | 'sim.delve.baptistrySpidersSealed'
   | 'sim.delve.baptistryWave'

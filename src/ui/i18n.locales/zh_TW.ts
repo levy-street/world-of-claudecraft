@@ -24623,7 +24623,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.title': '下探',
   'delveUi.descent.unlock.candlewatch.name': '守燭夜',
   'delveUi.descent.unlock.first_light.desc':
-    '完成一次下探：神龕會提供凶兆，也就是在完成時給予回報的詛咒。',
+    '完成一次下探：部分休整層會出現詛咒祭壇，以詛咒換取一份S級契約。',
   'delveUi.descent.unlock.first_light.name': '初光',
   'delveUi.descent.unlock.hallowed_ground.name': '聖化之地',
   'delveUi.descent.unlock.kindling.desc':
@@ -24662,6 +24662,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.delve.noRekindle': '本次下探你無法再重燃。',
   'sim.delve.noVotive': '你目前沒有可選擇的契約。',
   'sim.delve.objectiveShrine': '在神龕前跪拜。',
+  'sim.delve.altarAsleep': '祭壇對你毫無反應。完成一次下探以獲得「初光」。',
   'sim.delve.shrineEmpty': '神龕沒有任何可給予你的事物。',
   'sim.delve.shrineNotOnOffer': '神龕並未提供該選項。',
   'sim.delve.endlessDeeper': '下探並未在此結束。地面塌陷，通往更深的廳堂。',

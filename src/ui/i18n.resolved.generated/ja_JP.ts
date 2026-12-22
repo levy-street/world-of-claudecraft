@@ -14883,6 +14883,7 @@ export const ja_JP: EnTranslations = {
       "noRekindle": "この降下ではもう灯し直せない。",
       "shrineUsed": "この祠にはすでに跪いた。",
       "shrineEmpty": "祠があなたに差し出せるものはない。",
+      "altarAsleep": "祭壇はあなたには応えない。降下を踏破して「初灯」を得よう。",
       "shrineNotOnOffer": "それは祠に差し出されていない。",
       "endlessDeeper": "降下はここで終わらない。床が崩れ、さらに深い広間へと続く。",
       "dailySolo": "デイリー降下はソロ専用だ。パーティを抜けてから入ろう。",
@@ -16115,7 +16116,7 @@ export const ja_JP: EnTranslations = {
         },
         "first_light": {
           "name": "初灯",
-          "desc": "降下を踏破する：祠が凶兆を差し出すようになる。踏破時に報酬をもたらす呪いだ。"
+          "desc": "降下を踏破する：一部の休息階層に呪われた祭壇が現れ、呪いと引き換えにS級の契約を授ける。"
         },
         "candlewatch": {
           "name": "灯火の夜番",

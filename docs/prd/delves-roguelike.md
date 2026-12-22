@@ -121,7 +121,7 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
 | Rung | Requirement | Grants |
 |---|---|---|
 | Kindling | Clear an elite floor (or any finish) | One Rekindle (offer reroll) per descent |
-| First Light | Finish a descent | Omens at the shrine |
+| First Light | Finish a descent | Cursed Altars on some rest floors (an S Pact for a curse) |
 | Candlewatch | Finish 5 descents | A Tallow offer before the first fight |
 | Hallowed Ground | Finish a Heroic descent | Ember Tithe and Last Light join the pool |
 

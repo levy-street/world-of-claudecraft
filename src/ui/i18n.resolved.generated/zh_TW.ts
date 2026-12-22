@@ -14883,6 +14883,7 @@ export const zh_TW: EnTranslations = {
       "noRekindle": "本次下探你無法再重燃。",
       "shrineUsed": "你已經在這座神龕前跪拜過了。",
       "shrineEmpty": "神龕沒有任何可給予你的事物。",
+      "altarAsleep": "祭壇對你毫無反應。完成一次下探以獲得「初光」。",
       "shrineNotOnOffer": "神龕並未提供該選項。",
       "endlessDeeper": "下探並未在此結束。地面塌陷，通往更深的廳堂。",
       "dailySolo": "每日下探只能單人進行。請離開隊伍後再進入。",
@@ -16115,7 +16116,7 @@ export const zh_TW: EnTranslations = {
         },
         "first_light": {
           "name": "初光",
-          "desc": "完成一次下探：神龕會提供凶兆，也就是在完成時給予回報的詛咒。"
+          "desc": "完成一次下探：部分休整層會出現詛咒祭壇，以詛咒換取一份S級契約。"
         },
         "candlewatch": {
           "name": "守燭夜",

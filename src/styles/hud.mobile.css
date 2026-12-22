@@ -10404,6 +10404,8 @@
     left: calc(6px + env(safe-area-inset-left));
     z-index: 17;
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 6px;
   }
   body.mobile-touch #delve-tracker .dt-actions .btn {

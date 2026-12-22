@@ -653,7 +653,23 @@ export function delveRespawnPct(meta: PlayerMeta): number {
 
 // ----- the shrine --------------------------------------------------------------
 
-/** A player touches the shrine: offer Rest (and Omens, once unlocked). */
+/** Whether a Cursed Altar stands on the current floor: the plan placed one, and at
+ *  least one member has earned First Light (each member still kneels on their own). */
+export function cursedAltarStands(ctx: SimContext, run: DelveRun): boolean {
+  if (!currentDelveFloor(run)?.cursed) return false;
+  // A resumed descent builds its floor just before its player steps in: ask who holds the run.
+  const inside = runMembers(ctx, run);
+  const pids =
+    inside.length > 0
+      ? inside
+      : [...ctx.players.keys()].filter((id) => ctx.instanceKeyFor(id) === run.partyKey);
+  return pids.some((id) => {
+    const meta = ctx.players.get(id);
+    return !!meta && delveUnlocksForMeta(meta).includes('first_light');
+  });
+}
+
+/** A player touches the shrine: offer Rest (and Omens, once unlocked), or an altar's bargains. */
 export function openDelveShrine(ctx: SimContext, run: DelveRun, pid: number): boolean {
   const meta = ctx.players.get(pid);
   const b = run.boons[pid];
@@ -662,7 +678,12 @@ export function openDelveShrine(ctx: SimContext, run: DelveRun, pid: number): bo
     ctx.error(pid, 'You have already knelt at this shrine.');
     return false;
   }
-  b.shrine ??= currentDelveFloor(run)?.cursed
+  const altar = !!currentDelveFloor(run)?.cursed;
+  if (altar && !delveUnlocksForMeta(meta).includes('first_light')) {
+    ctx.error(pid, 'The altar stays dark for you. Finish a descent to earn First Light.');
+    return false;
+  }
+  b.shrine ??= altar
     ? drawAltarChoices(run, pid, meta, b)
     : drawShrineChoices(
         run.seed,
@@ -947,6 +968,7 @@ export function grantRestFloorRewards(ctx: SimContext, run: DelveRun, pid: numbe
 export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
   const floor = currentDelveFloor(run);
   if (!floor) return;
+  const altar = cursedAltarStands(ctx, run);
   for (const [pid, b] of Object.entries(run.boons)) {
     b.shrineUsed = false;
     b.shrine = null;
@@ -964,7 +986,7 @@ export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
       floorIndex: delveDepthAt(run.floors, run.floorIndex) - 1,
       floorCount: run.floors.length,
       floorKind: floor.kind,
-      ...(floor.cursed ? { cursed: true as const } : {}),
+      ...(altar ? { cursed: true as const } : {}),
       pid,
     });
   }
@@ -1015,7 +1037,7 @@ export function grantDescentFinish(
   if (marks > 0) ctx.emit({ type: 'delveSettled', marks, pid });
   deedsMod.onDescentFinishForDeeds(ctx, meta, {
     tierId: run.tierId,
-    omen: run.boons[pid]?.omen ?? null,
+    cursed: !!run.boons[pid]?.omen || (run.boons[pid]?.curses?.length ?? 0) > 0,
     candlesSpent: run.candlesSpent[pid] ?? 0,
   });
 }

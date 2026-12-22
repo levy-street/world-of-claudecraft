@@ -2193,13 +2193,14 @@ export function onDescentResonanceForDeeds(ctx: SimContext, meta: PlayerMeta): v
   grantDeed(ctx, meta, 'dlv_resonance');
 }
 
-/** A player finished a descent: the Omen finish, and the Heroic no-Candle-lost task. */
+/** A player finished a descent: the cursed finish (an altar curse or an Omen held),
+ *  and the Heroic no-Candle-lost task. */
 export function onDescentFinishForDeeds(
   ctx: SimContext,
   meta: PlayerMeta,
-  finish: { tierId: string; omen: string | null; candlesSpent: number },
+  finish: { tierId: string; cursed: boolean; candlesSpent: number },
 ): void {
-  if (finish.omen) grantDeed(ctx, meta, 'dlv_omen_finish');
+  if (finish.cursed) grantDeed(ctx, meta, 'dlv_omen_finish');
   if (finish.tierId === 'heroic' && finish.candlesSpent === 0) {
     grantDeed(ctx, meta, 'dlv_heroic_unscathed');
   }

@@ -57,6 +57,13 @@ function makeSim(day = DAY): Sim {
   return sim;
 }
 
+/** One finished descent: the First Light rung. */
+function earnFirstLight(sim: Sim): void {
+  const meta = sim.players.get(sim.playerId);
+  if (!meta) throw new Error('no meta');
+  meta.delveClears['collapsed_reliquary:normal'] = 1;
+}
+
 function runOf(sim: Sim, pid = sim.playerId): DelveRun {
   const run = sim.delveRunForPlayer(pid);
   if (!run) throw new Error('no run');
@@ -161,6 +168,7 @@ describe('the Cursed Altar', () => {
   it('gives the Pact and keeps the curse for the run; leaving gives neither', () => {
     for (const take of [true, false]) {
       const sim = makeSim();
+      earnFirstLight(sim);
       sim.enterDelveWithMode('collapsed_reliquary', 'rank_S', 'descent');
       const run = runOf(sim);
       run.floors[5].cursed = true;
@@ -179,6 +187,40 @@ describe('the Cursed Altar', () => {
       expect(b.votives.length > before).toBe(take);
       if (take) expect(DELVE_VOTIVES[parseBargain(pick)?.votiveId ?? ''].tier).toBe('s');
     }
+  });
+});
+
+describe('First Light', () => {
+  const altarOf = (sim: Sim, run: DelveRun) =>
+    run.objectIds.map((id) => sim.entities.get(id)).find((o) => o?.name === 'Cursed Altar');
+
+  it('is what puts a Cursed Altar on the floor', () => {
+    for (const earned of [false, true]) {
+      const sim = makeSim();
+      if (earned) earnFirstLight(sim);
+      sim.enterDelveWithMode('collapsed_reliquary', 'rank_S', 'descent');
+      const run = runOf(sim);
+      run.floors[5].cursed = true;
+      descend(sim, 5);
+      expect(!!altarOf(sim, run)).toBe(earned);
+    }
+  });
+
+  it('is checked again by the altar itself', () => {
+    const sim = makeSim();
+    earnFirstLight(sim);
+    sim.enterDelveWithMode('collapsed_reliquary', 'rank_S', 'descent');
+    const run = runOf(sim);
+    run.floors[5].cursed = true;
+    descend(sim, 5);
+    const altar = altarOf(sim, run);
+    if (!altar) throw new Error('no altar');
+    const meta = sim.players.get(sim.playerId);
+    if (!meta) throw new Error('no meta');
+    meta.delveClears = {};
+    sim.player.pos = { ...altar.pos };
+    sim.delveInteract(altar.id);
+    expect(run.boons[sim.playerId].shrine).toBeNull();
   });
 });
 
