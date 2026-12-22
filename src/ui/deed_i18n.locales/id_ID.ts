@@ -46,27 +46,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Penolong',
-    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 10 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon Heroik atau raid sebanyak 10 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
     title: 'Sang Penolong',
   },
   dgn_helper_assistant: {
     name: 'Asisten',
-    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 25 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon Heroik atau raid sebanyak 25 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
     title: 'Sang Asisten',
   },
   dgn_helper_oathkeeper: {
     name: 'Penjaga Sumpah',
-    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 50 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon Heroik atau raid sebanyak 50 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
     title: 'Sang Penjaga Sumpah',
   },
   dgn_helper_lightbearer: {
     name: 'Pembawa Cahaya',
-    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 100 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon Heroik atau raid sebanyak 100 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
     title: 'Sang Pembawa Cahaya',
   },
   dgn_helper_selfless: {
     name: 'Tanpa Pamrih',
-    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 250 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon Heroik atau raid sebanyak 250 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
     title: 'Sang Tanpa Pamrih',
   },
   dgn_riftforged: {

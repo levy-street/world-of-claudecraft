@@ -1489,27 +1489,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Ayudante',
-    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 10 veces teniendo ya el bloqueo de botín de esa incursión.',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra heroica o de una banda 10 veces teniendo ya el bloqueo de botín de esa incursión.',
     title: 'el Ayudante',
   },
   dgn_helper_assistant: {
     name: 'Asistente',
-    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 25 veces teniendo ya el bloqueo de botín de esa incursión.',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra heroica o de una banda 25 veces teniendo ya el bloqueo de botín de esa incursión.',
     title: 'el Asistente',
   },
   dgn_helper_oathkeeper: {
     name: 'Guardajuramentos',
-    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 50 veces teniendo ya el bloqueo de botín de esa incursión.',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra heroica o de una banda 50 veces teniendo ya el bloqueo de botín de esa incursión.',
     title: 'el Guardajuramentos',
   },
   dgn_helper_lightbearer: {
     name: 'Portador de la Luz',
-    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 100 veces teniendo ya el bloqueo de botín de esa incursión.',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra heroica o de una banda 100 veces teniendo ya el bloqueo de botín de esa incursión.',
     title: 'el Portador de la Luz',
   },
   dgn_helper_selfless: {
     name: 'Abnegado',
-    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 250 veces teniendo ya el bloqueo de botín de esa incursión.',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra heroica o de una banda 250 veces teniendo ya el bloqueo de botín de esa incursión.',
     title: 'el Abnegado',
   },
   dgn_riftforged: {

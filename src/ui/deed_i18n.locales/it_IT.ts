@@ -1484,27 +1484,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Soccorritore',
-    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 10 volte mentre possiedi già il blocco del bottino di quella run.",
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon eroico o di un'incursione 10 volte mentre possiedi già il blocco del bottino di quella run.",
     title: 'il Soccorritore',
   },
   dgn_helper_assistant: {
     name: 'Assistente',
-    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 25 volte mentre possiedi già il blocco del bottino di quella run.",
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon eroico o di un'incursione 25 volte mentre possiedi già il blocco del bottino di quella run.",
     title: "l'Assistente",
   },
   dgn_helper_oathkeeper: {
     name: 'Mantenitore del Giuramento',
-    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 50 volte mentre possiedi già il blocco del bottino di quella run.",
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon eroico o di un'incursione 50 volte mentre possiedi già il blocco del bottino di quella run.",
     title: 'il Mantenitore del Giuramento',
   },
   dgn_helper_lightbearer: {
     name: 'Portatore di Luce',
-    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 100 volte mentre possiedi già il blocco del bottino di quella run.",
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon eroico o di un'incursione 100 volte mentre possiedi già il blocco del bottino di quella run.",
     title: 'il Portatore di Luce',
   },
   dgn_helper_selfless: {
     name: 'Altruista',
-    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon o di un'incursione 250 volte mentre possiedi già il blocco del bottino di quella run.",
+    desc: "Aiuta un gruppo a sconfiggere il boss finale di un dungeon eroico o di un'incursione 250 volte mentre possiedi già il blocco del bottino di quella run.",
     title: "l'Altruista",
   },
   dgn_riftforged: {

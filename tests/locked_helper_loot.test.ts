@@ -223,6 +223,10 @@ describe('the dgn_helper_* title chain', () => {
       expect(DEEDS[id].trigger).toEqual({ kind: 'stat', stat: 'helperBossKills', count });
       expect(DEEDS[id].reward).toEqual({ kind: 'title', text: title });
       expect(DEEDS[id].category).toBe('dungeon');
+      // A normal five-man stamps no lockout, so the text must say heroic.
+      expect(DEEDS[id].desc).toBe(
+        `Help a group defeat the final boss of a heroic dungeon or a raid ${count} times while already holding that run's loot lockout.`,
+      );
       // Deed names carry no leading article; the titles do.
       expect(DEEDS[id].name.startsWith('The ')).toBe(false);
     }

@@ -1377,27 +1377,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Hjælper',
-    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 10 gange, mens du allerede har den turs byttespærring.',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et heroisk fangehul eller et raid 10 gange, mens du allerede har den turs byttespærring.',
     title: 'Hjælperen',
   },
   dgn_helper_assistant: {
     name: 'Assistent',
-    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 25 gange, mens du allerede har den turs byttespærring.',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et heroisk fangehul eller et raid 25 gange, mens du allerede har den turs byttespærring.',
     title: 'Assistenten',
   },
   dgn_helper_oathkeeper: {
     name: 'Edsholder',
-    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 50 gange, mens du allerede har den turs byttespærring.',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et heroisk fangehul eller et raid 50 gange, mens du allerede har den turs byttespærring.',
     title: 'Edsholderen',
   },
   dgn_helper_lightbearer: {
     name: 'Lysbærer',
-    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 100 gange, mens du allerede har den turs byttespærring.',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et heroisk fangehul eller et raid 100 gange, mens du allerede har den turs byttespærring.',
     title: 'Lysbæreren',
   },
   dgn_helper_selfless: {
     name: 'Uselvisk',
-    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 250 gange, mens du allerede har den turs byttespærring.',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et heroisk fangehul eller et raid 250 gange, mens du allerede har den turs byttespærring.',
     title: 'den Uselviske',
   },
   dgn_riftforged: {

@@ -1530,27 +1530,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Hjälpare',
-    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 10 gånger medan du redan har den rundans bytesspärr.',
+    desc: 'Hjälp en grupp att besegra slutbossen i en heroisk fängelsehåla eller en raid 10 gånger medan du redan har den rundans bytesspärr.',
     title: 'Hjälparen',
   },
   dgn_helper_assistant: {
     name: 'Assistent',
-    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 25 gånger medan du redan har den rundans bytesspärr.',
+    desc: 'Hjälp en grupp att besegra slutbossen i en heroisk fängelsehåla eller en raid 25 gånger medan du redan har den rundans bytesspärr.',
     title: 'Assistenten',
   },
   dgn_helper_oathkeeper: {
     name: 'Edshållare',
-    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 50 gånger medan du redan har den rundans bytesspärr.',
+    desc: 'Hjälp en grupp att besegra slutbossen i en heroisk fängelsehåla eller en raid 50 gånger medan du redan har den rundans bytesspärr.',
     title: 'Edshållaren',
   },
   dgn_helper_lightbearer: {
     name: 'Ljusbärare',
-    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 100 gånger medan du redan har den rundans bytesspärr.',
+    desc: 'Hjälp en grupp att besegra slutbossen i en heroisk fängelsehåla eller en raid 100 gånger medan du redan har den rundans bytesspärr.',
     title: 'Ljusbäraren',
   },
   dgn_helper_selfless: {
     name: 'Osjälvisk',
-    desc: 'Hjälp en grupp att besegra slutbossen i en fängelsehåla eller raid 250 gånger medan du redan har den rundans bytesspärr.',
+    desc: 'Hjälp en grupp att besegra slutbossen i en heroisk fängelsehåla eller en raid 250 gånger medan du redan har den rundans bytesspärr.',
     title: 'den Osjälviske',
   },
   dgn_riftforged: {

@@ -1410,27 +1410,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Yardımcı',
-    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 10 kez yardım et.',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir akının ya da Kahramanca zorluktaki bir zindanın son patronunu yenmesine 10 kez yardım et.',
     title: 'Yardımsever',
   },
   dgn_helper_assistant: {
     name: 'Yardımcı Eller',
-    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 25 kez yardım et.',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir akının ya da Kahramanca zorluktaki bir zindanın son patronunu yenmesine 25 kez yardım et.',
     title: 'Yardımcı',
   },
   dgn_helper_oathkeeper: {
     name: 'Yeminli',
-    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 50 kez yardım et.',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir akının ya da Kahramanca zorluktaki bir zindanın son patronunu yenmesine 50 kez yardım et.',
     title: 'Yemin Bekçisi',
   },
   dgn_helper_lightbearer: {
     name: 'Işıktaşıyan',
-    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 100 kez yardım et.',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir akının ya da Kahramanca zorluktaki bir zindanın son patronunu yenmesine 100 kez yardım et.',
     title: 'Işıktaşıyan',
   },
   dgn_helper_selfless: {
     name: 'Özverili',
-    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 250 kez yardım et.',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir akının ya da Kahramanca zorluktaki bir zindanın son patronunu yenmesine 250 kez yardım et.',
     title: 'Özverili',
   },
   dgn_riftforged: {

@@ -1488,27 +1488,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Secourable',
-    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 10 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon héroïque ou d'un raid 10 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
     title: 'le Secourable',
   },
   dgn_helper_assistant: {
     name: 'Assistant',
-    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 25 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon héroïque ou d'un raid 25 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
     title: "l'Assistant",
   },
   dgn_helper_oathkeeper: {
     name: 'Gardien du serment',
-    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 50 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon héroïque ou d'un raid 50 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
     title: 'le Gardien du serment',
   },
   dgn_helper_lightbearer: {
     name: 'Porteur de lumière',
-    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 100 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon héroïque ou d'un raid 100 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
     title: 'le Porteur de lumière',
   },
   dgn_helper_selfless: {
     name: 'Altruiste',
-    desc: "Aidez un groupe à vaincre le boss final d'un donjon ou d'un raid 250 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
+    desc: "Aidez un groupe à vaincre le boss final d'un donjon héroïque ou d'un raid 250 fois alors que vous êtes déjà soumis au verrou de butin de cette expédition.",
     title: "l'Altruiste",
   },
   dgn_riftforged: {
