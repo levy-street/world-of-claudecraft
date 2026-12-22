@@ -3272,6 +3272,7 @@ const UI_DOM_MODULES = [
   'src/ui/hud/chat/chat_geometry_controller.ts',
   'src/ui/hud/chat/chat_window_controller.ts',
   'src/ui/hud/cosmetics/skin_event_controller.ts',
+  'src/ui/hud/delve/descent_end_screen.ts',
   'src/ui/hud/delve/lockpick_controller.ts',
   'src/ui/hud/delve/lockpick_window.ts',
   'src/ui/hud/delve/rite_controller.ts',
