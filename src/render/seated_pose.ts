@@ -126,8 +126,8 @@ export function applySeatAnim(
   }
   st.seat = null;
   // The Riftbound Boulder has no saddle: its rider stands on the crown and treads it
-  // backward (the rig's backpedal cycle), which is what rolls the stone forward.
+  // against its travel: backpedalling as it rolls forward, walking on as it rolls back.
   const treading = riderMounted && !isSeated(e) && mountRiderTreads(e.mountKey);
   st.sitting = e.kind === 'player' && (isSeated(e) || (riderMounted && !treading));
-  if (treading) st.backwards = true;
+  if (treading) st.backwards = !st.backwards;
 }

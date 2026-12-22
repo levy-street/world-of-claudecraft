@@ -872,15 +872,9 @@ export function mountRiderTreads(mountKey: string | null | undefined): boolean {
   return !!mountKey && mountVisualSpec(mountKey)?.ridePose === 'tread';
 }
 
-/** Advance a rolling mount's spin by one frame of ground travel (omega = v / r),
- *  wrapped into [0, TAU) so a long ride never loses float precision. */
-export function advanceMountRoll(
-  angle: number,
-  spec: MountVisualSpec,
-  distance: number,
-  backwards: boolean,
-): number {
+/** How far a rolling mount has turned (omega = v / r), wrapped into [0, TAU) so a long
+ *  ride never loses float precision. Which WAY it turns is mount_roll.ts. */
+export function advanceMountRoll(angle: number, spec: MountVisualSpec, distance: number): number {
   if (spec.rollRadius <= 0) return 0;
-  const next = (angle + (backwards ? -distance : distance) / spec.rollRadius) % TAU;
-  return next < 0 ? next + TAU : next;
+  return (angle + Math.abs(distance) / spec.rollRadius) % TAU;
 }
