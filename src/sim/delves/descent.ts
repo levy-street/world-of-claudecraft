@@ -51,6 +51,7 @@ import type {
   DelveRun,
   DelveVotiveOffer,
   DelveVotiveTier,
+  DelveVow,
   DescentRank,
   Entity,
 } from '../types';
@@ -69,9 +70,18 @@ import {
   descentLevelSteps,
   isDescentRun,
 } from './descent_mob';
+import { readPace, startFloorClock, stopFloorClock } from './descent_pace';
 import { canSaveDescent } from './descent_save';
 import { delveActiveAffixCount, delveDepthAt, descentFloorBoss } from './floor_plan';
 import { activeEvolutions } from './pact_evolutions';
+import {
+  afterBurning,
+  FORGE_BURNS,
+  FORGE_OPEN,
+  type ForgeDeal,
+  forgeAllows,
+  parseForgeChoice,
+} from './pact_forge';
 import {
   isPathOffer,
   PATH_SAFE,
@@ -91,6 +101,7 @@ import {
   heldCount,
   leadingVow,
   missingResonance,
+  resonanceStacks,
   sumBoonSpecial,
   VOTIVE_RARITY,
   type VotiveDrawInput,
@@ -797,11 +808,66 @@ function takeBargain(
   takePact(ctx, taker, bargain.votiveId);
 }
 
+// ----- the Pact Forge ------------------------------------------------------------
+
+/** Whether a Pact Forge burns on this floor: every rest floor but the opening one. */
+export function forgeStands(run: DelveRun): boolean {
+  return isDescentRun(run) && run.floorIndex > 0 && currentDelveFloor(run)?.kind === 'rest';
+}
+
+/** Whether this player can still strike a deal at the forge here. */
+export function forgeReady(run: DelveRun, pid: number): boolean {
+  const b = run.boons[pid];
+  return !!b && forgeStands(run) && b.forgedAt !== run.floorIndex;
+}
+
+/** A player touches the forge: their client opens its window. */
+export function openPactForge(ctx: SimContext, run: DelveRun, pid: number): boolean {
+  if (!forgeReady(run, pid)) {
+    ctx.error(pid, 'The forge is cold for you until the next rest floor.');
+    return false;
+  }
+  if (run.boons[pid].votives.length <= FORGE_BURNS) {
+    ctx.error(pid, 'The forge asks for three Pacts to burn, and one more to copy.');
+    return false;
+  }
+  ctx.emit({ type: 'delveShrineOffer', choices: [FORGE_OPEN], pid });
+  return true;
+}
+
+/** Burn three Pacts for one more copy of a held one. What the burned ones granted as they
+ *  were taken (Candles, Rekindles) stays; the Resonance they held up does not. */
+function strikeForge(ctx: SimContext, s: PactTaker, choiceId: string, deal: ForgeDeal): void {
+  const { b, meta, members } = s;
+  const pid = meta.entityId;
+  const run = ctx.delveRunForPlayer(pid);
+  if (!run || !forgeReady(run, pid) || !forgeAllows(b.votives, deal)) {
+    ctx.error(pid, 'The forge cannot strike that deal.');
+    return;
+  }
+  b.forgedAt = run.floorIndex;
+  b.votives = afterBurning(b.votives, deal.burn) ?? b.votives;
+  const kept: Partial<Record<DelveVow, number>> = {};
+  b.resonance = b.resonance.filter((vow) => {
+    kept[vow] = (kept[vow] ?? 0) + 1;
+    return (kept[vow] ?? 0) <= resonanceStacks(b.votives, vow);
+  });
+  for (const member of members) {
+    ctx.emit({ type: 'delveShrineChosen', choiceId, playerId: pid, pid: member });
+  }
+  takePact(ctx, s, deal.pactId);
+}
+
 /** Choose Rest or an Omen at the shrine, or a bargain at a Cursed Altar. */
 export function delveShrineChoose(ctx: SimContext, choiceId: string, pid?: number): void {
   const s = boonsFor(ctx, pid);
   if (!s) return;
   const { run, b, meta, e, members } = s;
+  const deal = parseForgeChoice(choiceId);
+  if (deal) {
+    strikeForge(ctx, s, choiceId, deal);
+    return;
+  }
   if (isPathOffer(b.shrine)) {
     choosePath(ctx, s, choiceId);
     return;
@@ -890,6 +956,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
   const copperMin = tier.copperMin ?? delve.baseRewards.copperMin;
   const copperMax = tier.copperMax ?? delve.baseRewards.copperMax;
   const doubled = run.delveId === 'drowned_litany' ? 2 : 1;
+  if (fight) stopFloorClock(ctx, run, depth);
   for (const pid of runMembers(ctx, run)) {
     const meta = ctx.players.get(pid);
     const e = ctx.entities.get(pid);
@@ -954,6 +1021,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       xp,
       copper,
       eliteMarks,
+      ...(fight ? readPace(run, meta, depth) : {}),
       pid,
     });
     // A boss floor's offer always holds VOTIVE_RARITY.bossACards cards of A tier or
@@ -1043,6 +1111,7 @@ export function grantRestFloorRewards(ctx: SimContext, run: DelveRun, pid: numbe
 export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
   const floor = currentDelveFloor(run);
   if (!floor) return;
+  startFloorClock(ctx, run);
   const altar = cursedAltarStands(ctx, run);
   for (const [pid, b] of Object.entries(run.boons)) {
     b.shrineUsed = false;
@@ -1182,6 +1251,8 @@ export type DescentWire = Pick<
   | 'floorKinds'
   | 'peril'
   | 'perilAhead'
+  | 'forge'
+  | 'nemesis'
   | 'endlessFloor'
   | 'pressure'
   | 'levelBonus'
@@ -1224,6 +1295,10 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     floorKinds: run.floors.map((f) => f.kind),
     peril: perilOf(floor)?.id ?? null,
     perilAhead: perilAhead(run)?.id ?? null,
+    forge: forgeReady(run, pid),
+    nemesis: run.nemesis
+      ? { entityId: run.nemesis.entityId, mobId: run.nemesis.mobId, kills: run.nemesis.kills }
+      : null,
     endlessFloor: floor?.endless ?? null,
     pressure: floor?.endless ? abyssalPressureStacks(floor.endless) : 0,
     // A descent holds enemies at the opener's level and turns its level steps

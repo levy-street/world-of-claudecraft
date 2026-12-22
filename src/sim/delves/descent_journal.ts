@@ -8,8 +8,8 @@ import type { DescentJournalInfo, SavedDescentInfo } from '../../world_api/delve
 import { PACT_COMBOS_BY_ID, PACT_CURSES } from '../content/delves/descent_extras';
 import { DESCENT_RANKS } from '../content/delves/escalation';
 import { DELVE_OMENS, DELVE_VOTIVES, DELVE_VOWS } from '../content/delves/votives';
-import { DELVES } from '../data';
-import type { DelveVotiveOffer, DelveVow, DescentRank } from '../types';
+import { DELVES, MOBS } from '../data';
+import type { DelveVotiveOffer, DelveVow, DescentRank, NemesisRecord } from '../types';
 import { twistOfWeek } from './descent_extras';
 
 /** One Codex row: times taken, descents cleared holding it, deepest floor with it. */
@@ -54,6 +54,11 @@ export interface SavedDescent {
   found: number;
   shrineUsed: boolean;
   finished: boolean;
+  /** The Pact Forge of the rest floor saved on was used. */
+  forged?: boolean;
+  /** The fight clock and its reading at each depth (descent_pace.ts). */
+  fightSeconds?: number;
+  splits?: number[];
 }
 
 export interface DescentJournal {
@@ -62,6 +67,10 @@ export interface DescentJournal {
   codex: Record<string, CodexRow>;
   combos: string[];
   saved: SavedDescent | null;
+  /** The enemy that ended this character's last descent (nemesis.ts). */
+  nemesis?: NemesisRecord;
+  /** The run to beat per "delve:rank": seconds fought at each depth (descent_pace.ts). */
+  paces?: Record<string, number[]>;
 }
 
 type JournalOwner = { descentJournal?: DescentJournal };
@@ -121,6 +130,31 @@ export function codexCombo(meta: JournalOwner, comboId: string): boolean {
   return true;
 }
 
+/** This enemy ended a descent: a new Nemesis, or one more kill for the same one. */
+export function recordNemesis(meta: JournalOwner, mobId: string): NemesisRecord {
+  const j = descentJournal(meta);
+  const kills = j.nemesis?.mobId === mobId ? j.nemesis.kills + 1 : 1;
+  j.nemesis = { mobId, kills };
+  touched(j);
+  return { mobId, kills };
+}
+
+export function clearNemesis(meta: JournalOwner): void {
+  const j = meta.descentJournal;
+  if (!j?.nemesis) return;
+  delete j.nemesis;
+  touched(j);
+}
+
+export function bestPace(meta: JournalOwner, key: string): readonly number[] | null {
+  return meta.descentJournal?.paces?.[key] ?? null;
+}
+
+export function setBestPace(meta: JournalOwner, key: string, splits: number[]): void {
+  const j = descentJournal(meta);
+  j.paces = { ...j.paces, [key]: splits.slice(0, MAX_PACE_FLOORS) };
+}
+
 /** Store the folded descent, or clear it as it resumes. */
 export function setSavedDescent(meta: JournalOwner, saved: SavedDescent | null): void {
   const j = descentJournal(meta);
@@ -150,6 +184,7 @@ export function descentJournalWire(
     codex: j?.codex ?? {},
     combos: j?.combos ?? [],
     saved: savedInfo(j?.saved ?? null),
+    ...(j?.nemesis ? { nemesis: { ...j.nemesis } } : {}),
     twist: twistOfWeek(resetDay).id,
   };
 }
@@ -178,18 +213,32 @@ export function savedDescentProgress(meta: JournalOwner & { delveDeepest: number
   descentJournal?: DescentJournal;
 } {
   const j = meta.descentJournal;
-  const empty = !j || (Object.keys(j.codex).length === 0 && j.combos.length === 0 && !j.saved);
+  const empty =
+    !j ||
+    (Object.keys(j.codex).length === 0 &&
+      j.combos.length === 0 &&
+      !j.saved &&
+      !j.nemesis &&
+      !j.paces);
   return {
     ...(meta.delveDeepest > 0 ? { delveDeepest: meta.delveDeepest } : {}),
     ...(empty
       ? {}
       : {
-          descentJournal: structuredClone({ codex: j.codex, combos: j.combos, saved: j.saved }),
+          descentJournal: structuredClone({
+            codex: j.codex,
+            combos: j.combos,
+            saved: j.saved,
+            ...(j.nemesis ? { nemesis: j.nemesis } : {}),
+            ...(j.paces ? { paces: j.paces } : {}),
+          }),
         }),
   };
 }
 
 const MAX_COUNT = 1_000_000;
+/** Depths a run to beat is remembered for. */
+const MAX_PACE_FLOORS = 500;
 const count = (v: unknown, max = MAX_COUNT): number =>
   typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : 0;
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -203,6 +252,26 @@ const ids = (v: unknown, known: (id: string) => boolean): string[] =>
  *  hold: far past any real run, small enough that a tampered row costs nothing. */
 const MAX_SAVED_FLOORS = 5_000;
 const MAX_SAVED_PACTS = 5_000;
+
+/** The seconds at each depth, 0 where nothing was timed. */
+const loadSplits = (v: unknown): number[] =>
+  Array.isArray(v) ? v.slice(0, MAX_PACE_FLOORS).map((s) => count(s)) : [];
+
+function loadNemesis(v: unknown): NemesisRecord | undefined {
+  if (!isRecord(v) || typeof v.mobId !== 'string' || !MOBS[v.mobId]) return undefined;
+  return { mobId: v.mobId, kills: Math.max(1, count(v.kills, 10_000)) };
+}
+
+function loadPaces(v: unknown): Record<string, number[]> | undefined {
+  const out: Record<string, number[]> = {};
+  for (const [key, row] of Object.entries(isRecord(v) ? v : {})) {
+    const [delveId, rank, extra] = key.split(':');
+    const splits = loadSplits(row);
+    if (extra !== undefined || !DELVES[delveId] || splits.length === 0) continue;
+    if (DESCENT_RANKS.some((r) => r === rank)) out[key] = splits;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
 
 /** Waiting offers a saved row may carry, each a handful of known Pacts. */
 const MAX_SAVED_OFFERS = 12;
@@ -285,6 +354,9 @@ function loadSaved(v: unknown): SavedDescent | null {
     found: count(v.found, 10_000),
     shrineUsed: v.shrineUsed === true,
     finished: v.finished === true,
+    ...(v.forged === true ? { forged: true } : {}),
+    ...(count(v.fightSeconds) > 0 ? { fightSeconds: count(v.fightSeconds) } : {}),
+    ...(Array.isArray(v.splits) ? { splits: loadSplits(v.splits) } : {}),
   };
 }
 
@@ -297,9 +369,13 @@ export function loadDescentJournal(value: unknown): DescentJournal | undefined {
     if (!DELVE_VOTIVES[id] || !Array.isArray(row)) continue;
     codex[id] = [Math.max(1, count(row[0])), count(row[1]), count(row[2])];
   }
+  const nemesis = loadNemesis(value.nemesis);
+  const paces = loadPaces(value.paces);
   return {
     codex,
     combos: ids(value.combos, (id) => !!PACT_COMBOS_BY_ID[id]),
     saved: loadSaved(value.saved),
+    ...(nemesis ? { nemesis } : {}),
+    ...(paces ? { paces } : {}),
   };
 }

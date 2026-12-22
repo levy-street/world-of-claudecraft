@@ -28,6 +28,7 @@ import { MEMBERSHIP_XP_MULTIPLIER } from '../content/membership';
 import { ABILITIES, DELVES, GROUP_XP_BONUS, ITEMS, MOBS } from '../data';
 import * as deedsMod from '../deeds';
 import { applyDelveLeech } from '../delves/descent';
+import { noteDescentDeath } from '../delves/nemesis';
 import {
   descentKillXp,
   onVotiveHitDealt,
@@ -1746,6 +1747,8 @@ export function handleDeath(
     // ledger arithmetic on the sim clock, zero rng. Every other death only
     // ends the victim's kill streak and any bounty it earned.
     worldPvpOnPlayerDeath(ctx, e, killer);
+    // In a descent, the enemy that ends the run comes back for the next one.
+    noteDescentDeath(ctx, e, killer);
     for (const m of ctx.entities.values()) {
       if (m.kind === 'mob' && !m.dead && m.aggroTargetId === e.id && m.aiState !== 'dead') {
         // turn on the next nearby attacker; go home only if nobody is left

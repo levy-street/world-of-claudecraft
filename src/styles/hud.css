@@ -7815,6 +7815,198 @@
   body.reduce-motion .dm-number {
     animation: none !important;
   }
+  /* A cleared floor against the best run (descent_moments.ts pace). */
+  .dm-pace {
+    position: fixed;
+    left: 50%;
+    top: 13%;
+    translate: -50% 0;
+    z-index: 61;
+    padding: 4px 26px;
+    font-family: var(--title-font);
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 2px 6px var(--color-keyline);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-keyline) 72%, transparent) 25% 75%,
+      transparent
+    );
+    animation: dv-lit-in 3.2s ease-out forwards;
+  }
+  .dm-pace-ahead {
+    color: var(--color-quality-uncommon);
+  }
+  .dm-pace-behind {
+    color: var(--color-hostile);
+  }
+  .dm-pace-past {
+    color: var(--gold);
+  }
+  @media (max-height: 480px) {
+    .dm-pace {
+      top: 2%;
+      font-size: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dm-pace {
+      animation: none !important;
+    }
+  }
+  body.reduce-motion .dm-pace {
+    animation: none !important;
+  }
+  /* The Pact Forge's window (pact_forge_window.ts). */
+  #pact-forge {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgb(4 3 8 / 62%);
+    pointer-events: auto;
+    outline: none;
+  }
+  #pact-forge .pf-card {
+    box-sizing: border-box;
+    width: min(640px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 18px 22px;
+    text-align: center;
+    color: var(--color-text-light);
+    background: var(--panel-bg);
+    border: 1px solid var(--color-quality-legendary);
+    border-radius: 6px;
+    box-shadow: 0 0 44px color-mix(in srgb, var(--color-quality-legendary) 35%, transparent);
+  }
+  #pact-forge .pf-title {
+    font-family: var(--title-font);
+    font-size: 24px;
+    color: var(--color-quality-legendary);
+  }
+  #pact-forge .pf-sub {
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+  #pact-forge .pf-section {
+    margin: 12px 0 4px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  #pact-forge .pf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    max-height: calc(var(--app-vh) / var(--ui-scale, 1) * 0.22);
+    overflow-y: auto;
+    padding: 2px;
+  }
+  #pact-forge .pf-chip,
+  #pact-forge .pf-slot {
+    font: inherit;
+    font-size: 12px;
+    color: inherit;
+    cursor: pointer;
+    background: rgb(0 0 0 / 35%);
+    border: 1px solid var(--color-border-showcase);
+    border-radius: 3px;
+  }
+  #pact-forge .pf-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3px 8px;
+  }
+  #pact-forge .pf-chip small {
+    font-size: 10.5px;
+    color: var(--color-text-muted);
+  }
+  #pact-forge .pf-chip:hover:not([disabled]),
+  #pact-forge .pf-chip:focus-visible,
+  #pact-forge .pf-slot:hover,
+  #pact-forge .pf-slot:focus-visible {
+    border-color: var(--gold);
+  }
+  #pact-forge .pf-chip[disabled] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  #pact-forge .pf-chip[aria-pressed="true"] {
+    border-color: var(--color-quality-legendary);
+    background: color-mix(in srgb, var(--color-quality-legendary) 28%, transparent);
+  }
+  #pact-forge .pf-evolves small {
+    color: var(--color-quality-legendary);
+  }
+  #pact-forge .pf-slots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #pact-forge .pf-slot {
+    display: flex;
+    flex: 0 1 170px;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 4px 8px;
+    border-color: var(--color-quality-legendary);
+  }
+  #pact-forge .pf-empty {
+    border-style: dashed;
+    border-color: var(--color-border-showcase);
+    cursor: default;
+  }
+  #pact-forge .pf-heat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  #pact-forge .pf-bar {
+    width: min(300px, 60%);
+    height: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: rgb(0 0 0 / 50%);
+  }
+  #pact-forge .pf-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-hostile), var(--color-quality-legendary));
+  }
+  #pact-forge .pf-warning {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--color-hostile);
+  }
+  #pact-forge .pf-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  #pact-forge .pf-actions .btn {
+    flex: 1;
+    min-height: 42px;
+    margin: 0;
+  }
+  #delve-board .delve-nemesis {
+    color: var(--color-hostile);
+  }
   .dt-boons.dv-arrive,
   #delve-body.dv-arrive {
     animation: dv-arrive 0.9s ease-out;

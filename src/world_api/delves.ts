@@ -58,6 +58,10 @@ export interface DelveRunInfo {
   peril?: string | null;
   /** The rule behind the perilous passage standing on this floor, or null. */
   perilAhead?: string | null;
+  /** The viewer can still use the Pact Forge on this floor. */
+  forge?: boolean;
+  /** The Nemesis standing in the room: which enemy, and how often it has won. */
+  nemesis?: { entityId: number; mobId: string; kills: number } | null;
   /** Abyssal Pressure stacks on the current Endless floor (0 off Endless). */
   pressure?: number;
   /** The current floor's enemy level bonus and health/damage scale (0.06 = +6%). */
@@ -172,6 +176,8 @@ export interface DescentJournalInfo {
   /** Combos found. */
   combos: readonly string[];
   saved: SavedDescentInfo | null;
+  /** The enemy that ended the last descent, waiting in the next one. */
+  nemesis?: { mobId: string; kills: number };
   /** The Weekly's rule twist (content/delves/descent_extras.ts WEEKLY_TWISTS). */
   twist: string;
 }

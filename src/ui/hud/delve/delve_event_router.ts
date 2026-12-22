@@ -4,8 +4,9 @@
 // descent's events (docs/prd/delves-roguelike.md), whose strings come from the
 // pure descent_view.ts core. No DOM and no browser globals here: every effect
 // goes through the narrow port the Hud hands in, or the end-of-run screen and rival
-// callouts it owns (descent_end_screen.ts, rival_watch.ts, descent_moments.ts).
+// callouts it owns (descent_end_screen.ts, rival_watch.ts, descent_moments.ts, pact_forge_window.ts).
 
+import { FORGE_OPEN } from '../../../sim/delves/pact_forge';
 import type { StepResult } from '../../../sim/lockpick';
 import type { SimEvent } from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
@@ -13,7 +14,9 @@ import { combatAbilityName, delveDisplayName, entityDisplayName } from '../../en
 import { type TranslationKey, t } from '../../i18n';
 import { DescentEndScreen, type DescentEndWorld } from './descent_end_screen';
 import { DescentMoments, type MomentWorld } from './descent_moments';
+import { paceLine } from './descent_peaks_view';
 import { descentEventLine, votiveName } from './descent_view';
+import { type ForgeWorld, PactForgeWindow } from './pact_forge_window';
 import { RivalWatch, type RivalWorld } from './rival_watch';
 import { votiveTally } from './votive_tally';
 
@@ -31,7 +34,7 @@ export interface DelveEventTones {
 export interface DelveEventPort {
   /** The world the end-of-run screen and rival callouts read; a host without one
    *  shows neither. */
-  world?(): DescentEndWorld & RivalWorld & MomentWorld & Pick<IWorld, 'entities'>;
+  world?(): DescentEndWorld & RivalWorld & MomentWorld & ForgeWorld & Pick<IWorld, 'entities'>;
   /** The local player's entity id and name. */
   playerId(): number;
   playerName(): string;
@@ -78,6 +81,7 @@ export class DelveEventRouter {
   private readonly endScreen: DescentEndScreen | null;
   private readonly rivals: RivalWatch | null;
   private readonly moments: DescentMoments | null;
+  private readonly forge: PactForgeWindow | null;
   /** A rival callout just took the banner: the floor's offer must not replace it (the
    *  cards show themselves). */
   private rivalBanner = false;
@@ -86,6 +90,7 @@ export class DelveEventRouter {
     const world = port.world;
     this.endScreen = world ? new DescentEndScreen(world, delveDisplayName) : null;
     this.moments = world ? new DescentMoments(world) : null;
+    this.forge = world ? new PactForgeWindow(world) : null;
     this.rivals = world
       ? new RivalWatch(world, (text) => {
           port.banner(text);
@@ -166,6 +171,7 @@ export class DelveEventRouter {
         return true;
       }
       case 'descentEnded':
+        this.forge?.close();
         this.rivals?.reset();
         this.endScreen?.show(ev, votiveTally.report());
         return true;
@@ -177,6 +183,7 @@ export class DelveEventRouter {
         this.rivalBanner = false;
         this.rivals?.cleared(ev.floorIndex + 1);
         this.descentLine(ev);
+        this.paceCall(ev);
         return true;
       case 'delveVotiveOffer':
         if (!this.rivalBanner) this.descentLine(ev);
@@ -192,7 +199,13 @@ export class DelveEventRouter {
         if (ev.phase !== 'escaped') port.chime();
         this.descentLine(ev);
         return true;
+      case 'descentNemesis':
+        if (ev.phase === 'met') port.toll();
+        else port.chime();
+        this.descentLine(ev);
+        return true;
       case 'delveFloorEntered':
+        this.forge?.close();
         this.moments?.floorEntered();
         this.descentLine(ev);
         return true;
@@ -212,11 +225,21 @@ export class DelveEventRouter {
         this.descentLine(ev);
         return true;
       case 'delveShrineOffer':
-        // The picker paints from the snapshot (descent_view.ts); nothing to log.
+        // The forge opens a window of its own; the picker paints every other choice
+        // from the snapshot (descent_view.ts). Nothing to log.
+        if (ev.choices[0] === FORGE_OPEN) this.forge?.open();
         return true;
       default:
         return false;
     }
+  }
+
+  /** How the floor just cleared compares with the best run. */
+  private paceCall(ev: Extract<SimEvent, { type: 'delveFloorCleared' }>): void {
+    const line = paceLine(ev);
+    if (!line) return;
+    this.moments?.pace(line.text, line.tone);
+    this.port.log(line.text, this.port.tones[line.tone === 'behind' ? 'warn' : 'gain']);
   }
 
   /** The run's Votive recap in chat: what they dealt, and the top card. */

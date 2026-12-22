@@ -37,6 +37,7 @@ import {
   proceduralIconDataUrl,
   raidMarkerDataUrl,
 } from '../ui/icons';
+import { markedMobName } from '../ui/nemesis_mark';
 import { professionTrainerNameplateLabel } from '../ui/profession_trainer_label_core';
 import { localizeSimAuraName } from '../ui/sim_i18n';
 import { type IWorld, OVERHEAD_EMOTES } from '../world_api';
@@ -957,7 +958,7 @@ export class NameplatePainter {
       ? entityDisplayName(entity)
       : entity.ownerId !== null
         ? (localizeSimAuraName(entity.name) ?? entity.name)
-        : mobDisplayName(entity.templateId);
+        : markedMobName(entity.id, entity.templateId, mobDisplayName(entity.templateId));
     state.name = entity.dead ? t('worldContent.corpseName', { name: mobName }) : mobName;
     state.nameColor = '#fff';
     state.level = entity.dead

@@ -10554,6 +10554,10 @@ export type SimEvent = { pid?: number } & (
       xp: number;
       copper: number;
       eliteMarks: number;
+      /** Seconds behind the best run at this depth (negative: ahead), or the first floor
+       * past it (delves/descent_pace.ts). Absent with no run to race. */
+      pace?: number;
+      pastBest?: true;
     }
   | {
       type: 'delveFloorEntered';
@@ -10578,6 +10582,8 @@ export type SimEvent = { pid?: number } & (
   | { type: 'descentCombo'; comboId: string; first: boolean; playerId: number }
   // A Pact reached its third copy and evolved (delves/pact_evolutions.ts).
   | { type: 'descentEvolved'; pactId: string; playerId: number }
+  // The Nemesis stands in the room, or fell (delves/nemesis.ts).
+  | { type: 'descentNemesis'; phase: 'met' | 'beaten'; mobId: string; kills: number }
   // The Runaway broke cover, was caught, or got away (delves/runaway.ts).
   | { type: 'descentRunaway'; phase: 'sighted' | 'caught' | 'escaped'; seconds?: number }
   // A descent is over for this player: everything the end-of-run screen shows.
@@ -10597,6 +10603,8 @@ export type SimEvent = { pid?: number } & (
       pacts: [string, number][];
       curses: string[];
       found: number;
+      /** The Nemesis this fall made, or fed. */
+      nemesis?: NemesisRecord;
     }
   // Lockpicking minigame ("Tumbler's Path"). All personal (pid-scoped). The sim
   // emits structured data only, the client builds every visible string. Cells
@@ -13943,6 +13951,10 @@ export interface DelveBoonState {
   shrine: string[] | null;
   /** True once this player has used the current floor's shrine. */
   shrineUsed: boolean;
+  /** The rest floor whose Pact Forge this player has used (delves/pact_forge.ts). */
+  forgedAt?: number;
+  /** The enemy whose blow last killed this player (delves/nemesis.ts). */
+  lastKiller?: string;
   /** Every descent special held (Votives, Resonances and the Omen), summed. */
   special: DelveVotiveSpecial;
   /** Bumped on every pick so the cached merged modifiers rebuild. */
@@ -13993,7 +14005,21 @@ export interface DelveCompanionState {
   entityId: number;
 }
 
+/** The enemy a character's descent ended on, and how many times it has done so. */
+export interface NemesisRecord {
+  mobId: string;
+  kills: number;
+}
+
 export interface DelveRun {
+  /** The Nemesis standing in the room (delves/nemesis.ts), and whether one was met. */
+  nemesis?: NemesisRecord & { entityId: number; announceAt: number | null };
+  nemesisMet?: boolean;
+  /** The fight clock (delves/descent_pace.ts): when this floor's began, the seconds fought
+   * so far, and that total at each depth cleared. */
+  floorClockAt?: number;
+  fightSeconds?: number;
+  splits?: number[];
   /** The Runaway on the loose (delves/runaway.ts), the floor index whose chance of one
    * is used up, and a dev command's order for one now. In-memory only. */
   runaway?: {

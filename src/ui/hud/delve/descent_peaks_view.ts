@@ -8,9 +8,11 @@ import {
 } from '../../../sim/content/delves/pact_evolutions';
 import { PERILS } from '../../../sim/content/delves/perilous_paths';
 import { copiesToEvolve, evolvedPact } from '../../../sim/delves/pact_evolutions';
+import { parseForgeChoice } from '../../../sim/delves/pact_forge';
 import { perilOfChoice } from '../../../sim/delves/perilous_path';
 import type { SimEvent } from '../../../sim/types';
-import { formatNumber, type TranslationKey, t } from '../../i18n';
+import { formatList, formatNumber, type TranslationKey, t } from '../../i18n';
+import { nemesisName } from '../../nemesis_mark';
 import type { DescentEventLine, DescentEventNames } from './descent_view';
 
 const K = 'hudChrome.descentPeaks';
@@ -81,6 +83,49 @@ export function perilTrackerLine(
   };
 }
 
+function nemesisCount(kills: number): string {
+  return kills === 1 ? t(`${K}.nemesisOnce`) : t(`${K}.nemesisTimes`, { count: num(kills) });
+}
+
+/** The tracker's Nemesis line: who it is, with its count and its prize as the tooltip. */
+export function nemesisTrackerLine(
+  nemesis: { mobId: string; kills: number } | null | undefined,
+): { line: string; name: string; desc: string } | null {
+  if (!nemesis) return null;
+  const name = nemesisName(nemesis.mobId);
+  return {
+    name,
+    line: t(`${K}.nemesisLine`, { name }),
+    desc: `${nemesisCount(nemesis.kills)} ${t(`${K}.nemesisPrize`)}`,
+  };
+}
+
+/** The end screen's line about the Nemesis a fall made, or fed. */
+export function nemesisEndLine(nemesis: { mobId: string; kills: number }): string {
+  const name = nemesisName(nemesis.mobId);
+  return nemesis.kills === 1
+    ? t(`${K}.nemesisNew`, { name })
+    : t(`${K}.nemesisAgain`, { name, count: num(nemesis.kills) });
+}
+
+/** A cleared floor against the best run: ahead, behind, or past it. Null without one. */
+export function paceLine(ev: {
+  pace?: number;
+  pastBest?: true;
+}): { text: string; tone: 'ahead' | 'behind' | 'past' } | null {
+  if (ev.pastBest) return { text: t(`${K}.pacePast`), tone: 'past' };
+  if (ev.pace === undefined) return null;
+  const gap = Math.abs(Math.round(ev.pace));
+  if (gap === 0) return { text: t(`${K}.paceEven`), tone: 'ahead' };
+  const time =
+    gap < 60
+      ? t(`${K}.paceSec`, { seconds: num(gap) })
+      : t(`${K}.paceMin`, { minutes: num(Math.floor(gap / 60)), seconds: num(gap % 60) });
+  return ev.pace < 0
+    ? { text: t(`${K}.paceAhead`, { time }), tone: 'ahead' }
+    : { text: t(`${K}.paceBehind`, { time }), tone: 'behind' };
+}
+
 /** The chat line and banner for one of these events; null for anything else. */
 export function descentPeakEventLine(
   ev: SimEvent,
@@ -110,7 +155,28 @@ export function descentPeakEventLine(
       banner: t(`${K}.runawayBanner`, { name: goblinName }),
     };
   }
+  if (ev.type === 'descentNemesis') {
+    const name = nemesisName(ev.mobId);
+    return ev.phase === 'met'
+      ? {
+          text: `${t(`${K}.nemesisMet`, { name })} ${nemesisCount(ev.kills)}`,
+          tone: 'warn',
+          banner: t(`${K}.nemesisLine`, { name }),
+        }
+      : {
+          text: t(`${K}.nemesisBeaten`, { name }),
+          tone: 'gain',
+          banner: t(`${K}.nemesisBeatenBanner`),
+        };
+  }
   if (ev.type !== 'delveShrineChosen') return null;
+  const deal = parseForgeChoice(ev.choiceId);
+  if (deal) {
+    const vars = { burned: formatList(deal.burn.map(pactName)), pact: pactName(deal.pactId) };
+    if (ev.playerId === names.me) return { text: t(`${K}.forgedSelf`, vars), tone: 'gain' };
+    const player = names.playerName(ev.playerId);
+    return { text: t(`${K}.forgedAlly`, { ...vars, player }), tone: 'info' };
+  }
   const peril = perilOfChoice(ev.choiceId);
   if (!peril) return null;
   const name = perilName(peril.id);

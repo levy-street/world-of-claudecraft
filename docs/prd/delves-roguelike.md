@@ -141,7 +141,18 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
   pays every player one more offer. It never gates the passage.
 - **Boss kill moment** (`ui/hud/delve/descent_moments.ts`): client only. A flash, a
   toll and the player's biggest hit; the offer waits.
-- Dev: `/dev pact <id> [copies]` and `/dev runaway`.
+- **Pact Forge** (`delves/pact_forge.ts`): on every rest floor but the first, once per
+  player, burn three held Pacts for one more copy of a held one. Burned Pacts give heat
+  by tier (1 to 5) and a copy costs heat by tier (3, 4, 5, 7, 9), so an S copy takes
+  three B Pacts. The deal is a shrine choice made of catalog positions.
+- **Nemesis** (`delves/nemesis.ts`): the enemy whose blow ends a descent is kept in the
+  character's journal and waits in the next one, crowned, with 50% more health and 20%
+  more damage: in the second plain fight, on the first boss floor (a Rift boss), or at
+  the finale (a delve boss). Beating it pays an offer with a card of A tier or better.
+  Never staged in a Daily or a Weekly.
+- **Race against your best run** (`delves/descent_pace.ts`): the seconds spent in fights,
+  read at each depth against the character's deepest descent in that delve and rank.
+- Dev: `/dev pact <id> [copies]`, `/dev runaway` and `/dev nemesis <mob id>`.
 
 ## 7. Architecture
 
@@ -171,7 +182,7 @@ Wire: `delveRunWire` spreads `descentWire` into the existing `drun` self field;
 the new `ddeep` self key mirrors the deepest descent. New commands:
 `delve_votive_pick`, `delve_votive_reroll`, `delve_shrine_choose`. New events:
 `delveFloorCleared`, `delveFloorEntered`, `delveVotiveOffer`, `delveVotiveChosen`,
-`delveResonance`, `descentEvolved`, `descentRunaway`, `delveAffixAdded`,
+`delveResonance`, `descentEvolved`, `descentRunaway`, `descentNemesis`, `delveAffixAdded`,
 `delveCandleSpent`, `delveShrineOffer`,
 `delveShrineChosen`, `delveUnlock`, `delveSettled`; `delveFailed` gained the floor.
 

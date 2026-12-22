@@ -67,6 +67,9 @@ export function foldDescent(ctx: SimContext, run: DelveRun, meta: PlayerMeta): b
     found: b.found ?? 0,
     shrineUsed: b.shrineUsed,
     finished: run.finished.includes(pid),
+    ...(b.forgedAt === run.floorIndex ? { forged: true } : {}),
+    ...(run.fightSeconds ? { fightSeconds: Math.round(run.fightSeconds) } : {}),
+    ...(run.splits ? { splits: Array.from(run.splits, (s) => s ?? 0) } : {}),
   });
   return true;
 }
@@ -75,6 +78,8 @@ export function foldDescent(ctx: SimContext, run: DelveRun, meta: PlayerMeta): b
 export function unfoldRun(ctx: SimContext, run: DelveRun, s: SavedDescent): void {
   run.levelLift = s.levelLift;
   run.startedAt = ctx.time - s.seconds;
+  run.fightSeconds = s.fightSeconds;
+  run.splits = s.splits ? [...s.splits] : undefined;
   if (s.endlessStart !== null) {
     run.endless = { floor: 0, startDepth: s.endlessStart };
     run.completed = true;
@@ -111,6 +116,7 @@ export function unfoldPlayer(run: DelveRun, pid: number, s: SavedDescent): void 
     resonance,
     shrine: null,
     shrineUsed: s.shrineUsed,
+    ...(s.forged ? { forgedAt: run.floorIndex } : {}),
     special: {},
     depth: s.depth,
     bestBefore: s.bestBefore,

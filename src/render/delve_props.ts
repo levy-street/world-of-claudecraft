@@ -449,6 +449,7 @@ function buildProceduralCrackedGrave(entityId: number): { group: THREE.Group; he
 // ---------------------------------------------------------------------------
 const MODULE_EXIT_TARGET_H = 5.5;
 const PERIL_GLOW = 0xff3a1c;
+const FORGE_GLOW = 0xff8a2a;
 
 function buildModuleExit(): { group: THREE.Group; height: number } {
   const glb = buildStandaloneGlb('moduleExit', MODULE_EXIT_TARGET_H);
@@ -509,6 +510,44 @@ function buildPerilousDoor(): { group: THREE.Group; height: number } {
   ring.position.y = 0.07;
   group.add(ring);
   return { group, height: built.height };
+}
+
+/** The Pact Forge (sim/delves/pact_forge.ts): a stone basin of live coals. */
+function buildPactForge(): { group: THREE.Group; height: number } {
+  const group = new THREE.Group();
+  const add = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number): THREE.Mesh => {
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.y = y;
+    group.add(mesh);
+    return mesh;
+  };
+  const stone = stoneMat(0x5b5450);
+  add(new THREE.CylinderGeometry(1.0, 1.25, 0.3, 8), stone, 0.15);
+  add(new THREE.CylinderGeometry(0.5, 0.75, 0.8, 8), stone, 0.7);
+  add(new THREE.CylinderGeometry(1.15, 0.65, 0.5, 8), stone, 1.3);
+  for (const part of group.children) part.castShadow = part.receiveShadow = true;
+  add(
+    new THREE.CylinderGeometry(0.95, 0.95, 0.08, 12),
+    new THREE.MeshBasicMaterial({ color: FORGE_GLOW }),
+    1.55,
+  );
+  const coal = stoneMat(0x2a201c);
+  for (let i = 0; i < 7; i++) {
+    const lump = add(new THREE.DodecahedronGeometry(0.2), coal, 1.62);
+    const r = i === 0 ? 0 : 0.55;
+    lump.position.x = Math.cos(i * 2.4) * r;
+    lump.position.z = Math.sin(i * 2.4) * r;
+    lump.rotation.set(i, i * 1.7, 0);
+  }
+  const glow = (w: number, h: number, opacity: number, y: number): THREE.Mesh => {
+    const mat = glowMat(FORGE_GLOW, opacity) as THREE.MeshBasicMaterial;
+    mat.map = perilGlow();
+    return add(new THREE.PlaneGeometry(w, h), mat, y);
+  };
+  glow(3.4, 3.8, 0.6, 2.3);
+  glow(3.4, 3.8, 0.6, 2.3).rotation.y = Math.PI / 2;
+  glow(6.5, 6.5, 0.45, 0.05).rotation.x = -Math.PI / 2;
+  return { group, height: 2.4 };
 }
 
 function buildProceduralModuleExit(): { group: THREE.Group; height: number } {
@@ -1256,6 +1295,8 @@ export function buildDelveInteractable(
       return buildCrackedGrave(entityId);
     case 'delve_module_exit':
       return buildModuleExit();
+    case 'delve_pact_forge':
+      return buildPactForge();
     case 'delve_perilous_door':
       return buildPerilousDoor();
     case 'delve_reward_chest':

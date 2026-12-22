@@ -100,6 +100,7 @@ import {
   delveUnlocksForMeta,
   descentStartAffixes,
   descentWire,
+  forgeStands,
   grantDescentFinish,
   grantRestFloorRewards,
   isDelveFinaleFloor,
@@ -107,6 +108,7 @@ import {
   onDelveFloorCleared,
   onDelveFloorEntered,
   openDelveShrine,
+  openPactForge,
   openPerilousPassage,
   planNextEndlessFloor,
   releaseDelveBoons,
@@ -157,6 +159,7 @@ import {
   delveModuleZOffset,
   isDelveDoorClampKind,
 } from './geometry';
+import { crownNemesis, meetNemesis, nemesisDue, nemesisJoinsRoom, tickNemesis } from './nemesis';
 import { carryPeril, perilAhead, perilOf } from './perilous_path';
 import { dropRunaway, tickRunaway } from './runaway';
 
@@ -855,6 +858,14 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     run.mobIds.push(mob.id);
   };
   const baptistry = mod.id === 'litany_baptistry' && run.delveId === 'drowned_litany';
+  // The Nemesis (nemesis.ts): one more enemy in a plain fight, or this floor's boss.
+  const nemesis = nemesisDue(ctx, run, floor);
+  let crowned: Entity | null = null;
+  const crown = (mob: Entity): void => {
+    crownNemesis(run, mob);
+    crowned = mob;
+  };
+  if (nemesis && floor?.kind === 'boss') floor.bossMobId = nemesis.mobId;
   if (floor?.kind === 'shrine') {
     // A quiet floor: no enemies, no room puzzle, one shrine at the room's heart.
     spawnDescentShrine(ctx, run, zBase);
@@ -875,12 +886,14 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
       spawnMob(bossId, anchor.x, anchor.z, (mob) => {
         const ref = delveBossId ? MOBS[delveBossId] : undefined;
         if (!ref || bossId === delveBossId) return;
+        if (nemesis) crowned = mob;
         const twin = createMob(-1, ref, mob.level, mob.pos);
         mob.maxHp = twin.maxHp;
         mob.hp = twin.maxHp;
         if (twin.weapon) mob.weapon = { ...twin.weapon };
         mob.riftMechanicLimit = DESCENT_RIFT_BOSS_BUDGET[run.rank ?? 'C'];
         mob.riftMechanicSpacing = RIFT_MECHANIC_SPACING_SEC;
+        if (nemesis) crownNemesis(run, mob);
       });
     }
   } else if (floor?.kind === 'elite' && floor.eliteMobId) {
@@ -907,7 +920,8 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     const swaps = descentEliteSwaps(run, floor, spawnSet.spawns.length);
     spawnSet.spawns.forEach((spawn, i) => {
       const elite = swaps.find((s) => s.index === i)?.mobId;
-      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z);
+      const waits = !crowned && nemesis?.mobId === spawn.mobId && floor?.kind === 'finale';
+      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z, waits ? crown : undefined);
       // A Swarm (perilous_path.ts): every ordinary enemy brings a second, a step away
       // toward the room's centre aisle.
       if (!elite && perilOf(floor)?.doubled) {
@@ -915,6 +929,12 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
       }
     });
   }
+  if (nemesis && nemesisJoinsRoom(nemesis.mobId)) {
+    // Where the last pack stands, a step toward the room's middle.
+    const anchor = spawnSet.spawns[spawnSet.spawns.length - 1] ?? { x: 0, z: 40 };
+    spawnMob(nemesis.mobId, anchor.x + (anchor.x > 0 ? -2.5 : 2.5), anchor.z - 2, crown);
+  }
+  if (nemesis && crowned) meetNemesis(ctx, run, crowned, nemesis);
   // A descent's rooms are plain fights: no plates, valves, doors, walls or graves
   // (the floor hazards stay). Only a Standard delve stages its room puzzles.
   const quiet = floor?.kind === 'shrine' || floor?.kind === 'rest' || floor?.kind === 'boss';
@@ -922,6 +942,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   const isFinale = isDelveFinaleFloor(run);
   if (!isFinale) spawnDelveModuleExit(ctx, run, mod, zBase);
   if (!isFinale && perilAhead(run)) spawnPerilousPassage(ctx, run, mod, zBase);
+  if (forgeStands(run)) spawnPactForge(ctx, run, zBase);
   else if (run.delveId === 'drowned_litany') initDrownedLitanyBossState(run);
   emitDelveModuleEnter(ctx, run, mod);
   if (run.companion) {
@@ -990,6 +1011,11 @@ export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
   run.runawaySpent = undefined;
   run.runawayForced = undefined;
   run.peril = undefined;
+  run.nemesis = undefined;
+  run.nemesisMet = undefined;
+  run.floorClockAt = undefined;
+  run.fightSeconds = undefined;
+  run.splits = undefined;
   if (run.companion) ctx.despawnDelveCompanion(run);
   for (const id of run.mobIds) {
     if (!ctx.entities.has(id)) continue;
@@ -1371,6 +1397,15 @@ export function openDelveSurfaceExit(ctx: SimContext, run: DelveRun): void {
 
 /** Place the shrine floor's Wayside Shrine at the room's heart (descent.ts
  * owns what kneeling at it offers). */
+/** The Pact Forge (pact_forge.ts): to one side of the entry, clear floor in every module. */
+function spawnPactForge(ctx: SimContext, run: DelveRun, zBase: number): void {
+  const layout = DELVE_MODULE_LAYOUTS[run.modules[run.moduleIndex] as DelveModuleId];
+  const entry = layout ? delveLayoutEntry(layout) : { x: 0, z: 8 };
+  const x = run.origin.x + entry.x - 5;
+  const z = run.origin.z + zBase + entry.z + 8;
+  createDelveObject(ctx, run, 'pact_forge', ctx.groundPos(x, z));
+}
+
 function spawnDescentShrine(ctx: SimContext, run: DelveRun, zBase: number, name?: string): void {
   const moduleId = run.modules[run.moduleIndex] as DelveModuleId;
   const layout = DELVE_MODULE_LAYOUTS[moduleId];
@@ -1445,6 +1480,7 @@ export function createDelveObject(ctx: SimContext, run: DelveRun, kind: string, 
     surface_exit: 'Ascend to the Surface',
     descent_shrine: 'Wayside Shrine',
     perilous_door: 'Perilous Passage',
+    pact_forge: 'Pact Forge',
   };
   const maxHp = kind === 'destructible_wall' ? 80 : 1;
   const obj = createGroundObject(ctx.nextId++, '', names[kind] ?? kind, pos);
@@ -1477,7 +1513,10 @@ export function tickDelveRun(ctx: SimContext, run: DelveRun): void {
   tickDelveRestlessGraves(ctx, run);
   tickDrownedLitanyBoss(ctx, run);
   tickDrownedLitanyRite(ctx, run);
-  if (run.mode === 'descent') tickRunaway(ctx, run, () => delveRoomSpots(run));
+  if (run.mode === 'descent') {
+    tickRunaway(ctx, run, () => delveRoomSpots(run));
+    tickNemesis(ctx, run);
+  }
 }
 
 /** The current room's spawn points, in world coordinates. */
@@ -2015,6 +2054,9 @@ export function delveInteract(ctx: SimContext, objectId: number, pid?: number): 
   }
   if (state.kind === 'descent_shrine') {
     return openDelveShrine(ctx, run, r.meta.entityId);
+  }
+  if (state.kind === 'pact_forge') {
+    return openPactForge(ctx, run, r.meta.entityId);
   }
   if (state.kind === 'perilous_door') {
     return openPerilousPassage(ctx, run, r.meta.entityId);

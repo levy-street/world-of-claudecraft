@@ -5,6 +5,7 @@ import { currencyIconHtml } from '../../currency_art';
 import { esc } from '../../esc';
 import { captureFocusKey, findFocusKey, restoreFirstEnabled } from '../../focus_restore';
 import { formatNumber, type TranslationKey, t, tOptional } from '../../i18n';
+import { setNemesisMark } from '../../nemesis_mark';
 import { delveAffixImageUrl } from './delve_affix_art';
 import {
   abyssalPressureTip,
@@ -84,6 +85,7 @@ export class DelveTrackerController {
     const { element } = this.deps;
     const world = this.deps.world();
     const run = world.delveRun;
+    setNemesisMark(run?.nemesis?.entityId ?? null);
     if (!run) {
       this.lastSignature = '';
       if (element.innerHTML !== '') element.innerHTML = '';
@@ -109,6 +111,8 @@ export class DelveTrackerController {
       run.floorKinds,
       run.peril,
       run.perilAhead,
+      run.nemesis,
+      run.forge,
       run.candles,
       run.party,
       run.votives,
@@ -265,6 +269,10 @@ export class DelveTrackerController {
       (d.peril
         ? `<div class="dt-obj ui-meta dt-peril" tabindex="0">- ${esc(d.peril.line)}</div>`
         : '') +
+      (d.nemesis
+        ? `<div class="dt-obj ui-meta dt-peril dt-nemesis" tabindex="0">- ${esc(d.nemesis.line)}</div>`
+        : '') +
+      line(d.forgeLine) +
       line(d.nextLine) +
       line(d.depthLine) +
       line(d.affixesPendingLine) +
@@ -332,8 +340,11 @@ export class DelveTrackerController {
     element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {
       this.deps.attachTooltip(candles, () => tip(d.candlesLine, t('delveUi.descent.candlesTip')));
     });
-    const { twist, peril } = d;
-    element.querySelectorAll<HTMLElement>('.dt-peril').forEach((line) => {
+    const { twist, peril, nemesis } = d;
+    element.querySelectorAll<HTMLElement>('.dt-nemesis').forEach((line) => {
+      if (nemesis) this.deps.attachTooltip(line, () => tip(nemesis.name, nemesis.desc));
+    });
+    element.querySelectorAll<HTMLElement>('.dt-peril:not(.dt-nemesis)').forEach((line) => {
       if (peril) this.deps.attachTooltip(line, () => tip(peril.name, peril.desc));
     });
     element.querySelectorAll<HTMLElement>('.dt-twist').forEach((line) => {

@@ -10424,6 +10424,19 @@
   body.mobile-touch #descent-end .de-stats {
     margin: 6px 0;
   }
+  body.mobile-touch #pact-forge .pf-card {
+    padding: 8px 12px;
+  }
+  body.mobile-touch #pact-forge .pf-chips {
+    max-height: none;
+  }
+  body.mobile-touch #pact-forge .pf-chip {
+    min-height: 40px;
+  }
+  body.mobile-touch #pact-forge .pf-actions {
+    position: sticky;
+    bottom: 0;
+  }
   /* On a phone the whole card scrolls, with the buttons held at its foot. */
   body.mobile-touch #descent-end .de-pacts {
     max-height: none;

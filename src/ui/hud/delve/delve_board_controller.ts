@@ -21,6 +21,7 @@ import { esc } from '../../esc';
 import type { FocusTrapHandle } from '../../focus_manager';
 import { formatNumber, type TranslationKey, t } from '../../i18n';
 import { QUALITY_COLOR } from '../../icons';
+import { nemesisName } from '../../nemesis_mark';
 import type { PainterHostPresentation } from '../../painter_host';
 import { svgIcon } from '../../ui_icons';
 import {
@@ -309,6 +310,9 @@ export class DelveBoardController {
           `<div class="delve-descent-summary"><div class="delve-descent-title">${esc(t('delveUi.descent.title'))}</div>` +
           `<div class="quest-muted">${esc(descentScheduleLine(delveDef, rankTier))}</div>` +
           `<div class="quest-muted">${esc(descentDeepestLine(world.delveDeepest))}</div>` +
+          (world.descentJournal.nemesis
+            ? `<div class="delve-nemesis">${esc(t('hudChrome.descentPeaks.nemesisWaits', { name: nemesisName(world.descentJournal.nemesis.mobId) }))}</div>`
+            : '') +
           `<div class="quest-muted">${esc(t('hudChrome.endless.summary'))}</div>` +
           `${descentEndlessBoardHtml(this.endless.page(endlessDelveBoardId(delveId, this.selectedRank), world.player.name), world.player.name)}</div>`;
       }

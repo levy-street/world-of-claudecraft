@@ -415,6 +415,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/delve/descent_view.ts',
   'src/ui/hud/delve/descent_extras_view.ts',
   'src/ui/hud/delve/descent_peaks_view.ts',
+  'src/ui/hud/delve/pact_forge_view.ts',
   'src/ui/hud/delve/descent_end_view.ts',
   'src/ui/hud/delve/pact_codex_view.ts',
   // The Daily and Endless board blocks and their per-opening loader (no clock).
@@ -3276,6 +3277,7 @@ const UI_DOM_MODULES = [
   'src/ui/hud/cosmetics/skin_event_controller.ts',
   'src/ui/hud/delve/descent_end_screen.ts',
   'src/ui/hud/delve/descent_moments.ts',
+  'src/ui/hud/delve/pact_forge_window.ts',
   'src/ui/hud/delve/lockpick_controller.ts',
   'src/ui/hud/delve/lockpick_window.ts',
   'src/ui/hud/delve/rite_controller.ts',

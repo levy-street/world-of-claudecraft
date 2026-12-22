@@ -58,6 +58,7 @@ import {
   evolutionTipLine,
   evolvedName,
   evolveSynergyLine,
+  nemesisTrackerLine,
   perilDescription,
   perilName,
   perilTrackerLine,
@@ -463,6 +464,9 @@ export interface DescentTrackerView {
   pressureLine: string | null;
   /** The floor's perilous rule, or the passage waiting on it, else null. */
   peril: { line: string; name: string; desc: string } | null;
+  /** The Nemesis in the room, and the forge while it can still be used. */
+  nemesis: { line: string; name: string; desc: string } | null;
+  forgeLine: string | null;
   /** Abyssal Pressure stacks behind pressureLine (0 outside Endless). */
   pressureStacks: number;
   path: DescentPathStep[];
@@ -536,6 +540,8 @@ export function descentTrackerView(
         ? t('hudChrome.endless.trackerPressure', { stacks: num(run.pressure ?? 0) })
         : null,
     peril: perilTrackerLine(run.peril, run.perilAhead),
+    nemesis: nemesisTrackerLine(run.nemesis),
+    forgeLine: run.forge ? t('hudChrome.descentPeaks.forgeLine') : null,
     path: (endless !== null ? [] : run.floorKinds).map((k, i) => ({
       kind: k,
       state: i < run.floorIndex ? 'done' : i === run.floorIndex ? 'here' : 'ahead',

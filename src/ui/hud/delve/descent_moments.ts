@@ -16,6 +16,7 @@ export type MomentWorld = Pick<IWorld, 'entities' | 'playerId'> & Partial<Pick<I
 
 const EVOLVE_MS = 3600;
 const BOSS_MS = 2400;
+const PACE_MS = 3200;
 /** How long a boss's offer waits behind its fall. */
 const BOSS_HOLD_MS = 1500;
 
@@ -61,6 +62,17 @@ export class DescentMoments {
       BOSS_MS,
       reducedMotion(),
     );
+  }
+
+  /** A cleared floor against the best run: one line at the top, gone in a moment. */
+  pace(text: string, tone: 'ahead' | 'behind' | 'past'): void {
+    document.querySelector('.dm-pace')?.remove();
+    const line = document.createElement('div');
+    line.className = `dm-pace dm-pace-${tone}`;
+    line.setAttribute('role', 'status');
+    line.textContent = text;
+    (document.getElementById('ui') ?? document.body).append(line);
+    setTimeout(() => line.remove(), PACE_MS);
   }
 
   /** The player's own Pact evolved. It replaces the claim of the copy that did it. */

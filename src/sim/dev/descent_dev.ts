@@ -6,6 +6,8 @@
 
 import { DELVE_VOTIVES } from '../content/delves/votives';
 import { grantPact } from '../delves/descent';
+import { recordNemesis } from '../delves/descent_journal';
+import { canBeNemesis } from '../delves/nemesis';
 import { DELVE_DEEPEST_MAX } from '../delves/runs';
 import { stampDescentBest } from '../descent_tier';
 import { setAbyssalPressure } from '../endless_descent';
@@ -61,6 +63,7 @@ function handleDescentBestDev(ctx: SimContext, raw: string, pid: number): boolea
 // [dev] /dev pact <id> [copies]: take a Pact at once, as if picked (three copies of one
 // with an evolution evolve it; the vot_ prefix is optional).
 // [dev] /dev runaway: a Runaway breaks cover on this floor now.
+// [dev] /dev nemesis <mob id>: that enemy is your Nemesis (again: one more kill for it).
 function handleDescentPeaksDev(ctx: SimContext, raw: string, pid: number): boolean {
   const say = (text: string): void => ctx.emit({ type: 'log', text: `[dev] ${text}`, pid });
   const run = ctx.delveRunForPlayer(pid);
@@ -71,6 +74,19 @@ function handleDescentPeaksDev(ctx: SimContext, raw: string, pid: number): boole
     }
     run.runawaySpent = undefined;
     run.runawayForced = true;
+    return true;
+  }
+  const foe = /^\/dev\s+nemesis(?:\s+(\w+))?\s*$/i.exec(raw);
+  if (foe) {
+    const meta = ctx.players.get(pid);
+    const mobId = (foe[1] ?? '').toLowerCase();
+    if (!meta || !canBeNemesis(mobId)) {
+      say('Usage: /dev nemesis <mob id>. Example: /dev nemesis reliquary_ossuary_castellan');
+      return true;
+    }
+    recordNemesis(meta, mobId);
+    if (run) run.nemesisMet = undefined;
+    say('It waits on the next floor it can stand on.');
     return true;
   }
   const m = /^\/dev\s+pact(?:\s+(\w+))?(?:\s+(\d+))?\s*$/i.exec(raw);

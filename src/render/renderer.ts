@@ -572,6 +572,7 @@ import { NecromancyArmyPortalFx, spawnArmyPortalBurstEvent } from './necromancy_
 import { NecromancyGroundFx } from './necromancy_ground_fx';
 import { NeedleOfFateVfx } from './needle_of_fate_vfx';
 import { isNeedleOfFateProjectile } from './needle_of_fate_vfx_core';
+import { updateNemesisCrown } from './nemesis_crown';
 import { remoteEntityAlpha } from './net_interp_core';
 import { buildNightAccents, type NightAccentsView } from './night_accents';
 import { buildNightFeatures, type NightFeaturesView } from './night_features';
@@ -10952,6 +10953,7 @@ export class Renderer {
       );
       const trailVfx = runCharacterPresentation ? this.vfx : null;
       updateBlazingPathFx(v.group, e, dt, airborne, this.reducedMotion(), trailVfx);
+      updateNemesisCrown(v.group, e, v.height, this.time, this.reducedMotion());
 
       const emoteId = bodyEmoteId(e);
       const emoteKey = emoteId ? `${emoteId}:${e.overheadEmoteSeq}` : null;

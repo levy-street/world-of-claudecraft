@@ -14,7 +14,7 @@ import { descentTierName } from '../../descent_tier';
 import { formatNumber, t } from '../../i18n';
 import { descentDailyClock } from '../descent_daily_view';
 import { curseDescription, curseName } from './descent_extras_view';
-import { evolvedName } from './descent_peaks_view';
+import { evolvedName, nemesisEndLine } from './descent_peaks_view';
 import { votiveDescription, votiveName, votiveTierLabel } from './descent_view';
 
 export type DescentEndedEvent = Extract<SimEvent, { type: 'descentEnded' }>;
@@ -122,6 +122,7 @@ export function descentEndView(
       );
     }
   }
+  if (ev.nemesis) hooks.unshift(nemesisEndLine(ev.nemesis));
   if (ev.found > 0) hooks.push(t('hudChrome.descentEnd.found', { count: num(ev.found) }));
   const { killer, topPact } = tally;
   return {

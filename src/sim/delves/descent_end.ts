@@ -7,6 +7,8 @@
 import type { SimContext } from '../sim_context';
 import type { DelveRun, DescentOutcome } from '../types';
 import { isDescentRun } from './descent_mob';
+import { settlePace } from './descent_pace';
+import { settleNemesis } from './nemesis';
 import { stackCounts } from './votive_core';
 
 /** How a descent that was not wiped ended: its finale fell, or it was left early. */
@@ -21,10 +23,13 @@ export function reportDescentEnd(
   outcome: DescentOutcome,
 ): void {
   const b = run.boons[pid];
-  if (!b || !isDescentRun(run) || b.reported || !ctx.players.has(pid)) return;
+  const meta = ctx.players.get(pid);
+  if (!b || !isDescentRun(run) || b.reported || !meta) return;
   b.reported = true;
   const depth = b.depth ?? 0;
   const best = b.bestBefore ?? 0;
+  settlePace(run, meta, depth);
+  const nemesis = outcome === 'fallen' ? settleNemesis(ctx, run, pid) : null;
   ctx.emit({
     type: 'descentEnded',
     pid,
@@ -42,5 +47,6 @@ export function reportDescentEnd(
     pacts: stackCounts(b.votives).map((s): [string, number] => [s.id, s.count]),
     curses: [...(b.curses ?? [])],
     found: b.found ?? 0,
+    ...(nemesis ? { nemesis } : {}),
   });
 }
