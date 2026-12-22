@@ -77,6 +77,7 @@ import {
   PATH_SAFE,
   pathChoiceId,
   perilAhead,
+  perilEndsHere,
   perilOf,
   perilOfChoice,
 } from './perilous_path';
@@ -753,7 +754,7 @@ function choosePath(ctx: SimContext, s: PactTaker, choiceId: string): void {
   const run = ctx.delveRunForPlayer(pid);
   const peril = perilOfChoice(choiceId);
   if (!run || !peril || perilAhead(run)?.id !== peril.id) return;
-  run.floors[run.floorIndex + 1].peril = peril.id;
+  run.peril = peril.id;
   for (const member of members) {
     ctx.emit({ type: 'delveShrineChosen', choiceId, playerId: pid, pid: member });
   }
@@ -956,12 +957,12 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       pid,
     });
     // A boss floor's offer always holds VOTIVE_RARITY.bossACards cards of A tier or
-    // better; a perilous floor's holds PERIL_REWARD.
+    // better; the last perilous fight's holds PERIL_REWARD.
     if (fight) {
       const promise: OfferPromise =
         floor.kind === 'boss'
           ? { guaranteedA: VOTIVE_RARITY.bossACards }
-          : perilOf(floor)
+          : perilEndsHere(run)
             ? { guaranteedS: PERIL_REWARD.sCards, pieces: PERIL_REWARD.pieces }
             : {};
       queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, promise);

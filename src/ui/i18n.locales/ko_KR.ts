@@ -8006,16 +8006,18 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentPeaks.evolvedSelf': '{pact}이(가) {name}(으)로 진화했습니다. {effect}',
   'hudChrome.descentPeaks.evolvedAlly': '{player}의 {pact}이(가) {name}(으)로 진화했습니다.',
   'hudChrome.descentPeaks.pathTitle': '위험한 통로',
-  'hudChrome.descentPeaks.pathSub': '더 어려운 층, 더 나은 계약 제안. 파티 전원이 함께 갑니다.',
+  'hudChrome.descentPeaks.pathSub':
+    '다음 우두머리까지 전투가 더 어려워지는 대신 더 나은 계약 제안을 받습니다. 파티 전원이 함께 갑니다.',
   'hudChrome.descentPeaks.pathChip': '위험',
   'hudChrome.descentPeaks.pathSafe': '안전한 길',
-  'hudChrome.descentPeaks.pathSafeDesc': '다음 층을 그대로 둡니다.',
+  'hudChrome.descentPeaks.pathSafeDesc': '다음 층들을 그대로 둡니다.',
   'hudChrome.descentPeaks.pathSafeChip': '위험 없음',
   'hudChrome.descentPeaks.pathReward':
-    '이 층의 계약 제안에는 S등급 계약과 보유 중인 계약이 한 장씩 들어 있습니다.',
-  'hudChrome.descentPeaks.pathSelf': '위험한 통로를 택했습니다: {name}. {effect}',
+    '우두머리 전까지 모든 전투에서 이기면 마지막 계약 제안에 S등급 계약과 보유 중인 계약이 한 장씩 들어 있습니다.',
+  'hudChrome.descentPeaks.pathSelf':
+    '위험한 통로를 택했습니다. 다음 우두머리까지: {name}. {effect}',
   'hudChrome.descentPeaks.pathAlly': '{player}이(가) 파티를 위험한 통로로 이끕니다: {name}.',
-  'hudChrome.descentPeaks.perilLine': '위험한 층: {name}',
+  'hudChrome.descentPeaks.perilLine': '다음 우두머리까지 위험: {name}',
   'hudChrome.descentPeaks.perilAheadLine': '위험한 통로가 있음: {name}',
   'hudChrome.descentPeaks.runawayBanner': '{name}을(를) 잡으세요!',
   'hudChrome.descentPeaks.runawaySighted':

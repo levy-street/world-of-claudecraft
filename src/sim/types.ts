@@ -13793,7 +13793,7 @@ export interface DelveFloorPlan {
   endless?: number;
   /** A rest floor that also holds a Cursed Altar (delves/descent_extras.ts). */
   cursed?: boolean;
-  /** The harsher rule the party chose for this floor (delves/perilous_path.ts). */
+  /** The harsher rule this floor is fought under (delves/perilous_path.ts). */
   peril?: string;
 }
 
@@ -14005,6 +14005,8 @@ export interface DelveRun {
     glintAt: number;
   };
   runawaySpent?: number;
+  /** The peril the party is under until the next boss (delves/perilous_path.ts). */
+  peril?: string;
   runawayForced?: boolean;
   /** Rest floors already paid, as "floorIndex:pid" (descent.ts grantRestFloorRewards). */
   restPaid?: string[];

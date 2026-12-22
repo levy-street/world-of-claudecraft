@@ -33,6 +33,24 @@ export function perilOf(floor: DelveFloorPlan | null | undefined): PerilDef | nu
   return floor?.peril ? (PERILS[floor.peril] ?? null) : null;
 }
 
+/** A floor a peril covers: every fight on the way to the next boss, never the boss. */
+function perilCovers(floor: DelveFloorPlan | undefined): boolean {
+  return floor?.kind === 'combat' || floor?.kind === 'elite';
+}
+
+/** The party steps onto a floor: the peril it is under covers it, or ends at the boss. */
+export function carryPeril(run: DelveRun): void {
+  if (!run.peril) return;
+  const floor = run.floors[run.floorIndex];
+  if (floor && perilCovers(floor)) floor.peril = run.peril;
+  else run.peril = undefined;
+}
+
+/** True on the last floor a peril covers: its offer pays for the whole way. */
+export function perilEndsHere(run: DelveRun): boolean {
+  return !!perilOf(run.floors[run.floorIndex]) && !perilCovers(run.floors[run.floorIndex + 1]);
+}
+
 /** The peril waiting past the current floor: only on a descent's rest floor that
  *  follows a boss, and only when a plain fight comes next. */
 export function perilAhead(run: DelveRun): PerilDef | null {

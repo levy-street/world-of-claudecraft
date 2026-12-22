@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // Perilous passages (data-as-code): on the rest floor after a boss, a second way
-// down stands beside the passage. It leads to the same next fight under one harsher
-// rule, and that floor's Pact offer is better for it (delves/perilous_path.ts).
+// down stands beside the passage. It leads to the same floors, but every fight until the
+// next boss is under one harsher rule. The Pact offer of the last of them is better for it
+// (delves/perilous_path.ts).
 //
 // English names and descriptions are the source; the HUD renders them through the
 // hudChrome.descentPeaks.peril.* t() keys, never these fields.
@@ -48,7 +49,7 @@ export const PERILS: Readonly<Record<string, PerilDef>> = {
   },
 };
 
-/** What a perilous floor's Pact offer always holds. */
+/** What the Pact offer of the last perilous fight always holds. */
 export const PERIL_REWARD = {
   /** S tier cards. */
   sCards: 1,

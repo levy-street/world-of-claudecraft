@@ -8049,16 +8049,17 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentPeaks.evolvedSelf': '{pact}が{name}に進化した。{effect}',
   'hudChrome.descentPeaks.evolvedAlly': '{player}の{pact}が{name}に進化した。',
   'hudChrome.descentPeaks.pathTitle': '危険な通路',
-  'hudChrome.descentPeaks.pathSub': 'より厳しい階層と、より良い契約。パーティー全員で進む。',
+  'hudChrome.descentPeaks.pathSub':
+    '次のボスまで戦いが厳しくなる代わりに、より良い契約が待つ。パーティー全員で進む。',
   'hudChrome.descentPeaks.pathChip': '危険',
   'hudChrome.descentPeaks.pathSafe': '安全な道',
-  'hudChrome.descentPeaks.pathSafeDesc': '次の階層はそのまま。',
+  'hudChrome.descentPeaks.pathSafeDesc': 'この先の階層はそのまま。',
   'hudChrome.descentPeaks.pathSafeChip': '危険なし',
   'hudChrome.descentPeaks.pathReward':
-    'この階層の契約の提示には、S級の契約と所持中の契約が1枚ずつ必ず含まれる。',
-  'hudChrome.descentPeaks.pathSelf': '危険な通路を選んだ：{name}。{effect}',
+    'ボスまでの戦いをすべて勝ち抜けば、最後の契約の提示にS級の契約と所持中の契約が1枚ずつ必ず含まれる。',
+  'hudChrome.descentPeaks.pathSelf': '危険な通路を選んだ。次のボスまで：{name}。{effect}',
   'hudChrome.descentPeaks.pathAlly': '{player}がパーティーを危険な通路へ導く：{name}。',
-  'hudChrome.descentPeaks.perilLine': '危険な階層：{name}',
+  'hudChrome.descentPeaks.perilLine': '次のボスまで危険：{name}',
   'hudChrome.descentPeaks.perilAheadLine': '危険な通路がある：{name}',
   'hudChrome.descentPeaks.runawayBanner': '{name}を捕まえろ！',
   'hudChrome.descentPeaks.runawaySighted':

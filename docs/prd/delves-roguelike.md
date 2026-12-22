@@ -132,8 +132,9 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
   Read from the copies held, so saves need nothing. Offers draw a started Pact more
   often: twice at one copy, three times at two.
 - **Perilous passage** (`content/delves/perilous_paths.ts`, `delves/perilous_path.ts`):
-  on the rest floor after a boss, a second door leads to the same next fight under one
-  harsher rule. That floor's offer always holds an S Pact and a copy of a held Pact.
+  on the rest floor after a boss, a second door puts every fight until the next boss
+  under one harsher rule. The offer of the last of them always holds an S Pact and a copy
+  of a held Pact.
   The choice travels as a shrine choice, so there is no new command.
 - **Runaway** (`delves/runaway.ts`): one fight floor in five hides a Coinsack Scurrier
   that breaks cover once the first enemy falls and is gone twenty seconds later. Killing it

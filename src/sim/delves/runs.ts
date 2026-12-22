@@ -157,7 +157,7 @@ import {
   delveModuleZOffset,
   isDelveDoorClampKind,
 } from './geometry';
-import { perilAhead, perilOf } from './perilous_path';
+import { carryPeril, perilAhead, perilOf } from './perilous_path';
 import { dropRunaway, tickRunaway } from './runaway';
 
 const DELVE_INTERACT_RANGE = 6;
@@ -887,9 +887,16 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     // The elite stands where the room's last pack stood; the first two of the
     // room's mobs are its escort.
     const spawns = spawnSet.spawns;
-    for (const spawn of spawns.slice(0, Math.min(2, spawns.length - 1))) {
-      spawnMob(spawn.mobId, spawn.x, spawn.z);
-    }
+    const peril = perilOf(floor);
+    spawns.slice(0, Math.min(2, spawns.length - 1)).forEach((spawn, i) => {
+      // A Vanguard's escorts are elites too, one of each kind the delve has.
+      const elites = i < (peril?.extraElites ?? 0) ? (DELVES[run.delveId]?.elitePool ?? []) : [];
+      const elite = elites[i % Math.max(1, elites.length)];
+      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z);
+      if (!elite && peril?.doubled) {
+        spawnMob(spawn.mobId, spawn.x + (spawn.x > 0 ? -1.6 : 1.6), spawn.z - 1.2);
+      }
+    });
     const anchor = spawns[spawns.length - 1] ?? { x: 0, z: 40 };
     spawnMob(floor.eliteMobId, anchor.x, anchor.z);
   } else if (baptistry) {
@@ -982,6 +989,7 @@ export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
   dropRunaway(ctx, run);
   run.runawaySpent = undefined;
   run.runawayForced = undefined;
+  run.peril = undefined;
   if (run.companion) ctx.despawnDelveCompanion(run);
   for (const id of run.mobIds) {
     if (!ctx.entities.has(id)) continue;
@@ -1625,6 +1633,7 @@ export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
     run.floors.push(planNextEndlessFloor(run));
   }
   run.floorIndex += 1;
+  carryPeril(run);
   const entering = run.floors[run.floorIndex];
   if (run.endless && entering?.endless) {
     run.endless.floor = entering.endless;
@@ -1663,7 +1672,7 @@ export function tickDelveModuleExit(ctx: SimContext, run: DelveRun): void {
     return;
   }
   // Someone took the perilous passage: the party goes down it now.
-  if (run.partyKey && run.floors[run.floorIndex + 1]?.peril) {
+  if (run.partyKey && run.peril && perilAhead(run)) {
     advanceDelveModule(ctx, run);
     return;
   }

@@ -191,7 +191,7 @@ describe('the perilous passage', () => {
     expect(perilous.x - safe.x).toBeGreaterThan(8);
   });
 
-  it('asks first, then takes the party down under its rule for a better offer', () => {
+  it('asks first, then holds to its rule until the boss, and pays at the last fight', () => {
     const sim = makeSim();
     const run = runOf(sim);
     descendTo(sim, REST_AFTER_BOSS);
@@ -203,36 +203,41 @@ describe('the perilous passage', () => {
     sim.delveShrineChoose(PATH_SAFE);
     sim.tick();
     expect(run.floorIndex).toBe(REST_AFTER_BOSS);
-    expect(run.floors[REST_AFTER_BOSS + 1].peril).toBeUndefined();
+    expect(run.peril).toBeUndefined();
     // The safe way only closed the question: it can be asked again.
     sim.delveInteract(door);
     sim.delveShrineChoose(pathChoiceId(peril.id));
     for (let i = 0; i < 3; i++) sim.tick();
     expect(run.floorIndex).toBe(REST_AFTER_BOSS + 1);
     expect(sim.delveRun?.peril).toBe(peril.id);
+    // The fight, the elite floor and the second fight are all under it; only the last pays.
     const b = run.boons[sim.playerId];
     b.votives.push('vot_blazing_path');
-    b.offers = [];
-    clearFloor(sim);
+    for (const left of [2, 1, 0]) {
+      expect(sim.delveRun?.peril).toBe(peril.id);
+      b.offers = [];
+      clearFloor(sim);
+      expect(!!b.offers[0].guaranteedS).toBe(left === 0);
+      if (left > 0) (sim as any).advanceDelveModule(run);
+    }
     const offer = b.offers[0];
     expect(offer).toMatchObject({ guaranteedS: 1, pieces: 1 });
     expect(offer.choices).toContain('vot_blazing_path');
     expect(offer.choices.filter((id) => DELVE_VOTIVES[id].tier === 's').length).toBeGreaterThan(1);
+    // The boss is fought as always.
+    (sim as any).advanceDelveModule(run);
+    expect(sim.delveRun?.peril).toBeNull();
+    expect(run.peril).toBeUndefined();
   });
 });
 
 describe('perilous rules', () => {
-  /** The first fight floor staged under this rule, against the same floor without it. */
-  function staged(peril?: string): Entity[] {
+  /** The first fight floor (or the elite floor, 2) staged under this rule, or none. */
+  function staged(peril?: string, floorIndex = 1): Entity[] {
     const sim = makeSim();
     const run = runOf(sim);
-    run.floors[1].peril = peril;
-    (sim as any).advanceDelveModule(run);
-    if (run.floorIndex === 0) {
-      clearFloor(sim);
-      (sim as any).advanceDelveModule(run);
-    }
-    expect(run.floorIndex).toBe(1);
+    run.peril = peril;
+    descendTo(sim, floorIndex);
     return mobsOf(sim);
   }
   const elites = (mobs: Entity[]): number =>
@@ -249,6 +254,16 @@ describe('perilous rules', () => {
     expect(elites(staged('vanguard'))).toBe(3);
     const swarm = staged('swarm');
     expect(elites(swarm)).toBe(1);
+    expect(swarm.length).toBe(plain.length * 2 - 1);
+  });
+
+  it('reach the elite floor too', () => {
+    const plain = staged(undefined, 2);
+    expect(elites(plain)).toBe(1);
+    const vanguard = staged('vanguard', 2);
+    expect(vanguard.length).toBe(plain.length);
+    expect(elites(vanguard)).toBe(3);
+    const swarm = staged('swarm', 2);
     expect(swarm.length).toBe(plain.length * 2 - 1);
   });
 });
