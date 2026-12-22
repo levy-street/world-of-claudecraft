@@ -15842,7 +15842,7 @@ export const cs_CZ: EnTranslations = {
         },
         "vot_depthbound_ward": {
           "name": "Dubbed Ward",
-          "desc": "Each floor starts with a shield that absorbs 2% of your maximum health for every floor cleared this descent."
+          "desc": "Each floor starts with a shield that absorbs 1% of your maximum health for every floor cleared this descent."
         },
         "vot_everwick": {
           "name": "Everwick",

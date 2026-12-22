@@ -1232,11 +1232,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_depthbound_ward',
     name: 'Dubbed Ward',
     description:
-      'Each floor starts with a shield that absorbs 2% of your maximum health for every floor cleared this descent.',
+      'Each floor starts with a shield that absorbs 1% of your maximum health for every floor cleared this descent.',
     tier: 's',
     vow: 'ward',
     effect: {},
-    special: { perFloorShield: 0.02 },
+    special: { perFloorShield: 0.01 },
   },
   vot_everwick: {
     id: 'vot_everwick',
