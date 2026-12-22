@@ -183,7 +183,13 @@ describe('the perilous passage', () => {
     const peril = perilAhead(run);
     expect(peril && PERILS[peril.id]).toBe(peril);
     expect(perilAhead(run)).toBe(peril);
-    expect(run.objectIds.some((id) => run.objectState[id].kind === 'perilous_door')).toBe(true);
+    const at = (kind: string) =>
+      sim.entities.get(run.objectIds.find((id) => run.objectState[id].kind === kind)!)!.pos;
+    // The two ways down stand evenly either side of the hallway's middle.
+    const [safe, perilous] = [at('module_exit'), at('perilous_door')];
+    expect(safe.x + perilous.x).toBeCloseTo(run.origin.x * 2);
+    expect(safe.z).toBeCloseTo(perilous.z);
+    expect(perilous.x - safe.x).toBeGreaterThan(8);
   });
 
   it('asks first, then takes the party down under its rule for a better offer', () => {

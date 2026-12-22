@@ -452,7 +452,16 @@ const PERIL_GLOW = 0xff3a1c;
 
 function buildModuleExit(): { group: THREE.Group; height: number } {
   const glb = buildStandaloneGlb('moduleExit', MODULE_EXIT_TARGET_H);
-  if (glb) return { group: glb, height: MODULE_EXIT_TARGET_H };
+  if (glb) {
+    // The model's arch opens along its own x: turn it to open down the hallway, then
+    // stand it square on its spot (its origin is not the middle of the arch).
+    const arch = glb.children[0];
+    arch.rotation.y = Math.PI / 2;
+    const box = new THREE.Box3().setFromObject(arch);
+    arch.position.x -= (box.min.x + box.max.x) / 2;
+    arch.position.z -= (box.min.z + box.max.z) / 2;
+    return { group: glb, height: MODULE_EXIT_TARGET_H };
+  }
   return buildProceduralModuleExit();
 }
 

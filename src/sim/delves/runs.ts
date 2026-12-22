@@ -170,8 +170,9 @@ const DELVE_BLACKWATER_PCT_NORMAL = 0.04;
 const DELVE_BLACKWATER_PCT_HEROIC = 0.08;
 const DELVE_RAISE_DEAD_CHANNEL = 5;
 const DELVE_EXIT_PORTAL_RADIUS = 3.5;
-/** The perilous passage's place: yards beside the way down, and in from the end wall. */
-const PERILOUS_DOOR_OFFSET = { x: 6, z: 8 };
+/** With two ways down (delves/perilous_path.ts), each stands this far off the middle of
+ *  the hallway, both this far in from the end wall. Clear floor in every module. */
+const TWIN_DOOR_OFFSET = { x: 5, z: 7 };
 export const DELVE_MODULE_NAMES: Record<string, string> = {
   reliquary_sunken_ossuary: 'The Sunken Ossuary',
   reliquary_bell_niche: 'The Bell Niche',
@@ -1527,14 +1528,19 @@ export function spawnDelveModuleExit(
 ): void {
   const layout = DELVE_MODULE_LAYOUTS[mod.layout as DelveModuleId];
   if (!layout) return;
-  const pos = ctx.groundPos(run.origin.x, run.origin.z + zBase + layout.zMax - 6);
+  // In the middle of the end wall, or stepped aside for a perilous passage.
+  const twin = perilAhead(run) !== null;
+  const pos = ctx.groundPos(
+    run.origin.x - (twin ? TWIN_DOOR_OFFSET.x : 0),
+    run.origin.z + zBase + layout.zMax - (twin ? TWIN_DOOR_OFFSET.z : 6),
+  );
   const obj = createDelveObject(ctx, run, 'module_exit', pos);
   run.objectState[obj.id].open = false;
   obj.name = 'Sealed Passage';
 }
 
-/** The perilous passage (perilous_path.ts): beside the way down, on the rest floor after
- *  a boss. Touching it asks first; only a yes moves the party. */
+/** The perilous passage (perilous_path.ts): across the hallway from the way down, on the
+ *  rest floor after a boss. Touching it asks first; only a yes moves the party. */
 function spawnPerilousPassage(
   ctx: SimContext,
   run: DelveRun,
@@ -1543,7 +1549,7 @@ function spawnPerilousPassage(
 ): void {
   const layout = DELVE_MODULE_LAYOUTS[mod.layout as DelveModuleId];
   if (!layout) return;
-  const { x, z } = PERILOUS_DOOR_OFFSET;
+  const { x, z } = TWIN_DOOR_OFFSET;
   const pos = ctx.groundPos(run.origin.x + x, run.origin.z + zBase + layout.zMax - z);
   createDelveObject(ctx, run, 'perilous_door', pos);
 }
