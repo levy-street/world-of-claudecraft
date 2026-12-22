@@ -15602,7 +15602,7 @@ export const zh_CN: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "本次下探中每击杀一名精英，造成的伤害提高5%，缔结此契约前击杀的也计算在内。"
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",

@@ -15602,7 +15602,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "この降下で倒したエリート1体ごとに与えるダメージが5%増加する。この契約を結ぶ前に倒した分も数える。"
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",

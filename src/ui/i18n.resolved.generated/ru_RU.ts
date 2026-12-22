@@ -15602,7 +15602,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "Вы наносите на 5% больше урона за каждого элитного врага, убитого в этом спуске, включая убитых до заключения Сделки."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",

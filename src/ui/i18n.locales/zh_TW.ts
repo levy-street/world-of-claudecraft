@@ -24625,6 +24625,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.luckTip':
     '每張契約卡的等級都由你的幸運決定，幸運越高，A級和S級卡牌越多。通過的層數也有幫助。幸運還會讓裝備掉落得更頻繁、更常為藍色品質，部分契約也會隨之增強。每次下探從1開始，最高為20。目前每張卡牌：{odds}。',
   'delveUi.descent.stat.trailPct': '4碼內的敵人每秒受到相當於你攻擊強度或智力{v}的灼燒傷害',
+  'delveUi.descent.votive.vot_crown_of_cinders.desc':
+    '本次下探中每擊殺一名精英，造成的傷害提高5%，締結此契約前擊殺的也計算在內。',
   'delveUi.descent.votive.vot_echo_flame.desc':
     '你造成的任何傷害（包括持續傷害、範圍傷害和寵物傷害）有50%的機率再次命中，造成50%的傷害。超過100%的機率會增加一次額外迴響。',
   'delveUi.descent.votive.vot_everburning_pitch.desc':

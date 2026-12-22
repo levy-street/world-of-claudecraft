@@ -15602,7 +15602,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_crown_of_cinders": {
           "name": "Crown of Cinders",
-          "desc": "Deal 20% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+          "desc": "이번 하강에서 처치한 정예 하나마다 주는 피해가 5% 증가합니다. 이 계약을 맺기 전에 처치한 정예도 포함됩니다."
         },
         "vot_lantern_strike": {
           "name": "Lantern Strike",

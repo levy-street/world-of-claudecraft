@@ -2,7 +2,7 @@
 // harder than the last, and every fifth one adds a stack of Abyssal Pressure.
 //
 // Scaling, endless floor n (n = 1 is the first floor past the finale):
-//   enemy health x 1.06^n, enemy damage x 1.04^n (compounding),
+//   enemy health x 1.08^n, enemy damage x 1.04^n (compounding),
 //   +1 enemy level every 3 endless floors.
 // Abyssal Pressure: one stack every 5 endless floors. Each stack: +10% enemy
 // damage, and Votive healing and leech cut by 10% (capped at 50%).
@@ -22,7 +22,7 @@ import type { SimContext } from './sim_context';
 import type { DelveBoonState, DescentRank, Entity } from './types';
 
 export const ENDLESS_TUNING = {
-  healthPerFloor: 0.06,
+  healthPerFloor: 0.08,
   damagePerFloor: 0.04,
   levelEvery: 3,
   pressureEvery: 5,

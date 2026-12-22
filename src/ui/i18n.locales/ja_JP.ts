@@ -25940,6 +25940,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.luckTip':
     '契約カードの等級は幸運で決まり、幸運が高いほどA級とS級のカードが増える。踏破した階層も後押しする。幸運は装備のドロップ率と青い装備の割合も高め、一部の契約もこれに応じて強くなる。降下のたびに1から始まり、最大は20。現在のカード1枚ごとの確率：{odds}。',
   'delveUi.descent.stat.trailPct': '4ヤード以内の敵を毎秒、攻撃力または知力の{v}で焼く',
+  'delveUi.descent.votive.vot_crown_of_cinders.desc':
+    'この降下で倒したエリート1体ごとに与えるダメージが5%増加する。この契約を結ぶ前に倒した分も数える。',
   'delveUi.descent.votive.vot_echo_flame.desc':
     '継続ダメージ、範囲ダメージ、ペットを含むあらゆるダメージが、50%の確率でそのダメージの50%で再び命中する。100%を超えた確率は残響をさらに1回加える。',
   'delveUi.descent.votive.vot_everburning_pitch.desc':
