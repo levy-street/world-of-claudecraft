@@ -1453,27 +1453,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Helfer',
-    desc: 'Hilf einer Gruppe 10-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    desc: 'Hilf einer Gruppe 10-mal, den Endboss eines heroischen Dungeons oder eines Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
     title: 'der Helfer',
   },
   dgn_helper_assistant: {
     name: 'Assistent',
-    desc: 'Hilf einer Gruppe 25-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    desc: 'Hilf einer Gruppe 25-mal, den Endboss eines heroischen Dungeons oder eines Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
     title: 'der Assistent',
   },
   dgn_helper_oathkeeper: {
     name: 'Eidwahrer',
-    desc: 'Hilf einer Gruppe 50-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    desc: 'Hilf einer Gruppe 50-mal, den Endboss eines heroischen Dungeons oder eines Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
     title: 'der Eidwahrer',
   },
   dgn_helper_lightbearer: {
     name: 'Lichtträger',
-    desc: 'Hilf einer Gruppe 100-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    desc: 'Hilf einer Gruppe 100-mal, den Endboss eines heroischen Dungeons oder eines Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
     title: 'der Lichtträger',
   },
   dgn_helper_selfless: {
     name: 'Selbstlos',
-    desc: 'Hilf einer Gruppe 250-mal, den Endboss eines Dungeons oder Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
+    desc: 'Hilf einer Gruppe 250-mal, den Endboss eines heroischen Dungeons oder eines Schlachtzugs zu besiegen, während du für diesen Durchlauf bereits eine Beutesperre hast.',
     title: 'der Selbstlose',
   },
   dgn_riftforged: {

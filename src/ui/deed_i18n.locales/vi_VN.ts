@@ -46,27 +46,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Người Giúp Sức',
-    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 10 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục Anh Hùng hoặc một raid 10 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
     title: 'Người Giúp Sức',
   },
   dgn_helper_assistant: {
     name: 'Trợ Thủ',
-    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 25 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục Anh Hùng hoặc một raid 25 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
     title: 'Trợ Thủ',
   },
   dgn_helper_oathkeeper: {
     name: 'Người Giữ Lời Thề',
-    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 50 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục Anh Hùng hoặc một raid 50 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
     title: 'Người Giữ Lời Thề',
   },
   dgn_helper_lightbearer: {
     name: 'Người Mang Ánh Sáng',
-    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 100 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục Anh Hùng hoặc một raid 100 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
     title: 'Người Mang Ánh Sáng',
   },
   dgn_helper_selfless: {
     name: 'Vị Tha',
-    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục hoặc raid 250 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
+    desc: 'Giúp một nhóm đánh bại trùm cuối của một hầm ngục Anh Hùng hoặc một raid 250 lần khi bạn đã giữ khóa chiến lợi phẩm của lượt chạy đó.',
     title: 'Kẻ Vị Tha',
   },
   dgn_riftforged: {

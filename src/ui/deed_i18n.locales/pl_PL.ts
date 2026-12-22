@@ -1438,27 +1438,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Pomocnik',
-    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 10 razy, mając już blokadę łupów tego przebiegu.',
+    desc: 'Pomóż grupie pokonać ostatniego bossa rajdu lub heroicznego lochu 10 razy, mając już blokadę łupów tego przebiegu.',
     title: 'Pomocnik',
   },
   dgn_helper_assistant: {
     name: 'Asystent',
-    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 25 razy, mając już blokadę łupów tego przebiegu.',
+    desc: 'Pomóż grupie pokonać ostatniego bossa rajdu lub heroicznego lochu 25 razy, mając już blokadę łupów tego przebiegu.',
     title: 'Asystent',
   },
   dgn_helper_oathkeeper: {
     name: 'Strażnik Przysięgi',
-    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 50 razy, mając już blokadę łupów tego przebiegu.',
+    desc: 'Pomóż grupie pokonać ostatniego bossa rajdu lub heroicznego lochu 50 razy, mając już blokadę łupów tego przebiegu.',
     title: 'Strażnik Przysięgi',
   },
   dgn_helper_lightbearer: {
     name: 'Niosący Światło',
-    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 100 razy, mając już blokadę łupów tego przebiegu.',
+    desc: 'Pomóż grupie pokonać ostatniego bossa rajdu lub heroicznego lochu 100 razy, mając już blokadę łupów tego przebiegu.',
     title: 'Niosący Światło',
   },
   dgn_helper_selfless: {
     name: 'Bezinteresowny',
-    desc: 'Pomóż grupie pokonać ostatniego bossa lochu lub rajdu 250 razy, mając już blokadę łupów tego przebiegu.',
+    desc: 'Pomóż grupie pokonać ostatniego bossa rajdu lub heroicznego lochu 250 razy, mając już blokadę łupów tego przebiegu.',
     title: 'Bezinteresowny',
   },
   dgn_riftforged: {

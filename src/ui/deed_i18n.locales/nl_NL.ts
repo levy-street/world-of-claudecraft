@@ -1446,27 +1446,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Helpende Hand',
-    desc: 'Help een groep 10 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    desc: 'Help een groep 10 keer de eindbaas van een heroïsche dungeon of een raid te verslaan terwijl je de buit-lockout van die run al hebt.',
     title: 'Helpende Hand',
   },
   dgn_helper_assistant: {
     name: 'Assistent',
-    desc: 'Help een groep 25 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    desc: 'Help een groep 25 keer de eindbaas van een heroïsche dungeon of een raid te verslaan terwijl je de buit-lockout van die run al hebt.',
     title: 'Assistent',
   },
   dgn_helper_oathkeeper: {
     name: 'Eedhouder',
-    desc: 'Help een groep 50 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    desc: 'Help een groep 50 keer de eindbaas van een heroïsche dungeon of een raid te verslaan terwijl je de buit-lockout van die run al hebt.',
     title: 'Eedhouder',
   },
   dgn_helper_lightbearer: {
     name: 'Lichtdrager',
-    desc: 'Help een groep 100 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    desc: 'Help een groep 100 keer de eindbaas van een heroïsche dungeon of een raid te verslaan terwijl je de buit-lockout van die run al hebt.',
     title: 'Lichtdrager',
   },
   dgn_helper_selfless: {
     name: 'Onbaatzuchtig',
-    desc: 'Help een groep 250 keer de eindbaas van een dungeon of raid te verslaan terwijl je de buit-lockout van die run al hebt.',
+    desc: 'Help een groep 250 keer de eindbaas van een heroïsche dungeon of een raid te verslaan terwijl je de buit-lockout van die run al hebt.',
     title: 'Onbaatzuchtige',
   },
   dgn_riftforged: {

@@ -4126,7 +4126,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_helper: {
     id: 'dgn_helper_helper',
     name: 'Helper',
-    desc: "Help a group defeat a dungeon or raid's final boss 10 times while already holding that run's loot lockout.",
+    desc: "Help a group defeat the final boss of a heroic dungeon or a raid 10 times while already holding that run's loot lockout.",
     category: 'dungeon',
     renown: 5,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 10 },
@@ -4135,7 +4135,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_assistant: {
     id: 'dgn_helper_assistant',
     name: 'Assistant',
-    desc: "Help a group defeat a dungeon or raid's final boss 25 times while already holding that run's loot lockout.",
+    desc: "Help a group defeat the final boss of a heroic dungeon or a raid 25 times while already holding that run's loot lockout.",
     category: 'dungeon',
     renown: 10,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 25 },
@@ -4144,7 +4144,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_oathkeeper: {
     id: 'dgn_helper_oathkeeper',
     name: 'Oathkeeper',
-    desc: "Help a group defeat a dungeon or raid's final boss 50 times while already holding that run's loot lockout.",
+    desc: "Help a group defeat the final boss of a heroic dungeon or a raid 50 times while already holding that run's loot lockout.",
     category: 'dungeon',
     renown: 10,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 50 },
@@ -4153,7 +4153,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_lightbearer: {
     id: 'dgn_helper_lightbearer',
     name: 'Lightbearer',
-    desc: "Help a group defeat a dungeon or raid's final boss 100 times while already holding that run's loot lockout.",
+    desc: "Help a group defeat the final boss of a heroic dungeon or a raid 100 times while already holding that run's loot lockout.",
     category: 'dungeon',
     renown: 25,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 100 },
@@ -4162,7 +4162,7 @@ export const DEEDS: Record<string, DeedDef> = {
   dgn_helper_selfless: {
     id: 'dgn_helper_selfless',
     name: 'Selfless',
-    desc: "Help a group defeat a dungeon or raid's final boss 250 times while already holding that run's loot lockout.",
+    desc: "Help a group defeat the final boss of a heroic dungeon or a raid 250 times while already holding that run's loot lockout.",
     category: 'dungeon',
     renown: 50,
     trigger: { kind: 'stat', stat: 'helperBossKills', count: 250 },

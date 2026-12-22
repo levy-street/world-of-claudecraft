@@ -1571,27 +1571,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Ajudante',
-    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 10 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra heroica ou de uma raide 10 vezes enquanto já possui o bloqueio de saque daquela incursão.',
     title: 'Ajudante',
   },
   dgn_helper_assistant: {
     name: 'Assistente',
-    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 25 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra heroica ou de uma raide 25 vezes enquanto já possui o bloqueio de saque daquela incursão.',
     title: 'Assistente',
   },
   dgn_helper_oathkeeper: {
     name: 'Guardião do Juramento',
-    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 50 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra heroica ou de uma raide 50 vezes enquanto já possui o bloqueio de saque daquela incursão.',
     title: 'Guardião do Juramento',
   },
   dgn_helper_lightbearer: {
     name: 'Portador da Luz',
-    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 100 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra heroica ou de uma raide 100 vezes enquanto já possui o bloqueio de saque daquela incursão.',
     title: 'Portador da Luz',
   },
   dgn_helper_selfless: {
     name: 'Altruísta',
-    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 250 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra heroica ou de uma raide 250 vezes enquanto já possui o bloqueio de saque daquela incursão.',
     title: 'Altruísta',
   },
   dgn_riftforged: {

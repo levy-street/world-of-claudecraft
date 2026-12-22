@@ -1416,27 +1416,27 @@ export const table: DeedLocaleTable = {
   },
   dgn_helper_helper: {
     name: 'Pomocník',
-    desc: 'Pomoz skupině 10krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    desc: 'Pomoz skupině 10krát porazit posledního bosse raidu nebo hrdinského dungeonu, zatímco už máš na ten běh uzamčení kořisti.',
     title: 'Pomocník',
   },
   dgn_helper_assistant: {
     name: 'Asistent',
-    desc: 'Pomoz skupině 25krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    desc: 'Pomoz skupině 25krát porazit posledního bosse raidu nebo hrdinského dungeonu, zatímco už máš na ten běh uzamčení kořisti.',
     title: 'Asistent',
   },
   dgn_helper_oathkeeper: {
     name: 'Strážce přísahy',
-    desc: 'Pomoz skupině 50krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    desc: 'Pomoz skupině 50krát porazit posledního bosse raidu nebo hrdinského dungeonu, zatímco už máš na ten běh uzamčení kořisti.',
     title: 'Strážce přísahy',
   },
   dgn_helper_lightbearer: {
     name: 'Světlonoš',
-    desc: 'Pomoz skupině 100krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    desc: 'Pomoz skupině 100krát porazit posledního bosse raidu nebo hrdinského dungeonu, zatímco už máš na ten běh uzamčení kořisti.',
     title: 'Světlonoš',
   },
   dgn_helper_selfless: {
     name: 'Nezištný',
-    desc: 'Pomoz skupině 250krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    desc: 'Pomoz skupině 250krát porazit posledního bosse raidu nebo hrdinského dungeonu, zatímco už máš na ten běh uzamčení kořisti.',
     title: 'Nezištný',
   },
   dgn_riftforged: {
