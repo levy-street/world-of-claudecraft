@@ -24622,6 +24622,11 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineTitle': '道旁神龕',
   'delveUi.descent.title': '下探',
   'delveUi.descent.unlock.candlewatch.name': '守燭夜',
+  'delveUi.descent.luckTip':
+    '每張契約卡的等級都由你的幸運決定，幸運越高，A級和S級卡牌越多。通過的層數也有幫助。幸運還會讓裝備掉落得更頻繁、更常為藍色品質，部分契約也會隨之增強。每次下探從1開始，最高為20。目前每張卡牌：{odds}。',
+  'delveUi.descent.stat.trailPct': '4碼內的敵人每秒受到相當於你攻擊強度或智力{v}的灼燒傷害',
+  'delveUi.descent.votive.vot_blazing_path.desc':
+    '移動速度提高10%。你所到之處都會留下火焰軌跡。無論是否處於戰鬥中，它每秒灼燒4碼內的敵人，造成相當於你攻擊強度或智力10%的傷害。',
   'delveUi.descent.unlock.first_light.desc':
     '完成一次下探：部分休整層會出現詛咒祭壇，以詛咒換取一份S級契約。',
   'delveUi.descent.unlock.first_light.name': '初光',

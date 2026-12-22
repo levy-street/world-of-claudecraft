@@ -1619,7 +1619,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_blazing_path',
     name: 'Blazing Path',
     description:
-      'Gain 10% movement speed. While you move, you leave a fire trail that burns nearby enemies for 10% of your attack power or intellect every second.',
+      'Gain 10% movement speed. You leave a trail of fire wherever you go. Every second, in or out of combat, it burns enemies within 4 yards for 10% of your attack power or intellect.',
     tier: 's',
     vow: 'ember',
     effect: {},

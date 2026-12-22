@@ -49,7 +49,7 @@ interface FormLook {
 }
 
 /** The Boulder lab's presets (size 1.7 is the mount's own scale, mount_visuals.ts). */
-const FORM_LOOKS: Record<RiftboundBoulderForm, FormLook> = {
+export const FORM_LOOKS: Record<RiftboundBoulderForm, FormLook> = {
   riftbound: {
     stoneTint: 0xffffff,
     stoneRough: 0.92,
@@ -212,7 +212,7 @@ function radial(g: CanvasRenderingContext2D, n: number, stops: [number, string][
   g.fillStyle = r;
   g.fillRect(0, 0, n, n);
 }
-const softTex = () =>
+export const softTex = () =>
   canvasTexture('soft', (g, n) =>
     radial(g, n, [
       [0, 'rgba(255,255,255,1)'],
@@ -241,9 +241,9 @@ const stripTex = (key: string, core: string) =>
     }
     g.putImageData(img, 0, 0);
   });
-const glowStripTex = () => stripTex('glowStrip', '255,255,255');
-const moltenStripTex = () => stripTex('moltenStrip', '255,240,200');
-const scorchTex = () =>
+export const glowStripTex = () => stripTex('glowStrip', '255,255,255');
+export const moltenStripTex = () => stripTex('moltenStrip', '255,240,200');
+export const scorchTex = () =>
   canvasTexture('scorch', (g, n) =>
     radial(g, n, [
       [0, 'rgba(0,0,0,0.9)'],
@@ -321,7 +321,8 @@ const tmpC = /* @__PURE__ */ new THREE.Color();
 const UP = /* @__PURE__ */ new THREE.Vector3(0, 1, 0);
 const HIDDEN = /* @__PURE__ */ new THREE.Matrix4().makeScale(0, 0, 0);
 
-class DecalLayer {
+/** Fading floor strokes; Blazing Path's fire trail (blazing_path_fx.ts) lays the same ones. */
+export class DecalLayer {
   readonly mesh: THREE.InstancedMesh;
   private readonly born: Float32Array;
   private readonly life: Float32Array;
@@ -378,6 +379,10 @@ class DecalLayer {
     this.mesh.setMatrixAt(i, tmpM.compose(at, tmpQ, tmpS.set(wid, 1, len)));
     this.mesh.setColorAt(i, color);
     this.live++;
+  }
+  /** Whether any stroke is still on the floor. */
+  get active(): boolean {
+    return this.live > 0;
   }
   update(now: number): void {
     if (this.live === 0) return;

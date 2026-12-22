@@ -15314,7 +15314,7 @@ export const ru_RU: EnTranslations = {
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
         "thornPct": "Enemies that hit you take {v} of the damage back",
-        "trailPct": "Moving in combat burns nearby enemies for {v} of your attack power or intellect every second",
+        "trailPct": "Враги в пределах 4 м каждую секунду получают ожог в размере {v} вашей силы атаки или интеллекта",
         "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
         "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
         "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
@@ -15325,7 +15325,7 @@ export const ru_RU: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Ранг каждой карты Сделки зависит от вашей удачи: чем она выше, тем больше карт рангов A и S. Пройденные ярусы тоже помогают. Удача также чаще приносит снаряжение, причём чаще синее, и усиливает некоторые Сделки. Каждый спуск начинается с 1, предел равен 20. Сейчас для каждой карты: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "Ожидает ещё предложений: {count}",
       "rekindle": "Разжечь вновь",
@@ -16006,7 +16006,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_blazing_path": {
           "name": "Blazing Path",
-          "desc": "Gain 10% movement speed. While you move, you leave a fire trail that burns nearby enemies for 10% of your attack power or intellect every second."
+          "desc": "Скорость передвижения повышена на 10%. Вы всегда оставляете за собой огненный след. Каждую секунду, в бою и вне боя, он обжигает врагов в пределах 4 м на 10% вашей силы атаки или интеллекта."
         },
         "vot_fleet_foot": {
           "name": "Fleet Foot",

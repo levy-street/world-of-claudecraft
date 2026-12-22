@@ -25937,6 +25937,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineTitle': '路傍の祠',
   'delveUi.descent.title': '降下',
   'delveUi.descent.unlock.candlewatch.name': '灯火の夜番',
+  'delveUi.descent.luckTip':
+    '契約カードの等級は幸運で決まり、幸運が高いほどA級とS級のカードが増える。踏破した階層も後押しする。幸運は装備のドロップ率と青い装備の割合も高め、一部の契約もこれに応じて強くなる。降下のたびに1から始まり、最大は20。現在のカード1枚ごとの確率：{odds}。',
+  'delveUi.descent.stat.trailPct': '4ヤード以内の敵を毎秒、攻撃力または知力の{v}で焼く',
+  'delveUi.descent.votive.vot_blazing_path.desc':
+    '移動速度が10%上昇する。進んだ跡に常に炎の軌跡を残す。戦闘中かどうかを問わず、毎秒4ヤード以内の敵を焼き、攻撃力または知力の10%のダメージを与える。',
   'delveUi.descent.unlock.first_light.desc':
     '降下を踏破する：一部の休息階層に呪われた祭壇が現れ、呪いと引き換えにS級の契約を授ける。',
   'delveUi.descent.unlock.first_light.name': '初灯',

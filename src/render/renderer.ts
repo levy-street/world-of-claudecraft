@@ -105,6 +105,7 @@ import { type BiomeHazePreset, hazeLightLevel } from './biome_haze_field_core';
 import { type BirdsView, buildBirds } from './birds';
 import { type BladeGrassView, buildBladeGrass } from './blade_grass';
 import { type BladeGrassBandView, buildBladeGrassBand } from './blade_grass_band';
+import { updateBlazingPathFx } from './blazing_path_fx';
 import {
   type BlobShadowSlot,
   blobBaseRadius,
@@ -10949,6 +10950,8 @@ export class Renderer {
         this.reducedMotion(),
         mountShown && !v.mountCompilePending && runCharacterPresentation ? this.vfx : null,
       );
+      const trailVfx = runCharacterPresentation ? this.vfx : null;
+      updateBlazingPathFx(v.group, e, dt, airborne, this.reducedMotion(), trailVfx);
 
       const emoteId = bodyEmoteId(e);
       const emoteKey = emoteId ? `${emoteId}:${e.overheadEmoteSeq}` : null;

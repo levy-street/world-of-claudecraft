@@ -15314,7 +15314,7 @@ export const ko_KR: EnTranslations = {
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
         "thornPct": "Enemies that hit you take {v} of the damage back",
-        "trailPct": "Moving in combat burns nearby enemies for {v} of your attack power or intellect every second",
+        "trailPct": "4미터 안의 적이 매초 전투력 또는 지능의 {v}만큼 불탑니다",
         "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
         "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
         "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
@@ -15325,7 +15325,7 @@ export const ko_KR: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "계약 카드의 등급은 행운으로 정해지며, 행운이 높을수록 A등급과 S등급 카드가 많아집니다. 완료한 층도 도움이 됩니다. 행운은 장비가 더 자주, 더 자주 파란색으로 나오게 하며 일부 계약도 함께 강해집니다. 하강마다 1에서 시작하고 최대 20입니다. 현재 카드마다: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "대기 중인 제안 {count}개 더",
       "rekindle": "재점화",
@@ -16006,7 +16006,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_blazing_path": {
           "name": "Blazing Path",
-          "desc": "Gain 10% movement speed. While you move, you leave a fire trail that burns nearby enemies for 10% of your attack power or intellect every second."
+          "desc": "이동 속도가 10% 증가합니다. 지나간 자리에 항상 불길을 남깁니다. 전투 여부와 관계없이 매초 4미터 안의 적을 태워 전투력 또는 지능의 10%만큼 피해를 줍니다."
         },
         "vot_fleet_foot": {
           "name": "Fleet Foot",

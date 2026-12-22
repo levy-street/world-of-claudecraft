@@ -11,6 +11,7 @@
 // coordinator calls it, it owns no renderer state of its own.
 
 import type * as THREE from 'three';
+import { releaseBlazingPathFx } from './blazing_path_fx';
 import type { CharacterVisual } from './characters/visual';
 import type { GoblinRocketSledFx } from './goblin_rocket_sled_fx';
 import { type RickshawMountViewState, releaseRickshawMountState } from './rickshaw_mount';
@@ -33,6 +34,7 @@ export interface MountVisualHost extends RickshawMountViewState {
  *  removing it here would be a double dispose. */
 export function releaseMountFx(view: MountVisualHost): void {
   releaseRiftboundBoulderFx(view.group);
+  releaseBlazingPathFx(view.group);
   view.goblinRocketSledFx?.dispose();
   view.goblinRocketSledFx = null;
 }

@@ -15314,7 +15314,7 @@ export const ja_JP: EnTranslations = {
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
         "thornPct": "Enemies that hit you take {v} of the damage back",
-        "trailPct": "Moving in combat burns nearby enemies for {v} of your attack power or intellect every second",
+        "trailPct": "4ヤード以内の敵を毎秒、攻撃力または知力の{v}で焼く",
         "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
         "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
         "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
@@ -15325,7 +15325,7 @@ export const ja_JP: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "契約カードの等級は幸運で決まり、幸運が高いほどA級とS級のカードが増える。踏破した階層も後押しする。幸運は装備のドロップ率と青い装備の割合も高め、一部の契約もこれに応じて強くなる。降下のたびに1から始まり、最大は20。現在のカード1枚ごとの確率：{odds}。",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "残りの選択肢：あと{count}件",
       "rekindle": "灯し直す",
@@ -16006,7 +16006,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_blazing_path": {
           "name": "Blazing Path",
-          "desc": "Gain 10% movement speed. While you move, you leave a fire trail that burns nearby enemies for 10% of your attack power or intellect every second."
+          "desc": "移動速度が10%上昇する。進んだ跡に常に炎の軌跡を残す。戦闘中かどうかを問わず、毎秒4ヤード以内の敵を焼き、攻撃力または知力の10%のダメージを与える。"
         },
         "vot_fleet_foot": {
           "name": "Fleet Foot",

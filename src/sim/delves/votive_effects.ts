@@ -109,6 +109,8 @@ const VIGIL_AURA = 'votive_unbroken_vigil';
 const FLICKER_AURA = 'votive_flicker';
 const COMET_AURA = 'votive_comet';
 const TIDEWAX_AURA = 'votive_tidewax';
+/** On every player whose Blazing Path is lit; hidden from the buff bar (auras_view.ts). */
+export const BLAZING_PATH_AURA = 'votive_blazing_trail';
 
 /** One-hit wards: absorbs that take a whole hit, then fall away (combat/damage.ts). */
 export const VOTIVE_ONE_HIT_WARDS: ReadonlySet<string> = new Set([VIGIL_AURA, FLICKER_AURA]);
@@ -1099,7 +1101,7 @@ function syncAura(
   e: Entity,
   id: string,
   name: string,
-  kind: 'votive_stride' | 'processional_grace' | 'buff_armor' | 'buff_dodge',
+  kind: 'votive_stride' | 'processional_grace' | 'buff_armor' | 'buff_dodge' | 'internal_cd',
   value: number,
 ): void {
   const at = e.auras.find((a) => a.id === id);
@@ -1254,19 +1256,11 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
       );
     }
   }
-  if (sp.trailPct && fx.moving && e.inCombat) {
-    // Blazing Path's burn, drawn as the hunter's Phosphor Flask pool sized to the
-    // trail's reach, once per burn. No sourceId: a nova with one flies a thrown
-    // flask from the caster's hands, and this fire starts at their feet.
-    ctx.emit({
-      type: 'spellfxAt',
-      x: e.pos.x,
-      z: e.pos.z,
-      school: 'fire',
-      fx: 'nova',
-      radius: VOTIVE_FX.trailRange,
-      ability: 'phosphor_flask',
-    });
+  // Blazing Path: always lit, moving or not, in combat or not. The renderer draws the
+  // trail from this marker (blazing_path_fx.ts). Stealth holds the burn back, since a
+  // tick would break it.
+  syncAura(ctx, e, BLAZING_PATH_AURA, 'Blazing Path', 'internal_cd', sp.trailPct ?? 0);
+  if (sp.trailPct && !e.auras.some((a) => a.kind === 'stealth')) {
     const power = Math.max(effectiveAttackPowerOf(e), e.stats.int);
     const dmg = Math.max(1, Math.round(power * sp.trailPct));
     for (const m of ctx.hostilesInRadius(e, e.pos, VOTIVE_FX.trailRange)) {

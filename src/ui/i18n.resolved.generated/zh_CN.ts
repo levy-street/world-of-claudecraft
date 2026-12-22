@@ -15314,7 +15314,7 @@ export const zh_CN: EnTranslations = {
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
         "thornPct": "Enemies that hit you take {v} of the damage back",
-        "trailPct": "Moving in combat burns nearby enemies for {v} of your attack power or intellect every second",
+        "trailPct": "4码内的敌人每秒受到相当于你攻击强度或智力{v}的灼烧伤害",
         "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
         "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
         "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
@@ -15325,7 +15325,7 @@ export const zh_CN: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "每张契约卡的等级都由你的幸运决定，幸运越高，A级和S级卡牌越多。通过的层数也有帮助。幸运还会让装备掉落得更频繁、更常为蓝色品质，部分契约也会随之增强。每次下探从1开始，最高为20。当前每张卡牌：{odds}。",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "还有 {count} 次选择在等待",
       "rekindle": "重燃",
@@ -16006,7 +16006,7 @@ export const zh_CN: EnTranslations = {
         },
         "vot_blazing_path": {
           "name": "Blazing Path",
-          "desc": "Gain 10% movement speed. While you move, you leave a fire trail that burns nearby enemies for 10% of your attack power or intellect every second."
+          "desc": "移动速度提高10%。你所到之处都会留下火焰轨迹。无论是否处于战斗中，它每秒灼烧4码内的敌人，造成相当于你攻击强度或智力10%的伤害。"
         },
         "vot_fleet_foot": {
           "name": "Fleet Foot",

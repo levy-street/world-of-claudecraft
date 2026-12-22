@@ -15314,7 +15314,7 @@ export const id_ID: EnTranslations = {
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
         "thornPct": "Enemies that hit you take {v} of the damage back",
-        "trailPct": "Moving in combat burns nearby enemies for {v} of your attack power or intellect every second",
+        "trailPct": "Enemies within 4 yards burn for {v} of your attack power or intellect every second",
         "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
         "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
         "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
@@ -15325,7 +15325,7 @@ export const id_ID: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "Luck raises the odds of rarer Pacts. You start each descent at 1 and can reach 20 at most, and every floor cleared nudges the odds too. Each card now: {odds}.",
+      "luckTip": "Every Pact card rolls its tier from your Luck, so more Luck means more A and S cards. Floors you clear help too. Luck also makes gear drop more often and more often blue, and some Pacts grow with it. You start each descent at 1 and can reach 20 at most. Each card now: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "{count} more offers waiting",
       "rekindle": "Rekindle",
@@ -16006,7 +16006,7 @@ export const id_ID: EnTranslations = {
         },
         "vot_blazing_path": {
           "name": "Blazing Path",
-          "desc": "Gain 10% movement speed. While you move, you leave a fire trail that burns nearby enemies for 10% of your attack power or intellect every second."
+          "desc": "Gain 10% movement speed. You leave a trail of fire wherever you go. Every second, in or out of combat, it burns enemies within 4 yards for 10% of your attack power or intellect."
         },
         "vot_fleet_foot": {
           "name": "Fleet Foot",

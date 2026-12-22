@@ -24603,6 +24603,11 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.shrineTitle': '路旁神龛',
   'delveUi.descent.title': '下探之旅',
   'delveUi.descent.unlock.candlewatch.name': '守烛之夜',
+  'delveUi.descent.luckTip':
+    '每张契约卡的等级都由你的幸运决定，幸运越高，A级和S级卡牌越多。通过的层数也有帮助。幸运还会让装备掉落得更频繁、更常为蓝色品质，部分契约也会随之增强。每次下探从1开始，最高为20。当前每张卡牌：{odds}。',
+  'delveUi.descent.stat.trailPct': '4码内的敌人每秒受到相当于你攻击强度或智力{v}的灼烧伤害',
+  'delveUi.descent.votive.vot_blazing_path.desc':
+    '移动速度提高10%。你所到之处都会留下火焰轨迹。无论是否处于战斗中，它每秒灼烧4码内的敌人，造成相当于你攻击强度或智力10%的伤害。',
   'delveUi.descent.unlock.first_light.desc':
     '完成一次下探：部分休整层会出现诅咒祭坛，以诅咒换取一份S级契约。',
   'delveUi.descent.unlock.first_light.name': '初光',
