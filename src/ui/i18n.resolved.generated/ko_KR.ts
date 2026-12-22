@@ -15614,7 +15614,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_inferno_heart": {
           "name": "Inferno Heart",
-          "desc": "Your abilities and spells cost 15% less and deal 6% more damage."
+          "desc": "능력과 주문의 소모량이 15% 감소하고 피해가 6% 증가합니다. 흑마법사는 선고로 소모한 단죄의 15%도 돌려받습니다."
         },
         "vot_whetstone_ash": {
           "name": "Whetstone Ash",

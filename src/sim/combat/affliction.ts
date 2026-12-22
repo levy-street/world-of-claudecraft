@@ -1,6 +1,7 @@
 import { HEXTHREAD_4PC_SENTENCE_DOOM_REFUND } from '../content/ignivar_set_bonuses';
 import { VANGUARD_AFFLICTION_4PC_CONSUME_HEAL_MULT } from '../content/vanguard_set_bonuses_b';
 import { MOBS } from '../data';
+import { votiveSpendRefund } from '../delves/votive_effects';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type { AbilityDef, Aura, Entity } from '../types';
@@ -765,6 +766,8 @@ export function resolveSentence(
   if (wearsSetBonus(ctx, warlock, 'hexthread', 4)) {
     gainDoom(ctx, warlock, HEXTHREAD_4PC_SENTENCE_DOOM_REFUND);
   }
+  // Inferno Heart (a descent Pact): part of what this cast spent comes back.
+  gainDoom(ctx, warlock, Math.round(doom * votiveSpendRefund(ctx, warlock)));
   let primaryDamage = sharedDamage;
   // Never a training dummy (999,999 hp, "you can never really fell it"): the finisher
   // below is meant to clean-kill a nearly-dead trash mob, not report the dummy's whole

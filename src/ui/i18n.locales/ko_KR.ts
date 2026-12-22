@@ -25942,6 +25942,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.luckTip':
     '계약 카드의 등급은 행운으로 정해지며, 행운이 높을수록 A등급과 S등급 카드가 많아집니다. 완료한 층도 도움이 됩니다. 행운은 장비가 더 자주, 더 자주 파란색으로 나오게 하며 일부 계약도 함께 강해집니다. 하강마다 1에서 시작하고 최대 20입니다. 현재 카드마다: {odds}.',
   'delveUi.descent.stat.trailPct': '4미터 안의 적이 매초 전투력 또는 지능의 {v}만큼 불탑니다',
+  'delveUi.descent.votive.vot_inferno_heart.desc':
+    '능력과 주문의 소모량이 15% 감소하고 피해가 6% 증가합니다. 흑마법사는 선고로 소모한 단죄의 15%도 돌려받습니다.',
   'delveUi.descent.votive.vot_crown_of_cinders.desc':
     '이번 하강에서 처치한 정예 하나마다 주는 피해가 5% 증가합니다. 이 계약을 맺기 전에 처치한 정예도 포함됩니다.',
   'delveUi.descent.votive.vot_echo_flame.desc':

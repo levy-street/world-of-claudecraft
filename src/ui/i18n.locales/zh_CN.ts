@@ -24606,6 +24606,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.luckTip':
     '每张契约卡的等级都由你的幸运决定，幸运越高，A级和S级卡牌越多。通过的层数也有帮助。幸运还会让装备掉落得更频繁、更常为蓝色品质，部分契约也会随之增强。每次下探从1开始，最高为20。当前每张卡牌：{odds}。',
   'delveUi.descent.stat.trailPct': '4码内的敌人每秒受到相当于你攻击强度或智力{v}的灼烧伤害',
+  'delveUi.descent.votive.vot_inferno_heart.desc':
+    '你的技能和法术消耗降低15%，造成的伤害提高6%。术士还会返还“裁决”所消耗谴罪的15%。',
   'delveUi.descent.votive.vot_crown_of_cinders.desc':
     '本次下探中每击杀一名精英，造成的伤害提高5%，缔结此契约前击杀的也计算在内。',
   'delveUi.descent.votive.vot_echo_flame.desc':

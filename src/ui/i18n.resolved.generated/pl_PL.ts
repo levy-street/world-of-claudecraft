@@ -15614,7 +15614,7 @@ export const pl_PL: EnTranslations = {
         },
         "vot_inferno_heart": {
           "name": "Inferno Heart",
-          "desc": "Your abilities and spells cost 15% less and deal 6% more damage."
+          "desc": "Your abilities and spells cost 15% less and deal 6% more damage. Warlocks also get back 15% of the Condemnation that Sentence uses."
         },
         "vot_whetstone_ash": {
           "name": "Whetstone Ash",

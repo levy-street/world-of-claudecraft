@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { gainDoom, resolveSentence } from '../src/sim/combat/affliction';
 import { DELVES } from '../src/sim/data';
 import { BLAZING_PATH_AURA, clearVotiveAuras, echoCount } from '../src/sim/delves/votive_effects';
 import { Sim } from '../src/sim/sim';
@@ -141,5 +142,32 @@ describe('the Pact damage share', () => {
     hit(500, {});
     hit(500, { votive: 'vot_echo_flame', votiveBonus: 200 });
     expect(tally.share()).toBeCloseTo(0.5);
+  });
+});
+
+describe('Inferno Heart', () => {
+  it('gives an all-in warlock spell back its share of what it spent', () => {
+    for (const [copies, back] of [
+      [0, 0],
+      [1, 15],
+      [2, 28],
+    ]) {
+      const sim = new Sim({ seed: 11, playerClass: 'warlock', autoEquip: false });
+      sim.setPlayerLevel(20);
+      sim.setSpec('affliction');
+      const mob = { ...sim.player, id: 9_001, kind: 'mob', templateId: 'forest_wolf' } as Entity;
+      mob.auras = [];
+      mob.hp = mob.maxHp = 1e6;
+      sim.entities.set(mob.id, mob);
+      const meta = sim.players.get(sim.playerId);
+      if (!meta) throw new Error('no meta');
+      const costCut = 1 - 0.85 ** copies;
+      meta.delveBoons = { votives: [], resonance: [], special: { costCut } } as never;
+      gainDoom(sim.ctx, sim.player, 100);
+      resolveSentence(sim.ctx, sim.player, mob, 'Sentence');
+      const left = sim.player.auras.find((a) => a.kind === 'affliction_doom')?.stacks ?? 0;
+      expect(left).toBe(back);
+      expect(mob.hp).toBeLessThan(mob.maxHp);
+    }
   });
 });

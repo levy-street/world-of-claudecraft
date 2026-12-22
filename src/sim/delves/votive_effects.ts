@@ -817,6 +817,13 @@ export function votiveCostMult(meta: PlayerMeta | undefined, p?: Entity, time = 
   return cut > 0 ? 1 - Math.min(0.9, cut) : 1;
 }
 
+/** The share of an all-in spend a player gets back: a spell that empties a resource has
+ *  no price for votiveCostMult to cut, so Inferno Heart returns its share afterwards.
+ *  Tidewax is left out on purpose: a free all-in spell could be cast without end. */
+export function votiveSpendRefund(ctx: SimContext, p: Entity): number {
+  return Math.min(0.9, Math.max(0, boonsOf(ctx, p)?.special.costCut ?? 0));
+}
+
 /** Take seconds off every active cooldown. */
 function shaveCooldowns(p: Entity, sec: number): void {
   for (const [id, left] of p.cooldowns) {

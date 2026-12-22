@@ -15614,7 +15614,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_inferno_heart": {
           "name": "Inferno Heart",
-          "desc": "Your abilities and spells cost 15% less and deal 6% more damage."
+          "desc": "你的技能和法術消耗降低15%，造成的傷害提高6%。術士還會返還「裁決」所消耗譴罪的15%。"
         },
         "vot_whetstone_ash": {
           "name": "Whetstone Ash",

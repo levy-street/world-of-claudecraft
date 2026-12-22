@@ -15614,7 +15614,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_inferno_heart": {
           "name": "Inferno Heart",
-          "desc": "Your abilities and spells cost 15% less and deal 6% more damage."
+          "desc": "Ваши способности и заклинания стоят на 15% меньше и наносят на 6% больше урона. Чернокнижники также возвращают 15% Осуждения, потраченного «Приговором»."
         },
         "vot_whetstone_ash": {
           "name": "Whetstone Ash",

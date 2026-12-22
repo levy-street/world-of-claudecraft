@@ -690,7 +690,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_inferno_heart: {
     id: 'vot_inferno_heart',
     name: 'Inferno Heart',
-    description: 'Your abilities and spells cost 15% less and deal 6% more damage.',
+    description:
+      'Your abilities and spells cost 15% less and deal 6% more damage. Warlocks also get back 15% of the Condemnation that Sentence uses.',
     tier: 'a',
     vow: 'ember',
     effect: { global: { meleeDmgPct: 0.06, spellDmgPct: 0.06 } },

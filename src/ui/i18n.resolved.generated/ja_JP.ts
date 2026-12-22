@@ -15614,7 +15614,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_inferno_heart": {
           "name": "Inferno Heart",
-          "desc": "Your abilities and spells cost 15% less and deal 6% more damage."
+          "desc": "アビリティと呪文のコストが15%減少し、ダメージが6%増加する。ウォーロックは「宣告」で消費した断罪の15%も取り戻す。"
         },
         "vot_whetstone_ash": {
           "name": "Whetstone Ash",
