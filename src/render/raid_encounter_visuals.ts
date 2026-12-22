@@ -8,6 +8,7 @@ import {
 import { IGNIVAR_FORGE_CHAINS_AURA_ID } from '../sim/ignivar_forge_chains';
 import { IGNIVAR_BOSS_ID } from '../sim/types';
 import { VARKHUL_SHARED_PYRE_AURA_ID } from '../sim/varkhul_shared_pyre';
+import { isDescentBossBody } from './characters/descent_boss_bodies_core';
 import {
   disposeIgnivarEncounterVisuals,
   hasVisibleIgnivarEncounterTelegraph,
@@ -101,6 +102,7 @@ export function raidEncounterViewVisibleDuringCompile(
 ): boolean {
   return (
     ignivarEncounterViewVisibleDuringCompile(entity.templateId, compilePending) ||
+    (compilePending && isDescentBossBody(entity)) ||
     varkhulEncounterViewVisibleDuringCompile(entity, compilePending)
   );
 }

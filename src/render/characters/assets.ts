@@ -31,6 +31,7 @@ import { type ArmorDyeSpec, attachArmorDye } from './armor_dye';
 import { backGripFor, slotToChestScale } from './back_grips';
 import { applyClipPositionDrops, applyClipTrackDrops } from './clip_track_drops';
 import { composedVariantBounds, composedVariantEvictions } from './composed_variant_residency_core';
+import { DescentBossBodies } from './descent_boss_bodies_core';
 import { applyEnvSheen } from './env_sheen';
 import { attachGloamClimb } from './gloam_climb';
 import {
@@ -1038,6 +1039,8 @@ const riftLanes = new RiftBodyLanes({
 });
 riftLanes.setUrls(initialStreamPlan.rift, initialStreamPlan.hoard);
 const riftTrigger = new RiftBodyStreamTrigger(riftLanes);
+// A descent's boss floors stage Rift bosses far from any Rift (descent_boss_bodies_core.ts).
+const descentBossBodies = new DescentBossBodies((url) => prepareCharacterUrl(url));
 
 /**
  * Poll the Rift lanes once per frame (the client loop, src/main.ts). A body
@@ -1045,8 +1048,11 @@ const riftTrigger = new RiftBodyStreamTrigger(riftLanes);
  * first view, and a view that asks early re-arms its own fetch through the
  * build-miss path (resolvedGltf), like every streamed body.
  */
-export function pollRiftCharacterStream(world: RiftBodyStreamWorld): void {
+export function pollRiftCharacterStream(
+  world: RiftBodyStreamWorld & { readonly delveRun?: { readonly mode: string } | null },
+): void {
   riftTrigger.update(world);
+  descentBossBodies.update(world.delveRun);
 }
 
 // Skin textures: player alternate body atlases, loaded sRGB + flipY=false so
