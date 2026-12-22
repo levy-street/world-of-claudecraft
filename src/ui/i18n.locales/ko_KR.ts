@@ -7962,6 +7962,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.promptBody':
     '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 무한 층에서는 전리품, 골드, 경험치를 얻을 수 없습니다. 그만두려면 평소처럼 출구로 나가세요. 한번 들어가면 나가는 길은 ‘하강 포기’뿐입니다.',
   'hudChrome.endless.accept': '무한 모드로',
+  'hudChrome.descentPeaks.giftSub': '선물입니다. 카드를 뒤집어 받으세요.',
+  'sim.delve.giftOnly': '이 계약은 선물이라 받을 수만 있습니다.',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.name': '폭풍의 눈',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.desc':
     '폭풍이 당신을 따라다닙니다. 전투 중 2초마다 12미터 내의 적 최대 3명에게 번개가 내리쳐, 지난 번개 이후 당신이 준 피해의 15%씩을 입힙니다.',
@@ -8125,7 +8127,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentEnd.pactShare': '계약 비중',
   'hudChrome.descentEnd.biggestHit': '최대 일격',
   'hudChrome.descentEnd.build': '당신의 빌드',
-  'hudChrome.descentEnd.more': '외 {count}개',
   'hudChrome.descentEnd.topPact': '최고의 계약: {name}, 피해 {amount}',
   'hudChrome.descentEnd.next': '{name}까지 남은 층: {count}',
   'hudChrome.descentEnd.rival': '{name} 님을 넘어서기까지 남은 층: {count}',

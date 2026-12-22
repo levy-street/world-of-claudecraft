@@ -561,7 +561,7 @@ export class VotivePickerController {
         this.reveals.get(`${view.revealKey}:${card.id}`)?.start === Number.POSITIVE_INFINITY,
     );
     top.innerHTML = '';
-    if (waiting.length === 0) return;
+    if (waiting.length === 0 || view.cards.length < 2) return;
     const all = this.deps.document.createElement('button');
     all.type = 'button';
     all.className = 'btn dv-reveal-all';

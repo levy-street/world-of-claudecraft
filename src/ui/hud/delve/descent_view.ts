@@ -416,9 +416,9 @@ export function descentPickerView(
   });
   return {
     kind: 'votive',
-    title: t('delveUi.descent.pickTitle'),
+    title: offer.gift ? votiveName('vot_votive_hoard') : t('delveUi.descent.pickTitle'),
     // Luck only: naming the offer's best tier here would spoil the face-down reveal.
-    subtitle: descentLuckLine(run.luck ?? 1),
+    subtitle: offer.gift ? t('hudChrome.descentPeaks.giftSub') : descentLuckLine(run.luck ?? 1),
     cards: offer.choices.map((id) => {
       const card = votiveCardView(id, held.filter((h) => h === id).length, live);
       const combo = comboSynergyLine(id, held, foundCombos);
@@ -437,15 +437,15 @@ export function descentPickerView(
         ? t('delveUi.descent.pickPending', { count: num(run.offersPending) })
         : null,
     reroll:
-      run.rerolls > 0
+      run.rerolls > 0 && !offer.gift
         ? {
             label: t('delveUi.descent.rekindle'),
             aria: t('delveUi.descent.rekindleAria', { count: num(run.rerolls) }),
           }
         : null,
-    bans: run.bans ?? 0,
-    revealKey: `votive:${offer.floorIndex}`,
-    signature: `votive:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}:${run.bans ?? 0}:${run.luck ?? 1}`,
+    bans: offer.gift ? 0 : (run.bans ?? 0),
+    revealKey: `votive:${offer.serial ?? offer.floorIndex}`,
+    signature: `votive:${offer.serial ?? ''}:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}:${run.bans ?? 0}:${run.luck ?? 1}`,
   };
 }
 

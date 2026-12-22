@@ -1367,6 +1367,7 @@ export const en = {
       noVotive: 'You have no Pact to choose right now.',
       votiveNotOnOffer: 'That Pact is not on offer.',
       noRekindle: 'You cannot Rekindle again this descent.',
+      giftOnly: 'This Pact is a gift: it can only be taken.',
       shrineUsed: 'You have already knelt at this shrine.',
       shrineEmpty: 'The shrine has nothing to offer you.',
       altarAsleep: 'The altar stays dark for you. Finish a descent to earn First Light.',

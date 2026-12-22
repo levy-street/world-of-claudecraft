@@ -26,8 +26,8 @@ import { descentEnemyLevel, isDescentRun, stageDescentMob } from './descent_mob'
 export const RUNAWAY = {
   /** Share of fight floors that hold one. */
   chance: 0.2,
-  /** Seconds from breaking cover to its escape. */
-  escapeSec: 10,
+  /** Seconds from breaking cover to its escape: enough for a melee class to run it down. */
+  escapeSec: 20,
   /** Its health, as a share of the floor's weakest enemy. */
   healthShare: 0.45,
   /** It breaks cover at a room spot at least this far from every player. */

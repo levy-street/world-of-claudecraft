@@ -2513,7 +2513,8 @@ export const ru_RU: EnTranslations = {
       "runawayCaught": "Попался! Вы получаете ещё один договор.",
       "runawayEscaped": "Сбежал.",
       "bossFalls": "Повержен: {name}",
-      "bossHit": "Ваш сильнейший удар"
+      "bossHit": "Ваш сильнейший удар",
+      "giftSub": "Подарок. Переверните карту и заберите её."
     },
     "descentEnd": {
       "fallen": "Глубины забрали вас",
@@ -2530,7 +2531,6 @@ export const ru_RU: EnTranslations = {
       "pactShare": "От Сделок",
       "biggestHit": "Сильнейший удар",
       "build": "Ваша сборка",
-      "more": "ещё {count}",
       "topPact": "Лучшая Сделка: {name}, урон {amount}",
       "next": "Ярусов до «{name}»: {count}",
       "rival": "Ярусов, чтобы обойти {name}: {count}",
@@ -14963,6 +14963,7 @@ export const ru_RU: EnTranslations = {
       "noVotive": "Сейчас вам не из чего выбрать сделку.",
       "votiveNotOnOffer": "Эта сделка сейчас не предлагается.",
       "noRekindle": "На этом спуске вы больше не можете разжечь выбор вновь.",
+      "giftOnly": "Этот договор подарен: его можно только принять.",
       "shrineUsed": "Вы уже преклоняли колени у этого святилища.",
       "shrineEmpty": "Святилищу нечего вам предложить.",
       "altarAsleep": "Алтарь не откликается вам. Завершите спуск, чтобы получить «Первый свет».",

@@ -2513,7 +2513,8 @@ export const ko_KR: EnTranslations = {
       "runawayCaught": "잡았습니다! 계약을 하나 더 얻습니다.",
       "runawayEscaped": "달아났습니다.",
       "bossFalls": "{name} 쓰러짐",
-      "bossHit": "최고 피해"
+      "bossHit": "최고 피해",
+      "giftSub": "선물입니다. 카드를 뒤집어 받으세요."
     },
     "descentEnd": {
       "fallen": "심연이 당신을 삼켰습니다",
@@ -2530,7 +2531,6 @@ export const ko_KR: EnTranslations = {
       "pactShare": "계약 비중",
       "biggestHit": "최대 일격",
       "build": "당신의 빌드",
-      "more": "외 {count}개",
       "topPact": "최고의 계약: {name}, 피해 {amount}",
       "next": "{name}까지 남은 층: {count}",
       "rival": "{name} 님을 넘어서기까지 남은 층: {count}",
@@ -14963,6 +14963,7 @@ export const ko_KR: EnTranslations = {
       "noVotive": "지금은 선택할 계약이 없습니다.",
       "votiveNotOnOffer": "제안된 계약이 아닙니다.",
       "noRekindle": "이번 하강에서는 더 이상 재점화할 수 없습니다.",
+      "giftOnly": "이 계약은 선물이라 받을 수만 있습니다.",
       "shrineUsed": "이미 이 성소에 무릎 꿇었습니다.",
       "shrineEmpty": "성소가 당신에게 내어줄 것이 없습니다.",
       "altarAsleep": "제단이 당신에게 반응하지 않습니다. 하강을 완료해 첫 불빛을 얻으세요.",

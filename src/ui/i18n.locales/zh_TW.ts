@@ -9328,6 +9328,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.promptBody':
     '你已通關全部 {depth} 層。繼續前進嗎？樓層永無盡頭：每層都更難，每五層疊加一層深淵壓迫。你到達的最深樓層將記入歷代無盡排行。無盡樓層不會掉落戰利品、金幣或經驗。選擇否則照常從出口離開。一旦進入，唯一的出路就是「放棄下探」。',
   'hudChrome.endless.accept': '進入無盡',
+  'hudChrome.descentPeaks.giftSub': '一份贈禮。翻開卡牌並收下它。',
+  'sim.delve.giftOnly': '此契約是贈禮，只能收下。',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.name': '風暴之眼',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.desc':
     '一場風暴跟隨著你。戰鬥中每2秒，閃電會擊中12碼內最多3個敵人，每個敵人受到你自上次閃電以來所造成傷害的15%。',
@@ -9483,7 +9485,6 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentEnd.pactShare': '來自契約',
   'hudChrome.descentEnd.biggestHit': '最高一擊',
   'hudChrome.descentEnd.build': '你的構築',
-  'hudChrome.descentEnd.more': '另有{count}份',
   'hudChrome.descentEnd.topPact': '最佳契約：{name}，{amount}傷害',
   'hudChrome.descentEnd.next': '距離{name}還差層數：{count}',
   'hudChrome.descentEnd.rival': '超越{name}還差層數：{count}',

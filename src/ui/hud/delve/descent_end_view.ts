@@ -46,16 +46,11 @@ export interface DescentEndView {
   killer: string | null;
   stats: { label: string; value: string }[];
   pacts: DescentEndPact[];
-  /** "+12 more" past the shown Pacts, or null. */
-  morePacts: string | null;
   curses: { name: string; description: string }[];
   topPact: string | null;
   /** What was just out of reach: the next milestone, the next rival, new Codex rows. */
   hooks: string[];
 }
-
-/** Pacts the screen names before it folds the rest into a count. */
-export const END_PACTS_SHOWN = 12;
 
 const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
 
@@ -95,8 +90,6 @@ export function descentEndView(
 ): DescentEndView {
   // Strongest first, then the most stacked: the build at a glance.
   const pacts = [...ev.pacts].sort((a, b) => tierRank(b[0]) - tierRank(a[0]) || b[1] - a[1]);
-  const shown = pacts.slice(0, END_PACTS_SHOWN);
-  const hidden = pacts.slice(END_PACTS_SHOWN).reduce((n, [, count]) => n + count, 0);
   const stats = [
     { label: t('hudChrome.descentEnd.time'), value: descentDailyClock(ev.seconds) },
     { label: t('hudChrome.descentEnd.kills'), value: num(ev.kills) },
@@ -147,7 +140,7 @@ export function descentEndView(
           ? t('hudChrome.descentEnd.killedWith', { name: killer.name, ability: killer.ability })
           : t('hudChrome.descentEnd.killedBy', { name: killer.name }),
     stats,
-    pacts: shown.map(([id, count]) => {
+    pacts: pacts.map(([id, count]) => {
       const tier = DELVE_VOTIVES[id]?.tier ?? 'd';
       const name = evolvedName(id, Array(count).fill(id)) ?? votiveName(id);
       return {
@@ -158,7 +151,6 @@ export function descentEndView(
         tierLabel: votiveTierLabel(tier),
       };
     }),
-    morePacts: hidden > 0 ? t('hudChrome.descentEnd.more', { count: num(hidden) }) : null,
     curses: ev.curses.map((id) => ({ name: curseName(id), description: curseDescription(id) })),
     topPact: topPact
       ? t('hudChrome.descentEnd.topPact', {

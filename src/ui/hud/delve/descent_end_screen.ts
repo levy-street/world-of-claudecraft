@@ -49,7 +49,7 @@ export function descentEndHtml(view: DescentEndView, delveName: string): string 
   const build =
     pacts || curses
       ? `<div class="de-section">${esc(t('hudChrome.descentEnd.build'))}</div>` +
-        `<div class="de-pacts">${pacts}${curses}${view.morePacts ? `<span class="de-more">${esc(view.morePacts)}</span>` : ''}</div>`
+        `<div class="de-pacts" tabindex="0">${pacts}${curses}</div>`
       : '';
   return (
     `<div class="de-card de-${view.outcome}${view.record?.isNew ? ' de-new-best' : ''}">` +

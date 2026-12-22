@@ -7169,6 +7169,9 @@
     justify-content: center;
     gap: 4px;
     margin: 4px 0 8px;
+    /* Every Pact of a long run: the list scrolls so the buttons stay in view. */
+    max-height: calc(var(--app-vh) / var(--ui-scale, 1) * 0.36);
+    overflow-y: auto;
   }
   #descent-end .de-pact {
     padding: 2px 7px;
@@ -7183,11 +7186,6 @@
   #descent-end .de-pact.de-curse {
     color: var(--color-hostile);
     border-color: currentColor;
-  }
-  #descent-end .de-more {
-    align-self: center;
-    font-size: 12px;
-    color: var(--color-text-muted);
   }
   #descent-end .de-top {
     font-size: 13px;

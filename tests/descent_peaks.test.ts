@@ -2,7 +2,6 @@
 // the Runaway. Pure rules are tested directly; the rest drives a real offline Sim.
 
 import { describe, expect, it } from 'vitest';
-import { SlowMotion } from '../src/render/slow_motion_core';
 import { PACT_EVOLUTIONS, PACT_EVOLVE_COPIES } from '../src/sim/content/delves/pact_evolutions';
 import { PERILS } from '../src/sim/content/delves/perilous_paths';
 import { DELVE_VOTIVES } from '../src/sim/content/delves/votives';
@@ -254,6 +253,34 @@ describe('perilous rules', () => {
   });
 });
 
+describe('Pact Hoard', () => {
+  it('deals its gift as one face-down card, ahead of the offers already waiting', () => {
+    const sim = makeSim();
+    const b = runOf(sim).boons[sim.playerId];
+    const waiting = { floorIndex: 0, tier: 'd' as const, choices: ['vot_iron_wick'] };
+    b.offers = [{ floorIndex: 0, tier: 's', choices: ['vot_votive_hoard'] }, waiting];
+    sim.delveVotivePick('vot_votive_hoard');
+    expect(b.offers).toHaveLength(2);
+    const [gift] = b.offers;
+    expect(gift).toMatchObject({ gift: true, tier: 'b' });
+    expect(DELVE_VOTIVES[gift.choices[0]].tier).toBe('b');
+    expect(b.votives).not.toContain(gift.choices[0]);
+    const view = descentPickerView(sim.delveRun);
+    expect(view?.cards).toHaveLength(1);
+    expect(view?.reroll).toBeNull();
+    expect(view?.bans).toBe(0);
+    // It cannot be banned or redrawn, only taken; then the waiting offer comes back.
+    b.rerolls = 1;
+    sim.delveVotiveBan(gift.choices[0]);
+    sim.delveVotiveReroll();
+    expect(b.offers[0].choices).toEqual(gift.choices);
+    sim.delveVotivePick(gift.choices[0]);
+    expect(b.votives).toContain(gift.choices[0]);
+    expect(b.offers).toHaveLength(1);
+    expect(b.offers[0].choices).toEqual(waiting.choices);
+  });
+});
+
 describe('the peaks on screen', () => {
   it('mirrors every name and description into the catalog word for word', () => {
     for (const e of PACT_EVOLUTIONS) {
@@ -286,17 +313,6 @@ describe('the peaks on screen', () => {
     const view = descentPickerView(sim.delveRun);
     expect(view?.kind).toBe('shrine');
     expect(view?.cards.map((c) => c.id)).toEqual([PATH_SAFE, pathChoiceId(perilAhead(run)!.id)]);
-  });
-
-  it('slows for the hold, eases back, and leaves other frames alone', () => {
-    const slow = new SlowMotion();
-    expect(slow.scaleAt(0)).toBe(1);
-    slow.start(1000, 500, 300, 0.2);
-    expect(slow.scaleAt(999)).toBe(1);
-    expect(slow.scaleAt(1250)).toBe(0.2);
-    expect(slow.scaleAt(1650)).toBeGreaterThan(0.2);
-    expect(slow.scaleAt(1650)).toBeLessThan(1);
-    expect(slow.scaleAt(1800)).toBe(1);
   });
 });
 
@@ -341,14 +357,14 @@ describe('the Runaway', () => {
     expect(run.runaway).toBeUndefined();
   });
 
-  it('runs, and is gone after its ten seconds with nothing paid', () => {
+  it('runs, and is gone after its twenty seconds with nothing paid', () => {
     const { sim, goblin } = withRunaway();
     const run = runOf(sim);
     const from = { ...goblin.pos };
     let moved = 0;
     let gone = false;
     const phases: string[] = [];
-    for (let i = 0; i < 260 && !gone; i++) {
+    for (let i = 0; i < 460 && !gone; i++) {
       for (const ev of only(sim.tick(), 'descentRunaway')) phases.push(ev.phase);
       sim.player.hp = sim.player.maxHp;
       moved = Math.max(moved, Math.hypot(goblin.pos.x - from.x, goblin.pos.z - from.z));

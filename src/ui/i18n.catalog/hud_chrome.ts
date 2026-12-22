@@ -2420,6 +2420,7 @@ export const hudChromeStrings = {
     runawayEscaped: 'It got away.',
     bossFalls: '{name} falls',
     bossHit: 'Your biggest hit',
+    giftSub: 'A gift. Turn the card and take it.',
   },
   descentEnd: {
     fallen: 'The Depths Claim You',
@@ -2436,7 +2437,6 @@ export const hudChromeStrings = {
     pactShare: 'From Pacts',
     biggestHit: 'Biggest hit',
     build: 'Your build',
-    more: '+{count} more',
     topPact: 'Best Pact: {name}, {amount} damage',
     next: 'Floors to {name}: {count}',
     rival: 'Floors to pass {name}: {count}',

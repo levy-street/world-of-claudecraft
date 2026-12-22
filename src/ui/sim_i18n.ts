@@ -30870,6 +30870,7 @@ const RULES: Rule[] = [
   { re: /^You have no Pact to choose right now\.$/, build: () => t('sim.delve.noVotive') },
   { re: /^That Pact is not on offer\.$/, build: () => t('sim.delve.votiveNotOnOffer') },
   { re: /^You cannot Rekindle again this descent\.$/, build: () => t('sim.delve.noRekindle') },
+  { re: /^This Pact is a gift: it can only be taken\.$/, build: () => t('sim.delve.giftOnly') },
   { re: /^You have already knelt at this shrine\.$/, build: () => t('sim.delve.shrineUsed') },
   { re: /^The shrine has nothing to offer you\.$/, build: () => t('sim.delve.shrineEmpty') },
   { re: /^The altar stays dark for you\. Finish a descent to earn First Light\.$/, build: () => t('sim.delve.altarAsleep') },

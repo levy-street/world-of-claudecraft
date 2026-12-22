@@ -1,11 +1,9 @@
 // The descent's two big moments, drawn over the HUD: a Pact evolving, and a boss
-// falling. A falling boss gets half a second of slow motion (render/slow_motion_core.ts),
-// a flash, a deep toll and the player's biggest hit on it in large numbers; the Pact
-// offer it pays waits until the moment has landed. Purely cosmetic: nothing here talks
-// to the sim, and reduced motion drops the flash and the slow motion.
+// falling. A falling boss gets a flash, a deep toll and the player's biggest hit on it in
+// large numbers; the Pact offer it pays waits until the moment has landed. Purely cosmetic: nothing here talks
+// to the sim, and reduced motion drops the flash.
 
 import { sfx } from '../../../game/sfx';
-import { slowMotion } from '../../../render/slow_motion_core';
 import { MOBS } from '../../../sim/data';
 import type { SimEvent } from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
@@ -20,9 +18,6 @@ const EVOLVE_MS = 3600;
 const BOSS_MS = 2400;
 /** How long a boss's offer waits behind its fall. */
 const BOSS_HOLD_MS = 1500;
-const SLOW_HOLD_MS = 500;
-const SLOW_EASE_MS = 350;
-const SLOW_SCALE = 0.18;
 
 let offersHeldUntil = 0;
 
@@ -53,10 +48,7 @@ export class DescentMoments {
     if (world.delveRun?.mode !== 'descent') return;
     const victim = world.entities.get(entityId);
     if (victim?.kind !== 'mob' || victim.ownerId !== null || !MOBS[victim.templateId]?.boss) return;
-    const still = reducedMotion();
-    const now = performance.now();
-    offersHeldUntil = now + BOSS_HOLD_MS;
-    if (!still) slowMotion.start(now, SLOW_HOLD_MS, SLOW_EASE_MS, SLOW_SCALE);
+    offersHeldUntil = performance.now() + BOSS_HOLD_MS;
     sfx.bossFall();
     const hit = this.hardest.get(entityId) ?? 0;
     show(
@@ -67,7 +59,7 @@ export class DescentMoments {
             `<div class="dm-desc">${esc(t('hudChrome.descentPeaks.bossHit'))}</div>`
           : ''),
       BOSS_MS,
-      still,
+      reducedMotion(),
     );
   }
 

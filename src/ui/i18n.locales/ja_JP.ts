@@ -8005,6 +8005,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.promptBody':
     '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。エンドレスのフロアでは戦利品もゴールドも経験値も手に入らない。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
   'hudChrome.endless.accept': 'エンドレスへ',
+  'hudChrome.descentPeaks.giftSub': '贈り物。カードをめくって受け取ろう。',
+  'sim.delve.giftOnly': 'この契約は贈り物です。受け取ることしかできません。',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.name': '嵐の目',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.desc':
     '嵐があなたに付き従う。戦闘中2秒ごとに、12ヤード以内の敵最大3体に雷が落ち、それぞれに前回の落雷以降に与えたダメージの15%を与える。',
@@ -8168,7 +8170,6 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentEnd.pactShare': '契約の割合',
   'hudChrome.descentEnd.biggestHit': '最大の一撃',
   'hudChrome.descentEnd.build': '今回のビルド',
-  'hudChrome.descentEnd.more': 'ほか{count}',
   'hudChrome.descentEnd.topPact': '最優秀の契約：{name}（{amount}ダメージ）',
   'hudChrome.descentEnd.next': '{name}まであと{count}階層',
   'hudChrome.descentEnd.rival': '{name}を抜くまであと{count}階層',

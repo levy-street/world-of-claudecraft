@@ -224,6 +224,8 @@ function loadOffers(v: unknown): DelveVotiveOffer[] {
       ...(guaranteedA > 0 ? { guaranteedA } : {}),
       ...(row.spread === true ? { spread: true } : {}),
       ...(count(row.pieces, 8) > 0 ? { pieces: count(row.pieces, 8) } : {}),
+      ...(row.gift === true ? { gift: true } : {}),
+      ...(count(row.serial) > 0 ? { serial: count(row.serial) } : {}),
     });
   }
   return out;

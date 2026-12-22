@@ -2513,7 +2513,8 @@ export const ja_JP: EnTranslations = {
       "runawayCaught": "捕まえた！契約がもう1つ手に入る。",
       "runawayEscaped": "逃げられた。",
       "bossFalls": "{name}、倒れる",
-      "bossHit": "最大ダメージ"
+      "bossHit": "最大ダメージ",
+      "giftSub": "贈り物。カードをめくって受け取ろう。"
     },
     "descentEnd": {
       "fallen": "深淵に呑まれた",
@@ -2530,7 +2531,6 @@ export const ja_JP: EnTranslations = {
       "pactShare": "契約の割合",
       "biggestHit": "最大の一撃",
       "build": "今回のビルド",
-      "more": "ほか{count}",
       "topPact": "最優秀の契約：{name}（{amount}ダメージ）",
       "next": "{name}まであと{count}階層",
       "rival": "{name}を抜くまであと{count}階層",
@@ -14963,6 +14963,7 @@ export const ja_JP: EnTranslations = {
       "noVotive": "今選べる契約はない。",
       "votiveNotOnOffer": "その契約は選択肢にない。",
       "noRekindle": "この降下ではもう灯し直せない。",
+      "giftOnly": "この契約は贈り物です。受け取ることしかできません。",
       "shrineUsed": "この祠にはすでに跪いた。",
       "shrineEmpty": "祠があなたに差し出せるものはない。",
       "altarAsleep": "祭壇はあなたには応えない。降下を踏破して「初灯」を得よう。",

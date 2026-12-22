@@ -2513,7 +2513,8 @@ export const en_XA: EnTranslations = {
       "runawayCaught": "[Çáúĝĥţ! Ýóú éáŕñ áñóţĥéŕ Þáçţ.]",
       "runawayEscaped": "[Íţ ĝóţ áŵáý.]",
       "bossFalls": "[{name} ƒáļļš]",
-      "bossHit": "[Ýóúŕ ƀíĝĝéšţ ĥíţ]"
+      "bossHit": "[Ýóúŕ ƀíĝĝéšţ ĥíţ]",
+      "giftSub": "[Á ĝíƒţ. Ţúŕñ ţĥé çáŕð áñð ţáķé íţ.]"
     },
     "descentEnd": {
       "fallen": "[Ţĥé Ðéþţĥš Çļáíɱ Ýóú]",
@@ -2530,7 +2531,6 @@ export const en_XA: EnTranslations = {
       "pactShare": "[Ƒŕóɱ Þáçţš]",
       "biggestHit": "[Ɓíĝĝéšţ ĥíţ]",
       "build": "[Ýóúŕ ƀúíļð]",
-      "more": "[+{count} ɱóŕé]",
       "topPact": "[Ɓéšţ Þáçţ: {name}, {amount} ðáɱáĝé]",
       "next": "[Ƒļóóŕš ţó {name}: {count}]",
       "rival": "[Ƒļóóŕš ţó þášš {name}: {count}]",
@@ -14963,6 +14963,7 @@ export const en_XA: EnTranslations = {
       "noVotive": "[Ýóú ĥáʋé ñó Þáçţ ţó çĥóóšé ŕíĝĥţ ñóŵ.]",
       "votiveNotOnOffer": "[Ţĥáţ Þáçţ íš ñóţ óñ óƒƒéŕ.]",
       "noRekindle": "[Ýóú çáññóţ Ŕéķíñðļé áĝáíñ ţĥíš ðéšçéñţ.]",
+      "giftOnly": "[Ţĥíš Þáçţ íš á ĝíƒţ: íţ çáñ óñļý ƀé ţáķéñ.]",
       "shrineUsed": "[Ýóú ĥáʋé áļŕéáðý ķñéļţ áţ ţĥíš šĥŕíñé.]",
       "shrineEmpty": "[Ţĥé šĥŕíñé ĥáš ñóţĥíñĝ ţó óƒƒéŕ ýóú.]",
       "altarAsleep": "[Ţĥé áļţáŕ šţáýš ðáŕķ ƒóŕ ýóú. Ƒíñíšĥ á ðéšçéñţ ţó éáŕñ Ƒíŕšţ Ļíĝĥţ.]",

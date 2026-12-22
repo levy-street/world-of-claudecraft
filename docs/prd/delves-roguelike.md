@@ -136,10 +136,10 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
   harsher rule. That floor's offer always holds an S Pact and a copy of a held Pact.
   The choice travels as a shrine choice, so there is no new command.
 - **Runaway** (`delves/runaway.ts`): one fight floor in five hides a Coinsack Scurrier
-  that breaks cover once the first enemy falls and is gone ten seconds later. Killing it
+  that breaks cover once the first enemy falls and is gone twenty seconds later. Killing it
   pays every player one more offer. It never gates the passage.
-- **Boss kill moment** (`ui/hud/delve/descent_moments.ts`): client only. Half a second
-  of slowed animation, a flash, a toll and the player's biggest hit; the offer waits.
+- **Boss kill moment** (`ui/hud/delve/descent_moments.ts`): client only. A flash, a
+  toll and the player's biggest hit; the offer waits.
 - Dev: `/dev pact <id> [copies]` and `/dev runaway`.
 
 ## 7. Architecture

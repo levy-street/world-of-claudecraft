@@ -13890,6 +13890,10 @@ export interface DelveVotiveOffer {
   /** Cards that are a held Pact close to evolving (a perilous floor's), kept through
    * a Rekindle. Absent: none. */
   pieces?: number;
+  /** Pact Hoard's gift: one card, face down, to turn and take. No Rekindle, no ban. */
+  gift?: boolean;
+  /** Names this offer apart from another on the same floor, so its cards turn anew. */
+  serial?: number;
 }
 
 /** A player's run-scoped roguelike state. Lives on `DelveRun.boons[pid]`; the

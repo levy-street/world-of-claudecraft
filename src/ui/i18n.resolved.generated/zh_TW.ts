@@ -2513,7 +2513,8 @@ export const zh_TW: EnTranslations = {
       "runawayCaught": "抓住了！你再獲得一份契約。",
       "runawayEscaped": "牠逃走了。",
       "bossFalls": "{name}倒下了",
-      "bossHit": "你的最高一擊"
+      "bossHit": "你的最高一擊",
+      "giftSub": "一份贈禮。翻開卡牌並收下它。"
     },
     "descentEnd": {
       "fallen": "深淵吞噬了你",
@@ -2530,7 +2531,6 @@ export const zh_TW: EnTranslations = {
       "pactShare": "來自契約",
       "biggestHit": "最高一擊",
       "build": "你的構築",
-      "more": "另有{count}份",
       "topPact": "最佳契約：{name}，{amount}傷害",
       "next": "距離{name}還差層數：{count}",
       "rival": "超越{name}還差層數：{count}",
@@ -14963,6 +14963,7 @@ export const zh_TW: EnTranslations = {
       "noVotive": "你目前沒有可選擇的契約。",
       "votiveNotOnOffer": "該契約不在可選之列。",
       "noRekindle": "本次下探你無法再重燃。",
+      "giftOnly": "此契約是贈禮，只能收下。",
       "shrineUsed": "你已經在這座神龕前跪拜過了。",
       "shrineEmpty": "神龕沒有任何可給予你的事物。",
       "altarAsleep": "祭壇對你毫無反應。完成一次下探以獲得「初光」。",

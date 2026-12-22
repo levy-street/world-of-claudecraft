@@ -408,7 +408,7 @@ function drawOffer(
   b.draws += 1;
   // Loaded Wick: the small offer is spent once it is drawn.
   if ((b.smallOffers ?? 0) > 0 && !forceTier) b.smallOffers = (b.smallOffers ?? 0) - 1;
-  return { floorIndex, tier: bestTier(choices), choices, ...promise };
+  return { floorIndex, tier: bestTier(choices), choices, ...promise, serial: b.draws };
 }
 
 function boonsFor(
@@ -481,7 +481,8 @@ function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
   if (b.special.ledger && isTierAtLeast(votiveId, 'b')) {
     b.luckEarned = (b.luckEarned ?? 0) + Math.round(b.special.ledger);
   }
-  // Votive Hoard: a random B tier card of the leading Vow, lit at once.
+  // Pact Hoard: a random B tier card of the leading Vow, dealt face down as an offer of
+  // its own, ahead of any other: the player turns it and takes it.
   for (let i = 0; i < Math.round(picked.hoard ?? 0); i++) {
     const vow = leadingVow(b.votives);
     const pool = Object.values(DELVE_VOTIVES).filter(
@@ -490,10 +491,15 @@ function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
     if (pool.length === 0) break;
     const seed = votiveDrawSeed(run.seed, delveMemberSlot(run, meta.entityId), b.draws);
     b.draws += 1;
-    const gift = pool[seed % pool.length];
-    b.votives.push(gift.id);
-    if (codexTaken(meta, gift.id)) b.found = (b.found ?? 0) + 1;
-    grantCandles(run, meta.entityId, gift.special?.candles ?? 0);
+    const floorIndex = ctx.delveRunForPlayer(meta.entityId)?.floorIndex ?? 0;
+    b.offers.unshift({
+      floorIndex,
+      tier: 'b',
+      choices: [pool[seed % pool.length].id],
+      gift: true,
+      serial: b.draws,
+    });
+    ctx.emit({ type: 'delveVotiveOffer', floorIndex, tier: 'b', pid: meta.entityId });
   }
   // Resonance stacks too: one more per three Votives of a Vow.
   const woke = missingResonance(b.votives, b.resonance);
@@ -543,6 +549,10 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     ctx.error(meta.entityId, 'You have no Pact to choose right now.');
     return;
   }
+  if (offer.gift) {
+    ctx.error(meta.entityId, 'This Pact is a gift: it can only be taken.');
+    return;
+  }
   if (b.rerolls <= 0) {
     ctx.error(meta.entityId, 'You cannot Rekindle again this descent.');
     return;
@@ -589,6 +599,10 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
   }
   if (!offer.choices.includes(votiveId)) {
     ctx.error(meta.entityId, 'That Pact is not on offer.');
+    return;
+  }
+  if (offer.gift) {
+    ctx.error(meta.entityId, 'This Pact is a gift: it can only be taken.');
     return;
   }
   if (delveBansLeft(b) <= 0) {

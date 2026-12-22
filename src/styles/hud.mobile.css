@@ -10424,6 +10424,10 @@
   body.mobile-touch #descent-end .de-stats {
     margin: 6px 0;
   }
+  /* On a phone the whole card scrolls, with the buttons held at its foot. */
+  body.mobile-touch #descent-end .de-pacts {
+    max-height: none;
+  }
   body.mobile-touch #descent-end .de-actions {
     position: sticky;
     bottom: 0;

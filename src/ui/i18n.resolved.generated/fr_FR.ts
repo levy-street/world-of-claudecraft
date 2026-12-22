@@ -2513,7 +2513,8 @@ export const fr_FR: EnTranslations = {
       "runawayCaught": "Caught! You earn another Pact.",
       "runawayEscaped": "It got away.",
       "bossFalls": "{name} falls",
-      "bossHit": "Your biggest hit"
+      "bossHit": "Your biggest hit",
+      "giftSub": "A gift. Turn the card and take it."
     },
     "descentEnd": {
       "fallen": "The Depths Claim You",
@@ -2530,7 +2531,6 @@ export const fr_FR: EnTranslations = {
       "pactShare": "From Pacts",
       "biggestHit": "Biggest hit",
       "build": "Your build",
-      "more": "+{count} more",
       "topPact": "Best Pact: {name}, {amount} damage",
       "next": "Floors to {name}: {count}",
       "rival": "Floors to pass {name}: {count}",
@@ -14963,6 +14963,7 @@ export const fr_FR: EnTranslations = {
       "noVotive": "You have no Pact to choose right now.",
       "votiveNotOnOffer": "That Pact is not on offer.",
       "noRekindle": "You cannot Rekindle again this descent.",
+      "giftOnly": "This Pact is a gift: it can only be taken.",
       "shrineUsed": "You have already knelt at this shrine.",
       "shrineEmpty": "The shrine has nothing to offer you.",
       "altarAsleep": "The altar stays dark for you. Finish a descent to earn First Light.",

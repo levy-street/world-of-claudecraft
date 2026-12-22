@@ -2513,7 +2513,8 @@ export const zh_CN: EnTranslations = {
       "runawayCaught": "抓住了！你再获得一份契约。",
       "runawayEscaped": "它逃走了。",
       "bossFalls": "{name}倒下了",
-      "bossHit": "你的最高一击"
+      "bossHit": "你的最高一击",
+      "giftSub": "一份赠礼。翻开卡牌并收下它。"
     },
     "descentEnd": {
       "fallen": "深渊吞噬了你",
@@ -2530,7 +2531,6 @@ export const zh_CN: EnTranslations = {
       "pactShare": "来自契约",
       "biggestHit": "最高一击",
       "build": "你的构筑",
-      "more": "另有{count}份",
       "topPact": "最佳契约：{name}，{amount}伤害",
       "next": "距离{name}还差层数：{count}",
       "rival": "超越{name}还差层数：{count}",
@@ -14963,6 +14963,7 @@ export const zh_CN: EnTranslations = {
       "noVotive": "你现在没有可选择的契约。",
       "votiveNotOnOffer": "该契约不在可选之列。",
       "noRekindle": "本次下探中你无法再次重燃。",
+      "giftOnly": "此契约是赠礼，只能收下。",
       "shrineUsed": "你已经在这座神龛前跪拜过了。",
       "shrineEmpty": "神龛没有什么可以给你的。",
       "altarAsleep": "祭坛对你毫无反应。完成一次下探以获得“初光”。",
