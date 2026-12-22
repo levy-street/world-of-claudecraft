@@ -521,7 +521,7 @@ export function descentTrackerView(
 
 /** The held Votive and Resonance chips (name, text, live "right now" lines) the
  *  delve tracker lists. Votives run best
- *  tier first (S to D), keeping pick order within a tier. */
+ *  tier first (S to D), most copies first within a tier, then pick order. */
 export function heldVotivesView(
   votives: readonly string[],
   resonance: readonly DelveVow[],
@@ -533,6 +533,7 @@ export function heldVotivesView(
         const tier = DELVE_VOTIVES[id]?.tier ?? 'd';
         return {
           id,
+          count,
           name: stackedName(votiveName(id), count),
           description: votiveDescription(id),
           vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
@@ -542,7 +543,12 @@ export function heldVotivesView(
           live: votiveIdStatLines(id, count, live),
         };
       })
-      .sort((a, b) => VOTIVE_TIER_ORDER.indexOf(b.tier) - VOTIVE_TIER_ORDER.indexOf(a.tier)),
+      .sort(
+        (a, b) =>
+          VOTIVE_TIER_ORDER.indexOf(b.tier) - VOTIVE_TIER_ORDER.indexOf(a.tier) ||
+          b.count - a.count,
+      )
+      .map(({ count: _count, ...chip }) => chip),
     resonance: stacks(resonance).map(({ id, count }) => ({
       name: stackedName(resonanceName(id), count),
       description: resonanceDescription(id),

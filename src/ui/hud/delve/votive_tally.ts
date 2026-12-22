@@ -47,7 +47,8 @@ export class VotiveTally {
     if (ev.sourceId !== me && ev.sourceOwnerId !== me) return;
     this.total += ev.amount;
     this.biggestHit = Math.max(this.biggestHit, ev.amount);
-    if (ev.votiveBonus) this.bonus += ev.votiveBonus;
+    // A Pact's own hit counts in full below, so its bonus share must not count again.
+    if (ev.votiveBonus && !ev.votive) this.bonus += ev.votiveBonus;
     if (ev.votive) {
       this.byCard.set(ev.votive, (this.byCard.get(ev.votive) ?? 0) + ev.amount);
       this.procs.set(ev.votive, (this.procs.get(ev.votive) ?? 0) + 1);

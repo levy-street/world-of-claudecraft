@@ -6975,6 +6975,10 @@
     }
   }
   #delve-tracker .dt-candles,
+  #delve-tracker .dt-luck,
+  #delve-tracker .dt-pressure,
+  #delve-tracker .dt-votive-dmg,
+  #delve-tracker .dt-twist,
   #delve-tracker .dt-elite-marks {
     pointer-events: auto;
     width: fit-content;
