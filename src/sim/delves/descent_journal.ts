@@ -214,12 +214,14 @@ function loadOffers(v: unknown): DelveVotiveOffer[] {
     const choices = ids(row.choices, (id) => !!DELVE_VOTIVES[id]).slice(0, 8);
     if (choices.length === 0) continue;
     const guaranteedS = count(row.guaranteedS, 8);
+    const guaranteedA = count(row.guaranteedA, 8);
     out.push({
       floorIndex: count(row.floorIndex, MAX_SAVED_FLOORS),
       // Recomputed from the cards as the offer is handed back.
       tier: 'd',
       choices,
       ...(guaranteedS > 0 ? { guaranteedS } : {}),
+      ...(guaranteedA > 0 ? { guaranteedA } : {}),
       ...(row.spread === true ? { spread: true } : {}),
       ...(count(row.pieces, 8) > 0 ? { pieces: count(row.pieces, 8) } : {}),
     });

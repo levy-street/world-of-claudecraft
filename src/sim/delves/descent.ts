@@ -331,6 +331,9 @@ export function sweepStaleDelveBoons(ctx: SimContext): void {
 
 // ----- offers and picks --------------------------------------------------------
 
+/** What an offer promises, kept on it so a Rekindle or a ban keeps the promise. */
+type OfferPromise = Pick<DelveVotiveOffer, 'guaranteedS' | 'guaranteedA' | 'spread' | 'pieces'>;
+
 /** Queue a Votive offer. `forceTier` makes every card that tier (Shrine
  * Blessing); otherwise each card rolls its tier from Luck and depth. */
 export function queueVotiveOffer(
@@ -339,24 +342,12 @@ export function queueVotiveOffer(
   pid: number,
   floorIndex: number,
   forceTier?: DelveVotiveTier,
-  guaranteedS = 0,
-  spread = false,
-  pieces = 0,
+  promise: OfferPromise = {},
 ): void {
   const meta = ctx.players.get(pid);
   const b = run.boons[pid];
   if (!meta || !b) return;
-  const offer = drawOffer(
-    run,
-    pid,
-    meta,
-    b,
-    Math.max(0, floorIndex),
-    forceTier,
-    guaranteedS,
-    spread,
-    pieces,
-  );
+  const offer = drawOffer(run, pid, meta, b, Math.max(0, floorIndex), forceTier, promise);
   if (offer.choices.length === 0) return;
   b.offers.push(offer);
   ctx.emit({ type: 'delveVotiveOffer', floorIndex: offer.floorIndex, tier: offer.tier, pid });
@@ -406,28 +397,18 @@ function drawOffer(
   b: DelveBoonState,
   floorIndex: number,
   forceTier?: DelveVotiveTier,
-  guaranteedS = 0,
-  spread = false,
-  pieces = 0,
+  promise: OfferPromise = {},
 ): DelveVotiveOffer {
   const input = drawInput(run, pid, meta, b, forceTier);
   const choices = drawVotiveChoices({
     ...input,
-    guaranteedS,
-    spread,
-    pieces: Math.max(input.pieces ?? 0, pieces),
+    ...promise,
+    pieces: Math.max(input.pieces ?? 0, promise.pieces ?? 0),
   });
   b.draws += 1;
   // Loaded Wick: the small offer is spent once it is drawn.
   if ((b.smallOffers ?? 0) > 0 && !forceTier) b.smallOffers = (b.smallOffers ?? 0) - 1;
-  return {
-    floorIndex,
-    tier: bestTier(choices),
-    choices,
-    ...(guaranteedS > 0 ? { guaranteedS } : {}),
-    ...(spread ? { spread } : {}),
-    ...(pieces > 0 ? { pieces } : {}),
-  };
+  return { floorIndex, tier: bestTier(choices), choices, ...promise };
 }
 
 function boonsFor(
@@ -573,7 +554,8 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     ...drawInput(run, meta.entityId, meta, b),
     cards: held.choices.length,
     exclude: [...held.choices, ...(b.banned ?? [])],
-    guaranteedS: held.guaranteedS ?? 0,
+    guaranteedS: held.guaranteedS,
+    guaranteedA: held.guaranteedA,
     spread: held.spread,
     ...(held.pieces ? { pieces: held.pieces } : {}),
   });
@@ -614,16 +596,17 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
     return;
   }
   const banned = [...(b.banned ?? []), votiveId];
-  // A boss's offer keeps its S cards: banning one draws another S in its place.
-  const sLeft = offer.choices.filter(
-    (id) => id !== votiveId && DELVE_VOTIVES[id]?.tier === 's',
-  ).length;
+  // An offer keeps what it promised: banning such a card draws another in its place.
+  const left = offer.choices.filter((id) => id !== votiveId);
+  const sLeft = left.filter((id) => DELVE_VOTIVES[id]?.tier === 's').length;
+  const aLeft = left.filter((id) => isTierAtLeast(id, 'a')).length;
   const fresh = drawVotiveChoices({
     ...drawInput(run, meta.entityId, meta, b),
     cards: 1,
     pieces: 0,
     exclude: [...offer.choices, ...banned],
     guaranteedS: sLeft < (offer.guaranteedS ?? 0) ? 1 : 0,
+    guaranteedA: aLeft < (offer.guaranteedA ?? 0) ? 1 : 0,
     spread: offer.spread,
   });
   if (fresh.length === 0 && offer.choices.length === 1) {
@@ -958,14 +941,16 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       eliteMarks,
       pid,
     });
-    // A boss floor's offer always holds VOTIVE_RARITY.bossSCards S cards; a perilous
-    // floor's holds PERIL_REWARD.
+    // A boss floor's offer always holds VOTIVE_RARITY.bossACards cards of A tier or
+    // better; a perilous floor's holds PERIL_REWARD.
     if (fight) {
-      const peril = !!perilOf(floor);
-      const sCards =
-        floor.kind === 'boss' ? VOTIVE_RARITY.bossSCards : peril ? PERIL_REWARD.sCards : 0;
-      const pieces = peril ? PERIL_REWARD.pieces : 0;
-      queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, sCards, false, pieces);
+      const promise: OfferPromise =
+        floor.kind === 'boss'
+          ? { guaranteedA: VOTIVE_RARITY.bossACards }
+          : perilOf(floor)
+            ? { guaranteedS: PERIL_REWARD.sCards, pieces: PERIL_REWARD.pieces }
+            : {};
+      queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, promise);
     }
     // Endless: the last floor completed goes to the delve and tier's Endless board.
     if (floor.endless && run.endless && run.twist) {
@@ -1037,7 +1022,7 @@ export function grantRestFloorRewards(ctx: SimContext, run: DelveRun, pid: numbe
     color: '#ffd27a',
     pid,
   });
-  queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, 0, true);
+  queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, { spread: true });
 }
 
 export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {

@@ -153,7 +153,7 @@ describe('the offer core', () => {
     expect(seeds.size).toBe(3);
   });
 
-  it('a boss offer shows at least its guaranteed S cards, in shuffled places', () => {
+  it('an offer shows at least its guaranteed S cards, in shuffled places', () => {
     const firstTwoAlwaysS: boolean[] = [];
     for (let seed = 1; seed <= 40; seed++) {
       const cards = drawVotiveChoices({
@@ -172,6 +172,28 @@ describe('the offer core', () => {
     }
     // The shuffle moves the S cards around, so they are not always the first two.
     expect(firstTwoAlwaysS).toContain(false);
+  });
+
+  it('a boss offer shows at least two cards of A tier or better, and S only by luck', () => {
+    let withS = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      const cards = drawVotiveChoices({
+        seed,
+        cls: 'warlock',
+        role: null,
+        luck: 1,
+        floorsCleared: 0,
+        owned: [],
+        unlocks: [],
+        guaranteedA: 2,
+      });
+      const tiers = cards.map((id) => DELVE_VOTIVES[id].tier);
+      expect(cards).toHaveLength(3);
+      expect(tiers.filter((tier) => tier === 'a' || tier === 's').length).toBeGreaterThanOrEqual(2);
+      if (tiers.includes('s')) withS += 1;
+    }
+    // Three cards at 3% each: about one offer in eleven.
+    expect(withS).toBeLessThan(50);
   });
 
   it('never re-offers a held Pact', () => {

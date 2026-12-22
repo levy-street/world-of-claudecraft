@@ -51,8 +51,8 @@ export const VOTIVE_RARITY = {
   /** Cards in a normal offer, and the most any offer can show. */
   cards: 3,
   maxCards: 6,
-  /** S tier cards a boss floor's offer always shows. */
-  bossSCards: 2,
+  /** Cards of A tier or better a boss floor's offer always shows. */
+  bossACards: 2,
   /** Luck never goes past this, Fortune's Crown and Gilded Wings included. */
   luckCap: 20,
   /** Luck at which Snake Eyes adds its card. */
@@ -235,9 +235,11 @@ export interface VotiveDrawInput {
   wheel?: number;
   /** Every card is this tier (Shrine Blessing, Votive Hoard). */
   forceTier?: DelveVotiveTier;
-  /** Cards that are S tier whatever they roll (a boss's offer); the hand is then
-   * shuffled so the face-down S cards do not always sit first. */
+  /** Cards that are S tier whatever they roll (a perilous floor's offer), then cards
+   * that are A tier at least (a boss's); the hand is then shuffled so the face-down
+   * ones do not always sit first. */
   guaranteedS?: number;
+  guaranteedA?: number;
   /** Cards that are a Pact already held, one close to evolving first (Loaded Dice, a
    * perilous floor). They take the first slots, ahead of guaranteedS. */
   pieces?: number;
@@ -390,7 +392,9 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
       tierAt = rollTier(rng, weights);
       if (slot < (input.jackpot ?? 0)) tierAt = Math.max(tierAt, rollTier(rng, weights));
       if (slot < (input.wheel ?? 0)) tierAt = Math.max(tierAt, 3);
-      if (slot - pieces < (input.guaranteedS ?? 0)) tierAt = VOTIVE_TIER_ORDER.length - 1;
+      const sCards = input.guaranteedS ?? 0;
+      if (slot - pieces < sCards) tierAt = VOTIVE_TIER_ORDER.length - 1;
+      else if (slot - pieces < sCards + (input.guaranteedA ?? 0)) tierAt = Math.max(tierAt, 3);
     }
     if (input.spread) {
       const vow =
@@ -401,7 +405,7 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
     }
     if (!takeNear(tierAt, () => true)) break;
   }
-  if ((input.guaranteedS ?? 0) > 0 || pieces > 0) {
+  if ((input.guaranteedS ?? 0) + (input.guaranteedA ?? 0) > 0 || pieces > 0) {
     for (let i = picks.length - 1; i > 0; i--) {
       const j = rng.int(0, i);
       [picks[i], picks[j]] = [picks[j], picks[i]];
