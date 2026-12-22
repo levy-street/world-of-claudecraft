@@ -1,6 +1,6 @@
 // Which enemy on screen is the player's Nemesis (sim/delves/nemesis.ts), and what it is
 // called. The delve tracker sets the mark from the run it reads; the nameplate, the target
-// frame and the crown (render/nemesis_crown.ts) look the entity up here, so no entity
+// frame and the aura (render/nemesis_aura.ts) look the entity up here, so no entity
 // field has to cross the wire for it.
 
 import { tEntity } from './entity_i18n';

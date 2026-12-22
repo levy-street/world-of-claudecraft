@@ -146,8 +146,8 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
   by tier (1 to 5) and a copy costs heat by tier (3, 4, 5, 7, 9), so an S copy takes
   three B Pacts. The deal is a shrine choice made of catalog positions.
 - **Nemesis** (`delves/nemesis.ts`): the enemy whose blow ends a descent is kept in the
-  character's journal and waits in the next one, crowned, with 50% more health and 20%
-  more damage: in the second plain fight, on the first boss floor (a Rift boss), or at
+  character's journal and waits in the next one, half as big again and wrapped in a red
+  aura, with 50% more health and 20% more damage: in the second plain fight, on the first boss floor (a Rift boss), or at
   the finale (a delve boss). Beating it pays an offer with a card of A tier or better.
   Never staged in a Daily or a Weekly.
 - **Race against your best run** (`delves/descent_pace.ts`): the seconds spent in fights,

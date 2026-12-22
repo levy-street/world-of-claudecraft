@@ -159,7 +159,7 @@ import {
   delveModuleZOffset,
   isDelveDoorClampKind,
 } from './geometry';
-import { crownNemesis, meetNemesis, nemesisDue, nemesisJoinsRoom, tickNemesis } from './nemesis';
+import { meetNemesis, nemesisDue, nemesisJoinsRoom, raiseNemesis, tickNemesis } from './nemesis';
 import { carryPeril, perilAhead, perilOf } from './perilous_path';
 import { dropRunaway, tickRunaway } from './runaway';
 
@@ -860,10 +860,10 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   const baptistry = mod.id === 'litany_baptistry' && run.delveId === 'drowned_litany';
   // The Nemesis (nemesis.ts): one more enemy in a plain fight, or this floor's boss.
   const nemesis = nemesisDue(ctx, run, floor);
-  let crowned: Entity | null = null;
-  const crown = (mob: Entity): void => {
-    crownNemesis(run, mob);
-    crowned = mob;
+  let raised: Entity | null = null;
+  const raise = (mob: Entity): void => {
+    raiseNemesis(run, mob);
+    raised = mob;
   };
   if (nemesis && floor?.kind === 'boss') floor.bossMobId = nemesis.mobId;
   if (floor?.kind === 'shrine') {
@@ -886,14 +886,14 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
       spawnMob(bossId, anchor.x, anchor.z, (mob) => {
         const ref = delveBossId ? MOBS[delveBossId] : undefined;
         if (!ref || bossId === delveBossId) return;
-        if (nemesis) crowned = mob;
+        if (nemesis) raised = mob;
         const twin = createMob(-1, ref, mob.level, mob.pos);
         mob.maxHp = twin.maxHp;
         mob.hp = twin.maxHp;
         if (twin.weapon) mob.weapon = { ...twin.weapon };
         mob.riftMechanicLimit = DESCENT_RIFT_BOSS_BUDGET[run.rank ?? 'C'];
         mob.riftMechanicSpacing = RIFT_MECHANIC_SPACING_SEC;
-        if (nemesis) crownNemesis(run, mob);
+        if (nemesis) raiseNemesis(run, mob);
       });
     }
   } else if (floor?.kind === 'elite' && floor.eliteMobId) {
@@ -920,8 +920,8 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     const swaps = descentEliteSwaps(run, floor, spawnSet.spawns.length);
     spawnSet.spawns.forEach((spawn, i) => {
       const elite = swaps.find((s) => s.index === i)?.mobId;
-      const waits = !crowned && nemesis?.mobId === spawn.mobId && floor?.kind === 'finale';
-      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z, waits ? crown : undefined);
+      const waits = !raised && nemesis?.mobId === spawn.mobId && floor?.kind === 'finale';
+      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z, waits ? raise : undefined);
       // A Swarm (perilous_path.ts): every ordinary enemy brings a second, a step away
       // toward the room's centre aisle.
       if (!elite && perilOf(floor)?.doubled) {
@@ -932,9 +932,9 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   if (nemesis && nemesisJoinsRoom(nemesis.mobId)) {
     // Where the last pack stands, a step toward the room's middle.
     const anchor = spawnSet.spawns[spawnSet.spawns.length - 1] ?? { x: 0, z: 40 };
-    spawnMob(nemesis.mobId, anchor.x + (anchor.x > 0 ? -2.5 : 2.5), anchor.z - 2, crown);
+    spawnMob(nemesis.mobId, anchor.x + (anchor.x > 0 ? -2.5 : 2.5), anchor.z - 2, raise);
   }
-  if (nemesis && crowned) meetNemesis(ctx, run, crowned, nemesis);
+  if (nemesis && raised) meetNemesis(ctx, run, raised, nemesis);
   // A descent's rooms are plain fights: no plates, valves, doors, walls or graves
   // (the floor hazards stay). Only a Standard delve stages its room puzzles.
   const quiet = floor?.kind === 'shrine' || floor?.kind === 'rest' || floor?.kind === 'boss';

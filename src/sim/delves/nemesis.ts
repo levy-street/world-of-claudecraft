@@ -1,5 +1,5 @@
 // The Nemesis: the enemy whose blow ended a player's descent waits in their next one,
-// crowned, tougher, and counting its kills. Beating it pays everyone in the run a Pact
+// bigger, tougher, wrapped in a red aura, and counting its kills. Beating it pays everyone in the run a Pact
 // offer with a card of A tier or better, and closes the account. It is kept in the
 // character's descent journal; a raced run (Daily, Weekly) never stages one, so its
 // floors stay the same for everyone.
@@ -24,6 +24,8 @@ export const NEMESIS_TUNING = {
   /** Its health and damage over the enemy it was (or over an elite, if it was weaker). */
   healthMult: 1.5,
   damageMult: 1.2,
+  /** Its size over the enemy it was. */
+  scaleMult: 1.5,
   /** The first plan index an ordinary one can stand on. */
   fromFloorIndex: 3,
   /** Seconds after the floor is staged that it is named. */
@@ -88,7 +90,7 @@ export function nemesisJoinsRoom(mobId: string): boolean {
 }
 
 /** Raise a freshly created enemy to a Nemesis, before the floor's own scaling. */
-export function crownNemesis(run: DelveRun, mob: Entity): void {
+export function raiseNemesis(run: DelveRun, mob: Entity): void {
   const elite = MOBS[DELVES[run.delveId]?.elitePool[0] ?? ''];
   if (elite && nemesisJoinsRoom(mob.templateId)) {
     // An ordinary enemy grows into an elite's health and weapon first.
@@ -96,6 +98,7 @@ export function crownNemesis(run: DelveRun, mob: Entity): void {
     mob.maxHp = Math.max(mob.maxHp, twin.maxHp);
     if (twin.weapon && twin.weapon.max > (mob.weapon?.max ?? 0)) mob.weapon = { ...twin.weapon };
   }
+  mob.scale *= NEMESIS_TUNING.scaleMult;
   mob.maxHp = Math.max(1, Math.round(mob.maxHp * NEMESIS_TUNING.healthMult));
   mob.hp = mob.maxHp;
   const mult = NEMESIS_TUNING.damageMult;

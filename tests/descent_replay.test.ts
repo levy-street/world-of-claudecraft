@@ -204,6 +204,7 @@ describe('the Nemesis', () => {
     expect(run.mobIds).toContain(nemesis.id);
     // It joins the room: the floor's own elite still stands, and it outlasts that one.
     const others = run.mobIds.map((id) => sim.entities.get(id)!).filter((m) => m !== nemesis);
+    expect(nemesis.scale).toBeCloseTo(MOBS[CASTELLAN].scale * 1.5);
     expect(nemesis.maxHp).toBeGreaterThan(Math.max(...others.map((m) => m.maxHp)));
     expect(sim.delveRun?.nemesis).toMatchObject({ mobId: CASTELLAN, kills: 2 });
     boonsOf(sim).offers = [];
