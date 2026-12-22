@@ -2433,6 +2433,88 @@ export const ko_KR: EnTranslations = {
       "weeklyEmpty": "이번 주 기록이 아직 없습니다. 첫 번째가 되어 보세요.",
       "weeklyResult": "{depth}층 ({time})"
     },
+    "descentPeaks": {
+      "evolution": {
+        "vot_wickstorm": {
+          "name": "폭풍의 눈",
+          "desc": "폭풍이 당신을 따라다닙니다. 전투 중 2초마다 12미터 내의 적 최대 3명에게 번개가 내리쳐, 지난 번개 이후 당신이 준 피해의 15%씩을 입힙니다."
+        },
+        "vot_wildfire_wax": {
+          "name": "풀려난 들불",
+          "desc": "지속 피해 효과가 퍼질 때, 불길이 닿은 모든 적에게서 폭발하여 죽은 적 최대 생명력의 10%만큼 피해를 줍니다."
+        },
+        "vot_echo_flame": {
+          "name": "끝없는 메아리",
+          "desc": "메아리가 50% 대신 75%의 피해를 줍니다."
+        },
+        "vot_crown_of_cinders": {
+          "name": "화장터 왕의 왕관",
+          "desc": "정예나 우두머리를 처치하면 몸이 타올라 20초 동안 주는 피해가 40% 증가합니다."
+        },
+        "vot_blazing_path": {
+          "name": "초토화",
+          "desc": "불길이 8미터까지 닿고 두 배로 뜨겁게 타오릅니다."
+        },
+        "vot_snake_eyes": {
+          "name": "속임수 주사위",
+          "desc": "모든 계약 제안의 카드 한 장이 이미 보유한 계약이 되며, 진화에 가까운 계약이 먼저 나옵니다."
+        },
+        "vot_charmed_wax": {
+          "name": "황금 심장",
+          "desc": "행운 1점마다 치명타가 일반 적중의 2%만큼 추가 피해를 줍니다."
+        },
+        "vot_renewing_bulwark": {
+          "name": "부서지는 방벽",
+          "desc": "전투 중 보호막이 돌아올 때마다 8미터 내의 모든 적에게 보호막의 두 배만큼 피해를 줍니다."
+        },
+        "vot_mending_breath": {
+          "name": "수확자의 숨결",
+          "desc": "적을 처치할 때마다 진행 중인 재사용 대기시간이 3초 줄어듭니다."
+        }
+      },
+      "peril": {
+        "bloodlust": {
+          "name": "피의 갈망",
+          "desc": "적이 주는 피해가 60% 증가합니다."
+        },
+        "colossus": {
+          "name": "거상",
+          "desc": "적의 생명력이 80%, 주는 피해가 25% 증가합니다."
+        },
+        "vanguard": {
+          "name": "선봉대",
+          "desc": "적 두 명이 추가로 정예가 됩니다."
+        },
+        "swarm": {
+          "name": "무리",
+          "desc": "일반 적의 수가 두 배가 됩니다."
+        }
+      },
+      "evolveKicker": "계약 진화",
+      "evolveNow": "{name}(으)로 진화: {effect}",
+      "evolveProgress": "{name}까지 {total}장 중 {count}장째",
+      "evolvesTip": "{count}장이 되면 {name}(으)로 진화합니다: {effect}",
+      "evolvedTip": "{pact}에서 진화함: {effect}",
+      "evolvedSelf": "{pact}이(가) {name}(으)로 진화했습니다. {effect}",
+      "evolvedAlly": "{player}의 {pact}이(가) {name}(으)로 진화했습니다.",
+      "pathTitle": "위험한 통로",
+      "pathSub": "더 어려운 층, 더 나은 계약 제안. 파티 전원이 함께 갑니다.",
+      "pathChip": "위험",
+      "pathSafe": "안전한 길",
+      "pathSafeDesc": "다음 층을 그대로 둡니다.",
+      "pathSafeChip": "위험 없음",
+      "pathReward": "이 층의 계약 제안에는 S등급 계약과 보유 중인 계약이 한 장씩 들어 있습니다.",
+      "pathSelf": "위험한 통로를 택했습니다: {name}. {effect}",
+      "pathAlly": "{player}이(가) 파티를 위험한 통로로 이끕니다: {name}.",
+      "perilLine": "위험한 층: {name}",
+      "perilAheadLine": "위험한 통로가 있음: {name}",
+      "runawayBanner": "{name}을(를) 잡으세요!",
+      "runawaySighted": "{name}이(가) 튀어나왔습니다! {seconds}초 안에 처치하면 계약을 하나 더 얻습니다.",
+      "runawayCaught": "잡았습니다! 계약을 하나 더 얻습니다.",
+      "runawayEscaped": "달아났습니다.",
+      "bossFalls": "{name} 쓰러짐",
+      "bossHit": "최고 피해"
+    },
     "descentEnd": {
       "fallen": "심연이 당신을 삼켰습니다",
       "cleared": "하강 완료",

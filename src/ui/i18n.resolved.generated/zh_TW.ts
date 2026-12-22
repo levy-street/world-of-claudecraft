@@ -2433,6 +2433,88 @@ export const zh_TW: EnTranslations = {
       "weeklyEmpty": "本週尚無紀錄。來當第一個吧。",
       "weeklyResult": "第{depth}層，用時{time}"
     },
+    "descentPeaks": {
+      "evolution": {
+        "vot_wickstorm": {
+          "name": "風暴之眼",
+          "desc": "一場風暴跟隨著你。戰鬥中每2秒，閃電會擊中12碼內最多3個敵人，每個敵人受到你自上次閃電以來所造成傷害的15%。"
+        },
+        "vot_wildfire_wax": {
+          "name": "脫韁野火",
+          "desc": "當你的持續傷害效果擴散時，火焰還會在波及的每個敵人身上爆發，造成相當於死亡敵人最大生命值10%的傷害。"
+        },
+        "vot_echo_flame": {
+          "name": "無盡迴響",
+          "desc": "每次迴響造成75%的傷害，而非50%。"
+        },
+        "vot_crown_of_cinders": {
+          "name": "焚王之冠",
+          "desc": "擊殺精英或首領會使你燃燒起來：20秒內造成的傷害提高40%。"
+        },
+        "vot_blazing_path": {
+          "name": "焦土",
+          "desc": "你的火焰可波及8碼，且灼燒傷害加倍。"
+        },
+        "vot_snake_eyes": {
+          "name": "灌鉛骰子",
+          "desc": "每次契約提供中都有一張是你已持有的契約，優先選擇接近進化的契約。"
+        },
+        "vot_charmed_wax": {
+          "name": "黃金之心",
+          "desc": "你每有1點幸運，暴擊便額外造成相當於普通命中2%的傷害。"
+        },
+        "vot_renewing_bulwark": {
+          "name": "碎擊壁壘",
+          "desc": "戰鬥中，護盾每次恢復時都會打擊8碼內的所有敵人，造成護盾值兩倍的傷害。"
+        },
+        "vot_mending_breath": {
+          "name": "收割者之息",
+          "desc": "你每擊殺一個敵人，還會使你正在冷卻的技能減少3秒冷卻時間。"
+        }
+      },
+      "peril": {
+        "bloodlust": {
+          "name": "嗜血",
+          "desc": "敵人造成的傷害提高60%。"
+        },
+        "colossus": {
+          "name": "巨像",
+          "desc": "敵人的生命值提高80%，造成的傷害提高25%。"
+        },
+        "vanguard": {
+          "name": "先鋒",
+          "desc": "再有兩個敵人變為精英。"
+        },
+        "swarm": {
+          "name": "蜂群",
+          "desc": "普通敵人的數量加倍。"
+        }
+      },
+      "evolveKicker": "契約進化",
+      "evolveNow": "進化為{name}：{effect}",
+      "evolveProgress": "距離{name}：第{count}份，共需{total}份",
+      "evolvesTip": "持有{count}份時進化為{name}：{effect}",
+      "evolvedTip": "由{pact}進化而來：{effect}",
+      "evolvedSelf": "{pact}進化為{name}。{effect}",
+      "evolvedAlly": "{player}將{pact}進化為{name}。",
+      "pathTitle": "險途",
+      "pathSub": "更難的樓層，更好的契約提供。全隊一同前往。",
+      "pathChip": "凶險",
+      "pathSafe": "安穩之路",
+      "pathSafeDesc": "下一層保持不變。",
+      "pathSafeChip": "無風險",
+      "pathReward": "該層的契約提供中必有一份S級契約和一份你已持有的契約。",
+      "pathSelf": "你踏上了險途：{name}。{effect}",
+      "pathAlly": "{player}帶領隊伍踏上了險途：{name}。",
+      "perilLine": "險途樓層：{name}",
+      "perilAheadLine": "此處有險途：{name}",
+      "runawayBanner": "抓住{name}！",
+      "runawaySighted": "{name}現身了！在{seconds}秒內擊殺它可再獲得一份契約。",
+      "runawayCaught": "抓住了！你再獲得一份契約。",
+      "runawayEscaped": "牠逃走了。",
+      "bossFalls": "{name}倒下了",
+      "bossHit": "你的最高一擊"
+    },
     "descentEnd": {
       "fallen": "深淵吞噬了你",
       "cleared": "下探完成",

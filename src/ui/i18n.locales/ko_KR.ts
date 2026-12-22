@@ -7962,6 +7962,66 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.promptBody':
     '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 무한 층에서는 전리품, 골드, 경험치를 얻을 수 없습니다. 그만두려면 평소처럼 출구로 나가세요. 한번 들어가면 나가는 길은 ‘하강 포기’뿐입니다.',
   'hudChrome.endless.accept': '무한 모드로',
+  'hudChrome.descentPeaks.evolution.vot_wickstorm.name': '폭풍의 눈',
+  'hudChrome.descentPeaks.evolution.vot_wickstorm.desc':
+    '폭풍이 당신을 따라다닙니다. 전투 중 2초마다 12미터 내의 적 최대 3명에게 번개가 내리쳐, 지난 번개 이후 당신이 준 피해의 15%씩을 입힙니다.',
+  'hudChrome.descentPeaks.evolution.vot_wildfire_wax.name': '풀려난 들불',
+  'hudChrome.descentPeaks.evolution.vot_wildfire_wax.desc':
+    '지속 피해 효과가 퍼질 때, 불길이 닿은 모든 적에게서 폭발하여 죽은 적 최대 생명력의 10%만큼 피해를 줍니다.',
+  'hudChrome.descentPeaks.evolution.vot_echo_flame.name': '끝없는 메아리',
+  'hudChrome.descentPeaks.evolution.vot_echo_flame.desc': '메아리가 50% 대신 75%의 피해를 줍니다.',
+  'hudChrome.descentPeaks.evolution.vot_crown_of_cinders.name': '화장터 왕의 왕관',
+  'hudChrome.descentPeaks.evolution.vot_crown_of_cinders.desc':
+    '정예나 우두머리를 처치하면 몸이 타올라 20초 동안 주는 피해가 40% 증가합니다.',
+  'hudChrome.descentPeaks.evolution.vot_blazing_path.name': '초토화',
+  'hudChrome.descentPeaks.evolution.vot_blazing_path.desc':
+    '불길이 8미터까지 닿고 두 배로 뜨겁게 타오릅니다.',
+  'hudChrome.descentPeaks.evolution.vot_snake_eyes.name': '속임수 주사위',
+  'hudChrome.descentPeaks.evolution.vot_snake_eyes.desc':
+    '모든 계약 제안의 카드 한 장이 이미 보유한 계약이 되며, 진화에 가까운 계약이 먼저 나옵니다.',
+  'hudChrome.descentPeaks.evolution.vot_charmed_wax.name': '황금 심장',
+  'hudChrome.descentPeaks.evolution.vot_charmed_wax.desc':
+    '행운 1점마다 치명타가 일반 적중의 2%만큼 추가 피해를 줍니다.',
+  'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.name': '부서지는 방벽',
+  'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.desc':
+    '전투 중 보호막이 돌아올 때마다 8미터 내의 모든 적에게 보호막의 두 배만큼 피해를 줍니다.',
+  'hudChrome.descentPeaks.evolution.vot_mending_breath.name': '수확자의 숨결',
+  'hudChrome.descentPeaks.evolution.vot_mending_breath.desc':
+    '적을 처치할 때마다 진행 중인 재사용 대기시간이 3초 줄어듭니다.',
+  'hudChrome.descentPeaks.peril.bloodlust.name': '피의 갈망',
+  'hudChrome.descentPeaks.peril.bloodlust.desc': '적이 주는 피해가 60% 증가합니다.',
+  'hudChrome.descentPeaks.peril.colossus.name': '거상',
+  'hudChrome.descentPeaks.peril.colossus.desc': '적의 생명력이 80%, 주는 피해가 25% 증가합니다.',
+  'hudChrome.descentPeaks.peril.vanguard.name': '선봉대',
+  'hudChrome.descentPeaks.peril.vanguard.desc': '적 두 명이 추가로 정예가 됩니다.',
+  'hudChrome.descentPeaks.peril.swarm.name': '무리',
+  'hudChrome.descentPeaks.peril.swarm.desc': '일반 적의 수가 두 배가 됩니다.',
+  'hudChrome.descentPeaks.evolveKicker': '계약 진화',
+  'hudChrome.descentPeaks.evolveNow': '{name}(으)로 진화: {effect}',
+  'hudChrome.descentPeaks.evolveProgress': '{name}까지 {total}장 중 {count}장째',
+  'hudChrome.descentPeaks.evolvesTip': '{count}장이 되면 {name}(으)로 진화합니다: {effect}',
+  'hudChrome.descentPeaks.evolvedTip': '{pact}에서 진화함: {effect}',
+  'hudChrome.descentPeaks.evolvedSelf': '{pact}이(가) {name}(으)로 진화했습니다. {effect}',
+  'hudChrome.descentPeaks.evolvedAlly': '{player}의 {pact}이(가) {name}(으)로 진화했습니다.',
+  'hudChrome.descentPeaks.pathTitle': '위험한 통로',
+  'hudChrome.descentPeaks.pathSub': '더 어려운 층, 더 나은 계약 제안. 파티 전원이 함께 갑니다.',
+  'hudChrome.descentPeaks.pathChip': '위험',
+  'hudChrome.descentPeaks.pathSafe': '안전한 길',
+  'hudChrome.descentPeaks.pathSafeDesc': '다음 층을 그대로 둡니다.',
+  'hudChrome.descentPeaks.pathSafeChip': '위험 없음',
+  'hudChrome.descentPeaks.pathReward':
+    '이 층의 계약 제안에는 S등급 계약과 보유 중인 계약이 한 장씩 들어 있습니다.',
+  'hudChrome.descentPeaks.pathSelf': '위험한 통로를 택했습니다: {name}. {effect}',
+  'hudChrome.descentPeaks.pathAlly': '{player}이(가) 파티를 위험한 통로로 이끕니다: {name}.',
+  'hudChrome.descentPeaks.perilLine': '위험한 층: {name}',
+  'hudChrome.descentPeaks.perilAheadLine': '위험한 통로가 있음: {name}',
+  'hudChrome.descentPeaks.runawayBanner': '{name}을(를) 잡으세요!',
+  'hudChrome.descentPeaks.runawaySighted':
+    '{name}이(가) 튀어나왔습니다! {seconds}초 안에 처치하면 계약을 하나 더 얻습니다.',
+  'hudChrome.descentPeaks.runawayCaught': '잡았습니다! 계약을 하나 더 얻습니다.',
+  'hudChrome.descentPeaks.runawayEscaped': '달아났습니다.',
+  'hudChrome.descentPeaks.bossFalls': '{name} 쓰러짐',
+  'hudChrome.descentPeaks.bossHit': '최고 피해',
   'hudChrome.descentExtras.combo.combo_open_flame.name': '드러난 불꽃',
   'hudChrome.descentExtras.combo.combo_open_flame.desc':
     '각 적에게 가하는 첫 공격의 피해가 25% 증가합니다.',

@@ -6979,6 +6979,7 @@
   #delve-tracker .dt-pressure,
   #delve-tracker .dt-votive-dmg,
   #delve-tracker .dt-twist,
+  #delve-tracker .dt-peril,
   #delve-tracker .dt-elite-marks {
     pointer-events: auto;
     width: fit-content;
@@ -7054,6 +7055,20 @@
   #delve-tracker .dt-twist {
     color: var(--gold);
     cursor: help;
+  }
+  /* A Pact that evolved (sim/content/delves/pact_evolutions.ts). */
+  #delve-tracker .dt-boon.dt-evolved {
+    border-color: var(--color-quality-legendary);
+    font-weight: bold;
+    background: color-mix(in srgb, var(--color-quality-legendary) 26%, var(--color-keyline));
+    box-shadow: 0 0 8px 1px color-mix(in srgb, var(--color-quality-legendary) 70%, transparent);
+  }
+  .tt-evolution {
+    margin: 4px 0;
+    color: var(--color-quality-legendary);
+  }
+  #delve-tracker .dt-peril {
+    color: var(--color-hostile);
   }
   #delve-tracker .dt-save,
   #delve-tracker .dt-abandon {
@@ -7322,6 +7337,15 @@
   #delve-votives .dv-synergy > :first-child {
     color: var(--gold);
     font-weight: 700;
+  }
+  /* The copy that evolves a Pact, once it is face up (never a hint on its back). */
+  #delve-votives .dv-evolves:not(.dv-down) {
+    box-shadow: 0 0 30px 3px color-mix(in srgb, var(--color-quality-legendary) 60%, transparent);
+  }
+  /* A perilous passage's card (descent_view.ts pathCardView). */
+  #delve-votives .dv-peril {
+    border-color: var(--color-hostile);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-hostile) 45%, transparent);
   }
   /* A Cursed Altar's price, in the same box but in warning red. */
   #delve-votives .dv-cursed .dv-synergy {
@@ -7654,6 +7678,144 @@
     line-height: 1.35;
     color: var(--color-text-light);
     text-shadow: 0 1px 4px var(--color-keyline);
+  }
+  /* The descent's big moments (descent_moments.ts): a Pact evolving, a boss falling. */
+  .descent-moment {
+    --dm: var(--color-quality-legendary);
+    position: fixed;
+    left: 50%;
+    top: 20%;
+    translate: -50% 0;
+    z-index: 62;
+    width: max-content;
+    max-width: min(560px, 92vw);
+    padding: 22px 60px;
+    text-align: center;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-keyline) 78%, transparent),
+      transparent
+    );
+    animation: dm-in 3.6s ease-out forwards;
+  }
+  body.dm-on #banner {
+    visibility: hidden;
+  }
+  .descent-moment.dm-boss {
+    --dm: var(--color-hostile);
+    animation-duration: 2.4s;
+  }
+  .dm-kicker {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    text-shadow: 0 1px 4px var(--color-keyline);
+  }
+  .dm-from {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    text-decoration: line-through;
+  }
+  .dm-name,
+  .dm-number {
+    font-family: var(--title-font);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--dm);
+    text-shadow:
+      0 2px 8px var(--color-keyline),
+      0 0 26px color-mix(in srgb, var(--dm) 75%, transparent);
+  }
+  .dm-name {
+    font-size: 46px;
+  }
+  .dm-number {
+    font-size: 72px;
+    color: var(--gold);
+    animation: dm-slam 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  .dm-desc {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--color-text-light);
+    text-shadow: 0 1px 4px var(--color-keyline);
+  }
+  .dm-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 54;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at 50% 40%,
+      color-mix(in srgb, var(--color-quality-legendary) 55%, transparent),
+      transparent 70%
+    );
+    animation: dm-flash 0.9s ease-out forwards;
+  }
+  .dm-flash.dm-boss {
+    background: radial-gradient(
+      circle at 50% 45%,
+      color-mix(in srgb, var(--color-text-light) 60%, transparent),
+      color-mix(in srgb, var(--color-hostile) 35%, transparent) 60%,
+      transparent
+    );
+  }
+  @keyframes dm-in {
+    from {
+      opacity: 0;
+      scale: 1.4;
+    }
+    8% {
+      opacity: 1;
+      scale: 1;
+    }
+    84% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes dm-slam {
+    from {
+      scale: 2.4;
+      opacity: 0;
+    }
+  }
+  @keyframes dm-flash {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @media (max-height: 480px) {
+    .descent-moment {
+      top: 6%;
+      padding: 8px 40px;
+    }
+    .dm-name {
+      font-size: 30px;
+    }
+    .dm-number {
+      font-size: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .descent-moment,
+    .dm-number {
+      animation: none !important;
+    }
+  }
+  body.reduce-motion .descent-moment,
+  body.reduce-motion .dm-number {
+    animation: none !important;
   }
   .dt-boons.dv-arrive,
   #delve-body.dv-arrive {

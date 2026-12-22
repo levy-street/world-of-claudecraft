@@ -14,6 +14,7 @@ import { descentTierName } from '../../descent_tier';
 import { formatNumber, t } from '../../i18n';
 import { descentDailyClock } from '../descent_daily_view';
 import { curseDescription, curseName } from './descent_extras_view';
+import { evolvedName } from './descent_peaks_view';
 import { votiveDescription, votiveName, votiveTierLabel } from './descent_view';
 
 export type DescentEndedEvent = Extract<SimEvent, { type: 'descentEnded' }>;
@@ -148,11 +149,10 @@ export function descentEndView(
     stats,
     pacts: shown.map(([id, count]) => {
       const tier = DELVE_VOTIVES[id]?.tier ?? 'd';
-      const name = votiveName(id);
+      const name = evolvedName(id, Array(count).fill(id)) ?? votiveName(id);
       return {
         id,
-        label:
-          count > 1 ? t('delveUi.descent.stacked', { count: num(count), name }) : votiveName(id),
+        label: count > 1 ? t('delveUi.descent.stacked', { count: num(count), name }) : name,
         description: votiveDescription(id),
         tier,
         tierLabel: votiveTierLabel(tier),

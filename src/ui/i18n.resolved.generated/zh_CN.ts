@@ -2433,6 +2433,88 @@ export const zh_CN: EnTranslations = {
       "weeklyEmpty": "本周尚无记录。来当第一个吧。",
       "weeklyResult": "第{depth}层，用时{time}"
     },
+    "descentPeaks": {
+      "evolution": {
+        "vot_wickstorm": {
+          "name": "风暴之眼",
+          "desc": "一场风暴跟随着你。战斗中每2秒，闪电会击中12码内最多3个敌人，每个敌人受到你自上次闪电以来所造成伤害的15%。"
+        },
+        "vot_wildfire_wax": {
+          "name": "脱缰野火",
+          "desc": "当你的持续伤害效果扩散时，火焰还会在波及的每个敌人身上爆发，造成相当于死亡敌人最大生命值10%的伤害。"
+        },
+        "vot_echo_flame": {
+          "name": "无尽回响",
+          "desc": "每次回响造成75%的伤害，而非50%。"
+        },
+        "vot_crown_of_cinders": {
+          "name": "焚王之冠",
+          "desc": "击杀精英或首领会使你燃烧起来：20秒内造成的伤害提高40%。"
+        },
+        "vot_blazing_path": {
+          "name": "焦土",
+          "desc": "你的火焰可波及8码，且灼烧伤害翻倍。"
+        },
+        "vot_snake_eyes": {
+          "name": "灌铅骰子",
+          "desc": "每次契约提供中都有一张是你已持有的契约，优先选择接近进化的契约。"
+        },
+        "vot_charmed_wax": {
+          "name": "黄金之心",
+          "desc": "你每有1点幸运，暴击便额外造成相当于普通命中2%的伤害。"
+        },
+        "vot_renewing_bulwark": {
+          "name": "碎击壁垒",
+          "desc": "战斗中，护盾每次恢复时都会打击8码内的所有敌人，造成护盾值两倍的伤害。"
+        },
+        "vot_mending_breath": {
+          "name": "收割者之息",
+          "desc": "你每击杀一个敌人，还会使你正在冷却的技能减少3秒冷却时间。"
+        }
+      },
+      "peril": {
+        "bloodlust": {
+          "name": "嗜血",
+          "desc": "敌人造成的伤害提高60%。"
+        },
+        "colossus": {
+          "name": "巨像",
+          "desc": "敌人的生命值提高80%，造成的伤害提高25%。"
+        },
+        "vanguard": {
+          "name": "先锋",
+          "desc": "再有两个敌人变为精英。"
+        },
+        "swarm": {
+          "name": "蜂群",
+          "desc": "普通敌人的数量翻倍。"
+        }
+      },
+      "evolveKicker": "契约进化",
+      "evolveNow": "进化为{name}：{effect}",
+      "evolveProgress": "距离{name}：第{count}份，共需{total}份",
+      "evolvesTip": "持有{count}份时进化为{name}：{effect}",
+      "evolvedTip": "由{pact}进化而来：{effect}",
+      "evolvedSelf": "{pact}进化为{name}。{effect}",
+      "evolvedAlly": "{player}将{pact}进化为{name}。",
+      "pathTitle": "险途",
+      "pathSub": "更难的楼层，更好的契约提供。全队一同前往。",
+      "pathChip": "凶险",
+      "pathSafe": "安稳之路",
+      "pathSafeDesc": "下一层保持不变。",
+      "pathSafeChip": "无风险",
+      "pathReward": "该层的契约提供中必有一份S级契约和一份你已持有的契约。",
+      "pathSelf": "你踏上了险途：{name}。{effect}",
+      "pathAlly": "{player}带领队伍踏上了险途：{name}。",
+      "perilLine": "险途楼层：{name}",
+      "perilAheadLine": "此处有险途：{name}",
+      "runawayBanner": "抓住{name}！",
+      "runawaySighted": "{name}现身了！在{seconds}秒内击杀它可再获得一份契约。",
+      "runawayCaught": "抓住了！你再获得一份契约。",
+      "runawayEscaped": "它逃走了。",
+      "bossFalls": "{name}倒下了",
+      "bossHit": "你的最高一击"
+    },
     "descentEnd": {
       "fallen": "深渊吞噬了你",
       "cleared": "下探完成",

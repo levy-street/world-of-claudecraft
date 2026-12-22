@@ -196,6 +196,7 @@ export function entityDisplayName(entity: Entity): string {
       return vehicleStationDisplayName(entity.templateId);
     const flagName = flagObjectDisplayName(entity.templateId, entity.name);
     if (flagName !== null) return flagName;
+    if (entity.templateId === 'delve_perilous_door') return t('hudChrome.descentPeaks.pathTitle');
     if (entity.templateId === 'delve_descent_shrine')
       return entity.name === CURSED_ALTAR_NAME
         ? t('hudChrome.descentExtras.altarName')

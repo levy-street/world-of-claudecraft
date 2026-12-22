@@ -40,6 +40,7 @@ import { YUMI_TEMPLATE_ID } from '../content/yumi';
 import { DUNGEON_X_THRESHOLD, MOBS } from '../data';
 import * as deedsMod from '../deeds';
 import { resetDrownedLitanyBossEncounter } from '../delves/drowned_litany_boss';
+import { updateRunawayMotion } from '../delves/runaway';
 import { clearDelveRaiseDeadChannel } from '../delves/runs';
 import {
   announceIgnivarDeath,
@@ -335,8 +336,9 @@ export function updateMob(ctx: SimContext, mob: Entity): void {
 
   // The Coinsack Scurrier (rift/hoard_goblin.ts) never aggroes or swings: it
   // only runs, and its own tick owns the escape bar and the payout.
+  // In a descent the same goblin is the Runaway (delves/runaway.ts).
   if (isHoardGoblin(mob)) {
-    updateHoardGoblinMotion(ctx, mob);
+    if (!updateRunawayMotion(ctx, mob)) updateHoardGoblinMotion(ctx, mob);
     return;
   }
 

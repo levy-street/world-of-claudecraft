@@ -8005,6 +8005,66 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.endless.promptBody':
     '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。エンドレスのフロアでは戦利品もゴールドも経験値も手に入らない。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
   'hudChrome.endless.accept': 'エンドレスへ',
+  'hudChrome.descentPeaks.evolution.vot_wickstorm.name': '嵐の目',
+  'hudChrome.descentPeaks.evolution.vot_wickstorm.desc':
+    '嵐があなたに付き従う。戦闘中2秒ごとに、12ヤード以内の敵最大3体に雷が落ち、それぞれに前回の落雷以降に与えたダメージの15%を与える。',
+  'hudChrome.descentPeaks.evolution.vot_wildfire_wax.name': '解き放たれた野火',
+  'hudChrome.descentPeaks.evolution.vot_wildfire_wax.desc':
+    '継続ダメージ効果が広がるとき、炎は届いた敵すべての上で爆ぜ、倒れた敵の最大体力の10%のダメージを与える。',
+  'hudChrome.descentPeaks.evolution.vot_echo_flame.name': '果てなき残響',
+  'hudChrome.descentPeaks.evolution.vot_echo_flame.desc': '残響のダメージが50%ではなく75%になる。',
+  'hudChrome.descentPeaks.evolution.vot_crown_of_cinders.name': '焚王の冠',
+  'hudChrome.descentPeaks.evolution.vot_crown_of_cinders.desc':
+    '精鋭かボスを倒すと身が燃え上がり、20秒間与えるダメージが40%増加する。',
+  'hudChrome.descentPeaks.evolution.vot_blazing_path.name': '焦土',
+  'hudChrome.descentPeaks.evolution.vot_blazing_path.desc':
+    'あなたの炎は8ヤード先まで届き、燃焼ダメージが2倍になる。',
+  'hudChrome.descentPeaks.evolution.vot_snake_eyes.name': 'いかさまダイス',
+  'hudChrome.descentPeaks.evolution.vot_snake_eyes.desc':
+    '契約の提示のうち1枚は必ず所持中の契約になり、進化に近いものが優先される。',
+  'hudChrome.descentPeaks.evolution.vot_charmed_wax.name': '黄金の心',
+  'hudChrome.descentPeaks.evolution.vot_charmed_wax.desc':
+    '幸運1につき、クリティカルが通常ヒットの2%分の追加ダメージを与える。',
+  'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.name': '砕撃の防壁',
+  'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.desc':
+    '戦闘中に盾が戻るたび、8ヤード以内のすべての敵に盾の値の2倍のダメージを与える。',
+  'hudChrome.descentPeaks.evolution.vot_mending_breath.name': '刈り手の息吹',
+  'hudChrome.descentPeaks.evolution.vot_mending_breath.desc':
+    '敵を倒すたび、進行中のクールダウンが3秒短縮される。',
+  'hudChrome.descentPeaks.peril.bloodlust.name': '血の渇望',
+  'hudChrome.descentPeaks.peril.bloodlust.desc': '敵の与えるダメージが60%増加する。',
+  'hudChrome.descentPeaks.peril.colossus.name': '巨像',
+  'hudChrome.descentPeaks.peril.colossus.desc': '敵の体力が80%、与えるダメージが25%増加する。',
+  'hudChrome.descentPeaks.peril.vanguard.name': '先鋒',
+  'hudChrome.descentPeaks.peril.vanguard.desc': 'さらに2体の敵が精鋭になる。',
+  'hudChrome.descentPeaks.peril.swarm.name': '大群',
+  'hudChrome.descentPeaks.peril.swarm.desc': '通常の敵の数が2倍になる。',
+  'hudChrome.descentPeaks.evolveKicker': '契約が進化した',
+  'hudChrome.descentPeaks.evolveNow': '{name}に進化する：{effect}',
+  'hudChrome.descentPeaks.evolveProgress': '{name}まで {total}枚中{count}枚目',
+  'hudChrome.descentPeaks.evolvesTip': '{count}枚で{name}に進化する：{effect}',
+  'hudChrome.descentPeaks.evolvedTip': '{pact}から進化した：{effect}',
+  'hudChrome.descentPeaks.evolvedSelf': '{pact}が{name}に進化した。{effect}',
+  'hudChrome.descentPeaks.evolvedAlly': '{player}の{pact}が{name}に進化した。',
+  'hudChrome.descentPeaks.pathTitle': '危険な通路',
+  'hudChrome.descentPeaks.pathSub': 'より厳しい階層と、より良い契約。パーティー全員で進む。',
+  'hudChrome.descentPeaks.pathChip': '危険',
+  'hudChrome.descentPeaks.pathSafe': '安全な道',
+  'hudChrome.descentPeaks.pathSafeDesc': '次の階層はそのまま。',
+  'hudChrome.descentPeaks.pathSafeChip': '危険なし',
+  'hudChrome.descentPeaks.pathReward':
+    'この階層の契約の提示には、S級の契約と所持中の契約が1枚ずつ必ず含まれる。',
+  'hudChrome.descentPeaks.pathSelf': '危険な通路を選んだ：{name}。{effect}',
+  'hudChrome.descentPeaks.pathAlly': '{player}がパーティーを危険な通路へ導く：{name}。',
+  'hudChrome.descentPeaks.perilLine': '危険な階層：{name}',
+  'hudChrome.descentPeaks.perilAheadLine': '危険な通路がある：{name}',
+  'hudChrome.descentPeaks.runawayBanner': '{name}を捕まえろ！',
+  'hudChrome.descentPeaks.runawaySighted':
+    '{name}が飛び出した！{seconds}秒以内に倒せば契約がもう1つ手に入る。',
+  'hudChrome.descentPeaks.runawayCaught': '捕まえた！契約がもう1つ手に入る。',
+  'hudChrome.descentPeaks.runawayEscaped': '逃げられた。',
+  'hudChrome.descentPeaks.bossFalls': '{name}、倒れる',
+  'hudChrome.descentPeaks.bossHit': '最大ダメージ',
   'hudChrome.descentExtras.combo.combo_open_flame.name': '裸火',
   'hudChrome.descentExtras.combo.combo_open_flame.desc':
     '各敵への最初の一撃のダメージが25%増加する。',

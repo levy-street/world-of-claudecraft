@@ -100,6 +100,14 @@ export const VOTIVE_FX = {
   everwickEvery: 5,
   luckyDripCopperMult: 3,
   cinderStepSec: 10,
+  /** Eye of the Storm: seconds between strikes, its reach, and enemies struck. */
+  stormEverySec: 2,
+  stormRange: 12,
+  stormTargets: 3,
+  /** Crown of the Pyre King: seconds ablaze after an elite or a boss falls. */
+  ablazeSec: 20,
+  /** Breaking Bulwark: how far the returning shield strikes. */
+  bulwarkPulseRange: 8,
 };
 
 const STRIDE_AURA = 'votive_stride';
@@ -109,6 +117,7 @@ const VIGIL_AURA = 'votive_unbroken_vigil';
 const FLICKER_AURA = 'votive_flicker';
 const COMET_AURA = 'votive_comet';
 const TIDEWAX_AURA = 'votive_tidewax';
+const ABLAZE_AURA = 'votive_ablaze';
 /** On every player whose Blazing Path is lit; hidden from the buff bar (auras_view.ts). */
 export const BLAZING_PATH_AURA = 'votive_blazing_trail';
 
@@ -318,6 +327,10 @@ const VOTIVE_DAMAGE_CARD: Readonly<Record<string, string>> = {
   votive_grace_ascendant: 'vot_grace_ascendant',
   votive_radiant_overflow: 'vot_radiant_overflow',
   votive_blazing_path: 'vot_blazing_path',
+  // Pact Evolutions count toward the Pact that evolved.
+  votive_eye_of_the_storm: 'vot_wickstorm',
+  votive_wildfire_unbound: 'vot_wildfire_wax',
+  votive_breaking_bulwark: 'vot_renewing_bulwark',
 };
 
 /** The Votive a hit by this ability id is credited to, or null. */
@@ -383,6 +396,7 @@ export function votiveDamageDealtMult(
   }
   if (sp.emberResPct) add += sp.emberResPct * stacksOf(b, 'ember');
   if (sp.eliteKillPct) add += sp.eliteKillPct * fx.eliteKills;
+  if (sp.ablazePct && ctx.time < (fx.ablazeUntil ?? 0)) add += sp.ablazePct;
   if (sp.pyreDealt) add += sp.pyreDealt;
   if (sp.candleSpentPct) add += sp.candleSpentPct * (fx.candlesSpent ?? 0);
   if (sp.perFloorPct) add += sp.perFloorPct * fx.floorsCleared;
@@ -486,6 +500,8 @@ export function onVotiveHitDealt(
   const player =
     source.kind === 'player' ? source : (ctx.entities.get(source.ownerId ?? -1) ?? source);
   if (info.direct && !fx.hitEnemies.includes(target.id)) fx.hitEnemies.push(target.id);
+  // Eye of the Storm gathers everything dealt until its next strike (votiveTick).
+  if (sp.stormShare) fx.stormBank = (fx.stormBank ?? 0) + dealt;
   // Fiz Echo answers ALL of the player's damage: direct, area, damage over time and
   // their pet's. The echo is Votive damage itself, so it never echoes again (guard above).
   // Several echoes land as one hit, so a deep stack does not flood the screen.
@@ -497,7 +513,7 @@ export function onVotiveHitDealt(
     ctx.dealDamage(
       player,
       target,
-      Math.round(dealt * VOTIVE_FX.echoFraction * echoes),
+      Math.round(dealt * (VOTIVE_FX.echoFraction + (sp.echoPower ?? 0)) * echoes),
       false,
       info.school,
       'Fiz Echo',
@@ -739,6 +755,12 @@ export function onVotiveKill(
   fx.kills = (fx.kills ?? 0) + 1;
   const elite = isEliteOrBoss(victim);
   if (elite) fx.eliteKills += 1;
+  // Crown of the Pyre King: ablaze after each elite or boss.
+  if (elite && sp.ablazePct && !player.dead) {
+    fx.ablazeUntil = ctx.time + VOTIVE_FX.ablazeSec;
+    marker(ctx, player, ABLAZE_AURA, 'Ablaze', VOTIVE_FX.ablazeSec);
+  }
+  if (sp.killCdrSec) shaveCooldowns(player, sp.killCdrSec);
   if (sp.killRestorePct) restorePct(player, pressuredHeal(b, sp.killRestorePct));
   if (sp.killExplodePct) {
     for (const m of ctx.hostilesInRadius(player, victim.pos, VOTIVE_FX.explodeRange)) {
@@ -797,6 +819,22 @@ export function onVotiveKill(
             votiveDmgMult: boost > 1 ? boost : undefined,
             votiveSpread: true,
           });
+      // Wildfire Unbound: the fire also bursts on everyone it reached.
+      if (sp.spreadBurstPct) {
+        for (const m of near) {
+          if (m.dead) continue;
+          votiveStrike(
+            ctx,
+            player,
+            m,
+            victim.maxHp * sp.spreadBurstPct,
+            'fire',
+            'Wildfire Unbound',
+            'votive_wildfire_unbound',
+            true,
+          );
+        }
+      }
     }
   }
   // Lucky Drip: the kill's copper drop is tripled. The kill hook runs before
@@ -1159,7 +1197,7 @@ export function clearVotiveAuras(e: Entity): void {
  * Once a second for every player holding descent boons: movement tracking,
  * Votive Stride and the cast-while-moving auras, Long Vigil's combat clock,
  * Hearthwatch, Runner's Breath, Wayfarer's Grace, Renewing Bulwark, Blazing
- * Path, Unbroken Vigil, Ironheart Pact, Comet Trail, Flicker, Drifting Wick recharges and Bracing Wick after a
+ * Path, Eye of the Storm, Unbroken Vigil, Ironheart Pact, Comet Trail, Flicker, Drifting Wick recharges and Bracing Wick after a
  * Phoenix Rise.
  */
 export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
@@ -1177,7 +1215,10 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
   // Long Vigil's clock.
   if (e.inCombat) {
     if (fx.combatSince < 0) fx.combatSince = ctx.time;
-  } else fx.combatSince = -1;
+  } else {
+    fx.combatSince = -1;
+    fx.stormBank = 0;
+  }
   if (fx.bracingUntil > ctx.time && !e.auras.some((a) => a.id === 'votive_phoenix_rise')) {
     ward(
       ctx,
@@ -1247,6 +1288,31 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
       oneHitWard(ctx, e, FLICKER_AURA, 'Flicker');
     }
   }
+  // Eye of the Storm: what was dealt since the last strike comes down again.
+  if (sp.stormShare && (fx.stormBank ?? 0) > 0 && ctx.time >= (fx.stormStrikeAt ?? 0)) {
+    const struck = ctx
+      .hostilesInRadius(e, e.pos, VOTIVE_FX.stormRange)
+      .filter((m) => !m.dead && m.kind === 'mob' && m.inCombat)
+      .slice(0, VOTIVE_FX.stormTargets);
+    if (struck.length > 0) {
+      const bolt = (fx.stormBank ?? 0) * sp.stormShare;
+      fx.stormBank = 0;
+      fx.stormStrikeAt = ctx.time + VOTIVE_FX.stormEverySec;
+      for (const m of struck) {
+        votiveStrike(
+          ctx,
+          e,
+          m,
+          bolt,
+          'nature',
+          'Eye of the Storm',
+          'votive_eye_of_the_storm',
+          true,
+        );
+        ctx.emit({ type: 'spellfxAt', x: m.pos.x, z: m.pos.z, school: 'nature', fx: 'burst' });
+      }
+    }
+  }
   // Regeneration.
   let regen = 0;
   if (sp.oocRegenPct && !e.inCombat) regen += sp.oocRegenPct;
@@ -1278,6 +1344,24 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
         e.maxHp * sp.bulwarkPct,
         VOTIVE_FX.bulwarkEverySec,
       );
+      // Breaking Bulwark: the returning shield strikes everyone near.
+      if (sp.bulwarkPulse && e.inCombat) {
+        const pulse = pressuredHeal(b, e.maxHp * sp.bulwarkPct) * sp.bulwarkPulse;
+        for (const m of ctx.hostilesInRadius(e, e.pos, VOTIVE_FX.bulwarkPulseRange)) {
+          if (m.dead || m.kind !== 'mob') continue;
+          votiveStrike(
+            ctx,
+            e,
+            m,
+            pulse,
+            'holy',
+            'Breaking Bulwark',
+            'votive_breaking_bulwark',
+            true,
+          );
+        }
+        ctx.emit({ type: 'spellfxAt', x: e.pos.x, z: e.pos.z, school: 'holy', fx: 'nova' });
+      }
     }
   }
   // Blazing Path: always lit, moving or not, in combat or not. The renderer draws the
@@ -1286,8 +1370,10 @@ export function votiveTick(ctx: SimContext, meta: PlayerMeta): void {
   syncAura(ctx, e, BLAZING_PATH_AURA, 'Blazing Path', 'internal_cd', sp.trailPct ?? 0);
   if (sp.trailPct && !e.auras.some((a) => a.kind === 'stealth')) {
     const power = Math.max(effectiveAttackPowerOf(e), e.stats.int);
-    const dmg = Math.max(1, Math.round(power * sp.trailPct));
-    for (const m of ctx.hostilesInRadius(e, e.pos, VOTIVE_FX.trailRange)) {
+    // Scorched Earth widens the fire and doubles its burn.
+    const dmg = Math.max(1, Math.round(power * sp.trailPct * (1 + (sp.trailPower ?? 0))));
+    const reach = VOTIVE_FX.trailRange + (sp.trailReach ?? 0);
+    for (const m of ctx.hostilesInRadius(e, e.pos, reach)) {
       if (m.dead || m.kind !== 'mob') continue;
       ctx.dealDamage(
         e,

@@ -2145,6 +2145,69 @@ class Sfx {
     boom.stop(t0 + 1);
   }
 
+  /** A Pact evolving: a rising run into a held chord, over a deep boom. */
+  pactEvolve(): void {
+    this.synthNotes([
+      { hz: 262, at: 0, len: 0.3, level: 0.07, type: 'triangle' },
+      { hz: 392, at: 0.1, len: 0.3, level: 0.07, type: 'triangle' },
+      { hz: 523, at: 0.2, len: 0.3, level: 0.08, type: 'triangle' },
+      { hz: 784, at: 0.3, len: 0.35, level: 0.08, type: 'triangle' },
+      { hz: 120, to: 34, at: 0.42, len: 1.4, level: 0.5, type: 'sine' },
+      ...[523, 659, 784, 1047, 1568].map((hz) => ({
+        hz,
+        at: 0.42,
+        len: 2.2,
+        level: 0.075,
+        type: 'sine' as const,
+      })),
+    ]);
+  }
+
+  /** A descent boss falling: a long drop into the deep, then a low toll. */
+  bossFall(): void {
+    this.synthNotes([
+      { hz: 130, to: 26, at: 0, len: 1.7, level: 0.6, type: 'sine' },
+      { hz: 320, to: 48, at: 0, len: 0.35, level: 0.16, type: 'sawtooth' },
+      ...[131, 196, 262, 311].map((hz) => ({
+        hz,
+        at: 0.5,
+        len: 1.8,
+        level: 0.07,
+        type: 'triangle' as const,
+      })),
+    ]);
+  }
+
+  /** Synthesized notes on the effects bus: each rises fast, slides to `to`, and fades. */
+  private synthNotes(
+    notes: readonly {
+      hz: number;
+      to?: number;
+      at: number;
+      len: number;
+      level: number;
+      type: OscillatorType;
+    }[],
+  ): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    for (const note of notes) {
+      const at = ctx.currentTime + note.at;
+      const osc = ctx.createOscillator();
+      osc.type = note.type;
+      osc.frequency.setValueAtTime(note.hz, at);
+      if (note.to) osc.frequency.exponentialRampToValueAtTime(note.to, at + note.len * 0.8);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(note.level, at + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + note.len);
+      osc.connect(g).connect(master);
+      osc.start(at);
+      osc.stop(at + note.len + 0.05);
+    }
+  }
+
   /** A Votive card claimed: a low stamp, then the tier's notes struck together
    *  as one chord that rings longer and brighter the rarer the card. */
   votiveClaim(tier: string): void {

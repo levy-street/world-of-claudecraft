@@ -9,14 +9,16 @@
 
 import { RIFT_BOSS_IDS } from '../../sim/content/rift/mobs';
 import { isDelvePos } from '../../sim/data';
+import { HOARD_GOBLIN_TEMPLATE_ID } from '../../sim/rift/hoard_goblin';
 import { mobVisualKeyFor, VISUALS } from './manifest';
 
-const RIFT_BOSSES: ReadonlySet<string> = new Set(RIFT_BOSS_IDS);
+const STREAMED: ReadonlySet<string> = new Set([...RIFT_BOSS_IDS, HOARD_GOBLIN_TEMPLATE_ID]);
 
-/** Every file the Rift boss bodies build from, each once. */
+/** Every file the Rift boss bodies build from, each once, then the Runaway's
+ *  (sim/delves/runaway.ts), a hoard creature nothing else asks for in a delve. */
 export function descentBossBodyUrls(): string[] {
   const urls = new Set<string>();
-  for (const id of RIFT_BOSS_IDS) {
+  for (const id of [...RIFT_BOSS_IDS, HOARD_GOBLIN_TEMPLATE_ID]) {
     const def = VISUALS[mobVisualKeyFor(id)];
     if (!def) continue;
     for (const url of [def.url, ...(def.animUrls ?? []), ...(def.attach ?? []).map((a) => a.url)])
@@ -25,13 +27,13 @@ export function descentBossBodyUrls(): string[] {
   return [...urls];
 }
 
-/** True for a Rift boss staged in a delve: it draws while its shaders still link,
+/** True for a Rift boss or a Runaway in a delve: it draws while its shaders still link,
  *  as the raid bosses do. A short hitch beats an unseen boss that already attacks. */
 export function isDescentBossBody(entity: {
   templateId: string;
   pos?: { readonly x: number };
 }): boolean {
-  return RIFT_BOSSES.has(entity.templateId) && !!entity.pos && isDelvePos(entity.pos.x);
+  return STREAMED.has(entity.templateId) && !!entity.pos && isDelvePos(entity.pos.x);
 }
 
 /** Walks the list once per client session, one fetch in flight. A fetch that fails is

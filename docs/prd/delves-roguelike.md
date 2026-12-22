@@ -125,6 +125,23 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
 | Candlewatch | Finish 5 descents | A Tallow offer before the first fight |
 | Hallowed Ground | Finish a Heroic descent | Ember Tithe and Last Light join the pool |
 
+## 6b. High points
+
+- **Pact Evolutions** (`content/delves/pact_evolutions.ts`): three copies of a Pact
+  with an evolution turn it into a named Pact with one extra effect, counted once.
+  Read from the copies held, so saves need nothing. Offers draw a started Pact more
+  often: twice at one copy, three times at two.
+- **Perilous passage** (`content/delves/perilous_paths.ts`, `delves/perilous_path.ts`):
+  on the rest floor after a boss, a second door leads to the same next fight under one
+  harsher rule. That floor's offer always holds an S Pact and a copy of a held Pact.
+  The choice travels as a shrine choice, so there is no new command.
+- **Runaway** (`delves/runaway.ts`): one fight floor in five hides a Coinsack Scurrier
+  that breaks cover once the first enemy falls and is gone ten seconds later. Killing it
+  pays every player one more offer. It never gates the passage.
+- **Boss kill moment** (`ui/hud/delve/descent_moments.ts`): client only. Half a second
+  of slowed animation, a flash, a toll and the player's biggest hit; the offer waits.
+- Dev: `/dev pact <id> [copies]` and `/dev runaway`.
+
 ## 7. Architecture
 
 | Piece | Home |
@@ -153,7 +170,8 @@ Wire: `delveRunWire` spreads `descentWire` into the existing `drun` self field;
 the new `ddeep` self key mirrors the deepest descent. New commands:
 `delve_votive_pick`, `delve_votive_reroll`, `delve_shrine_choose`. New events:
 `delveFloorCleared`, `delveFloorEntered`, `delveVotiveOffer`, `delveVotiveChosen`,
-`delveResonance`, `delveAffixAdded`, `delveCandleSpent`, `delveShrineOffer`,
+`delveResonance`, `descentEvolved`, `descentRunaway`, `delveAffixAdded`,
+`delveCandleSpent`, `delveShrineOffer`,
 `delveShrineChosen`, `delveUnlock`, `delveSettled`; `delveFailed` gained the floor.
 
 ## 8. Testing

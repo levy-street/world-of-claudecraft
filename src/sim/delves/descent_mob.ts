@@ -21,6 +21,7 @@ import { DELVES, MOBS } from '../data';
 import { applyEndlessScaling, descentCopperMult } from '../endless_descent';
 import { type DelveFloorPlan, type DelveRun, type Entity, MAX_LEVEL } from '../types';
 import { applyDelveFloorScaling, applyDelveStatAffixes, delveDepthAt } from './floor_plan';
+import { applyPerilStats } from './perilous_path';
 
 export const DESCENT_LEVEL_STEP = {
   /** Health and damage one former enemy level is worth (one level is ~4.7%). */
@@ -88,6 +89,7 @@ export function stageDescentMob(mob: Entity, run: DelveRun, floor: DelveFloorPla
   applyDescentRankStats(mob, weeklyTwist(run.twist)?.enemyPct ?? 0);
   applyDelveFloorScaling(mob, floor?.scalePct ?? 0);
   if (floor?.endless) applyEndlessScaling(mob, floor.endless);
+  applyPerilStats(mob, floor);
   const tmpl = MOBS[mob.templateId];
   applyDelveStatAffixes(mob, run.affixes, !!(tmpl?.elite || tmpl?.boss));
   mob.copperMult = descentCopperMult(floor?.endless, run.tierId, run.rank);

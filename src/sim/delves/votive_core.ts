@@ -33,6 +33,7 @@ import type {
   PlayerClass,
 } from '../types';
 import { activeCombos } from './descent_extras';
+import { activeEvolutions, copiesToEvolve, isEvolutionPiece } from './pact_evolutions';
 
 const VOTIVE_SALT = 0x7e117e5;
 const SHRINE_SALT = 0x5b21e7;
@@ -237,6 +238,9 @@ export interface VotiveDrawInput {
   /** Cards that are S tier whatever they roll (a boss's offer); the hand is then
    * shuffled so the face-down S cards do not always sit first. */
   guaranteedS?: number;
+  /** Cards that are a Pact already held, one close to evolving first (Loaded Dice, a
+   * perilous floor). They take the first slots, ahead of guaranteedS. */
+  pieces?: number;
   /** Only this Vow's cards are offered (a Weekly twist). */
   vow?: DelveVow;
   /** True on an Endless floor (Endless-only cards join the pool). */
@@ -250,6 +254,8 @@ export interface VotiveDrawInput {
 export const VOTIVE_REPEAT_COPIES = 3;
 /** Draw weight of a card held VOTIVE_REPEAT_COPIES times or more (others 1). */
 export const VOTIVE_REPEAT_WEIGHT = 0.5;
+/** Draw weight of a started Pact that needs one, or two, more copies to evolve. */
+export const VOTIVE_EVOLVE_WEIGHTS: Readonly<Record<number, number>> = { 1: 3, 2: 2 };
 
 /** True when the player may be offered this Votive at all (class, role, rung). */
 export function votiveEligible(
@@ -297,7 +303,8 @@ export function bestTier(ids: readonly string[]): DelveVotiveTier {
  * Draw one Votive offer. Every card first rolls a tier from Luck and depth, then
  * draws a card of that tier; a tier with nothing left to offer steps down, then
  * up. Votives stack, so a held card can come back, though a card held
- * VOTIVE_REPEAT_COPIES times is drawn half as often. Build coherence: when the
+ * VOTIVE_REPEAT_COPIES times is drawn half as often, and one close to evolving
+ * (pact_evolutions.ts) more often. Build coherence: when the
  * player is one Votive short of their leading Vow's next Resonance, the first
  * card comes from that Vow, so a build can always close it. A rest floor's
  * offer (spread) instead deals one card per Vow, the least held first, and its
@@ -338,7 +345,11 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
   const spreadOrder = others.sort((a, b) => vowCount(input.owned, a) - vowCount(input.owned, b));
   const copies = (id: string): number => input.owned.filter((o) => o === id).length;
   const weightOf = (id: string): number =>
-    copies(id) >= VOTIVE_REPEAT_COPIES ? VOTIVE_REPEAT_WEIGHT : 1;
+    copies(id) >= VOTIVE_REPEAT_COPIES
+      ? VOTIVE_REPEAT_WEIGHT
+      : isEvolutionPiece(id, input.owned)
+        ? (VOTIVE_EVOLVE_WEIGHTS[copiesToEvolve(id, input.owned)] ?? 1)
+        : 1;
   /** Search outward from a tier (down first, then up) for a card that passes. */
   const takeNear = (tierAt: number, ok: (id: string) => boolean): boolean => {
     const order = [tierAt];
@@ -361,14 +372,25 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
     }
     return false;
   };
-  for (let slot = 0; slot < want; slot++) {
+  // A held Pact first: nearest to evolving, then any started one, then any held.
+  const nearness = (id: string): number =>
+    isEvolutionPiece(id, input.owned) ? copiesToEvolve(id, input.owned) : 9;
+  for (let i = 0; i < Math.min(input.pieces ?? 0, want); i++) {
+    const held = eligible.filter((id) => input.owned.includes(id) && !picks.includes(id));
+    if (held.length === 0) break;
+    const best = Math.min(...held.map(nearness));
+    const nearest = held.filter((id) => nearness(id) === best);
+    picks.push(nearest[rng.int(0, nearest.length - 1)]);
+  }
+  const pieces = picks.length;
+  for (let slot = pieces; slot < want; slot++) {
     let tierAt: number;
     if (input.forceTier) tierAt = VOTIVE_TIER_ORDER.indexOf(input.forceTier);
     else {
       tierAt = rollTier(rng, weights);
       if (slot < (input.jackpot ?? 0)) tierAt = Math.max(tierAt, rollTier(rng, weights));
       if (slot < (input.wheel ?? 0)) tierAt = Math.max(tierAt, 3);
-      if (slot < (input.guaranteedS ?? 0)) tierAt = VOTIVE_TIER_ORDER.length - 1;
+      if (slot - pieces < (input.guaranteedS ?? 0)) tierAt = VOTIVE_TIER_ORDER.length - 1;
     }
     if (input.spread) {
       const vow =
@@ -379,7 +401,7 @@ export function drawVotiveChoices(input: VotiveDrawInput): string[] {
     }
     if (!takeNear(tierAt, () => true)) break;
   }
-  if ((input.guaranteedS ?? 0) > 0) {
+  if ((input.guaranteedS ?? 0) > 0 || pieces > 0) {
     for (let i = picks.length - 1; i > 0; i--) {
       const j = rng.int(0, i);
       [picks[i], picks[j]] = [picks[j], picks[i]];
@@ -458,6 +480,7 @@ function boonSources(
   for (const vow of b.resonance) out.push(DELVE_RESONANCES[vow]);
   if (b.omen && DELVE_OMENS[b.omen]) out.push(DELVE_OMENS[b.omen]);
   for (const combo of activeCombos(b.votives)) out.push(combo);
+  for (const evolution of activeEvolutions(b.votives)) out.push(evolution);
   for (const id of b.curses ?? []) if (PACT_CURSES[id]) out.push(PACT_CURSES[id]);
   return out;
 }
@@ -494,6 +517,11 @@ function runStateMods(b: DelveBoonState): {
   const stats: Record<string, number> = {};
   const global: Record<string, number> = {};
   if (sp.critPer3Luck) stats.crit = Math.floor(descentLuck(b) / 3) * sp.critPer3Luck;
+  if (sp.critDmgPerLuck) {
+    const extra = descentLuck(b) * sp.critDmgPerLuck;
+    global.critDmgPhysPct = extra;
+    global.critDmgSpellPct = extra;
+  }
   if (sp.dodgePerSpeed) stats.dodge = votiveStride(b) * sp.dodgePerSpeed;
   const fx = b.fx;
   let hp = 0;

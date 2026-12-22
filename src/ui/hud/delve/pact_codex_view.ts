@@ -9,6 +9,7 @@ import type { DescentJournalInfo } from '../../../world_api';
 import { esc } from '../../esc';
 import { formatNumber, t } from '../../i18n';
 import { comboDescription, comboName } from './descent_extras_view';
+import { evolutionTipLine } from './descent_peaks_view';
 import {
   votiveDescription,
   votiveName,
@@ -37,8 +38,10 @@ export function codexTooltip(id: string, journal: DescentJournalInfo): string {
   const row = journal.codex[id];
   if (!row) return `<div>${esc(t('hudChrome.pactCodex.unknown'))}</div>`;
   const [taken, clears, depth] = row;
+  const evolution = evolutionTipLine(id, votiveName(id), []);
   return (
     `<div class="tt-title">${esc(votiveName(id))}</div><div>${esc(votiveDescription(id))}</div>` +
+    (evolution ? `<div class="tt-evolution">${esc(evolution)}</div>` : '') +
     `<div class="tt-green">${esc(t('hudChrome.pactCodex.stats', { taken: num(taken), clears: num(clears), depth: num(depth) }))}</div>`
   );
 }

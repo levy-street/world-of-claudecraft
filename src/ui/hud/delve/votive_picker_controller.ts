@@ -34,6 +34,7 @@ import {
   restoreFirstEnabled,
 } from '../../focus_restore';
 import { formatNumber, t } from '../../i18n';
+import { offersHeld } from './descent_moments';
 import { type DescentCardView, type DescentPickerView, descentPickerView } from './descent_view';
 import { votiveCardBackHtml } from './votive_card_back';
 
@@ -140,6 +141,8 @@ export class VotivePickerController {
   }
 
   update(): void {
+    // A falling boss has the screen for a moment (descent_moments.ts): its offer waits.
+    if (this.signature === '' && offersHeld()) return;
     const world = this.deps.world();
     const view = descentPickerView(world.delveRun, world.descentJournal?.combos);
     const folded = !!view && view.signature === this.deferred;

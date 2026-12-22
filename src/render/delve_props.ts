@@ -448,11 +448,58 @@ function buildProceduralCrackedGrave(entityId: number): { group: THREE.Group; he
 // delve_module_exit, sealed passage / rubble-blocked doorway
 // ---------------------------------------------------------------------------
 const MODULE_EXIT_TARGET_H = 5.5;
+const PERIL_GLOW = 0xff3a1c;
 
 function buildModuleExit(): { group: THREE.Group; height: number } {
   const glb = buildStandaloneGlb('moduleExit', MODULE_EXIT_TARGET_H);
   if (glb) return { group: glb, height: MODULE_EXIT_TARGET_H };
   return buildProceduralModuleExit();
+}
+
+let perilGlowTex: THREE.DataTexture | null = null;
+/** A soft round falloff, shared by every perilous passage. */
+function perilGlow(): THREE.DataTexture {
+  if (perilGlowTex) return perilGlowTex;
+  const n = 64;
+  const data = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      const r = Math.min(1, Math.hypot((x + 0.5) / n - 0.5, (y + 0.5) / n - 0.5) * 2);
+      data.set([255, 255, 255, Math.round(255 * (1 - r) ** 2)], (y * n + x) * 4);
+    }
+  }
+  perilGlowTex = new THREE.DataTexture(data, n, n);
+  perilGlowTex.magFilter = THREE.LinearFilter;
+  perilGlowTex.minFilter = THREE.LinearFilter;
+  perilGlowTex.needsUpdate = true;
+  return perilGlowTex;
+}
+
+/** The perilous passage (sim/delves/perilous_path.ts): the same doorway in a red haze,
+ *  over a red ring on the floor. */
+function buildPerilousDoor(): { group: THREE.Group; height: number } {
+  const built = buildModuleExit();
+  const group = new THREE.Group();
+  group.add(built.group);
+  const haze = (w: number, h: number, opacity: number): THREE.Mesh => {
+    const mat = glowMat(PERIL_GLOW, opacity) as THREE.MeshBasicMaterial;
+    mat.map = perilGlow();
+    return new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  };
+  for (const z of [1.5, -1.5]) {
+    const veil = haze(7, 9, 0.75);
+    veil.position.set(0, 2.6, z);
+    group.add(veil);
+  }
+  const pool = haze(9, 9, 0.7);
+  pool.rotation.x = -Math.PI / 2;
+  pool.position.y = 0.05;
+  group.add(pool);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(2.5, 2.65, 48), glowMat(PERIL_GLOW, 0.55));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.07;
+  group.add(ring);
+  return { group, height: built.height };
 }
 
 function buildProceduralModuleExit(): { group: THREE.Group; height: number } {
@@ -1200,6 +1247,8 @@ export function buildDelveInteractable(
       return buildCrackedGrave(entityId);
     case 'delve_module_exit':
       return buildModuleExit();
+    case 'delve_perilous_door':
+      return buildPerilousDoor();
     case 'delve_reward_chest':
       return buildRewardChest(entityId);
     case 'delve_locked_chest':

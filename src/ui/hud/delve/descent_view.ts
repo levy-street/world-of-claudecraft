@@ -16,12 +16,15 @@ import {
   type DescentUnlockId,
 } from '../../../sim/content/delves/votives';
 import { activeCombos, parseBargain } from '../../../sim/delves/descent_extras';
+import { copiesToEvolve } from '../../../sim/delves/pact_evolutions';
+import { isPathOffer, perilOfChoice } from '../../../sim/delves/perilous_path';
 import {
   VOTIVE_RARITY,
   VOTIVE_TIER_ORDER,
   votiveTierWeights,
 } from '../../../sim/delves/votive_core';
 import { ENDLESS_TUNING } from '../../../sim/endless_descent';
+import { HOARD_GOBLIN_TEMPLATE_ID } from '../../../sim/rift/hoard_goblin';
 import type {
   DelveDef,
   DelveFloorKind,
@@ -30,6 +33,7 @@ import type {
   SimEvent,
 } from '../../../sim/types';
 import type { DelveRunInfo } from '../../../world_api';
+import { tEntity } from '../../entity_i18n';
 import { esc } from '../../esc';
 import {
   formatList,
@@ -49,6 +53,15 @@ import {
   isAltarOffer,
   twistView,
 } from './descent_extras_view';
+import {
+  descentPeakEventLine,
+  evolutionTipLine,
+  evolvedName,
+  evolveSynergyLine,
+  perilDescription,
+  perilName,
+  perilTrackerLine,
+} from './descent_peaks_view';
 import {
   type VotiveLiveState,
   votiveIdStatLines,
@@ -295,6 +308,29 @@ function altarCardView(id: string): DescentCardView {
   };
 }
 
+/** A perilous passage's card: the safe way, or the harder floor and what it pays. */
+function pathCardView(id: string): DescentCardView {
+  const peril = perilOfChoice(id);
+  const name = peril ? perilName(peril.id) : t('hudChrome.descentPeaks.pathSafe');
+  const description = peril ? perilDescription(peril.id) : t('hudChrome.descentPeaks.pathSafeDesc');
+  const reward = peril ? t('hudChrome.descentPeaks.pathReward') : '';
+  return {
+    id,
+    name,
+    description,
+    cardClass: peril ? 'prismatic dv-peril' : 'silver',
+    tier: null,
+    chip: t(peril ? 'hudChrome.descentPeaks.pathChip' : 'hudChrome.descentPeaks.pathSafeChip'),
+    chipClass: peril ? 'cat-offense' : 'cat-sustain',
+    aria: t('delveUi.descent.shrineCardAria', {
+      name,
+      description: reward ? `${description} ${reward}` : description,
+    }),
+    litName: name,
+    synergy: reward ? [reward] : [],
+  };
+}
+
 function shrineCardView(id: string): DescentCardView {
   const rest = id === DELVE_SHRINE_REST;
   const name = shrineChoiceName(id);
@@ -344,6 +380,19 @@ export function descentPickerView(
   if (!run) return null;
   if (run.shrine && run.shrine.length > 0 && !run.shrineUsed) {
     const altar = isAltarOffer(run.shrine);
+    if (isPathOffer(run.shrine)) {
+      return {
+        kind: 'shrine',
+        title: t('hudChrome.descentPeaks.pathTitle'),
+        subtitle: t('hudChrome.descentPeaks.pathSub'),
+        cards: run.shrine.map(pathCardView),
+        pending: null,
+        reroll: null,
+        bans: 0,
+        revealKey: null,
+        signature: `path:${run.floorIndex}:${run.shrine.join(',')}`,
+      };
+    }
     return {
       kind: 'shrine',
       title: altar ? t('hudChrome.descentExtras.altarName') : t('delveUi.descent.shrineTitle'),
@@ -373,7 +422,15 @@ export function descentPickerView(
     cards: offer.choices.map((id) => {
       const card = votiveCardView(id, held.filter((h) => h === id).length, live);
       const combo = comboSynergyLine(id, held, foundCombos);
-      return combo ? { ...card, synergy: [combo, ...card.synergy] } : card;
+      const evolve = evolveSynergyLine(id, held);
+      const first = [evolve, combo].filter((line): line is string => !!line);
+      if (first.length === 0) return card;
+      const evolves = copiesToEvolve(id, held) === 1;
+      return {
+        ...card,
+        cardClass: evolves ? `${card.cardClass} dv-evolves` : card.cardClass,
+        synergy: [...first, ...card.synergy],
+      };
     }),
     pending:
       run.offersPending > 0
@@ -404,6 +461,8 @@ export interface DescentTrackerView {
   floorLine: string;
   /** "Abyssal Pressure: N" on an Endless floor that has any, else null. */
   pressureLine: string | null;
+  /** The floor's perilous rule, or the passage waiting on it, else null. */
+  peril: { line: string; name: string; desc: string } | null;
   /** Abyssal Pressure stacks behind pressureLine (0 outside Endless). */
   pressureStacks: number;
   path: DescentPathStep[];
@@ -429,6 +488,10 @@ export interface DescentTrackerView {
     /** "Right now" header and the stats every held copy grants at this moment. */
     liveHeader: string;
     live: string[];
+    /** Held often enough to have evolved: the chip carries the evolved name. */
+    evolved: boolean;
+    /** What its evolution does, reached or not; null for a Pact without one. */
+    evolution: string | null;
   }[];
   omen: { name: string; description: string } | null;
   /** Curses carried and combos woken, each a chip. */
@@ -472,6 +535,7 @@ export function descentTrackerView(
       endless !== null && (run.pressure ?? 0) > 0
         ? t('hudChrome.endless.trackerPressure', { stacks: num(run.pressure ?? 0) })
         : null,
+    peril: perilTrackerLine(run.peril, run.perilAhead),
     path: (endless !== null ? [] : run.floorKinds).map((k, i) => ({
       kind: k,
       state: i < run.floorIndex ? 'done' : i === run.floorIndex ? 'here' : 'ahead',
@@ -534,7 +598,9 @@ export function heldVotivesView(
         return {
           id,
           count,
-          name: stackedName(votiveName(id), count),
+          name: stackedName(evolvedName(id, votives) ?? votiveName(id), count),
+          evolved: evolvedName(id, votives) !== null,
+          evolution: evolutionTipLine(id, votiveName(id), votives),
           description: votiveDescription(id),
           vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
           tier,
@@ -649,8 +715,15 @@ export interface DescentEventNames {
   affixName(affixId: string): string;
 }
 
+/** The Runaway's name (sim/delves/runaway.ts): the Buried Hoards' goblin. */
+function runawayName(): string {
+  return tEntity({ kind: 'mob', id: HOARD_GOBLIN_TEMPLATE_ID, field: 'name' });
+}
+
 /** The chat line (and optional banner) for one descent event, or null. */
 export function descentEventLine(ev: SimEvent, names: DescentEventNames): DescentEventLine | null {
+  const peak = descentPeakEventLine(ev, names, votiveName, runawayName());
+  if (peak) return peak;
   switch (ev.type) {
     case 'delveFloorCleared': {
       if (ev.floorKind === 'shrine' || ev.floorKind === 'rest') return null;
@@ -673,7 +746,11 @@ export function descentEventLine(ev: SimEvent, names: DescentEventNames): Descen
         banner: t('delveUi.descent.banner.floor', {
           current: num(ev.floorIndex + 1),
           // An altar is worth walking over to: the banner names it.
-          kind: ev.cursed ? t('hudChrome.descentExtras.altarName') : floorKindLabel(ev.floorKind),
+          kind: ev.cursed
+            ? t('hudChrome.descentExtras.altarName')
+            : ev.peril
+              ? perilName(ev.peril)
+              : floorKindLabel(ev.floorKind),
         }),
       };
     case 'delveVotiveOffer':

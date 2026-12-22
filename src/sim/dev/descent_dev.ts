@@ -4,6 +4,8 @@
 // floor keep their strength; the floors planned after it shift to follow the new
 // number. Needs an Endless floor first.
 
+import { DELVE_VOTIVES } from '../content/delves/votives';
+import { grantPact } from '../delves/descent';
 import { DELVE_DEEPEST_MAX } from '../delves/runs';
 import { stampDescentBest } from '../descent_tier';
 import { setAbyssalPressure } from '../endless_descent';
@@ -13,6 +15,7 @@ const USAGE = '[dev] Usage: /dev endless <floor>, while on an Endless descent fl
 
 export function handleDescentDevChat(ctx: SimContext, raw: string, pid: number): boolean {
   if (handleDescentBestDev(ctx, raw, pid)) return true;
+  if (handleDescentPeaksDev(ctx, raw, pid)) return true;
   const m = /^\/(?:dev\s+endless|devendless)(?:\s+(\d+))?\s*$/i.exec(raw);
   if (!m) return false;
   const run = ctx.delveRunForPlayer(pid);
@@ -52,5 +55,33 @@ function handleDescentBestDev(ctx: SimContext, raw: string, pid: number): boolea
   meta.delveDeepest = Math.min(DELVE_DEEPEST_MAX, Number(m[1]));
   stampDescentBest(ctx.entities.get(pid), meta.delveDeepest);
   ctx.emit({ type: 'log', text: `[dev] Deepest descent floor set to ${meta.delveDeepest}.`, pid });
+  return true;
+}
+
+// [dev] /dev pact <id> [copies]: take a Pact at once, as if picked (three copies of one
+// with an evolution evolve it; the vot_ prefix is optional).
+// [dev] /dev runaway: a Runaway breaks cover on this floor now.
+function handleDescentPeaksDev(ctx: SimContext, raw: string, pid: number): boolean {
+  const say = (text: string): void => ctx.emit({ type: 'log', text: `[dev] ${text}`, pid });
+  const run = ctx.delveRunForPlayer(pid);
+  if (/^\/dev\s+runaway\s*$/i.test(raw)) {
+    if (run?.mode !== 'descent') {
+      say('Usage: /dev runaway, while in a descent.');
+      return true;
+    }
+    run.runawaySpent = undefined;
+    run.runawayForced = true;
+    return true;
+  }
+  const m = /^\/dev\s+pact(?:\s+(\w+))?(?:\s+(\d+))?\s*$/i.exec(raw);
+  if (!m) return false;
+  const asked = (m[1] ?? '').toLowerCase();
+  const id = asked.startsWith('vot_') ? asked : `vot_${asked}`;
+  if (!run?.boons[pid] || !DELVE_VOTIVES[id]) {
+    say('Usage: /dev pact <id> [copies], while in a descent. Example: /dev pact wickstorm 3');
+    return true;
+  }
+  const copies = Math.max(1, Math.min(20, Number(m[2] ?? 1)));
+  for (let i = 0; i < copies; i++) grantPact(ctx, id, pid);
   return true;
 }

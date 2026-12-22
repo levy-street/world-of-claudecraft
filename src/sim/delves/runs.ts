@@ -107,6 +107,7 @@ import {
   onDelveFloorCleared,
   onDelveFloorEntered,
   openDelveShrine,
+  openPerilousPassage,
   planNextEndlessFloor,
   releaseDelveBoons,
   settleDescentForPlayer,
@@ -156,6 +157,8 @@ import {
   delveModuleZOffset,
   isDelveDoorClampKind,
 } from './geometry';
+import { perilAhead, perilOf } from './perilous_path';
+import { dropRunaway, tickRunaway } from './runaway';
 
 const DELVE_INTERACT_RANGE = 6;
 const DELVE_BAD_AIR_INTERVAL = 8;
@@ -167,6 +170,8 @@ const DELVE_BLACKWATER_PCT_NORMAL = 0.04;
 const DELVE_BLACKWATER_PCT_HEROIC = 0.08;
 const DELVE_RAISE_DEAD_CHANNEL = 5;
 const DELVE_EXIT_PORTAL_RADIUS = 3.5;
+/** The perilous passage's place: yards beside the way down, and in from the end wall. */
+const PERILOUS_DOOR_OFFSET = { x: 6, z: 8 };
 export const DELVE_MODULE_NAMES: Record<string, string> = {
   reliquary_sunken_ossuary: 'The Sunken Ossuary',
   reliquary_bell_niche: 'The Bell Niche',
@@ -790,6 +795,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     ctx.dropEntity(id);
   }
   run.mobIds = [];
+  dropRunaway(ctx, run);
   for (const id of run.objectIds) {
     if (ctx.entities.has(id)) ctx.dropEntity(id);
   }
@@ -892,7 +898,13 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     // elites (seeded per floor, so every client and a replay agree).
     const swaps = descentEliteSwaps(run, floor, spawnSet.spawns.length);
     spawnSet.spawns.forEach((spawn, i) => {
-      spawnMob(swaps.find((s) => s.index === i)?.mobId ?? spawn.mobId, spawn.x, spawn.z);
+      const elite = swaps.find((s) => s.index === i)?.mobId;
+      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z);
+      // A Swarm (perilous_path.ts): every ordinary enemy brings a second, a step away
+      // toward the room's centre aisle.
+      if (!elite && perilOf(floor)?.doubled) {
+        spawnMob(spawn.mobId, spawn.x + (spawn.x > 0 ? -1.6 : 1.6), spawn.z - 1.2);
+      }
     });
   }
   // A descent's rooms are plain fights: no plates, valves, doors, walls or graves
@@ -901,6 +913,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   if (!quiet && !isDescentRun(run)) spawnDelveInteractables(ctx, run, mod, zBase);
   const isFinale = isDelveFinaleFloor(run);
   if (!isFinale) spawnDelveModuleExit(ctx, run, mod, zBase);
+  if (!isFinale && perilAhead(run)) spawnPerilousPassage(ctx, run, mod, zBase);
   else if (run.delveId === 'drowned_litany') initDrownedLitanyBossState(run);
   emitDelveModuleEnter(ctx, run, mod);
   if (run.companion) {
@@ -934,8 +947,8 @@ export function descentEliteSwap(
   return { index, mobId: pool[rng.int(0, pool.length - 1)] };
 }
 
-/** Every elite a plain fight stages: the usual swap, then a Weekly twist's extra ones on
- *  the spawns after it. */
+/** Every elite a plain fight stages: the usual swap, then a Weekly twist's and a peril's
+ *  extra ones on the spawns after it. */
 export function descentEliteSwaps(
   run: DelveRun,
   floor: DelveFloorPlan | null,
@@ -943,7 +956,10 @@ export function descentEliteSwaps(
 ): { index: number; mobId: string }[] {
   const first = descentEliteSwap(run, floor, spawnCount);
   if (!first) return [];
-  const want = Math.min(spawnCount, weeklyTwist(run.twist)?.elitesPerFight ?? 1);
+  const want = Math.min(
+    spawnCount,
+    (weeklyTwist(run.twist)?.elitesPerFight ?? 1) + (perilOf(floor)?.extraElites ?? 0),
+  );
   return Array.from({ length: want }, (_, i) => ({
     index: (first.index + i) % spawnCount,
     mobId: first.mobId,
@@ -962,6 +978,9 @@ export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
     if (meta && meta.delveBoons === b) releaseDelveBoons(ctx, meta);
   }
   ctx.abandonLockpick(run);
+  dropRunaway(ctx, run);
+  run.runawaySpent = undefined;
+  run.runawayForced = undefined;
   if (run.companion) ctx.despawnDelveCompanion(run);
   for (const id of run.mobIds) {
     if (!ctx.entities.has(id)) continue;
@@ -1416,6 +1435,7 @@ export function createDelveObject(ctx: SimContext, run: DelveRun, kind: string, 
     rite_shrine_skull: 'Skull Shrine',
     surface_exit: 'Ascend to the Surface',
     descent_shrine: 'Wayside Shrine',
+    perilous_door: 'Perilous Passage',
   };
   const maxHp = kind === 'destructible_wall' ? 80 : 1;
   const obj = createGroundObject(ctx.nextId++, '', names[kind] ?? kind, pos);
@@ -1448,6 +1468,18 @@ export function tickDelveRun(ctx: SimContext, run: DelveRun): void {
   tickDelveRestlessGraves(ctx, run);
   tickDrownedLitanyBoss(ctx, run);
   tickDrownedLitanyRite(ctx, run);
+  if (run.mode === 'descent') tickRunaway(ctx, run, () => delveRoomSpots(run));
+}
+
+/** The current room's spawn points, in world coordinates. */
+function delveRoomSpots(run: DelveRun): { x: number; z: number }[] {
+  const mod = DELVE_MODULES[run.modules[run.moduleIndex]];
+  const set = mod ? pickDelveSpawnSet(mod, run.seed, run.floorIndex) : null;
+  const zBase = delveModuleZOffset(run);
+  return (set?.spawns ?? []).map((s) => ({
+    x: run.origin.x + s.x,
+    z: run.origin.z + zBase + s.z,
+  }));
 }
 
 export function emitDelveModuleEnter(ctx: SimContext, run: DelveRun, mod: DelveModuleDef): void {
@@ -1499,6 +1531,21 @@ export function spawnDelveModuleExit(
   const obj = createDelveObject(ctx, run, 'module_exit', pos);
   run.objectState[obj.id].open = false;
   obj.name = 'Sealed Passage';
+}
+
+/** The perilous passage (perilous_path.ts): beside the way down, on the rest floor after
+ *  a boss. Touching it asks first; only a yes moves the party. */
+function spawnPerilousPassage(
+  ctx: SimContext,
+  run: DelveRun,
+  mod: DelveModuleDef,
+  zBase: number,
+): void {
+  const layout = DELVE_MODULE_LAYOUTS[mod.layout as DelveModuleId];
+  if (!layout) return;
+  const { x, z } = PERILOUS_DOOR_OFFSET;
+  const pos = ctx.groundPos(run.origin.x + x, run.origin.z + zBase + layout.zMax - z);
+  createDelveObject(ctx, run, 'perilous_door', pos);
 }
 
 export function findDelveExitPortal(ctx: SimContext, run: DelveRun): Entity | null {
@@ -1607,6 +1654,11 @@ export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
 export function tickDelveModuleExit(ctx: SimContext, run: DelveRun): void {
   if (!run.exitPortalOpen) {
     tryOpenDelveExitPortal(ctx, run);
+    return;
+  }
+  // Someone took the perilous passage: the party goes down it now.
+  if (run.partyKey && run.floors[run.floorIndex + 1]?.peril) {
+    advanceDelveModule(ctx, run);
     return;
   }
   const portal = findDelveExitPortal(ctx, run);
@@ -1948,6 +2000,9 @@ export function delveInteract(ctx: SimContext, objectId: number, pid?: number): 
   }
   if (state.kind === 'descent_shrine') {
     return openDelveShrine(ctx, run, r.meta.entityId);
+  }
+  if (state.kind === 'perilous_door') {
+    return openPerilousPassage(ctx, run, r.meta.entityId);
   }
   if (state.kind === 'bell_rope') {
     // Deliberate pull, the one litany puzzle that is an F-interact rather than

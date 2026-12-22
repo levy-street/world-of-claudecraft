@@ -10475,6 +10475,15 @@
     body.mobile-touch #delve-votives .fa-cat {
       font-size: 9px;
     }
+    body.mobile-touch #delve-votives .dv-synergy {
+      padding: 4px 6px;
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+    /* The evolution is the news: the copy's own stats wait for the tracker. */
+    body.mobile-touch #delve-votives .dv-evolves .dv-synergy > :not(:first-child) {
+      display: none;
+    }
   }
 
   /* #ui is zoomed by --ui-scale, so fixed viewport offsets must be converted

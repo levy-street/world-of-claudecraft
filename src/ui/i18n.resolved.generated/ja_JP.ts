@@ -2433,6 +2433,88 @@ export const ja_JP: EnTranslations = {
       "weeklyEmpty": "今週の記録はまだない。最初の一人になろう。",
       "weeklyResult": "第{depth}階層（{time}）"
     },
+    "descentPeaks": {
+      "evolution": {
+        "vot_wickstorm": {
+          "name": "嵐の目",
+          "desc": "嵐があなたに付き従う。戦闘中2秒ごとに、12ヤード以内の敵最大3体に雷が落ち、それぞれに前回の落雷以降に与えたダメージの15%を与える。"
+        },
+        "vot_wildfire_wax": {
+          "name": "解き放たれた野火",
+          "desc": "継続ダメージ効果が広がるとき、炎は届いた敵すべての上で爆ぜ、倒れた敵の最大体力の10%のダメージを与える。"
+        },
+        "vot_echo_flame": {
+          "name": "果てなき残響",
+          "desc": "残響のダメージが50%ではなく75%になる。"
+        },
+        "vot_crown_of_cinders": {
+          "name": "焚王の冠",
+          "desc": "精鋭かボスを倒すと身が燃え上がり、20秒間与えるダメージが40%増加する。"
+        },
+        "vot_blazing_path": {
+          "name": "焦土",
+          "desc": "あなたの炎は8ヤード先まで届き、燃焼ダメージが2倍になる。"
+        },
+        "vot_snake_eyes": {
+          "name": "いかさまダイス",
+          "desc": "契約の提示のうち1枚は必ず所持中の契約になり、進化に近いものが優先される。"
+        },
+        "vot_charmed_wax": {
+          "name": "黄金の心",
+          "desc": "幸運1につき、クリティカルが通常ヒットの2%分の追加ダメージを与える。"
+        },
+        "vot_renewing_bulwark": {
+          "name": "砕撃の防壁",
+          "desc": "戦闘中に盾が戻るたび、8ヤード以内のすべての敵に盾の値の2倍のダメージを与える。"
+        },
+        "vot_mending_breath": {
+          "name": "刈り手の息吹",
+          "desc": "敵を倒すたび、進行中のクールダウンが3秒短縮される。"
+        }
+      },
+      "peril": {
+        "bloodlust": {
+          "name": "血の渇望",
+          "desc": "敵の与えるダメージが60%増加する。"
+        },
+        "colossus": {
+          "name": "巨像",
+          "desc": "敵の体力が80%、与えるダメージが25%増加する。"
+        },
+        "vanguard": {
+          "name": "先鋒",
+          "desc": "さらに2体の敵が精鋭になる。"
+        },
+        "swarm": {
+          "name": "大群",
+          "desc": "通常の敵の数が2倍になる。"
+        }
+      },
+      "evolveKicker": "契約が進化した",
+      "evolveNow": "{name}に進化する：{effect}",
+      "evolveProgress": "{name}まで {total}枚中{count}枚目",
+      "evolvesTip": "{count}枚で{name}に進化する：{effect}",
+      "evolvedTip": "{pact}から進化した：{effect}",
+      "evolvedSelf": "{pact}が{name}に進化した。{effect}",
+      "evolvedAlly": "{player}の{pact}が{name}に進化した。",
+      "pathTitle": "危険な通路",
+      "pathSub": "より厳しい階層と、より良い契約。パーティー全員で進む。",
+      "pathChip": "危険",
+      "pathSafe": "安全な道",
+      "pathSafeDesc": "次の階層はそのまま。",
+      "pathSafeChip": "危険なし",
+      "pathReward": "この階層の契約の提示には、S級の契約と所持中の契約が1枚ずつ必ず含まれる。",
+      "pathSelf": "危険な通路を選んだ：{name}。{effect}",
+      "pathAlly": "{player}がパーティーを危険な通路へ導く：{name}。",
+      "perilLine": "危険な階層：{name}",
+      "perilAheadLine": "危険な通路がある：{name}",
+      "runawayBanner": "{name}を捕まえろ！",
+      "runawaySighted": "{name}が飛び出した！{seconds}秒以内に倒せば契約がもう1つ手に入る。",
+      "runawayCaught": "捕まえた！契約がもう1つ手に入る。",
+      "runawayEscaped": "逃げられた。",
+      "bossFalls": "{name}、倒れる",
+      "bossHit": "最大ダメージ"
+    },
     "descentEnd": {
       "fallen": "深淵に呑まれた",
       "cleared": "降下達成",

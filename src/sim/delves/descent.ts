@@ -19,6 +19,7 @@ import {
   ENDLESS_MILESTONES,
   STANDARD_DELVE_CANDLES,
 } from '../content/delves/escalation';
+import { PERIL_REWARD } from '../content/delves/perilous_paths';
 import {
   DELVE_OMENS,
   DELVE_RESONANCES,
@@ -70,6 +71,15 @@ import {
 } from './descent_mob';
 import { canSaveDescent } from './descent_save';
 import { delveActiveAffixCount, delveDepthAt, descentFloorBoss } from './floor_plan';
+import { activeEvolutions } from './pact_evolutions';
+import {
+  isPathOffer,
+  PATH_SAFE,
+  pathChoiceId,
+  perilAhead,
+  perilOf,
+  perilOfChoice,
+} from './perilous_path';
 import {
   bestTier,
   boonsTouchMods,
@@ -331,6 +341,7 @@ export function queueVotiveOffer(
   forceTier?: DelveVotiveTier,
   guaranteedS = 0,
   spread = false,
+  pieces = 0,
 ): void {
   const meta = ctx.players.get(pid);
   const b = run.boons[pid];
@@ -344,6 +355,7 @@ export function queueVotiveOffer(
     forceTier,
     guaranteedS,
     spread,
+    pieces,
   );
   if (offer.choices.length === 0) return;
   b.offers.push(offer);
@@ -378,6 +390,8 @@ function drawInput(
     jackpot: Math.round(sp.jackpot ?? 0),
     wheel: Math.round(sp.wheel ?? 0),
     forceTier,
+    // Loaded Dice; an offer of one fixed tier has no room for it.
+    pieces: forceTier ? 0 : Math.round(sp.pieceCards ?? 0),
     endless: (votiveRuntime(b).endlessFloor ?? 0) > 0,
     // A banned Votive never comes back this run.
     exclude: b.banned ?? [],
@@ -394,9 +408,15 @@ function drawOffer(
   forceTier?: DelveVotiveTier,
   guaranteedS = 0,
   spread = false,
+  pieces = 0,
 ): DelveVotiveOffer {
   const input = drawInput(run, pid, meta, b, forceTier);
-  const choices = drawVotiveChoices({ ...input, guaranteedS, spread });
+  const choices = drawVotiveChoices({
+    ...input,
+    guaranteedS,
+    spread,
+    pieces: Math.max(input.pieces ?? 0, pieces),
+  });
   b.draws += 1;
   // Loaded Wick: the small offer is spent once it is drawn.
   if ((b.smallOffers ?? 0) > 0 && !forceTier) b.smallOffers = (b.smallOffers ?? 0) - 1;
@@ -406,6 +426,7 @@ function drawOffer(
     choices,
     ...(guaranteedS > 0 ? { guaranteedS } : {}),
     ...(spread ? { spread } : {}),
+    ...(pieces > 0 ? { pieces } : {}),
   };
 }
 
@@ -448,6 +469,12 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
   takePact(ctx, s, votiveId);
 }
 
+/** Hand a player one Pact outside any offer (the /dev pact command). */
+export function grantPact(ctx: SimContext, votiveId: string, pid: number): void {
+  const s = boonsFor(ctx, pid);
+  if (s && DELVE_VOTIVES[votiveId]) takePact(ctx, s, votiveId);
+}
+
 interface PactTaker {
   run: VotiveHost;
   members: number[];
@@ -460,6 +487,7 @@ interface PactTaker {
 function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
   const { run, b, meta, members } = taker;
   const combosBefore = activeCombos(b.votives).map((c) => c.id);
+  const evolvedBefore = activeEvolutions(b.votives).map((e) => e.pact);
   if (codexTaken(meta, votiveId)) b.found = (b.found ?? 0) + 1;
   b.votives.push(votiveId);
   const picked = DELVE_VOTIVES[votiveId].special ?? {};
@@ -494,6 +522,7 @@ function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
     deedsMod.onDescentResonanceForDeeds(ctx, meta);
   }
   const combos = activeCombos(b.votives).filter((c) => !combosBefore.includes(c.id));
+  const evolved = activeEvolutions(b.votives).filter((e) => !evolvedBefore.includes(e.pact));
   b.special = sumBoonSpecial(b);
   for (const combo of combos) grantCandles(run, meta.entityId, combo.special.candles ?? 0);
   syncCandleMirror(run, meta.entityId);
@@ -515,6 +544,9 @@ function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
         playerId: meta.entityId,
         pid: member,
       });
+    }
+    for (const { pact } of evolved) {
+      ctx.emit({ type: 'descentEvolved', pactId: pact, playerId: meta.entityId, pid: member });
     }
   }
 }
@@ -543,6 +575,7 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     exclude: [...held.choices, ...(b.banned ?? [])],
     guaranteedS: held.guaranteedS ?? 0,
     spread: held.spread,
+    ...(held.pieces ? { pieces: held.pieces } : {}),
   });
   b.draws += 1;
   const choices = fresh.length > 0 ? fresh : held.choices;
@@ -588,6 +621,7 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
   const fresh = drawVotiveChoices({
     ...drawInput(run, meta.entityId, meta, b),
     cards: 1,
+    pieces: 0,
     exclude: [...offer.choices, ...banned],
     guaranteedS: sLeft < (offer.guaranteedS ?? 0) ? 1 : 0,
     spread: offer.spread,
@@ -683,6 +717,7 @@ export function openDelveShrine(ctx: SimContext, run: DelveRun, pid: number): bo
     ctx.error(pid, 'The altar stays dark for you. Finish a descent to earn First Light.');
     return false;
   }
+  if (isPathOffer(b.shrine)) b.shrine = null;
   b.shrine ??= altar
     ? drawAltarChoices(run, pid, meta, b)
     : drawShrineChoices(
@@ -694,6 +729,37 @@ export function openDelveShrine(ctx: SimContext, run: DelveRun, pid: number): bo
   b.rev += 1;
   ctx.emit({ type: 'delveShrineOffer', choices: [...b.shrine], pid });
   return true;
+}
+
+/** A player touches the perilous passage: offer its rule beside the safe way. */
+export function openPerilousPassage(ctx: SimContext, run: DelveRun, pid: number): boolean {
+  const b = run.boons[pid];
+  const peril = perilAhead(run);
+  if (!b || !peril) return false;
+  b.shrine = [PATH_SAFE, pathChoiceId(peril.id)];
+  b.rev += 1;
+  ctx.emit({ type: 'delveShrineOffer', choices: [...b.shrine], pid });
+  return true;
+}
+
+/** Take the perilous passage: the whole party goes down it, as with the passage beside
+ *  it (runs.ts tickDelveModuleExit moves them). The safe way only closes the offer. */
+function choosePath(ctx: SimContext, s: PactTaker, choiceId: string): void {
+  const { b, meta, members } = s;
+  const pid = meta.entityId;
+  if (!b.shrine?.includes(choiceId)) {
+    ctx.error(pid, 'That is not on offer at the shrine.');
+    return;
+  }
+  b.shrine = null;
+  b.rev += 1;
+  const run = ctx.delveRunForPlayer(pid);
+  const peril = perilOfChoice(choiceId);
+  if (!run || !peril || perilAhead(run)?.id !== peril.id) return;
+  run.floors[run.floorIndex + 1].peril = peril.id;
+  for (const member of members) {
+    ctx.emit({ type: 'delveShrineChosen', choiceId, playerId: pid, pid: member });
+  }
 }
 
 const ALTAR_PACT_SALT = 0x2c0ffee5;
@@ -711,6 +777,7 @@ function drawAltarChoices(
     ...drawInput(run, pid, meta, b, 's'),
     seed: votiveDrawSeed((run.seed ^ ALTAR_PACT_SALT) >>> 0, slot, run.floorIndex),
     cards: CURSED_ALTAR.bargains,
+    pieces: 0,
     jackpot: 0,
     wheel: 0,
   }).filter((id) => DELVE_VOTIVES[id].tier === 's');
@@ -737,6 +804,10 @@ export function delveShrineChoose(ctx: SimContext, choiceId: string, pid?: numbe
   const s = boonsFor(ctx, pid);
   if (!s) return;
   const { run, b, meta, e, members } = s;
+  if (isPathOffer(b.shrine)) {
+    choosePath(ctx, s, choiceId);
+    return;
+  }
   if (!b.shrine || b.shrineUsed) {
     ctx.error(meta.entityId, 'The shrine has nothing to offer you.');
     return;
@@ -887,10 +958,14 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       eliteMarks,
       pid,
     });
-    // A boss floor's offer always holds VOTIVE_RARITY.bossSCards S cards.
+    // A boss floor's offer always holds VOTIVE_RARITY.bossSCards S cards; a perilous
+    // floor's holds PERIL_REWARD.
     if (fight) {
-      const sCards = floor.kind === 'boss' ? VOTIVE_RARITY.bossSCards : 0;
-      queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, sCards);
+      const peril = !!perilOf(floor);
+      const sCards =
+        floor.kind === 'boss' ? VOTIVE_RARITY.bossSCards : peril ? PERIL_REWARD.sCards : 0;
+      const pieces = peril ? PERIL_REWARD.pieces : 0;
+      queueVotiveOffer(ctx, run, pid, run.floorIndex, undefined, sCards, false, pieces);
     }
     // Endless: the last floor completed goes to the delve and tier's Endless board.
     if (floor.endless && run.endless && run.twist) {
@@ -987,6 +1062,7 @@ export function onDelveFloorEntered(ctx: SimContext, run: DelveRun): void {
       floorCount: run.floors.length,
       floorKind: floor.kind,
       ...(altar ? { cursed: true as const } : {}),
+      ...(floor.peril ? { peril: floor.peril } : {}),
       pid,
     });
   }
@@ -1104,6 +1180,8 @@ export type DescentWire = Pick<
   | 'floorIndex'
   | 'floorCount'
   | 'floorKinds'
+  | 'peril'
+  | 'perilAhead'
   | 'endlessFloor'
   | 'pressure'
   | 'levelBonus'
@@ -1144,6 +1222,8 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     floorIndex: run.floorIndex,
     floorCount: run.floors.length,
     floorKinds: run.floors.map((f) => f.kind),
+    peril: perilOf(floor)?.id ?? null,
+    perilAhead: perilAhead(run)?.id ?? null,
     endlessFloor: floor?.endless ?? null,
     pressure: floor?.endless ? abyssalPressureStacks(floor.endless) : 0,
     // A descent holds enemies at the opener's level and turns its level steps
@@ -1176,7 +1256,8 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
     rerolls: b?.rerolls ?? 0,
     bans: delveBansLeft(b),
     shrine: b?.shrine ? [...b.shrine] : null,
-    shrineUsed: b?.shrineUsed ?? false,
+    // The passage's choice shows even after the altar beside it was used.
+    shrineUsed: !isPathOffer(b?.shrine) && (b?.shrineUsed ?? false),
     eliteMarks: run.eliteMarks[pid] ?? 0,
     luck: b ? descentLuck(b) : 1,
     luckFloors: b ? votiveRuntime(b).floorsCleared : 0,

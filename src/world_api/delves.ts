@@ -54,6 +54,10 @@ export interface DelveRunInfo {
   /** Endless: the endless floor the party is on (1 = the first past the descent's
    * own floors), null on the descent itself. The tracker hides the map then. */
   endlessFloor?: number | null;
+  /** The perilous rule on the current floor (delves/perilous_path.ts), or null. */
+  peril?: string | null;
+  /** The rule behind the perilous passage standing on this floor, or null. */
+  perilAhead?: string | null;
   /** Abyssal Pressure stacks on the current Endless floor (0 off Endless). */
   pressure?: number;
   /** The current floor's enemy level bonus and health/damage scale (0.06 = +6%). */

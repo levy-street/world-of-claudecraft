@@ -12,6 +12,17 @@ import type { GlobalModEffect, Role, StatModEffect } from '../talents';
  * code (descent.ts) and the Votive effects (delves/votive_effects.ts). Every
  * key is one copy's amount. */
 export interface DelveVotiveSpecial {
+  // Pact Evolutions (pact_evolutions.ts): counted once, not per copy.
+  ablazePct?: number;
+  bulwarkPulse?: number;
+  critDmgPerLuck?: number;
+  echoPower?: number;
+  killCdrSec?: number;
+  pieceCards?: number;
+  spreadBurstPct?: number;
+  stormShare?: number;
+  trailPower?: number;
+  trailReach?: number;
   aoeCut?: number;
   bracing?: number;
   bulwarkPct?: number;

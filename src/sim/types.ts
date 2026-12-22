@@ -10562,6 +10562,8 @@ export type SimEvent = { pid?: number } & (
       floorKind: DelveFloorKind;
       /** A rest floor that also holds a Cursed Altar. */
       cursed?: true;
+      /** The perilous rule on this floor, when the party chose one. */
+      peril?: string;
     }
   | { type: 'delveVotiveOffer'; floorIndex: number; tier: DelveVotiveTier }
   | { type: 'delveVotiveChosen'; votiveId: string; playerId: number }
@@ -10574,6 +10576,10 @@ export type SimEvent = { pid?: number } & (
   | { type: 'delveSettled'; marks: number }
   // Two Pacts woke a named combo (`first`: new to this character's Codex).
   | { type: 'descentCombo'; comboId: string; first: boolean; playerId: number }
+  // A Pact reached its third copy and evolved (delves/pact_evolutions.ts).
+  | { type: 'descentEvolved'; pactId: string; playerId: number }
+  // The Runaway broke cover, was caught, or got away (delves/runaway.ts).
+  | { type: 'descentRunaway'; phase: 'sighted' | 'caught' | 'escaped'; seconds?: number }
   // A descent is over for this player: everything the end-of-run screen shows.
   | {
       type: 'descentEnded';
@@ -13787,6 +13793,8 @@ export interface DelveFloorPlan {
   endless?: number;
   /** A rest floor that also holds a Cursed Altar (delves/descent_extras.ts). */
   cursed?: boolean;
+  /** The harsher rule the party chose for this floor (delves/perilous_path.ts). */
+  peril?: string;
 }
 
 /** The four Vows a Votive belongs to; every three of one Vow wake a Resonance stack. */
@@ -13860,6 +13868,11 @@ export interface DelveVotiveRuntime {
   flickerTravel?: number;
   /** Tidewax: abilities cost no mana until this sim time. */
   freeCastUntil?: number;
+  /** Eye of the Storm: damage dealt since its last strike, and when it strikes next. */
+  stormBank?: number;
+  stormStrikeAt?: number;
+  /** Crown of the Pyre King: ablaze until this sim time. */
+  ablazeUntil?: number;
 }
 
 /** One queued pick-one-of-three Votive offer. */
@@ -13873,6 +13886,9 @@ export interface DelveVotiveOffer {
   /** A rest floor's offer: one card per Vow, least held first, the last from
    * the leading Vow (kept through a Rekindle or a ban). */
   spread?: boolean;
+  /** Cards that are a held Pact close to evolving (a perilous floor's), kept through
+   * a Rekindle. Absent: none. */
+  pieces?: number;
 }
 
 /** A player's run-scoped roguelike state. Lives on `DelveRun.boons[pid]`; the
@@ -13973,6 +13989,18 @@ export interface DelveCompanionState {
 }
 
 export interface DelveRun {
+  /** The Runaway on the loose (delves/runaway.ts), the floor index whose chance of one
+   * is used up, and a dev command's order for one now. In-memory only. */
+  runaway?: {
+    id: number;
+    escapeAt: number;
+    points: { x: number; z: number }[];
+    goal: number;
+    repickIn: number;
+    glintAt: number;
+  };
+  runawaySpent?: number;
+  runawayForced?: boolean;
   /** Rest floors already paid, as "floorIndex:pid" (descent.ts grantRestFloorRewards). */
   restPaid?: string[];
   delveId: string;

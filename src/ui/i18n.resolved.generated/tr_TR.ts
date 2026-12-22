@@ -2433,6 +2433,88 @@ export const tr_TR: EnTranslations = {
       "weeklyEmpty": "No runs yet this week. Be the first.",
       "weeklyResult": "Floor {depth} in {time}"
     },
+    "descentPeaks": {
+      "evolution": {
+        "vot_wickstorm": {
+          "name": "Eye of the Storm",
+          "desc": "A storm follows you. Every 2 sec in combat, lightning strikes up to 3 enemies within 12 yards, each for 15% of the damage you dealt since the last strike."
+        },
+        "vot_wildfire_wax": {
+          "name": "Wildfire Unbound",
+          "desc": "When your damage over time effects spread, the fire also bursts for 10% of the dead enemy's maximum health on every enemy it reaches."
+        },
+        "vot_echo_flame": {
+          "name": "Endless Echo",
+          "desc": "Each echo strikes for 75% of the damage instead of 50%."
+        },
+        "vot_crown_of_cinders": {
+          "name": "Crown of the Pyre King",
+          "desc": "Killing an elite or a boss sets you ablaze: deal 40% more damage for 20 sec."
+        },
+        "vot_blazing_path": {
+          "name": "Scorched Earth",
+          "desc": "Your fire reaches 8 yards and burns twice as hard."
+        },
+        "vot_snake_eyes": {
+          "name": "Loaded Dice",
+          "desc": "One card in every Pact offer is a Pact you already hold, one close to evolving first."
+        },
+        "vot_charmed_wax": {
+          "name": "Heart of Gold",
+          "desc": "Your critical strikes deal an extra 2% of a normal hit for every point of Luck you have."
+        },
+        "vot_renewing_bulwark": {
+          "name": "Breaking Bulwark",
+          "desc": "Each time your shield returns in combat, it strikes every enemy within 8 yards for twice its size."
+        },
+        "vot_mending_breath": {
+          "name": "Reaper's Breath",
+          "desc": "Each enemy you kill also cuts your active cooldowns by 3 sec."
+        }
+      },
+      "peril": {
+        "bloodlust": {
+          "name": "Bloodlust",
+          "desc": "Enemies deal 60% more damage."
+        },
+        "colossus": {
+          "name": "Colossus",
+          "desc": "Enemies have 80% more health and deal 25% more damage."
+        },
+        "vanguard": {
+          "name": "Vanguard",
+          "desc": "Two more of the enemies are elites."
+        },
+        "swarm": {
+          "name": "Swarm",
+          "desc": "Twice as many ordinary enemies."
+        }
+      },
+      "evolveKicker": "Pact Evolved",
+      "evolveNow": "Evolves into {name}: {effect}",
+      "evolveProgress": "Copy {count} of {total} toward {name}",
+      "evolvesTip": "At {count} copies it evolves into {name}: {effect}",
+      "evolvedTip": "Evolved from {pact}: {effect}",
+      "evolvedSelf": "{pact} evolves into {name}. {effect}",
+      "evolvedAlly": "{player} evolved {pact} into {name}.",
+      "pathTitle": "Perilous Passage",
+      "pathSub": "A harder floor for a better Pact offer. The whole party goes.",
+      "pathChip": "Perilous",
+      "pathSafe": "The Safe Way",
+      "pathSafeDesc": "Leave the next floor as it is.",
+      "pathSafeChip": "No risk",
+      "pathReward": "Its Pact offer holds an S Pact and a copy of a Pact you hold.",
+      "pathSelf": "You take the perilous passage: {name}. {effect}",
+      "pathAlly": "{player} leads the party down the perilous passage: {name}.",
+      "perilLine": "Perilous floor: {name}",
+      "perilAheadLine": "Perilous passage here: {name}",
+      "runawayBanner": "Catch the {name}!",
+      "runawaySighted": "{name} breaks cover! Kill it within {seconds} sec for another Pact.",
+      "runawayCaught": "Caught! You earn another Pact.",
+      "runawayEscaped": "It got away.",
+      "bossFalls": "{name} falls",
+      "bossHit": "Your biggest hit"
+    },
     "descentEnd": {
       "fallen": "The Depths Claim You",
       "cleared": "Descent Cleared",

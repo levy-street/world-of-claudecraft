@@ -107,6 +107,8 @@ export class DelveTrackerController {
       world.delveMarks,
       run.floorIndex,
       run.floorKinds,
+      run.peril,
+      run.perilAhead,
       run.candles,
       run.party,
       run.votives,
@@ -230,7 +232,7 @@ export class DelveTrackerController {
       d.votives
         .map((v, i) =>
           chip(
-            `cat-${VOW_CATEGORY[v.vow]}`,
+            `cat-${VOW_CATEGORY[v.vow]}${v.evolved ? ' dt-evolved' : ''}`,
             v.name,
             v.description,
             i,
@@ -259,6 +261,9 @@ export class DelveTrackerController {
         : '') +
       (d.pressureLine
         ? `<div class="dt-obj ui-meta dt-pressure" tabindex="0">- ${esc(d.pressureLine)}</div>`
+        : '') +
+      (d.peril
+        ? `<div class="dt-obj ui-meta dt-peril" tabindex="0">- ${esc(d.peril.line)}</div>`
         : '') +
       line(d.nextLine) +
       line(d.depthLine) +
@@ -309,6 +314,9 @@ export class DelveTrackerController {
         boon,
         () =>
           tip(entry.name, entry.description) +
+          (kind === 'votive' && d.votives[at]?.evolution
+            ? `<div class="tt-evolution">${esc(d.votives[at].evolution ?? '')}</div>`
+            : '') +
           (held && held.live.length > 0
             ? `<div class="tt-green">${esc(held.liveHeader)}</div>` +
               held.live.map((text) => `<div class="tt-green">- ${esc(text)}</div>`).join('')
@@ -324,7 +332,10 @@ export class DelveTrackerController {
     element.querySelectorAll<HTMLElement>('.dt-candles').forEach((candles) => {
       this.deps.attachTooltip(candles, () => tip(d.candlesLine, t('delveUi.descent.candlesTip')));
     });
-    const { twist } = d;
+    const { twist, peril } = d;
+    element.querySelectorAll<HTMLElement>('.dt-peril').forEach((line) => {
+      if (peril) this.deps.attachTooltip(line, () => tip(peril.name, peril.desc));
+    });
     element.querySelectorAll<HTMLElement>('.dt-twist').forEach((line) => {
       if (twist) this.deps.attachTooltip(line, () => tip(twist.name, twist.desc));
     });
