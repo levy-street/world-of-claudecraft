@@ -3,6 +3,7 @@
 // Endless rewards that stop at the level cap. Drives a real offline Sim in both delves.
 
 import { describe, expect, it } from 'vitest';
+import { DELVE_VOTIVES } from '../src/sim/content/delves/votives';
 import { RIFT_BOSS_IDS } from '../src/sim/content/rift/mobs';
 import { BUILTIN_WORLD, DELVES, ITEMS, MOBS } from '../src/sim/data';
 import { DESCENT_PLAIN_BAGS } from '../src/sim/delves/descent_bags';
@@ -19,6 +20,7 @@ import {
   endlessPayShare,
 } from '../src/sim/delves/descent_levels';
 import { descentEnemyLevel, stageDescentMob } from '../src/sim/delves/descent_mob';
+import { votiveEligible } from '../src/sim/delves/votive_core';
 import { createMob } from '../src/sim/entity';
 import { updateBossMechanics } from '../src/sim/mob/boss_mechanics';
 import { Sim } from '../src/sim/sim';
@@ -319,6 +321,18 @@ describe('Endless pays the leveling only', () => {
       expect(run.eliteMarks[sim.playerId], kind).toBe(1);
     }
     expect(descentTrackerView(sim.delveRun!, () => '').eliteMarksLine).toBeNull();
+  });
+
+  it('never offers a Pact that only pays Marks', () => {
+    const offered = (endless: boolean) =>
+      ['vot_gilded_wick', 'vot_lamplighters_purse', 'vot_golden_censer', 'vot_golden_hour'].filter(
+        (id) => {
+          expect(DELVE_VOTIVES[id], id).toBeDefined();
+          return votiveEligible(id, 'mage', null, [], [], endless);
+        },
+      );
+    expect(offered(false).length).toBe(4);
+    expect(offered(true)).toEqual([]);
   });
 
   it('pays a level 20 nothing, on the board', () => {

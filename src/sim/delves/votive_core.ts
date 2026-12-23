@@ -260,6 +260,11 @@ export const VOTIVE_REPEAT_WEIGHT = 0.5;
 /** Draw weight of a started Pact that needs one, or two, more copies to evolve. */
 export const VOTIVE_EVOLVE_WEIGHTS: Readonly<Record<number, number>> = { 1: 3, 2: 2 };
 
+/** A Pact paid in Marks at the finish or by an elite floor: nothing past the finish. */
+function paysMarksOnly(def: (typeof DELVE_VOTIVES)[string]): boolean {
+  return !!(def.special?.finishMarks || def.special?.eliteMarksBonus);
+}
+
 /** True when the player may be offered this Votive at all (class, role, rung). */
 export function votiveEligible(
   id: string,
@@ -275,6 +280,7 @@ export function votiveEligible(
   if (def.roles && (!role || !def.roles.includes(role))) return false;
   if (def.requires && !unlocks.includes(def.requires)) return false;
   if (def.endlessOnly && !endless) return false;
+  if (endless && paysMarksOnly(def)) return false;
   if (def.excludedBy && owned.includes(def.excludedBy)) return false;
   return true;
 }
