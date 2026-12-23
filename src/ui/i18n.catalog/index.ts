@@ -1909,7 +1909,7 @@ export const en = {
         windWard: 'Being hit shakes off slows and roots, once every {v} sec',
       },
       luckTip:
-        'Every Pact card rolls its tier from your Luck, so more Luck means more A and S cards. Floors you clear help too. Luck also makes gear drop more often and more often blue, and some Pacts grow with it. You start each descent at 1 and can reach 20 at most. Each card now: {odds}.',
+        'Every Pact card rolls its tier from your Luck, so more Luck means more A and S cards, S up to 15% a card. Floors you clear help too. Luck also makes gear drop more often and more often blue, and some Pacts grow with it. You start each descent at 1 and can reach 40 at most. Each card now: {odds}.',
       oddsEntry: '{tier} {pct}',
       pickPending: '{count} more offers waiting',
       rekindle: 'Rekindle',

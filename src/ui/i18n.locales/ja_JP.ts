@@ -26079,7 +26079,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'delveUi.descent.title': '降下',
   'delveUi.descent.unlock.candlewatch.name': '灯火の夜番',
   'delveUi.descent.luckTip':
-    '契約カードの等級は幸運で決まり、幸運が高いほどA級とS級のカードが増える。踏破した階層も後押しする。幸運は装備のドロップ率と青い装備の割合も高め、一部の契約もこれに応じて強くなる。降下のたびに1から始まり、最大は20。現在のカード1枚ごとの確率：{odds}。',
+    '契約カードの等級は幸運で決まり、幸運が高いほどA級とS級のカードが増える（S級は1枚につき最大15%）。踏破した階層も後押しする。幸運は装備のドロップ率と青い装備の割合も高め、一部の契約もこれに応じて強くなる。降下のたびに1から始まり、最大は40。現在のカード1枚ごとの確率：{odds}。',
   'delveUi.descent.stat.trailPct': '4ヤード以内の敵を毎秒、攻撃力または知力の{v}で焼く',
   'delveUi.descent.votive.vot_inferno_heart.desc':
     'アビリティと呪文のコストが15%減少し、ダメージが6%増加する。ウォーロックは「宣告」で消費した断罪の15%も取り戻す。',

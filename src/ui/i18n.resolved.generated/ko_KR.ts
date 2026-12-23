@@ -15480,7 +15480,7 @@ export const ko_KR: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "계약 카드의 등급은 행운으로 정해지며, 행운이 높을수록 A등급과 S등급 카드가 많아집니다. 완료한 층도 도움이 됩니다. 행운은 장비가 더 자주, 더 자주 파란색으로 나오게 하며 일부 계약도 함께 강해집니다. 하강마다 1에서 시작하고 최대 20입니다. 현재 카드마다: {odds}.",
+      "luckTip": "계약 카드의 등급은 행운으로 정해지며, 행운이 높을수록 A등급과 S등급 카드가 많아집니다(S등급은 카드당 최대 15%). 완료한 층도 도움이 됩니다. 행운은 장비가 더 자주, 더 자주 파란색으로 나오게 하며 일부 계약도 함께 강해집니다. 하강마다 1에서 시작하고 최대 40입니다. 현재 카드마다: {odds}.",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "대기 중인 제안 {count}개 더",
       "rekindle": "재점화",

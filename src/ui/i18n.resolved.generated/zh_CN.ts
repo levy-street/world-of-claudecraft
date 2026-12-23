@@ -15480,7 +15480,7 @@ export const zh_CN: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "每张契约卡的等级都由你的幸运决定，幸运越高，A级和S级卡牌越多。通过的层数也有帮助。幸运还会让装备掉落得更频繁、更常为蓝色品质，部分契约也会随之增强。每次下探从1开始，最高为20。当前每张卡牌：{odds}。",
+      "luckTip": "每张契约卡的等级都由你的幸运决定，幸运越高，A级和S级卡牌越多（S级每张最高15%）。通过的层数也有帮助。幸运还会让装备掉落得更频繁、更常为蓝色品质，部分契约也会随之增强。每次下探从1开始，最高为40。当前每张卡牌：{odds}。",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "还有 {count} 次选择在等待",
       "rekindle": "重燃",

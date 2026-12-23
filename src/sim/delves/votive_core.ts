@@ -48,6 +48,8 @@ export const VOTIVE_RARITY = {
   perLuck: 0.05,
   /** Boost per floor cleared this descent. */
   perFloor: 0.03,
+  /** The most a card's roll can favour S tier; what Luck and depth add past it goes to A. */
+  maxS: 0.15,
   /** Cards in a normal offer, and the most any offer can show. */
   cards: 3,
   maxCards: 8,
@@ -200,7 +202,11 @@ export function votiveTierWeights(luck: number, floorsCleared: number): number[]
     VOTIVE_RARITY.perFloor * Math.max(0, floorsCleared);
   const w = VOTIVE_RARITY.baseWeights.map((base, step) => base * (1 + boost) ** step);
   const sum = w.reduce((a, c) => a + c, 0);
-  return w.map((x) => x / sum);
+  const shares = w.map((x) => x / sum);
+  const over = Math.max(0, shares[4] - VOTIVE_RARITY.maxS);
+  shares[4] -= over;
+  shares[3] += over;
+  return shares;
 }
 
 function rollTier(rng: Rng, weights: readonly number[]): number {

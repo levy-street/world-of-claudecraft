@@ -15480,7 +15480,7 @@ export const ja_JP: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "契約カードの等級は幸運で決まり、幸運が高いほどA級とS級のカードが増える。踏破した階層も後押しする。幸運は装備のドロップ率と青い装備の割合も高め、一部の契約もこれに応じて強くなる。降下のたびに1から始まり、最大は20。現在のカード1枚ごとの確率：{odds}。",
+      "luckTip": "契約カードの等級は幸運で決まり、幸運が高いほどA級とS級のカードが増える（S級は1枚につき最大15%）。踏破した階層も後押しする。幸運は装備のドロップ率と青い装備の割合も高め、一部の契約もこれに応じて強くなる。降下のたびに1から始まり、最大は40。現在のカード1枚ごとの確率：{odds}。",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "残りの選択肢：あと{count}件",
       "rekindle": "灯し直す",

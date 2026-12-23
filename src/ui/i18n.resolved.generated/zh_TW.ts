@@ -15480,7 +15480,7 @@ export const zh_TW: EnTranslations = {
         "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
         "windWard": "Being hit shakes off slows and roots, once every {v} sec"
       },
-      "luckTip": "每張契約卡的等級都由你的幸運決定，幸運越高，A級和S級卡牌越多。通過的層數也有幫助。幸運還會讓裝備掉落得更頻繁、更常為藍色品質，部分契約也會隨之增強。每次下探從1開始，最高為20。目前每張卡牌：{odds}。",
+      "luckTip": "每張契約卡的等級都由你的幸運決定，幸運越高，A級和S級卡牌越多（S級每張最高15%）。通過的層數也有幫助。幸運還會讓裝備掉落得更頻繁、更常為藍色品質，部分契約也會隨之增強。每次下探從1開始，最高為40。目前每張卡牌：{odds}。",
       "oddsEntry": "{tier} {pct}",
       "pickPending": "還有 {count} 組選擇等待中",
       "rekindle": "重燃",

@@ -231,9 +231,23 @@ describe('Luck and offer size', () => {
     expect(descentLuck(boons)).toBe(40);
     // The old top: a boost of 0.1 for each of the 19 points above the first.
     const old = VOTIVE_RARITY.baseWeights.map((w, i) => w * (1 + 1.9) ** i);
-    const oldS = old[4] / old.reduce((a, w) => a + w, 0);
-    expect(votiveTierWeights(40, 0)[4]).toBeGreaterThan(oldS);
-    expect(votiveTierWeights(40, 0)[4]).toBeLessThan(oldS * 1.05);
+    const oldD = old[0] / old.reduce((a, w) => a + w, 0);
+    expect(votiveTierWeights(40, 0)[0]).toBeLessThan(oldD);
+    expect(votiveTierWeights(40, 0)[0]).toBeGreaterThan(oldD * 0.9);
+  });
+
+  it('never rolls S above its cap, and gives the rest to A', () => {
+    expect(votiveTierWeights(1, 0)[4]).toBeCloseTo(0.03);
+    for (const luck of [1, 10, 20, 40]) {
+      for (const floors of [0, 15, 40, 100]) {
+        const shares = votiveTierWeights(luck, floors);
+        expect(shares[4]).toBeLessThanOrEqual(VOTIVE_RARITY.maxS + 1e-9);
+        expect(shares.reduce((a, w) => a + w, 0)).toBeCloseTo(1);
+      }
+    }
+    const top = votiveTierWeights(40, 38);
+    expect(top[4]).toBeCloseTo(VOTIVE_RARITY.maxS);
+    expect(top[3]).toBeGreaterThan(0.55);
   });
 
   it('still counts the copies of Fortune Runner for its speed cap', () => {

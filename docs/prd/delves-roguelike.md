@@ -171,7 +171,8 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
   this character has found, spelled out. For information only: the Reliquary's count, its
   percentage and the Curator ranks never read it.
 - **Luck** runs to 40, and each point is worth half of what it was worth under the old cap
-  of 20: card odds, gear odds and every Pact that reads Luck.
+  of 20: card odds, gear odds and every Pact that reads Luck. A card rolls S 15% of the time at
+  most (`VOTIVE_RARITY.maxS`); what Luck and depth add past that goes to A.
 - **The companion** (`delves/companion.ts`): Tessa and Edda stand at their owner's level at every
   rank and grow with it, mend themselves beside their ally, and throw bolts from range at
   enemies the owner has already attacked. Selecting an enemy sends them nowhere.
