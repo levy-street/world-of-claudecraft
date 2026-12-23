@@ -28,6 +28,7 @@ import {
   MOBS,
   zoneAt,
 } from '../src/sim/data';
+import { delveRunWhoSuffix } from '../src/sim/delves/descent_presence';
 import { devTierIndexForMergedPrs } from '../src/sim/dev_tier';
 import { gmHiddenFrom } from '../src/sim/gm_presence';
 import type { GuildBankOpDelta } from '../src/sim/guild_bank';
@@ -236,6 +237,7 @@ import {
   recordDeedUnlocks,
 } from './deeds_records';
 import { appendBookOfDeedsWire } from './deeds_wire';
+import { handleDelveCommand } from './delve_commands';
 import { stampDevBadge } from './dev_badge_stamp';
 import {
   resumeConnectedPlayerInput,
@@ -356,7 +358,6 @@ import {
   type ListReadGuardState,
 } from './list_read_guard';
 import { type LiveSharedIp, sharedIpsFromLiveSessions } from './live_shared_ips';
-import { isPickAction } from './lockpick_action';
 import { mergeCustodyParcelOverlay } from './mail_custody_overlay';
 import { rearmMailPartitionsOnFailure, writeDirtyMailPartitions } from './mail_partition_rearm';
 import { dispatchMarketCommand, marketWirePromptCommand } from './market_commands';
@@ -453,6 +454,7 @@ import {
   drainPendingBuddyGrants,
   emitBuddySelfKeys,
 } from './buddy_wire';
+import { recordDescentDailyScoreEvent } from './descent_daily_board';
 import {
   type EntityWireCache,
   type EntityWireView,
@@ -2206,7 +2208,12 @@ export class GameServer {
   private instanceZoneName(e: Entity): string | null {
     const pos = e.pos;
     if (e.dungeonId) return DUNGEONS[e.dungeonId]?.name ?? e.dungeonId;
-    if (isDelvePos(pos.x)) return delveAt(pos.x)?.name ?? null;
+    if (isDelvePos(pos.x)) {
+      // A delve run adds its mode and floor: "The Collapsed Reliquary: Endless, Floor 23".
+      const name = delveAt(pos.x)?.name ?? null;
+      const run = this.sim.delveRunForPlayer(e.id);
+      return name && run ? `${name}: ${delveRunWhoSuffix(run)}` : name;
+    }
     if (pos.x > DUNGEON_X_THRESHOLD) return dungeonAt(pos.x)?.name ?? null;
     return null;
   }
@@ -7677,81 +7684,28 @@ export class GameServer {
         if (typeof msg.itemId === 'string') sim.buyCrucibleVendorItem(msg.itemId, pid);
         break;
       }
-      case 'enter_delve': {
-        if (typeof msg.delveId !== 'string' || typeof msg.tierId !== 'string') break;
-        const e = sim.entities.get(pid);
-        const delve = DELVES[msg.delveId];
-        if (!e || !delve || e.dead) break;
-        if (Math.hypot(e.pos.x - delve.doorPos.x, e.pos.z - delve.doorPos.z) > 12) break;
-        sim.enterDelve(msg.delveId, msg.tierId, pid);
-        questSnap.resyncDelves(session);
+      case 'enter_delve':
+      case 'leave_delve':
+      case 'delve_interact':
+      case 'companion_upgrade':
+      case 'delve_rite_choose':
+      case 'delve_buy':
+      case 'lockpick_engage':
+      case 'lockpick_action':
+      case 'lockpick_abort':
+      case 'collect_delve_chest_loot':
+      case 'delve_votive_pick':
+      case 'delve_votive_reroll':
+      case 'delve_votive_ban':
+      case 'delve_shrine_choose': {
+        const resync = () => questSnap.resyncDelves(session);
+        const outcome = (ok: boolean) => this.sendCommandOutcome(session, msg, ok);
+        handleDelveCommand({ sim, pid, resync, outcome }, command, msg);
         break;
       }
-      case 'leave_delve': {
-        const e = sim.entities.get(pid);
-        if (!e || !sim.delveRunForPlayer(pid)) break;
-        sim.leaveDelve(pid);
-        questSnap.resyncDelves(session);
+      case 'endless_accept': // yes to Endless after a descent's last floor (endless_descent.ts)
+        sim.descentEndlessAccept(pid);
         break;
-      }
-      case 'delve_interact': {
-        this.sendCommandOutcome(
-          session,
-          msg,
-          typeof msg.objectId === 'number' && sim.delveInteract(msg.objectId, pid),
-        );
-        break;
-      }
-      case 'companion_upgrade': {
-        if (typeof msg.companionId !== 'string') break;
-        const e = sim.entities.get(pid);
-        if (!e || e.dead) break;
-        // Geo-gate to the board NPC (at the delve door), like enter_delve / delve_buy:
-        // the companion is ranked up at Brother Halven, not from anywhere in the world.
-        const delve = Object.values(DELVES).find((d) => d.autoCompanionId === msg.companionId);
-        if (!delve || Math.hypot(e.pos.x - delve.doorPos.x, e.pos.z - delve.doorPos.z) > 12) break;
-        sim.companionUpgrade(msg.companionId, pid);
-        break;
-      }
-      case 'delve_rite_choose': {
-        if (msg.intensity !== 'easy' && msg.intensity !== 'medium' && msg.intensity !== 'hard')
-          break;
-        sim.delveRiteChoose(msg.intensity, pid);
-        break;
-      }
-      case 'delve_buy': {
-        if (typeof msg.delveId !== 'string' || typeof msg.itemId !== 'string') break;
-        const e = sim.entities.get(pid);
-        const delve = DELVES[msg.delveId];
-        if (!e || !delve || e.dead) break;
-        // Geo-gate to the board NPC (at the delve door), like enter_delve.
-        if (Math.hypot(e.pos.x - delve.doorPos.x, e.pos.z - delve.doorPos.z) > 12) break;
-        sim.delveBuyShopItem(msg.delveId, msg.itemId, pid);
-        questSnap.resyncDelves(session);
-        break;
-      }
-      case 'lockpick_engage': {
-        if (typeof msg.objectId !== 'number') break;
-        if (msg.ante !== 1 && msg.ante !== 2 && msg.ante !== 3) break;
-        sim.lockpickEngage(msg.objectId, msg.ante, pid);
-        break;
-      }
-      case 'lockpick_action': {
-        if (!isPickAction(msg.action)) break;
-        const sid = typeof msg.sid === 'string' ? msg.sid : undefined;
-        sim.lockpickAction(msg.action, pid, sid);
-        break;
-      }
-      case 'lockpick_abort': {
-        const sid = typeof msg.sid === 'string' ? msg.sid : undefined;
-        sim.lockpickAbort(pid, sid);
-        break;
-      }
-      case 'collect_delve_chest_loot': {
-        if (typeof msg.objectId !== 'number') break;
-        sim.collectDelveChestLoot(msg.objectId, pid);
-        break;
-      }
       case 'trick_or_treat': // the seasonal knock (src/sim/seasonal/trick_or_treat.ts)
         if (typeof msg.npcId === 'number') sim.trickOrTreat(msg.npcId, msg.boo === true, pid);
         break;
@@ -8569,6 +8523,7 @@ export class GameServer {
     maybe('dcomp', this.sim.companionUpgradesFor(anchorSession.pid));
     maybe('dclears', this.sim.delveClearsFor(anchorSession.pid));
     maybe('delveDaily', this.sim.delveDailyWire(anchorSession.pid));
+    maybe('ddeep', this.sim.players.get(anchorSession.pid)?.delveDeepest ?? 0);
     selfLap?.('self.delve');
     // per-player read, so kept per-tick like the other small maps above. Wire
     // key `prof` and IWorld member `professionsState` are the settled names
@@ -8815,6 +8770,7 @@ export class GameServer {
         }
       }
       recordWorldQuestScoreEvent(this.clients, ev);
+      recordDescentDailyScoreEvent(this.clients, ev);
       if (ev.type === 'deedUnlocked' && ev.pid !== undefined) {
         const s = this.clients.get(ev.pid);
         if (s) {

@@ -3158,6 +3158,36 @@ export const NPC_LOOKS: Record<string, NpcLookDef> = {
     },
     props: 'dark_staff',
   },
+  // The descent elites (delves/mobs.ts). Gravecall Hierophant: the acolytes' elder,
+  // white haired and violet pale, a long beard over a grave-black staff.
+  reliquary_gravecall_hierophant: {
+    cls: 'warlock',
+    app: {
+      gender: 'male',
+      ...head('long', 'long', 'arched', 'hooded', 'aquiline', 'default', 'pointed', 'brow'),
+      ...skin(275, 0.12, 0.55),
+      ...hair(270, 0.05, 0.9),
+      ...eyes(285, 0.7, 0.55),
+      headShape: shape({ eyeSize: -0.4, eyeTilt: -0.8, browHeight: -0.7, chinWidth: 0.85 }),
+      bodyScale: 1.05,
+    },
+    props: 'dark_staff',
+  },
+  // Drowned Precentor: the drowned choir's leader, grey-green and wide eyed, a staff
+  // to keep the time.
+  litany_drowned_precentor: {
+    cls: 'priest',
+    app: {
+      gender: 'female',
+      ...head('crown', 'none', 'straight', 'almond', 'soft', 'narrow', 'default', 'none'),
+      ...skin(165, 0.14, 0.58),
+      ...hair(165, 0.15, 0.45),
+      ...eyes(178, 0.5, 0.65),
+      headShape: shape({ eyeSize: 0.2, eyeTilt: 0.6, browHeight: 0.6, chinWidth: 0.35 }),
+      bodyScale: 1.05,
+    },
+    props: 'staff',
+  },
   // Edda Reedhand, Fenbridge's lantern-bearer (a friendly delve companion).
   edda_reedhand: {
     cls: 'druid',
@@ -3354,6 +3384,8 @@ export const MOB_LOOK_IDS: ReadonlySet<string> = new Set([
   'reliquary_gravecall_acolyte',
   'drowned_cantor',
   'sister_nhalia_drowned_canticle',
+  'reliquary_gravecall_hierophant',
+  'litany_drowned_precentor',
   'edda_reedhand',
   'acolyte_tessa',
   'rift_pact_acolyte',

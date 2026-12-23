@@ -82,6 +82,7 @@ export interface GuideFamily { family: string; creatures: GuideCreature[]; }
 
 export interface GuideDelveKeeper { name: string; title: string; }
 export interface GuideDelveCompanion { name: string; role: string; }
+export interface GuideDelveDescent { tier: string; floors: string[]; }
 export interface GuideDelve {
   id: string;
   name: string;
@@ -91,6 +92,7 @@ export interface GuideDelve {
   keeper?: GuideDelveKeeper;
   companion?: GuideDelveCompanion;
   tiers: string[];
+  descent: GuideDelveDescent[];
   affixes: string[];
 }
 
@@ -3549,13 +3551,46 @@ export const GUIDE_DELVES: GuideDelve[] = [
       "Normal",
       "Heroic"
     ],
+    "descent": [
+      {
+        "tier": "Normal",
+        "floors": [
+          "rest",
+          "combat",
+          "elite",
+          "combat",
+          "finale"
+        ]
+      },
+      {
+        "tier": "Heroic",
+        "floors": [
+          "rest",
+          "combat",
+          "elite",
+          "combat",
+          "boss",
+          "rest",
+          "combat",
+          "elite",
+          "combat",
+          "finale"
+        ]
+      }
+    ],
     "affixes": [
       "Restless Graves",
       "Bad Air",
       "Candleblind",
       "Grave Tax",
       "Unstable Roof",
-      "Cult Remnants"
+      "Cult Remnants",
+      "Bolstered",
+      "Savage",
+      "Swift",
+      "Horde",
+      "Tyrant",
+      "Relentless"
     ]
   },
   {
@@ -3576,10 +3611,43 @@ export const GUIDE_DELVES: GuideDelve[] = [
       "Normal",
       "Heroic"
     ],
+    "descent": [
+      {
+        "tier": "Normal",
+        "floors": [
+          "rest",
+          "combat",
+          "elite",
+          "combat",
+          "finale"
+        ]
+      },
+      {
+        "tier": "Heroic",
+        "floors": [
+          "rest",
+          "combat",
+          "elite",
+          "combat",
+          "boss",
+          "rest",
+          "combat",
+          "elite",
+          "combat",
+          "finale"
+        ]
+      }
+    ],
     "affixes": [
       "High Water",
       "Lively Choir",
-      "Belligerent Dead"
+      "Belligerent Dead",
+      "Bolstered",
+      "Savage",
+      "Swift",
+      "Horde",
+      "Tyrant",
+      "Relentless"
     ]
   }
 ];
@@ -6471,6 +6539,102 @@ export const GUIDE_DEEDS: GuideDeed[] = [
     "feat": true,
     "rewardTitle": "the Gourdsworn",
     "crest": "/ui/deeds/feat_gourdlight_eve_complete.webp"
+  },
+  {
+    "id": "dlv_elite_castellan",
+    "name": "The Castellan Unseated",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_elite_hierophant",
+    "name": "Gravecall Silenced",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_elite_colossus",
+    "name": "Silt to Silt",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_elite_precentor",
+    "name": "Out of Tune",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_resonance",
+    "name": "Resonant",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_omen_finish",
+    "name": "Ill-Omened, Undeterred",
+    "category": "delve",
+    "renown": 10,
+    "feat": false
+  },
+  {
+    "id": "dlv_heroic_unscathed",
+    "name": "Every Candle Lit",
+    "category": "delve",
+    "renown": 25,
+    "feat": false
+  },
+  {
+    "id": "dlv_descent_ladder",
+    "name": "Keeper of the Descent",
+    "category": "delve",
+    "renown": 25,
+    "feat": false
+  },
+  {
+    "id": "dlv_endless_25",
+    "name": "Into the Deep",
+    "category": "delve",
+    "renown": 5,
+    "feat": false,
+    "rewardTitle": "Deepdelver"
+  },
+  {
+    "id": "dlv_endless_50",
+    "name": "Below the Below",
+    "category": "delve",
+    "renown": 10,
+    "feat": false,
+    "rewardTitle": "the Unfathomed"
+  },
+  {
+    "id": "dlv_endless_75",
+    "name": "No Light Remains",
+    "category": "delve",
+    "renown": 25,
+    "feat": false,
+    "rewardTitle": "Abyssbound"
+  },
+  {
+    "id": "dlv_endless_hundred",
+    "name": "Riftbound",
+    "category": "delve",
+    "renown": 50,
+    "feat": false,
+    "rewardBorder": true
+  },
+  {
+    "id": "dlv_endless_250",
+    "name": "Beyond the Count",
+    "category": "delve",
+    "renown": 50,
+    "feat": false,
+    "rewardTitle": "the Infinite"
   }
 ];
 
@@ -7749,6 +7913,10 @@ export const GUIDE_RELIQUARY: GuideReliquaryPage[] = [
       {
         "kind": "mount",
         "name": "Drakemaw Raptor"
+      },
+      {
+        "kind": "mount",
+        "name": "Riftbound Boulder"
       },
       {
         "kind": "mount",

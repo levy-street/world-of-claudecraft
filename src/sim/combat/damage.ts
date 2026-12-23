@@ -27,6 +27,21 @@ import { rollBossBuddyDrops } from '../buddy_drops';
 import { MEMBERSHIP_XP_MULTIPLIER } from '../content/membership';
 import { ABILITIES, DELVES, GROUP_XP_BONUS, ITEMS, MOBS } from '../data';
 import * as deedsMod from '../deeds';
+import { applyDelveLeech } from '../delves/descent';
+import { noteDescentDeath } from '../delves/nemesis';
+import {
+  descentKillXp,
+  onVotiveHitDealt,
+  onVotiveHitTaken,
+  onVotiveKill,
+  VOTIVE_ONE_HIT_WARDS,
+  type VotiveHitInfo,
+  votiveCreditForAbility,
+  votiveDamageDealtMult,
+  votiveDamageTakenMult,
+  votiveLanternReady,
+  votiveMartyrSave,
+} from '../delves/votive_effects';
 import { reflectionIgnoresHit } from '../encounters/drowned_temple/reflection_guard';
 import { bastionWardHitPoints } from '../encounters/sunken_bastion/ward_hits';
 import { recalcPlayerStats } from '../entity';
@@ -468,6 +483,33 @@ export function dealDamage(
     if (hexMult !== 1) amount = Math.round(amount * hexMult);
   }
 
+  // Descent Votives (delves/votive_effects.ts): Lantern Strike's guaranteed
+  // crit, then the attacker-side and target-side Votive multipliers. All three
+  // return neutral values outside a descent, so every other hit is unchanged.
+  const votiveInfo: VotiveHitInfo = { crit, school, abilityId, direct, aoe };
+  if (!alreadyFinal && amount > 0 && votiveLanternReady(ctx, source, target, votiveInfo)) {
+    const lanternMeta = source ? ctx.players.get(source.id) : undefined;
+    const g = lanternMeta ? ctx.playerMods(lanternMeta).global : null;
+    const critMult =
+      school === 'physical' ? 2 + (g?.critDmgPhysPct ?? 0) : 1.5 + (g?.critDmgSpellPct ?? 0);
+    amount = Math.round(amount * critMult);
+    crit = true;
+    votiveInfo.crit = true;
+  }
+  let votiveBonus = 0;
+  if (!alreadyFinal && amount > 0) {
+    const dealtMult = votiveDamageDealtMult(ctx, source, target, votiveInfo);
+    if (dealtMult !== 1) {
+      const before = amount;
+      amount = Math.round(amount * dealtMult);
+      votiveBonus = Math.max(0, amount - before);
+    }
+  }
+  if (!resolvedHpLoss && amount > 0) {
+    const takenMult = votiveDamageTakenMult(ctx, source, target, votiveInfo);
+    if (takenMult !== 1) amount = Math.round(amount * takenMult);
+  }
+
   if (!alreadyFinal && source && source.id !== target.id && amount > 0) {
     cleanupCraftedCollectionAuras(ctx, source);
     let damageDone = 0;
@@ -688,8 +730,9 @@ export function dealDamage(
       emitAbsorbCredit(ctx, a, target, soaked);
       // Unleash Weapon protects against one damage event only. Any unused
       // protection falls away after that hit instead of behaving like a
-      // conventional multi-hit absorb shield.
-      if (a.id === UNLEASH_WEAPON_GUARD_ID) a.value = 0;
+      // conventional multi-hit absorb shield. The one-hit descent Votive wards
+      // (Unbroken Vigil, Flicker) take a whole hit the same way.
+      if (a.id === UNLEASH_WEAPON_GUARD_ID || VOTIVE_ONE_HIT_WARDS.has(a.id)) a.value = 0;
       if (a.value <= 0) {
         target.auras.splice(i, 1);
         ctx.emit({ type: 'aura', targetId: target.id, name: a.name, gained: false });
@@ -882,6 +925,14 @@ export function dealDamage(
       ctx.emit({ type: 'heal', targetId: sourcePlayer.id, amount: heal });
     }
   }
+  // Descent Votive lifesteal (Ember Tithe, delves/descent.ts): a no-op unless
+  // the attacking player holds a leech Votive in a live descent.
+  if (sourcePlayer && amount > 0) applyDelveLeech(ctx, sourcePlayer, target, amount);
+  // The reactive descent Votives (Sparkcatch, Echo Flame, Thornwick, ...).
+  if (amount > 0) {
+    onVotiveHitDealt(ctx, source, target, amount, votiveInfo);
+    onVotiveHitTaken(ctx, source, target, amount, votiveInfo);
+  }
   if (
     guardianWardRestore === 0 &&
     match?.fiesta &&
@@ -1025,6 +1076,10 @@ export function dealDamage(
     }
   }
 
+  // Martyr's Candle (descent Votive): a killing blow with no Candles left.
+  const martyr = votiveMartyrSave(ctx, target, amount);
+  if (martyr !== null) amount = martyr;
+
   // The Barrowstone Heart (combat/balgath_trinkets.ts): the last save asked, so every
   // class and talent save above gets its turn first. A lethal hit turns the wearer to
   // stone at 1 health instead. A guardian ward that already caught this blow has saved
@@ -1079,6 +1134,8 @@ export function dealDamage(
     abilityId,
     kind,
     absorbed: totalAbsorbed || undefined,
+    votive: resolution?.votiveCredit ?? votiveCreditForAbility(abilityId) ?? undefined,
+    votiveBonus: votiveBonus > 0 ? Math.min(votiveBonus, amount) : undefined,
     ...attackAnimation,
   });
   if (guardianWardRestore > 0) {
@@ -1526,6 +1583,8 @@ export function handleDeath(
   ctx.clearNonPlayerStatAuras(e);
   // Death cannot shed persistent death penalties or encounter-owned unbreakable
   // control. The encounter script remains responsible for releasing its markers.
+  // Wildfire Wax spreads the DoTs a mob died with; death sheds them just below.
+  const dyingDots = e.kind === 'mob' ? e.auras.filter((a) => a.kind === 'dot') : [];
   e.auras = aurasSurvivingDeath(e.auras);
   e.ccDr.clear();
   stopChannelVisual(ctx, e);
@@ -1688,6 +1747,8 @@ export function handleDeath(
     // ledger arithmetic on the sim clock, zero rng. Every other death only
     // ends the victim's kill streak and any bounty it earned.
     worldPvpOnPlayerDeath(ctx, e, killer);
+    // In a descent, the enemy that ends the run comes back for the next one.
+    noteDescentDeath(ctx, e, killer);
     for (const m of ctx.entities.values()) {
       if (m.kind === 'mob' && !m.dead && m.aggroTargetId === e.id && m.aiState !== 'dead') {
         // turn on the next nearby attacker; go home only if nobody is left
@@ -1720,6 +1781,7 @@ export function handleDeath(
       run &&
       template &&
       DELVES[run.delveId]?.bosses.includes(template.id) &&
+      run.floors[run.floorIndex]?.kind !== 'boss' &&
       !run.completed &&
       !run.objective.complete
     ) {
@@ -1888,6 +1950,7 @@ export function handleDeath(
       const bonus = GROUP_XP_BONUS[Math.min(eligible.length, GROUP_XP_BONUS.length) - 1];
 
       meta.counters.kills++;
+      onVotiveKill(ctx, killer ?? creditEntity, e, dyingDots);
       if (creditEntity.targetId === e.id) creditEntity.autoAttack = false;
       if (!creditEntity.dead) {
         const killMods = ctx.playerMods(meta).global;
@@ -1965,10 +2028,13 @@ export function handleDeath(
         // mobXpValue keeps the level-diff (anti-farm) scaling; grantXp now
         // routes the award to lifetimeXp even at the cap, so the party gate no
         // longer blocks max-level members — it just forwards every positive award.
-        const xpGain = Math.round(
-          (mobXpValue(e.level, mE.level) * eliteMult * bonus) / eligible.length,
-        );
-        if (xpGain > 0) grantXp(ctx, xpGain, member, { fromKill: true });
+        // Inside a descent every kill pays a flat share of the level bar instead
+        // (delves/votive_effects.ts descentKillXp), whoever else shared it.
+        const descentXp = descentKillXp(ctx, mE, e);
+        const xpGain =
+          descentXp ??
+          Math.round((mobXpValue(e.level, mE.level) * eliteMult * bonus) / eligible.length);
+        if (xpGain > 0) grantXp(ctx, xpGain, member, { fromKill: descentXp === null });
         ctx.onMobKilledForQuests(e, member);
         ctx.onMobKilledForWorldQuests(e, member);
       }

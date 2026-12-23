@@ -2091,6 +2091,9 @@ export const ru_RU: EnTranslations = {
       "devEmpty": "Пока нет участников в рейтинге.",
       "tabWorldQuests": "Локальные задания",
       "wqBoardsLabel": "Таблицы рекордов локальных заданий",
+      "tabDescents": "Спуски",
+      "descentDelvesLabel": "Вылазки для спуска",
+      "descentRanksLabel": "Ранг спуска",
       "wqMedal": "Медаль",
       "wqWaves": "Отбито волн",
       "wqTime": "Время",
@@ -2274,6 +2277,351 @@ export const ru_RU: EnTranslations = {
       "closesIn": "Разлом закроется через {time}",
       "clockMs": "{minutes}:{seconds}",
       "clockHms": "{hours}:{minutes}:{seconds}"
+    },
+    "descentDaily": {
+      "delveTitle": "Ежедневный спуск",
+      "summary": "Сегодняшнее зерно одно для всех игроков. Только в одиночку. Рейтинг по глубине, затем по времени; засчитывается лучший забег дня.",
+      "boardTitle": "Рейтинг спуска",
+      "loading": "Загрузка рейтинга...",
+      "empty": "Сегодня забегов ещё нет. Будьте первым.",
+      "cleared": "Пройдено за {time}",
+      "depth": "{depth} из {floors} этажей за {time}",
+      "yourBest": "Ваш лучший: №{rank}, {result}",
+      "offline": "В офлайне хранятся только ваши забеги."
+    },
+    "endless": {
+      "promptTitle": "Идти в бесконечность?",
+      "promptBody": "Вы прошли все этажи ({depth}). Идти дальше? Этажи не кончаются: каждый сложнее прежнего, а каждый пятый добавляет заряд Давления бездны. Если вы вошли на 20-м уровне, самый глубокий этаж попадёт в вечный рейтинг бесконечности. Этажи бесконечности награждают только персонажей ниже 20-го уровня: опыт, снаряжение и золото. Откажитесь, чтобы уйти обычным выходом. Войдя, выйти можно только через «Покинуть спуск».",
+      "accept": "В бесконечность",
+      "decline": "Не в этот раз",
+      "summary": "Пройдите последний этаж, и можно идти в бесконечность. Если вы вошли на 20-м уровне, самый глубокий этаж остаётся в вечном рейтинге. Этажи бесконечности награждают только персонажей ниже 20-го уровня: опыт, снаряжение и золото.",
+      "boardTitle": "Рейтинг бесконечности (за всё время)",
+      "badge": "Reached floor {depth} in Endless",
+      "empty": "Здесь ещё никто не уходил в бесконечность.",
+      "floor": "Этаж {depth}",
+      "trackerPressure": "Давление бездны: {stacks}",
+      "pressureTipTitle": "Abyssal Pressure",
+      "pressureTip": "Каждые {every} бесконечных ярусов добавляют заряд. Каждый заряд увеличивает урон врагов на {dmg}% и ослабляет исцеление, вампиризм и щиты от Сделок на {cut}%, но не более чем на {max}%. Сейчас: урон врагов выше на {nowDmg}%, исцеление и щиты от Сделок слабее на {nowCut}%."
+    },
+    "descentExtras": {
+      "combo": {
+        "combo_open_flame": {
+          "name": "Открытое пламя",
+          "desc": "Ваш первый удар по каждому врагу наносит на 25% больше урона."
+        },
+        "combo_headsman": {
+          "name": "Палач",
+          "desc": "Вы наносите на 15% больше урона врагам с запасом здоровья ниже 30%."
+        },
+        "combo_iron_maiden": {
+          "name": "Железная дева",
+          "desc": "Враги, ударившие вас в ближнем бою, получают 6% этого урона обратно."
+        },
+        "combo_waxen_fortress": {
+          "name": "Восковая крепость",
+          "desc": "В начале каждого яруса вы получаете щит, равный 10% максимального здоровья."
+        },
+        "combo_house_wins": {
+          "name": "Казино в выигрыше",
+          "desc": "Вы получаете 4 ед. удачи."
+        },
+        "combo_second_wind": {
+          "name": "Второе дыхание",
+          "desc": "Уклонение исцеляет вас на 5% максимального здоровья."
+        },
+        "combo_blood_price": {
+          "name": "Цена крови",
+          "desc": "Вы исцеляетесь на 5% от нанесённого урона."
+        },
+        "combo_jackpot_run": {
+          "name": "Полоса везения",
+          "desc": "Вы получаете 5 ед. удачи."
+        },
+        "combo_ring_of_fire": {
+          "name": "Огненное кольцо",
+          "desc": "Скорость передвижения повышена на 10%."
+        },
+        "combo_firestorm": {
+          "name": "Огненная буря",
+          "desc": "Убитые вами враги взрываются, нанося урон в размере 15% их максимального здоровья."
+        },
+        "combo_deep_devotion": {
+          "name": "Глубокая преданность",
+          "desc": "Урон повышается на 2% за каждый пройденный в этом спуске ярус."
+        },
+        "combo_eternal_flame": {
+          "name": "Вечное пламя",
+          "desc": "Вы зажигаете свечу и можете держать на одну больше."
+        }
+      },
+      "curse": {
+        "curse_brittle": {
+          "name": "Хрупкие кости",
+          "desc": "Максимальное здоровье снижено на 12%."
+        },
+        "curse_rust": {
+          "name": "Ползучая ржавчина",
+          "desc": "Броня снижена на 25%."
+        },
+        "curse_dull": {
+          "name": "Затупленное лезвие",
+          "desc": "Ваши способности, заклинания и исцеление на 8% слабее."
+        },
+        "curse_ill_luck": {
+          "name": "Невезение",
+          "desc": "Вы теряете 3 ед. удачи."
+        },
+        "curse_cold_wick": {
+          "name": "Остывший фитиль",
+          "desc": "Одна из ваших свечей сразу гаснет."
+        }
+      },
+      "twist": {
+        "ember_week": {
+          "name": "Только Жар",
+          "desc": "Все предлагаемые Сделки принадлежат Жару."
+        },
+        "twice_the_elites": {
+          "name": "Вдвое больше элиты",
+          "desc": "На каждом обычном боевом ярусе 2 элитных врага. Предлагается на 1 карту больше."
+        },
+        "last_wick": {
+          "name": "Последний фитиль",
+          "desc": "Вы начинаете без свечей, и привалы их не зажигают. Предлагается на 1 карту больше."
+        },
+        "boss_rush": {
+          "name": "Натиск боссов",
+          "desc": "Каждый элитный ярус становится ярусом босса."
+        },
+        "high_stakes": {
+          "name": "Высокие ставки",
+          "desc": "Вы начинаете с 5 доп. ед. удачи. Здоровье и урон врагов повышены на 25%."
+        },
+        "restless_depths": {
+          "name": "Беспокойные глубины",
+          "desc": "С первого яруса пробуждены ещё два аффикса. Предлагается на 1 карту больше."
+        }
+      },
+      "altarName": "Проклятый алтарь",
+      "altarSub": "Примите Сделку ранга S вместе с проклятием или уйдите.",
+      "altarLeave": "Уйти",
+      "altarLeaveDesc": "Ничего не получить и ничего не потерять.",
+      "curseChip": "Проклятие",
+      "bargain": "До конца спуска: {curse}. {effect}",
+      "bargainSelf": "На вас проклятие: {curse}. {effect}",
+      "bargainAlly": "{player} заключает уговор у проклятого алтаря.",
+      "leaveSelf": "Вы уходите от алтаря.",
+      "leaveAlly": "{player} уходит от алтаря.",
+      "comboBanner": "Комбинация: {name}!",
+      "comboSelf": "Комбинация пробуждена: {name}. {effect}",
+      "comboFirst": "Найдена новая комбинация: {name}. {effect}",
+      "comboAlly": "{player} пробуждает комбинацию «{name}».",
+      "synergyCombo": "Завершает комбинацию «{name}»: {effect}",
+      "synergyUnknown": "Завершает ещё не найденную комбинацию",
+      "twistLine": "На этой неделе: {name}",
+      "save": "Сохранить и выйти",
+      "saveTitle": "Сохранить этот спуск?",
+      "saveBody": "Вы выйдете сейчас и продолжите с этого привала позже, у доски. Можно хранить один сохранённый спуск. Новое сохранение заменит прежнее.",
+      "saveCancel": "Продолжить",
+      "savedTitle": "Сохранённый спуск",
+      "savedLine": "Ранг {rank}, ярус {depth}. Сделок: {pacts}. Свечей: {candles}.",
+      "savedContinue": "Продолжить спуск",
+      "savedElsewhere": "Сохранённый спуск ждёт вас здесь: {delve}.",
+      "weeklyTitle": "Еженедельный спуск",
+      "weeklySummary": "Зерно и правило этой недели одни для всех. Только в одиночку. Засчитывается лучший забег недели, включая бесконечные ярусы. В рекорды за всё время не идёт.",
+      "weeklyBoardTitle": "Еженедельный рейтинг",
+      "weeklyEmpty": "На этой неделе забегов ещё нет. Станьте первым.",
+      "weeklyResult": "Ярус {depth} за {time}"
+    },
+    "descentPeaks": {
+      "evolution": {
+        "vot_wickstorm": {
+          "name": "Око бури",
+          "desc": "За вами следует буря. В бою каждые 2 сек. молния бьёт до 3 врагов в радиусе 12 м, нанося каждому 15% урона, который вы нанесли с прошлого удара."
+        },
+        "vot_wildfire_wax": {
+          "name": "Необузданное пламя",
+          "desc": "Когда ваши эффекты периодического урона распространяются, пламя взрывается на каждом затронутом враге, нанося 10% максимального здоровья погибшего."
+        },
+        "vot_echo_flame": {
+          "name": "Бесконечное эхо",
+          "desc": "Каждое эхо наносит 75% урона вместо 50%."
+        },
+        "vot_crown_of_cinders": {
+          "name": "Корона Короля костров",
+          "desc": "Убийство элитного врага или босса воспламеняет вас: 20 сек. вы наносите на 40% больше урона."
+        },
+        "vot_blazing_path": {
+          "name": "Выжженная земля",
+          "desc": "Ваше пламя достаёт на 8 м и жжёт вдвое сильнее."
+        },
+        "vot_snake_eyes": {
+          "name": "Краплёные кости",
+          "desc": "Одна карта в каждом предложении договоров всегда уже есть у вас; сначала те, что близки к развитию."
+        },
+        "vot_charmed_wax": {
+          "name": "Золотое сердце",
+          "desc": "За каждую единицу удачи ваши критические удары наносят ещё 1% урона обычного удара."
+        },
+        "vot_renewing_bulwark": {
+          "name": "Сокрушающий оплот",
+          "desc": "Каждый раз, когда щит восстанавливается в бою, он бьёт всех врагов в радиусе 8 м с силой вдвое больше его величины."
+        },
+        "vot_mending_breath": {
+          "name": "Дыхание жнеца",
+          "desc": "Каждый убитый враг также сокращает ваши текущие перезарядки на 3 сек."
+        }
+      },
+      "peril": {
+        "bloodlust": {
+          "name": "Жажда крови",
+          "desc": "Враги наносят на 60% больше урона."
+        },
+        "colossus": {
+          "name": "Колосс",
+          "desc": "У врагов на 80% больше здоровья, и они наносят на 25% больше урона."
+        },
+        "vanguard": {
+          "name": "Авангард",
+          "desc": "Ещё двое врагов становятся элитными."
+        },
+        "swarm": {
+          "name": "Рой",
+          "desc": "Вдвое больше обычных врагов."
+        }
+      },
+      "evolveKicker": "Договор развился",
+      "evolveNow": "Развивается в «{name}»: {effect}",
+      "evolveProgress": "Копия {count} из {total} до «{name}»",
+      "evolvesTip": "При {count} копиях развивается в «{name}»: {effect}",
+      "evolvedTip": "Развился из «{pact}»: {effect}",
+      "evolvedSelf": "«{pact}» развивается в «{name}». {effect}",
+      "evolvedAlly": "{player}: «{pact}» развивается в «{name}».",
+      "pathTitle": "Опасный проход",
+      "pathSub": "До следующего босса бои труднее, зато предложение договоров лучше. Идёт вся группа.",
+      "pathChip": "Опасность",
+      "pathSafe": "Безопасный путь",
+      "pathSafeDesc": "Следующие этажи останутся прежними.",
+      "pathSafeChip": "Без риска",
+      "pathReward": "Победите во всех боях до босса: в последнем предложении будут договор ранга S и копия одного из ваших договоров.",
+      "pathSelf": "Вы выбираете опасный проход. До следующего босса: {name}. {effect}",
+      "pathAlly": "{player} ведёт группу в опасный проход: {name}.",
+      "perilLine": "Опасно до следующего босса: {name}",
+      "perilAheadLine": "Здесь опасный проход: {name}",
+      "runawayBanner": "Поймайте: {name}!",
+      "runawaySighted": "{name} выскакивает из укрытия! Убейте за {seconds} сек., чтобы получить ещё один договор.",
+      "runawayCaught": "Попался! Вы получаете ещё один договор.",
+      "runawayEscaped": "Сбежал.",
+      "bossFalls": "Повержен: {name}",
+      "bossHit": "Ваш сильнейший удар",
+      "giftSub": "Подарок. Переверните карту и заберите её.",
+      "merchantName": "Подозрительный тип",
+      "merchantRole": "Скупает всё",
+      "prismatic": "Радужный",
+      "prismaticName": "Радужный: {name}",
+      "prismaticWorth": "Считается за {count} копии",
+      "bet": "Всё или ничего",
+      "betArm": "Бросить монету",
+      "betStake": "Орёл: карта ранга {tier}. Решка: всё предложение пропадает.",
+      "betStakePrismatic": "Орёл: карта станет радужной. Решка: всё предложение пропадает.",
+      "betAria": "Всё или ничего на {name}. {stake}",
+      "betStreak": "Побед подряд: {count}. Возьмите карту или рискните ещё раз.",
+      "betNothing": "Ничего",
+      "betLost": "Вы поставили {name} и проиграли. Предложение сгорает.",
+      "betWon": "Вы поставили {from} и выиграли {to}.",
+      "betWonPrismatic": "Победа: {name} становится радужным.",
+      "epithet": {
+        "e0": "Непрощённый",
+        "e1": "Могильщик",
+        "e2": "Клятвопреступник",
+        "e3": "Неумолимый",
+        "e4": "Беспощадный",
+        "e5": "Вдоводел",
+        "e6": "Жестокий",
+        "e7": "Неумирающий"
+      },
+      "nemesisName": "{name} {epithet}",
+      "nemesisLine": "Заклятый враг: {name}",
+      "nemesisOnce": "Он оборвал ваш прошлый спуск.",
+      "nemesisTimes": "Прерванных им ваших спусков: {count}.",
+      "nemesisPrize": "Победите его и получите предложение договоров с картой ранга A или выше.",
+      "nemesisMet": "{name} снова нашёл вас.",
+      "nemesisBeaten": "{name} наконец повержен. Вы получаете ещё один договор.",
+      "nemesisBeatenBanner": "Заклятый враг повержен!",
+      "nemesisNew": "{name} теперь ваш заклятый враг и ждёт в следующем спуске.",
+      "nemesisAgain": "{name} ждёт в следующем спуске. Прерванных им спусков: {count}.",
+      "nemesisWaits": "Ваш заклятый враг ждёт: {name}",
+      "paceSec": "{seconds} сек.",
+      "paceMin": "{minutes} мин. {seconds} сек.",
+      "paceAhead": "Быстрее лучшего спуска на {time}",
+      "paceBehind": "Медленнее лучшего спуска на {time}",
+      "paceEven": "Вровень с лучшим спуском",
+      "pacePast": "Глубже лучшего спуска!",
+      "forgeTitle": "Горн договоров",
+      "forgeSub": "Сожгите три договора ради ещё одной копии вашего договора. Один раз на этаж отдыха.",
+      "forgeBurn": "Сжечь",
+      "forgeCopy": "Скопировать",
+      "forgeHeat": "Жар: {heat}",
+      "forgeGives": "+{heat} жара",
+      "forgeCosts": "Нужно жара: {heat}",
+      "forgeEvolves": "Развивается в «{name}»!",
+      "forgeBreaks": "Вы потеряете: {name}.",
+      "forgeTakeBack": "Забрать: {name}",
+      "forgeStrike": "Ковать",
+      "forgeLeave": "Уйти",
+      "forgeLine": "Здесь горит Горн договоров",
+      "forgedSelf": "Горн забирает {burned} и даёт вам «{pact}».",
+      "forgedAlly": "{player} выковывает «{pact}» из {burned}."
+    },
+    "descentEnd": {
+      "fallen": "Глубины забрали вас",
+      "cleared": "Спуск пройден",
+      "left": "Спуск окончен",
+      "floor": "Ярус {depth}",
+      "newBest": "Новый личный рекорд!",
+      "best": "Личный рекорд: ярус {depth}",
+      "killedBy": "Причина гибели: {name}",
+      "killedWith": "Причина гибели: {name}, {ability}",
+      "time": "Время",
+      "kills": "Убийства",
+      "damage": "Нанесено урона",
+      "pactShare": "От Сделок",
+      "biggestHit": "Сильнейший удар",
+      "build": "Ваша сборка",
+      "topPact": "Лучшая Сделка: {name}, урон {amount}",
+      "next": "Ярусов до «{name}»: {count}",
+      "rival": "Ярусов, чтобы обойти {name}: {count}",
+      "found": "Новое в Кодексе: {count}",
+      "again": "Спуститься снова",
+      "close": "Закрыть"
+    },
+    "pactCodex": {
+      "tab": "Кодекс",
+      "progress": "Найдено Сделок: {count} из {total}",
+      "combos": "Найдено комбинаций: {count} из {total}",
+      "unknown": "Ещё не найдено",
+      "comboHint": "Соберите две подходящие Сделки, чтобы пробудить её.",
+      "stats": "Взято: {taken}. Пройдено: {clears}. Глубочайший ярус: {depth}.",
+      "pair": "{first} + {second}",
+      "combosTitle": "Сочетания",
+      "shelfNote": "Все пакты, взятые этим персонажем в спусках. В счёт реликвария они не идут.",
+      "none": "Пактов пока нет. Поговорите с братом Хальвеном у входа и начните спуск.",
+      "noMatch": "Среди найденных пактов нет подходящих."
+    },
+    "descentRivals": {
+      "passed": "Вы обошли {name}!",
+      "passedMore": "Вы обошли {name} и ещё {count}!",
+      "lead": "Теперь вы лидируете в бесконечном рейтинге!",
+      "newBest": "Новый личный рекорд: ярус {depth}"
+    },
+    "descentSigil": {
+      "delver": "Delver",
+      "deepdelver": "Deepdelver",
+      "unfathomed": "Unfathomed",
+      "abyssbound": "Abyssbound",
+      "riftbound": "Riftbound",
+      "voidwalker": "Voidwalker",
+      "tooltip": "{name}: deepest descent floor {depth}"
     },
     "lastkeepMap": {
       "title": "{keep}: {story}",
@@ -2618,6 +2966,8 @@ export const ru_RU: EnTranslations = {
       "desc_referral_tank": "Прежняя награда за заполнение карты приглашения друзей.",
       "desc_referral_raptor": "Награда за помощь первому связанному другу в завершении карточки с отметками.",
       "desc_drakemaw_raptor": "Приученный к седлу выводковый раптор из кальдеры Дрейкмо: сплошные жилы и бег, и от него всё ещё едва пахнет пеплом.",
+      "name_riftbound_boulder": "Riftbound Boulder",
+      "desc_riftbound_boulder": "A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.",
       "desc_avian_strider": "Огромная верховая птица, чьи тяжёлые когти и сложенные крылья превращают любое путешествие в громоподобный бросок.",
       "desc_mech_bird": "Заводная боевая курица ручной сборки: несётся на щёлкающих сервоприводах, а заводной ключ всё ещё крутится.",
       "desc_lanternback_troll": "Холмовой тролль, укрощённый фонарщиками: на плечах он несёт железный трон, а на обоих подлокотниках горит по штормовому фонарю.",
@@ -5178,7 +5528,8 @@ export const ru_RU: EnTranslations = {
         "riftTracker": "Трекер разлома",
         "dungeonTracker": "Трекер подземелья",
         "swingBarOffhand": "Левая рука",
-        "unitTooltip": "Подсказка"
+        "unitTooltip": "Подсказка",
+        "votivePicker": "Pact Offer"
       },
       "framesMenu": "Настройки фреймов",
       "framesMenuTitle": "Показать или скрыть отдельные фреймы. Снятый флажок скрывает фрейм, пока вы не включите его снова или не сбросите настройки.",
@@ -7357,6 +7708,8 @@ export const ru_RU: EnTranslations = {
       "navConquerors": "Завоеватели",
       "navProfessions": "Профессии",
       "navHorizons": "Горизонты",
+      "navDescent": "Спуск",
+      "navDescentAria": "{shelf}: найдено пактов: {owned} из {total}",
       "navCountAria": "{shelf}: заполнено {owned} из {total} реликвий",
       "shelfEmpty": "На этой полке пока нет страниц.",
       "pageComplete": "Озарено",
@@ -9666,6 +10019,7 @@ export const ru_RU: EnTranslations = {
       "frameGroups": "{trackers} объединяет задания, достижения, разломы, вылазки, цели сбора и Реликварий. {auras} объединяет периодический урон по цели и шесть полос аур. Включите нужное объединение в настройках рамок или оставьте рамки раздельными. У {tot} есть полоса ресурса. Три цели {focus} перемещаются отдельно: Shift+F1–F3 назначает их, Ctrl+F1–F3 выбирает. Счётчики урона и угрозы можно перемещать за любую область вне кнопок и менять размер за края даже при заблокированных рамках. После разблокировки доступно отдельное меню видимости с группами. Правый щелчок по рамке открывает сброс размера и её настройки. В разделе «Интерфейс → Рамки» также есть общие настройки и сворачиваемые настройки группы. Отключите привязку цели цели к цели, чтобы перемещать её отдельно; повторное включение сохраняет отдельную позицию на будущее. После назначения фокуса кнопка и подсказка скрываются. Правый щелчок и пункт «Снять фокус» возвращают исходный вид. Применение при наведении работает и на рамках фокуса.",
       "framesGovernedTalkingHead": "«Редактировать фреймы» также освобождает панель диалога: она показывает реплику NPC, пока тот находится вне вашего поля зрения, и носит свою табличку с именем, пока откреплена.",
       "framesGovernedShardpike": "«Редактировать фреймы» также освобождает панель Осколочной пики: это короткий ряд действий квестового предмета, который появляется рядом с панелями команд, только пока вы несёте саму Осколочную пику. Она носит свою табличку с именем, пока откреплена, так что её можно поставить на место до боя, а не во время него.",
+      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.",
       "framesGovernedUnitTooltip": "«Редактирование фреймов» также освобождает фрейм подсказки: место, где появляется карточка того, на что наведён курсор. Для существа это уровень и вид, для другого игрока: звание, гильдия, уровень и класс, а также специализация с её ролью. Перетащите фрейм куда угодно, и карточка будет раскрываться оттуда в сторону от ближайших краёв экрана. Снимите флажок «Подсказка» в разделе «Показать или скрыть фреймы» в «Настройках фреймов», чтобы совсем скрыть эту карточку.",
       "framesGovernedPriest": "Редактирование рамок также позволяет перемещать медальон жреца Тьмы с Мрачной десятиной и Бомбой подношения.",
       "framesGovernedResourceAndHill": "Включите «Отделить полосу ресурса» на вкладке «Рамки», и «Редактирование фреймов» освободит и полосу ресурса: ману, энергию или ярость можно поставить куда угодно отдельно, а «Ширина полосы ресурса» и «Высота полосы ресурса» на той же вкладке задают её размер. «Редактирование фреймов» освобождает и полосу «Короля горы», а «Прозрачность фона „Короля горы“» на той же вкладке приглушает её панель, не трогая текст.",
@@ -10488,6 +10842,22 @@ export const ru_RU: EnTranslations = {
       "companionLabel": "Спутница",
       "companionFmt": "{name}, {role}",
       "tiersLabel": "Сложности",
+      "floorsLabel": "Спуск",
+      "floorsFmt": "Сложность «{tier}»: {floors}",
+      "floorKind": {
+        "combat": "Бой",
+        "elite": "Элита",
+        "shrine": "Святилище",
+        "finale": "Страж"
+      },
+      "descentHeading": "Спуск",
+      "descentBody": "Каждый раз вас ждёт новый спуск, выстроенный заново: несколько боёв, элита, преграждающая путь на первой трети пути, тихое святилище, где можно перевести дух, и страж на самом дне. Комнаты, враги в них и порядок, в котором они идут, меняются от раза к разу, и чем глубже вы спускаетесь, тем яростнее сопротивляется вылазка.",
+      "votivesHeading": "Сделки",
+      "votivesBody": "Каждый выигранный бой позволяет заключить сделку: выберите одно из трёх благословений, которое действует, пока вы не выберетесь наверх. Сделки принадлежат трём обетам: Жар, чтобы бить сильнее, Оберег, чтобы выжить, и Благодать для исцеления и удачи. Три сделки одного обета пробуждают его Созвучие, дополнительный бонус сверху. Ни один спуск не повторяет выбор другого, поэтому и сборки никогда не совпадают.",
+      "candlesHeading": "Свечи, святилище и знамения",
+      "candlesBody": "Вы берёте с собой вниз свечу. Падёте, и она догорит, чтобы вернуть вас к началу комнаты; падёте снова, когда свечей не останется, и спуск окончен. Некоторые сделки дают ещё одну свечу, а святилище на полпути позволяет отдохнуть и зажечь свечу заново, если все ваши погасли. Опытные искатели находят в этом святилище и знамения: проклятия, которые усложняют остаток пути в обмен на более богатую награду в финале, если вы доживёте до неё.",
+      "keepHeading": "Что остаётся у вас",
+      "keepBody": "Каждая зачищенная комната сразу приносит немного опыта и монет, а элита откладывает для вас Метки Вылазок, так что даже рано оборвавшийся спуск не бывает напрасным. Страж и добыча за ним достаются тем, кто дойдёт до конца. Чем глубже вы спускаетесь и чем больше спусков завершаете, тем больше возможностей даёт хранитель: шанс разжечь выбор сделок вновь, знамения в святилище, сделку перед первым боем и более редкие сделки в самых глубоких предложениях.",
       "affixesLabel": "Возможные модификаторы",
       "whatHeading": "Что такое вылазка",
       "whatBody": "Вылазка — это небольшое отдельное подземелье, созданное лишь для вас и не более чем одного союзника, личная копия, в которой вас не потревожат. Вы начинаете её с доски, которую держит хранитель вылазок в мире, спускаетесь вниз, пробиваетесь через горстку залов и заканчиваете на единственном страже. Что ждёт за этим стражем, разнится от вылазки к вылазке: одна запирает свои трофеи за замком, другая требует от вас обряда. Проходы быстры и задуманы для повторения, поэтому вылазка — надёжный кусочек продвижения всякий раз, когда открытый мир иссякает.",
@@ -10500,7 +10870,7 @@ export const ru_RU: EnTranslations = {
       "tiersHeading": "Сложность",
       "tiersBody": "Вылазка предлагает не одну сложность. Высшая делает врагов сильнее и добавляет модификатор прохождения, а взамен платит больше. Ещё она потребует, чтобы за плечами у вас было несколько уровней, прежде чем впустит внутрь.",
       "affixesHeading": "Модификаторы прохождения",
-      "affixesBody": "Прохождения посложнее выпадают с модификатором, что меняет ход спуска: от беспокойных мертвецов до спёртого воздуха и осыпающихся сводов. Он поднимает и опасность, и награду разом. Каждая вылазка черпает из модификаторов, что подходят её духу; по всему королевству набор выглядит так:",
+      "affixesBody": "Модификаторы прохождения пробуждаются по мере спуска: на высокой сложности один действует с самого начала, и каждый спуск получает ещё один, когда падёт элита. Каждый из них меняет ход оставшегося пути: от беспокойных мертвецов до спёртого воздуха и поднимающейся воды. Каждая вылазка берёт модификаторы, подходящие к её теме; по всему миру набор выглядит так:",
       "marksHeading": "Метки Вылазок",
       "marksBody": "Зачистка вылазок приносит Метки Вылазок, валюту, которую держат отдельно от ваших денег. Тратьте их у хранителя, чтобы усилить свою спутницу и раздобыть снаряжение, какого не найти нигде больше.\n\nМетки вознаграждают прежде всего первые проходы вашего дня. Первые три зачистки каждого дня платят полностью, а после этого вылазка платит по-прежнему, только менее надёжно, причём более трудная ступень держится лучше лёгкой. Счёт обновляется каждый день, поэтому вылазку незачем загонять до дна: возвращайтесь завтра, и хорошая ставка будет вас ждать.",
       "whereHeading": "Где её найти",
@@ -14652,6 +15022,28 @@ export const ru_RU: EnTranslations = {
       "moduleEnter": "{name}: {objective}",
       "objectiveClearRoom": "Зачистите комнату.",
       "objectiveDefeatBoss": "Победите босса.",
+      "objectiveShrine": "Преклоните колени у святилища.",
+      "noVotive": "Сейчас вам не из чего выбрать сделку.",
+      "votiveNotOnOffer": "Эта сделка сейчас не предлагается.",
+      "noRekindle": "На этом спуске вы больше не можете разжечь выбор вновь.",
+      "giftOnly": "Этот договор подарен: его можно только принять.",
+      "betRefused": "Этот пакт нельзя поставить.",
+      "betHeld": "Выигранный пакт можно только взять или поставить снова.",
+      "forgeCold": "До следующего этажа отдыха горн для вас остыл.",
+      "forgeNeedsFour": "Горну нужны три договора для сожжения и ещё один для копии.",
+      "forgeRefuses": "Горн не может исполнить эту сделку.",
+      "shrineUsed": "Вы уже преклоняли колени у этого святилища.",
+      "shrineEmpty": "Святилищу нечего вам предложить.",
+      "altarAsleep": "Алтарь не откликается вам. Завершите спуск, чтобы получить «Первый свет».",
+      "shrineNotOnOffer": "Святилище этого не предлагает.",
+      "endlessDeeper": "Спуск здесь не кончается. Пол уходит вниз, к ещё более глубоким залам.",
+      "dailySolo": "Ежедневный спуск проходится в одиночку. Покиньте группу, чтобы войти.",
+      "weeklySolo": "Еженедельный спуск проходится в одиночку. Покиньте группу, чтобы войти.",
+      "savedSolo": "Сохранённый спуск проходится в одиночку. Покиньте группу, чтобы продолжить.",
+      "noSavedRun": "Здесь у вас нет сохранённого спуска.",
+      "saveRestOnly": "Сохранить можно только одиночный спуск на привале.",
+      "descentSaved": "Ваш спуск сохранён. Продолжите его у доски.",
+      "riftRestCandle": "Вы отдыхаете и зажигаете Свечу.",
       "tombstoneHint": "Когда комната будет зачищена, на севере откроется надгробный проход.",
       "tombstoneOpen": "Запечатанный надгробный проход со скрежетом открывается на севере. Войдите в него, чтобы продолжить.",
       "tombstoneInto": "Вы проходите сквозь надгробие в {name}.",
@@ -14826,6 +15218,10 @@ export const ru_RU: EnTranslations = {
         "normal": "Обычная",
         "heroic": "Героическая"
       },
+      "rank": "Ранг {rank}",
+      "rankLabel": "Ранг спуска",
+      "tierLabel": "Сложность",
+      "rankLine": "Ранг {rank}: здоровье и урон врагов {stats}, с начала пробуждено аффиксов: {affixes}, медь x{copper}. Проходится как {tier}.",
       "companion": {
         "pick": "Выберите спутника",
         "tessa": "Послушница Тесса",
@@ -14837,7 +15233,15 @@ export const ru_RU: EnTranslations = {
         "maxRank": "Полностью улучшено"
       },
       "tabDelve": "Вылазка",
-      "tabShop": "Магазин"
+      "tabShop": "Магазин",
+      "mode": {
+        "label": "Тип вылазки",
+        "standard": "Обычная вылазка",
+        "descent": "Спуск",
+        "standardSummary": "Комнат: {count}, затем финал. Без сделок, святилища и элиты; вторая смерть завершает вылазку.",
+        "daily": "Ежедневный",
+        "weekly": "Еженедельный"
+      }
     },
     "shop": {
       "price": "{marks} меток",
@@ -14860,6 +15264,7 @@ export const ru_RU: EnTranslations = {
       "marks": "Метки Вылазок: {count}",
       "exitHintOpen": "Войдите в надгробный проход (север)",
       "exitHintLocked": "Зачистите врагов, чтобы открыть проход на север",
+      "exitHintBoss": "Победите босса, чтобы открыть проход на север",
       "riteChoose": "Подойдите к Утопшему реликварию и нажмите F, чтобы начать обряд",
       "ritePlayback": "Следите за святилищами: запомните порядок, в котором они загораются",
       "riteInput": "Нажимайте F у каждого святилища в порядке их загорания ({current}/{total})",
@@ -14868,7 +15273,9 @@ export const ru_RU: EnTranslations = {
     "objective": {
       "kill_boss": "Убейте: {boss}",
       "recover_artifact": "Вернуть погребальную книгу",
-      "clear_room": "Зачистите комнату"
+      "clear_room": "Зачистите комнату",
+      "shrine": "Преклоните колени у придорожного святилища, затем идите дальше",
+      "rest": "Привал: заключите Сделку и зажгите свечу, затем идите дальше"
     },
     "summary": {
       "title": "Вылазка завершена",
@@ -14880,6 +15287,1002 @@ export const ru_RU: EnTranslations = {
     },
     "run": {
       "failed": "Вылазка провалена. Вы возвращены к Брату Хальвену."
+    },
+    "descent": {
+      "title": "Спуск",
+      "floorLine": "Ярус {current} из {total}: {kind}",
+      "endlessFloorLine": "Floor {floor}: {kind}",
+      "kind": {
+        "combat": "Бой",
+        "elite": "Элита",
+        "shrine": "Святилище",
+        "boss": "Босс",
+        "rest": "Привал",
+        "finale": "Финал"
+      },
+      "next": "Далее: {kind}",
+      "pathAria": "Карта спуска: ярус {current} из {total}",
+      "depth": "Враги здесь: +{levels} к уровню, +{pct} к здоровью и урону",
+      "depthStats": "Enemies here: level {level}, +{pct} health and damage",
+      "affixesPending": "Аффиксов ещё не пробудилось: {count}",
+      "candles": "Свечей: {count}",
+      "candlesAlly": "{name}, свечей: {count}",
+      "candlesTip": "Свеча позволяет после смерти снова подняться у входа на ярус. Если свечей не осталось, следующая смерть завершит спуск для всей группы.",
+      "eliteMarks": "Меток в запасе: {count}",
+      "eliteMarksTip": "Метки Вылазок, отложенные для вас на ярусе элиты. Завершите спуск, чтобы получить их. Если группа погибнет или вы покинете спуск, они всё равно будут выплачены в пределах трёх полных прохождений в день, но израсходуют одно из них.",
+      "votivesLabel": "Сделки",
+      "stacked": "{count}× {name}",
+      "cardHeld": "{name} (есть: {count})",
+      "omenLabel": "Знамение",
+      "resonanceLabel": "Созвучие",
+      "abandon": "Покинуть спуск",
+      "abandonTitle": "Покинуть спуск?",
+      "abandonBody": "Опыт и медь, отложенные за каждый ярус, останутся у вас. Отложенные Метки Вылазок с элиты выплачиваются в пределах трёх полных прохождений в день и расходуют одно из них. Ваши сделки, знамение и финальный сундук будут потеряны.",
+      "abandonConfirm": "Покинуть",
+      "abandonCancel": "Продолжить",
+      "pickTitle": "Заключите сделку",
+      "synergyStack": "Stacks with the {held} you hold. With this one:",
+      "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
+      "synergyResonance": "Your third of this Vow: wakes {name}.",
+      "synergyResonanceStack": "Adds a stack of {name}.",
+      "claimKicker": "Pact sealed",
+      "votiveDamageLine": "Pact damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.",
+      "votiveCardDamage": "This run: {amount} damage",
+      "cardChip": "{tier} · {vow}",
+      "luckLine": "Luck {luck}",
+      "luckLineMax": "Luck {luck} (max)",
+      "live": {
+        "header": "Right now:",
+        "headerCopies": "Right now, from {count} copies:"
+      },
+      "stat": {
+        "g_meleeDmgPct": "{v} more damage from attacks and abilities",
+        "g_spellDmgPct": "{v} more spell damage",
+        "g_critDmgPhysPct": "Critical attacks deal {total} of a normal hit ({v} more)",
+        "g_critDmgSpellPct": "Critical spells deal {total} of a normal hit ({v} more)",
+        "g_critDmgHealPct": "Critical heals heal {total} of a normal heal ({v} more)",
+        "g_healPct": "{v} more healing done",
+        "g_manaPct": "{v} more maximum mana",
+        "g_dotDmgPct": "{v} more damage over time",
+        "g_meleeHastePct": "Attacks {v} faster",
+        "g_spellHastePct": "Casts {v} faster",
+        "g_petDmgPct": "Your pet deals {v} more damage",
+        "g_onKillSpeedPct": "{v} movement speed for 6 sec after a kill",
+        "g_extraAttackPct": "{v} chance for an extra attack",
+        "g_castPushbackReduction": "{v} less cast pushback when hit",
+        "g_absorbPct": "Your shields absorb {v} more",
+        "g_threatPct": "{v} more threat",
+        "g_secondWindPctPerSec": "Below 35% health, regain {v} of your maximum health every second",
+        "g_manaRegenPct": "{v} more mana regeneration",
+        "g_hotHealPct": "Your heals over time heal {v} more",
+        "s_crit": "{v} critical strike chance",
+        "s_maxHpPct": "{v} maximum health",
+        "s_armorPct": "{v} armor",
+        "s_dodge": "{v} dodge chance",
+        "s_staPct": "{v} Stamina",
+        "s_strPct": "{v} Strength",
+        "s_agiPct": "{v} Agility",
+        "s_intPct": "{v} Intellect",
+        "s_apPct": "{v} attack power",
+        "aoeCut": "You take {v} less damage from area attacks",
+        "bracing": "After a Candle respawn, take 50% less damage for {v} sec",
+        "bulwarkPct": "A shield worth {v} of your maximum health every 15 sec",
+        "candleCap": "You can hold {v} more Candles",
+        "candleChance": "{v} chance to gain a Candle on each floor you clear without dying",
+        "candleSpentPct": "{v} more damage ({n} Candles spent)",
+        "candles": "Gave {v} Candles when lit",
+        "ccCut": "Stuns, fears and incapacitates on you last {v} less",
+        "cdrPct": "Cooldowns {v} shorter",
+        "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
+        "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
+        "comet": "Every {n} yards you move, your next hit deals {v} more damage",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana",
+        "costCut": "Your abilities cost {v} less",
+        "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
+        "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
+        "critPer6Luck": "{v} critical strike chance (from {n} Luck)",
+        "crown": "{v} more Luck",
+        "cutPerLuck": "You take {v} less damage (from {n} Luck)",
+        "depthBurnPct": "Your hits burn for another {v} of the hit over 4 sec ({n} floors cleared)",
+        "dmgPerLuck": "{v} more damage (from {n} Luck)",
+        "dmgPerSpeed": "{v} more damage (from {n} movement speed)",
+        "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
+        "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
+        "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
+        "dotEchoSure": "Каждый тик периодического урона срабатывает повторно на {a} урона",
+        "dotEchoPast": "Каждый тик периодического урона срабатывает повторно на {a} урона, а с вероятностью {v} вместо этого на {b}",
+        "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
+        "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
+        "drift": "{v} cast-while-moving charges",
+        "echoChance": "{v} chance for a hit to echo for half its damage",
+        "echoSure": "Каждый удар отдаётся эхом на {a} урона",
+        "echoPast": "Каждый удар отдаётся эхом на {a} урона, а с вероятностью {v} вместо этого на {b}",
+        "eliteBanePct": "{v} more damage to elites and bosses",
+        "eliteKillPct": "{v} more damage ({n} elites killed)",
+        "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
+        "emberCritBlast": "With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)",
+        "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
+        "emberResPct": "{v} more damage ({n} Ember Resonances)",
+        "everwick": "{v} Candles every 5 floors cleared",
+        "executePct": "{v} more damage to enemies below 30% health",
+        "extraCards": "{v} more cards in every Pact offer",
+        "finishCopperPct": "{v} more copper for finishing the descent",
+        "finishMarks": "{v} more Delve Marks for finishing the descent",
+        "finishXpPct": "{v} more XP for finishing the descent",
+        "firstHitCut": "The first hit from each enemy deals {v} less",
+        "firstHitPct": "{v} more damage on your first hit against each enemy",
+        "flicker": "After you move {v} yards, the next hit on you deals no damage",
+        "floorCdrSec": "Clearing a floor takes {v} sec off your cooldowns",
+        "floorCopperBonus": "{v} more copper from cleared floors",
+        "floorHealPct": "Clearing a fight floor restores {v} of your health and mana",
+        "floorRestorePerLuck": "Clearing a fight floor restores {v} of your health and mana (from {n} Luck)",
+        "floorShieldPct": "A shield worth {v} of your maximum health on each new floor",
+        "floorXpBonus": "{v} more XP from cleared floors",
+        "fullHpPct": "{v} more damage to enemies at full health",
+        "gamblerTaken": "You take {v} more damage",
+        "gutter": "{v} emergency shields per floor when you drop below 25% health",
+        "hazardCut": "You take {v} less damage from hazards and affixes",
+        "hoard": "Gave {v} B tier Pacts when sealed",
+        "jackpot": "{v} cards in every offer roll their tier twice",
+        "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
+        "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
+        "killRestorePct": "Kills restore {v} of your health and mana",
+        "killSpeedPct": "{v} movement speed for 10 sec after a kill",
+        "killStackPct": "Up to {v} more damage after 5 kills on a floor",
+        "lantern": "A guaranteed critical hit every {v} sec",
+        "ledger": "Each B tier or better Pact you seal gives {v} Luck",
+        "leechPct": "Heal for {v} of the damage you deal",
+        "lootChance": "{v} chance for ordinary kills to drop triple copper",
+        "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
+        "luck": "{v} Luck",
+        "luckPerSpeed": "{v} Luck (from {n} movement speed)",
+        "martyr": "Survive {v} killing blows with no Candles left",
+        "missingHpCap": "Up to {v} more damage as you lose health",
+        "movingRegen": "Regain {v} of your maximum health every second while moving",
+        "nextOfferSmall": "Made {v} offers smaller",
+        "oocRegenPct": "Out of combat, regain {v} of your maximum health every second",
+        "oocStride": "{v} more movement speed out of combat",
+        "overflowCap": "Overhealing on yourself becomes a shield, up to {v} of your maximum health",
+        "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
+        "perCandleDmg": "{v} more damage ({n} Candles held)",
+        "perCandleHp": "{v} maximum health ({n} Candles held)",
+        "perEmberPct": "{v} more damage ({n} Ember Pacts held)",
+        "perFloorHp": "{v} maximum health ({n} floors cleared)",
+        "perFloorPct": "{v} more damage ({n} floors cleared)",
+        "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
+        "perGraceHeal": "{v} more healing done ({n} Grace Pacts held)",
+        "phoenix": "Rise where you fell, immune to damage for {v} sec",
+        "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
+        "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
+        "pressureSeal": "Abyssal Pressure's extra enemy damage is {v} weaker",
+        "pyreDealt": "{v} more damage",
+        "pyreTaken": "You take {v} more damage",
+        "radiantPct": "Your heals strike a nearby enemy for {v} of the healing",
+        "rerolls": "Gave {v} Rekindles when lit",
+        "respawnBonus": "Candle respawns restore {v} more health and mana",
+        "restLuck": "Resting at a shrine gives {v} Luck",
+        "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
+        "slowCut": "Slows and roots on you last {v} less",
+        "snakeEyes": "At 20 Luck or more, offers show {v} more cards",
+        "speedPerLuck": "{v} movement speed (from {n} Luck)",
+        "stillPct": "{v} more damage after standing still for 2 sec",
+        "stride": "{v} movement speed",
+        "thornPct": "Enemies that hit you take {v} of the damage back",
+        "trailPct": "Враги в пределах 4 м каждую секунду получают ожог в размере {v} вашей силы атаки или интеллекта",
+        "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
+        "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
+        "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
+        "vsDottedPct": "{v} more damage to enemies with your damage over time on them",
+        "wardResShield": "A shield of {v} of your maximum health every 15 sec ({n} Ward Resonances)",
+        "wayfarer": "Every 100 yards travelled restores {v} of your health and mana",
+        "wheel": "{v} cards in every offer are tier A or better",
+        "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
+        "windWard": "Being hit shakes off slows and roots, once every {v} sec"
+      },
+      "luckTip": "Ранг каждой карты Сделки зависит от вашей удачи: чем она выше, тем больше карт рангов A и S (S не выше 15% на карту). Пройденные ярусы тоже помогают. Удача также чаще приносит снаряжение, причём чаще синее, и усиливает некоторые Сделки. Каждый спуск начинается с 1, предел равен 40. Сейчас для каждой карты: {odds}.",
+      "oddsEntry": "{tier} {pct}",
+      "pickPending": "Ожидает ещё предложений: {count}",
+      "rekindle": "Разжечь вновь",
+      "later": "Решить позже",
+      "ban": "Ban",
+      "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
+      "bansLeft": "Bans {count}",
+      "revealAll": "Reveal All",
+      "faceDown": "Face-down Pact: select it to reveal",
+      "rekindleAria": "Разжечь вновь: заменить эти три сделки тремя новыми (осталось на этот спуск: {count})",
+      "cardAria": "{name}, tier {tier} {vow} Pact: {description}",
+      "shrineTitle": "Придорожное святилище",
+      "shrineSub": "Отдохните или примите знамение ради более богатой награды в финале.",
+      "shrineCardAria": "{name}. {description}",
+      "rest": {
+        "name": "Отдых",
+        "desc": "Восстановите здоровье и ману, а если все ваши свечи погасли, зажгите одну заново."
+      },
+      "vow": {
+        "ember": "Жар",
+        "ward": "Оберег",
+        "grace": "Благодать",
+        "fortune": "Fortune"
+      },
+      "tier": {
+        "d": "D",
+        "c": "C",
+        "b": "B",
+        "a": "A",
+        "s": "S"
+      },
+      "banner": {
+        "floor": "Ярус {current}: {kind}",
+        "offer": "Вас ждёт сделка",
+        "resonance": "Созвучие: {vow}",
+        "unlock": "Открыто для спуска: {name}"
+      },
+      "log": {
+        "floorCleared": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено.",
+        "votiveRecap": "Your Pacts added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Pact: {name}, {amount} damage of its own.",
+        "floorClearedElite": "Ярус {current} зачищен: +{xp} опыта, +{money} отложено. Элита повержена, и до конца спуска отложено Меток Вылазок: {count}.",
+        "affixAdded": "Глубины шевелятся: пробуждается «{affix}».",
+        "candleSelf": "Ваша свеча гаснет. Осталось свечей: {count}.",
+        "candleAlly": "{name}: свеча гаснет. Осталось свечей: {count}.",
+        "votiveSelf": "Вы заключаете сделку «{name}».",
+        "votiveAlly": "{player} заключает сделку «{name}».",
+        "resonanceSelf": "Пробуждается ваше Созвучие обета «{vow}»: {description}",
+        "resonanceAlly": "{player}: пробуждается Созвучие обета «{vow}».",
+        "restSelf": "Вы отдыхаете у святилища.",
+        "restAlly": "{player} отдыхает у святилища.",
+        "omenSelf": "Вы принимаете знамение: {name}.",
+        "omenAlly": "{player} принимает знамение: {name}.",
+        "unlock": "Открыто для спуска: {name}. {description}",
+        "settled": "Выплачено отложенных Меток Вылазок: {count}.",
+        "failedOn": "Спуск окончен на ярусе {current} из {total}."
+      },
+      "board": {
+        "schedule": "Ярусов: {count} ({kinds})",
+        "deepest": "Глубочайший спуск, ярусов: {count}",
+        "deepestNone": "Вы ещё не спускались.",
+        "unlocksTitle": "Открытия спуска",
+        "unlockLocked": "Закрыто",
+        "unlockEarned": "Получено"
+      },
+      "votive": {
+        "vot_whetted_wick": {
+          "name": "Whetted Wick",
+          "desc": "Your physical abilities deal 6% more damage."
+        },
+        "vot_kindled_verse": {
+          "name": "Kindled Verse",
+          "desc": "Your spells deal 6% more damage."
+        },
+        "vot_keen_flame": {
+          "name": "Keen Flame",
+          "desc": "Gain 3% critical strike chance."
+        },
+        "vot_bright_brand": {
+          "name": "Bright Brand",
+          "desc": "Your physical abilities deal 10% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_bright_psalm": {
+          "name": "Bright Psalm",
+          "desc": "Your spells deal 10% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_searing_wick": {
+          "name": "Searing Wick",
+          "desc": "Your critical strikes deal an extra 15% of a normal hit: from 200% to 215% for attacks and abilities, and from 150% to 165% for spells."
+        },
+        "vot_pyre_heart": {
+          "name": "Pyre Heart",
+          "desc": "Your abilities and spells deal 12% more damage."
+        },
+        "vot_ember_tithe": {
+          "name": "Ember Tithe",
+          "desc": "Heal for 15% of the damage you and your pet deal to enemies in the descent."
+        },
+        "vot_tallow_skin": {
+          "name": "Tallow Skin",
+          "desc": "Gain 6% maximum health."
+        },
+        "vot_iron_wick": {
+          "name": "Iron Wick",
+          "desc": "Gain 12% armor."
+        },
+        "vot_steady_flame": {
+          "name": "Steady Flame",
+          "desc": "Gain 3% dodge chance."
+        },
+        "vot_warded_vigil": {
+          "name": "Warded Vigil",
+          "desc": "Gain 10% maximum health and 10% armor."
+        },
+        "vot_spare_candle": {
+          "name": "Spare Candle",
+          "desc": "Gain a Candle, up to your Candle cap. A Candle lets you rise again after a death."
+        },
+        "vot_unguttering_flame": {
+          "name": "Unguttering Flame",
+          "desc": "Gain 15% maximum health and 5% dodge chance."
+        },
+        "vot_last_light": {
+          "name": "Last Light",
+          "desc": "Gain a Candle, and rising from a Candle restores your full health and mana instead of half."
+        },
+        "vot_mending_wax": {
+          "name": "Mending Wax",
+          "desc": "Clearing a fight floor restores 20% of your maximum health and mana."
+        },
+        "vot_soft_glow": {
+          "name": "Soft Glow",
+          "desc": "Your healing spells heal for 10% more."
+        },
+        "vot_gilded_wick": {
+          "name": "Gilded Wick",
+          "desc": "Finish this descent to earn 1 extra Delve Mark (within the daily three full clears)."
+        },
+        "vot_warm_hands": {
+          "name": "Warm Hands",
+          "desc": "Your healing spells heal for 15% more, and you gain 10% maximum mana."
+        },
+        "vot_relit_wick": {
+          "name": "Relit Wick",
+          "desc": "Gain 10% stamina, and clearing a fight floor restores 10% of your maximum health and mana."
+        },
+        "vot_sanctified_wax": {
+          "name": "Sanctified Wax",
+          "desc": "Your healing spells heal for 10% more, and clearing a fight floor restores 35% of your maximum health and mana."
+        },
+        "vot_golden_censer": {
+          "name": "Golden Censer",
+          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double the copper from the finish."
+        },
+        "vot_pitch_wick": {
+          "name": "Pitch Wick",
+          "desc": "Your damage over time effects deal 8% more damage."
+        },
+        "vot_slow_burn": {
+          "name": "Slow Burn",
+          "desc": "Your damage over time effects deal 10% more damage."
+        },
+        "vot_seething_tallow": {
+          "name": "Seething Tallow",
+          "desc": "Your damage over time effects deal 25% more damage."
+        },
+        "vot_everburning_pitch": {
+          "name": "Everburning Pitch",
+          "desc": "Ваши эффекты периодического урона наносят на 50% больше урона, а каждый тик с вероятностью 20% срабатывает повторно на 50% урона. Вероятность сверх 100% добавляет ещё один удар."
+        },
+        "vot_quickmatch": {
+          "name": "Quickmatch",
+          "desc": "Your auto-attacks are 5% faster."
+        },
+        "vot_fleet_verse": {
+          "name": "Fleet Verse",
+          "desc": "Gain 5% spell haste."
+        },
+        "vot_beast_brand": {
+          "name": "Beast Brand",
+          "desc": "Your pet deals 10% more damage."
+        },
+        "vot_tempered_taper": {
+          "name": "Tempered Taper",
+          "desc": "Gain 5% strength and 5% agility."
+        },
+        "vot_lamp_oil_mind": {
+          "name": "Lamp-Oil Mind",
+          "desc": "Gain 6% intellect."
+        },
+        "vot_first_spark": {
+          "name": "First Spark",
+          "desc": "Your first hit on each enemy deals 25% more damage."
+        },
+        "vot_snuffers_mercy": {
+          "name": "Snuffer's Mercy",
+          "desc": "Deal 15% more damage to enemies below 30% health."
+        },
+        "vot_cinder_step": {
+          "name": "Cinder Step",
+          "desc": "Killing an enemy grants 20% movement speed for 10 sec."
+        },
+        "vot_sparkcatch": {
+          "name": "Sparkcatch",
+          "desc": "Your critical strikes leave a burn that deals 10% of the hit over 4 sec."
+        },
+        "vot_twin_swing": {
+          "name": "Twin Swing",
+          "desc": "Your auto-attacks have a 10% chance to swing again."
+        },
+        "vot_smoldering_hex": {
+          "name": "Smoldering Hex",
+          "desc": "Your damage over time effects deal 15% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_wildfire_wax": {
+          "name": "Wildfire Wax",
+          "desc": "When an enemy dies with your damage over time effects on it, all of them spread at full duration to every enemy within 8 yards, refreshing any already there. Each extra copy adds 4 yards and makes the spread effects deal 10% more damage."
+        },
+        "vot_packfire": {
+          "name": "Packfire",
+          "desc": "Your pet deals 15% more damage, and you deal 4% more damage."
+        },
+        "vot_rising_heat": {
+          "name": "Rising Heat",
+          "desc": "Each kill on a floor grants 2% more damage, up to 5 stacks. The stacks clear when you leave the floor."
+        },
+        "vot_molten_edge": {
+          "name": "Molten Edge",
+          "desc": "Your physical critical strikes deal an extra 20% of a normal hit."
+        },
+        "vot_white_psalm": {
+          "name": "White Psalm",
+          "desc": "Your spell critical strikes deal an extra 20% of a normal hit."
+        },
+        "vot_elites_bane": {
+          "name": "Elite's Bane",
+          "desc": "Deal 15% more damage to elites and bosses."
+        },
+        "vot_spark_cascade": {
+          "name": "Spark Cascade",
+          "desc": "Each critical strike cuts your active cooldowns by 1 sec, at most once per second."
+        },
+        "vot_ember_chain": {
+          "name": "Ember Chain",
+          "desc": "Your direct damage spells arc to one more enemy within 6 yards for 25% of the damage."
+        },
+        "vot_conflagration": {
+          "name": "Conflagration",
+          "desc": "Enemies you kill explode, dealing 25% of their maximum health as fire damage to enemies within 10 yards."
+        },
+        "vot_living_pyre": {
+          "name": "Living Fury",
+          "desc": "Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards."
+        },
+        "vot_bonfire_stance": {
+          "name": "Bonfire Stance",
+          "desc": "After standing still for 2 sec, deal 15% more damage until you move."
+        },
+        "vot_echo_flame": {
+          "name": "Fiz Echo",
+          "desc": "Любой ваш урон, включая периодический, урон по области и урон питомца, с вероятностью 50% наносится повторно в размере 50%. Вероятность сверх 100% добавляет ещё одно эхо."
+        },
+        "vot_blood_and_wax": {
+          "name": "Blood and Wax",
+          "desc": "Deal 1% more damage for every 1% of health you are missing, up to 50%."
+        },
+        "vot_kindled_pact": {
+          "name": "Kindled Pact",
+          "desc": "Each Ember Resonance stack also makes you deal 5% more damage, and makes your critical strikes burn the target for another 10% of the hit over 4 sec."
+        },
+        "vot_crown_of_cinders": {
+          "name": "Crown of Cinders",
+          "desc": "Вы наносите на 5% больше урона за каждого элитного врага, убитого в этом спуске, включая убитых до заключения Сделки."
+        },
+        "vot_lantern_strike": {
+          "name": "Lantern Strike",
+          "desc": "Every 5 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 1 sec."
+        },
+        "vot_pyrebound": {
+          "name": "Pyrebound",
+          "desc": "Deal 20% more damage, but take 10% more damage."
+        },
+        "vot_inferno_heart": {
+          "name": "Inferno Heart",
+          "desc": "Ваши способности и заклинания стоят на 15% меньше и наносят на 6% больше урона. Чернокнижники также возвращают 15% Осуждения, потраченного «Приговором»."
+        },
+        "vot_whetstone_ash": {
+          "name": "Whetstone Ash",
+          "desc": "Gain 5% attack power."
+        },
+        "vot_inkwax": {
+          "name": "Inkwax",
+          "desc": "Your spells deal 5% more damage, and you gain 2% spell haste."
+        },
+        "vot_ashen_focus": {
+          "name": "Ashen Focus",
+          "desc": "Gain 2% critical strike chance, and your critical strikes deal an extra 5% of a normal hit."
+        },
+        "vot_fuse_wick": {
+          "name": "Fuse Wick",
+          "desc": "Your cooldowns recover 6% faster. More copies multiply, never past twice as fast."
+        },
+        "vot_opening_salvo": {
+          "name": "Opening Salvo",
+          "desc": "Deal 20% more damage to enemies at full health."
+        },
+        "vot_festering_mark": {
+          "name": "Festering Mark",
+          "desc": "Deal 8% more damage to enemies carrying your damage over time effect."
+        },
+        "vot_ember_debt": {
+          "name": "Ember Debt",
+          "desc": "Each Candle you spend this descent makes you deal 6% more damage for the rest of the run."
+        },
+        "vot_depthfire": {
+          "name": "Depthfire",
+          "desc": "Deal 2% more damage for every floor cleared this descent, Endless floors included. Every 5th floor cleared also makes your hits burn for another 5% of the hit over 4 sec."
+        },
+        "vot_abyss_eater": {
+          "name": "Abyss Eater",
+          "desc": "Deal 10% more damage for each stack of Abyssal Pressure on the floor. With any Pressure, enemies you kill explode for 10% of their maximum health per stack to enemies within 6 yards."
+        },
+        "vot_wickstorm": {
+          "name": "Wickstorm",
+          "desc": "Every 3rd ability or spell you cast deals double damage, and a damage over time effect it applies keeps the bonus for its whole duration. Each extra copy adds another 100%."
+        },
+        "vot_waxen_hide": {
+          "name": "Waxen Hide",
+          "desc": "Gain 8% stamina."
+        },
+        "vot_thick_tallow": {
+          "name": "Thick Tallow",
+          "desc": "Gain 8% armor and 2% dodge chance."
+        },
+        "vot_steady_hands": {
+          "name": "Steady Hands",
+          "desc": "Damage pushes your casts back 50% less. More copies multiply."
+        },
+        "vot_bulwark_taper": {
+          "name": "Bulwark Taper",
+          "desc": "Your absorb shields are 10% stronger."
+        },
+        "vot_ironwax_grip": {
+          "name": "Ironwax Grip",
+          "desc": "Gain 4% strength and 6% armor."
+        },
+        "vot_hearthwatch": {
+          "name": "Hearthwatch",
+          "desc": "Out of combat in the descent, regain 5% of your maximum health every second."
+        },
+        "vot_pilot_light": {
+          "name": "Pilot Light",
+          "desc": "Entering a floor grants a shield that absorbs 10% of your maximum health for 10 sec."
+        },
+        "vot_tallow_guard": {
+          "name": "Tallow Guard",
+          "desc": "The first hit each enemy lands on you deals 30% less damage."
+        },
+        "vot_cold_wax": {
+          "name": "Cold Wax",
+          "desc": "Slows and roots on you last 25% shorter."
+        },
+        "vot_sentinel_wick": {
+          "name": "Sentinel Wick",
+          "desc": "Gain 5% maximum health, and you generate 20% more threat."
+        },
+        "vot_hardening_shell": {
+          "name": "Hardening Shell",
+          "desc": "Once per floor, dropping below 50% health makes you immune to damage for 2 sec and heals you for 25% of your maximum health."
+        },
+        "vot_guttering_guard": {
+          "name": "Guttering Guard",
+          "desc": "Once per floor, a hit that drops you below 25% health grants a shield that absorbs 20% of your maximum health for 6 sec."
+        },
+        "vot_thornwick": {
+          "name": "Thornwick",
+          "desc": "Enemies that strike you in melee take 6% of that damage back as fire damage."
+        },
+        "vot_candlemaker": {
+          "name": "Candlemaker",
+          "desc": "Clearing a floor without dying on it has a 25% chance to give you a Candle."
+        },
+        "vot_unbowed": {
+          "name": "Unbowed",
+          "desc": "Stuns, fears and incapacitates on you last 25% shorter."
+        },
+        "vot_ash_ward": {
+          "name": "Ash Ward",
+          "desc": "Your absorb shields are 15% stronger, and you gain 6% maximum health."
+        },
+        "vot_sealed_flame": {
+          "name": "Sealed Flame",
+          "desc": "Take 20% less damage from area effects."
+        },
+        "vot_long_vigil": {
+          "name": "Long Vigil",
+          "desc": "Every 3 sec in combat, take 1% less damage, up to 8%. Leaving combat resets it."
+        },
+        "vot_light_feet": {
+          "name": "Light Feet",
+          "desc": "Dodging or parrying an attack heals you for 5% of your maximum health."
+        },
+        "vot_last_gasp": {
+          "name": "Last Gasp",
+          "desc": "Below 35% health, regain 2% of your maximum health every second."
+        },
+        "vot_unbroken_vigil": {
+          "name": "Unbroken Vigil",
+          "desc": "Every 8 sec, a ward absorbs the next hit on you in full. More copies make it 1 sec sooner each, down to every 4 sec."
+        },
+        "vot_martyrs_candle": {
+          "name": "Martyr's Candle",
+          "desc": "Once per descent, a killing blow while you have no Candles leaves you at 1 health and immune to damage for 5 sec."
+        },
+        "vot_twin_wicks": {
+          "name": "Twin Wicks",
+          "desc": "You can hold one more Candle, and you gain a Candle now."
+        },
+        "vot_phoenix_rise": {
+          "name": "Phoenix Rise",
+          "desc": "Rising from a Candle happens where you fell, with 5 sec of immunity to damage."
+        },
+        "vot_bastion_flame": {
+          "name": "Bastion Flame",
+          "desc": "Gain 20% maximum health, but deal 5% less damage."
+        },
+        "vot_ironheart_pact": {
+          "name": "Ironheart Pact",
+          "desc": "Each Ward Resonance stack gives you a shield that absorbs 10% of your maximum health every 15 sec."
+        },
+        "vot_renewing_bulwark": {
+          "name": "Renewing Bulwark",
+          "desc": "Every 15 sec, gain a shield that absorbs 10% of your maximum health."
+        },
+        "vot_vengeful_ward": {
+          "name": "Vengeful Ward",
+          "desc": "A hit that takes more than 15% of your maximum health deals half of that damage back to the attacker."
+        },
+        "vot_hallowed_bulwark": {
+          "name": "Hallowed Bulwark",
+          "desc": "Gain 12% maximum health, 15% armor and 5% dodge chance."
+        },
+        "vot_undying_ember": {
+          "name": "Undying Ember",
+          "desc": "Each Candle you hold grants 8% maximum health and 3% more damage."
+        },
+        "vot_tallow_pane": {
+          "name": "Tallow Pane",
+          "desc": "Gain 5% maximum health and 4% armor."
+        },
+        "vot_deep_breath": {
+          "name": "Deep Breath",
+          "desc": "Rising from a Candle restores 15% more health and mana."
+        },
+        "vot_pressure_seal": {
+          "name": "Pressure Seal",
+          "desc": "Abyssal Pressure's extra enemy damage is 25% weaker against you."
+        },
+        "vot_long_exhale": {
+          "name": "Long Exhale",
+          "desc": "Clearing a fight floor restores 30% of your maximum health and mana."
+        },
+        "vot_abyssal_hide": {
+          "name": "Abyssal Hide",
+          "desc": "Each floor you clear grants 1.5% maximum health for the rest of the run."
+        },
+        "vot_pressure_diver": {
+          "name": "Pressure Diver",
+          "desc": "Deal 8% more damage for each stack of Abyssal Pressure on the floor."
+        },
+        "vot_lantern_hoard": {
+          "name": "Lantern Hoard",
+          "desc": "Gain 3 Luck."
+        },
+        "vot_drowned_crown": {
+          "name": "Drowned Crown",
+          "desc": "Deal 12% more damage for each stack of Abyssal Pressure on the floor. With any Pressure, enemies you kill explode for 15% of their maximum health per stack to enemies within 6 yards."
+        },
+        "vot_deepward_shell": {
+          "name": "Deepward Shell",
+          "desc": "Each floor starts with a shield that absorbs 3% of your maximum health for every floor cleared this descent."
+        },
+        "vot_riftheart": {
+          "name": "Riftheart",
+          "desc": "Deal 3% more damage for every floor cleared this descent, Endless floors included."
+        },
+        "vot_last_lantern": {
+          "name": "Last Lantern",
+          "desc": "Gain a Candle now. Clearing a fight floor restores 25% of your maximum health and mana."
+        },
+        "vot_stoneset": {
+          "name": "Stoneset",
+          "desc": "Gain 12% armor and 6% maximum health."
+        },
+        "vot_bracing_wick": {
+          "name": "Bracing Wick",
+          "desc": "After rising from a Candle, take 50% less damage for 8 sec. More copies add 4 sec each."
+        },
+        "vot_iron_lung": {
+          "name": "Lead Lung",
+          "desc": "Affix and hazard damage, such as Bad Air and Blackwater, hurts you 35% less."
+        },
+        "vot_second_skin": {
+          "name": "Second Skin",
+          "desc": "Each floor you clear grants 1% maximum health for the rest of the run."
+        },
+        "vot_wardens_oath": {
+          "name": "Warden's Oath",
+          "desc": "Gain 20% maximum health, and you generate 30% more threat."
+        },
+        "vot_depthbound_ward": {
+          "name": "Dubbed Ward",
+          "desc": "Each floor starts with a shield that absorbs 1% of your maximum health for every floor cleared this descent."
+        },
+        "vot_everwick": {
+          "name": "Everwick",
+          "desc": "Gain a Candle now, and every 5th floor you clear gives you another."
+        },
+        "vot_quiet_breath": {
+          "name": "Quiet Breath",
+          "desc": "Your mana regeneration is 20% faster."
+        },
+        "vot_kind_ember": {
+          "name": "Kind Ember",
+          "desc": "Your heal over time effects heal for 10% more."
+        },
+        "vot_copper_wick": {
+          "name": "Copper Wick",
+          "desc": "Fight floors bank 50% more copper."
+        },
+        "vot_scholars_taper": {
+          "name": "Scholar's Taper",
+          "desc": "Fight floors bank 25% more experience."
+        },
+        "vot_lucky_drip": {
+          "name": "Lucky Drip",
+          "desc": "Ordinary enemies you kill have a 15% chance to drop triple copper."
+        },
+        "vot_mending_breath": {
+          "name": "Mending Breath",
+          "desc": "Killing an enemy restores 5% of your maximum health and mana."
+        },
+        "vot_gentle_light": {
+          "name": "Gentle Light",
+          "desc": "Your critical heals heal for an extra 20% of a normal heal."
+        },
+        "vot_wellspring": {
+          "name": "Wellspring",
+          "desc": "Clearing a floor cuts all your cooldowns by 30 sec."
+        },
+        "vot_lamplighters_purse": {
+          "name": "Lamplighter's Purse",
+          "desc": "The elite floor banks 1 extra Delve Mark for the finish."
+        },
+        "vot_fortunes_wick": {
+          "name": "Dual Fortune",
+          "desc": "Every later Pact offer shows one more card, up to 8."
+        },
+        "vot_overflow": {
+          "name": "Overflow",
+          "desc": "Overhealing on yourself becomes a shield, up to 10% of your maximum health."
+        },
+        "vot_rekindler": {
+          "name": "Rekindler",
+          "desc": "Gain one more Rekindle this descent."
+        },
+        "vot_tidewax": {
+          "name": "Tidewax",
+          "desc": "Gain 25% maximum mana. For 4 sec after a kill, your abilities cost no mana, rage, energy or Focus."
+        },
+        "vot_shrine_blessing": {
+          "name": "Shrine Blessing",
+          "desc": "Each rest floor also gives you a B tier Pact offer."
+        },
+        "vot_golden_hour": {
+          "name": "Golden Hour",
+          "desc": "Finish this descent for 100% more clear experience and 2 extra Delve Marks (within the daily three full clears). Each extra copy pays its Marks past that limit."
+        },
+        "vot_endless_wick": {
+          "name": "Endless Wick",
+          "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
+        },
+        "vot_votive_hoard": {
+          "name": "Pact Hoard",
+          "desc": "Gain a random B tier Pact of your leading Vow right away."
+        },
+        "vot_strong_brew": {
+          "name": "Strong Brew",
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too."
+        },
+        "vot_grace_ascendant": {
+          "name": "Grace Ascendant",
+          "desc": "For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
+        },
+        "vot_radiant_overflow": {
+          "name": "Radiant Overflow",
+          "desc": "15% of the healing you do also strikes the nearest enemy as holy damage."
+        },
+        "vot_four_leaf_taper": {
+          "name": "Four-Leaf Taper",
+          "desc": "Gain 1 Luck."
+        },
+        "vot_loaded_wick": {
+          "name": "Loaded Wick",
+          "desc": "Gain 3 Luck, but your next Pact offer shows only 2 cards."
+        },
+        "vot_coin_toss": {
+          "name": "Coin Toss",
+          "desc": "Each floor you clear has a 50% chance to give you 1 Luck."
+        },
+        "vot_charmed_wax": {
+          "name": "Charmed Wax",
+          "desc": "Gain 1 Luck, and 1% critical strike chance for every 6 Luck you have."
+        },
+        "vot_second_glance": {
+          "name": "Second Glance",
+          "desc": "Gain 1 Luck and one more Rekindle this descent."
+        },
+        "vot_gamblers_taper": {
+          "name": "Gambler's Taper",
+          "desc": "Gain 3 Luck, but take 5% more damage."
+        },
+        "vot_fortunes_favor": {
+          "name": "Fortune's Favor",
+          "desc": "Deal 0.5% more damage for every point of Luck you have."
+        },
+        "vot_charmed_hide": {
+          "name": "Charmed Hide",
+          "desc": "Take 0.25% less damage for every point of Luck you have, up to 20%."
+        },
+        "vot_wishing_well": {
+          "name": "Wishing Well",
+          "desc": "Each rest floor gives you 2 Luck."
+        },
+        "vot_snake_eyes": {
+          "name": "Snake Eyes",
+          "desc": "Gain 1 Luck. While you have 20 Luck or more, Pact offers show one more card."
+        },
+        "vot_jackpot": {
+          "name": "Jackpot",
+          "desc": "One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
+        },
+        "vot_golden_thread": {
+          "name": "Golden Thread",
+          "desc": "Gain 5 Luck."
+        },
+        "vot_fates_ledger": {
+          "name": "Fate's Ledger",
+          "desc": "Each B tier or better Pact you pick gives you 1 Luck."
+        },
+        "vot_ladys_grace": {
+          "name": "Eerie Grace",
+          "desc": "Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have."
+        },
+        "vot_fortunes_crown": {
+          "name": "Fortune's Crown",
+          "desc": "Your Luck counts double, up to the cap of 40. Each more copy adds another multiple."
+        },
+        "vot_wheel_of_fate": {
+          "name": "Wheel of Fate",
+          "desc": "Gain 3 Luck, and one card in every Pact offer is A tier or better."
+        },
+        "vot_quickflame": {
+          "name": "Quickflame",
+          "desc": "Gain 3% movement speed, and deal 2% more damage."
+        },
+        "vot_running_ember": {
+          "name": "Running Ember",
+          "desc": "Gain 4% movement speed and 3% critical strike chance."
+        },
+        "vot_momentum_wick": {
+          "name": "Momentum Wick",
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have."
+        },
+        "vot_comet_trail": {
+          "name": "Comet Trail",
+          "desc": "Gain 10% movement speed. Every 20 yards you move charges a Comet: your next hit deals 100% more damage."
+        },
+        "vot_blazing_path": {
+          "name": "Blazing Path",
+          "desc": "Скорость передвижения повышена на 10%. Вы всегда оставляете за собой огненный след. Каждую секунду, в бою и вне боя, он обжигает врагов в пределах 4 м на 10% вашей силы атаки или интеллекта."
+        },
+        "vot_fleet_foot": {
+          "name": "Fleet Foot",
+          "desc": "Gain 3% movement speed and 2% dodge chance."
+        },
+        "vot_slipstream": {
+          "name": "Slipstream",
+          "desc": "Gain 4% movement speed, and slows and roots on you last 20% shorter."
+        },
+        "vot_untouchable_wax": {
+          "name": "Untouchable Wax",
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have."
+        },
+        "vot_wind_ward": {
+          "name": "Wind Ward",
+          "desc": "Gain 8% movement speed. Taking a hit breaks slows and roots on you, at most every 10 sec."
+        },
+        "vot_flicker": {
+          "name": "Flicker",
+          "desc": "Gain 10% movement speed. After you move 10 yards, the next hit on you deals no damage."
+        },
+        "vot_light_step": {
+          "name": "Light Step",
+          "desc": "Gain 3% movement speed, and your mana regeneration is 10% faster."
+        },
+        "vot_pilgrims_pace": {
+          "name": "Pilgrim's Pace",
+          "desc": "Gain 5% movement speed, and 15% more out of combat in the descent."
+        },
+        "vot_runners_breath": {
+          "name": "Runner's Breath",
+          "desc": "Gain 5% movement speed, and regain 2% of your maximum health every second while moving."
+        },
+        "vot_swiftwater": {
+          "name": "Swiftwater",
+          "desc": "Gain 7% movement speed, and clearing a fight floor restores 25% of your maximum health and mana."
+        },
+        "vot_wayfarers_grace": {
+          "name": "Wayfarer's Grace",
+          "desc": "Gain 10% movement speed, and every 100 yards you travel restores 15% of your maximum health and mana."
+        },
+        "vot_quicksilver_coin": {
+          "name": "Quicksilver Coin",
+          "desc": "Gain 4% movement speed and 1 Luck."
+        },
+        "vot_fortune_runner": {
+          "name": "Fortune Runner",
+          "desc": "Gain 1% movement speed for every 4 Luck you have, up to 15%."
+        },
+        "vot_rabbits_foot": {
+          "name": "Rabbit's Foot",
+          "desc": "Gain 6% movement speed and 3 Luck."
+        },
+        "vot_gilded_wings": {
+          "name": "Gilded Wings",
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have."
+        },
+        "vot_drifting_wick": {
+          "name": "Drifting Wick",
+          "desc": "Gain 5% movement speed and a charge that lets one cast or channel finish while you move, recharging every 10 sec. More copies add a charge and recharge 2 sec faster each, down to 5 sec."
+        },
+        "vot_walking_flame": {
+          "name": "Walking Flame",
+          "desc": "Gain 5% movement speed, and every cast and channel finishes while you move."
+        }
+      },
+      "resonance": {
+        "ember": {
+          "name": "Созвучие Жара",
+          "desc": "Ваши критические удары наносят дополнительно 10% от обычного удара: с 200% до 210% для атак и способностей и со 150% до 160% для заклинаний."
+        },
+        "ward": {
+          "name": "Созвучие Оберега",
+          "desc": "Максимальный запас здоровья повышается на 5%, и вы получаете свечу (не более 2)."
+        },
+        "grace": {
+          "name": "Созвучие Благодати",
+          "desc": "Ваши исцеляющие заклинания восполняют на 5% больше здоровья, а зачистка боевого яруса восстанавливает 25% максимального запаса здоровья и маны."
+        },
+        "fortune": {
+          "name": "Fortune Resonance",
+          "desc": "Gain 2 Luck."
+        }
+      },
+      "omen": {
+        "omen_thin_blood": {
+          "name": "Жидкая кровь",
+          "desc": "Ваш максимальный запас здоровья снижен на 15%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день)."
+        },
+        "omen_rusted_mail": {
+          "name": "Ржавая кольчуга",
+          "desc": "Ваша броня снижена на 30%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день)."
+        },
+        "omen_heavy_hands": {
+          "name": "Тяжёлые руки",
+          "desc": "Ваши способности, заклинания и исцеление слабее на 10%. Завершите спуск, чтобы получить 2 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день) и на 50% больше опыта за прохождение."
+        },
+        "omen_snuffed_wick": {
+          "name": "Задутый фитиль",
+          "desc": "Все ваши свечи гаснут. Пока вы не получите новую, следующая смерть завершит спуск для всей группы. Завершите его, чтобы получить 3 дополнительные Метки Вылазок (в пределах трёх полных прохождений в день)."
+        }
+      },
+      "unlock": {
+        "kindling": {
+          "name": "Растопка",
+          "desc": "Зачистите ярус элиты: раз за спуск можно разжечь выбор сделок вновь и получить три новых варианта."
+        },
+        "first_light": {
+          "name": "Первый свет",
+          "desc": "Завершите спуск: на некоторых привалах появляются Проклятые алтари, дающие Сделку ранга S в обмен на проклятие."
+        },
+        "candlewatch": {
+          "name": "Свечной дозор",
+          "desc": "Finish 5 descents: begin every descent with a Pact offer."
+        },
+        "hallowed_ground": {
+          "name": "Освящённая земля",
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool."
+        }
+      },
+      "shrineName": "Придорожное святилище"
     },
     "npc": {
       "halven": {
@@ -15003,7 +16406,27 @@ export const ru_RU: EnTranslations = {
       "cult_remnants": "Остатки культа",
       "high_water": "Высокая Вода",
       "lively_choir": "Оживлённый Хор",
-      "belligerent_dead": "Воинственные Мертвецы"
+      "belligerent_dead": "Воинственные Мертвецы",
+      "bolstered": "Укреплённые",
+      "savage": "Свирепые",
+      "swift": "Быстрые",
+      "horde": "Орда",
+      "tyrant": "Тиран",
+      "relentless": "Неумолимые"
+    },
+    "affixDesc": {
+      "restless_graves": "Когда умирает обычный враг, через 3 секунды из земли выползает костеход реликвария.",
+      "bad_air": "Каждые 8 секунд спёртый воздух отравляет вас: 6 ед. урона от сил природы за 4 секунды. На этажах со святилищем дышится свободно.",
+      "candleblind": "Тьма скрывает вас: враги замечают вас лишь на 65% обычной дистанции.",
+      "high_water": "Лужи Черноводья и метки Черноводья наносят на 35% больше урона.",
+      "lively_choir": "Босс Утонувшей литании призывает на 2 рабов хора больше в каждой фазе канторов и при последнем ударе колокола.",
+      "belligerent_dead": "У могильно-иловых заслонов на 10% больше здоровья.",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "Часовенная свеча: вылазка безопаснее, но на одну Метку меньше при завершении."
@@ -25385,6 +26808,9 @@ export const ru_RU: EnTranslations = {
       "reins_thunderstrut_gobbler": {
         "name": "Поводья Громоступа, великого индюка"
       },
+      "reins_riftbound_boulder": {
+        "name": "Bindstone of the Riftbound Boulder"
+      },
       "varkhul_forgebreaker": {
         "name": "Горнолом, машина Варкула"
       },
@@ -25993,6 +27419,12 @@ export const ru_RU: EnTranslations = {
       "reliquary_saintless_effigy": {
         "name": "Изваяние без святого"
       },
+      "reliquary_ossuary_castellan": {
+        "name": "Кастелян костницы"
+      },
+      "reliquary_gravecall_hierophant": {
+        "name": "Иерофант могильного зова"
+      },
       "deacon_varric": {
         "name": "Дьякон Вандрик"
       },
@@ -26037,6 +27469,12 @@ export const ru_RU: EnTranslations = {
       },
       "choir_thrall": {
         "name": "Раб Хора"
+      },
+      "litany_silt_colossus": {
+        "name": "Илистый колосс"
+      },
+      "litany_drowned_precentor": {
+        "name": "Утопший регент хора"
       },
       "sister_nhalia_drowned_canticle": {
         "name": "Сестра Нхалия, Утонувшая Песнь"
@@ -29796,6 +31234,16 @@ export const ru_RU: EnTranslations = {
         "objectives": {
           "0": {
             "label": "Эффективное исцеление нанесено Лечебному манекену"
+          }
+        }
+      },
+      "q_hub_the_way_down": {
+        "title": "Путь вниз",
+        "text": "Не все набираются сил, бегая по поручениям, {playerName}. К северу отсюда, на Холме Реликвария, брат Хальвен стережёт дверь в руины, которым не лежится спокойно. Походы вниз он зовёт спусками: бейся этаж за этажом, заключай Сделку и смотри, как глубоко зайдёшь. Дело весёлое, и уровни там можно набирать вместо заданий. Только помни о цене: пока ты внизу, твои задания наверху сами себя не выполнят. Ступай к нему, да берегись пауков Сейблвеба по дороге.",
+        "completion": "Тебя прислал Хейл? Хорошо. Он шлёт только тех, кто умеет дать сдачи. Руины примут тебя на любом уровне, {playerName}. Выбери спуск, начни с ранга D и иди так глубоко, как хватит смелости. Полученный опыт останется с тобой, даже если ты падёшь. Есть и второй путь вниз, Утонувшая Литания, далеко на севере, в Мирефенской топи. Там ты тоже меня найдёшь, когда дорога перестанет тебя пугать. А когда устанешь от темноты, долина и её задания по-прежнему будут здесь.",
+        "objectives": {
+          "0": {
+            "label": "Поговорите с братом Хальвеном"
           }
         }
       },

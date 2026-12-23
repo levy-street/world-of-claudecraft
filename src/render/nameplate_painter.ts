@@ -23,6 +23,7 @@ import { castDisplayName } from '../ui/cast_display_name';
 import { cheaterTagLabel } from '../ui/cheater_tag';
 import { deedBorderSlug } from '../ui/deed_border_view';
 import { deedTitleText } from '../ui/deed_i18n';
+import { descentTierBadgeDataUrl, descentTierForBest, descentTierLook } from '../ui/descent_tier';
 import { devTierBadgeDataUrl, devTierByIndex, devTierNameOutlineColor } from '../ui/dev_tier';
 import { discordRoleTagLabel } from '../ui/discord_role_tag';
 import { entityDisplayName } from '../ui/entity_display_core';
@@ -36,12 +37,13 @@ import {
   proceduralIconDataUrl,
   raidMarkerDataUrl,
 } from '../ui/icons';
+import { markedMobName } from '../ui/nemesis_mark';
 import { professionTrainerNameplateLabel } from '../ui/profession_trainer_label_core';
 import { localizeSimAuraName } from '../ui/sim_i18n';
 import { type IWorld, OVERHEAD_EMOTES } from '../world_api';
 import { castBarState } from './cast_bar';
 import { anyCharacterRigDrawing, entityHasNoBody } from './entity_gate_stand_in_core';
-import { mobDisplayName, npcDisplayName, objectDisplayName } from './entity_labels';
+import { mobDisplayName, objectDisplayName } from './entity_labels';
 import { interiorHidesNameplate } from './interior_camera';
 import {
   createNameplateCanvasState,
@@ -161,6 +163,8 @@ function setBadge(
   circular: boolean,
   border: string | undefined,
   glow: string | undefined,
+  caption?: string,
+  captionFill?: string,
 ): number {
   const current = badges[index] ?? { url, size };
   current.url = url;
@@ -168,6 +172,8 @@ function setBadge(
   current.circular = circular;
   current.border = border;
   current.glow = glow;
+  current.caption = caption;
+  current.captionFill = captionFill;
   badges[index] = current;
   return index + 1;
 }
@@ -750,7 +756,9 @@ export class NameplatePainter {
     state.levelColor = '#fff';
     // A far NPC's marker stands alone above the head, without its role line.
     state.guild =
-      entity.kind === 'npc' && !plan.markerOnly ? (npcRoleLabel(entity.templateId) ?? '') : '';
+      entity.kind === 'npc' && !plan.markerOnly
+        ? (npcRoleLabel(entity.templateId, entity) ?? '')
+        : '';
     state.guildLabel = '';
     state.guildTier = 0;
     state.title = '';
@@ -880,6 +888,22 @@ export class NameplatePainter {
           developer.glow,
         );
       }
+      // Descent Sigil: the rung's badge with the deepest floor printed under it.
+      const sigil = descentTierForBest(entity.descentBest);
+      if (sigil && entity.descentBest) {
+        const look = descentTierLook(sigil.key);
+        badgeCount = setBadge(
+          state.badges,
+          badgeCount,
+          descentTierBadgeDataUrl(sigil, 32),
+          17,
+          false,
+          undefined,
+          look.ring,
+          String(entity.descentBest),
+          look.lite,
+        );
+      }
       if (entity.discordAvatar) {
         badgeCount = setBadge(
           state.badges,
@@ -904,7 +928,7 @@ export class NameplatePainter {
       if (plan.markerOnly) return;
       state.name =
         entity.kind === 'npc'
-          ? npcDisplayName(entity.templateId)
+          ? entityDisplayName(entity)
           : tEntity({ kind: 'mob', id: entity.templateId, field: 'name' });
       state.nameColor = FRIENDLY;
       // The role line: what this NPC DOES, on the same line a player's
@@ -936,7 +960,7 @@ export class NameplatePainter {
       ? entityDisplayName(entity)
       : entity.ownerId !== null
         ? (localizeSimAuraName(entity.name) ?? entity.name)
-        : mobDisplayName(entity.templateId);
+        : markedMobName(entity.id, entity.templateId, mobDisplayName(entity.templateId));
     state.name = entity.dead ? t('worldContent.corpseName', { name: mobName }) : mobName;
     state.nameColor = '#fff';
     state.level = entity.dead

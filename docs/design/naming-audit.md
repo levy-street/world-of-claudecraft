@@ -1083,6 +1083,46 @@ the major game wikis (Wowhead, warcraft.wiki.gg, RuneScape, UESP, Guild Wars 2).
 | the Gourdsworn | the title of Gourdlight Eve's whole-event meta deed (`feat_gourdlight_eve_complete`, round 12) | KEEP. Quoted exact-phrase searches for "Gourdsworn" and "the Gourdsworn", plus a coined-token search scoped to Wowhead, warcraft.wiki.gg, the RuneScape and OSRS wikis, the FFXIV wiki, the GW2 wiki, UESP, the PoE wiki and the Diablo wiki, returned no hit in any game. The nearest results were different tokens: WoW's "Death Foursworn" achievement, GW2's "Bladesworn" specialization, ESL's "Guildsworn" card and the unrelated games "Godsworn", "Crowsworn" and "Ironsworn". WoW's Hallow's End title is "the Hallowed", a different word; "-sworn" is a shared English suffix. |
 | Gourdlight, Start to Finish / Every Doorstep / At Hester's Beck and Call / Three Towns Startled | the round 12 whole-event meta and its three section Feats | KEEP. Plain English phrases built on this event's own names (Gourdlight, Hester); no coined token beyond those already audited above. |
 
+### Roguelike descents: Votives, Omens, Resonances, rungs, elites and deeds (web-verified 2026-10-08)
+
+Exact-phrase and coined-token searches against the major game wikis, plus the in-repo neighbour grep (docs/prd/delves-roguelike.md).
+
+| Name | Where | Verdict |
+|---|---|---|
+| Votive | the boon system noun | KEEP. Common English for a devotional offering; no game uses it as a boon system. In-repo items Stormvotive Hauberk and Votive Chain Belt share the word only. |
+| Omen | the shrine's run curses | KEEP. Common English. Path of Exile's Omens are crafting currency, a different role. |
+| Candle | the descent lives counter | KEEP. Common English, recorded because the mechanic has a same-role neighbour: Inscryption's two candles, one snuffed per lost match. Darkest Dungeon II's Candles of Hope are a meta currency, a different role. |
+| Rekindle | the offer reroll | KEEP. Common English verb. No match as a named reroll. |
+| Descent | the run noun | KEEP. Common English. Also the 1995 game Descent and the board game Descent: Journeys in the Dark, both titles rather than mechanics. |
+| Resonance / Ember Resonance / Ward Resonance / Grace Resonance | the three-of-a-kind set bonuses | KEEP. No match for any full name. Neighbour recorded: Genshin Impact's Elemental Resonance, a same-element party bonus whose named bonuses are different. In-repo: Radiant Resonance, a paladin aura. |
+| Vow (Ember / Ward / Grace) | the three build paths | KEEP. Common English. Neighbour recorded: Hades II's Oath of the Unseen is a set of "Vow of X" difficulty modifiers, among them Vow of Wards. Never display ours as "Vow of Ward(s)". |
+| Tallow / Beeswax / Hallowed | the Votive tiers | KEEP. Common English candle materials and an adjective. |
+| Wayside Shrine | the shrine floor's object | KEEP. Plain English for a real roadside shrine; no game match. |
+| Ossuary Warden | REJECTED before shipping | An exact unique undead boss in Pathfinder 2e (Claws of the Tyrant), the same role. Replaced. |
+| Ossuary Castellan | the ossuary elite | KEEP. No match. Joins the in-repo Ossuary Watch Helm. |
+| Gravecall Hierophant | the cultist elite | KEEP. No match. Gravecall is our own family. Hierophant is a tarot and Greek word, also Path of Exile's ascendancy name, a different role. |
+| Silt Colossus | the silt elite | KEEP. No match. Our own Silt family. |
+| Drowned Precentor | the choir elite | KEEP. No match in any game; precentor is a real church office. |
+| Whetted Wick / Searing Wick / Iron Wick / Gilded Wick / Relit Wick / Snuffed Wick | Votives and an Omen | KEEP. No match for any of the six. |
+| Kindled Verse / Bright Brand / Bright Psalm / Ember Tithe | Ember Votives | KEEP. No match for any of the four. |
+| Pyre Heart | an Ember Votive | KEEP. No match for the phrase. Neighbours recorded: Supergiant's Pyre has a team called the Pyrehearts, and Monumenta has an item called Heart of the Pyre, both different roles. In-repo: Pyre Colossus. |
+| Warded Vigil / Spare Candle / Unguttering Flame / Tallow Skin | Ward Votives | KEEP. No match for any of the four. |
+| Last Light | the Ward Votive that respawns you at full health | KEEP. Common phrase, also the game title Metro: Last Light. In-repo neighbour: the weapon skin Solheim, Last Light of the Dawn. |
+| Mending Wax / Sanctified Wax | Grace Votives | KEEP. No match in any game. |
+| Golden Censer | the Grace Votive that boosts rewards | KEEP. Biblical phrase. Neighbours recorded: WoW's Goldenglow Censer (an absorb trinket), Wastelander's Gilded Censer, and The Binding of Isaac's Censer, all different names or roles. |
+| Keen Flame / Steady Flame / Soft Glow / Warm Hands | plain stat Votives | KEEP. Plain descriptive English. |
+| Second Wind | REJECTED before shipping | No outside problem, but identical to the shipped warrior choice row war_row_second_wind with a different effect. Replaced by Relit Wick. |
+| Thin Blood / Rusted Mail / Heavy Hands | Omens | KEEP. Plain English. Thin Blood's neighbour is Vampire: The Masquerade's thin-blood vampires, a different role. |
+| Kindling / First Light | unlock rungs | KEEP. Common words. Neighbours: Dark Souls' Rite of Kindling item, the game title inFAMOUS First Light, and our own Kindling Orb trinket. |
+| Vigil | REJECTED before shipping (in-repo) | Identical to the shipped Protection spec name. Replaced by Candlewatch. |
+| Candlewatch | the five-descent rung | KEEP. No match. Nearest is the indie game title Candlewyth, a different word. |
+| Hallowed Ground | the Heroic rung | KEEP. A common phrase several games use for abilities (a WoW paladin PvP talent and rune, FFXIV's paladin invulnerability), never as an unlock rung. |
+| The Castellan Falls | REJECTED before shipping | An exact Resident Evil 4 (remake) achievement name. Replaced. |
+| The Castellan Unseated | the Ossuary Castellan deed | KEEP. No match. |
+| No More Names | REJECTED before shipping | Turns up as an existing trophy name. Replaced. |
+| Gravecall Silenced | the Gravecall Hierophant deed | KEEP. No match; Gravecall is our own family. |
+| Silt to Silt / Out of Tune / Resonant / Ill-Omened, Undeterred / Every Candle Lit / Keeper of the Descent | the other descent deeds | KEEP. No match for any as a named achievement; plain English phrases. |
+
 ## Recorded for the maintainer (stopping rule: no unilateral rename)
 
 STATUS 2026-08-20, SETTLED BY THE MAINTAINER, and the scope is narrow on purpose.

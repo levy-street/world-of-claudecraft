@@ -10,7 +10,7 @@
 // reward table behind it.
 
 import { esc } from '../../ui/esc';
-import { formatNumber, t } from '../../ui/i18n';
+import { formatNumber, type TranslationKey, t } from '../../ui/i18n';
 import { GUIDE_DELVES, type GuideDelve } from '../content.generated';
 import { hrefFor } from '../routes';
 import type { GuidePage } from './types';
@@ -50,6 +50,14 @@ function delveCard(d: GuideDelve): string {
       `<p><span class="guide-figure-role">${esc(t('guide.delvesPage.tiersLabel'))}</span> ${tiers}</p>`,
     );
   }
+  for (const shape of d.descent) {
+    const floors = shape.floors
+      .map((kind) => t(`guide.delvesPage.floorKind.${kind}` as TranslationKey))
+      .join(', ');
+    facts.push(
+      `<p><span class="guide-figure-role">${esc(t('guide.delvesPage.floorsLabel'))}</span> ${esc(t('guide.delvesPage.floorsFmt', { tier: shape.tier, floors }))}</p>`,
+    );
+  }
   return `
     <section class="guide-dungeon-card" id="delve-${esc(d.id)}">
       <div class="guide-dungeon-head">
@@ -75,6 +83,10 @@ export const delves: GuidePage = {
         ${section('guide.delvesPage.whatHeading', p('guide.delvesPage.whatBody'))}
         ${section('guide.delvesPage.howHeading', p('guide.delvesPage.howBody'))}
         <div class="guide-dungeon-grid">${cards}</div>
+        ${section('guide.delvesPage.descentHeading', p('guide.delvesPage.descentBody'))}
+        ${section('guide.delvesPage.votivesHeading', p('guide.delvesPage.votivesBody'))}
+        ${section('guide.delvesPage.candlesHeading', p('guide.delvesPage.candlesBody'))}
+        ${section('guide.delvesPage.keepHeading', p('guide.delvesPage.keepBody'))}
         ${section('guide.delvesPage.companionHeading', p('guide.delvesPage.companionBody'))}
         ${section(
           'guide.delvesPage.lockpickHeading',

@@ -122,7 +122,7 @@ function ride(sim: Sim, pid: number, key: string): void {
 describe('mount catalog', () => {
   it('keeps the horse first and appends the two referral milestone mounts', () => {
     // Existing mount identities remain stable, including the retired tanks and guild destrier.
-    expect(MOUNT_KEYS).toHaveLength(17);
+    expect(MOUNT_KEYS).toHaveLength(18);
     // Pinned as a literal: the acquisition sweeps below iterate this list, so a
     // mount dropped from it would silently lose its no-route checks.
     expect(DEVELOPER_MOUNTS).toEqual(['terrorspark_groundshaker', 'referral_tank']);
@@ -256,6 +256,9 @@ describe('mount reins items (the collection: owning the item is owning the mount
     // the reins were held for a dedicated world boss). THIS change is that
     // follow-up, so its entry is gone and WORLD_BOSS_SOURCES below carries it.
     const NO_SOURCE_YET: readonly string[] = ['reins_goblin_rocket_sled', 'reins_rallycart_rxt'];
+    // Granted by a deed rather than dropped: the Riftbound Boulder's one source is the
+    // secret Endless floor 250 deed (src/sim/deeds.ts), so it sits in no loot pool.
+    const DEED_REWARD_REINS: readonly string[] = ['reins_riftbound_boulder'];
     // WORLD-BOSS MOUNTS (2026-08-25): the Drakemaw Raptor's reins ride the Mirefen
     // world boss Balgath's table as a personal, ungrouped 1% draw (content/zone2.ts),
     // the "dedicated world boss" the 2026-08-04 owner call held them back for after
@@ -368,7 +371,7 @@ describe('mount reins items (the collection: owning the item is owning the mount
           }
           continue;
         }
-        if (NO_SOURCE_YET.includes(itemId)) {
+        if (NO_SOURCE_YET.includes(itemId) || DEED_REWARD_REINS.includes(itemId)) {
           // The mob-table sweep above already proved it drops off nothing. Pin
           // the remaining three pools too, so "no path" means no path: the day
           // its source lands, it gets ONE, not a quiet second one.

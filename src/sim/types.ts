@@ -9,6 +9,7 @@ import type { MaterialComposition } from './material_sources';
 import type { ChatSenderFlair, StreamerLinks } from './account_flair';
 import type { ClutterStamp } from './city_clutter';
 import type { BuddyKey } from './content/buddies';
+import type { DelveVotiveSpecial } from './content/delves/votives';
 import type { MountKey } from './content/mounts';
 import type { CraftDef, GatheringProfessionId, ToolEffectId } from './content/professions';
 import type { RealmBuilderHonour } from './content/realm_builders';
@@ -451,6 +452,9 @@ export type AuraKind =
   | 'buff_agi'
   | 'buff_dodge'
   | 'buff_speed'
+  // Votive Stride: the descent's summed Votive movement speed (value = +fraction),
+  // its own multiplicative layer in player_motion (never max-combined with buff_speed).
+  | 'votive_stride'
   | 'buff_haste'
   | 'buff_spellpower'
   | 'buff_healing_done'
@@ -792,6 +796,11 @@ export interface Aura {
   // Permanent auras do not age out. Death cleanup still removes them normally.
   permanent?: boolean;
   value: number; // dot/hot: per tick; slow/haste/speed: multiplier; absorb: remaining; buffs: amount
+  // Descent Votives (delves/votive_effects.ts): a DoT's own tick multiplier
+  // (Wickstorm on the armed cast, Wildfire Wax on a spread copy), and whether
+  // this DoT is a Wildfire Wax copy (copies never take Wickstorm).
+  votiveDmgMult?: number;
+  votiveSpread?: boolean;
   value2?: number; // imbue: judgement min; Greater Invisibility: aftereffect DR
   value3?: number; // imbue: judgement max; Greater Invisibility: aftereffect duration
   tickInterval?: number;
@@ -2944,7 +2953,8 @@ export interface MobTemplate {
   // player aggro, summon on each add wave, enrage when the enrage turns on.
   yells?: { engage?: string; summon?: string; enrage?: string };
   // Boss mechanic: spawn adds when hp first drops below each threshold (descending fractions).
-  summonAdds?: { mobId: string; count: number; atHpPct: number[] };
+  /** `single`: below this level a descent boss calls one add per wave, not `count`. */
+  summonAdds?: { mobId: string; count: number; atHpPct: number[]; single?: number };
   // Rift rank gating: the boss's headline mechanics in unlock order. A rift boss
   // spawned at rank C runs only the first entry, B the first two, A three, S all
   // four (src/sim/rift/ranks.ts riftMechanicSuppressed, consulted at each fire
@@ -8094,6 +8104,9 @@ export interface Entity extends ClientMirroredEntityFields {
   // multiply by these AFTER the rng draw. undefined = 1 (normal difficulty).
   mechanicDamageMult?: number;
   mechanicHealMult?: number;
+  /** Scale on what its landed hits leave behind (poisons, burns, blights, its own frenzy):
+   *  a descent stamps it on an enemy below its authored level (delves/descent_levels.ts). */
+  onHitMult?: number;
   // Per-entity multiplier for mechanic-applied burn auras. Kept separate from
   // the impact so Heroic Sentinel sweep and burn tuning can differ safely.
   mechanicBurnDamageMult?: number;
@@ -8271,6 +8284,16 @@ export interface Entity extends ClientMirroredEntityFields {
    *  Bonewalker). Affix re-trigger checks exclude these so an affix-spawned mob's
    *  own death can never re-trigger the same affix (would otherwise chain forever). */
   affixSpawned?: boolean;
+  /** Its copper drop's multiplier, stamped when a descent spawns it
+   *  (endless_descent.ts descentTierCopperMult). Absent everywhere else. */
+  copperMult?: number;
+  /** The overall descent floor it spawned on (Endless keeps counting past the
+   *  finale), stamped beside copperMult; drives delves/descent_resources.ts. */
+  descentFloor?: number;
+  /** Spawned on an Endless floor: its kill pays only characters still leveling
+   *  (delves/descent_levels.ts endlessPayShare; the rolls still draw, so every stream
+   *  stays in step). */
+  descentEndless?: boolean;
   /** An encounter part that grew back after it fell (the Mere Hydra's regrown
    *  head, encounters/drowned_temple/hydra_regrowth.ts): its first death paid
    *  the kill, so its later deaths pay no XP, loot or kill credit. */
@@ -8751,6 +8774,11 @@ export interface Entity extends ClientMirroredEntityFields {
   // reads it for gameplay (speed stays on mountKey). Set by Sim.setMountSkin and
   // synced in identity fields (terse `msk`), like `wsk`.
   mountSkinId: string | null;
+  // The Riftbound Boulder's form for this summon, an index into
+  // RIFTBOUND_BOULDER_FORMS (content/riftbound_boulder_forms.ts), rolled at
+  // random on every Boulder summon (mounts.ts rollMountForm). Render-only;
+  // synced in identity fields (terse `mfm`). Absent reads as 0.
+  mountForm?: number;
   // Full worn equipment (players only; empty otherwise). Render-only mirror of
   // PlayerMeta.equipment, recomputed in recalcPlayerStats and synced in identity
   // fields (terse `eq`) so another player can be inspected. Like mainhandItemId,
@@ -8790,6 +8818,10 @@ export interface Entity extends ClientMirroredEntityFields {
   devTier?: number;
   devMergedPrs?: number;
   githubLogin?: string;
+  // Descent Sigil (cosmetic; the sim stamps it from PlayerMeta.delveDeepest and
+  // never reads it back): the deepest descent floor ever reached, which picks
+  // the sigil rung (src/sim/descent_tier.ts) and prints under the badge.
+  descentBest?: number;
   // Curator standing flair (cosmetic, server-set from the character's LIVE
   // Reliquary ownership; the sim never reads any of it): the Curator rank
   // (0/undefined = unranked, 1-5 = Apprentice…Eternal Curator) and the
@@ -9447,6 +9479,12 @@ export type SimEvent = { pid?: number } & (
       abilityId?: string | null;
       kind: DamageEventKind;
       absorbed?: number;
+      // Descent Votives (delves/votive_effects.ts): the Votive card this whole
+      // hit is credited to (a proc such as Fiz Echo, or a Wildfire Wax spread
+      // tick), and the part of the hit the conditional Votive bonuses added.
+      // Presentation only: the HUD colours the number and counts the damage.
+      votive?: string;
+      votiveBonus?: number;
       // Presentation-only correlation: this hit belongs to a ranged shot whose
       // one-shot animation already began at projectile launch.
       attackAnimationStarted?: true;
@@ -10501,9 +10539,80 @@ export type SimEvent = { pid?: number } & (
   | { type: 'delveEntered'; delveId: string; tierId: string }
   | { type: 'delveObjectiveComplete'; delveId: string; tierId: string }
   | { type: 'delveComplete'; delveId: string; tierId: string }
-  | { type: 'delveFailed'; delveId: string; tierId: string }
+  | {
+      type: 'delveFailed';
+      delveId: string;
+      tierId: string;
+      /** The floor the descent fell on (0-based) and its length, for the summary. */
+      floorIndex?: number;
+      floorCount?: number;
+    }
   | { type: 'delveLoreUnlock'; loreId: string }
   | { type: 'companionBark'; barkId: string; companionId: string; pid?: number }
+  // The roguelike descent (docs/prd/delves-roguelike.md). Every one is personal
+  // (pid-scoped) structured data; the client builds every visible string.
+  | {
+      type: 'delveFloorCleared';
+      delveId: string;
+      floorIndex: number;
+      floorKind: DelveFloorKind;
+      xp: number;
+      copper: number;
+      eliteMarks: number;
+      /** Seconds behind the best run at this depth (negative: ahead), or the first floor
+       * past it (delves/descent_pace.ts). Absent with no run to race. */
+      pace?: number;
+      pastBest?: true;
+    }
+  | {
+      type: 'delveFloorEntered';
+      floorIndex: number;
+      floorCount: number;
+      floorKind: DelveFloorKind;
+      /** A rest floor that also holds a Cursed Altar. */
+      cursed?: true;
+      /** The perilous rule on this floor, when the party chose one. */
+      peril?: string;
+    }
+  | { type: 'delveVotiveOffer'; floorIndex: number; tier: DelveVotiveTier }
+  | { type: 'delveVotiveChosen'; votiveId: string; playerId: number; prismatic?: true }
+  /** Double or Nothing settled: what was bet, and the card a win turned it into. */
+  | { type: 'descentBet'; pactId: string; won: string | null }
+  | { type: 'delveResonance'; vow: DelveVow; playerId: number }
+  | { type: 'delveAffixAdded'; affixId: string }
+  | { type: 'delveCandleSpent'; candlesLeft: number; playerId: number }
+  | { type: 'delveShrineOffer'; choices: string[] }
+  | { type: 'delveShrineChosen'; choiceId: string; playerId: number }
+  | { type: 'delveUnlock'; unlockId: string }
+  | { type: 'delveSettled'; marks: number }
+  // Two Pacts woke a named combo (`first`: new to this character's Codex).
+  | { type: 'descentCombo'; comboId: string; first: boolean; playerId: number }
+  // A Pact reached its third copy and evolved (delves/pact_evolutions.ts).
+  | { type: 'descentEvolved'; pactId: string; playerId: number }
+  // The Nemesis stands in the room, or fell (delves/nemesis.ts).
+  | { type: 'descentNemesis'; phase: 'met' | 'beaten'; mobId: string; kills: number }
+  // The Runaway broke cover, was caught, or got away (delves/runaway.ts).
+  | { type: 'descentRunaway'; phase: 'sighted' | 'caught' | 'escaped'; seconds?: number }
+  // A descent is over for this player: everything the end-of-run screen shows.
+  | {
+      type: 'descentEnded';
+      delveId: string;
+      tierId: string;
+      rank: DescentRank | null;
+      entry: 'descent' | 'daily' | 'weekly';
+      outcome: DescentOutcome;
+      depth: number;
+      best: number;
+      newBest: boolean;
+      seconds: number;
+      kills: number;
+      /** Pacts held as [id, copies]. */
+      pacts: [string, number][];
+      curses: string[];
+      found: number;
+      /** The Nemesis this fall made, or fed. */
+      nemesis?: NemesisRecord;
+    }
   // Lockpicking minigame ("Tumbler's Path"). All personal (pid-scoped). The sim
   // emits structured data only, the client builds every visible string. Cells
   // are always limited to the fog window (anti-cheat: the full lock is never
@@ -11041,6 +11150,23 @@ export type SimEvent = { pid?: number } & (
       // this verbatim and derives a locally-ticking "closes in" countdown from
       // it, so it never needs a snapshot round trip once a second.
       expiresAtMs: number | null;
+    }
+  // A Daily run ended for one player (a clear, a wipe, an abandon): the server keeps
+  // their best of the day on the board (server/descent_daily_board.ts).
+  // An endless descent's floor fell: the player's last floor completed (server/descent_daily_board.ts).
+  | { type: 'descentEndlessScore'; pid: number; board: string; depth: number }
+  // A descent's last floor fell: go endless? (endless_descent.ts; the HUD asks, yes answers
+  // IWorldDungeons.descentEndlessAccept, no just leaves by the usual way out.)
+  | { type: 'endlessPrompt'; pid: number; kind: 'delve'; depth: number }
+  | {
+      type: 'descentDailyScore';
+      pid: number;
+      board: string;
+      resetDay: string;
+      depth: number;
+      floors: number;
+      seconds: number;
+      cleared: boolean;
     }
   | {
       type: 'riftRaceResult';
@@ -13630,6 +13756,228 @@ export interface DelveModuleDef {
   sideRoom?: { chance: number; moduleId: string };
   // Static Blackwater (or similar) hazard zones for this module, instance-local.
   hazards?: DelveHazardZone[];
+  // A room with its own scripted fight (the Sinkhole Baptistry's egg-sac waves)
+  // only ever hosts a plain combat floor: the descent never stages an elite or a
+  // shrine in it (see src/sim/delves/floor_plan.ts).
+  combatOnly?: boolean;
+}
+
+// ---------------------------------------------------------------------------
+// The roguelike descent (docs/prd/delves-roguelike.md). A run is a seeded list of
+// floors; each floor is one authored module staged as a plain fight, an elite
+// fight, a quiet shrine, or the delve's finale boss.
+// ---------------------------------------------------------------------------
+
+/** A descent's rank at the delve board, easiest to hardest. */
+export type DescentRank = 'D' | 'C' | 'B' | 'A' | 'S';
+/** A descent floor: a fight, an elite, a shrine, a boss (every
+ * DESCENT_TUNING.bossEvery floors of depth), a rest floor (after every
+ * restEvery; not counted as depth) or the delve's finale. */
+export type DelveFloorKind = 'combat' | 'elite' | 'shrine' | 'boss' | 'rest' | 'finale';
+/** How a delve run is played, chosen at the board: the classic fixed run of the
+ * delve's rooms and finale (`standard`), or the roguelike descent (`descent`,
+ * docs/prd/delves-roguelike.md). */
+export type DelveRunMode = 'standard' | 'descent';
+export const DELVE_RUN_MODES: readonly DelveRunMode[] = ['standard', 'descent'];
+/** What the delve board offers: a run mode, or the Daily (a
+ * descent on the day's shared seed, solo, ranked on a daily board: descent_daily.ts).
+ * A Daily run is stored as a descent with `daily` set to its reset day. */
+export type DelveEntryMode = DelveRunMode | 'daily' | 'weekly' | 'resume';
+/** The run types the board shows as buttons. 'resume' continues a saved descent. */
+export const DELVE_ENTRY_MODES: readonly DelveEntryMode[] = [
+  'standard',
+  'descent',
+  'daily',
+  'weekly',
+];
+/** How a descent ended for one player. */
+export type DescentOutcome = 'cleared' | 'fallen' | 'left';
+
+export interface DelveFloorPlan {
+  kind: DelveFloorKind;
+  moduleId: string;
+  /** Flat enemy levels added on top of the template level (tier bonus + depth). */
+  levelBonus: number;
+  /** Extra enemy health and weapon damage as a fraction (0.08 = +8%). */
+  scalePct: number;
+  /** The elite template an `elite` floor stages; absent on every other kind. */
+  eliteMobId?: string;
+  /** The rift boss a `boss` floor stages (a random rift boss); absent elsewhere. */
+  bossMobId?: string;
+  /** An endless floor's number past the finale (endless_descent.ts scaling). */
+  endless?: number;
+  /** A rest floor that also holds a Cursed Altar (delves/descent_extras.ts). */
+  cursed?: boolean;
+  /** The harsher rule this floor is fought under (delves/perilous_path.ts). */
+  peril?: string;
+}
+
+/** The four Vows a Votive belongs to; every three of one Vow wake a Resonance stack. */
+export type DelveVow = 'ember' | 'ward' | 'grace' | 'fortune';
+/** Votive rarity tiers, weakest to strongest. Each offered card rolls its tier
+ * from the player's Luck and the depth (votive_core.ts votiveTierWeights). */
+export type DelveVotiveTier = 'd' | 'c' | 'b' | 'a' | 's';
+
+/** Run-scoped bookkeeping for the Votives that react to combat and movement
+ * (delves/votive_effects.ts). In-memory only, like the rest of the boon state. */
+export interface DelveVotiveRuntime {
+  /** Enemies this player has already hit on the floor (First Spark). */
+  hitEnemies: number[];
+  /** Enemies that have already hit this player on the floor (Tallow Guard). */
+  struckBy: number[];
+  /** Kills on the current floor (Rising Heat). */
+  floorKills: number;
+  /** Elites and bosses killed this descent (Crown of Cinders). */
+  eliteKills: number;
+  /** Every enemy killed this descent (the end-of-run screen). */
+  kills?: number;
+  /** Floors cleared this descent, Endless floors included. */
+  floorsCleared: number;
+  /** Abyssal Pressure stacks on the current floor (Abyss Eater). */
+  pressure: number;
+  /** Sim time of the player's last movement (Bonfire Stance), and their
+   * position at the last tick (movement and Wayfarer's Grace distance). */
+  movedAt: number;
+  lastX: number;
+  lastZ: number;
+  /** True when the player moved since the previous tick. */
+  moving: boolean;
+  /** Yards travelled toward the next Wayfarer's Grace restore. */
+  travel: number;
+  /** Sim time combat started, or -1 out of combat (Long Vigil). */
+  combatSince: number;
+  /** Next sim time a Lantern Strike crit is ready. */
+  lanternAt: number;
+  /** Abilities and spells cast (Wickstorm), and the ability a 4th cast armed. */
+  casts: number;
+  stormAbility: string | null;
+  stormUntil: number;
+  /** Guttering Guard triggers used on this floor, Martyr's Candle uses this descent. */
+  gutterUsed: number;
+  martyrUsed: number;
+  /** Bracing Wick's damage cut lasts until this sim time. */
+  bracingUntil: number;
+  /** Next sim time Renewing Bulwark, Wind Ward and Spark Cascade may fire. */
+  bulwarkAt: number;
+  windAt: number;
+  critCdrAt: number;
+  /** Next sim time a Drifting Wick charge comes back. */
+  driftAt: number;
+  /** Died on the current floor (Candlemaker). */
+  diedOnFloor: boolean;
+  /** Candles held, mirrored here so the stat fold can read it (Undying Ember). */
+  candles: number;
+  /** Candles spent this descent (Ember Debt). */
+  candlesSpent?: number;
+  /** The current Endless floor, 0 off Endless (Pressure Seal joins the pool there). */
+  endlessFloor?: number;
+  /** Procs drawn from this player's run-local stream (never the shared rng). */
+  procs: number;
+  /** Hardening Shell saves used on the current floor. */
+  shellUsed?: number;
+  /** Next sim time Unbroken Vigil's ward and Ironheart Pact's shield come back. */
+  vigilAt?: number;
+  ironAt?: number;
+  /** Yards moved toward the next Comet Trail charge and Flicker ward. */
+  cometTravel?: number;
+  flickerTravel?: number;
+  /** Tidewax: abilities cost no mana until this sim time. */
+  freeCastUntil?: number;
+  /** Eye of the Storm: damage dealt since its last strike, and when it strikes next. */
+  stormBank?: number;
+  stormStrikeAt?: number;
+  /** Crown of the Pyre King: ablaze until this sim time. */
+  ablazeUntil?: number;
+}
+
+/** One queued pick-one-of-three Votive offer. */
+export interface DelveVotiveOffer {
+  floorIndex: number;
+  tier: DelveVotiveTier;
+  choices: string[];
+  /** S tier cards this offer guarantees (a perilous floor's), and cards of A tier or
+   * better (a boss floor's), kept through a Rekindle or a ban. Absent: none. */
+  guaranteedS?: number;
+  guaranteedA?: number;
+  /** A rest floor's offer: one card per Vow, least held first, the last from
+   * the leading Vow (kept through a Rekindle or a ban). */
+  spread?: boolean;
+  /** Cards that are a held Pact close to evolving (a perilous floor's), kept through
+   * a Rekindle. Absent: none. */
+  pieces?: number;
+  /** Pact Hoard's gift: one card, face down, to turn and take. No Rekindle, no ban. */
+  gift?: boolean;
+  /** Cards of this offer that came up Prismatic: each counts as two copies
+   * (delves/pact_bet.ts). Absent: none. */
+  prismatic?: string[];
+  /** Bets won in a row behind this card (Double or Nothing). It can only be taken or bet
+   * again: no Rekindle, no ban. */
+  bet?: number;
+  /** Names this offer apart from another on the same floor, so its cards turn anew. */
+  serial?: number;
+}
+
+/** A player's run-scoped roguelike state. Lives on `DelveRun.boons[pid]`; the
+ * player's `PlayerMeta.delveBoons` points at the same object while they are in
+ * the run, so the stat pass can read it without a run lookup. In-memory only:
+ * nothing here is ever saved. */
+export interface DelveBoonState {
+  /** Pact bans on top of DESCENT_TUNING.bansPerRun (Into the Deep). */
+  extraBans?: number;
+  /** Cards the run's first offer shows (Riftbound); absent: the usual count. */
+  firstOfferCards?: number;
+  /** Abyssal Pressure (endless_descent.ts): the share of Votive healing, leech and
+   * shields taken away on the current endless floor. */
+  pressureCut?: number;
+  /** Luck gained during the run (Coin Toss, Wishing Well, Fate's Ledger), on top
+   * of the base 1 and the held cards (votive_core.ts descentLuck). */
+  luckEarned?: number;
+  /** Offers still to show only two cards (Loaded Wick). */
+  smallOffers?: number;
+  /** Combat and movement bookkeeping for the reactive Votives. */
+  fx?: DelveVotiveRuntime;
+  /** Identity of the owning run (slot + seed), checked by the stale sweep. */
+  runSeed: number;
+  runSlot: number;
+  delveId: string;
+  votives: string[];
+  /** Held Pacts taken Prismatic, so their chips shine; the copies are in `votives`. */
+  prismatic?: string[];
+  omen: string | null;
+  /** Curses taken at a Cursed Altar, for the rest of the run. */
+  curses?: string[];
+  /** Floors cleared this run, the character's best before it, and the Pacts and combos
+   * it added to their Codex; reported once at the end (descent_end.ts). */
+  depth?: number;
+  bestBefore?: number;
+  found?: number;
+  reported?: boolean;
+  offers: DelveVotiveOffer[];
+  /** Rekindles (offer rerolls) left this run. */
+  rerolls: number;
+  /** Entered below MAX_LEVEL: the run stays off the Endless board. */
+  leveling?: boolean;
+  /** Votives this player banned this run (DESCENT_TUNING.bansPerRun at most):
+   * no draw offers them again until the run ends. */
+  banned?: string[];
+  /** Draws taken from this player's Votive stream, so every redraw differs. */
+  draws: number;
+  /** Resonance stacks woken this run, one entry per stack. */
+  resonance: DelveVow[];
+  /** Shrine choice on offer (the `rest` id plus any Omens), or null. */
+  shrine: string[] | null;
+  /** True once this player has used the current floor's shrine. */
+  shrineUsed: boolean;
+  /** The rest floor whose Pact Forge this player has used (delves/pact_forge.ts). */
+  forgedAt?: number;
+  /** The enemy whose blow last killed this player (delves/nemesis.ts). */
+  lastKiller?: string;
+  /** Every descent special held (Votives, Resonances and the Omen), summed. */
+  special: DelveVotiveSpecial;
+  /** Bumped on every pick so the cached merged modifiers rebuild. */
+  rev: number;
+  /** Lazy merge cache read by Sim.playerMods (keyed on talentMods identity + rev). */
+  cache: { base: unknown; rev: number; mods: unknown } | null;
 }
 
 export interface DelveDef {
@@ -13643,8 +13991,14 @@ export interface DelveDef {
   maxPlayers: number;
   doorPos: { x: number; z: number };
   modules: string[];
+  // Length of the fallback module chain collision and render use when no run is
+  // active (defaultDelveModules). The descent itself reads floorSchedule.
   moduleCount: [number, number];
   finaleModuleId: string;
+  /** The descent's floor schedule per tier id (the last entry is the finale). */
+  floorSchedule: Record<string, DelveFloorKind[]>;
+  /** Elite templates an elite floor may stage (one is drawn per run). */
+  elitePool: string[];
   bosses: string[];
   objective: DelveObjectiveKind;
   tiers: DelveTierDef[];
@@ -13668,15 +14022,90 @@ export interface DelveCompanionState {
   entityId: number;
 }
 
+/** The enemy a character's descent ended on, and how many times it has done so. */
+export interface NemesisRecord {
+  mobId: string;
+  kills: number;
+}
+
 export interface DelveRun {
+  /** The Nemesis standing in the room (delves/nemesis.ts), and whether one was met. */
+  nemesis?: NemesisRecord & { entityId: number; announceAt: number | null };
+  nemesisMet?: boolean;
+  /** The fight clock (delves/descent_pace.ts): when this floor's began, the seconds fought
+   * so far, and that total at each depth cleared. */
+  floorClockAt?: number;
+  fightSeconds?: number;
+  splits?: number[];
+  /** The Runaway on the loose (delves/runaway.ts), the floor index whose chance of one
+   * is used up, and a dev command's order for one now. In-memory only. */
+  runaway?: {
+    id: number;
+    escapeAt: number;
+    points: { x: number; z: number }[];
+    goal: number;
+    repickIn: number;
+    glintAt: number;
+  };
+  runawaySpent?: number;
+  /** The peril the party is under until the next boss (delves/perilous_path.ts). */
+  peril?: string;
+  runawayForced?: boolean;
+  /** Rest floors already paid, as "floorIndex:pid" (descent.ts grantRestFloorRewards). */
+  restPaid?: string[];
   delveId: string;
   slot: number;
   partyKey: string | null;
   seed: number;
   tierId: string;
+  /** Standard (the classic fixed run) or the descent; set by whoever claims the run. */
+  mode: DelveRunMode;
+  /** The period of a raced run: a Daily's reset day or a Weekly's week key; else null. */
+  daily?: string | null;
+  /** The Weekly's rule twist (content/delves/descent_extras.ts), null otherwise. */
+  twist?: string | null;
+  /** Sim time the run was claimed (a Daily's clock). */
+  startedAt?: number;
+  /** Levels every enemy is lifted by so a descent meets the player at their own
+   * level: the entering player's level above the delve's minimum (0 on a Standard run). */
+  levelLift?: number;
+  /** Endless (endless_descent.ts): the endless floor the party is on (0 = accepted,
+   * not yet descended) and the descent's own floor count; null before a yes. */
+  endless?: { floor: number; startDepth: number } | null;
+  /** Affixes active right now (a prefix of affixPlan that grows with depth). */
   affixes: string[];
+  /** Every affix this run will reveal, rolled once at claim from the run seed. */
+  affixPlan: string[];
+  /** A descent's chosen rank, D (easiest) to S (content/delves/escalation.ts
+   * DESCENT_RANK_TUNING); null on a Standard run. tierId keeps the rank's base
+   * tier (A and S are Heroic) for deeds, rewards and the level gate. */
+  rank?: DescentRank | null;
+  /** The PHYSICAL bay chain: the module standing in each of the slot's two bays.
+   * The current floor's module is at moduleIndex; the other bay is pre-staged with
+   * the next floor's module so its interior is built before the party arrives. */
   modules: string[];
+  /** The bay the party occupies (0 or 1); see `floorIndex` for the depth. */
   moduleIndex: number;
+  /** The descent: one entry per floor, finale last. */
+  floors: DelveFloorPlan[];
+  floorIndex: number;
+  /** Spare lives per player: a death with a Candle left respawns at the floor
+   * entry, a death with none ends the run for the whole party. */
+  candles: Record<number, number>;
+  /** Candles each player has spent this run (deeds read it). */
+  candlesSpent: Record<number, number>;
+  /** Run-scoped Votives, Omens and offers per player (see DelveBoonState). */
+  boons: Record<number, DelveBoonState>;
+  /** Join order of every player who has entered this run (stable Votive streams). */
+  memberOrder: number[];
+  /** Marks banked per player by an elite floor, paid at the finish or settled
+   * on a failed or abandoned run (grantDescentFinish / settleDescentForPlayer in
+   * src/sim/delves/descent.ts). */
+  eliteMarks: Record<number, number>;
+  /** Players whose banked elite Marks were already paid (no double pay). */
+  settled: number[];
+  /** Players already credited with the finish extras (no double pay). */
+  finished: number[];
   origin: { x: number; z: number };
   mobIds: number[];
   objectIds: number[];
@@ -13743,6 +14172,16 @@ export interface DelveAffixDef {
   name: string;
   themes: DelveTheme[];
   blessing?: boolean;
+  /** A descent-only stat affix: multipliers stamped on each matching mob as its
+   * floor spawns (delves/floor_plan.ts applyDelveStatAffixes). 'boss' means
+   * bosses and elites, 'trash' everything else. */
+  stats?: {
+    targets: 'all' | 'trash' | 'boss';
+    healthMult?: number;
+    damageMult?: number;
+    moveSpeedMult?: number;
+    mechanicDamageMult?: number;
+  };
 }
 
 export interface DelveObjectState {

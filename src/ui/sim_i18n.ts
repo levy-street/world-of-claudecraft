@@ -30858,6 +30858,43 @@ const RULES: Rule[] = [
         objective: t('sim.delve.objectiveDefeatBoss'),
       }),
   },
+  {
+    re: /^(.+): Kneel at the shrine\.$/,
+    build: (m) =>
+      t('sim.delve.moduleEnter', {
+        name: locDelveModule(m[1]),
+        objective: t('sim.delve.objectiveShrine'),
+      }),
+  },
+  // The descent's refusals (src/sim/delves/descent.ts).
+  { re: /^You have no Pact to choose right now\.$/, build: () => t('sim.delve.noVotive') },
+  { re: /^That Pact is not on offer\.$/, build: () => t('sim.delve.votiveNotOnOffer') },
+  { re: /^You cannot Rekindle again this descent\.$/, build: () => t('sim.delve.noRekindle') },
+  { re: /^The forge is cold for you until the next rest floor\.$/, build: () => t('sim.delve.forgeCold') },
+  { re: /^The forge asks for three Pacts to burn, and one more to copy\.$/, build: () => t('sim.delve.forgeNeedsFour') },
+  { re: /^The forge cannot strike that deal\.$/, build: () => t('sim.delve.forgeRefuses') },
+  { re: /^This Pact is a gift: it can only be taken\.$/, build: () => t('sim.delve.giftOnly') },
+  { re: /^That Pact cannot be bet\.$/, build: () => t('sim.delve.betRefused') },
+  {
+    re: /^A Pact won on a bet can only be taken or bet again\.$/,
+    build: () => t('sim.delve.betHeld'),
+  },
+  { re: /^You have already knelt at this shrine\.$/, build: () => t('sim.delve.shrineUsed') },
+  { re: /^The shrine has nothing to offer you\.$/, build: () => t('sim.delve.shrineEmpty') },
+  { re: /^The altar stays dark for you\. Finish a descent to earn First Light\.$/, build: () => t('sim.delve.altarAsleep') },
+  {
+    re: /^That is not on offer at the shrine\.$/,
+    build: () => t('sim.delve.shrineNotOnOffer'),
+  },
+  // Descent entry, Endless and rest floor lines (delves/runs.ts, delves/descent.ts).
+  { re: /^The descent does not end here\. The floor gives way to deeper halls\.$/, build: () => t('sim.delve.endlessDeeper') },
+  { re: /^The Daily Descent is a solo run\. Leave your party to enter\.$/, build: () => t('sim.delve.dailySolo') },
+  { re: /^The Weekly Descent is a solo run\. Leave your party to enter\.$/, build: () => t('sim.delve.weeklySolo') },
+  { re: /^A saved descent is a solo run\. Leave your party to continue it\.$/, build: () => t('sim.delve.savedSolo') },
+  { re: /^You have no saved descent here\.$/, build: () => t('sim.delve.noSavedRun') },
+  { re: /^You can only save a solo descent on a rest floor\.$/, build: () => t('sim.delve.saveRestOnly') },
+  { re: /^Your descent is saved\. Continue it at the delve board\.$/, build: () => t('sim.delve.descentSaved') },
+  { re: /^You rest and light a Candle\.$/, build: () => t('sim.delve.riftRestCandle') },
   // 2v2 Fiesta. The leader/premade rules are wildcards so they catch both the
   // '2v2' and 'Fiesta' label variants (the ranked exact rules above match first
   // at runtime; this picks up Fiesta and the i18n guard's placeholder token).

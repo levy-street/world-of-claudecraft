@@ -39,6 +39,8 @@ function seatBoneSpec(): MountVisualSpec {
     glows: [],
     ride: null,
     rear: false,
+    ridePose: 'sit',
+    rollRadius: 0,
   };
 }
 

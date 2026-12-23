@@ -290,7 +290,7 @@ export class QuestLogWindow {
       )
       .join('');
     html += `<div class="qd-text ql-detail-text">${esc(questNarrative(d.questId, 'text', playerName))}</div>`;
-    html += `<div class="qd-sub">${esc(t('questUi.detail.rewards'))}</div><div class="ui-divider"></div><div class="qd-obj qd-reward-currency">${esc(t('questUi.detail.xpReward', { xp: this.questNumber(d.xpReward) }))}<span class="ui-money">${this.deps.moneyHtml(d.copperReward)}</span></div>`;
+    html += `<div class="qd-sub">${esc(t('questUi.detail.rewards'))}</div><div class="ui-divider"></div><div class="qd-obj qd-reward-currency">${esc(t('questUi.detail.xpReward', { xp: this.questNumber(d.xpReward) }))}${d.copperReward > 0 ? `<span class="ui-money">${this.deps.moneyHtml(d.copperReward)}</span>` : ''}</div>`;
     if (d.rewardItemId) {
       const item = ITEMS[d.rewardItemId];
       // The bare .q-* family is the socket RIM (border plus glow), so it leaves

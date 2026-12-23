@@ -181,8 +181,10 @@ describe('mob aura icon art', () => {
     // runtime ids (blind_, stackpoison_, warcry_) minus the beastmaster's two;
     // pack_frenzy and mob_charge_stun are shared ids that still have carriers.
     // The Gourdlight crow adds one blind identity, reusing the existing painting.
-    expect(census.carrierCount).toBe(113);
-    expect(census.identities.size).toBe(93);
+    // 114 and 94 with the roguelike descent's Silt Colossus (Silt Hide), whose
+    // stoneskin_litany_silt_colossus runtime id joins the stoneskin family's art.
+    expect(census.carrierCount).toBe(114);
+    expect(census.identities.size).toBe(94);
     expect([...MOB_AURA_IMAGE_IDS].sort()).toEqual([...new Set(census.identities.values())].sort());
     expect(MOB_AURA_IMAGE_IDS.size).toBe(44);
     for (const [runtimeId, artIdentity] of census.identities) {

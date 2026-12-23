@@ -4046,6 +4046,17 @@
       }
     ]
   },
+  "mount_loop_riftbound_boulder": {
+    "ceilingDb": 6.3,
+    "tracks": [
+      {
+        "filename": "mount_loop_riftbound_boulder.mp3",
+        "sha256": "f4f1a33d22df5e3a9c7dfad537ef15d56700c195a1a920046ffb019490ce161f",
+        "size": 145493,
+        "peakDb": -7.3
+      }
+    ]
+  },
   "mount_neigh_lantern_hall_destrier": {
     "ceilingDb": 4.6,
     "tracks": [

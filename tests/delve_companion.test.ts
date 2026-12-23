@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DELVES } from '../src/sim/data';
 import { updateDelveCompanion } from '../src/sim/delves/companion';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { Sim } from '../src/sim/sim';
 import { terrainHeight } from '../src/sim/world';
 
@@ -32,12 +33,8 @@ describe('delve companions', () => {
     expect(sim.companionState?.companionId).toBe('companion_tessa');
   });
 
-  it('companion level scales with purchased rank (50/75/100% of owner level)', () => {
-    for (const [rank, expected] of [
-      [1, 10],
-      [2, 15],
-      [3, 20],
-    ] as const) {
+  it('stands at her owner level at every rank, and follows it mid-run', () => {
+    for (const rank of [1, 2, 3]) {
       const sim = makeSim();
       sim.setPlayerLevel(20);
       const meta = (sim as any).players.get(sim.playerId);
@@ -46,7 +43,12 @@ describe('delve companions', () => {
       sim.enterDelve('collapsed_reliquary', 'normal');
       const run = sim.delveRunForPlayer(sim.playerId)!;
       const companion = sim.entities.get(run.companion!.entityId)!;
-      expect(companion.level).toBe(expected);
+      expect(companion.level).toBe(20);
+      sim.player.level = 12;
+      companion.hp = Math.round(companion.maxHp / 2);
+      updateDelveCompanion(sim.ctx, companion);
+      expect(companion.level).toBe(12);
+      expect(companion.hp / companion.maxHp).toBeCloseTo(0.5, 1);
     }
   });
 
@@ -56,8 +58,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
 
     // A cracked grave pushes the player out of its footprint.
@@ -114,8 +115,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric');
     (sim as any).aggroMob(boss, sim.player, false);
@@ -138,8 +138,7 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const boss = [...sim.entities.values()].find((e) => e.templateId === 'deacon_varric');
     (sim as any).aggroMob(boss, sim.player, false);
@@ -218,7 +217,7 @@ describe('delve companions', () => {
     expect(sim.entities.has(companion.id)).toBe(false);
   });
 
-  it('rank 3 revive does not recharge by leaving and re-entering the run', () => {
+  it('rank 3 revive cannot be recharged by a door-cycle: a solo abandon forfeits the descent', () => {
     const sim = makeSim();
     sim.setPlayerLevel(20);
     const meta = (sim as any).players.get(sim.playerId);
@@ -233,20 +232,21 @@ describe('delve companions', () => {
     updateDelveCompanion((sim as any).ctx, companion);
     expect(p.dead).toBe(false); // boon spent on the first death
     expect(run.companionReviveUsed).toBe(true);
-    // Door-cycle: leave (despawns the companion and re-mints its state on
-    // re-entry) and rejoin the SAME claimed run; the spent flag lives on the
-    // run, so the re-minted companion must not bring a fresh revive.
+    // Door-cycle: in the roguelike descent, leaving is an Abandon. A solo
+    // abandon frees the run on the spot, so the revive can never be recharged
+    // mid-descent: re-entering starts a fresh descent from floor 1 with
+    // nothing carried over (docs/prd/delves-roguelike.md section 5.5).
+    const seedBefore = run.seed;
+    run.floorIndex = 2; // progress the abandon must forfeit
     sim.leaveDelve();
+    expect(run.partyKey).toBeNull();
+    expect(run.floors).toEqual([]);
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run2 = sim.delveRunForPlayer(sim.playerId)!;
-    expect(run2).toBe(run); // rejoined, not re-claimed
-    expect(run2.companionReviveUsed).toBe(true);
-    const companion2 = sim.entities.get(run2.companion!.entityId)!;
-    p.dead = true;
-    p.hp = 0;
-    updateDelveCompanion((sim as any).ctx, companion2);
-    expect(p.dead).toBe(true); // no second revive in the same run
+    expect(run2.floorIndex).toBe(0);
+    expect(run2.seed).not.toBe(seedBefore);
+    expect(run2.companionReviveUsed).toBe(false);
   });
 
   it('companion respawns after an in-delve player death and release', () => {
@@ -372,20 +372,20 @@ describe('delve companions', () => {
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const companion = sim.entities.get(run.companion!.entityId)!;
-    const mob = [...sim.entities.values()].find(
-      (e) => e.kind === 'mob' && e.hostile && e.templateId !== 'acolyte_tessa',
-    )!;
+    const mob = sim.entities.get(run.mobIds[0])!;
     expect(mob).toBeDefined();
     const hpBefore = mob.hp;
     sim.player.targetId = mob.id;
     sim.player.autoAttack = true;
     sim.player.inCombat = true;
     mob.aggroTargetId = sim.playerId;
-    companion.pos = { ...mob.pos };
+    mob.tappedById = sim.playerId; // the owner has landed a hit
+    sim.player.pos = { ...mob.pos, z: mob.pos.z - 10 };
+    sim.player.prevPos = { ...sim.player.pos };
+    companion.pos = { ...sim.player.pos };
     companion.prevPos = { ...companion.pos };
     companion.swingTimer = 0;
     for (let i = 0; i < 20 * 3; i++) {
@@ -435,6 +435,19 @@ describe('delve companions', () => {
     expect(p.hp).toBe(before + expected);
   });
 
+  it('(module) mends her own wounds on the same beat', () => {
+    const sim = makeSim();
+    sim.setPlayerLevel(10);
+    teleport(sim, 0, 0);
+    sim.enterDelve('collapsed_reliquary', 'normal');
+    const run = sim.delveRunForPlayer(sim.playerId)!;
+    const companion = sim.entities.get(run.companion!.entityId)!;
+    companion.hp = 1;
+    companion.wanderTimer = 0;
+    updateDelveCompanion((sim as any).ctx, companion);
+    expect(companion.hp).toBe(1 + Math.round(companion.maxHp * 0.06));
+  });
+
   it('(module) heels toward the owner when not in combat', () => {
     const sim = makeSim();
     sim.setPlayerLevel(10);
@@ -459,29 +472,34 @@ describe('delve companions', () => {
     expect(d1).toBeLessThan(d0); // moved toward the owner via ctx.moveToward
   });
 
-  it('(module) acquires the owner target and swings it via mobSwing', () => {
+  it('(module) attacks the owner target only once the owner has, and from range', () => {
     const sim = makeSim();
     sim.setPlayerLevel(10);
     teleport(sim, 0, 0);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId)!;
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const companion = sim.entities.get(run.companion!.entityId)!;
-    const mob = [...sim.entities.values()].find(
-      (e) => e.kind === 'mob' && e.hostile && e.templateId !== 'acolyte_tessa',
-    )!;
+    const mob = sim.entities.get(run.mobIds[0])!;
     expect(mob).toBeDefined();
     const hpBefore = mob.hp;
-    sim.player.targetId = mob.id; // companion prefers the owner's target
-    companion.pos = { ...mob.pos };
+    sim.player.targetId = mob.id;
+    sim.player.pos = { ...mob.pos, z: mob.pos.z - 15 };
+    companion.pos = { ...sim.player.pos };
     companion.prevPos = { ...companion.pos };
     companion.swingTimer = 0;
-    for (let i = 0; i < 60; i++) {
+    // Selected, even chasing the owner, but not yet attacked: she stays put.
+    mob.aggroTargetId = sim.playerId;
+    for (let i = 0; i < 60; i++) updateDelveCompanion((sim as any).ctx, companion);
+    expect(mob.hp).toBe(hpBefore);
+    expect(companion.inCombat).toBe(false);
+    expect(companion.pos.z).toBeCloseTo(sim.player.pos.z);
+    mob.tappedById = sim.playerId;
+    for (let i = 0; i < 200 && mob.hp === hpBefore; i++) {
       updateDelveCompanion((sim as any).ctx, companion);
-      if (mob.hp < hpBefore) break;
     }
     expect(mob.hp).toBeLessThan(hpBefore);
+    expect(mob.pos.z - companion.pos.z).toBeGreaterThan(10); // never ran in
   });
 });

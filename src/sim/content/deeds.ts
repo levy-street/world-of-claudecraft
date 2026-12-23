@@ -4121,6 +4121,135 @@ export const DEEDS: Record<string, DeedDef> = {
     feat: true,
     reward: { kind: 'title', text: GOURDLIGHT_META_TITLE },
   },
+  // The roguelike descent (docs/prd/delves-roguelike.md): one deed per elite-floor
+  // elite (conquerable content, docs/design/deeds.md), plus the descent's own
+  // mastery tasks. Granted by the descent sites in src/sim/deeds.ts. Appended at
+  // the END per the append-only contract.
+  dlv_elite_castellan: {
+    id: 'dlv_elite_castellan',
+    name: 'The Castellan Unseated',
+    desc: 'Defeat the Ossuary Castellan on the elite floor of a Collapsed Reliquary descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_elite_hierophant: {
+    id: 'dlv_elite_hierophant',
+    name: 'Gravecall Silenced',
+    desc: 'Defeat the Gravecall Hierophant on the elite floor of a Collapsed Reliquary descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_elite_colossus: {
+    id: 'dlv_elite_colossus',
+    name: 'Silt to Silt',
+    desc: 'Defeat the Silt Colossus on the elite floor of a Drowned Litany descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_elite_precentor: {
+    id: 'dlv_elite_precentor',
+    name: 'Out of Tune',
+    desc: 'Defeat the Drowned Precentor on the elite floor of a Drowned Litany descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_resonance: {
+    id: 'dlv_resonance',
+    name: 'Resonant',
+    desc: 'Wake a Resonance by sealing three Pacts of one Vow in a single descent.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_omen_finish: {
+    id: 'dlv_omen_finish',
+    name: 'Ill-Omened, Undeterred',
+    desc: "Finish a descent while carrying a Cursed Altar's curse.",
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+  },
+  dlv_heroic_unscathed: {
+    id: 'dlv_heroic_unscathed',
+    name: 'Every Candle Lit',
+    desc: 'Finish a Heroic descent without letting a single one of your Candles go out.',
+    category: 'delve',
+    renown: 25,
+    trigger: { kind: 'manual' },
+  },
+  dlv_descent_ladder: {
+    id: 'dlv_descent_ladder',
+    name: 'Keeper of the Descent',
+    desc: 'Earn every descent unlock: Kindling, First Light, Candlewatch and Hallowed Ground.',
+    category: 'delve',
+    renown: 25,
+    trigger: { kind: 'manual' },
+  },
+  // Endless milestones (src/sim/endless_descent.ts): clear floor 25, 50, 75, 100 or
+  // 250 of an Endless descent. Granted from the Endless board record
+  // (delves/descent.ts) through src/sim/deeds.ts onDescentEndlessDepthForDeeds,
+  // which at floor 250 also grants the secret hid_riftbound_boulder below.
+  dlv_endless_25: {
+    id: 'dlv_endless_25',
+    name: 'Into the Deep',
+    desc: 'Clear floor 25 of an Endless descent. Every descent after: one more Pact ban, and two new Endless Pacts.',
+    category: 'delve',
+    renown: 5,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'Deepdelver' },
+  },
+  dlv_endless_50: {
+    id: 'dlv_endless_50',
+    name: 'Below the Below',
+    desc: 'Clear floor 50 of an Endless descent. Every descent after: one more Rekindle, and two new Endless Pacts.',
+    category: 'delve',
+    renown: 10,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'the Unfathomed' },
+  },
+  dlv_endless_75: {
+    id: 'dlv_endless_75',
+    name: 'No Light Remains',
+    desc: 'Clear floor 75 of an Endless descent. Every descent after: start with a second Candle, and two new Endless Pacts.',
+    category: 'delve',
+    renown: 25,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'Abyssbound' },
+  },
+  dlv_endless_hundred: {
+    id: 'dlv_endless_hundred',
+    name: 'Riftbound',
+    desc: 'Clear floor 100 of an Endless descent. Reward: the Riftbound nameplate border. Every descent after: a four-card first Pact offer, and two new Endless Pacts.',
+    category: 'delve',
+    renown: 50,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'border', slug: 'riftbound' },
+  },
+  dlv_endless_250: {
+    id: 'dlv_endless_250',
+    name: 'Beyond the Count',
+    desc: 'Clear floor 250 of an Endless descent. Reward: the title the Infinite.',
+    category: 'delve',
+    renown: 50,
+    trigger: { kind: 'manual' },
+    reward: { kind: 'title', text: 'the Infinite' },
+  },
+  // Secret: earned beside Beyond the Count at Endless floor 250, and only shown
+  // once earned. The same grant hands over the Riftbound Boulder's reins
+  // (src/sim/deeds.ts onDescentEndlessDepthForDeeds).
+  hid_riftbound_boulder: {
+    id: 'hid_riftbound_boulder',
+    name: 'The Boulder Answers',
+    desc: 'Cleared floor 250 of an Endless descent and claimed the Riftbound Boulder.',
+    category: 'hidden',
+    renown: 0,
+    trigger: { kind: 'manual' },
+    hidden: true,
+  },
 };
 
 for (const def of Object.values(DEEDS)) {

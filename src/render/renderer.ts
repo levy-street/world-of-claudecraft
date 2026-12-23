@@ -105,6 +105,7 @@ import { type BiomeHazePreset, hazeLightLevel } from './biome_haze_field_core';
 import { type BirdsView, buildBirds } from './birds';
 import { type BladeGrassView, buildBladeGrass } from './blade_grass';
 import { type BladeGrassBandView, buildBladeGrassBand } from './blade_grass_band';
+import { updateBlazingPathFx } from './blazing_path_fx';
 import {
   type BlobShadowSlot,
   blobBaseRadius,
@@ -571,6 +572,7 @@ import { NecromancyArmyPortalFx, spawnArmyPortalBurstEvent } from './necromancy_
 import { NecromancyGroundFx } from './necromancy_ground_fx';
 import { NeedleOfFateVfx } from './needle_of_fate_vfx';
 import { isNeedleOfFateProjectile } from './needle_of_fate_vfx_core';
+import { updateNemesisAura } from './nemesis_aura';
 import { remoteEntityAlpha } from './net_interp_core';
 import { buildNightAccents, type NightAccentsView } from './night_accents';
 import { buildNightFeatures, type NightFeaturesView } from './night_features';
@@ -784,6 +786,7 @@ import { FOOT_RUN_SPEED, updateRiddenMountAudio } from './ridden_mount_audio';
 import { createRiderAnchor, syncRiderAnchor } from './rider_anchor';
 import { createRiftAwareGroundSampler } from './rift_ground_sample';
 import { buildRiftRankBadge } from './rift_rank';
+import { updateRiftboundBoulderFx } from './riftbound_boulder_fx';
 import { syncRigMatrixFreeze, unfreezeRigMatrices } from './rig_visibility_freeze';
 import { RingOfFrostVisuals } from './ring_of_frost_visual';
 import { entityDisplayScale, ScarecrowFx } from './scarecrow_fx';
@@ -10939,6 +10942,18 @@ export class Renderer {
         mountShown && !v.mountCompilePending && runCharacterPresentation,
         mountShown && !v.mountCompilePending && runCharacterPresentation ? this.vfx : null,
       );
+      updateRiftboundBoulderFx(
+        v,
+        e.mountForm,
+        dt,
+        st.speed,
+        airborne,
+        this.reducedMotion(),
+        mountShown && !v.mountCompilePending && runCharacterPresentation ? this.vfx : null,
+      );
+      const trailVfx = runCharacterPresentation ? this.vfx : null;
+      updateBlazingPathFx(v.group, e, dt, airborne, this.reducedMotion(), trailVfx);
+      updateNemesisAura(v.group, e, v.height, this.time, dt, this.reducedMotion(), trailVfx);
 
       const emoteId = bodyEmoteId(e);
       const emoteKey = emoteId ? `${emoteId}:${e.overheadEmoteSeq}` : null;

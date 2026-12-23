@@ -23,6 +23,7 @@ export function identityFields(e: Entity): Record<string, unknown> {
   if (e.offhandItemId) out.oh = e.offhandItemId; // equipped offhand → held weapon model (render-only)
   if (e.weaponSkinId) out.wsk = e.weaponSkinId; // active weapon-skin cosmetic (render-only, like mh)
   if (e.mountSkinId) out.msk = e.mountSkinId; // worn mount-skin cosmetic (render-only, like wsk)
+  if (e.mountForm) out.mfm = e.mountForm; // Riftbound Boulder form for this summon (render-only)
   // Full worn set, for the inspect-another-player window. Players only and only
   // when something is equipped; rides the identity record (first appearance +
   // on change), never the per-tick dynamic fields. Render-only, like `mh`.
@@ -71,6 +72,7 @@ export function identityFields(e: Entity): Record<string, unknown> {
   if (e.devTier) out.dvt = e.devTier; // developer-badge tier (cosmetic)
   if (e.devMergedPrs) out.dvc = e.devMergedPrs; // merged-PR count, for inspect/card
   if (e.githubLogin) out.dgl = e.githubLogin; // GitHub login (inspect readout + profile link)
+  if (e.descentBest) out.dsb = e.descentBest; // Descent Sigil: deepest descent floor (cosmetic)
   // Curator standing (cosmetic): rank plus the character-scoped completion pair
   // behind it, for the inspect card's Reliquary line and the rank-5 sigil.
   // Sparse like the flair above: refreshCuratorStanding only stamps them for a

@@ -41,6 +41,13 @@ export const CHEATER_STYLE: TextSpriteStyle = {
   stroke: '#000',
   lineWidth: 2,
 };
+/** A badge's caption (the Descent Sigil's floor number), under the badge. */
+export const BADGE_CAPTION_STYLE: TextSpriteStyle = {
+  font: `700 10px ${TITLE_FONT}`,
+  fill: '#ffe9a0',
+  stroke: '#000',
+  lineWidth: 2.5,
+};
 export const TITLE_STYLE: TextSpriteStyle = {
   font: `italic 10px ${TITLE_FONT}`,
   fill: '#ffe9a0',

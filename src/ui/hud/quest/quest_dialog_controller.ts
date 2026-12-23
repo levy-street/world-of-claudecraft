@@ -1,3 +1,4 @@
+import { isRestMerchant } from '../../../sim/content/delves/rest_merchant';
 import { isGuildServiceNpc } from '../../../sim/content/highwatch_guild';
 import { isOnProvingShore } from '../../../sim/content/proving_shore';
 import { DELVES, ITEMS, NPCS, QUESTS } from '../../../sim/data';
@@ -188,6 +189,12 @@ export class QuestDialogController {
     ) {
       world.targetEntity(npc.id);
       world.interact();
+      return;
+    }
+    // The rest floor merchant has nothing to say: straight to his counter, no voice line.
+    if (isRestMerchant(npc)) {
+      world.targetEntity(npc.id);
+      this.deps.openVendor(npc.id);
       return;
     }
     if ((CHRONICLER_TEMPLATE_IDS as readonly string[]).includes(npc.templateId)) {
@@ -972,7 +979,7 @@ export class QuestDialogController {
     const world = this.deps.world();
     const quest = QUESTS[questId];
     let html = `<div class="qd-sub">${esc(t('questUi.detail.rewards'))}</div>`;
-    html += `<div class="qd-obj">${esc(t('questUi.detail.xpReward', { xp: this.deps.text.number(quest.xpReward) }))} &nbsp; ${this.deps.text.money(quest.copperReward)}</div>`;
+    html += `<div class="qd-obj">${esc(t('questUi.detail.xpReward', { xp: this.deps.text.number(quest.xpReward) }))}${quest.copperReward > 0 ? ` &nbsp; ${this.deps.text.money(quest.copperReward)}` : ''}</div>`;
     // Authored gear joins the choice list below; only a non-gear authored reward
     // (or any authored reward on a quest without choices) is a fixed row.
     const rewardItemId = questFixedReward(quest, world.cfg.playerClass);

@@ -135,12 +135,12 @@ describe('leaderboard_window: async + page wiring contracts (the painter half)',
 
   it('stamps a render epoch and bails every stale board response against it', () => {
     // One class-wide seq (the DailyRewardsWindow renderSeq pattern): render()
-    // bumps it before the repaint and all five board arms (players, guilds,
-    // deeds, devs, daily) re-check it after their await, so a slow response for
+    // bumps it before the repaint and every board arm (players, guilds, deeds,
+    // devs, daily, descents, world quests) re-checks it after its await, so a slow response for
     // an older tab or page never paints the shared body nor mirrors its clamped
     // page into the wrong board's pager state.
     expect(code).toContain('const seq = ++this.renderSeq;');
-    expect(code.match(/seq !== this\.renderSeq/g)?.length).toBe(6);
+    expect(code.match(/seq !== this\.renderSeq/g)?.length).toBe(7);
   });
 
   it('mirrors the server-clamped page back into the pager state', () => {

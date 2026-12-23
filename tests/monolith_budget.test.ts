@@ -554,7 +554,16 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 17736,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve event router
+    // (src/ui/hud/delve/delve_event_router.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    // Later descent commits (rift mode choice, Endless, tracker Votives, exit prompt, Votive
+    // reveal and bans) wired their HUD hooks here; 17674 by wc -l, still under the release/v0.46.0 pin of 17736.
+    // LOWERED 17674 -> 17673: the Rift Descent tracker dropped its tooltip hook (details
+    // moved to hud/rift/rift_descent_detail.ts). wc -l, exact count.
+    // LOWERED 17679 -> 17653: Rift Descents were removed (descent is delve only), taking
+    // the rift run menu, its exit question and the tracker hooks with them. wc -l, exact count.
+    // LOWERED 17653 -> 17652: the shop's faction moved to vendor_stock_gate_core.ts. wc -l, exact count.
+    ceiling: 17652,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1318,7 +1327,14 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve run-pool factory
+    // (src/sim/delves/runs.ts createDelveRunPool) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    // RAISED 11410 -> 11468 (+58 over the release/v0.46.0 pin), justified in the PR body: the
+    // descent adds World API commands (delve mode entry, Votive pick, reroll, ban, shrine,
+    // Endless accept, the Daily and Endless boards) whose thin delegates must live on
+    // Sim, plus the Votive aura hooks. The logic itself sits in delves/. LOWERED 11468 -> 11447
+    // when Rift Descents were removed, then 11447 -> 11442 with the companion's level table. wc -l, exact count.
+    ceiling: 11442,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {
@@ -1861,7 +1877,12 @@ const MONOLITHS: MonolithRow[] = [
     // Membership boot wiring lives with its service factory.
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 9696,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the delve command family
+    // (server/delve_commands.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    // Later descent commits (rift mode choice, Daily and Endless boards, Who labels, Votive bans,
+    // Rift Descent exit) wired their server hooks here; 9672 by wc -l, still under the release/v0.46.0 pin of 9696. Exact count.
+    // LOWERED 9672 -> 9650: Rift Descents removed (rift menu and exit commands, rift Who label).
+    ceiling: 9650,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {
@@ -2063,7 +2084,14 @@ const MONOLITHS: MonolithRow[] = [
     // LOWERED 5338 -> 5330 at the integration merge of #4525: the reconnect backoff
     // schedule moved into reconnect_policy.ts beside its predicates, paying for the
     // tavern's resting getter and sitOnSeat send. wc -l. Exact count.
-    ceiling: 5330,
+    // The roguelike descent (#4922, ported onto release/v0.46.0) extracted the lockpick mirror
+    // (src/net/delve_mirror.ts) and wired its own descent hooks; wc -l on the merged tree, exact count.
+    // Later descent commits (delve and rift mode choice, Daily and Endless boards, Votive bans,
+    // Rift Descent exit) wired their client sends here; 5304 by wc -l, still under the release/v0.46.0 pin of 5330. Exact count.
+    // LOWERED 5304 -> 5297: Rift Descents removed (enterRiftPortal, leaveRift sends).
+    // 5298: the Descent Sigil's deepest floor rides the snapshot flair beside cheaterMark (one
+    // line), still under the release/v0.46.0 pin of 5330. Exact count.
+    ceiling: 5298,
     seam: 'a src/net sibling module (the refactor/net-online split is the template)',
   },
   {

@@ -7,6 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DELVES } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import {
   clampDelveDoorSolids,
   DELVE_CHEST_SOLID_R,
@@ -138,8 +139,7 @@ describe('clampDelveDoors parity: server object-state derivation vs the client e
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(p.id);
     if (!run) throw new Error('delve run did not spawn');
-    run.modules = ['reliquary_sunken_ossuary'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const doorEntry = run.objectIds
       .map((id) => ({ id, state: run.objectState[id] }))

@@ -10113,7 +10113,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talenten',
   'guide.controls.targetFriendly': 'Dichtstbijzijnde bondgenoot aanwijzen',
   'guide.delvesPage.affixesBody':
-    'Zwaardere tochten rollen een modifier die verandert hoe de afdaling speelt, van rusteloze doden tot bedorven lucht tot bezwijkend dakwerk. Ze verhogen het gevaar en de beloning samen. Elke delve put uit de modifiers die bij zijn thema passen; over het hele rijk ziet de verzameling er zo uit:',
+    'Tochtmodifiers ontwaken naarmate de afdaling dieper gaat: de zwaardere moeilijkheid begint met één, en elke afdaling krijgt er nog een zodra de elite valt. Elk verandert hoe de rest van de tocht speelt, van rusteloze doden tot bedorven lucht tot stijgend water. Elke delve put uit de modifiers die bij zijn thema passen; over het hele rijk ziet de verzameling er zo uit:',
   'guide.delvesPage.affixesHeading': 'Tochtmodifiers',
   'guide.delvesPage.affixesLabel': 'Mogelijke modifiers',
   'guide.delvesPage.companionBody':

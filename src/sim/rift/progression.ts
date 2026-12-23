@@ -279,7 +279,9 @@ export const RIFT_GREEN_MOUNT_CHANCE = 0.005; // 0.5%, the heroic five-man green
 export const RIFT_BLUE_MOUNT_REINS = ['reins_grag_bear', 'reins_stalkglider_snail'] as const;
 export const RIFT_BLUE_MOUNT_CHANCE = 0.001; // 0.1%, the heroic five-man blue rate
 
-/** Epic mount reins, on S clears only. Rifts are their sole source. */
+/** Epic mount reins, on S clears only. Rifts are their sole source. The Riftbound
+ *  Boulder is not here: its one source is the secret Endless floor 250 deed
+ *  (src/sim/deeds.ts onDescentEndlessDepthForDeeds). */
 export const RIFT_EPIC_MOUNT_REINS = [
   'reins_aether_hover_cycle',
   'reins_thunderstrut_gobbler',

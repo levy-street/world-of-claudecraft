@@ -184,6 +184,14 @@ const BORDER_ACCENTS: Readonly<Record<string, BorderAccent>> = Object.freeze({
     motif: 'catalogue',
     motifPath: borderMotifPath('catalogue'),
   }),
+  // Riftbound (Endless floor 100): rift violet.
+  riftbound: Object.freeze({
+    frame: '#9a6cf0',
+    edge: '#241640',
+    glow: '#d3c0ff',
+    motif: 'vault',
+    motifPath: borderMotifPath('vault'),
+  }),
   deepward: Object.freeze({
     frame: '#4fb3c8',
     edge: '#123a4a',

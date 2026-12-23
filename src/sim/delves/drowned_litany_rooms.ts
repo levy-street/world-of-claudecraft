@@ -6,7 +6,16 @@ import { litanyModuleColliders, litanyModuleGeometry } from '../delve_litany_lay
 import { createMob } from '../entity';
 import { polygonContainsPoint } from '../geometry2d';
 import type { SimContext } from '../sim_context';
-import { DELVE_PLATE_RADIUS, type DelveRun, dist2d, type Entity, type Vec3 } from '../types';
+import {
+  DELVE_PLATE_RADIUS,
+  type DelveRun,
+  dist2d,
+  type Entity,
+  MAX_LEVEL,
+  type MobTemplate,
+  type Vec3,
+} from '../types';
+import { descentEnemyLevel, isDescentRun, stageDescentMob } from './descent_mob';
 export const LITANY_PUZZLE_KINDS = new Set([
   'sluice_valve',
   'grave_tablet',
@@ -83,7 +92,24 @@ export function litanyPuzzleTriggeredTemplate(kind: string, triggered: boolean):
 
 function litanyEnemyLevelBonus(run: DelveRun): number {
   const tier = DELVES[run.delveId]?.tiers.find((t) => t.id === run.tierId);
-  return tier?.enemyLevelBonus ?? 0;
+  return (tier?.enemyLevelBonus ?? 0) + (run.levelLift ?? 0);
+}
+
+/** A Litany room mob: a descent stages it like any floor spawn (descent_mob.ts);
+ * a Standard run keeps the room's own level rule, capped at MAX_LEVEL. */
+function createLitanyMob(
+  ctx: SimContext,
+  run: DelveRun,
+  tmpl: MobTemplate,
+  enemyLevelBonus: number,
+  pos: Vec3,
+): Entity {
+  const level = isDescentRun(run)
+    ? descentEnemyLevel(run)
+    : Math.min(MAX_LEVEL, tmpl.minLevel + enemyLevelBonus);
+  const mob = createMob(ctx.nextId++, tmpl, level, pos);
+  stageDescentMob(mob, run, run.floors[run.floorIndex] ?? null);
+  return mob;
 }
 
 function livingCantorsInRun(ctx: SimContext, run: DelveRun): Entity[] {
@@ -198,7 +224,7 @@ function onEggSacBurst(ctx: SimContext, run: DelveRun, dead: Entity): void {
   const enemyLevelBonus = litanyEnemyLevelBonus(run);
   for (let i = 0; i < 2; i++) {
     const pos = hatchlingSpawnPos(ctx, run, dead);
-    const add = createMob(ctx.nextId++, tmpl, tmpl.minLevel + enemyLevelBonus, pos);
+    const add = createLitanyMob(ctx, run, tmpl, enemyLevelBonus, pos);
     add.facing = Math.PI;
     ctx.addEntity(add);
     run.mobIds.push(add.id);
@@ -249,11 +275,11 @@ function spawnBaptistryWave(
   for (const spawn of wave) {
     const template = MOBS[spawn.mobId];
     if (!template) continue;
-    const level = template.minLevel + enemyLevelBonus;
-    const mob = createMob(
-      ctx.nextId++,
+    const mob = createLitanyMob(
+      ctx,
+      run,
       template,
-      level,
+      enemyLevelBonus,
       ctx.groundPos(run.origin.x + spawn.x, run.origin.z + zBase + spawn.z),
     );
     mob.facing = Math.PI;
@@ -277,7 +303,7 @@ function spawnLitanyEggSacMob(
 ): number {
   const tmpl = MOBS.spider_egg_sac;
   if (!tmpl) return -1;
-  const mob = createMob(ctx.nextId++, tmpl, tmpl.minLevel + enemyLevelBonus, pos);
+  const mob = createLitanyMob(ctx, run, tmpl, enemyLevelBonus, pos);
   mob.facing = 0;
   mob.prevFacing = mob.facing;
   ctx.addEntity(mob);

@@ -281,6 +281,9 @@ const NON_PROFESSIONS_BLOB_FIELDS = [
   'companionUpgrades',
   'delveLoreUnlocked',
   'delveDaily',
+  // The roguelike descent's deepest single-run clear: a scalar clamped to 64 on
+  // load (sanitizeDelveDeepest), omitted at 0.
+  'delveDeepest',
   'heroicDaily',
   // Masterwrought phase 04: the material income gates (content-cardinality
   // bounded, reset per reset day) and the ember week anchor (a fixed date).
@@ -1850,6 +1853,7 @@ function maximalCharacterSim(): Sim {
   }
   meta.delveDaily.date = MAXIMAL_EPOCH_DATE;
   meta.delveDaily.markClears = 999;
+  meta.delveDeepest = 64; // the load clamp's ceiling (sanitizeDelveDeepest)
   const runsSrc = stripComments(
     readFileSync(new URL('../src/sim/delves/runs.ts', import.meta.url), 'utf8'),
   );
@@ -2872,6 +2876,13 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // then +410 with Balgath's loot): the five-key balgathDelta measured and summed above.
     expect(counterfactualBytes - 156144).toBe(
       Object.values(fixtureDelta).reduce((sum, value) => sum + value, 0) +
+        // Plus 288 at the roguelike descent: the eight dlv_* deed ids in the
+        // maximal character's deeds row (142 characters of ids plus 8 x 16 =
+        // 270) and the new delveDeepest scalar at its 64 ceiling
+        // ("delveDeepest":64, = 18). Predicted from the literals BEFORE the run.
+        288 +
+        // Plus 21 for the pointer to the delves: `"q_hub_the_way_down",` in questsDone.
+        21 +
         183 +
         1548 +
         50 +
@@ -3031,7 +3042,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // and reliquary 80 -> 892 at the trinket slot (PR 4173): the 18 trinket
       // item ids and the 17 trinket Reliquary pages (+324 and +812 of the
       // +1,136 above).
-      questsDone: 100,
+      // +21 for `"q_hub_the_way_down",`, the pointer to the delves.
+      questsDone: 121,
       knownRecipes: 411,
       // deeds 672 -> 708 and deedStats 5,861 -> 5,979 at the fourth
       // release/v0.44.0 base merge: the ferry deed and its four visit marks
@@ -3042,7 +3054,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // undercounted the merged tree).
       // deeds 1,572 -> 1,808 with Lantern Hall (#4530), its deed rows (+236 of the +281
       // above), MEASURED on the merged tree.
-      deeds: 2006,
+      // +270 for the roguelike descent's eight dlv_* deed ids.
+      deeds: 2276,
       // deedStats +4,648 and reliquary +8,848 at the second release/v0.44.0 base
       // merge: Warfare Season 2's 139 item ids (the 13,496 attributed above).
       // deedStats 9,427 -> 14,446 at the choose-one leveling quest gear: its
@@ -3105,7 +3118,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (247,136, PR 4281).
       // The sprite buddy's whistle id adds 18 (247,154).
       // Advanced riding contributes 15 bytes for the armed ridingTier scalar.
-    ).toBe(248045);
+      // The roguelike descent: +288 (the eight dlv_* deed ids and the delveDeepest
+      // scalar attributed above, both kept here): 248,333; +21 with q_hub_the_way_down in questsDone.
+    ).toBe(248354);
     // Removing ONLY field_kit (the Bramblehide release content and the two
     // dev-mount reins items still present, current staged tree) reproduces
     // 209,524 plus the 1,548-byte Bramblehide delta plus the 71-byte
@@ -3147,7 +3162,9 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
       // The Staff of Changing's discovery id adds 19 (249,946, PR 4281); reins_nightwing_chimera adds 26 (249,972).
       // reins_wobbles_slime adds 22 (249,994).
       // Advanced riding contributes the same 15 bytes here.
-    ).toBe(250903);
+      // The roguelike descent adds +288 (eight deed ids and the delveDeepest scalar, kept)
+      // and q_hub_the_way_down in questsDone +21.
+    ).toBe(251212);
     const priorContent = withoutCrucibleContent(withoutReferral);
     const contentDelta = Object.fromEntries(
       (['knownRecipes', 'deedStats', 'reliquary'] as const).map((key) => [
@@ -3296,8 +3313,12 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Release composition: 250,982 bytes excluding referral cards; retain the 381-byte band.
     // RE-BASED for advanced riding: up exactly 15 for the sparse ridingTier
     // scalar (250,273). Same 381-byte band.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250657);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251038);
+    // RE-BASED at the roguelike descent: up exactly 288 (the eight dlv_* deed ids in the
+    // deeds row, +270, and the delveDeepest scalar at its 64 load ceiling, +18), both
+    // attributed in the growth equation above. Same 381-byte band. +21 more for
+    // q_hub_the_way_down in questsDone.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(250966);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(251347);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

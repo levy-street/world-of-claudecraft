@@ -315,7 +315,7 @@ export const HUB_PRACTICE_NPCS: Record<string, NpcDef> = {
     pos: { ...HUB_SPARRING_MASTER_POS },
     facing: -2.71, // atan2(dx, dz) toward the quay arrival point
     color: 0x7a4a4a,
-    questIds: ['q_hub_know_your_numbers', 'q_hub_healing_numbers'],
+    questIds: ['q_hub_know_your_numbers', 'q_hub_healing_numbers', 'q_hub_the_way_down'],
     // Spawned by sim/hub_practice.ts after the player (trailing ids), not by
     // the surface-placement loop; the def stays in NPCS so the online client
     // resolves his questIds and world_entity_i18n his strings.
@@ -338,6 +338,10 @@ export const HUB_DUMMY_DRILL_QUEST_ID = 'q_hub_know_your_numbers';
 // Damage, and the button pressed to get there does not matter.
 export const HUB_HEALING_DRILL_OBJECT_ITEM_ID = 'hub_healing_drill';
 export const HUB_HEALING_DRILL_QUEST_ID = 'q_hub_healing_numbers';
+
+// The pointer to the delves: a descent opens at level 1 (delves/descent_levels.ts)
+// and nothing else in the world says so. A walk and a talk, with no gear of its own.
+export const HUB_DELVE_POINTER_QUEST_ID = 'q_hub_the_way_down';
 
 export const HUB_PRACTICE_QUESTS: Record<string, QuestDef> = {
   [HUB_DUMMY_DRILL_QUEST_ID]: {
@@ -391,9 +395,32 @@ export const HUB_PRACTICE_QUESTS: Record<string, QuestDef> = {
     copperReward: 40,
     itemRewards: {},
   },
+  // No prerequisite and no level: a character who skipped the tutorial island
+  // can take it off the ferry.
+  [HUB_DELVE_POINTER_QUEST_ID]: {
+    id: HUB_DELVE_POINTER_QUEST_ID,
+    name: 'The Way Down',
+    giverNpcId: HUB_SPARRING_MASTER_ID,
+    turnInNpcId: 'brother_halven',
+    text: 'Not everyone earns their strength running errands, $N. North of here, on Reliquary Hill, Brother Halven keeps the door to a ruin that never lies still. He calls the trips below Descents: fight floor by floor, take a Pact, see how deep you get. They are good fun, and you can level up down there instead of questing. Just know the trade: while you are below, your quests up here will not finish themselves. Go and see him, and mind the spiders at Sableweb on the way.',
+    completionText:
+      'Hale sent you? Good. He only sends the ones who hit back. The ruin will take you at any level, $N. Choose a Descent, start at rank D, and go as deep as you dare. You keep the experience you earn, even if you fall. There is a second way down, the Drowned Litany, far to the north in Mirefen Marsh. You will find me there too, once the road no longer frightens you. And when you tire of the dark, the vale and its quests will still be here.',
+    objectives: [
+      {
+        type: 'interact',
+        targetNpcId: 'brother_halven',
+        count: 1,
+        label: 'Speak with Brother Halven',
+      },
+    ],
+    xpReward: 60,
+    copperReward: 0,
+    itemRewards: {},
+  },
 };
 
 export const HUB_PRACTICE_QUEST_ORDER: string[] = [
   HUB_DUMMY_DRILL_QUEST_ID,
   HUB_HEALING_DRILL_QUEST_ID,
+  HUB_DELVE_POINTER_QUEST_ID,
 ];

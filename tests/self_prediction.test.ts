@@ -9,6 +9,7 @@ import { createPlayer } from '../src/sim/entity';
 import { emptyMoveInput, type MoveInput } from '../src/sim/types';
 import { groundHeight } from '../src/sim/world';
 import type { DelveRunInfo } from '../src/world_api/delves';
+import { DESCENT_RUN_DEFAULTS } from './helpers/delve_run_info';
 
 const SEED = 17;
 
@@ -244,6 +245,7 @@ describe('MovementPredictionPipeline', () => {
       exitPortalOpen: false,
       bountiful: false,
       rite: null,
+      ...DESCENT_RUN_DEFAULTS,
     };
     const doorZ = 10;
     const solids: DelveDoorClampSolid[] = [

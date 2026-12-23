@@ -2562,8 +2562,10 @@ describe('a pick of nothing but unmapped families is refused, claim intact (#250
     // tests/gathering.test.ts. Plus buddy_sprites, the flame-sprite pair: 300.
     // Retiring buddy_sapling leaves 299. Zulgar's Hunting Spear is an encounter
     // object without harvest components, bringing the merged roster to 300.
-    // The four Halloween encounter templates are untagged too.
-    expect(Object.keys(MOBS).length - tagged.length).toBe(304);
+    // The four Halloween encounter templates are untagged too: 304. The roguelike
+    // descent's four elite-floor elites (content/delves/mobs.ts) ship untagged like
+    // every delve template beside them: 308.
+    expect(Object.keys(MOBS).length - tagged.length).toBe(308);
     withMixedTemplates(() => {
       const mixed = mixedTemplates();
       expect(mixed.map(([id]) => id).sort()).toEqual(

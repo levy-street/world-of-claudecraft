@@ -1,21 +1,24 @@
-// I2c delve companion AI: Acolyte Tessa's per-tick brain, MOVED VERBATIM from
-// Sim.updateDelveCompanion behind the SimContext seam (move + import, not a rewrite).
+// Delve companion AI: the per-tick brain of Acolyte Tessa and Edda Reedhand. She stands at
+// her owner's level, heals the worst hurt ally and herself, and throws bolts from range at
+// what her owner has already attacked, never at what they merely select.
 //
 // She runs INSIDE the shared updateMob mob-AI pass, in entity-iteration order,
 // dispatched BEFORE the hunter/warlock pet branch (the mob-AI coordinator calls
 // `ctx.updateDelveCompanion(mob)` for an owned, non-stunned companion mob). Her
-// rng-drawing callees (mobSwing -> dealDamage crit/hit rolls) therefore fire at the
+// rng-drawing callees (updateRangedPetAttack -> resist and damage rolls) therefore fire at the
 // global stream position set by where she sits in `entities.values()` order, so the
-// statement + branch + draw order here is load-bearing and preserved exactly.
+// statement + branch + draw order here is load-bearing.
 //
 // Lifecycle (spawn/despawn/identity) and the vendor upgrade/read-API stay on Sim;
-// this slice is the per-tick brain only. `mobSwing`/`moveToward` are shared entry
+// this slice is the per-tick brain only. `updateRangedPetAttack`/`moveToward` are shared entry
 // points consumed via the seam (still defined on Sim); `maybeCompanionBark` stays on
 // Sim (foreign quest/delve callers). The heal is a DIRECT hp mutation + heal/spellfx
 // emit (no aura). `src/sim`-pure: no DOM/Three/Math.random.
 
 import { DELVE_COMPANIONS } from '../content/delves';
+import { MOBS } from '../data';
 import * as deedsMod from '../deeds';
+import { createMob } from '../entity';
 import type { SimContext } from '../sim_context';
 import {
   DELVE_COMPANION_HEAL_INTERVAL,
@@ -24,9 +27,7 @@ import {
   dist2d,
   type Entity,
   emptyMoveInput,
-  MELEE_RANGE,
   PET_TELEPORT_DISTANCE,
-  steadyAngleTo,
 } from '../types';
 
 const DELVE_COMPANION_HEAL_RANGE = 22;
@@ -36,6 +37,66 @@ const DELVE_COMPANION_FOLLOW = 4;
 // noise by level 9. Tuned (combat spec) so L7 Normal is sustainable, L7 Heroic is not
 // savable by Tessa alone, and L9 Heroic is sustainable from rank 2.
 const DELVE_COMPANION_HEAL_PCT = [0, 0.06, 0.08, 0.1];
+
+function companionHealPct(rank: number): number {
+  return (
+    DELVE_COMPANION_HEAL_PCT[Math.min(rank, DELVE_COMPANION_MAX_RANK)] ??
+    DELVE_COMPANION_HEAL_PCT[1]
+  );
+}
+
+/** The bolt she fights with from the back (Sim.updateRangedPetAttack adds her level). */
+const COMPANION_BOLT = {
+  name: 'Scouring Hymn',
+  school: 'holy',
+  min: 4,
+  max: 7,
+  range: 18,
+  every: 2,
+} as const;
+/** She drops a fight to walk back once her owner is this far: inside her heal range. */
+const COMPANION_STAY_WITHIN = 18;
+
+/** An enemy she may join in on: one her owner, or their pet, has already hurt. Merely
+ *  selecting it, or being chased by it, sends her nowhere. */
+function ownerAttacked(ctx: SimContext, companion: Entity, owner: Entity, mob: Entity): boolean {
+  return (
+    mob.kind === 'mob' &&
+    !mob.dead &&
+    mob.tappedById === owner.id &&
+    ctx.isHostileTo(companion, mob)
+  );
+}
+
+/** The owner's own target once they have hurt it, else the nearest enemy they still fight. */
+function companionTarget(ctx: SimContext, companion: Entity, owner: Entity): Entity | null {
+  const chosen = owner.targetId !== null ? ctx.entities.get(owner.targetId) : undefined;
+  if (chosen && ownerAttacked(ctx, companion, owner, chosen)) return chosen;
+  let best: Entity | null = null;
+  let bestD = 40;
+  for (const m of ctx.entities.values()) {
+    if (!ownerAttacked(ctx, companion, owner, m) || m.aggroTargetId === null) continue;
+    const d = dist2d(companion.pos, m.pos);
+    if (d < bestD) {
+      best = m;
+      bestD = d;
+    }
+  }
+  return best;
+}
+
+/** A level gained mid-run lifts her too, keeping the share of health she had. */
+function followOwnerLevel(companion: Entity, level: number): void {
+  const template = MOBS[companion.templateId];
+  if (!template) return;
+  const share = companion.maxHp > 0 ? companion.hp / companion.maxHp : 1;
+  const grown = createMob(-1, template, level, companion.pos);
+  companion.level = grown.level;
+  companion.maxHp = grown.maxHp;
+  companion.hp = Math.max(1, Math.round(grown.maxHp * share));
+  companion.weapon = grown.weapon;
+  companion.stats.armor = grown.stats.armor;
+}
 
 export function updateDelveCompanion(ctx: SimContext, companion: Entity): void {
   const owner = companion.ownerId !== null ? ctx.entities.get(companion.ownerId) : null;
@@ -99,53 +160,20 @@ export function updateDelveCompanion(ctx: SimContext, companion: Entity): void {
   if (owner.inCombat) ctx.maybeCompanionBark(run, owner.id, 'combat_start');
   if (owner.hp / Math.max(1, owner.maxHp) < 0.3) ctx.maybeCompanionBark(run, owner.id, 'low_hp');
 
-  companion.swingTimer = (companion.swingTimer ?? 0) - DT;
-  let combatTarget: Entity | null = null;
-  if (owner.targetId !== null) {
-    const t = ctx.entities.get(owner.targetId);
-    if (t && !t.dead && ctx.isHostileTo(companion, t)) combatTarget = t;
-  }
+  if (companion.level !== owner.level) followOwnerLevel(companion, owner.level);
+
+  const combatTarget = companionTarget(ctx, companion, owner);
+  companion.inCombat = combatTarget !== null;
   if (!combatTarget) {
-    let best: Entity | null = null;
-    let bestD = 40;
-    for (const m of ctx.entities.values()) {
-      if (m.kind !== 'mob' || m.dead || !ctx.isHostileTo(companion, m)) continue;
-      const engagingOwner = m.aggroTargetId === owner.id;
-      const ownerOffense =
-        owner.targetId === m.id && (owner.autoAttack || owner.inCombat || m.threat.has(owner.id));
-      if (!engagingOwner && !ownerOffense) continue;
-      const d = dist2d(companion.pos, m.pos);
-      if (d < bestD) {
-        best = m;
-        bestD = d;
-      }
-    }
-    combatTarget = best;
-  }
-  if (combatTarget) {
-    companion.inCombat = true;
-    const reach = MELEE_RANGE * 0.9;
-    const cd = dist2d(companion.pos, combatTarget.pos);
-    if (cd > reach) {
-      companion.swingTimer = Math.max(0, (companion.swingTimer ?? 0) - DT);
-      if (!ctx.isRooted(companion)) {
-        ctx.moveToward(
-          companion,
-          combatTarget.pos,
-          companion.moveSpeed * ctx.moveSpeedMult(companion),
-        );
-      }
-    } else {
-      companion.facing = steadyAngleTo(companion.pos, combatTarget.pos, companion.facing);
-      companion.swingTimer = (companion.swingTimer ?? 0) - DT;
-      if (companion.swingTimer <= 0) {
-        ctx.mobSwing(companion, combatTarget);
-        companion.swingTimer = companion.weapon.speed * ctx.swingIntervalMult(companion);
-      }
+    companion.swingTimer = Math.max(0, companion.swingTimer - DT);
+  } else if (dist2d(companion.pos, owner.pos) > COMPANION_STAY_WITHIN) {
+    // Never out of reach of the owner she keeps alive.
+    companion.swingTimer = Math.max(0, companion.swingTimer - DT);
+    if (!ctx.isRooted(companion)) {
+      ctx.moveToward(companion, owner.pos, companion.moveSpeed * ctx.moveSpeedMult(companion));
     }
   } else {
-    companion.inCombat = false;
-    companion.swingTimer = Math.max(0, (companion.swingTimer ?? 0) - DT);
+    ctx.updateRangedPetAttack(companion, combatTarget, COMPANION_BOLT);
   }
 
   companion.wanderTimer = (companion.wanderTimer ?? 0) - DT;
@@ -169,9 +197,7 @@ export function updateDelveCompanion(ctx: SimContext, companion: Entity): void {
       target.hp < target.maxHp &&
       dist2d(companion.pos, target.pos) <= DELVE_COMPANION_HEAL_RANGE
     ) {
-      const pct =
-        DELVE_COMPANION_HEAL_PCT[Math.min(rank, DELVE_COMPANION_MAX_RANK)] ??
-        DELVE_COMPANION_HEAL_PCT[1];
+      const pct = companionHealPct(rank);
       const healed = Math.min(target.maxHp - target.hp, Math.round(target.maxHp * pct));
       target.hp += healed;
       ctx.emit({ type: 'heal', targetId: target.id, amount: healed });
@@ -182,6 +208,15 @@ export function updateDelveCompanion(ctx: SimContext, companion: Entity): void {
         school: 'holy',
         fx: 'tick',
       });
+    }
+    // Her own wounds close on the same beat, on top of the ally she tends.
+    if (companion.hp < companion.maxHp) {
+      const mended = Math.min(
+        companion.maxHp - companion.hp,
+        Math.round(companion.maxHp * companionHealPct(rank)),
+      );
+      companion.hp += mended;
+      ctx.emit({ type: 'heal', targetId: companion.id, amount: mended });
     }
   }
   if (combatTarget) return;

@@ -11,9 +11,11 @@
 // coordinator calls it, it owns no renderer state of its own.
 
 import type * as THREE from 'three';
+import { releaseBlazingPathFx } from './blazing_path_fx';
 import type { CharacterVisual } from './characters/visual';
 import type { GoblinRocketSledFx } from './goblin_rocket_sled_fx';
 import { type RickshawMountViewState, releaseRickshawMountState } from './rickshaw_mount';
+import { releaseRiftboundBoulderFx } from './riftbound_boulder_fx';
 import type { VehicleSuspensionRig } from './vehicle_suspension_fx';
 
 /** The EntityView slice this teardown touches: a caller-owned view record. */
@@ -31,6 +33,8 @@ export interface MountVisualHost extends RickshawMountViewState {
  *  remove is torn down by the view's own disposal path a few lines later, so
  *  removing it here would be a double dispose. */
 export function releaseMountFx(view: MountVisualHost): void {
+  releaseRiftboundBoulderFx(view.group);
+  releaseBlazingPathFx(view.group);
   view.goblinRocketSledFx?.dispose();
   view.goblinRocketSledFx = null;
 }

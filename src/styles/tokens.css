@@ -920,6 +920,23 @@
     --color-quality-rare: #0070dd;
     --color-quality-epic: #a335ee;
     --color-quality-legendary: #ff8000;
+    /* The Votive card back (hud.css "#delve-votives", votive_card_back.ts): the
+       Nythraxis seal, in the raid's own Grave Flame and Soulfire violets
+       (src/render/nythraxis_grave_core.ts) over crypt stone. */
+    --color-votive-back-stone: #07040b;
+    --color-votive-back-rim: #8a5cf0;
+    --color-votive-back-rim-hi: #b48cff;
+    --color-votive-back-bone: #d9d2b8;
+    --color-votive-back-soul: #c84fff;
+    /* A Prismatic Pact's edge and halo (hud.css "dv-prismatic"), in turning order. */
+    --color-prism-1: #ff4f7b;
+    --color-prism-2: #ffa53d;
+    --color-prism-3: #fff27a;
+    --color-prism-4: #4dff9d;
+    --color-prism-5: #45d4ff;
+    --color-prism-6: #8d7bff;
+    --color-prism-7: #ff62f2;
+    --color-prism-ink: #140b1c;
     /* Collections window (components.css "Collections (buddies, mounts, item
        sets)") and the Book of Deeds buddy shelf's icon frame: the values those
        sections shipped with, homed here so the sections compose tokens. */
@@ -1410,6 +1427,12 @@
     --color-delve-affix-high-water: #2f718c; /* High Water fallback tile. */
     --color-delve-affix-lively-choir: #5f70a5; /* Lively Choir fallback tile. */
     --color-delve-affix-belligerent-dead: #6f5a46; /* Belligerent Dead fallback tile. */
+    --color-delve-affix-bolstered: #8a5a3a; /* Bolstered fallback tile. */
+    --color-delve-affix-savage: #a83a2a; /* Savage fallback tile. */
+    --color-delve-affix-swift: #3a8a7a; /* Swift fallback tile. */
+    --color-delve-affix-horde: #7a6a3a; /* Horde fallback tile. */
+    --color-delve-affix-tyrant: #8a2a5a; /* Tyrant fallback tile. */
+    --color-delve-affix-relentless: #6a3a8a; /* Relentless fallback tile. */
     --color-delve-affix-unknown: #888; /* Accessible neutral tile for future affixes. */
     /* The community tray's plate is deliberately preset-independent: it floats
        over the 3D world, and its ink contrast is pinned against these two stops

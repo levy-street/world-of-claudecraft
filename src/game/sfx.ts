@@ -49,6 +49,16 @@ import {
 } from './tavern_ambience_core';
 import { type WaterElementalCue, waterElementalSamples } from './water_elemental_audio';
 
+/** Votive reveal synth (votiveCharge / votiveStep / votiveReveal), by tier rank D..S. */
+const VOTIVE_SFX_RANK: Record<string, number> = { d: 0, c: 1, b: 2, a: 3, s: 4 };
+const VOTIVE_SFX_TOP_HZ = [262, 330, 415, 523, 698];
+const VOTIVE_SFX_NOTES = [
+  [262],
+  [330, 415],
+  [415, 523, 659],
+  [523, 659, 784, 1047],
+  [698, 880, 1047, 1397, 1760],
+];
 const SAMPLE_GAIN = 0.85; // base level for sampled clips; each bus volume multiplies this
 /** Per-call level for the movement one-shots (jump / land / splash / swim). */
 const MOVE_GAIN = 0.7;
@@ -2037,6 +2047,242 @@ class Sfx {
     };
     blast(196, 0, 0.5);
     blast(261.6, 0.42, 0.9);
+  }
+
+  /** The rumble under a spinning A or S Votive card: a rising tone over a low
+   *  rumble, both ending higher and louder the rarer the card. Synthesized and
+   *  non-positional, on the effects volume. */
+  votiveCharge(tier: string, ms: number): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const rank = VOTIVE_SFX_RANK[tier] ?? 0;
+    const t0 = ctx.currentTime;
+    const d = Math.max(0.15, ms / 1000);
+    const tone = ctx.createOscillator();
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(130, t0);
+    tone.frequency.exponentialRampToValueAtTime(VOTIVE_SFX_TOP_HZ[rank], t0 + d);
+    const tg = ctx.createGain();
+    tg.gain.setValueAtTime(0.0001, t0);
+    tg.gain.exponentialRampToValueAtTime(0.07, t0 + d * 0.92);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.06);
+    tone.connect(tg).connect(master);
+    tone.start(t0);
+    tone.stop(t0 + d + 0.1);
+    const rumble = ctx.createOscillator();
+    rumble.type = 'sawtooth';
+    rumble.frequency.value = 42;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 140;
+    const rg = ctx.createGain();
+    rg.gain.setValueAtTime(0.0001, t0);
+    rg.gain.exponentialRampToValueAtTime(0.03 + rank * 0.04, t0 + d);
+    rg.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.25);
+    rumble.connect(lp).connect(rg).connect(master);
+    rumble.start(t0);
+    rumble.stop(t0 + d + 0.3);
+  }
+
+  /** One colour step of a spinning Votive card: a short bright tick, pitched
+   *  higher for each tier the card back climbs to. */
+  votiveStep(tier: string): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const hz = VOTIVE_SFX_TOP_HZ[VOTIVE_SFX_RANK[tier] ?? 0];
+    const t0 = ctx.currentTime;
+    const parts: [number, OscillatorType, number, number][] = [
+      [hz * 2, 'square', 0.03, 0.07],
+      [hz, 'triangle', 0.1, 0.17],
+    ];
+    for (const [freq, type, level, dur] of parts) {
+      const osc = ctx.createOscillator();
+      osc.type = type;
+      osc.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(level, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g).connect(master);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.05);
+    }
+  }
+
+  /** A Votive card turning face up: one chime note for D up to a five-note run
+   *  for S, with a low boom under A and S. */
+  votiveReveal(tier: string): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const rank = VOTIVE_SFX_RANK[tier] ?? 0;
+    const t0 = ctx.currentTime;
+    VOTIVE_SFX_NOTES[rank].forEach((hz, i) => {
+      const at = t0 + i * 0.06;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = hz;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.11, at + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.8 + rank * 0.2);
+      osc.connect(g).connect(master);
+      osc.start(at);
+      osc.stop(at + 1.7);
+    });
+    if (rank < 3) return;
+    const boom = ctx.createOscillator();
+    boom.type = 'sine';
+    boom.frequency.setValueAtTime(90, t0);
+    boom.frequency.exponentialRampToValueAtTime(38, t0 + 0.8);
+    const bg = ctx.createGain();
+    bg.gain.setValueAtTime(rank === 4 ? 0.45 : 0.28, t0);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+    boom.connect(bg).connect(master);
+    boom.start(t0);
+    boom.stop(t0 + 1);
+  }
+
+  /** A Pact evolving: a rising run into a held chord, over a deep boom. */
+  pactEvolve(): void {
+    this.synthNotes([
+      { hz: 262, at: 0, len: 0.3, level: 0.07, type: 'triangle' },
+      { hz: 392, at: 0.1, len: 0.3, level: 0.07, type: 'triangle' },
+      { hz: 523, at: 0.2, len: 0.3, level: 0.08, type: 'triangle' },
+      { hz: 784, at: 0.3, len: 0.35, level: 0.08, type: 'triangle' },
+      { hz: 120, to: 34, at: 0.42, len: 1.4, level: 0.5, type: 'sine' },
+      ...[523, 659, 784, 1047, 1568].map((hz) => ({
+        hz,
+        at: 0.42,
+        len: 2.2,
+        level: 0.075,
+        type: 'sine' as const,
+      })),
+    ]);
+  }
+
+  /** A Prismatic card landing: a run up the whole scale into a bright held chord. */
+  prismaticReveal(): void {
+    this.synthNotes([
+      ...[523, 587, 659, 784, 880, 1047, 1175].map((hz, i) => ({
+        hz,
+        at: i * 0.055,
+        len: 0.4,
+        level: 0.07,
+        type: 'triangle' as const,
+      })),
+      { hz: 100, to: 34, at: 0.4, len: 1.5, level: 0.5, type: 'sine' },
+      ...[1047, 1319, 1568, 2093, 2637].map((hz) => ({
+        hz,
+        at: 0.4,
+        len: 2.6,
+        level: 0.06,
+        type: 'sine' as const,
+      })),
+    ]);
+  }
+
+  /** A coin in the air for `ms`: quick rings that slow as it comes down. */
+  coinFlip(ms: number): void {
+    const rings = 7;
+    this.synthNotes(
+      Array.from({ length: rings }, (_, i) => ({
+        hz: i % 2 === 0 ? 2350 : 2790,
+        at: (ms / 1000) * 0.92 * (i / rings) ** 1.35,
+        len: 0.16,
+        level: 0.045,
+        type: 'triangle' as const,
+      })),
+    );
+  }
+
+  /** A bet lost: the coin drops, and two low notes fall away. */
+  betLost(): void {
+    this.synthNotes([
+      { hz: 196, to: 92, at: 0, len: 0.7, level: 0.16, type: 'sawtooth' },
+      { hz: 147, to: 55, at: 0.16, len: 1.1, level: 0.3, type: 'sine' },
+    ]);
+  }
+
+  /** A descent boss falling: a long drop into the deep, then a low toll. */
+  bossFall(): void {
+    this.synthNotes([
+      { hz: 130, to: 26, at: 0, len: 1.7, level: 0.6, type: 'sine' },
+      { hz: 320, to: 48, at: 0, len: 0.35, level: 0.16, type: 'sawtooth' },
+      ...[131, 196, 262, 311].map((hz) => ({
+        hz,
+        at: 0.5,
+        len: 1.8,
+        level: 0.07,
+        type: 'triangle' as const,
+      })),
+    ]);
+  }
+
+  /** Synthesized notes on the effects bus: each rises fast, slides to `to`, and fades. */
+  private synthNotes(
+    notes: readonly {
+      hz: number;
+      to?: number;
+      at: number;
+      len: number;
+      level: number;
+      type: OscillatorType;
+    }[],
+  ): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    for (const note of notes) {
+      const at = ctx.currentTime + note.at;
+      const osc = ctx.createOscillator();
+      osc.type = note.type;
+      osc.frequency.setValueAtTime(note.hz, at);
+      if (note.to) osc.frequency.exponentialRampToValueAtTime(note.to, at + note.len * 0.8);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(note.level, at + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + note.len);
+      osc.connect(g).connect(master);
+      osc.start(at);
+      osc.stop(at + note.len + 0.05);
+    }
+  }
+
+  /** A Votive card claimed: a low stamp, then the tier's notes struck together
+   *  as one chord that rings longer and brighter the rarer the card. */
+  votiveClaim(tier: string): void {
+    const ctx = this.ctx,
+      master = this.master;
+    if (!ctx || !master) return;
+    const rank = VOTIVE_SFX_RANK[tier] ?? 0;
+    const t0 = ctx.currentTime;
+    const stamp = ctx.createOscillator();
+    stamp.type = 'sine';
+    stamp.frequency.setValueAtTime(150, t0);
+    stamp.frequency.exponentialRampToValueAtTime(45, t0 + 0.18);
+    const sg = ctx.createGain();
+    sg.gain.setValueAtTime(0.25 + rank * 0.06, t0);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
+    stamp.connect(sg).connect(master);
+    stamp.start(t0);
+    stamp.stop(t0 + 0.3);
+    const ring = 0.6 + rank * 0.35;
+    for (const hz of VOTIVE_SFX_NOTES[rank]) {
+      const at = t0 + 0.08;
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.value = hz;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.06, at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + ring);
+      osc.connect(g).connect(master);
+      osc.start(at);
+      osc.stop(at + ring + 0.05);
+    }
   }
 
   /** Per-frame update of the map-authored point sounds (the editor's Sound

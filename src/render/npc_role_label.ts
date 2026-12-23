@@ -5,6 +5,7 @@
 // something), and an unknown template id (a mirror ahead of its content
 // bundle) draws no line rather than a raw id. Not a *_core: it calls t().
 
+import { isRestMerchant } from '../sim/content/delves/rest_merchant';
 import { NPCS } from '../sim/data';
 import { type NpcRole, npcRoleFor, TRAINER_ROLES } from '../sim/npc_role';
 import { npcDisplayTitle } from '../ui/entity_display_core';
@@ -26,7 +27,8 @@ function cachedRole(npcId: string): NpcRole | null | undefined {
   return role;
 }
 
-export function npcRoleLabel(npcId: string): string {
+export function npcRoleLabel(npcId: string, entity?: { kind: string; name: string }): string {
+  if (entity && isRestMerchant(entity)) return t('hudChrome.descentPeaks.merchantRole');
   const role = cachedRole(npcId);
   if (role === undefined) return '';
   if (role) return t(`hudChrome.nameplate.npcRole.${role}`);

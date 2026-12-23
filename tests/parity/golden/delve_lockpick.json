@@ -204,8 +204,8 @@
       "tick": 38,
       "time": 1.9,
       "nextId": 1024,
-      "state": "6b2ce6a6",
-      "events": "05ddead9",
+      "state": "193eaba5",
+      "events": "9ecc95b0",
       "rng": {
         "draws": 11,
         "digest": "6ae3afff"
@@ -293,6 +293,7 @@
             ],
             "markClears": 1
           },
+          "delveDeepest": 1,
           "delveLoreUnlocked": [
             "eastbrook_ledger"
           ],
@@ -549,7 +550,7 @@
       "tick": 40,
       "time": 2,
       "nextId": 1024,
-      "state": "68780b1c",
+      "state": "bb4a4583",
       "events": "741638a5",
       "rng": {
         "draws": 11,
@@ -560,7 +561,7 @@
       "tick": 40,
       "time": 2,
       "nextId": 1024,
-      "state": "68780b1c",
+      "state": "bb4a4583",
       "events": "741638a5",
       "rng": {
         "draws": 11,
@@ -649,6 +650,7 @@
             ],
             "markClears": 1
           },
+          "delveDeepest": 1,
           "delveLoreUnlocked": [
             "eastbrook_ledger"
           ],

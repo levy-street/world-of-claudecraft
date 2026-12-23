@@ -149,6 +149,34 @@ const SPRITE_FILES = [
 ] as const;
 
 // Named cell indices (keep in sync with SPRITE_FILES order)
+/** One particle of the Riftbound Boulder's look, written by its emitter callback. */
+export interface RiftboundBoulderParticle {
+  x: number;
+  y: number;
+  z: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  color: THREE.Color;
+  size: number;
+  life: number;
+  gravity: number;
+  sprite: 'spark' | 'ember' | 'dust';
+}
+const BOULDER_PARTICLE: RiftboundBoulderParticle = {
+  x: 0,
+  y: 0,
+  z: 0,
+  vx: 0,
+  vy: 0,
+  vz: 0,
+  color: new THREE.Color(),
+  size: 0,
+  life: 0,
+  gravity: 0,
+  sprite: 'spark',
+};
+
 const SPR = {
   glowSoft: 0,
   glowCore: 1,
@@ -2148,6 +2176,25 @@ export class Vfx {
         puff ? -0.6 : 9,
         puff ? SPR.firePuff : SPR.sparkBurst,
       );
+    }
+  }
+
+  /** The Riftbound Boulder's sparks, embers and dust (riftbound_boulder_fx.ts): `fill`
+   *  writes each particle into a reused record, so a busy form allocates nothing. */
+  riftboundBoulderParticles(
+    ratePerSec: number,
+    dt: number,
+    fill: (out: RiftboundBoulderParticle) => void,
+  ): void {
+    if (ratePerSec <= 0) return;
+    const n = this.emitCount(ratePerSec, dt);
+    const p = BOULDER_PARTICLE;
+    for (let i = 0; i < n; i++) {
+      fill(p);
+      const dust = p.sprite === 'dust';
+      const color = dust ? p.color : this.emberSpark.copy(p.color).multiplyScalar(hdr(2.2));
+      const sprite = dust ? SPR.smoke : p.sprite === 'ember' ? SPR.sparkle : SPR.sparkBurst;
+      this.spawn(p.x, p.y, p.z, p.vx, p.vy, p.vz, color, p.size, p.life, p.gravity, sprite);
     }
   }
 

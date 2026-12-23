@@ -300,6 +300,12 @@ export interface CharacterState extends ReferralRewardState {
   companionUpgrades?: Record<string, number>;
   delveLoreUnlocked?: string[];
   delveDaily?: { date: string; firstClearXp: string[]; markClears: number };
+  // The descent's deepest single-run clear (floors). Omitted at 0, so a character
+  // that never descended serializes byte-identically to a pre-descent save.
+  delveDeepest?: number;
+  // The Pact Codex and the one saved descent (delves/descent_journal.ts). Omitted
+  // while empty; loading drops anything it does not know.
+  descentJournal?: import('./delves/descent_journal').DescentJournal;
   heroicDaily?: { date: string; marked: string[] };
   // The Heroic Marks currency balance (src/sim/heroic_marks.ts). Optional and
   // absent at zero; a pre-currency save loads its `heroic_mark` bag and bank

@@ -28,6 +28,7 @@ import {
   releaseRickshawMountState,
   rickshawMountBuildReady,
 } from './rickshaw_mount';
+import { releaseRiftboundBoulderFx } from './riftbound_boulder_fx';
 
 /** The slice of EntityView the mount lifecycle owns. The rickshaw's puller and
  *  wheel cache ride along (RickshawMountViewState): they live and die with the
@@ -68,6 +69,7 @@ export interface MountViewHost {
 }
 
 function releaseSledFx(v: MountViewState): void {
+  releaseRiftboundBoulderFx(v.group);
   v.goblinRocketSledFx?.dispose();
   v.goblinRocketSledFx = null;
 }

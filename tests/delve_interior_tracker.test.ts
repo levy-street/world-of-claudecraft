@@ -83,7 +83,10 @@ describe('DelveInteriorTracker', () => {
     warnSpy.mockRestore();
   });
 
-  it('rebuilds the same litany_apse index when earlier modules change its computed z', async () => {
+  it('keeps a position still when an earlier module changes (fixed pitch), rebuilding only the changed one', async () => {
+    // The descent's two-bay window re-stages one position while the party stands
+    // in the next (docs/prd/delves-roguelike.md section 7), so a later position's
+    // z must not depend on the depth of the rooms before it.
     const retire = vi.fn();
     const built = new Set<string>();
     const tracker = new DelveInteriorTracker(() => ({}) as DungeonInteriors, retire, built);
@@ -95,29 +98,23 @@ describe('DelveInteriorTracker', () => {
       'litany_ring',
       'litany_apse',
     ];
-    const apseKey = 'delve:drowned_litany:0:3';
-    const firstApseOz = origin.z + delveModuleZOffset(first, 3);
-    const secondApseOz = origin.z + delveModuleZOffset(second, 3);
-    expect(secondApseOz).not.toBe(firstApseOz);
+    expect(delveModuleZOffset(second, 3)).toBe(delveModuleZOffset(first, 3));
 
     tracker.buildAll('drowned_litany', 0, origin, first);
     await flushBuilds();
-
-    const firstApseGroup = buildDelveModuleMock.mock.results[3]?.value
-      ? await buildDelveModuleMock.mock.results[3].value
-      : undefined;
-    expect(built.has(apseKey)).toBe(true);
+    expect(buildDelveModuleMock).toHaveBeenCalledTimes(4);
 
     tracker.buildAll('drowned_litany', 0, origin, second);
     await flushBuilds();
 
-    const apseCalls = buildDelveModuleMock.mock.calls.filter(
-      ([, moduleId]) => moduleId === 'litany_apse',
-    );
-    expect(apseCalls).toHaveLength(2);
-    expect(apseCalls[0]?.slice(1, 4)).toEqual(['litany_apse', origin.x, firstApseOz]);
-    expect(apseCalls[1]?.slice(1, 4)).toEqual(['litany_apse', origin.x, secondApseOz]);
-    expect(retire).toHaveBeenCalledWith(firstApseGroup);
-    expect(built.has(apseKey)).toBe(true);
+    // Only position 1 changed module: it rebuilds in place; the apse is untouched.
+    expect(buildDelveModuleMock).toHaveBeenCalledTimes(5);
+    expect(buildDelveModuleMock.mock.calls[4]?.slice(1, 4)).toEqual([
+      'litany_baptistry',
+      origin.x,
+      origin.z + delveModuleZOffset(second, 1),
+    ]);
+    expect(retire).toHaveBeenCalledTimes(1);
+    expect(built.has('delve:drowned_litany:0:3')).toBe(true);
   });
 });

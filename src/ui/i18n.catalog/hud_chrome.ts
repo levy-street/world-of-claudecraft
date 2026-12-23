@@ -1878,6 +1878,10 @@ export const hudChromeStrings = {
     // the board's own number (waves held, seconds, or points).
     tabWorldQuests: 'World Quests',
     wqBoardsLabel: 'World quest scoreboards',
+    // The Descents tab: today's Daily and the all-time Endless board per delve and rank.
+    tabDescents: 'Descents',
+    descentDelvesLabel: 'Descent delves',
+    descentRanksLabel: 'Descent rank',
     wqMedal: 'Medal',
     wqWaves: 'Waves held',
     wqTime: 'Time',
@@ -2156,6 +2160,382 @@ export const hudChromeStrings = {
     closesIn: 'Closes in {time}',
     clockMs: '{minutes}:{seconds}',
     clockHms: '{hours}:{minutes}:{seconds}',
+  },
+  // The Daily boards (src/ui/hud/descent_daily_view.ts) on the delve board:
+  // deepest floor first, then the faster time.
+  descentDaily: {
+    delveTitle: 'Daily Descent',
+    summary:
+      "Today's seed, the same for every player. Solo only. Ranked by depth, then time, and your best run of the day counts.",
+    boardTitle: 'Descent Leaderboard',
+    loading: 'Reading the board...',
+    empty: 'No runs yet today. Be the first.',
+    // {time} is a run clock (m:ss or h:mm:ss).
+    cleared: 'Cleared in {time}',
+    // {depth} floors cleared of {floors} in the run, then the clock.
+    depth: '{depth} of {floors} floors in {time}',
+    // {rank} is a board position; {result} is one of the two lines above.
+    yourBest: 'Your best: #{rank}, {result}',
+    offline: 'Offline play keeps only your own runs.',
+  },
+  // Endless (src/sim/endless_descent.ts): past a descent's last floor the party may keep
+  // going; the all-time Endless board ranks only the last floor completed.
+  endless: {
+    promptTitle: 'Go Endless?',
+    // {depth} is how many floors the descent had.
+    promptBody:
+      'You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. If you entered at level 20, your deepest floor goes on the all-time Endless board. Endless floors pay only characters below level 20: experience, gear and gold. Say no to leave by the usual way out. Once you are in, Abandon Descent is the only way out.',
+    accept: 'Go Endless',
+    decline: 'Not this time',
+    summary:
+      'Clear the last floor and you may go Endless. For a run entered at level 20, the deepest floor stands on the all-time board. Endless floors pay only characters below level 20: experience, gear and gold.',
+    boardTitle: 'Endless board (all time)',
+    // {depth}: the Endless milestone this player has passed (25, 50, 75 or 100).
+    badge: 'Reached floor {depth} in Endless',
+    empty: 'No one has gone Endless here yet.',
+    // {depth} is the last floor completed, counting the descent's own floors.
+    floor: 'Floor {depth}',
+    // {stacks}: one every five endless floors (+10% enemy damage, -10% Votive healing and shields each).
+    trackerPressure: 'Abyssal Pressure: {stacks}',
+    pressureTipTitle: 'Abyssal Pressure',
+    // {every} floors per stack; {dmg}/{cut}/{max} are percents; {nowDmg}/{nowCut} the current totals.
+    pressureTip:
+      'Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing, leech and shields by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing and shields are {nowCut}% weaker.',
+  },
+  // Named Pact combos, the Cursed Altar, the Weekly's twists and save and leave
+  // (sim/content/delves/descent_extras.ts), the end-of-run screen
+  // (hud/delve/descent_end_screen.ts), the Pact Codex and the rival callouts.
+  descentExtras: {
+    combo: {
+      combo_open_flame: {
+        name: 'Open Flame',
+        desc: 'Your first hit on each enemy deals 25% more damage.',
+      },
+      combo_headsman: {
+        name: 'The Headsman',
+        desc: 'You deal 15% more damage to enemies below 30% health.',
+      },
+      combo_iron_maiden: {
+        name: 'Iron Maiden',
+        desc: 'Enemies that strike you in melee take 6% of the damage back.',
+      },
+      combo_waxen_fortress: {
+        name: 'Waxen Fortress',
+        desc: 'Start each floor with a shield worth 10% of your maximum health.',
+      },
+      combo_house_wins: {
+        name: 'The House Wins',
+        desc: 'Gain 4 Luck.',
+      },
+      combo_second_wind: {
+        name: 'Second Wind',
+        desc: 'Dodging heals you for 5% of your maximum health.',
+      },
+      combo_blood_price: {
+        name: 'Blood Price',
+        desc: 'Heal for 5% of the damage you deal.',
+      },
+      combo_jackpot_run: {
+        name: 'Lucky Streak',
+        desc: 'Gain 5 Luck.',
+      },
+      combo_ring_of_fire: {
+        name: 'Ring of Fire',
+        desc: 'Move 10% faster.',
+      },
+      combo_firestorm: {
+        name: 'Firestorm',
+        desc: 'Enemies you kill explode for 15% of their maximum health.',
+      },
+      combo_deep_devotion: {
+        name: 'Deep Devotion',
+        desc: 'Deal 2% more damage for each floor cleared this descent.',
+      },
+      combo_eternal_flame: {
+        name: 'Eternal Flame',
+        desc: 'Light a Candle, and hold one more than usual.',
+      },
+    },
+    curse: {
+      curse_brittle: {
+        name: 'Brittle Bones',
+        desc: 'You have 12% less maximum health.',
+      },
+      curse_rust: {
+        name: 'Creeping Rust',
+        desc: 'You have 25% less armor.',
+      },
+      curse_dull: {
+        name: 'Dulled Edge',
+        desc: 'Your abilities, spells and healing are 8% weaker.',
+      },
+      curse_ill_luck: {
+        name: 'Ill Luck',
+        desc: 'You lose 3 Luck.',
+      },
+      curse_cold_wick: {
+        name: 'Cold Wick',
+        desc: 'One of your Candles goes out at once.',
+      },
+    },
+    twist: {
+      ember_week: {
+        name: 'Nothing but Embers',
+        desc: 'Every Pact offered is an Ember Pact.',
+      },
+      twice_the_elites: {
+        name: 'Twice the Elites',
+        desc: 'Every plain fight holds 2 elites. Offers show 1 more card.',
+      },
+      last_wick: {
+        name: 'The Last Wick',
+        desc: 'You start with no Candles and rest floors light none. Offers show 1 more card.',
+      },
+      boss_rush: {
+        name: 'Boss Rush',
+        desc: 'Every elite floor is a boss floor.',
+      },
+      high_stakes: {
+        name: 'High Stakes',
+        desc: 'You start with 5 extra Luck. Enemies have 25% more health and damage.',
+      },
+      restless_depths: {
+        name: 'Restless Depths',
+        desc: 'Two more affixes are awake from the first floor. Offers show 1 more card.',
+      },
+    },
+    altarName: 'Cursed Altar',
+    altarSub: 'Take an S tier Pact and its curse, or walk away.',
+    altarLeave: 'Walk Away',
+    altarLeaveDesc: 'Take nothing and lose nothing.',
+    curseChip: 'Cursed',
+    bargain: 'Until the descent ends: {curse}. {effect}',
+    bargainSelf: 'You are cursed: {curse}. {effect}',
+    bargainAlly: '{player} struck a bargain at the Cursed Altar.',
+    leaveSelf: 'You walk away from the altar.',
+    leaveAlly: '{player} walks away from the altar.',
+    comboBanner: 'Combo: {name}!',
+    comboSelf: 'Combo woken: {name}. {effect}',
+    comboFirst: 'New combo found: {name}. {effect}',
+    comboAlly: '{player} woke the combo {name}.',
+    synergyCombo: 'Completes {name}: {effect}',
+    synergyUnknown: 'Completes a combo you have not found yet',
+    twistLine: 'This week: {name}',
+    save: 'Save and Leave',
+    saveTitle: 'Save this descent?',
+    saveBody:
+      'You leave now and continue from this rest floor later, at the delve board. You can keep one saved descent. Saving replaces the one you have.',
+    saveCancel: 'Keep Going',
+    savedTitle: 'Saved Descent',
+    savedLine: 'Rank {rank}, floor {depth}. Pacts: {pacts}. Candles: {candles}.',
+    savedContinue: 'Continue Descent',
+    savedElsewhere: 'Your saved descent waits at {delve}.',
+    weeklyTitle: 'Weekly Descent',
+    weeklySummary:
+      "This week's seed and rule are the same for every player. Solo only. Your best run of the week counts, Endless floors included. It does not count toward all-time records.",
+    weeklyBoardTitle: 'Weekly Leaderboard',
+    weeklyEmpty: 'No runs yet this week. Be the first.',
+    weeklyResult: 'Floor {depth} in {time}',
+  },
+  // Pact Evolutions, the perilous passage, the Runaway and the boss moment
+  // (hud/delve/descent_peaks_view.ts, hud/delve/descent_moments.ts).
+  descentPeaks: {
+    evolution: {
+      vot_wickstorm: {
+        name: 'Eye of the Storm',
+        desc: 'A storm follows you. Every 2 sec in combat, lightning strikes up to 3 enemies within 12 yards, each for 15% of the damage you dealt since the last strike.',
+      },
+      vot_wildfire_wax: {
+        name: 'Wildfire Unbound',
+        desc: "When your damage over time effects spread, the fire also bursts for 10% of the dead enemy's maximum health on every enemy it reaches.",
+      },
+      vot_echo_flame: {
+        name: 'Endless Echo',
+        desc: 'Each echo strikes for 75% of the damage instead of 50%.',
+      },
+      vot_crown_of_cinders: {
+        name: 'Crown of the Pyre King',
+        desc: 'Killing an elite or a boss sets you ablaze: deal 40% more damage for 20 sec.',
+      },
+      vot_blazing_path: {
+        name: 'Scorched Earth',
+        desc: 'Your fire reaches 8 yards and burns twice as hard.',
+      },
+      vot_snake_eyes: {
+        name: 'Loaded Dice',
+        desc: 'One card in every Pact offer is a Pact you already hold, one close to evolving first.',
+      },
+      vot_charmed_wax: {
+        name: 'Heart of Gold',
+        desc: 'Your critical strikes deal an extra 1% of a normal hit for every point of Luck you have.',
+      },
+      vot_renewing_bulwark: {
+        name: 'Breaking Bulwark',
+        desc: 'Each time your shield returns in combat, it strikes every enemy within 8 yards for twice its size.',
+      },
+      vot_mending_breath: {
+        name: "Reaper's Breath",
+        desc: 'Each enemy you kill also cuts your active cooldowns by 3 sec.',
+      },
+    },
+    peril: {
+      bloodlust: {
+        name: 'Bloodlust',
+        desc: 'Enemies deal 60% more damage.',
+      },
+      colossus: {
+        name: 'Colossus',
+        desc: 'Enemies have 80% more health and deal 25% more damage.',
+      },
+      vanguard: {
+        name: 'Vanguard',
+        desc: 'Two more of the enemies are elites.',
+      },
+      swarm: {
+        name: 'Swarm',
+        desc: 'Twice as many ordinary enemies.',
+      },
+    },
+    evolveKicker: 'Pact Evolved',
+    evolveNow: 'Evolves into {name}: {effect}',
+    evolveProgress: 'Copy {count} of {total} toward {name}',
+    evolvesTip: 'At {count} copies it evolves into {name}: {effect}',
+    evolvedTip: 'Evolved from {pact}: {effect}',
+    evolvedSelf: '{pact} evolves into {name}. {effect}',
+    evolvedAlly: '{player} evolved {pact} into {name}.',
+    pathTitle: 'Perilous Passage',
+    pathSub: 'Harder fights until the next boss, for a better Pact offer. The whole party goes.',
+    pathChip: 'Perilous',
+    pathSafe: 'The Safe Way',
+    pathSafeDesc: 'Leave the next floors as they are.',
+    pathSafeChip: 'No risk',
+    pathReward:
+      'Win every fight before the boss: the last Pact offer holds an S Pact and a copy of a Pact you hold.',
+    pathSelf: 'You take the perilous passage. Until the next boss: {name}. {effect}',
+    pathAlly: '{player} leads the party down the perilous passage: {name}.',
+    perilLine: 'Perilous until the next boss: {name}',
+    perilAheadLine: 'Perilous passage here: {name}',
+    runawayBanner: 'Catch the {name}!',
+    runawaySighted: '{name} breaks cover! Kill it within {seconds} sec for another Pact.',
+    runawayCaught: 'Caught! You earn another Pact.',
+    runawayEscaped: 'It got away.',
+    bossFalls: '{name} falls',
+    bossHit: 'Your biggest hit',
+    giftSub: 'A gift. Turn the card and take it.',
+    // The rest floor merchant (sim/content/delves/rest_merchant.ts).
+    merchantName: 'Suspicious Man',
+    merchantRole: 'Buys Anything',
+    // Prismatic Pacts and Double or Nothing (sim/delves/pact_bet.ts).
+    prismatic: 'Prismatic',
+    prismaticName: 'Prismatic {name}',
+    prismaticWorth: 'Counts as {count} copies',
+    bet: 'Double or Nothing',
+    betArm: 'Flip the coin',
+    betStake: 'Heads: a tier {tier} card. Tails: the whole offer is gone.',
+    betStakePrismatic: 'Heads: this card turns Prismatic. Tails: the whole offer is gone.',
+    betAria: 'Double or Nothing on {name}. {stake}',
+    betStreak: 'Bets won: {count}. Take it, or bet it again.',
+    betNothing: 'Nothing',
+    betLost: 'You bet {name} and lost. The offer burns away.',
+    betWon: 'You bet {from} and won {to}.',
+    betWonPrismatic: 'You won: {name} turns Prismatic.',
+    // The Nemesis, the race against your best run, and the Pact Forge.
+    epithet: {
+      e0: 'the Unforgiven',
+      e1: 'the Gravemaker',
+      e2: 'the Oathbreaker',
+      e3: 'the Relentless',
+      e4: 'the Merciless',
+      e5: 'the Widowmaker',
+      e6: 'the Cruel',
+      e7: 'the Undying',
+    },
+    nemesisName: '{name} {epithet}',
+    nemesisLine: 'Nemesis: {name}',
+    nemesisOnce: 'It ended your last descent.',
+    nemesisTimes: 'It has ended {count} of your descents.',
+    nemesisPrize: 'Beat it for a Pact offer with a card of A tier or better.',
+    nemesisMet: '{name} has found you again.',
+    nemesisBeaten: '{name} is beaten at last. You earn another Pact.',
+    nemesisBeatenBanner: 'Nemesis beaten!',
+    nemesisNew: '{name} is now your Nemesis. It waits in your next descent.',
+    nemesisAgain: '{name} has ended {count} of your descents. It waits in the next one.',
+    nemesisWaits: 'Your Nemesis waits: {name}',
+    paceSec: '{seconds} sec',
+    paceMin: '{minutes} min {seconds} sec',
+    paceAhead: '{time} faster than your best run',
+    paceBehind: '{time} slower than your best run',
+    paceEven: 'Level with your best run',
+    pacePast: 'Deeper than your best run!',
+    forgeTitle: 'Pact Forge',
+    forgeSub: 'Burn three Pacts for one more copy of a Pact you hold. Once per rest floor.',
+    forgeBurn: 'Burn',
+    forgeCopy: 'Copy',
+    forgeHeat: 'Heat: {heat}',
+    forgeGives: '+{heat} heat',
+    forgeCosts: 'Needs {heat} heat',
+    forgeEvolves: 'Evolves into {name}!',
+    forgeBreaks: 'You would lose {name}.',
+    forgeTakeBack: 'Take back {name}',
+    forgeStrike: 'Forge',
+    forgeLeave: 'Leave',
+    forgeLine: 'The Pact Forge burns here',
+    forgedSelf: 'The forge takes {burned} and gives you {pact}.',
+    forgedAlly: '{player} forged {pact} from {burned}.',
+  },
+  descentEnd: {
+    fallen: 'The Depths Claim You',
+    cleared: 'Descent Cleared',
+    left: 'Descent Over',
+    floor: 'Floor {depth}',
+    newBest: 'New personal best!',
+    best: 'Personal best: floor {depth}',
+    killedBy: 'Killed by {name}',
+    killedWith: 'Killed by {name}: {ability}',
+    time: 'Time',
+    kills: 'Kills',
+    damage: 'Damage dealt',
+    pactShare: 'From Pacts',
+    biggestHit: 'Biggest hit',
+    build: 'Your build',
+    topPact: 'Best Pact: {name}, {amount} damage',
+    next: 'Floors to {name}: {count}',
+    rival: 'Floors to pass {name}: {count}',
+    found: 'New in your Codex: {count}',
+    again: 'Descend Again',
+    close: 'Close',
+  },
+  pactCodex: {
+    tab: 'Codex',
+    progress: 'Pacts found: {count} of {total}',
+    combos: 'Combos found: {count} of {total}',
+    unknown: 'Not found yet',
+    comboHint: 'Hold the right two Pacts together to wake it.',
+    stats: 'Taken: {taken}. Clears: {clears}. Deepest floor: {depth}.',
+    pair: '{first} + {second}',
+    // The Reliquary's Descent tab (pact_shelf_view.ts).
+    combosTitle: 'Combos',
+    shelfNote:
+      'Every Pact this character has taken in a descent. They do not count toward the Reliquary.',
+    none: 'No Pact yet. Speak with Brother Halven at a delve entrance and begin a descent.',
+    noMatch: 'No Pact found matches your search.',
+  },
+  descentRivals: {
+    passed: 'You passed {name}!',
+    passedMore: 'You passed {name} and {count} more!',
+    lead: 'You now lead the Endless board!',
+    newBest: 'New personal best: floor {depth}',
+  },
+  // Descent Sigil rungs (src/ui/descent_tier.ts), by deepest floor ever reached.
+  descentSigil: {
+    delver: 'Delver',
+    deepdelver: 'Deepdelver',
+    unfathomed: 'Unfathomed',
+    abyssbound: 'Abyssbound',
+    riftbound: 'Riftbound',
+    voidwalker: 'Voidwalker',
+    // {name}: the rung name; {depth}: the deepest floor ever reached.
+    tooltip: '{name}: deepest descent floor {depth}',
   },
   // The Last Keep interior map (the castle floor plan the minimap / world map
   // show inside the instance). The title composes the localized dungeon name
@@ -2652,6 +3032,9 @@ export const hudChromeStrings = {
     desc_referral_raptor: 'Earned by helping your first bound friend complete a stamp card.',
     desc_drakemaw_raptor:
       'A saddle-broken brood raptor from the Drakemaw Caldera, all sinew and sprint, still smelling faintly of ash.',
+    name_riftbound_boulder: 'Riftbound Boulder',
+    desc_riftbound_boulder:
+      'A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.',
     desc_avian_strider:
       'A towering saddle-bird whose heavy talons and folded wings turn every journey into a thundering sprint.',
     desc_mech_bird:
@@ -6653,6 +7036,7 @@ export const hudChromeStrings = {
       // invisible box in play, so its chip is what names the placeholder.
       // Wordy (M16): the five non-Latin fills land in this same change.
       unitTooltip: 'Tooltip',
+      votivePicker: 'Pact Offer',
     },
     // The frames settings dropdown beside the floating Lock Interface button:
     // a show/hide sub-menu plus the frame-behavior toggles that used to live
@@ -10284,6 +10668,9 @@ export const hudChromeStrings = {
     navConquerors: 'Conquerors',
     navProfessions: 'Professions',
     navHorizons: 'Horizons',
+    // The Descent tab: the Pacts found so far, outside the completion count.
+    navDescent: 'Descent',
+    navDescentAria: '{shelf}: {owned} of {total} Pacts found',
     navCountAria: '{shelf}: {owned} of {total} relics filled',
     shelfEmpty: 'No pages on this shelf yet.',
     pageComplete: 'Illuminated',

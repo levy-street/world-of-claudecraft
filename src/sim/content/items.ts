@@ -409,6 +409,18 @@ export const BASE_ITEMS: Record<string, ItemDef> = {
     noVendorSell: true,
     sellValue: 0,
   },
+  // Collectible mount: the secret Endless floor 250 deed is its one source.
+  // Owning the reins IS owning the mount, and it stays valid from the bank.
+  reins_riftbound_boulder: {
+    id: 'reins_riftbound_boulder',
+    name: 'Bindstone of the Riftbound Boulder',
+    kind: 'mount',
+    mount: 'riftbound_boulder',
+    quality: 'epic',
+    noVendorSell: true,
+    noDiscard: true,
+    sellValue: 0,
+  },
   // Retired annual placeholder: keep existing saved keys usable and soulbound.
   reins_terrorspark_groundshaker: {
     id: 'reins_terrorspark_groundshaker',

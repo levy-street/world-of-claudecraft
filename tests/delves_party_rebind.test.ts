@@ -5,6 +5,7 @@
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BUILTIN_WORLD, DELVES, isDelvePos } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { Sim } from '../src/sim/sim';
 import type { PlayerClass, WorldContent } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
@@ -88,8 +89,7 @@ describe('delve run party-key re-bind', () => {
   it('still opens the exit portal and advances the module after a key flip', () => {
     enterReliquary(sim, solo);
     const run = sim.delveRunForPlayer(solo)!;
-    run.modules = ['reliquary_bell_niche', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_bell_niche', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     const exitId = run.objectIds.find((id) => run.objectState[id]?.kind === 'module_exit')!;
     expect(exitId).toBeDefined();

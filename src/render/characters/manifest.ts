@@ -211,6 +211,7 @@ import type { EyeGlowSpec } from './eye_glow_core';
 import type { MeshToggleDef } from './gesture_mesh_toggles';
 import type { GlowPulseSet } from './glow_pulse_core';
 import { NPC_PROP_SET_IDS, type NpcLook, type NpcPropSet, npcLookFor } from './npc_looks';
+import { npcLookOf } from './rest_merchant_look';
 import { SANCTUM_BOSS_LOOKS, SANCTUM_BOSS_MOB_KEYS } from './sanctum_boss_looks';
 import { SANCTUM_MOB_KEYS, sanctumCreatureLooks } from './sanctum_creature_looks';
 import { seasonalTrickLooks } from './seasonal_trick_looks';
@@ -3708,6 +3709,17 @@ export const VISUALS: Record<string, VisualDef> = {
     clips: MOUNT_CHIMERA,
     walkRef: 5.6,
     runRef: 12.6,
+    lazyPreload: true,
+  },
+  // The Riftbound Boulder (PR #3696): clipless, 930 flat triangles. The exporter
+  // makes the stone exactly 2.0 tall and origin-centred, so height 3.26 (1.7x the
+  // #3696 stone) scales it to a 1.63 radius and hover -1.63 puts its centre on the
+  // visual root; the presentation pass lifts it one radius and rolls it about that centre.
+  mount_riftbound_boulder: {
+    url: `${MOUNTS_DIR}/riftbound_boulder.glb`,
+    height: 3.26,
+    hover: -1.63,
+    clips: MOUNT_RIGGED,
     lazyPreload: true,
   },
   // Developer-only Halloween cart (image-to-glb static prop, no clips of its
@@ -8485,6 +8497,12 @@ const MOB_KEYS: Record<string, string> = {
   reliquary_ledger_wraith: 'delve_skel_wraith',
   reliquary_funeral_ringer: 'delve_skel_ringer',
   reliquary_saintless_effigy: 'delve_skel_effigy',
+  // Descent elites reuse their family's rig; the template's scale and colour
+  // tint set them apart (no new GLB, no new GPU producer). The two caster elites
+  // (Gravecall Hierophant, Drowned Precentor) wear WOC bodies through their
+  // npc_looks.ts rows (MOB_LOOK_IDS) instead.
+  reliquary_ossuary_castellan: 'delve_skel_effigy',
+  litany_silt_colossus: 'mob_ogre',
   deacon_varric: 'delve_skel_varric',
   fallen_captain_aldren: 'skel_warrior',
   corrupted_priest_malric: 'skel_necromancer',
@@ -8706,8 +8724,9 @@ const npcPortraitSources = new WeakMap<NpcLook, NpcPortraitSource>();
 export function npcPortraitSourceFor(
   templateId: string,
   kind: Entity['kind'],
+  name = '',
 ): NpcPortraitSource | null {
-  const look = npcLookFor(templateId, kind);
+  const look = npcLookOf({ templateId, kind, name });
   if (!look) return null;
   let source = npcPortraitSources.get(look);
   if (!source) {
@@ -8755,7 +8774,7 @@ export function visualKeyFor(e: Entity): string {
   // An NPC wears an authored look on the WOC body of its class and body type
   // (npc_looks.ts), the very def a player of that class draws. One with no
   // authored look (none ships: tests/npc_looks.test.ts) falls back to a stock rig.
-  const look = npcLookFor(e.templateId, e.kind);
+  const look = npcLookOf(e);
   if (look) return npcBodyKey(look);
   if (e.templateId.startsWith('brother_aldric')) return 'npc_aldric';
   return NPC_KEYS[e.templateId] ?? 'npc_villager';

@@ -372,7 +372,7 @@ function buildMountPreview(
     stage.rotation.y += dt * 0.45;
     let lift = 0;
     if (mount && mountSpec) {
-      lift = mountSpec.groundLift + mountBobY(mountSpec, time, false);
+      lift = mountSpec.groundLift + mountSpec.rollRadius + mountBobY(mountSpec, time, false);
       mount.root.position.y = lift;
       mount.update(dt, MOUNT_STATE, true);
     }

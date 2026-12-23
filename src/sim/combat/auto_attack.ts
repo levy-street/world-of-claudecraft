@@ -1,3 +1,4 @@
+import { onVotiveAvoid, votiveCostMult } from '../delves/votive_effects';
 import { gliderActionsLocked } from '../glider_action_lock';
 import { shadowActionsLocked } from '../shadow_action_lock';
 // Player auto-attack + the melee/ranged white-hit table, extracted from the Sim
@@ -320,7 +321,11 @@ export function tryPlayerSwing(ctx: SimContext, p: Entity, meta: PlayerMeta): vo
         const queuedCost =
           p.queuedOnSwingFree === true
             ? 0
-            : Math.ceil(queued.cost * (p.queuedOnSwingCostMultiplier ?? 1));
+            : Math.ceil(
+                queued.cost *
+                  (p.queuedOnSwingCostMultiplier ?? 1) *
+                  votiveCostMult(meta, p, ctx.time),
+              );
         if (p.resource >= queuedCost && eff && eff.type === 'weaponDamage') {
           spendResource(p, queuedCost);
           applyRageSpendCooldownRefund(ctx, p, meta, p.resourceType === 'rage' ? queuedCost : 0);
@@ -605,6 +610,7 @@ export function meleeSwing(
     });
     ctx.enterCombat(attacker, target);
     onTrinketAvoidance(ctx, target);
+    onVotiveAvoid(ctx, target);
     if (attacker.kind === 'player') attacker.overpowerUntil = ctx.time + 5;
     return false;
   }
@@ -622,6 +628,7 @@ export function meleeSwing(
     });
     ctx.enterCombat(attacker, target);
     onTrinketAvoidance(ctx, target);
+    onVotiveAvoid(ctx, target);
     return false;
   }
   const mult = opts.weaponMult ?? 1;
@@ -699,6 +706,7 @@ export function meleeSwing(
       tryGrantSolarReprisal(ctx, target, 'block');
     }
     onTrinketAvoidance(ctx, target);
+    onVotiveAvoid(ctx, target);
   }
   const dealtAmount = Math.max(1, Math.round(dmg * (opts.primaryDamageMult ?? 1)));
   const hpBefore = target.hp;

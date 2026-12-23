@@ -302,6 +302,10 @@ export function moveSpeedMult(e: Entity, extraSpeedPct = 0): number {
   // Hunting Momentum (Fieldcraft): +15% per stack, its own layer like the form
   // passive, so it multiplies the strongest temporary buff instead of losing to it.
   speed *= huntingMomentumSpeedMult(e.auras);
+  // Votive Stride (descent Votives): the summed card movement speed rides one
+  // aura, its own layer, so stacked speed Votives never lose to a stronger
+  // temporary buff the way two buff_speed auras would. Capped where it is set.
+  for (const a of e.auras) if (a.kind === 'votive_stride') speed *= 1 + a.value;
   // Mounted travel: the active ground mount rides the entity mirror (mountKey,
   // synced over the wire like skin), so the online self-extrapolator predicts
   // mounted speed in lockstep with the server. Additive on top of the buff

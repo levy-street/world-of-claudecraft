@@ -1543,6 +1543,7 @@ export const MEDIA_ASSETS: Record<string, string> =
   "models/mounts/mech_bird.glb": "/media/models/mounts/mech_bird.1b92ab1345d5.glb",
   "models/mounts/nightwing_chimera.glb": "/media/models/mounts/nightwing_chimera.e7a10ea71ebe.glb",
   "models/mounts/rallycart_rxt.glb": "/media/models/mounts/rallycart_rxt.adef62058848.glb",
+  "models/mounts/riftbound_boulder.glb": "/media/models/mounts/riftbound_boulder.d06f95fbd0fd.glb",
   "models/mounts/rickshaw_mount.glb": "/media/models/mounts/rickshaw_mount.5f539e1f2ad4.glb",
   "models/mounts/shadowjump_toad.glb": "/media/models/mounts/shadowjump_toad.2811f4fadfda.glb",
   "models/mounts/shiba_inu.glb": "/media/models/mounts/shiba_inu.91d3ff0fc7c2.glb",

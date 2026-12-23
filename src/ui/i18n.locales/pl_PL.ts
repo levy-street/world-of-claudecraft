@@ -10121,7 +10121,7 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'guide.controls.talents': 'Talenty',
   'guide.controls.targetFriendly': 'Namierz najbliższy przyjazny cel',
   'guide.delvesPage.affixesBody':
-    'Trudniejsze wyprawy losują modyfikator, który zmienia przebieg zejścia, od niespokojnych umarłych przez cuchnące powietrze po obsuwający się strop. Podnoszą jednocześnie zagrożenie i nagrodę. Każda wyprawa czerpie z modyfikatorów pasujących do jej motywu; w skali całego królestwa pula wygląda tak:',
+    'Modyfikatory budzą się w miarę, jak zejście się pogłębia: wyższy poziom trudności zaczyna z jednym, a każde zejście zyskuje kolejny, gdy padnie jego elita. Każdy zmienia przebieg reszty wyprawy, od niespokojnych umarłych przez cuchnące powietrze po podnoszącą się wodę. Każda wyprawa czerpie z modyfikatorów pasujących do jej motywu; w skali całego królestwa pula wygląda tak:',
   'guide.delvesPage.affixesHeading': 'Modyfikatory wyprawy',
   'guide.delvesPage.affixesLabel': 'Możliwe modyfikatory',
   'guide.delvesPage.companionBody':

@@ -81,6 +81,8 @@ const ENEMY_BODIES: Record<string, string> = {
   reliquary_gravecall_acolyte: 'player_warlock',
   drowned_cantor: 'player_priest',
   sister_nhalia_drowned_canticle: 'player_priest_female',
+  reliquary_gravecall_hierophant: 'player_warlock',
+  litany_drowned_precentor: 'player_priest_female',
   edda_reedhand: 'player_druid_female',
   acolyte_tessa: 'player_priest_female',
   rift_pact_acolyte: 'player_warlock_female',

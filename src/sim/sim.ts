@@ -56,6 +56,7 @@ import {
 } from './character_storage';
 import type { TreasureMapProgress } from './content/treasure_maps';
 import * as courierMod from './courier';
+import { votiveCcDurationMult, votiveStampDot } from './delves/votive_effects';
 import type { FactionId } from './factions';
 import {
   type PendingDifficultyChange,
@@ -182,6 +183,7 @@ import { ensureWarriorStance } from './combat/warrior_stances';
 // the PlayerMeta interface + the power-up catalog the fiestaMatchInfo accessor reads.
 import { type AugmentSpecial, type AugmentTier, POWERUPS_BY_ID } from './content/augments';
 import type { BuddyKey } from './content/buddies';
+import type { DescentUnlockId } from './content/delves/votives';
 import { attuneAlliedHearthstoneAtNpc } from './content/faction_rewards';
 import { farmCropTier } from './content/farm_crops';
 import {
@@ -236,9 +238,6 @@ import {
   arenaOrigin,
   CLASSES,
   DELVE_COMPANIONS,
-  DELVE_LIST,
-  DELVE_SLOT_COUNT,
-  delveOrigin,
   dungeonAt,
   getActiveWorldContent,
   ITEMS,
@@ -257,8 +256,12 @@ import * as deedsMod from './deeds';
 import { createDeedRuntime, type DeedRuntime, freshDeedStats } from './deeds';
 import { restoreBookOfDeeds, runBookOfDeedsJoinRetro, savedBookOfDeeds } from './deeds_restore';
 import * as companionMod from './delves/companion';
+import * as descentMod from './delves/descent';
+import { descentJournalWire, savedDescentProgress } from './delves/descent_journal';
 import * as lockpickMod from './delves/lockpick_controller';
 import * as runsMod from './delves/runs';
+import { delveBoonMods } from './delves/votive_core';
+import { descentDailyPersonalPage } from './descent_daily';
 import { CASCADE_SCENARIO } from './dev/cascade_playtest';
 import { DEV_SANDBOX_CFG, DEV_SANDBOX_CLASSES } from './dev/dev_sandbox_config';
 import { despawnMobsForDev } from './dev_commands';
@@ -267,6 +270,7 @@ import { answerDungeonGuide as answerDungeonGuideImpl } from './dungeon_guide';
 import { arenaMapForSlot } from './dungeon_layout';
 import { effectiveArmorOf, effectiveAttackPowerOf } from './effective_stats';
 import * as nythraxis from './encounters/nythraxis';
+import { descentEndlessPersonalPage } from './endless_descent';
 // A3: ARENA_SPAWNS_A_2v2/B_2v2 (read only by the moved fiestaRevive) now live with
 // social/fiesta.ts. The dungeon-wall consts (DUNGEON_WALL_HW/X) are now read only by
 // delves/runs.ts + render/dungeon.ts; W11 dropped the stranded sim.ts import. I2a's delve
@@ -893,7 +897,9 @@ import {
   type DamageEventKind,
   DELVE_COMPANION_HEAL_INTERVAL,
   type DeedStats,
+  type DelveBoonState,
   type DelveDef,
+  type DelveEntryMode,
   type DelveModuleDef,
   type DelveRun,
   DT,
@@ -1031,7 +1037,6 @@ export const MAX_CHAT_MESSAGE_LEN = 255;
 // Tessa's combat level as a fraction of the owner's, indexed by rank (1-3): she
 // arrives a junior aide and grows into a true peer as you invest Marks. Pairs with
 // DELVE_COMPANION_HEAL_PCT so a rank-up lifts both her survivability and her healing.
-const DELVE_COMPANION_LEVEL_PCT = [0, 0.5, 0.75, 1.0]; // index = rank
 
 // DELVE_MODULE_NAMES + DELVE_IMPLEMENTED_AFFIXES now live in src/sim/delves/runs.ts;
 // re-exported from there so external importers (src/ui/sim_i18n.ts, tests) are unchanged.
@@ -1739,24 +1744,17 @@ export interface PlayerMeta
   // characters. Persisted in CharacterState so no later load can re-fire it
   // (the guildLetterSent idiom).
   tutorialGreetingSent: boolean;
-  // In-memory trend-nudge cadence (Professions 2.0). TRANSIENT: never
-  // serialized (a restart reopens the window, deliberately: the nudge is a hint,
-  // not an award), and empty at construction and on load, so the parity sampler
+  // Trend-nudge cadence (Professions 2.0). TRANSIENT, never serialized: a restart reopens the
+  // window on purpose (a hint, not an award), and it is empty on load, so the parity sampler
   // sees an inert `[]`. Keyed by professions/prof_nudges.ts TREND_NUDGE_KEY.
   profNudgeCadence: CadenceMap;
-  // Per-player farm plot state (Farming): bed id -> the full PlotState record
-  // (professions/farm_projection.ts). A Map so an empty default canonicalizes
-  // to an inert `[]` in the parity sampler (no golden churn). Persisted in
-  // CharacterState with zero-default omission through
-  // professions/farm_persist.ts; render/ui and the wire see only the
-  // FarmPlotView projection, never this record.
+  // Farm plots (Farming): bed id -> full PlotState (professions/farm_projection.ts). A Map
+  // so an empty default is an inert `[]` in the parity sampler. Persisted, omitted while
+  // empty (professions/farm_persist.ts); render/ui and the wire see only FarmPlotView.
   farmPlots: Map<string, PlotState>;
-  // Bed ids whose LAST ready notice said withered (professions/farm_ready.ts,
-  // the withered-then-ready correction). TRANSIENT: never serialized, and
-  // reconstructed by the sweep itself from farmPlots + notified + current
-  // proficiency (a notified plot that reads withered was announced withered:
-  // status is monotone in skill), so a relog loses nothing. Excluded from the
-  // parity sampler (tests/parity/trace.ts META_EXCLUDE: derived bookkeeping).
+  // Bed ids whose LAST ready notice said withered (professions/farm_ready.ts). TRANSIENT:
+  // the sweep rebuilds it from farmPlots + notified + proficiency (status is monotone in
+  // skill), so a relog loses nothing. Not in the parity sampler (trace.ts META_EXCLUDE).
   farmWitheredAnnounced: Set<string>;
   // Delve meta progression (persisted in CharacterState).
   delveMarks: number;
@@ -1764,6 +1762,14 @@ export interface PlayerMeta
   companionUpgrades: Record<string, number>;
   delveLoreUnlocked: Set<string>;
   delveDaily: { date: string; firstClearXp: Set<string>; markClears: number };
+  // The descent: deepest run and journal (persisted), live Votives (points into DelveRun.boons).
+  delveDeepest: number;
+  descentJournal?: import('./delves/descent_journal').DescentJournal;
+  delveBoons: DelveBoonState | null;
+  // Daily and Weekly bests this period (in-memory; the server's board is the record).
+  descentDailyBests?: Record<string, import('./descent_daily').DescentDailyBest>;
+  // Endless: this character's deepest last-floor-completed per Endless board (in-memory).
+  descentEndlessBests?: Record<string, number>;
   // Persistent town focus allocation (#1143): component type -> points spent.
   // Set only while standing in a town hub; adds a bonus to that component's
   // #1142 harvest yield, on top of the universal baseline, never below it.
@@ -2494,40 +2500,8 @@ export class Sim {
       }
     }
 
-    for (const delve of DELVE_LIST) {
-      for (let i = 0; i < DELVE_SLOT_COUNT; i++) {
-        const origin = delveOrigin(delve.index, i);
-        this.delveRuns.push({
-          delveId: delve.id,
-          slot: i,
-          partyKey: null,
-          seed: 0,
-          tierId: 'normal',
-          affixes: [],
-          modules: [],
-          moduleIndex: 0,
-          origin: { x: origin.x, z: origin.z },
-          mobIds: [],
-          objectIds: [],
-          objective: { kind: delve.objective, counts: [0], complete: false },
-          completed: false,
-          emptyFor: 0,
-          deathsThisRun: {},
-          objectState: {},
-          raiseDeadChannel: null,
-          restlessPending: [],
-          badAirTimer: 0,
-          blackwaterTimer: 0,
-          companionBarks: [],
-          companionReviveUsed: false,
-          exitPortalOpen: false,
-          bountiful: false,
-          rewardChestId: null,
-          surfaceExitId: null,
-          lockpick: null,
-        });
-      }
-    }
+    // The delve run pool: DELVE_SLOT_COUNT free slots per delve (delves/runs.ts).
+    this.delveRuns.push(...runsMod.createDelveRunPool());
 
     // Procedural rift instance pool (empty until a portal is entered).
     for (let i = 0; i < RIFT_SLOT_COUNT; i++) {
@@ -2910,6 +2884,8 @@ export class Sim {
       companionUpgrades: {},
       delveLoreUnlocked: new Set(),
       delveDaily: { date: '', firstClearXp: new Set(), markClears: 0 },
+      delveDeepest: 0,
+      delveBoons: null,
       townFocus: {},
       heroicDaily: { date: '', marked: new Set() },
       heroicMarks: 0,
@@ -3328,6 +3304,8 @@ export class Sim {
       meta.delveMarks = s.delveMarks ?? 0;
       meta.delveClears = { ...(s.delveClears ?? {}) };
       meta.companionUpgrades = { ...(s.companionUpgrades ?? {}) };
+      const { delveDeepest: deepest, descentJournal: journal } = s;
+      meta.delveDeepest = runsMod.restoreDelveDeepest(this.entities, meta, deepest, journal);
       loadGatheringSettings(meta, s, this.time);
       // Intentional Gathering PR4: absent/undefined stays absent (no goal); a
       // valid saved goal is restored verbatim; a malformed one loads the
@@ -4000,6 +3978,7 @@ export class Sim {
       companionUpgrades: { ...meta.companionUpgrades },
       delveLoreUnlocked: [...meta.delveLoreUnlocked],
       ...savedCharacterCalendar(meta),
+      ...savedDescentProgress(meta),
       mailWelcomed: meta.mailWelcomed,
       guildLetterSent: meta.guildLetterSent,
       // All three written only when non-empty/true (zero-default
@@ -6833,6 +6812,18 @@ export class Sim {
   private applyAura(target: Entity, aura: Aura): void {
     if (target.kind === 'npc' && isRejectedFriendlyNpcAura(aura)) return;
     if (auraGuarded(target, aura)) return;
+    // Wickstorm: the armed cast's DoT keeps the storm multiplier (votive_effects.ts).
+    if (aura.kind === 'dot')
+      votiveStampDot(this.players.get(aura.sourceId)?.delveBoons, aura, this.time);
+    // Descent Votives (Cold Wax, Slipstream, Unbowed) shorten crowd control on
+    // the player; 1 for everyone outside a descent.
+    if (target.kind === 'player' && aura.sourceId !== target.id) {
+      const ccMult = votiveCcDurationMult(this.players.get(target.id)?.delveBoons, aura.kind);
+      if (ccMult !== 1) {
+        aura.remaining *= ccMult;
+        aura.duration *= ccMult;
+      }
+    }
     if (aura.kind === 'slow' && target.auras.some((active) => active.kind === 'slow_immunity')) {
       return;
     }
@@ -7629,11 +7620,13 @@ export class Sim {
   // Recompute a player victim's derived stats after the Devour Magic cascade in
   // mob_swing.ts strips a beneficial aura, so a stripped buff_armor/buff_ap/buff_int
   // actually un-folds. Routed through SimContext (ctx.recalcPlayer) so the extracted
-  // module never reaches into the Sim players map directly.
+  // module never reaches into the Sim players map directly. Reads playerMods so
+  // a descent's Votives (and a Fiesta bout's augments) survive the strip.
   private recalcPlayer(target: Entity): void {
     const meta = this.players.get(target.id);
-    if (meta)
-      recalcPlayerStats(target, meta.cls, meta.equipment, meta.talentMods, meta.equipmentInstance);
+    const mods = meta && this.playerMods(meta);
+    if (meta && mods)
+      recalcPlayerStats(target, meta.cls, meta.equipment, mods, meta.equipmentInstance);
   }
 
   private updateRangedPetAttack(
@@ -9534,7 +9527,8 @@ export class Sim {
   // augments folded in. Every stat/ability/threat recompute reads through this,
   // so augments persist through aura procs, gear swaps, and respawns.
   playerMods(meta: PlayerMeta): TalentModifiers {
-    return meta.fiestaMods ?? meta.talentMods;
+    if (meta.fiestaMods) return meta.fiestaMods;
+    return meta.delveBoons ? delveBoonMods(meta.talentMods, meta.delveBoons) : meta.talentMods;
   }
 
   // -------------------------------------------------------------------------
@@ -10301,6 +10295,17 @@ export class Sim {
     enterRiftImpl(this.ctx, seed, baseLevel, pid, returnPos, portal);
   }
 
+  descentDailyLeaderboard(board: string) {
+    return Promise.resolve(descentDailyPersonalPage(this.primary, board, this.resetDay));
+  }
+  descentEndlessAccept(pid?: number): void {
+    const id = this.ctx.resolve(pid)?.meta.entityId;
+    if (id !== undefined) runsMod.delveEndlessAccept(this.ctx, id);
+  }
+  descentEndlessLeaderboard(board: string) {
+    return Promise.resolve(descentEndlessPersonalPage(this.primary, board));
+  }
+
   leaveRift(pid?: number): void {
     leaveRiftImpl(this.ctx, pid);
   }
@@ -10675,10 +10680,6 @@ export class Sim {
     runsMod.refreshDelveDaily(this.ctx, meta);
   }
 
-  private pickDelveModules(delve: DelveDef, seed: number, tierId: string): string[] {
-    return runsMod.pickDelveModules(delve, seed, tierId);
-  }
-
   private stowPetForDelve(pid: number): void {
     petCommands.stowPetForDelve(this.ctx, pid);
   }
@@ -10695,8 +10696,15 @@ export class Sim {
     runsMod.enterDelve(this.ctx, delveId, tierId, pid);
   }
 
+  enterDelveWithMode(delveId: string, tierId: string, mode: DelveEntryMode, pid?: number): void {
+    runsMod.enterDelve(this.ctx, delveId, tierId, pid, mode);
+  }
+
   leaveDelve(pid?: number): void {
     runsMod.leaveDelve(this.ctx, pid);
+  }
+  saveDescent(pid?: number): void {
+    runsMod.saveDescent(this.ctx, pid);
   }
 
   private claimDelveRun(run: DelveRun, key: string, delveId: string, tierId: string): void {
@@ -10835,16 +10843,12 @@ export class Sim {
     const owner = this.entities.get(pid);
     const template = def ? MOBS[def.mobTemplateId] : null;
     if (!def || !owner || !template || run.companion) return;
-    // Tessa's combat level scales with her purchased rank (rank 1 = 50% of owner
-    // level, up to 100% at rank 3), so Marks investment, not just being present,
-    // is what makes her a peer. Floored at 1 so a low-level owner never yields 0.
-    const rank = this.players.get(pid)?.companionUpgrades[companionId] ?? 1;
-    const levelPct = DELVE_COMPANION_LEVEL_PCT[rank] ?? DELVE_COMPANION_LEVEL_PCT[1];
-    const companionLevel = Math.max(1, Math.round(owner.level * levelPct));
+    // Her owner's level at every rank, and it follows theirs (delves/companion.ts):
+    // what Marks buy is a stronger heal and the rank 3 revive.
     const mob = createMob(
       this.nextId++,
       template,
-      companionLevel,
+      owner.level,
       this.groundPos(owner.pos.x + 1.5, owner.pos.z),
     );
     mob.ownerId = pid;
@@ -10929,6 +10933,23 @@ export class Sim {
   /** The Drowned Litany finale: lock in the chosen rite difficulty (offline). */
   delveRiteChoose(intensity: RiteIntensity, pid?: number): void {
     runsMod.delveRiteChoose(this.ctx, intensity, pid);
+  }
+
+  // The descent's commands (delves/descent.ts).
+  delveVotivePick(votiveId: string, pid?: number): void {
+    descentMod.delveVotivePick(this.ctx, votiveId, pid);
+  }
+
+  delveVotiveReroll(pid?: number): void {
+    descentMod.delveVotiveReroll(this.ctx, pid);
+  }
+
+  delveVotiveBan(votiveId: string, pid?: number): void {
+    descentMod.delveVotiveBan(this.ctx, votiveId, pid);
+  }
+
+  delveShrineChoose(choiceId: string, pid?: number): void {
+    descentMod.delveShrineChoose(this.ctx, choiceId, pid);
   }
 
   /** Read-only projection of the active lockpick attempt for IWorld (offline). */
@@ -11391,6 +11412,18 @@ export class Sim {
 
   get delveDaily(): { date: string; firstClearXp: string[]; markClears: number } {
     return this.delveDailyWire(this.primaryId);
+  }
+
+  get delveDeepest(): number {
+    return this.players.get(this.primaryId)?.delveDeepest ?? 0;
+  }
+  get descentJournal() {
+    return descentJournalWire(this.players.get(this.primaryId), this.resetDay);
+  }
+
+  get delveUnlocks(): DescentUnlockId[] {
+    const meta = this.players.get(this.primaryId);
+    return meta ? descentMod.delveUnlocksForMeta(meta) : [];
   }
 
   // Gathering profession proficiency; crafting/secondary professions still

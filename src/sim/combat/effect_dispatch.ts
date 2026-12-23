@@ -24,6 +24,7 @@ import {
 } from '../content/ignivar_set_bonuses';
 import { ABILITIES, isDelvePos, MOBS } from '../data';
 import { dawnreaverDamageMultiplier } from '../dawnreaver_damage';
+import { votiveConsumableHealMult } from '../delves/votive_effects';
 import { logCascadeCast, recordCascadeInitial } from '../dev/cascade_playtest';
 import { recalcPlayerStats } from '../entity';
 import type { GroundAoE } from '../entity_roster';
@@ -2007,7 +2008,12 @@ export function runEffects(
         });
         // Improved Life Tap (a talent buffPct on the ability): more mana per
         // tap, same health price, the classic shape.
-        const tapMana = Math.round(eff.mana * (1 + (mods.abilities[ability.id]?.buffPct ?? 0)));
+        // Strong Brew (descent Pact) restores more again; 1 everywhere else.
+        const tapMana = Math.round(
+          eff.mana *
+            (1 + (mods.abilities[ability.id]?.buffPct ?? 0)) *
+            votiveConsumableHealMult(ctx, p, ability.id),
+        );
         p.resource = Math.min(p.maxResource, p.resource + tapMana);
         // The sap is a MOMENT: the life-fountain burst sells health becoming power.
         ctx.emit({

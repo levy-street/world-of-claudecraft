@@ -34,7 +34,7 @@ describe('nonPlayerPortraitSubject', () => {
     });
     // the head is handed through by reference: the portrait lane keys on it
     expect((subject as { head: Head }).head).toBe(TAM_HEAD);
-    expect(faceFor).toHaveBeenCalledWith('warden_tam', 'npc');
+    expect(faceFor).toHaveBeenCalledWith('warden_tam', 'npc', undefined);
   });
 
   it('keeps the crest for an NPC with no look', () => {
@@ -65,7 +65,7 @@ describe('nonPlayerPortraitSubject', () => {
     // Sexton Marrow is a living NPC and an undead encounter under one id.
     const faceFor = lookup({ 'npc:sexton_marrow': { visualKey: 'player_priest', head: TAM_HEAD } });
     const asMob = nonPlayerPortraitSubject({ templateId: 'sexton_marrow', kind: 'mob' }, faceFor);
-    expect(faceFor).toHaveBeenLastCalledWith('sexton_marrow', 'mob');
+    expect(faceFor).toHaveBeenLastCalledWith('sexton_marrow', 'mob', undefined);
     expect(asMob).toMatchObject({ kind: 'art', url: '/ui/mobs/sexton_marrow.webp' });
     const asNpc = nonPlayerPortraitSubject({ templateId: 'sexton_marrow', kind: 'npc' }, faceFor);
     expect(asNpc).toMatchObject({ kind: 'face', crestId: 'status_npc' });

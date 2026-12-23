@@ -35,7 +35,8 @@ import {
   mountRearHopCancel,
   stepMountRear,
 } from './mount_rear_core';
-import { type MountVisualSpec, mountBobY } from './mount_visuals';
+import { createMountRoll, type MountRollState, stepMountRoll } from './mount_roll';
+import { advanceMountRoll, type MountVisualSpec, mountBobY } from './mount_visuals';
 import { spinMountWheels, updateRickshawPuller } from './rickshaw_mount';
 import { type ExhaustPhase, RALLYCART_EXHAUST_PORTS } from './vehicle_exhaust_core';
 import {
@@ -61,6 +62,9 @@ const RALLYCART_STOP_EXHAUST_TAIL_SEC = 2.55;
 /** The EntityView slice this pass touches: a caller-owned view record. */
 export interface MountPresentationHost {
   group: THREE.Object3D;
+  /** How far a ROLLING mount has turned (radians), and its orientation (mount_roll.ts). */
+  mountRoll?: number;
+  mountRollState?: MountRollState;
   visual: { root: THREE.Object3D } | null;
   mountVisual: CharacterVisual | null;
   mountLift: number;
@@ -254,6 +258,23 @@ export function updateMountPresentation(
           v.mountLift + bob,
           spec.seatFwd,
         );
+      }
+      // A rolling mount (the Riftbound Boulder) sits one radius up and spins about its
+      // own centre the way and at the rate its travel demands, so it bites, never skates.
+      // Composed after the attitude pass, which rewrites the root every frame.
+      if (spec.rollRadius > 0) {
+        v.mountRoll = advanceMountRoll(v.mountRoll ?? 0, spec, input.rawSpeed * dt);
+        const { position, rotation, scale } = v.group;
+        v.mountRollState ??= createMountRoll(position);
+        stepMountRoll(v.mountRollState, position, rotation.y, spec.rollRadius * scale.y);
+        v.mountVisual.root.position.y += spec.rollRadius;
+        // The attitude pass resets only the pitch; last frame's spin left the other two.
+        const { rotation: tilt, quaternion } = v.mountVisual.root;
+        tilt.set(tilt.x, 0, 0);
+        quaternion.multiply(v.mountRollState.spin);
+      } else {
+        v.mountRoll = 0;
+        v.mountRollState = undefined;
       }
       // A standing jump on a mount that rears: the rear clip and its whinny on the take-off
       // edge, and the hop held to the ground for its length (the sim's jump is untouched).

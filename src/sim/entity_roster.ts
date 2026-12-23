@@ -31,7 +31,9 @@ import { tickSpiritBombResidual } from './combat/priest/spirit_bomb_residual';
 import { tickRingOfFrost } from './combat/ring_of_frost';
 import { tickTemporalHourglassGround } from './combat/temporal_hourglass';
 import { DELVES, DUNGEON_X_THRESHOLD, dungeonAt, getActiveWorldContent, zoneAt } from './data';
+import { delveRespawnPct, spendDelveCandle } from './delves/descent';
 import { clearDrownedLitanyBellsAndMarks } from './delves/drowned_litany_boss';
+import { onVotiveRespawn, votiveRespawnInPlace } from './delves/votive_effects';
 import { recalcPlayerStats } from './entity';
 import { guardAndReportPose, isPosFinite } from './finite_pose_guard';
 import { dungeonDoorPos } from './moved_objects';
@@ -385,9 +387,10 @@ export function releaseSpiritInDelve(ctx: SimContext, pid: number): boolean {
   if (!r?.e.dead) return false;
   const run = ctx.delveRunForPlayer(pid);
   if (!run) return false;
-  const deaths = (run.deathsThisRun[pid] ?? 0) + 1;
-  run.deathsThisRun[pid] = deaths;
-  if (deaths >= 2) {
+  run.deathsThisRun[pid] = (run.deathsThisRun[pid] ?? 0) + 1;
+  // The descent's Candles (delves/descent.ts): a death with a Candle left
+  // respawns at the floor entry; a death with none ends the run for the party.
+  if (!spendDelveCandle(ctx, run, pid)) {
     r.e.dead = false;
     // Hand back the pet this death took before the eject, which then carries it
     // out to the door beside its owner (delves/delve_pet.ts bringPetToOwner).
@@ -397,9 +400,12 @@ export function releaseSpiritInDelve(ctx: SimContext, pid: number): boolean {
   }
   const p = r.e;
   p.dead = false;
-  const entry = ctx.delveModuleEntry(run);
-  p.pos = entry;
-  p.prevPos = { ...entry };
+  // Phoenix Rise (descent Votive): rise where you fell instead of at the entry.
+  if (!votiveRespawnInPlace(r.meta.delveBoons)) {
+    const entry = ctx.delveModuleEntry(run);
+    p.pos = entry;
+    p.prevPos = { ...entry };
+  }
   rebucketEntity(ctx, p);
   // The Drowned Litany finale: in-flight Tolling Bells and Blackwater Mark
   // puddles must not outlive the death, or the respawned player can be hit
@@ -420,11 +426,19 @@ export function releaseSpiritInDelve(ctx: SimContext, pid: number): boolean {
   // aurasSurvivingDeath for the full list; every other aura clears on respawn.
   p.auras = aurasSurvivingDeath(p.auras);
   p.ccDr.clear();
-  recalcPlayerStats(p, r.meta.cls, r.meta.equipment, r.meta.talentMods, r.meta.equipmentInstance);
-  p.hp = Math.max(1, Math.round(p.maxHp * 0.5));
+  // playerMods, not raw talentMods: the run's Votives and Omen survive a death.
+  recalcPlayerStats(
+    p,
+    r.meta.cls,
+    r.meta.equipment,
+    ctx.playerMods(r.meta),
+    r.meta.equipmentInstance,
+  );
+  const respawnPct = delveRespawnPct(r.meta);
+  p.hp = Math.max(1, Math.round(p.maxHp * respawnPct));
   p.resource =
     p.resourceType === 'mana'
-      ? Math.round(p.maxResource * 0.5)
+      ? Math.round(p.maxResource * respawnPct)
       : p.resourceType === 'energy' || p.resourceType === 'focus'
         ? 100
         : 0;
@@ -448,6 +462,7 @@ export function releaseSpiritInDelve(ctx: SimContext, pid: number): boolean {
   // pet the death took comes back beside its owner: hunter and warlock pets fight in
   // delves (delves/delve_pet.ts). A no-op when the death took no pet.
   restorePetOnOwnerRevive(ctx, p);
+  onVotiveRespawn(ctx, p, r.meta.delveBoons);
   ctx.emit({ type: 'respawn', pid });
   return true;
 }

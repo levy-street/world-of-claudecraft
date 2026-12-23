@@ -10,9 +10,12 @@
 // methods on the facade by cast (mob_rally / mob_ward_allies / mob_mend_ally /
 // mob_desperate_heal / mob_warcry / delves / sloomtooth_drowned /
 // summon_threat_seed), the resetNythraxisEncounter precedent.
+
 import { isLockedOut, isSilenced } from '../combat/cc';
+import { RIFT_BOSS_IDS } from '../content/rift/mobs';
 import { isRiftPos, MOBS } from '../data';
 import { onBossAddsSummonedForDeeds } from '../deeds';
+import { descentEnemyLevel, isDescentRun, stageDescentMob } from '../delves/descent_mob';
 import { findDelveObject } from '../delves/runs';
 import { createMob } from '../entity';
 import {
@@ -53,17 +56,19 @@ export function updateBossMechanics(ctx: SimContext, mob: Entity): void {
   // Inert for every non-rift mob (no riftMechanicLimit on the entity).
   if (tmpl.summonAdds && !riftMechanicSuppressed(mob, 'summonAdds')) {
     const thresholds = tmpl.summonAdds.atHpPct;
+    const run = ctx.delveRunForMob(mob.id);
+    const alone = !!run && isDescentRun(run) && mob.level < (tmpl.summonAdds.single ?? 0);
+    const addCount = alone ? 1 : tmpl.summonAdds.count;
     while (mob.firedSummons < thresholds.length && hpFrac <= thresholds[mob.firedSummons]) {
       mob.firedSummons++;
       if (tmpl.yells?.summon) emitMobYell(ctx, mob, tmpl.yells.summon, tmpl.battleYells?.range);
-      const run = ctx.delveRunForMob(mob.id);
       if (
         run &&
         findDelveObject(ctx, run, 'cracked_grave') &&
-        ctx.startDelveRaiseDeadChannel(run, mob, tmpl.summonAdds.mobId, tmpl.summonAdds.count)
+        ctx.startDelveRaiseDeadChannel(run, mob, tmpl.summonAdds.mobId, addCount)
       )
         continue;
-      spawnBossAdds(ctx, mob, tmpl.summonAdds.mobId, tmpl.summonAdds.count);
+      spawnBossAdds(ctx, mob, tmpl.summonAdds.mobId, addCount);
     }
   }
   // Delve bosses enrage on Heroic only (PRD delves.md §7.4: "Heroic: optional
@@ -354,6 +359,8 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
   });
   // adds spawned inside a claimed instance despawn with it
   const delveRun = ctx.delveRunForMob(boss.id);
+  // A rift boss on a descent boss floor fights alone: no add waves.
+  if (delveRun && isDescentRun(delveRun) && RIFT_BOSS_IDS.includes(boss.templateId)) return;
   const inst = ctx.instances.find((i) => {
     if (i.partyKey === null) return false;
     const o = ctx.instanceOriginOf(i);
@@ -403,6 +410,10 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
       summonedAdd: true,
     });
     let level = mobLevelForDungeonDifficulty(inst?.dungeonId ?? '', difficulty, rolledLevel);
+    // A descent lifted to the player's level lifts its boss's adds with it; a
+    // descent run holds them at the opener's level (descent_mob.ts).
+    if (delveRun && isDescentRun(delveRun)) level = descentEnemyLevel(delveRun);
+    else if (delveRun?.levelLift) level = Math.min(60, level + delveRun.levelLift);
     if (riftInst && riftTuning) {
       level = boss.level;
       // The add wave lands on top of the boss's own output, so BOTH its
@@ -416,6 +427,9 @@ export function spawnBossAdds(ctx: SimContext, boss: Entity, mobId: string, coun
     if (riftTuning) {
       add.mechanicDamageMult = riftTuning.addDamageMultiplier;
       add.mechanicHealMult = riftTuning.healthMultiplier;
+    }
+    if (delveRun && isDescentRun(delveRun)) {
+      stageDescentMob(add, delveRun, delveRun.floors[delveRun.floorIndex] ?? null);
     }
     // The add is anchored where it ERUPTED (createMob already set spawnPos to the
     // spawn point beside the boss): a boss kited far from HIS original spawn must

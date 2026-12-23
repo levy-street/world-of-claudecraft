@@ -948,7 +948,7 @@ describe('nameplate canvas surface', () => {
     expect(title?.[3]).toBe(heraldry.titleBaseline);
     expect(heraldry.titleCenterX).toBe(320);
     expect(heraldry.titleBaseline).toBeGreaterThan(heraldry.plaque.y + heraldry.plaque.h);
-    expect(heraldry.titleBaseline - (heraldry.plaque.y + heraldry.plaque.h)).toBe(8);
+    expect(heraldry.titleBaseline - (heraldry.plaque.y + heraldry.plaque.h)).toBe(12);
 
     // Title width is deliberately absent from the heraldry input: even a title
     // much wider than the name cannot widen the name-owned plaque.

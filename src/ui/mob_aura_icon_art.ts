@@ -79,6 +79,7 @@ const MOB_AURA_ICON_IDENTITIES: ReadonlyMap<string, string> = new Map([
   ['stoneskin_old_marrowshell', 'mob_stoneskin'],
   ['stoneskin_rift_boss_arcane', 'mob_stoneskin'],
   ['stoneskin_rift_boss_frost', 'mob_stoneskin'],
+  ['stoneskin_litany_silt_colossus', 'mob_stoneskin'],
   ['stoneskin_sump_troll_devourer', 'mob_stoneskin'],
   ['stoneskin_thunzharr_waking_peak', 'mob_stoneskin'],
   ['stormcrag_elemental_chill', 'mob_chill_on_hit'],

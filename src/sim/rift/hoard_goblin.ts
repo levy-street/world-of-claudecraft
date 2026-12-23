@@ -294,7 +294,7 @@ function nearestDistance(players: readonly Entity[], x: number, z: number): numb
 /** The run point whose closest living player is furthest away. The current
  *  goal is kept unless another point beats it by a clear margin, so the goblin
  *  does not dither between two near-equal corners. */
-function furthestPoint(
+export function furthestPoint(
   points: ReadonlyArray<{ x: number; z: number }>,
   origin: { x: number; z: number },
   players: readonly Entity[],

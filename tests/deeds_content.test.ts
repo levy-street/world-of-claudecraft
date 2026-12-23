@@ -153,8 +153,14 @@ describe('audited launch totals (literals: update deliberately with the catalog)
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, 3810.
     // + Lantern Hall (the Highwatch guild): three contract milestones (5, 10, 25) and the
     // quartermaster's three zero-Renown title feats: 352, 3850.
-    expect(DEED_ORDER.length).toBe(369);
-    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4010);
+    // + the roguelike descent's eight delve deeds (four elite kills, Resonance and the
+    // Omen finish at 10, the Heroic no-Candle finish and the full unlock ladder at 25:
+    // +110): 377, 4120.
+    // + the Endless floor 100 deed (dlv_endless_hundred, 50): 378, 4170.
+    // + the Endless floor 25, 50, 75 and 250 deeds (5, 10, 25, 50) and the secret
+    // Riftbound Boulder deed (hid_riftbound_boulder, 0): 383, 4260.
+    expect(DEED_ORDER.length).toBe(383);
+    expect(ALL.reduce((sum, d) => sum + d.renown, 0)).toBe(4260);
   });
 
   it('ships the audited per-category counts', () => {
@@ -189,7 +195,9 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       // +1 Morthen's Every Candle Lit.
       // +3 Lantern Hall's contract milestones.
       dungeon: 63,
-      delve: 13,
+      // +8 the roguelike descent (four elites, Resonance, the Omen finish, the
+      // Heroic no-Candle finish, the unlock ladder), +1 the Endless floor 100 deed.
+      delve: 26,
       // +4 farming first-harvest chronicles (chr_*_first_harvest).
       chronicle: 53,
       // +4 Reliquary Curator rank bridges and +5 Phase 18 completion ladder
@@ -208,7 +216,7 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       exploration: 23,
       // +3 Lantern Hall's quartermaster titles (bought for Lantern Seals).
       feat: 16,
-      hidden: 10,
+      hidden: 11,
     });
   });
 
@@ -493,6 +501,21 @@ describe('audited launch totals (literals: update deliberately with the catalog)
       'feat_gourdlight_errands',
       'feat_gourdlight_frights',
       'feat_gourdlight_eve_complete',
+      // The roguelike descent's eight delve deeds, appended last.
+      'dlv_elite_castellan',
+      'dlv_elite_hierophant',
+      'dlv_elite_colossus',
+      'dlv_elite_precentor',
+      'dlv_resonance',
+      'dlv_omen_finish',
+      'dlv_heroic_unscathed',
+      'dlv_descent_ladder',
+      'dlv_endless_25',
+      'dlv_endless_50',
+      'dlv_endless_75',
+      'dlv_endless_hundred',
+      'dlv_endless_250',
+      'hid_riftbound_boulder',
     ]);
     expect(DEEDS.dgn_wildheart_basin.renown).toBe(10);
     expect(DEEDS.dgn_wildheart_basin_heroic.renown).toBe(10);
@@ -1138,7 +1161,11 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   // Release merge: retain the release catalogue first and append integration's
   // 33 deeds. Stripping them reproduces the release's frozen digest below.
   // Main's frozen catalog is preserved as the prefix; Halloween appends ten feats.
-  const FROZEN_CATALOG_SHA256 = '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
+  // Re-baselined for the roguelike descent's eight appended delve deeds
+  // (docs/prd/delves-roguelike.md), re-minted THE AUDITABLE WAY: the 6209fd36...
+  // literal rotated down into PRE_APPEND_CATALOG_SHA256 and the proof below
+  // reproduces it exactly. No shipped trigger or renown value was touched.
+  const FROZEN_CATALOG_SHA256 = '4e0e8faee94e9a4d5b753fe52d0e501717340993191e2ab60c9547900f80b327';
 
   it('every shipped deed keeps its trigger and renown unchanged', () => {
     const canonical = JSON.stringify(
@@ -1219,19 +1246,27 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
   //
   // The hard Wisp Maze deed now appends after the World PvP title ladder.
   // Stripping it reproduces the previous 325-deed mint.
+  //
+  // The roguelike descent appends eight delve deeds after feat_gourdlight_eve_complete;
+  // the previous mint is the Halloween merge's 6209fd36... literal (rotated down here),
+  // and stripping the eight must reproduce it exactly.
   const PRE_APPEND_CATALOG_SHA256 =
-    'f0b1e522f87715f2ffbf812095ea6fb172aa9116d57c706a9fe65f945b1b482d';
+    '6209fd36c03fe4f3d6c8a4ba2966d04b4ba0ba2c21128b82db589c50e24697b2';
   const APPENDED_SINCE: readonly string[] = [
-    'feat_gourdlight_guise',
-    'feat_old_thatchgrin',
-    'feat_title_gourdlit',
-    'feat_title_trickster',
-    'feat_title_hollow_grinned',
-    'feat_pumpkin_hunter',
-    'feat_gourdlight_doorsteps',
-    'feat_gourdlight_errands',
-    'feat_gourdlight_frights',
-    'feat_gourdlight_eve_complete',
+    'dlv_elite_castellan',
+    'dlv_elite_hierophant',
+    'dlv_elite_colossus',
+    'dlv_elite_precentor',
+    'dlv_resonance',
+    'dlv_omen_finish',
+    'dlv_heroic_unscathed',
+    'dlv_descent_ladder',
+    'dlv_endless_25',
+    'dlv_endless_50',
+    'dlv_endless_75',
+    'dlv_endless_hundred',
+    'dlv_endless_250',
+    'hid_riftbound_boulder',
   ];
 
   it('the catalog minus the ids appended since the previous mint reproduces the previous digest', () => {
@@ -1243,8 +1278,8 @@ describe('frozen trigger + renown catalog (design rule 9: never retro-edit a tri
     // the ferry round trip. Pin the two predecessors too: an append into a known seat,
     // never a scattered insert or a retro-edit (the digest below proves it).
     expect(DEED_ORDER.slice(-2 - APPENDED_SINCE.length)).toEqual([
-      'feat_guild_hallsworn',
-      'feat_guild_of_lantern_hall',
+      'feat_gourdlight_frights',
+      'feat_gourdlight_eve_complete',
       ...APPENDED_SINCE,
     ]);
     const priorRows = DEED_ORDER.filter((id) => !appended.has(id)).map((id) => {
@@ -1474,13 +1509,18 @@ describe('table shape', () => {
     // Clue Scroll casket pair, then the release's ferry round trip, then the
     // Mirefen world-boss branch's three combat deeds, then (v0.45.0 integration) the
     // five-dungeon rework's 24, Morthen's Every Candle Lit, then Lantern Hall's six, the
-    // quartermaster's third title last.
-    expect(DEED_ORDER[DEED_ORDER.length - 51]).toBe('exp_harbor_to_harbor');
-    expect(DEED_ORDER[DEED_ORDER.length - 42]).toBe('cmb_balgath_ten');
-    expect(DEED_ORDER[DEED_ORDER.length - 41]).toBe('cmb_point_taken');
-    expect(DEED_ORDER[DEED_ORDER.length - 17]).toBe('dgn_morthen_candlelight');
-    expect(DEED_ORDER[DEED_ORDER.length - 11]).toBe('feat_guild_of_lantern_hall');
-    expect(DEED_ORDER.at(-1)).toBe('feat_gourdlight_eve_complete');
+    // quartermaster's third title, Gourdlight Eve's ten feats.
+    expect(DEED_ORDER[DEED_ORDER.length - 65]).toBe('exp_harbor_to_harbor');
+    expect(DEED_ORDER[DEED_ORDER.length - 56]).toBe('cmb_balgath_ten');
+    expect(DEED_ORDER[DEED_ORDER.length - 55]).toBe('cmb_point_taken');
+    expect(DEED_ORDER[DEED_ORDER.length - 31]).toBe('dgn_morthen_candlelight');
+    expect(DEED_ORDER[DEED_ORDER.length - 25]).toBe('feat_guild_of_lantern_hall');
+    expect(DEED_ORDER[DEED_ORDER.length - 15]).toBe('feat_gourdlight_eve_complete');
+    // The roguelike descent's eight delve deeds then append, then the Endless
+    // milestones (floors 25, 50, 75, 100, 250) and the secret Riftbound Boulder deed.
+    expect(DEED_ORDER.at(-7)).toBe('dlv_descent_ladder');
+    expect(DEED_ORDER.at(-3)).toBe('dlv_endless_hundred');
+    expect(DEED_ORDER.at(-1)).toBe('hid_riftbound_boulder');
   });
 
   it('every entry key matches its id and its prefix matches its category', () => {

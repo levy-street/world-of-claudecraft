@@ -13,6 +13,7 @@ import {
   mountDef,
   TRAINING_MOUNT_KEY,
 } from './content/mounts';
+import { RIFTBOUND_BOULDER_FORMS, RIFTBOUND_BOULDER_KEY } from './content/riftbound_boulder_forms';
 import { ITEMS } from './data';
 import { recalcPlayerStats } from './entity';
 import { onShipDeck } from './ship_deck_presence';
@@ -305,6 +306,7 @@ export function summonMountItem(ctx: SimContext, pid: number, key: string): bool
   // is nothing to summon, only a model to change.
   if (e.mountKey) {
     e.mountKey = def.key;
+    rollMountForm(ctx, e);
     e.mountCastRemaining = 0;
     e.mountCastKey = '';
     stopArmedSwing(e);
@@ -372,6 +374,13 @@ export function toggleMount(ctx: SimContext, pid: number): boolean {
   return true;
 }
 
+/** The Riftbound Boulder takes one of its forms at random, equal odds, on every
+ *  summon. Only the Boulder draws, so every other mount leaves the rng untouched. */
+function rollMountForm(ctx: SimContext, e: Entity): void {
+  if ((e.mountSkinId ?? e.mountKey) !== RIFTBOUND_BOULDER_KEY) return;
+  e.mountForm = ctx.rng.int(0, RIFTBOUND_BOULDER_FORMS.length - 1);
+}
+
 /** Advance the summon channel and revoke unavailable collectible appearances.
  * Water dismounts instantly; combat/water cancel a summon. Riding access and
  * speed remain trained character state when a collectible item disappears. */
@@ -434,6 +443,7 @@ export function updateMountTransition(ctx: SimContext, e: Entity, swimming: bool
           setMountSkin(ctx, e.id, null);
         }
         e.mountKey = e.mountSkinId ? target : DEFAULT_MOUNT;
+        rollMountForm(ctx, e);
         stopArmedSwing(e);
       }
       // A summon whose reins vanished mid-channel leaves the player unmounted.

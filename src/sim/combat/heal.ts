@@ -25,6 +25,7 @@
 // `src/sim`-pure: no DOM/Three/render/ui/game/net imports, no Math.random/Date.now
 // (enforced by tests/architecture.test.ts).
 
+import { onVotiveHeal, votiveConsumableHealMult } from '../delves/votive_effects';
 import { recordQueueHealing } from '../instances/queue_participation';
 import { questGateBlocksAggro } from '../mob/quest_gated_aggro';
 import { worldPvpOnPlayerAided } from '../pvp';
@@ -139,7 +140,8 @@ export function applyHeal(
           paladinHealingDoneMultiplier(source) *
           sporemenderHealingDoneMult(source) *
           hexOutputMult(ctx, source) *
-          healingTakenMult(ctx, target),
+          healingTakenMult(ctx, target) *
+          votiveConsumableHealMult(ctx, target, abilityId),
       );
   const beforeAbsorb = healed;
   healed = consumeHealAbsorb(ctx, target, healed);
@@ -159,6 +161,8 @@ export function applyHeal(
   }
   if (!alreadyResolved)
     onTrinketHeal(ctx, source, target, healed, overheal, ability, canTriggerWeaponProcs);
+  // Descent Votives: Overflow banks self overhealing, Radiant Overflow strikes back.
+  if (!alreadyResolved) onVotiveHeal(ctx, source, target, healed, overheal);
   ctx.emit({
     type: 'heal2',
     sourceId: source.id,

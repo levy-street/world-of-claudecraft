@@ -380,6 +380,7 @@ export type {
   DelveDailyInfo,
   DelveRunInfo,
   DelveShopOfferView,
+  DescentJournalInfo,
   LockpickView,
 } from './world_api/delves';
 export type {
@@ -403,7 +404,14 @@ export type {
   DungeonFinderQueueView,
   ExpeditionSettings,
 } from './world_api/dungeon_finder';
-export type { RaidLockout, RiftFloorView } from './world_api/dungeons';
+export type {
+  DescentDailyBoardPage,
+  DescentDailyEntry,
+  DescentEndlessBoardPage,
+  DescentEndlessEntry,
+  RaidLockout,
+  RiftFloorView,
+} from './world_api/dungeons';
 export type {
   FarmPatchDef,
   FarmPlantKnobs,
@@ -700,6 +708,10 @@ export const COMMAND_NAMES = [
   'lance_release',
   'collect_delve_chest_loot',
   'delve_rite_choose',
+  'delve_votive_pick',
+  'delve_votive_reroll',
+  'delve_votive_ban',
+  'delve_shrine_choose',
   'telemetry',
   'equip_bag',
   'unequip_bag',
@@ -1009,6 +1021,9 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // Yes to Endless after a descent's last floor (IWorldDungeons.descentEndlessAccept;
+  // src/sim/endless_descent.ts). Appended at the END, like every wire token.
+  'endless_accept',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1302,6 +1317,7 @@ export const COMMAND_FACETS = {
   // (no send, untagged). enter_crypt/leave_crypt are legacy dispatch-only aliases
   // (untagged; on the DISPATCH_ONLY_COMMANDS allowlist), NOT IWorldDungeons.
   enter_dungeon: 'IWorldDungeons',
+  endless_accept: 'IWorldDungeons',
   leave_dungeon: 'IWorldDungeons',
   set_dungeon_difficulty: 'IWorldDungeons',
   heroic_buy: 'IWorldDungeons',
@@ -1321,6 +1337,10 @@ export const COMMAND_FACETS = {
   lockpick_abort: 'IWorldDelves',
   collect_delve_chest_loot: 'IWorldDelves',
   delve_rite_choose: 'IWorldDelves',
+  delve_votive_pick: 'IWorldDelves',
+  delve_votive_reroll: 'IWorldDelves',
+  delve_votive_ban: 'IWorldDelves',
+  delve_shrine_choose: 'IWorldDelves',
   // IWorldBank: the per-character deposit box (snake_case wire strings, by design).
   // bankInfo is a proximity-gated snapshot read (no send, untagged).
   courier_dispatch: 'IWorldBank',

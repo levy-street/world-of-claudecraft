@@ -291,6 +291,7 @@ export const RELIQUARY_HORIZON_MOUNTS = [
   'aether_hover_cycle',
   'thunderstrut_gobbler',
   'drakemaw_raptor',
+  'riftbound_boulder',
   'avian_strider',
   'lantern_hall_destrier',
   'lanternback_troll',
@@ -371,6 +372,8 @@ const MOUNT_SOURCES: Readonly<
   ],
   aether_hover_cycle: fromRift('S'),
   thunderstrut_gobbler: fromRift('S'),
+  // riftbound_boulder names no source: its one door is a secret deed (Endless floor
+  // 250), and a hint would give the secret away. Pended in tests/reliquary_content.
   drakemaw_raptor: fromBoss('balgath_cyclops'),
   // Hester sells it for five Emberwoven Sheaves (one per daily Old Thatchgrin kill), and
   // since round 10 Old Thatchgrin himself rarely drops it on a daily looted kill.

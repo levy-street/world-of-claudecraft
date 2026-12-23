@@ -15,6 +15,7 @@ import { TAVERN_PATRONS } from '../sim/content/mirefen_tavern_patrons';
 import { activeSeats } from '../sim/seat_registry';
 import type { Entity } from '../sim/types';
 import type { AnimState } from './characters/anim_state';
+import { mountRiderTreads } from './mount_visuals';
 import {
   createSeatViewState,
   heldSeatForDraw,
@@ -124,5 +125,9 @@ export function applySeatAnim(
     return;
   }
   st.seat = null;
-  st.sitting = e.kind === 'player' && (isSeated(e) || riderMounted);
+  // The Riftbound Boulder has no saddle: its rider stands on the crown and treads it
+  // against its travel: backpedalling as it rolls forward, walking on as it rolls back.
+  const treading = riderMounted && !isSeated(e) && mountRiderTreads(e.mountKey);
+  st.sitting = e.kind === 'player' && (isSeated(e) || (riderMounted && !treading));
+  if (treading) st.backwards = !st.backwards;
 }

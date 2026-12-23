@@ -102,23 +102,31 @@ describe('deed_i18n English resolution', () => {
     // cmb_balgath_ten, cmb_point_taken), each a name and a desc, no title.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346.
     // 352 with Lantern Hall's six (three contract milestones, three bought titles).
-    expect(manifest.filter((row) => row.field === 'name').length).toBe(369);
+    // 377 with the roguelike descent's eight delve deeds (a name and a desc each).
+    // 378 with the Endless floor 100 deed. 383 with the floor 25, 50, 75 and 250 deeds
+    // and the secret Riftbound Boulder deed.
+    expect(manifest.filter((row) => row.field === 'name').length).toBe(383);
     // 289 descs at the release/v0.43.0 merge: plus the eight world-quest deeds.
     // 296 with the seven faction standing deeds. 298 with the two Clue Scroll
     // casket deeds. 300 with the Coinsack deed, 303 with the Mirefen three.
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 327.
-    // 333 with Lantern Hall's six.
-    expect(manifest.filter((row) => row.field === 'desc').length).toBe(350);
+    // 333 with Lantern Hall's six. 358 with the descent's eight. 359 with Riftbound.
+    // 364 with the floor 25, 50, 75 and 250 deeds and the secret Riftbound Boulder deed.
+    expect(manifest.filter((row) => row.field === 'desc').length).toBe(364);
     // 668 rows: 318 names + 299 descs + 51 titles (the three faction Champion
     // titles Riftwarden, Dawnkeeper and Forgemaster join the 47, then the
     // Clue Scroll Treasure Hunter title); 670 with the Coinsack deed's name and desc;
     // 676 with the Mirefen three.
     // 740 with Lantern Hall's six names, six descs and three titles.
-    expect(manifest.length).toBe(785);
+    // 801 with the descent's eight deeds (a name and a desc each, no titles).
+    // 803 with Riftbound; 817 with the four Endless milestones (a name, a desc and a
+    // title each) and the secret Riftbound Boulder deed (a name and a desc).
+    expect(manifest.length).toBe(817);
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 725 rows, 52 titles
     // (the Drowned Temple lore guide's Witness of the Choir).
     // 55 with Lantern Hall's three (Writ-Runner, Hallsworn, of Lantern Hall).
-    expect(manifest.filter((row) => row.field === 'title').length).toBe(66);
+    // 70 with the Endless titles Deepdelver, the Unfathomed, Abyssbound and the Infinite.
+    expect(manifest.filter((row) => row.field === 'title').length).toBe(70);
     expect(manifest.filter((row) => row.id === 'cmb_balgath')).toEqual([
       { id: 'cmb_balgath', field: 'name', source: 'Foreman No More' },
       {

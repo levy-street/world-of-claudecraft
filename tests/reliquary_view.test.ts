@@ -268,15 +268,16 @@ describe('curatorBorderReward', () => {
 });
 
 describe('RELIQUARY_NAV', () => {
-  it('is overview plus the three catalog shelves in fixed order', () => {
-    expect(RELIQUARY_NAV).toEqual(['overview', 'conquerors', 'professions', 'horizons']);
+  it('is overview, the three catalog shelves in fixed order, then the Descent tab', () => {
+    expect(RELIQUARY_NAV).toEqual(['overview', 'conquerors', 'professions', 'horizons', 'descent']);
   });
 
-  it('isReliquaryNavId accepts only the four ids', () => {
+  it('isReliquaryNavId accepts only the five ids', () => {
     expect(isReliquaryNavId('overview')).toBe(true);
     expect(isReliquaryNavId('conquerors')).toBe(true);
     expect(isReliquaryNavId('professions')).toBe(true);
     expect(isReliquaryNavId('horizons')).toBe(true);
+    expect(isReliquaryNavId('descent')).toBe(true);
     expect(isReliquaryNavId('not_a_shelf')).toBe(false);
     expect(isReliquaryNavId('')).toBe(false);
     expect(isReliquaryNavId('Overview')).toBe(false);
@@ -308,6 +309,8 @@ describe('buildReliquaryView empty state', () => {
       { id: 'conquerors', owned: 0, total: 9 },
       { id: 'professions', owned: 0, total: 1 },
       { id: 'horizons', owned: 0, total: 1 },
+      // Never a relic: the painter fills in the Pacts found.
+      { id: 'descent', owned: 0, total: 0 },
     ]);
   });
 
@@ -320,6 +323,8 @@ describe('buildReliquaryView empty state', () => {
       { id: 'conquerors', owned: 2, total: 9 },
       { id: 'professions', owned: 0, total: 1 },
       { id: 'horizons', owned: 0, total: 1 },
+      // Never a relic: the painter fills in the Pacts found.
+      { id: 'descent', owned: 0, total: 0 },
     ]);
   });
 });
@@ -555,7 +560,7 @@ describe('Overview shelf cards', () => {
     // RELIQUARY_SHELF_ORDER alone would be a constant self-comparison (the
     // production code maps over the same array), but the rail order is an
     // independent surface.
-    expect([...RELIQUARY_SHELF_ORDER]).toEqual(RELIQUARY_NAV.slice(1));
+    expect([...RELIQUARY_SHELF_ORDER]).toEqual(RELIQUARY_NAV.slice(1, -1));
     // Never the virtual Overview nav id: a card per SHELF, and Overview is not
     // a shelf.
     expect(model.shelfCards.map((c) => c.shelf)).not.toContain('overview');

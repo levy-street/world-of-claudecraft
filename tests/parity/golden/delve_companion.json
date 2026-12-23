@@ -175,9 +175,9 @@
     {
       "tick": 5,
       "time": 0.25,
-      "nextId": 1021,
-      "state": "a4ea1f27",
-      "events": "58280056",
+      "nextId": 1025,
+      "state": "73ce7a1a",
+      "events": "9c0873bc",
       "rng": {
         "draws": 5,
         "digest": "59be7c21"
@@ -186,8 +186,8 @@
     {
       "tick": 10,
       "time": 0.5,
-      "nextId": 1021,
-      "state": "db996982",
+      "nextId": 1025,
+      "state": "2798a0fb",
       "events": "741638a5",
       "rng": {
         "draws": 5,
@@ -197,8 +197,8 @@
     {
       "tick": 15,
       "time": 0.75,
-      "nextId": 1021,
-      "state": "d9313da3",
+      "nextId": 1025,
+      "state": "3668bbea",
       "events": "741638a5",
       "rng": {
         "draws": 5,
@@ -208,8 +208,8 @@
     {
       "tick": 20,
       "time": 1,
-      "nextId": 1021,
-      "state": "03a6294e",
+      "nextId": 1025,
+      "state": "7af29273",
       "events": "def3f5b8",
       "rng": {
         "draws": 5,
@@ -219,8 +219,8 @@
     {
       "tick": 25,
       "time": 1.25,
-      "nextId": 1021,
-      "state": "de2fc91f",
+      "nextId": 1025,
+      "state": "0c180946",
       "events": "741638a5",
       "rng": {
         "draws": 5,
@@ -230,9 +230,9 @@
     {
       "tick": 30,
       "time": 1.5,
-      "nextId": 1021,
-      "state": "2726f5bb",
-      "events": "c84c632a",
+      "nextId": 1025,
+      "state": "4ed5ae6e",
+      "events": "a17ebef4",
       "rng": {
         "draws": 8,
         "digest": "6d2e6d5a"
@@ -241,8 +241,8 @@
     {
       "tick": 35,
       "time": 1.75,
-      "nextId": 1021,
-      "state": "884be74a",
+      "nextId": 1025,
+      "state": "3688fb5b",
       "events": "741638a5",
       "rng": {
         "draws": 8,
@@ -252,8 +252,8 @@
     {
       "tick": 40,
       "time": 2,
-      "nextId": 1021,
-      "state": "149b4b1b",
+      "nextId": 1025,
+      "state": "0c1064ba",
       "events": "741638a5",
       "rng": {
         "draws": 8,
@@ -263,8 +263,8 @@
     {
       "tick": 40,
       "time": 2,
-      "nextId": 1021,
-      "state": "149b4b1b",
+      "nextId": 1025,
+      "state": "0c1064ba",
       "events": "741638a5",
       "rng": {
         "draws": 8,
@@ -424,7 +424,7 @@
             "sta": 35,
             "str": 35
           },
-          "targetId": 1017,
+          "targetId": 1021,
           "templateId": "warrior",
           "weapon": {
             "max": 5,
@@ -442,7 +442,7 @@
           "facing": -1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1016,
+          "id": 1020,
           "inCombat": true,
           "kind": "mob",
           "level": 5,
@@ -475,7 +475,7 @@
           }
         },
         {
-          "aggroTargetId": 1016,
+          "aggroTargetId": 1020,
           "aiState": "attack",
           "autoAttack": true,
           "combatTimer": 0.55,
@@ -487,7 +487,7 @@
           "fiveSecondRule": 99,
           "hostile": true,
           "hp": 39983,
-          "id": 1017,
+          "id": 1021,
           "inCombat": true,
           "kind": "mob",
           "leashAnchor": {
@@ -519,7 +519,7 @@
           "templateId": "deacon_varric",
           "threat": [
             [
-              1016,
+              1020,
               18
             ]
           ],
@@ -534,9 +534,9 @@
     {
       "tick": 41,
       "time": 2.05,
-      "nextId": 1021,
-      "state": "459d7191",
-      "events": "c8660d6a",
+      "nextId": 1025,
+      "state": "7664e9f0",
+      "events": "b5943a8d",
       "rng": {
         "draws": 16,
         "digest": "d89e0835"
@@ -696,7 +696,7 @@
             "sta": 35,
             "str": 35
           },
-          "targetId": 1017,
+          "targetId": 1021,
           "templateId": "warrior",
           "weapon": {
             "max": 5,
@@ -714,7 +714,7 @@
           "facing": -1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1016,
+          "id": 1020,
           "inCombat": true,
           "kind": "mob",
           "level": 5,
@@ -747,7 +747,7 @@
           }
         },
         {
-          "aggroTargetId": 1016,
+          "aggroTargetId": 1020,
           "aiState": "attack",
           "autoAttack": true,
           "combatTimer": 0.6,
@@ -759,7 +759,7 @@
           "fiveSecondRule": 99,
           "hostile": true,
           "hp": 39983,
-          "id": 1017,
+          "id": 1021,
           "inCombat": true,
           "kind": "mob",
           "leashAnchor": {
@@ -791,7 +791,7 @@
           "templateId": "deacon_varric",
           "threat": [
             [
-              1016,
+              1020,
               18
             ]
           ],
@@ -806,8 +806,8 @@
     {
       "tick": 45,
       "time": 2.25,
-      "nextId": 1021,
-      "state": "bd33008b",
+      "nextId": 1025,
+      "state": "92424af8",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -817,8 +817,8 @@
     {
       "tick": 49,
       "time": 2.45,
-      "nextId": 1021,
-      "state": "1224bca4",
+      "nextId": 1025,
+      "state": "82e3bca3",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -995,7 +995,7 @@
           "facing": 1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1016,
+          "id": 1020,
           "kind": "mob",
           "level": 5,
           "lootFfaTimer": "Infinity",
@@ -1031,8 +1031,8 @@
     {
       "tick": 50,
       "time": 2.5,
-      "nextId": 1021,
-      "state": "32918954",
+      "nextId": 1025,
+      "state": "386532d1",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -1042,8 +1042,8 @@
     {
       "tick": 51,
       "time": 2.55,
-      "nextId": 1021,
-      "state": "b017cc25",
+      "nextId": 1025,
+      "state": "bc50f892",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -1220,7 +1220,7 @@
           "facing": 1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1016,
+          "id": 1020,
           "kind": "mob",
           "level": 5,
           "lootFfaTimer": "Infinity",
@@ -1257,8 +1257,8 @@
     {
       "tick": 51,
       "time": 2.55,
-      "nextId": 1021,
-      "state": "b017cc25",
+      "nextId": 1025,
+      "state": "bc50f892",
       "events": "741638a5",
       "rng": {
         "draws": 16,
@@ -1435,7 +1435,7 @@
           "facing": 1.570796,
           "fiveSecondRule": 99,
           "hp": 119,
-          "id": 1016,
+          "id": 1020,
           "kind": "mob",
           "level": 5,
           "lootFfaTimer": "Infinity",

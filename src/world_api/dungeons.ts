@@ -30,6 +30,47 @@ export interface RiftFloorView {
   tier: import('../sim/types').RiftTier | null;
 }
 
+/** One row of a Daily board (src/sim/descent_daily.ts): deepest floor first, then time. */
+export interface DescentDailyEntry {
+  rank: number;
+  name: string;
+  /** Floors cleared; equals `floors` on a full clear. */
+  depth: number;
+  floors: number;
+  seconds: number;
+  cleared: boolean;
+}
+
+/** Today's board for one Daily (a delve and rank). */
+export interface DescentDailyBoardPage {
+  board: string;
+  /** The reset day the board belongs to. */
+  day: string;
+  leaders: DescentDailyEntry[];
+  total: number;
+  /** The viewer's own row on the whole board; null without one. */
+  self: DescentDailyEntry | null;
+  /** True offline: the board holds only this character's own best. */
+  personal?: boolean;
+}
+
+/** One row of an Endless board (src/sim/endless_descent.ts): the last floor completed. */
+export interface DescentEndlessEntry {
+  rank: number;
+  name: string;
+  depth: number;
+}
+
+/** An all-time Endless board (a delve and rank). */
+export interface DescentEndlessBoardPage {
+  board: string;
+  leaders: DescentEndlessEntry[];
+  total: number;
+  self: DescentEndlessEntry | null;
+  /** True offline: the board holds only this character's own best. */
+  personal?: boolean;
+}
+
 /** A live lethal boss death zone on the current rift boss floor. Players inside
  * the radius when `remaining` reaches zero take flat lethal damage. The renderer
  * draws a pulsing red decal ring at (x, z). `total` is the full fuse the zone
@@ -117,6 +158,14 @@ export interface IWorldDungeons {
   // claim, in reach, offer still open); the guide's state rides his entity
   // (`guideState`), so this is a send with no return.
   answerDungeonGuide(npcId: number, accept: boolean): void;
+  /** Today's board for a Daily (board ids from src/sim/descent_daily.ts), with the
+   * viewer's own standing; offline it holds only the player's own best. */
+  descentDailyLeaderboard(board: string, viewer?: string): Promise<DescentDailyBoardPage>;
+  /** Say yes to Endless after a descent's last floor (the endlessPrompt event): the
+   * floors keep coming. The sim checks the run is finished and not endless yet. */
+  descentEndlessAccept(): void;
+  /** An all-time Endless board; offline it holds only the player's own best. */
+  descentEndlessLeaderboard(board: string, viewer?: string): Promise<DescentEndlessBoardPage>;
   // The active procedural Rift floor for the local player (null outside a rift).
   riftFloor: RiftFloorView | null;
   // Key into the per-Sim rift collision registry (sim/colliders.ts). Per world

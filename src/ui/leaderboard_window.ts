@@ -17,7 +17,12 @@
 // leaderboard is purely cold: it paints on open and on a page change, never from
 // hud.update()'s per-frame path.
 
+import { DESCENT_RANKS } from '../sim/content/delves/escalation';
+import { DELVE_LIST } from '../sim/data';
+import { dailyDelveBoardId, weeklyDelveBoardId } from '../sim/descent_daily';
+import { endlessDelveBoardId } from '../sim/endless_descent';
 import { LEADERBOARD_PAGE_SIZE } from '../sim/leaderboard_page';
+import type { DescentRank } from '../sim/types';
 import type {
   DailyRewardLeaderboardPage,
   DailyRewardStatus,
@@ -37,10 +42,16 @@ import {
 import { buildDevLeaderboardView, type DevLeaderboardRow } from './dev_leaderboard_view';
 import { devTierBadgeDataUrl, devTierByIndex, devTierDisplayName } from './dev_tier';
 import { markDialogRoot } from './dialog_root';
+import { delveDisplayName } from './entity_display_core';
 import { classDisplayName } from './entity_i18n';
 import { esc } from './esc';
 import { buildGuildLeaderboardView, type GuildLeaderboardRow } from './guild_leaderboard_view';
 import { guildTagHtml } from './guild_tag';
+import {
+  DESCENT_LEADERBOARD_SHOWN,
+  descentDailyBoardHtml,
+  descentEndlessBoardHtml,
+} from './hud/descent_daily_view';
 import { formatNumber, t } from './i18n';
 import {
   dailyPodiumSlot,
@@ -79,7 +90,14 @@ import {
 import { formatXp } from './xp_bar';
 
 /** Which high-score board the window is showing. */
-type LeaderboardBoard = 'players' | 'guilds' | 'deeds' | 'devs' | 'daily' | 'worldQuests';
+type LeaderboardBoard =
+  | 'players'
+  | 'guilds'
+  | 'deeds'
+  | 'devs'
+  | 'daily'
+  | 'descents'
+  | 'worldQuests';
 
 /**
  * Hud-supplied glue. The leaderboard window renders entirely from IWorld + these
@@ -122,6 +140,9 @@ export class LeaderboardWindow {
   // Which world-quest scoreboard the World Quests tab shows (a chip strip
   // inside the tab, not a top-level tab per board).
   private worldQuestBoard: string = DEFAULT_WORLD_QUEST_BOARD;
+  // Which delve and rank the Descents tab shows (chip strips inside the tab).
+  private descentDelve: string = DELVE_LIST[0]?.id ?? '';
+  private descentRank: DescentRank = 'S';
   // Render epoch (the DailyRewardsWindow renderSeq pattern). The five boards
   // share one .lb-body, so every board arm re-checks this after its await: a
   // slow response for an older tab or page must neither repaint the shared
@@ -262,6 +283,10 @@ export class LeaderboardWindow {
     }
     if (this.board === 'daily') {
       await this.renderDailyBoard(el, world, focus, seq);
+      return;
+    }
+    if (this.board === 'descents') {
+      await this.renderDescentBoards(el, world, focus, seq);
       return;
     }
     if (this.board === 'worldQuests') {
@@ -584,6 +609,75 @@ export class LeaderboardWindow {
     this.wirePager(body as HTMLElement, focus);
   }
 
+  // The Descents tab: today's Daily board and the all-time Endless board for one
+  // delve and rank, picked from two chip strips. Both reads run together; an
+  // offline world answers with only this character's own runs.
+  private async renderDescentBoards(
+    el: HTMLElement,
+    world: IWorld,
+    focus: FocusTarget,
+    seq: number,
+  ): Promise<void> {
+    const viewer = world.player.name;
+    const delve = this.descentDelve;
+    const rank = this.descentRank;
+    const [daily, weekly, endless] = await Promise.all([
+      world.descentDailyLeaderboard(dailyDelveBoardId(delve, rank), viewer).catch(() => null),
+      world.descentDailyLeaderboard(weeklyDelveBoardId(delve, rank), viewer).catch(() => null),
+      world.descentEndlessLeaderboard(endlessDelveBoardId(delve, rank), viewer).catch(() => null),
+    ]);
+    if (seq !== this.renderSeq || el.style.display !== 'flex') return;
+    const body = el.querySelector('.lb-body');
+    if (!body) return;
+    const chip = (attr: string, value: string, label: string, on: boolean): string =>
+      `<button type="button" class="lb-wq-chip${on ? ' lb-wq-chip-active' : ''}" ` +
+      `${attr}="${esc(value)}" aria-pressed="${on ? 'true' : 'false'}">${esc(label)}</button>`;
+    const delves = DELVE_LIST.map((d) =>
+      chip('data-leaderboard-descent-delve', d.id, delveDisplayName(d.id), d.id === delve),
+    ).join('');
+    const ranks = DESCENT_RANKS.map((r) =>
+      chip('data-leaderboard-descent-rank', r, t('delveUi.board.rank', { rank: r }), r === rank),
+    ).join('');
+    body.innerHTML =
+      `<div class="lb-wq-chips" role="group" aria-label="${esc(t('hudChrome.leaderboard.descentDelvesLabel'))}">${delves}</div>` +
+      `<div class="lb-wq-chips" role="group" aria-label="${esc(t('hudChrome.leaderboard.descentRanksLabel'))}">${ranks}</div>` +
+      descentDailyBoardHtml(
+        daily ?? { board: '', day: '', leaders: [], total: 0, self: null },
+        viewer,
+        DESCENT_LEADERBOARD_SHOWN,
+      ) +
+      descentDailyBoardHtml(
+        weekly ?? { board: '', day: '', leaders: [], total: 0, self: null },
+        viewer,
+        DESCENT_LEADERBOARD_SHOWN,
+        true,
+      ) +
+      descentEndlessBoardHtml(
+        endless ?? { board: '', leaders: [], total: 0, self: null },
+        viewer,
+        DESCENT_LEADERBOARD_SHOWN,
+      );
+    const pick = (attr: string, apply: (value: string) => boolean): void => {
+      body.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((button) => {
+        button.addEventListener('click', () => {
+          if (apply(button.getAttribute(attr) ?? '')) void this.render('action');
+        });
+      });
+    };
+    pick('data-leaderboard-descent-delve', (value) => {
+      if (value === this.descentDelve) return false;
+      this.descentDelve = value;
+      return true;
+    });
+    pick('data-leaderboard-descent-rank', (value) => {
+      const next = DESCENT_RANKS.find((r) => r === value);
+      if (!next || next === this.descentRank) return false;
+      this.descentRank = next;
+      return true;
+    });
+    this.focusCloseAfterPage(focus);
+  }
+
   private worldQuestChipsHtml(): string {
     const chips = worldQuestBoardChips(resolveWorldQuestBoard(this.worldQuestBoard).id)
       .map(
@@ -669,6 +763,7 @@ export class LeaderboardWindow {
       tab('deeds', t('hudChrome.deeds.lbTab')) +
       (this.deps.showDevBadges() ? tab('devs', t('hudChrome.leaderboard.tabDevs')) : '') +
       tab('daily', t('hudChrome.dailyRewards.leaderboard')) +
+      tab('descents', t('hudChrome.leaderboard.tabDescents')) +
       tab('worldQuests', t('hudChrome.leaderboard.tabWorldQuests')) +
       `</div>`
     );

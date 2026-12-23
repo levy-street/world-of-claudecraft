@@ -21,11 +21,15 @@ export const NAMEPLATE_HERALDRY_SEAL_PLAQUE_GAP = 2;
 export const NAMEPLATE_HERALDRY_EXTRA_LIFT = 8;
 export const NAMEPLATE_HERALDRY_TITLE_STEP = 11;
 export const NAMEPLATE_HERALDRY_TITLE_BASELINE = 9;
+/** Extra drop for a title worn under a deed border, so it clears the plaque. */
+export const NAMEPLATE_HERALDRY_TITLE_BORDER_DROP = 4;
 export const NAMEPLATE_HERALDRY_NAME_BASELINE_FROM_CENTER = 5;
 
-/** Extra anchor lift for a slug that can paint world heraldry. */
-export function nameplateHeraldryLift(slug: string): number {
-  return borderAccent(slug) ? NAMEPLATE_HERALDRY_EXTRA_LIFT : 0;
+/** Extra anchor lift for a slug that can paint world heraldry, plus the room a titled
+ * nameplate keeps under the border for its dropped title. */
+export function nameplateHeraldryLift(slug: string, title = false): number {
+  if (!borderAccent(slug)) return 0;
+  return NAMEPLATE_HERALDRY_EXTRA_LIFT + (title ? NAMEPLATE_HERALDRY_TITLE_BORDER_DROP : 0);
 }
 
 /** The `<guild>` / `<role>` row's step under the name row (taller on the current target's
@@ -187,6 +191,7 @@ export function nameplateHeraldryInto(
 
   out.active = true;
   out.extraLift = NAMEPLATE_HERALDRY_EXTRA_LIFT;
+  out.titleBaseline += NAMEPLATE_HERALDRY_TITLE_BORDER_DROP;
   writeRect(out.plaque, plaqueX, plaqueY, plaqueWidth, plaqueHeight);
   out.plaqueShoulderX = plaqueX + plaqueBodyWidth;
   out.plaqueNotchX = plaqueX + DEED_HERALDRY_PLAQUE_NOTCH_PX;

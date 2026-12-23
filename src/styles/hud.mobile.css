@@ -10382,6 +10382,144 @@
     height: 40px;
   }
 
+  /* The roguelike descent (src/ui/hud/delve/): the tracker's new controls meet
+     the 40px touch floor like the affix icons above. The floor pips are only a
+     pointer tooltip (the path's own label carries the same facts), so they step
+     out of the touch layer. The Votive picker seats and scrolls like the Fiesta
+     offer below. */
+  body.mobile-touch #delve-tracker .dt-save,
+  body.mobile-touch #delve-tracker .dt-abandon,
+  body.mobile-touch #delve-tracker .dt-boon,
+  body.mobile-touch #delve-votives .dv-actions .btn,
+  body.mobile-touch #delve-votives-pill .dvp-open {
+    box-sizing: border-box;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  /* The tracker runs off a landscape phone, so leaving (and saving) sits in the free
+     top-left corner instead of at its foot. */
+  body.mobile-touch #delve-tracker .dt-actions {
+    position: fixed;
+    top: calc(6px + env(safe-area-inset-top));
+    left: calc(6px + env(safe-area-inset-left));
+    z-index: 17;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  body.mobile-touch #delve-tracker .dt-actions .btn {
+    margin: 0;
+  }
+  body.mobile-touch #delve-tracker .dt-pip {
+    pointer-events: none;
+  }
+  /* A landscape phone is short: tighten the end-of-run card so both buttons show. */
+  body.mobile-touch #descent-end .de-card {
+    padding: 8px 14px;
+  }
+  body.mobile-touch #descent-end .de-floor {
+    font-size: 28px;
+  }
+  body.mobile-touch #descent-end .de-stats {
+    margin: 6px 0;
+  }
+  body.mobile-touch #pact-forge .pf-card {
+    padding: 8px 12px;
+  }
+  body.mobile-touch #pact-forge .pf-chips {
+    max-height: none;
+  }
+  body.mobile-touch #pact-forge .pf-chip {
+    min-height: 40px;
+  }
+  body.mobile-touch #pact-forge .pf-actions {
+    position: sticky;
+    bottom: 0;
+  }
+  /* On a phone the whole card scrolls, with the buttons held at its foot. */
+  body.mobile-touch #descent-end .de-pacts {
+    max-height: none;
+  }
+  body.mobile-touch #descent-end .de-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: 8px;
+  }
+  body.mobile-touch #delve-votives,
+  body.mobile-touch #delve-votives-pill {
+    top: calc(max(8px, env(safe-area-inset-top)) / var(--ui-scale, 1));
+    bottom: auto;
+    max-width: calc(var(--app-vw) / var(--ui-scale, 1) - 16px);
+  }
+  body.mobile-touch #delve-votives {
+    max-height: calc(
+      var(--app-vh) /
+      var(--ui-scale, 1) -
+      (max(16px, env(safe-area-inset-top) + env(safe-area-inset-bottom)) / var(--ui-scale, 1))
+    );
+    overflow-y: auto;
+  }
+  body.mobile-touch #delve-votives .dv-cards {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 2px 4px 6px;
+    scroll-snap-type: x proximity;
+  }
+  body.mobile-touch #delve-votives .dv-slot {
+    flex: 0 0 150px;
+    scroll-snap-align: center;
+  }
+  body.mobile-touch #delve-votives .dv-slot > .fa-card {
+    flex: 1 1 auto;
+  }
+  body.mobile-touch #delve-votives .dv-slot-acts {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  body.mobile-touch #delve-votives .dv-slot-acts > .btn {
+    padding-inline: 4px;
+    font-size: 9.5px;
+    white-space: nowrap;
+  }
+  /* The card buttons reach the unit frame's height: the offer lies over it. What a bet
+     puts at stake takes the header's place, so the cards do not move down. */
+  body.mobile-touch #delve-votives {
+    z-index: 45;
+  }
+  body.mobile-touch #delve-votives .dv-body:has(.dv-stake) .dv-head {
+    display: none;
+  }
+  body.mobile-touch #delve-votives .fa-card {
+    flex: 0 0 150px;
+    scroll-snap-align: center;
+    min-height: 0;
+    padding: 8px;
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    body.mobile-touch #delve-votives .fa-name {
+      font-size: 15px;
+    }
+    body.mobile-touch #delve-votives .fa-desc {
+      font-size: 11.5px;
+      line-height: 1.22;
+    }
+    body.mobile-touch #delve-votives .fa-cat {
+      font-size: 9px;
+    }
+    body.mobile-touch #delve-votives .dv-synergy {
+      padding: 4px 6px;
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+    /* The evolution is the news: the copy's own stats wait for the tracker. */
+    body.mobile-touch #delve-votives .dv-evolves .dv-synergy > :not(:first-child) {
+      display: none;
+    }
+  }
+
   /* #ui is zoomed by --ui-scale, so fixed viewport offsets must be converted
      back into its logical coordinate space. Top anchoring keeps the augment
      offer on-screen in short phone landscapes; the former 200px bottom seat

@@ -142,4 +142,6 @@ export function resyncDelves(session: { lastSent: Record<string, string> }): voi
   delete session.lastSent.dcomp;
   delete session.lastSent.dclears;
   delete session.lastSent.delveDaily;
+  delete session.lastSent.ddeep;
+  delete session.lastSent.dlog;
 }

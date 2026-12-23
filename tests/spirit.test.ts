@@ -11,6 +11,7 @@ import {
   OVERWORLD_GRAVEYARDS,
   SPIRIT_HEALER_NPC_ID,
 } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { Sim } from '../src/sim/sim';
 import {
   CORPSE_REZ_RANGE,
@@ -370,8 +371,7 @@ describe('spirit: delve respawn (unchanged bounded rules)', () => {
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId) as any;
     expect(run, 'delve run started').toBeTruthy();
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
 
     p.dead = true;
@@ -397,8 +397,7 @@ describe('spirit: delve respawn (unchanged bounded rules)', () => {
     sim.rebucket(p);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId) as any;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
 
     sim.moveInput.strafeLeft = true;
@@ -418,8 +417,7 @@ describe('spirit: delve respawn (unchanged bounded rules)', () => {
     sim.rebucket(p);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId) as any;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
 
     p.dead = true;
@@ -545,8 +543,7 @@ describe('spirit: forced facing reset also resets prevFacing (camera-follow conv
     sim.rebucket(p);
     sim.enterDelve('collapsed_reliquary', 'normal');
     const run = sim.delveRunForPlayer(sim.playerId) as any;
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
 
     p.facing = Math.PI / 2;

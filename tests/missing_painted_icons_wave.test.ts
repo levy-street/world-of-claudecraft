@@ -705,9 +705,11 @@ describe('missing painted deed and Heroic weapon integration', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 346, its 24 pending on the dungeon crest.
     // 352 with Lantern Hall's six after the integration45 backlog supplied all 57 formerly
     // missing crests: only the six, on the pending ledger, have no painting.
-    expect(DEED_ORDER).toHaveLength(369);
-    // Release adds Titan, five PvP streak titles and the Hard wisp maze (7).
-    expect(DEED_ART_PENDING.size).toBe(13);
+    // 377 with the roguelike descent's eight delve deeds, all on the pending side.
+    expect(DEED_ORDER).toHaveLength(377);
+    // Release adds Titan, five PvP streak titles and the Hard wisp maze (7); the
+    // descent adds its eight delve deeds: 21.
+    expect(DEED_ART_PENDING.size).toBe(21);
     for (const id of [
       'feat_gourdlight_doorsteps',
       'feat_gourdlight_errands',

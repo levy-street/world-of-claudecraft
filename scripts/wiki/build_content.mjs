@@ -566,6 +566,9 @@ const delves = DELVE_LIST.map((d) => {
     ...(keeper ? { keeper: { name: keeper.name, title: keeper.title ?? '' } } : {}),
     ...(companion ? { companion: { name: companion.name, role: companion.role } } : {}),
     tiers: (d.tiers ?? []).map((t) => t.label),
+    // The roguelike descent's floor shape per tier (structure only: the kinds of
+    // floor in order, never level bonuses, scaling, or rewards).
+    descent: (d.tiers ?? []).map((t) => ({ tier: t.label, floors: d.floorSchedule?.[t.id] ?? [] })),
     affixes,
   };
 });
@@ -1494,6 +1497,7 @@ export interface GuideFamily { family: string; creatures: GuideCreature[]; }
 
 export interface GuideDelveKeeper { name: string; title: string; }
 export interface GuideDelveCompanion { name: string; role: string; }
+export interface GuideDelveDescent { tier: string; floors: string[]; }
 export interface GuideDelve {
   id: string;
   name: string;
@@ -1503,6 +1507,7 @@ export interface GuideDelve {
   keeper?: GuideDelveKeeper;
   companion?: GuideDelveCompanion;
   tiers: string[];
+  descent: GuideDelveDescent[];
   affixes: string[];
 }
 

@@ -24,6 +24,7 @@ import { tSim } from '../ui/sim_i18n';
 import type { IWorld } from '../world_api';
 import { corpseLootAvailability, localPartyMemberIds } from './corpse_loot_availability';
 import type { HoverCursorKind } from './cursors';
+import { opensDelveBoard } from './delve_keeper';
 import { decideEscortPress, handleEscortPress, isEscorteeEntity } from './escort_interact';
 import { carriesFirebottle, isTorchableHut } from './hut_torch';
 import type { InteractionOutcome } from './interaction_autorun';
@@ -333,7 +334,7 @@ export function handlePickedEntity(
           return false;
         } else if (isInvestigationNpc(e.templateId)) {
           world.interact();
-        } else if (e.templateId === 'brother_halven' || e.templateId === 'brother_halven_marsh') {
+        } else if (opensDelveBoard(world, e)) {
           hud.openDelveBoard(id);
         } else {
           hud.openQuestDialog(id);
@@ -433,7 +434,7 @@ export function handlePickedEntity(
       if (d <= INTERACT_RANGE + 2 && !world.player.dead) {
         if (isInvestigationNpc(e.templateId)) {
           world.interact();
-        } else if (e.templateId === 'brother_halven' || e.templateId === 'brother_halven_marsh') {
+        } else if (opensDelveBoard(world, e)) {
           hud.openDelveBoard(id);
         } else {
           hud.openQuestDialog(id);

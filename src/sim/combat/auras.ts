@@ -39,6 +39,7 @@
 import { shouldFireConsumeTickSfx } from '../consume_sfx';
 import { updateDawnBattleStandards } from '../content/faction_rewards';
 import { TRINKET_AURA } from '../content/trinkets';
+import { votiveConsumableHealMult, votiveDotCredit } from '../delves/votive_effects';
 import { pctValue, recalcPlayerStats } from '../entity';
 import { manaRegenPer2s } from '../mana_regen';
 import { CHEATER_MARK_AURA_ID } from '../moderation';
@@ -181,7 +182,9 @@ export function updateRegen(ctx: SimContext, p: Entity, meta: PlayerMeta): void 
     if (!c) continue;
     let healed = 0;
     if (c.hpPer2s > 0 && p.hp < p.maxHp) {
-      healed = Math.min(Math.round(c.hpPer2s * ctx.healingTakenMult(p)), p.maxHp - p.hp);
+      // Strong Brew (descent Votive) makes food heal more; 1 everywhere else.
+      const brew = votiveConsumableHealMult(ctx, p, 'food');
+      healed = Math.min(Math.round(c.hpPer2s * ctx.healingTakenMult(p) * brew), p.maxHp - p.hp);
       p.hp += healed;
     }
     if (c.manaPer2s > 0 && p.resourceType === 'mana') {
@@ -380,7 +383,7 @@ export function updateAuras(ctx: SimContext, e: Entity): void {
           tickHexOfViolence(ctx, e, a);
         } else if (a.kind === 'dot') {
           const dotSource = ctx.entities.get(a.sourceId) ?? null;
-          let tickDamage = a.value;
+          let tickDamage = a.votiveDmgMult ? Math.round(a.value * a.votiveDmgMult) : a.value;
           if (a.school === 'physical') {
             let bleedAmp = 0;
             for (const targetAura of e.auras) {
@@ -399,8 +402,11 @@ export function updateAuras(ctx: SimContext, e: Entity): void {
             a.school === 'shadow' && !a.finalDamage
               ? shadowPeriodicHit(ctx, dotSource, a.id, tickDamage)
               : { amount: tickDamage, crit: false };
+          const votiveCredit = votiveDotCredit(a);
           const resolution: DamageResolution | undefined =
-            a.id === 'vampiric_touch' ? { landedHpLoss: 0 } : undefined;
+            a.id === 'vampiric_touch' || votiveCredit
+              ? { landedHpLoss: 0, votiveCredit: votiveCredit ?? undefined }
+              : undefined;
           const tickLanded = ctx.dealDamage(
             dotSource,
             e,

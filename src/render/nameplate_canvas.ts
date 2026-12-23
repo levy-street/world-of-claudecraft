@@ -31,6 +31,7 @@ import {
 // surface, where its callers and tests have always read it.
 export { NAMEPLATE_IMAGE_CACHE_LIMIT, NAMEPLATE_IMAGE_RETRY_BASE_FRAMES };
 
+import * as badgeRow from './nameplate_badge_row';
 import { drawNameplateCorpseIcon, type NameplateMarkerTone } from './nameplate_markers';
 import {
   drawNameplateBadge,
@@ -462,7 +463,7 @@ export class NameplateCanvasSurface {
     if (state.dots.count > 0) y -= nameplateDotRowHeight(state.dots.count, state.dots.scale);
     y -= nameplateSubRowsLift(!!state.guild, state.currentTarget, !!state.title);
     y -= this.heraldryLift(state);
-    y -= this.nameRowHeight(state);
+    y -= badgeRow.badgeRowHeight(state.currentTarget, state.badges);
     y -= cooldownRow.nameplateCooldownRowHeight(state.cooldowns);
     y -= NAMEPLATE_MARKER_ROW_HEIGHT;
     if (state.comboPips > 0) y -= 9;
@@ -510,17 +511,12 @@ export class NameplateCanvasSurface {
   };
 
   private heraldryLift(state: NameplateCanvasState): number {
-    return nameplateHeraldryLift(state.border);
-  }
-
-  private nameRowHeight(state: NameplateCanvasState): number {
-    let height = state.currentTarget ? 18 : 16;
-    for (const badge of state.badges) height = Math.max(height, badge.size);
-    return height;
+    const lift = nameplateHeraldryLift(state.border, !!state.title);
+    return lift + badgeRow.badgeRowCaptionLift(state.badges);
   }
 
   private drawNameRow(state: NameplateCanvasState, screenX: number, bottomY: number): number {
-    const rowHeight = this.nameRowHeight(state);
+    const rowHeight = badgeRow.badgeRowHeight(state.currentTarget, state.badges);
     const nameStyle = state.currentTarget ? this.targetNameStyle : this.nameStyle;
     this.configureTextStyle(nameStyle, nameplateNameFill(state));
     this.configureTextStyle(this.levelStyle, bountyFill(state.bounty, state.levelColor));
@@ -537,7 +533,7 @@ export class NameplateCanvasSurface {
       ? this.text.measureAdvance(state.cheaterLabel, this.cheaterStyle) + 3
       : 0;
     let badgeWidth = 0;
-    for (const badge of state.badges) badgeWidth += badge.size + 3;
+    for (const badge of state.badges) badgeWidth += badgeRow.badgeSlotWidth(badge, this.text) + 3;
     const rowWidth = badgeWidth + cheaterWidth + aiWidth + levelWidth + nameWidth;
     const input = this.heraldryInput;
     input.screenX = screenX;
@@ -551,8 +547,12 @@ export class NameplateCanvasSurface {
     const topY = heraldry.nameRowTop;
     const nameBaseline = heraldry.nameBaseline;
     for (const badge of state.badges) {
-      this.drawBadge(badge, x, topY + (rowHeight - badge.size) / 2);
-      x += badge.size + 3;
+      const slot = badgeRow.badgeSlotWidth(badge, this.text);
+      const badgeY = badgeRow.badgeTop(badge, topY, rowHeight);
+      this.drawBadge(badge, x + (slot - badge.size) / 2, badgeY);
+      const forced = this.forcedColorsActive();
+      badgeRow.drawBadgeCaption(this.ctx, this.text, badge, x + slot / 2, badgeY, forced);
+      x += slot + 3;
     }
     // Leftmost text in the row, ahead of the AI chip and the level: a public
     // sanction is the first thing the row should say about this player.

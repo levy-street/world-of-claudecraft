@@ -12,6 +12,7 @@
 // still walk through regardless of a dead groupmate's position.
 import { describe, expect, it } from 'vitest';
 import { DELVES } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { Sim } from '../src/sim/sim';
 import { terrainHeight } from '../src/sim/world';
 
@@ -48,8 +49,7 @@ describe('dungeon/delve door opens on room clear regardless of a dead groupmate 
   it('The Collapsed Reliquary: exit portal opens and a live player can advance with a dead groupmate parked on the door', () => {
     const { sim, a, b } = makeParty('collapsed_reliquary');
     const run = sim.delveRunForPlayer(a)!;
-    run.modules = ['reliquary_bell_niche', 'reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_bell_niche', 'reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     killAllMobs(sim, run);
     sim.tick();
@@ -77,8 +77,7 @@ describe('dungeon/delve door opens on room clear regardless of a dead groupmate 
   it('The Drowned Litany: first room (litany_sluice) door opens onto the second room (litany_ledger) with a dead groupmate on the door', () => {
     const { sim, a, b } = makeParty('drowned_litany');
     const run = sim.delveRunForPlayer(a)!;
-    run.modules = ['litany_sluice', 'litany_ledger', 'litany_apse'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['litany_sluice', 'litany_ledger', 'litany_apse']);
     (sim as any).spawnDelveModule(run);
     killAllMobs(sim, run);
 

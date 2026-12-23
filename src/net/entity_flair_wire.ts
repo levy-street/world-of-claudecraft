@@ -33,6 +33,7 @@ export interface EntityFlairWire {
   aiAccount: boolean;
   streamerLinks: StreamerLinks | undefined;
   cheaterMark: boolean;
+  descentBest: number | undefined;
 }
 
 /** Curator/relic counts (`crk`/`cro`/`crt`): the server only stamps counts of
@@ -70,5 +71,10 @@ export function decodeEntityFlairWire(w: Record<string, unknown>): EntityFlairWi
     aiAccount: w.ai === 1,
     streamerLinks: hasStreamerLink(streamerLinks) ? streamerLinks : undefined,
     cheaterMark: w.chm === 1,
+    // Descent Sigil: a whole floor of one or more, else absent.
+    descentBest:
+      typeof w.dsb === 'number' && Number.isFinite(w.dsb) && w.dsb >= 1
+        ? Math.min(Math.floor(w.dsb), 1_000_000)
+        : undefined,
   };
 }

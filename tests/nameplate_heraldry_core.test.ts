@@ -138,10 +138,10 @@ describe('E38 name and secondary title geometry', () => {
     expect(out.seal).toEqual({ x: 258, y: 183, size: 18 });
     expect(out.seal.x + out.seal.size).toBe(276);
     expect(out.nameRowLeft - (out.seal.x + out.seal.size)).toBe(9);
-    expect(out.titleBaseline).toBe(209);
+    expect(out.titleBaseline).toBe(213);
     expect(out.titleCenterX).toBe(320);
     expect(out.titleBaseline).toBeGreaterThan(out.plaque.y + out.plaque.h);
-    expect(out.titleBaseline - (out.plaque.y + out.plaque.h)).toBe(8);
+    expect(out.titleBaseline - (out.plaque.y + out.plaque.h)).toBe(12);
   });
 
   it('does not accept title width, so a wide title cannot widen the name plaque', () => {

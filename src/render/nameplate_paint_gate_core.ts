@@ -32,6 +32,8 @@ export interface NameplatePaintBadge {
   readonly circular?: boolean;
   readonly border?: string;
   readonly glow?: string;
+  readonly caption?: string;
+  readonly captionFill?: string;
 }
 
 /** One dot-row slot as the gate compares it (nameplate_dots_core.NameplateDotSlot). */
@@ -174,6 +176,7 @@ interface PlateRecord {
   badgeCircular: boolean[];
   badgeBorders: (string | undefined)[];
   badgeGlows: (string | undefined)[];
+  badgeCaptions: (string | undefined)[];
 }
 
 function badgesDiffer(record: PlateRecord, badges: readonly NameplatePaintBadge[]): boolean {
@@ -185,7 +188,8 @@ function badgesDiffer(record: PlateRecord, badges: readonly NameplatePaintBadge[
       record.badgeSizes[i] !== badge.size ||
       record.badgeCircular[i] !== (badge.circular === true) ||
       record.badgeBorders[i] !== badge.border ||
-      record.badgeGlows[i] !== badge.glow
+      record.badgeGlows[i] !== badge.glow ||
+      record.badgeCaptions[i] !== `${badge.caption ?? ''}|${badge.captionFill ?? ''}`
     ) {
       return true;
     }
@@ -352,6 +356,7 @@ function writePlate(
     record.badgeCircular[i] = badge.circular === true;
     record.badgeBorders[i] = badge.border;
     record.badgeGlows[i] = badge.glow;
+    record.badgeCaptions[i] = `${badge.caption ?? ''}|${badge.captionFill ?? ''}`;
   }
 }
 
@@ -416,6 +421,7 @@ function newRecord(): PlateRecord {
     badgeCircular: [],
     badgeBorders: [],
     badgeGlows: [],
+    badgeCaptions: [],
   };
 }
 

@@ -130,6 +130,9 @@ export type RuntimeSimConfig = Required<
 
 export interface DamageResolution {
   landedHpLoss: number;
+  /** Input: the descent Votive this hit is credited to (a Votive DoT's tick,
+   *  delves/votive_effects.ts votiveDotCredit); carried onto the damage event. */
+  votiveCredit?: string;
 }
 
 // Live primitive views onto the running Sim. These are GETTERS, not snapshots:

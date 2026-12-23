@@ -249,6 +249,11 @@ import {
 import { deedRarityCounts, recentDeedsForCharacter } from './deeds_db';
 import { deedRecordsIdle, publicRarityPayload } from './deeds_records';
 import {
+  bustDescentDailyCaches,
+  descentDailyScoresIdle,
+  pruneDescentDailyBatch,
+} from './descent_daily_board';
+import {
   type DesktopLoginRouteDeps,
   handleDesktopLoginExchange,
   issueDesktopLoginCode,
@@ -992,6 +997,7 @@ function bustBoardCaches(): void {
   guildBoardPresence.bust();
   bustDailyRewardBoardCache();
   bustWorldQuestLeaderboardCaches();
+  bustDescentDailyCaches();
   // Not a board, but the same delisting-must-be-immediate reasoning: the
   // per-character lifetime-XP rank cache (server/character_rank_cache.ts).
   // A ban/unban changes every OTHER eligible character's ahead/total counts
@@ -4119,6 +4125,11 @@ export async function startServer(): Promise<http.Server> {
           pruneWorldQuestScoresBatch(pool, config.worldQuestScoresRetentionDays, n),
       },
       {
+        // The Daily boards: one row per character per board per day; two weeks kept.
+        name: 'descent_daily_bests',
+        pruneBatch: (n) => pruneDescentDailyBatch(pool, n),
+      },
+      {
         // The chance-based crafting outcome audit (one row per masterwork
         // proc draw or Perfecting attempt); append-only, observer-written
         // (server/craft_roll_events.ts).
@@ -4341,6 +4352,7 @@ export async function startServer(): Promise<http.Server> {
     // Same for the world-quest scoreboard FIFO: a best-row upsert cut by
     // pool.end() is re-earned only by a better attempt.
     await worldQuestScoresIdle();
+    await descentDailyScoresIdle();
     // Stop accepted /unstuck report intake and drain only to a finite deadline.
     // Per-query timeouts bound an active write; deadline expiry aborts retry
     // delays and drops queued telemetry before the shared pool closes.

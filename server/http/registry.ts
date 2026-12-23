@@ -31,6 +31,7 @@ import { routes as characterRoutes } from '../characters';
 import { routes as claudiumRoutes } from '../claudium';
 import { routes as dailyRewardRoutes } from '../daily_rewards';
 import { routes as deedsRoutes } from '../deeds';
+import { routes as descentDailyRoutes } from '../descent_daily_board';
 import { routes as desktopLoginRoutes } from '../desktop_login_routes';
 import { routes as discordRoutes } from '../discord';
 import { routes as discordQueuePingsRoutes } from '../discord_queue_pings';
@@ -162,6 +163,7 @@ export const apiRoutes: readonly RouteDef[] = [
   ...wocMarketRoutes,
   ...guildRosterRoutes,
   ...worldQuestLeaderboardRoutes,
+  ...descentDailyRoutes,
   // new:endpoint spreads appear above this line (npm run new:endpoint)
 ];
 

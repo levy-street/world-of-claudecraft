@@ -238,6 +238,9 @@ Key files: `src/sim/sim.ts` (delve lifecycle), `src/sim/data.ts`
 
 ---
 
+> The run itself became a roguelike descent: see `docs/prd/delves-roguelike.md`
+> for the floor plan, Votives, Candles, Omens and the unlock ladder.
+
 ## 7. Next-phase roadmap — visuals, economy & rewards (operator request, 2026-06-18)
 
 > **Next agent: this section is your brief.** It is intentionally forward-looking

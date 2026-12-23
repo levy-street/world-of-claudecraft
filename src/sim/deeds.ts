@@ -30,6 +30,7 @@ import { recordAccountDeed, selfEarner } from './account_ledger';
 import { grantBuddy } from './buddies';
 import { BUDDY_DEED_REWARDS } from './content/buddy_sources';
 import { DEED_ORDER, DEEDS, DEEDS_ERA } from './content/deeds';
+import { ENDLESS_MILESTONES } from './content/delves/escalation';
 import { FARM_CROP_IDS } from './content/farm_crops';
 import { GOURDLIGHT_THATCHGRIN_MARK } from './content/gourdlight_eve_deeds';
 import { THATCHGRIN_ID } from './content/gourdlight_eve_scarecrow';
@@ -2165,6 +2166,78 @@ export function onDelveClearForDeeds(
   if (run.tierId === 'heroic' && (run.deedMaxParty ?? 1) <= 1) {
     grantDeed(ctx, meta, 'dlv_solo_heroic');
   }
+}
+
+// ---- The roguelike descent (delves/descent.ts) ----
+
+/** Elite-floor elites, keyed by template id: their floor fell with the player in it. */
+export const DESCENT_ELITE_DEEDS: Record<string, string> = {
+  reliquary_ossuary_castellan: 'dlv_elite_castellan',
+  reliquary_gravecall_hierophant: 'dlv_elite_hierophant',
+  litany_silt_colossus: 'dlv_elite_colossus',
+  litany_drowned_precentor: 'dlv_elite_precentor',
+};
+
+/** A descent's elite floor fell with this player present. */
+export function onDescentEliteClearedForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  eliteMobId: string,
+): void {
+  const deedId = DESCENT_ELITE_DEEDS[eliteMobId];
+  if (deedId) grantDeed(ctx, meta, deedId);
+}
+
+/** A player woke a Resonance (three Votives of one Vow). */
+export function onDescentResonanceForDeeds(ctx: SimContext, meta: PlayerMeta): void {
+  grantDeed(ctx, meta, 'dlv_resonance');
+}
+
+/** A player finished a descent: the cursed finish (an altar curse or an Omen held),
+ *  and the Heroic no-Candle-lost task. */
+export function onDescentFinishForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  finish: { tierId: string; cursed: boolean; candlesSpent: number },
+): void {
+  if (finish.cursed) grantDeed(ctx, meta, 'dlv_omen_finish');
+  if (finish.tierId === 'heroic' && finish.candlesSpent === 0) {
+    grantDeed(ctx, meta, 'dlv_heroic_unscathed');
+  }
+}
+
+/** The Endless floor that earns the secret Riftbound Boulder deed, the deed, and
+ *  the mount it hands over. */
+export const ENDLESS_BOULDER_DEPTH = 250;
+const ENDLESS_BOULDER_DEED = 'hid_riftbound_boulder';
+const ENDLESS_BOULDER_REINS = 'reins_riftbound_boulder';
+
+/** A player cleared an Endless floor at this overall depth (the board's number).
+ *  Every milestone at or below it is granted; floor 250 also earns the secret
+ *  Riftbound Boulder deed and, the first time, the Boulder's reins. A build
+ *  without the mount grants the deeds alone. */
+export function onDescentEndlessDepthForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  depth: number,
+): void {
+  for (const m of ENDLESS_MILESTONES) {
+    if (depth >= m.depth) grantDeed(ctx, meta, m.deedId);
+  }
+  if (depth < ENDLESS_BOULDER_DEPTH) return;
+  if (!grantDeed(ctx, meta, ENDLESS_BOULDER_DEED)) return;
+  if (!ITEMS[ENDLESS_BOULDER_REINS]) return;
+  ctx.addItem(ENDLESS_BOULDER_REINS, 1, meta.entityId, { source: `deed:${ENDLESS_BOULDER_DEED}` });
+}
+
+/** A player's earned descent unlocks changed: the whole-ladder deed. */
+export function onDescentUnlocksForDeeds(
+  ctx: SimContext,
+  meta: PlayerMeta,
+  earned: number,
+  total: number,
+): void {
+  if (total > 0 && earned >= total) grantDeed(ctx, meta, 'dlv_descent_ladder');
 }
 
 /** A lockpick session ended in success: the premium-ante flawless solve, and

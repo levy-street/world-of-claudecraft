@@ -107,6 +107,57 @@ export const DELVE_MOBS: Record<string, MobTemplate> = {
     color: 0xc8beb0,
   },
 
+  // --- Descent elites (docs/prd/delves-roguelike.md section 5.7) ---
+  // One stands on the descent's elite floor, drawn per run from the delve's
+  // elitePool, with a two-mob escort. Each brings one readable mechanic built
+  // from the existing primitives; the floor clear wakes the run's next affix.
+  reliquary_ossuary_castellan: {
+    id: 'reliquary_ossuary_castellan',
+    name: 'Ossuary Castellan',
+    minLevel: 9,
+    maxLevel: 9,
+    family: 'undead',
+    elite: true,
+    ccImmune: true,
+    hpBase: 80,
+    hpPerLevel: 26,
+    dmgBase: 10,
+    dmgPerLevel: 2.6,
+    attackSpeed: 3.0,
+    armorPerLevel: 20,
+    moveSpeed: 5.5,
+    aggroRadius: 10,
+    // A bruiser: sweeping cleave plus a telegraphed ground quake to step out of.
+    cleave: { radius: 3.5, mult: 0.6, name: 'Bone Sweep' },
+    stomp: { radius: 7, every: 13, duration: 1.4, min: 12, max: 18, name: 'Ossuary Quake' },
+    loot: [{ copper: 90, chance: 1 }],
+    scale: 1.45,
+    color: 0xa89f8c,
+  },
+  reliquary_gravecall_hierophant: {
+    id: 'reliquary_gravecall_hierophant',
+    name: 'Gravecall Hierophant',
+    minLevel: 9,
+    maxLevel: 9,
+    family: 'humanoid',
+    elite: true,
+    hpBase: 64,
+    hpPerLevel: 20,
+    dmgBase: 7,
+    dmgPerLevel: 1.8,
+    attackSpeed: 2.6,
+    armorPerLevel: 9,
+    moveSpeed: 6.5,
+    aggroRadius: 12,
+    // A caster: shadow bolts from range, and it raises two bonewalkers at half
+    // health, so burst it down or turn and deal with the risen.
+    petSpell: { name: 'Grave Bolt', school: 'shadow', min: 8, max: 12, range: 20, every: 2.6 },
+    summonAdds: { mobId: 'reliquary_bonewalker', count: 2, atHpPct: [0.5] },
+    loot: [{ copper: 90, chance: 1 }],
+    scale: 1.2,
+    color: 0x3a2a3e,
+  },
+
   // --- Boss ---
   deacon_varric: {
     id: 'deacon_varric',
@@ -125,7 +176,7 @@ export const DELVE_MOBS: Record<string, MobTemplate> = {
     moveSpeed: 7,
     aggroRadius: 14,
     stomp: { radius: 8, every: 12, duration: 1.5, min: 14, max: 22, name: 'Bell Toll' },
-    summonAdds: { mobId: 'reliquary_funeral_ringer', count: 2, atHpPct: [0.6, 0.3] },
+    summonAdds: { mobId: 'reliquary_funeral_ringer', count: 2, atHpPct: [0.6, 0.3], single: 10 },
     enrage: { belowHpPct: 0.2, dmgMult: 1.4, hasteMult: 1.2 },
     loot: [{ copper: 320, chance: 1 }],
     scale: 1.6,
@@ -341,6 +392,63 @@ export const DELVE_MOBS: Record<string, MobTemplate> = {
     loot: [{ copper: 3, chance: 1 }],
     scale: 0.8,
     color: 0x7a8a86,
+  },
+
+  // --- Descent elites ---
+  litany_silt_colossus: {
+    id: 'litany_silt_colossus',
+    name: 'Silt Colossus',
+    minLevel: 14,
+    maxLevel: 14,
+    family: 'undead',
+    elite: true,
+    ccImmune: true,
+    hpBase: 96,
+    hpPerLevel: 28,
+    dmgBase: 11,
+    dmgPerLevel: 2.7,
+    attackSpeed: 3.1,
+    armorPerLevel: 18,
+    moveSpeed: 4.5,
+    aggroRadius: 10,
+    // A slow wall of silt: cleave plus a quake, and a hide that soaks a burst.
+    cleave: { radius: 3.5, mult: 0.6, name: 'Silt Cleave' },
+    stomp: { radius: 7, every: 12, duration: 1.4, min: 16, max: 24, name: 'Silt Quake' },
+    stoneskin: { amount: 90, every: 14, duration: 4, name: 'Silt Hide' },
+    loot: [{ copper: 120, chance: 1 }],
+    scale: 1.55,
+    color: 0x5c4e3c,
+  },
+  litany_drowned_precentor: {
+    id: 'litany_drowned_precentor',
+    name: 'Drowned Precentor',
+    minLevel: 14,
+    maxLevel: 14,
+    family: 'undead',
+    elite: true,
+    hpBase: 70,
+    hpPerLevel: 21,
+    dmgBase: 8,
+    dmgPerLevel: 1.9,
+    attackSpeed: 2.5,
+    armorPerLevel: 9,
+    moveSpeed: 6.5,
+    aggroRadius: 12,
+    // The choir's leader: a ranged dirge, mends its escort, and calls two
+    // cantors at half health. Interrupt-free by design; kill order is the test.
+    petSpell: { name: 'Drowned Dirge', school: 'shadow', min: 9, max: 14, range: 20, every: 2.4 },
+    mendAlly: {
+      healMin: 16,
+      healMax: 24,
+      radius: 10,
+      every: 6,
+      name: 'Litany Pulse',
+      school: 'shadow',
+    },
+    summonAdds: { mobId: 'drowned_cantor', count: 2, atHpPct: [0.5] },
+    loot: [{ copper: 120, chance: 1 }],
+    scale: 1.3,
+    color: 0x55706c,
   },
 
   // --- Boss ---

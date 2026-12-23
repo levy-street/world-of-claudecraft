@@ -56,7 +56,6 @@ import { isOwnAura } from '../sim/aura_classify';
 import { bagPools } from '../sim/bags';
 import { buddyVendorOffer } from '../sim/content/buddy_offers';
 import { DEEDS } from '../sim/content/deeds';
-import { vendorFactionForNpc } from '../sim/content/faction_vendors';
 import { HEROIC_VENDOR_STOCK } from '../sim/content/heroic_vendor';
 import { CRUCIBLE_VENDOR_STOCK } from '../sim/content/ignivar_loot';
 import { isOnMountRaceStartPlatform, MOUNTS } from '../sim/content/mounts';
@@ -496,10 +495,13 @@ import {
 } from './hud/cross_hotbar';
 import { createDeathPromptView, PvpResurrectPrompt, updateDeathPromptView } from './hud/death';
 import { DelveBoardController } from './hud/delve/delve_board_controller';
+import { DelveEventRouter } from './hud/delve/delve_event_router';
 import { DelveMapPainter } from './hud/delve/delve_map_painter';
 import { DelveTrackerController } from './hud/delve/delve_tracker_controller';
 import { LockpickController } from './hud/delve/lockpick_controller';
 import { RiteController } from './hud/delve/rite_controller';
+import { VotivePickerController } from './hud/delve/votive_picker_controller';
+import { votiveRevealFx } from './hud/delve/votive_reveal_fx';
 import { DungeonPrompts, fctAvoidanceText, wardHitText } from './hud/dungeon';
 import { applyDungeonGuideSpeech } from './hud/dungeon/dungeon_guide_speech';
 import { DungeonTrackerPainter } from './hud/dungeon/dungeon_tracker_painter';
@@ -994,7 +996,7 @@ import { resolveUnitTooltipSeat } from './unit_tooltip_seat';
 import { knownItemIconHtml } from './unknown_item_icon';
 import { unstuckFeedback } from './unstuck_feedback';
 import { vendorSellConfirmPolicyFrom } from './vendor_sell_confirm_policy';
-import { visibleVendorStock } from './vendor_stock_gate_core';
+import { vendorStockFaction, visibleVendorStock } from './vendor_stock_gate_core';
 import { nextVoicedYell, type VoicedYellState, voicedYellGain } from './voice_events';
 import { onWalletUiChange, walletConnectionView } from './wallet_balance';
 import { requestWalletVerify } from './wallet_verify_request';
@@ -1024,8 +1026,6 @@ import { XpBarPainter } from './xp_bar_painter';
 import { YumiMatchPainter } from './yumi_match_painter';
 import { ZoneAnnouncementCore } from './zone_announcement_core';
 import { zoneEntryLine } from './zone_entry_line_core';
-
-let lpAdvancedLast = -1;
 
 // hooks main wires after Input exists (the options menu drives input, audio,
 // graphics, and logout, all of which live outside the HUD). PerfOverlayHooks
@@ -1913,6 +1913,8 @@ export class Hud {
   private commissionBoardOpenerFocus: HTMLElement | null = null;
   private readonly delveBoard: DelveBoardController;
   private readonly delveTracker: DelveTrackerController;
+  private readonly votivePicker: VotivePickerController;
+  private readonly delveEvents: DelveEventRouter;
   private readonly riftTracker: RiftFloorTrackerController;
   private readonly gatheringGoalController: GatheringGoalController;
   private readonly lockpickController: LockpickController;
@@ -2359,6 +2361,45 @@ export class Hud {
       mobName: mobDisplayName,
       attachTooltip: (element, html) => this.attachTooltip(element, html),
       closeRitePanel: (restoreFocus) => this.closeRitePanel(restoreFocus),
+      confirmDialog: (...args) => this.confirmDialog(...args),
+    });
+    this.votivePicker = new VotivePickerController({
+      document,
+      world: () => this.sim,
+      click: () => audio.click(),
+      revealFx: votiveRevealFx(),
+    });
+    this.delveEvents = new DelveEventRouter({
+      world: () => this.sim, // delve + descent event presentation (delve_event_router.ts)
+      playerId: () => this.sim.playerId,
+      playerName: () => this.sim.player.name,
+      entityName: (id) => this.sim.entities.get(id)?.name ?? '?',
+      affixName: (id) => t(`delveUi.affix.${id}` as TranslationKey),
+      companionEntityId: () => this.sim.companionState?.entityId ?? null,
+      tones: {
+        lockYield: HUD_LOG.LOCK_YIELD,
+        companion: HUD_LOG.DELVE_COMPANION,
+        lore: HUD_LOG.DELVE_LORE,
+        gain: HUD_LOG.DESCENT_GAIN,
+        info: HUD_LOG.DESCENT_INFO,
+        warn: HUD_LOG.DESCENT_WARN,
+        loss: HUD_LOG.DESCENT_LOSS,
+      },
+      log: (text, color) => this.log(text, color),
+      combatLog: (text, color) => this.combatLog(text, color),
+      banner: (text) => this.showBanner(text),
+      chatBubble: (id, text) => this.renderer.showChatBubble(id, text, false),
+      playUi: (cue) => sfx.playUi(cue),
+      chime: () => audio.fiestaAugment(),
+      toll: () => audio.death(),
+      random: () => Math.random(),
+      openLockpickAnte: (id, bountiful) => this.lockpickController.openAnte(id, bountiful),
+      openLockpickBoard: () => this.lockpickController.openBoard(),
+      lockpickStep: (result) => this.lockpickController.onStep(result),
+      endLockpick: (outcome, tier, sid) => this.lockpickController.end(outcome, tier, sid),
+      openRitePanel: () => this.openRitePanel(),
+      closeRitePanel: (restoreFocus) => this.closeRitePanel(restoreFocus),
+      openDelveLoot: (chestId, items) => this.openDelveLoot(chestId, items),
     });
     this.riftTracker = new RiftFloorTrackerController({
       element: $('#rift-body'), // same reason as #delve-body above
@@ -6800,6 +6841,7 @@ export class Hud {
     // a plain update() early-returns here and re-emits nothing. relocalize()
     // clears it for exactly one rebuild (#2529).
     this.delveTracker.relocalize();
+    this.votivePicker.relocalize();
     // Same reason as delveTracker above: the rift floor tracker's signature is
     // floor/timer numbers, none of which move with the locale.
     this.riftTracker.relocalize();
@@ -9644,24 +9686,6 @@ export class Hud {
   // the lockpickUi.* t() keys.
   // ---------------------------------------------------------------------------
 
-  private openLockpickAnte(objectId: number, bountiful = false): void {
-    this.lockpickController.openAnte(objectId, bountiful);
-  }
-
-  // A lockpickSession event means the authoritative board is live in
-  // world.lockpickState; show the panel and let the window paint from it.
-  private openLockpickBoard(): void {
-    this.lockpickController.openBoard();
-  }
-
-  private endLockpick(
-    outcome: 'success' | 'fail' | 'abandoned',
-    tier: 'premium' | 'medium' | 'low' | undefined,
-    sessionId: string,
-  ): void {
-    this.lockpickController.end(outcome, tier, sessionId);
-  }
-
   private openDelveLoot(chestId: number, items: { itemId: string; count: number }[]): void {
     this.closeLockpick();
     this.lootWindow.openChest(chestId, items);
@@ -9781,6 +9805,7 @@ export class Hud {
 
   private updateDelveTracker(): void {
     this.delveTracker.update();
+    this.votivePicker.update();
   }
 
   private updateRiftTracker(): void {
@@ -10927,6 +10952,7 @@ export class Hud {
       if (this.isNythraxisEvent(ev)) this.lastNythraxisCombatEventAt = performance.now();
       if (applyQuestEventPresentation(this, ev)) continue;
       if (applyDungeonGuideSpeech(this, ev)) continue;
+      if (this.delveEvents?.handle(ev)) continue; // delve + descent (hud/delve/)
       switch (ev.type) {
         case 'damage': {
           const src = sim.entities.get(ev.sourceId);
@@ -12823,62 +12849,6 @@ export class Hud {
           }
           break;
         }
-        case 'lockpickOffer':
-          this.openLockpickAnte(ev.objectId, ev.bountiful);
-          break;
-        case 'lockpickSession':
-          this.openLockpickBoard();
-          sfx.playUi('lockpick_begin');
-          break;
-        case 'lockpickStep': {
-          this.lockpickController.onStep(ev.result);
-          switch (ev.result) {
-            case 'advanced': {
-              let pick = Math.floor(Math.random() * 4);
-              if (pick === lpAdvancedLast) pick = (pick + 1) % 4;
-              lpAdvancedLast = pick;
-              sfx.playUi(`lockpick_advanced_${pick + 1}`);
-              break;
-            }
-            case 'slip':
-              sfx.playUi('lockpick_slip');
-              break;
-            case 'bind':
-              sfx.playUi('lockpick_bind');
-              break;
-            case 'trap':
-              sfx.playUi('lockpick_trap');
-              break;
-            case 'pageCleared':
-              sfx.playUi('lockpick_page_cleared');
-              break;
-            case 'retry':
-              sfx.playUi('lockpick_retry');
-              break;
-            case 'success':
-              sfx.playUi('lockpick_success');
-              break;
-            case 'fail':
-              sfx.playUi('lockpick_fail');
-              break;
-          }
-          break;
-        }
-        case 'lockpickEnd':
-          this.endLockpick(ev.outcome, ev.lootTier, ev.sessionId);
-          if (ev.outcome === 'success') sfx.playUi('lockpick_end');
-          break;
-        case 'lockpickBonus': {
-          const tier =
-            ev.tier === 'premium'
-              ? t('sim.lockpick.tierPremium')
-              : ev.tier === 'medium'
-                ? t('sim.lockpick.tierMedium')
-                : t('sim.lockpick.tierLow');
-          this.combatLog(t('sim.lockpick.lockYields', { tier }), HUD_LOG.LOCK_YIELD);
-          sfx.playUi('lockpick_bonus');
-          break;
-        }
         case 'mountTrainSession':
           this.onMountTrainSession(ev.phase);
           break;
@@ -12901,21 +12871,14 @@ export class Hud {
         case 'mountRaceEnd':
           this.endMountRace(ev.outcome, ev.timeTicks);
           break;
-        case 'delveRiteChoosePrompt':
-          this.openRitePanel();
-          break;
-        case 'delveRitePulse':
-          // The chosen sequence is playing; the difficulty popup is no longer needed.
-          this.closeRitePanel(false);
-          break;
-        case 'delveChestLoot':
-          this.openDelveLoot(ev.chestId, ev.items);
-          break;
-        case 'delveComplete':
-          this.showBanner(t('delveUi.summary.title'));
-          break;
-        case 'delveFailed':
-          this.showBanner(t('delveUi.run.failed'));
+        case 'endlessPrompt': // a descent's last floor fell: keep going? (endless_descent.ts)
+          this.confirmDialog(
+            t('hudChrome.endless.promptTitle'),
+            t('hudChrome.endless.promptBody', { depth: formatNumber(ev.depth) }),
+            t('hudChrome.endless.accept'),
+            t('hudChrome.endless.decline'),
+            () => this.sim.descentEndlessAccept(),
+          );
           break;
         case 'riftRaceResult':
           if (ev.outcome === 'won') {
@@ -12935,42 +12898,6 @@ export class Hud {
         case 'riftForgeResult':
           this.riftForgeWindow.onResult(ev); // the window owns the reason line
           break;
-        case 'companionBark': {
-          // Acolyte Tessa's voice line: overhead bubble over her (when on-screen),
-          // plus an attributed combat-log line so it is never missed off-screen.
-          const KNOWN_BARKS = [
-            'run_start',
-            'combat_start',
-            'low_hp',
-            'trap_spotted',
-            'boss_pull',
-            'ally_revive',
-            'completion',
-          ];
-          if (!KNOWN_BARKS.includes(ev.barkId)) break;
-          // The event carries the speaker: companionState can be momentarily
-          // null online (event/snapshot ordering), which used to fall back to
-          // Tessa's name and lines during an Edda run.
-          const companionKey = ev.companionId === 'companion_edda' ? 'edda' : 'tessa';
-          const line = t(`delveUi.companion.${companionKey}.${ev.barkId}` as TranslationKey, {
-            playerName: this.sim.player.name,
-          });
-          const companion = this.sim.companionState;
-          if (companion) this.renderer.showChatBubble(companion.entityId, line, false);
-          this.combatLog(
-            t('delveUi.companion.barkLine', {
-              name: t(`delveUi.board.companion.${companionKey}` as TranslationKey),
-              line,
-            }),
-            HUD_LOG.DELVE_COMPANION,
-          );
-          break;
-        }
-        case 'delveLoreUnlock': {
-          const title = t(`delveUi.lore.${ev.loreId}` as TranslationKey);
-          this.combatLog(t('delveUi.summary.loreUnlock', { title }), HUD_LOG.DELVE_LORE);
-          break;
-        }
         case 'log': {
           const text = localizeSystemText(this.bankWindow.observeStorageText(ev.text));
           // Route mob/boss combat-flavor chatter to the Combat Log tab instead of
@@ -14457,7 +14384,7 @@ export class Hud {
           gatheringProficiency: this.sim.gatheringProficiency,
           factions: this.sim.factions,
           factionCurrencies: this.sim.factionCurrencies,
-          vendorFactionId: vendorFactionForNpc(npc.templateId),
+          vendorFactionId: vendorStockFaction(npc),
           inventory: this.sim.inventory, // token-priced rows (seasonal sweets)
         },
         this.vendorQtyMultiple,

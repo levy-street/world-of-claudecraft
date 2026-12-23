@@ -3,6 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DELVES } from '../src/sim/data';
+import { stageDelveFloors } from '../src/sim/delves/descent';
 import { solveLockActions, stepLock } from '../src/sim/lockpick';
 import { Sim } from '../src/sim/sim';
 import type { SimEvent } from '../src/sim/types';
@@ -23,8 +24,7 @@ function enterFinale(sim: Sim) {
   // must not be turned into a Premium-only Bountiful Coffer by the rare roll
   // (seed 42 rolls Bountiful). See the §7.6 coffer tests in delves.test.ts.
   run.bountiful = false;
-  run.modules = ['reliquary_finale'];
-  run.moduleIndex = 0;
+  stageDelveFloors(run, ['reliquary_finale']);
   (sim as any).spawnDelveModule(run);
   return run;
 }
@@ -170,7 +170,7 @@ describe('lockpick, failure & abandon', () => {
     expect(run.lockpick?.lootTier).toBe('medium');
   });
 
-  it("leaveDelve tears down the leaver's live session (attempt preserved)", () => {
+  it("leaveDelve tears down the leaver's live session (a solo leave forfeits the descent)", () => {
     const sim = makeSim();
     const run = enterFinale(sim);
     killBoss(sim, run);
@@ -179,7 +179,10 @@ describe('lockpick, failure & abandon', () => {
     expect(run.lockpick).not.toBeNull();
     sim.leaveDelve();
     expect(run.lockpick).toBeNull();
-    expect(run.objectState[chestId].attemptAvailable).toBe(true);
+    // Leaving is the descent's Abandon: a solo leaver frees the slot outright,
+    // chest included (a duo partner still inside keeps the run and its attempt).
+    expect(run.partyKey).toBeNull();
+    expect(run.objectState[chestId]).toBeUndefined();
   });
 
   it("removePlayer (disconnect) tears down the owner's live session (attempt preserved)", () => {
@@ -209,8 +212,7 @@ describe('lockpick, fog boundary (anti-cheat)', () => {
     sim.enterDelve('collapsed_reliquary', 'heroic');
     const run = sim.delveRunForPlayer(sim.playerId)!;
     run.bountiful = false; // test the normal heroic lock, not a Premium-only coffer
-    run.modules = ['reliquary_finale'];
-    run.moduleIndex = 0;
+    stageDelveFloors(run, ['reliquary_finale']);
     (sim as any).spawnDelveModule(run);
     killBoss(sim, run);
     const chestId = standOnChest(sim, run);

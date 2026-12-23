@@ -2091,6 +2091,9 @@ export const fr_FR: EnTranslations = {
       "devEmpty": "Aucun contributeur classé pour l'instant.",
       "tabWorldQuests": "Quêtes mondiales",
       "wqBoardsLabel": "Tableaux des scores de quêtes mondiales",
+      "tabDescents": "Descents",
+      "descentDelvesLabel": "Descent delves",
+      "descentRanksLabel": "Descent rank",
       "wqMedal": "Médaille",
       "wqWaves": "Vagues tenues",
       "wqTime": "Temps",
@@ -2274,6 +2277,351 @@ export const fr_FR: EnTranslations = {
       "closesIn": "Se ferme dans {time}",
       "clockMs": "{minutes}:{seconds}",
       "clockHms": "{hours}:{minutes}:{seconds}"
+    },
+    "descentDaily": {
+      "delveTitle": "Daily Descent",
+      "summary": "Today's seed, the same for every player. Solo only. Ranked by depth, then time, and your best run of the day counts.",
+      "boardTitle": "Descent Leaderboard",
+      "loading": "Reading the board...",
+      "empty": "No runs yet today. Be the first.",
+      "cleared": "Cleared in {time}",
+      "depth": "{depth} of {floors} floors in {time}",
+      "yourBest": "Your best: #{rank}, {result}",
+      "offline": "Offline play keeps only your own runs."
+    },
+    "endless": {
+      "promptTitle": "Go Endless?",
+      "promptBody": "You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. If you entered at level 20, your deepest floor goes on the all-time Endless board. Endless floors pay only characters below level 20: experience, gear and gold. Say no to leave by the usual way out. Once you are in, Abandon Descent is the only way out.",
+      "accept": "Go Endless",
+      "decline": "Not this time",
+      "summary": "Clear the last floor and you may go Endless. For a run entered at level 20, the deepest floor stands on the all-time board. Endless floors pay only characters below level 20: experience, gear and gold.",
+      "boardTitle": "Endless board (all time)",
+      "badge": "Reached floor {depth} in Endless",
+      "empty": "No one has gone Endless here yet.",
+      "floor": "Floor {depth}",
+      "trackerPressure": "Abyssal Pressure: {stacks}",
+      "pressureTipTitle": "Abyssal Pressure",
+      "pressureTip": "Every {every} Endless floors add a stack. Each stack makes enemies deal {dmg}% more damage and cuts your Pact healing, leech and shields by {cut}%, up to {max}%. Now: enemies deal {nowDmg}% more, your Pact healing and shields are {nowCut}% weaker."
+    },
+    "descentExtras": {
+      "combo": {
+        "combo_open_flame": {
+          "name": "Open Flame",
+          "desc": "Your first hit on each enemy deals 25% more damage."
+        },
+        "combo_headsman": {
+          "name": "The Headsman",
+          "desc": "You deal 15% more damage to enemies below 30% health."
+        },
+        "combo_iron_maiden": {
+          "name": "Iron Maiden",
+          "desc": "Enemies that strike you in melee take 6% of the damage back."
+        },
+        "combo_waxen_fortress": {
+          "name": "Waxen Fortress",
+          "desc": "Start each floor with a shield worth 10% of your maximum health."
+        },
+        "combo_house_wins": {
+          "name": "The House Wins",
+          "desc": "Gain 4 Luck."
+        },
+        "combo_second_wind": {
+          "name": "Second Wind",
+          "desc": "Dodging heals you for 5% of your maximum health."
+        },
+        "combo_blood_price": {
+          "name": "Blood Price",
+          "desc": "Heal for 5% of the damage you deal."
+        },
+        "combo_jackpot_run": {
+          "name": "Lucky Streak",
+          "desc": "Gain 5 Luck."
+        },
+        "combo_ring_of_fire": {
+          "name": "Ring of Fire",
+          "desc": "Move 10% faster."
+        },
+        "combo_firestorm": {
+          "name": "Firestorm",
+          "desc": "Enemies you kill explode for 15% of their maximum health."
+        },
+        "combo_deep_devotion": {
+          "name": "Deep Devotion",
+          "desc": "Deal 2% more damage for each floor cleared this descent."
+        },
+        "combo_eternal_flame": {
+          "name": "Eternal Flame",
+          "desc": "Light a Candle, and hold one more than usual."
+        }
+      },
+      "curse": {
+        "curse_brittle": {
+          "name": "Brittle Bones",
+          "desc": "You have 12% less maximum health."
+        },
+        "curse_rust": {
+          "name": "Creeping Rust",
+          "desc": "You have 25% less armor."
+        },
+        "curse_dull": {
+          "name": "Dulled Edge",
+          "desc": "Your abilities, spells and healing are 8% weaker."
+        },
+        "curse_ill_luck": {
+          "name": "Ill Luck",
+          "desc": "You lose 3 Luck."
+        },
+        "curse_cold_wick": {
+          "name": "Cold Wick",
+          "desc": "One of your Candles goes out at once."
+        }
+      },
+      "twist": {
+        "ember_week": {
+          "name": "Nothing but Embers",
+          "desc": "Every Pact offered is an Ember Pact."
+        },
+        "twice_the_elites": {
+          "name": "Twice the Elites",
+          "desc": "Every plain fight holds 2 elites. Offers show 1 more card."
+        },
+        "last_wick": {
+          "name": "The Last Wick",
+          "desc": "You start with no Candles and rest floors light none. Offers show 1 more card."
+        },
+        "boss_rush": {
+          "name": "Boss Rush",
+          "desc": "Every elite floor is a boss floor."
+        },
+        "high_stakes": {
+          "name": "High Stakes",
+          "desc": "You start with 5 extra Luck. Enemies have 25% more health and damage."
+        },
+        "restless_depths": {
+          "name": "Restless Depths",
+          "desc": "Two more affixes are awake from the first floor. Offers show 1 more card."
+        }
+      },
+      "altarName": "Cursed Altar",
+      "altarSub": "Take an S tier Pact and its curse, or walk away.",
+      "altarLeave": "Walk Away",
+      "altarLeaveDesc": "Take nothing and lose nothing.",
+      "curseChip": "Cursed",
+      "bargain": "Until the descent ends: {curse}. {effect}",
+      "bargainSelf": "You are cursed: {curse}. {effect}",
+      "bargainAlly": "{player} struck a bargain at the Cursed Altar.",
+      "leaveSelf": "You walk away from the altar.",
+      "leaveAlly": "{player} walks away from the altar.",
+      "comboBanner": "Combo: {name}!",
+      "comboSelf": "Combo woken: {name}. {effect}",
+      "comboFirst": "New combo found: {name}. {effect}",
+      "comboAlly": "{player} woke the combo {name}.",
+      "synergyCombo": "Completes {name}: {effect}",
+      "synergyUnknown": "Completes a combo you have not found yet",
+      "twistLine": "This week: {name}",
+      "save": "Save and Leave",
+      "saveTitle": "Save this descent?",
+      "saveBody": "You leave now and continue from this rest floor later, at the delve board. You can keep one saved descent. Saving replaces the one you have.",
+      "saveCancel": "Keep Going",
+      "savedTitle": "Saved Descent",
+      "savedLine": "Rank {rank}, floor {depth}. Pacts: {pacts}. Candles: {candles}.",
+      "savedContinue": "Continue Descent",
+      "savedElsewhere": "Your saved descent waits at {delve}.",
+      "weeklyTitle": "Weekly Descent",
+      "weeklySummary": "This week's seed and rule are the same for every player. Solo only. Your best run of the week counts, Endless floors included. It does not count toward all-time records.",
+      "weeklyBoardTitle": "Weekly Leaderboard",
+      "weeklyEmpty": "No runs yet this week. Be the first.",
+      "weeklyResult": "Floor {depth} in {time}"
+    },
+    "descentPeaks": {
+      "evolution": {
+        "vot_wickstorm": {
+          "name": "Eye of the Storm",
+          "desc": "A storm follows you. Every 2 sec in combat, lightning strikes up to 3 enemies within 12 yards, each for 15% of the damage you dealt since the last strike."
+        },
+        "vot_wildfire_wax": {
+          "name": "Wildfire Unbound",
+          "desc": "When your damage over time effects spread, the fire also bursts for 10% of the dead enemy's maximum health on every enemy it reaches."
+        },
+        "vot_echo_flame": {
+          "name": "Endless Echo",
+          "desc": "Each echo strikes for 75% of the damage instead of 50%."
+        },
+        "vot_crown_of_cinders": {
+          "name": "Crown of the Pyre King",
+          "desc": "Killing an elite or a boss sets you ablaze: deal 40% more damage for 20 sec."
+        },
+        "vot_blazing_path": {
+          "name": "Scorched Earth",
+          "desc": "Your fire reaches 8 yards and burns twice as hard."
+        },
+        "vot_snake_eyes": {
+          "name": "Loaded Dice",
+          "desc": "One card in every Pact offer is a Pact you already hold, one close to evolving first."
+        },
+        "vot_charmed_wax": {
+          "name": "Heart of Gold",
+          "desc": "Your critical strikes deal an extra 1% of a normal hit for every point of Luck you have."
+        },
+        "vot_renewing_bulwark": {
+          "name": "Breaking Bulwark",
+          "desc": "Each time your shield returns in combat, it strikes every enemy within 8 yards for twice its size."
+        },
+        "vot_mending_breath": {
+          "name": "Reaper's Breath",
+          "desc": "Each enemy you kill also cuts your active cooldowns by 3 sec."
+        }
+      },
+      "peril": {
+        "bloodlust": {
+          "name": "Bloodlust",
+          "desc": "Enemies deal 60% more damage."
+        },
+        "colossus": {
+          "name": "Colossus",
+          "desc": "Enemies have 80% more health and deal 25% more damage."
+        },
+        "vanguard": {
+          "name": "Vanguard",
+          "desc": "Two more of the enemies are elites."
+        },
+        "swarm": {
+          "name": "Swarm",
+          "desc": "Twice as many ordinary enemies."
+        }
+      },
+      "evolveKicker": "Pact Evolved",
+      "evolveNow": "Evolves into {name}: {effect}",
+      "evolveProgress": "Copy {count} of {total} toward {name}",
+      "evolvesTip": "At {count} copies it evolves into {name}: {effect}",
+      "evolvedTip": "Evolved from {pact}: {effect}",
+      "evolvedSelf": "{pact} evolves into {name}. {effect}",
+      "evolvedAlly": "{player} evolved {pact} into {name}.",
+      "pathTitle": "Perilous Passage",
+      "pathSub": "Harder fights until the next boss, for a better Pact offer. The whole party goes.",
+      "pathChip": "Perilous",
+      "pathSafe": "The Safe Way",
+      "pathSafeDesc": "Leave the next floors as they are.",
+      "pathSafeChip": "No risk",
+      "pathReward": "Win every fight before the boss: the last Pact offer holds an S Pact and a copy of a Pact you hold.",
+      "pathSelf": "You take the perilous passage. Until the next boss: {name}. {effect}",
+      "pathAlly": "{player} leads the party down the perilous passage: {name}.",
+      "perilLine": "Perilous until the next boss: {name}",
+      "perilAheadLine": "Perilous passage here: {name}",
+      "runawayBanner": "Catch the {name}!",
+      "runawaySighted": "{name} breaks cover! Kill it within {seconds} sec for another Pact.",
+      "runawayCaught": "Caught! You earn another Pact.",
+      "runawayEscaped": "It got away.",
+      "bossFalls": "{name} falls",
+      "bossHit": "Your biggest hit",
+      "giftSub": "A gift. Turn the card and take it.",
+      "merchantName": "Suspicious Man",
+      "merchantRole": "Buys Anything",
+      "prismatic": "Prismatic",
+      "prismaticName": "Prismatic {name}",
+      "prismaticWorth": "Counts as {count} copies",
+      "bet": "Double or Nothing",
+      "betArm": "Flip the coin",
+      "betStake": "Heads: a tier {tier} card. Tails: the whole offer is gone.",
+      "betStakePrismatic": "Heads: this card turns Prismatic. Tails: the whole offer is gone.",
+      "betAria": "Double or Nothing on {name}. {stake}",
+      "betStreak": "Bets won: {count}. Take it, or bet it again.",
+      "betNothing": "Nothing",
+      "betLost": "You bet {name} and lost. The offer burns away.",
+      "betWon": "You bet {from} and won {to}.",
+      "betWonPrismatic": "You won: {name} turns Prismatic.",
+      "epithet": {
+        "e0": "the Unforgiven",
+        "e1": "the Gravemaker",
+        "e2": "the Oathbreaker",
+        "e3": "the Relentless",
+        "e4": "the Merciless",
+        "e5": "the Widowmaker",
+        "e6": "the Cruel",
+        "e7": "the Undying"
+      },
+      "nemesisName": "{name} {epithet}",
+      "nemesisLine": "Nemesis: {name}",
+      "nemesisOnce": "It ended your last descent.",
+      "nemesisTimes": "It has ended {count} of your descents.",
+      "nemesisPrize": "Beat it for a Pact offer with a card of A tier or better.",
+      "nemesisMet": "{name} has found you again.",
+      "nemesisBeaten": "{name} is beaten at last. You earn another Pact.",
+      "nemesisBeatenBanner": "Nemesis beaten!",
+      "nemesisNew": "{name} is now your Nemesis. It waits in your next descent.",
+      "nemesisAgain": "{name} has ended {count} of your descents. It waits in the next one.",
+      "nemesisWaits": "Your Nemesis waits: {name}",
+      "paceSec": "{seconds} sec",
+      "paceMin": "{minutes} min {seconds} sec",
+      "paceAhead": "{time} faster than your best run",
+      "paceBehind": "{time} slower than your best run",
+      "paceEven": "Level with your best run",
+      "pacePast": "Deeper than your best run!",
+      "forgeTitle": "Pact Forge",
+      "forgeSub": "Burn three Pacts for one more copy of a Pact you hold. Once per rest floor.",
+      "forgeBurn": "Burn",
+      "forgeCopy": "Copy",
+      "forgeHeat": "Heat: {heat}",
+      "forgeGives": "+{heat} heat",
+      "forgeCosts": "Needs {heat} heat",
+      "forgeEvolves": "Evolves into {name}!",
+      "forgeBreaks": "You would lose {name}.",
+      "forgeTakeBack": "Take back {name}",
+      "forgeStrike": "Forge",
+      "forgeLeave": "Leave",
+      "forgeLine": "The Pact Forge burns here",
+      "forgedSelf": "The forge takes {burned} and gives you {pact}.",
+      "forgedAlly": "{player} forged {pact} from {burned}."
+    },
+    "descentEnd": {
+      "fallen": "The Depths Claim You",
+      "cleared": "Descent Cleared",
+      "left": "Descent Over",
+      "floor": "Floor {depth}",
+      "newBest": "New personal best!",
+      "best": "Personal best: floor {depth}",
+      "killedBy": "Killed by {name}",
+      "killedWith": "Killed by {name}: {ability}",
+      "time": "Time",
+      "kills": "Kills",
+      "damage": "Damage dealt",
+      "pactShare": "From Pacts",
+      "biggestHit": "Biggest hit",
+      "build": "Your build",
+      "topPact": "Best Pact: {name}, {amount} damage",
+      "next": "Floors to {name}: {count}",
+      "rival": "Floors to pass {name}: {count}",
+      "found": "New in your Codex: {count}",
+      "again": "Descend Again",
+      "close": "Close"
+    },
+    "pactCodex": {
+      "tab": "Codex",
+      "progress": "Pacts found: {count} of {total}",
+      "combos": "Combos found: {count} of {total}",
+      "unknown": "Not found yet",
+      "comboHint": "Hold the right two Pacts together to wake it.",
+      "stats": "Taken: {taken}. Clears: {clears}. Deepest floor: {depth}.",
+      "pair": "{first} + {second}",
+      "combosTitle": "Combos",
+      "shelfNote": "Every Pact this character has taken in a descent. They do not count toward the Reliquary.",
+      "none": "No Pact yet. Speak with Brother Halven at a delve entrance and begin a descent.",
+      "noMatch": "No Pact found matches your search."
+    },
+    "descentRivals": {
+      "passed": "You passed {name}!",
+      "passedMore": "You passed {name} and {count} more!",
+      "lead": "You now lead the Endless board!",
+      "newBest": "New personal best: floor {depth}"
+    },
+    "descentSigil": {
+      "delver": "Delver",
+      "deepdelver": "Deepdelver",
+      "unfathomed": "Unfathomed",
+      "abyssbound": "Abyssbound",
+      "riftbound": "Riftbound",
+      "voidwalker": "Voidwalker",
+      "tooltip": "{name}: deepest descent floor {depth}"
     },
     "lastkeepMap": {
       "title": "{keep} : {story}",
@@ -2618,6 +2966,8 @@ export const fr_FR: EnTranslations = {
       "desc_referral_tank": "Ancienne récompense des cartes de tampons de parrainage.",
       "desc_referral_raptor": "Obtenu en aidant votre premier ami lié à terminer une carte de tampons.",
       "desc_drakemaw_raptor": "Un raptor de couvée dressé à la selle, originaire de la Caldeira de Drakemaw : tout en muscles et en vitesse, encore empreint d'une légère odeur de cendre.",
+      "name_riftbound_boulder": "Riftbound Boulder",
+      "desc_riftbound_boulder": "A Rift boulder stopped mid-charge and bound. There is no saddle: you stand on the crown and tread it backward, and the stone rolls forward under you.",
       "desc_avian_strider": "Un oiseau de selle imposant dont les lourdes serres et les ailes repliées transforment chaque trajet en un sprint tonitruant.",
       "desc_mech_bird": "Un poulet de guerre mécanique construit à la main qui sprinte sur des servos qui claquent, la clé de remontage tournant toujours.",
       "desc_lanternback_troll": "Un troll des collines brisé jusqu'au joug par des allumeurs de réverbères, portant un trône de fer sur ses épaules avec une lanterne tempête allumée sur chaque bras.",
@@ -5178,7 +5528,8 @@ export const fr_FR: EnTranslations = {
         "riftTracker": "Suivi des failles",
         "dungeonTracker": "Suivi du donjon",
         "swingBarOffhand": "Main gauche",
-        "unitTooltip": "Tooltip"
+        "unitTooltip": "Tooltip",
+        "votivePicker": "Pact Offer"
       },
       "framesMenu": "Paramètres des cadres",
       "framesMenuTitle": "Affiche ou masque chaque cadre individuellement. Un cadre décoché reste masqué jusqu'à ce que vous le recochiez ou que vous rétablissiez les valeurs par défaut.",
@@ -7357,6 +7708,8 @@ export const fr_FR: EnTranslations = {
       "navConquerors": "Conquérants",
       "navProfessions": "Métiers",
       "navHorizons": "Horizons",
+      "navDescent": "Descent",
+      "navDescentAria": "{shelf}: {owned} of {total} Pacts found",
       "navCountAria": "{shelf} : {owned} reliques remplies sur {total}",
       "shelfEmpty": "Aucune page sur cette étagère pour l'instant.",
       "pageComplete": "Enluminée",
@@ -9666,6 +10019,7 @@ export const fr_FR: EnTranslations = {
       "frameGroups": "{trackers} peut regrouper les quêtes, les hauts faits, les failles, les plongées, les objectifs de collecte et le suivi du Reliquaire. {auras} peut regrouper les DoT de la cible et les six pistes d'auras. Activez l'un ou l'autre groupe dans les Paramètres des cadres, ou laissez-le désactivé pour déplacer chaque cadre séparément. {tot} inclut une barre de ressource. {focus} propose trois cibles déplaçables indépendamment : Maj+F1 à Maj+F3 les assignent ; Ctrl+F1 à Ctrl+F3 les sélectionnent. Faites glisser le compteur de dégâts ou de menace n'importe où en dehors de ses boutons pour le déplacer, et faites glisser ses bords pour le redimensionner, même quand les cadres sont verrouillés. Quand les cadres sont déverrouillés, Afficher ou masquer les cadres dispose de son propre menu groupé. Faites un clic droit sur un cadre déverrouillé pour Réinitialiser la taille ou accéder aux Options de cadre. Interface > Cadres contient aussi les Paramètres des cadres et les Options des cadres de groupe, repliables. Verrouiller la Cible de la cible sur la Cible garde ces cadres ensemble. Désactivez-le pour déplacer la Cible de la cible séparément ; le réactiver conserve la position séparée pour plus tard. Les cadres de focus assignés masquent leurs contrôles de configuration ; faites un clic droit et choisissez Retirer le focus pour les restaurer. L'incantation au survol fonctionne aussi sur les cadres de focus.",
       "framesGovernedTalkingHead": "Modifier les cadres desserre également le panneau de dialogue, qui diffuse la ligne parlée d'un PNJ lorsque ce PNJ est hors de votre vue; il porte sa puce nominative lorsqu'il est en vrac.",
       "framesGovernedShardpike": "Modifier les cadres déverrouille aussi la barre de la Pique-éclat, la courte rangée d'actions d'outil de quête qui apparaît près de vos barres d'action uniquement lorsque vous portez la Pique-éclat elle-même ; elle affiche son étiquette de nom quand elle est déverrouillée, pour pouvoir la placer avant le combat.",
+      "framesGovernedVotivePicker": "In a delve descent, Edit Frames also loosens the Pact offer window, so the cards you pick from can open anywhere on screen and at any size.",
       "framesGovernedUnitTooltip": "Edit Frames also unlocks the Tooltip frame: the position where the hover card for a creature or another player appears. Drag it where you want the card to grow from, or hide it from Frames Settings if you do not want hover cards.",
       "framesGovernedPriest": "Modifier les cadres permet aussi de déplacer le médaillon de Dîme sombre et de Bombe de dîme du prêtre Ombre.",
       "framesGovernedResourceAndHill": "Activez Détacher la barre de ressource dans l’onglet Cadres pour que Modifier les cadres déverrouille aussi votre barre de ressource : votre mana, votre énergie ou votre rage peut ainsi être placé séparément, où vous le souhaitez. Largeur de la barre de ressource et Hauteur de la barre de ressource, dans ce même onglet, règlent sa taille. Modifier les cadres déverrouille aussi la barre du Roi de la colline ; Opacité du fond du Roi de la colline, dans cet onglet, estompe son panneau sans nuire à la lisibilité du texte.",
@@ -10488,6 +10842,22 @@ export const fr_FR: EnTranslations = {
       "companionLabel": "Compagne",
       "companionFmt": "{name}, {role}",
       "tiersLabel": "Difficultés",
+      "floorsLabel": "Descent",
+      "floorsFmt": "{tier}: {floors}",
+      "floorKind": {
+        "combat": "Fight",
+        "elite": "Elite",
+        "shrine": "Shrine",
+        "finale": "Guardian"
+      },
+      "descentHeading": "The descent",
+      "descentBody": "Every run is a fresh descent, laid out anew each time you go down: a few fights, an elite guarding the way a third of the way in, a quiet shrine to catch your breath, and the guardian at the bottom. The rooms, the foes in them and the order they come in change from run to run, and the deeper you go, the harder the delve fights back.",
+      "votivesHeading": "Pacts",
+      "votivesBody": "Each fight you win lets you seal a Pact: pick one of three blessings that last until you climb back out. Pacts belong to three Vows, Ember for striking harder, Ward for staying alive and Grace for mending and fortune, and sealing three of one Vow wakes its Resonance, a bonus on top. No two descents hand you the same choices, so no two builds come out the same.",
+      "candlesHeading": "Candles, the shrine and Omens",
+      "candlesBody": "You carry a Candle down with you. Fall, and it gutters out to bring you back at the start of the room; fall again with no Candle left and the descent is over. Some Pacts add a Candle, and the shrine partway down lets you rest and relight one if all of yours have gone out. Seasoned delvers find Omens at that shrine too: curses that make the rest of the run harder in exchange for a richer finish, if you live to collect it.",
+      "keepHeading": "What you keep",
+      "keepBody": "Each room you clear pays a little experience and coin on the spot, and the elite banks Delve Marks for you, so even a descent that ends early is never wasted. The guardian and the spoils behind it are for those who finish. As you go deeper and finish more descents, the keeper gives you more to work with: a chance to rekindle an offer, the Omens at the shrine, a Pact before the first fight, and rarer Pacts in the deepest offers.",
       "affixesLabel": "Modificateurs possibles",
       "whatHeading": "Ce qu'est une plongée",
       "whatBody": "Une plongée est un petit donjon instancié fait rien que pour vous et un allié au plus, une copie privée où l'on ne peut pas vous déranger. Vous la lancez depuis un tableau tenu par un gardien de plongée dans le monde, vous descendez, vous vous frayez un chemin dans une poignée de salles et vous finissez sur un unique gardien. Ce qui attend au-delà de ce gardien varie d'une plongée à l'autre : l'une scelle ses dépouilles derrière une serrure, l'autre exige un rite de vous. Les parcours sont rapides et faits pour être répétés, une plongée est donc un progrès fiable chaque fois que le monde ouvert se tarit.",
@@ -10500,7 +10870,7 @@ export const fr_FR: EnTranslations = {
       "tiersHeading": "Difficulté",
       "tiersBody": "Une plongée propose plus d'une difficulté. La plus élevée rend les ennemis plus forts et tire un modificateur de plongée, et paie davantage en retour. Elle exige aussi que vous ayez quelques niveaux derrière vous avant de vous laisser entrer.",
       "affixesHeading": "Modificateurs de plongée",
-      "affixesBody": "Les plongées plus ardues tirent un modificateur qui change la façon dont se déroule la descente, des morts agités à l'air vicié en passant par une charpente qui menace de céder. Ils augmentent ensemble le danger et la récompense. Chaque plongée puise dans les modificateurs qui conviennent à son thème ; à l'échelle du royaume, l'éventail ressemble à ceci :",
+      "affixesBody": "Les modificateurs s'éveillent à mesure que la descente s'enfonce : la difficulté supérieure commence avec un, et chaque descente en gagne un autre dès que son élite tombe. Chacun change la façon dont se joue le reste de la plongée, des morts agités à l'air vicié en passant par l'eau qui monte. Chaque plongée puise dans les modificateurs qui conviennent à son thème ; à l'échelle du royaume, l'éventail ressemble à ceci :",
       "marksHeading": "Marques de plongée",
       "marksBody": "Nettoyer des plongées rapporte des Marques de plongée, une monnaie tenue à part de votre or. Dépensez-les chez le gardien pour renforcer votre compagnon et récupérer de l'équipement introuvable ailleurs.\n\nLes marques récompensent surtout les premiers parcours de votre journée. Les trois premiers nettoyages de chaque jour paient plein tarif, et ensuite une plongée paie encore, simplement de façon moins fiable, le palier le plus difficile tenant mieux le coup que le plus facile. Le compte se renouvelle chaque jour, inutile donc d'user une plongée jusqu'à la corde : revenez demain et le bon tarif vous attend.",
       "whereHeading": "Où en trouver une",
@@ -14652,6 +15022,28 @@ export const fr_FR: EnTranslations = {
       "moduleEnter": "{name} : {objective}",
       "objectiveClearRoom": "Nettoyez la salle.",
       "objectiveDefeatBoss": "Vainquez le boss.",
+      "objectiveShrine": "Kneel at the shrine.",
+      "noVotive": "You have no Pact to choose right now.",
+      "votiveNotOnOffer": "That Pact is not on offer.",
+      "noRekindle": "You cannot Rekindle again this descent.",
+      "giftOnly": "This Pact is a gift: it can only be taken.",
+      "betRefused": "That Pact cannot be bet.",
+      "betHeld": "A Pact won on a bet can only be taken or bet again.",
+      "forgeCold": "The forge is cold for you until the next rest floor.",
+      "forgeNeedsFour": "The forge asks for three Pacts to burn, and one more to copy.",
+      "forgeRefuses": "The forge cannot strike that deal.",
+      "shrineUsed": "You have already knelt at this shrine.",
+      "shrineEmpty": "The shrine has nothing to offer you.",
+      "altarAsleep": "The altar stays dark for you. Finish a descent to earn First Light.",
+      "shrineNotOnOffer": "That is not on offer at the shrine.",
+      "endlessDeeper": "The descent does not end here. The floor gives way to deeper halls.",
+      "dailySolo": "The Daily Descent is a solo run. Leave your party to enter.",
+      "weeklySolo": "The Weekly Descent is a solo run. Leave your party to enter.",
+      "savedSolo": "A saved descent is a solo run. Leave your party to continue it.",
+      "noSavedRun": "You have no saved descent here.",
+      "saveRestOnly": "You can only save a solo descent on a rest floor.",
+      "descentSaved": "Your descent is saved. Continue it at the delve board.",
+      "riftRestCandle": "You rest and light a Candle.",
       "tombstoneHint": "Un passage en pierre tombale s'ouvre au nord une fois la salle nettoyée.",
       "tombstoneOpen": "Un passage scellé en pierre tombale s'ouvre en grinçant au nord. Avancez dedans pour continuer.",
       "tombstoneInto": "Vous franchissez la pierre tombale pour entrer dans {name}.",
@@ -14826,6 +15218,10 @@ export const fr_FR: EnTranslations = {
         "normal": "Normal",
         "heroic": "Héroïque"
       },
+      "rank": "Rank {rank}",
+      "rankLabel": "Descent rank",
+      "tierLabel": "Difficulty",
+      "rankLine": "Rank {rank}: enemies {stats} health and damage, {affixes} affixes awake from the start, {copper}x copper. Plays as {tier}.",
       "companion": {
         "pick": "Choisir un compagnon",
         "tessa": "Acolyte Tessa",
@@ -14837,7 +15233,15 @@ export const fr_FR: EnTranslations = {
         "maxRank": "Entièrement amélioré"
       },
       "tabDelve": "Plongée",
-      "tabShop": "Boutique"
+      "tabShop": "Boutique",
+      "mode": {
+        "label": "Run type",
+        "standard": "Standard delve",
+        "descent": "Descent",
+        "standardSummary": "{count} rooms, then the finale. No Pacts, shrine or elite, and a second death ends the run.",
+        "daily": "Daily",
+        "weekly": "Weekly"
+      }
     },
     "shop": {
       "price": "{marks} Marques",
@@ -14860,6 +15264,7 @@ export const fr_FR: EnTranslations = {
       "marks": "Marques de plongée : {count}",
       "exitHintOpen": "Avancez dans le passage en pierre tombale (nord)",
       "exitHintLocked": "Éliminez les sbires pour ouvrir le passage au nord",
+      "exitHintBoss": "Defeat the boss to open the passage north",
       "riteChoose": "Approchez-vous du Reliquaire noyé et appuyez sur F pour commencer le rite",
       "ritePlayback": "Observez les autels : mémorisez l'ordre dans lequel ils s'illuminent",
       "riteInput": "Appuyez sur F à chaque autel, dans l'ordre où ils se sont illuminés ({current}/{total})",
@@ -14868,7 +15273,9 @@ export const fr_FR: EnTranslations = {
     "objective": {
       "kill_boss": "Tuer {boss}",
       "recover_artifact": "Récupérer le registre funéraire",
-      "clear_room": "Nettoyer la salle"
+      "clear_room": "Nettoyer la salle",
+      "shrine": "Kneel at the Wayside Shrine, then go on",
+      "rest": "Rest: seal a Pact and light a Candle, then go on"
     },
     "summary": {
       "title": "Plongée terminée",
@@ -14880,6 +15287,1002 @@ export const fr_FR: EnTranslations = {
     },
     "run": {
       "failed": "La plongée a échoué. Vous êtes renvoyé auprès du frère Halven."
+    },
+    "descent": {
+      "title": "The Descent",
+      "floorLine": "Floor {current} of {total}: {kind}",
+      "endlessFloorLine": "Floor {floor}: {kind}",
+      "kind": {
+        "combat": "Fight",
+        "elite": "Elite",
+        "shrine": "Shrine",
+        "boss": "Boss",
+        "rest": "Rest",
+        "finale": "Finale"
+      },
+      "next": "Next: {kind}",
+      "pathAria": "Descent map: floor {current} of {total}",
+      "depth": "Enemies here: +{levels} levels, +{pct} health and damage",
+      "depthStats": "Enemies here: level {level}, +{pct} health and damage",
+      "affixesPending": "Affixes still to wake: {count}",
+      "candles": "Candles: {count}",
+      "candlesAlly": "{name}: {count} Candles",
+      "candlesTip": "A Candle lets you rise again at the floor entrance after a death. With none left, your next death ends the descent for your party.",
+      "eliteMarks": "Banked Marks: {count}",
+      "eliteMarksTip": "Delve Marks the elite floor banked for you. Finish the descent to collect them. A wipe or an abandon still pays them within the daily three full clears, but uses one of those three.",
+      "votivesLabel": "Pacts",
+      "stacked": "{count}× {name}",
+      "cardHeld": "{name} (held: {count})",
+      "omenLabel": "Omen",
+      "resonanceLabel": "Resonance",
+      "abandon": "Abandon Descent",
+      "abandonTitle": "Abandon the descent?",
+      "abandonBody": "You keep the XP and copper each floor banked. Banked elite Marks are paid within the daily three full clears and use one of those three. Your Pacts, your Omen and the finale chest are lost.",
+      "abandonConfirm": "Abandon",
+      "abandonCancel": "Keep Going",
+      "pickTitle": "Seal a Pact",
+      "synergyStack": "Stacks with the {held} you hold. With this one:",
+      "synergyStackPlain": "Stacks with the {held} you hold: this makes {count}.",
+      "synergyResonance": "Your third of this Vow: wakes {name}.",
+      "synergyResonanceStack": "Adds a stack of {name}.",
+      "claimKicker": "Pact sealed",
+      "votiveDamageLine": "Pact damage: {amount} ({pct} of yours)",
+      "votiveDamageTip": "Damage your Pacts added this run: their own hits, such as Fiz Echo, Conflagration and Wildfire Wax spreads, and the extra from bonuses that depend on the fight. Pacts that only raise a stat are not counted.",
+      "votiveCardDamage": "This run: {amount} damage",
+      "cardChip": "{tier} · {vow}",
+      "luckLine": "Luck {luck}",
+      "luckLineMax": "Luck {luck} (max)",
+      "live": {
+        "header": "Right now:",
+        "headerCopies": "Right now, from {count} copies:"
+      },
+      "stat": {
+        "g_meleeDmgPct": "{v} more damage from attacks and abilities",
+        "g_spellDmgPct": "{v} more spell damage",
+        "g_critDmgPhysPct": "Critical attacks deal {total} of a normal hit ({v} more)",
+        "g_critDmgSpellPct": "Critical spells deal {total} of a normal hit ({v} more)",
+        "g_critDmgHealPct": "Critical heals heal {total} of a normal heal ({v} more)",
+        "g_healPct": "{v} more healing done",
+        "g_manaPct": "{v} more maximum mana",
+        "g_dotDmgPct": "{v} more damage over time",
+        "g_meleeHastePct": "Attacks {v} faster",
+        "g_spellHastePct": "Casts {v} faster",
+        "g_petDmgPct": "Your pet deals {v} more damage",
+        "g_onKillSpeedPct": "{v} movement speed for 6 sec after a kill",
+        "g_extraAttackPct": "{v} chance for an extra attack",
+        "g_castPushbackReduction": "{v} less cast pushback when hit",
+        "g_absorbPct": "Your shields absorb {v} more",
+        "g_threatPct": "{v} more threat",
+        "g_secondWindPctPerSec": "Below 35% health, regain {v} of your maximum health every second",
+        "g_manaRegenPct": "{v} more mana regeneration",
+        "g_hotHealPct": "Your heals over time heal {v} more",
+        "s_crit": "{v} critical strike chance",
+        "s_maxHpPct": "{v} maximum health",
+        "s_armorPct": "{v} armor",
+        "s_dodge": "{v} dodge chance",
+        "s_staPct": "{v} Stamina",
+        "s_strPct": "{v} Strength",
+        "s_agiPct": "{v} Agility",
+        "s_intPct": "{v} Intellect",
+        "s_apPct": "{v} attack power",
+        "aoeCut": "You take {v} less damage from area attacks",
+        "bracing": "After a Candle respawn, take 50% less damage for {v} sec",
+        "bulwarkPct": "A shield worth {v} of your maximum health every 15 sec",
+        "candleCap": "You can hold {v} more Candles",
+        "candleChance": "{v} chance to gain a Candle on each floor you clear without dying",
+        "candleSpentPct": "{v} more damage ({n} Candles spent)",
+        "candles": "Gave {v} Candles when lit",
+        "ccCut": "Stuns, fears and incapacitates on you last {v} less",
+        "cdrPct": "Cooldowns {v} shorter",
+        "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
+        "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
+        "comet": "Every {n} yards you move, your next hit deals {v} more damage",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana",
+        "costCut": "Your abilities cost {v} less",
+        "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
+        "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
+        "critPer6Luck": "{v} critical strike chance (from {n} Luck)",
+        "crown": "{v} more Luck",
+        "cutPerLuck": "You take {v} less damage (from {n} Luck)",
+        "depthBurnPct": "Your hits burn for another {v} of the hit over 4 sec ({n} floors cleared)",
+        "dmgPerLuck": "{v} more damage (from {n} Luck)",
+        "dmgPerSpeed": "{v} more damage (from {n} movement speed)",
+        "dodgeHealPct": "Dodging or parrying heals {v} of your maximum health",
+        "dodgePerSpeed": "{v} dodge chance (from {n} movement speed)",
+        "dotEchoChance": "{v} chance for a damage over time tick to strike again for half its damage",
+        "dotEchoSure": "Every damage over time tick strikes again for {a} of its damage",
+        "dotEchoPast": "Every damage over time tick strikes again for {a} of its damage, with a {v} chance for {b} instead",
+        "dotSpread": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards",
+        "dotSpreadBoost": "When an enemy dies, your damage over time effects spread at full duration to every enemy within {v} yards, dealing {d} more damage",
+        "drift": "{v} cast-while-moving charges",
+        "echoChance": "{v} chance for a hit to echo for half its damage",
+        "echoSure": "Every hit echoes for {a} of its damage",
+        "echoPast": "Every hit echoes for {a} of its damage, with a {v} chance for {b} instead",
+        "eliteBanePct": "{v} more damage to elites and bosses",
+        "eliteKillPct": "{v} more damage ({n} elites killed)",
+        "eliteMarksBonus": "{v} more Delve Marks from the elite floor",
+        "emberCritBlast": "With 5 or more Ember Pacts, critical strikes explode for {v} of the hit ({n} held)",
+        "emberResBurnPct": "Critical strikes burn for another {v} of the hit over 4 sec ({n} Ember Resonances)",
+        "emberResPct": "{v} more damage ({n} Ember Resonances)",
+        "everwick": "{v} Candles every 5 floors cleared",
+        "executePct": "{v} more damage to enemies below 30% health",
+        "extraCards": "{v} more cards in every Pact offer",
+        "finishCopperPct": "{v} more copper for finishing the descent",
+        "finishMarks": "{v} more Delve Marks for finishing the descent",
+        "finishXpPct": "{v} more XP for finishing the descent",
+        "firstHitCut": "The first hit from each enemy deals {v} less",
+        "firstHitPct": "{v} more damage on your first hit against each enemy",
+        "flicker": "After you move {v} yards, the next hit on you deals no damage",
+        "floorCdrSec": "Clearing a floor takes {v} sec off your cooldowns",
+        "floorCopperBonus": "{v} more copper from cleared floors",
+        "floorHealPct": "Clearing a fight floor restores {v} of your health and mana",
+        "floorRestorePerLuck": "Clearing a fight floor restores {v} of your health and mana (from {n} Luck)",
+        "floorShieldPct": "A shield worth {v} of your maximum health on each new floor",
+        "floorXpBonus": "{v} more XP from cleared floors",
+        "fullHpPct": "{v} more damage to enemies at full health",
+        "gamblerTaken": "You take {v} more damage",
+        "gutter": "{v} emergency shields per floor when you drop below 25% health",
+        "hazardCut": "You take {v} less damage from hazards and affixes",
+        "hoard": "Gave {v} B tier Pacts when sealed",
+        "jackpot": "{v} cards in every offer roll their tier twice",
+        "killExplodePct": "Kills explode for {v} of the enemy's maximum health",
+        "killFreeCastSec": "For {v} sec after a kill, your abilities cost nothing",
+        "killRestorePct": "Kills restore {v} of your health and mana",
+        "killSpeedPct": "{v} movement speed for 10 sec after a kill",
+        "killStackPct": "Up to {v} more damage after 5 kills on a floor",
+        "lantern": "A guaranteed critical hit every {v} sec",
+        "ledger": "Each B tier or better Pact you seal gives {v} Luck",
+        "leechPct": "Heal for {v} of the damage you deal",
+        "lootChance": "{v} chance for ordinary kills to drop triple copper",
+        "lowHpGuard": "{n} per floor: dropping below 50% health makes you immune for 2 sec and heals {v} of your maximum health",
+        "luck": "{v} Luck",
+        "luckPerSpeed": "{v} Luck (from {n} movement speed)",
+        "martyr": "Survive {v} killing blows with no Candles left",
+        "missingHpCap": "Up to {v} more damage as you lose health",
+        "movingRegen": "Regain {v} of your maximum health every second while moving",
+        "nextOfferSmall": "Made {v} offers smaller",
+        "oocRegenPct": "Out of combat, regain {v} of your maximum health every second",
+        "oocStride": "{v} more movement speed out of combat",
+        "overflowCap": "Overhealing on yourself becomes a shield, up to {v} of your maximum health",
+        "overhealStrike": "{v} of your overhealing strikes the nearest enemy",
+        "perCandleDmg": "{v} more damage ({n} Candles held)",
+        "perCandleHp": "{v} maximum health ({n} Candles held)",
+        "perEmberPct": "{v} more damage ({n} Ember Pacts held)",
+        "perFloorHp": "{v} maximum health ({n} floors cleared)",
+        "perFloorPct": "{v} more damage ({n} floors cleared)",
+        "perFloorShield": "Each floor starts with a shield of {v} of your maximum health ({n} floors cleared)",
+        "perGraceHeal": "{v} more healing done ({n} Grace Pacts held)",
+        "phoenix": "Rise where you fell, immune to damage for {v} sec",
+        "pressureExplodePct": "Kills explode for {v} of the enemy's maximum health ({n} Abyssal Pressure)",
+        "pressurePct": "{v} more damage ({n} Abyssal Pressure)",
+        "pressureSeal": "Abyssal Pressure's extra enemy damage is {v} weaker",
+        "pyreDealt": "{v} more damage",
+        "pyreTaken": "You take {v} more damage",
+        "radiantPct": "Your heals strike a nearby enemy for {v} of the healing",
+        "rerolls": "Gave {v} Rekindles when lit",
+        "respawnBonus": "Candle respawns restore {v} more health and mana",
+        "restLuck": "Resting at a shrine gives {v} Luck",
+        "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
+        "slowCut": "Slows and roots on you last {v} less",
+        "snakeEyes": "At 20 Luck or more, offers show {v} more cards",
+        "speedPerLuck": "{v} movement speed (from {n} Luck)",
+        "stillPct": "{v} more damage after standing still for 2 sec",
+        "stride": "{v} movement speed",
+        "thornPct": "Enemies that hit you take {v} of the damage back",
+        "trailPct": "Enemies within 4 yards burn for {v} of your attack power or intellect every second",
+        "vengeful": "Hits over 15% of your health strike back for {v} of the damage",
+        "vigilCap": "In a long fight, take up to {v} less damage (1% more every 5 sec)",
+        "vigilWard": "A ward absorbs the next hit on you in full, every {v} sec",
+        "vsDottedPct": "{v} more damage to enemies with your damage over time on them",
+        "wardResShield": "A shield of {v} of your maximum health every 15 sec ({n} Ward Resonances)",
+        "wayfarer": "Every 100 yards travelled restores {v} of your health and mana",
+        "wheel": "{v} cards in every offer are tier A or better",
+        "wickstorm": "Every 3rd cast deals {v} more damage, and its damage over time effect keeps it",
+        "windWard": "Being hit shakes off slows and roots, once every {v} sec"
+      },
+      "luckTip": "Every Pact card rolls its tier from your Luck, so more Luck means more A and S cards, S up to 15% a card. Floors you clear help too. Luck also makes gear drop more often and more often blue, and some Pacts grow with it. You start each descent at 1 and can reach 40 at most. Each card now: {odds}.",
+      "oddsEntry": "{tier} {pct}",
+      "pickPending": "{count} more offers waiting",
+      "rekindle": "Rekindle",
+      "later": "Decide Later",
+      "ban": "Ban",
+      "banAria": "Ban {name}: it will not be offered again this descent ({count} bans left)",
+      "bansLeft": "Bans {count}",
+      "revealAll": "Reveal All",
+      "faceDown": "Face-down Pact: select it to reveal",
+      "rekindleAria": "Rekindle: replace these three Pacts with three new ones ({count} left this descent)",
+      "cardAria": "{name}, tier {tier} {vow} Pact: {description}",
+      "shrineTitle": "Wayside Shrine",
+      "shrineSub": "Rest, or take an Omen for a richer finish.",
+      "shrineCardAria": "{name}: {description}",
+      "rest": {
+        "name": "Rest",
+        "desc": "Restore your health and mana, and relight a Candle if all of yours have gone out."
+      },
+      "vow": {
+        "ember": "Ember",
+        "ward": "Ward",
+        "grace": "Grace",
+        "fortune": "Fortune"
+      },
+      "tier": {
+        "d": "D",
+        "c": "C",
+        "b": "B",
+        "a": "A",
+        "s": "S"
+      },
+      "banner": {
+        "floor": "Floor {current}: {kind}",
+        "offer": "A Pact awaits",
+        "resonance": "{vow} Resonance",
+        "unlock": "Descent unlock: {name}"
+      },
+      "log": {
+        "floorCleared": "Floor {current} cleared: +{xp} XP, +{money} banked.",
+        "votiveRecap": "Your Pacts added {amount} damage this run, {pct} of yours.",
+        "votiveRecapTop": "Top Pact: {name}, {amount} damage of its own.",
+        "floorClearedElite": "Floor {current} cleared: +{xp} XP, +{money} banked. The elite falls, and {count} Delve Marks are banked for the finish.",
+        "affixAdded": "The delve stirs: {affix} wakes.",
+        "candleSelf": "Your Candle gutters out. Candles left: {count}.",
+        "candleAlly": "{name}'s Candle gutters out. Candles left: {count}.",
+        "votiveSelf": "You seal {name}.",
+        "votiveAlly": "{player} seals {name}.",
+        "resonanceSelf": "Your {vow} Resonance wakes: {description}",
+        "resonanceAlly": "{player}'s {vow} Resonance wakes.",
+        "restSelf": "You rest at the shrine.",
+        "restAlly": "{player} rests at the shrine.",
+        "omenSelf": "You accept an Omen: {name}.",
+        "omenAlly": "{player} accepts an Omen: {name}.",
+        "unlock": "Descent unlock earned: {name}. {description}",
+        "settled": "{count} banked Delve Marks paid.",
+        "failedOn": "The descent ends on floor {current} of {total}."
+      },
+      "board": {
+        "schedule": "{count} floors: {kinds}",
+        "deepest": "Deepest descent: {count} floors",
+        "deepestNone": "You have not descended yet.",
+        "unlocksTitle": "Descent Unlocks",
+        "unlockLocked": "Locked",
+        "unlockEarned": "Earned"
+      },
+      "votive": {
+        "vot_whetted_wick": {
+          "name": "Whetted Wick",
+          "desc": "Your physical abilities deal 6% more damage."
+        },
+        "vot_kindled_verse": {
+          "name": "Kindled Verse",
+          "desc": "Your spells deal 6% more damage."
+        },
+        "vot_keen_flame": {
+          "name": "Keen Flame",
+          "desc": "Gain 3% critical strike chance."
+        },
+        "vot_bright_brand": {
+          "name": "Bright Brand",
+          "desc": "Your physical abilities deal 10% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_bright_psalm": {
+          "name": "Bright Psalm",
+          "desc": "Your spells deal 10% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_searing_wick": {
+          "name": "Searing Wick",
+          "desc": "Your critical strikes deal an extra 15% of a normal hit: from 200% to 215% for attacks and abilities, and from 150% to 165% for spells."
+        },
+        "vot_pyre_heart": {
+          "name": "Pyre Heart",
+          "desc": "Your abilities and spells deal 12% more damage."
+        },
+        "vot_ember_tithe": {
+          "name": "Ember Tithe",
+          "desc": "Heal for 15% of the damage you and your pet deal to enemies in the descent."
+        },
+        "vot_tallow_skin": {
+          "name": "Tallow Skin",
+          "desc": "Gain 6% maximum health."
+        },
+        "vot_iron_wick": {
+          "name": "Iron Wick",
+          "desc": "Gain 12% armor."
+        },
+        "vot_steady_flame": {
+          "name": "Steady Flame",
+          "desc": "Gain 3% dodge chance."
+        },
+        "vot_warded_vigil": {
+          "name": "Warded Vigil",
+          "desc": "Gain 10% maximum health and 10% armor."
+        },
+        "vot_spare_candle": {
+          "name": "Spare Candle",
+          "desc": "Gain a Candle, up to your Candle cap. A Candle lets you rise again after a death."
+        },
+        "vot_unguttering_flame": {
+          "name": "Unguttering Flame",
+          "desc": "Gain 15% maximum health and 5% dodge chance."
+        },
+        "vot_last_light": {
+          "name": "Last Light",
+          "desc": "Gain a Candle, and rising from a Candle restores your full health and mana instead of half."
+        },
+        "vot_mending_wax": {
+          "name": "Mending Wax",
+          "desc": "Clearing a fight floor restores 20% of your maximum health and mana."
+        },
+        "vot_soft_glow": {
+          "name": "Soft Glow",
+          "desc": "Your healing spells heal for 10% more."
+        },
+        "vot_gilded_wick": {
+          "name": "Gilded Wick",
+          "desc": "Finish this descent to earn 1 extra Delve Mark (within the daily three full clears)."
+        },
+        "vot_warm_hands": {
+          "name": "Warm Hands",
+          "desc": "Your healing spells heal for 15% more, and you gain 10% maximum mana."
+        },
+        "vot_relit_wick": {
+          "name": "Relit Wick",
+          "desc": "Gain 10% stamina, and clearing a fight floor restores 10% of your maximum health and mana."
+        },
+        "vot_sanctified_wax": {
+          "name": "Sanctified Wax",
+          "desc": "Your healing spells heal for 10% more, and clearing a fight floor restores 35% of your maximum health and mana."
+        },
+        "vot_golden_censer": {
+          "name": "Golden Censer",
+          "desc": "Finish this descent to earn 2 extra Delve Marks (within the daily three full clears) and double the copper from the finish."
+        },
+        "vot_pitch_wick": {
+          "name": "Pitch Wick",
+          "desc": "Your damage over time effects deal 8% more damage."
+        },
+        "vot_slow_burn": {
+          "name": "Slow Burn",
+          "desc": "Your damage over time effects deal 10% more damage."
+        },
+        "vot_seething_tallow": {
+          "name": "Seething Tallow",
+          "desc": "Your damage over time effects deal 25% more damage."
+        },
+        "vot_everburning_pitch": {
+          "name": "Everburning Pitch",
+          "desc": "Your damage over time effects deal 50% more damage, and each tick has a 20% chance to strike again for 50% of its damage. Chance past 100% adds another strike."
+        },
+        "vot_quickmatch": {
+          "name": "Quickmatch",
+          "desc": "Your auto-attacks are 5% faster."
+        },
+        "vot_fleet_verse": {
+          "name": "Fleet Verse",
+          "desc": "Gain 5% spell haste."
+        },
+        "vot_beast_brand": {
+          "name": "Beast Brand",
+          "desc": "Your pet deals 10% more damage."
+        },
+        "vot_tempered_taper": {
+          "name": "Tempered Taper",
+          "desc": "Gain 5% strength and 5% agility."
+        },
+        "vot_lamp_oil_mind": {
+          "name": "Lamp-Oil Mind",
+          "desc": "Gain 6% intellect."
+        },
+        "vot_first_spark": {
+          "name": "First Spark",
+          "desc": "Your first hit on each enemy deals 25% more damage."
+        },
+        "vot_snuffers_mercy": {
+          "name": "Snuffer's Mercy",
+          "desc": "Deal 15% more damage to enemies below 30% health."
+        },
+        "vot_cinder_step": {
+          "name": "Cinder Step",
+          "desc": "Killing an enemy grants 20% movement speed for 10 sec."
+        },
+        "vot_sparkcatch": {
+          "name": "Sparkcatch",
+          "desc": "Your critical strikes leave a burn that deals 10% of the hit over 4 sec."
+        },
+        "vot_twin_swing": {
+          "name": "Twin Swing",
+          "desc": "Your auto-attacks have a 10% chance to swing again."
+        },
+        "vot_smoldering_hex": {
+          "name": "Smoldering Hex",
+          "desc": "Your damage over time effects deal 15% more damage, and you gain 2% critical strike chance."
+        },
+        "vot_wildfire_wax": {
+          "name": "Wildfire Wax",
+          "desc": "When an enemy dies with your damage over time effects on it, all of them spread at full duration to every enemy within 8 yards, refreshing any already there. Each extra copy adds 4 yards and makes the spread effects deal 10% more damage."
+        },
+        "vot_packfire": {
+          "name": "Packfire",
+          "desc": "Your pet deals 15% more damage, and you deal 4% more damage."
+        },
+        "vot_rising_heat": {
+          "name": "Rising Heat",
+          "desc": "Each kill on a floor grants 2% more damage, up to 5 stacks. The stacks clear when you leave the floor."
+        },
+        "vot_molten_edge": {
+          "name": "Molten Edge",
+          "desc": "Your physical critical strikes deal an extra 20% of a normal hit."
+        },
+        "vot_white_psalm": {
+          "name": "White Psalm",
+          "desc": "Your spell critical strikes deal an extra 20% of a normal hit."
+        },
+        "vot_elites_bane": {
+          "name": "Elite's Bane",
+          "desc": "Deal 15% more damage to elites and bosses."
+        },
+        "vot_spark_cascade": {
+          "name": "Spark Cascade",
+          "desc": "Each critical strike cuts your active cooldowns by 1 sec, at most once per second."
+        },
+        "vot_ember_chain": {
+          "name": "Ember Chain",
+          "desc": "Your direct damage spells arc to one more enemy within 6 yards for 25% of the damage."
+        },
+        "vot_conflagration": {
+          "name": "Conflagration",
+          "desc": "Enemies you kill explode, dealing 25% of their maximum health as fire damage to enemies within 10 yards."
+        },
+        "vot_living_pyre": {
+          "name": "Living Fury",
+          "desc": "Deal 5% more damage for each Ember Pact you hold. With 5 or more, your critical strikes explode for 6% of the hit per Ember Pact to enemies within 5 yards."
+        },
+        "vot_bonfire_stance": {
+          "name": "Bonfire Stance",
+          "desc": "After standing still for 2 sec, deal 15% more damage until you move."
+        },
+        "vot_echo_flame": {
+          "name": "Fiz Echo",
+          "desc": "Any damage you deal, including damage over time, area damage and your pet, has a 50% chance to strike again for 50% of the damage. Chance past 100% adds another echo."
+        },
+        "vot_blood_and_wax": {
+          "name": "Blood and Wax",
+          "desc": "Deal 1% more damage for every 1% of health you are missing, up to 50%."
+        },
+        "vot_kindled_pact": {
+          "name": "Kindled Pact",
+          "desc": "Each Ember Resonance stack also makes you deal 5% more damage, and makes your critical strikes burn the target for another 10% of the hit over 4 sec."
+        },
+        "vot_crown_of_cinders": {
+          "name": "Crown of Cinders",
+          "desc": "Deal 5% more damage for every elite you have killed this descent, counting the ones you killed before you lit it."
+        },
+        "vot_lantern_strike": {
+          "name": "Lantern Strike",
+          "desc": "Every 5 sec in combat, your next hit is a guaranteed critical strike. More copies make it 1 sec sooner each, down to every 1 sec."
+        },
+        "vot_pyrebound": {
+          "name": "Pyrebound",
+          "desc": "Deal 20% more damage, but take 10% more damage."
+        },
+        "vot_inferno_heart": {
+          "name": "Inferno Heart",
+          "desc": "Your abilities and spells cost 15% less and deal 6% more damage. Warlocks also get back 15% of the Condemnation that Sentence uses."
+        },
+        "vot_whetstone_ash": {
+          "name": "Whetstone Ash",
+          "desc": "Gain 5% attack power."
+        },
+        "vot_inkwax": {
+          "name": "Inkwax",
+          "desc": "Your spells deal 5% more damage, and you gain 2% spell haste."
+        },
+        "vot_ashen_focus": {
+          "name": "Ashen Focus",
+          "desc": "Gain 2% critical strike chance, and your critical strikes deal an extra 5% of a normal hit."
+        },
+        "vot_fuse_wick": {
+          "name": "Fuse Wick",
+          "desc": "Your cooldowns recover 6% faster. More copies multiply, never past twice as fast."
+        },
+        "vot_opening_salvo": {
+          "name": "Opening Salvo",
+          "desc": "Deal 20% more damage to enemies at full health."
+        },
+        "vot_festering_mark": {
+          "name": "Festering Mark",
+          "desc": "Deal 8% more damage to enemies carrying your damage over time effect."
+        },
+        "vot_ember_debt": {
+          "name": "Ember Debt",
+          "desc": "Each Candle you spend this descent makes you deal 6% more damage for the rest of the run."
+        },
+        "vot_depthfire": {
+          "name": "Depthfire",
+          "desc": "Deal 2% more damage for every floor cleared this descent, Endless floors included. Every 5th floor cleared also makes your hits burn for another 5% of the hit over 4 sec."
+        },
+        "vot_abyss_eater": {
+          "name": "Abyss Eater",
+          "desc": "Deal 10% more damage for each stack of Abyssal Pressure on the floor. With any Pressure, enemies you kill explode for 10% of their maximum health per stack to enemies within 6 yards."
+        },
+        "vot_wickstorm": {
+          "name": "Wickstorm",
+          "desc": "Every 3rd ability or spell you cast deals double damage, and a damage over time effect it applies keeps the bonus for its whole duration. Each extra copy adds another 100%."
+        },
+        "vot_waxen_hide": {
+          "name": "Waxen Hide",
+          "desc": "Gain 8% stamina."
+        },
+        "vot_thick_tallow": {
+          "name": "Thick Tallow",
+          "desc": "Gain 8% armor and 2% dodge chance."
+        },
+        "vot_steady_hands": {
+          "name": "Steady Hands",
+          "desc": "Damage pushes your casts back 50% less. More copies multiply."
+        },
+        "vot_bulwark_taper": {
+          "name": "Bulwark Taper",
+          "desc": "Your absorb shields are 10% stronger."
+        },
+        "vot_ironwax_grip": {
+          "name": "Ironwax Grip",
+          "desc": "Gain 4% strength and 6% armor."
+        },
+        "vot_hearthwatch": {
+          "name": "Hearthwatch",
+          "desc": "Out of combat in the descent, regain 5% of your maximum health every second."
+        },
+        "vot_pilot_light": {
+          "name": "Pilot Light",
+          "desc": "Entering a floor grants a shield that absorbs 10% of your maximum health for 10 sec."
+        },
+        "vot_tallow_guard": {
+          "name": "Tallow Guard",
+          "desc": "The first hit each enemy lands on you deals 30% less damage."
+        },
+        "vot_cold_wax": {
+          "name": "Cold Wax",
+          "desc": "Slows and roots on you last 25% shorter."
+        },
+        "vot_sentinel_wick": {
+          "name": "Sentinel Wick",
+          "desc": "Gain 5% maximum health, and you generate 20% more threat."
+        },
+        "vot_hardening_shell": {
+          "name": "Hardening Shell",
+          "desc": "Once per floor, dropping below 50% health makes you immune to damage for 2 sec and heals you for 25% of your maximum health."
+        },
+        "vot_guttering_guard": {
+          "name": "Guttering Guard",
+          "desc": "Once per floor, a hit that drops you below 25% health grants a shield that absorbs 20% of your maximum health for 6 sec."
+        },
+        "vot_thornwick": {
+          "name": "Thornwick",
+          "desc": "Enemies that strike you in melee take 6% of that damage back as fire damage."
+        },
+        "vot_candlemaker": {
+          "name": "Candlemaker",
+          "desc": "Clearing a floor without dying on it has a 25% chance to give you a Candle."
+        },
+        "vot_unbowed": {
+          "name": "Unbowed",
+          "desc": "Stuns, fears and incapacitates on you last 25% shorter."
+        },
+        "vot_ash_ward": {
+          "name": "Ash Ward",
+          "desc": "Your absorb shields are 15% stronger, and you gain 6% maximum health."
+        },
+        "vot_sealed_flame": {
+          "name": "Sealed Flame",
+          "desc": "Take 20% less damage from area effects."
+        },
+        "vot_long_vigil": {
+          "name": "Long Vigil",
+          "desc": "Every 3 sec in combat, take 1% less damage, up to 8%. Leaving combat resets it."
+        },
+        "vot_light_feet": {
+          "name": "Light Feet",
+          "desc": "Dodging or parrying an attack heals you for 5% of your maximum health."
+        },
+        "vot_last_gasp": {
+          "name": "Last Gasp",
+          "desc": "Below 35% health, regain 2% of your maximum health every second."
+        },
+        "vot_unbroken_vigil": {
+          "name": "Unbroken Vigil",
+          "desc": "Every 8 sec, a ward absorbs the next hit on you in full. More copies make it 1 sec sooner each, down to every 4 sec."
+        },
+        "vot_martyrs_candle": {
+          "name": "Martyr's Candle",
+          "desc": "Once per descent, a killing blow while you have no Candles leaves you at 1 health and immune to damage for 5 sec."
+        },
+        "vot_twin_wicks": {
+          "name": "Twin Wicks",
+          "desc": "You can hold one more Candle, and you gain a Candle now."
+        },
+        "vot_phoenix_rise": {
+          "name": "Phoenix Rise",
+          "desc": "Rising from a Candle happens where you fell, with 5 sec of immunity to damage."
+        },
+        "vot_bastion_flame": {
+          "name": "Bastion Flame",
+          "desc": "Gain 20% maximum health, but deal 5% less damage."
+        },
+        "vot_ironheart_pact": {
+          "name": "Ironheart Pact",
+          "desc": "Each Ward Resonance stack gives you a shield that absorbs 10% of your maximum health every 15 sec."
+        },
+        "vot_renewing_bulwark": {
+          "name": "Renewing Bulwark",
+          "desc": "Every 15 sec, gain a shield that absorbs 10% of your maximum health."
+        },
+        "vot_vengeful_ward": {
+          "name": "Vengeful Ward",
+          "desc": "A hit that takes more than 15% of your maximum health deals half of that damage back to the attacker."
+        },
+        "vot_hallowed_bulwark": {
+          "name": "Hallowed Bulwark",
+          "desc": "Gain 12% maximum health, 15% armor and 5% dodge chance."
+        },
+        "vot_undying_ember": {
+          "name": "Undying Ember",
+          "desc": "Each Candle you hold grants 8% maximum health and 3% more damage."
+        },
+        "vot_tallow_pane": {
+          "name": "Tallow Pane",
+          "desc": "Gain 5% maximum health and 4% armor."
+        },
+        "vot_deep_breath": {
+          "name": "Deep Breath",
+          "desc": "Rising from a Candle restores 15% more health and mana."
+        },
+        "vot_pressure_seal": {
+          "name": "Pressure Seal",
+          "desc": "Abyssal Pressure's extra enemy damage is 25% weaker against you."
+        },
+        "vot_long_exhale": {
+          "name": "Long Exhale",
+          "desc": "Clearing a fight floor restores 30% of your maximum health and mana."
+        },
+        "vot_abyssal_hide": {
+          "name": "Abyssal Hide",
+          "desc": "Each floor you clear grants 1.5% maximum health for the rest of the run."
+        },
+        "vot_pressure_diver": {
+          "name": "Pressure Diver",
+          "desc": "Deal 8% more damage for each stack of Abyssal Pressure on the floor."
+        },
+        "vot_lantern_hoard": {
+          "name": "Lantern Hoard",
+          "desc": "Gain 3 Luck."
+        },
+        "vot_drowned_crown": {
+          "name": "Drowned Crown",
+          "desc": "Deal 12% more damage for each stack of Abyssal Pressure on the floor. With any Pressure, enemies you kill explode for 15% of their maximum health per stack to enemies within 6 yards."
+        },
+        "vot_deepward_shell": {
+          "name": "Deepward Shell",
+          "desc": "Each floor starts with a shield that absorbs 3% of your maximum health for every floor cleared this descent."
+        },
+        "vot_riftheart": {
+          "name": "Riftheart",
+          "desc": "Deal 3% more damage for every floor cleared this descent, Endless floors included."
+        },
+        "vot_last_lantern": {
+          "name": "Last Lantern",
+          "desc": "Gain a Candle now. Clearing a fight floor restores 25% of your maximum health and mana."
+        },
+        "vot_stoneset": {
+          "name": "Stoneset",
+          "desc": "Gain 12% armor and 6% maximum health."
+        },
+        "vot_bracing_wick": {
+          "name": "Bracing Wick",
+          "desc": "After rising from a Candle, take 50% less damage for 8 sec. More copies add 4 sec each."
+        },
+        "vot_iron_lung": {
+          "name": "Lead Lung",
+          "desc": "Affix and hazard damage, such as Bad Air and Blackwater, hurts you 35% less."
+        },
+        "vot_second_skin": {
+          "name": "Second Skin",
+          "desc": "Each floor you clear grants 1% maximum health for the rest of the run."
+        },
+        "vot_wardens_oath": {
+          "name": "Warden's Oath",
+          "desc": "Gain 20% maximum health, and you generate 30% more threat."
+        },
+        "vot_depthbound_ward": {
+          "name": "Dubbed Ward",
+          "desc": "Each floor starts with a shield that absorbs 1% of your maximum health for every floor cleared this descent."
+        },
+        "vot_everwick": {
+          "name": "Everwick",
+          "desc": "Gain a Candle now, and every 5th floor you clear gives you another."
+        },
+        "vot_quiet_breath": {
+          "name": "Quiet Breath",
+          "desc": "Your mana regeneration is 20% faster."
+        },
+        "vot_kind_ember": {
+          "name": "Kind Ember",
+          "desc": "Your heal over time effects heal for 10% more."
+        },
+        "vot_copper_wick": {
+          "name": "Copper Wick",
+          "desc": "Fight floors bank 50% more copper."
+        },
+        "vot_scholars_taper": {
+          "name": "Scholar's Taper",
+          "desc": "Fight floors bank 25% more experience."
+        },
+        "vot_lucky_drip": {
+          "name": "Lucky Drip",
+          "desc": "Ordinary enemies you kill have a 15% chance to drop triple copper."
+        },
+        "vot_mending_breath": {
+          "name": "Mending Breath",
+          "desc": "Killing an enemy restores 5% of your maximum health and mana."
+        },
+        "vot_gentle_light": {
+          "name": "Gentle Light",
+          "desc": "Your critical heals heal for an extra 20% of a normal heal."
+        },
+        "vot_wellspring": {
+          "name": "Wellspring",
+          "desc": "Clearing a floor cuts all your cooldowns by 30 sec."
+        },
+        "vot_lamplighters_purse": {
+          "name": "Lamplighter's Purse",
+          "desc": "The elite floor banks 1 extra Delve Mark for the finish."
+        },
+        "vot_fortunes_wick": {
+          "name": "Dual Fortune",
+          "desc": "Every later Pact offer shows one more card, up to 8."
+        },
+        "vot_overflow": {
+          "name": "Overflow",
+          "desc": "Overhealing on yourself becomes a shield, up to 10% of your maximum health."
+        },
+        "vot_rekindler": {
+          "name": "Rekindler",
+          "desc": "Gain one more Rekindle this descent."
+        },
+        "vot_tidewax": {
+          "name": "Tidewax",
+          "desc": "Gain 25% maximum mana. For 4 sec after a kill, your abilities cost no mana, rage, energy or Focus."
+        },
+        "vot_shrine_blessing": {
+          "name": "Shrine Blessing",
+          "desc": "Each rest floor also gives you a B tier Pact offer."
+        },
+        "vot_golden_hour": {
+          "name": "Golden Hour",
+          "desc": "Finish this descent for 100% more clear experience and 2 extra Delve Marks (within the daily three full clears). Each extra copy pays its Marks past that limit."
+        },
+        "vot_endless_wick": {
+          "name": "Endless Wick",
+          "desc": "Clearing a fight floor restores 100% of your maximum health and mana."
+        },
+        "vot_votive_hoard": {
+          "name": "Pact Hoard",
+          "desc": "Gain a random B tier Pact of your leading Vow right away."
+        },
+        "vot_strong_brew": {
+          "name": "Strong Brew",
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too."
+        },
+        "vot_grace_ascendant": {
+          "name": "Grace Ascendant",
+          "desc": "For each Grace Pact you hold, heal for 10% more. Half of your overhealing strikes the nearest enemy as holy damage."
+        },
+        "vot_radiant_overflow": {
+          "name": "Radiant Overflow",
+          "desc": "15% of the healing you do also strikes the nearest enemy as holy damage."
+        },
+        "vot_four_leaf_taper": {
+          "name": "Four-Leaf Taper",
+          "desc": "Gain 1 Luck."
+        },
+        "vot_loaded_wick": {
+          "name": "Loaded Wick",
+          "desc": "Gain 3 Luck, but your next Pact offer shows only 2 cards."
+        },
+        "vot_coin_toss": {
+          "name": "Coin Toss",
+          "desc": "Each floor you clear has a 50% chance to give you 1 Luck."
+        },
+        "vot_charmed_wax": {
+          "name": "Charmed Wax",
+          "desc": "Gain 1 Luck, and 1% critical strike chance for every 6 Luck you have."
+        },
+        "vot_second_glance": {
+          "name": "Second Glance",
+          "desc": "Gain 1 Luck and one more Rekindle this descent."
+        },
+        "vot_gamblers_taper": {
+          "name": "Gambler's Taper",
+          "desc": "Gain 3 Luck, but take 5% more damage."
+        },
+        "vot_fortunes_favor": {
+          "name": "Fortune's Favor",
+          "desc": "Deal 0.5% more damage for every point of Luck you have."
+        },
+        "vot_charmed_hide": {
+          "name": "Charmed Hide",
+          "desc": "Take 0.25% less damage for every point of Luck you have, up to 20%."
+        },
+        "vot_wishing_well": {
+          "name": "Wishing Well",
+          "desc": "Each rest floor gives you 2 Luck."
+        },
+        "vot_snake_eyes": {
+          "name": "Snake Eyes",
+          "desc": "Gain 1 Luck. While you have 20 Luck or more, Pact offers show one more card."
+        },
+        "vot_jackpot": {
+          "name": "Jackpot",
+          "desc": "One card in every Pact offer rolls its tier twice and keeps the better. Each copy you hold does this for one more card."
+        },
+        "vot_golden_thread": {
+          "name": "Golden Thread",
+          "desc": "Gain 5 Luck."
+        },
+        "vot_fates_ledger": {
+          "name": "Fate's Ledger",
+          "desc": "Each B tier or better Pact you pick gives you 1 Luck."
+        },
+        "vot_ladys_grace": {
+          "name": "Eerie Grace",
+          "desc": "Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have."
+        },
+        "vot_fortunes_crown": {
+          "name": "Fortune's Crown",
+          "desc": "Your Luck counts double, up to the cap of 40. Each more copy adds another multiple."
+        },
+        "vot_wheel_of_fate": {
+          "name": "Wheel of Fate",
+          "desc": "Gain 3 Luck, and one card in every Pact offer is A tier or better."
+        },
+        "vot_quickflame": {
+          "name": "Quickflame",
+          "desc": "Gain 3% movement speed, and deal 2% more damage."
+        },
+        "vot_running_ember": {
+          "name": "Running Ember",
+          "desc": "Gain 4% movement speed and 3% critical strike chance."
+        },
+        "vot_momentum_wick": {
+          "name": "Momentum Wick",
+          "desc": "Gain 5% movement speed, and deal 0.5% more damage for every 1% of Pact movement speed you have."
+        },
+        "vot_comet_trail": {
+          "name": "Comet Trail",
+          "desc": "Gain 10% movement speed. Every 20 yards you move charges a Comet: your next hit deals 100% more damage."
+        },
+        "vot_blazing_path": {
+          "name": "Blazing Path",
+          "desc": "Gain 10% movement speed. You leave a trail of fire wherever you go. Every second, in or out of combat, it burns enemies within 4 yards for 10% of your attack power or intellect."
+        },
+        "vot_fleet_foot": {
+          "name": "Fleet Foot",
+          "desc": "Gain 3% movement speed and 2% dodge chance."
+        },
+        "vot_slipstream": {
+          "name": "Slipstream",
+          "desc": "Gain 4% movement speed, and slows and roots on you last 20% shorter."
+        },
+        "vot_untouchable_wax": {
+          "name": "Untouchable Wax",
+          "desc": "Gain 6% movement speed, and 1% dodge chance for every 5% of Pact movement speed you have."
+        },
+        "vot_wind_ward": {
+          "name": "Wind Ward",
+          "desc": "Gain 8% movement speed. Taking a hit breaks slows and roots on you, at most every 10 sec."
+        },
+        "vot_flicker": {
+          "name": "Flicker",
+          "desc": "Gain 10% movement speed. After you move 10 yards, the next hit on you deals no damage."
+        },
+        "vot_light_step": {
+          "name": "Light Step",
+          "desc": "Gain 3% movement speed, and your mana regeneration is 10% faster."
+        },
+        "vot_pilgrims_pace": {
+          "name": "Pilgrim's Pace",
+          "desc": "Gain 5% movement speed, and 15% more out of combat in the descent."
+        },
+        "vot_runners_breath": {
+          "name": "Runner's Breath",
+          "desc": "Gain 5% movement speed, and regain 2% of your maximum health every second while moving."
+        },
+        "vot_swiftwater": {
+          "name": "Swiftwater",
+          "desc": "Gain 7% movement speed, and clearing a fight floor restores 25% of your maximum health and mana."
+        },
+        "vot_wayfarers_grace": {
+          "name": "Wayfarer's Grace",
+          "desc": "Gain 10% movement speed, and every 100 yards you travel restores 15% of your maximum health and mana."
+        },
+        "vot_quicksilver_coin": {
+          "name": "Quicksilver Coin",
+          "desc": "Gain 4% movement speed and 1 Luck."
+        },
+        "vot_fortune_runner": {
+          "name": "Fortune Runner",
+          "desc": "Gain 1% movement speed for every 4 Luck you have, up to 15%."
+        },
+        "vot_rabbits_foot": {
+          "name": "Rabbit's Foot",
+          "desc": "Gain 6% movement speed and 3 Luck."
+        },
+        "vot_gilded_wings": {
+          "name": "Gilded Wings",
+          "desc": "Gain 10% movement speed, and 1 Luck for every 5% of Pact movement speed you have."
+        },
+        "vot_drifting_wick": {
+          "name": "Drifting Wick",
+          "desc": "Gain 5% movement speed and a charge that lets one cast or channel finish while you move, recharging every 10 sec. More copies add a charge and recharge 2 sec faster each, down to 5 sec."
+        },
+        "vot_walking_flame": {
+          "name": "Walking Flame",
+          "desc": "Gain 5% movement speed, and every cast and channel finishes while you move."
+        }
+      },
+      "resonance": {
+        "ember": {
+          "name": "Ember Resonance",
+          "desc": "Your critical strikes deal an extra 10% of a normal hit: from 200% to 210% for attacks and abilities, and from 150% to 160% for spells."
+        },
+        "ward": {
+          "name": "Ward Resonance",
+          "desc": "Gain 5% maximum health and a Candle (2 at most)."
+        },
+        "grace": {
+          "name": "Grace Resonance",
+          "desc": "Your healing spells heal for 5% more, and clearing a fight floor restores 25% of your maximum health and mana."
+        },
+        "fortune": {
+          "name": "Fortune Resonance",
+          "desc": "Gain 2 Luck."
+        }
+      },
+      "omen": {
+        "omen_thin_blood": {
+          "name": "Thin Blood",
+          "desc": "You have 15% less maximum health. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+        },
+        "omen_rusted_mail": {
+          "name": "Rusted Mail",
+          "desc": "You have 30% less armor. Finish the descent for 2 extra Delve Marks (within the daily three full clears)."
+        },
+        "omen_heavy_hands": {
+          "name": "Heavy Hands",
+          "desc": "Your abilities, spells and healing are 10% weaker. Finish the descent for 2 extra Delve Marks (within the daily three full clears) and 50% more clear XP."
+        },
+        "omen_snuffed_wick": {
+          "name": "Snuffed Wick",
+          "desc": "Every Candle you hold goes out. Until you gain another, your next death ends the descent for your whole party. Finish it for 3 extra Delve Marks (within the daily three full clears)."
+        }
+      },
+      "unlock": {
+        "kindling": {
+          "name": "Kindling",
+          "desc": "Clear an elite floor: once per descent, Rekindle a Pact offer for three new choices."
+        },
+        "first_light": {
+          "name": "First Light",
+          "desc": "Finish a descent: Cursed Altars wake on some rest floors, trading an S Pact for a curse."
+        },
+        "candlewatch": {
+          "name": "Candlewatch",
+          "desc": "Finish 5 descents: begin every descent with a Pact offer."
+        },
+        "hallowed_ground": {
+          "name": "Hallowed Ground",
+          "desc": "Finish a Heroic descent: Ember Tithe and Last Light join the Pact pool."
+        }
+      },
+      "shrineName": "Wayside Shrine"
     },
     "npc": {
       "halven": {
@@ -15003,7 +16406,27 @@ export const fr_FR: EnTranslations = {
       "cult_remnants": "Vestiges du culte",
       "high_water": "Hautes eaux",
       "lively_choir": "Chœur animé",
-      "belligerent_dead": "Morts belliqueux"
+      "belligerent_dead": "Morts belliqueux",
+      "bolstered": "Bolstered",
+      "savage": "Savage",
+      "swift": "Swift",
+      "horde": "Horde",
+      "tyrant": "Tyrant",
+      "relentless": "Relentless"
+    },
+    "affixDesc": {
+      "restless_graves": "When an ordinary enemy dies, a Reliquary Bonewalker claws out of the ground 3 seconds later.",
+      "bad_air": "Every 8 seconds the foul air poisons you for 6 Nature damage over 4 seconds. Shrine floors are clear.",
+      "candleblind": "The dark hides you: enemies notice you only within 65% of their usual range.",
+      "high_water": "Blackwater pools and the Blackwater marks hit 35% harder.",
+      "lively_choir": "The Drowned Litany boss calls 2 extra Choir Thralls at each Cantor phase and at the final bell.",
+      "belligerent_dead": "Grave-silt Bulwarks have 10% more health.",
+      "bolstered": "Enemies have 20% more health.",
+      "savage": "Enemies hit 15% harder.",
+      "swift": "Enemies move 15% faster.",
+      "horde": "Ordinary enemies have 15% more health and hit 10% harder.",
+      "tyrant": "Bosses and elites have 25% more health and their mechanics hit 15% harder.",
+      "relentless": "Bosses and elites hit 15% harder and move 10% faster."
     },
     "blessing": {
       "chapel_candle": "Chandelle de chapelle : une plongée plus sûre, une Marque de moins à la fin."
@@ -25385,6 +26808,9 @@ export const fr_FR: EnTranslations = {
       "reins_thunderstrut_gobbler": {
         "name": "Rênes de Pavane-Tonnerre, le Grand Dindon"
       },
+      "reins_riftbound_boulder": {
+        "name": "Bindstone of the Riftbound Boulder"
+      },
       "varkhul_forgebreaker": {
         "name": "Brise-forge, engin de Varkhul"
       },
@@ -25993,6 +27419,12 @@ export const fr_FR: EnTranslations = {
       "reliquary_saintless_effigy": {
         "name": "Effigie sans saint"
       },
+      "reliquary_ossuary_castellan": {
+        "name": "Ossuary Castellan"
+      },
+      "reliquary_gravecall_hierophant": {
+        "name": "Gravecall Hierophant"
+      },
       "deacon_varric": {
         "name": "Diacre Vandric"
       },
@@ -26037,6 +27469,12 @@ export const fr_FR: EnTranslations = {
       },
       "choir_thrall": {
         "name": "Serf des tourbières"
+      },
+      "litany_silt_colossus": {
+        "name": "Silt Colossus"
+      },
+      "litany_drowned_precentor": {
+        "name": "Drowned Precentor"
       },
       "sister_nhalia_drowned_canticle": {
         "name": "Sœur Nhalia, le Cantique noyé"
@@ -29796,6 +31234,16 @@ export const fr_FR: EnTranslations = {
         "objectives": {
           "0": {
             "label": "Soin efficace porté au mannequin de soins"
+          }
+        }
+      },
+      "q_hub_the_way_down": {
+        "title": "The Way Down",
+        "text": "Not everyone earns their strength running errands, {playerName}. North of here, on Reliquary Hill, Brother Halven keeps the door to a ruin that never lies still. He calls the trips below Descents: fight floor by floor, take a Pact, see how deep you get. They are good fun, and you can level up down there instead of questing. Just know the trade: while you are below, your quests up here will not finish themselves. Go and see him, and mind the spiders at Sableweb on the way.",
+        "completion": "Hale sent you? Good. He only sends the ones who hit back. The ruin will take you at any level, {playerName}. Choose a Descent, start at rank D, and go as deep as you dare. You keep the experience you earn, even if you fall. There is a second way down, the Drowned Litany, far to the north in Mirefen Marsh. You will find me there too, once the road no longer frightens you. And when you tire of the dark, the vale and its quests will still be here.",
+        "objectives": {
+          "0": {
+            "label": "Speak with Brother Halven"
           }
         }
       },

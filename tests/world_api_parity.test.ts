@@ -435,6 +435,7 @@ export const IWORLD_MEMBERS = [
   { name: 'enterDungeon', kind: 'method' },
   { name: 'leaveDungeon', kind: 'method' },
   { name: 'enterDelve', kind: 'method' },
+  { name: 'enterDelveWithMode', kind: 'method' },
   { name: 'leaveDelve', kind: 'method' },
   { name: 'delveInteract', kind: 'method' },
   { name: 'companionUpgrade', kind: 'method' },
@@ -458,6 +459,14 @@ export const IWORLD_MEMBERS = [
   { name: 'delveMarks', kind: 'data' },
   { name: 'companionUpgrades', kind: 'data' },
   { name: 'delveDaily', kind: 'data' },
+  { name: 'delveVotivePick', kind: 'method' },
+  { name: 'delveVotiveReroll', kind: 'method' },
+  { name: 'delveVotiveBan', kind: 'method' },
+  { name: 'delveShrineChoose', kind: 'method' },
+  { name: 'delveDeepest', kind: 'data' },
+  { name: 'delveUnlocks', kind: 'data' },
+  { name: 'descentJournal', kind: 'data' },
+  { name: 'saveDescent', kind: 'method' },
   { name: 'professionsState', kind: 'data' },
   { name: 'stationPlacements', kind: 'data' },
   { name: 'craftingIdentity', kind: 'data' },
@@ -519,6 +528,9 @@ export const IWORLD_MEMBERS = [
   { name: 'raidLockouts', kind: 'method' }, // read-returning (5/6)
   { name: 'worldBossActive', kind: 'method' }, // realm liveness, separate from loot lockout
   { name: 'answerDungeonGuide', kind: 'method' }, // a dungeon guide's offer answer (send-only)
+  { name: 'descentDailyLeaderboard', kind: 'method' }, // today's Daily board (a REST read)
+  { name: 'descentEndlessLeaderboard', kind: 'method' }, // Endless (src/sim/endless_descent.ts)
+  { name: 'descentEndlessAccept', kind: 'method' }, // Endless (src/sim/endless_descent.ts)
   { name: 'dungeonRun', kind: 'data' }, // the group dungeon run stood in, with boss progress (null outside)
   { name: 'riftFloor', kind: 'data' }, // active procedural rift floor (null outside)
   { name: 'riftCollisionToken', kind: 'data' }, // per-Sim rift collision registry key
@@ -1031,9 +1043,17 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
-    expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    // Plus the roguelike descent (docs/prd/delves-roguelike.md): delveDeepest and
+    // delveUnlocks (data), delveVotivePick, delveVotiveReroll and
+    // delveShrineChoose (methods): 476/142/334. The board's Standard or Descent
+    // pick (enterDelveWithMode, a method) makes it 477/142/335. The Daily and Endless
+    // boards (descentDailyLeaderboard, descentEndlessLeaderboard) and the Endless yes
+    // (descentEndlessAccept), all methods: 480/142/338. The Votive ban
+    // (delveVotiveBan, a method): 481/142/339. The descent journal (descentJournal,
+    // data) and save and leave (saveDescent, a method): 483/143/340.
+    expect(IWORLD_MEMBERS.length).toBe(483);
+    expect(DATA_MEMBERS.length).toBe(143);
+    expect(METHOD_MEMBERS.length).toBe(340);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1168,11 +1188,21 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'deliverCommissionOrder',
       'delveBuyShopItem',
       'delveDaily',
+      'delveDeepest',
       'delveInteract',
       'delveMarks',
       'delveRiteChoose',
       'delveRun',
       'delveShopOffers',
+      'delveShrineChoose',
+      'delveUnlocks',
+      'delveVotiveBan',
+      'delveVotivePick',
+      'delveVotiveReroll',
+      'descentDailyLeaderboard',
+      'descentEndlessAccept',
+      'descentEndlessLeaderboard',
+      'descentJournal',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -1198,6 +1228,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'dungeonFinderSetRoles',
       'dungeonRun',
       'enterDelve',
+      'enterDelveWithMode',
       'enterDungeon',
       'enterVehicle',
       'entities',
@@ -1408,6 +1439,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
       'saveActionBarLayout',
+      'saveDescent',
       'saveLoadout',
       'searchCharacters',
       'selectAccountBank',
@@ -1567,8 +1599,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'deedStats',
       'deedsEarned',
       'delveDaily',
+      'delveDeepest',
       'delveMarks',
       'delveRun',
+      'delveUnlocks',
+      'descentJournal',
       'duelInfo',
       'dungeonFinderBoard',
       'dungeonFinderInfo',
@@ -1745,6 +1780,13 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'delveInteract',
       'delveRiteChoose',
       'delveShopOffers',
+      'delveShrineChoose',
+      'delveVotiveBan',
+      'delveVotivePick',
+      'delveVotiveReroll',
+      'descentDailyLeaderboard',
+      'descentEndlessAccept',
+      'descentEndlessLeaderboard',
       'devLeaderboard',
       'discardItem',
       'disenchantItem',
@@ -1766,6 +1808,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'dungeonFinderRespond',
       'dungeonFinderSetRoles',
       'enterDelve',
+      'enterDelveWithMode',
       'enterDungeon',
       'enterVehicle',
       'equipBag',
@@ -1917,6 +1960,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
       'saveActionBarLayout',
+      'saveDescent',
       'saveLoadout',
       'searchCharacters',
       'selectAccountBank',
@@ -2512,6 +2556,9 @@ const FACET_DUNGEONS = [
   'raidLockouts',
   'worldBossActive',
   'answerDungeonGuide',
+  'descentDailyLeaderboard',
+  'descentEndlessLeaderboard',
+  'descentEndlessAccept',
   'riftFloor',
   'riftCollisionToken',
   'riftBossDeathZones',
@@ -2529,6 +2576,7 @@ type _ExhaustDungeons = AssertNever<Exclude<keyof IWorldDungeons, (typeof FACET_
 
 const FACET_DELVES = [
   'enterDelve',
+  'enterDelveWithMode',
   'leaveDelve',
   'delveInteract',
   'companionUpgrade',
@@ -2545,6 +2593,14 @@ const FACET_DELVES = [
   'delveMarks',
   'companionUpgrades',
   'delveDaily',
+  'delveVotivePick',
+  'delveVotiveReroll',
+  'delveVotiveBan',
+  'delveShrineChoose',
+  'delveDeepest',
+  'delveUnlocks',
+  'descentJournal',
+  'saveDescent',
 ] as const satisfies readonly (keyof IWorldDelves)[];
 type _ExhaustDelves = AssertNever<Exclude<keyof IWorldDelves, (typeof FACET_DELVES)[number]>>;
 
@@ -2886,9 +2942,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // the dungeon objectives tracker's dungeonRun (one data member); the tavern
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
-    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), and the
+    // roguelike descent's two data members and three methods.
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(483);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(483);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

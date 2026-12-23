@@ -29,7 +29,7 @@ export const BROTHER_HALVEN: NpcDef = {
   // Near-black charcoal: the hooded keeper reads dark/dirty under the 'entity'
   // tint of npc_reliquary_keeper (was 0xd4c5a0 light tan, too friendly).
   color: 0x2b2620,
-  questIds: [],
+  questIds: ['q_hub_the_way_down'],
   greeting: 'The reliquary below has shifted again.',
 };
 

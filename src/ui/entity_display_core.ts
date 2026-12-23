@@ -15,6 +15,8 @@
 // this module (the Phase 18 frontend review round), and were deleted with that
 // last import; every consumer names this path.
 import { isNecromancyUndead } from '../sim/combat/necromancy';
+import { CURSED_ALTAR_NAME } from '../sim/content/delves/descent_extras';
+import { isRestMerchant } from '../sim/content/delves/rest_merchant';
 import { GURGLEGREEN_CAULDRON_ID } from '../sim/content/gourdlight_eve';
 import { HAUNTED_PUMPKIN_TEMPLATE } from '../sim/content/gourdlight_pumpkins';
 import { DUNGEON_LIST, ITEMS, MOBS, QUESTS } from '../sim/data';
@@ -26,6 +28,7 @@ import { feastTitleFor } from './hud/professions/feast_title';
 import { mobileStationTitleFor } from './hud/professions/mobile_station_title';
 import { formatNumber, t } from './i18n';
 import { kitObjectDisplayName } from './kit_object_name';
+import { markedMobName } from './nemesis_mark';
 import { professionTrainerLabel } from './profession_trainer_label_core';
 import { localizeSimAuraName } from './sim_i18n';
 import { forgeObjectLabel } from './world_quest_forge_view';
@@ -195,6 +198,12 @@ export function entityDisplayName(entity: Entity): string {
       return vehicleStationDisplayName(entity.templateId);
     const flagName = flagObjectDisplayName(entity.templateId, entity.name);
     if (flagName !== null) return flagName;
+    if (entity.templateId === 'delve_pact_forge') return t('hudChrome.descentPeaks.forgeTitle');
+    if (entity.templateId === 'delve_perilous_door') return t('hudChrome.descentPeaks.pathTitle');
+    if (entity.templateId === 'delve_descent_shrine')
+      return entity.name === CURSED_ALTAR_NAME
+        ? t('hudChrome.descentExtras.altarName')
+        : t('delveUi.descent.shrineName');
   }
   if (entity.kind === 'mob') {
     if (isBuddyMob(entity))
@@ -203,8 +212,13 @@ export function entityDisplayName(entity: Entity): string {
         : entity.name;
     return entity.ownerId !== null && !isNecromancyUndead(entity)
       ? (localizeSimAuraName(entity.name) ?? entity.name)
-      : tEntity({ kind: 'mob', id: entity.templateId, field: 'name' });
+      : markedMobName(
+          entity.id,
+          entity.templateId,
+          tEntity({ kind: 'mob', id: entity.templateId, field: 'name' }),
+        );
   }
+  if (isRestMerchant(entity)) return t('hudChrome.descentPeaks.merchantName');
   if (entity.kind === 'npc') return tEntity({ kind: 'npc', id: entity.templateId, field: 'name' });
   if (entity.kind === 'object') {
     // ANY placed feast, of any tier (masterwrought Phase 11k): the shared

@@ -21,13 +21,23 @@
 
 import type { DelveCompanionInfo } from '../../world_api';
 import { bagsFullError } from '../bags';
+import { CURSED_ALTAR_NAME, weeklyTwist } from '../content/delves/descent_extras';
+import {
+  DESCENT_RANK_TUNING,
+  DESCENT_RIFT_BOSS_BUDGET,
+  DESCENT_TUNING,
+  descentRankTierToken,
+  parseDescentRankToken,
+} from '../content/delves/escalation';
+import { REST_MERCHANT_NAME, REST_MERCHANT_STOCK } from '../content/delves/rest_merchant';
 import type { DelveShopGate, DelveShopOffer } from '../data';
 import {
   COMPANION_UPGRADE_COSTS,
-  DELVE_AFFIXES,
   DELVE_COMPANIONS,
+  DELVE_LIST,
   DELVE_MODULES,
   DELVE_SHOPS,
+  DELVE_SLOT_COUNT,
   DELVES,
   delveAt,
   delveModuleZOffset as delveModuleZOffsetLayout,
@@ -38,6 +48,7 @@ import {
   isArenaPos,
   isDelvePos,
   MOBS,
+  NPCS,
   resolveDelveShopOffers,
 } from '../data';
 import * as deedsMod from '../deeds';
@@ -47,8 +58,12 @@ import {
   delveModuleEntry as delveLayoutEntry,
 } from '../delve_layout';
 import { isLitanyModuleId, litanyModuleGeometry } from '../delve_litany_layout';
-import { createGroundObject, createMob, recalcPlayerStats } from '../entity';
+import { dailyDelveBoardId, descentDailySeed, weeklyDelveBoardId } from '../descent_daily';
+import { stampDescentBest } from '../descent_tier';
+import { applyEndlessScaling, descentTierCopperMult, setAbyssalPressure } from '../endless_descent';
+import { createGroundObject, createMob, createNpc, recalcPlayerStats } from '../entity';
 import { grantFreshLoot } from '../loot/fresh_quality_grant';
+import { RIFT_MECHANIC_SPACING_SEC } from '../mob/mechanic_spacing';
 import { restorePetFromDelveStash } from '../pet/pet_commands';
 import { restorePetOnOwnerRevive } from '../pet/pet_owner_revive';
 import { cancelProfessionSessionOnDisplacement } from '../professions/session_teardown';
@@ -62,17 +77,56 @@ import {
   DELVE_COMPANION_MAX_RANK,
   DELVE_PLATE_RADIUS,
   type DelveDef,
+  type DelveEntryMode,
+  type DelveFloorPlan,
   type DelveModuleDef,
   type DelveRun,
+  type DescentRank,
   DT,
   dist2d,
   type Entity,
   emptyMoveInput,
   INSTANCE_EMPTY_TIMEOUT,
+  MAX_LEVEL,
   type RiteIntensity,
   type Vec3,
 } from '../types';
+import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
 import { bringPetToOwner, stowPetUnlessKept } from './delve_pet';
+import {
+  announceDescentUnlocks,
+  currentDelveFloor,
+  cursedAltarStands,
+  delveBayWindow,
+  delveUnlocksForMeta,
+  descentStartAffixes,
+  descentWire,
+  forgeStands,
+  grantDescentFinish,
+  grantRestFloorRewards,
+  isDelveFinaleFloor,
+  joinDelveDescent,
+  onDelveFloorCleared,
+  onDelveFloorEntered,
+  openDelveShrine,
+  openPactForge,
+  openPerilousPassage,
+  planNextEndlessFloor,
+  releaseDelveBoons,
+  settleDescentForPlayer,
+  sweepStaleDelveBoons,
+} from './descent';
+import { descentLeaveOutcome, reportDescentEnd } from './descent_end';
+import { descentWeekKey, twistOfWeek } from './descent_extras';
+import {
+  type DescentJournal,
+  loadDescentJournal,
+  type SavedDescent,
+  setSavedDescent,
+} from './descent_journal';
+import { delveEntryLevel, descentEased } from './descent_levels';
+import { descentEnemyLevel, followPartyLevel, isDescentRun, stageDescentMob } from './descent_mob';
+import { foldDescent, unfoldPlayer, unfoldRun } from './descent_save';
 import {
   clearDrownedLitanyBossState,
   initDrownedLitanyBossState,
@@ -92,12 +146,24 @@ import {
   tickDrownedLitanyRooms,
 } from './drowned_litany_rooms';
 import {
+  applyDelveFloorScaling,
+  buildDelveAffixPlan,
+  buildDelveFloorPlan,
+  buildStandardDelveFloorPlan,
+  DELVE_IMPLEMENTED_AFFIXES,
+  delveDepthAt,
+  descentFloorBoss,
+} from './floor_plan';
+import {
   clampDelveDoorSolids,
   clampDelveModuleBounds,
   type DelveDoorClampSolid,
   delveModuleZOffset,
   isDelveDoorClampKind,
 } from './geometry';
+import { meetNemesis, nemesisDue, nemesisJoinsRoom, raiseNemesis, tickNemesis } from './nemesis';
+import { carryPeril, perilAhead, perilOf } from './perilous_path';
+import { dropRunaway, tickRunaway } from './runaway';
 
 const DELVE_INTERACT_RANGE = 6;
 const DELVE_BAD_AIR_INTERVAL = 8;
@@ -109,6 +175,9 @@ const DELVE_BLACKWATER_PCT_NORMAL = 0.04;
 const DELVE_BLACKWATER_PCT_HEROIC = 0.08;
 const DELVE_RAISE_DEAD_CHANNEL = 5;
 const DELVE_EXIT_PORTAL_RADIUS = 3.5;
+/** With two ways down (delves/perilous_path.ts), each stands this far off the middle of
+ *  the hallway, both this far in from the end wall. Clear floor in every module. */
+const TWIN_DOOR_OFFSET = { x: 5, z: 7 };
 export const DELVE_MODULE_NAMES: Record<string, string> = {
   reliquary_sunken_ossuary: 'The Sunken Ossuary',
   reliquary_bell_niche: 'The Bell Niche',
@@ -131,18 +200,88 @@ const DELVE_LORE_ORDER = [
   'bell_below',
   'tessa_note',
 ] as const;
-// Affixes that actually have a sim hook today; rollDelveAffixes only draws from
-// these so a Heroic run never rolls an inert affix (PRD §6.7 v1 subset). The
-// other registered crypt affixes (grave_tax / unstable_roof / cult_remnants)
-// keep their UI/i18n entries but are excluded from the roll until implemented.
-export const DELVE_IMPLEMENTED_AFFIXES = new Set<string>([
-  'restless_graves',
-  'bad_air',
-  'candleblind',
-  'high_water',
-  'lively_choir',
-  'belligerent_dead',
-]);
+// ----- run pool ----------------------------------------------------------------
+
+/** One free run slot (MOVED out of the Sim constructor, field for field, plus
+ * the descent's fields at their empty defaults). */
+export function createDelveRun(delve: DelveDef, slot: number): DelveRun {
+  const origin = delveOrigin(delve.index, slot);
+  return {
+    delveId: delve.id,
+    slot,
+    partyKey: null,
+    seed: 0,
+    tierId: 'normal',
+    mode: 'descent',
+    rank: null,
+    affixes: [],
+    affixPlan: [],
+    modules: [],
+    moduleIndex: 0,
+    floors: [],
+    floorIndex: 0,
+    candles: {},
+    candlesSpent: {},
+    boons: {},
+    memberOrder: [],
+    eliteMarks: {},
+    settled: [],
+    finished: [],
+    origin: { x: origin.x, z: origin.z },
+    mobIds: [],
+    objectIds: [],
+    objective: { kind: delve.objective, counts: [0], complete: false },
+    completed: false,
+    emptyFor: 0,
+    deathsThisRun: {},
+    objectState: {},
+    raiseDeadChannel: null,
+    restlessPending: [],
+    badAirTimer: 0,
+    blackwaterTimer: 0,
+    companionBarks: [],
+    companionReviveUsed: false,
+    exitPortalOpen: false,
+    bountiful: false,
+    rewardChestId: null,
+    surfaceExitId: null,
+    lockpick: null,
+  };
+}
+
+/** The whole pool the Sim seeds at construction: DELVE_SLOT_COUNT slots per delve. */
+export function createDelveRunPool(): DelveRun[] {
+  const pool: DelveRun[] = [];
+  for (const delve of DELVE_LIST) {
+    for (let i = 0; i < DELVE_SLOT_COUNT; i++) pool.push(createDelveRun(delve, i));
+  }
+  return pool;
+}
+
+/** Highest deepest-descent floor a save may hold. Endless has no last floor and the Descent
+ * Sigil ladder reads this count past 150, so the bound only stops a tampered row. */
+export const DELVE_DEEPEST_MAX = 1_000_000;
+
+/** Load hardening for the persisted deepest-descent count (a tampered row
+ * loads as 0, never NaN or past DELVE_DEEPEST_MAX). */
+export function sanitizeDelveDeepest(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(DELVE_DEEPEST_MAX, Math.floor(value)));
+}
+
+/** Restore the saved deepest floor on load (and the descent journal beside it) and
+ *  stamp the Descent Sigil on the entity. */
+export function restoreDelveDeepest(
+  entities: ReadonlyMap<number, { descentBest?: number }>,
+  meta: { entityId: number; descentJournal?: DescentJournal },
+  value: unknown,
+  journal?: unknown,
+): number {
+  meta.descentJournal = loadDescentJournal(journal);
+  const deepest = sanitizeDelveDeepest(value);
+  stampDescentBest(entities.get(meta.entityId), deepest);
+  return deepest;
+}
 
 // ----- geometry / lookup helpers ---------------------------------------------
 
@@ -227,7 +366,16 @@ export function delveRunForEntity(ctx: SimContext, e: Entity): DelveRun | null {
 // the sibling leaf module geometry.ts, which carries no SimContext, rather
 // than here (imported above). Re-exported so runsMod.clampDelveModuleBounds /
 // runsMod.delveModuleZOffset (sim.ts, unstuck.ts) keep resolving unchanged.
-export { clampDelveModuleBounds, delveModuleZOffset };
+// The daily Marks window moved to daily_window.ts; re-exported for every caller.
+// The implemented-affix set moved to floor_plan.ts with the affix plan.
+export {
+  clampDelveModuleBounds,
+  DELVE_DAILY_FULL_CLEARS,
+  DELVE_IMPLEMENTED_AFFIXES,
+  delveBonusMarksFor,
+  delveModuleZOffset,
+  refreshDelveDaily,
+};
 
 // Closed portcullis doors block the full walkable aisle until all plates fire;
 // solid props (chests, cracked graves, an intact destructible wall) block as
@@ -338,35 +486,6 @@ export function delveRunForMob(ctx: SimContext, mobId: number): DelveRun | null 
   return ctx.delveRuns.find((r) => r.partyKey !== null && r.mobIds.includes(mobId)) ?? null;
 }
 
-export function refreshDelveDaily(ctx: SimContext, meta: PlayerMeta): void {
-  // `resetDay` is supplied by the host (never read from the wall clock here, so
-  // the sim stays deterministic), and is the realm's own daily boundary rather
-  // than a UTC calendar date, so the delve daily rolls over with every other
-  // daily. When unknown (''), the window does not roll over, same-seed replays
-  // stay reproducible.
-  const today = ctx.resetDay;
-  if (today && meta.delveDaily.date !== today) {
-    meta.delveDaily = { date: today, firstClearXp: new Set(), markClears: 0 };
-  }
-}
-
-export function pickDelveModules(delve: DelveDef, seed: number, tierId: string): string[] {
-  const rng = new Rng(seed);
-  const pool = delve.modules.filter((id) => id !== delve.finaleModuleId);
-  const shuffled = [...pool];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = rng.int(0, i);
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  // moduleCount is [normal, heroic] in tier order; pick by the tier's position so
-  // a higher tier can run more rooms. Defaults to the Normal count if unmatched.
-  const tierIdx = delve.tiers.findIndex((t) => t.id === tierId);
-  const count = delve.moduleCount[tierIdx >= 0 ? tierIdx : 0] ?? delve.moduleCount[0];
-  const picked = shuffled.slice(0, count);
-  picked.push(delve.finaleModuleId);
-  return picked;
-}
-
 // ----- pet stash (links to pets, P1) -----------------------------------------
 // stowPetForDelve / restorePetFromDelveStash live in pet/pet_commands.ts (P1b, the
 // pet domain owner) and are imported above; the delve lifecycle just calls them.
@@ -386,10 +505,28 @@ export function canEnterDelve(ctx: SimContext, pid: number): string | null {
   return null;
 }
 
-export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid?: number): void {
+export function enterDelve(
+  ctx: SimContext,
+  delveId: string,
+  tierPick: string,
+  pid?: number,
+  mode: DelveEntryMode = 'descent',
+): void {
   const r = ctx.resolve(pid);
   const delve = DELVES[delveId];
   if (!r || !delve) return;
+  // Resume: the saved descent decides the rank and tier, whatever the board sent.
+  const saved = mode === 'resume' ? (r.meta.descentJournal?.saved ?? null) : null;
+  if (mode === 'resume' && saved?.delveId !== delveId) {
+    ctx.error(r.meta.entityId, 'You have no saved descent here.');
+    return;
+  }
+  if (saved) tierPick = descentRankTierToken(saved.rank);
+  // A descent's rank rides the tier as "rank_S"; it runs on the rank's base tier.
+  // A Standard run has no rank and plays the rank's base tier.
+  const rankPick = parseDescentRankToken(tierPick);
+  const rank = mode === 'standard' ? null : rankPick;
+  const tierId = rankPick ? DESCENT_RANK_TUNING[rankPick].tierId : tierPick;
   const gate = canEnterDelve(ctx, r.meta.entityId);
   if (gate) {
     ctx.error(r.meta.entityId, gate);
@@ -399,12 +536,16 @@ export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid
     ctx.error(r.meta.entityId, 'Unknown delve tier.');
     return;
   }
-  if (r.e.level < delve.minLevel) {
-    ctx.error(r.meta.entityId, `You must be level ${delve.minLevel} to enter ${delve.name}.`);
+  const tierDef = delve.tiers.find((t) => t.id === tierId);
+  const entryLevel = delveEntryLevel(delve, mode, tierId);
+  // A Standard run on Heroic names the tier below; every other gate is the level alone.
+  const tierGate = mode === 'standard' && r.e.level >= delve.minLevel;
+  if (r.e.level < entryLevel && !tierGate) {
+    const minLevel = mode === 'standard' ? delve.minLevel : entryLevel;
+    ctx.error(r.meta.entityId, `You must be level ${minLevel} to enter ${delve.name}.`);
     return;
   }
-  const tierDef = delve.tiers.find((t) => t.id === tierId);
-  if (tierDef?.minPlayerLevel && r.e.level < tierDef.minPlayerLevel) {
+  if (tierGate && tierDef?.minPlayerLevel && r.e.level < tierDef.minPlayerLevel) {
     ctx.error(
       r.meta.entityId,
       `You must be level ${tierDef.minPlayerLevel} to enter ${delve.name} on ${tierDef.label}.`,
@@ -419,6 +560,20 @@ export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid
     );
     return;
   }
+  const crowded = !!party && party.members.length > 1;
+  if (crowded && (mode === 'weekly' || mode === 'resume')) {
+    ctx.error(
+      r.meta.entityId,
+      mode === 'weekly'
+        ? 'The Weekly Descent is a solo run. Leave your party to enter.'
+        : 'A saved descent is a solo run. Leave your party to continue it.',
+    );
+    return;
+  }
+  if (mode === 'daily' && crowded) {
+    ctx.error(r.meta.entityId, 'The Daily Descent is a solo run. Leave your party to enter.');
+    return;
+  }
   const key = ctx.instanceKeyFor(r.meta.entityId);
   let run = ctx.delveRuns.find((d) => d.delveId === delveId && d.partyKey === key);
   if (!run) {
@@ -427,7 +582,13 @@ export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid
       ctx.error(r.meta.entityId, `All instances of ${delve.name} are busy. Try again soon.`);
       return;
     }
-    claimDelveRun(ctx, run, key, delveId, tierId);
+    claimDelveRun(ctx, run, key, delveId, tierId, mode, r.e.level, rank, saved);
+    if (saved) {
+      // The save is spent as the descent resumes: it pauses a run, never rewinds one.
+      unfoldPlayer(run, r.meta.entityId, saved);
+      if (run.endless) setAbyssalPressure(run.boons, run.endless.floor);
+      setSavedDescent(r.meta, null);
+    }
   } else {
     run.emptyFor = 0;
   }
@@ -454,7 +615,10 @@ export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid
   if (key.startsWith('solo:') && delve.autoCompanionId && !run.companion) {
     ctx.spawnDelveCompanion(run, r.meta.entityId, delve.autoCompanionId);
   }
+  joinDelveDescent(ctx, run, r.meta.entityId);
   ctx.emit({ type: 'log', text: delve.enterText, color: '#b9f', pid: r.meta.entityId });
+  // A descent opens on a rest floor: its Pact, Candle and heal land now.
+  if (isDescentRun(run)) grantRestFloorRewards(ctx, run, r.meta.entityId);
   ctx.emit({ type: 'delveEntered', delveId, tierId, pid: r.meta.entityId });
 }
 
@@ -464,6 +628,28 @@ export function enterDelve(ctx: SimContext, delveId: string, tierId: string, pid
 // freeDelveRun, so this IWorld method (and its server 'leave_delve' command) is
 // currently only reachable as scaffolding for a future explicit "Abandon Delve"
 // control; kept wired in both worlds so that control needs no new plumbing.
+/** Save a solo descent on a rest floor and leave by the same door (descent_save.ts). */
+export function saveDescent(ctx: SimContext, pid?: number): void {
+  const r = ctx.resolve(pid);
+  if (!r || r.e.dead) return;
+  const id = r.meta.entityId;
+  const run = delveRunForPlayer(ctx, id);
+  if (!run || !foldDescent(ctx, run, r.meta)) {
+    ctx.error(id, 'You can only save a solo descent on a rest floor.');
+    return;
+  }
+  // The banked Marks travel in the save, and a paused run has no end to report.
+  if (!run.settled.includes(id)) run.settled.push(id);
+  run.boons[id].reported = true;
+  leaveDelve(ctx, id);
+  ctx.emit({
+    type: 'log',
+    text: 'Your descent is saved. Continue it at the delve board.',
+    color: '#b9f',
+    pid: id,
+  });
+}
+
 export function leaveDelve(ctx: SimContext, pid?: number): void {
   const r = ctx.resolve(pid);
   if (!r || r.e.dead) return;
@@ -474,6 +660,11 @@ export function leaveDelve(ctx: SimContext, pid?: number): void {
   if (run.lockpick && run.lockpick.ownerId === r.meta.entityId) ctx.abandonLockpick(run);
   if (run?.companion) ctx.despawnDelveCompanion(run);
   restorePetFromDelveStash(ctx, r.meta.entityId);
+  // Abandoning the descent: banked elite Marks settle (inside the daily window),
+  // and the run's Votives and Omen fall away.
+  settleDescentForPlayer(ctx, run, r.meta.entityId);
+  reportDescentEnd(ctx, run, r.meta.entityId, descentLeaveOutcome(run));
+  releaseDelveBoons(ctx, r.meta);
   const p = r.e;
   cancelProfessionSessionOnDisplacement(ctx, p);
   p.pos = ctx.groundPos(delve.doorPos.x, delveExitDropZ(delve.doorPos.z, delve.id));
@@ -484,6 +675,9 @@ export function leaveDelve(ctx: SimContext, pid?: number): void {
   p.autoAttack = false;
   bringPetToOwner(ctx, r.meta.entityId);
   ctx.emit({ type: 'log', text: delve.leaveText, color: '#b9f', pid: r.meta.entityId });
+  // An abandoned descent is over: with nobody left inside, free the slot now
+  // rather than idling out the empty timeout (a re-entry starts a fresh seed).
+  if (run.partyKey && ctx.partyMembersForKey(run.partyKey).length === 0) freeDelveRun(ctx, run);
 }
 
 export function claimDelveRun(
@@ -492,10 +686,33 @@ export function claimDelveRun(
   key: string,
   delveId: string,
   tierId: string,
+  mode: DelveEntryMode = 'descent',
+  entryLevel = 0,
+  rank: DescentRank | null = null,
+  saved: SavedDescent | null = null,
 ): void {
   const delve = DELVES[delveId];
   run.partyKey = key;
-  run.seed = ctx.rng.int(1, 0x7fffffff);
+  run.rank = mode === 'standard' ? null : rank;
+  // A descent scales to the player who opens it: their level against the delve's
+  // minimum lifts or lowers every enemy, and each rest floor reads the party again
+  // (descent_mob.ts followPartyLevel).
+  run.levelLift = mode === 'standard' || entryLevel <= 0 ? 0 : entryLevel - delve.minLevel;
+  // The Daily keeps the global draw (rng order stays the same) but plays the day's
+  // shared seed, so every player meets the same floors, offers and affixes.
+  const rolledSeed = ctx.rng.int(1, 0x7fffffff);
+  const weekly = mode === 'weekly';
+  run.daily = weekly ? descentWeekKey(ctx.resetDay) : mode === 'daily' ? ctx.resetDay : null;
+  const twist = weekly ? twistOfWeek(ctx.resetDay) : null;
+  run.twist = twist?.id ?? null;
+  run.endless = null;
+  run.seed = run.daily
+    ? descentDailySeed(
+        run.daily,
+        (weekly ? weeklyDelveBoardId : dailyDelveBoardId)(delveId, tierId),
+      )
+    : (saved?.seed ?? rolledSeed);
+  run.startedAt = ctx.time;
   run.tierId = tierId;
   // §7.6, roll Bountiful once at run start (Heroic 20% / Normal 8%; raised 4x
   // from the original 5%/2% launch tuning). This roll is DELVE-AGNOSTIC (keyed
@@ -516,9 +733,45 @@ export function claimDelveRun(
   // branch instead, a pre-existing asymmetry this bump exercises 4x more
   // often but does not introduce.
   run.bountiful = new Rng((run.seed ^ 0x600dc0ff) >>> 0).chance(tierId === 'heroic' ? 0.2 : 0.08);
-  run.affixes = rollDelveAffixes(delve, tierId, run.seed);
-  run.modules = pickDelveModules(delve, run.seed, tierId);
+  // The descent (docs/prd/delves-roguelike.md): a seeded floor plan, the affix
+  // plan that wakes with depth, and the two-bay physical window (floor_plan.ts,
+  // descent.ts). All run-local streams; no shared draw. A Standard delve stages
+  // the classic fixed run through the same bays: its rooms and the finale, the
+  // tier's affixes from the start and none waking later.
+  const runMode = mode === 'standard' ? mode : 'descent';
+  run.mode = runMode;
+  run.floors =
+    runMode === 'standard'
+      ? buildStandardDelveFloorPlan(delve, tierId, run.seed)
+      : buildDelveFloorPlan(delve, tierId, run.seed, !!run.rank);
+  if (twist?.bossRush) {
+    run.floors.forEach((floor, i) => {
+      if (floor.kind !== 'elite') return;
+      floor.kind = 'boss';
+      floor.bossMobId = descentFloorBoss(run.seed, i);
+      delete floor.eliteMobId;
+    });
+  }
+  run.floorIndex = 0;
+  const startAffixes = run.rank ? descentStartAffixes(run.rank, run.twist) : undefined;
+  run.affixPlan =
+    runMode === 'standard' ? [] : buildDelveAffixPlan(delve, tierId, run.seed, true, startAffixes);
+  run.affixes =
+    runMode === 'standard'
+      ? rollDelveAffixes(delve, tierId, run.seed)
+      : run.affixPlan.slice(
+          0,
+          startAffixes ?? (delve.tiers.find((t) => t.id === tierId) ?? delve.tiers[0]).affixCount,
+        );
+  run.modules = delveBayWindow(run.floors, 0);
   run.moduleIndex = 0;
+  run.candles = {};
+  run.candlesSpent = {};
+  run.boons = {};
+  run.memberOrder = [];
+  run.eliteMarks = {};
+  run.settled = [];
+  run.finished = [];
   run.completed = false;
   run.emptyFor = 0;
   run.deathsThisRun = {};
@@ -539,6 +792,11 @@ export function claimDelveRun(
   clearDrownedLitanyRiteState(run);
   const origin = delveOriginOf(run);
   run.origin = { x: origin.x, z: origin.z };
+  if (saved) {
+    unfoldRun(ctx, run, saved);
+    // A save resumes on a rest floor, perhaps levels later: its enemies catch up there.
+    if (entryLevel > 0) followPartyLevel(run, [entryLevel]);
+  }
   spawnDelveModule(ctx, run);
 }
 
@@ -552,6 +810,7 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
     ctx.dropEntity(id);
   }
   run.mobIds = [];
+  dropRunaway(ctx, run);
   for (const id of run.objectIds) {
     if (ctx.entities.has(id)) ctx.dropEntity(id);
   }
@@ -575,36 +834,128 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   const delve = DELVES[run.delveId];
   const tier = delve.tiers.find((t) => t.id === run.tierId) ?? delve.tiers[0];
   const zBase = delveModuleZOffset(run);
-  const spawnSet = pickDelveSpawnSet(mod, run.seed, run.moduleIndex);
+  // The floor's staging (docs/prd/delves-roguelike.md section 4): its kind, the
+  // depth's level bonus and health/damage scale. A pre-descent run (no floor
+  // plan) stages a plain fight at the tier's bonus, exactly as before.
+  const floor = currentDelveFloor(run);
+  const levelBonus = (floor?.levelBonus ?? tier.enemyLevelBonus) + (run.levelLift ?? 0);
+  const scalePct = floor?.scalePct ?? 0;
+  const spawnSet = pickDelveSpawnSet(mod, run.seed, run.floorIndex);
   if (!spawnSet) return;
-  const baptistry = mod.id === 'litany_baptistry' && run.delveId === 'drowned_litany';
-  if (baptistry) {
-    initLitanyBaptistryModule(ctx, run, tier.enemyLevelBonus, zBase);
-  } else {
-    for (const spawn of spawnSet.spawns) {
-      const template = MOBS[spawn.mobId];
-      if (!template) continue;
-      const level = template.minLevel + tier.enemyLevelBonus;
-      const mob = createMob(
-        ctx.nextId++,
-        template,
-        level,
-        ctx.groundPos(run.origin.x + spawn.x, run.origin.z + zBase + spawn.z),
-      );
-      mob.facing = Math.PI;
-      mob.prevFacing = mob.facing;
-      if (run.affixes.includes('belligerent_dead') && spawn.mobId === 'grave_silt_bulwark') {
-        mob.maxHp = Math.round(mob.maxHp * 1.1);
-        mob.hp = mob.maxHp;
-      }
-      ctx.addEntity(mob);
-      run.mobIds.push(mob.id);
+  const spawnMob = (mobId: string, x: number, z: number, prep?: (mob: Entity) => void): void => {
+    const template = MOBS[mobId];
+    if (!template) return;
+    const mob = createMob(
+      ctx.nextId++,
+      template,
+      isDescentRun(run)
+        ? descentEnemyLevel(run)
+        : Math.min(MAX_LEVEL, template.minLevel + levelBonus),
+      ctx.groundPos(run.origin.x + x, run.origin.z + zBase + z),
+    );
+    mob.facing = Math.PI;
+    mob.prevFacing = mob.facing;
+    prep?.(mob);
+    if (isDescentRun(run)) stageDescentMob(mob, run, floor);
+    else {
+      applyDelveFloorScaling(mob, scalePct);
+      if (floor?.endless) applyEndlessScaling(mob, floor.endless);
     }
+    if (run.affixes.includes('belligerent_dead') && mobId === 'grave_silt_bulwark') {
+      mob.maxHp = Math.round(mob.maxHp * 1.1);
+      mob.hp = mob.maxHp;
+    }
+    ctx.addEntity(mob);
+    run.mobIds.push(mob.id);
+  };
+  const baptistry = mod.id === 'litany_baptistry' && run.delveId === 'drowned_litany';
+  // The Nemesis (nemesis.ts): one more enemy in a plain fight, or this floor's boss.
+  const nemesis = nemesisDue(ctx, run, floor);
+  let raised: Entity | null = null;
+  const raise = (mob: Entity): void => {
+    raiseNemesis(run, mob);
+    raised = mob;
+  };
+  if (nemesis && floor?.kind === 'boss') floor.bossMobId = nemesis.mobId;
+  if (floor?.kind === 'shrine') {
+    // A quiet floor: no enemies, no room puzzle, one shrine at the room's heart.
+    spawnDescentShrine(ctx, run, zBase);
+  } else if (floor?.kind === 'rest') {
+    // A rest floor: no enemies. Its Pact offer, Candle and full heal land on
+    // entry (descent.ts onDelveFloorEntered). About one in three also holds a
+    // Cursed Altar once First Light is earned: an S tier Pact for a curse that lasts the run.
+    if (cursedAltarStands(ctx, run)) spawnDescentShrine(ctx, run, zBase, CURSED_ALTAR_NAME);
+  } else if (floor?.kind === 'boss') {
+    // A boss floor: a random rift boss alone where the room's last pack stood.
+    // Its health and weapon are the delve's own boss's at this level, so the
+    // floor keeps the tuned difficulty and only the kit changes; then it is
+    // scaled like the floor. Its rift kit runs to the rank's budget.
+    const delveBossId = DELVES[run.delveId]?.bosses[0];
+    const bossId = floor.bossMobId ?? delveBossId;
+    const anchor = spawnSet.spawns[spawnSet.spawns.length - 1] ?? { x: 0, z: 40 };
+    if (bossId) {
+      spawnMob(bossId, anchor.x, anchor.z, (mob) => {
+        const ref = delveBossId ? MOBS[delveBossId] : undefined;
+        if (!ref || bossId === delveBossId) return;
+        if (nemesis) raised = mob;
+        const twin = createMob(-1, ref, mob.level, mob.pos);
+        mob.maxHp = twin.maxHp;
+        mob.hp = twin.maxHp;
+        if (twin.weapon) mob.weapon = { ...twin.weapon };
+        mob.riftMechanicLimit = DESCENT_RIFT_BOSS_BUDGET[run.rank ?? 'C'];
+        mob.riftMechanicSpacing = RIFT_MECHANIC_SPACING_SEC;
+        if (nemesis) raiseNemesis(run, mob);
+      });
+    }
+  } else if (floor?.kind === 'elite' && floor.eliteMobId) {
+    // The elite stands where the room's last pack stood; the first two of the
+    // room's mobs are its escort.
+    const spawns = spawnSet.spawns;
+    const peril = perilOf(floor);
+    spawns.slice(0, Math.min(2, spawns.length - 1)).forEach((spawn, i) => {
+      // A Vanguard's escorts are elites too, one of each kind the delve has.
+      const elites = i < (peril?.extraElites ?? 0) ? (DELVES[run.delveId]?.elitePool ?? []) : [];
+      const elite = elites[i % Math.max(1, elites.length)];
+      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z);
+      if (!elite && peril?.doubled) {
+        spawnMob(spawn.mobId, spawn.x + (spawn.x > 0 ? -1.6 : 1.6), spawn.z - 1.2);
+      }
+    });
+    const anchor = spawns[spawns.length - 1] ?? { x: 0, z: 40 };
+    spawnMob(floor.eliteMobId, anchor.x, anchor.z);
+  } else if (baptistry) {
+    initLitanyBaptistryModule(ctx, run, levelBonus, zBase);
+  } else {
+    // A descent's plain fight swaps one of its mobs for one of the delve's
+    // elites (seeded per floor, so every client and a replay agree).
+    const swaps = descentEliteSwaps(run, floor, spawnSet.spawns.length);
+    spawnSet.spawns.forEach((spawn, i) => {
+      const elite = swaps.find((s) => s.index === i)?.mobId;
+      const waits = !raised && nemesis?.mobId === spawn.mobId && floor?.kind === 'finale';
+      spawnMob(elite ?? spawn.mobId, spawn.x, spawn.z, waits ? raise : undefined);
+      // A Swarm (perilous_path.ts): every ordinary enemy brings a second, a step away
+      // toward the room's centre aisle.
+      if (!elite && perilOf(floor)?.doubled) {
+        spawnMob(spawn.mobId, spawn.x + (spawn.x > 0 ? -1.6 : 1.6), spawn.z - 1.2);
+      }
+    });
   }
-  spawnDelveInteractables(ctx, run, mod, zBase);
-  const isFinale = mod.id === delve.finaleModuleId || run.moduleIndex >= run.modules.length - 1;
+  if (nemesis && nemesisJoinsRoom(nemesis.mobId)) {
+    // Where the last pack stands, a step toward the room's middle.
+    const anchor = spawnSet.spawns[spawnSet.spawns.length - 1] ?? { x: 0, z: 40 };
+    spawnMob(nemesis.mobId, anchor.x + (anchor.x > 0 ? -2.5 : 2.5), anchor.z - 2, raise);
+  }
+  if (nemesis && raised) meetNemesis(ctx, run, raised, nemesis);
+  // A descent's rooms are plain fights: no plates, valves, doors, walls or graves
+  // (the floor hazards stay). Only a Standard delve stages its room puzzles.
+  const quiet = floor?.kind === 'shrine' || floor?.kind === 'rest' || floor?.kind === 'boss';
+  if (!quiet && !isDescentRun(run)) spawnDelveInteractables(ctx, run, mod, zBase);
+  const isFinale = isDelveFinaleFloor(run);
   if (!isFinale) spawnDelveModuleExit(ctx, run, mod, zBase);
   else if (run.delveId === 'drowned_litany') initDrownedLitanyBossState(run);
+  if (!isFinale && perilAhead(run)) spawnPerilousPassage(ctx, run, mod, zBase);
+  if (forgeStands(run)) spawnPactForge(ctx, run, zBase);
+  if (isDescentRun(run) && floor?.kind === 'rest') spawnRestVendor(ctx, run, zBase);
   emitDelveModuleEnter(ctx, run, mod);
   if (run.companion) {
     const companion = ctx.entities.get(run.companion.entityId);
@@ -617,8 +968,68 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   }
 }
 
+/** Salt for the per-floor elite swap stream (distinct from the run's other streams). */
+const ELITE_SWAP_SALT = 0x3e11e7e5;
+
+/** Which spawn of a descent's plain fight becomes an elite, and which elite; null
+ * outside a descent's combat floor or when the delve has no elites. */
+export function descentEliteSwap(
+  run: DelveRun,
+  floor: DelveFloorPlan | null,
+  spawnCount: number,
+): { index: number; mobId: string } | null {
+  if (!isDescentRun(run) || floor?.kind !== 'combat' || spawnCount <= 0) return null;
+  const pool = DELVES[run.delveId]?.elitePool ?? [];
+  if (pool.length === 0) return null;
+  const rng = new Rng(
+    (run.seed ^ ELITE_SWAP_SALT ^ Math.imul(run.floorIndex + 1, 0x9e3779b1)) >>> 0,
+  );
+  const index = rng.int(0, spawnCount - 1);
+  return { index, mobId: pool[rng.int(0, pool.length - 1)] };
+}
+
+/** Every elite a plain fight stages: the usual swap, then a Weekly twist's and a peril's
+ *  extra ones on the spawns after it. */
+export function descentEliteSwaps(
+  run: DelveRun,
+  floor: DelveFloorPlan | null,
+  spawnCount: number,
+): { index: number; mobId: string }[] {
+  const first = descentEliteSwap(run, floor, spawnCount);
+  if (!first) return [];
+  // The usual elite stays away while the descent is eased (descent_levels.ts).
+  const usual = descentEased(DELVES[run.delveId], descentEnemyLevel(run)) ? 0 : 1;
+  const want = Math.min(
+    spawnCount,
+    (weeklyTwist(run.twist)?.elitesPerFight ?? usual) + (perilOf(floor)?.extraElites ?? 0),
+  );
+  return Array.from({ length: want }, (_, i) => ({
+    index: (first.index + i) % spawnCount,
+    mobId: first.mobId,
+  }));
+}
+
 export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
+  // Any member the run never settled (an idle timeout after a hearth, a stale
+  // eject) still collects their banked elite Marks; settle is idempotent.
+  for (const pid of run.memberOrder) {
+    settleDescentForPlayer(ctx, run, pid);
+    reportDescentEnd(ctx, run, pid, descentLeaveOutcome(run));
+  }
+  for (const [pid, b] of Object.entries(run.boons)) {
+    const meta = ctx.players.get(Number(pid));
+    if (meta && meta.delveBoons === b) releaseDelveBoons(ctx, meta);
+  }
   ctx.abandonLockpick(run);
+  dropRunaway(ctx, run);
+  run.runawaySpent = undefined;
+  run.runawayForced = undefined;
+  run.peril = undefined;
+  run.nemesis = undefined;
+  run.nemesisMet = undefined;
+  run.floorClockAt = undefined;
+  run.fightSeconds = undefined;
+  run.splits = undefined;
   if (run.companion) ctx.despawnDelveCompanion(run);
   for (const id of run.mobIds) {
     if (!ctx.entities.has(id)) continue;
@@ -634,12 +1045,25 @@ export function freeDelveRun(ctx: SimContext, run: DelveRun): void {
   run.partyKey = null;
   run.seed = 0;
   run.tierId = 'normal';
+  run.mode = 'descent';
   run.affixes = [];
+  run.affixPlan = [];
   run.modules = [];
   run.moduleIndex = 0;
+  run.floors = [];
+  run.floorIndex = 0;
+  run.candles = {};
+  run.candlesSpent = {};
+  run.boons = {};
+  run.memberOrder = [];
+  run.eliteMarks = {};
+  run.settled = [];
+  run.finished = [];
   run.mobIds = [];
   run.objectIds = [];
   run.objective = { kind: DELVES[run.delveId].objective, counts: [0], complete: false };
+  run.rank = null;
+  run.twist = null;
   run.completed = false;
   run.emptyFor = 0;
   run.deathsThisRun = {};
@@ -673,6 +1097,7 @@ export function updateDelveRuns(ctx: SimContext): void {
     if (run.partyKey !== null) tickDelveRun(ctx, run);
   }
   if (ctx.tickCount % 20 !== 0) return;
+  sweepStaleDelveBoons(ctx);
   for (const run of ctx.delveRuns) {
     if (run.partyKey === null) continue;
     let occupied = false;
@@ -753,6 +1178,8 @@ export function ejectToDelveDoor(
   // Every other aura clears.
   p.auras = aurasSurvivingDeath(p.auras);
   p.ccDr.clear();
+  // Leaving the descent ends its Votives and Omen (re-baked from talents below).
+  r.meta.delveBoons = null;
   recalcPlayerStats(p, r.meta.cls, r.meta.equipment, r.meta.talentMods, r.meta.equipmentInstance);
   p.hp = p.maxHp;
   p.resource =
@@ -775,11 +1202,23 @@ export function ejectToDelveDoor(
 export function failDelveRun(ctx: SimContext, run: DelveRun): void {
   const delve = DELVES[run.delveId];
   const members = run.partyKey ? ctx.partyMembersForKey(run.partyKey) : [];
+  const floorIndex = run.floorIndex;
+  const floorCount = run.floors.length;
   members.forEach((pid, i) => {
+    // A wipe keeps what each floor banked; the elite's Marks settle here.
+    settleDescentForPlayer(ctx, run, pid);
     restorePetFromDelveStash(ctx, pid);
     ejectToDelveDoor(ctx, pid, delve, i);
-    ctx.emit({ type: 'delveFailed', delveId: run.delveId, tierId: run.tierId, pid });
+    ctx.emit({
+      type: 'delveFailed',
+      delveId: run.delveId,
+      tierId: run.tierId,
+      floorIndex,
+      floorCount,
+      pid,
+    });
     ctx.emit({ type: 'log', text: `${delve.name} run failed.`, color: '#f66', pid });
+    reportDescentEnd(ctx, run, pid, 'fallen');
   });
   freeDelveRun(ctx, run);
 }
@@ -830,12 +1269,6 @@ export function onDelveBossDefeated(ctx: SimContext, run: DelveRun): void {
   }
 }
 
-// The daily full-payout window: this many clears per reset day (one tally
-// shared across delves and tiers) pay full base Marks AND may carry chest/rite
-// bonus Marks. Both comparators below read this ONE constant so the base and
-// bonus windows cannot desync under a retune.
-export const DELVE_DAILY_FULL_CLEARS = 3;
-
 // Base Marks payout for one clear. PRD §6.5 FR-5.3: full Marks for the first 3
 // completions per reset day (1 Normal / 2 Heroic), then a diminished payout
 // (Heroic 1 guaranteed, Normal 50% chance of 1). Reads `markClears` BEFORE the
@@ -853,24 +1286,6 @@ export function delveMarkPayout(ctx: SimContext, run: DelveRun, meta: PlayerMeta
   if (meta.delveDaily.markClears < DELVE_DAILY_FULL_CLEARS) return isHeroic ? 2 : 1;
   if (isHeroic) return 1;
   return ctx.rng.chance(0.5) ? 1 : 0;
-}
-
-// Chest/rite bonus Marks ride the SAME daily window as the base payout above: a
-// clear whose base Marks were paid inside the full-payout window may carry its
-// loot-tier bonus Marks; every later clear pays base Marks only. Without this,
-// the uncapped premium bonuses (+2 lockpick / +4 rite) let an all-day grinder
-// outrun the shop pricing the window exists to protect. Both callers
-// (grantLockpickBonus, grantRiteBonus) iterate the member list
-// grantDelveRewards just credited, so `markClears` was incremented for the
-// clear the bonus rides: that clear was in-window exactly when the incremented
-// tally is still `<=` the window (the payout above reads pre-increment, hence
-// its `<`). Bonus COPPER is deliberately not windowed (copper is not the paced
-// currency), and neither is the loot tier itself. Draws no rng.
-export function delveBonusMarksFor(
-  meta: Pick<PlayerMeta, 'delveDaily'>,
-  bonusMarks: number,
-): number {
-  return meta.delveDaily.markClears <= DELVE_DAILY_FULL_CLEARS ? bonusMarks : 0;
 }
 
 // Unlock the next un-owned lore journal entry (PRD §6.4 / §7.6, five entries
@@ -909,13 +1324,25 @@ export function grantDelveClearTo(
   const marks = delveMarkPayout(ctx, run, meta) * (delve.id === 'drowned_litany' ? 2 : 1);
   meta.delveDaily.markClears += 1;
   meta.delveMarks += marks;
+  const unlocksBefore = delveUnlocksForMeta(meta);
   meta.delveClears[clearKey] = (meta.delveClears[clearKey] ?? 0) + 1;
+  if (!run.twist) {
+    meta.delveDeepest = Math.max(meta.delveDeepest, run.floors.length);
+    stampDescentBest(ctx.entities.get(meta.entityId), meta.delveDeepest);
+  }
   ctx.grantXp(xp, meta);
-  const copper = ctx.rng.int(
-    tier?.copperMin ?? delve.baseRewards.copperMin,
-    tier?.copperMax ?? delve.baseRewards.copperMax,
+  // A descent's clear pays the tier's descent copper multiplier (same single draw).
+  const copper = Math.round(
+    ctx.rng.int(
+      tier?.copperMin ?? delve.baseRewards.copperMin,
+      tier?.copperMax ?? delve.baseRewards.copperMax,
+    ) * (run.mode === 'descent' ? descentTierCopperMult(run.tierId, run.rank) : 1),
   );
   meta.copper += copper;
+  // The descent's finish extras: banked elite Marks, Votive and Omen payoffs
+  // (descent.ts), then any unlock rung this finish just earned.
+  grantDescentFinish(ctx, run, meta, pid, { xp, copper });
+  announceDescentUnlocks(ctx, meta, unlocksBefore);
   unlockNextDelveLore(ctx, meta, pid);
   // Clear predicates re-check; a heroic run whose watermark never saw a second
   // player is the solo task.
@@ -970,7 +1397,61 @@ export function openDelveSurfaceExit(ctx: SimContext, run: DelveRun): void {
       color: '#8cf',
       pid,
     });
+    // Endless: a descent's finale is done, so the party may keep going (the HUD asks).
+    if (run.mode === 'descent' && !run.endless) {
+      ctx.emit({
+        type: 'endlessPrompt',
+        pid,
+        kind: 'delve',
+        depth: delveDepthAt(run.floors, run.floors.length - 1),
+      });
+    }
   }
+}
+
+/** Place the shrine floor's Wayside Shrine at the room's heart (descent.ts
+ * owns what kneeling at it offers). */
+/** The Pact Forge (pact_forge.ts): to one side of the entry, clear floor in every module. */
+function spawnPactForge(ctx: SimContext, run: DelveRun, zBase: number): void {
+  const { x, z } = forgeSpot(run, zBase);
+  createDelveObject(ctx, run, 'pact_forge', ctx.groundPos(x, z));
+}
+
+function forgeSpot(run: DelveRun, zBase: number): { x: number; z: number } {
+  const layout = DELVE_MODULE_LAYOUTS[run.modules[run.moduleIndex] as DelveModuleId];
+  const entry = layout ? delveLayoutEntry(layout) : { x: 0, z: 8 };
+  return { x: run.origin.x + entry.x - 5, z: run.origin.z + zBase + entry.z + 8 };
+}
+
+/** The merchant on every rest floor (rest_merchant.ts): beside
+ *  the Pact Forge on the aisle side, facing it; on the opening floor, where it would stand,
+ *  facing whoever walks in. */
+function spawnRestVendor(ctx: SimContext, run: DelveRun, zBase: number): void {
+  const def = NPCS[DESCENT_TUNING.restVendorId];
+  if (!def) return;
+  const { x, z } = forgeSpot(run, zBase);
+  const forge = forgeStands(run);
+  const beside = forge ? DESCENT_TUNING.restVendorYards : 0;
+  const npc = createNpc(ctx.nextId++, def, ctx.groundPos(x + beside, z));
+  npc.name = REST_MERCHANT_NAME;
+  npc.vendorItems = [...REST_MERCHANT_STOCK];
+  npc.facing = forge ? -Math.PI / 2 : Math.PI;
+  npc.prevFacing = npc.facing;
+  ctx.addEntity(npc);
+  run.objectIds.push(npc.id);
+}
+
+function spawnDescentShrine(ctx: SimContext, run: DelveRun, zBase: number, name?: string): void {
+  const moduleId = run.modules[run.moduleIndex] as DelveModuleId;
+  const layout = DELVE_MODULE_LAYOUTS[moduleId];
+  // A few strides in from the entry on the centre aisle: always open floor in
+  // every module (the entry spawn point sits on the same aisle).
+  const entry = layout ? delveLayoutEntry(layout) : { x: 0, z: 8 };
+  const pos = ctx.groundPos(run.origin.x + entry.x, run.origin.z + zBase + entry.z + 10);
+  const shrine = createDelveObject(ctx, run, 'descent_shrine', pos);
+  if (name) shrine.name = name;
+  shrine.facing = Math.PI;
+  shrine.prevFacing = Math.PI;
 }
 
 export function pickDelveSpawnSet(mod: DelveModuleDef, seed: number, moduleIndex: number) {
@@ -1032,6 +1513,9 @@ export function createDelveObject(ctx: SimContext, run: DelveRun, kind: string, 
     rite_shrine_reed: 'Reed Shrine',
     rite_shrine_skull: 'Skull Shrine',
     surface_exit: 'Ascend to the Surface',
+    descent_shrine: 'Wayside Shrine',
+    perilous_door: 'Perilous Passage',
+    pact_forge: 'Pact Forge',
   };
   const maxHp = kind === 'destructible_wall' ? 80 : 1;
   const obj = createGroundObject(ctx.nextId++, '', names[kind] ?? kind, pos);
@@ -1064,23 +1548,50 @@ export function tickDelveRun(ctx: SimContext, run: DelveRun): void {
   tickDelveRestlessGraves(ctx, run);
   tickDrownedLitanyBoss(ctx, run);
   tickDrownedLitanyRite(ctx, run);
+  if (run.mode === 'descent') {
+    tickRunaway(ctx, run, () => delveRoomSpots(run));
+    tickNemesis(ctx, run);
+  }
+}
+
+/** The current room's spawn points, in world coordinates. */
+function delveRoomSpots(run: DelveRun): { x: number; z: number }[] {
+  const mod = DELVE_MODULES[run.modules[run.moduleIndex]];
+  const set = mod ? pickDelveSpawnSet(mod, run.seed, run.floorIndex) : null;
+  const zBase = delveModuleZOffset(run);
+  return (set?.spawns ?? []).map((s) => ({
+    x: run.origin.x + s.x,
+    z: run.origin.z + zBase + s.z,
+  }));
 }
 
 export function emitDelveModuleEnter(ctx: SimContext, run: DelveRun, mod: DelveModuleDef): void {
   if (!run.partyKey) return;
   const modName = DELVE_MODULE_NAMES[mod.id] ?? mod.id;
-  const isFinale = run.moduleIndex >= run.modules.length - 1;
+  const here = currentDelveFloor(run);
+  const hereKind = here?.kind;
+  // A boss floor reads like the finale. A rest floor has a shrine to kneel at only when
+  // it holds a Cursed Altar; otherwise resting says it all.
+  const isFinale = isDelveFinaleFloor(run) || hereKind === 'boss';
+  const isShrine = hereKind === 'shrine' || cursedAltarStands(ctx, run);
+  const quiet = hereKind === 'rest' && !isShrine;
   for (const pid of ctx.partyMembersForKey(run.partyKey)) {
     // Keep the objective as a literal at each emit site (not a variable) so the
     // S3 guard sees the full "<module>: Clear the room." / ": Defeat the boss."
     // strings the sim_i18n rules are anchored on.
-    ctx.emit({
-      type: 'log',
-      text: isFinale ? `${modName}: Defeat the boss.` : `${modName}: Clear the room.`,
-      color: '#cc9',
-      pid,
-    });
-    if (run.moduleIndex === 0 && !isFinale) {
+    if (!quiet) {
+      ctx.emit({
+        type: 'log',
+        text: isFinale
+          ? `${modName}: Defeat the boss.`
+          : isShrine
+            ? `${modName}: Kneel at the shrine.`
+            : `${modName}: Clear the room.`,
+        color: '#cc9',
+        pid,
+      });
+    }
+    if (run.floorIndex === 0 && !isDelveFinaleFloor(run)) {
       ctx.emit({
         type: 'log',
         text: 'A tombstone passage opens to the north when the room is cleared.',
@@ -1099,10 +1610,30 @@ export function spawnDelveModuleExit(
 ): void {
   const layout = DELVE_MODULE_LAYOUTS[mod.layout as DelveModuleId];
   if (!layout) return;
-  const pos = ctx.groundPos(run.origin.x, run.origin.z + zBase + layout.zMax - 6);
+  // In the middle of the end wall, or stepped aside for a perilous passage.
+  const twin = perilAhead(run) !== null;
+  const pos = ctx.groundPos(
+    run.origin.x - (twin ? TWIN_DOOR_OFFSET.x : 0),
+    run.origin.z + zBase + layout.zMax - (twin ? TWIN_DOOR_OFFSET.z : 6),
+  );
   const obj = createDelveObject(ctx, run, 'module_exit', pos);
   run.objectState[obj.id].open = false;
   obj.name = 'Sealed Passage';
+}
+
+/** The perilous passage (perilous_path.ts): across the hallway from the way down, on the
+ *  rest floor after a boss. Touching it asks first; only a yes moves the party. */
+function spawnPerilousPassage(
+  ctx: SimContext,
+  run: DelveRun,
+  mod: DelveModuleDef,
+  zBase: number,
+): void {
+  const layout = DELVE_MODULE_LAYOUTS[mod.layout as DelveModuleId];
+  if (!layout) return;
+  const { x, z } = TWIN_DOOR_OFFSET;
+  const pos = ctx.groundPos(run.origin.x + x, run.origin.z + zBase + layout.zMax - z);
+  createDelveObject(ctx, run, 'perilous_door', pos);
 }
 
 export function findDelveExitPortal(ctx: SimContext, run: DelveRun): Entity | null {
@@ -1125,7 +1656,7 @@ export function delveHasLiveMobs(ctx: SimContext, run: DelveRun): boolean {
 }
 
 export function tryOpenDelveExitPortal(ctx: SimContext, run: DelveRun): void {
-  if (run.exitPortalOpen || run.moduleIndex >= run.modules.length - 1) return;
+  if (run.exitPortalOpen || isDelveFinaleFloor(run)) return;
   if (delveHasLiveMobs(ctx, run)) return;
   // Queued Restless Graves spawns count as live: killing the LAST trash in a
   // room must not open (and latch) the portal inside the 3s grave delay, or the
@@ -1145,6 +1676,10 @@ export function tryOpenDelveExitPortal(ctx: SimContext, run: DelveRun): void {
 export function openDelveExitPortal(ctx: SimContext, run: DelveRun): void {
   if (run.exitPortalOpen) return;
   run.exitPortalOpen = true;
+  // The floor fell: bank its rewards, queue Votive offers, wake affixes.
+  onDelveFloorCleared(ctx, run);
+  // Endless floors open no stairs up: Abandon Descent is the way out, and the
+  // Endless board already holds every floor cleared.
   const portal = findDelveExitPortal(ctx, run);
   if (portal) {
     run.objectState[portal.id].open = true;
@@ -1162,10 +1697,33 @@ export function openDelveExitPortal(ctx: SimContext, run: DelveRun): void {
 }
 
 export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
-  if (!run.exitPortalOpen || run.moduleIndex >= run.modules.length - 1) return;
+  if (!run.exitPortalOpen || isDelveFinaleFloor(run)) return;
   const members = run.partyKey ? ctx.partyMembersForKey(run.partyKey) : [];
-  run.moduleIndex += 1;
+  // Descend one floor: the next floor's module already stands in the other bay
+  // (delveBayWindow); the bay just left is re-staged with the floor after it.
+  // Endless keeps one floor planned past the one being entered, so the exit opens.
+  while (run.endless && run.floors.length < run.floorIndex + 3) {
+    // The next slot of the descent cycle: rest, fight, elite, fight, boss.
+    run.floors.push(planNextEndlessFloor(run));
+  }
+  run.floorIndex += 1;
+  carryPeril(run);
+  const entering = run.floors[run.floorIndex];
+  if (run.endless && entering?.endless) {
+    run.endless.floor = entering.endless;
+    setAbyssalPressure(run.boons, entering.endless);
+  }
+  run.moduleIndex = run.floorIndex % 2;
+  run.modules = delveBayWindow(run.floors, run.floorIndex);
+  // Enemies catch up with the party on rest floors only.
+  if (entering?.kind === 'rest') {
+    followPartyLevel(
+      run,
+      members.flatMap((pid) => ctx.entities.get(pid)?.level ?? []),
+    );
+  }
   spawnDelveModule(ctx, run);
+  onDelveFloorEntered(ctx, run);
   const entry = delveModuleEntry(ctx, run);
   const modId = run.modules[run.moduleIndex];
   const modName = modId ? (DELVE_MODULE_NAMES[modId] ?? modId) : 'the next chamber';
@@ -1192,6 +1750,11 @@ export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
 export function tickDelveModuleExit(ctx: SimContext, run: DelveRun): void {
   if (!run.exitPortalOpen) {
     tryOpenDelveExitPortal(ctx, run);
+    return;
+  }
+  // Someone took the perilous passage: the party goes down it now.
+  if (run.partyKey && run.peril && perilAhead(run)) {
+    advanceDelveModule(ctx, run);
     return;
   }
   const portal = findDelveExitPortal(ctx, run);
@@ -1280,6 +1843,8 @@ export function tickDelveRaiseDeadChannel(ctx: SimContext, run: DelveRun): void 
 }
 
 export function tickDelveBadAir(ctx: SimContext, run: DelveRun): void {
+  const quietKind = currentDelveFloor(run)?.kind;
+  if (quietKind === 'shrine' || quietKind === 'rest') return;
   if (!run.affixes.includes('bad_air')) return;
   run.badAirTimer += DT;
   if (run.badAirTimer < DELVE_BAD_AIR_INTERVAL) return;
@@ -1354,6 +1919,8 @@ export function delveBlackwaterTierAt(
 }
 
 export function tickDelveBlackwater(ctx: SimContext, run: DelveRun): void {
+  const here = currentDelveFloor(run);
+  if (here?.kind === 'shrine' || here?.kind === 'rest') return;
   const mod = DELVE_MODULES[run.modules[run.moduleIndex]];
   const zones = mod?.hazards;
   if (!zones || zones.length === 0) return;
@@ -1398,30 +1965,30 @@ export function tickDelveRestlessGraves(ctx: SimContext, run: DelveRun): void {
     const mob = createMob(
       ctx.nextId++,
       template,
-      template.minLevel,
+      isDescentRun(run)
+        ? descentEnemyLevel(run)
+        : Math.min(MAX_LEVEL, template.minLevel + (run.levelLift ?? 0)),
       ctx.groundPos(spawn.x, spawn.z),
     );
     mob.facing = Math.PI;
     mob.affixSpawned = true;
+    stageDescentMob(mob, run, run.floors[run.floorIndex] ?? null);
     ctx.addEntity(mob);
     run.mobIds.push(mob.id);
   }
 }
 
-export function rollDelveAffixes(delve: DelveDef, tierId: string, seed: number): string[] {
+/** The affixes a run STARTS with: the first tier.affixCount entries of its
+ * affix plan (floor_plan.ts buildDelveAffixPlan); the rest wake with depth. */
+export function rollDelveAffixes(
+  delve: DelveDef,
+  tierId: string,
+  seed: number,
+  descent = false,
+): string[] {
   const tier = delve.tiers.find((t) => t.id === tierId) ?? delve.tiers[0];
   if (tier.affixCount <= 0) return [];
-  const pool = Object.values(DELVE_AFFIXES).filter(
-    (a) => !a.blessing && a.themes.includes(delve.theme) && DELVE_IMPLEMENTED_AFFIXES.has(a.id),
-  );
-  if (!pool.length) return [];
-  const rng = new Rng(seed ^ 0x5a11c0de);
-  const shuffled = [...pool];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = rng.int(0, i);
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled.slice(0, Math.min(tier.affixCount, shuffled.length)).map((a) => a.id);
+  return buildDelveAffixPlan(delve, tierId, seed, descent).slice(0, tier.affixCount);
 }
 
 export function delveDetectMult(ctx: SimContext, player: Entity): number {
@@ -1526,6 +2093,15 @@ export function delveInteract(ctx: SimContext, objectId: number, pid?: number): 
   if (state.kind === 'destructible_wall') {
     ctx.error(r.meta.entityId, 'Strike the wall to break through.');
     return false;
+  }
+  if (state.kind === 'descent_shrine') {
+    return openDelveShrine(ctx, run, r.meta.entityId);
+  }
+  if (state.kind === 'pact_forge') {
+    return openPactForge(ctx, run, r.meta.entityId);
+  }
+  if (state.kind === 'perilous_door') {
+    return openPerilousPassage(ctx, run, r.meta.entityId);
   }
   if (state.kind === 'bell_rope') {
     // Deliberate pull, the one litany puzzle that is an F-interact rather than
@@ -1909,6 +2485,7 @@ export function delveRunWire(ctx: SimContext, pid: number): object | null {
     completed: run.completed,
     exitPortalOpen: run.exitPortalOpen,
     bountiful: run.bountiful,
+    ...descentWire(ctx, run, pid),
   };
 }
 
@@ -1932,4 +2509,30 @@ export function delveDailyWire(
     firstClearXp: [...meta.delveDaily.firstClearXp],
     markClears: meta.delveDaily.markClears,
   };
+}
+
+/**
+ * Yes to Endless (IWorldDungeons.descentEndlessAccept) on a finished descent: the
+ * party stands on the finale with its spoils claimed and the stairs open. The
+ * first endless floor is planned and the party walks straight into it; every
+ * later floor is planned one ahead (advanceDelveModule). False with no such run.
+ */
+export function delveEndlessAccept(ctx: SimContext, pid: number): boolean {
+  const run = delveRunForPlayer(ctx, pid);
+  if (!run || run.mode !== 'descent' || run.endless || !run.completed) return false;
+  if (run.surfaceExitId === null || !isDelveFinaleFloor(run)) return false;
+  // Depth counts fights only (rest floors are not depth), so the board agrees.
+  run.endless = { floor: 0, startDepth: delveDepthAt(run.floors, run.floors.length - 1) };
+  run.floors.push(planNextEndlessFloor(run));
+  run.exitPortalOpen = true;
+  for (const member of run.partyKey ? ctx.partyMembersForKey(run.partyKey) : []) {
+    ctx.emit({
+      type: 'log',
+      text: 'The descent does not end here. The floor gives way to deeper halls.',
+      color: '#d9c7ff',
+      pid: member,
+    });
+  }
+  advanceDelveModule(ctx, run);
+  return true;
 }
