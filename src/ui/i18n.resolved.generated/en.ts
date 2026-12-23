@@ -15377,7 +15377,7 @@ export const en: EnTranslations = {
         "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
         "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
         "comet": "Every {n} yards you move, your next hit deals {v} more damage",
-        "consumablePct": "Potions, food, bandages and abilities heal you {v} more",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana",
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
@@ -16069,7 +16069,7 @@ export const en: EnTranslations = {
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
-          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent."
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too."
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
@@ -31234,6 +31234,16 @@ export const en: EnTranslations = {
         "objectives": {
           "0": {
             "label": "Effective heal landed on the Healing Dummy"
+          }
+        }
+      },
+      "q_hub_the_way_down": {
+        "title": "The Way Down",
+        "text": "Not everyone earns their strength running errands, {playerName}. North of here, on Reliquary Hill, Brother Halven keeps the door to a ruin that never lies still. He calls the trips below Descents: fight floor by floor, take a Pact, see how deep you get. They are good fun, and you can level up down there instead of questing. Just know the trade: while you are below, your quests up here will not finish themselves. Go and see him, and mind the spiders at Sableweb on the way.",
+        "completion": "Hale sent you? Good. He only sends the ones who hit back. The ruin will take you at any level, {playerName}. Choose a Descent, start at rank D, and go as deep as you dare. You keep the experience you earn, even if you fall. There is a second way down, the Drowned Litany, far to the north in Mirefen Marsh. You will find me there too, once the road no longer frightens you. And when you tire of the dark, the vale and its quests will still be here.",
+        "objectives": {
+          "0": {
+            "label": "Speak with Brother Halven"
           }
         }
       },

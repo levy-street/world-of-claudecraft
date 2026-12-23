@@ -15377,7 +15377,7 @@ export const zh_TW: EnTranslations = {
         "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
         "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
         "comet": "Every {n} yards you move, your next hit deals {v} more damage",
-        "consumablePct": "Potions, food, bandages and abilities heal you {v} more",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana",
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
@@ -16069,7 +16069,7 @@ export const zh_TW: EnTranslations = {
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
-          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent."
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too."
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
@@ -31234,6 +31234,16 @@ export const zh_TW: EnTranslations = {
         "objectives": {
           "0": {
             "label": "在治療假人身上打出一次有效治療"
+          }
+        }
+      },
+      "q_hub_the_way_down": {
+        "title": "下去的路",
+        "text": "並非人人都靠跑腿變強，{playerName}。從這裡往北，聖物庫山丘上，哈爾文修士守著一座從不安分的廢墟的大門。他把下面的行程叫作「下探」：一層一層打下去，接下一份契約，看看你能走多深。那裡很有意思，不做任務也能在下面升級。只是要明白代價：你在下面的時候，上面的任務可不會自己完成。去見見他吧，路上當心玄網林的蜘蛛。",
+        "completion": "黑爾讓你來的？好。他只送會還手的人過來。無論你是什麼等級，廢墟都會收下你，{playerName}。選擇「下探」，從 D 級開始，敢走多深就走多深。就算倒下，掙到的經驗也歸你。還有第二條下去的路，叫溺亡連禱，在遙遠北方的泥沼濕地。等那條路不再讓你害怕，你在那裡也能找到我。等你厭倦了黑暗，山谷和它的任務都還在這裡。",
+        "objectives": {
+          "0": {
+            "label": "與哈爾文修士交談"
           }
         }
       },

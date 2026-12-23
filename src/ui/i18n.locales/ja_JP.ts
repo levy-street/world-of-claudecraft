@@ -20441,6 +20441,12 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     'このレッスンは完了だ。自由に練習するか、この説明をもう一度再生しよう。',
   'hudChrome.hubLesson.replayAction': 'もう一度練習する',
   'hudChrome.hubLesson.replayTarget': 'もう一度これを標的にしよう',
+  'entities.quests.q_hub_the_way_down.title': '下り道',
+  'entities.quests.q_hub_the_way_down.text':
+    '誰もが使い走りで強くなるわけじゃない、{playerName}。ここから北、聖遺物庫の丘で、ハルヴェン修道士が片時も鎮まらない廃墟の扉を守っている。下への旅を、あいつは「降下」と呼ぶ。一階ずつ戦い、契約を結び、どこまで潜れるか試すんだ。面白いぞ、クエストをこなす代わりに下でレベルを上げることもできる。ただし引き換えは覚えておけ。下にいる間、上のクエストは勝手には片付かない。会いに行ってこい。途中、セイブルウェブの蜘蛛には気をつけろ。',
+  'entities.quests.q_hub_the_way_down.completion':
+    'ヘイルの紹介か？よろしい。あの男は殴り返せる者しか寄こさない。廃墟はどんなレベルの者も受け入れる、{playerName}。「降下」を選び、ランクDから始め、行けるところまで潜るがいい。倒れても、得た経験値は君のものだ。下り道はもう一つある。はるか北、マイアフェン湿地の「溺れし連祷」だ。その道のりが怖くなくなったら、そこでも私に会える。闇に飽きたら、谷もそのクエストも変わらずここにある。',
+  'entities.quests.q_hub_the_way_down.objectives.0.label': 'ハルヴェン修道士と話す',
   'entities.quests.q_hub_healing_numbers.title': '癒やしの数字',
   'entities.quests.q_hub_healing_numbers.text':
     '測るべきは殴った数字だけじゃない、{playerName}。すぐそばの治療用ダミーを標的にして、ダメージメーターを開き、ヒーリングタブに切り替えろ。実際に体力を回復させる治療を三回当てろ、殴った数を数えたときと同じように窓がそれを数えてくれる。',

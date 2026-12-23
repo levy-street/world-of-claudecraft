@@ -191,11 +191,8 @@ export function renderVendorWindow(
     ? [...focusedGrid.querySelectorAll('button')].indexOf(focused as HTMLButtonElement)
     : -1;
   const scrollTop = el.scrollTop;
-  // A merchant with nothing for sale (rest_merchant.ts) goes by his name alone.
-  const title =
-    view.goods.length > 0 ? t('itemUi.vendor.goodsTitle', { name: vendorName }) : vendorName;
-  markDialogRoot(el, { label: title });
-  el.innerHTML = `<div class="panel-title ui-win-head"><span class="ui-win-title">${esc(title)}</span><button type="button" class="x-btn ui-x-btn" data-close data-focus-key="close" aria-label="${esc(t('itemUi.vendor.close'))}">${svgIcon('close')}</button></div>`;
+  markDialogRoot(el, { label: t('itemUi.vendor.goodsTitle', { name: vendorName }) });
+  el.innerHTML = `<div class="panel-title ui-win-head"><span class="ui-win-title">${esc(t('itemUi.vendor.goodsTitle', { name: vendorName }))}</span><button type="button" class="x-btn ui-x-btn" data-close data-focus-key="close" aria-label="${esc(t('itemUi.vendor.close'))}">${svgIcon('close')}</button></div>`;
 
   if (view.hasHonorGoods) {
     const balance = document.createElement('div');

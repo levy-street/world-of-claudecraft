@@ -332,6 +332,27 @@ describe('tryNearbyInteraction', () => {
     expect(r.calls).toEqual([expected]);
   });
 
+  it('opens the dialog instead of the board while a quest wants the keeper', () => {
+    const keeper = entity({
+      id: 2,
+      kind: 'npc',
+      templateId: 'brother_halven',
+      questIds: ['q_hub_the_way_down'],
+    });
+    const free = rig([keeper]);
+    expect(interact(free)).toBe(true);
+    expect(free.calls).toEqual(['board:2']);
+
+    const sent = rig([keeper]);
+    sent.world.questLog.set('q_hub_the_way_down', {
+      questId: 'q_hub_the_way_down',
+      counts: [0],
+      state: 'active',
+    });
+    expect(interact(sent)).toBe(true);
+    expect(sent.calls).toEqual(['quest:2']);
+  });
+
   it('harvests a ready node and preserves movement for a not-ready node', () => {
     const ready = rig();
     expect(interact(ready, gatherOpts([ORE_NODE]))).toBe(true);

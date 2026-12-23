@@ -38,10 +38,14 @@ const WORLD_BOSS_ENCOUNTER_QUESTS = new Set([
   'q_socketwrights_due',
 ]);
 
+// The pointer to the delves is a walk and a talk for 60 XP (owner call, 2026-12-23).
+const DELVE_POINTER_QUEST = 'q_hub_the_way_down';
+
 function levelingQuest(q: QuestDef): boolean {
   if (q.retired || q.repeatable) return false;
   // The tutorial island keeps its own rewards (owner call, 2026-10-07).
   if (PROVING_SHORE_QUESTS[q.id]) return false;
+  if (q.id === DELVE_POINTER_QUEST) return false;
   if (WORLD_BOSS_ENCOUNTER_QUESTS.has(q.id)) return false;
   const raid = q.objectives.some(
     (o) =>

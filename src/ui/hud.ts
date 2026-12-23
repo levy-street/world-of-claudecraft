@@ -56,7 +56,6 @@ import { isOwnAura } from '../sim/aura_classify';
 import { bagPools } from '../sim/bags';
 import { buddyVendorOffer } from '../sim/content/buddy_offers';
 import { DEEDS } from '../sim/content/deeds';
-import { vendorFactionForNpc } from '../sim/content/faction_vendors';
 import { HEROIC_VENDOR_STOCK } from '../sim/content/heroic_vendor';
 import { CRUCIBLE_VENDOR_STOCK } from '../sim/content/ignivar_loot';
 import { isOnMountRaceStartPlatform, MOUNTS } from '../sim/content/mounts';
@@ -997,7 +996,7 @@ import { resolveUnitTooltipSeat } from './unit_tooltip_seat';
 import { knownItemIconHtml } from './unknown_item_icon';
 import { unstuckFeedback } from './unstuck_feedback';
 import { vendorSellConfirmPolicyFrom } from './vendor_sell_confirm_policy';
-import { visibleVendorStock } from './vendor_stock_gate_core';
+import { vendorStockFaction, visibleVendorStock } from './vendor_stock_gate_core';
 import { nextVoicedYell, type VoicedYellState, voicedYellGain } from './voice_events';
 import { onWalletUiChange, walletConnectionView } from './wallet_balance';
 import { requestWalletVerify } from './wallet_verify_request';
@@ -14385,7 +14384,7 @@ export class Hud {
           gatheringProficiency: this.sim.gatheringProficiency,
           factions: this.sim.factions,
           factionCurrencies: this.sim.factionCurrencies,
-          vendorFactionId: visibleStock[0] ? vendorFactionForNpc(npc.templateId) : undefined,
+          vendorFactionId: vendorStockFaction(npc),
           inventory: this.sim.inventory, // token-priced rows (seasonal sweets)
         },
         this.vendorQtyMultiple,

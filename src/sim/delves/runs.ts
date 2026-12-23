@@ -29,7 +29,7 @@ import {
   descentRankTierToken,
   parseDescentRankToken,
 } from '../content/delves/escalation';
-import { REST_MERCHANT_NAME } from '../content/delves/rest_merchant';
+import { REST_MERCHANT_NAME, REST_MERCHANT_STOCK } from '../content/delves/rest_merchant';
 import type { DelveShopGate, DelveShopOffer } from '../data';
 import {
   COMPANION_UPGRADE_COSTS,
@@ -1423,7 +1423,7 @@ function forgeSpot(run: DelveRun, zBase: number): { x: number; z: number } {
   return { x: run.origin.x + entry.x - 5, z: run.origin.z + zBase + entry.z + 8 };
 }
 
-/** The merchant on every rest floor (rest_merchant.ts: he buys and sells nothing): beside
+/** The merchant on every rest floor (rest_merchant.ts): beside
  *  the Pact Forge on the aisle side, facing it; on the opening floor, where it would stand,
  *  facing whoever walks in. */
 function spawnRestVendor(ctx: SimContext, run: DelveRun, zBase: number): void {
@@ -1434,6 +1434,7 @@ function spawnRestVendor(ctx: SimContext, run: DelveRun, zBase: number): void {
   const beside = forge ? DESCENT_TUNING.restVendorYards : 0;
   const npc = createNpc(ctx.nextId++, def, ctx.groundPos(x + beside, z));
   npc.name = REST_MERCHANT_NAME;
+  npc.vendorItems = [...REST_MERCHANT_STOCK];
   npc.facing = forge ? -Math.PI / 2 : Math.PI;
   npc.prevFacing = npc.facing;
   ctx.addEntity(npc);

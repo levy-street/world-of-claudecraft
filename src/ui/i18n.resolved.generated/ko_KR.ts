@@ -15377,7 +15377,7 @@ export const ko_KR: EnTranslations = {
         "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
         "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
         "comet": "Every {n} yards you move, your next hit deals {v} more damage",
-        "consumablePct": "Potions, food, bandages and abilities heal you {v} more",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana",
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
@@ -16069,7 +16069,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
-          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent."
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too."
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
@@ -31234,6 +31234,16 @@ export const ko_KR: EnTranslations = {
         "objectives": {
           "0": {
             "label": "치유용 허수아비에게 유효한 치유 명중"
+          }
+        }
+      },
+      "q_hub_the_way_down": {
+        "title": "아래로 가는 길",
+        "text": "모두가 심부름으로 강해지는 건 아니다, {playerName}. 여기서 북쪽, 성물실 언덕에서 브라더 할벤이 잠시도 가만있지 않는 폐허의 문을 지키고 있다. 그는 아래로 가는 여정을 하강이라 부르지. 한 층씩 싸우고, 계약을 맺고, 얼마나 깊이 가는지 보는 거다. 꽤 재미있고, 퀘스트 대신 그 아래에서 레벨을 올릴 수도 있다. 다만 대가는 알아 둬라. 아래에 있는 동안 위쪽의 퀘스트가 저절로 끝나지는 않는다. 가서 그를 만나라. 가는 길에 흑거미줄의 거미를 조심하고.",
+        "completion": "헤일이 보냈습니까? 좋군요. 그는 맞서 싸울 줄 아는 이만 보내지요. 폐허는 어떤 레벨이든 받아 줍니다, {playerName}. 하강을 고르고 D 등급부터 시작해, 용기가 닿는 만큼 깊이 내려가십시오. 쓰러지더라도 얻은 경험치는 당신 것입니다. 아래로 가는 길은 하나 더 있습니다. 먼 북쪽 마이어펜 습지의 익사한 연도입니다. 그 길이 더는 두렵지 않을 때, 그곳에서도 나를 만날 수 있을 겁니다. 그리고 어둠에 지치면, 골짜기와 그 퀘스트는 여전히 이곳에 있을 겁니다.",
+        "objectives": {
+          "0": {
+            "label": "브라더 할벤과 대화"
           }
         }
       },

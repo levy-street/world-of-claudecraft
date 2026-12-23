@@ -3,6 +3,7 @@ import { isShadowNpc, SHADOW_NPC_ID } from '../sim/content/world_quest_shadow';
 import { ESCORTS } from '../sim/data';
 import { TURNKEY_CAGED } from '../sim/encounters/sunken_bastion/ids';
 import type { FarmPlotView } from '../world_api/farming';
+import { opensDelveBoard } from './delve_keeper';
 import { handleEscortPress } from './escort_interact';
 import {
   type GatherEffectConfirmGate,
@@ -178,7 +179,7 @@ export function tryNearbyInteraction(
       // interact, which emits the questioning dialogue event.
       world.targetEntity(candidate.id);
       world.interact();
-    } else if (npc.templateId === 'brother_halven' || npc.templateId === 'brother_halven_marsh') {
+    } else if (opensDelveBoard(world, npc)) {
       hud.openDelveBoard(candidate.id);
     } else {
       hud.openQuestDialog(candidate.id);

@@ -1,5 +1,4 @@
 import { endPlayDead } from './combat/hunter_play_dead';
-import { isRestMerchant } from './content/delves/rest_merchant';
 import { GOURDLIGHT_BROOM_ID } from './content/gourdlight_eve';
 import { MEMBERSHIP_TOKEN_ID } from './content/membership';
 import { votiveConsumableHealMult } from './delves/votive_effects';
@@ -1441,7 +1440,7 @@ export function buyItem(
     ctx.error(meta.entityId, 'That merchant is not available.');
     return;
   }
-  if (isRestMerchant(npc) || !npc.vendorItems.includes(itemId)) {
+  if (!npc.vendorItems.includes(itemId)) {
     ctx.error(meta.entityId, 'That item is not sold here.');
     return;
   }

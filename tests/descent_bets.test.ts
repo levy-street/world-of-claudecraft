@@ -3,9 +3,11 @@
 // rules are tested directly; the rest drives a real offline Sim.
 
 import { describe, expect, it } from 'vitest';
+import { applyCruelPact } from '../src/sim/combat/affliction';
+import { runEffects } from '../src/sim/combat/effect_dispatch';
 import { isRestMerchant } from '../src/sim/content/delves/rest_merchant';
 import { DELVE_VOTIVE_IDS, DELVE_VOTIVES } from '../src/sim/content/delves/votives';
-import { BUILTIN_WORLD, DELVES } from '../src/sim/data';
+import { ABILITIES, BUILTIN_WORLD, DELVES, ITEMS, NPCS } from '../src/sim/data';
 import { descentJournal, loadDescentJournal } from '../src/sim/delves/descent_journal';
 import {
   betChoiceId,
@@ -24,16 +26,22 @@ import {
   votiveTierWeights,
 } from '../src/sim/delves/votive_core';
 import { Sim } from '../src/sim/sim';
-import type { DelveRun, DelveVotiveOffer, SimEvent, WorldContent } from '../src/sim/types';
+import type {
+  DelveRun,
+  DelveVotiveOffer,
+  PlayerClass,
+  SimEvent,
+  WorldContent,
+} from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
 import { descentPickerView } from '../src/ui/hud/delve/descent_view';
-import { visibleVendorStock } from '../src/ui/vendor_stock_gate_core';
+import { vendorStockFaction, visibleVendorStock } from '../src/ui/vendor_stock_gate_core';
 
 const WORLD: WorldContent = { ...BUILTIN_WORLD, camps: [], npcs: {}, groundObjects: [] };
 const RELIQUARY = DELVES.collapsed_reliquary;
 
-function makeSim(): Sim {
-  const sim = new Sim({ seed: 11, playerClass: 'mage', autoEquip: true, world: WORLD });
+function makeSim(cls: PlayerClass = 'mage'): Sim {
+  const sim = new Sim({ seed: 11, playerClass: cls, autoEquip: true, world: WORLD });
   sim.setPlayerLevel(20);
   const { x, z } = RELIQUARY.doorPos;
   sim.player.pos = { x, y: terrainHeight(x, z, 42), z };
@@ -238,6 +246,32 @@ describe('Luck and offer size', () => {
   });
 });
 
+describe('Strong Brew', () => {
+  const manaBought = (copies: number, spell: 'cruel_pact' | 'life_tap'): number => {
+    const sim = makeSim('warlock');
+    boonsOf(sim).special.consumablePct = 0.5 * copies;
+    const p = sim.player;
+    p.hp = p.maxHp;
+    p.resource = 0;
+    const effect = { type: 'lifeTap', hp: 30, mana: 30 } as const;
+    if (spell === 'cruel_pact') applyCruelPact(sim.ctx, p, 0.12, 0.1, 0);
+    else {
+      const known = sim.resolvedAbility('shadow_bolt', sim.playerId)!;
+      const res = { ...known, def: ABILITIES.life_tap, effects: [effect] };
+      runEffects(sim.ctx, p, sim.players.get(sim.playerId)!, p, res);
+    }
+    return p.resource;
+  };
+
+  it('raises the mana Cruel Pact and Hard Bargain give', () => {
+    for (const spell of ['cruel_pact', 'life_tap'] as const) {
+      const plain = manaBought(0, spell);
+      expect(plain, spell).toBeGreaterThan(0);
+      expect(Math.abs(manaBought(1, spell) - plain * 1.5), spell).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
 describe('the rest floor merchant', () => {
   const merchantOf = (sim: Sim) =>
     runOf(sim)
@@ -262,18 +296,30 @@ describe('the rest floor merchant', () => {
     expect(Math.cos(dir - him.facing)).toBeCloseTo(1);
   });
 
-  it('buys and never sells', () => {
+  it('buys anything and sells low-level supplies for copper', () => {
     const sim = makeSim();
     const him = merchantOf(sim)!;
-    expect(visibleVendorStock(him, new Map(), new Set())).toEqual([]);
+    expect(visibleVendorStock(him, new Map(), new Set())).toEqual(him.vendorItems);
+    // Online the mirror carries the stock of the NPC row he borrows, not his own.
+    const mirrored = { ...him, vendorItems: [...NPCS[him.templateId].vendorItems!] };
+    expect(visibleVendorStock(mirrored, new Map(), new Set())).toEqual(him.vendorItems);
+    expect(vendorStockFaction(him)).toBeUndefined();
+    for (const id of him.vendorItems) {
+      expect(['food', 'drink', 'potion'], id).toContain(ITEMS[id].kind);
+      expect(ITEMS[id].buyValue!, id).toBeGreaterThan(ITEMS[id].sellValue);
+    }
     sim.player.pos = { ...him.pos };
     const meta = sim.players.get(sim.playerId)!;
     meta.copper = 1_000_000;
     sim.drainEvents();
-    sim.buyItem(him.id, him.vendorItems[0]);
+    sim.buyItem(him.id, NPCS[him.templateId].vendorItems![0]);
     expect(meta.copper).toBe(1_000_000);
+    sim.buyItem(him.id, 'minor_healing_potion');
+    const left = meta.copper;
+    expect(left).toBeLessThan(1_000_000);
+    expect(sim.countItem('minor_healing_potion')).toBeGreaterThan(0);
     sim.addItem('wolf_fang', 1);
     sim.sellItem('wolf_fang', 1);
-    expect(meta.copper).toBeGreaterThan(1_000_000);
+    expect(meta.copper).toBeGreaterThan(left);
   });
 });

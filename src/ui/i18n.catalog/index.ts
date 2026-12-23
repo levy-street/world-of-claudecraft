@@ -1794,7 +1794,8 @@ export const en = {
         chainPct: 'Spell hits jump to a nearby enemy for {v} of the damage',
         coinToss: '{v} chance to gain 1 Luck on each floor cleared',
         comet: 'Every {n} yards you move, your next hit deals {v} more damage',
-        consumablePct: 'Potions, food, bandages and abilities heal you {v} more',
+        consumablePct:
+          'Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana',
         costCut: 'Your abilities cost {v} less',
         critBurnPct: 'Critical hits burn for {v} of the hit over 4 sec',
         critCdrSec: 'Critical hits take {v} sec off your cooldowns (once a second)',
@@ -2501,7 +2502,7 @@ export const en = {
         },
         vot_strong_brew: {
           name: 'Strong Brew',
-          desc: 'Potions, food, abilities and bandages heal you for 50% more in the descent.',
+          desc: 'Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too.',
         },
         vot_grace_ascendant: {
           name: 'Grace Ascendant',

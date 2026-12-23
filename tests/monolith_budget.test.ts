@@ -562,7 +562,8 @@ const MONOLITHS: MonolithRow[] = [
     // moved to hud/rift/rift_descent_detail.ts). wc -l, exact count.
     // LOWERED 17679 -> 17653: Rift Descents were removed (descent is delve only), taking
     // the rift run menu, its exit question and the tracker hooks with them. wc -l, exact count.
-    ceiling: 17653,
+    // LOWERED 17653 -> 17652: the shop's faction moved to vendor_stock_gate_core.ts. wc -l, exact count.
+    ceiling: 17652,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {

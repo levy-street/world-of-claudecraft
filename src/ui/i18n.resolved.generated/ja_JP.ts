@@ -15377,7 +15377,7 @@ export const ja_JP: EnTranslations = {
         "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
         "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
         "comet": "Every {n} yards you move, your next hit deals {v} more damage",
-        "consumablePct": "Potions, food, bandages and abilities heal you {v} more",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana",
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
@@ -16069,7 +16069,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
-          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent."
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too."
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
@@ -31234,6 +31234,16 @@ export const ja_JP: EnTranslations = {
         "objectives": {
           "0": {
             "label": "治療用ダミーに有効な治療が当たった"
+          }
+        }
+      },
+      "q_hub_the_way_down": {
+        "title": "下り道",
+        "text": "誰もが使い走りで強くなるわけじゃない、{playerName}。ここから北、聖遺物庫の丘で、ハルヴェン修道士が片時も鎮まらない廃墟の扉を守っている。下への旅を、あいつは「降下」と呼ぶ。一階ずつ戦い、契約を結び、どこまで潜れるか試すんだ。面白いぞ、クエストをこなす代わりに下でレベルを上げることもできる。ただし引き換えは覚えておけ。下にいる間、上のクエストは勝手には片付かない。会いに行ってこい。途中、セイブルウェブの蜘蛛には気をつけろ。",
+        "completion": "ヘイルの紹介か？よろしい。あの男は殴り返せる者しか寄こさない。廃墟はどんなレベルの者も受け入れる、{playerName}。「降下」を選び、ランクDから始め、行けるところまで潜るがいい。倒れても、得た経験値は君のものだ。下り道はもう一つある。はるか北、マイアフェン湿地の「溺れし連祷」だ。その道のりが怖くなくなったら、そこでも私に会える。闇に飽きたら、谷もそのクエストも変わらずここにある。",
+        "objectives": {
+          "0": {
+            "label": "ハルヴェン修道士と話す"
           }
         }
       },

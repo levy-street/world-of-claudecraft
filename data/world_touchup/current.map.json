@@ -1,14 +1,14 @@
 {
   "version": 2,
   "meta": {
-    "id": "live-42722-5ac5a288-c5a98e78-157d-421e9565-e4972e75",
+    "id": "live-4274b-62e1c11e-3bccf8ae-157d-421e9565-e4972e75",
     "name": "Live world",
     "description": "",
     "createdAt": 0,
     "updatedAt": 0,
     "seed": 20061,
     "parentId": "",
-    "overworldBase": "42722-5ac5a288-c5a98e78",
+    "overworldBase": "4274b-62e1c11e-3bccf8ae",
     "overworldRevision": "157d-421e9565-e4972e75"
   },
   "content": {
@@ -4350,7 +4350,7 @@
         },
         "facing": 0,
         "color": 2827808,
-        "questIds": [],
+        "questIds": ["q_hub_the_way_down"],
         "greeting": "The reliquary below has shifted again."
       },
       "brother_halven_marsh": {
@@ -5324,7 +5324,7 @@
         },
         "facing": -2.71,
         "color": 8014410,
-        "questIds": ["q_hub_know_your_numbers", "q_hub_healing_numbers"],
+        "questIds": ["q_hub_know_your_numbers", "q_hub_healing_numbers", "q_hub_the_way_down"],
         "greeting": "That dummy behind me never swings back and never goes down, $C. What matters is the tally: your Damage Meters count every blow you land on it. Target it and open the meters, and I will walk you through the rest.",
         "dynamic": true
       },

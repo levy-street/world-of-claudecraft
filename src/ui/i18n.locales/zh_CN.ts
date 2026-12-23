@@ -21074,6 +21074,12 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.hubLesson.replay': '这一课已经学完。随意练习，或者重新播放这些说明。',
   'hudChrome.hubLesson.replayAction': '再练一次',
   'hudChrome.hubLesson.replayTarget': '再次将它设为目标',
+  'entities.quests.q_hub_the_way_down.title': '下去的路',
+  'entities.quests.q_hub_the_way_down.text':
+    '并非人人都靠跑腿变强，{playerName}。从这里往北，圣物库山丘上，哈尔文修士守着一座从不安分的废墟的大门。他把下面的行程叫作“下探”：一层一层打下去，接下一份契约，看看你能走多深。那里很有意思，不做任务也能在下面升级。只是要明白代价：你在下面的时候，上面的任务可不会自己完成。去见见他吧，路上当心墨网林的蜘蛛。',
+  'entities.quests.q_hub_the_way_down.completion':
+    '黑尔让你来的？好。他只送会还手的人过来。无论你是什么等级，废墟都会收下你，{playerName}。选择“下探”，从 D 级开始，敢走多深就走多深。就算倒下，挣到的经验也归你。还有第二条下去的路，叫溺亡连祷，在遥远北方的泥沼湿地。等那条路不再让你害怕，你在那里也能找到我。等你厌倦了黑暗，山谷和它的任务都还在这里。',
+  'entities.quests.q_hub_the_way_down.objectives.0.label': '与哈尔文修士交谈',
   'entities.quests.q_hub_healing_numbers.title': '能治愈的数字',
   'entities.quests.q_hub_healing_numbers.text':
     '值得衡量的不只是拳头，{playerName}。把旁边的治疗假人设为目标，打开你的伤害统计，切换到治疗页签。往它身上打出三次真正恢复生命值的治疗，边治边看着窗口像数拳头一样数着它们。',

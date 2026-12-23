@@ -979,7 +979,7 @@ export class QuestDialogController {
     const world = this.deps.world();
     const quest = QUESTS[questId];
     let html = `<div class="qd-sub">${esc(t('questUi.detail.rewards'))}</div>`;
-    html += `<div class="qd-obj">${esc(t('questUi.detail.xpReward', { xp: this.deps.text.number(quest.xpReward) }))} &nbsp; ${this.deps.text.money(quest.copperReward)}</div>`;
+    html += `<div class="qd-obj">${esc(t('questUi.detail.xpReward', { xp: this.deps.text.number(quest.xpReward) }))}${quest.copperReward > 0 ? ` &nbsp; ${this.deps.text.money(quest.copperReward)}` : ''}</div>`;
     // Authored gear joins the choice list below; only a non-gear authored reward
     // (or any authored reward on a quest without choices) is a fixed row.
     const rewardItemId = questFixedReward(quest, world.cfg.playerClass);

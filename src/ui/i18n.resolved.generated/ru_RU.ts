@@ -15377,7 +15377,7 @@ export const ru_RU: EnTranslations = {
         "chainPct": "Spell hits jump to a nearby enemy for {v} of the damage",
         "coinToss": "{v} chance to gain 1 Luck on each floor cleared",
         "comet": "Every {n} yards you move, your next hit deals {v} more damage",
-        "consumablePct": "Potions, food, bandages and abilities heal you {v} more",
+        "consumablePct": "Potions, food, bandages and abilities heal you {v} more, and health buys {v} more mana",
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
@@ -16069,7 +16069,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_strong_brew": {
           "name": "Strong Brew",
-          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent."
+          "desc": "Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too."
         },
         "vot_grace_ascendant": {
           "name": "Grace Ascendant",
@@ -31234,6 +31234,16 @@ export const ru_RU: EnTranslations = {
         "objectives": {
           "0": {
             "label": "Эффективное исцеление нанесено Лечебному манекену"
+          }
+        }
+      },
+      "q_hub_the_way_down": {
+        "title": "Путь вниз",
+        "text": "Не все набираются сил, бегая по поручениям, {playerName}. К северу отсюда, на Холме Реликвария, брат Хальвен стережёт дверь в руины, которым не лежится спокойно. Походы вниз он зовёт спусками: бейся этаж за этажом, заключай Сделку и смотри, как глубоко зайдёшь. Дело весёлое, и уровни там можно набирать вместо заданий. Только помни о цене: пока ты внизу, твои задания наверху сами себя не выполнят. Ступай к нему, да берегись пауков Сейблвеба по дороге.",
+        "completion": "Тебя прислал Хейл? Хорошо. Он шлёт только тех, кто умеет дать сдачи. Руины примут тебя на любом уровне, {playerName}. Выбери спуск, начни с ранга D и иди так глубоко, как хватит смелости. Полученный опыт останется с тобой, даже если ты падёшь. Есть и второй путь вниз, Утонувшая Литания, далеко на севере, в Мирефенской топи. Там ты тоже меня найдёшь, когда дорога перестанет тебя пугать. А когда устанешь от темноты, долина и её задания по-прежнему будут здесь.",
+        "objectives": {
+          "0": {
+            "label": "Поговорите с братом Хальвеном"
           }
         }
       },

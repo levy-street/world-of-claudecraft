@@ -421,6 +421,8 @@ function zoneLevel(q: QuestDef): number {
 function eligible(q: QuestDef): boolean {
   if (q.retired || q.repeatable) return false;
   if (PROVING_SHORE_QUESTS[q.id]) return false;
+  // The pointer to the delves pays XP alone (owner call, 2026-12-23).
+  if (q.id === 'q_hub_the_way_down') return false;
   if (touchesRaid(q)) return false;
   const lvl = sourceLevel(q);
   return lvl === undefined || lvl <= MAX_LEVEL;
