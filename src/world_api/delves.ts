@@ -87,6 +87,8 @@ export interface DelveRunInfo {
   canSave?: boolean;
   /** The viewer's held Votives, Omen and woken Resonances. */
   votives: string[];
+  /** Held Pacts taken Prismatic (their chips shine). */
+  prismatic?: string[];
   omen: string | null;
   resonance: DelveVow[];
   /** The viewer's front Votive offer, how many more are queued, and Rekindles left. */

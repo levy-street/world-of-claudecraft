@@ -39,7 +39,7 @@ export interface DelveVotiveSpecial {
   costCut?: number;
   critBurnPct?: number;
   critCdrSec?: number;
-  critPer3Luck?: number;
+  critPer6Luck?: number;
   crown?: number;
   cutPerLuck?: number;
   depthBurnPct?: number;
@@ -1341,7 +1341,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_fortunes_wick: {
     id: 'vot_fortunes_wick',
     name: 'Dual Fortune',
-    description: 'Every later Pact offer shows one more card, up to 6.',
+    description: 'Every later Pact offer shows one more card, up to 8.',
     tier: 's',
     vow: 'grace',
     effect: {},
@@ -1473,11 +1473,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_charmed_wax: {
     id: 'vot_charmed_wax',
     name: 'Charmed Wax',
-    description: 'Gain 1 Luck, and 1% critical strike chance for every 3 Luck you have.',
+    description: 'Gain 1 Luck, and 1% critical strike chance for every 6 Luck you have.',
     tier: 'c',
     vow: 'fortune',
     effect: {},
-    special: { luck: 1, critPer3Luck: 0.01 },
+    special: { luck: 1, critPer6Luck: 0.01 },
   },
   vot_second_glance: {
     id: 'vot_second_glance',
@@ -1500,20 +1500,20 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_fortunes_favor: {
     id: 'vot_fortunes_favor',
     name: "Fortune's Favor",
-    description: 'Deal 1% more damage for every point of Luck you have.',
+    description: 'Deal 0.5% more damage for every point of Luck you have.',
     tier: 'b',
     vow: 'fortune',
     effect: {},
-    special: { dmgPerLuck: 0.01 },
+    special: { dmgPerLuck: 0.005 },
   },
   vot_charmed_hide: {
     id: 'vot_charmed_hide',
     name: 'Charmed Hide',
-    description: 'Take 0.5% less damage for every point of Luck you have, up to 20%.',
+    description: 'Take 0.25% less damage for every point of Luck you have, up to 20%.',
     tier: 'b',
     vow: 'fortune',
     effect: {},
-    special: { cutPerLuck: 0.005 },
+    special: { cutPerLuck: 0.0025 },
   },
   vot_wishing_well: {
     id: 'vot_wishing_well',
@@ -1527,7 +1527,7 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_snake_eyes: {
     id: 'vot_snake_eyes',
     name: 'Snake Eyes',
-    description: 'Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card.',
+    description: 'Gain 1 Luck. While you have 20 Luck or more, Pact offers show one more card.',
     tier: 'a',
     vow: 'fortune',
     effect: {},
@@ -1565,11 +1565,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
     id: 'vot_ladys_grace',
     name: 'Eerie Grace',
     description:
-      'Clearing a floor restores 2% of your maximum health and mana for every point of Luck you have.',
+      'Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have.',
     tier: 'a',
     vow: 'fortune',
     effect: {},
-    special: { floorRestorePerLuck: 0.02 },
+    special: { floorRestorePerLuck: 0.01 },
   },
   vot_fortunes_crown: {
     id: 'vot_fortunes_crown',
@@ -1745,11 +1745,11 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_fortune_runner: {
     id: 'vot_fortune_runner',
     name: 'Fortune Runner',
-    description: 'Gain 1% movement speed for every 2 Luck you have, up to 15%.',
+    description: 'Gain 1% movement speed for every 4 Luck you have, up to 15%.',
     tier: 'b',
     vow: 'fortune',
     effect: {},
-    special: { speedPerLuck: 0.005 },
+    special: { speedPerLuck: 0.0025 },
   },
   vot_rabbits_foot: {
     id: 'vot_rabbits_foot',

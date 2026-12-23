@@ -2163,6 +2163,49 @@ class Sfx {
     ]);
   }
 
+  /** A Prismatic card landing: a run up the whole scale into a bright held chord. */
+  prismaticReveal(): void {
+    this.synthNotes([
+      ...[523, 587, 659, 784, 880, 1047, 1175].map((hz, i) => ({
+        hz,
+        at: i * 0.055,
+        len: 0.4,
+        level: 0.07,
+        type: 'triangle' as const,
+      })),
+      { hz: 100, to: 34, at: 0.4, len: 1.5, level: 0.5, type: 'sine' },
+      ...[1047, 1319, 1568, 2093, 2637].map((hz) => ({
+        hz,
+        at: 0.4,
+        len: 2.6,
+        level: 0.06,
+        type: 'sine' as const,
+      })),
+    ]);
+  }
+
+  /** A coin in the air for `ms`: quick rings that slow as it comes down. */
+  coinFlip(ms: number): void {
+    const rings = 7;
+    this.synthNotes(
+      Array.from({ length: rings }, (_, i) => ({
+        hz: i % 2 === 0 ? 2350 : 2790,
+        at: (ms / 1000) * 0.92 * (i / rings) ** 1.35,
+        len: 0.16,
+        level: 0.045,
+        type: 'triangle' as const,
+      })),
+    );
+  }
+
+  /** A bet lost: the coin drops, and two low notes fall away. */
+  betLost(): void {
+    this.synthNotes([
+      { hz: 196, to: 92, at: 0, len: 0.7, level: 0.16, type: 'sawtooth' },
+      { hz: 147, to: 55, at: 0.16, len: 1.1, level: 0.3, type: 'sine' },
+    ]);
+  }
+
   /** A descent boss falling: a long drop into the deep, then a low toll. */
   bossFall(): void {
     this.synthNotes([

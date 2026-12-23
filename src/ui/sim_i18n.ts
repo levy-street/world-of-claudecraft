@@ -30874,6 +30874,11 @@ const RULES: Rule[] = [
   { re: /^The forge asks for three Pacts to burn, and one more to copy\.$/, build: () => t('sim.delve.forgeNeedsFour') },
   { re: /^The forge cannot strike that deal\.$/, build: () => t('sim.delve.forgeRefuses') },
   { re: /^This Pact is a gift: it can only be taken\.$/, build: () => t('sim.delve.giftOnly') },
+  { re: /^That Pact cannot be bet\.$/, build: () => t('sim.delve.betRefused') },
+  {
+    re: /^A Pact won on a bet can only be taken or bet again\.$/,
+    build: () => t('sim.delve.betHeld'),
+  },
   { re: /^You have already knelt at this shrine\.$/, build: () => t('sim.delve.shrineUsed') },
   { re: /^The shrine has nothing to offer you\.$/, build: () => t('sim.delve.shrineEmpty') },
   { re: /^The altar stays dark for you\. Finish a descent to earn First Light\.$/, build: () => t('sim.delve.altarAsleep') },

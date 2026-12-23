@@ -33,6 +33,8 @@ export interface SavedDescent {
   seconds: number;
   /** Held Pacts as [id, copies], first-picked order. */
   pacts: [string, number][];
+  /** Held Pacts taken Prismatic. */
+  prismatic?: string[];
   curses: string[];
   omen: string | null;
   resonance: Partial<Record<DelveVow, number>>;
@@ -282,6 +284,7 @@ function loadOffers(v: unknown): DelveVotiveOffer[] {
     if (!isRecord(row)) continue;
     const choices = ids(row.choices, (id) => !!DELVE_VOTIVES[id]).slice(0, 8);
     if (choices.length === 0) continue;
+    const prismatic = ids(row.prismatic, (id) => choices.includes(id));
     const guaranteedS = count(row.guaranteedS, 8);
     const guaranteedA = count(row.guaranteedA, 8);
     out.push({
@@ -294,6 +297,8 @@ function loadOffers(v: unknown): DelveVotiveOffer[] {
       ...(row.spread === true ? { spread: true } : {}),
       ...(count(row.pieces, 8) > 0 ? { pieces: count(row.pieces, 8) } : {}),
       ...(row.gift === true ? { gift: true } : {}),
+      ...(prismatic.length > 0 ? { prismatic } : {}),
+      ...(count(row.bet, 100) > 0 ? { bet: count(row.bet, 100) } : {}),
       ...(count(row.serial) > 0 ? { serial: count(row.serial) } : {}),
     });
   }
@@ -321,6 +326,7 @@ function loadSaved(v: unknown): SavedDescent | null {
     const n = count(isRecord(v.resonance) ? v.resonance[vow] : 0, MAX_SAVED_PACTS);
     if (n > 0) resonance[vow] = n;
   }
+  const prismatic = ids(v.prismatic, (id) => pacts.some(([held]) => held === id));
   return {
     delveId: v.delveId,
     rank,
@@ -335,6 +341,7 @@ function loadSaved(v: unknown): SavedDescent | null {
     eliteMarks: count(v.eliteMarks, 10_000),
     seconds: count(v.seconds, 100_000_000),
     pacts,
+    ...(prismatic.length > 0 ? { prismatic } : {}),
     curses: ids(v.curses, (id) => !!PACT_CURSES[id]),
     omen: typeof v.omen === 'string' && DELVE_OMENS[v.omen] ? v.omen : null,
     resonance,

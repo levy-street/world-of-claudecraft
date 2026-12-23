@@ -2461,7 +2461,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_charmed_wax": {
           "name": "황금 심장",
-          "desc": "행운 1점마다 치명타가 일반 적중의 2%만큼 추가 피해를 줍니다."
+          "desc": "행운 1점마다 치명타가 일반 적중의 1%만큼 추가 피해를 줍니다."
         },
         "vot_renewing_bulwark": {
           "name": "부서지는 방벽",
@@ -2515,6 +2515,21 @@ export const ko_KR: EnTranslations = {
       "bossFalls": "{name} 쓰러짐",
       "bossHit": "최고 피해",
       "giftSub": "선물입니다. 카드를 뒤집어 받으세요.",
+      "merchantName": "수상한 남자",
+      "merchantRole": "뭐든 삽니다",
+      "prismatic": "프리즘",
+      "prismaticName": "프리즘 {name}",
+      "prismaticWorth": "{count}장으로 계산",
+      "bet": "두 배 아니면 꽝",
+      "betArm": "동전 던지기",
+      "betStake": "앞면: {tier}등급 카드. 뒷면: 제안 전체가 사라집니다.",
+      "betStakePrismatic": "앞면: 이 카드가 프리즘이 됩니다. 뒷면: 제안 전체가 사라집니다.",
+      "betAria": "{name}에 두 배 아니면 꽝. {stake}",
+      "betStreak": "연승: {count}. 가져가거나 다시 거세요.",
+      "betNothing": "꽝",
+      "betLost": "{name}을(를) 걸고 졌습니다. 제안이 불타 사라집니다.",
+      "betWon": "{from}을(를) 걸고 {to}을(를) 얻었습니다.",
+      "betWonPrismatic": "승리: {name}이(가) 프리즘이 됩니다.",
       "epithet": {
         "e0": "용서받지 못한 자",
         "e1": "무덤을 짓는 자",
@@ -15006,6 +15021,8 @@ export const ko_KR: EnTranslations = {
       "votiveNotOnOffer": "제안된 계약이 아닙니다.",
       "noRekindle": "이번 하강에서는 더 이상 재점화할 수 없습니다.",
       "giftOnly": "이 계약은 선물이라 받을 수만 있습니다.",
+      "betRefused": "그 서약은 걸 수 없습니다.",
+      "betHeld": "내기로 얻은 서약은 가져가거나 다시 걸 수만 있습니다.",
       "forgeCold": "다음 휴식 층까지 용광로가 당신에게는 식어 있습니다.",
       "forgeNeedsFour": "용광로에는 태울 계약 세 장과 복제할 계약 한 장이 필요합니다.",
       "forgeRefuses": "용광로가 그 거래를 받아들일 수 없습니다.",
@@ -15358,7 +15375,7 @@ export const ko_KR: EnTranslations = {
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
-        "critPer3Luck": "{v} critical strike chance (from {n} Luck)",
+        "critPer6Luck": "{v} critical strike chance (from {n} Luck)",
         "crown": "{v} more Luck",
         "cutPerLuck": "You take {v} less damage (from {n} Luck)",
         "depthBurnPct": "Your hits burn for another {v} of the hit over 4 sec ({n} floors cleared)",
@@ -15441,7 +15458,7 @@ export const ko_KR: EnTranslations = {
         "restLuck": "Resting at a shrine gives {v} Luck",
         "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
-        "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
+        "snakeEyes": "At 20 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
@@ -16014,7 +16031,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Pact offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 8."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -16070,7 +16087,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_charmed_wax": {
           "name": "Charmed Wax",
-          "desc": "Gain 1 Luck, and 1% critical strike chance for every 3 Luck you have."
+          "desc": "Gain 1 Luck, and 1% critical strike chance for every 6 Luck you have."
         },
         "vot_second_glance": {
           "name": "Second Glance",
@@ -16082,11 +16099,11 @@ export const ko_KR: EnTranslations = {
         },
         "vot_fortunes_favor": {
           "name": "Fortune's Favor",
-          "desc": "Deal 1% more damage for every point of Luck you have."
+          "desc": "Deal 0.5% more damage for every point of Luck you have."
         },
         "vot_charmed_hide": {
           "name": "Charmed Hide",
-          "desc": "Take 0.5% less damage for every point of Luck you have, up to 20%."
+          "desc": "Take 0.25% less damage for every point of Luck you have, up to 20%."
         },
         "vot_wishing_well": {
           "name": "Wishing Well",
@@ -16094,7 +16111,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
+          "desc": "Gain 1 Luck. While you have 20 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
@@ -16110,11 +16127,11 @@ export const ko_KR: EnTranslations = {
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
-          "desc": "Clearing a floor restores 2% of your maximum health and mana for every point of Luck you have."
+          "desc": "Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have."
         },
         "vot_fortunes_crown": {
           "name": "Fortune's Crown",
-          "desc": "Your Luck counts double, up to the cap of 20. Each more copy adds another multiple."
+          "desc": "Your Luck counts double, up to the cap of 40. Each more copy adds another multiple."
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
@@ -16186,7 +16203,7 @@ export const ko_KR: EnTranslations = {
         },
         "vot_fortune_runner": {
           "name": "Fortune Runner",
-          "desc": "Gain 1% movement speed for every 2 Luck you have, up to 15%."
+          "desc": "Gain 1% movement speed for every 4 Luck you have, up to 15%."
         },
         "vot_rabbits_foot": {
           "name": "Rabbit's Foot",

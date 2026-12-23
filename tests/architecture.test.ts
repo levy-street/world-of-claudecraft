@@ -415,6 +415,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/delve/descent_view.ts',
   'src/ui/hud/delve/descent_extras_view.ts',
   'src/ui/hud/delve/descent_peaks_view.ts',
+  'src/ui/hud/delve/pact_bet_view.ts',
   'src/ui/hud/delve/pact_forge_view.ts',
   'src/ui/hud/delve/descent_end_view.ts',
   'src/ui/hud/delve/pact_codex_view.ts',

@@ -2367,7 +2367,7 @@ export const hudChromeStrings = {
       },
       vot_charmed_wax: {
         name: 'Heart of Gold',
-        desc: 'Your critical strikes deal an extra 2% of a normal hit for every point of Luck you have.',
+        desc: 'Your critical strikes deal an extra 1% of a normal hit for every point of Luck you have.',
       },
       vot_renewing_bulwark: {
         name: 'Breaking Bulwark',
@@ -2422,6 +2422,23 @@ export const hudChromeStrings = {
     bossFalls: '{name} falls',
     bossHit: 'Your biggest hit',
     giftSub: 'A gift. Turn the card and take it.',
+    // The rest floor merchant (sim/content/delves/rest_merchant.ts).
+    merchantName: 'Suspicious Man',
+    merchantRole: 'Buys Anything',
+    // Prismatic Pacts and Double or Nothing (sim/delves/pact_bet.ts).
+    prismatic: 'Prismatic',
+    prismaticName: 'Prismatic {name}',
+    prismaticWorth: 'Counts as {count} copies',
+    bet: 'Double or Nothing',
+    betArm: 'Flip the coin',
+    betStake: 'Heads: a tier {tier} card. Tails: the whole offer is gone.',
+    betStakePrismatic: 'Heads: this card turns Prismatic. Tails: the whole offer is gone.',
+    betAria: 'Double or Nothing on {name}. {stake}',
+    betStreak: 'Bets won: {count}. Take it, or bet it again.',
+    betNothing: 'Nothing',
+    betLost: 'You bet {name} and lost. The offer burns away.',
+    betWon: 'You bet {from} and won {to}.',
+    betWonPrismatic: 'You won: {name} turns Prismatic.',
     // The Nemesis, the race against your best run, and the Pact Forge.
     epithet: {
       e0: 'the Unforgiven',

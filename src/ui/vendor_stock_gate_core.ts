@@ -12,13 +12,16 @@
 // (tests/architecture.test.ts). Works identically against the Sim- and
 // ClientWorld-shaped inputs (both expose questLog/questsDone via IWorld).
 
+import { isRestMerchant } from '../sim/content/delves/rest_merchant';
 import { NPCS } from '../sim/data';
 
 export function visibleVendorStock(
-  npc: { templateId?: string; vendorItems: readonly string[] },
+  npc: { templateId?: string; kind?: string; name?: string; vendorItems: readonly string[] },
   questLog: ReadonlyMap<string, unknown>,
   questsDone: ReadonlySet<string>,
 ): string[] {
+  // The rest floor merchant only buys.
+  if (isRestMerchant({ kind: npc.kind ?? '', name: npc.name ?? '' })) return [];
   const gates = NPCS[npc.templateId ?? '']?.vendorQuestGates;
   if (!gates) return [...npc.vendorItems];
   return npc.vendorItems.filter((itemId) => {

@@ -122,8 +122,8 @@ function specialLine(key: string, v: number, copies: number, s: VotiveLiveState)
       return line(key, v * s.luck, { n: n(s.luck) });
     case 'cutPerLuck':
       return line(key, Math.min(0.2 * copies, v * s.luck), { n: n(s.luck) });
-    case 'critPer3Luck':
-      return line(key, v * Math.floor(s.luck / 3), { n: n(s.luck) });
+    case 'critPer6Luck':
+      return line(key, v * Math.floor(s.luck / 6), { n: n(s.luck) });
     case 'speedPerLuck':
       return line(key, Math.min(VOTIVE_RARITY.speedPerLuckCapPerCopy * copies, v * s.luck), {
         n: n(s.luck),

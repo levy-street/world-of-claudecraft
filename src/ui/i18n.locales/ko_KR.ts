@@ -8009,6 +8009,24 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.delve.forgeNeedsFour': '용광로에는 태울 계약 세 장과 복제할 계약 한 장이 필요합니다.',
   'sim.delve.forgeRefuses': '용광로가 그 거래를 받아들일 수 없습니다.',
   'hudChrome.descentPeaks.giftSub': '선물입니다. 카드를 뒤집어 받으세요.',
+  'hudChrome.descentPeaks.merchantName': '수상한 남자',
+  'hudChrome.descentPeaks.merchantRole': '뭐든 삽니다',
+  'hudChrome.descentPeaks.prismatic': '프리즘',
+  'hudChrome.descentPeaks.prismaticName': '프리즘 {name}',
+  'hudChrome.descentPeaks.prismaticWorth': '{count}장으로 계산',
+  'hudChrome.descentPeaks.bet': '두 배 아니면 꽝',
+  'hudChrome.descentPeaks.betArm': '동전 던지기',
+  'hudChrome.descentPeaks.betStake': '앞면: {tier}등급 카드. 뒷면: 제안 전체가 사라집니다.',
+  'hudChrome.descentPeaks.betStakePrismatic':
+    '앞면: 이 카드가 프리즘이 됩니다. 뒷면: 제안 전체가 사라집니다.',
+  'hudChrome.descentPeaks.betAria': '{name}에 두 배 아니면 꽝. {stake}',
+  'hudChrome.descentPeaks.betStreak': '연승: {count}. 가져가거나 다시 거세요.',
+  'hudChrome.descentPeaks.betNothing': '꽝',
+  'hudChrome.descentPeaks.betLost': '{name}을(를) 걸고 졌습니다. 제안이 불타 사라집니다.',
+  'hudChrome.descentPeaks.betWon': '{from}을(를) 걸고 {to}을(를) 얻었습니다.',
+  'hudChrome.descentPeaks.betWonPrismatic': '승리: {name}이(가) 프리즘이 됩니다.',
+  'sim.delve.betRefused': '그 서약은 걸 수 없습니다.',
+  'sim.delve.betHeld': '내기로 얻은 서약은 가져가거나 다시 걸 수만 있습니다.',
   'sim.delve.giftOnly': '이 계약은 선물이라 받을 수만 있습니다.',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.name': '폭풍의 눈',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.desc':
@@ -8029,7 +8047,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '모든 계약 제안의 카드 한 장이 이미 보유한 계약이 되며, 진화에 가까운 계약이 먼저 나옵니다.',
   'hudChrome.descentPeaks.evolution.vot_charmed_wax.name': '황금 심장',
   'hudChrome.descentPeaks.evolution.vot_charmed_wax.desc':
-    '행운 1점마다 치명타가 일반 적중의 2%만큼 추가 피해를 줍니다.',
+    '행운 1점마다 치명타가 일반 적중의 1%만큼 추가 피해를 줍니다.',
   'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.name': '부서지는 방벽',
   'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.desc':
     '전투 중 보호막이 돌아올 때마다 8미터 내의 모든 적에게 보호막의 두 배만큼 피해를 줍니다.',

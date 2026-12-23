@@ -43,7 +43,7 @@ import { localizeSimAuraName } from '../ui/sim_i18n';
 import { type IWorld, OVERHEAD_EMOTES } from '../world_api';
 import { castBarState } from './cast_bar';
 import { anyCharacterRigDrawing, entityHasNoBody } from './entity_gate_stand_in_core';
-import { mobDisplayName, npcDisplayName, objectDisplayName } from './entity_labels';
+import { mobDisplayName, objectDisplayName } from './entity_labels';
 import { interiorHidesNameplate } from './interior_camera';
 import {
   createNameplateCanvasState,
@@ -756,7 +756,9 @@ export class NameplatePainter {
     state.levelColor = '#fff';
     // A far NPC's marker stands alone above the head, without its role line.
     state.guild =
-      entity.kind === 'npc' && !plan.markerOnly ? (npcRoleLabel(entity.templateId) ?? '') : '';
+      entity.kind === 'npc' && !plan.markerOnly
+        ? (npcRoleLabel(entity.templateId, entity) ?? '')
+        : '';
     state.guildLabel = '';
     state.guildTier = 0;
     state.title = '';
@@ -926,7 +928,7 @@ export class NameplatePainter {
       if (plan.markerOnly) return;
       state.name =
         entity.kind === 'npc'
-          ? npcDisplayName(entity.templateId)
+          ? entityDisplayName(entity)
           : tEntity({ kind: 'mob', id: entity.templateId, field: 'name' });
       state.nameColor = FRIENDLY;
       // The role line: what this NPC DOES, on the same line a player's

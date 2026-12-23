@@ -45,19 +45,20 @@ export const VOTIVE_TIER_ORDER: readonly DelveVotiveTier[] = ['d', 'c', 'b', 'a'
 export const VOTIVE_RARITY = {
   baseWeights: [40, 30, 18, 9, 3] as readonly number[],
   /** Boost per point of Luck above 1. */
-  perLuck: 0.1,
+  perLuck: 0.05,
   /** Boost per floor cleared this descent. */
   perFloor: 0.03,
   /** Cards in a normal offer, and the most any offer can show. */
   cards: 3,
-  maxCards: 6,
+  maxCards: 8,
   /** Cards of A tier or better a boss floor's offer always shows. */
   bossACards: 2,
   /** Luck never goes past this, Fortune's Crown and Gilded Wings included. */
-  luckCap: 20,
+  luckCap: 40,
   /** Luck at which Snake Eyes adds its card. */
-  snakeEyesLuck: 10,
-  /** Fortune Runner: the most speed one copy gives. */
+  snakeEyesLuck: 20,
+  /** Fortune Runner: speed per point of Luck, and the most speed one copy gives. */
+  speedPerLuckPerCopy: 0.0025,
   speedPerLuckCapPerCopy: 0.15,
 };
 
@@ -185,7 +186,7 @@ export function votiveStride(b: BoonView): number {
   const sp = b.special;
   let stride = flatStride(b);
   if (sp.speedPerLuck) {
-    const copies = Math.round(sp.speedPerLuck / 0.005);
+    const copies = Math.round(sp.speedPerLuck / VOTIVE_RARITY.speedPerLuckPerCopy);
     const fromLuck = sp.speedPerLuck * descentLuck(b);
     stride += Math.min(VOTIVE_RARITY.speedPerLuckCapPerCopy * copies, fromLuck);
   }
@@ -520,7 +521,7 @@ function runStateMods(b: DelveBoonState): {
   const sp = b.special;
   const stats: Record<string, number> = {};
   const global: Record<string, number> = {};
-  if (sp.critPer3Luck) stats.crit = Math.floor(descentLuck(b) / 3) * sp.critPer3Luck;
+  if (sp.critPer6Luck) stats.crit = Math.floor(descentLuck(b) / 6) * sp.critPer6Luck;
   if (sp.critDmgPerLuck) {
     const extra = descentLuck(b) * sp.critDmgPerLuck;
     global.critDmgPhysPct = extra;

@@ -19,6 +19,7 @@ import {
 } from './manifest';
 import { MODULAR_WARRIOR_KEY, type ModularLook, wocBodyScaleOf } from './modular';
 import { npcLookFor } from './npc_looks';
+import { npcLookOf } from './rest_merchant_look';
 import { CharacterVisual } from './visual';
 import { ensureWocHeadForAppearance } from './woc_head_packs';
 
@@ -146,7 +147,7 @@ export function createCharacterVisual(
   // an authored look on its class's WOC body (visualKeyFor names the def): its fixed
   // props take the place of the class's own hands.
   // A Studio-authored rig pick keeps that rig's own hands and head too.
-  const npcLook = formKey || authoredRigOverride(e) ? null : npcLookFor(e.templateId, e.kind);
+  const npcLook = formKey || authoredRigOverride(e) ? null : npcLookOf(e);
   const weaponOverride = npcLook
     ? npcHeldProps(npcLook.props)
     : !formKey && key === 'player_mech' && e.kind === 'player'

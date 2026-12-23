@@ -14385,7 +14385,7 @@ export class Hud {
           gatheringProficiency: this.sim.gatheringProficiency,
           factions: this.sim.factions,
           factionCurrencies: this.sim.factionCurrencies,
-          vendorFactionId: vendorFactionForNpc(npc.templateId),
+          vendorFactionId: visibleStock[0] ? vendorFactionForNpc(npc.templateId) : undefined,
           inventory: this.sim.inventory, // token-priced rows (seasonal sweets)
         },
         this.vendorQtyMultiple,

@@ -21,10 +21,16 @@
 // into the tracker's Votive list and stamps in with a chord, the screen glows
 // in the tier colour, and a banner names the Votive and what it does.
 //
+// A Prismatic card (sim/delves/pact_bet.ts) climbs two colours past its tier, then lands
+// with a rainbow edge and halo. Double or Nothing bets a face-up card on a coin flip: the
+// first click arms the button and says what is at stake, the second flips. The answer is
+// held back while the coin is in the air, and a card won turns by itself.
+//
 // Offers never expire and never block: "Decide later" folds the overlay into a
 // small pill (offers queue on the server until picked), so a player can finish a
 // fight or walk to the next room first.
 
+import { betChoiceId } from '../../../sim/delves/pact_bet';
 import type { IWorld } from '../../../world_api';
 import { esc } from '../../esc';
 import {
@@ -36,6 +42,7 @@ import {
 import { formatNumber, t } from '../../i18n';
 import { offersHeld } from './descent_moments';
 import { type DescentCardView, type DescentPickerView, descentPickerView } from './descent_view';
+import { BET_FLIP_MS, prismaticTag } from './pact_bet_view';
 import { votiveCardBackHtml } from './votive_card_back';
 
 const num = (n: number): string => formatNumber(n, { maximumFractionDigits: 0 });
@@ -54,7 +61,13 @@ const VOTIVE_RANK: Record<string, number> = { d: 0, c: 1, b: 2, a: 3, s: 4 };
 /** The colours the card back climbs through, one per half turn: a card stops
  *  at its own tier, so a D card shows none and an S card shows all four. */
 const VOTIVE_CLIMB = ['c', 'b', 'a', 's'];
+/** The two colours a Prismatic card climbs to past its tier. */
+const PRISMATIC_CLIMB = ['p1', 'p2'];
+/** A Prismatic card takes the longest spin there is. */
+const PRISMATIC_SPIN_MS = VOTIVE_REVEAL_TOTAL_MS;
 const VOTIVE_RIM: Record<string, string> = {
+  p1: 'var(--color-prism-7)',
+  p2: 'var(--color-prism-5)',
   c: 'var(--color-quality-uncommon)',
   b: 'var(--color-quality-rare)',
   a: 'var(--color-quality-epic)',
@@ -71,8 +84,10 @@ const VOTIVE_RUMBLE_TIERS = new Set(['a', 's']);
 export function votiveSpinPose(
   tier: string,
   p: number,
+  /** Half turns past the tier's own (a Prismatic card). */
+  extra = 0,
 ): { angle: number; half: number; halves: number; lift: number } {
-  const rank = VOTIVE_RANK[tier] ?? 0;
+  const rank = (VOTIVE_RANK[tier] ?? 0) + extra;
   const halves = rank + 1;
   const q = Math.min(1, Math.max(0, p));
   const eased = rank === 0 ? 1 - (1 - q) ** 2 : q < 0.5 ? 4 * q ** 3 : 1 - (-2 * q + 2) ** 3 / 2;
@@ -82,7 +97,7 @@ export function votiveSpinPose(
     angle: turned - half * 180,
     half,
     halves,
-    lift: 1 + 0.06 * Math.sin(Math.PI * q) * (rank / 4),
+    lift: 1 + 0.06 * Math.sin(Math.PI * q) * Math.min(1, rank / 4),
   };
 }
 /** The claim: the card's flight into the Votive list, and the banner's stay. */
@@ -101,14 +116,25 @@ export interface VotiveRevealFx {
   /** One colour step of the spin (optional): a tick that climbs with the tier. */
   step?(tier: string): void;
   reveal(tier: string): void;
+  /** A Prismatic card landing (optional). */
+  prismatic?(): void;
+  /** The coin of a bet in the air for `ms` (optional). */
+  flip?(ms: number): void;
   /** The claim chord (optional: a host without it claims in silence). */
   claim?(tier: string): void;
 }
+
+/** Every button a pick, a ban or a bet locks until the next offer. */
+const CARD_BUTTONS = '.fa-card, .dv-ban, .dv-bet';
+
+/** The glow behind a Prismatic card (hud.css .dv-prism-halo): the halo and its sparks. */
+const PRISM_HALO = `<span class="dv-prism-halo" aria-hidden="true">${'<i></i>'.repeat(8)}</span>`;
 
 interface RevealSlot {
   start: number;
   end: number;
   tier: string;
+  prismatic: boolean;
 }
 
 export interface VotivePickerDeps {
@@ -131,6 +157,8 @@ export class VotivePickerController {
   /** When each card of the open offer turns face up, by revealKey + card id. */
   private reveals = new Map<string, RevealSlot>();
   private timers: ReturnType<typeof setTimeout>[] = [];
+  /** While a bet's coin is in the air, the offer on screen stays as it is. */
+  private flipUntil = 0;
 
   constructor(private readonly deps: VotivePickerDeps) {}
 
@@ -143,6 +171,10 @@ export class VotivePickerController {
   update(): void {
     // A falling boss has the screen for a moment (descent_moments.ts): its offer waits.
     if (this.signature === '' && offersHeld()) return;
+    if (this.flipUntil > 0) {
+      if ((this.deps.revealFx?.now() ?? 0) < this.flipUntil) return;
+      this.flipUntil = 0;
+    }
     const world = this.deps.world();
     const view = descentPickerView(world.delveRun, world.descentJournal?.combos);
     const folded = !!view && view.signature === this.deferred;
@@ -238,10 +270,15 @@ export class VotivePickerController {
       slot.className = 'dv-slot';
       const button = this.deps.document.createElement('button');
       button.type = 'button';
-      button.className = `fa-card ${card.cardClass}`;
+      button.className = `fa-card ${card.cardClass}${card.prismatic ? ' dv-prismatic' : ''}`;
       button.dataset.focusKey = `card:${card.id}`;
       button.setAttribute('aria-label', card.aria);
+      if (card.prismatic) {
+        slot.classList.add('dv-prism-slot');
+        slot.insertAdjacentHTML('beforeend', PRISM_HALO);
+      }
       button.innerHTML =
+        (card.prismatic ? `<span class="dv-prism-tag">${esc(prismaticTag())}</span>` : '') +
         `<span class="fa-name">${esc(card.name)}</span>` +
         `<span class="fa-desc">${esc(card.description)}</span>` +
         `<span class="fa-cat ${esc(card.chipClass)}">${esc(card.chip)}</span>` +
@@ -258,7 +295,7 @@ export class VotivePickerController {
         }
         // One pick per offer: a second click before the snapshot lands would
         // only earn a "not on offer" refusal.
-        for (const other of root.querySelectorAll<HTMLButtonElement>('.fa-card, .dv-ban')) {
+        for (const other of root.querySelectorAll<HTMLButtonElement>(CARD_BUTTONS)) {
           other.disabled = true;
         }
         const world = this.deps.world();
@@ -269,6 +306,8 @@ export class VotivePickerController {
         }
       });
       slot.appendChild(button);
+      const acts = this.deps.document.createElement('div');
+      acts.className = 'dv-slot-acts';
       if (view.bans > 0 && this.deps.world().delveVotiveBan) {
         const ban = this.deps.document.createElement('button');
         ban.type = 'button';
@@ -283,17 +322,20 @@ export class VotivePickerController {
         ban.addEventListener('click', () => {
           this.deps.click();
           slot.classList.add('dv-banned');
-          for (const other of root.querySelectorAll<HTMLButtonElement>('.fa-card, .dv-ban')) {
+          for (const other of root.querySelectorAll<HTMLButtonElement>(CARD_BUTTONS)) {
             other.disabled = true;
           }
           this.deps.world().delveVotiveBan?.(card.id);
         });
-        slot.appendChild(ban);
+        acts.appendChild(ban);
       }
+      if (card.bet) acts.appendChild(this.betButton(root, button, card, pending > 0));
+      if (acts.childElementCount > 0) slot.appendChild(acts);
       cards?.appendChild(slot);
       this.scheduleCard(root, view, card, button);
     }
     this.paintRevealAll(root, view);
+    if (view.autoReveal) this.startReveal(root, view, view.cards);
     const actions = root.querySelector('.dv-actions');
     if (view.reroll) {
       const reroll = this.deps.document.createElement('button');
@@ -328,6 +370,50 @@ export class VotivePickerController {
     }
   }
 
+  /** "Double or Nothing" under a card: the first click says what is at stake, the
+   *  second flips the coin. */
+  private betButton(
+    root: HTMLElement,
+    cardButton: HTMLButtonElement,
+    card: DescentCardView,
+    waiting: boolean,
+  ): HTMLButtonElement {
+    const bet = this.deps.document.createElement('button');
+    bet.type = 'button';
+    bet.className = 'btn dv-bet';
+    bet.dataset.focusKey = `bet:${card.id}`;
+    bet.textContent = card.bet?.label ?? '';
+    bet.setAttribute('aria-label', card.bet?.aria ?? '');
+    bet.disabled = waiting;
+    bet.addEventListener('click', () => {
+      this.deps.click();
+      const top = root.querySelector<HTMLElement>('.dv-top');
+      if (!bet.classList.contains('dv-armed')) {
+        for (const other of root.querySelectorAll<HTMLButtonElement>('.dv-bet.dv-armed')) {
+          other.classList.remove('dv-armed');
+          other.textContent = card.bet?.label ?? '';
+        }
+        bet.classList.add('dv-armed');
+        bet.textContent = card.bet?.arm ?? '';
+        if (top) {
+          top.innerHTML = `<span class="dv-stake" role="status">${esc(card.bet?.stake ?? '')}</span>`;
+        }
+        return;
+      }
+      for (const other of root.querySelectorAll<HTMLButtonElement>(CARD_BUTTONS)) {
+        other.disabled = true;
+      }
+      const fx = this.deps.revealFx;
+      if (fx) {
+        this.flipUntil = fx.now() + BET_FLIP_MS;
+        cardButton.classList.add('dv-flipping');
+        fx.flip?.(BET_FLIP_MS);
+      }
+      this.deps.world().delveVotivePick(betChoiceId(card.id));
+    });
+    return bet;
+  }
+
   private clearTimers(): void {
     for (const timer of this.timers) clearTimeout(timer);
     this.timers = [];
@@ -347,6 +433,7 @@ export class VotivePickerController {
         start: Number.POSITIVE_INFINITY,
         end: Number.POSITIVE_INFINITY,
         tier: card.tier ?? 'd',
+        prismatic: !!card.prismatic,
       });
     }
     let pending = 0;
@@ -368,9 +455,15 @@ export class VotivePickerController {
   ): void {
     const fx = this.deps.revealFx;
     const slot = fx && view.revealKey ? this.reveals.get(`${view.revealKey}:${card.id}`) : null;
-    if (!fx || !slot) return;
-    const now = fx.now();
-    if (slot.end <= now) return;
+    // The halo sits beside the card, so it waits for the card to be up.
+    const shine = (): void => {
+      if (card.prismatic) button.parentElement?.classList.add('dv-prism-on');
+    };
+    const now = fx?.now() ?? 0;
+    if (!fx || !slot || slot.end <= now) {
+      shine();
+      return;
+    }
     button.classList.add('dv-down', `dv-t-${slot.tier}`);
     if (!button.querySelector('.dv-back'))
       button.insertAdjacentHTML('beforeend', votiveCardBackHtml());
@@ -382,7 +475,9 @@ export class VotivePickerController {
     button.classList.remove('dv-wait');
     const win = this.deps.document.defaultView;
     const still = !!win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const climb = VOTIVE_CLIMB.slice(0, VOTIVE_RANK[slot.tier] ?? 0);
+    const extra = slot.prismatic ? PRISMATIC_CLIMB : [];
+    const climb = [...VOTIVE_CLIMB.slice(0, VOTIVE_RANK[slot.tier] ?? 0), ...extra];
+    const loud = slot.prismatic ? 's' : slot.tier;
     const rim = (step: number): void => {
       const tier = climb[step - 1];
       if (tier) button.style.setProperty('--dv-rim', VOTIVE_RIM[tier]);
@@ -398,16 +493,19 @@ export class VotivePickerController {
       faceUp();
       button.classList.remove('dv-spinning');
       for (const prop of ['transform', '--dv-rim', '--dv-blur']) button.style.removeProperty(prop);
-      button.classList.add(`dv-rv-${slot.tier}`);
-      fx.reveal(slot.tier);
-      if (slot.tier === 'a' || slot.tier === 's') {
+      button.classList.add(slot.prismatic ? 'dv-rv-p' : `dv-rv-${slot.tier}`);
+      shine();
+      if (slot.prismatic && fx.prismatic) fx.prismatic();
+      else fx.reveal(slot.tier);
+      if (loud === 'a' || loud === 's') {
         root.classList.remove('dv-quake-a', 'dv-quake-s');
         void root.offsetWidth;
-        root.classList.add(`dv-quake-${slot.tier}`);
+        root.classList.add(`dv-quake-${loud}`);
       }
-      // The last card up frees the Ban buttons.
+      // The last card up frees the Ban and bet buttons.
       if (!root.querySelector('.fa-card.dv-down, .fa-card.dv-spinning')) {
-        for (const ban of root.querySelectorAll<HTMLButtonElement>('.dv-ban')) ban.disabled = false;
+        for (const ban of root.querySelectorAll<HTMLButtonElement>('.dv-ban, .dv-bet'))
+          ban.disabled = false;
       }
     };
     let half = -1;
@@ -420,7 +518,7 @@ export class VotivePickerController {
         land();
         return;
       }
-      const pose = votiveSpinPose(slot.tier, p);
+      const pose = votiveSpinPose(slot.tier, p, extra.length);
       if (pose.half !== half) {
         // A card picked up mid-spin shows its colour without replaying the tick.
         const resumed = half === -1;
@@ -428,7 +526,7 @@ export class VotivePickerController {
         if (half >= pose.halves) faceUp();
         else if (half > 0) {
           rim(half);
-          if (!resumed) fx.step?.(climb[half - 1]);
+          if (!resumed) fx.step?.(half > climb.length - extra.length ? 's' : climb[half - 1]);
         }
       }
       const turned = pose.angle + half * 180;
@@ -442,7 +540,7 @@ export class VotivePickerController {
     const begin = (): void => {
       button.classList.add('dv-spinning');
       const ms = Math.max(1, slot.end - fx.now());
-      if (VOTIVE_RUMBLE_TIERS.has(slot.tier)) fx.charge(slot.tier, ms);
+      if (VOTIVE_RUMBLE_TIERS.has(loud)) fx.charge(loud, ms);
       if (!still) {
         spin();
         return;
@@ -474,7 +572,7 @@ export class VotivePickerController {
     glow.className = `dv-lit-glow dv-lit-${tier}`;
     glow.setAttribute('aria-hidden', 'true');
     const banner = doc.createElement('div');
-    banner.className = `dv-lit dv-lit-${tier}`;
+    banner.className = `dv-lit dv-lit-${tier}${card.prismatic ? ' dv-lit-prism' : ''}`;
     banner.setAttribute('role', 'status');
     banner.innerHTML =
       `<div class="dv-lit-kicker">${esc(t('delveUi.descent.claimKicker'))}</div>` +
@@ -542,7 +640,7 @@ export class VotivePickerController {
       if (!slot || slot.start !== Number.POSITIVE_INFINITY) continue;
       slot.start = now + i * VOTIVE_REVEAL_STAGGER_MS;
       slot.end = Math.min(
-        slot.start + (VOTIVE_SPIN_MS[slot.tier] ?? 600),
+        slot.start + (slot.prismatic ? PRISMATIC_SPIN_MS : (VOTIVE_SPIN_MS[slot.tier] ?? 600)),
         now + VOTIVE_REVEAL_TOTAL_MS,
       );
       i += 1;

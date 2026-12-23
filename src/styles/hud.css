@@ -7250,6 +7250,12 @@
     align-items: center;
     gap: 8px;
     z-index: 18;
+    width: max-content;
+    max-width: calc(var(--app-vw, 100vw) / var(--ui-scale, 1) - 32px);
+  }
+  /* Five cards or more reach the tracker's side of the screen: they lie over it. */
+  #delve-votives:has(.dv-slot:nth-child(5)) {
+    z-index: 45;
   }
   /* A saved spot from Edit Frames: the mover writes left/top, so the stock
      centering offset steps aside. */
@@ -7261,6 +7267,7 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
+    max-width: 100%;
   }
   #delve-votives .dv-head {
     font-family: var(--title-font);
@@ -7283,6 +7290,7 @@
   #delve-votives .dv-cards {
     display: flex;
     gap: 12px;
+    max-width: 100%;
   }
   #delve-votives .dv-actions {
     display: flex;
@@ -7296,11 +7304,22 @@
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
+    /* Up to eight cards: they narrow together once the row is as wide as the screen. */
+    width: 188px;
+    flex: 0 1 auto;
+    min-width: 0;
   }
   #delve-votives .dv-slot > .fa-card {
     flex: 1;
     position: relative;
+    width: 100%;
     min-height: 240px;
+  }
+  #delve-votives .dv-slot-acts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 6px;
   }
   #delve-votives .dv-top:empty {
     display: none;
@@ -7356,7 +7375,207 @@
   #delve-votives .dv-ban {
     align-self: center;
     font-size: 12px;
-    padding: 2px 12px;
+    padding: 2px 9px;
+  }
+  /* Double or Nothing: the button, armed by a first click, and the card in the air. */
+  #delve-votives .dv-bet {
+    font-size: 11px;
+    padding: 3px 6px;
+    letter-spacing: 0;
+  }
+  #delve-votives .dv-bet.dv-armed {
+    color: var(--color-prism-ink);
+    text-shadow: none;
+    background: var(--gold);
+    box-shadow: 0 0 14px 1px color-mix(in srgb, var(--gold) 65%, transparent);
+  }
+  #delve-votives .dv-stake {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 1px 4px var(--color-keyline);
+  }
+  #delve-votives .fa-card.dv-flipping.dv-flipping {
+    animation: dv-bet-flip 0.9s cubic-bezier(0.3, 0.1, 0.6, 1) forwards;
+  }
+  /* A Prismatic Pact (sim/delves/pact_bet.ts): a turning rainbow edge, a sheen across
+     the face, and a halo beside the card that waits until it is face up. */
+  .fa-card.dv-prismatic:not(.dv-down) {
+    border: 3px solid transparent;
+    background:
+      var(--panel-bg-strong) padding-box,
+      conic-gradient(
+        from var(--dv-prism),
+        var(--color-prism-1),
+        var(--color-prism-2),
+        var(--color-prism-3),
+        var(--color-prism-4),
+        var(--color-prism-5),
+        var(--color-prism-6),
+        var(--color-prism-7),
+        var(--color-prism-1)
+      )
+      border-box;
+    animation: dv-prism-turn 5s linear infinite;
+  }
+  .fa-card.dv-prismatic:not(.dv-down)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9px;
+    pointer-events: none;
+    opacity: 0.26;
+    mix-blend-mode: screen;
+    background:
+      linear-gradient(
+        115deg,
+        transparent 20%,
+        var(--color-prism-1) 32%,
+        var(--color-prism-3) 40%,
+        var(--color-prism-4) 47%,
+        var(--color-prism-5) 54%,
+        var(--color-prism-6) 62%,
+        transparent 76%
+      )
+      0 0 / 280% 100%;
+    animation: dv-prism-sheen 4.2s linear infinite;
+  }
+  .dv-prism-tag {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--color-prism-ink);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-prism-1) 45%, var(--color-white)),
+      color-mix(in srgb, var(--color-prism-3) 55%, var(--color-white)),
+      color-mix(in srgb, var(--color-prism-4) 50%, var(--color-white)),
+      color-mix(in srgb, var(--color-prism-5) 50%, var(--color-white)),
+      color-mix(in srgb, var(--color-prism-6) 45%, var(--color-white))
+    );
+  }
+  #delve-votives .dv-prism-slot {
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  #delve-votives .dv-prism-slot > .fa-card,
+  #delve-votives .dv-prism-slot > .dv-prism-halo {
+    grid-area: 1 / 1;
+  }
+  #delve-votives .dv-prism-halo {
+    position: relative;
+    margin: -8px;
+    pointer-events: none;
+    opacity: 0;
+  }
+  #delve-votives .dv-prism-on > .dv-prism-halo {
+    opacity: 1;
+    transition: opacity 0.35s;
+  }
+  #delve-votives .dv-prism-halo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    background: conic-gradient(
+      from var(--dv-prism),
+      var(--color-prism-1),
+      var(--color-prism-2),
+      var(--color-prism-3),
+      var(--color-prism-4),
+      var(--color-prism-5),
+      var(--color-prism-6),
+      var(--color-prism-7),
+      var(--color-prism-1)
+    );
+    filter: blur(18px);
+    opacity: 0.8;
+    animation:
+      dv-prism-turn 5s linear infinite,
+      dv-prism-breathe 2.4s ease-in-out infinite;
+  }
+  #delve-votives .dv-prism-halo > i {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 14px;
+    height: 14px;
+    margin: -7px;
+    background: var(--color-white);
+    clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    opacity: 0;
+    animation: dv-prism-spark 2.6s var(--d, 0s) ease-in-out infinite;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(1) {
+    --x: 2%;
+    --y: 6%;
+    --d: 0s;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(2) {
+    --x: 97%;
+    --y: 3%;
+    --d: -0.7s;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(3) {
+    --x: 50%;
+    --y: -2%;
+    --d: -1.4s;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(4) {
+    --x: 101%;
+    --y: 38%;
+    --d: -2.1s;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(5) {
+    --x: -2%;
+    --y: 47%;
+    --d: -0.4s;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(6) {
+    --x: 98%;
+    --y: 80%;
+    --d: -1.1s;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(7) {
+    --x: 3%;
+    --y: 90%;
+    --d: -1.8s;
+  }
+  #delve-votives .dv-prism-halo > i:nth-child(8) {
+    --x: 44%;
+    --y: 102%;
+    --d: -2.4s;
+  }
+  .dv-lit.dv-lit-prism .dv-lit-name {
+    color: transparent;
+    text-shadow: none;
+    background: linear-gradient(
+      90deg,
+      var(--color-prism-1),
+      var(--color-prism-3),
+      var(--color-prism-4),
+      var(--color-prism-5),
+      var(--color-prism-7)
+    );
+    background-clip: text;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-prism-7) 60%, transparent));
+  }
+  #delve-tracker .dt-boon.dt-prismatic {
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--color-keyline), var(--color-keyline)) padding-box,
+      linear-gradient(
+        100deg,
+        var(--color-prism-1),
+        var(--color-prism-3),
+        var(--color-prism-4),
+        var(--color-prism-5),
+        var(--color-prism-7)
+      )
+      border-box;
+    box-shadow: 0 0 7px color-mix(in srgb, var(--color-prism-5) 55%, transparent);
   }
   #delve-votives .dv-slot.dv-banned > .fa-card {
     animation: dv-burn 0.45s forwards;
@@ -7507,6 +7726,12 @@
       dv-shake 0.85s,
       dv-pulse 1.2s ease-in-out 0.4s infinite;
   }
+  #delve-votives .fa-card.dv-rv-p {
+    --dv-amp: 11px;
+    animation:
+      dv-shake 0.85s,
+      dv-prism-turn 5s linear infinite;
+  }
   #delve-votives.dv-quake-a .dv-body {
     --dv-amp: 3px;
     animation: dv-shake 0.5s;
@@ -7516,6 +7741,52 @@
     animation:
       dv-shake 0.85s,
       dv-flash 0.9s ease-out;
+  }
+  @property --dv-prism {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+  }
+  @keyframes dv-prism-turn {
+    to {
+      --dv-prism: 360deg;
+    }
+  }
+  @keyframes dv-prism-breathe {
+    50% {
+      opacity: 0.55;
+      scale: 1.03;
+    }
+  }
+  @keyframes dv-prism-sheen {
+    from {
+      background-position: 140% 0;
+    }
+    to {
+      background-position: -140% 0;
+    }
+  }
+  @keyframes dv-prism-spark {
+    0%,
+    100% {
+      opacity: 0;
+      scale: 0.2;
+    }
+    50% {
+      opacity: 1;
+      scale: 1;
+      rotate: 45deg;
+    }
+  }
+  @keyframes dv-bet-flip {
+    45% {
+      transform: perspective(700px) translateY(-46px) rotateX(900deg) scale(0.86);
+      box-shadow: 0 0 44px 8px color-mix(in srgb, var(--gold) 75%, transparent);
+    }
+    to {
+      transform: perspective(700px) rotateX(1800deg);
+      box-shadow: 0 0 20px 2px color-mix(in srgb, var(--gold) 50%, transparent);
+    }
   }
   @keyframes dv-shake {
     15% {
@@ -7588,7 +7859,10 @@
     #delve-votives .fa-card,
     #delve-votives .dv-body,
     #delve-votives .dv-back::before,
-    #delve-votives .dv-back * {
+    #delve-votives .dv-back *,
+    #delve-votives .dv-prism-halo::before,
+    #delve-votives .dv-prism-halo > i,
+    .fa-card.dv-prismatic::after {
       animation: none !important;
     }
   }

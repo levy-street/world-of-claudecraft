@@ -73,6 +73,7 @@ import {
 import { readPace, startFloorClock, stopFloorClock } from './descent_pace';
 import { canSaveDescent } from './descent_save';
 import { delveActiveAffixCount, delveDepthAt, descentFloorBoss } from './floor_plan';
+import { betPrize, PACT_BET, parseBetChoice, rollPrismatic, settleBet } from './pact_bet';
 import { activeEvolutions } from './pact_evolutions';
 import {
   afterBurning,
@@ -420,7 +421,19 @@ function drawOffer(
   b.draws += 1;
   // Loaded Wick: the small offer is spent once it is drawn.
   if ((b.smallOffers ?? 0) > 0 && !forceTier) b.smallOffers = (b.smallOffers ?? 0) - 1;
-  return { floorIndex, tier: bestTier(choices), choices, ...promise, serial: b.draws };
+  return {
+    floorIndex,
+    tier: bestTier(choices),
+    choices,
+    ...promise,
+    ...prismaticOf(rollPrismatic(input.seed, choices)),
+    serial: b.draws,
+  };
+}
+
+/** An offer's Prismatic cards, left out when there are none. */
+function prismaticOf(ids: string[]): Pick<DelveVotiveOffer, 'prismatic'> {
+  return { prismatic: ids.length > 0 ? ids : undefined };
 }
 
 function boonsFor(
@@ -444,11 +457,13 @@ function boonsFor(
   return null;
 }
 
-/** Light one Votive from the front offer. */
-export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number): void {
+/** Light one Votive from the front offer, or bet it (pact_bet.ts betChoiceId). */
+export function delveVotivePick(ctx: SimContext, choiceId: string, pid?: number): void {
   const s = boonsFor(ctx, pid);
   if (!s) return;
   const { b, meta } = s;
+  const bet = parseBetChoice(choiceId);
+  const votiveId = bet ?? choiceId;
   const offer = b.offers[0];
   if (!offer) {
     ctx.error(meta.entityId, 'You have no Pact to choose right now.');
@@ -458,8 +473,38 @@ export function delveVotivePick(ctx: SimContext, votiveId: string, pid?: number)
     ctx.error(meta.entityId, 'That Pact is not on offer.');
     return;
   }
+  if (bet) {
+    betPact(ctx, s, offer, bet);
+    return;
+  }
   b.offers.shift();
-  takePact(ctx, s, votiveId);
+  takePact(ctx, s, votiveId, offer.prismatic?.includes(votiveId));
+}
+
+/** Double or Nothing: flip a coin on one card of the front offer. A win replaces the
+ *  whole offer with the risen card, to take or bet again; a loss ends the offer. */
+function betPact(ctx: SimContext, s: PactTaker, offer: DelveVotiveOffer, pactId: string): void {
+  const { run, b, meta } = s;
+  const pid = meta.entityId;
+  if (!betPrize(offer, pactId)) {
+    ctx.error(pid, 'That Pact cannot be bet.');
+    return;
+  }
+  const won = settleBet(drawInput(run, pid, meta, b), offer, pactId);
+  b.draws += 1;
+  b.offers.shift();
+  if (won) {
+    b.offers.unshift({
+      floorIndex: offer.floorIndex,
+      tier: bestTier([won.pactId]),
+      choices: [won.pactId],
+      ...prismaticOf(won.prismatic ? [won.pactId] : []),
+      bet: (offer.bet ?? 0) + 1,
+      serial: b.draws,
+    });
+  }
+  b.rev += 1;
+  ctx.emit({ type: 'descentBet', pactId, won: won?.pactId ?? null, pid });
 }
 
 /** Hand a player one Pact outside any offer (the /dev pact command). */
@@ -475,27 +520,29 @@ interface PactTaker {
   meta: PlayerMeta;
 }
 
-/** Add one Pact to a player's build: its grants, any Resonance or combo it wakes, the
+/** Add one Pact to a player's build (a Prismatic one counts as two copies): its grants, any Resonance or combo it wakes, the
  *  Codex, the stat re-bake, and the events the party hears. */
-function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
+function takePact(ctx: SimContext, taker: PactTaker, votiveId: string, prismatic = false): void {
   const { run, b, meta, members } = taker;
   const combosBefore = activeCombos(b.votives).map((c) => c.id);
   const evolvedBefore = activeEvolutions(b.votives).map((e) => e.pact);
   if (codexTaken(meta, votiveId)) b.found = (b.found ?? 0) + 1;
-  b.votives.push(votiveId);
+  const copies = prismatic ? PACT_BET.prismaticCopies : 1;
+  for (let i = 0; i < copies; i++) b.votives.push(votiveId);
+  if (prismatic) b.prismatic = [...new Set([...(b.prismatic ?? []), votiveId])];
   const picked = DELVE_VOTIVES[votiveId].special ?? {};
   // Recompute first so the Candle cap and Fate's Ledger read the new card.
   b.special = sumBoonSpecial(b);
-  grantCandles(run, meta.entityId, picked.candles ?? 0);
-  if (picked.rerolls) b.rerolls += Math.round(picked.rerolls);
+  grantCandles(run, meta.entityId, (picked.candles ?? 0) * copies);
+  if (picked.rerolls) b.rerolls += Math.round(picked.rerolls) * copies;
   if (picked.nextOfferSmall)
-    b.smallOffers = (b.smallOffers ?? 0) + Math.round(picked.nextOfferSmall);
+    b.smallOffers = (b.smallOffers ?? 0) + Math.round(picked.nextOfferSmall) * copies;
   if (b.special.ledger && isTierAtLeast(votiveId, 'b')) {
-    b.luckEarned = (b.luckEarned ?? 0) + Math.round(b.special.ledger);
+    b.luckEarned = (b.luckEarned ?? 0) + Math.round(b.special.ledger) * copies;
   }
   // Pact Hoard: a random B tier card of the leading Vow, dealt face down as an offer of
   // its own, ahead of any other: the player turns it and takes it.
-  for (let i = 0; i < Math.round(picked.hoard ?? 0); i++) {
+  for (let i = 0; i < Math.round(picked.hoard ?? 0) * copies; i++) {
     const vow = leadingVow(b.votives);
     const pool = Object.values(DELVE_VOTIVES).filter(
       (def) => def.tier === 'b' && def.vow === vow && !def.special?.hoard,
@@ -530,7 +577,13 @@ function takePact(ctx: SimContext, taker: PactTaker, votiveId: string): void {
   const firsts = combos.filter((c) => codexCombo(meta, c.id)).map((c) => c.id);
   b.found = (b.found ?? 0) + firsts.length;
   for (const member of members) {
-    ctx.emit({ type: 'delveVotiveChosen', votiveId, playerId: meta.entityId, pid: member });
+    ctx.emit({
+      type: 'delveVotiveChosen',
+      votiveId,
+      playerId: meta.entityId,
+      ...(prismatic ? { prismatic: true as const } : {}),
+      pid: member,
+    });
     for (const vow of woke) {
       ctx.emit({ type: 'delveResonance', vow, playerId: meta.entityId, pid: member });
     }
@@ -565,6 +618,10 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
     ctx.error(meta.entityId, 'This Pact is a gift: it can only be taken.');
     return;
   }
+  if (offer.bet) {
+    ctx.error(meta.entityId, 'A Pact won on a bet can only be taken or bet again.');
+    return;
+  }
   if (b.rerolls <= 0) {
     ctx.error(meta.entityId, 'You cannot Rekindle again this descent.');
     return;
@@ -572,8 +629,9 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
   b.rerolls -= 1;
   // The redraw never repeats the cards it replaces.
   const held = b.offers.shift() as DelveVotiveOffer;
+  const input = drawInput(run, meta.entityId, meta, b);
   const fresh = drawVotiveChoices({
-    ...drawInput(run, meta.entityId, meta, b),
+    ...input,
     cards: held.choices.length,
     exclude: [...held.choices, ...(b.banned ?? [])],
     guaranteedS: held.guaranteedS,
@@ -583,7 +641,8 @@ export function delveVotiveReroll(ctx: SimContext, pid?: number): void {
   });
   b.draws += 1;
   const choices = fresh.length > 0 ? fresh : held.choices;
-  b.offers.unshift({ ...held, tier: bestTier(choices), choices });
+  const shine = fresh.length > 0 ? rollPrismatic(input.seed, choices) : (held.prismatic ?? []);
+  b.offers.unshift({ ...held, tier: bestTier(choices), choices, ...prismaticOf(shine) });
   b.rev += 1;
   ctx.emit({
     type: 'delveVotiveOffer',
@@ -617,6 +676,10 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
     ctx.error(meta.entityId, 'This Pact is a gift: it can only be taken.');
     return;
   }
+  if (offer.bet) {
+    ctx.error(meta.entityId, 'A Pact won on a bet can only be taken or bet again.');
+    return;
+  }
   if (delveBansLeft(b) <= 0) {
     ctx.error(meta.entityId, 'You have no bans left this descent.');
     return;
@@ -626,8 +689,9 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
   const left = offer.choices.filter((id) => id !== votiveId);
   const sLeft = left.filter((id) => DELVE_VOTIVES[id]?.tier === 's').length;
   const aLeft = left.filter((id) => isTierAtLeast(id, 'a')).length;
+  const input = drawInput(run, meta.entityId, meta, b);
   const fresh = drawVotiveChoices({
-    ...drawInput(run, meta.entityId, meta, b),
+    ...input,
     cards: 1,
     pieces: 0,
     exclude: [...offer.choices, ...banned],
@@ -642,7 +706,11 @@ export function delveVotiveBan(ctx: SimContext, votiveId: string, pid?: number):
   b.banned = banned;
   b.draws += 1;
   const choices = offer.choices.flatMap((id) => (id === votiveId ? fresh.slice(0, 1) : [id]));
-  b.offers[0] = { ...offer, tier: bestTier(choices), choices };
+  const shine = [
+    ...(offer.prismatic ?? []).filter((id) => id !== votiveId),
+    ...rollPrismatic(input.seed, fresh.slice(0, 1)),
+  ];
+  b.offers[0] = { ...offer, tier: bestTier(choices), choices, ...prismaticOf(shine) };
   b.rev += 1;
 }
 
@@ -847,6 +915,7 @@ function strikeForge(ctx: SimContext, s: PactTaker, choiceId: string, deal: Forg
   }
   b.forgedAt = run.floorIndex;
   b.votives = afterBurning(b.votives, deal.burn) ?? b.votives;
+  b.prismatic = b.prismatic?.filter((id) => b.votives.includes(id));
   const kept: Partial<Record<DelveVow, number>> = {};
   b.resonance = b.resonance.filter((vow) => {
     kept[vow] = (kept[vow] ?? 0) + 1;
@@ -1264,6 +1333,7 @@ export type DescentWire = Pick<
   | 'candles'
   | 'party'
   | 'votives'
+  | 'prismatic'
   | 'omen'
   | 'curses'
   | 'twist'
@@ -1321,6 +1391,7 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
       .filter((member) => member !== pid)
       .map((member) => ({ playerId: member, candles: run.candles[member] ?? 0 })),
     votives: b ? [...b.votives] : [],
+    ...(b?.prismatic?.length ? { prismatic: [...b.prismatic] } : {}),
     omen: b?.omen ?? null,
     curses: b?.curses ? [...b.curses] : [],
     twist: run.twist ?? null,

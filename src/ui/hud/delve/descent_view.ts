@@ -16,6 +16,7 @@ import {
   type DescentUnlockId,
 } from '../../../sim/content/delves/votives';
 import { activeCombos, parseBargain } from '../../../sim/delves/descent_extras';
+import { PACT_BET } from '../../../sim/delves/pact_bet';
 import { copiesToEvolve } from '../../../sim/delves/pact_evolutions';
 import { isPathOffer, perilOfChoice } from '../../../sim/delves/perilous_path';
 import {
@@ -63,6 +64,13 @@ import {
   perilName,
   perilTrackerLine,
 } from './descent_peaks_view';
+import {
+  betStreakLine,
+  type PactBetView,
+  pactBetView,
+  prismaticName,
+  prismaticWorth,
+} from './pact_bet_view';
 import {
   type VotiveLiveState,
   votiveIdStatLines,
@@ -167,6 +175,10 @@ export interface DescentCardView {
   /** How this card fits what the player holds: what the next copy adds, or the
    *  Resonance it wakes. Empty when it fits nothing. */
   synergy: string[];
+  /** Came up Prismatic: it counts as two copies, and glows once it is face up. */
+  prismatic?: boolean;
+  /** Double or Nothing on this card; absent when it cannot be bet. */
+  bet?: PactBetView | null;
 }
 
 export interface DescentPickerView {
@@ -183,6 +195,8 @@ export interface DescentPickerView {
   /** Names this offer for the reveal (a card already shown under it never turns
    *  again); null for the shrine, which shows at once. */
   revealKey: string | null;
+  /** A card won on a bet turns by itself. */
+  autoReveal?: boolean;
   /** Changes whenever anything visible changes (the painter repaints on it). */
   signature: string;
 }
@@ -207,7 +221,9 @@ export function votiveCardView(
   id: string,
   held = 0,
   live: VotiveLiveState | null = null,
+  prismatic = false,
 ): DescentCardView {
+  const copies = prismatic ? PACT_BET.prismaticCopies : 1;
   const def = DELVE_VOTIVES[id];
   const tier: DelveVotiveTier = def?.tier ?? 'd';
   const vow: DelveVow = def?.vow ?? 'ember';
@@ -217,6 +233,10 @@ export function votiveCardView(
       ? t('delveUi.descent.cardHeld', { name: votiveName(id), count: num(held) })
       : votiveName(id);
   const description = votiveDescription(id);
+  const litName =
+    held > 0
+      ? t('delveUi.descent.stacked', { count: num(held + copies), name: votiveName(id) })
+      : votiveName(id);
   return {
     id,
     name,
@@ -226,17 +246,21 @@ export function votiveCardView(
     chip: t('delveUi.descent.cardChip', { tier: votiveTierLabel(tier), vow: vowLabel(vow) }),
     chipClass: `cat-${VOW_CATEGORY[vow]}`,
     aria: t('delveUi.descent.cardAria', {
-      name,
+      name: prismatic ? prismaticName(name) : name,
       tier: votiveTierLabel(tier),
       vow: vowLabel(vow),
       description,
     }),
-    litName:
-      held > 0
-        ? t('delveUi.descent.stacked', { count: num(held + 1), name: votiveName(id) })
-        : votiveName(id),
-    synergy: live ? votiveSynergyLines(id, vow, held, live) : [],
+    litName: prismatic ? prismaticName(votiveName(id)) : litName,
+    synergy: live ? votiveSynergyLines(id, vow, held, live, copies) : [],
+    ...(prismatic ? { prismatic } : {}),
   };
+}
+
+/** The Pact a delveVotiveChosen event names, with its shine. */
+function chosenName(ev: Extract<SimEvent, { type: 'delveVotiveChosen' }>): string {
+  const name = votiveName(ev.votiveId);
+  return ev.prismatic ? prismaticName(name) : name;
 }
 
 /** What taking this card adds to the build: the stats every copy grants once
@@ -246,23 +270,28 @@ export function votiveSynergyLines(
   vow: DelveVow,
   held: number,
   live: VotiveLiveState,
+  /** Copies this card brings (a Prismatic one brings two). */
+  copies = 1,
 ): string[] {
   const out: string[] = [];
+  if (copies > 1) out.push(prismaticWorth());
+  if (held === 0 && copies > 1) out.push(...votiveIdStatLines(id, copies, live).slice(0, 3));
   if (held > 0) {
-    const lines = votiveIdStatLines(id, held + 1, live).slice(0, 3);
+    const lines = votiveIdStatLines(id, held + copies, live).slice(0, 3);
     out.push(
       t(lines.length > 0 ? 'delveUi.descent.synergyStack' : 'delveUi.descent.synergyStackPlain', {
         held: num(held),
-        count: num(held + 1),
+        count: num(held + copies),
       }),
       ...lines,
     );
   }
-  const vowAfter = (live.vowCards[vow] ?? 0) + 1;
-  if (vowAfter % DELVE_RESONANCE_THRESHOLD === 0) {
+  const vowAfter = (live.vowCards[vow] ?? 0) + copies;
+  const stacksAfter = Math.floor(vowAfter / DELVE_RESONANCE_THRESHOLD);
+  if (stacksAfter > Math.floor((vowAfter - copies) / DELVE_RESONANCE_THRESHOLD)) {
     out.push(
       t(
-        vowAfter === DELVE_RESONANCE_THRESHOLD
+        stacksAfter === 1
           ? 'delveUi.descent.synergyResonance'
           : 'delveUi.descent.synergyResonanceStack',
         { name: resonanceName(vow) },
@@ -417,16 +446,28 @@ export function descentPickerView(
   });
   return {
     kind: 'votive',
-    title: offer.gift ? votiveName('vot_votive_hoard') : t('delveUi.descent.pickTitle'),
+    title: offer.gift
+      ? votiveName('vot_votive_hoard')
+      : t(offer.bet ? 'hudChrome.descentPeaks.bet' : 'delveUi.descent.pickTitle'),
     // Luck only: naming the offer's best tier here would spoil the face-down reveal.
-    subtitle: offer.gift ? t('hudChrome.descentPeaks.giftSub') : descentLuckLine(run.luck ?? 1),
+    subtitle: offer.gift
+      ? t('hudChrome.descentPeaks.giftSub')
+      : offer.bet
+        ? betStreakLine(offer.bet)
+        : descentLuckLine(run.luck ?? 1),
     cards: offer.choices.map((id) => {
-      const card = votiveCardView(id, held.filter((h) => h === id).length, live);
+      const prismatic = !!offer.prismatic?.includes(id);
+      const copies = prismatic ? PACT_BET.prismaticCopies : 1;
+      const card = {
+        ...votiveCardView(id, held.filter((h) => h === id).length, live, prismatic),
+        bet: pactBetView(offer, id, votiveName(id)),
+      };
       const combo = comboSynergyLine(id, held, foundCombos);
-      const evolve = evolveSynergyLine(id, held);
+      const evolve = evolveSynergyLine(id, held, copies);
       const first = [evolve, combo].filter((line): line is string => !!line);
       if (first.length === 0) return card;
-      const evolves = copiesToEvolve(id, held) === 1;
+      const left = copiesToEvolve(id, held);
+      const evolves = left > 0 && left <= copies;
       return {
         ...card,
         cardClass: evolves ? `${card.cardClass} dv-evolves` : card.cardClass,
@@ -438,15 +479,16 @@ export function descentPickerView(
         ? t('delveUi.descent.pickPending', { count: num(run.offersPending) })
         : null,
     reroll:
-      run.rerolls > 0 && !offer.gift
+      run.rerolls > 0 && !offer.gift && !offer.bet
         ? {
             label: t('delveUi.descent.rekindle'),
             aria: t('delveUi.descent.rekindleAria', { count: num(run.rerolls) }),
           }
         : null,
-    bans: offer.gift ? 0 : (run.bans ?? 0),
+    bans: offer.gift || offer.bet ? 0 : (run.bans ?? 0),
     revealKey: `votive:${offer.serial ?? offer.floorIndex}`,
-    signature: `votive:${offer.serial ?? ''}:${offer.floorIndex}:${offer.choices.join(',')}:${run.offersPending}:${run.rerolls}:${run.bans ?? 0}:${run.luck ?? 1}`,
+    ...(offer.bet ? { autoReveal: true } : {}),
+    signature: `votive:${offer.serial ?? ''}:${offer.floorIndex}:${offer.choices.join(',')}:${offer.prismatic?.join(',') ?? ''}:${run.offersPending}:${run.rerolls}:${run.bans ?? 0}:${run.luck ?? 1}`,
   };
 }
 
@@ -494,6 +536,8 @@ export interface DescentTrackerView {
     live: string[];
     /** Held often enough to have evolved: the chip carries the evolved name. */
     evolved: boolean;
+    /** Taken Prismatic at least once: the chip shines. */
+    prismatic: boolean;
     /** What its evolution does, reached or not; null for a Pact without one. */
     evolution: string | null;
   }[];
@@ -572,7 +616,7 @@ export function descentTrackerView(
       run.affixesPending > 0
         ? t('delveUi.descent.affixesPending', { count: num(run.affixesPending) })
         : null,
-    ...heldVotivesView(run.votives, run.resonance, live),
+    ...heldVotivesView(run.votives, run.resonance, live, run.prismatic),
     curses: (run.curses ?? []).map((id) => ({
       name: curseName(id),
       description: curseDescription(id),
@@ -596,6 +640,7 @@ export function heldVotivesView(
   votives: readonly string[],
   resonance: readonly DelveVow[],
   live: VotiveLiveState,
+  prismatic: readonly string[] = [],
 ): Pick<DescentTrackerView, 'votives' | 'resonance'> {
   return {
     votives: stacks(votives)
@@ -606,6 +651,7 @@ export function heldVotivesView(
           count,
           name: stackedName(evolvedName(id, votives) ?? votiveName(id), count),
           evolved: evolvedName(id, votives) !== null,
+          prismatic: prismatic.includes(id),
           evolution: evolutionTipLine(id, votiveName(id), votives),
           description: votiveDescription(id),
           vow: DELVE_VOTIVES[id]?.vow ?? 'ember',
@@ -764,13 +810,13 @@ export function descentEventLine(ev: SimEvent, names: DescentEventNames): Descen
     case 'delveVotiveChosen':
       return ev.playerId === names.me
         ? {
-            text: t('delveUi.descent.log.votiveSelf', { name: votiveName(ev.votiveId) }),
+            text: t('delveUi.descent.log.votiveSelf', { name: chosenName(ev) }),
             tone: 'gain',
           }
         : {
             text: t('delveUi.descent.log.votiveAlly', {
               player: names.playerName(ev.playerId),
-              name: votiveName(ev.votiveId),
+              name: chosenName(ev),
             }),
             tone: 'info',
           };

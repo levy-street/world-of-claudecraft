@@ -152,7 +152,18 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
   Never staged in a Daily or a Weekly.
 - **Race against your best run** (`delves/descent_pace.ts`): the seconds spent in fights,
   read at each depth against the character's deepest descent in that delve and rank.
-- Dev: `/dev pact <id> [copies]`, `/dev runaway` and `/dev nemesis <mob id>`.
+- **Prismatic Pacts** (`delves/pact_bet.ts`): each card of an offer has a 1 in 50 chance to
+  come up Prismatic, on a stream of its own. It counts as two copies in every way: effect,
+  Resonance, evolution and the cards it adds to later offers (at most 8).
+- **Double or Nothing** (`delves/pact_bet.ts`): any card of an offer but a gift can be bet on a
+  coin flip. Won, the offer becomes one card a tier higher (an S card turns Prismatic), to
+  take or bet again; lost, the offer is gone. It rides on the pick command ("bet:<pact>").
+- **Luck** runs to 40, and each point is worth half of what it was worth under the old cap
+  of 20: card odds, gear odds and every Pact that reads Luck.
+- **The rest floor merchant** (`content/delves/rest_merchant.ts`): the Suspicious Man buys and
+  never sells, two yards beside the Pact Forge and facing it. He borrows the Rift Watch
+  quartermaster's NPC row; his entity name is what tells the client who he is.
+- Dev: `/dev pact <id> [copies]`, `/dev prismatic`, `/dev runaway` and `/dev nemesis <mob id>`.
 
 ## 7. Architecture
 

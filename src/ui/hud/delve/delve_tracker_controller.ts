@@ -236,7 +236,7 @@ export class DelveTrackerController {
       d.votives
         .map((v, i) =>
           chip(
-            `cat-${VOW_CATEGORY[v.vow]}${v.evolved ? ' dt-evolved' : ''}`,
+            `cat-${VOW_CATEGORY[v.vow]}${v.evolved ? ' dt-evolved' : ''}${v.prismatic ? ' dt-prismatic' : ''}`,
             v.name,
             v.description,
             i,

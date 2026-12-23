@@ -16,6 +16,7 @@
 // last import; every consumer names this path.
 import { isNecromancyUndead } from '../sim/combat/necromancy';
 import { CURSED_ALTAR_NAME } from '../sim/content/delves/descent_extras';
+import { isRestMerchant } from '../sim/content/delves/rest_merchant';
 import { GURGLEGREEN_CAULDRON_ID } from '../sim/content/gourdlight_eve';
 import { HAUNTED_PUMPKIN_TEMPLATE } from '../sim/content/gourdlight_pumpkins';
 import { DUNGEON_LIST, ITEMS, MOBS, QUESTS } from '../sim/data';
@@ -217,6 +218,7 @@ export function entityDisplayName(entity: Entity): string {
           tEntity({ kind: 'mob', id: entity.templateId, field: 'name' }),
         );
   }
+  if (isRestMerchant(entity)) return t('hudChrome.descentPeaks.merchantName');
   if (entity.kind === 'npc') return tEntity({ kind: 'npc', id: entity.templateId, field: 'name' });
   if (entity.kind === 'object') {
     // ANY placed feast, of any tier (masterwrought Phase 11k): the shared

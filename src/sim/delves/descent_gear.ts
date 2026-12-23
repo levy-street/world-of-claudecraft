@@ -28,9 +28,9 @@ import { descentProcRoll } from './votive_effects';
 export const DESCENT_GEAR = {
   chance: 0.05,
   eliteChance: 0.15,
-  chancePerLuck: 0.005,
+  chancePerLuck: 0.0025,
   rareChance: 0.25,
-  rarePerLuck: 0.02,
+  rarePerLuck: 0.01,
   rareCap: 0.6,
   /** Source-level bands tried in turn until one has gear. */
   bands: [1, 3, 5],

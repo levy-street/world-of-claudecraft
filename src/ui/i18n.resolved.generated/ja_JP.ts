@@ -2461,7 +2461,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_charmed_wax": {
           "name": "黄金の心",
-          "desc": "幸運1につき、クリティカルが通常ヒットの2%分の追加ダメージを与える。"
+          "desc": "幸運1につき、クリティカルが通常ヒットの1%分の追加ダメージを与える。"
         },
         "vot_renewing_bulwark": {
           "name": "砕撃の防壁",
@@ -2515,6 +2515,21 @@ export const ja_JP: EnTranslations = {
       "bossFalls": "{name}、倒れる",
       "bossHit": "最大ダメージ",
       "giftSub": "贈り物。カードをめくって受け取ろう。",
+      "merchantName": "怪しい男",
+      "merchantRole": "何でも買います",
+      "prismatic": "プリズム",
+      "prismaticName": "プリズムの{name}",
+      "prismaticWorth": "{count}枚分として数える",
+      "bet": "ダブル・オア・ナッシング",
+      "betArm": "コインを投げる",
+      "betStake": "表：{tier}ランクのカード。裏：提示はすべて消える。",
+      "betStakePrismatic": "表：このカードがプリズムになる。裏：提示はすべて消える。",
+      "betAria": "{name}でダブル・オア・ナッシング。{stake}",
+      "betStreak": "連勝：{count}。受け取るか、もう一度賭けるか。",
+      "betNothing": "何もなし",
+      "betLost": "{name}を賭けて負けた。提示は燃え尽きた。",
+      "betWon": "{from}を賭けて{to}を勝ち取った。",
+      "betWonPrismatic": "勝利：{name}がプリズムになった。",
       "epithet": {
         "e0": "赦されざる者",
         "e1": "墓を築く者",
@@ -15006,6 +15021,8 @@ export const ja_JP: EnTranslations = {
       "votiveNotOnOffer": "その契約は選択肢にない。",
       "noRekindle": "この降下ではもう灯し直せない。",
       "giftOnly": "この契約は贈り物です。受け取ることしかできません。",
+      "betRefused": "その契約は賭けられません。",
+      "betHeld": "賭けで得た契約は、受け取るか再び賭けることしかできません。",
       "forgeCold": "次の休息の階層まで、炉はあなたには冷たいままだ。",
       "forgeNeedsFour": "炉には燃やす契約が3つと、複製する契約が1つ必要だ。",
       "forgeRefuses": "炉はその取引に応じられない。",
@@ -15358,7 +15375,7 @@ export const ja_JP: EnTranslations = {
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
-        "critPer3Luck": "{v} critical strike chance (from {n} Luck)",
+        "critPer6Luck": "{v} critical strike chance (from {n} Luck)",
         "crown": "{v} more Luck",
         "cutPerLuck": "You take {v} less damage (from {n} Luck)",
         "depthBurnPct": "Your hits burn for another {v} of the hit over 4 sec ({n} floors cleared)",
@@ -15441,7 +15458,7 @@ export const ja_JP: EnTranslations = {
         "restLuck": "Resting at a shrine gives {v} Luck",
         "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
-        "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
+        "snakeEyes": "At 20 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
@@ -16014,7 +16031,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Pact offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 8."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -16070,7 +16087,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_charmed_wax": {
           "name": "Charmed Wax",
-          "desc": "Gain 1 Luck, and 1% critical strike chance for every 3 Luck you have."
+          "desc": "Gain 1 Luck, and 1% critical strike chance for every 6 Luck you have."
         },
         "vot_second_glance": {
           "name": "Second Glance",
@@ -16082,11 +16099,11 @@ export const ja_JP: EnTranslations = {
         },
         "vot_fortunes_favor": {
           "name": "Fortune's Favor",
-          "desc": "Deal 1% more damage for every point of Luck you have."
+          "desc": "Deal 0.5% more damage for every point of Luck you have."
         },
         "vot_charmed_hide": {
           "name": "Charmed Hide",
-          "desc": "Take 0.5% less damage for every point of Luck you have, up to 20%."
+          "desc": "Take 0.25% less damage for every point of Luck you have, up to 20%."
         },
         "vot_wishing_well": {
           "name": "Wishing Well",
@@ -16094,7 +16111,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
+          "desc": "Gain 1 Luck. While you have 20 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
@@ -16110,11 +16127,11 @@ export const ja_JP: EnTranslations = {
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
-          "desc": "Clearing a floor restores 2% of your maximum health and mana for every point of Luck you have."
+          "desc": "Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have."
         },
         "vot_fortunes_crown": {
           "name": "Fortune's Crown",
-          "desc": "Your Luck counts double, up to the cap of 20. Each more copy adds another multiple."
+          "desc": "Your Luck counts double, up to the cap of 40. Each more copy adds another multiple."
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
@@ -16186,7 +16203,7 @@ export const ja_JP: EnTranslations = {
         },
         "vot_fortune_runner": {
           "name": "Fortune Runner",
-          "desc": "Gain 1% movement speed for every 2 Luck you have, up to 15%."
+          "desc": "Gain 1% movement speed for every 4 Luck you have, up to 15%."
         },
         "vot_rabbits_foot": {
           "name": "Rabbit's Foot",

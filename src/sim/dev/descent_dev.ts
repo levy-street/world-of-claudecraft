@@ -5,7 +5,7 @@
 // number. Needs an Endless floor first.
 
 import { DELVE_VOTIVES } from '../content/delves/votives';
-import { grantPact } from '../delves/descent';
+import { grantPact, queueVotiveOffer } from '../delves/descent';
 import { recordNemesis } from '../delves/descent_journal';
 import { canBeNemesis } from '../delves/nemesis';
 import { DELVE_DEEPEST_MAX } from '../delves/runs';
@@ -62,11 +62,25 @@ function handleDescentBestDev(ctx: SimContext, raw: string, pid: number): boolea
 
 // [dev] /dev pact <id> [copies]: take a Pact at once, as if picked (three copies of one
 // with an evolution evolve it; the vot_ prefix is optional).
+// [dev] /dev prismatic: every card of the offer on screen is Prismatic (deals one if none).
 // [dev] /dev runaway: a Runaway breaks cover on this floor now.
 // [dev] /dev nemesis <mob id>: that enemy is your Nemesis (again: one more kill for it).
 function handleDescentPeaksDev(ctx: SimContext, raw: string, pid: number): boolean {
   const say = (text: string): void => ctx.emit({ type: 'log', text: `[dev] ${text}`, pid });
   const run = ctx.delveRunForPlayer(pid);
+  if (/^\/dev\s+prismatic\s*$/i.test(raw)) {
+    const b = run?.boons[pid];
+    if (!run || !b) {
+      say('Usage: /dev prismatic, while in a descent.');
+      return true;
+    }
+    if (b.offers.length === 0) queueVotiveOffer(ctx, run, pid, run.floorIndex);
+    const offer = b.offers[0];
+    // A new serial turns the cards face down again.
+    b.draws += 1;
+    if (offer) b.offers[0] = { ...offer, prismatic: [...offer.choices], serial: b.draws };
+    return true;
+  }
   if (/^\/dev\s+runaway\s*$/i.test(raw)) {
     if (run?.mode !== 'descent') {
       say('Usage: /dev runaway, while in a descent.');

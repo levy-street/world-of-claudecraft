@@ -139,10 +139,12 @@ export const DESCENT_TUNING = {
    * scaled like the rest of the floor, whose Votive offer holds 2 S cards. */
   bossEvery: 5,
   /** After every this many floors of depth comes a rest floor (not counted as
-   * depth): the Wayside Shrine, Quartermaster Vaelen (sells and repairs), and a
-   * Candle for everyone. */
+   * depth): the Wayside Shrine and a Candle for everyone. */
   restEvery: 10,
+  /** The NPC row the rest floor merchant borrows (rest_merchant.ts), and his distance
+   * from the Pact Forge. */
   restVendorId: 'npc_rift_watch_quartermaster',
+  restVendorYards: 2,
   /** Rekindles (offer rerolls) per run once the Kindling rung is unlocked. */
   rerollsWhenUnlocked: 1,
   /** Votives a player may ban per run: a ban takes the card out of every later

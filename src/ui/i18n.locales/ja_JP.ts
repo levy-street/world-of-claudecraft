@@ -8051,6 +8051,24 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.delve.forgeNeedsFour': '炉には燃やす契約が3つと、複製する契約が1つ必要だ。',
   'sim.delve.forgeRefuses': '炉はその取引に応じられない。',
   'hudChrome.descentPeaks.giftSub': '贈り物。カードをめくって受け取ろう。',
+  'hudChrome.descentPeaks.merchantName': '怪しい男',
+  'hudChrome.descentPeaks.merchantRole': '何でも買います',
+  'hudChrome.descentPeaks.prismatic': 'プリズム',
+  'hudChrome.descentPeaks.prismaticName': 'プリズムの{name}',
+  'hudChrome.descentPeaks.prismaticWorth': '{count}枚分として数える',
+  'hudChrome.descentPeaks.bet': 'ダブル・オア・ナッシング',
+  'hudChrome.descentPeaks.betArm': 'コインを投げる',
+  'hudChrome.descentPeaks.betStake': '表：{tier}ランクのカード。裏：提示はすべて消える。',
+  'hudChrome.descentPeaks.betStakePrismatic':
+    '表：このカードがプリズムになる。裏：提示はすべて消える。',
+  'hudChrome.descentPeaks.betAria': '{name}でダブル・オア・ナッシング。{stake}',
+  'hudChrome.descentPeaks.betStreak': '連勝：{count}。受け取るか、もう一度賭けるか。',
+  'hudChrome.descentPeaks.betNothing': '何もなし',
+  'hudChrome.descentPeaks.betLost': '{name}を賭けて負けた。提示は燃え尽きた。',
+  'hudChrome.descentPeaks.betWon': '{from}を賭けて{to}を勝ち取った。',
+  'hudChrome.descentPeaks.betWonPrismatic': '勝利：{name}がプリズムになった。',
+  'sim.delve.betRefused': 'その契約は賭けられません。',
+  'sim.delve.betHeld': '賭けで得た契約は、受け取るか再び賭けることしかできません。',
   'sim.delve.giftOnly': 'この契約は贈り物です。受け取ることしかできません。',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.name': '嵐の目',
   'hudChrome.descentPeaks.evolution.vot_wickstorm.desc':
@@ -8071,7 +8089,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '契約の提示のうち1枚は必ず所持中の契約になり、進化に近いものが優先される。',
   'hudChrome.descentPeaks.evolution.vot_charmed_wax.name': '黄金の心',
   'hudChrome.descentPeaks.evolution.vot_charmed_wax.desc':
-    '幸運1につき、クリティカルが通常ヒットの2%分の追加ダメージを与える。',
+    '幸運1につき、クリティカルが通常ヒットの1%分の追加ダメージを与える。',
   'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.name': '砕撃の防壁',
   'hudChrome.descentPeaks.evolution.vot_renewing_bulwark.desc':
     '戦闘中に盾が戻るたび、8ヤード以内のすべての敵に盾の値の2倍のダメージを与える。',

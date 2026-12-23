@@ -17,6 +17,7 @@ export type MomentWorld = Pick<IWorld, 'entities' | 'playerId'> & Partial<Pick<I
 const EVOLVE_MS = 3600;
 const BOSS_MS = 2400;
 const PACE_MS = 3200;
+const BET_LOST_MS = 1900;
 /** How long a boss's offer waits behind its fall. */
 const BOSS_HOLD_MS = 1500;
 
@@ -73,6 +74,19 @@ export class DescentMoments {
     line.textContent = text;
     (document.getElementById('ui') ?? document.body).append(line);
     setTimeout(() => line.remove(), PACE_MS);
+  }
+
+  /** A bet lost on Double or Nothing: what burned. */
+  betLost(pactName: string): void {
+    sfx.betLost();
+    show(
+      'dm-bet',
+      `<div class="dm-kicker">${esc(t('hudChrome.descentPeaks.bet'))}</div>` +
+        `<div class="dm-name">${esc(t('hudChrome.descentPeaks.betNothing'))}</div>` +
+        `<div class="dm-desc">${esc(t('hudChrome.descentPeaks.betLost', { name: pactName }))}</div>`,
+      BET_LOST_MS,
+      true,
+    );
   }
 
   /** The player's own Pact evolved. It replaces the claim of the copy that did it. */

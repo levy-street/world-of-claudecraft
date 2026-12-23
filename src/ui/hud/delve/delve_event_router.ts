@@ -16,6 +16,7 @@ import { DescentEndScreen, type DescentEndWorld } from './descent_end_screen';
 import { DescentMoments, type MomentWorld } from './descent_moments';
 import { paceLine } from './descent_peaks_view';
 import { descentEventLine, votiveName } from './descent_view';
+import { BET_FLIP_MS, betResultLine } from './pact_bet_view';
 import { type ForgeWorld, PactForgeWindow } from './pact_forge_window';
 import { RivalWatch, type RivalWorld } from './rival_watch';
 import { votiveTally } from './votive_tally';
@@ -194,6 +195,16 @@ export class DelveEventRouter {
           this.moments?.evolve(ev.pactId, votiveName(ev.pactId));
         }
         this.descentLine(ev);
+        return true;
+      case 'descentBet':
+        // Told once the coin lands (votive_picker_controller.ts holds the offer until then).
+        setTimeout(() => {
+          if (ev.won === null) this.moments?.betLost(votiveName(ev.pactId));
+          port.log(
+            betResultLine(ev, votiveName),
+            ev.won === null ? port.tones.loss : port.tones.gain,
+          );
+        }, BET_FLIP_MS);
         return true;
       case 'descentRunaway':
         if (ev.phase !== 'escaped') port.chime();

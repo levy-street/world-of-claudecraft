@@ -36,17 +36,22 @@ export function evolvedName(pactId: string, votives: readonly string[]): string 
   return evolvedPact(pactId, votives) ? evolutionName(pactId) : null;
 }
 
-/** What an offered card says about its evolution: that this copy completes it, or how
- *  far along it would be. Null for a Pact not started, already evolved, or without one. */
-export function evolveSynergyLine(pactId: string, held: readonly string[]): string | null {
+/** What an offered card says about its evolution: that it completes it, or how far along
+ *  it would be (a Prismatic card brings two copies). Null for a Pact already evolved or
+ *  without an evolution, and for the first plain copy of one. */
+export function evolveSynergyLine(
+  pactId: string,
+  held: readonly string[],
+  copies = 1,
+): string | null {
   const left = copiesToEvolve(pactId, held);
-  if (left === 0 || left === PACT_EVOLVE_COPIES) return null;
+  if (left === 0 || (left === PACT_EVOLVE_COPIES && copies === 1)) return null;
   const name = evolutionName(pactId);
-  return left === 1
+  return left <= copies
     ? t(`${K}.evolveNow`, { name, effect: evolutionDescription(pactId) })
     : t(`${K}.evolveProgress`, {
         name,
-        count: num(PACT_EVOLVE_COPIES - left + 1),
+        count: num(PACT_EVOLVE_COPIES - left + copies),
         total: num(PACT_EVOLVE_COPIES),
       });
 }

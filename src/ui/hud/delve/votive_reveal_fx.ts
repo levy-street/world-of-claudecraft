@@ -11,6 +11,8 @@ export function votiveRevealFx(): VotiveRevealFx {
     charge: (tier, ms) => sfx.votiveCharge(tier, ms),
     step: (tier) => sfx.votiveStep(tier),
     reveal: (tier) => sfx.votiveReveal(tier),
+    prismatic: () => sfx.prismaticReveal(),
+    flip: (ms) => sfx.coinFlip(ms),
     claim: (tier) => sfx.votiveClaim(tier),
   };
 }

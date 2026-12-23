@@ -10570,7 +10570,9 @@ export type SimEvent = { pid?: number } & (
       peril?: string;
     }
   | { type: 'delveVotiveOffer'; floorIndex: number; tier: DelveVotiveTier }
-  | { type: 'delveVotiveChosen'; votiveId: string; playerId: number }
+  | { type: 'delveVotiveChosen'; votiveId: string; playerId: number; prismatic?: true }
+  /** Double or Nothing settled: what was bet, and the card a win turned it into. */
+  | { type: 'descentBet'; pactId: string; won: string | null }
   | { type: 'delveResonance'; vow: DelveVow; playerId: number }
   | { type: 'delveAffixAdded'; affixId: string }
   | { type: 'delveCandleSpent'; candlesLeft: number; playerId: number }
@@ -13900,6 +13902,12 @@ export interface DelveVotiveOffer {
   pieces?: number;
   /** Pact Hoard's gift: one card, face down, to turn and take. No Rekindle, no ban. */
   gift?: boolean;
+  /** Cards of this offer that came up Prismatic: each counts as two copies
+   * (delves/pact_bet.ts). Absent: none. */
+  prismatic?: string[];
+  /** Bets won in a row behind this card (Double or Nothing). It can only be taken or bet
+   * again: no Rekindle, no ban. */
+  bet?: number;
   /** Names this offer apart from another on the same floor, so its cards turn anew. */
   serial?: number;
 }
@@ -13928,6 +13936,8 @@ export interface DelveBoonState {
   runSlot: number;
   delveId: string;
   votives: string[];
+  /** Held Pacts taken Prismatic, so their chips shine; the copies are in `votives`. */
+  prismatic?: string[];
   omen: string | null;
   /** Curses taken at a Cursed Altar, for the rest of the run. */
   curses?: string[];

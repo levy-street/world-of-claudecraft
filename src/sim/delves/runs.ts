@@ -29,6 +29,7 @@ import {
   descentRankTierToken,
   parseDescentRankToken,
 } from '../content/delves/escalation';
+import { REST_MERCHANT_NAME } from '../content/delves/rest_merchant';
 import type { DelveShopGate, DelveShopOffer } from '../data';
 import {
   COMPANION_UPGRADE_COSTS,
@@ -941,9 +942,10 @@ export function spawnDelveModule(ctx: SimContext, run: DelveRun): void {
   if (!quiet && !isDescentRun(run)) spawnDelveInteractables(ctx, run, mod, zBase);
   const isFinale = isDelveFinaleFloor(run);
   if (!isFinale) spawnDelveModuleExit(ctx, run, mod, zBase);
+  else if (run.delveId === 'drowned_litany') initDrownedLitanyBossState(run);
   if (!isFinale && perilAhead(run)) spawnPerilousPassage(ctx, run, mod, zBase);
   if (forgeStands(run)) spawnPactForge(ctx, run, zBase);
-  else if (run.delveId === 'drowned_litany') initDrownedLitanyBossState(run);
+  if (isDescentRun(run) && floor?.kind === 'rest') spawnRestVendor(ctx, run, zBase);
   emitDelveModuleEnter(ctx, run, mod);
   if (run.companion) {
     const companion = ctx.entities.get(run.companion.entityId);
@@ -1399,11 +1401,31 @@ export function openDelveSurfaceExit(ctx: SimContext, run: DelveRun): void {
  * owns what kneeling at it offers). */
 /** The Pact Forge (pact_forge.ts): to one side of the entry, clear floor in every module. */
 function spawnPactForge(ctx: SimContext, run: DelveRun, zBase: number): void {
+  const { x, z } = forgeSpot(run, zBase);
+  createDelveObject(ctx, run, 'pact_forge', ctx.groundPos(x, z));
+}
+
+function forgeSpot(run: DelveRun, zBase: number): { x: number; z: number } {
   const layout = DELVE_MODULE_LAYOUTS[run.modules[run.moduleIndex] as DelveModuleId];
   const entry = layout ? delveLayoutEntry(layout) : { x: 0, z: 8 };
-  const x = run.origin.x + entry.x - 5;
-  const z = run.origin.z + zBase + entry.z + 8;
-  createDelveObject(ctx, run, 'pact_forge', ctx.groundPos(x, z));
+  return { x: run.origin.x + entry.x - 5, z: run.origin.z + zBase + entry.z + 8 };
+}
+
+/** The merchant on every rest floor (rest_merchant.ts: he buys and sells nothing): beside
+ *  the Pact Forge on the aisle side, facing it; on the opening floor, where it would stand,
+ *  facing whoever walks in. */
+function spawnRestVendor(ctx: SimContext, run: DelveRun, zBase: number): void {
+  const def = NPCS[DESCENT_TUNING.restVendorId];
+  if (!def) return;
+  const { x, z } = forgeSpot(run, zBase);
+  const forge = forgeStands(run);
+  const beside = forge ? DESCENT_TUNING.restVendorYards : 0;
+  const npc = createNpc(ctx.nextId++, def, ctx.groundPos(x + beside, z));
+  npc.name = REST_MERCHANT_NAME;
+  npc.facing = forge ? -Math.PI / 2 : Math.PI;
+  npc.prevFacing = npc.facing;
+  ctx.addEntity(npc);
+  run.objectIds.push(npc.id);
 }
 
 function spawnDescentShrine(ctx: SimContext, run: DelveRun, zBase: number, name?: string): void {

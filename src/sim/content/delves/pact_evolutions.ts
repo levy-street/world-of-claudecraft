@@ -69,8 +69,8 @@ export const PACT_EVOLUTIONS: readonly PactEvolutionDef[] = [
   evolution(
     'vot_charmed_wax',
     'Heart of Gold',
-    'Your critical strikes deal an extra 2% of a normal hit for every point of Luck you have.',
-    { critDmgPerLuck: 0.02 },
+    'Your critical strikes deal an extra 1% of a normal hit for every point of Luck you have.',
+    { critDmgPerLuck: 0.01 },
   ),
   evolution(
     'vot_renewing_bulwark',

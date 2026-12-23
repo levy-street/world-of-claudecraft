@@ -211,6 +211,7 @@ import type { EyeGlowSpec } from './eye_glow_core';
 import type { MeshToggleDef } from './gesture_mesh_toggles';
 import type { GlowPulseSet } from './glow_pulse_core';
 import { NPC_PROP_SET_IDS, type NpcLook, type NpcPropSet, npcLookFor } from './npc_looks';
+import { npcLookOf } from './rest_merchant_look';
 import { SANCTUM_BOSS_LOOKS, SANCTUM_BOSS_MOB_KEYS } from './sanctum_boss_looks';
 import { SANCTUM_MOB_KEYS, sanctumCreatureLooks } from './sanctum_creature_looks';
 import { seasonalTrickLooks } from './seasonal_trick_looks';
@@ -8723,8 +8724,9 @@ const npcPortraitSources = new WeakMap<NpcLook, NpcPortraitSource>();
 export function npcPortraitSourceFor(
   templateId: string,
   kind: Entity['kind'],
+  name = '',
 ): NpcPortraitSource | null {
-  const look = npcLookFor(templateId, kind);
+  const look = npcLookOf({ templateId, kind, name });
   if (!look) return null;
   let source = npcPortraitSources.get(look);
   if (!source) {
@@ -8772,7 +8774,7 @@ export function visualKeyFor(e: Entity): string {
   // An NPC wears an authored look on the WOC body of its class and body type
   // (npc_looks.ts), the very def a player of that class draws. One with no
   // authored look (none ships: tests/npc_looks.test.ts) falls back to a stock rig.
-  const look = npcLookFor(e.templateId, e.kind);
+  const look = npcLookOf(e);
   if (look) return npcBodyKey(look);
   if (e.templateId.startsWith('brother_aldric')) return 'npc_aldric';
   return NPC_KEYS[e.templateId] ?? 'npc_villager';

@@ -30,7 +30,7 @@ import { crestIdForEntity } from './unit_portrait';
 export const FACE_PORTRAIT_SKIN = 0;
 
 /** Who a frame holds, as far as its portrait cares. */
-export type PortraitUnit = Pick<Entity, 'templateId' | 'kind'>;
+export type PortraitUnit = Pick<Entity, 'templateId' | 'kind'> & { name?: string };
 
 /** The body an authored look is drawn on and the head it wears there. */
 export interface FacePortraitSource<Head> {
@@ -44,6 +44,7 @@ export interface FacePortraitSource<Head> {
 export type FacePortraitLookup<Head> = (
   templateId: string,
   kind: Entity['kind'],
+  name?: string,
 ) => FacePortraitSource<Head> | null;
 
 /** What the frame draws, in precedence order. Every outcome carries the crest
@@ -64,7 +65,7 @@ export function nonPlayerPortraitSubject<Head>(
   const sourceId = targetPortraitSourceId(unit.templateId, isMobEntity);
   const template = MOBS[unit.templateId] ?? (sourceId ? MOBS[sourceId] : undefined);
   const crestId = crestIdForEntity(unit.kind, template?.family);
-  const face = faceFor(unit.templateId, unit.kind);
+  const face = faceFor(unit.templateId, unit.kind, unit.name);
   if (face) return { kind: 'face', crestId, visualKey: face.visualKey, head: face.head };
   const url = targetPortraitUrl(unit.templateId, isMobEntity);
   return url ? { kind: 'art', crestId, url } : { kind: 'crest', crestId };

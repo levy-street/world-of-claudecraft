@@ -10475,6 +10475,23 @@
   body.mobile-touch #delve-votives .dv-slot > .fa-card {
     flex: 1 1 auto;
   }
+  body.mobile-touch #delve-votives .dv-slot-acts {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  body.mobile-touch #delve-votives .dv-slot-acts > .btn {
+    padding-inline: 4px;
+    font-size: 9.5px;
+    white-space: nowrap;
+  }
+  /* The card buttons reach the unit frame's height: the offer lies over it. What a bet
+     puts at stake takes the header's place, so the cards do not move down. */
+  body.mobile-touch #delve-votives {
+    z-index: 45;
+  }
+  body.mobile-touch #delve-votives .dv-body:has(.dv-stake) .dv-head {
+    display: none;
+  }
   body.mobile-touch #delve-votives .fa-card {
     flex: 0 0 150px;
     scroll-snap-align: center;

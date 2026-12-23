@@ -2461,7 +2461,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_charmed_wax": {
           "name": "Золотое сердце",
-          "desc": "За каждую единицу удачи ваши критические удары наносят ещё 2% урона обычного удара."
+          "desc": "За каждую единицу удачи ваши критические удары наносят ещё 1% урона обычного удара."
         },
         "vot_renewing_bulwark": {
           "name": "Сокрушающий оплот",
@@ -2515,6 +2515,21 @@ export const ru_RU: EnTranslations = {
       "bossFalls": "Повержен: {name}",
       "bossHit": "Ваш сильнейший удар",
       "giftSub": "Подарок. Переверните карту и заберите её.",
+      "merchantName": "Подозрительный тип",
+      "merchantRole": "Скупает всё",
+      "prismatic": "Радужный",
+      "prismaticName": "Радужный: {name}",
+      "prismaticWorth": "Считается за {count} копии",
+      "bet": "Всё или ничего",
+      "betArm": "Бросить монету",
+      "betStake": "Орёл: карта ранга {tier}. Решка: всё предложение пропадает.",
+      "betStakePrismatic": "Орёл: карта станет радужной. Решка: всё предложение пропадает.",
+      "betAria": "Всё или ничего на {name}. {stake}",
+      "betStreak": "Побед подряд: {count}. Возьмите карту или рискните ещё раз.",
+      "betNothing": "Ничего",
+      "betLost": "Вы поставили {name} и проиграли. Предложение сгорает.",
+      "betWon": "Вы поставили {from} и выиграли {to}.",
+      "betWonPrismatic": "Победа: {name} становится радужным.",
       "epithet": {
         "e0": "Непрощённый",
         "e1": "Могильщик",
@@ -15006,6 +15021,8 @@ export const ru_RU: EnTranslations = {
       "votiveNotOnOffer": "Эта сделка сейчас не предлагается.",
       "noRekindle": "На этом спуске вы больше не можете разжечь выбор вновь.",
       "giftOnly": "Этот договор подарен: его можно только принять.",
+      "betRefused": "Этот пакт нельзя поставить.",
+      "betHeld": "Выигранный пакт можно только взять или поставить снова.",
       "forgeCold": "До следующего этажа отдыха горн для вас остыл.",
       "forgeNeedsFour": "Горну нужны три договора для сожжения и ещё один для копии.",
       "forgeRefuses": "Горн не может исполнить эту сделку.",
@@ -15358,7 +15375,7 @@ export const ru_RU: EnTranslations = {
         "costCut": "Your abilities cost {v} less",
         "critBurnPct": "Critical hits burn for {v} of the hit over 4 sec",
         "critCdrSec": "Critical hits take {v} sec off your cooldowns (once a second)",
-        "critPer3Luck": "{v} critical strike chance (from {n} Luck)",
+        "critPer6Luck": "{v} critical strike chance (from {n} Luck)",
         "crown": "{v} more Luck",
         "cutPerLuck": "You take {v} less damage (from {n} Luck)",
         "depthBurnPct": "Your hits burn for another {v} of the hit over 4 sec ({n} floors cleared)",
@@ -15441,7 +15458,7 @@ export const ru_RU: EnTranslations = {
         "restLuck": "Resting at a shrine gives {v} Luck",
         "restOffer": "Resting at a shrine gives {v} B tier Pact offers",
         "slowCut": "Slows and roots on you last {v} less",
-        "snakeEyes": "At 10 Luck or more, offers show {v} more cards",
+        "snakeEyes": "At 20 Luck or more, offers show {v} more cards",
         "speedPerLuck": "{v} movement speed (from {n} Luck)",
         "stillPct": "{v} more damage after standing still for 2 sec",
         "stride": "{v} movement speed",
@@ -16014,7 +16031,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_fortunes_wick": {
           "name": "Dual Fortune",
-          "desc": "Every later Pact offer shows one more card, up to 6."
+          "desc": "Every later Pact offer shows one more card, up to 8."
         },
         "vot_overflow": {
           "name": "Overflow",
@@ -16070,7 +16087,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_charmed_wax": {
           "name": "Charmed Wax",
-          "desc": "Gain 1 Luck, and 1% critical strike chance for every 3 Luck you have."
+          "desc": "Gain 1 Luck, and 1% critical strike chance for every 6 Luck you have."
         },
         "vot_second_glance": {
           "name": "Second Glance",
@@ -16082,11 +16099,11 @@ export const ru_RU: EnTranslations = {
         },
         "vot_fortunes_favor": {
           "name": "Fortune's Favor",
-          "desc": "Deal 1% more damage for every point of Luck you have."
+          "desc": "Deal 0.5% more damage for every point of Luck you have."
         },
         "vot_charmed_hide": {
           "name": "Charmed Hide",
-          "desc": "Take 0.5% less damage for every point of Luck you have, up to 20%."
+          "desc": "Take 0.25% less damage for every point of Luck you have, up to 20%."
         },
         "vot_wishing_well": {
           "name": "Wishing Well",
@@ -16094,7 +16111,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_snake_eyes": {
           "name": "Snake Eyes",
-          "desc": "Gain 1 Luck. While you have 10 Luck or more, Pact offers show one more card."
+          "desc": "Gain 1 Luck. While you have 20 Luck or more, Pact offers show one more card."
         },
         "vot_jackpot": {
           "name": "Jackpot",
@@ -16110,11 +16127,11 @@ export const ru_RU: EnTranslations = {
         },
         "vot_ladys_grace": {
           "name": "Eerie Grace",
-          "desc": "Clearing a floor restores 2% of your maximum health and mana for every point of Luck you have."
+          "desc": "Clearing a floor restores 1% of your maximum health and mana for every point of Luck you have."
         },
         "vot_fortunes_crown": {
           "name": "Fortune's Crown",
-          "desc": "Your Luck counts double, up to the cap of 20. Each more copy adds another multiple."
+          "desc": "Your Luck counts double, up to the cap of 40. Each more copy adds another multiple."
         },
         "vot_wheel_of_fate": {
           "name": "Wheel of Fate",
@@ -16186,7 +16203,7 @@ export const ru_RU: EnTranslations = {
         },
         "vot_fortune_runner": {
           "name": "Fortune Runner",
-          "desc": "Gain 1% movement speed for every 2 Luck you have, up to 15%."
+          "desc": "Gain 1% movement speed for every 4 Luck you have, up to 15%."
         },
         "vot_rabbits_foot": {
           "name": "Rabbit's Foot",
