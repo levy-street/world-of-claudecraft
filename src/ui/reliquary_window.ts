@@ -34,6 +34,7 @@ import { deedName } from './deed_i18n';
 import { markDialogRoot } from './dialog_root';
 import { esc } from './esc';
 import { captureFocusKey, focusedWithin, restoreFirstEnabled } from './focus_restore';
+import { pactShelfCount, pactShelfDigest, pactShelfHtml } from './hud/delve/pact_shelf_view';
 import {
   formatDateTime,
   formatList,
@@ -114,6 +115,12 @@ const NAV_LABEL_KEYS: Record<ReliquaryNavId, TranslationKey> = {
   conquerors: 'hudChrome.reliquary.navConquerors',
   professions: 'hudChrome.reliquary.navProfessions',
   horizons: 'hudChrome.reliquary.navHorizons',
+  descent: 'hudChrome.reliquary.navDescent',
+};
+
+/** A tab whose count is not relics says what it counts. */
+const NAV_COUNT_ARIA_KEYS: Partial<Record<ReliquaryNavId, TranslationKey>> = {
+  descent: 'hudChrome.reliquary.navDescentAria',
 };
 
 // The SR-only description the relic grid points at, plus the literal key list
@@ -216,6 +223,8 @@ export class ReliquaryWindow {
   // Forces a byte-different write when two keystrokes narrow to the SAME count,
   // so the region still re-reads (the shared DOM-free deterministic marker).
   private readonly liveReannounce = new ReannounceMarker();
+  /** Cards the Descent tab painted last, for the search announcement. */
+  private pactsShown = 0;
   // The open render must stay silent by DESIGN, not by the accident of the
   // root still being display:none when it writes (see announceResults).
   private suppressAnnounceOnce = false;
@@ -723,7 +732,11 @@ export class ReliquaryWindow {
     // strips answer for the painted surface there (defense in depth: no
     // current caller reaches Overview with a page selected).
     const narrowed =
-      model.nav !== 'overview' && model.pageDetail ? model.pageDetail.filtered : model.filtered;
+      model.nav === 'descent'
+        ? this.search.trim() !== ''
+        : model.nav !== 'overview' && model.pageDetail
+          ? model.pageDetail.filtered
+          : model.filtered;
     if (this.suppressAnnounceOnce) {
       this.suppressAnnounceOnce = false;
       this.lastAnnounced = narrowed
@@ -773,6 +786,7 @@ export class ReliquaryWindow {
    *  its strips even if a pageId lingers unpainted in state (same defense as
    *  the narrowed gate above). */
   private announceCount(model: ReliquaryViewModel): number {
+    if (model.nav === 'descent') return this.pactsShown;
     if (model.nav === 'overview') return model.recent.length + model.nearly.length;
     return model.pageDetail ? model.pageDetail.cells.length : model.shelfPages.length;
   }
@@ -926,7 +940,7 @@ export class ReliquaryWindow {
     })}|r${this.rarityGen}|t${this.deps.trackerShown() ? 1 : 0}|a${accountLedgerDigest(
       world.reliquaryAccountFinds,
       world.accountDeeds,
-    )}`;
+    )}|d${pactShelfDigest(world.descentJournal)}`;
   }
 
   /**
@@ -993,7 +1007,12 @@ export class ReliquaryWindow {
 
   private railHtml(model: ReliquaryViewModel): string {
     const rows = model.shelves
-      .map((s) => {
+      .map((shelf) => {
+        // The Descent tab counts Pacts found; no total above the rail includes them.
+        const s =
+          shelf.id === 'descent'
+            ? { id: shelf.id, ...pactShelfCount(this.deps.world().descentJournal) }
+            : shelf;
         const label = t(NAV_LABEL_KEYS[s.id]);
         const on = this.nav === s.id;
         const count =
@@ -1008,7 +1027,7 @@ export class ReliquaryWindow {
         const aria =
           s.id === 'overview'
             ? label
-            : t('hudChrome.reliquary.navCountAria', {
+            : t(NAV_COUNT_ARIA_KEYS[s.id] ?? 'hudChrome.reliquary.navCountAria', {
                 shelf: label,
                 owned: this.fmt(s.owned),
                 total: this.fmt(s.total),
@@ -1024,6 +1043,13 @@ export class ReliquaryWindow {
 
   private contentHtml(model: ReliquaryViewModel, flash: ReadonlySet<string>): string {
     if (model.nav === 'overview') return this.overviewHtml(model);
+    if (model.nav === 'descent') {
+      const tag = languageTag(getLanguage());
+      const needle = this.search.trim().toLocaleLowerCase(tag);
+      const shelf = pactShelfHtml(this.deps.world().descentJournal, needle, tag);
+      this.pactsShown = shelf.shown;
+      return shelf.html;
+    }
     if (model.pageDetail) {
       // The illuminated gate keeps the one-shot ARMED when the event frame
       // outruns the snapshot (online, the model can still read incomplete on

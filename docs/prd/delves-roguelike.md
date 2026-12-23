@@ -167,6 +167,9 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
 - **Endless pays the leveling only**: below level 20 an Endless floor gives half the usual XP,
   level-matched gear, starter bags and copper; at 20 it gives nothing. A run entered below 20
   stays off the Endless board.
+- **The Reliquary's Descent tab** (`ui/hud/delve/pact_shelf_view.ts`): the Pacts and combos
+  this character has found, spelled out. For information only: the Reliquary's count, its
+  percentage and the Curator ranks never read it.
 - **Luck** runs to 40, and each point is worth half of what it was worth under the old cap
   of 20: card odds, gear odds and every Pact that reads Luck.
 - **The rest floor merchant** (`content/delves/rest_merchant.ts`): the Suspicious Man buys and

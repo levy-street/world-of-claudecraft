@@ -2602,7 +2602,11 @@ export const ko_KR: EnTranslations = {
       "unknown": "아직 발견하지 못함",
       "comboHint": "알맞은 두 계약을 함께 지니면 발동합니다.",
       "stats": "선택: {taken}. 완료: {clears}. 가장 깊은 층: {depth}.",
-      "pair": "{first} + {second}"
+      "pair": "{first} + {second}",
+      "combosTitle": "조합",
+      "shelfNote": "이 캐릭터가 하강에서 얻은 모든 서약입니다. 성물고 달성률에는 포함되지 않습니다.",
+      "none": "아직 서약이 없습니다. 탐굴 입구의 브라더 할벤에게 말을 걸어 하강을 시작하세요.",
+      "noMatch": "검색과 일치하는 서약이 없습니다."
     },
     "descentRivals": {
       "passed": "{name} 님을 넘어섰습니다!",
@@ -7704,6 +7708,8 @@ export const ko_KR: EnTranslations = {
       "navConquerors": "정복자",
       "navProfessions": "전문 기술",
       "navHorizons": "지평",
+      "navDescent": "하강",
+      "navDescentAria": "{shelf}: 서약 {total}개 중 {owned}개 발견",
       "navCountAria": "{shelf}: 성물 {owned}/{total} 채움",
       "shelfEmpty": "이 선반에는 아직 페이지가 없습니다.",
       "pageComplete": "조명됨",
@@ -31931,7 +31937,7 @@ export const ko_KR: EnTranslations = {
       "drowned_litany": {
         "name": "익사한 연도",
         "enterText": "그대는 늪지의 끝자락에서 익사한 신전으로 내려간다.",
-        "leaveText": "그대는 늪지의 끝자락으로 올라가 할벤 수사에게 돌아간다."
+        "leaveText": "그대는 늪지의 끝자락으로 올라가 브라더 할벤에게 돌아간다."
       }
     },
     "letters": {

@@ -2602,7 +2602,11 @@ export const en_XA: EnTranslations = {
       "unknown": "[Ñóţ ƒóúñð ýéţ]",
       "comboHint": "[Ĥóļð ţĥé ŕíĝĥţ ţŵó Þáçţš ţóĝéţĥéŕ ţó ŵáķé íţ.]",
       "stats": "[Ţáķéñ: {taken}. Çļéáŕš: {clears}. Ðééþéšţ ƒļóóŕ: {depth}.]",
-      "pair": "[{first} + {second}]"
+      "pair": "[{first} + {second}]",
+      "combosTitle": "[Çóɱƀóš]",
+      "shelfNote": "[Éʋéŕý Þáçţ ţĥíš çĥáŕáçţéŕ ĥáš ţáķéñ íñ á ðéšçéñţ. Ţĥéý ðó ñóţ çóúñţ ţóŵáŕð ţĥé Ŕéļíɋúáŕý.]",
+      "none": "[Ñó Þáçţ ýéţ. Šþéáķ ŵíţĥ Ɓŕóţĥéŕ Ĥáļʋéñ áţ á ðéļʋé éñţŕáñçé áñð ƀéĝíñ á ðéšçéñţ.]",
+      "noMatch": "[Ñó Þáçţ ƒóúñð ɱáţçĥéš ýóúŕ šéáŕçĥ.]"
     },
     "descentRivals": {
       "passed": "[Ýóú þáššéð {name}!]",
@@ -7704,6 +7708,8 @@ export const en_XA: EnTranslations = {
       "navConquerors": "[Çóñɋúéŕóŕš]",
       "navProfessions": "[Þŕóƒéššíóñš]",
       "navHorizons": "[Ĥóŕížóñš]",
+      "navDescent": "[Ðéšçéñţ]",
+      "navDescentAria": "[{shelf}: {owned} óƒ {total} Þáçţš ƒóúñð]",
       "navCountAria": "[{shelf}: {owned} óƒ {total} ŕéļíçš ƒíļļéð]",
       "shelfEmpty": "[Ñó þáĝéš óñ ţĥíš šĥéļƒ ýéţ.]",
       "pageComplete": "[Íļļúɱíñáţéð]",

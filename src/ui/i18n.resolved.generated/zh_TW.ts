@@ -2602,7 +2602,11 @@ export const zh_TW: EnTranslations = {
       "unknown": "尚未發現",
       "comboHint": "同時持有正確的兩份契約即可覺醒。",
       "stats": "締結次數：{taken}。通關：{clears}。最深層數：{depth}。",
-      "pair": "{first} + {second}"
+      "pair": "{first} + {second}",
+      "combosTitle": "組合",
+      "shelfNote": "該角色在下探中取得的每一份契約。它們不計入聖物庫的進度。",
+      "none": "尚無契約。到地下堡入口與哈爾文修士交談，開始一次下探。",
+      "noMatch": "沒有已發現的契約符合搜尋。"
     },
     "descentRivals": {
       "passed": "你超越了{name}！",
@@ -7704,6 +7708,8 @@ export const zh_TW: EnTranslations = {
       "navConquerors": "征服者",
       "navProfessions": "專業",
       "navHorizons": "遠景",
+      "navDescent": "下探",
+      "navDescentAria": "{shelf}：已發現{owned}/{total}份契約",
       "navCountAria": "{shelf}：已填入 {owned}/{total} 件聖物",
       "shelfEmpty": "此書架尚無頁面。",
       "pageComplete": "已點亮",

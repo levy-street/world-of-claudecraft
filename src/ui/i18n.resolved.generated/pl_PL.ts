@@ -2602,7 +2602,11 @@ export const pl_PL: EnTranslations = {
       "unknown": "Not found yet",
       "comboHint": "Hold the right two Pacts together to wake it.",
       "stats": "Taken: {taken}. Clears: {clears}. Deepest floor: {depth}.",
-      "pair": "{first} + {second}"
+      "pair": "{first} + {second}",
+      "combosTitle": "Combos",
+      "shelfNote": "Every Pact this character has taken in a descent. They do not count toward the Reliquary.",
+      "none": "No Pact yet. Speak with Brother Halven at a delve entrance and begin a descent.",
+      "noMatch": "No Pact found matches your search."
     },
     "descentRivals": {
       "passed": "You passed {name}!",
@@ -7704,6 +7708,8 @@ export const pl_PL: EnTranslations = {
       "navConquerors": "Zdobywcy",
       "navProfessions": "Zawody",
       "navHorizons": "Horyzonty",
+      "navDescent": "Descent",
+      "navDescentAria": "{shelf}: {owned} of {total} Pacts found",
       "navCountAria": "{shelf}: wypełniono {owned} z {total} relikwii",
       "shelfEmpty": "Na tej półce nie ma jeszcze żadnych kart.",
       "pageComplete": "Iluminowana",

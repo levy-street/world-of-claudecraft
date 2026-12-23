@@ -12770,6 +12770,79 @@
     overflow-y: auto;
     padding-right: 2px;
   }
+  /* The Descent tab (hud/delve/pact_shelf_view.ts): the found Pacts, for information. */
+  .pact-shelf-intro {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+  .pact-shelf-intro b {
+    color: var(--gold);
+  }
+  .pact-shelf-group h4 {
+    margin: 10px 0 6px;
+    font-family: var(--title-font);
+    font-size: 15px;
+    color: var(--gold);
+  }
+  .pact-shelf-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pact-shelf-card {
+    --pact: var(--color-quality-poor);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--pact);
+    border-radius: 6px;
+    background: var(--panel-bg-strong);
+    box-shadow: inset 0 0 18px color-mix(in srgb, var(--pact) 14%, transparent);
+  }
+  .pact-tier-c {
+    --pact: var(--color-quality-uncommon);
+  }
+  .pact-tier-b {
+    --pact: var(--color-quality-rare);
+  }
+  .pact-tier-a {
+    --pact: var(--color-quality-epic);
+  }
+  .pact-tier-s {
+    --pact: var(--color-quality-legendary);
+  }
+  .pact-shelf-combo {
+    --pact: var(--gold-dim);
+  }
+  .pact-shelf-head b {
+    font-family: var(--title-font);
+    font-size: 14px;
+    color: var(--color-glint);
+  }
+  .pact-shelf-desc {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--color-text-light);
+  }
+  .pact-shelf-evolution {
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--color-quality-legendary);
+  }
+  .pact-shelf-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 8px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
   .reliquary-overview {
     display: flex;
     flex-direction: column;

@@ -8203,6 +8203,14 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.pactCodex.progress': '발견한 계약: {count}/{total}',
   'hudChrome.pactCodex.combos': '발견한 조합: {count}/{total}',
   'hudChrome.pactCodex.unknown': '아직 발견하지 못함',
+  'hudChrome.reliquary.navDescent': '하강',
+  'hudChrome.reliquary.navDescentAria': '{shelf}: 서약 {total}개 중 {owned}개 발견',
+  'hudChrome.pactCodex.combosTitle': '조합',
+  'hudChrome.pactCodex.shelfNote':
+    '이 캐릭터가 하강에서 얻은 모든 서약입니다. 성물고 달성률에는 포함되지 않습니다.',
+  'hudChrome.pactCodex.none':
+    '아직 서약이 없습니다. 탐굴 입구의 브라더 할벤에게 말을 걸어 하강을 시작하세요.',
+  'hudChrome.pactCodex.noMatch': '검색과 일치하는 서약이 없습니다.',
   'hudChrome.pactCodex.comboHint': '알맞은 두 계약을 함께 지니면 발동합니다.',
   'hudChrome.pactCodex.stats': '선택: {taken}. 완료: {clears}. 가장 깊은 층: {depth}.',
   'hudChrome.pactCodex.pair': '{first} + {second}',
@@ -12834,7 +12842,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.delves.drowned_litany.name': '익사한 연도',
   'entities.delves.drowned_litany.enterText': '그대는 늪지의 끝자락에서 익사한 신전으로 내려간다.',
   'entities.delves.drowned_litany.leaveText':
-    '그대는 늪지의 끝자락으로 올라가 할벤 수사에게 돌아간다.',
+    '그대는 늪지의 끝자락으로 올라가 브라더 할벤에게 돌아간다.',
   'hudChrome.dailyRewards.endsIn': '{time} 후 종료',
   'hudChrome.dailyRewards.remainingHoursMinutes': '{hours}시간 {minutes}분',
   'hudChrome.dailyRewards.remainingDaysHours': '{days}일 {hours}시간',

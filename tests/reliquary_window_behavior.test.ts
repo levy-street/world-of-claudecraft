@@ -2398,7 +2398,7 @@ describe('ReliquaryWindow: the Overview shelf cards', () => {
       [...rig.el.querySelectorAll<HTMLElement>('.reliquary-rail [data-nav]')].map(
         (node) => node.dataset.nav,
       ),
-    ).toEqual(['overview', 'conquerors', 'professions', 'horizons']);
+    ).toEqual(['overview', 'conquerors', 'professions', 'horizons', 'descent']);
   });
 
   it('opens that shelf on a click', () => {

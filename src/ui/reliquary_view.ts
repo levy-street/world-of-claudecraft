@@ -42,7 +42,15 @@ import type { ReliquaryRarity } from '../world_api';
 import type { TranslationKey } from './i18n';
 
 /** Top-level nav: virtual Overview plus the three catalog shelves. */
-export const RELIQUARY_NAV = ['overview', 'conquerors', 'professions', 'horizons'] as const;
+// 'descent' is no catalog shelf: the found Pacts, for information only, outside every total
+// (hud/delve/pact_shelf_view.ts).
+export const RELIQUARY_NAV = [
+  'overview',
+  'conquerors',
+  'professions',
+  'horizons',
+  'descent',
+] as const;
 export type ReliquaryNavId = (typeof RELIQUARY_NAV)[number];
 
 /**
@@ -835,7 +843,7 @@ export function buildReliquaryView(input: ReliquaryViewInput): ReliquaryViewMode
   }
 
   const shelves: ReliquaryNavModel[] = RELIQUARY_NAV.map((id) => {
-    if (id === 'overview') return { id, owned: 0, total: 0 };
+    if (id === 'overview' || id === 'descent') return { id, owned: 0, total: 0 };
     const t = shelfTotals.get(id) ?? { owned: 0, total: 0 };
     return { id, owned: t.owned, total: t.total };
   });
@@ -858,7 +866,7 @@ export function buildReliquaryView(input: ReliquaryViewInput): ReliquaryViewMode
   // open page must still resolve its header and grid while a search that
   // excludes its name is active.
   const allShelfPages: ReliquaryShelfPageModel[] = [];
-  if (input.nav !== 'overview') {
+  if (input.nav !== 'overview' && input.nav !== 'descent') {
     for (const page of input.pages) {
       if (!pageIsShelf(page, input.nav)) continue;
       allShelfPages.push(shelfPageModel(page, opts, input.clearCount));

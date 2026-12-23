@@ -2602,7 +2602,11 @@ export const ja_JP: EnTranslations = {
       "unknown": "未発見",
       "comboHint": "正しい2つの契約を同時に持つと発動する。",
       "stats": "締結：{taken}回。踏破：{clears}回。最深：第{depth}階層。",
-      "pair": "{first} + {second}"
+      "pair": "{first} + {second}",
+      "combosTitle": "コンボ",
+      "shelfNote": "このキャラクターが降下で手に入れたすべての契約。聖遺物庫の達成率には数えない。",
+      "none": "契約はまだない。デルヴの入口でハルヴェン修道士に話しかけ、降下を始めよう。",
+      "noMatch": "検索に合う契約は見つかっていない。"
     },
     "descentRivals": {
       "passed": "{name}を抜いた！",
@@ -7704,6 +7708,8 @@ export const ja_JP: EnTranslations = {
       "navConquerors": "征服者",
       "navProfessions": "専門技能",
       "navHorizons": "地平",
+      "navDescent": "降下",
+      "navDescentAria": "{shelf}：契約{owned}/{total}枚を発見",
       "navCountAria": "{shelf}：聖遺物 {owned}/{total} 埋め済み",
       "shelfEmpty": "この棚にはまだページがありません。",
       "pageComplete": "照耀済み",

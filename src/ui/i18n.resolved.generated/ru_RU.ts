@@ -2602,7 +2602,11 @@ export const ru_RU: EnTranslations = {
       "unknown": "Ещё не найдено",
       "comboHint": "Соберите две подходящие Сделки, чтобы пробудить её.",
       "stats": "Взято: {taken}. Пройдено: {clears}. Глубочайший ярус: {depth}.",
-      "pair": "{first} + {second}"
+      "pair": "{first} + {second}",
+      "combosTitle": "Сочетания",
+      "shelfNote": "Все пакты, взятые этим персонажем в спусках. В счёт реликвария они не идут.",
+      "none": "Пактов пока нет. Поговорите с братом Хальвеном у входа и начните спуск.",
+      "noMatch": "Среди найденных пактов нет подходящих."
     },
     "descentRivals": {
       "passed": "Вы обошли {name}!",
@@ -7704,6 +7708,8 @@ export const ru_RU: EnTranslations = {
       "navConquerors": "Завоеватели",
       "navProfessions": "Профессии",
       "navHorizons": "Горизонты",
+      "navDescent": "Спуск",
+      "navDescentAria": "{shelf}: найдено пактов: {owned} из {total}",
       "navCountAria": "{shelf}: заполнено {owned} из {total} реликвий",
       "shelfEmpty": "На этой полке пока нет страниц.",
       "pageComplete": "Озарено",

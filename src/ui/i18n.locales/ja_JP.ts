@@ -8244,6 +8244,14 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.pactCodex.progress': '発見した契約：{count}/{total}',
   'hudChrome.pactCodex.combos': '発見したコンボ：{count}/{total}',
   'hudChrome.pactCodex.unknown': '未発見',
+  'hudChrome.reliquary.navDescent': '降下',
+  'hudChrome.reliquary.navDescentAria': '{shelf}：契約{owned}/{total}枚を発見',
+  'hudChrome.pactCodex.combosTitle': 'コンボ',
+  'hudChrome.pactCodex.shelfNote':
+    'このキャラクターが降下で手に入れたすべての契約。聖遺物庫の達成率には数えない。',
+  'hudChrome.pactCodex.none':
+    '契約はまだない。デルヴの入口でハルヴェン修道士に話しかけ、降下を始めよう。',
+  'hudChrome.pactCodex.noMatch': '検索に合う契約は見つかっていない。',
   'hudChrome.pactCodex.comboHint': '正しい2つの契約を同時に持つと発動する。',
   'hudChrome.pactCodex.stats': '締結：{taken}回。踏破：{clears}回。最深：第{depth}階層。',
   'hudChrome.pactCodex.pair': '{first} + {second}',

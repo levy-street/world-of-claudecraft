@@ -2513,6 +2513,12 @@ export const hudChromeStrings = {
     comboHint: 'Hold the right two Pacts together to wake it.',
     stats: 'Taken: {taken}. Clears: {clears}. Deepest floor: {depth}.',
     pair: '{first} + {second}',
+    // The Reliquary's Descent tab (pact_shelf_view.ts).
+    combosTitle: 'Combos',
+    shelfNote:
+      'Every Pact this character has taken in a descent. They do not count toward the Reliquary.',
+    none: 'No Pact yet. Speak with Brother Halven at a delve entrance and begin a descent.',
+    noMatch: 'No Pact found matches your search.',
   },
   descentRivals: {
     passed: 'You passed {name}!',
@@ -10662,6 +10668,9 @@ export const hudChromeStrings = {
     navConquerors: 'Conquerors',
     navProfessions: 'Professions',
     navHorizons: 'Horizons',
+    // The Descent tab: the Pacts found so far, outside the completion count.
+    navDescent: 'Descent',
+    navDescentAria: '{shelf}: {owned} of {total} Pacts found',
     navCountAria: '{shelf}: {owned} of {total} relics filled',
     shelfEmpty: 'No pages on this shelf yet.',
     pageComplete: 'Illuminated',

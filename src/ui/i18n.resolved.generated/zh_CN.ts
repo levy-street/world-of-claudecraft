@@ -2602,7 +2602,11 @@ export const zh_CN: EnTranslations = {
       "unknown": "尚未发现",
       "comboHint": "同时持有正确的两份契约即可觉醒。",
       "stats": "缔结次数：{taken}。通关：{clears}。最深层数：{depth}。",
-      "pair": "{first} + {second}"
+      "pair": "{first} + {second}",
+      "combosTitle": "组合",
+      "shelfNote": "该角色在下探中取得的每一份契约。它们不计入圣物库的进度。",
+      "none": "尚无契约。到地下堡入口与哈尔文修士交谈，开始一次下探。",
+      "noMatch": "没有已发现的契约符合搜索。"
     },
     "descentRivals": {
       "passed": "你超越了{name}！",
@@ -7704,6 +7708,8 @@ export const zh_CN: EnTranslations = {
       "navConquerors": "征服者",
       "navProfessions": "专业",
       "navHorizons": "远景",
+      "navDescent": "下探",
+      "navDescentAria": "{shelf}：已发现{owned}/{total}份契约",
       "navCountAria": "{shelf}：已填入 {owned}/{total} 件圣物",
       "shelfEmpty": "此书架尚无页面。",
       "pageComplete": "已点亮",

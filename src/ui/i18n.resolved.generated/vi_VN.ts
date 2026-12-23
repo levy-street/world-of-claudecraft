@@ -2602,7 +2602,11 @@ export const vi_VN: EnTranslations = {
       "unknown": "Not found yet",
       "comboHint": "Hold the right two Pacts together to wake it.",
       "stats": "Taken: {taken}. Clears: {clears}. Deepest floor: {depth}.",
-      "pair": "{first} + {second}"
+      "pair": "{first} + {second}",
+      "combosTitle": "Combos",
+      "shelfNote": "Every Pact this character has taken in a descent. They do not count toward the Reliquary.",
+      "none": "No Pact yet. Speak with Brother Halven at a delve entrance and begin a descent.",
+      "noMatch": "No Pact found matches your search."
     },
     "descentRivals": {
       "passed": "You passed {name}!",
@@ -7704,6 +7708,8 @@ export const vi_VN: EnTranslations = {
       "navConquerors": "Kẻ Chinh Phục",
       "navProfessions": "Nghề nghiệp",
       "navHorizons": "Chân Trời",
+      "navDescent": "Descent",
+      "navDescentAria": "{shelf}: {owned} of {total} Pacts found",
       "navCountAria": "{shelf}: đã lấp đầy {owned} trên {total} kỳ trân",
       "shelfEmpty": "Kệ này chưa có trang nào.",
       "pageComplete": "Đã rực sáng",
