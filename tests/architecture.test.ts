@@ -410,6 +410,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/extra_action/extra_action_view.ts',
   'src/ui/hud/rift/rift_duel_view.ts',
   'src/ui/extra_action_name.ts',
+  'src/ui/rift_announce_i18n.ts',
   'src/ui/rift_boss_alias_name.ts',
   'src/ui/rift_boss_kit_i18n.ts',
   'src/ui/rift_kit_aura_effect.ts',
@@ -1599,6 +1600,7 @@ const RENDER_PURE_CORES = [
 const BARE_NAMED = [
   'src/game/extra_action_press.ts',
   'src/ui/extra_action_name.ts',
+  'src/ui/rift_announce_i18n.ts',
   'src/ui/rift_boss_alias_name.ts',
   'src/ui/rift_boss_kit_i18n.ts',
   'src/ui/rift_kit_aura_effect.ts',
@@ -2787,6 +2789,7 @@ const EXPECTED_BARE_NAMED = [
   'src/ui/realm_builder_name.ts',
   'src/ui/reliquary_cell_art.ts',
   'src/ui/rest_indicator.ts',
+  'src/ui/rift_announce_i18n.ts',
   'src/ui/rift_boss_alias_name.ts',
   'src/ui/rift_boss_kit_i18n.ts',
   'src/ui/rift_kit_aura_effect.ts',

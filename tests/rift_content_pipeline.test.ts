@@ -8,6 +8,7 @@ import {
   RIFT_MONSTER_INDEX,
 } from '../src/sim/content/rift/monster_index';
 import { BUILTIN_WORLD, ZONES, zoneAt } from '../src/sim/data';
+import { riftBossMechanicLabels } from '../src/sim/rift/boss_announcement';
 import { loadRiftWorldState, serializeRiftWorldState } from '../src/sim/rift/persistence';
 import { spawnNaturalRiftPortal } from '../src/sim/rift/portals';
 import { generateRiftFloor } from '../src/sim/rift/rift_gen';
@@ -104,9 +105,9 @@ describe('AI Dungeon Upgrader contract', () => {
         const manifest = buildHeuristicRiftUpgrade(buildRiftDungeonDraft(seed, baseLevel));
         if (!manifest) continue;
         expect(manifest.boss.concept).not.toMatch(/[a-z][A-Z]/);
-        const finalBoss = RIFT_MONSTER_BY_ID[manifest.boss.templateId]!;
-        if (finalBoss.abilities.length >= 3) expect(manifest.boss.concept).toContain(', and ');
-        if (finalBoss.abilities.length === 2) expect(manifest.boss.concept).toContain(' and ');
+        const announced = riftBossMechanicLabels(manifest.boss.templateId, baseLevel);
+        if (announced.length >= 3) expect(manifest.boss.concept).toContain(', and ');
+        if (announced.length === 2) expect(manifest.boss.concept).toContain(' and ');
       }
     }
   });

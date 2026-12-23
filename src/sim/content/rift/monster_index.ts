@@ -4,6 +4,7 @@
 
 import type { MobTemplate } from '../../types';
 import { RIFT_MOBS } from './mobs';
+import { riftBossAliasName } from './rift_boss_aliases';
 
 export type RiftMonsterRole =
   | 'minion'
@@ -158,17 +159,20 @@ function makeEntry(template: MobTemplate): RiftMonsterIndexEntry {
   const themes = themesFor(template.id);
   const biomes = [...new Set(themes.flatMap((theme) => THEME_BIOMES[theme] ?? []))];
   const role = roleFor(template);
+  // The index only ever feeds ranked rifts, where a kit boss wears his rift name
+  // (rift_boss_aliases.ts); the Buried Hoards never read it and keep the old one.
+  const name = riftBossAliasName(template.id) ?? template.name;
   return {
     id: template.id,
     templateId: template.id,
-    name: template.name,
+    name,
     family: template.family,
     role,
     rarity: rarityFor(template),
     themes,
     biomes,
     abilities: abilitiesFor(template),
-    lore: `${template.name} is a ${role} shaped by unstable Rift energy, drawn from the ${template.family} lineage.`,
+    lore: `${name} is a ${role} shaped by unstable Rift energy, drawn from the ${template.family} lineage.`,
     stats: {
       hpBase: template.hpBase,
       hpPerLevel: template.hpPerLevel,

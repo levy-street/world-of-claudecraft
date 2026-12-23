@@ -14758,6 +14758,33 @@ export const zh_TW: EnTranslations = {
         "pitlordEngage": "跪下，或者燃燒。",
         "pitlordEnrage": "要塞吞噬一切！"
       },
+      "announce": {
+        "synopsis": "一段共{count}層的下行之路，各層環境最終都匯聚於{name}。",
+        "scars": "{theme}的建築上留有相鄰樓層的傷痕。",
+        "concept": "{name}是由不穩定的裂隙能量塑造的首領，源自{lineage}一脈。最終決戰將出現：{mechanics}。",
+        "lineage": {
+          "undead": "亡靈",
+          "demon": "惡魔",
+          "spider": "蜘蛛",
+          "ogre": "食人妖",
+          "humanoid": "類人生物",
+          "dragonkin": "龍類",
+          "mudfin": "泥鰭"
+        },
+        "ability": {
+          "aoePulse": "範圍脈衝",
+          "bigCast": "毀滅性施法",
+          "summonAdds": "召喚小怪",
+          "enrage": "激怒",
+          "rampage": "暴走",
+          "cinder": "餘燼灼燒",
+          "ensnare": "誘捕",
+          "cleave": "順劈攻擊",
+          "soulrot": "靈魂腐蝕",
+          "stomp": "踐踏地面",
+          "knockback": "擊退"
+        }
+      },
       "place": {
         "hoardFloor": "{theme}埋藏寶藏",
         "sanctumFloor": "{theme}聖所：第{depth}層",

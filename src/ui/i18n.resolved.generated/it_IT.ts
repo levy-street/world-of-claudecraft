@@ -14758,6 +14758,33 @@ export const it_IT: EnTranslations = {
         "pitlordEngage": "In ginocchio, o bruciate.",
         "pitlordEnrage": "LA CITTADELLA DIVORA!"
       },
+      "announce": {
+        "synopsis": "A {count}-stage descent whose environments converge on {name}.",
+        "scars": "{theme} architecture carries scars from the neighboring floor.",
+        "concept": "{name} is a boss shaped by unstable Rift energy, drawn from the {lineage} lineage. The climax brings {mechanics}.",
+        "lineage": {
+          "undead": "undead",
+          "demon": "demon",
+          "spider": "spider",
+          "ogre": "ogre",
+          "humanoid": "humanoid",
+          "dragonkin": "dragonkin",
+          "mudfin": "mudfin"
+        },
+        "ability": {
+          "aoePulse": "area pulses",
+          "bigCast": "a devastating cast",
+          "summonAdds": "summoned adds",
+          "enrage": "enrage",
+          "rampage": "a rampage",
+          "cinder": "cinder burns",
+          "ensnare": "ensnares",
+          "cleave": "cleaving strikes",
+          "soulrot": "soul rot",
+          "stomp": "a ground stomp",
+          "knockback": "knockback"
+        }
+      },
       "place": {
         "hoardFloor": "{theme}: Tesoro Sepolto",
         "sanctumFloor": "{theme}: Santuario, profondità {depth}",

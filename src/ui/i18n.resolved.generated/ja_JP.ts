@@ -14758,6 +14758,33 @@ export const ja_JP: EnTranslations = {
         "pitlordEngage": "跪け、さもなくば燃え尽きよ。",
         "pitlordEnrage": "城塞がすべてを喰らう！"
       },
+      "announce": {
+        "synopsis": "全{count}層の降下路。すべての環境は{name}へと収束する。",
+        "scars": "{theme}の建築には、隣の階層から受けた傷跡が残っている。",
+        "concept": "{name}は不安定な裂け目の力が形作ったボスで、{lineage}の系譜に連なる。最終決戦で待ち受けるもの：{mechanics}。",
+        "lineage": {
+          "undead": "アンデッド",
+          "demon": "デーモン",
+          "spider": "スパイダー",
+          "ogre": "オーガ",
+          "humanoid": "ヒューマノイド",
+          "dragonkin": "ドラゴンキン",
+          "mudfin": "マッドフィン"
+        },
+        "ability": {
+          "aoePulse": "範囲パルス",
+          "bigCast": "壊滅的な詠唱",
+          "summonAdds": "増援の召喚",
+          "enrage": "激怒",
+          "rampage": "暴走",
+          "cinder": "残り火の火傷",
+          "ensnare": "束縛",
+          "cleave": "薙ぎ払い",
+          "soulrot": "魂の腐敗",
+          "stomp": "地面の踏みつけ",
+          "knockback": "ノックバック"
+        }
+      },
       "place": {
         "hoardFloor": "{theme}の埋もれた財宝",
         "sanctumFloor": "{theme}の聖域：第{depth}層",

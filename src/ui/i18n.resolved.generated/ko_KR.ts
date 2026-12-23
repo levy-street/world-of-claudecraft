@@ -14758,6 +14758,33 @@ export const ko_KR: EnTranslations = {
         "pitlordEngage": "무릎 꿇든가, 불타든가.",
         "pitlordEnrage": "성채가 모든 것을 집어삼킨다!"
       },
+      "announce": {
+        "synopsis": "총 {count}단계의 하강로이며, 모든 환경이 한곳으로 모여듭니다: {name}.",
+        "scars": "{theme} 건축물에 이웃한 층이 남긴 흉터가 있습니다.",
+        "concept": "{name}: 불안정한 균열의 힘이 빚어낸 우두머리이며, {lineage} 혈통입니다. 마지막 결전의 위협: {mechanics}.",
+        "lineage": {
+          "undead": "언데드",
+          "demon": "악마",
+          "spider": "거미",
+          "ogre": "오우거",
+          "humanoid": "인간형",
+          "dragonkin": "용족",
+          "mudfin": "진흙지느러미"
+        },
+        "ability": {
+          "aoePulse": "광역 파동",
+          "bigCast": "파괴적인 시전",
+          "summonAdds": "하수인 소환",
+          "enrage": "격노",
+          "rampage": "광란",
+          "cinder": "잿불 화상",
+          "ensnare": "속박",
+          "cleave": "휩쓸기 공격",
+          "soulrot": "영혼 부패",
+          "stomp": "지면 강타",
+          "knockback": "밀쳐내기"
+        }
+      },
       "place": {
         "hoardFloor": "{theme} 묻힌 보물",
         "sanctumFloor": "{theme} 성소: {depth}층",

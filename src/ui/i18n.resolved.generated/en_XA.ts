@@ -14758,6 +14758,33 @@ export const en_XA: EnTranslations = {
         "pitlordEngage": "[Ķñééļ, óŕ ƀúŕñ.]",
         "pitlordEnrage": "[ŢĤÉ ÇÍŢÁÐÉĻ ÐÉƲÓÚŔŠ!]"
       },
+      "announce": {
+        "synopsis": "[Á {count}-šţáĝé ðéšçéñţ ŵĥóšé éñʋíŕóñɱéñţš çóñʋéŕĝé óñ {name}.]",
+        "scars": "[{theme} áŕçĥíţéçţúŕé çáŕŕíéš šçáŕš ƒŕóɱ ţĥé ñéíĝĥƀóŕíñĝ ƒļóóŕ.]",
+        "concept": "[{name} íš á ƀóšš šĥáþéð ƀý úñšţáƀļé Ŕíƒţ éñéŕĝý, ðŕáŵñ ƒŕóɱ ţĥé {lineage} ļíñéáĝé. Ţĥé çļíɱáẋ ƀŕíñĝš {mechanics}.]",
+        "lineage": {
+          "undead": "[úñðéáð]",
+          "demon": "[ðéɱóñ]",
+          "spider": "[šþíðéŕ]",
+          "ogre": "[óĝŕé]",
+          "humanoid": "[ĥúɱáñóíð]",
+          "dragonkin": "[ðŕáĝóñķíñ]",
+          "mudfin": "[ɱúðƒíñ]"
+        },
+        "ability": {
+          "aoePulse": "[áŕéá þúļšéš]",
+          "bigCast": "[á ðéʋášţáţíñĝ çášţ]",
+          "summonAdds": "[šúɱɱóñéð áððš]",
+          "enrage": "[éñŕáĝé]",
+          "rampage": "[á ŕáɱþáĝé]",
+          "cinder": "[çíñðéŕ ƀúŕñš]",
+          "ensnare": "[éñšñáŕéš]",
+          "cleave": "[çļéáʋíñĝ šţŕíķéš]",
+          "soulrot": "[šóúļ ŕóţ]",
+          "stomp": "[á ĝŕóúñð šţóɱþ]",
+          "knockback": "[ķñóçķƀáçķ]"
+        }
+      },
       "place": {
         "hoardFloor": "[{theme} Ɓúŕíéð Ĥóáŕð]",
         "sanctumFloor": "[{theme} Šáñçţúɱ: Ðéþţĥ {depth}]",

@@ -14758,6 +14758,33 @@ export const ru_RU: EnTranslations = {
         "pitlordEngage": "На колени, или сгорите.",
         "pitlordEnrage": "ЦИТАДЕЛЬ ПОЖИРАЕТ!"
       },
+      "announce": {
+        "synopsis": "Спуск, этапов: {count}. Все пути сходятся к одному боссу: {name}.",
+        "scars": "Архитектура ({theme}) хранит шрамы соседнего этажа.",
+        "concept": "{name}: босс, порожденный нестабильной энергией разлома. Происхождение: {lineage}. В решающей битве вас ждут: {mechanics}.",
+        "lineage": {
+          "undead": "нежить",
+          "demon": "демоны",
+          "spider": "пауки",
+          "ogre": "огры",
+          "humanoid": "гуманоиды",
+          "dragonkin": "дракониды",
+          "mudfin": "мадфины"
+        },
+        "ability": {
+          "aoePulse": "импульсы по области",
+          "bigCast": "разрушительное заклинание",
+          "summonAdds": "призыв подмоги",
+          "enrage": "исступление",
+          "rampage": "буйство",
+          "cinder": "ожоги от углей",
+          "ensnare": "опутывание",
+          "cleave": "рассекающие удары",
+          "soulrot": "гниение души",
+          "stomp": "удар по земле",
+          "knockback": "отбрасывание"
+        }
+      },
       "place": {
         "hoardFloor": "{theme}: Зарытая сокровищница",
         "sanctumFloor": "{theme}: Святилище, глубина {depth}",
