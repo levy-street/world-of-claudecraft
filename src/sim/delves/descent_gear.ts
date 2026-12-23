@@ -78,10 +78,15 @@ function gearPool(): GearEntry[] {
   return pool;
 }
 
+/** Classes that fight with spells alone: a weapon without Intellect is no use to them. */
+const CASTERS: ReadonlySet<PlayerClass> = new Set(['mage', 'priest', 'warlock']);
+
 /** Gear this class wears as its own: armor of exactly its armor type, or any
- * non-armor piece (weapons, jewelry, cloaks) it can equip. */
+ * non-armor piece (weapons, jewelry, cloaks) it can equip; a caster's weapon has to
+ * carry Intellect. */
 function fitsClass(cls: PlayerClass, def: ItemDef): boolean {
   if (!canEquipItem(cls, def)) return false;
+  if (CASTERS.has(cls) && def.slot === 'mainhand' && !def.stats?.int) return false;
   const armor = armorTypeForItem(def);
   return armor === null || armor === maxArmorTypeForClass(cls);
 }

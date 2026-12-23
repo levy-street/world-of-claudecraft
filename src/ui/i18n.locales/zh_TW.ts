@@ -9326,7 +9326,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.offline': '離線模式只保留你自己的紀錄。',
   'hudChrome.endless.promptTitle': '進入無盡模式？',
   'hudChrome.endless.promptBody':
-    '你已通關全部 {depth} 層。繼續前進嗎？樓層永無盡頭：每層都更難，每五層疊加一層深淵壓迫。若你以20級進入，到達的最深樓層將記入歷代無盡排行。無盡樓層只獎勵20級以下的角色：一半經驗、裝備和金幣。選擇否則照常從出口離開。一旦進入，唯一的出路就是「放棄下探」。',
+    '你已通關全部 {depth} 層。繼續前進嗎？樓層永無盡頭：每層都更難，每五層疊加一層深淵壓迫。若你以20級進入，到達的最深樓層將記入歷代無盡排行。無盡樓層只獎勵20級以下的角色：經驗、裝備和金幣。選擇否則照常從出口離開。一旦進入，唯一的出路就是「放棄下探」。',
   'hudChrome.endless.accept': '進入無盡',
   'hudChrome.descentPeaks.epithet.e0': '無赦者',
   'hudChrome.descentPeaks.epithet.e1': '掘墓者',
@@ -9573,7 +9573,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentRivals.newBest': '新的個人最佳：第{depth}層',
   'hudChrome.endless.decline': '這次算了',
   'hudChrome.endless.summary':
-    '通關最後一層即可進入無盡模式。以20級進入時，到達的最深樓層將留在歷代排行上。無盡樓層只獎勵20級以下的角色：一半經驗、裝備和金幣。',
+    '通關最後一層即可進入無盡模式。以20級進入時，到達的最深樓層將留在歷代排行上。無盡樓層只獎勵20級以下的角色：經驗、裝備和金幣。',
   'hudChrome.endless.boardTitle': '無盡排行（歷代）',
   'hudChrome.endless.empty': '這裡還沒有人進入過無盡模式。',
   'hudChrome.endless.floor': '第 {depth} 層',

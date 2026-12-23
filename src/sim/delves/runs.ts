@@ -695,7 +695,7 @@ export function claimDelveRun(
   run.partyKey = key;
   run.rank = mode === 'standard' ? null : rank;
   // A descent scales to the player who opens it: their level against the delve's
-  // minimum lifts or lowers every enemy, and each later floor reads the party again
+  // minimum lifts or lowers every enemy, and each rest floor reads the party again
   // (descent_mob.ts followPartyLevel).
   run.levelLift = mode === 'standard' || entryLevel <= 0 ? 0 : entryLevel - delve.minLevel;
   // The Daily keeps the global draw (rng order stays the same) but plays the day's
@@ -792,7 +792,11 @@ export function claimDelveRun(
   clearDrownedLitanyRiteState(run);
   const origin = delveOriginOf(run);
   run.origin = { x: origin.x, z: origin.z };
-  if (saved) unfoldRun(ctx, run, saved);
+  if (saved) {
+    unfoldRun(ctx, run, saved);
+    // A save resumes on a rest floor, perhaps levels later: its enemies catch up there.
+    if (entryLevel > 0) followPartyLevel(run, [entryLevel]);
+  }
   spawnDelveModule(ctx, run);
 }
 
@@ -1710,10 +1714,13 @@ export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
   }
   run.moduleIndex = run.floorIndex % 2;
   run.modules = delveBayWindow(run.floors, run.floorIndex);
-  followPartyLevel(
-    run,
-    members.flatMap((pid) => ctx.entities.get(pid)?.level ?? []),
-  );
+  // Enemies catch up with the party on rest floors only.
+  if (entering?.kind === 'rest') {
+    followPartyLevel(
+      run,
+      members.flatMap((pid) => ctx.entities.get(pid)?.level ?? []),
+    );
+  }
   spawnDelveModule(ctx, run);
   onDelveFloorEntered(ctx, run);
   const entry = delveModuleEntry(ctx, run);

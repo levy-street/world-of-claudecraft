@@ -3,14 +3,14 @@
 //   entry    a descent opens at level 1 on ranks D, C and B, and at level 9 on A and S,
 //            in every delve. The Daily and the Weekly are races, so they keep the
 //            delve's own level, as a Standard run does.
-//   level    enemies follow the highest level in the party, read again on each new
-//            floor, so a level gained mid-run never leaves them behind
+//   level    enemies follow the highest level in the party, read again on each rest
+//            floor: a level gained mid-run is an edge until then, never for good
 //   ease     until two levels short of the delve's own (5 in the Reliquary, 10 in the
 //            Litany): no elite in a plain fight, no Nemesis, and elites and bosses up
 //            to 40% weaker, less so with each level
 //   kits     abilities deal the damage they were written for at the enemy's own
 //            authored level; below it they shrink with its weapon
-//   Endless  pays half XP, gear, a starter bag and copper, but only to a character
+//   Endless  pays full XP, gear, a starter bag and copper, but only to a character
 //            below MAX_LEVEL; nobody still leveling as they entered goes on the
 //            Endless board
 //
@@ -28,7 +28,7 @@ export const DESCENT_LEVELS = {
   /** Health and damage an elite or a boss loses at level 1, fading to nothing. */
   easeCut: 0.4,
   /** The share of a descent's XP an Endless floor pays a character still leveling. */
-  endlessXpShare: 0.5,
+  endlessXpShare: 1,
 } as const;
 
 /** The level this run type asks for on this tier. */

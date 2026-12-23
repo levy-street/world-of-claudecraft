@@ -121,15 +121,19 @@ describe('enemies at the level of the party', () => {
     }
   });
 
-  it('follow a level gained mid-run on the next floor', () => {
-    const sim = makeSim(1);
-    const run = enter(sim, RELIQUARY.id, 'rank_D', 'descent')!;
+  it('catch up with a level gained mid-run on the next rest floor, not before', () => {
+    const sim = makeSim(9);
+    const run = enter(sim, RELIQUARY.id, 'rank_S', 'descent')!;
     advance(sim, run);
-    sim.setPlayerLevel(4);
-    expect(descentEnemyLevel(run)).toBe(1);
+    sim.setPlayerLevel(12);
+    while (run.floors[run.floorIndex + 1].kind !== 'rest') {
+      advance(sim, run);
+      for (const mob of mobsOf(sim, run)) expect(mob.level).toBe(9);
+    }
     advance(sim, run);
-    expect(descentEnemyLevel(run)).toBe(4);
-    for (const mob of mobsOf(sim, run)) expect(mob.level).toBe(4);
+    expect(descentEnemyLevel(run)).toBe(12);
+    advance(sim, run);
+    for (const mob of mobsOf(sim, run)) expect(mob.level).toBe(12);
   });
 
   it('keep a level below the delve through a save', () => {
@@ -212,10 +216,45 @@ describe('gear for a new character', () => {
   });
 });
 
+describe('boss gold and caster gear', () => {
+  it('pays a rift boss only the purse of the delve own boss, at every level', () => {
+    const purse = (level: number, delveId: string) => {
+      const sim = makeSim(level);
+      const run = enter(sim, delveId, 'rank_S', 'descent')!;
+      while (run.floors[run.floorIndex].kind !== 'boss') advance(sim, run);
+      const boss = mobsOf(sim, run).find((m) => MOBS[m.templateId].boss)!;
+      const table = MOBS[boss.templateId].loot.reduce((sum, l) => sum + (l.copper ?? 0), 0);
+      return table * (boss.copperMult ?? 1);
+    };
+    for (const delve of BOTH) {
+      const own = MOBS[delve.bosses[0]].loot.reduce((sum, l) => sum + (l.copper ?? 0), 0);
+      expect(purse(9, delve.id), delve.id).toBeCloseTo(own * 18);
+      expect(purse(MAX_LEVEL, delve.id), delve.id).toBeCloseTo(own * 18);
+    }
+  });
+
+  it('drops a caster no weapon without Intellect, at any level', () => {
+    for (const cls of ['mage', 'priest', 'warlock'] as const) {
+      let weapons = 0;
+      for (let level = 1; level <= MAX_LEVEL; level++) {
+        for (const quality of ['uncommon', 'rare'] as const) {
+          for (const id of descentGearCandidates(cls, level, quality)) {
+            if (ITEMS[id].slot !== 'mainhand') continue;
+            weapons += 1;
+            expect(ITEMS[id].stats?.int ?? 0, `${cls} ${level} ${id}`).toBeGreaterThan(0);
+          }
+        }
+      }
+      expect(weapons, cls).toBeGreaterThan(0);
+    }
+    expect(descentGearCandidates('rogue', 1, 'uncommon')).toContain('vale_carving_knife');
+  });
+});
+
 describe('Endless pays the leveling only', () => {
-  it('gives half the XP below the cap and nothing at it', () => {
-    expect(endlessPayShare(1)).toBe(0.5);
-    expect(endlessPayShare(MAX_LEVEL - 1)).toBe(0.5);
+  it('gives full XP below the cap and nothing at it', () => {
+    expect(endlessPayShare(1)).toBe(1);
+    expect(endlessPayShare(MAX_LEVEL - 1)).toBe(1);
     expect(endlessPayShare(MAX_LEVEL)).toBe(0);
   });
 

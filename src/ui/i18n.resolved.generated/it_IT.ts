@@ -2291,10 +2291,10 @@ export const it_IT: EnTranslations = {
     },
     "endless": {
       "promptTitle": "Go Endless?",
-      "promptBody": "You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. If you entered at level 20, your deepest floor goes on the all-time Endless board. Endless floors pay only characters below level 20: half experience, gear and gold. Say no to leave by the usual way out. Once you are in, Abandon Descent is the only way out.",
+      "promptBody": "You cleared all {depth} floors. Keep going? The floors never end: each one is harder, and every fifth adds a stack of Abyssal Pressure. If you entered at level 20, your deepest floor goes on the all-time Endless board. Endless floors pay only characters below level 20: experience, gear and gold. Say no to leave by the usual way out. Once you are in, Abandon Descent is the only way out.",
       "accept": "Go Endless",
       "decline": "Not this time",
-      "summary": "Clear the last floor and you may go Endless. For a run entered at level 20, the deepest floor stands on the all-time board. Endless floors pay only characters below level 20: half experience, gear and gold.",
+      "summary": "Clear the last floor and you may go Endless. For a run entered at level 20, the deepest floor stands on the all-time board. Endless floors pay only characters below level 20: experience, gear and gold.",
       "boardTitle": "Endless board (all time)",
       "badge": "Reached floor {depth} in Endless",
       "empty": "No one has gone Endless here yet.",

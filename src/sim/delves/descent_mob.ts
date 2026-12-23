@@ -1,6 +1,6 @@
 // How a descent enemy is staged. A descent (delve or Daily, never a Standard run)
-// spawns every enemy at the highest level in the party, read again on each floor
-// (followPartyLevel), so nobody fights enemies above that and none falls behind. The levels the old rules added on top (the
+// spawns every enemy at the highest level in the party, read again on each rest
+// floor (followPartyLevel), so nobody fights enemies above that and none falls behind. The levels the old rules added on top (the
 // Heroic tier's bonus, one per DESCENT_TUNING.levelEvery floors of depth and one
 // per ENDLESS_TUNING.levelEvery Endless floors) become health and damage instead:
 //
@@ -34,7 +34,7 @@ export function isDescentRun(run: DelveRun): boolean {
   return run.mode === 'descent';
 }
 
-/** Bring the enemies' level up to the party's: called as each new floor is staged. */
+/** Bring the enemies' level up to the party's: called on each rest floor. */
 export function followPartyLevel(run: DelveRun, levels: readonly number[]): void {
   const delve = DELVES[run.delveId];
   if (!isDescentRun(run) || !delve || levels.length === 0) return;
@@ -86,6 +86,20 @@ export function descentLevelSteps(run: DelveRun, floor: DelveFloorPlan | null): 
   return tier?.enemyLevelBonus ?? 0;
 }
 
+/** The copper a template's own table drops, before any multiplier. */
+function tableCopper(mobId: string | undefined): number {
+  return (MOBS[mobId ?? '']?.loot ?? []).reduce((sum, entry) => sum + (entry.copper ?? 0), 0);
+}
+
+/** A rift boss carries a level 20 rift's gold. In a descent it pays the purse of the
+ *  delve's own boss instead, at every level, so boss floors are no gold farm. */
+function bossPurse(run: DelveRun, mob: Entity): number {
+  const own = DELVES[run.delveId]?.bosses ?? [];
+  if (!MOBS[mob.templateId]?.boss || own.includes(mob.templateId)) return 1;
+  const carried = tableCopper(mob.templateId);
+  return carried > 0 ? Math.min(1, tableCopper(own[0]) / carried) : 1;
+}
+
 /**
  * Stage a freshly created descent mob (created at descentEnemyLevel): level
  * steps, depth scale, Endless climb and the loot stamp. A no-op outside a descent.
@@ -104,7 +118,7 @@ export function stageDescentMob(mob: Entity, run: DelveRun, floor: DelveFloorPla
   if (tmpl?.elite || tmpl?.boss) {
     applyDescentRankStats(mob, -descentEaseCut(DELVES[run.delveId], mob.level));
   }
-  mob.copperMult = descentTierCopperMult(run.tierId, run.rank);
+  mob.copperMult = descentTierCopperMult(run.tierId, run.rank) * bossPurse(run, mob);
   mob.descentFloor = delveDepthAt(run.floors, run.floorIndex);
   if (floor?.endless) mob.descentEndless = true;
 }

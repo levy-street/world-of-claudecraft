@@ -161,10 +161,10 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
 - **Leveling characters** (`delves/descent_levels.ts`): a descent opens at level 1 on ranks D,
   C and B and at level 9 on A and S, in both delves; Standard runs, the Daily and the Weekly
   keep the delve's own level. Enemies follow the party's highest level, read again on each
-  floor. Until two levels short of the delve's own (5 in the Reliquary, 10 in the Litany)
+  rest floor. A rift boss pays the purse of the delve's own boss, not a level 20 rift's. Until two levels short of the delve's own (5 in the Reliquary, 10 in the Litany)
   plain fights hold no elite, no Nemesis comes, and elites and bosses are up to 40% weaker.
   Below an enemy's authored level its abilities shrink with its weapon.
-- **Endless pays the leveling only**: below level 20 an Endless floor gives half the usual XP,
+- **Endless pays the leveling only**: below level 20 an Endless floor gives the usual XP,
   level-matched gear, starter bags and copper; at 20 it gives nothing. A run entered below 20
   stays off the Endless board.
 - **The Reliquary's Descent tab** (`ui/hud/delve/pact_shelf_view.ts`): the Pacts and combos
