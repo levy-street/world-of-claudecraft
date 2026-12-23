@@ -214,7 +214,7 @@ export function announceDescentUnlocks(
 /** What the Votive offers, picks and Candles need from a delve run. */
 export type VotiveHost = Pick<
   DelveRun,
-  'seed' | 'boons' | 'candles' | 'candlesSpent' | 'memberOrder' | 'twist'
+  'seed' | 'boons' | 'candles' | 'candlesSpent' | 'memberOrder' | 'twist' | 'endless'
 >;
 
 /** A player's join slot in the run (stable across party reshuffles). */
@@ -399,7 +399,8 @@ function drawInput(
     forceTier,
     // Loaded Dice; an offer of one fixed tier has no room for it.
     pieces: forceTier ? 0 : Math.round(sp.pieceCards ?? 0),
-    endless: (votiveRuntime(b).endlessFloor ?? 0) > 0,
+    // From the rest floor behind the finale on, before the first Endless fight.
+    endless: !!run.endless,
     // A banned Votive never comes back this run.
     exclude: b.banned ?? [],
     vow: twist?.vow,

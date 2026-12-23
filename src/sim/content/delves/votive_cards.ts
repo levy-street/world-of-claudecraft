@@ -1575,7 +1575,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_fortunes_crown: {
     id: 'vot_fortunes_crown',
     name: "Fortune's Crown",
-    description: 'Your Luck counts double. Each more copy adds another multiple.',
+    description:
+      'Your Luck counts double, up to the cap of 40. Each more copy adds another multiple.',
     tier: 's',
     vow: 'fortune',
     effect: {},
