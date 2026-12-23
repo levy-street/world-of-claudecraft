@@ -1,7 +1,7 @@
 import { HEXTHREAD_4PC_SENTENCE_DOOM_REFUND } from '../content/ignivar_set_bonuses';
 import { VANGUARD_AFFLICTION_4PC_CONSUME_HEAL_MULT } from '../content/vanguard_set_bonuses_b';
 import { MOBS } from '../data';
-import { votiveSpendRefund } from '../delves/votive_effects';
+import { votiveConsumableHealMult, votiveSpendRefund } from '../delves/votive_effects';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type { AbilityDef, Aura, Entity } from '../types';
@@ -587,9 +587,11 @@ export function applyCruelPact(
     kind: 'hit',
   });
   if (warlock.resourceType === 'mana') {
+    // Strong Brew (descent Pact) restores more; 1 everywhere else.
+    const brew = votiveConsumableHealMult(ctx, warlock, 'cruel_pact');
     warlock.resource = Math.min(
       warlock.maxResource,
-      warlock.resource + Math.round(warlock.maxResource * manaPctMax),
+      warlock.resource + Math.round(warlock.maxResource * manaPctMax * brew),
     );
   }
   gainDoom(ctx, warlock, doom);

@@ -936,8 +936,8 @@ function driftRecharge(b: DelveBoonState): number {
 
 // ----- healing and crowd control ------------------------------------------------------
 
-/** Heal multiplier for every heal on a player in a descent: potions, food,
- *  bandages and abilities alike (Strong Brew). */
+/** Multiplier for every heal on a player in a descent (potions, food, bandages and
+ *  abilities alike) and for the mana a warlock buys with health (Strong Brew). */
 export function votiveConsumableHealMult(
   ctx: SimContext,
   target: Entity,

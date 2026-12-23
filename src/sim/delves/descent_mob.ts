@@ -17,6 +17,7 @@
 
 import { weeklyTwist } from '../content/delves/descent_extras';
 import { DESCENT_RANK_TUNING } from '../content/delves/escalation';
+import { RIFT_BOSS_IDS } from '../content/rift/mobs';
 import { DELVES, MOBS } from '../data';
 import { applyEndlessScaling, descentTierCopperMult } from '../endless_descent';
 import { type DelveFloorPlan, type DelveRun, type Entity, MAX_LEVEL } from '../types';
@@ -95,7 +96,9 @@ function tableCopper(mobId: string | undefined): number {
  *  delve's own boss instead, at every level, so boss floors are no gold farm. */
 function bossPurse(run: DelveRun, mob: Entity): number {
   const own = DELVES[run.delveId]?.bosses ?? [];
-  if (!MOBS[mob.templateId]?.boss || own.includes(mob.templateId)) return 1;
+  // Not every rift boss template carries the boss flag (the Ritualist does not).
+  const boss = MOBS[mob.templateId]?.boss || RIFT_BOSS_IDS.includes(mob.templateId);
+  if (!boss || own.includes(mob.templateId)) return 1;
   const carried = tableCopper(mob.templateId);
   return carried > 0 ? Math.min(1, tableCopper(own[0]) / carried) : 1;
 }

@@ -1417,7 +1417,8 @@ export const DELVE_VOTIVES: Record<string, DelveVotiveDef> = {
   vot_strong_brew: {
     id: 'vot_strong_brew',
     name: 'Strong Brew',
-    description: 'Potions, food, abilities and bandages heal you for 50% more in the descent.',
+    description:
+      'Potions, food, abilities and bandages heal you for 50% more in the descent. Mana you buy with health is raised by 50% too.',
     tier: 'a',
     vow: 'grace',
     effect: {},

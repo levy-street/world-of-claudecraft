@@ -18,7 +18,7 @@ import {
   descentEaseUntil,
   endlessPayShare,
 } from '../src/sim/delves/descent_levels';
-import { descentEnemyLevel } from '../src/sim/delves/descent_mob';
+import { descentEnemyLevel, stageDescentMob } from '../src/sim/delves/descent_mob';
 import { createMob } from '../src/sim/entity';
 import { Sim } from '../src/sim/sim';
 import type { DelveEntryMode, DelveRun, PlayerClass, WorldContent } from '../src/sim/types';
@@ -230,6 +230,17 @@ describe('boss gold and caster gear', () => {
       const own = MOBS[delve.bosses[0]].loot.reduce((sum, l) => sum + (l.copper ?? 0), 0);
       expect(purse(9, delve.id), delve.id).toBeCloseTo(own * 18);
       expect(purse(MAX_LEVEL, delve.id), delve.id).toBeCloseTo(own * 18);
+    }
+  });
+
+  it('pays that same purse for every rift boss, flagged a boss or not', () => {
+    const sim = makeSim(6);
+    const run = enter(sim, RELIQUARY.id, 'rank_D', 'descent')!;
+    const table = (id: string) => MOBS[id].loot.reduce((sum, l) => sum + (l.copper ?? 0), 0);
+    for (const id of RIFT_BOSS_IDS) {
+      const boss = createMob(9_000_000, MOBS[id], 6, sim.player.pos);
+      stageDescentMob(boss, run, null);
+      expect(table(id) * boss.copperMult!, id).toBeLessThanOrEqual(table('deacon_varric') * 6 + 1);
     }
   });
 
