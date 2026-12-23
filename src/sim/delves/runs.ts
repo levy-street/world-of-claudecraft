@@ -541,8 +541,8 @@ export function enterDelve(
   // A Standard run on Heroic names the tier below; every other gate is the level alone.
   const tierGate = mode === 'standard' && r.e.level >= delve.minLevel;
   if (r.e.level < entryLevel && !tierGate) {
-    const need = mode === 'standard' ? delve.minLevel : entryLevel;
-    ctx.error(r.meta.entityId, `You must be level ${need} to enter ${delve.name}.`);
+    const minLevel = mode === 'standard' ? delve.minLevel : entryLevel;
+    ctx.error(r.meta.entityId, `You must be level ${minLevel} to enter ${delve.name}.`);
     return;
   }
   if (tierGate && tierDef?.minPlayerLevel && r.e.level < tierDef.minPlayerLevel) {
