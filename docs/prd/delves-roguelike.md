@@ -172,6 +172,10 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
   percentage and the Curator ranks never read it.
 - **Luck** runs to 40, and each point is worth half of what it was worth under the old cap
   of 20: card odds, gear odds and every Pact that reads Luck.
+- **The companion** (`delves/companion.ts`): Tessa and Edda stand at their owner's level at every
+  rank and grow with it, mend themselves beside their ally, and throw bolts from range at
+  enemies the owner has already attacked. Selecting an enemy sends them nowhere.
+- **Deacon Vandric** calls one Funeral Ringer per wave below level 10 in a descent, two from then on.
 - **The way in** (`q_hub_the_way_down`, `content/practice_dummies.ts`): from level 1, Drillmaster
   Hale at Eastbrook's docks sends a character to Brother Halven for 60 XP and nothing else.
 - **The rest floor merchant** (`content/delves/rest_merchant.ts`): the Suspicious Man buys

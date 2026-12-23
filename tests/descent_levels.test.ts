@@ -20,6 +20,7 @@ import {
 } from '../src/sim/delves/descent_levels';
 import { descentEnemyLevel, stageDescentMob } from '../src/sim/delves/descent_mob';
 import { createMob } from '../src/sim/entity';
+import { updateBossMechanics } from '../src/sim/mob/boss_mechanics';
 import { Sim } from '../src/sim/sim';
 import type { DelveEntryMode, DelveRun, PlayerClass, WorldContent } from '../src/sim/types';
 import { ALL_CLASSES, MAX_LEVEL } from '../src/sim/types';
@@ -230,6 +231,26 @@ describe('boss gold and caster gear', () => {
       const own = MOBS[delve.bosses[0]].loot.reduce((sum, l) => sum + (l.copper ?? 0), 0);
       expect(purse(9, delve.id), delve.id).toBeCloseTo(own * 18);
       expect(purse(MAX_LEVEL, delve.id), delve.id).toBeCloseTo(own * 18);
+    }
+  });
+
+  it('gives Deacon Vandric one Ringer per wave below level 10, two from there', () => {
+    for (const [level, perWave] of [
+      [3, 1],
+      [9, 1],
+      [10, 2],
+    ] as const) {
+      const sim = makeSim(level);
+      const run = enter(sim, RELIQUARY.id, 'rank_D', 'descent')!;
+      while (run.floorIndex < run.floors.length - 1) advance(sim, run);
+      const boss = mobsOf(sim, run).find((m) => m.templateId === 'deacon_varric')!;
+      const before = run.mobIds.length;
+      boss.hp = Math.floor(boss.maxHp * 0.5);
+      updateBossMechanics(sim.ctx, boss);
+      expect(run.mobIds.length - before, `level ${level}`).toBe(perWave);
+      boss.hp = Math.floor(boss.maxHp * 0.2);
+      updateBossMechanics(sim.ctx, boss);
+      expect(run.mobIds.length - before, `level ${level}`).toBe(perWave * 2);
     }
   });
 

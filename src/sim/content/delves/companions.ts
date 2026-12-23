@@ -20,7 +20,7 @@ export const DELVE_COMPANIONS: Record<string, DelveCompanionDef> = {
  * full companion (8 Marks) is a one-to-three-day goal against the windowed
  * income model (3-9 Marks/day Normal by lockpick skill, 12+ Heroic; the
  * pricing-intent comment in shop.ts is the authority), not a 2-week grind.
- * Each rank also strengthens her heal (% of max HP, see DELVE_COMPANION_HEAL_PCT);
+ * She stands at her owner's level at every rank. Each rank strengthens her heal (% of max HP, see DELVE_COMPANION_HEAL_PCT);
  * rank 3 additionally grants a once-per-run ally revive.
  */
 export const COMPANION_UPGRADE_COSTS: Record<number, { marks: number; copper: number }> = {

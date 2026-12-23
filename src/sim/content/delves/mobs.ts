@@ -176,7 +176,7 @@ export const DELVE_MOBS: Record<string, MobTemplate> = {
     moveSpeed: 7,
     aggroRadius: 14,
     stomp: { radius: 8, every: 12, duration: 1.5, min: 14, max: 22, name: 'Bell Toll' },
-    summonAdds: { mobId: 'reliquary_funeral_ringer', count: 2, atHpPct: [0.6, 0.3] },
+    summonAdds: { mobId: 'reliquary_funeral_ringer', count: 2, atHpPct: [0.6, 0.3], single: 10 },
     enrage: { belowHpPct: 0.2, dmgMult: 1.4, hasteMult: 1.2 },
     loot: [{ copper: 320, chance: 1 }],
     scale: 1.6,

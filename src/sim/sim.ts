@@ -1037,7 +1037,6 @@ export const MAX_CHAT_MESSAGE_LEN = 255;
 // Tessa's combat level as a fraction of the owner's, indexed by rank (1-3): she
 // arrives a junior aide and grows into a true peer as you invest Marks. Pairs with
 // DELVE_COMPANION_HEAL_PCT so a rank-up lifts both her survivability and her healing.
-const DELVE_COMPANION_LEVEL_PCT = [0, 0.5, 0.75, 1.0]; // index = rank
 
 // DELVE_MODULE_NAMES + DELVE_IMPLEMENTED_AFFIXES now live in src/sim/delves/runs.ts;
 // re-exported from there so external importers (src/ui/sim_i18n.ts, tests) are unchanged.
@@ -10844,16 +10843,12 @@ export class Sim {
     const owner = this.entities.get(pid);
     const template = def ? MOBS[def.mobTemplateId] : null;
     if (!def || !owner || !template || run.companion) return;
-    // Tessa's combat level scales with her purchased rank (rank 1 = 50% of owner
-    // level, up to 100% at rank 3), so Marks investment, not just being present,
-    // is what makes her a peer. Floored at 1 so a low-level owner never yields 0.
-    const rank = this.players.get(pid)?.companionUpgrades[companionId] ?? 1;
-    const levelPct = DELVE_COMPANION_LEVEL_PCT[rank] ?? DELVE_COMPANION_LEVEL_PCT[1];
-    const companionLevel = Math.max(1, Math.round(owner.level * levelPct));
+    // Her owner's level at every rank, and it follows theirs (delves/companion.ts):
+    // what Marks buy is a stronger heal and the rank 3 revive.
     const mob = createMob(
       this.nextId++,
       template,
-      companionLevel,
+      owner.level,
       this.groundPos(owner.pos.x + 1.5, owner.pos.z),
     );
     mob.ownerId = pid;

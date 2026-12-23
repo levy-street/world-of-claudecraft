@@ -1333,8 +1333,8 @@ const MONOLITHS: MonolithRow[] = [
     // descent adds World API commands (delve mode entry, Votive pick, reroll, ban, shrine,
     // Endless accept, the Daily and Endless boards) whose thin delegates must live on
     // Sim, plus the Votive aura hooks. The logic itself sits in delves/. LOWERED 11468 -> 11447
-    // when Rift Descents were removed. wc -l, exact count.
-    ceiling: 11447,
+    // when Rift Descents were removed, then 11447 -> 11442 with the companion's level table. wc -l, exact count.
+    ceiling: 11442,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

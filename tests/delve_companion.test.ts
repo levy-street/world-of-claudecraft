@@ -33,12 +33,8 @@ describe('delve companions', () => {
     expect(sim.companionState?.companionId).toBe('companion_tessa');
   });
 
-  it('companion level scales with purchased rank (50/75/100% of owner level)', () => {
-    for (const [rank, expected] of [
-      [1, 10],
-      [2, 15],
-      [3, 20],
-    ] as const) {
+  it('stands at her owner level at every rank, and follows it mid-run', () => {
+    for (const rank of [1, 2, 3]) {
       const sim = makeSim();
       sim.setPlayerLevel(20);
       const meta = (sim as any).players.get(sim.playerId);
@@ -47,7 +43,12 @@ describe('delve companions', () => {
       sim.enterDelve('collapsed_reliquary', 'normal');
       const run = sim.delveRunForPlayer(sim.playerId)!;
       const companion = sim.entities.get(run.companion!.entityId)!;
-      expect(companion.level).toBe(expected);
+      expect(companion.level).toBe(20);
+      sim.player.level = 12;
+      companion.hp = Math.round(companion.maxHp / 2);
+      updateDelveCompanion(sim.ctx, companion);
+      expect(companion.level).toBe(12);
+      expect(companion.hp / companion.maxHp).toBeCloseTo(0.5, 1);
     }
   });
 
@@ -374,16 +375,17 @@ describe('delve companions', () => {
     stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const companion = sim.entities.get(run.companion!.entityId)!;
-    const mob = [...sim.entities.values()].find(
-      (e) => e.kind === 'mob' && e.hostile && e.templateId !== 'acolyte_tessa',
-    )!;
+    const mob = sim.entities.get(run.mobIds[0])!;
     expect(mob).toBeDefined();
     const hpBefore = mob.hp;
     sim.player.targetId = mob.id;
     sim.player.autoAttack = true;
     sim.player.inCombat = true;
     mob.aggroTargetId = sim.playerId;
-    companion.pos = { ...mob.pos };
+    mob.tappedById = sim.playerId; // the owner has landed a hit
+    sim.player.pos = { ...mob.pos, z: mob.pos.z - 10 };
+    sim.player.prevPos = { ...sim.player.pos };
+    companion.pos = { ...sim.player.pos };
     companion.prevPos = { ...companion.pos };
     companion.swingTimer = 0;
     for (let i = 0; i < 20 * 3; i++) {
@@ -433,6 +435,19 @@ describe('delve companions', () => {
     expect(p.hp).toBe(before + expected);
   });
 
+  it('(module) mends her own wounds on the same beat', () => {
+    const sim = makeSim();
+    sim.setPlayerLevel(10);
+    teleport(sim, 0, 0);
+    sim.enterDelve('collapsed_reliquary', 'normal');
+    const run = sim.delveRunForPlayer(sim.playerId)!;
+    const companion = sim.entities.get(run.companion!.entityId)!;
+    companion.hp = 1;
+    companion.wanderTimer = 0;
+    updateDelveCompanion((sim as any).ctx, companion);
+    expect(companion.hp).toBe(1 + Math.round(companion.maxHp * 0.06));
+  });
+
   it('(module) heels toward the owner when not in combat', () => {
     const sim = makeSim();
     sim.setPlayerLevel(10);
@@ -457,7 +472,7 @@ describe('delve companions', () => {
     expect(d1).toBeLessThan(d0); // moved toward the owner via ctx.moveToward
   });
 
-  it('(module) acquires the owner target and swings it via mobSwing', () => {
+  it('(module) attacks the owner target only once the owner has, and from range', () => {
     const sim = makeSim();
     sim.setPlayerLevel(10);
     teleport(sim, 0, 0);
@@ -466,19 +481,25 @@ describe('delve companions', () => {
     stageDelveFloors(run, ['reliquary_sunken_ossuary']);
     (sim as any).spawnDelveModule(run);
     const companion = sim.entities.get(run.companion!.entityId)!;
-    const mob = [...sim.entities.values()].find(
-      (e) => e.kind === 'mob' && e.hostile && e.templateId !== 'acolyte_tessa',
-    )!;
+    const mob = sim.entities.get(run.mobIds[0])!;
     expect(mob).toBeDefined();
     const hpBefore = mob.hp;
-    sim.player.targetId = mob.id; // companion prefers the owner's target
-    companion.pos = { ...mob.pos };
+    sim.player.targetId = mob.id;
+    sim.player.pos = { ...mob.pos, z: mob.pos.z - 15 };
+    companion.pos = { ...sim.player.pos };
     companion.prevPos = { ...companion.pos };
     companion.swingTimer = 0;
-    for (let i = 0; i < 60; i++) {
+    // Selected, even chasing the owner, but not yet attacked: she stays put.
+    mob.aggroTargetId = sim.playerId;
+    for (let i = 0; i < 60; i++) updateDelveCompanion((sim as any).ctx, companion);
+    expect(mob.hp).toBe(hpBefore);
+    expect(companion.inCombat).toBe(false);
+    expect(companion.pos.z).toBeCloseTo(sim.player.pos.z);
+    mob.tappedById = sim.playerId;
+    for (let i = 0; i < 200 && mob.hp === hpBefore; i++) {
       updateDelveCompanion((sim as any).ctx, companion);
-      if (mob.hp < hpBefore) break;
     }
     expect(mob.hp).toBeLessThan(hpBefore);
+    expect(mob.pos.z - companion.pos.z).toBeGreaterThan(10); // never ran in
   });
 });

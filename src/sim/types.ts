@@ -2953,7 +2953,8 @@ export interface MobTemplate {
   // player aggro, summon on each add wave, enrage when the enrage turns on.
   yells?: { engage?: string; summon?: string; enrage?: string };
   // Boss mechanic: spawn adds when hp first drops below each threshold (descending fractions).
-  summonAdds?: { mobId: string; count: number; atHpPct: number[] };
+  /** `single`: below this level a descent boss calls one add per wave, not `count`. */
+  summonAdds?: { mobId: string; count: number; atHpPct: number[]; single?: number };
   // Rift rank gating: the boss's headline mechanics in unlock order. A rift boss
   // spawned at rank C runs only the first entry, B the first two, A three, S all
   // four (src/sim/rift/ranks.ts riftMechanicSuppressed, consulted at each fire

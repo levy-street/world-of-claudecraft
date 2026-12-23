@@ -56,11 +56,12 @@ export function updateBossMechanics(ctx: SimContext, mob: Entity): void {
   // Inert for every non-rift mob (no riftMechanicLimit on the entity).
   if (tmpl.summonAdds && !riftMechanicSuppressed(mob, 'summonAdds')) {
     const thresholds = tmpl.summonAdds.atHpPct;
-    const addCount = tmpl.summonAdds.count;
+    const run = ctx.delveRunForMob(mob.id);
+    const alone = !!run && isDescentRun(run) && mob.level < (tmpl.summonAdds.single ?? 0);
+    const addCount = alone ? 1 : tmpl.summonAdds.count;
     while (mob.firedSummons < thresholds.length && hpFrac <= thresholds[mob.firedSummons]) {
       mob.firedSummons++;
       if (tmpl.yells?.summon) emitMobYell(ctx, mob, tmpl.yells.summon, tmpl.battleYells?.range);
-      const run = ctx.delveRunForMob(mob.id);
       if (
         run &&
         findDelveObject(ctx, run, 'cracked_grave') &&
