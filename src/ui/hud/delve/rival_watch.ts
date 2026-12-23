@@ -1,7 +1,7 @@
 // Rival callouts: as an Endless descent goes deeper, say whose record on this
 // delve and rank's all-time board the player just passed, once per name per run.
 // The board is read once as Endless begins, and nothing here waits on it. A Weekly
-// run is not on that board, so it stays quiet.
+// run is not on that board, nor is one begun while leveling, so both stay quiet.
 
 import { endlessDelveBoardId } from '../../../sim/endless_descent';
 import type { DescentEndlessBoardPage, IWorld } from '../../../world_api';
@@ -54,7 +54,7 @@ export class RivalWatch {
   /** A floor fell at this depth (fights only, as the board counts them). */
   cleared(depth: number): void {
     const run = this.world().delveRun;
-    if (!run?.endlessFloor || run.twist) return;
+    if (!run?.endlessFloor || run.twist || run.leveling) return;
     const board = endlessDelveBoardId(run.delveId, run.rank ?? run.tierId);
     if (board !== this.board) {
       this.board = board;

@@ -66,6 +66,7 @@ export function foldDescent(ctx: SimContext, run: DelveRun, meta: PlayerMeta): b
     depth: b.depth ?? 0,
     bestBefore: b.bestBefore ?? 0,
     found: b.found ?? 0,
+    ...(b.leveling ? { leveling: true } : {}),
     shrineUsed: b.shrineUsed,
     finished: run.finished.includes(pid),
     ...(b.forgedAt === run.floorIndex ? { forged: true } : {}),
@@ -123,6 +124,7 @@ export function unfoldPlayer(run: DelveRun, pid: number, s: SavedDescent): void 
     depth: s.depth,
     bestBefore: s.bestBefore,
     found: s.found,
+    ...(s.leveling ? { leveling: true } : {}),
     fx: {
       ...newVotiveRuntime(),
       floorsCleared: s.floorsCleared,

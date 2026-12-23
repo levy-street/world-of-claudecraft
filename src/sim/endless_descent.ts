@@ -29,8 +29,6 @@ export const ENDLESS_TUNING = {
   pressureDamagePerStack: 0.1,
   pressureHealCutPerStack: 0.1,
   pressureHealCutMax: 0.5,
-  /** Extra copper per Endless floor, on monster drops and the floor's banked copper. */
-  copperPerFloor: 0.1,
 } as const;
 
 /** Every copper a descent pays (delve or rift, Daily included; never a Standard
@@ -43,20 +41,6 @@ export const DESCENT_COPPER_MULT_BY_TIER: Readonly<Record<string, number>> = { n
 export function descentTierCopperMult(tierId?: string, rank?: DescentRank | null): number {
   if (rank) return DESCENT_RANK_TUNING[rank].copperMult;
   return (tierId && DESCENT_COPPER_MULT_BY_TIER[tierId]) || DESCENT_COPPER_MULT;
-}
-
-/** The copper multiplier an Endless floor pays (1 off Endless). */
-export function endlessCopperMult(endlessFloor: number | null | undefined): number {
-  return 1 + ENDLESS_TUNING.copperPerFloor * Math.max(0, endlessFloor ?? 0);
-}
-
-/** A descent floor's whole copper multiplier: the tier's, then Endless depth. */
-export function descentCopperMult(
-  endlessFloor: number | null | undefined,
-  tierId?: string,
-  rank?: DescentRank | null,
-): number {
-  return descentTierCopperMult(tierId, rank) * endlessCopperMult(endlessFloor);
 }
 
 export function endlessLevelBonus(endlessFloor: number): number {

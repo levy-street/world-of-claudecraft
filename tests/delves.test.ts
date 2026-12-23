@@ -2148,12 +2148,13 @@ describe('The Drowned Litany (Phase 1 skeleton)', () => {
     expect(companion.templateId).toBe('edda_reedhand');
   });
 
-  it('blocks a level 13 player from Heroic but admits level 14', () => {
+  it('blocks a level 13 player from a Standard Heroic run but admits level 14', () => {
     const blocked = makeSim('warrior');
     blocked.setPlayerLevel(13);
     const door = DELVES.drowned_litany.doorPos;
     teleport(blocked, door.x, door.z);
-    blocked.enterDelve('drowned_litany', 'heroic');
+    // A descent asks for less (tests/descent_levels.test.ts).
+    blocked.enterDelveWithMode('drowned_litany', 'heroic', 'standard');
     expect(blocked.delveRunForPlayer(blocked.playerId)).toBeNull();
 
     const ok = makeSim('warrior');

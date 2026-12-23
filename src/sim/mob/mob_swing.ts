@@ -107,7 +107,7 @@ export function runMobSwingAffixes(
       kind: 'buff_ap',
       remaining: rampage.duration,
       duration: rampage.duration,
-      value: rampage.ap * stacks,
+      value: Math.round(rampage.ap * stacks * (mob.onHitMult ?? 1)),
       stacks,
       sourceId: mob.id,
       school: rampage.school ?? 'physical',
@@ -186,7 +186,7 @@ export function runMobSwingAffixes(
       kind: 'dot',
       remaining: soulrot.duration,
       duration: soulrot.duration,
-      value: Math.max(1, Math.round(soulrot.perTick)),
+      value: Math.max(1, Math.round(soulrot.perTick * (mob.onHitMult ?? 1))),
       tickInterval: soulrot.interval,
       tickTimer: soulrot.interval,
       sourceId: mob.id,
@@ -261,7 +261,7 @@ export function runMobSwingAffixes(
       kind: 'dot',
       remaining: cinder.duration,
       duration: cinder.duration,
-      value: Math.max(1, Math.round(cinder.perTick)),
+      value: Math.max(1, Math.round(cinder.perTick * (mob.onHitMult ?? 1))),
       tickInterval: cinder.interval,
       tickTimer: cinder.interval,
       sourceId: mob.id,
@@ -491,7 +491,7 @@ export function runMobSwingAffixes(
       kind: 'heal_absorb',
       remaining: ha.duration,
       duration: ha.duration,
-      value: ha.amount,
+      value: Math.round(ha.amount * (mob.onHitMult ?? 1)),
       sourceId: mob.id,
       school: (ha.school as Aura['school']) ?? 'shadow',
     });
@@ -1087,7 +1087,7 @@ function applyStackPoison(
   const existing = target.auras.find((a) => a.id === id && a.kind === 'dot');
   if (existing) {
     existing.stacks = Math.min(sp.maxStacks, (existing.stacks ?? 1) + 1);
-    existing.value = Math.max(1, Math.round(sp.perTick * existing.stacks));
+    existing.value = Math.max(1, Math.round(sp.perTick * existing.stacks * (mob.onHitMult ?? 1)));
     existing.remaining = existing.duration;
     ctx.emit({ type: 'aura', targetId: target.id, name: sp.name, gained: true });
   } else {
@@ -1097,7 +1097,7 @@ function applyStackPoison(
       kind: 'dot',
       remaining: sp.duration,
       duration: sp.duration,
-      value: Math.max(1, Math.round(sp.perTick)),
+      value: Math.max(1, Math.round(sp.perTick * (mob.onHitMult ?? 1))),
       tickInterval: sp.interval,
       tickTimer: sp.interval,
       stacks: 1,

@@ -4,6 +4,7 @@ import {
   descentRankTierToken,
 } from '../../../sim/content/delves/escalation';
 import { COMPANION_UPGRADE_COSTS, DELVES, ITEMS } from '../../../sim/data';
+import { delveEntryLevel, descentEased } from '../../../sim/delves/descent_levels';
 import { dailyDelveBoardId, weeklyDelveBoardId } from '../../../sim/descent_daily';
 import { endlessDelveBoardId } from '../../../sim/endless_descent';
 import {
@@ -112,6 +113,8 @@ export class DelveBoardController {
     if (this.deps.element.style.display !== 'block') this.trap = this.deps.openFocusTrap();
     this.openNpcId = npcId;
     this.selectedTier = 'normal';
+    // A character this new starts on the gentlest rank.
+    if (descentEased(delve, world.player.level)) this.selectedRank = 'D';
     this.tab = 'delve';
     this.deps.closeOtherWindows('#delve-board');
     this.deps.element.style.display = 'block';
@@ -141,7 +144,14 @@ export class DelveBoardController {
     const delveName = this.deps.delveName(delve.id);
     const partySize = world.partyInfo?.members.length ?? 1;
     const partyTooLarge = partySize > delve.maxPlayers;
-    const canEnter = world.player.level >= delve.minLevel && !partyTooLarge;
+    // The run type and its tier decide the level: a descent opens far below the delve's own.
+    const ranked = this.selectedMode !== 'standard';
+    const minLevel = delveEntryLevel(
+      delve,
+      this.selectedMode,
+      ranked ? DESCENT_RANK_TUNING[this.selectedRank].tierId : this.selectedTier,
+    );
+    const canEnter = world.player.level >= minLevel && !partyTooLarge;
     const normalLabel = t('delveUi.board.tier.normal');
     const heroicLabel = t('delveUi.board.tier.heroic');
     const marks = formatNumber(world.delveMarks, { maximumFractionDigits: 0 });
@@ -169,7 +179,7 @@ export class DelveBoardController {
       `<div class="panel-title"><span>${esc(t('delveUi.board.title'))}</span><button type="button" class="x-btn" data-close aria-label="${esc(t('questUi.dialog.close'))}">${svgIcon('close')}</button></div>` +
       `<div class="delve-board-name">${esc(delveName)}</div>` +
       `<div class="delve-board-meta">${currencyIconHtml('delve_mark')}${esc(t('delveUi.board.marks', { count: marks }))}</div>` +
-      `<div class="delve-board-req${world.player.level >= delve.minLevel ? '' : ' req-unmet'}">${esc(t('delveUi.board.minLevel', { level: formatNumber(delve.minLevel, { maximumFractionDigits: 0 }) }))}</div>` +
+      `<div class="delve-board-req${world.player.level >= minLevel ? '' : ' req-unmet'}">${esc(t('delveUi.board.minLevel', { level: formatNumber(minLevel, { maximumFractionDigits: 0 }) }))}</div>` +
       `<div class="delve-board-req${partyTooLarge ? ' req-unmet' : ''}">${esc(t('delveUi.board.partyTooLarge', { max: formatNumber(delve.maxPlayers, { maximumFractionDigits: 0 }) }))}</div>` +
       `<div class="delve-tabs" role="tablist" aria-label="${esc(t('delveUi.board.title'))}">${tabButton('delve', t('delveUi.board.tabDelve'))}${tabButton('shop', t('delveUi.board.tabShop'))}${tabButton('unlocks', t('delveUi.descent.board.unlocksTitle'))}${tabButton('codex', t('hudChrome.pactCodex.tab'))}</div>` +
       `<div class="delve-board-body" role="tabpanel">${body}</div>`;

@@ -26,6 +26,7 @@ import {
   type Entity,
   xpForLevel,
 } from '../types';
+import { endlessPayShare } from './descent_levels';
 import {
   descentLuck,
   heldCount,
@@ -1105,14 +1106,14 @@ export function descentXpBar(e: Entity): number {
 /**
  * Kill XP inside a descent (delve or rift): a flat share of the killer's level
  * bar, 3% for ordinary enemies and 15% for elites and bosses, instead of the
- * level-difference mob value. Null outside a descent.
+ * level-difference mob value; on an Endless floor, the leveling share of it. Null
+ * outside a descent.
  */
 export function descentKillXp(ctx: SimContext, member: Entity, victim: Entity): number | null {
   if (!boonsOf(ctx, member)) return null;
-  // Endless pays no XP: depth and the board are the prize.
-  if (victim.descentEndless) return 0;
+  const share = victim.descentEndless ? endlessPayShare(member.level) : 1;
   const pct = isEliteOrBoss(victim) ? DESCENT_TUNING.eliteKillXpPct : DESCENT_TUNING.killXpPct;
-  return Math.round(descentXpBar(member) * pct);
+  return Math.round(descentXpBar(member) * pct * share);
 }
 
 /** The share of health and mana a Candle respawn restores, after Last Light and Deep Breath. */

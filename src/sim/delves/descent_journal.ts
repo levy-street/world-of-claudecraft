@@ -54,6 +54,8 @@ export interface SavedDescent {
   bestBefore: number;
   /** Pacts and combos this descent added to the Codex. */
   found: number;
+  /** Begun below the level cap (it stays off the Endless board). */
+  leveling?: boolean;
   shrineUsed: boolean;
   finished: boolean;
   /** The Pact Forge of the rest floor saved on was used. */
@@ -305,6 +307,11 @@ function loadOffers(v: unknown): DelveVotiveOffer[] {
   return out;
 }
 
+/** Enemy levels against the delve's own: below it (negative) for a low-level descent. */
+function levelLift(v: unknown): number {
+  return typeof v === 'number' && v < 0 ? -count(-v, 100) : count(v, 100);
+}
+
 function loadSaved(v: unknown): SavedDescent | null {
   if (!isRecord(v)) return null;
   const rank = DESCENT_RANKS.find((r) => r === v.rank);
@@ -331,7 +338,7 @@ function loadSaved(v: unknown): SavedDescent | null {
     delveId: v.delveId,
     rank,
     seed,
-    levelLift: count(v.levelLift, 100),
+    levelLift: levelLift(v.levelLift),
     floorIndex,
     floorCount,
     endlessStart: typeof v.endlessStart === 'number' ? count(v.endlessStart, 1000) : null,
@@ -359,6 +366,7 @@ function loadSaved(v: unknown): SavedDescent | null {
     depth: count(v.depth),
     bestBefore: count(v.bestBefore),
     found: count(v.found, 10_000),
+    ...(v.leveling === true ? { leveling: true } : {}),
     shrineUsed: v.shrineUsed === true,
     finished: v.finished === true,
     ...(v.forged === true ? { forged: true } : {}),

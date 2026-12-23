@@ -158,6 +158,15 @@ the existing `delveClears`. Veterans keep the rungs they have earned.
 - **Double or Nothing** (`delves/pact_bet.ts`): any card of an offer but a gift can be bet on a
   coin flip. Won, the offer becomes one card a tier higher (an S card turns Prismatic), to
   take or bet again; lost, the offer is gone. It rides on the pick command ("bet:<pact>").
+- **Leveling characters** (`delves/descent_levels.ts`): a descent opens at level 1 on ranks D,
+  C and B and at level 9 on A and S, in both delves; Standard runs, the Daily and the Weekly
+  keep the delve's own level. Enemies follow the party's highest level, read again on each
+  floor. Until two levels short of the delve's own (5 in the Reliquary, 10 in the Litany)
+  plain fights hold no elite, no Nemesis comes, and elites and bosses are up to 40% weaker.
+  Below an enemy's authored level its abilities shrink with its weapon.
+- **Endless pays the leveling only**: below level 20 an Endless floor gives half the usual XP,
+  level-matched gear, starter bags and copper; at 20 it gives nothing. A run entered below 20
+  stays off the Endless board.
 - **Luck** runs to 40, and each point is worth half of what it was worth under the old cap
   of 20: card odds, gear odds and every Pact that reads Luck.
 - **The rest floor merchant** (`content/delves/rest_merchant.ts`): the Suspicious Man buys and

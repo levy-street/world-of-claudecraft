@@ -1,10 +1,10 @@
 // How a descent enemy is staged. A descent (delve or Daily, never a Standard run)
-// spawns every enemy at the level of the player who opened it, so nobody fights
-// enemies above their own level. The levels the old rules added on top (the
+// spawns every enemy at the highest level in the party, read again on each floor
+// (followPartyLevel), so nobody fights enemies above that and none falls behind. The levels the old rules added on top (the
 // Heroic tier's bonus, one per DESCENT_TUNING.levelEvery floors of depth and one
 // per ENDLESS_TUNING.levelEvery Endless floors) become health and damage instead:
 //
-//   level   the opener's level (at least the delve's minimum), at most MAX_LEVEL
+//   level   the party's highest level, from 1 to MAX_LEVEL (descent_levels.ts)
 //   steps   floor.levelBonus: tier bonus + depth levels + Endless levels
 //   stats   health, weapon damage and mechanic damage x (1 + 5% per step)
 //
@@ -18,8 +18,9 @@
 import { weeklyTwist } from '../content/delves/descent_extras';
 import { DESCENT_RANK_TUNING } from '../content/delves/escalation';
 import { DELVES, MOBS } from '../data';
-import { applyEndlessScaling, descentCopperMult } from '../endless_descent';
+import { applyEndlessScaling, descentTierCopperMult } from '../endless_descent';
 import { type DelveFloorPlan, type DelveRun, type Entity, MAX_LEVEL } from '../types';
+import { applyAbilityScale, descentEaseCut } from './descent_levels';
 import { applyDelveFloorScaling, applyDelveStatAffixes, delveDepthAt } from './floor_plan';
 import { applyPerilStats } from './perilous_path';
 
@@ -31,6 +32,13 @@ export const DESCENT_LEVEL_STEP = {
 /** True for a run that follows the descent rules (Daily included). */
 export function isDescentRun(run: DelveRun): boolean {
   return run.mode === 'descent';
+}
+
+/** Bring the enemies' level up to the party's: called as each new floor is staged. */
+export function followPartyLevel(run: DelveRun, levels: readonly number[]): void {
+  const delve = DELVES[run.delveId];
+  if (!isDescentRun(run) || !delve || levels.length === 0) return;
+  run.levelLift = Math.max(...levels) - delve.minLevel;
 }
 
 /** The level every enemy of this descent spawns at. */
@@ -92,7 +100,11 @@ export function stageDescentMob(mob: Entity, run: DelveRun, floor: DelveFloorPla
   applyPerilStats(mob, floor);
   const tmpl = MOBS[mob.templateId];
   applyDelveStatAffixes(mob, run.affixes, !!(tmpl?.elite || tmpl?.boss));
-  mob.copperMult = descentCopperMult(floor?.endless, run.tierId, run.rank);
+  if (tmpl) applyAbilityScale(mob, tmpl);
+  if (tmpl?.elite || tmpl?.boss) {
+    applyDescentRankStats(mob, -descentEaseCut(DELVES[run.delveId], mob.level));
+  }
+  mob.copperMult = descentTierCopperMult(run.tierId, run.rank);
   mob.descentFloor = delveDepthAt(run.floors, run.floorIndex);
   if (floor?.endless) mob.descentEndless = true;
 }

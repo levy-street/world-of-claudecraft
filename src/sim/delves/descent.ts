@@ -34,7 +34,7 @@ import { dailyDelveBoardId, recordDescentDaily, weeklyDelveBoardId } from '../de
 import { stampDescentBest } from '../descent_tier';
 import {
   abyssalPressureStacks,
-  descentCopperMult,
+  descentTierCopperMult,
   endlessDelveBoardId,
   endlessLevelBonus,
   pressuredHeal,
@@ -55,6 +55,7 @@ import type {
   DescentRank,
   Entity,
 } from '../types';
+import { MAX_LEVEL } from '../types';
 import { DELVE_DAILY_FULL_CLEARS, delveBonusMarksFor, refreshDelveDaily } from './daily_window';
 import {
   ALTAR_LEAVE,
@@ -64,6 +65,7 @@ import {
   parseBargain,
 } from './descent_extras';
 import { codexCleared, codexCombo, codexDepth, codexTaken } from './descent_journal';
+import { endlessPayShare } from './descent_levels';
 import {
   DESCENT_LEVEL_STEP,
   descentEnemyLevel,
@@ -287,6 +289,7 @@ export function joinDelveDescent(ctx: SimContext, run: DelveRun, pid: number): v
       : DESCENT_TUNING.startingCandles + (unlocks.includes('deep_75') ? 1 : 0);
     if (twist?.luck) b.luckEarned = twist.luck;
     b.bestBefore = meta.delveDeepest;
+    if ((ctx.entities.get(pid)?.level ?? MAX_LEVEL) < MAX_LEVEL) b.leveling = true;
     if (run.floorIndex === 0 && unlocks.includes('candlewatch')) {
       queueVotiveOffer(ctx, run, pid, 0);
     }
@@ -1051,10 +1054,11 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       : { xpMult: 1, copperMult: 1, extraEliteMarks: 0, candles: 0 };
     if (fxr.candles > 0) grantCandles(run, pid, fxr.candles);
     if (boons) refreshDelveStats(ctx, meta);
-    // Endless floors pay no XP or copper (the copper draw still happens).
-    const paid = !floor.endless;
+    // An Endless floor pays only a character still leveling (the copper draw always
+    // happens, so the stream stays in step).
+    const share = floor.endless ? endlessPayShare(e.level) : 1;
     if (fight) {
-      xp = Math.round(descentXpBar(e) * DESCENT_TUNING.floorXpPct * fxr.xpMult);
+      xp = Math.round(descentXpBar(e) * DESCENT_TUNING.floorXpPct * fxr.xpMult * share);
       const rng = new Rng(
         (run.seed ^
           FLOOR_COPPER_SALT ^
@@ -1066,12 +1070,9 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
         rng.int(copperMin, copperMax) *
           DESCENT_TUNING.floorCopperPct *
           fxr.copperMult *
-          descentCopperMult(floor.endless, run.tierId, run.rank),
+          descentTierCopperMult(run.tierId, run.rank),
       );
-      if (!paid) {
-        xp = 0;
-        copper = 0;
-      }
+      if (share === 0) copper = 0;
       if (xp > 0 && !e.dead) ctx.grantXp(xp, meta);
       meta.copper += copper;
       restorePct(e, pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0));
@@ -1110,7 +1111,7 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
     } else if (floor.endless && run.endless) {
       const board = endlessDelveBoardId(run.delveId, run.rank ?? run.tierId);
       const endlessDepth = run.endless.startDepth + floor.endless;
-      recordDescentEndless(ctx, meta, board, endlessDepth);
+      if (!boons?.leveling) recordDescentEndless(ctx, meta, board, endlessDepth);
       deedsMod.onDescentEndlessDepthForDeeds(ctx, meta, endlessDepth);
     }
     announceNewUnlocks(ctx, meta, before);
@@ -1334,6 +1335,7 @@ export type DescentWire = Pick<
   | 'party'
   | 'votives'
   | 'prismatic'
+  | 'leveling'
   | 'omen'
   | 'curses'
   | 'twist'
@@ -1392,6 +1394,7 @@ export function descentWire(ctx: SimContext, run: DelveRun, pid: number): Descen
       .map((member) => ({ playerId: member, candles: run.candles[member] ?? 0 })),
     votives: b ? [...b.votives] : [],
     ...(b?.prismatic?.length ? { prismatic: [...b.prismatic] } : {}),
+    ...(b?.leveling ? { leveling: true as const } : {}),
     omen: b?.omen ?? null,
     curses: b?.curses ? [...b.curses] : [],
     twist: run.twist ?? null,

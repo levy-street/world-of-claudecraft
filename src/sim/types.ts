@@ -8103,6 +8103,9 @@ export interface Entity extends ClientMirroredEntityFields {
   // multiply by these AFTER the rng draw. undefined = 1 (normal difficulty).
   mechanicDamageMult?: number;
   mechanicHealMult?: number;
+  /** Scale on what its landed hits leave behind (poisons, burns, blights, its own frenzy):
+   *  a descent stamps it on an enemy below its authored level (delves/descent_levels.ts). */
+  onHitMult?: number;
   // Per-entity multiplier for mechanic-applied burn auras. Kept separate from
   // the impact so Heroic Sentinel sweep and burn tuning can differ safely.
   mechanicBurnDamageMult?: number;
@@ -8281,13 +8284,14 @@ export interface Entity extends ClientMirroredEntityFields {
    *  own death can never re-trigger the same affix (would otherwise chain forever). */
   affixSpawned?: boolean;
   /** Its copper drop's multiplier, stamped when a descent spawns it
-   *  (endless_descent.ts descentCopperMult). Absent everywhere else. */
+   *  (endless_descent.ts descentTierCopperMult). Absent everywhere else. */
   copperMult?: number;
   /** The overall descent floor it spawned on (Endless keeps counting past the
    *  finale), stamped beside copperMult; drives delves/descent_resources.ts. */
   descentFloor?: number;
-  /** Spawned on an Endless floor: its kill pays no XP, copper or items (the
-   *  rolls still draw, so every stream stays in step). */
+  /** Spawned on an Endless floor: its kill pays only characters still leveling
+   *  (delves/descent_levels.ts endlessPayShare; the rolls still draw, so every stream
+   *  stays in step). */
   descentEndless?: boolean;
   /** An encounter part that grew back after it fell (the Mere Hydra's regrown
    *  head, encounters/drowned_temple/hydra_regrowth.ts): its first death paid
@@ -13950,6 +13954,8 @@ export interface DelveBoonState {
   offers: DelveVotiveOffer[];
   /** Rekindles (offer rerolls) left this run. */
   rerolls: number;
+  /** Entered below MAX_LEVEL: the run stays off the Endless board. */
+  leveling?: boolean;
   /** Votives this player banned this run (DESCENT_TUNING.bansPerRun at most):
    * no draw offers them again until the run ends. */
   banned?: string[];

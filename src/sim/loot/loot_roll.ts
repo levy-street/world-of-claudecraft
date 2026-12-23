@@ -41,8 +41,9 @@
 import { bagPools, canGrantItemInstance } from '../bags';
 import { HEROIC_BOSS_LOOT } from '../content/heroic_loot';
 import { ITEMS, MOBS, QUESTS } from '../data';
-import { descentBagDrops } from '../delves/descent_bags';
+import { DESCENT_PLAIN_BAGS, descentBagDrops } from '../delves/descent_bags';
 import { descentGearDrops } from '../delves/descent_gear';
+import { endlessPayShare } from '../delves/descent_levels';
 import { descentResourceDrops } from '../delves/descent_resources';
 import { formatMoney } from '../format_money';
 import { publicInstanceView } from '../item_instance_transfer';
@@ -66,7 +67,7 @@ import type {
   MasterLootPrompt,
   MasterLootThreshold,
 } from '../types';
-import { cloneItemInstancePayload, dist2d, PARTY_XP_RANGE } from '../types';
+import { cloneItemInstancePayload, dist2d, MAX_LEVEL, PARTY_XP_RANGE } from '../types';
 import { grantAwardedLootItem, grantOrHoldAwardedLoot, mobLootSource } from './awarded_loot_hold';
 import { announceBossDrops } from './boss_drop_announce';
 import { lootItemUsableByClasses, usableRollGroup } from './class_locked_drop';
@@ -388,24 +389,33 @@ export function rollLoot(
       }
     }
   }
+  // An Endless floor pays only characters still leveling (delves/descent_levels.ts):
+  // gear, a starter bag and copper, nothing from the enemy's own table. Every roll
+  // still draws, so the streams stay in step.
+  const roster = eligible.length > 0 ? eligible : [meta];
+  const pays = (m: PlayerMeta): boolean =>
+    !mob.descentEndless || endlessPayShare(ctx.entities.get(m.entityId)?.level ?? MAX_LEVEL) > 0;
+  if (mob.descentEndless) items.length = 0;
   // Descent kills may leave one piece of level-matched gear per descending
   // player (delves/descent_gear.ts). Drawn from each player's run-local stream,
   // never ctx.rng, so every other table keeps its draws; [] outside a descent.
-  items.push(...descentGearDrops(ctx, mob, eligible.length > 0 ? eligible : [meta]));
+  items.push(...descentGearDrops(ctx, mob, roster, pays));
   // And a 3% chance of one batch of 1-5 crafting resources, rarer tiers opening
   // every ten floors (delves/descent_resources.ts), on the killer's run stream.
-  items.push(...descentResourceDrops(ctx, mob, meta));
+  const resources = descentResourceDrops(ctx, mob, meta);
+  if (!mob.descentEndless) items.push(...resources);
   // And a rare bag (0.5%, elites and bosses 3%), bigger ones deeper
   // (delves/descent_bags.ts), on the same run stream.
-  items.push(...descentBagDrops(ctx, mob, meta));
-  // Descent monsters pay more copper, more again on deeper Endless floors
-  // (a value scale after the roll, no extra draw).
+  const bags = descentBagDrops(ctx, mob, meta);
+  items.push(
+    ...(mob.descentEndless
+      ? bags.filter((bag) => pays(meta) && DESCENT_PLAIN_BAGS.includes(bag.itemId))
+      : bags),
+  );
+  // Descent monsters pay more copper (a value scale after the roll, no extra draw).
   if (mob.copperMult) copper = Math.round(copper * mob.copperMult);
-  // Endless floors pay nothing: the rolls above still drew, so streams stay in step.
-  if (mob.descentEndless) {
-    copper = 0;
-    items.length = 0;
-  }
+  // Copper is shared, so everyone it would reach has to be leveling.
+  if (!roster.every(pays)) copper = 0;
   // Buddies are deliberately NOT corpse loot: the per-player companion roll
   // rides the boss death site instead (src/sim/buddy_drops.ts, content/
   // buddy_sources.ts), so no kill anywhere draws for one here.

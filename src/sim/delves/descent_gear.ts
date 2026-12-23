@@ -6,7 +6,9 @@
 //
 //   chance  5% (elites and bosses 15%), +0.5% per Luck above 1
 //   level   gear whose source level is within 1 of the player's (widening to 3,
-//           then 5, if that band is empty), never above what they can equip
+//           then 5, if that band is empty), never above what they can equip; up to
+//           level 4 the plain Eastbrook vendor pieces join in, since almost no green
+//           exists that low
 //   quality green 75%, blue 25%; each Luck above 1 moves 2% to blue, at most 60%
 //
 // Determinism: every draw comes from the player's run-local Votive proc stream
@@ -32,9 +34,22 @@ export const DESCENT_GEAR = {
   rareChance: 0.25,
   rarePerLuck: 0.01,
   rareCap: 0.6,
+  /** Up to this level STARTER_GEAR can drop too. */
+  starterUntil: 4,
   /** Source-level bands tried in turn until one has gear. */
   bands: [1, 3, 5],
 };
+
+/** Eastbrook's plain vendor stock: a first upgrade over what a character starts with. */
+export const STARTER_GEAR: readonly string[] = [
+  'bronzework_mace',
+  'eastbrook_buckler',
+  'eastbrook_greatsword',
+  'hickory_shortstaff',
+  'hobnail_boots',
+  'vale_carving_knife',
+  'valespun_robe',
+];
 
 type GearQuality = 'uncommon' | 'rare';
 
@@ -80,11 +95,15 @@ export function descentGearCandidates(
   const fits = gearPool().filter(
     (g) => g.quality === quality && fitsClass(cls, g.def) && requiredLevelFor(g.def) <= level,
   );
+  const starter =
+    level <= DESCENT_GEAR.starterUntil
+      ? STARTER_GEAR.filter((id) => ITEMS[id] && fitsClass(cls, ITEMS[id]))
+      : [];
   for (const band of DESCENT_GEAR.bands) {
     const near = fits.filter((g) => Math.abs(g.level - level) <= band);
-    if (near.length > 0) return near.map((g) => g.id);
+    if (near.length > 0) return [...near.map((g) => g.id), ...starter];
   }
-  return [];
+  return starter;
 }
 
 function rollForMember(ctx: SimContext, victim: Entity, meta: PlayerMeta): string | null {
@@ -116,12 +135,14 @@ export function descentGearDrops(
   ctx: SimContext,
   victim: Entity,
   eligible: PlayerMeta[],
+  /** Who may keep a piece; everyone still rolls. */
+  pays: (meta: PlayerMeta) => boolean = () => true,
 ): LootSlot[] {
   if (victim.kind !== 'mob' || victim.ownerId !== null) return [];
   const out: LootSlot[] = [];
   for (const meta of eligible) {
     const id = rollForMember(ctx, victim, meta);
-    if (id) out.push({ itemId: id, count: 1 });
+    if (id && pays(meta)) out.push({ itemId: id, count: 1 });
   }
   return out;
 }

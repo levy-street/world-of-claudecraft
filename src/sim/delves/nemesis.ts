@@ -18,7 +18,8 @@ import type { SimContext } from '../sim_context';
 import type { DelveFloorPlan, DelveRun, Entity, NemesisRecord } from '../types';
 import { currentDelveFloor, queueVotiveOffer } from './descent';
 import { clearNemesis, recordNemesis } from './descent_journal';
-import { isDescentRun } from './descent_mob';
+import { descentEased } from './descent_levels';
+import { descentEnemyLevel, isDescentRun } from './descent_mob';
 
 export const NEMESIS_TUNING = {
   /** Its health and damage over the enemy it was (or over an elite, if it was weaker). */
@@ -65,6 +66,7 @@ export function nemesisDue(
 ): NemesisRecord | null {
   if (!floor || !isDescentRun(run) || run.daily || run.twist || run.nemesis || run.nemesisMet)
     return null;
+  if (descentEased(DELVES[run.delveId], descentEnemyLevel(run))) return null;
   const pids =
     run.memberOrder.length > 0
       ? run.memberOrder

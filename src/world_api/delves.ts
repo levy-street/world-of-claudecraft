@@ -89,6 +89,9 @@ export interface DelveRunInfo {
   votives: string[];
   /** Held Pacts taken Prismatic (their chips shine). */
   prismatic?: string[];
+  /** The viewer entered below the level cap: Endless pays them, and the board does not
+   *  count the run. */
+  leveling?: true;
   omen: string | null;
   resonance: DelveVow[];
   /** The viewer's front Votive offer, how many more are queued, and Rekindles left. */

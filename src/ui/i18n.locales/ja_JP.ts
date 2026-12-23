@@ -8003,7 +8003,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.offline': 'オフラインでは自分の記録のみ残る。',
   'hudChrome.endless.promptTitle': 'エンドレスに挑む？',
   'hudChrome.endless.promptBody':
-    '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。最深フロアは歴代エンドレスランキングに残る。エンドレスのフロアでは戦利品もゴールドも経験値も手に入らない。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
+    '全{depth}フロアを踏破した。さらに進む？ フロアは終わらない。進むほど強くなり、5フロアごとに深淵の圧力が1つ重なる。レベル20で入った場合、最深フロアは歴代エンドレスランキングに残る。エンドレスのフロアで報酬を得るのはレベル20未満だけで、経験値は半分、装備とゴールドも手に入る。やめるならいつもの出口から帰ろう。一度進めば、帰る道は「降下を放棄」だけ。',
   'hudChrome.endless.accept': 'エンドレスへ',
   'hudChrome.descentPeaks.epithet.e0': '赦されざる者',
   'hudChrome.descentPeaks.epithet.e1': '墓を築く者',
@@ -8253,7 +8253,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentRivals.newBest': '自己ベスト更新：第{depth}階層',
   'hudChrome.endless.decline': '今回はやめる',
   'hudChrome.endless.summary':
-    '最終フロアを踏破するとエンドレスに挑める。到達した最深フロアが歴代ランキングに残る。エンドレスのフロアでは戦利品もゴールドも経験値も手に入らない。',
+    '最終フロアを踏破するとエンドレスに挑める。レベル20で入った場合、最深フロアが歴代ランキングに残る。エンドレスのフロアで報酬を得るのはレベル20未満だけで、経験値は半分、装備とゴールドも手に入る。',
   'hudChrome.endless.boardTitle': 'エンドレスランキング（歴代）',
   'hudChrome.endless.empty': 'ここでエンドレスに挑んだ者はまだいない。',
   'hudChrome.endless.floor': 'フロア{depth}',

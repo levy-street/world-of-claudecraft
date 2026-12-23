@@ -7960,7 +7960,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentDaily.offline': '오프라인에서는 내 기록만 남습니다.',
   'hudChrome.endless.promptTitle': '무한 모드에 도전할까요?',
   'hudChrome.endless.promptBody':
-    '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 가장 깊은 층이 역대 무한 순위표에 남습니다. 무한 층에서는 전리품, 골드, 경험치를 얻을 수 없습니다. 그만두려면 평소처럼 출구로 나가세요. 한번 들어가면 나가는 길은 ‘하강 포기’뿐입니다.',
+    '{depth}층을 모두 공략했습니다. 계속 내려갈까요? 층은 끝나지 않습니다. 층마다 더 강해지고, 5층마다 심연의 압박이 한 중첩 쌓입니다. 20레벨로 입장했다면 가장 깊은 층이 역대 무한 순위표에 남습니다. 무한 층은 20레벨 미만에게만 보상을 줍니다: 경험치 절반, 장비, 골드. 그만두려면 평소처럼 출구로 나가세요. 한번 들어가면 나가는 길은 ‘하강 포기’뿐입니다.',
   'hudChrome.endless.accept': '무한 모드로',
   'hudChrome.descentPeaks.epithet.e0': '용서받지 못한 자',
   'hudChrome.descentPeaks.epithet.e1': '무덤을 짓는 자',
@@ -8212,7 +8212,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.descentRivals.newBest': '개인 최고 기록 경신: {depth}층',
   'hudChrome.endless.decline': '이번엔 그만',
   'hudChrome.endless.summary':
-    '마지막 층을 공략하면 무한 모드에 도전할 수 있습니다. 도달한 가장 깊은 층이 역대 순위표에 남습니다. 무한 층에서는 전리품, 골드, 경험치를 얻을 수 없습니다.',
+    '마지막 층을 공략하면 무한 모드에 도전할 수 있습니다. 20레벨로 입장했다면 도달한 가장 깊은 층이 역대 순위표에 남습니다. 무한 층은 20레벨 미만에게만 보상을 줍니다: 경험치 절반, 장비, 골드.',
   'hudChrome.endless.boardTitle': '무한 순위표 (역대)',
   'hudChrome.endless.empty': '아직 이곳에서 무한 모드에 도전한 사람이 없습니다.',
   'hudChrome.endless.floor': '{depth}층',

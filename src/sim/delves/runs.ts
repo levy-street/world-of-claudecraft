@@ -124,7 +124,8 @@ import {
   type SavedDescent,
   setSavedDescent,
 } from './descent_journal';
-import { descentEnemyLevel, isDescentRun, stageDescentMob } from './descent_mob';
+import { delveEntryLevel, descentEased } from './descent_levels';
+import { descentEnemyLevel, followPartyLevel, isDescentRun, stageDescentMob } from './descent_mob';
 import { foldDescent, unfoldPlayer, unfoldRun } from './descent_save';
 import {
   clearDrownedLitanyBossState,
@@ -535,12 +536,16 @@ export function enterDelve(
     ctx.error(r.meta.entityId, 'Unknown delve tier.');
     return;
   }
-  if (r.e.level < delve.minLevel) {
-    ctx.error(r.meta.entityId, `You must be level ${delve.minLevel} to enter ${delve.name}.`);
+  const tierDef = delve.tiers.find((t) => t.id === tierId);
+  const entryLevel = delveEntryLevel(delve, mode, tierId);
+  // A Standard run on Heroic names the tier below; every other gate is the level alone.
+  const tierGate = mode === 'standard' && r.e.level >= delve.minLevel;
+  if (r.e.level < entryLevel && !tierGate) {
+    const need = mode === 'standard' ? delve.minLevel : entryLevel;
+    ctx.error(r.meta.entityId, `You must be level ${need} to enter ${delve.name}.`);
     return;
   }
-  const tierDef = delve.tiers.find((t) => t.id === tierId);
-  if (tierDef?.minPlayerLevel && r.e.level < tierDef.minPlayerLevel) {
+  if (tierGate && tierDef?.minPlayerLevel && r.e.level < tierDef.minPlayerLevel) {
     ctx.error(
       r.meta.entityId,
       `You must be level ${tierDef.minPlayerLevel} to enter ${delve.name} on ${tierDef.label}.`,
@@ -689,9 +694,10 @@ export function claimDelveRun(
   const delve = DELVES[delveId];
   run.partyKey = key;
   run.rank = mode === 'standard' ? null : rank;
-  // A descent scales to the player who opens it: their level above the delve's
-  // minimum lifts every enemy (depth, Heroic and Endless levels stack on top).
-  run.levelLift = mode === 'standard' ? 0 : Math.max(0, entryLevel - delve.minLevel);
+  // A descent scales to the player who opens it: their level against the delve's
+  // minimum lifts or lowers every enemy, and each later floor reads the party again
+  // (descent_mob.ts followPartyLevel).
+  run.levelLift = mode === 'standard' || entryLevel <= 0 ? 0 : entryLevel - delve.minLevel;
   // The Daily keeps the global draw (rng order stays the same) but plays the day's
   // shared seed, so every player meets the same floors, offers and affixes.
   const rolledSeed = ctx.rng.int(1, 0x7fffffff);
@@ -987,9 +993,11 @@ export function descentEliteSwaps(
 ): { index: number; mobId: string }[] {
   const first = descentEliteSwap(run, floor, spawnCount);
   if (!first) return [];
+  // The usual elite stays away while the descent is eased (descent_levels.ts).
+  const usual = descentEased(DELVES[run.delveId], descentEnemyLevel(run)) ? 0 : 1;
   const want = Math.min(
     spawnCount,
-    (weeklyTwist(run.twist)?.elitesPerFight ?? 1) + (perilOf(floor)?.extraElites ?? 0),
+    (weeklyTwist(run.twist)?.elitesPerFight ?? usual) + (perilOf(floor)?.extraElites ?? 0),
   );
   return Array.from({ length: want }, (_, i) => ({
     index: (first.index + i) % spawnCount,
@@ -1702,6 +1710,10 @@ export function advanceDelveModule(ctx: SimContext, run: DelveRun): void {
   }
   run.moduleIndex = run.floorIndex % 2;
   run.modules = delveBayWindow(run.floors, run.floorIndex);
+  followPartyLevel(
+    run,
+    members.flatMap((pid) => ctx.entities.get(pid)?.level ?? []),
+  );
   spawnDelveModule(ctx, run);
   onDelveFloorEntered(ctx, run);
   const entry = delveModuleEntry(ctx, run);
