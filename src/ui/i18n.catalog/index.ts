@@ -1246,6 +1246,37 @@ export const en = {
         pitlordEngage: 'Kneel, or burn.',
         pitlordEnrage: 'THE CITADEL DEVOURS!',
       },
+      // The rift's boss lines (src/sim/rift/boss_announcement.ts and the floor detail in
+      // upgrader_draft.ts), rebuilt by src/ui/rift_announce_i18n.ts. {mechanics} is a
+      // localized list: kit mechanic names, then the `ability` phrases below.
+      announce: {
+        synopsis: 'A {count}-stage descent whose environments converge on {name}.',
+        scars: '{theme} architecture carries scars from the neighboring floor.',
+        concept:
+          '{name} is a boss shaped by unstable Rift energy, drawn from the {lineage} lineage. The climax brings {mechanics}.',
+        lineage: {
+          undead: 'undead',
+          demon: 'demon',
+          spider: 'spider',
+          ogre: 'ogre',
+          humanoid: 'humanoid',
+          dragonkin: 'dragonkin',
+          mudfin: 'mudfin',
+        },
+        ability: {
+          aoePulse: 'area pulses',
+          bigCast: 'a devastating cast',
+          summonAdds: 'summoned adds',
+          enrage: 'enrage',
+          rampage: 'a rampage',
+          cinder: 'cinder burns',
+          ensnare: 'ensnares',
+          cleave: 'cleaving strikes',
+          soulrot: 'soul rot',
+          stomp: 'a ground stomp',
+          knockback: 'knockback',
+        },
+      },
       // Generated rift and Buried Hoard place names (src/sim/rift/rift_gen.ts
       // generateRiftPlan / generateRiftFloor, src/sim/content/rift/infernal_citadel.ts).
       // The sim composes English from a theme name, a noun, a suffix and a depth;

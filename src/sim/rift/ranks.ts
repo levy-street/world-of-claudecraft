@@ -77,6 +77,11 @@ const GATED_DRIVER_KEYS = new Set([
   'infernoChannel',
 ]);
 
+/** Is this template key a driver a kit's rankMechanics list switches off? */
+export function riftGatedDriver(key: string): boolean {
+  return GATED_DRIVER_KEYS.has(key);
+}
+
 export function riftMechanicSuppressed(mob: Entity, key: string): boolean {
   const limit = mob.riftMechanicLimit;
   if (limit === undefined) return false;

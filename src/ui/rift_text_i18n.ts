@@ -97,6 +97,11 @@ export function riftPlaceNouns(): string[] {
   return [...nouns];
 }
 
+/** Localize a bare rift theme name ("Frostbound"), or null when it is not one. */
+export function localizeRiftThemeName(name: string): string | null {
+  return locTheme(name);
+}
+
 function locTheme(name: string): string | null {
   const key = themes().get(name);
   return key ? t(key) : null;

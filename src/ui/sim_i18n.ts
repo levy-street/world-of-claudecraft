@@ -44,6 +44,7 @@ import {
   type TranslationKey,
   t,
 } from './i18n';
+import { localizeRiftAnnouncement } from './rift_announce_i18n';
 import { riftBossAliasNameFor, riftBossAliasNameFromSource } from './rift_boss_alias_name';
 import { localizeRiftKitName, localizeRiftKitText } from './rift_boss_kit_i18n';
 import { localizeRiftBossYell, localizeRiftPlaceName } from './rift_text_i18n';
@@ -31412,6 +31413,8 @@ export function localizeSimText(text: string): string | null {
   // The ranked-rift boss kits' yells and log lines (rift_boss_kit_i18n.ts).
   const riftKit = localizeRiftKitText(text);
   if (riftKit !== null) return riftKit;
+  const riftAnnounce = localizeRiftAnnouncement(text, locMob, localizeSimAuraName);
+  if (riftAnnounce !== null) return riftAnnounce;
   if (text === 'That material selection is no longer available.')
     return t('hudChrome.materialStackSelectionUnavailable');
   if (text === HELPER_ENTRY_TEXT) return t('hudChrome.raidLockout.helperEntry');

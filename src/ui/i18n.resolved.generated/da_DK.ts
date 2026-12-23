@@ -14758,6 +14758,33 @@ export const da_DK: EnTranslations = {
         "pitlordEngage": "Knæl, eller brænd.",
         "pitlordEnrage": "CITADELLET SLUGER!"
       },
+      "announce": {
+        "synopsis": "A {count}-stage descent whose environments converge on {name}.",
+        "scars": "{theme} architecture carries scars from the neighboring floor.",
+        "concept": "{name} is a boss shaped by unstable Rift energy, drawn from the {lineage} lineage. The climax brings {mechanics}.",
+        "lineage": {
+          "undead": "undead",
+          "demon": "demon",
+          "spider": "spider",
+          "ogre": "ogre",
+          "humanoid": "humanoid",
+          "dragonkin": "dragonkin",
+          "mudfin": "mudfin"
+        },
+        "ability": {
+          "aoePulse": "area pulses",
+          "bigCast": "a devastating cast",
+          "summonAdds": "summoned adds",
+          "enrage": "enrage",
+          "rampage": "a rampage",
+          "cinder": "cinder burns",
+          "ensnare": "ensnares",
+          "cleave": "cleaving strikes",
+          "soulrot": "soul rot",
+          "stomp": "a ground stomp",
+          "knockback": "knockback"
+        }
+      },
       "place": {
         "hoardFloor": "Begravet skat: {theme}",
         "sanctumFloor": "Helligdommen i {theme}: dybde {depth}",

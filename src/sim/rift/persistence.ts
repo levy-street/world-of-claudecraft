@@ -20,6 +20,7 @@ import type {
   RiftUpgradeStatus,
 } from './types';
 import { riftUpgradeHash, validateRiftUpgrade } from './upgrade';
+import { refreshHeuristicRiftText } from './upgrader_draft';
 
 const MAX_SAVED_EVENTS = 64;
 const TIERS = new Set<RiftTier>(['C', 'B', 'A', 'S']);
@@ -167,7 +168,7 @@ export function loadRiftWorldState(ctx: SimContext, input: unknown, nowMs: numbe
       Math.max(1, Math.round(raw.seed)) >>> 0,
       RIFT_TIER_INFO[raw.tier].baseLevel,
     ).floorCount;
-    const validatedUpgrade = raw.upgrade
+    let validatedUpgrade = raw.upgrade
       ? validateRiftUpgrade(raw.upgrade, expectedFloorCount).value
       : null;
     const expired = finite(raw.expiresAtMs) <= nowMs;
@@ -186,6 +187,14 @@ export function loadRiftWorldState(ctx: SimContext, input: unknown, nowMs: numbe
     if ((status === 'open' || status === 'active') && (expired || retired)) status = 'collapsed';
     else if (status === 'active') status = 'open';
     const tier = raw.tier;
+    // An authored artifact (ready) stays as written; only our own text is re-worded.
+    if (validatedUpgrade && status === 'open' && raw.upgradeStatus !== 'ready') {
+      validatedUpgrade = refreshHeuristicRiftText(
+        validatedUpgrade,
+        Math.max(1, Math.round(raw.seed)) >>> 0,
+        RIFT_TIER_INFO[tier].baseLevel,
+      );
+    }
     const upgradeHash = validatedUpgrade ? riftUpgradeHash(validatedUpgrade) : null;
     const event: RiftEvent = {
       eventId: raw.eventId,

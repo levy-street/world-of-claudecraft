@@ -2,13 +2,10 @@
 // The local artifact is immediately playable and doubles as the fallback when
 // an optional server-side AI service is disabled, slow, invalid, or over budget.
 
-import {
-  queryRiftMonsters,
-  RIFT_ABILITY_LABELS,
-  RIFT_MONSTER_BY_ID,
-} from '../content/rift/monster_index';
+import { queryRiftMonsters, RIFT_MONSTER_BY_ID } from '../content/rift/monster_index';
 import { RIFT_THEMES } from '../content/rift/themes';
 import type { SimContext } from '../sim_context';
+import { riftBossConcept, riftBossMechanicLabels, riftBossSynopsis } from './boss_announcement';
 import { generateRiftFloor, generateRiftPlan, isSetPieceRift } from './rift_gen';
 import type { RiftEvent, RiftUpgradeManifest } from './types';
 import { riftUpgradeHash, validateRiftUpgrade } from './upgrade';
@@ -46,19 +43,6 @@ export interface RiftDungeonDraft {
 
 function themeIdForName(name: string): string {
   return RIFT_THEMES.find((theme) => theme.name === name)?.id ?? 'infernal_citadel';
-}
-
-/** Renders a boss's raw ability keys as a natural-language mechanic list (e.g.
- * "area pulses, summoned adds, and enrage") instead of joining the internal
- * camelCase keys directly, which reads as leaked identifiers to a player. */
-function mechanicList(abilities: readonly string[]): string {
-  const labels = abilities.map(
-    (key) => RIFT_ABILITY_LABELS[key as keyof typeof RIFT_ABILITY_LABELS] ?? key,
-  );
-  if (labels.length === 0) return '';
-  if (labels.length === 1) return labels[0];
-  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
-  return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
 }
 
 export function buildRiftDungeonDraft(seed: number, baseLevel: number): RiftDungeonDraft {
@@ -100,7 +84,8 @@ export function buildRiftDungeonDraft(seed: number, baseLevel: number): RiftDung
         role: entry.role,
         rarity: entry.rarity,
         themes: entry.themes,
-        abilities: entry.abilities,
+        abilities:
+          entry.role === 'boss' ? riftBossMechanicLabels(entry.id, baseLevel) : entry.abilities,
         lore: entry.lore,
       })),
   };
@@ -126,7 +111,7 @@ export function buildHeuristicRiftUpgrade(draft: RiftDungeonDraft): RiftUpgradeM
   const manifest: RiftUpgradeManifest = {
     schemaVersion: 1,
     title: draft.name,
-    synopsis: `A ${draft.floorCount}-stage descent whose environments converge on ${finalBoss.name}.`,
+    synopsis: riftBossSynopsis(draft.floorCount, finalBoss.name),
     lore: [
       `The breach has drawn creatures from ${[...new Set(draft.floors.map((floor) => floor.themeName))].join(', ')} into one unstable domain.`,
       `${finalBoss.name} anchors the fracture and must fall before it can be sealed.`,
@@ -159,7 +144,7 @@ export function buildHeuristicRiftUpgrade(draft: RiftDungeonDraft): RiftUpgradeM
     boss: {
       templateId: finalBoss.id,
       name: finalBoss.name,
-      concept: `${finalBoss.lore} Its existing ${mechanicList(finalBoss.abilities) || 'melee'} mechanics form the climax.`,
+      concept: riftBossConcept(finalBoss.id, draft.baseLevel),
     },
     rewards: { lootMultiplier: 1, craftingMaterialBias: 0.25 },
     assetRequests: [
@@ -172,6 +157,25 @@ export function buildHeuristicRiftUpgrade(draft: RiftDungeonDraft): RiftUpgradeM
     ],
   };
   return validateRiftUpgrade(manifest, draft.floorCount).value;
+}
+
+/** Re-word a saved heuristic manifest from today's boss tables. Its text was
+ * written when the portal opened, so a save can still name a boss as he was
+ * before a rename. Only the text moves: floors, rewards and boss id stay. */
+export function refreshHeuristicRiftText(
+  saved: RiftUpgradeManifest,
+  seed: number,
+  baseLevel: number,
+): RiftUpgradeManifest {
+  const fresh = buildHeuristicRiftUpgrade(buildRiftDungeonDraft(seed, baseLevel));
+  if (!fresh || fresh.boss.templateId !== saved.boss.templateId) return saved;
+  return {
+    ...saved,
+    synopsis: fresh.synopsis,
+    lore: fresh.lore,
+    boss: fresh.boss,
+    assetRequests: fresh.assetRequests,
+  };
 }
 
 export function installRiftUpgrade(
