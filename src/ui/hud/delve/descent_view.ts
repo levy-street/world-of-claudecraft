@@ -610,8 +610,11 @@ export function descentTrackerView(
     allyCandles: run.party.map((ally) =>
       t('delveUi.descent.candlesAlly', { name: allyName(ally.playerId), count: num(ally.candles) }),
     ),
+    // In Endless the finish has already paid them.
     eliteMarksLine:
-      run.eliteMarks > 0 ? t('delveUi.descent.eliteMarks', { count: num(run.eliteMarks) }) : null,
+      run.eliteMarks > 0 && endless === null
+        ? t('delveUi.descent.eliteMarks', { count: num(run.eliteMarks) })
+        : null,
     affixesPendingLine:
       run.affixesPending > 0
         ? t('delveUi.descent.affixesPending', { count: num(run.affixesPending) })

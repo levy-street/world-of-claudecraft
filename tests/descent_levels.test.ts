@@ -25,6 +25,7 @@ import { Sim } from '../src/sim/sim';
 import type { DelveEntryMode, DelveRun, PlayerClass, WorldContent } from '../src/sim/types';
 import { ALL_CLASSES, MAX_LEVEL } from '../src/sim/types';
 import { terrainHeight } from '../src/sim/world';
+import { descentTrackerView } from '../src/ui/hud/delve/descent_view';
 
 const WORLD: WorldContent = { ...BUILTIN_WORLD, camps: [], npcs: {}, groundObjects: [] };
 const RELIQUARY = DELVES.collapsed_reliquary;
@@ -305,6 +306,19 @@ describe('Endless pays the leveling only', () => {
     }
     expect(meta.descentEndlessBests ?? {}).toEqual({});
     expect(sim.delveRun?.leveling).toBe(true);
+  });
+
+  it('banks no Marks on its elite and boss floors, and shows none', () => {
+    const sim = makeSim(10);
+    const run = enter(sim, RELIQUARY.id, 'rank_D', 'descent')!;
+    goEndless(sim, run);
+    run.eliteMarks[sim.playerId] = 1; // banked before the finish, which paid it
+    for (const kind of ['elite', 'boss'] as const) {
+      while (run.floors[run.floorIndex].kind !== kind) advance(sim, run);
+      clearFloor(sim, run);
+      expect(run.eliteMarks[sim.playerId], kind).toBe(1);
+    }
+    expect(descentTrackerView(sim.delveRun!, () => '').eliteMarksLine).toBeNull();
   });
 
   it('pays a level 20 nothing, on the board', () => {

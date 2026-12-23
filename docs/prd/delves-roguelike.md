@@ -103,7 +103,7 @@ payoff lands only on a finish, inside the daily window.
 
 - Floor XP and copper: paid as each fight floor falls (`onDelveFloorCleared`).
 - Finish (`grantDelveClearTo` then `grantDescentFinish`): the shipped clear payout
-  plus banked elite Marks and Votive or Omen finish Marks (inside the window, the
+  plus banked elite Marks (Endless floors past the finish bank none) and Votive or Omen finish Marks (inside the window, the
   `delveBonusMarksFor` rule), and the finish XP and copper multipliers.
 - Wipe, abandon or an idle-out (`settleDescentForPlayer`, also run by
   `freeDelveRun` for anyone never settled): banked elite Marks pay only inside

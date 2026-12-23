@@ -1077,8 +1077,11 @@ export function onDelveFloorCleared(ctx: SimContext, run: DelveRun): void {
       meta.copper += copper;
       restorePct(e, pressuredHeal(meta.delveBoons, meta.delveBoons?.special.floorHealPct ?? 0));
       if (bigFloor) {
-        eliteMarks = (DESCENT_TUNING.eliteMarks[run.tierId] ?? 1) * doubled + fxr.extraEliteMarks;
-        run.eliteMarks[pid] = (run.eliteMarks[pid] ?? 0) + eliteMarks;
+        // The finish pays the banked Marks, so an Endless floor past it banks none.
+        if (!floor.endless) {
+          eliteMarks = (DESCENT_TUNING.eliteMarks[run.tierId] ?? 1) * doubled + fxr.extraEliteMarks;
+          run.eliteMarks[pid] = (run.eliteMarks[pid] ?? 0) + eliteMarks;
+        }
         if (floor.eliteMobId) deedsMod.onDescentEliteClearedForDeeds(ctx, meta, floor.eliteMobId);
       }
     }
