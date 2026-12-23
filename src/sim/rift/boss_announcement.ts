@@ -9,9 +9,15 @@ import { RIFT_BOSS_MECHANICS } from '../content/rift/rift_boss_mechanics';
 import { RIFT_RANK_MECHANIC_BUDGET, riftGatedDriver, riftRankForBaseLevel } from './ranks';
 import { riftKitSlots } from './rift_boss_kit/rules';
 
+/** Does a kit switch this template ability off? The old gated drivers go through
+ *  rankMechanics (ranks.ts); the melee shove goes through riftKitShoveSuppressed. */
+function offForKitBoss(key: string): boolean {
+  return key === 'knockback' || riftGatedDriver(key);
+}
+
 /** What this boss can do at this rank, as player-facing phrases: the kit
  *  mechanics his rank opens, then the template abilities still live beside them
- *  (a kit switches the old gated drivers off, rift/ranks.ts). */
+ *  (offForKitBoss). S rank's Rift Fury is not listed apart from "enrage". */
 export function riftBossMechanicLabels(templateId: string, baseLevel: number): string[] {
   const abilities = RIFT_MONSTER_BY_ID[templateId]?.abilities ?? [];
   const label = (key: string) =>
@@ -22,7 +28,7 @@ export function riftBossMechanicLabels(templateId: string, baseLevel: number): s
   const named = RIFT_BOSS_MECHANICS[kit].flatMap((row) =>
     row.name && slots[row.slot] ? [RIFT_KIT_NAMES[row.name] as string] : [],
   );
-  return [...named, ...abilities.filter((key) => !riftGatedDriver(key)).map(label)];
+  return [...named, ...abilities.filter((key) => !offForKitBoss(key)).map(label)];
 }
 
 /** "a", "a and b", "a, b, and c". */

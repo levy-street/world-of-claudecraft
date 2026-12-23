@@ -96,6 +96,13 @@ describe('the announced mechanics', () => {
       'a rampage',
       'cleaving strikes',
     ]);
+    // His template still carries a shove, but the kit switches it off.
+    expect(riftBossMechanicLabels('rift_boss_storm', RIFT_RANK_BASE_LEVEL.B)).toEqual([
+      'Chain Lightning',
+      'Lightning Tether',
+      'Skyfall',
+      'enrage',
+    ]);
   });
 
   it('leaves the Infernal Citadel boss on his own full kit', () => {

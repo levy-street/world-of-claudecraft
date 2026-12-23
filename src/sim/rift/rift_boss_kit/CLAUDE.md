@@ -90,5 +90,9 @@ solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
   under `fightActiveShare` of the elapsed fight did not fight (`duelFought`),
   and then BOTH are Humbled and Durgan gains Scorn. A loser who fought pays
   nothing. Both duelists always heal `endHealShare` of max health.
+- The rift chat lines announce the mechanics from `content/rift/rift_boss_mechanics.ts`
+  (names only, rank-gated). A mechanic added to or moved in `RIFT_KIT_MECHANICS` changes
+  its row there too (`tests/rift_boss_announcement.test.ts`); a newly announced template
+  ability or boss family also needs a row in `src/ui/rift_announce_i18n.ts`.
 - Every English string here (bar names, yells, log lines) has a client matcher
   row (`src/ui/sim_i18n.ts`) in the same change (S3 guard).
