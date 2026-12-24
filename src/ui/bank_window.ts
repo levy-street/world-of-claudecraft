@@ -433,10 +433,10 @@ export class BankWindow {
       // deposit the item they clicked (the whole point of that routing is that
       // the guild grid is on screen to drop into).
       this.guildPane.activeView === 'contents' &&
-      // A READ-ONLY viewer's contents pane is a reading surface too (every
-      // member sees the bank; canEdit is false with no bank right at all): their bag click
-      // must not arm the guild deposit, so it falls to the same speak-path the
-      // Log view uses (bankOpen stays true, both deposit modes stay off).
+      // canEdit is ANY bank right: a viewer with none arms nothing (bankOpen stays
+      // true, both deposit modes stay off, the Log view's speak-path). A viewer who
+      // may only withdraw still arms it: the click then lands on the bags' rank
+      // refusal (bags_view.ts guildBankDepositBlockedRank), which says why.
       (this.deps.world().guildBankInfo?.canEdit ?? false)
     );
   }
