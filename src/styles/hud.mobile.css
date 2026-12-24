@@ -3844,6 +3844,15 @@
   body.mobile-touch #raid-boss-guide-window .rbg-ability-detail p {
     font-size: 10px;
   }
+  /* A landscape phone shows about 40% of its height below the boss picker: the
+     whole clip has to fit there. */
+  body.mobile-touch #raid-boss-guide-window .rbg-clip {
+    max-width: calc(var(--app-vh, 100dvh) * 0.4 / var(--window-scale, 1) * 16 / 9);
+  }
+  body.mobile-touch #raid-boss-guide-window .rbg-clip-toggle {
+    width: 44px;
+    height: 44px;
+  }
   /* Dungeon pages: four or five bosses ride one horizontal strip instead of a
      two-column grid, so the journal keeps its height on a landscape phone. */
   body.mobile-touch #raid-boss-guide-window .rbg-boss-nav-dungeon {

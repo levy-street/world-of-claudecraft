@@ -17,6 +17,7 @@ import {
   toCanonicalExternalUrl,
   withCspHeader,
 } from '../electron/shell_guards.cjs';
+import { mechanicClipFor } from '../src/ui/boss_journal/mechanic_clip_view';
 
 const APP = 'app://worldofclaudecraft';
 const DEV = 'http://127.0.0.1:5173';
@@ -223,6 +224,19 @@ describe('buildContentSecurityPolicy', () => {
 
     expect(localConnectSrc).toContain('http://127.0.0.1:8787');
     expect(localConnectSrc).toContain('ws://127.0.0.1:8787');
+  });
+
+  it('plays the boss guide clips from their own folder of the update host only', () => {
+    const clips = 'https://updates.worldofclaudecraft.com/mechanic-clips/';
+    const clip = mechanicClipFor('a', false, {
+      a: { file: 'a.0', behaviour: '', looks: '', status: 'published' },
+    });
+    expect(clip?.video.startsWith(clips)).toBe(true);
+    expect(clip?.poster.startsWith(clips)).toBe(true);
+    // default-src stops applying to media once media-src exists, so 'self' stays listed.
+    expect(directive('media-src')).toBe(`media-src 'self' ${clips}`);
+    expect(directive('img-src')?.split(' ')).toContain(clips);
+    expect(directive('connect-src')).not.toContain('updates.worldofclaudecraft.com');
   });
 
   it('mirrors the web build: Google Fonts, worker blobs, and the Turnstile frame', () => {

@@ -4501,6 +4501,9 @@ export const en_CA: EnTranslations = {
       "damageRange": "{min} to {max}",
       "finderOpen": "Boss Guide",
       "finderOpenLabel": "Open the boss guide for {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul forged Ignivar as a herald, a living seal, and the key to the Inner Crucible. The encounter tests water-conduit control, precise movement, and fast priority damage.",
         "phaseOpeningName": "The Herald Awakens",

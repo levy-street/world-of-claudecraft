@@ -22586,6 +22586,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.damageCompare': '通常 {normal} | 英雄 {heroic}',
   'hudChrome.raidBossGuide.finderOpen': 'ボス攻略',
   'hudChrome.raidBossGuide.finderOpenLabel': '{boss}のボス攻略を開く',
+  'hudChrome.raidBossGuide.clipLabel': '{ability}の映像',
+  'hudChrome.raidBossGuide.clipPlay': '映像を再生',
+  'hudChrome.raidBossGuide.clipPause': '映像を一時停止',
   'bossJournal.common.enrageName': '激昂',
   'bossJournal.common.phaseEnrageSummary': '体力が{health}を下回ると、ボスは戦闘終了まで激昂する。',
   'bossJournal.common.enrageSummary':

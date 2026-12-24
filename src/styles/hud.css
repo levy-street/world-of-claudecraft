@@ -12214,6 +12214,7 @@
   #raid-boss-guide-window .rbg-boss-tab:focus-visible,
   #raid-boss-guide-window .rbg-segmented button:focus-visible,
   #raid-boss-guide-window .rbg-model-load:focus-visible,
+  #raid-boss-guide-window .rbg-clip-toggle:focus-visible,
   #raid-boss-guide-window .rbg-model-stage > canvas:focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
@@ -12693,6 +12694,53 @@
   #raid-boss-guide-window .rbg-ability-detail p + p {
     margin-top: 7px;
     color: var(--color-text-light);
+  }
+  /* A mechanic's clip: its 16:9 box is reserved, so nothing jumps on load. */
+  #raid-boss-guide-window .rbg-clip {
+    position: relative;
+    max-width: 480px;
+    margin-top: 9px;
+    aspect-ratio: 16 / 9;
+    background: var(--color-rbg-detail-bg);
+  }
+  #raid-boss-guide-window .rbg-clip-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+  }
+  #raid-boss-guide-window .rbg-clip-toggle {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--color-rbg-detail-border);
+    border-radius: 50%;
+    background: var(--color-rbg-detail-bg);
+    color: var(--color-text-light);
+    cursor: pointer;
+  }
+  #raid-boss-guide-window .rbg-clip-toggle::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+  }
+  #raid-boss-guide-window .rbg-clip-toggle[data-playing="true"]::before {
+    clip-path: polygon(10% 0, 40% 0, 40% 100%, 60% 100%, 60% 0, 90% 0, 90% 100%, 10% 100%);
+  }
+  /* The icon is a background, which forced colors would paint over. */
+  @media (forced-colors: active) {
+    #raid-boss-guide-window .rbg-clip-toggle::before {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
   }
   /* The five-player dungeon pages (src/ui/boss_journal/): rank and defeated
      marks on the boss tabs, the Heroic callout, role tips, trade-off cards,

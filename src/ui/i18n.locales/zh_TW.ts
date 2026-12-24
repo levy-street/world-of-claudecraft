@@ -23112,6 +23112,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.damageCompare': '普通 {normal} | 英雄 {heroic}',
   'hudChrome.raidBossGuide.finderOpen': '首領指南',
   'hudChrome.raidBossGuide.finderOpenLabel': '開啟 {boss} 的首領指南',
+  'hudChrome.raidBossGuide.clipLabel': '{ability} 的示範片段',
+  'hudChrome.raidBossGuide.clipPlay': '播放片段',
+  'hudChrome.raidBossGuide.clipPause': '暫停片段',
   'bossJournal.common.enrageName': '狂暴',
   'bossJournal.common.phaseEnrageSummary': '生命值低於{health}時，首領進入狂暴狀態，直到戰鬥結束。',
   'bossJournal.common.enrageSummary':

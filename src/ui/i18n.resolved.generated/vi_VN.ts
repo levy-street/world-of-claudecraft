@@ -4501,6 +4501,9 @@ export const vi_VN: EnTranslations = {
       "damageRange": "{min} đến {max}",
       "finderOpen": "Hướng Dẫn Trùm",
       "finderOpenLabel": "Mở cẩm nang trùm cho {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul đã rèn ra Ignivar để làm một sứ giả, một con dấu sống, và chiếc chìa khóa đến Lò Luyện Bên Trong. Trận chiến này thử thách khả năng kiểm soát ống dẫn nước, di chuyển chính xác, và ưu tiên sát thương nhanh.",
         "phaseOpeningName": "Sứ Giả Thức Tỉnh",

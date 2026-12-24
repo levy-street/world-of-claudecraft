@@ -141,6 +141,13 @@ describe('/dev nythraxisraid', () => {
     const boss = pull(sim);
     const st = boss.nythraxis!;
     // Phase 1 mechanics on demand.
+    st.gravebreakerTimer = 60;
+    say('/dev nyx gravebreaker');
+    // Due on the next tick, so the driver casts it and rearms its own timer.
+    expect(st.gravebreakerTimer).toBeLessThan(1);
+    sim.tick();
+    sim.tick();
+    expect(st.gravebreakerTimer).toBeGreaterThan(1);
     say('/dev nyx spike');
     sim.tick();
     expect(st.boneSpikes!.length).toBe(2);

@@ -62,6 +62,55 @@ describe('RaidBossGuideWindow', () => {
 
   afterEach(() => setLanguage('en'));
 
+  it('shows the open mechanic with its clip, and stops it when the mechanic closes', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+    const clipFor = vi.fn((id: string) =>
+      id === 'raid/nythraxis/soul-rend' ? { id, video: '/a.mp4', poster: '/a.webp' } : null,
+    );
+    guide = new RaidBossGuideWindow({
+      root: () => root,
+      closeOthers,
+      captureFocus: () => null,
+      restoreFocus,
+      contextFallback: () => fallback,
+      attachTooltip,
+      hideTooltip,
+      clipFor,
+    });
+    const toggle = (id: string) =>
+      root.querySelector<HTMLButtonElement>(`[data-mechanic="${id}"]`)?.click();
+    guide.syncAvailability(NYTHRAXIS_BOSS_ARENA_ID)?.click();
+    expect(root.querySelector('video')).toBeNull();
+
+    toggle('soul-rend');
+    const video = root.querySelector('video');
+    expect(video?.getAttribute('aria-label')).toBe('Clip of Soul Rend');
+    expect(play).toHaveBeenCalled();
+    // The open row's own tooltip would cover the clip.
+    const row = root.querySelector('[data-mechanic="soul-rend"]');
+    expect(attachTooltip.mock.calls.some(([element]) => element === row)).toBe(false);
+
+    toggle('gravebreaker');
+    expect(root.querySelector('[data-detail="gravebreaker"]')).not.toBeNull();
+    expect(root.querySelector('[data-clip-slot]')).toBeNull();
+    expect(video?.hasAttribute('src')).toBe(false);
+
+    toggle('soul-rend');
+    const reopened = root.querySelector('video');
+    expect(reopened?.hasAttribute('src')).toBe(true);
+    guide.close();
+    expect(reopened?.hasAttribute('src')).toBe(false);
+
+    // A clip that fails under the keyboard hands focus back to its mechanic.
+    guide.syncAvailability(NYTHRAXIS_BOSS_ARENA_ID)?.click();
+    if (!root.querySelector('video')) toggle('soul-rend');
+    root.querySelector<HTMLButtonElement>('.rbg-clip-toggle')?.focus();
+    root.querySelector('video')?.dispatchEvent(new Event('error'));
+    expect(document.activeElement).toBe(root.querySelector('[data-mechanic="soul-rend"]'));
+    vi.restoreAllMocks();
+  });
+
   it('opens a phased Ignivar journal with boss navigation, difficulty, and portrait', () => {
     expect(guide.syncAvailability('some_other_room')).toBeNull();
 
@@ -231,7 +280,7 @@ describe('RaidBossGuideWindow', () => {
     );
   });
 
-  it('expands an ability inline and attaches its complete tooltip to the same control', () => {
+  it('expands an ability inline, whose closed row carries the complete tooltip', () => {
     guide.syncAvailability(IGNIVAR_SECOND_WING_ID)?.click();
     const sharedPyre = root.querySelector<HTMLButtonElement>('[data-mechanic="shared-pyre"]');
 
@@ -248,9 +297,7 @@ describe('RaidBossGuideWindow', () => {
     expect(detail?.textContent).toContain('15%');
     expect(detail?.textContent).toContain('What to do');
 
-    const tooltipCall = attachTooltip.mock.calls.find(
-      ([element]) => element === expandedSharedPyre,
-    );
+    const tooltipCall = attachTooltip.mock.calls.find(([element]) => element === sharedPyre);
     expect(tooltipCall?.[1]()).toContain('Shared Pyre');
     expect(tooltipCall?.[1]()).toContain('What to do');
   });

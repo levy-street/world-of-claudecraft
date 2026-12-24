@@ -29,6 +29,7 @@ import { handleGravewyrmSanctumDevChat } from './dev/gravewyrm_sanctum_dev';
 import { handleDevHoardTravel } from './dev/hoard_travel';
 import { handleHollowCryptDevChat } from './dev/hollow_crypt_dev';
 import { spawnDevPvpBot } from './dev/pvp_bot';
+import { runRaidDevTrigger } from './dev/raid_dev_triggers';
 import { handleSunkenBastionDevChat } from './dev/sunken_bastion_dev';
 import { devTownLanding, devTownList, resolveDevTown } from './dev/town_teleport';
 import { handleTrashEngineDevChat } from './dev/trash_engine_dev';
@@ -1356,7 +1357,7 @@ export function handleDevChat(
       emitDevLog(
         ctx,
         pid,
-        `[dev] Nythraxis raid ${result.reused ? 'reset' : 'ready'} (${result.difficulty === 'heroic' ? 'Heroic' : 'Normal'}): ${result.allies} stationary, invulnerable allies spread across the hall. Pull him, then /dev nyx <curse|spike|eruption|sigil|rend|rage|storm|wards|phase2|phase3|enrage [sec]> forces a mechanic.`,
+        `[dev] Nythraxis raid ${result.reused ? 'reset' : 'ready'} (${result.difficulty === 'heroic' ? 'Heroic' : 'Normal'}): ${result.allies} stationary, invulnerable allies spread across the hall. Pull him, then /dev nyx <gravebreaker|curse|spike|eruption|sigil|rend|rage|storm|wards|phase2|phase3|enrage [sec]> forces a mechanic.`,
       );
     }
     return null;
@@ -1367,7 +1368,7 @@ export function handleDevChat(
     if (!isNythraxisDevMechanic(verb)) {
       ctx.error(
         pid,
-        '[dev] Usage: /dev nyx <curse|spike|eruption|sigil|rend|rage|storm|wards|phase2|phase3|enrage [sec]>.',
+        '[dev] Usage: /dev nyx <gravebreaker|curse|spike|eruption|sigil|rend|rage|storm|wards|phase2|phase3|enrage [sec]>.',
       );
       return null;
     }
@@ -1379,6 +1380,14 @@ export function handleDevChat(
     );
     if (!result.ok) ctx.error(pid, `[dev] ${result.message}`);
     else emitDevLog(ctx, pid, `[dev] ${result.message}`);
+    return null;
+  }
+
+  // [dev] Force one Ignivar or Varkhul mechanic (src/sim/dev/raid_dev_triggers.ts).
+  const raidTrigger = runRaidDevTrigger(ctx, pid, raw);
+  if (raidTrigger) {
+    if (!raidTrigger.ok) ctx.error(pid, `[dev] ${raidTrigger.message}`);
+    else emitDevLog(ctx, pid, `[dev] ${raidTrigger.message}`);
     return null;
   }
 
@@ -1542,7 +1551,7 @@ export function handleDevChat(
   if (/^\/dev(?:\s|$)/i.test(raw)) {
     ctx.error(
       pid,
-      'Dev commands: /dev gui, /dev level, /dev tp, /dev town, /dev wq [name], /dev salvage, /dev clue [hunt <huntId>|solve|casket], /dev map [rarity|site|coin], /dev caravan, /dev calligraphy, /dev spawn, /dev despawn, /dev killtarget, /dev give, /dev kit, /dev mounts, /dev buddies, /dev buddy <key>, /dev mountquest, /dev gold, /dev quest, /dev quests, /dev attune, /dev mobilestation, /dev gather, /dev bot, /dev pvpbot [name], /dev vendor, /dev bg, /dev bis, /dev lfg, /dev portal [seed] [level] [C|B|A|S] [infernal|random], /dev cascade, /dev sandbox, /dev smite, /dev god, /dev noaggro, /dev freezemobs, /dev immortal, /dev ignivarraid [boss], /dev varkhulraid [normal|heroic], /dev nythraxisraid [normal|heroic], /dev nyx <mechanic> [sec], /dev balgath <mechanic|wake|sleep|quests|trophy|weekly|drill|pound|loot|help>, /dev scarecrow [rain|call|swell|burst|break|puppet|reset|lockout|wake|sleep], /dev servertime <day|night|dawn|dusk|0..1|auto>, /dev heal, /dev hp <1-100>, /dev resource, /dev cooldowns, /dev revive, /dev combatreset, /dev daze, /dev fear, /dev dungeon, /dev crypt [enter|tp|gates|kill|pack|spawn|reset], /dev bastion [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev temple [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev wildheart [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev sanctum [enter|tp|gates|kill|pack|spawn|trigger|face|reset], /dev trashkit [demo|cast|wall|pool|split|freeze|brand|quench|clear], /dev raid, /dev kill, /dev hill [zone] | warn [zone] [seconds] | rise | end | next',
+      'Dev commands: /dev gui, /dev level, /dev tp, /dev town, /dev wq [name], /dev salvage, /dev clue [hunt <huntId>|solve|casket], /dev map [rarity|site|coin], /dev caravan, /dev calligraphy, /dev spawn, /dev despawn, /dev killtarget, /dev give, /dev kit, /dev mounts, /dev buddies, /dev buddy <key>, /dev mountquest, /dev gold, /dev quest, /dev quests, /dev attune, /dev mobilestation, /dev gather, /dev bot, /dev pvpbot [name], /dev vendor, /dev bg, /dev bis, /dev lfg, /dev portal [seed] [level] [C|B|A|S] [infernal|random], /dev cascade, /dev sandbox, /dev smite, /dev god, /dev noaggro, /dev freezemobs, /dev immortal, /dev ignivarraid [boss], /dev ignivar trigger <mechanic>, /dev varkhulraid [normal|heroic], /dev varkhul trigger <mechanic>, /dev nythraxisraid [normal|heroic], /dev nyx <mechanic> [sec], /dev balgath <mechanic|wake|sleep|quests|trophy|weekly|drill|pound|loot|help>, /dev scarecrow [rain|call|swell|burst|break|puppet|reset|lockout|wake|sleep], /dev servertime <day|night|dawn|dusk|0..1|auto>, /dev heal, /dev hp <1-100>, /dev resource, /dev cooldowns, /dev revive, /dev combatreset, /dev daze, /dev fear, /dev dungeon, /dev crypt [enter|tp|gates|kill|pack|spawn|reset], /dev bastion [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev temple [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev wildheart [enter|tp|gates|kill|pack|spawn|trigger|reset], /dev sanctum [enter|tp|gates|kill|pack|spawn|trigger|face|reset], /dev trashkit [demo|cast|wall|pool|split|freeze|brand|quench|clear], /dev raid, /dev kill, /dev hill [zone] | warn [zone] [seconds] | rise | end | next',
     );
     return null;
   }

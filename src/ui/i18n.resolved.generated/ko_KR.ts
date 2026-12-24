@@ -4501,6 +4501,9 @@ export const ko_KR: EnTranslations = {
       "damageRange": "{min}에서 {max}",
       "finderOpen": "우두머리 공략",
       "finderOpenLabel": "{boss}의 우두머리 공략 열기",
+      "clipLabel": "{ability} 영상",
+      "clipPlay": "영상 재생",
+      "clipPause": "영상 일시정지",
       "ignivar": {
         "overview": "바르쿨은 이그니바르를 전령이자 살아 있는 봉인, 내부 도가니로 향하는 열쇠로 벼려냈습니다. 이 전투는 수로 제어, 정확한 이동, 우선 대상에 대한 빠른 집중 공격을 시험합니다.",
         "phaseOpeningName": "전령의 각성",

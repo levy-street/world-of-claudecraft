@@ -4501,6 +4501,9 @@ export const da_DK: EnTranslations = {
       "damageRange": "{min} til {max}",
       "finderOpen": "Bossguide",
       "finderOpenLabel": "Åbn bossguiden til {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul smedede Ignivar som en budbringer, et levende segl og nøglen til den indre digel. Kampen tester kontrol over vandkanaler, præcis bevægelse og hurtig prioriteret skade.",
         "phaseOpeningName": "Budbringeren Vågner",

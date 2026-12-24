@@ -4501,6 +4501,9 @@ export const zh_TW: EnTranslations = {
       "damageRange": "{min} 到 {max}",
       "finderOpen": "首領指南",
       "finderOpenLabel": "開啟 {boss} 的首領指南",
+      "clipLabel": "{ability} 的示範片段",
+      "clipPlay": "播放片段",
+      "clipPause": "暫停片段",
       "ignivar": {
         "overview": "瓦爾庫爾將伊格尼瓦鑄造成先驅、活體封印和通往內層坩堝的鑰匙。這場戰鬥考驗水道控制、精確走位和快速集火優先目標。",
         "phaseOpeningName": "先驅甦醒",

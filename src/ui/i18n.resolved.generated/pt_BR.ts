@@ -4501,6 +4501,9 @@ export const pt_BR: EnTranslations = {
       "damageRange": "{min} a {max}",
       "finderOpen": "Guia de Chefes",
       "finderOpenLabel": "Abrir o guia de chefe de {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul forjou Ignivar como um arauto, um selo vivo e a chave para o Cadinho Interior. O encontro testa o controle dos condutos de água, a movimentação precisa e o dano de prioridade rápido.",
         "phaseOpeningName": "O Arauto Desperta",

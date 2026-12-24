@@ -4501,6 +4501,9 @@ export const zh_CN: EnTranslations = {
       "damageRange": "{min} 到 {max}",
       "finderOpen": "首领指南",
       "finderOpenLabel": "打开 {boss} 的首领指南",
+      "clipLabel": "{ability} 的演示片段",
+      "clipPlay": "播放片段",
+      "clipPause": "暂停片段",
       "ignivar": {
         "overview": "瓦尔库尔将伊格尼瓦铸造成先驱、活体封印和通往内层坩埚的钥匙。这场战斗考验水渠控制、精确走位和快速集火优先目标。",
         "phaseOpeningName": "先驱苏醒",

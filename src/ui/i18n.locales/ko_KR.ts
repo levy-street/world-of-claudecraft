@@ -22558,6 +22558,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.damageCompare': '일반 {normal} | 영웅 {heroic}',
   'hudChrome.raidBossGuide.finderOpen': '우두머리 공략',
   'hudChrome.raidBossGuide.finderOpenLabel': '{boss}의 우두머리 공략 열기',
+  'hudChrome.raidBossGuide.clipLabel': '{ability} 영상',
+  'hudChrome.raidBossGuide.clipPlay': '영상 재생',
+  'hudChrome.raidBossGuide.clipPause': '영상 일시정지',
   'bossJournal.common.enrageName': '격노',
   'bossJournal.common.phaseEnrageSummary':
     '생명력이 {health} 미만이 되면 우두머리가 전투가 끝날 때까지 격노합니다.',

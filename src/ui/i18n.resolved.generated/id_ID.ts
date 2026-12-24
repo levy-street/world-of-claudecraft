@@ -4501,6 +4501,9 @@ export const id_ID: EnTranslations = {
       "damageRange": "{min} hingga {max}",
       "finderOpen": "Panduan Bos",
       "finderOpenLabel": "Buka panduan bos untuk {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul menempa Ignivar sebagai seorang utusan, segel hidup, dan kunci menuju Tungku Dalam. Pertarungan ini menguji kendali saluran air, pergerakan presisi, dan kerusakan prioritas yang cepat.",
         "phaseOpeningName": "Utusan Terbangun",

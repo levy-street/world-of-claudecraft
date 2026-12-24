@@ -1118,6 +1118,11 @@ hardware-acceleration boolean means reading it whole, and it also holds the
 DPAPI-wrapped `os_crypt` key, which makes "PowerShell spawned by a game reads
 `Local State`" a classic infostealer indicator. Only the boolean is kept.
 
+## Before a release: boss mechanic clips
+
+Run the release step in `docs/mechanic-clips.md`: hide the outdated clips, then
+film and upload new ones. It never blocks a release.
+
 ## Post-release verification checklist (each OS, each channel)
 
 1. Fresh install, launch: window appears, no Gatekeeper/SmartScreen block (signed

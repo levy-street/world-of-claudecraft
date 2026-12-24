@@ -4501,6 +4501,9 @@ export const nl_NL: EnTranslations = {
       "damageRange": "{min} tot {max}",
       "finderOpen": "Baasgids",
       "finderOpenLabel": "Open de bazengids voor {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul smeedde Ignivar als heraut, een levend zegel, en de sleutel tot de Binnenste Smeltkroes. Het gevecht test controle over waterkanalen, precieze beweging en snelle prioriteitsschade.",
         "phaseOpeningName": "De Heraut Ontwaakt",

@@ -4501,6 +4501,9 @@ export const sv_SE: EnTranslations = {
       "damageRange": "{min} till {max}",
       "finderOpen": "Bossguide",
       "finderOpenLabel": "Öppna bossguiden för {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul smidde Ignivar till en härold, ett levande sigill och nyckeln till Inner Crucible. Mötet prövar kontroll över vattenkanaler, exakt rörelse och snabb prioriterad skada.",
         "phaseOpeningName": "Härolden vaknar",

@@ -28,6 +28,12 @@ import {
   journalBossDefeated,
   journalContextFor,
 } from './boss_journal/journal_view';
+import { MechanicClipPlayer } from './boss_journal/mechanic_clip_player';
+import {
+  type MechanicClip,
+  mechanicClipFor,
+  mechanicClipId,
+} from './boss_journal/mechanic_clip_view';
 import { dungeonJournalSourceFor } from './boss_journal/registry';
 import { markDialogRoot } from './dialog_root';
 import { tEntity } from './entity_i18n';
@@ -57,6 +63,8 @@ export interface RaidBossGuideWindowDeps {
   /** The dungeon run the player stands in (IWorld.dungeonRun): suggests the
    *  next boss, the run's difficulty, and marks the defeated bosses. */
   dungeonRun?(): JournalRunInput | null;
+  /** A mechanic's clip, or null for text only. Absent: the committed manifest. */
+  clipFor?(id: string): MechanicClip | null;
 }
 
 const DIFFICULTIES: readonly JournalDifficulty[] = ['normal', 'heroic'];
@@ -149,6 +157,7 @@ export class RaidBossGuideWindow {
   /** The room and run the last sync read: an unchanged tick does nothing. */
   private seenDungeonId: string | null | undefined = undefined;
   private seenRun: JournalRunInput | null = null;
+  private readonly clipPlayer: MechanicClipPlayer;
 
   constructor(
     private readonly deps: RaidBossGuideWindowDeps,
@@ -161,6 +170,12 @@ export class RaidBossGuideWindow {
       deps.modelTouchQueue,
     ),
   ) {
+    this.clipPlayer = new MechanicClipPlayer(doc, () =>
+      this.deps
+        .root()
+        .querySelector<HTMLElement>(`[data-mechanic="${this.expandedMechanicId}"]`)
+        ?.focus(),
+    );
     this.button = doc.createElement('button');
     this.button.type = 'button';
     this.button.className = 'party-boss-guide-button';
@@ -290,6 +305,7 @@ export class RaidBossGuideWindow {
     if (root.style.display !== 'block') return;
     this.deps.hideTooltip();
     this.modelController.destroy();
+    this.clipPlayer.reset();
     root.style.display = 'none';
     this.deps.restoreFocus(focusFallback ?? this.openerFocus);
     this.openerFocus = null;
@@ -403,9 +419,13 @@ export class RaidBossGuideWindow {
           this.expandedMechanicId = this.expandedMechanicId === mechanic.id ? null : mechanic.id;
           this.render(`mechanic:${mechanic.id}`);
         });
-        this.deps.attachTooltip(control, () => this.mechanicTooltip(phase, mechanic, dungeon));
+        // The open row already shows this text, and its tooltip would cover the clip.
+        if (mechanic.id !== this.expandedMechanicId) {
+          this.deps.attachTooltip(control, () => this.mechanicTooltip(phase, mechanic, dungeon));
+        }
       }
     }
+    this.mountClip(root);
     if (restoreKey) {
       const keyed = [...root.querySelectorAll<HTMLElement>(`[${FOCUS_KEY_ATTR}]`)];
       restoreFirstEnabled([
@@ -413,6 +433,28 @@ export class RaidBossGuideWindow {
         root.querySelector<HTMLElement>('[data-close]'),
       ]);
     }
+  }
+
+  private clip(mechanicId: string): MechanicClip | null {
+    const { source, selectedBoss } = this;
+    if (!source || !selectedBoss) return null;
+    const id = mechanicClipId(source, selectedBoss, mechanicId);
+    return this.deps.clipFor ? this.deps.clipFor(id) : mechanicClipFor(id, import.meta.env.DEV);
+  }
+
+  /** The expanded mechanic's clip, or none. One mechanic is open at a time. */
+  private mountClip(root: HTMLElement): void {
+    const slot = root.querySelector<HTMLElement>('[data-clip-slot]');
+    const clip = slot && this.expandedMechanicId ? this.clip(this.expandedMechanicId) : null;
+    if (!slot || !clip) {
+      this.clipPlayer.destroy();
+      return;
+    }
+    this.clipPlayer.mount(slot, clip, {
+      clip: t('hudChrome.raidBossGuide.clipLabel', { ability: slot.dataset.clipSlot ?? '' }),
+      play: t('hudChrome.raidBossGuide.clipPlay'),
+      pause: t('hudChrome.raidBossGuide.clipPause'),
+    });
   }
 
   private bossNavigation(source: JournalSource): string {
@@ -544,7 +586,11 @@ export class RaidBossGuideWindow {
       expanded
         ? `<div class="rbg-ability-detail" id="${esc(detailId)}" data-detail="${esc(
             mechanic.id,
-          )}">${detail}</div>`
+          )}">${detail}${
+            this.clip(mechanic.id)
+              ? `<div class="rbg-clip" data-clip-slot="${esc(name)}"></div>`
+              : ''
+          }</div>`
         : ''
     }</article>`;
   }

@@ -4501,6 +4501,9 @@ export const cs_CZ: EnTranslations = {
       "damageRange": "{min} až {max}",
       "finderOpen": "Průvodce bossem",
       "finderOpenLabel": "Otevřít průvodce bossem {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul vykoval Ignivara jako posla, živou pečeť a klíč k Vnitřnímu tavicímu kelímku. Souboj prověřuje ovládání vodních kanálů, přesný pohyb a rychlé prioritní poškození.",
         "phaseOpeningName": "Probuzení posla",
