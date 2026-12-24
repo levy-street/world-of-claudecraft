@@ -86,6 +86,9 @@ export interface GuildBankOpRequest {
   /** The socket a socket_bag / unsocket_bag names (omitted on socket_bag
    *  means the first empty unlocked socket, the sim's own default). */
   readonly socket?: number;
+  /** How many different materials a deposit sweep may move (absent = 1): sizes
+   *  the ledger reservation, never read by the gate. */
+  readonly kinds?: number;
 }
 
 /** One holder's contribution to a book's unsettled value: its OWN net per

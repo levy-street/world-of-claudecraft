@@ -29,6 +29,7 @@ import {
   type GuildVaultOffer,
   type GuildVaultRowModel,
   type GuildVaultViewModel,
+  guildDepositAllState,
   guildVaultRowIdentity,
 } from './guild_vault_view';
 import { formatMoney, type TranslationKey, t } from './i18n';
@@ -57,6 +58,7 @@ import { vaultWithdrawFit, vaultWithdrawNotice } from './vault_view';
 
 const QUALITY_DEFAULT_COLOR = 'var(--color-quality-default)';
 const STATUS_MS = 4_000;
+const DEPOSIT_ALL_DESC_ID = 'gvault-deposit-all-desc';
 // The key annotateGuildFocusKeys stamps on the pane's one gold button.
 const BUY_FOCUS_KEY = 'gbank:buy';
 
@@ -136,6 +138,7 @@ export class GuildVaultPane {
     this.appendStatus(el);
     if (model.rows.length > 0) el.appendChild(this.buildSearch());
     el.appendChild(this.buildList(model.rows));
+    this.appendDepositAll(el);
     if (model.offer) el.appendChild(this.buildOffer(model.offer));
     else if (model.maxed) {
       const row = document.createElement('div');
@@ -400,6 +403,35 @@ export class GuildVaultPane {
         ]);
       },
     });
+  }
+
+  // One command, and the sim's own line says what moved and what stayed.
+  private appendDepositAll(el: HTMLElement): void {
+    const world = this.deps.world();
+    const state = guildDepositAllState(world.guildBankInfo, world.guildVaultInfo, world.inventory);
+    if (state === 'hidden') return;
+    const row = document.createElement('div');
+    row.className = 'bank-buy-row vault-footer';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bank-deposit-all ui-btn vault-deposit-all';
+    btn.textContent = t('hudChrome.bank.vaultDepositAll');
+    const tooltip = t('hudChrome.bank.guildVaultDepositAllTooltip');
+    btn.title = tooltip;
+    btn.setAttribute('aria-describedby', DEPOSIT_ALL_DESC_ID);
+    btn.setAttribute(FOCUS_KEY_ATTR, 'gvault:deposit-all');
+    btn.disabled = state === 'disabled';
+    btn.addEventListener('click', () => {
+      this.deps.world().guildBankDepositMaterials();
+      audio.click();
+      this.deps.onInventoryChanged();
+    });
+    const desc = document.createElement('span');
+    desc.id = DEPOSIT_ALL_DESC_ID;
+    desc.className = 'visually-hidden';
+    desc.textContent = tooltip;
+    row.append(btn, desc);
+    el.appendChild(row);
   }
 
   // The unlock or upgrade row. Never disabled for a short treasury: the sim

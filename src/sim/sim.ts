@@ -9232,6 +9232,7 @@ export class Sim {
   guildBankUnsocketBag(_socket: number): void {}
   guildVaultWithdraw(_rowIndex: number, _count?: number): void {}
   guildVaultBuyRung(): void {}
+  guildBankDepositMaterials(): void {}
   /** Offline has no guild and no bank_ledger, so the log is EMPTY and READY,
    *  never 'loading' or 'refused': no request, no wire send. */
   guildBankLog(

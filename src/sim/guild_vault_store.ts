@@ -114,12 +114,20 @@ function utf8Length(text: string): number {
   return bytes;
 }
 
-/** Whether taking this carried slot could push the saved book past the deposit
- *  bound. Counts the incoming slot twice, since a deposit may open one row in
- *  each store, so it errs toward refusing a little early. */
+/** Bytes deposits may still add to this book. Serializes the whole book. */
+export function guildBookDepositBudget(book: GuildBankState): number {
+  return GUILD_BOOK_DEPOSIT_MAX_BYTES - utf8Length(JSON.stringify(book));
+}
+
+/** What one deposit of this slot may cost. Counted twice, since a deposit may
+ *  open one row in each store, so it errs toward refusing a little early. */
+export function guildDepositBytes(incoming: InvSlot): number {
+  return 2 * utf8Length(JSON.stringify(incoming));
+}
+
+/** Whether taking this carried slot could push the saved book past the bound. */
 export function guildBookTooLargeFor(book: GuildBankState, incoming: InvSlot): boolean {
-  const held = utf8Length(JSON.stringify(book));
-  return held + 2 * utf8Length(JSON.stringify(incoming)) > GUILD_BOOK_DEPOSIT_MAX_BYTES;
+  return guildDepositBytes(incoming) > guildBookDepositBudget(book);
 }
 
 /** The vault with one more stack folded in, as a new array. Null when the

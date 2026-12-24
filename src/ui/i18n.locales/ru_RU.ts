@@ -16031,6 +16031,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildVaultEmpty': 'У гильдии здесь пока нет материалов. Щелкните по материалу в сумке, чтобы положить его сюда.',
   'hudChrome.bank.guildVaultSearchNoMatch': 'В хранилище гильдии нет материалов, подходящих под запрос.',
   'hudChrome.bank.guildVaultUnlockConfirm': 'Открыть хранилище материалов гильдии за {price} из казны гильдии?',
+  'hudChrome.bank.guildVaultDepositAllTooltip':
+    'Передает гильдии все материалы из ваших сумок: сначала в хранилище материалов, затем в обычные ячейки. Заблокированные и привязанные материалы остаются у вас.',
   'hudChrome.bank.guildVaultUpgradeConfirm': 'Увеличить предел до {cap} шт. каждого материала за {price} из казны гильдии?',
   'hudChrome.bank.guildSocketUnlockConfirm': 'Открыть ячейку для сумки банка гильдии за {price} из казны гильдии?',
   'hudChrome.bank.guildSocketHint': 'Нажмите, чтобы поместить эту сумку в ячейку банка гильдии',

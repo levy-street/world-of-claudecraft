@@ -270,6 +270,9 @@ export interface IWorldGuildBank {
   guildBankSocketBag(itemId: string, socket?: number, target?: { slotIndex: number }): void;
   // Return the socketed bag to the acting officer's bags.
   guildBankUnsocketBag(socket: number): void;
+  // Deposit every carried material, vault first, as one command
+  // (src/sim/guild_bank_deposit_all.ts).
+  guildBankDepositMaterials(): void;
   // --- Guild material vault: same gates (src/sim/guild_vault.ts). Depositing has
   // no command here: guildBankDeposit fills the vault first. Offline: inert. ---
   // Take units of one guildVaultInfo row into the bags (omit count = all of it).

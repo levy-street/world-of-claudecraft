@@ -6076,6 +6076,8 @@ export const TARGETS = [
             : [],
         });
         sim.setPlayerGuildMembership(sim.playerId, { guildId: 1, rank: 'leader' });
+        // Something to deposit, so "Deposit all materials" is live.
+        if (stocked) sim.addItem('copper_ore', 20);
         // The offline world pins both reads to null; answer them the server's way.
         const live = (name, read) => Object.defineProperty(sim, name, { get: read });
         live('guildBankInfo', () => sim.guildBankInfoFor(sim.playerId));

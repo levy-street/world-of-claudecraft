@@ -13209,6 +13209,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.bank.guildUnknownItem'
   | 'hudChrome.bank.guildUnopenedNote'
   | 'hudChrome.bank.guildVaultCraftNote'
+  | 'hudChrome.bank.guildVaultDepositAllTooltip'
   | 'hudChrome.bank.guildVaultEmpty'
   | 'hudChrome.bank.guildVaultLockedIntro'
   | 'hudChrome.bank.guildVaultSearchNoMatch'

@@ -5873,6 +5873,7 @@ export const zh_CN: EnTranslations = {
       "guildVaultEmpty": "公会还没有在这里存放材料。点击背包中的材料即可存入。",
       "guildVaultSearchNoMatch": "公会仓库中没有符合搜索条件的材料。",
       "guildVaultUnlockConfirm": "从公会金库花费{price}解锁公会材料仓库？",
+      "guildVaultDepositAllTooltip": "将背包中的所有材料存入公会：先放入材料仓库，再占用普通格子。已锁定和已绑定的材料会留在你身上。",
       "guildVaultUpgradeConfirm": "从公会金库花费{price}，将每种材料的存放上限提升至{cap}？",
       "logAria": "公会银行活动日志",
       "logNote": "最近 {count} 条公会银行操作。",

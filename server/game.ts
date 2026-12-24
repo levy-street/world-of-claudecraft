@@ -7518,6 +7518,7 @@ export class GameServer {
       case 'guild_bank_unsocket_bag':
       case 'guild_vault_withdraw':
       case 'guild_vault_buy_rung':
+      case 'guild_bank_deposit_materials':
         if (!this.consumeGuildBankOp(session, receivedAtMs / 1000)) break;
         dispatchGuildBankCommand(
           {

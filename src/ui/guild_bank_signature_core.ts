@@ -6,9 +6,13 @@
 import { guildBankRungsBought } from '../sim/guild_bank';
 import { guildBankViewerCan } from '../sim/guild_bank_rights';
 import type { IWorld } from '../world_api';
+import { guildDepositAllState } from './guild_vault_view';
 
 /** What the signature reads off the world. */
-export type GuildSignatureWorld = Pick<IWorld, 'guildBankInfo' | 'guildVaultInfo' | 'copper'>;
+export type GuildSignatureWorld = Pick<
+  IWorld,
+  'guildBankInfo' | 'guildVaultInfo' | 'copper' | 'inventory'
+>;
 
 /** `showing` is whether the Guild tab is on screen: the terms only that pane
  *  draws, and that cost something to compare, join only then. */
@@ -34,6 +38,8 @@ export function guildBankSignature(world: GuildSignatureWorld, showing: boolean)
     guild.slots,
     guild.rights ?? guild.canEdit,
     openAffordable,
+    // The deposit-all button's state is the one thing here the BAGS decide.
+    showing ? guildDepositAllState(guild, vault, world.inventory) : null,
     // The vault: an unlock moves only rungs, limit and price, and a material
     // that lands in it moves only the rows. Content and never identity, since
     // the offline world hands out a fresh clone on every read.

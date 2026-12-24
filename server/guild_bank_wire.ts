@@ -2,7 +2,8 @@
 // book mutations (`guild_bank_deposit_gold`, `_withdraw_gold`, `_deposit`,
 // `_withdraw`, `_buy_slots`), the three bag-socket commands
 // (`guild_bank_unlock_socket`, `_socket_bag`, `_unsocket_bag`) and the two
-// material vault commands (`guild_vault_withdraw`, `_buy_rung`), extracted from
+// material vault commands (`guild_vault_withdraw`, `_buy_rung`) and the material sweep
+// (`guild_bank_deposit_materials`), extracted from
 // GameServer's message switch the way server/vault_wire.ts took the Materials
 // Vault cases. The socket commands call the sim's socket module directly over
 // the Sim's ctx (src/sim/guild_bank_sockets.ts), the server/bank_wire.ts
@@ -21,6 +22,7 @@
 // The guard token (`consume`) is drawn by the HOST before the shape check, once
 // per message, malformed or not: a flooder pays for every frame it sends.
 
+import { guildBankDepositMaterials, guildDepositAllKinds } from '../src/sim/guild_bank_deposit_all';
 import {
   guildBankSocketBag,
   guildBankUnlockSocket,
@@ -43,7 +45,8 @@ export type GuildBankCommandName =
   | 'guild_bank_socket_bag'
   | 'guild_bank_unsocket_bag'
   | 'guild_vault_withdraw'
-  | 'guild_vault_buy_rung';
+  | 'guild_vault_buy_rung'
+  | 'guild_bank_deposit_materials';
 
 export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_deposit_gold',
@@ -56,6 +59,7 @@ export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_unsocket_bag',
   'guild_vault_withdraw',
   'guild_vault_buy_rung',
+  'guild_bank_deposit_materials',
 ];
 
 /** The Sim reads and mutations the dispatch needs, by pid. */
@@ -151,6 +155,11 @@ export function dispatchGuildBankCommand(
           selection,
         });
       }
+      break;
+    case 'guild_bank_deposit_materials':
+      host.run('deposit', () => guildBankDepositMaterials(sim.ctx, pid), {
+        kinds: guildDepositAllKinds(sim.ctx.players.get(pid)?.inventory ?? []),
+      });
       break;
     case 'guild_vault_buy_rung':
       host.run('buy_vault_rung', () => guildVaultBuyRung(sim.ctx, pid), {});

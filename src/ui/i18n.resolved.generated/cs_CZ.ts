@@ -5873,6 +5873,7 @@ export const cs_CZ: EnTranslations = {
       "guildVaultEmpty": "The guild has no materials stored here. Click a material in your bags to deposit it.",
       "guildVaultSearchNoMatch": "No materials in the guild vault match your search.",
       "guildVaultUnlockConfirm": "Unlock the guild material vault for {price} from the guild treasury?",
+      "guildVaultDepositAllTooltip": "Sends every material in your bags to the guild: the vault first, then ordinary slots. Locked and bound materials stay with you.",
       "guildVaultUpgradeConfirm": "Raise the limit to {cap} of each material for {price} from the guild treasury?",
       "logAria": "Deník aktivity cechovní banky",
       "logNote": "{count} nejnovějších akcí cechovní banky.",

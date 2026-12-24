@@ -198,6 +198,9 @@ const baseEnTable = {
   'log.guildBankDepositGold': 'You deposit {money} into the guild treasury.',
   'log.guildBankWithdrawGold': 'You withdraw {money} from the guild treasury.',
   'log.guildBankDepositItem': 'You deposit {item} into the guild bank.',
+  'log.guildBankDepositMaterials': 'Materials deposited into the guild bank: {count}.',
+  'log.guildBankDepositMaterialsSome':
+    'Materials deposited into the guild bank: {count}. Some stayed in your bags.',
   'log.guildBankWithdrawItem': 'You withdraw {item} from the guild bank.',
   // Guild bank bag sockets (src/sim/guild_bank_sockets.ts). The too-far,
   // no-such-item, special-property, bags-full and pipe-policy refusals REUSE
@@ -31137,6 +31140,14 @@ const RULES: Rule[] = [
   {
     re: /^You withdraw (.+) from the guild treasury\.$/,
     build: (m) => tSim('log.guildBankWithdrawGold', { money: m[1] }),
+  },
+  {
+    re: /^Materials deposited into the guild bank: (\d+)\.$/,
+    build: (m) => tSim('log.guildBankDepositMaterials', { count: formatNumber(Number(m[1])) }),
+  },
+  {
+    re: /^Materials deposited into the guild bank: (\d+)\. Some stayed in your bags\.$/,
+    build: (m) => tSim('log.guildBankDepositMaterialsSome', { count: formatNumber(Number(m[1])) }),
   },
   {
     re: /^You deposit (.+) into the guild bank\.$/,

@@ -14078,6 +14078,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildVaultSearchNoMatch': '検索条件に一致する素材がギルド保管庫にありません。',
   'hudChrome.bank.guildVaultUnlockConfirm':
     'ギルド金庫から{price}でギルド素材保管庫を開放しますか？',
+  'hudChrome.bank.guildVaultDepositAllTooltip':
+    'バッグ内のすべての素材をギルドに預けます。まず素材保管庫に入り、次に通常のスロットに入ります。ロック中の素材と帰属済みの素材は手元に残ります。',
   'hudChrome.bank.guildVaultUpgradeConfirm':
     'ギルド金庫から{price}で各素材の保管上限を{cap}個に拡張しますか？',
   'hudChrome.bank.guildSocketUnlockConfirm':

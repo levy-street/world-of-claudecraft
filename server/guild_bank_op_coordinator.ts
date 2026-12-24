@@ -103,7 +103,7 @@ export function runGuildBankOp(
   target: GuildBankOpTarget,
   op: GuildBankLedgerOp,
   run: () => void,
-  // The op's client-supplied inputs, read by the unsettled gate only.
+  // The op's inputs: read by the unsettled gate, and `kinds` by the reservation.
   request: GuildBankOpRequest = {},
 ): void {
   const playerTarget = 'pid' in target;
@@ -152,10 +152,11 @@ export function runGuildBankOp(
     }
   }
 
-  // One movement row plus one anomaly row; a deposit may split between the
-  // vault and the slots, which is one more.
-  const maxRows = op === 'deposit' ? 3 : 2;
-  const reservation = session.bankLedgerJournal.admission.tryReserve(maxRows, 2, 'guild');
+  // One movement row plus one anomaly row; a deposit may split each material it
+  // moves between the vault and the slots, which is two per material.
+  const kinds = Math.max(1, request.kinds ?? 1);
+  const maxRows = op === 'deposit' ? 2 * kinds + 1 : 2;
+  const reservation = session.bankLedgerJournal.admission.tryReserve(maxRows, 2 * kinds, 'guild');
   if (!reservation) {
     if (playerTarget) host.sendPlayerNotice('You are busy. Try again in a moment.');
     return;

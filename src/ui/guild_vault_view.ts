@@ -9,6 +9,7 @@
 // and an id this bundle does not know stays withdrawable.
 
 import { guildBankRungsBought } from '../sim/guild_bank';
+import { isGuildDepositAllSlot } from '../sim/guild_bank_deposit_all';
 import { guildBankViewerCan } from '../sim/guild_bank_rights';
 import { guildVaultCapacity } from '../sim/guild_vault_store';
 import type { MaterialComposition } from '../sim/material_sources';
@@ -150,6 +151,19 @@ export function buildGuildVaultView(
     maxed: price === null,
     offer,
   };
+}
+
+/** The deposit-all button: absent for a rank that may not deposit materials and
+ *  while the vault is locked, disabled when the bags hold nothing it would take.
+ *  A full vault keeps it enabled: the server's line explains what stayed. */
+export function guildDepositAllState(
+  guild: GuildBankInfo | null | undefined,
+  vault: GuildVaultInfo | null | undefined,
+  inventory: readonly InvSlot[],
+): 'hidden' | 'disabled' | 'ready' {
+  if (!guild || !vault || vault.rungs === 0) return 'hidden';
+  if (!guildBankViewerCan(guild, 'bankDepositMaterials')) return 'hidden';
+  return inventory.some(isGuildDepositAllSlot) ? 'ready' : 'disabled';
 }
 
 function compare(a: string, b: string): number {

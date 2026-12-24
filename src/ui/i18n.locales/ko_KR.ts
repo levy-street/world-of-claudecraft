@@ -14029,6 +14029,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildVaultSearchNoMatch': '길드 보관소에 검색과 일치하는 재료가 없습니다.',
   'hudChrome.bank.guildVaultUnlockConfirm':
     '길드 금고에서 {price}(으)로 길드 재료 보관소를 개방하시겠습니까?',
+  'hudChrome.bank.guildVaultDepositAllTooltip':
+    '가방에 있는 모든 재료를 길드에 보관합니다. 재료 보관소를 먼저 채우고 나머지는 일반 칸에 넣습니다. 잠긴 재료와 귀속된 재료는 그대로 남습니다.',
   'hudChrome.bank.guildVaultUpgradeConfirm':
     '길드 금고에서 {price}(으)로 각 재료의 보관 한도를 {cap}개로 확장하시겠습니까?',
   'hudChrome.bank.guildSocketUnlockConfirm':

@@ -4703,6 +4703,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   guildVaultBuyRung(): void {
     this.cmd({ cmd: 'guild_vault_buy_rung' });
   }
+  guildBankDepositMaterials(): void {
+    this.cmd({ cmd: 'guild_bank_deposit_materials' });
+  }
   /** The activity log, fetched ON DEMAND. The pane calls this only while the
    *  log view is open, and this send is the whole fetch trigger: there is no
    *  snapshot key and no polling timer.

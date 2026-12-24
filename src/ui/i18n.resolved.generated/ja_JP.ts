@@ -5873,6 +5873,7 @@ export const ja_JP: EnTranslations = {
       "guildVaultEmpty": "ギルドの素材はまだ保管されていません。バッグの素材をクリックすると預けられます。",
       "guildVaultSearchNoMatch": "検索条件に一致する素材がギルド保管庫にありません。",
       "guildVaultUnlockConfirm": "ギルド金庫から{price}でギルド素材保管庫を開放しますか？",
+      "guildVaultDepositAllTooltip": "バッグ内のすべての素材をギルドに預けます。まず素材保管庫に入り、次に通常のスロットに入ります。ロック中の素材と帰属済みの素材は手元に残ります。",
       "guildVaultUpgradeConfirm": "ギルド金庫から{price}で各素材の保管上限を{cap}個に拡張しますか？",
       "logAria": "ギルド銀行の活動ログ",
       "logNote": "直近{count}件のギルド銀行の操作です。",

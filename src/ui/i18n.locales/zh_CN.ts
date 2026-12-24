@@ -15029,6 +15029,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildVaultEmpty': '公会还没有在这里存放材料。点击背包中的材料即可存入。',
   'hudChrome.bank.guildVaultSearchNoMatch': '公会仓库中没有符合搜索条件的材料。',
   'hudChrome.bank.guildVaultUnlockConfirm': '从公会金库花费{price}解锁公会材料仓库？',
+  'hudChrome.bank.guildVaultDepositAllTooltip':
+    '将背包中的所有材料存入公会：先放入材料仓库，再占用普通格子。已锁定和已绑定的材料会留在你身上。',
   'hudChrome.bank.guildVaultUpgradeConfirm':
     '从公会金库花费{price}，将每种材料的存放上限提升至{cap}？',
   'hudChrome.bank.guildSocketUnlockConfirm': '从公会金库花费{price}解锁一个公会银行背包插槽？',

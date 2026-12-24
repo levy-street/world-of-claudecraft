@@ -1022,6 +1022,8 @@ export const COMMAND_NAMES = [
   // src/sim/guild_vault.ts). Depositing reuses guild_bank_deposit.
   'guild_vault_withdraw',
   'guild_vault_buy_rung',
+  // Deposit all materials (IWorldGuildBank.guildBankDepositMaterials).
+  'guild_bank_deposit_materials',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1373,6 +1375,7 @@ export const COMMAND_FACETS = {
   guild_bank_unsocket_bag: 'IWorldGuildBank',
   guild_vault_withdraw: 'IWorldGuildBank',
   guild_vault_buy_rung: 'IWorldGuildBank',
+  guild_bank_deposit_materials: 'IWorldGuildBank',
   // IWorldMounts: pick + mount/dismount (snake_case wire strings, by design).
   // The active mount is a self-snapshot read (terse `mnt`, no send, untagged);
   // summoning one is an item use (use_item), not a mount command.
