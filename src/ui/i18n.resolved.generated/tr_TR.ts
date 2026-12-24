@@ -2194,7 +2194,7 @@ export const tr_TR: EnTranslations = {
       "permHint": {
         "invite": "Oyuncuları loncaya davet et ve taahhütlerine cevap ver.",
         "remove": "Daha düşük rütbe taşıyan üyeleri kaldır.",
-        "promote": "Daha düşük rütbe taşıyan üyeleri terfi ettir ve rütbe indir, kendilerine kadar bir rütbe aşağısına kadar.",
+        "promote": "Promote and demote members who hold a lower rank, up to one rank below their own. A move cannot give guild bank rights the mover lacks.",
         "bankDepositGold": "Put money into the guild treasury.",
         "bankWithdrawGold": "Take money out of the guild treasury, and spend it on bank slots and bag sockets.",
         "bankDepositItems": "Put items into the guild bank, except materials.",

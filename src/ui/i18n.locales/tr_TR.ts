@@ -724,8 +724,6 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': 'Oyuncuları loncaya davet et ve taahhütlerine cevap ver.',
   'hudChrome.guildRanks.permHint.motd': 'Lonca duyuru panasını düzenle.',
   'hudChrome.guildRanks.permHint.officerChat': 'Subay sohbetinde oku ve konuş.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Daha düşük rütbe taşıyan üyeleri terfi ettir ve rütbe indir, kendilerine kadar bir rütbe aşağısına kadar.',
   'hudChrome.guildRanks.permHint.remove': 'Daha düşük rütbe taşıyan üyeleri kaldır.',
   'hudChrome.guildRanks.permLabel': '{rank} için {perm}',
   'hudChrome.guildRanks.promoteTo': '{name} konusunu {rank} konumuna terfi et',

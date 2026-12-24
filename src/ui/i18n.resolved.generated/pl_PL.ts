@@ -2194,7 +2194,7 @@ export const pl_PL: EnTranslations = {
       "permHint": {
         "invite": "Zapraszaj graczy do gildii i odpowiadaj na ich przysięgi.",
         "remove": "Usuwaj członków posiadających niższą rangę.",
-        "promote": "Awansuj i degraduj członków posiadających niższą rangę, do jednej rangi poniżej ich.",
+        "promote": "Promote and demote members who hold a lower rank, up to one rank below their own. A move cannot give guild bank rights the mover lacks.",
         "bankDepositGold": "Put money into the guild treasury.",
         "bankWithdrawGold": "Take money out of the guild treasury, and spend it on bank slots and bag sockets.",
         "bankDepositItems": "Put items into the guild bank, except materials.",

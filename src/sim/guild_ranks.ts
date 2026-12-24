@@ -248,32 +248,67 @@ export function guildRankCanRemove(
   return guildRankCan(ladder, actor, 'remove') && guildRankOutranks(ladder, actor, target);
 }
 
+export type GuildRankMove = 'promote' | 'demote';
+
+/** The rank one step from `target` in `move`'s direction, judged by reach alone
+ *  (the promote permission, seniority, the ladder's ends), or null. */
+function guildRankStep(
+  ladder: readonly GuildRankDef[],
+  actor: GuildRankId,
+  target: GuildRankId,
+  move: GuildRankMove,
+): GuildRankId | null {
+  if (!guildRankCan(ladder, actor, 'promote')) return null;
+  if (!guildRankOutranks(ladder, actor, target)) return null;
+  const next = guildRankIndex(ladder, target) + (move === 'promote' ? -1 : 1);
+  if (next <= guildRankIndex(ladder, actor) || next >= ladder.length) return null;
+  return ladder[next].id;
+}
+
+/** Whether a move `actor` could otherwise make is refused over guild bank
+ *  rights: nobody hands out a right their own rank lacks. A promotion needs
+ *  every bank right the new rank holds. A demotion needs only the ones it would
+ *  ADD (ranks are freely configured, so a lower one can hold more), because
+ *  taking rights away must never be blocked. */
+export function guildRankMoveBeyondBankRights(
+  ladder: readonly GuildRankDef[],
+  actor: GuildRankId,
+  target: GuildRankId,
+  move: GuildRankMove,
+): boolean {
+  const next = guildRankStep(ladder, actor, target, move);
+  if (next === null) return false;
+  return GUILD_BANK_RIGHTS.some(
+    (right) =>
+      guildRankCan(ladder, next, right) &&
+      !guildRankCan(ladder, actor, right) &&
+      !(move === 'demote' && guildRankCan(ladder, target, right)),
+  );
+}
+
 /** The rank one step ABOVE `target` that `actor` may promote them to, or null.
- *  Promotion never reaches the Guild Master (that is a transfer) and never
- *  lifts anyone to the actor's own rank or above. */
+ *  Promotion never reaches the Guild Master (that is a transfer), never lifts
+ *  anyone to the actor's own rank or above, and never into bank rights the
+ *  actor lacks. */
 export function guildRankPromoteTo(
   ladder: readonly GuildRankDef[],
   actor: GuildRankId,
   target: GuildRankId,
 ): GuildRankId | null {
-  if (!guildRankCan(ladder, actor, 'promote')) return null;
-  if (!guildRankOutranks(ladder, actor, target)) return null;
-  const next = guildRankIndex(ladder, target) - 1;
-  if (next < 1 || next <= guildRankIndex(ladder, actor)) return null;
-  return ladder[next].id;
+  if (guildRankMoveBeyondBankRights(ladder, actor, target, 'promote')) return null;
+  return guildRankStep(ladder, actor, target, 'promote');
 }
 
 /** The rank one step BELOW `target` that `actor` may demote them to, or null
- *  (the target is already at the joining rank, or out of the actor's reach). */
+ *  (the target is already at the joining rank, out of the actor's reach, or
+ *  would gain bank rights the actor lacks). */
 export function guildRankDemoteTo(
   ladder: readonly GuildRankDef[],
   actor: GuildRankId,
   target: GuildRankId,
 ): GuildRankId | null {
-  if (!guildRankCan(ladder, actor, 'promote')) return null;
-  if (!guildRankOutranks(ladder, actor, target)) return null;
-  const next = guildRankIndex(ladder, target) + 1;
-  return next < ladder.length ? ladder[next].id : null;
+  if (guildRankMoveBeyondBankRights(ladder, actor, target, 'demote')) return null;
+  return guildRankStep(ladder, actor, target, 'demote');
 }
 
 /** The rank a former Guild Master steps down to on a leadership transfer: the

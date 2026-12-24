@@ -709,8 +709,6 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': 'Mời người chơi vào bang hội và trả lời cam kết của họ.',
   'hudChrome.guildRanks.permHint.motd': 'Chỉnh sửa bảng tin bang hội.',
   'hudChrome.guildRanks.permHint.officerChat': 'Đọc và nói trong trò chuyện sĩ quan.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Thăng chức và giáng chức các thành viên nắm giữ hạng thấp hơn, lên đến một hạng dưới chính họ.',
   'hudChrome.guildRanks.permHint.remove': 'Loại bỏ các thành viên nắm giữ hạng thấp hơn.',
   'hudChrome.guildRanks.permLabel': '{perm} cho {rank}',
   'hudChrome.guildRanks.promoteTo': 'Thăng Chức {name} Lên {rank}',

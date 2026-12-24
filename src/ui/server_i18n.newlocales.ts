@@ -99,6 +99,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} má nyní hodnost {rank}.',
     'guild.onlyGmChangeRanks': 'Hodnosti může měnit jen vůdce cechu.',
     'guild.belowRankOnly': 'To můžeš udělat jen členům s nižší hodností, než máš ty.',
+    'guild.bankRightsBeyond':
+      'Nemůžeš přesunout člena na hodnost s právy k cechovní bance, která sám nemáš.',
     'guild.titleNotAllowed': 'Tento název hodnosti není povolen.',
     'guild.ladderUpdated': 'Hodnosti cechu byly aktualizovány.',
     'guild.clientOutdated': 'Tvoje hra není aktuální. Před změnou hodností cechu ji znovu načti.',
@@ -261,6 +263,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} er nu {rank}.',
     'guild.onlyGmChangeRanks': 'Kun Lavsmesteren kan ændre rangordener.',
     'guild.belowRankOnly': 'Det kan du kun gøre ved medlemmer med lavere rang end din.',
+    'guild.bankRightsBeyond':
+      'Du kan ikke flytte et medlem til en rang med rettigheder til laugsbanken, som du ikke selv har.',
     'guild.titleNotAllowed': 'Den rangtitel er ikke tilladt.',
     'guild.ladderUpdated': 'Lavets rangordener er blevet opdateret.',
     'guild.clientOutdated':
@@ -424,6 +428,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} sekarang menjadi {rank}.',
     'guild.onlyGmChangeRanks': 'Hanya Guild Master yang boleh mengubah pangkat.',
     'guild.belowRankOnly': 'Kamu hanya bisa melakukan itu pada anggota dengan pangkat di bawahmu.',
+    'guild.bankRightsBeyond':
+      'Kamu tidak bisa memindahkan anggota ke pangkat dengan hak bank guild yang tidak kamu miliki.',
     'guild.titleNotAllowed': 'Nama pangkat itu tidak diizinkan.',
     'guild.ladderUpdated': 'Pangkat guild telah diperbarui.',
     'guild.clientOutdated': 'Versi game-mu sudah usang. Muat ulang sebelum mengubah pangkat guild.',
@@ -588,6 +594,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} is nu {rank}.',
     'guild.onlyGmChangeRanks': 'Alleen de Gildemeester mag rangen wijzigen.',
     'guild.belowRankOnly': 'Dat kan alleen bij leden met een lagere rang dan de jouwe.',
+    'guild.bankRightsBeyond':
+      'Je kunt een lid geen rang geven met rechten voor de gildebank die je zelf niet hebt.',
     'guild.titleNotAllowed': 'Die rangtitel is niet toegestaan.',
     'guild.ladderUpdated': 'De gildenrangen zijn bijgewerkt.',
     'guild.clientOutdated':
@@ -756,6 +764,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} ma teraz rangę {rank}.',
     'guild.onlyGmChangeRanks': 'Tylko Mistrz Gildii może zmieniać rangi.',
     'guild.belowRankOnly': 'Możesz to zrobić tylko członkom o randze niższej niż twoja.',
+    'guild.bankRightsBeyond':
+      'Nie możesz przenieść członka na rangę z prawami do banku gildii, których sam nie masz.',
     'guild.titleNotAllowed': 'Ta nazwa rangi jest niedozwolona.',
     'guild.ladderUpdated': 'Rangi gildii zostały zaktualizowane.',
     'guild.clientOutdated':
@@ -920,6 +930,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} är nu {rank}.',
     'guild.onlyGmChangeRanks': 'Endast gillesmästaren kan ändra rang.',
     'guild.belowRankOnly': 'Du kan bara göra det mot medlemmar med lägre rang än din.',
+    'guild.bankRightsBeyond':
+      'Du kan inte flytta en medlem till en rang med rättigheter till gillesbanken som du själv saknar.',
     'guild.titleNotAllowed': 'Den rangtiteln är inte tillåten.',
     'guild.ladderUpdated': 'Gillets ranger har uppdaterats.',
     'guild.clientOutdated': 'Ditt spel är inaktuellt. Ladda om det innan du ändrar gillets ranger.',
@@ -1080,6 +1092,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} artık {rank}.',
     'guild.onlyGmChangeRanks': 'Yalnızca Lonca Lideri rütbeleri değiştirebilir.',
     'guild.belowRankOnly': 'Bunu yalnızca senden düşük rütbedeki üyelere yapabilirsin.',
+    'guild.bankRightsBeyond':
+      'Bir üyeyi, sende olmayan lonca bankası haklarına sahip bir rütbeye taşıyamazsın.',
     'guild.titleNotAllowed': 'Bu rütbe unvanına izin verilmiyor.',
     'guild.ladderUpdated': 'Lonca rütbeleri güncellendi.',
     'guild.clientOutdated':
@@ -1246,6 +1260,8 @@ export const SERVER_NEW = {
     'guild.nowRank': '{name} giờ là {rank}.',
     'guild.onlyGmChangeRanks': 'Chỉ Bang Chủ mới có thể thay đổi cấp bậc.',
     'guild.belowRankOnly': 'Bạn chỉ có thể làm vậy với thành viên có cấp bậc thấp hơn bạn.',
+    'guild.bankRightsBeyond':
+      'Bạn không thể chuyển thành viên sang cấp bậc có quyền ngân hàng bang hội mà bạn không có.',
     'guild.titleNotAllowed': 'Tên cấp bậc đó không được phép.',
     'guild.ladderUpdated': 'Các cấp bậc của hội đã được cập nhật.',
     'guild.clientOutdated':

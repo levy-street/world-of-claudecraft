@@ -5,7 +5,7 @@
 // (and the client mirrors) answers the reach rules exactly.
 
 import { describe, expect, it } from 'vitest';
-import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
+import { GUILD_BANK_RIGHTS, type GuildBankRight } from '../src/sim/guild_bank_rights';
 import {
   DEFAULT_OFFICER_PERMISSIONS,
   defaultGuildRankLadder,
@@ -19,6 +19,7 @@ import {
   guildRankCanRemove,
   guildRankDemoteTo,
   guildRankIndex,
+  guildRankMoveBeyondBankRights,
   guildRankOutranks,
   guildRankPromoteTo,
   guildStepDownRankId,
@@ -116,8 +117,12 @@ describe('a custom ladder', () => {
 
   it('a promoting officer lifts members up to one rank below itself, never beside it', () => {
     expect(guildRankPromoteTo(LADDER, 'officer', 'member')).toBe('r2');
-    expect(guildRankPromoteTo(LADDER, 'officer', 'r2')).toBe('r1');
-    expect(guildRankPromoteTo(LADDER, 'officer', 'r1')).toBeNull(); // r1 -> officer is its own rank
+    // r1 holds the bank, so only an officer who holds it too may fill that rank.
+    const banking = LADDER.map((r) =>
+      r.id === 'officer' ? { ...r, perms: [...r.perms, ...GUILD_BANK_RIGHTS] } : r,
+    );
+    expect(guildRankPromoteTo(banking, 'officer', 'r2')).toBe('r1');
+    expect(guildRankPromoteTo(banking, 'officer', 'r1')).toBeNull(); // r1 -> officer is its own rank
     expect(guildRankDemoteTo(LADDER, 'officer', 'r1')).toBe('r2');
     expect(guildRankDemoteTo(LADDER, 'officer', 'officer')).toBeNull(); // not strictly lower
     expect(guildRankPromoteTo(LADDER, 'leader', 'r1')).toBe('officer');
@@ -307,5 +312,74 @@ describe('ladder edit helpers', () => {
         guildRankDemoteTo(LADDER, 'leader', r.id),
       ]);
     expect(run()).toEqual(run());
+  });
+});
+
+describe('rank moves never hand out bank rights the mover lacks', () => {
+  // officer moves members between r1, r2 and the joining rank; each case names
+  // the bank rights those four ranks hold.
+  const build = (
+    officer: GuildBankRight[],
+    r1: GuildBankRight[],
+    r2: GuildBankRight[] = [],
+    member: GuildBankRight[] = [],
+  ): GuildRankDef[] => [
+    { id: 'leader', name: '', perms: [...GUILD_RANK_PERMISSIONS] },
+    { id: 'officer', name: '', perms: ['promote', ...officer] },
+    { id: 'r1', name: '', perms: r1 },
+    { id: 'r2', name: '', perms: r2 },
+    { id: 'member', name: '', perms: member },
+  ];
+
+  it.each(GUILD_BANK_RIGHTS)('a promotion needs %s when the new rank holds it', (right) => {
+    const others = GUILD_BANK_RIGHTS.filter((r) => r !== right);
+    const lacking = build(others, [right]);
+    expect(guildRankPromoteTo(lacking, 'officer', 'r2')).toBeNull();
+    expect(guildRankMoveBeyondBankRights(lacking, 'officer', 'r2', 'promote')).toBe(true);
+    const holding = build([right], [right]);
+    expect(guildRankPromoteTo(holding, 'officer', 'r2')).toBe('r1');
+    expect(guildRankMoveBeyondBankRights(holding, 'officer', 'r2', 'promote')).toBe(false);
+  });
+
+  it('a promotion is refused even when the member already holds the right', () => {
+    const ladder = build([], ['bankWithdrawGold'], ['bankWithdrawGold']);
+    expect(guildRankPromoteTo(ladder, 'officer', 'r2')).toBeNull();
+  });
+
+  it('only bank rights count: other permissions on the new rank do not block', () => {
+    const ladder = build([], []);
+    ladder[2].perms = ['officerChat', 'motd', 'events', 'invite'];
+    expect(guildRankPromoteTo(ladder, 'officer', 'r2')).toBe('r1');
+  });
+
+  it.each(GUILD_BANK_RIGHTS)('a demotion cannot add %s either', (right) => {
+    const others = GUILD_BANK_RIGHTS.filter((r) => r !== right);
+    const lacking = build(others, [], [right]);
+    expect(guildRankDemoteTo(lacking, 'officer', 'r1')).toBeNull();
+    expect(guildRankMoveBeyondBankRights(lacking, 'officer', 'r1', 'demote')).toBe(true);
+    expect(guildRankDemoteTo(build([right], [], [right]), 'officer', 'r1')).toBe('r2');
+  });
+
+  it('a demotion that adds nothing is allowed, whatever the member keeps', () => {
+    const ladder = build([], ['bankDepositGold', 'bankWithdrawGold'], ['bankDepositGold']);
+    expect(guildRankDemoteTo(ladder, 'officer', 'r1')).toBe('r2');
+    expect(guildRankMoveBeyondBankRights(ladder, 'officer', 'r1', 'demote')).toBe(false);
+  });
+
+  it('the Guild Master is never blocked, even by a stored ladder missing their rights', () => {
+    const ladder = build([], [...GUILD_BANK_RIGHTS], [], [...GUILD_BANK_RIGHTS]);
+    ladder[0].perms = [];
+    expect(guildRankPromoteTo(ladder, 'leader', 'r2')).toBe('r1');
+    expect(guildRankDemoteTo(ladder, 'leader', 'r2')).toBe('member');
+  });
+
+  it('names bank rights as the reason only when nothing else refuses the move', () => {
+    const ladder = build([], [], [], [...GUILD_BANK_RIGHTS]);
+    ladder[1].perms = ['promote'];
+    // Out of reach, at the edge, or no promote permission: not about the bank.
+    expect(guildRankMoveBeyondBankRights(ladder, 'officer', 'leader', 'demote')).toBe(false);
+    expect(guildRankMoveBeyondBankRights(ladder, 'officer', 'r1', 'promote')).toBe(false);
+    expect(guildRankMoveBeyondBankRights(ladder, 'officer', 'member', 'demote')).toBe(false);
+    expect(guildRankMoveBeyondBankRights(ladder, 'r1', 'r2', 'demote')).toBe(false);
   });
 });

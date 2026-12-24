@@ -720,8 +720,6 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'Inviter spillere til lauget og svar på deres pantsætninger.',
   'hudChrome.guildRanks.permHint.motd': 'Rediger laugoplysningstavlen.',
   'hudChrome.guildRanks.permHint.officerChat': 'Læs og tale i officerchats.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Forfrem og nedgrader medlemmer der holder en lavere rang, op til en rang under deres egen.',
   'hudChrome.guildRanks.permHint.remove': 'Fjern medlemmer der holder en lavere rang.',
   'hudChrome.guildRanks.permLabel': '{perm} for {rank}',
   'hudChrome.guildRanks.promoteTo': 'Forfrem {name} til {rank}',

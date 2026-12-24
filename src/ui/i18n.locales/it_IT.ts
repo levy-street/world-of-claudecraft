@@ -771,8 +771,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Invita giocatori nella gilda e rispondi ai loro giuramenti.',
   'hudChrome.guildRanks.permHint.motd': 'Modifica la bacheca della gilda.',
   'hudChrome.guildRanks.permHint.officerChat': 'Leggi e parla nella chat degli ufficiali.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Promuovi e retrocedi i membri che detengono un grado inferiore, fino a un grado sotto il proprio.',
   'hudChrome.guildRanks.permHint.remove': 'Rimuovi i membri che detengono un grado inferiore.',
   'hudChrome.guildRanks.permLabel': '{perm} per {rank}',
   'hudChrome.guildRanks.promoteTo': 'Promuovi {name} a {rank}',

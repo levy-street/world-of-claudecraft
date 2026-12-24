@@ -5267,7 +5267,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': 'Приглашать игроков в гильдию и отвечать на их заявки.',
   'hudChrome.guildRanks.permHint.remove': 'Исключать участников с более низким рангом.',
   'hudChrome.guildRanks.permHint.promote':
-    'Повышать и понижать участников с более низким рангом, но не выше чем на один ранг ниже своего.',
+    'Повышать и понижать участников с более низким рангом, но не выше чем на один ранг ниже своего. Нельзя дать права банка гильдии, которых нет у самого участника.',
   'hudChrome.guildRanks.permHint.officerChat': 'Читать и писать в офицерский чат.',
   'hudChrome.guildRanks.permHint.motd': 'Редактировать доску гильдии.',
   'hudChrome.guildRanks.permHint.events': 'Добавлять и удалять события календаря гильдии.',

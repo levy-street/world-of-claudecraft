@@ -2194,7 +2194,7 @@ export const sv_SE: EnTranslations = {
       "permHint": {
         "invite": "Bjud in spelare till gillen och besvara deras löften.",
         "remove": "Ta bort medlemmar som innehar en lägre rang.",
-        "promote": "Befordra och degradera medlemmar som innehar en lägre rang, upp till en rang under deras egen.",
+        "promote": "Promote and demote members who hold a lower rank, up to one rank below their own. A move cannot give guild bank rights the mover lacks.",
         "bankDepositGold": "Put money into the guild treasury.",
         "bankWithdrawGold": "Take money out of the guild treasury, and spend it on bank slots and bag sockets.",
         "bankDepositItems": "Put items into the guild bank, except materials.",

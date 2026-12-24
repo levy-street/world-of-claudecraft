@@ -43,7 +43,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "es_ES": [
     "guide.social.guildBankRanksBody",
@@ -79,7 +80,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "fr_FR": [
     "guide.social.guildBankRanksBody",
@@ -115,7 +117,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "fr_CA": [
     "guide.social.guildBankRanksBody",
@@ -151,7 +154,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "en_CA": [],
   "it_IT": [
@@ -188,7 +192,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "de_DE": [
     "guide.social.guildBankRanksBody",
@@ -224,7 +229,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "zh_CN": [],
   "zh_TW": [],
@@ -264,7 +270,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "ru_RU": [],
   "cs_CZ": [
@@ -301,7 +308,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "nl_NL": [
     "guide.social.guildBankRanksBody",
@@ -337,7 +345,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "pl_PL": [
     "guide.social.guildBankRanksBody",
@@ -373,7 +382,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "id_ID": [
     "guide.social.guildBankRanksBody",
@@ -409,7 +419,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "tr_TR": [
     "guide.social.guildBankRanksBody",
@@ -445,7 +456,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "sv_SE": [
     "guide.social.guildBankRanksBody",
@@ -481,7 +493,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "vi_VN": [
     "guide.social.guildBankRanksBody",
@@ -517,7 +530,8 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ],
   "da_DK": [
     "guide.social.guildBankRanksBody",
@@ -553,6 +567,7 @@ export const pending: Record<string, readonly string[]> = {
     "hudChrome.guildRanks.permHint.bankDepositMaterials",
     "hudChrome.guildRanks.permHint.bankWithdrawGold",
     "hudChrome.guildRanks.permHint.bankWithdrawItems",
-    "hudChrome.guildRanks.permHint.bankWithdrawMaterials"
+    "hudChrome.guildRanks.permHint.bankWithdrawMaterials",
+    "hudChrome.guildRanks.permHint.promote"
   ]
 };

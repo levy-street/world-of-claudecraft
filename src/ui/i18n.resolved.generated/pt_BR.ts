@@ -2194,7 +2194,7 @@ export const pt_BR: EnTranslations = {
       "permHint": {
         "invite": "Convidar jogadores para a guilda e responder aos seus pedidos de entrada.",
         "remove": "Remover membros que tenham uma patente inferior.",
-        "promote": "Promover e rebaixar membros que tenham uma patente inferior, até uma patente abaixo da sua própria.",
+        "promote": "Promote and demote members who hold a lower rank, up to one rank below their own. A move cannot give guild bank rights the mover lacks.",
         "bankDepositGold": "Put money into the guild treasury.",
         "bankWithdrawGold": "Take money out of the guild treasury, and spend it on bank slots and bag sockets.",
         "bankDepositItems": "Put items into the guild bank, except materials.",

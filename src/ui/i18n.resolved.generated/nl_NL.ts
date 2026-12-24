@@ -2194,7 +2194,7 @@ export const nl_NL: EnTranslations = {
       "permHint": {
         "invite": "Nodig spelers uit voor de gilde en beantwoord hun beloften.",
         "remove": "Verwijder leden die een lagere rang hebben.",
-        "promote": "Promoveer en degrade leden die een lagere rang hebben, zolang je toestemming voor dit recht hebt.",
+        "promote": "Promote and demote members who hold a lower rank, up to one rank below their own. A move cannot give guild bank rights the mover lacks.",
         "bankDepositGold": "Put money into the guild treasury.",
         "bankWithdrawGold": "Take money out of the guild treasury, and spend it on bank slots and bag sockets.",
         "bankDepositItems": "Put items into the guild bank, except materials.",

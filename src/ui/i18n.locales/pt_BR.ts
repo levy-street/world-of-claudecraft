@@ -774,8 +774,6 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Convidar jogadores para a guilda e responder aos seus pedidos de entrada.',
   'hudChrome.guildRanks.permHint.motd': 'Editar o mural da guilda.',
   'hudChrome.guildRanks.permHint.officerChat': 'Ler e falar no chat de oficiais.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Promover e rebaixar membros que tenham uma patente inferior, até uma patente abaixo da sua própria.',
   'hudChrome.guildRanks.permHint.remove': 'Remover membros que tenham uma patente inferior.',
   'hudChrome.guildRanks.permLabel': '{perm} para {rank}',
   'hudChrome.guildRanks.promoteTo': 'Promover {name} para {rank}',

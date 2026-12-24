@@ -748,6 +748,23 @@ describe('guild custom ranks in the guild-tab view (docs/prd/guild-custom-ranks.
     expect(rows.Me.canPromote || rows.Me.canDemote || rows.Me.canTransfer).toBe(false);
   });
 
+  it('offers no promote button into a rank with bank rights the viewer lacks', () => {
+    const social = ladderSocial('officer');
+    const guild = social.guild as GuildInfo;
+    const withBank = (ids: string[]): SocialInfo => ({
+      ...social,
+      guild: {
+        ...guild,
+        ranks: RANKS.map((r) =>
+          ids.includes(r.id) ? { ...r, perms: [...r.perms, 'bankWithdrawGold' as const] } : r,
+        ),
+      },
+    });
+    const lacking = rowsBy(withBank(['r1']), 'Off').Grunt;
+    expect([lacking.canPromote, lacking.promoteLabel]).toEqual([false, null]);
+    expect(rowsBy(withBank(['r1', 'officer']), 'Off').Grunt.canPromote).toBe(true);
+  });
+
   it('labels every row and the head from the ladder', () => {
     const view = guildView(ladderSocial('r1'), 'Scr').guild!;
     expect(view.rankLabel).toEqual({ kind: 'custom', name: 'Scribe' });

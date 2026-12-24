@@ -765,8 +765,6 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Spieler in die Gilde einladen und ihre Beitrittsgesuche beantworten.',
   'hudChrome.guildRanks.permHint.motd': 'Das Schwarze Brett der Gilde bearbeiten.',
   'hudChrome.guildRanks.permHint.officerChat': 'Den Offizierschat lesen und darin schreiben.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Mitglieder mit einem niedrigeren Rang befördern und degradieren, bis zu einem Rang unter dem eigenen.',
   'hudChrome.guildRanks.permHint.remove': 'Mitglieder mit einem niedrigeren Rang entfernen.',
   'hudChrome.guildRanks.permLabel': '{perm} für {rank}',
   'hudChrome.guildRanks.promoteTo': '{name} zu {rank} befördern',
