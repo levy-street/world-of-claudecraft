@@ -155,6 +155,7 @@ import {
   type GuildPledgeSettings,
   type GuildRankDef,
   type GuildRosterInfo,
+  type GuildVaultInfo,
   type IWorld,
   isOverheadEmoteId,
   type LeaderboardEntry,
@@ -1285,6 +1286,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
   // sees it and `rights` say what they may do), so it only rides the wire for
   // a guild member actually standing at a bursar. ---
   guildBankInfo: GuildBankInfo | null = null;
+  guildVaultInfo: GuildVaultInfo | null = null; // the material vault (`s.gvault`), same gate
   // The guild bank TRANSACTION HISTORY mirror (guild_bank_log_mirror.ts).
   // Deliberately NOT a snapshot key: it is cold, identical for every member of
   // the guild, and pages wide, so it rides its own on-demand request/response
@@ -4694,6 +4696,12 @@ export class ClientWorld extends ReconWireState implements IWorld {
   }
   guildBankUnsocketBag(socket: number): void {
     this.cmd({ cmd: 'guild_bank_unsocket_bag', socket });
+  }
+  guildVaultWithdraw(...args: Parameters<typeof materialStorageTransferPayload>): void {
+    this.cmd({ cmd: 'guild_vault_withdraw', ...materialStorageTransferPayload(...args) });
+  }
+  guildVaultBuyRung(): void {
+    this.cmd({ cmd: 'guild_vault_buy_rung' });
   }
   /** The activity log, fetched ON DEMAND. The pane calls this only while the
    *  log view is open, and this send is the whole fetch trigger: there is no

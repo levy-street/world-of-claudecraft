@@ -432,6 +432,9 @@ export const IWORLD_MEMBERS = [
   { name: 'guildBankUnlockSocket', kind: 'method' },
   { name: 'guildBankSocketBag', kind: 'method' },
   { name: 'guildBankUnsocketBag', kind: 'method' },
+  { name: 'guildVaultInfo', kind: 'data' },
+  { name: 'guildVaultWithdraw', kind: 'method' },
+  { name: 'guildVaultBuyRung', kind: 'method' },
   { name: 'guildBankLog', kind: 'method' },
   { name: 'guildBankLogOlder', kind: 'method' },
   // --- dungeons + delves commands and reads ---
@@ -1035,10 +1038,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
     // The guild bank bag sockets add three methods (unlock, socket, unsocket):
-    // 474/140/334.
-    expect(IWORLD_MEMBERS.length).toBe(474);
-    expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(334);
+    // 474/140/334. The guild material vault adds guildVaultInfo (data),
+    // guildVaultWithdraw and guildVaultBuyRung (methods): 477/141/336.
+    expect(IWORLD_MEMBERS.length).toBe(477);
+    expect(DATA_MEMBERS.length).toBe(141);
+    expect(METHOD_MEMBERS.length).toBe(336);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1258,6 +1262,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'guildSetMotd',
       'guildSetRanks',
       'guildTransfer',
+      'guildVaultBuyRung',
+      'guildVaultInfo',
+      'guildVaultWithdraw',
       'harvestCorpse',
       'harvestCrop',
       'harvestNode',
@@ -1592,6 +1599,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'gatheringProficiency',
       'guildBankInfo',
       'guildContracts',
+      'guildVaultInfo',
       'harvestPreference',
       'hauntedPumpkinsFound',
       'heroicMarks',
@@ -1818,6 +1826,8 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'guildSetMotd',
       'guildSetRanks',
       'guildTransfer',
+      'guildVaultBuyRung',
+      'guildVaultWithdraw',
       'harvestCorpse',
       'harvestCrop',
       'harvestNode',
@@ -2514,6 +2524,9 @@ const FACET_GUILD_BANK = [
   'guildBankUnlockSocket',
   'guildBankSocketBag',
   'guildBankUnsocketBag',
+  'guildVaultInfo',
+  'guildVaultWithdraw',
+  'guildVaultBuyRung',
 ] as const satisfies readonly (keyof IWorldGuildBank)[];
 type _ExhaustGuildBank = AssertNever<
   Exclude<keyof IWorldGuildBank, (typeof FACET_GUILD_BANK)[number]>
@@ -2902,8 +2915,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390), unappliedDungeonDifficulty (PR 4625), and the guild
     // bank bag sockets (three methods).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(474);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(474);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(477);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(477);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

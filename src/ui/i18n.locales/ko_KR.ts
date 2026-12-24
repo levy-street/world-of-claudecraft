@@ -14023,6 +14023,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '길드 금고에서 {price}을(를) 지불해 길드 은행 가방 칸을 해금하시겠습니까?',
   'hudChrome.bank.guildSocketHint': '클릭하여 이 가방을 길드 은행 칸에 넣습니다',
   'hudChrome.bank.logActionUnlockSocket': '가방 칸 해금',
+  'hudChrome.bank.logActionUpgradeVault': '재료 금고 강화',
   'hudChrome.bank.logActionSocketBag': '가방 넣음',
   'hudChrome.bank.logActionUnsocketBag': '가방 꺼냄',
   'hudChrome.bank.logActorAdmin': '관리자',

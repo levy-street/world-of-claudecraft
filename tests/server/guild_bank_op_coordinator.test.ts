@@ -64,6 +64,8 @@ function makeRig() {
       copper: 0,
       ladder: false,
       sockets: false,
+      vaultSourceUnits: new Map(),
+      vaultRung: false,
     }),
   );
   const flushUnsettledGuildBook = vi.fn();
@@ -71,7 +73,7 @@ function makeRig() {
   const logError = vi.fn();
   const notifyGuildGoldMovement = vi.fn();
   const host: GuildBankOpHostPort = {
-    sim: { meta, guildBankInfoFor, guildBankInfoForGuild },
+    sim: { ctx: { guildBanks: new Map() }, meta, guildBankInfoFor, guildBankInfoForGuild },
     guildBankDeleteInFlight,
     sendPlayerNotice,
     bankLedgerNeedsSave,
@@ -709,6 +711,8 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
     copper: 0,
     ladder: false,
     sockets: false,
+    vaultSourceUnits: new Map(),
+    vaultRung: false,
   });
 
   it('refuses an unsettled withdraw BEFORE admission: no reservation, no mutation, notice, flush, incident', () => {
@@ -797,6 +801,8 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
       copper: 50_000,
       ladder: true,
       sockets: false,
+      vaultSourceUnits: new Map(),
+      vaultRung: false,
     });
     const deposit = vi.fn();
     runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'deposit', deposit, { slot: 0 });

@@ -94,6 +94,9 @@ const GUILD_REFUSALS = new Set([
   DICT.en['error.guildBankMaxSlots'],
   DICT.en['error.guildBankSocketCannotAfford'],
   DICT.en['error.guildBankSocketMax'],
+  DICT.en['error.guildVaultUnopened'],
+  DICT.en['error.guildVaultMax'],
+  DICT.en['error.guildVaultCannotAfford'],
   DICT.en['error.guildBankSocketUnopened'],
 ]);
 const VAULT_REFUSALS = new Set([

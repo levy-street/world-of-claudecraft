@@ -84,6 +84,8 @@ function bookWith(inventory: InvSlot[]): GuildBankState {
     purchasedSlots: 24,
     unlockedSockets: 0,
     socketBags: [null, null, null, null],
+    vault: [],
+    vaultRungs: 0,
   };
 }
 

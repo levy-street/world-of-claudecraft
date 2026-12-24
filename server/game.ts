@@ -699,7 +699,7 @@ export const SELF_WIRE_PHASES = [
   'df',
   'market',
   'mail',
-  'bank', // bank + bpsl + vault + cvault + guildBank (mixed postures: bisect a spike)
+  'bank', // bank + bpsl + vault + cvault + guildBank + gvault (mixed postures: bisect a spike)
   'courier', // owner-only pose and revision-gated cargo/bank
   'loot', // lroll, lrollg, mloot
   'delve',
@@ -7517,6 +7517,8 @@ export class GameServer {
       case 'guild_bank_unlock_socket':
       case 'guild_bank_socket_bag':
       case 'guild_bank_unsocket_bag':
+      case 'guild_vault_withdraw':
+      case 'guild_vault_buy_rung':
         if (!this.consumeGuildBankOp(session, receivedAtMs / 1000)) break;
         dispatchGuildBankCommand(
           {
@@ -8534,7 +8536,7 @@ export class GameServer {
     // DIFFERENT sessions are all documented at the emission in bank_wire.ts.
     emitBankSelfKeys(maybe, this.sim, session, anchorSession);
     emitVaultSelfKeys(maybe, this.sim, session, anchorSession.pid);
-    emitGuildAndWeeklySelfKeys(maybe, this.sim, session.pid, anchorSession.pid);
+    emitGuildAndWeeklySelfKeys(maybe, this.sim, session.pid, anchorSession.pid, maybeRaw);
     selfLap?.('self.bank');
     courierWire.emitCourierSelfKeys(maybe, this.sim, session);
     selfLap?.('self.courier');

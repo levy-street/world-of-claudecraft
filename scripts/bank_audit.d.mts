@@ -83,6 +83,10 @@ export const GUILD_BANK_SOCKET_PRICES: readonly number[];
 // Guild socket ladders live before a compiled retune (the personal rule).
 export const GUILD_BANK_SOCKET_RETIRED_PRICES: readonly (readonly number[])[];
 
+// The guild material vault ladder, mirrored from src/sim/guild_vault_store.ts.
+export const GUILD_VAULT_RUNG_PRICES: readonly number[];
+export const GUILD_VAULT_RUNG_RETIRED_PRICES: readonly (readonly number[])[];
+
 // Every container the reconciliation passes actually replay, mirrored from the
 // BankLedgerRow.container union in server/db.ts (same dependency-free rule as
 // the ladder above); tests/bank_audit.test.ts pins the two in lockstep.

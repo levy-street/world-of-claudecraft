@@ -5889,6 +5889,7 @@ export const sv_SE: EnTranslations = {
       "logActionCharterFee": "Betalade stadgeavgiften",
       "logActionAdminPurge": "Togs bort",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "En administratör",

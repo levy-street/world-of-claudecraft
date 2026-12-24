@@ -36,6 +36,12 @@ import {
   guildBankDeltaIdentityKey,
   guildBankRungsBought,
 } from '../src/sim/guild_bank';
+import type { GuildVaultSnapshot } from '../src/sim/guild_vault';
+import {
+  guildVaultNextRungPrice,
+  isGuildVaultItemOp,
+  vaultDeltaAsSlotDelta,
+} from '../src/sim/guild_vault_store';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
 import { isStackProvenanceItemId } from '../src/sim/stack_provenance_ids';
 import type { InvSlot } from '../src/sim/types';
@@ -58,6 +64,8 @@ export const GUILD_BANK_GATED_OPS = [
   'unlock_socket',
   'socket_bag',
   'unsocket_bag',
+  'vault_withdraw',
+  'buy_vault_rung',
 ] as const;
 export type GuildBankGatedOp = (typeof GUILD_BANK_GATED_OPS)[number];
 
@@ -111,6 +119,12 @@ export interface GuildBookContribution {
    *  session's socket op): sockets change a handful of times in a guild's
    *  life, so one "try again in a moment" is the whole cost. */
   readonly sockets: boolean;
+  /** `sourceUnits` for the material vault, a separate store: vault stock never
+   *  settles a slot withdrawal, or the reverse. Vault rows are all materials,
+   *  so the exact source units are the whole answer there. */
+  readonly vaultSourceUnits: ReadonlyMap<string, number>;
+  /** True while a vault rung is outstanding: rungs replay strictly in order. */
+  readonly vaultRung: boolean;
 }
 
 /** The sum of the OTHER holders' contributions on one guild's book. */
@@ -122,6 +136,8 @@ export const SETTLED_BOOK: UnsettledGuildBook = {
   copper: 0,
   ladder: false,
   sockets: false,
+  vaultSourceUnits: new Map(),
+  vaultRung: false,
 };
 
 export function holderContribution(log: readonly GuildBankOpDelta[]): GuildBookContribution {
@@ -129,7 +145,18 @@ export function holderContribution(log: readonly GuildBankOpDelta[]): GuildBookC
   let copper = 0;
   let ladder = false;
   let sockets = false;
+  let vaultRung = false;
+  const vaultLog: GuildBankOpDelta[] = [];
   for (const d of log) {
+    if (isGuildVaultItemOp(d.op)) {
+      vaultLog.push(vaultDeltaAsSlotDelta(d));
+      continue;
+    }
+    if (d.op === 'buy_vault_rung') {
+      vaultRung = true;
+      copper += Number(d.copperDelta) || 0;
+      continue;
+    }
     if (d.op === 'unlock_socket' || d.op === 'socket_bag' || d.op === 'unsocket_bag') {
       sockets = true;
       // The unlock's charge left the TREASURY (the buy_slots rule).
@@ -159,6 +186,8 @@ export function holderContribution(log: readonly GuildBankOpDelta[]): GuildBookC
     copper: Math.max(0, copper),
     ladder,
     sockets,
+    vaultSourceUnits: guildBankMaterialSourceContribution(vaultLog),
+    vaultRung,
   };
 }
 
@@ -170,14 +199,19 @@ export function sumContributions(
   let copper = 0;
   let ladder = false;
   let sockets = false;
+  const vaultSourceUnits = new Map<string, number>();
+  let vaultRung = false;
   for (const c of contributions) {
+    for (const [key, net] of c.vaultSourceUnits)
+      vaultSourceUnits.set(key, (vaultSourceUnits.get(key) ?? 0) + net);
+    vaultRung = vaultRung || c.vaultRung;
     for (const [key, net] of c.items) items.set(key, (items.get(key) ?? 0) + net);
     for (const [key, net] of c.sourceUnits) sourceUnits.set(key, (sourceUnits.get(key) ?? 0) + net);
     copper += c.copper;
     ladder = ladder || c.ladder;
     sockets = sockets || c.sockets;
   }
-  return { items, sourceUnits, copper, ladder, sockets };
+  return { items, sourceUnits, copper, ladder, sockets, vaultSourceUnits, vaultRung };
 }
 
 /** Convenience for callers holding raw logs (tests, the unit pins). */
@@ -199,7 +233,9 @@ export type GuildBookDependency =
   | { readonly kind: 'items_of'; readonly itemId: string }
   | { readonly kind: 'copper' }
   | { readonly kind: 'ladder' }
-  | { readonly kind: 'sockets' };
+  | { readonly kind: 'sockets' }
+  | { readonly kind: 'vault_source_units'; readonly key: string }
+  | { readonly kind: 'vault_rung' };
 
 export function contributesTo(c: GuildBookContribution, dep: GuildBookDependency): boolean {
   switch (dep.kind) {
@@ -211,6 +247,8 @@ export function contributesTo(c: GuildBookContribution, dep: GuildBookDependency
       const prefix = `${dep.itemId}|`;
       for (const [key, net] of c.items) if (net > 0 && key.startsWith(prefix)) return true;
       for (const [key, net] of c.sourceUnits) if (net > 0 && key.startsWith(prefix)) return true;
+      for (const [key, net] of c.vaultSourceUnits)
+        if (net > 0 && key.startsWith(prefix)) return true;
       return false;
     }
     case 'copper':
@@ -219,6 +257,10 @@ export function contributesTo(c: GuildBookContribution, dep: GuildBookDependency
       return c.ladder;
     case 'sockets':
       return c.sockets;
+    case 'vault_source_units':
+      return (c.vaultSourceUnits.get(dep.key) ?? 0) > 0;
+    case 'vault_rung':
+      return c.vaultRung;
   }
 }
 
@@ -240,6 +282,8 @@ export function deficitDependency(
       return null;
     case 'socket_conflict':
       return { kind: 'sockets' };
+    case 'vault_conflict':
+      return { kind: 'vault_rung' };
   }
 }
 
@@ -270,7 +314,23 @@ export function guildBankUnsettledRefusal(
   request: GuildBankOpRequest,
   live: GuildBankInfo,
   unsettled: UnsettledGuildBook,
+  vault: GuildVaultSnapshot | null = null,
 ): GuildBookDependency | null {
+  if (op === 'vault_withdraw') {
+    const take = vault
+      ? guildBankMaterialWithdrawal(request, vault.rows, unsettled.vaultSourceUnits)
+      : null;
+    return take?.dependencyKey ? { kind: 'vault_source_units', key: take.dependencyKey } : null;
+  }
+  if (op === 'buy_vault_rung') {
+    // unlock_socket's rules, over the vault's own ladder.
+    const price = vault ? guildVaultNextRungPrice({ vaultRungs: vault.rungs }) : null;
+    if (price === null || guildBankRungsBought(live.purchasedSlots) === 0) return null;
+    if (price > live.treasury) return null;
+    if (unsettled.vaultRung) return { kind: 'vault_rung' };
+    if (unsettled.ladder) return { kind: 'ladder' };
+    return price > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
+  }
   if (op === 'withdraw') {
     const slot = Number.isInteger(request.slot) ? live.slots[request.slot as number] : undefined;
     if (!slot) return null;

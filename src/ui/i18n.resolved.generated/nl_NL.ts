@@ -5889,6 +5889,7 @@ export const nl_NL: EnTranslations = {
       "logActionCharterFee": "Charterkosten betaald",
       "logActionAdminPurge": "Verwijderd",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "Een beheerder",

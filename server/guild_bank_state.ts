@@ -112,8 +112,11 @@ export interface GuildBankBootResult {
 export function isMalformedGuildBankRow(data: unknown): boolean {
   if (data === null || data === undefined) return false;
   if (typeof data !== 'object' || Array.isArray(data)) return true;
-  const d = data as { inventory?: unknown };
-  return d.inventory !== undefined && !Array.isArray(d.inventory);
+  const d = data as { inventory?: unknown; vault?: unknown };
+  return (
+    (d.inventory !== undefined && !Array.isArray(d.inventory)) ||
+    (d.vault !== undefined && !Array.isArray(d.vault))
+  );
 }
 
 // Inject every realm guild's book into the LIVE sim through the ONE load path.

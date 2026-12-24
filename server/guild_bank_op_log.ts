@@ -49,7 +49,7 @@ const identityKey = guildBankDeltaIdentityKey;
 const isSocketOp = (d: GuildBankOpDelta): boolean =>
   d.op === 'unlock_socket' || d.op === 'socket_bag' || d.op === 'unsocket_bag';
 const isSlotOp = (d: GuildBankOpDelta): boolean =>
-  d.op === 'open_bank' || d.op === 'buy_slots' || isSocketOp(d);
+  d.op === 'open_bank' || d.op === 'buy_slots' || d.op === 'buy_vault_rung' || isSocketOp(d);
 
 const isGoldOp = (d: GuildBankOpDelta): boolean =>
   d.op === 'deposit_gold' || d.op === 'withdraw_gold';

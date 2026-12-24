@@ -16,6 +16,7 @@ import {
   guildBankUnlockSocket,
   guildBankUnsocketBag,
 } from '../src/sim/guild_bank_sockets';
+import { guildVaultBuyRung, guildVaultWithdraw } from '../src/sim/guild_vault';
 import { isMaterialItemId } from '../src/sim/material_ids';
 import { Sim } from '../src/sim/sim';
 
@@ -47,6 +48,8 @@ function simWith(bankRights: GuildBankRight[], purchasedSlots = 24): Sim {
     purchasedSlots,
     unlockedSockets: 2,
     socketBags: [BAG, null, null, null],
+    vaultRungs: 1,
+    vault: [{ itemId: MATERIAL, count: 2 }],
   });
   const meta = sim.players.get(sim.playerId);
   if (!meta) throw new Error('missing meta');
@@ -139,6 +142,19 @@ const OPS: {
     itemId: MATERIAL,
     right: 'bankWithdrawMaterials',
     run: (s) => s.guildBankWithdrawFor(s.playerId, 0, 1),
+  },
+  {
+    name: 'withdraw from the material vault',
+    op: 'vault_withdraw',
+    itemId: MATERIAL,
+    right: 'bankWithdrawMaterials',
+    run: (s) => guildVaultWithdraw(s.ctx, 0, 1, s.playerId),
+  },
+  {
+    name: 'buy a material vault rung',
+    op: 'buy_vault_rung',
+    right: 'bankWithdrawGold',
+    run: (s) => guildVaultBuyRung(s.ctx, s.playerId),
   },
 ];
 

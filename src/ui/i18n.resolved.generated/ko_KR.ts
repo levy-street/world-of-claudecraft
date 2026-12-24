@@ -5889,6 +5889,7 @@ export const ko_KR: EnTranslations = {
       "logActionCharterFee": "창설 수수료 지불",
       "logActionAdminPurge": "삭제",
       "logActionUnlockSocket": "가방 칸 해금",
+      "logActionUpgradeVault": "재료 금고 강화",
       "logActionSocketBag": "가방 넣음",
       "logActionUnsocketBag": "가방 꺼냄",
       "logActorAdmin": "관리자",

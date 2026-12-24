@@ -237,6 +237,8 @@ describe('the merged-row size bound fits a full legitimate book', () => {
       purchasedSlots: ladderTop,
       unlockedSockets: GUILD_BANK_BAG_SOCKETS,
       socketBags: bags.map((def) => def.id),
+      vault: [],
+      vaultRungs: 0,
       inventory: Array.from({ length: slots }, (_, i) => ({
         itemId: `item_with_a_long_identifier_${i}`,
         count: 200,

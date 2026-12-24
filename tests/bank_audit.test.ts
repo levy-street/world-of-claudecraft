@@ -1586,6 +1586,9 @@ describe('auditBank (vault craft consumption, Phase 04)', () => {
       G({ id: 9, op: 'admin_purge', item_id: 'wolf_fang', count: 1 }),
       G({ id: 10, op: 'escrow_deficit', copper_delta: -100 }),
       G({ id: 11, op: 'counterparty_orphan' }),
+      G({ id: 15, op: 'vault_deposit', item_id: 'copper_ore', count: 2 }),
+      G({ id: 16, op: 'vault_withdraw', item_id: 'copper_ore', count: 1 }),
+      G({ id: 17, op: 'buy_vault_rung', copper_delta: -200000 }),
       // The bank socket trio (phase 07): personal-container rows, each
       // minimally valid for its own shape arm (the unlock at the first
       // ladder price, the movers at exactly one bag).

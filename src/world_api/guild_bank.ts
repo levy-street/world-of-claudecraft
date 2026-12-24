@@ -62,6 +62,16 @@ export interface GuildBankInfo {
   rights?: GuildBankRight[];
 }
 
+/** The guild MATERIAL VAULT (src/sim/guild_vault.ts): bulk material stock beside
+ *  the item slots, identical for every member (what the viewer may DO stays on
+ *  GuildBankInfo.rights). Crafting never draws from it. */
+export interface GuildVaultInfo {
+  rungs: number; // rungs bought from the treasury, 0 while the vault is LOCKED
+  capacityPerMaterial: number; // units of EACH material it holds, 0 while locked
+  nextRungPrice: number | null; // treasury copper of the next rung (the first unlocks), null at max
+  rows: InvSlot[]; // one row per material identity; a withdraw names the row's index
+}
+
 // ---------------------------------------------------------------------------
 // The guild bank ACTIVITY LOG: the social trust mechanism the per-rank
 // EDIT design rests on. Every guild bank op already writes an append-only
@@ -108,7 +118,10 @@ export type GuildBankLogOp =
   | 'admin_purge' // an operator removed a stuck item; NEVER a guildmate's doing
   | 'unlock_socket' // a treasury-paid bag socket unlock
   | 'socket_bag' // a bag went into a bag socket (one bag, item fields set)
-  | 'unsocket_bag'; // a bag came out of a bag socket
+  | 'unsocket_bag' // a bag came out of a bag socket
+  | 'vault_deposit' // a material went into the material vault
+  | 'vault_withdraw' // a material came out of it
+  | 'buy_vault_rung'; // a treasury-paid vault unlock or upgrade
 
 /**
  * The TRANSACTION HISTORY filter: which slice of the visible ops one read asks
@@ -146,6 +159,9 @@ export const GUILD_BANK_LOG_OP_KIND: Readonly<
   unlock_socket: 'money',
   socket_bag: 'items',
   unsocket_bag: 'items',
+  vault_deposit: 'items',
+  vault_withdraw: 'items',
+  buy_vault_rung: 'money',
 };
 
 /** Coerce anything (a wire field, a remembered setting) to a kind, `all` when
@@ -206,6 +222,8 @@ export interface IWorldGuildBank {
   // Non-null only while a guild member (any rank) stands at a banker NPC;
   // `canEdit` says whether the viewer may act on it or only look.
   guildBankInfo: GuildBankInfo | null;
+  // The material vault, null exactly when guildBankInfo is.
+  guildVaultInfo: GuildVaultInfo | null;
   /** The guild bank activity log, fetched ON DEMAND: calling this is what
    *  REQUESTS it (there is no snapshot key for it), so a caller must only call
    *  it while the log view is actually on screen.
@@ -252,4 +270,14 @@ export interface IWorldGuildBank {
   guildBankSocketBag(itemId: string, socket?: number, target?: { slotIndex: number }): void;
   // Return the socketed bag to the acting officer's bags.
   guildBankUnsocketBag(socket: number): void;
+  // --- Guild material vault: same gates (src/sim/guild_vault.ts). Depositing has
+  // no command here: guildBankDeposit fills the vault first. Offline: inert. ---
+  // Take units of one guildVaultInfo row into the bags (omit count = all of it).
+  guildVaultWithdraw(
+    rowIndex: number,
+    count?: number,
+    selection?: MaterialSourceTransferSelection,
+  ): void;
+  // Buy the next vault rung from the guild treasury; the first unlocks the vault.
+  guildVaultBuyRung(): void;
 }

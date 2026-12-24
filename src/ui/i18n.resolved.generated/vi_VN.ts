@@ -5889,6 +5889,7 @@ export const vi_VN: EnTranslations = {
       "logActionCharterFee": "Đã trả phí điều lệ",
       "logActionAdminPurge": "Đã xóa",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "Một quản trị viên",

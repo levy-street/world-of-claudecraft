@@ -298,6 +298,8 @@ const socketDelta = (
 const base = (over: Partial<GuildBankState> = {}): GuildBankState => ({
   treasury: 5_000_000,
   inventory: [],
+  vault: [],
+  vaultRungs: 0,
   purchasedSlots: 24,
   unlockedSockets: 0,
   socketBags: [null, null, null, null],

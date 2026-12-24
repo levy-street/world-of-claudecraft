@@ -1,7 +1,8 @@
 // The guild bank COMMAND DISPATCH: the wire-shape checks for the rights-gated
 // book mutations (`guild_bank_deposit_gold`, `_withdraw_gold`, `_deposit`,
-// `_withdraw`, `_buy_slots`) and the three bag-socket commands
-// (`guild_bank_unlock_socket`, `_socket_bag`, `_unsocket_bag`), extracted from
+// `_withdraw`, `_buy_slots`), the three bag-socket commands
+// (`guild_bank_unlock_socket`, `_socket_bag`, `_unsocket_bag`) and the two
+// material vault commands (`guild_vault_withdraw`, `_buy_rung`), extracted from
 // GameServer's message switch the way server/vault_wire.ts took the Materials
 // Vault cases. The socket commands call the sim's socket module directly over
 // the Sim's ctx (src/sim/guild_bank_sockets.ts), the server/bank_wire.ts
@@ -25,6 +26,7 @@ import {
   guildBankUnlockSocket,
   guildBankUnsocketBag,
 } from '../src/sim/guild_bank_sockets';
+import { guildVaultBuyRung, guildVaultWithdraw } from '../src/sim/guild_vault';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
 import type { SimContext } from '../src/sim/sim_context';
 import type { GuildBankLedgerOp } from './bank_ledger';
@@ -39,7 +41,9 @@ export type GuildBankCommandName =
   | 'guild_bank_buy_slots'
   | 'guild_bank_unlock_socket'
   | 'guild_bank_socket_bag'
-  | 'guild_bank_unsocket_bag';
+  | 'guild_bank_unsocket_bag'
+  | 'guild_vault_withdraw'
+  | 'guild_vault_buy_rung';
 
 export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_deposit_gold',
@@ -50,6 +54,8 @@ export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_unlock_socket',
   'guild_bank_socket_bag',
   'guild_bank_unsocket_bag',
+  'guild_vault_withdraw',
+  'guild_vault_buy_rung',
 ];
 
 /** The Sim reads and mutations the dispatch needs, by pid. */
@@ -131,6 +137,23 @@ export function dispatchGuildBankCommand(
           selection,
         });
       }
+      break;
+    case 'guild_vault_withdraw':
+      if (typeof msg.slot === 'number') {
+        // `slot` is the vault ROW index, in the ordinary withdraw's wire shape.
+        const slot = msg.slot;
+        const transfer = readMaterialSourceTransferWire(msg, slot);
+        if (transfer === null) break;
+        const { count, selection } = transfer;
+        host.run('vault_withdraw', () => guildVaultWithdraw(sim.ctx, slot, count, pid, selection), {
+          slot,
+          count,
+          selection,
+        });
+      }
+      break;
+    case 'guild_vault_buy_rung':
+      host.run('buy_vault_rung', () => guildVaultBuyRung(sim.ctx, pid), {});
       break;
     case 'guild_bank_buy_slots':
       host.run('buy_slots', () => sim.guildBankBuySlotsFor(pid), {});

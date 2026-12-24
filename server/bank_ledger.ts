@@ -124,6 +124,12 @@ export interface BankOpDelta {
   // compare-and-swap witness the replay and the inverse both check. Absent on
   // every other row, personal socket rows included (they never feed a replay).
   socketIndex?: number | null;
+  // The vault rung count before a buy_vault_rung, the same kind of witness.
+  vaultRung?: number | null;
+  // The op THIS delta records when it differs from the command's own: a deposit
+  // that splits between the vault and the slots is two deltas. Absent = the
+  // command's op.
+  op?: GuildBankLedgerOp;
 }
 
 type BankSlot = BankInfo['slots'][number];
@@ -1075,7 +1081,14 @@ export type GuildBankLedgerOp =
   // exactly one row.
   | 'unlock_socket'
   | 'socket_bag'
-  | 'unsocket_bag';
+  | 'unsocket_bag'
+  // The guild material vault (src/sim/guild_vault.ts), a store of its own.
+  // vault_deposit is never dispatched: it is the vault's share of an ordinary
+  // deposit, recorded per delta. buy_vault_rung is treasury-paid like
+  // unlock_socket. Diffed by server/guild_vault_ledger.ts.
+  | 'vault_deposit'
+  | 'vault_withdraw'
+  | 'buy_vault_rung';
 
 export type GuildBankRecordedOp =
   | GuildBankLedgerOp
@@ -1258,11 +1271,11 @@ function logGuildSourceAnomaly(detail: string): void {
  * report a whole merged stack as the movement, and replaying that would MINT the
  * units already in the book. Losing an audit line beats minting copies.
  */
-function guildMaterialDeltas(
+export function guildMaterialDeltas(
   op: GuildBankLedgerOp,
   movements: readonly MaterialMovementRow[] | null,
-  before: GuildBankInfo,
-  after: GuildBankInfo,
+  before: Pick<GuildBankInfo, 'purchasedSlots'>,
+  after: Pick<GuildBankInfo, 'purchasedSlots'>,
 ): BankOpDelta[] {
   if (op !== 'deposit' && op !== 'withdraw' && op !== 'admin_purge') return [];
   if (movements === null) {
@@ -1417,7 +1430,7 @@ export function buildGuildBankLedgerRows(
     realm: REALM,
     characterId: who.characterId,
     accountId: who.accountId,
-    op,
+    op: delta.op ?? op,
     itemId: delta.itemId,
     count: delta.count,
     instance: delta.instance,
@@ -1519,11 +1532,11 @@ export function recordGuildBankEscrowRollback(
     purseCopper += discardedPurseCopper(d.op, Number(d.copperDelta) || 0);
     if (d.itemId !== null && d.itemId === deficit?.itemId) {
       const n = Math.max(0, Math.floor(Number(d.count)) || 0);
-      if (d.op === 'deposit') {
+      if (d.op === 'deposit' || d.op === 'vault_deposit') {
         items += n;
         // The book would have gained the copies, so the bags gave them up.
         purseItems -= n;
-      } else if (d.op === 'withdraw') {
+      } else if (d.op === 'withdraw' || d.op === 'vault_withdraw') {
         items -= n;
         purseItems += n;
       } else if (d.op === 'socket_bag') {

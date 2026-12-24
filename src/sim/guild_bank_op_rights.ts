@@ -1,11 +1,11 @@
 // Which guild bank right an action needs, for the server's unsettled gate
 // (server/guild_bank_op_coordinator.ts) and the client's controls. The sim's own
-// op gates (guild_bank.ts, guild_bank_sockets.ts) are the authority;
+// op gates (guild_bank.ts, guild_bank_sockets.ts, guild_vault.ts) are the authority;
 // tests/guild_bank_rights.test.ts holds every op's gate and this table together.
 //
 // THE RIGHT FOLLOWS THE THING, NEVER THE PLACE: a material needs the materials
 // right wherever it sits, so the items right can never be used to take ore out
-// of an ordinary slot. Buying space (a slot rung, a bag socket) spends guild
+// of an ordinary slot. Buying space (a slot rung, a bag socket, a vault rung) spends guild
 // gold, so it needs the retrieve-gold right; a socketed bag is an item.
 
 import type { GuildBankRight } from './guild_bank_rights';
@@ -33,7 +33,9 @@ export function guildBankOpRight(
     | 'buy_slots'
     | 'unlock_socket'
     | 'socket_bag'
-    | 'unsocket_bag',
+    | 'unsocket_bag'
+    | 'vault_withdraw'
+    | 'buy_vault_rung',
   itemId?: string,
 ): GuildBankRight | null {
   switch (op) {
@@ -42,11 +44,14 @@ export function guildBankOpRight(
     case 'withdraw_gold':
     case 'buy_slots':
     case 'unlock_socket':
+    case 'buy_vault_rung':
       return 'bankWithdrawGold';
     case 'socket_bag':
       return 'bankDepositItems';
     case 'unsocket_bag':
       return 'bankWithdrawItems';
+    case 'vault_withdraw':
+      return 'bankWithdrawMaterials';
     case 'deposit':
     case 'withdraw':
       return itemId === undefined ? null : guildBankItemRight(op, itemId);

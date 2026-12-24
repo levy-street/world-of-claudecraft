@@ -46,6 +46,18 @@ import {
   revertGuildBankSocketDelta,
 } from './guild_bank_socket_replay';
 import {
+  applyGuildVaultDelta,
+  depositIntoGuildBook,
+  guildBookTooLargeFor,
+  isGuildVaultItemOp,
+  isGuildVaultOp,
+  revertGuildVaultDelta,
+  routeLoadedVaultRows,
+  sanitizeGuildVaultRungs,
+  slotDeltaAsVaultDelta,
+  vaultDeltaAsSlotDelta,
+} from './guild_vault_store';
+import {
   boundCraftedRecipeIdOnLoad,
   sanitizeItemInstancePayloadOnLoad,
   warnDroppedInstanceKeys,
@@ -204,6 +216,11 @@ export interface GuildBankState {
    *  past `unlockedSockets`. A socketed bag's slots join the book's two-pool
    *  budget (guildBankPools), the personal bank's bankPools model. */
   socketBags: (string | null)[];
+  /** The material vault's rows (guild_vault_store.ts), one per material
+   *  identity. COPY-ON-WRITE: replace the array, never edit it in place. */
+  vault: readonly InvSlot[];
+  /** Vault rungs bought from the treasury; 0 while the vault is locked. */
+  vaultRungs: number;
 }
 
 /** The bank's current slot budget: the sum of granted slots across bought
@@ -243,6 +260,8 @@ export function createEmptyGuildBankState(): GuildBankState {
     purchasedSlots: 0,
     unlockedSockets: 0,
     socketBags: Array<string | null>(GUILD_BANK_BAG_SOCKETS).fill(null),
+    vault: [],
+    vaultRungs: 0,
   };
 }
 
@@ -320,11 +339,44 @@ export function sanitizeGuildBankState(raw: unknown, droppedSink?: string[]): Gu
     purchasedSlots?: unknown;
     unlockedSockets?: unknown;
     socketBags?: unknown;
+    vault?: unknown;
+    vaultRungs?: unknown;
   };
-  const inventory: InvSlot[] = [];
   const localDrops: string[] = droppedSink ?? [];
-  if (Array.isArray(r.inventory)) {
-    for (const entry of r.inventory) {
+  const inventory = sanitizeGuildBankRows(r.inventory, localDrops);
+  const vault = routeLoadedVaultRows(
+    sanitizeGuildBankRows(r.vault, localDrops),
+    inventory,
+    (row) => guildBankPipeRefusal(row) === null,
+  );
+  if (!droppedSink) warnDroppedInstanceKeys('guildbank', localDrops);
+  const maxPurchased = GUILD_BANK_LADDER_POSITIONS[GUILD_BANK_LADDER_POSITIONS.length - 1];
+  let purchasedSlots = Math.max(
+    0,
+    Math.min(maxPurchased, Math.floor(Number(r.purchasedSlots)) || 0),
+  );
+  purchasedSlots = GUILD_BANK_LADDER_POSITIONS[guildBankRungsBought(purchasedSlots)];
+  const treasury = Math.max(
+    0,
+    Math.min(GUILD_BANK_TREASURY_CAP, Math.floor(Number(r.treasury)) || 0),
+  );
+  const sockets = sanitizeGuildBankSockets(r, inventory);
+  return {
+    treasury,
+    inventory,
+    purchasedSlots,
+    ...sockets,
+    vault,
+    vaultRungs: sanitizeGuildVaultRungs(r.vaultRungs),
+  };
+}
+
+/** One stored item list (the ordinary slots or the vault) through the shared
+ *  per-row load bounds described above. */
+function sanitizeGuildBankRows(raw: unknown, localDrops: string[]): InvSlot[] {
+  const rows: InvSlot[] = [];
+  if (Array.isArray(raw)) {
+    for (const entry of raw) {
       if (!entry || typeof entry !== 'object') continue;
       const e = entry as {
         itemId?: unknown;
@@ -385,22 +437,10 @@ export function sanitizeGuildBankState(raw: unknown, droppedSink?: string[]): Gu
       // The SHARED normalize, last, on the already-bounded clone: identical to
       // the bank arm, so a guild book and a personal bank can never read the
       // same stored row two different ways.
-      inventory.push(normalizeLoadedMaterialSlot(cleaned));
+      rows.push(normalizeLoadedMaterialSlot(cleaned));
     }
   }
-  if (!droppedSink) warnDroppedInstanceKeys('guildbank', localDrops);
-  const maxPurchased = GUILD_BANK_LADDER_POSITIONS[GUILD_BANK_LADDER_POSITIONS.length - 1];
-  let purchasedSlots = Math.max(
-    0,
-    Math.min(maxPurchased, Math.floor(Number(r.purchasedSlots)) || 0),
-  );
-  purchasedSlots = GUILD_BANK_LADDER_POSITIONS[guildBankRungsBought(purchasedSlots)];
-  const treasury = Math.max(
-    0,
-    Math.min(GUILD_BANK_TREASURY_CAP, Math.floor(Number(r.treasury)) || 0),
-  );
-  const sockets = sanitizeGuildBankSockets(r, inventory);
-  return { treasury, inventory, purchasedSlots, ...sockets };
+  return rows;
 }
 
 /** Install a guild's book through the ONE load path. Pure shape-in: the server
@@ -439,6 +479,9 @@ export interface SavedGuildBankState {
   purchasedSlots: number;
   unlockedSockets?: number;
   socketBags?: (string | null)[];
+  /** The material vault, omitted on the same rule. */
+  vault?: InvSlot[];
+  vaultRungs?: number;
 }
 
 /** Deep-clone a book into its persisted shape (cloneInvSlot, never a shallow
@@ -451,6 +494,8 @@ export function savedGuildBankState(book: GuildBankState): SavedGuildBankState {
   };
   if (book.unlockedSockets > 0) saved.unlockedSockets = book.unlockedSockets;
   if (book.socketBags.some((id) => id !== null)) saved.socketBags = [...book.socketBags];
+  if (book.vault.length > 0) saved.vault = book.vault.map(cloneInvSlot);
+  if (book.vaultRungs > 0) saved.vaultRungs = book.vaultRungs;
   return saved;
 }
 
@@ -478,7 +523,7 @@ export function guildBankHoldings(
   // A socketed bag is an item the guild owns: the cascade delete would destroy
   // it just like a slot copy, so it counts toward the disband guard.
   const socketed = book.socketBags.filter((id) => id !== null).length;
-  return { copper: book.treasury, items: book.inventory.length + socketed };
+  return { copper: book.treasury, items: book.inventory.length + socketed + book.vault.length };
 }
 
 /** Deduct the guild creation fee from the acting player's purse, returning the
@@ -546,7 +591,10 @@ export interface GuildBankOpDelta {
     | 'admin_purge'
     | 'unlock_socket'
     | 'socket_bag'
-    | 'unsocket_bag';
+    | 'unsocket_bag'
+    | 'vault_deposit'
+    | 'vault_withdraw'
+    | 'buy_vault_rung';
   itemId: string | null;
   count: number | null;
   instance: InvSlot['instance'] | null;
@@ -586,6 +634,9 @@ export interface GuildBankOpDelta {
    *  socket ops and optional/additive: every other delta omits it, so a legacy
    *  delta's bytes are unchanged. */
   socketIndex?: number | null;
+  /** The vault rung count BEFORE a buy_vault_rung, its compare-and-swap witness
+   *  (guild_vault_store.ts). Present only on that op. */
+  vaultRung?: number | null;
 }
 
 /** Why a session's own deltas could NOT be replayed forward onto durable
@@ -611,7 +662,10 @@ export interface GuildBankDeltaDeficit {
      *  (guild_bank_socket_replay.ts): the socket is not at the unlock count,
      *  locked, occupied, or holds a different bag than the op recorded. Like
      *  ladder_behind, it means another session's socket op has not committed. */
-    | 'socket_conflict';
+    | 'socket_conflict'
+    /** A vault rung's witness does not match the base (guild_vault_store.ts):
+     *  another session's rung has not committed. */
+    | 'vault_conflict';
   op: GuildBankOpDelta['op'];
   itemId: string | null;
   /** How much of the delta the base could not satisfy: copper for the two
@@ -785,6 +839,11 @@ export function applyGuildBankDeltasTo(
       if (deficit) return deficit;
       continue;
     }
+    if (isGuildVaultOp(d.op)) {
+      const deficit = applyGuildVaultDelta(book, d, GUILD_BANK_TREASURY_CAP);
+      if (deficit) return deficit;
+      continue;
+    }
     if (d.op === 'open_bank' || d.op === 'buy_slots') {
       // ABSOLUTE, never relative: the op moved the ladder from `before` to
       // `after`, and it replays only onto a base standing EXACTLY at `before`.
@@ -909,6 +968,10 @@ export function revertGuildBankDeltasTo(
       revertGuildBankSocketDelta(book, d, GUILD_BANK_TREASURY_CAP);
       continue;
     }
+    if (isGuildVaultOp(d.op)) {
+      revertGuildVaultDelta(book, d, GUILD_BANK_TREASURY_CAP);
+      continue;
+    }
     if (d.op === 'open_bank' || d.op === 'buy_slots') {
       // COMPARE-AND-SWAP on the delta's own before/after witness: undo the
       // ladder step only while the book still stands exactly where this op
@@ -1009,6 +1072,9 @@ export function netGuildBankOpLogForReplay(log: readonly GuildBankOpDelta[]): Gu
   // real move of the book's attribution, so it survives netting as a count-0
   // delta with nonzero legs rather than vanishing at `net === 0`.
   const materials = new Map<string, MaterialNetEntry>();
+  // Vault stock is a separate store: its deltas net among themselves, by the
+  // same rule, and never against a slot move of the same material.
+  const vaultLog: GuildBankOpDelta[] = [];
   for (const d of log) {
     if (isGuildBankSocketOp(d.op)) {
       // Socket ops keep their order and their absolute witness, exactly like
@@ -1017,6 +1083,16 @@ export function netGuildBankOpLogForReplay(log: readonly GuildBankOpDelta[]): Gu
       // ops never stalls the netted replay. Bag moves carry no copper.
       if (d.op === 'unlock_socket') copper += Number(d.copperDelta) || 0;
       out.push({ ...d, copperDelta: 0 });
+      continue;
+    }
+    if (d.op === 'buy_vault_rung') {
+      // A treasury-paid rung, netted like buy_slots below.
+      copper += Number(d.copperDelta) || 0;
+      out.push({ ...d, copperDelta: 0 });
+      continue;
+    }
+    if (isGuildVaultItemOp(d.op)) {
+      vaultLog.push(vaultDeltaAsSlotDelta(d));
       continue;
     }
     if (d.op === 'open_bank' || d.op === 'buy_slots') {
@@ -1103,6 +1179,9 @@ export function netGuildBankOpLogForReplay(log: readonly GuildBankOpDelta[]): Gu
       purchasedSlotsBefore: 0,
       purchasedSlotsAfter: 0,
     });
+  }
+  if (vaultLog.length > 0) {
+    out.push(...netGuildBankOpLogForReplay(vaultLog).map(slotDeltaAsVaultDelta));
   }
   if (copper !== 0) {
     out.push({
@@ -1308,6 +1387,8 @@ export function guildBankWithdrawGold(ctx: SimContext, amount: number, pid: numb
  *  pipe policy applies (guildBankPipeRefusal: quest, soulbound, noMarketList,
  *  per-copy transfer locks); an instanced stack moves WHOLE or not at all, and
  *  capacity holds the all-or-nothing line, both inside moveBetweenContainers.
+ *  A material goes to the material vault first, up to its limit there, and the
+ *  rest to the ordinary slots (guild_vault_store.ts depositIntoGuildBook).
  *  A counted fungible leaving the bags pokes the collect-quest recompute,
  *  exactly like the personal bank. */
 export function guildBankDeposit(
@@ -1350,13 +1431,20 @@ export function guildBankDeposit(
     selectedSources = resolved.value.sources;
     count = resolved.value.count;
   }
+  if (guildBookTooLargeFor(book, slot)) {
+    ctx.error(
+      meta.entityId,
+      'The guild bank has reached its storage limit. Withdraw something first.',
+    );
+    return;
+  }
   // Captured before the move: a whole-stack success splices the source slot out.
   const itemName = ITEMS[slot.itemId]?.name ?? slot.itemId;
-  const result = moveBetweenContainers(
+  const result = depositIntoGuildBook(
     meta.inventory,
     slotIndex,
     count,
-    book.inventory,
+    book,
     guildBankPools(book),
     selectedSources,
   );
@@ -1530,23 +1618,26 @@ function guildBankSlotView(slot: InvSlot): InvSlot {
  * replays the deltas onto the durable book by whole-payload equality, so a
  * projected read there would refuse every tracked withdraw and persist
  * guid-less deposits. Withdraw is by slot index and never reads either field.
- * Returns the input unchanged when no slot carries a tracked identity.
+ * Returns the input unchanged when the slot carries no tracked identity.
  */
+export function guildBankMemberSlotView(slot: InvSlot): InvSlot {
+  if (!slot.instance) return slot;
+  const { guid, provenance, ...rest } = slot.instance;
+  if (guid === undefined && provenance === undefined) return slot;
+  return {
+    ...slot,
+    instance: provenance ? { ...rest, provenance: publicProvenanceView(provenance) } : rest,
+  };
+}
+
+/** guildBankMemberSlotView over a whole snapshot. */
 export function guildBankMemberWireView(info: GuildBankInfo | null): GuildBankInfo | null {
   if (!info?.slots.some((s) => s.instance?.guid !== undefined || s.instance?.provenance)) {
     return info;
   }
   return {
     ...info,
-    slots: info.slots.map((slot) => {
-      if (!slot.instance) return slot;
-      const { guid: _guid, provenance, ...rest } = slot.instance;
-      if (_guid === undefined && provenance === undefined) return slot;
-      return {
-        ...slot,
-        instance: provenance ? { ...rest, provenance: publicProvenanceView(provenance) } : rest,
-      };
-    }),
+    slots: info.slots.map(guildBankMemberSlotView),
   };
 }
 

@@ -16028,6 +16028,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildSocketUnlockConfirm': 'Открыть ячейку для сумки банка гильдии за {price} из казны гильдии?',
   'hudChrome.bank.guildSocketHint': 'Нажмите, чтобы поместить эту сумку в ячейку банка гильдии',
   'hudChrome.bank.logActionUnlockSocket': 'Открыл ячейку для сумки',
+  'hudChrome.bank.logActionUpgradeVault': 'Улучшил хранилище материалов',
   'hudChrome.bank.logActionSocketBag': 'Поместил сумку',
   'hudChrome.bank.logActionUnsocketBag': 'Забрал сумку',
   'hudChrome.bank.logActorAdmin': 'Администратор',

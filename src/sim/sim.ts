@@ -9217,12 +9217,11 @@ export class Sim {
   guildSetMotd(_text: string): void {}
   guildBuyRosterPage(): void {}
   guildSetRanks(_ranks: readonly import('./guild_ranks').GuildRankDef[]): void {}
-  // The Guild Bank is a guild feature, and guilds live in the server social DB,
-  // so offline play never has one: the read is null and the commands are inert
-  // (the socialInfo idiom), forever. The online path is live: ClientWorld sends
-  // the guild_bank_* tokens and the server acts for an explicit pid through the
-  // guildBank*For entry points (see the Guild Bank facade section below).
+  // Guilds live in the server social DB, so offline play never has a guild bank:
+  // the reads are null and the commands inert, forever. Online the server acts
+  // through the guildBank*For entry points (the Guild Bank facade section below).
   guildBankInfo: null = null;
+  guildVaultInfo: null = null;
   guildBankDepositGold(_amount: number): void {}
   guildBankWithdrawGold(_amount: number): void {}
   guildBankDeposit(_slotIndex: number, _count?: number): void {}
@@ -9231,10 +9230,10 @@ export class Sim {
   guildBankUnlockSocket(): void {}
   guildBankSocketBag(_itemId: string, _socket?: number, _target?: { slotIndex: number }): void {}
   guildBankUnsocketBag(_socket: number): void {}
+  guildVaultWithdraw(_rowIndex: number, _count?: number): void {}
+  guildVaultBuyRung(): void {}
   /** Offline has no guild and no bank_ledger, so the log is EMPTY and READY,
-   *  never 'loading' (nothing is ever in flight) and never 'refused' (nothing
-   *  declined it). The Guild pane never renders offline anyway, so this is the
-   *  inert-arm answer that keeps the facet total: no request, no wire send. */
+   *  never 'loading' or 'refused': no request, no wire send. */
   guildBankLog(
     _kind?: import('../world_api').GuildBankLogKind,
   ): import('../world_api').GuildBankLogView {

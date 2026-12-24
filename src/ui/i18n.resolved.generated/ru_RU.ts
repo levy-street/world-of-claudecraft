@@ -5889,6 +5889,7 @@ export const ru_RU: EnTranslations = {
       "logActionCharterFee": "Оплатил сбор за устав",
       "logActionAdminPurge": "Удалил",
       "logActionUnlockSocket": "Открыл ячейку для сумки",
+      "logActionUpgradeVault": "Улучшил хранилище материалов",
       "logActionSocketBag": "Поместил сумку",
       "logActionUnsocketBag": "Забрал сумку",
       "logActorAdmin": "Администратор",

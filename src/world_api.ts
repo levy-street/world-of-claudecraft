@@ -419,6 +419,7 @@ export {
   type GuildBankLogKind,
   type GuildBankLogOp,
   type GuildBankLogView,
+  type GuildVaultInfo,
   guildBankLogKindOf,
 } from './world_api/guild_bank';
 export type {
@@ -1017,6 +1018,10 @@ export const COMMAND_NAMES = [
   'guild_bank_unlock_socket',
   'guild_bank_socket_bag',
   'guild_bank_unsocket_bag',
+  // Guild material vault (IWorldGuildBank.guildVaultWithdraw / guildVaultBuyRung;
+  // src/sim/guild_vault.ts). Depositing reuses guild_bank_deposit.
+  'guild_vault_withdraw',
+  'guild_vault_buy_rung',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1366,6 +1371,8 @@ export const COMMAND_FACETS = {
   guild_bank_unlock_socket: 'IWorldGuildBank',
   guild_bank_socket_bag: 'IWorldGuildBank',
   guild_bank_unsocket_bag: 'IWorldGuildBank',
+  guild_vault_withdraw: 'IWorldGuildBank',
+  guild_vault_buy_rung: 'IWorldGuildBank',
   // IWorldMounts: pick + mount/dismount (snake_case wire strings, by design).
   // The active mount is a self-snapshot read (terse `mnt`, no send, untagged);
   // summoning one is an item use (use_item), not a mount command.

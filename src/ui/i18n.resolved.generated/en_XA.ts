@@ -5889,6 +5889,7 @@ export const en_XA: EnTranslations = {
       "logActionCharterFee": "[Þáíð ţĥé çĥáŕţéŕ ƒéé]",
       "logActionAdminPurge": "[Ŕéɱóʋéð]",
       "logActionUnlockSocket": "[Úñļóçķéð á ƀáĝ šóçķéţ]",
+      "logActionUpgradeVault": "[Úþĝŕáðéð ţĥé ɱáţéŕíáļ ʋáúļţ]",
       "logActionSocketBag": "[Šóçķéţéð á ƀáĝ]",
       "logActionUnsocketBag": "[Úñšóçķéţéð á ƀáĝ]",
       "logActorAdmin": "[Áñ áðɱíñíšţŕáţóŕ]",

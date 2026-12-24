@@ -5889,6 +5889,7 @@ export const tr_TR: EnTranslations = {
       "logActionCharterFee": "Kuruluş ücretini ödedi",
       "logActionAdminPurge": "Kaldırıldı",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "Bir yönetici",

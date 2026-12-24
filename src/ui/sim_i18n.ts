@@ -212,6 +212,16 @@ const baseEnTable = {
     'You unlock a guild bank bag socket for {money} from the guild treasury.',
   'log.guildBankBagSocketed': 'You socket {item} into the guild bank.',
   'log.guildBankBagUnsocketed': 'You take {item} out of the guild bank.',
+  // The guild material vault (src/sim/guild_vault.ts) and the book size limit.
+  'error.guildVaultUnopened': 'Open the guild bank before unlocking its material vault.',
+  'error.guildVaultMax': 'The guild material vault cannot be upgraded further.',
+  'error.guildVaultCannotAfford': 'Your guild cannot afford that vault upgrade.',
+  'error.guildBankStorageLimit':
+    'The guild bank has reached its storage limit. Withdraw something first.',
+  'log.guildVaultUnlocked':
+    'You unlock the guild material vault for {money} from the guild treasury.',
+  'log.guildVaultUpgraded':
+    'You upgrade the guild material vault for {money} from the guild treasury.',
   'error.specLevel': 'You may choose a specialization at level {level}.',
   'error.equipLevel': 'You must be level {level} to equip that.',
   'error.mountLevel': 'You must be level {level} to ride that mount.',
@@ -31139,6 +31149,14 @@ const RULES: Rule[] = [
   // Guild bank bag sockets (src/sim/guild_bank_sockets.ts): the unlock notice
   // splices the sim-formatted price verbatim like the treasury rows above;
   // the bag names re-localize through the entity dictionary.
+  {
+    re: /^You unlock the guild material vault for (.+) from the guild treasury\.$/,
+    build: (m) => tSim('log.guildVaultUnlocked', { money: m[1] }),
+  },
+  {
+    re: /^You upgrade the guild material vault for (.+) from the guild treasury\.$/,
+    build: (m) => tSim('log.guildVaultUpgraded', { money: m[1] }),
+  },
   {
     re: /^You unlock a guild bank bag socket for (.+) from the guild treasury\.$/,
     build: (m) => tSim('log.guildBankSocketUnlocked', { money: m[1] }),

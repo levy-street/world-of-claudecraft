@@ -7832,6 +7832,7 @@ export const hudChromeStrings = {
     // Guild bank bag sockets: the treasury-paid unlock and the two bag moves
     // (the bag rides the DETAILS column like any item row).
     logActionUnlockSocket: 'Unlocked a bag socket',
+    logActionUpgradeVault: 'Upgraded the material vault',
     logActionSocketBag: 'Socketed a bag',
     logActionUnsocketBag: 'Unsocketed a bag',
     logActorAdmin: 'An administrator',

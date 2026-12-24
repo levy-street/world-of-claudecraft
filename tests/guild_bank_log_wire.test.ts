@@ -168,6 +168,20 @@ describe('decodeGuildBankLogFrame', () => {
     ]);
   });
 
+  it('keeps the three material vault ops', () => {
+    const rows = [
+      wireRow({ id: 7, op: 'buy_vault_rung', itemId: null, count: null, copper: 200_000 }),
+      wireRow({ id: 8, op: 'vault_deposit', itemId: 'copper_ore', count: 5 }),
+      wireRow({ id: 9, op: 'vault_withdraw', itemId: 'copper_ore', count: 5 }),
+    ];
+    const decoded = decodeGuildBankLogFrame({ t: 'gbanklog', ok: true, entries: rows });
+    expect(decoded?.entries.map((e) => e.op)).toEqual([
+      'buy_vault_rung',
+      'vault_deposit',
+      'vault_withdraw',
+    ]);
+  });
+
   it('drops a row whose op is not renderable, the diagnostic ops included', () => {
     // The client re-states the server's allowlist independently, so a server
     // that ever regressed could still not render operator forensics as guild

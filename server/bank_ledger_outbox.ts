@@ -406,6 +406,9 @@ const GUILD_BANK_DELTA_OPS = new Set<GuildBankOpDelta['op']>([
   'unlock_socket',
   'socket_bag',
   'unsocket_bag',
+  'vault_deposit',
+  'vault_withdraw',
+  'buy_vault_rung',
 ]);
 
 const GUILD_SOCKET_DELTA_OPS = new Set<GuildBankOpDelta['op']>([
@@ -431,6 +434,21 @@ function serializeGuildDeltaSocketIndex(delta: GuildBankOpDelta): number | undef
     throw new RangeError(`bank ledger guild ${delta.op} delta needs a non-negative socketIndex`);
   }
   return index;
+}
+
+/** The same rule for a vault rung's witness (src/sim/guild_vault_store.ts). */
+function serializeGuildDeltaVaultRung(delta: GuildBankOpDelta): number | undefined {
+  const rung = delta.vaultRung;
+  if (delta.op !== 'buy_vault_rung') {
+    if (rung !== undefined && rung !== null) {
+      throw new TypeError(`bank ledger guild ${delta.op} delta carries a vaultRung`);
+    }
+    return undefined;
+  }
+  if (typeof rung !== 'number' || !Number.isSafeInteger(rung) || rung < 0) {
+    throw new RangeError('bank ledger guild buy_vault_rung delta needs a non-negative vaultRung');
+  }
+  return rung;
 }
 
 const GUILD_LEDGER_ONLY_OPS = new Set(['create_fee', 'escrow_deficit', 'counterparty_orphan']);
@@ -494,6 +512,7 @@ function serializeGuildDelta(delta: GuildBankOpDelta): SerializedBankLedgerGuild
   assertNonNegativeInteger(delta.purchasedSlotsAfter, 'guild delta.purchasedSlotsAfter');
   const materialSources = serializeGuildDeltaSources(delta.materialSources);
   const socketIndex = serializeGuildDeltaSocketIndex(delta);
+  const vaultRung = serializeGuildDeltaVaultRung(delta);
   return Object.freeze({
     op: delta.op,
     itemId: delta.itemId,
@@ -509,6 +528,7 @@ function serializeGuildDelta(delta: GuildBankOpDelta): SerializedBankLedgerGuild
     ...(materialSources === undefined ? {} : { materialSources }),
     // The same absent-not-null rule: only a socket delta grows the key.
     ...(socketIndex === undefined ? {} : { socketIndex }),
+    ...(vaultRung === undefined ? {} : { vaultRung }),
   });
 }
 
@@ -542,6 +562,7 @@ export function serializeBankLedgerGuildEffect(
           // fresh delta, so one shape can never hash two ways.
           materialSources: serialized.materialSources,
           socketIndex: serialized.socketIndex,
+          vaultRung: serialized.vaultRung,
         });
       }
       return serializeGuildDelta(delta as GuildBankOpDelta);

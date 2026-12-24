@@ -99,7 +99,12 @@ import type { Entity } from '../src/sim/types';
 
 // A book's socket defaults (nothing unlocked, nothing socketed): the live
 // book carries them, the persisted shape omits them.
-const NO_SOCKETS = { unlockedSockets: 0, socketBags: [null, null, null, null] };
+const NO_SOCKETS = {
+  unlockedSockets: 0,
+  socketBags: [null, null, null, null],
+  vault: [],
+  vaultRungs: 0,
+};
 
 const GUILD_ID = 913;
 const BANKERS = ['bursar_fernando', 'bursar_petra_vell', 'bursar_aldous_crane'];
@@ -388,10 +393,15 @@ describe('loadGuildBanksIntoSim (the boot load, against a REAL Sim)', () => {
       { guildId: 7, data: 'not an object', oversized: false },
       { guildId: 8, data: [1, 2, 3], oversized: false },
       { guildId: 9, data: { treasury: 5, inventory: 'nope', purchasedSlots: 0 }, oversized: false },
+      {
+        guildId: 11,
+        data: { treasury: 5, inventory: [], purchasedSlots: 24, vault: 'nope' },
+        oversized: false,
+      },
       // A well-shaped book still loads (per-slot salvage stays sanitize's job).
       { guildId: 10, data: { treasury: 5, inventory: [], purchasedSlots: 0 }, oversized: false },
     ]);
-    expect(result.malformed).toEqual([7, 8, 9]);
+    expect(result.malformed).toEqual([7, 8, 9, 11]);
     expect(result.loaded).toEqual([10]);
     expect(sim.guildBanks.has(7)).toBe(false);
     expect(sim.guildBanks.has(8)).toBe(false);
@@ -1209,6 +1219,8 @@ describe('collectGuildBankDeltas (the null-serialize skip, unit)', () => {
           purchasedSlots: 0,
           unlockedSockets: 0,
           socketBags: [null, null, null, null],
+          vault: [],
+          vaultRungs: 0,
         },
       ],
     ]);
@@ -3502,6 +3514,8 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     expect(await server.adminPurgeGuildBankSlot(GUILD_ID, 0, 'wolf_fang', OPERATOR)).toEqual({
       ok: false,
@@ -3525,6 +3539,8 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     makeUnusable(session);
 
@@ -3545,6 +3561,8 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     let releaseLookup!: () => void;
     vi.spyOn(priv(server).socialDb, 'guildMembersFresh').mockImplementationOnce(
@@ -3576,6 +3594,8 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     const result = await server.adminPurgeGuildBankSlot(GUILD_ID, 0, 'wolf_fang', OPERATOR);
     expect(result.ok && result.carrierCharacterId).toBe(officer.characterId);
@@ -3594,6 +3614,8 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     const result = await server.adminPurgeGuildBankSlot(GUILD_ID, 0, 'wolf_fang', OPERATOR);
     expect(result.ok && result.carrierCharacterId).toBe(member.characterId);

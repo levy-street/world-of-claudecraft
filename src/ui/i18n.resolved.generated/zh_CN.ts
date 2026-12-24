@@ -5889,6 +5889,7 @@ export const zh_CN: EnTranslations = {
       "logActionCharterFee": "支付了创建费",
       "logActionAdminPurge": "移除",
       "logActionUnlockSocket": "解锁了背包插槽",
+      "logActionUpgradeVault": "升级了材料宝库",
       "logActionSocketBag": "放入了背包",
       "logActionUnsocketBag": "取出了背包",
       "logActorAdmin": "管理员",

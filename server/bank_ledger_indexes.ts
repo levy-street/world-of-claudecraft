@@ -221,6 +221,10 @@ const LEGACY_GUILD_MONEY_OPS = [
   'withdraw_gold',
 ];
 
+/** The set the SECOND money index was built with (the bag sockets), frozen on
+ *  the same rule. */
+const V2_GUILD_MONEY_OPS = [...LEGACY_GUILD_MONEY_OPS, 'unlock_socket'].sort();
+
 const moneyPredicate = (ops: readonly string[]): string =>
   `op IN (${ops.map((op) => `'${op}'`).join(', ')})`;
 
@@ -261,7 +265,7 @@ export const BANK_LEDGER_GUILD_MONEY_INVALID_INDEX_DROP_SQL =
 export const BANK_LEDGER_GUILD_MONEY_V2_INDEX_SQL = `
 CREATE INDEX CONCURRENTLY IF NOT EXISTS bank_ledger_container_money_v2
   ON bank_ledger(container_id, id DESC)
-  WHERE container = 'guild' AND ${BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL};
+  WHERE container = 'guild' AND ${moneyPredicate(V2_GUILD_MONEY_OPS)};
 `;
 
 export const BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_CHECK_SQL = `
@@ -273,3 +277,22 @@ SELECT 1
 
 export const BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_DROP_SQL =
   'DROP INDEX CONCURRENTLY IF EXISTS bank_ledger_container_money_v2';
+
+// The THIRD money index, built when the guild material vault added
+// `buy_vault_rung` to the money slice: the v2 story again, one op later. The
+// older two stay for peers still reading with their predicates.
+export const BANK_LEDGER_GUILD_MONEY_V3_INDEX_SQL = `
+CREATE INDEX CONCURRENTLY IF NOT EXISTS bank_ledger_container_money_v3
+  ON bank_ledger(container_id, id DESC)
+  WHERE container = 'guild' AND ${BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL};
+`;
+
+export const BANK_LEDGER_GUILD_MONEY_V3_INVALID_INDEX_CHECK_SQL = `
+SELECT 1
+  FROM pg_index i
+ WHERE i.indexrelid = to_regclass('bank_ledger_container_money_v3')
+   AND NOT i.indisvalid
+`;
+
+export const BANK_LEDGER_GUILD_MONEY_V3_INVALID_INDEX_DROP_SQL =
+  'DROP INDEX CONCURRENTLY IF EXISTS bank_ledger_container_money_v3';

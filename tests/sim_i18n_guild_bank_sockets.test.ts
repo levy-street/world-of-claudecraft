@@ -20,6 +20,13 @@ describe('guild bank socket sim lines re-localize', () => {
       ['error.guildBankSocketCannotAfford', 'Your guild cannot afford that bag socket.'],
       ['error.guildBankSocketNoneOpen', 'The guild bank has no open bag socket.'],
       ['error.guildBankSocketInUse', 'That guild bank bag socket is already in use.'],
+      ['error.guildVaultUnopened', 'Open the guild bank before unlocking its material vault.'],
+      ['error.guildVaultMax', 'The guild material vault cannot be upgraded further.'],
+      ['error.guildVaultCannotAfford', 'Your guild cannot afford that vault upgrade.'],
+      [
+        'error.guildBankStorageLimit',
+        'The guild bank has reached its storage limit. Withdraw something first.',
+      ],
     ];
     for (const [key, english] of rows) {
       expect(DICT.en[key], key).toBe(english);
@@ -51,6 +58,12 @@ describe('guild bank socket sim lines re-localize', () => {
     expect(
       localizeSimText('You unlock a guild bank bag socket for 93g 75s from the guild treasury.'),
     ).toBe(tSim('log.guildBankSocketUnlocked', { money: '93g 75s' }));
+    expect(
+      localizeSimText('You unlock the guild material vault for 20g from the guild treasury.'),
+    ).toBe(tSim('log.guildVaultUnlocked', { money: '20g' }));
+    expect(
+      localizeSimText('You upgrade the guild material vault for 25g from the guild treasury.'),
+    ).toBe(tSim('log.guildVaultUpgraded', { money: '25g' }));
     // The bag name really was localized, so the rules (not a passthrough) ran.
     expect(name).not.toBe(BAG.name);
   });

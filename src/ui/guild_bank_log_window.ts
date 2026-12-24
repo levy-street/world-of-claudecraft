@@ -54,6 +54,7 @@ const ACTION_KEY: Record<GuildBankLogRowKind, TranslationKey> = {
   unlockSocket: 'hudChrome.bank.logActionUnlockSocket',
   socketBag: 'hudChrome.bank.logActionSocketBag',
   unsocketBag: 'hudChrome.bank.logActionUnsocketBag',
+  upgradeVault: 'hudChrome.bank.logActionUpgradeVault',
 };
 
 /** Kinds that put something INTO the guild's holdings; every other kind takes
@@ -376,6 +377,7 @@ export class GuildBankLogPane {
       case 'openBank':
       case 'charterFee':
       case 'unlockSocket':
+      case 'upgradeVault':
         return formatMoney(row.copper);
       default: {
         const unreachable: never = row.kind;

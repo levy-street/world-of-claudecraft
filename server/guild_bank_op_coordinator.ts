@@ -9,6 +9,8 @@
 import { type GuildBankOpDelta, guildBankRungsBought } from '../src/sim/guild_bank';
 import { guildBankOpRight } from '../src/sim/guild_bank_op_rights';
 import { guildBankViewerCan } from '../src/sim/guild_bank_rights';
+import { type GuildVaultSnapshot, guildVaultSnapshot } from '../src/sim/guild_vault';
+import type { SimContext } from '../src/sim/sim_context';
 import type { InvSlot } from '../src/sim/types';
 import type { GuildBankInfo } from '../src/world_api';
 import { buildGuildBankLedgerRows, diffGuildBankOp, type GuildBankLedgerOp } from './bank_ledger';
@@ -30,6 +32,7 @@ import {
   isGuildBankGatedOp,
   type UnsettledGuildBook,
 } from './guild_bank_settle_gate';
+import { diffGuildVault } from './guild_vault_ledger';
 
 export type GuildBankOpTarget =
   | { readonly pid: number }
@@ -45,6 +48,8 @@ export interface GuildBankOpSessionPort {
 }
 
 export interface GuildBankOpSimPort {
+  /** The live books, for the vault snapshots GuildBankInfo does not carry. */
+  readonly ctx: Pick<SimContext, 'guildBanks'>;
   meta(pid: number):
     | {
         readonly copper: number;
@@ -130,7 +135,13 @@ export function runGuildBankOp(
     const refusal =
       live === null || right === null || !guildBankViewerCan(live, right)
         ? null
-        : guildBankUnsettledRefusal(op, request, live, host.unsettledGuildBook(actingGuildId));
+        : guildBankUnsettledRefusal(
+            op,
+            request,
+            live,
+            host.unsettledGuildBook(actingGuildId),
+            guildVaultSnapshot(host.sim.ctx, actingGuildId),
+          );
     if (refusal !== null) {
       host.recordGuildBankIncident('unsettled_refused');
       host.sendPlayerNotice(
@@ -141,7 +152,10 @@ export function runGuildBankOp(
     }
   }
 
-  const reservation = session.bankLedgerJournal.admission.tryReserve(2, 2, 'guild');
+  // One movement row plus one anomaly row; a deposit may split between the
+  // vault and the slots, which is one more.
+  const maxRows = op === 'deposit' ? 3 : 2;
+  const reservation = session.bankLedgerJournal.admission.tryReserve(maxRows, 2, 'guild');
   if (!reservation) {
     if (playerTarget) host.sendPlayerNotice('You are busy. Try again in a moment.');
     return;
@@ -151,6 +165,8 @@ export function runGuildBankOp(
     playerTarget
       ? host.sim.guildBankInfoFor(target.pid)
       : host.sim.guildBankInfoForGuild(target.guildId);
+  const readVault = (): GuildVaultSnapshot | null =>
+    actingGuildId === undefined ? null : guildVaultSnapshot(host.sim.ctx, actingGuildId);
   const readCounterparty = () => {
     if (!playerTarget) return null;
     const meta = host.sim.meta(target.pid);
@@ -161,9 +177,11 @@ export function runGuildBankOp(
   };
 
   let before: GuildBankInfo | null;
+  let vaultBefore: GuildVaultSnapshot | null;
   let actorBefore: ReturnType<typeof readCounterparty>;
   try {
     before = readBook();
+    vaultBefore = readVault();
     actorBefore = readCounterparty();
   } catch (error) {
     reservation.cancel();
@@ -191,7 +209,11 @@ export function runGuildBankOp(
       op === 'buy_slots' && before !== null && guildBankRungsBought(before.purchasedSlots) === 0
         ? 'open_bank'
         : op;
-    const deltas = diffGuildBankOp(effectiveOp, before, after);
+    // Vault first: the order the sim filled the two stores in.
+    const deltas = [
+      ...diffGuildVault(effectiveOp, before, after, vaultBefore, readVault()),
+      ...diffGuildBankOp(effectiveOp, before, after),
+    ];
     const guildId = playerTarget
       ? host.sim.meta(target.pid)?.guildMembership?.guildId
       : target.guildId;
@@ -236,7 +258,7 @@ export function runGuildBankOp(
 
     const unaccounted = stampCounterpartyDeltas(deltas, movement);
     const guildDeltas: GuildBankOpDelta[] = deltas.map((delta) => ({
-      op: effectiveOp,
+      op: delta.op ?? effectiveOp,
       itemId: delta.itemId,
       count: delta.count,
       instance: (delta.instance ?? null) as GuildBankOpDelta['instance'],
@@ -253,6 +275,7 @@ export function runGuildBankOp(
       // Spread, never an explicit undefined, so every non-socket delta keeps
       // exactly the keys it had before sockets existed.
       ...(typeof delta.socketIndex === 'number' ? { socketIndex: delta.socketIndex } : {}),
+      ...(typeof delta.vaultRung === 'number' ? { vaultRung: delta.vaultRung } : {}),
     }));
 
     host.markGuildBankDirty(guildId);

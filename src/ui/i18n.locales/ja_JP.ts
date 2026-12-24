@@ -14072,6 +14072,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     'ギルド金庫から{price}を支払ってギルド銀行のバッグスロットを解放しますか？',
   'hudChrome.bank.guildSocketHint': 'クリックしてこのバッグをギルド銀行のスロットに収めます',
   'hudChrome.bank.logActionUnlockSocket': 'バッグスロットを解放した',
+  'hudChrome.bank.logActionUpgradeVault': '素材保管庫を強化した',
   'hudChrome.bank.logActionSocketBag': 'バッグを収めた',
   'hudChrome.bank.logActionUnsocketBag': 'バッグを取り出した',
   'hudChrome.bank.logActorAdmin': '管理者',

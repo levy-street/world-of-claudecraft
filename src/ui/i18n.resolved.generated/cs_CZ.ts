@@ -5889,6 +5889,7 @@ export const cs_CZ: EnTranslations = {
       "logActionCharterFee": "Zaplacen zakládací poplatek",
       "logActionAdminPurge": "Odstraněno",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "Administrátor",

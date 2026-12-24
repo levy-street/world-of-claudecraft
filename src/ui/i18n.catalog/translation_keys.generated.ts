@@ -13219,6 +13219,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.bank.logActionSocketBag'
   | 'hudChrome.bank.logActionUnlockSocket'
   | 'hudChrome.bank.logActionUnsocketBag'
+  | 'hudChrome.bank.logActionUpgradeVault'
   | 'hudChrome.bank.logActionWithdraw'
   | 'hudChrome.bank.logActorAdmin'
   | 'hudChrome.bank.logAdminPurge'

@@ -102,6 +102,10 @@ export const GUILD_BANK_LOG_VISIBLE_OPS: readonly GuildBankLogOp[] = [
   'unlock_socket',
   'socket_bag',
   'unsocket_bag',
+  // The material vault's two item moves and its treasury-paid rungs.
+  'vault_deposit',
+  'vault_withdraw',
+  'buy_vault_rung',
 ];
 
 /** The guild-container ops deliberately WITHHELD, named so the exhaustiveness

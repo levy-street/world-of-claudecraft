@@ -60,6 +60,9 @@ export interface CounterpartyMovement {
  *  stays free of that import (and of the cycle it would create). */
 export interface CounterpartyStampTarget {
   itemId: string | null;
+  /** Units the book moved; read only when two deltas share one item id.
+   *  Absent, the first delta takes the whole movement. */
+  count?: number | null;
   counterpartyCopperDelta?: number | null;
   counterpartyCount?: number | null;
 }
@@ -113,10 +116,10 @@ export function counterpartyIdle(movement: CounterpartyMovement): boolean {
  *  The share is DRAINED rather than copied, so the stamped numbers sum to
  *  exactly the movement that happened: the first delta takes the whole copper
  *  movement and each delta takes the remaining movement for its own item id.
- *  A guild op produces exactly one delta in practice, so the drain is the
- *  identity there; it exists so a future multi-key op can never double-count a
- *  purse into two rows (which would read as a doubled mint) or split one bag
- *  movement across two rows twice over.
+ *  Most guild ops produce one delta, where the drain is the identity. A deposit
+ *  split between the material vault and the slots produces two for ONE item id:
+ *  the first takes no more than the units its own row moved and the last takes
+ *  the rest, so each row balances and any discrepancy still lands on a row.
  *
  *  Every delta ends up with a NUMBER, never undefined: a guild row that
  *  reaches the ledger always carries a recorded counterparty side, and NULL in
@@ -134,15 +137,20 @@ export function stampCounterpartyDeltas(
 ): CounterpartyMovement {
   let copper = movement.copper;
   const items = new Map(movement.items);
-  for (const delta of deltas) {
+  for (const [i, delta] of deltas.entries()) {
     delta.counterpartyCopperDelta = copper;
     copper = 0;
     if (delta.itemId === null) {
       delta.counterpartyCount = 0;
       continue;
     }
-    delta.counterpartyCount = items.get(delta.itemId) ?? 0;
-    items.delete(delta.itemId);
+    const left = items.get(delta.itemId) ?? 0;
+    const shared = deltas.slice(i + 1).some((later) => later.itemId === delta.itemId);
+    const share = shared
+      ? Math.sign(left) * Math.min(Math.abs(left), Math.abs(delta.count ?? left))
+      : left;
+    delta.counterpartyCount = share;
+    items.set(delta.itemId, left - share);
   }
   for (const [id, delta] of items) if (delta === 0) items.delete(id);
   return { copper, items };

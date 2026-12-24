@@ -1057,7 +1057,7 @@ describeDb('guild bank persistence (REAL Postgres)', () => {
         400,
       ]);
       expect(
-        checkRelationUsesPartialIndex(money, 'bank_ledger', 'bank_ledger_container_money_v2'),
+        checkRelationUsesPartialIndex(money, 'bank_ledger', 'bank_ledger_container_money_v3'),
       ).toEqual({ ok: true });
       // And the reader really takes the money arm for the money slice.
       expect(logDb.isGuildBankMoneySlice(moneyOps)).toBe(true);

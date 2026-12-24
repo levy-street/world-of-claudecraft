@@ -5889,6 +5889,7 @@ export const id_ID: EnTranslations = {
       "logActionCharterFee": "Membayar biaya piagam",
       "logActionAdminPurge": "Dihapus",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "Administrator",

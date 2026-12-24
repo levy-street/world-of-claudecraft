@@ -57,7 +57,9 @@ export type GuildBankLogRowKind =
   /** A bag went into a guild bank bag socket (one bag). */
   | 'socketBag'
   /** A bag came out of a guild bank bag socket (one bag). */
-  | 'unsocketBag';
+  | 'unsocketBag'
+  /** A treasury-paid material vault unlock or upgrade (money). */
+  | 'upgradeVault';
 
 /** The op-to-sentence map. Exhaustive over GuildBankLogOp by construction (the
  *  Record type), so a new visible op cannot be added to the wire without a
@@ -74,6 +76,10 @@ const ROW_KIND: Record<GuildBankLogOp, GuildBankLogRowKind> = {
   unlock_socket: 'unlockSocket',
   socket_bag: 'socketBag',
   unsocket_bag: 'unsocketBag',
+  // A vault move reads exactly like any other item move.
+  vault_deposit: 'depositItem',
+  vault_withdraw: 'withdrawItem',
+  buy_vault_rung: 'upgradeVault',
 };
 
 /** Row kinds that carry an item (and therefore require an itemId + count). */
@@ -93,6 +99,7 @@ const MONEY_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKin
   'openBank',
   'charterFee',
   'unlockSocket',
+  'upgradeVault',
 ]);
 
 /** Kinds that NEVER name an actor, whatever the entry claimed. */

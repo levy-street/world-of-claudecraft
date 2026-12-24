@@ -28,7 +28,12 @@ const mixed = (): InvSlot => ({
   ],
 });
 
-const NO_SOCKETS = { unlockedSockets: 0, socketBags: [null, null, null, null] };
+const NO_SOCKETS = {
+  unlockedSockets: 0,
+  socketBags: [null, null, null, null],
+  vault: [],
+  vaultRungs: 0,
+};
 describe('crafted consumable custody', () => {
   it('projects only new potion sources into guild replay while leaving material audits unchanged', async () => {
     const legacy: InvSlot = {

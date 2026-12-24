@@ -708,10 +708,14 @@ describe('createSimContext (isolated, fake host)', () => {
       inventory: [],
       purchasedSlots: 0,
       unlockedSockets: 0,
+      vault: [],
+      vaultRungs: 0,
       socketBags: [null, null, null, null],
     });
     expect(ctx.guildBanks.get(3)).toEqual({
       unlockedSockets: 0,
+      vault: [],
+      vaultRungs: 0,
       socketBags: [null, null, null, null],
       treasury: 0,
       inventory: [],

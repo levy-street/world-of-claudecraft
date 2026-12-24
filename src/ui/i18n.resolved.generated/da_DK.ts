@@ -5889,6 +5889,7 @@ export const da_DK: EnTranslations = {
       "logActionCharterFee": "Betalte chartergebyret",
       "logActionAdminPurge": "Fjernet",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "En administrator",

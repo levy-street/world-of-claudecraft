@@ -5889,6 +5889,7 @@ export const ja_JP: EnTranslations = {
       "logActionCharterFee": "設立費用を支払った",
       "logActionAdminPurge": "削除した",
       "logActionUnlockSocket": "バッグスロットを解放した",
+      "logActionUpgradeVault": "素材保管庫を強化した",
       "logActionSocketBag": "バッグを収めた",
       "logActionUnsocketBag": "バッグを取り出した",
       "logActorAdmin": "管理者",

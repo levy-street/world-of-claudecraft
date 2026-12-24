@@ -65,7 +65,12 @@ const RUNGS = [24, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6];
 const POSITIONS = [0, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96];
 const EXPANSION_TOTAL = 3011250; // 301g12s50c across the twelve treasury expansions
 const MAX_RUNGS = PRICES.length;
-const NO_SOCKETS = { unlockedSockets: 0, socketBags: [null, null, null, null] };
+const NO_SOCKETS = {
+  unlockedSockets: 0,
+  socketBags: [null, null, null, null],
+  vault: [],
+  vaultRungs: 0,
+};
 
 const EMPTY: GuildBankState = {
   treasury: 0,
@@ -73,6 +78,8 @@ const EMPTY: GuildBankState = {
   purchasedSlots: 0,
   unlockedSockets: 0,
   socketBags: [null, null, null, null],
+  vault: [],
+  vaultRungs: 0,
 };
 
 // Non-reagent junk keeps the indivisibility and fractional-flooring controls
@@ -141,6 +148,8 @@ describe('guildBankCapacity + guildBankNextExpansionPrice', () => {
         purchasedSlots: POSITIONS[rungs],
         unlockedSockets: 0,
         socketBags: [null, null, null, null],
+        vault: [],
+        vaultRungs: 0,
       };
       expect(guildBankRungsBought(bank.purchasedSlots)).toBe(rungs);
       expect(guildBankCapacity(bank)).toBe(POSITIONS[rungs]);
@@ -155,6 +164,8 @@ describe('guildBankCapacity + guildBankNextExpansionPrice', () => {
       purchasedSlots: 0,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(guildBankCapacity(unopened)).toBe(0);
     expect(guildBankNextExpansionPrice(unopened)).toBe(90000); // the purse-paid opening
@@ -167,6 +178,8 @@ describe('guildBankCapacity + guildBankNextExpansionPrice', () => {
       purchasedSlots: 96,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(guildBankCapacity(maxed)).toBe(96);
     expect(guildBankNextExpansionPrice(maxed)).toBeNull();
@@ -183,6 +196,8 @@ describe('guildBankCapacity + guildBankNextExpansionPrice', () => {
       purchasedSlots: 7,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(guildBankNextExpansionPrice(odd)).toBe(90000); // rung 0: 7 never opened the bank
     expect(guildBankCapacity(odd)).toBe(0);
@@ -192,6 +207,8 @@ describe('guildBankCapacity + guildBankNextExpansionPrice', () => {
       purchasedSlots: 29,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(guildBankNextExpansionPrice(between)).toBe(625); // rung 1, not rung 2
     expect(guildBankCapacity(between)).toBe(24);
@@ -553,6 +570,7 @@ describe('the per-guild book map (Sim.guildBanks + load/serialize seam)', () => 
     // The persisted shape omits the socket fields while they sit at their
     // defaults (the legacy-bytes rule), so it equals the book once they load back.
     expect(save).not.toHaveProperty('socketBags');
+    expect(save).not.toHaveProperty('vault');
     expect({ ...NO_SOCKETS, ...save }).toEqual(book);
     expect(save).not.toBe(book);
     expect(save?.inventory).not.toBe(book?.inventory);
@@ -2719,6 +2737,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: GUILD_BANK_LADDER_POSITIONS[rung],
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
   }
 
@@ -2828,6 +2848,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
       inventory: [
         {
           itemId: 'copper_ore',
@@ -2852,6 +2874,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
       inventory: [
         { itemId: 'copper_ore', count: 4, materialSources: [{ source: ana, count: 4 }] },
         { itemId: 'copper_ore', count: 2, materialSources: [{ source: bru, count: 2 }] },
@@ -2868,6 +2892,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
       inventory: [
         {
           itemId: 'copper_ore',
@@ -2934,6 +2960,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
         purchasedSlots: at,
         unlockedSockets: 0,
         socketBags: [null, null, null, null],
+        vault: [],
+        vaultRungs: 0,
       };
       expect(`at ${at}: ${applyGuildBankDeltasTo(book, [expansion])?.kind}`).toBe(
         `at ${at}: ladder_behind`,
@@ -2953,6 +2981,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(applyGuildBankDeltasTo(exact, [expansion])).toBeNull();
     expect(exact).toEqual({ ...NO_SOCKETS, treasury: 99_375, inventory: [], purchasedSlots: 30 });
@@ -2982,6 +3012,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
         purchasedSlots: 24,
         unlockedSockets: 0,
         socketBags: [null, null, null, null],
+        vault: [],
+        vaultRungs: 0,
       };
       const r = applyGuildBankDeltasTo(book, [expansion]);
       expect(`treasury ${treasury}: ${r?.kind}`).toBe(`treasury ${treasury}: treasury_underflow`);
@@ -3049,6 +3081,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 0,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     for (const log of logs) {
       const ordered = base();
@@ -3076,6 +3110,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 0,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(applyGuildBankDeltasTo({ ...small, inventory: [] }, logs[0])?.kind).toBe(
       'treasury_underflow',
@@ -3106,6 +3142,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     // A lone purge survives netting and removes exactly its copies.
     const netted = base();
@@ -3177,6 +3215,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(applyGuildBankDeltasTo(book, [expansion])).toBeNull();
     expect(book.purchasedSlots).toBe(30);
@@ -3195,6 +3235,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 0,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(applyGuildBankDeltasTo(behind, [expansion])).toEqual({
       kind: 'ladder_behind',
@@ -3219,6 +3261,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     });
     const goldOut: GuildBankOpDelta = {
       op: 'withdraw_gold',
@@ -3263,6 +3307,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     const half = applyGuildBankDeltasTo(partial, [fangsOut]);
     expect(half?.shortfall).toBe(2);
@@ -3278,6 +3324,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlots: 24,
       unlockedSockets: 0,
       socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
     };
     expect(
       applyGuildBankDeltasTo(crafted, [

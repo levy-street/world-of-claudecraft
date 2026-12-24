@@ -48,6 +48,10 @@
 // 'socket_bag' / 'unsocket_bag' rows replay the socketed-bag multiset, both
 // reconciled against the guild_banks book's unlockedSockets / socketBags. A
 // guild socket command never swaps, so each command writes one socket row.
+// The guild's MATERIAL VAULT (src/sim/guild_vault_store.ts) is replayed the same
+// way from 'vault_deposit' / 'vault_withdraw' / 'buy_vault_rung' rows against the
+// book's vault / vaultRungs. A deposit that straddles the vault's limit writes
+// one 'vault_deposit' and one 'deposit' row.
 // A SECOND known class, the lost-unlock cascade: a swallowed unlock_socket
 // row (the tolerated transient write-failure/shutdown-drain hole) shifts
 // every LATER unlock row one rung down the price ladder, so the honest
@@ -195,6 +199,14 @@ export const BANK_SOCKET_RETIRED_PRICES = [[1000000, 2000000, 3500000, 5000000]]
 export const GUILD_BANK_SOCKET_PRICES = [937500, 1250000, 1562500, 1875000];
 export const GUILD_BANK_SOCKET_RETIRED_PRICES = [];
 
+// The guild MATERIAL VAULT ladder (GUILD_VAULT_RUNG_PRICES in
+// src/sim/guild_vault_store.ts), treasury-paid, mirrored and lockstep-pinned the
+// same way: the Nth buy_vault_rung row per guild costs exactly the Nth price.
+export const GUILD_VAULT_RUNG_PRICES = [
+  200000, 250000, 300000, 400000, 500000, 650000, 800000, 900000, 2000000, 4000000,
+];
+export const GUILD_VAULT_RUNG_RETIRED_PRICES = [];
+
 // The op vocabulary this audit's shape chain handles (checkRowShape): the
 // dependency-free mirror of server/db.ts BankLedgerRow.op, the same
 // KNOWN_CONTAINERS discipline. The chain's else-arm stays the runtime
@@ -223,7 +235,15 @@ export const KNOWN_OPS = new Set([
   'unlock_socket',
   'socket_bag',
   'unsocket_bag',
+  // The guild material vault: its two item moves and its treasury-paid rung.
+  // A store of its own, replayed below against the book's vault / vaultRungs.
+  'vault_deposit',
+  'vault_withdraw',
+  'buy_vault_rung',
 ]);
+
+/** The guild vault's ops: legal on the guild container only. */
+const GUILD_VAULT_OPS = new Set(['vault_deposit', 'vault_withdraw', 'buy_vault_rung']);
 
 // ---------------------------------------------------------------------------
 // The COUNTERPARTY (payer/payee) balance. THE CHECK THIS SCRIPT WAS MISSING.
@@ -259,7 +279,8 @@ function bookCopperDelta(row) {
     case 'withdraw_gold':
     case 'buy_slots':
     case 'unlock_socket':
-      // A guild socket unlock is TREASURY-paid, like a buy_slots rung.
+    case 'buy_vault_rung':
+      // A guild socket unlock and a vault rung are TREASURY-paid, like buy_slots.
       return Number(row.copper_delta) || 0;
     default:
       // open_bank / create_fee are purse-paid; item ops and purges move none.
@@ -274,7 +295,8 @@ function copperSinkOf(row) {
     case 'open_bank':
     case 'create_fee':
     case 'unlock_socket':
-      // copper_delta is the negated price on all four, so the burn is its
+    case 'buy_vault_rung':
+      // copper_delta is the negated price on all five, so the burn is its
       // negation. A ladder rung, a socket, and a creation fee are paid to nobody.
       return -(Number(row.copper_delta) || 0);
     default:
@@ -290,7 +312,9 @@ function bookItemDelta(row) {
   switch (row.op) {
     case 'deposit':
     case 'socket_bag':
+    case 'vault_deposit':
       return n;
+    case 'vault_withdraw':
     case 'withdraw':
     case 'admin_purge':
     case 'unsocket_bag':
@@ -669,6 +693,8 @@ function checkRowShape(row, findings) {
   if (
     row.op === 'deposit' ||
     row.op === 'withdraw' ||
+    row.op === 'vault_deposit' ||
+    row.op === 'vault_withdraw' ||
     row.op === 'admin_purge' ||
     row.op === 'craft_consume'
   ) {
@@ -891,7 +917,7 @@ function checkRowShape(row, findings) {
         detail: `${row.op} row ${row.id} carries an instance payload (sockets store bare ids)`,
       });
     }
-  } else if (row.op === 'unlock_socket') {
+  } else if (row.op === 'unlock_socket' || row.op === 'buy_vault_rung') {
     // The buy_slots shape: copper-only, no item fields. The exact ladder price
     // is checked in the per-character replay below (it depends on the row's
     // POSITION in that character's unlock sequence, which one row cannot know).
@@ -899,21 +925,21 @@ function checkRowShape(row, findings) {
       findings.push({
         ...base,
         kind: 'count_on_buy',
-        detail: `unlock_socket row ${row.id} carries a count ${String(row.count)}`,
+        detail: `${row.op} row ${row.id} carries a count ${String(row.count)}`,
       });
     }
     if (row.item_id != null) {
       findings.push({
         ...base,
         kind: 'item_on_gold_op',
-        detail: `unlock_socket row ${row.id} carries item fields`,
+        detail: `${row.op} row ${row.id} carries item fields`,
       });
     }
     if (Number(row.copper_delta) >= 0) {
       findings.push({
         ...base,
         kind: 'nonnegative_buy_cost',
-        detail: `unlock_socket row ${row.id} has copper_delta ${String(row.copper_delta)}`,
+        detail: `${row.op} row ${row.id} has copper_delta ${String(row.copper_delta)}`,
       });
     }
   } else if (row.op === 'create_fee') {
@@ -960,6 +986,7 @@ function checkRowShape(row, findings) {
     row.op === 'create_fee' ||
     row.op === 'open_bank' ||
     row.op === 'admin_purge' ||
+    GUILD_VAULT_OPS.has(row.op) ||
     row.op === ESCROW_DEFICIT_OP ||
     row.op === COUNTERPARTY_ORPHAN_OP;
   if (guildOnlyOp && container !== 'guild') {
@@ -1136,6 +1163,74 @@ function reconcileSocketStore(socketNet, ledgerUnlocks, store, base, findings, c
   }
 }
 
+/** Replay one guild's material vault: the item net of its two move ops and the
+ *  rung ladder. Its own maps, never merged with the slot replay, so a shortfall
+ *  in one store cannot be hidden by a surplus in the other. Only the FINAL net is
+ *  judged, the guild slot replay's rule (officers' saves may interleave). */
+function replayGuildVault(groupRows, base, findings) {
+  const net = new Map();
+  let rungRows = 0;
+  for (const row of groupRows) {
+    if (row.op === 'vault_deposit' || row.op === 'vault_withdraw') {
+      const key = multisetKey(row.item_id, row.instance);
+      const n = Number(row.count);
+      net.set(key, (net.get(key) ?? 0) + (row.op === 'vault_deposit' ? n : -n));
+    } else if (row.op === 'buy_vault_rung') {
+      const expected = GUILD_VAULT_RUNG_PRICES[rungRows];
+      if (expected === undefined) {
+        findings.push({
+          ...base,
+          kind: 'vault_rung_past_ladder',
+          detail: `buy_vault_rung row ${row.id} is rung ${rungRows + 1} but the ladder has ${GUILD_VAULT_RUNG_PRICES.length} rungs`,
+        });
+      } else if (
+        Number(row.copper_delta) !== -expected &&
+        !GUILD_VAULT_RUNG_RETIRED_PRICES.some((l) => Number(row.copper_delta) === -l[rungRows])
+      ) {
+        findings.push({
+          ...base,
+          kind: 'bad_vault_rung_price',
+          detail: `buy_vault_rung row ${row.id} (rung ${rungRows + 1}) has copper_delta ${String(row.copper_delta)}, expected ${-expected}`,
+        });
+      }
+      rungRows += 1;
+    }
+  }
+  for (const [key, count] of net) {
+    if (count >= 0) continue;
+    findings.push({
+      ...base,
+      kind: 'negative_vault_net',
+      detail: `item ${itemIdFromKey(key)} final guild vault net is ${count}: withdrew more than was ever deposited`,
+    });
+  }
+  return { net, rungRows };
+}
+
+/** Reconcile a replayed guild vault against the book. `checkRungs` false skips
+ *  the rung count for a disbanded guild, the socket store's rule. */
+function reconcileGuildVault(net, rungRows, book, base, findings, checkRungs) {
+  const stateM = stateMultiset({ inventory: book.vault });
+  for (const key of new Set([...net.keys(), ...stateM.keys()])) {
+    const ledgerCount = net.get(key) ?? 0;
+    const stateCount = stateM.get(key) ?? 0;
+    if (ledgerCount === stateCount) continue;
+    findings.push({
+      ...base,
+      kind: 'vault_ledger_state_mismatch',
+      detail: `item ${itemIdFromKey(key)}: vault ledger net ${ledgerCount} does not match guild book vault ${stateCount}`,
+    });
+  }
+  const stateRungs = Number(book.vaultRungs ?? 0);
+  if (checkRungs && rungRows !== stateRungs) {
+    findings.push({
+      ...base,
+      kind: 'vault_rung_mismatch',
+      detail: `buy_vault_rung rows ${rungRows} do not match guild book vaultRungs ${stateRungs}`,
+    });
+  }
+}
+
 // The pure checker. `ledgerRows` are bank_ledger rows (snake_case, id-ascending
 // preferred but re-sorted here); `characters` are { id, realm, state } records.
 // Returns findings [{ container, realm, characterId, kind, detail }].
@@ -1254,6 +1349,8 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
   const guildRealm = new Map();
   const guildSocketNet = new Map();
   const guildUnlockCount = new Map();
+  const guildVaultNet = new Map();
+  const guildVaultRungs = new Map();
 
   // B) Per-group monotonicity + conservation replay.
   for (const group of groups.values()) {
@@ -1380,7 +1477,7 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
 
     if (group.container === 'guild') {
       // Treasury replay: deposit_gold, withdraw_gold, buy_slots, and
-      // unlock_socket all move TREASURY copper; create_fee (the founder's
+      // unlock_socket (and buy_vault_rung) all move TREASURY copper; create_fee (the founder's
       // purse) and open_bank (the opening officer's purse, ladder rung 0) are
       // excluded.
       // More copper leaving the treasury than ever entered it is a
@@ -1395,7 +1492,8 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
           row.op !== 'deposit_gold' &&
           row.op !== 'withdraw_gold' &&
           row.op !== 'buy_slots' &&
-          row.op !== 'unlock_socket'
+          row.op !== 'unlock_socket' &&
+          row.op !== 'buy_vault_rung'
         ) {
           continue;
         }
@@ -1433,7 +1531,10 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
         GUILD_BANK_SOCKET_PRICES,
         GUILD_BANK_SOCKET_RETIRED_PRICES,
       );
+      const vault = replayGuildVault(group.rows, base, findings);
       if (group.guildId != null) {
+        guildVaultNet.set(group.guildId, vault.net);
+        guildVaultRungs.set(group.guildId, vault.rungRows);
         guildSocketNet.set(group.guildId, sockets.socketNet);
         guildUnlockCount.set(group.guildId, sockets.unlockRows);
         guildNet.set(group.guildId, net);
@@ -1662,6 +1763,14 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
       reconcileSocketStore(
         guildSocketNet.get(guildId) ?? new Map(),
         guildUnlockCount.get(guildId) ?? 0,
+        effective,
+        base,
+        findings,
+        rec !== null,
+      );
+      reconcileGuildVault(
+        guildVaultNet.get(guildId) ?? new Map(),
+        guildVaultRungs.get(guildId) ?? 0,
         effective,
         base,
         findings,

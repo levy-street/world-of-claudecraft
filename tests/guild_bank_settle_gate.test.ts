@@ -140,6 +140,8 @@ describe('holderContribution and the sum over holders', () => {
       copper: 20_000,
       ladder: true,
       sockets: false,
+      vaultRung: false,
+      vaultSourceUnits: new Map(),
     });
   });
 
@@ -269,6 +271,31 @@ describe('guildBankUnsettledRefusal: gold and ladder rungs', () => {
   });
 });
 
+describe('guildBankUnsettledRefusal: material vault rungs', () => {
+  const rung = (live: GuildBankInfo, logs: GuildBankOpDelta[][], rungs = 0) =>
+    guildBankUnsettledRefusal('buy_vault_rung', {}, live, unsettledGuildBook(logs), {
+      rungs,
+      rows: [],
+    });
+
+  it('refuses while the price leans on unsaved gold, an unsaved rung or an unsaved opening', () => {
+    const live = book([], 200_000, 24);
+    expect(rung(live, [])).toBeNull();
+    expect(rung(live, [[gold(1)]])).toEqual({ kind: 'copper' });
+    expect(rung(book([], 500_000, 24), [[gold(1)]])).toBeNull();
+    const pending = delta({ op: 'buy_vault_rung', copperDelta: -200_000, vaultRung: 0 });
+    expect(rung(book([], 500_000, 24), [[pending]], 1)).toEqual({ kind: 'vault_rung' });
+    const opened = delta({ op: 'open_bank', copperDelta: -10_000, purchasedSlotsAfter: 24 });
+    expect(rung(book([], 500_000, 24), [[opened]])).toEqual({ kind: 'ladder' });
+  });
+
+  it('leaves the refusals the sim voices itself alone: unopened, too poor, finished', () => {
+    expect(rung(book([], 500_000, 0), [[gold(500_000)]])).toBeNull();
+    expect(rung(book([], 199_999, 24), [[gold(199_999)]])).toBeNull();
+    expect(rung(book([], 9_000_000, 24), [[gold(9_000_000)]], 10)).toBeNull();
+  });
+});
+
 describe('the dependency a refusal names, and who feeds it', () => {
   it('contributesTo matches the exact identity, any identity of an item, copper, or the ladder', () => {
     const c = holderContribution([
@@ -321,8 +348,10 @@ describe('the gated op set', () => {
       'unlock_socket',
       'socket_bag',
       'unsocket_bag',
+      'vault_withdraw',
+      'buy_vault_rung',
     ]);
-    for (const op of ['deposit', 'deposit_gold', 'open_bank', 'admin_purge']) {
+    for (const op of ['deposit', 'vault_deposit', 'deposit_gold', 'open_bank', 'admin_purge']) {
       expect(isGuildBankGatedOp(op)).toBe(false);
     }
   });

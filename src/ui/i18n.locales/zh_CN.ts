@@ -15025,6 +15025,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildSocketUnlockConfirm': '从公会金库花费{price}解锁一个公会银行背包插槽？',
   'hudChrome.bank.guildSocketHint': '点击将此包放入公会银行插槽',
   'hudChrome.bank.logActionUnlockSocket': '解锁了背包插槽',
+  'hudChrome.bank.logActionUpgradeVault': '升级了材料宝库',
   'hudChrome.bank.logActionSocketBag': '放入了背包',
   'hudChrome.bank.logActionUnsocketBag': '取出了背包',
   'hudChrome.bank.logActorAdmin': '管理员',

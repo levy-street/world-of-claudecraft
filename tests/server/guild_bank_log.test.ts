@@ -84,6 +84,7 @@ describe('projectGuildBankLogRow: what a guild is allowed to see', () => {
       [
         'admin_purge',
         'buy_slots',
+        'buy_vault_rung',
         'counterparty_orphan',
         'create_fee',
         'deposit',
@@ -93,6 +94,8 @@ describe('projectGuildBankLogRow: what a guild is allowed to see', () => {
         'socket_bag',
         'unlock_socket',
         'unsocket_bag',
+        'vault_deposit',
+        'vault_withdraw',
         'withdraw',
         'withdraw_gold',
       ].sort(),
@@ -547,10 +550,13 @@ describe('the transaction history query: kinds and cursors', () => {
       'deposit',
       'socket_bag',
       'unsocket_bag',
+      'vault_deposit',
+      'vault_withdraw',
       'withdraw',
     ]);
     expect([...guildBankLogOpsFor('money')].sort()).toEqual([
       'buy_slots',
+      'buy_vault_rung',
       'create_fee',
       'deposit_gold',
       'open_bank',

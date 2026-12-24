@@ -5889,6 +5889,7 @@ export const fr_FR: EnTranslations = {
       "logActionCharterFee": "A payé les frais de charte",
       "logActionAdminPurge": "A retiré",
       "logActionUnlockSocket": "Unlocked a bag socket",
+      "logActionUpgradeVault": "Upgraded the material vault",
       "logActionSocketBag": "Socketed a bag",
       "logActionUnsocketBag": "Unsocketed a bag",
       "logActorAdmin": "Un'administrateur",
