@@ -36,13 +36,19 @@ import { markQuietDuel } from '../../social/duel';
 import { settleTeleportArrival } from '../../teleport_arrival';
 import { DT, type Entity } from '../../types';
 import type { RiftInstance } from '../types';
-import { chargeLane, duelRingSpot, farFromAll, flatWalk } from './placement';
+import {
+  chargeLane,
+  clearToward,
+  duelRingFallback,
+  duelRingSpot,
+  farFromAll,
+  flatWalk,
+} from './placement';
 import {
   clampIntoRing,
   type DuelVerdict,
   duelDecided,
   duelFought,
-  duelRingCenter,
   duelStaminaPool,
   duelVerdict,
   pickPair,
@@ -354,10 +360,12 @@ export function startDuel(
     z: centroidOf.reduce((s, p) => s + p.pos.z, 0) / centroidOf.length,
   };
   // Drop the pair into the ring, facing each other across it. The ring goes
-  // out of reach of the boss's own splash when the room allows it.
+  // out of reach of the boss's own splash when the room allows it, and always
+  // inside the room's walls.
   const half = D.ringRadius * 0.55;
+  const probe = kitFloorProbe(ctx, inst);
   const center =
-    duelRingSpot(kitFloorProbe(ctx, inst), {
+    duelRingSpot(probe, {
       boss: boss.pos,
       group: outsiders.length > 0 ? centroid : null,
       facing: boss.facing,
@@ -367,7 +375,15 @@ export function startDuel(
       bodyRadius: D.outsiderBody,
       minBossDist: D.ringMinBossDist,
       minGroupDist: D.ringMinGroupDist,
-    }) ?? duelRingCenter(boss.pos, centroid, boss.facing, D.ringOffset);
+    }) ??
+    duelRingFallback(probe, {
+      boss: boss.pos,
+      group: centroid,
+      facing: boss.facing,
+      offset: D.ringOffset,
+      ringRadius: D.ringRadius,
+      bodyRadius: D.outsiderBody,
+    });
   const axis = Math.atan2(center.x - boss.pos.x, center.z - boss.pos.z) + Math.PI / 2;
   for (const [p, sign] of [
     [a, -1],
@@ -377,10 +393,16 @@ export function startDuel(
     if (existing) ctx.endDuel(existing, null);
     if (p.castingAbility !== null) ctx.cancelCast(p);
     p.autoAttack = false;
-    const g = ctx.groundPos(
-      center.x + Math.sin(axis) * half * sign,
-      center.z + Math.cos(axis) * half * sign,
+    const spot = clearToward(
+      probe,
+      center,
+      {
+        x: center.x + Math.sin(axis) * half * sign,
+        z: center.z + Math.cos(axis) * half * sign,
+      },
+      D.outsiderBody,
     );
+    const g = ctx.groundPos(spot.x, spot.z);
     p.pos.x = g.x;
     p.pos.y = g.y;
     p.pos.z = g.z;
@@ -626,8 +648,10 @@ export function tickBruteEffects(
       }
       // The ring holds them: nobody walks, blinks or charges out of it.
       for (const p of [a, b]) {
-        const back = clampIntoRing(p.pos, e, e.radius);
-        if (back) {
+        const clamped = clampIntoRing(p.pos, e, e.radius);
+        if (clamped) {
+          // Measured from the centre, so a blink past a wall comes back inside.
+          const back = clearToward(kitFloorProbe(ctx, inst), e, clamped, D.outsiderBody);
           p.pos.x = back.x;
           p.pos.z = back.z;
         }
@@ -635,8 +659,10 @@ export function tickBruteEffects(
       // ...and it is closed from outside: only the two duelists stand in it.
       for (const p of players) {
         if (p.id === e.aId || p.id === e.bId) continue;
-        const out = pushOutOfRing(p.pos, e, e.radius, D.outsiderBody);
-        if (!out) continue;
+        const pushed = pushOutOfRing(p.pos, e, e.radius, D.outsiderBody);
+        if (!pushed) continue;
+        // Never through a wall: the push stops at the last clear floor.
+        const out = clearToward(kitFloorProbe(ctx, inst), p.pos, pushed, D.outsiderBody);
         p.pos.x = out.x;
         p.pos.z = out.z;
         repelFlash(state, e, p);
