@@ -2138,6 +2138,10 @@ export interface MasterLootSettings {
   threshold: MasterLootThreshold;
 }
 
+// Auto-greed: the highest quality whose need/greed rolls are skipped, with Greed
+// rolled for every eligible member at once (loot/auto_greed.ts).
+export type AutoGreedQuality = 'uncommon' | 'rare' | 'epic' | 'legendary';
+
 // An open master-loot assignment still in its curate phase, as its MASTER LOOTER
 // sees it. The reconcile twin of LootRollPrompt (same reason: the transient
 // `masterLoot` SimEvent is delivered once, so a client that missed it, or that
@@ -2163,6 +2167,7 @@ export interface LootStrategies {
   commonItems: ItemLootStrategy;
   premiumItems: ItemLootStrategy;
   master: MasterLootSettings;
+  autoGreed: AutoGreedQuality | null; // null = off
 }
 
 export const DEFAULT_PARTY_LOOT_STRATEGIES: LootStrategies = {
@@ -2170,6 +2175,7 @@ export const DEFAULT_PARTY_LOOT_STRATEGIES: LootStrategies = {
   commonItems: 'round-robin',
   premiumItems: 'need-greed',
   master: { enabled: false, looter: 0, threshold: 'uncommon' },
+  autoGreed: null,
 };
 
 export interface LootEntry {

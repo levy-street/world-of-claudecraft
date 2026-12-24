@@ -4331,7 +4331,18 @@ export const ko_KR: EnTranslations = {
       "groupLoot": "파티 분배",
       "valueMaster": "분배 담당",
       "leaderOption": "분배 담당자: 파티장(나)",
-      "masterOption": "분배 담당자: {name}"
+      "masterOption": "분배 담당자: {name}",
+      "autoGreed": "자동 탐욕",
+      "autoGreedOff": "꺼짐",
+      "autoGreedUncommon": "고급까지",
+      "autoGreedRare": "희귀까지",
+      "autoGreedEpic": "영웅까지",
+      "autoGreedLegendary": "전설까지",
+      "autoGreedNote": "대상 파티원 모두가 이 아이템에 자동으로 탐욕 주사위를 굴립니다. 아무도 필요나 포기를 선택할 수 없습니다.",
+      "autoGreedBelowMaster": "분배 담당 품질 기준보다 낮은 아이템에는 대상 파티원 모두가 자동으로 탐욕 주사위를 굴립니다. 나머지는 분배 담당자가 분배합니다.",
+      "autoGreedNoEffect": "이 아이템은 모두 분배 담당자가 분배하므로 자동 탐욕은 효과가 없습니다.",
+      "autoGreedSet": "자동 탐욕이 켜져 있습니다. 품질: {quality}.",
+      "autoGreedCleared": "자동 탐욕이 꺼졌습니다."
     },
     "dungeonDifficulty": {
       "setHeroic": "던전 난이도 설정: 영웅",

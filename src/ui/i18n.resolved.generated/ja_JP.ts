@@ -4331,7 +4331,18 @@ export const ja_JP: EnTranslations = {
       "groupLoot": "グループルート",
       "valueMaster": "マスタールート",
       "leaderOption": "分配担当：パーティリーダー（あなた）",
-      "masterOption": "分配担当：{name}"
+      "masterOption": "分配担当：{name}",
+      "autoGreed": "自動強欲",
+      "autoGreedOff": "オフ",
+      "autoGreedUncommon": "アンコモンまで",
+      "autoGreedRare": "レアまで",
+      "autoGreedEpic": "エピックまで",
+      "autoGreedLegendary": "レジェンダリーまで",
+      "autoGreedNote": "対象メンバー全員がこれらのアイテムに自動で強欲ロールします。必要やパスは選べません。",
+      "autoGreedBelowMaster": "マスタールートの品質しきい値未満のアイテムは、対象メンバー全員が自動で強欲ロールします。残りは分配担当が割り当てます。",
+      "autoGreedNoEffect": "これらのアイテムはすべて分配担当が割り当てるため、自動強欲は効果がありません。",
+      "autoGreedSet": "自動強欲がオンになっています。品質：{quality}。",
+      "autoGreedCleared": "自動強欲がオフになりました。"
     },
     "dungeonDifficulty": {
       "setHeroic": "ダンジョン難易度をヒロイックに設定",

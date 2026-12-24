@@ -22,6 +22,7 @@ const party: PartyFrameProjectionParty = {
   leader: 11,
   raid: true,
   master: { enabled: true, looter: 11, threshold: 'rare' },
+  autoGreed: 'epic',
   members: [11, 22, 33],
 };
 

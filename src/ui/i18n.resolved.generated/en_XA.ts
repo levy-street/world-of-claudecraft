@@ -4331,7 +4331,18 @@ export const en_XA: EnTranslations = {
       "groupLoot": "[Ĝŕóúþ Ļóóţ]",
       "valueMaster": "[Ɱášţéŕ Ļóóţ]",
       "leaderOption": "[Ɱášţéŕ Ļóóţéŕ: Ļéáðéŕ (Ýóú)]",
-      "masterOption": "[Ɱášţéŕ Ļóóţéŕ: {name}]"
+      "masterOption": "[Ɱášţéŕ Ļóóţéŕ: {name}]",
+      "autoGreed": "[Áúţó-Ĝŕééð]",
+      "autoGreedOff": "[Óƒƒ]",
+      "autoGreedUncommon": "[Úþ ţó Úñçóɱɱóñ]",
+      "autoGreedRare": "[Úþ ţó Ŕáŕé]",
+      "autoGreedEpic": "[Úþ ţó Éþíç]",
+      "autoGreedLegendary": "[Úþ ţó Ļéĝéñðáŕý]",
+      "autoGreedNote": "[Éʋéŕý éļíĝíƀļé ɱéɱƀéŕ ŕóļļš Ĝŕééð óñ ţĥéšé íţéɱš áúţóɱáţíçáļļý. Ñó óñé çáñ çĥóóšé Ñééð óŕ Þášš.]",
+      "autoGreedBelowMaster": "[Éʋéŕý éļíĝíƀļé ɱéɱƀéŕ ŕóļļš Ĝŕééð áúţóɱáţíçáļļý óñ íţéɱš ƀéļóŵ ţĥé Ɱášţéŕ Ļóóţ ţĥŕéšĥóļð. Ţĥé Ɱášţéŕ Ļóóţéŕ áššíĝñš ţĥé ŕéšţ.]",
+      "autoGreedNoEffect": "[Ţĥé Ɱášţéŕ Ļóóţéŕ áššíĝñš áļļ óƒ ţĥéšé íţéɱš, šó áúţó-ĝŕééð ĥáš ñó éƒƒéçţ.]",
+      "autoGreedSet": "[Áúţó-ĝŕééð íš óñ. Ɋúáļíţý: {quality}.]",
+      "autoGreedCleared": "[Áúţó-ĝŕééð íš óƒƒ.]"
     },
     "dungeonDifficulty": {
       "setHeroic": "[Šéţ Ðúñĝéóñ Ðíƒƒíçúļţý: Ĥéŕóíç]",

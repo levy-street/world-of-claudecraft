@@ -18,6 +18,7 @@
 
 import { cancelPendingDifficultyChange } from '../instances/difficulty_selection';
 import { expeditionFamilyClaims } from '../instances/dungeon_expeditions';
+import { announceAutoGreed } from '../loot/auto_greed';
 import { revokeMasterLooterAuthority } from '../loot/loot_roll';
 import { effectiveMasterLooter } from '../loot_master';
 import { emitReferralPartyEvidence } from '../referral_evidence';
@@ -242,6 +243,7 @@ export class PartyMachine {
       color: '#aaf',
       pid: r.meta.entityId,
     });
+    announceAutoGreed(this.ctx, party.lootStrategies.autoGreed, [r.meta.entityId]);
   }
 
   partyDecline(pid?: number): void {
@@ -345,6 +347,7 @@ export class PartyMachine {
         color: '#aaf',
         pid: mPid,
       });
+    announceAutoGreed(this.ctx, party.lootStrategies.autoGreed, party.members);
   }
 
   convertRaidToParty(pid?: number): void {
@@ -388,6 +391,7 @@ export class PartyMachine {
         color: '#aaf',
         pid: mPid,
       });
+    announceAutoGreed(this.ctx, party.lootStrategies.autoGreed, party.members);
   }
 
   moveRaidMember(targetPid: number, group: 1 | 2, pid?: number): void {
@@ -575,6 +579,7 @@ export class PartyMachine {
         pid: mPid,
       });
     }
+    announceAutoGreed(this.ctx, party.lootStrategies.autoGreed, party.members);
     emitReferralPartyEvidence(this.ctx, party.members);
     return party;
   }

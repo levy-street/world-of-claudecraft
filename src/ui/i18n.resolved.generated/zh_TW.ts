@@ -4331,7 +4331,18 @@ export const zh_TW: EnTranslations = {
       "groupLoot": "小隊拾取",
       "valueMaster": "隊長分配",
       "leaderOption": "分配者：隊長（你）",
-      "masterOption": "分配者：{name}"
+      "masterOption": "分配者：{name}",
+      "autoGreed": "自動貪婪",
+      "autoGreedOff": "關閉",
+      "autoGreedUncommon": "優秀及以下",
+      "autoGreedRare": "稀有及以下",
+      "autoGreedEpic": "史詩及以下",
+      "autoGreedLegendary": "傳說及以下",
+      "autoGreedNote": "所有符合條件的成員會自動對這些物品擲貪婪。任何人都不能選擇需求或放棄。",
+      "autoGreedBelowMaster": "所有符合條件的成員會自動對低於隊長分配品質門檻的物品擲貪婪。其餘物品由分配者分配。",
+      "autoGreedNoEffect": "這些物品全部由分配者分配，因此自動貪婪不起作用。",
+      "autoGreedSet": "自動貪婪已開啟。品質：{quality}。",
+      "autoGreedCleared": "自動貪婪已關閉。"
     },
     "dungeonDifficulty": {
       "setHeroic": "設定地城難度：英雄",

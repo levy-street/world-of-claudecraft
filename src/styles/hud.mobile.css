@@ -8733,6 +8733,10 @@
     min-height: 40px;
     font-size: 16px;
   }
+  /* The window is a full-width sheet here, so its notes use the whole line. */
+  body.mobile-touch #loot-settings-window .ls-note {
+    max-width: none;
+  }
   /* Fill the full available viewport height instead of a small fixed-size centered
      box (issue: mobile Social window left most of the screen empty). Anchored from
      the top safe area down to the bottom safe area, same full-height sheet pattern

@@ -43,6 +43,7 @@ import {
   jailCageSpawn,
   jailGateTeleport,
 } from '../src/sim/jail';
+import { isAutoGreedSetting } from '../src/sim/loot/auto_greed';
 import { lootHasGoneFfa } from '../src/sim/loot/loot_ffa';
 import type { MarketQuery } from '../src/sim/market_query';
 import { unequipWornMechChroma } from '../src/sim/mech_chroma_ownership';
@@ -424,7 +425,7 @@ import {
   type ParseSubsystem,
   readBuildVersion,
 } from './parse';
-import { PartyFrameProjectionCache } from './party_frame_projection';
+import { PartyFrameProjectionCache, partyFrameProjectionParty } from './party_frame_projection';
 import { applyBoostKitToPlayer, pbeBoostEnabled } from './pbe_boost';
 import type { PerfCaptureResult, PerfCaptureStatus } from './perf_capture_types';
 import { dispatchPerfectItemCommand } from './perfect_item_command';
@@ -6927,6 +6928,9 @@ export class GameServer {
         )
           sim.setPartyLootMaster(msg.enabled, msg.looter, msg.threshold, pid);
         break;
+      case 'setAutoGreed':
+        if (isAutoGreedSetting(msg.quality)) sim.setPartyAutoGreed(msg.quality, pid);
+        break;
       case 'masterAssign':
         if (
           typeof msg.rollId === 'number' &&
@@ -8729,13 +8733,7 @@ export class GameServer {
     if (!party) return null;
     const { aggroTargets, incomingHeals } = this.partyFrameGlobals();
     return this.partyFrameProjectionCache.forViewer(
-      {
-        id: party.id,
-        leader: party.leader,
-        raid: party.raid,
-        master: party.lootStrategies.master,
-        members: party.members,
-      },
+      partyFrameProjectionParty(party),
       pid,
       (mPid) => {
         const meta = this.sim.meta(mPid);

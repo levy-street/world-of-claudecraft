@@ -80,6 +80,7 @@ import {
 } from '../sim/reliquary';
 import type { ResolvedAbility } from '../sim/sim';
 import {
+  type AutoGreedQuality,
   type DeedStats,
   DUNGEON_GUIDE_STATES,
   type DungeonDifficulty,
@@ -4197,6 +4198,9 @@ export class ClientWorld extends ReconWireState implements IWorld {
   }
   setPartyLootMaster(enabled: boolean, looter: number, threshold: MasterLootThreshold): void {
     this.cmd({ cmd: 'setLootMaster', enabled, looter, threshold });
+  }
+  setPartyAutoGreed(quality: AutoGreedQuality | null): void {
+    this.cmd({ cmd: 'setAutoGreed', quality });
   }
   assignMasterLoot(rollId: number, targetPids: number[]): void {
     this.cmd({ cmd: 'masterAssign', rollId, pids: targetPids });

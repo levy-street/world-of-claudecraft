@@ -64,6 +64,7 @@ import type {
   MasterLootThreshold,
 } from '../types';
 import { cloneItemInstancePayload, dist2d, PARTY_XP_RANGE } from '../types';
+import { autoGreedApplies } from './auto_greed';
 import { grantAwardedLootItem, grantOrHoldAwardedLoot, mobLootSource } from './awarded_loot_hold';
 import { announceBossDrops } from './boss_drop_announce';
 import { lootItemUsableByClasses, usableRollGroup } from './class_locked_drop';
@@ -491,8 +492,11 @@ function startNeedGreedRoll(
     windowEligible: killSnapshotEligibility(ctx, mob),
   };
   ctx.pendingLootRolls.set(roll.id, roll);
-  mob.corpseTimer = Math.max(mob.corpseTimer, LOOT_ROLL_TIMEOUT + 2);
-  for (const candidate of candidates) {
+  // Auto-greed: the roll opens and resolves inside this call, so nobody is
+  // prompted and the corpse needs no roll window.
+  const autoGreed = autoGreedApplies(party, def?.quality, roll.candidates);
+  if (!autoGreed) mob.corpseTimer = Math.max(mob.corpseTimer, LOOT_ROLL_TIMEOUT + 2);
+  for (const candidate of autoGreed ? [] : candidates) {
     ctx.emit({
       type: 'lootRoll',
       rollId: roll.id,
@@ -513,6 +517,11 @@ function startNeedGreedRoll(
       itemId,
       ...(roll.instance ? { instance: publicInstanceView(roll.instance) } : {}),
     });
+  if (autoGreed) {
+    for (const pid of roll.candidates)
+      roll.choices.set(pid, { choice: 'greed', roll: ctx.rng.int(1, 100) });
+    resolveLootRoll(ctx, roll);
+  }
   return true;
 }
 

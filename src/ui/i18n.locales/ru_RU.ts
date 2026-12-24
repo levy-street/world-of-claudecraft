@@ -5412,6 +5412,20 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.lootSettings.valueMaster': 'Мастер добычи',
   'hudChrome.lootSettings.leaderOption': 'Мастер добычи: лидер группы (вы)',
   'hudChrome.lootSettings.masterOption': 'Мастер добычи: {name}',
+  'hudChrome.lootSettings.autoGreed': 'Автожадность',
+  'hudChrome.lootSettings.autoGreedOff': 'Выкл.',
+  'hudChrome.lootSettings.autoGreedUncommon': 'До необычного',
+  'hudChrome.lootSettings.autoGreedRare': 'До редкого',
+  'hudChrome.lootSettings.autoGreedEpic': 'До эпического',
+  'hudChrome.lootSettings.autoGreedLegendary': 'До легендарного',
+  'hudChrome.lootSettings.autoGreedNote':
+    'Все подходящие участники автоматически бросают «Жадность» на эти предметы. Выбрать «Нужно» или отказаться нельзя.',
+  'hudChrome.lootSettings.autoGreedBelowMaster':
+    'Все подходящие участники автоматически бросают «Жадность» на предметы ниже порога мастера добычи. Остальное распределяет мастер добычи.',
+  'hudChrome.lootSettings.autoGreedNoEffect':
+    'Все эти предметы распределяет мастер добычи, поэтому автожадность не действует.',
+  'hudChrome.lootSettings.autoGreedSet': 'Автожадность включена. Качество: {quality}.',
+  'hudChrome.lootSettings.autoGreedCleared': 'Автожадность выключена.',
   'hudChrome.corpseHarvest.title': 'Сбор',
   'hudChrome.corpseHarvest.harvestButton': 'Собрать',
   'hudChrome.corpseHarvest.alreadyHarvested': 'Этот труп уже был собран.',

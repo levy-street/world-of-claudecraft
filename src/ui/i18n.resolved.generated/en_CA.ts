@@ -4331,7 +4331,18 @@ export const en_CA: EnTranslations = {
       "groupLoot": "Group Loot",
       "valueMaster": "Master Loot",
       "leaderOption": "Master Looter: Leader (You)",
-      "masterOption": "Master Looter: {name}"
+      "masterOption": "Master Looter: {name}",
+      "autoGreed": "Auto-Greed",
+      "autoGreedOff": "Off",
+      "autoGreedUncommon": "Up to Uncommon",
+      "autoGreedRare": "Up to Rare",
+      "autoGreedEpic": "Up to Epic",
+      "autoGreedLegendary": "Up to Legendary",
+      "autoGreedNote": "Every eligible member rolls Greed on these items automatically. No one can choose Need or Pass.",
+      "autoGreedBelowMaster": "Every eligible member rolls Greed automatically on items below the Master Loot threshold. The Master Looter assigns the rest.",
+      "autoGreedNoEffect": "The Master Looter assigns all of these items, so auto-greed has no effect.",
+      "autoGreedSet": "Auto-greed is on. Quality: {quality}.",
+      "autoGreedCleared": "Auto-greed is off."
     },
     "dungeonDifficulty": {
       "setHeroic": "Set Dungeon Difficulty: Heroic",

@@ -62,6 +62,25 @@ describe('localizeSystemText', () => {
     expect(out).not.toContain('rare');
   });
 
+  it('localizes every auto-greed line the sim can send', () => {
+    setLanguage('zh_CN');
+    for (const [quality, label] of [
+      ['uncommon', 'autoGreedUncommon'],
+      ['rare', 'autoGreedRare'],
+      ['epic', 'autoGreedEpic'],
+      ['legendary', 'autoGreedLegendary'],
+    ] as const) {
+      const out = localizeSystemText(`Auto-greed is on. Quality: up to ${quality}.`);
+      expect(out).toBe(
+        t('hudChrome.lootSettings.autoGreedSet', { quality: t(`hudChrome.lootSettings.${label}`) }),
+      );
+      expect(out).not.toMatch(/[a-z]{4,}/);
+    }
+    expect(localizeSystemText('Auto-greed is off.')).toBe(
+      t('hudChrome.lootSettings.autoGreedCleared'),
+    );
+  });
+
   it('formats a counted line through formatNumber', () => {
     setLanguage('zh_CN');
     const out = localizeSystemText('1200 daily rewards points gained.');

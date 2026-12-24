@@ -10573,6 +10573,55 @@ export const TARGETS = [
     },
   },
   {
+    key: 'loot-settings',
+    label: 'Loot Settings window (the leader controls and a member read-only view)',
+    when: [
+      'src/ui/hud/loot/loot_settings_view.ts',
+      'src/ui/hud/loot/loot_settings_window.ts',
+      'src/sim/loot/auto_greed.ts',
+    ],
+    variants: [
+      { key: 'leader-desktop', charClass: 'warrior', charName: 'Aldwin' },
+      { key: 'member-desktop', charClass: 'warrior', charName: 'Aldwin', member: true },
+      {
+        key: 'leader-mobile',
+        charClass: 'warrior',
+        charName: 'Aldwin',
+        mobile: true,
+        overlap: true,
+      },
+    ],
+    async capture(page, variant) {
+      // The window is about 240px wide, so shoot the desktop clip at 2x.
+      if (!variant?.mobile) {
+        const vp = page.viewport() ?? { width: 1600, height: 900 };
+        await page.setViewport({ ...vp, deviceScaleFactor: 2 });
+      }
+      // The mobile variant overlaps Master Loot, which paints the longest note.
+      await page.evaluate(
+        ({ member, overlap }) => {
+          const { sim, hud } = window.__game;
+          document.querySelector('#gpu-notice')?.remove();
+          document.querySelector('.camera-prompt-confirm')?.click();
+          const me = sim.primaryId;
+          const pids = ['Rhoswen', 'Thorgar'].map((name) => {
+            const pid = sim.addPlayer('mage', name);
+            sim.partyInvite(pid, me);
+            sim.partyAccept(pid);
+            return pid;
+          });
+          sim.setPartyLootMaster(true, 0, 'epic', me);
+          sim.setPartyAutoGreed?.(overlap ? 'legendary' : 'rare', me);
+          if (member) sim.partyPromote(pids[0], me);
+          hud.openLootSettings();
+        },
+        { member: !!variant?.member, overlap: !!variant?.overlap },
+      );
+      await wait(1200);
+      return variant?.mobile ? {} : { clip: '#loot-settings-window' };
+    },
+  },
+  {
     key: 'party-role-sort-wolf-druid',
     label:
       'Raid frames sorted by role: a Wildfang druid in Wolf Form groups with the damage dealers',

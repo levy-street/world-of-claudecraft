@@ -4331,7 +4331,18 @@ export const zh_CN: EnTranslations = {
       "groupLoot": "小队拾取",
       "valueMaster": "队长分配",
       "leaderOption": "分配者：队长（你）",
-      "masterOption": "分配者：{name}"
+      "masterOption": "分配者：{name}",
+      "autoGreed": "自动贪婪",
+      "autoGreedOff": "关闭",
+      "autoGreedUncommon": "优秀及以下",
+      "autoGreedRare": "稀有及以下",
+      "autoGreedEpic": "史诗及以下",
+      "autoGreedLegendary": "传说及以下",
+      "autoGreedNote": "所有符合条件的成员会自动对这些物品掷贪婪。任何人都不能选择需求或放弃。",
+      "autoGreedBelowMaster": "所有符合条件的成员会自动对低于队长分配品质门槛的物品掷贪婪。其余物品由分配者分配。",
+      "autoGreedNoEffect": "这些物品全部由分配者分配，因此自动贪婪不起作用。",
+      "autoGreedSet": "自动贪婪已开启。品质：{quality}。",
+      "autoGreedCleared": "自动贪婪已关闭。"
     },
     "dungeonDifficulty": {
       "setHeroic": "设置地下城难度：英雄",

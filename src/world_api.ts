@@ -1009,6 +1009,9 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // The leader's auto-greed loot setting (IWorldParty.setPartyAutoGreed;
+  // src/sim/loot/auto_greed.ts).
+  'setAutoGreed',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1211,6 +1214,7 @@ export const COMMAND_FACETS = {
   pmoveRaid: 'IWorldParty',
   setLootMaster: 'IWorldParty',
   masterAssign: 'IWorldParty',
+  setAutoGreed: 'IWorldParty',
   setMarker: 'IWorldParty',
   clearMarker: 'IWorldParty',
   readyrespond: 'IWorldParty',

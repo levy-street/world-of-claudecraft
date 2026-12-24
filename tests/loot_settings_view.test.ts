@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lootSettingsView } from '../src/ui/hud/loot/loot_settings_view';
+import { lootSettingsSignature, lootSettingsView } from '../src/ui/hud/loot/loot_settings_view';
 import type { PartyInfo, PartyMemberInfo } from '../src/world_api';
 
 const member = (pid: number, name: string): PartyMemberInfo => ({
@@ -61,5 +61,46 @@ describe('lootSettingsView', () => {
   it('is a pure projection (identical input, identical output)', () => {
     const a = info({});
     expect(lootSettingsView(a, 1)).toEqual(lootSettingsView(a, 1));
+  });
+
+  it('projects auto-greed, reading a snapshot without the field as off', () => {
+    expect(lootSettingsView(info({}), 1).autoGreed).toBeNull();
+    expect(lootSettingsView(info({ autoGreed: 'epic' }), 2).autoGreed).toBe('epic');
+  });
+
+  it('reports what auto-greed really reaches beside Master Loot', () => {
+    const reach = (
+      autoGreed: PartyInfo['autoGreed'],
+      threshold: PartyInfo['master']['threshold'] = 'rare',
+      enabled = true,
+    ) =>
+      lootSettingsView(info({ master: { enabled, looter: 0, threshold }, autoGreed }), 1)
+        .autoGreedReach;
+    expect(reach(null)).toBe('off');
+    expect(reach(undefined)).toBe('off');
+    expect(reach('uncommon')).toBe('full'); // wholly below the threshold
+    expect(reach('rare')).toBe('belowMaster');
+    expect(reach('legendary')).toBe('belowMaster');
+    expect(reach('uncommon', 'uncommon')).toBe('none');
+    expect(reach('legendary', 'uncommon')).toBe('none');
+    expect(reach('legendary', 'uncommon', false)).toBe('full'); // Master Loot off
+  });
+});
+
+describe('lootSettingsSignature', () => {
+  it('moves with every setting, the leader and the roster, and not with health', () => {
+    const base = lootSettingsSignature(info({}));
+    const master = info({}).master;
+    for (const over of [
+      { autoGreed: 'rare' as const },
+      { leader: 2 },
+      { master: { ...master, enabled: false } },
+      { master: { ...master, looter: 2 } },
+      { master: { ...master, threshold: 'epic' as const } },
+      { members: [member(1, 'Ashkandi')] },
+    ])
+      expect(lootSettingsSignature(info(over)), JSON.stringify(over)).not.toBe(base);
+    const hurt = [{ ...member(1, 'Ashkandi'), hp: 1 }, member(2, 'Thrall')];
+    expect(lootSettingsSignature(info({ members: hurt }))).toBe(base);
   });
 });

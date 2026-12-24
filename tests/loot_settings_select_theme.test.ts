@@ -56,8 +56,9 @@ describe('loot-settings dropdowns use the themed .hud-select class (#1646)', () 
     );
   });
 
-  it('applies .hud-select to both loot-settings selects', () => {
+  it('applies .hud-select to every loot-settings select', () => {
     expect(win).toMatch(/id="ls-method"[^>]*class="hud-select"/);
     expect(win).toMatch(/id="ls-threshold"[^>]*class="hud-select"/);
+    expect(win).toMatch(/id="ls-auto-greed"[^>]*class="hud-select"/);
   });
 });

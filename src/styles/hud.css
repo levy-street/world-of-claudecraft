@@ -13211,6 +13211,13 @@
     color: var(--color-text-light);
     font-family: var(--ui-font);
   }
+  #loot-settings-window .ls-note {
+    max-width: 260px;
+    margin: -4px 0 0;
+    color: var(--color-text-light);
+    font-family: var(--ui-font);
+    line-height: 1.4;
+  }
   #loot-settings-window select {
     width: 100%;
     box-sizing: border-box;
