@@ -221,6 +221,9 @@ const CSP_ORIGINS = {
     ],
     img: ['https://*.stripe.com', 'https://*.link.com'],
   },
+  // The boss guide's mechanic clips and their posters
+  // (src/ui/boss_journal/mechanic_clip_view.ts).
+  clips: 'https://updates.worldofclaudecraft.com/mechanic-clips/',
   // Google Fonts: the stylesheet origin (style-src) and the font-file origin (font-src).
   fontsStyle: 'https://fonts.googleapis.com',
   fontsFile: 'https://fonts.gstatic.com',
@@ -310,6 +313,7 @@ function buildContentSecurityPolicy({ apiOrigin, scriptHashes = [] } = {}) {
     apiOrigin,
     ...CSP_ORIGINS.img,
     ...CSP_ORIGINS.stripe.img,
+    CSP_ORIGINS.clips,
   ]
     .filter(Boolean)
     .join(' ');
@@ -318,6 +322,7 @@ function buildContentSecurityPolicy({ apiOrigin, scriptHashes = [] } = {}) {
     scriptSrc,
     connectSrc,
     imgSrc,
+    `media-src 'self' ${CSP_ORIGINS.clips}`,
     `style-src 'self' 'unsafe-inline' ${CSP_ORIGINS.fontsStyle}`,
     `font-src 'self' ${CSP_ORIGINS.fontsFile} ${CSP_ORIGINS.reownFonts}`,
     "worker-src 'self' blob:",
