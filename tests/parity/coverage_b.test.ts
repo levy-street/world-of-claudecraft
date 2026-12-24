@@ -257,6 +257,18 @@ describe('coverage: each scenario fires its subsystem', { timeout: 90_000 }, () 
     expect(rec.notes.refusedChoiceCount).toBe(0);
   });
 
+  it('auto_greed_loot: both drops resolve in the loot call, one draw per member each', () => {
+    const scenario = SCENARIOS.find((s) => s.name === 'auto_greed_loot');
+    if (!scenario) throw new Error('no scenario auto_greed_loot');
+    const { rec, trace } = record(scenario);
+    const evs = rec.allEvents as Ev[];
+    expect(evs.some((e) => e.type === 'lootRoll')).toBe(false);
+    expect(evs.filter((e) => e.type === 'lootRollAwarded').length).toBe(2);
+    const draws = (label: string) => trace.frames.find((f) => f.label === label)?.rng.draws;
+    expect(draws('before-loot')).toBe(0);
+    expect(draws('auto-greed-resolved')).toBe(8);
+  });
+
   it('entity_roster: despawn branches drop, delayed drain runs, ghost release + healer resurrect', () => {
     const rec = run('entity_roster');
     const ents = entities(rec);

@@ -4331,7 +4331,18 @@ export const tr_TR: EnTranslations = {
       "groupLoot": "Grup Ganimeti",
       "valueMaster": "Yönetilen Ganimet",
       "leaderOption": "Ganimet Yöneticisi: Lider (Sen)",
-      "masterOption": "Ganimet Yöneticisi: {name}"
+      "masterOption": "Ganimet Yöneticisi: {name}",
+      "autoGreed": "Auto-Greed",
+      "autoGreedOff": "Off",
+      "autoGreedUncommon": "Up to Uncommon",
+      "autoGreedRare": "Up to Rare",
+      "autoGreedEpic": "Up to Epic",
+      "autoGreedLegendary": "Up to Legendary",
+      "autoGreedNote": "Every eligible member rolls Greed on these items automatically. No one can choose Need or Pass.",
+      "autoGreedBelowMaster": "Every eligible member rolls Greed automatically on items below the Master Loot threshold. The Master Looter assigns the rest.",
+      "autoGreedNoEffect": "The Master Looter assigns all of these items, so auto-greed has no effect.",
+      "autoGreedSet": "Auto-greed is on. Quality: {quality}.",
+      "autoGreedCleared": "Auto-greed is off."
     },
     "dungeonDifficulty": {
       "setHeroic": "Zindan Zorluğunu Ayarla: Kahramanca",

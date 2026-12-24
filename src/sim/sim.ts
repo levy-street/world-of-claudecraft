@@ -341,6 +341,7 @@ import {
 import { entityLineOfSightClear } from './line_of_sight_elevation';
 import { cloneGearSet } from './loadout_gear';
 import type { Ante, PickAction } from './lockpick';
+import { setPartyAutoGreed as setPartyAutoGreedImpl } from './loot/auto_greed';
 import { rebindHeldAwardsOnJoin } from './loot/awarded_loot_hold';
 import { retirePartyTradeOnLoad, retirePartyTradeOnSave } from './loot/bop_trade_persistence';
 import { withoutPartyTradeMarker } from './loot/bop_trade_window';
@@ -7353,10 +7354,6 @@ export class Sim {
   //  - rollLoot: ctx.rollLoot (combat/damage.ts handleDeath) + (sim as any) test casts.
   //  - resolveLootRoll: the updateLootRolls tick driver (stays on Sim) calls it.
   //  - activeLootRolls/submitLootRoll: the public IWorld surface (HUD + player action).
-  // The strategy resolvers + copper/need-greed internals had no external caller and
-  // moved fully (no delegate). The corpse-loot helpers (distributeLootCopper/
-  // awardSharedLootItem/lootSlotVisibleTo/pruneCorpseLoot) had their sole Sim caller
-  // (lootCorpse) moved to interaction.ts (W3), which now imports them directly.
   private rollLoot(
     mob: Entity,
     meta: PlayerMeta,
@@ -7403,6 +7400,10 @@ export class Sim {
     pid?: number,
   ): void {
     setPartyLootMasterImpl(this.ctx, enabled, looter, threshold, pid);
+  }
+
+  setPartyAutoGreed(quality: import('./types').AutoGreedQuality | null, pid?: number): void {
+    setPartyAutoGreedImpl(this.ctx, quality, pid);
   }
 
   // -------------------------------------------------------------------------

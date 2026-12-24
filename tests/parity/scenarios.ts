@@ -1818,6 +1818,49 @@ function masterLoot(): Scenario {
   };
 }
 
+// Auto-greed: a 4-member party over a corpse with two uncommon copies, both under
+// the leader's setting, so one lootCorpse call spends one int(1,100) per member per
+// copy and settles both rolls with no prompt.
+function autoGreedLoot(): Scenario {
+  return {
+    name: 'auto_greed_loot',
+    coverage: ['setPartyAutoGreed', 'startNeedGreedRoll auto-greed arm (draw per candidate)'],
+    build: () => new Sim({ seed: 38, playerClass: 'warrior', noPlayer: true }),
+    drive(rec: Recorder) {
+      const sim = rec.sim;
+      const pids = (['warrior', 'mage', 'rogue', 'priest'] as const).map((cls, i) =>
+        sim.addPlayer(cls, ['Aaa', 'Bbb', 'Ccc', 'Ddd'][i]),
+      );
+      const [a, ...rest] = pids;
+      for (const pid of rest) {
+        sim.partyInvite(pid, a);
+        sim.partyAccept(pid);
+      }
+      pids.forEach((pid, i) => {
+        teleport(sim, requireEntity(sim, pid, 'parity scenario entity'), 20 + i, 20);
+      });
+      sim.setPartyAutoGreed('rare', a);
+      const mob = createMob(sim.nextId++, MOBS.forest_wolf, 2, {
+        x: 20,
+        y: terrainHeight(20, 22, sim.cfg.seed),
+        z: 22,
+      }) as AnyEntity;
+      mob.dead = true;
+      mob.corpseTimer = FRESH_CORPSE_TIMER;
+      mob.lootable = true;
+      mob.tappedById = a;
+      mob.lootRecipientIds = [...pids];
+      mob.loot = { copper: 0, items: [{ itemId: 'greyjaw_hide_boots', count: 2 }] };
+      sim.addEntity(mob);
+      rec.track(mob.id);
+      rec.snapshot('before-loot');
+      sim.lootCorpse(mob.id, a);
+      rec.snapshot('auto-greed-resolved');
+      rec.tick(2);
+    },
+  };
+}
+
 // Entity roster (E1): the spawn/despawn/decay plumbing, the delayed-event drain,
 // and the outdoor player release-spirit path. Spawns mobs via addEntity, expires
 // them through BOTH despawn branches (despawnTimer + the idle-despawn timer on a
@@ -8125,4 +8168,5 @@ export const SCENARIOS: Scenario[] = [
   bopPartyTradeEligibility(),
   // Appended on the same tiling rule: it lands in the final shard.
   mobCastSightRoute(),
+  autoGreedLoot(),
 ];

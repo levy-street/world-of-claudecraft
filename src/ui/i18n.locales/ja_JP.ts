@@ -3618,6 +3618,20 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.lootSettings.valueMaster': 'マスタールート',
   'hudChrome.lootSettings.leaderOption': '分配担当：パーティリーダー（あなた）',
   'hudChrome.lootSettings.masterOption': '分配担当：{name}',
+  'hudChrome.lootSettings.autoGreed': '自動強欲',
+  'hudChrome.lootSettings.autoGreedOff': 'オフ',
+  'hudChrome.lootSettings.autoGreedUncommon': 'アンコモンまで',
+  'hudChrome.lootSettings.autoGreedRare': 'レアまで',
+  'hudChrome.lootSettings.autoGreedEpic': 'エピックまで',
+  'hudChrome.lootSettings.autoGreedLegendary': 'レジェンダリーまで',
+  'hudChrome.lootSettings.autoGreedNote':
+    '対象メンバー全員がこれらのアイテムに自動で強欲ロールします。必要やパスは選べません。',
+  'hudChrome.lootSettings.autoGreedBelowMaster':
+    'マスタールートの品質しきい値未満のアイテムは、対象メンバー全員が自動で強欲ロールします。残りは分配担当が割り当てます。',
+  'hudChrome.lootSettings.autoGreedNoEffect':
+    'これらのアイテムはすべて分配担当が割り当てるため、自動強欲は効果がありません。',
+  'hudChrome.lootSettings.autoGreedSet': '自動強欲がオンになっています。品質：{quality}。',
+  'hudChrome.lootSettings.autoGreedCleared': '自動強欲がオフになりました。',
   'hudChrome.corpseHarvest.title': '採取',
   'hudChrome.corpseHarvest.harvestButton': '採取',
   'hudChrome.corpseHarvest.alreadyHarvested': 'この死体はすでに採取されています。',

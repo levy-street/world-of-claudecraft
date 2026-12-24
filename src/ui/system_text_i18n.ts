@@ -64,6 +64,7 @@ export function localizeSystemText(text: string): string {
     'Trade cancelled.': 'hud.logs.tradeCancelled',
     'Trade window closed.': 'hudChrome.trade.windowClosed',
     'Loot method set to Group Loot.': 'hudChrome.masterLoot.methodGroup',
+    'Auto-greed is off.': 'hudChrome.lootSettings.autoGreedCleared',
     'Loot Settings: Group Loot.': 'hudChrome.masterLoot.summaryGroup',
     'Message of the day updated.': 'hudChrome.realmMotd.updated',
     'Message of the day cleared.': 'hudChrome.realmMotd.cleared',
@@ -133,6 +134,13 @@ export function localizeSystemText(text: string): string {
       name: match[1],
       threshold: t(
         `hudChrome.masterLoot.threshold${match[2][0].toUpperCase()}${match[2].slice(1)}` as TranslationKey,
+      ),
+    });
+  match = /^Auto-greed is on\. Quality: up to (uncommon|rare|epic|legendary)\.$/.exec(text);
+  if (match)
+    return t('hudChrome.lootSettings.autoGreedSet', {
+      quality: t(
+        `hudChrome.lootSettings.autoGreed${match[1][0].toUpperCase()}${match[1].slice(1)}` as TranslationKey,
       ),
     });
   match = /^You have invited (.+) to your party\.$/.exec(text);

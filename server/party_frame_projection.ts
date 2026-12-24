@@ -3,6 +3,7 @@ import {
   partyFrameAurasForViewer,
   preparePartyFrameAuras,
 } from '../src/sim/party_frame_info';
+import type { Party } from '../src/sim/sim';
 import type { Aura } from '../src/sim/types';
 import type { PartyInfo, PartyMemberInfo } from '../src/world_api';
 
@@ -11,7 +12,20 @@ export interface PartyFrameProjectionParty {
   leader: number;
   raid: boolean;
   master: PartyInfo['master'];
+  autoGreed: PartyInfo['autoGreed'];
   members: readonly number[];
+}
+
+/** The party half of a projection, read off the live sim party. */
+export function partyFrameProjectionParty(party: Party): PartyFrameProjectionParty {
+  return {
+    id: party.id,
+    leader: party.leader,
+    raid: party.raid,
+    master: party.lootStrategies.master,
+    autoGreed: party.lootStrategies.autoGreed,
+    members: party.members,
+  };
 }
 
 export interface PartyFrameMemberProjection {
@@ -30,6 +44,7 @@ interface CachedPartyFrameProjection {
   leader: number;
   raid: boolean;
   master: PartyInfo['master'];
+  autoGreed: PartyInfo['autoGreed'];
   members: CachedPartyFrameMember[];
 }
 
@@ -59,6 +74,7 @@ export class PartyFrameProjectionCache {
       leader: projection.leader,
       raid: projection.raid,
       master: { ...projection.master },
+      autoGreed: projection.autoGreed,
       members: projection.members.map(({ member, auras }) => ({
         ...member,
         // Prepared summaries are immutable for the lifetime of this broadcast.
@@ -85,6 +101,7 @@ export class PartyFrameProjectionCache {
       leader: party.leader,
       raid: party.raid,
       master: { ...party.master },
+      autoGreed: party.autoGreed,
       members,
     };
   }

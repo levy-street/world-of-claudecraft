@@ -185,6 +185,7 @@ export function collectPartyInfo(ctx: SimContext): PartyInfo | null {
     leader: party.leader,
     raid: party.raid,
     master: { ...party.lootStrategies.master },
+    autoGreed: party.lootStrategies.autoGreed,
     members: party.members.flatMap((mPid) => {
       const meta = ctx.players.get(mPid);
       const e = ctx.entities.get(mPid);

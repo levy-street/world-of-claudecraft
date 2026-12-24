@@ -510,7 +510,7 @@ import { GuildBoardWindow } from './hud/guild_board';
 import { GuildHallWindow } from './hud/guild_hall';
 import { buildHillBarView, HillBar } from './hud/hill';
 import { LootRollController } from './hud/loot/loot_roll_controller';
-import { lootSettingsView } from './hud/loot/loot_settings_view';
+import { lootSettingsSignature, lootSettingsView } from './hud/loot/loot_settings_view';
 import { renderLootSettingsWindow } from './hud/loot/loot_settings_window';
 import { LootWindowController } from './hud/loot/loot_window_controller';
 import { LootExplorerWindow } from './hud/loot_explorer/loot_explorer_window';
@@ -16733,10 +16733,11 @@ export class Hud {
     // (loot settings + leadership + membership, NO hp/res) so it is not rebuilt every
     // combat tick. The leader's controls and a member's read-only view both track it.
     if (this.lootSettingsOpen) {
-      const sig = `${info.master.enabled ? 1 : 0}/${info.master.looter}/${info.master.threshold}/${info.leader}:${info.members.map((m) => `${m.pid}:${m.name}`).join(',')}`;
+      const sig = lootSettingsSignature(info);
       if (sig !== this.lastLootSettingsSig) {
         this.lastLootSettingsSig = sig;
         this.paintLootSettings(info);
+        this.positionLootSettingsPanel(); // the notes change its height
       }
     }
     // Auto-open the Loot Settings panel the moment the local player BECOMES the party
@@ -17109,6 +17110,7 @@ export class Hud {
       {
         onChange: (enabled, looter, threshold) =>
           this.sim.setPartyLootMaster(enabled, looter, threshold),
+        onAutoGreed: (quality) => this.sim.setPartyAutoGreed(quality),
         onClose: () => this.closeLootSettings(),
       },
     );

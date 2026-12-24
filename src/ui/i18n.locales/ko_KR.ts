@@ -3594,6 +3594,20 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.lootSettings.valueMaster': '분배 담당',
   'hudChrome.lootSettings.leaderOption': '분배 담당자: 파티장(나)',
   'hudChrome.lootSettings.masterOption': '분배 담당자: {name}',
+  'hudChrome.lootSettings.autoGreed': '자동 탐욕',
+  'hudChrome.lootSettings.autoGreedOff': '꺼짐',
+  'hudChrome.lootSettings.autoGreedUncommon': '고급까지',
+  'hudChrome.lootSettings.autoGreedRare': '희귀까지',
+  'hudChrome.lootSettings.autoGreedEpic': '영웅까지',
+  'hudChrome.lootSettings.autoGreedLegendary': '전설까지',
+  'hudChrome.lootSettings.autoGreedNote':
+    '대상 파티원 모두가 이 아이템에 자동으로 탐욕 주사위를 굴립니다. 아무도 필요나 포기를 선택할 수 없습니다.',
+  'hudChrome.lootSettings.autoGreedBelowMaster':
+    '분배 담당 품질 기준보다 낮은 아이템에는 대상 파티원 모두가 자동으로 탐욕 주사위를 굴립니다. 나머지는 분배 담당자가 분배합니다.',
+  'hudChrome.lootSettings.autoGreedNoEffect':
+    '이 아이템은 모두 분배 담당자가 분배하므로 자동 탐욕은 효과가 없습니다.',
+  'hudChrome.lootSettings.autoGreedSet': '자동 탐욕이 켜져 있습니다. 품질: {quality}.',
+  'hudChrome.lootSettings.autoGreedCleared': '자동 탐욕이 꺼졌습니다.',
   'hudChrome.corpseHarvest.title': '채집',
   'hudChrome.corpseHarvest.harvestButton': '채집',
   'hudChrome.corpseHarvest.alreadyHarvested': '이 시체는 이미 채집되었습니다.',
