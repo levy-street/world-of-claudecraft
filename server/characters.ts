@@ -56,6 +56,7 @@ import { activeRaidLockouts } from '../src/sim/raid_lockout_state';
 import { savedZoneId } from '../src/sim/saved_pos_exit';
 import type { CharacterState } from '../src/sim/sim';
 import type { PlayerClass } from '../src/sim/types';
+import { weeklyVaultReady } from '../src/sim/weekly_reward_ready';
 // The shared, host-agnostic bounds check for an untrusted look (the
 // action_bar.ts pattern). The renderer owns what the values MEAN; the server
 // only guarantees the stored document is small and well shaped.
@@ -472,6 +473,9 @@ export function buildCharacterList(
       // epoch ms), filtered against the host clock the same way addPlayer
       // loads them, so character select can list them without a login.
       raidLockouts: activeRaidLockouts(c.state?.raidLockouts, nowMs),
+      // Whether a Weekly Vault reward is waiting to be collected. One bit only:
+      // the ledger (and any unrevealed roll in it) stays on the server.
+      weeklyVaultReady: weeklyVaultReady(c.state, c.class, c.level, nowMs),
     })),
   };
 }

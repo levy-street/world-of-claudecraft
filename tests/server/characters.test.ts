@@ -58,7 +58,10 @@ import {
 } from '../../server/ratelimit';
 import { DEEDS_RECENT_CAP } from '../../src/sim/deeds';
 import type { CharacterState } from '../../src/sim/sim';
+import { emptyWeeklyRewards, weeklyLootPool } from '../../src/sim/weekly_rewards';
 import { type FakeRes, fakeCtx } from './helpers';
+
+const HIDDEN_ROLL = weeklyLootPool('world', 'warrior')[0];
 
 // The realm this test process serves (REALM_NAME unset -> the default). The list
 // handlers stamp it onto every body, so it is the expected `realm` field.
@@ -393,6 +396,12 @@ describe('character list handlers', () => {
         // One live raid lockout and one that lapsed: the list ships only the
         // live one (the sim's own load filter), keys sorted.
         raidLockouts: { nythraxis_boss_arena: FAR_FUTURE_MS, 'worldboss:thunzharr_waking_peak': 1 },
+        // A finished week with a hidden interrupted roll: the list ships one bit,
+        // never the ledger or the item.
+        weeklyRewards: {
+          ...emptyWeeklyRewards(FAR_FUTURE_MS),
+          vaults: [{ resetAtMs: 1000, choices: [{ pool: 'world', itemId: HIDDEN_ROLL }] }],
+        },
       }),
       force_rename: false,
       last_played: new Date('2026-01-02T03:04:05.000Z'),
@@ -453,6 +462,7 @@ describe('character list handlers', () => {
           appearanceRerollAvailable: true,
           zoneId: 'eastbrook_vale',
           raidLockouts: { nythraxis_boss_arena: FAR_FUTURE_MS },
+          weeklyVaultReady: true,
         },
         {
           id: 2,
@@ -479,6 +489,7 @@ describe('character list handlers', () => {
           appearanceRerollAvailable: true,
           zoneId: 'eastbrook_vale', // state null -> no position -> the world start's zone
           raidLockouts: {}, // state null -> no lockouts
+          weeklyVaultReady: false,
         },
       ],
     };
@@ -493,6 +504,7 @@ describe('character list handlers', () => {
     expect(me.status).toBe(200);
     expect(full.status).toBe(200);
     expect(me.body).toEqual(expected);
+    expect(JSON.stringify(me.body)).not.toContain(HIDDEN_ROLL);
     // Byte-identical: the two arms share buildCharacterList, so the serialized JSON matches.
     expect(JSON.stringify(me.body)).toBe(JSON.stringify(full.body));
   });
@@ -601,6 +613,26 @@ describe('buildCharacterList raidLockouts', () => {
       'nythraxis_boss_arena',
       'nythraxis_boss_arena:heroic',
     ]);
+  });
+});
+
+describe('buildCharacterList weeklyVaultReady', () => {
+  it('judges each saved week against the injected clock without touching the save', () => {
+    const reset = 1_800_000_000_000;
+    const row = charRow({
+      level: 20,
+      state: st({ weeklyRewards: { ...emptyWeeklyRewards(reset), world: 2 } }),
+    });
+    const before = JSON.stringify(row.state);
+    const ready = (now: number) =>
+      (
+        buildCharacterList([row], () => false, {}, now) as {
+          characters: { weeklyVaultReady: boolean }[];
+        }
+      ).characters[0].weeklyVaultReady;
+    expect(ready(reset - 1)).toBe(false);
+    expect(ready(reset)).toBe(true);
+    expect(JSON.stringify(row.state)).toBe(before);
   });
 });
 

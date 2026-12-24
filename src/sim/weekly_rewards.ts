@@ -298,9 +298,27 @@ export function advanceWeeklyRewards(
 export function stateFor(ctx: SimContext, meta: PlayerMeta): WeeklyRewardState {
   meta.weeklyRewards ??= emptyWeeklyRewards();
   const state = meta.weeklyRewards;
-  if (state.lootSpec && !weeklyLootSpecForClass(meta.cls, state.lootSpec)) delete state.lootSpec;
+  settleWeeklyRewards(
+    state,
+    meta.cls,
+    meta.deedStats.dungeonClears,
+    ctx.lockoutNowMs(),
+    ctx.weeklyRaidResetMs,
+  );
+  return state;
+}
+/** Bring a loaded ledger up to `nowMs`: older-save upgrades, then the week rollover. Shared by
+ *  the live world and the character list, which reads saves without booting a Sim. */
+export function settleWeeklyRewards(
+  state: WeeklyRewardState,
+  cls: PlayerClass,
+  dungeonClears: Readonly<Record<string, number>>,
+  nowMs: number,
+  nextReset: (now: number) => number,
+): void {
+  if (state.lootSpec && !weeklyLootSpecForClass(cls, state.lootSpec)) delete state.lootSpec;
   if (!state.bossUnlocks) {
-    state.bossUnlocks = historicalWeeklyBossUnlocks(meta);
+    state.bossUnlocks = historicalWeeklyBossUnlocks(dungeonClears);
     for (const [index, bossId] of WEEKLY_RAID_BOSSES.entries()) {
       const tier = state.raidUnlocks[index];
       if (tier) state.bossUnlocks[bossId] = Math.max(state.bossUnlocks[bossId] ?? 0, tier);
@@ -313,7 +331,7 @@ export function stateFor(ctx: SimContext, meta: PlayerMeta): WeeklyRewardState {
     const choices: WeeklyChoice[] = [];
     for (const [i, count] of state.legacyPending.entries()) {
       const pool = WEEKLY_POOL_IDS[i];
-      if (!weeklyLootPool(pool, meta.cls).length) continue;
+      if (!weeklyLootPool(pool, cls).length) continue;
       const rowCount = choices.filter((c) => c.pool.split('_')[0] === pool.split('_')[0]).length;
       for (let n = 0; n < Math.min(count, 3 - rowCount); n++) choices.push({ pool });
     }
@@ -321,16 +339,15 @@ export function stateFor(ctx: SimContext, meta: PlayerMeta): WeeklyRewardState {
       state.vaults.push({ resetAtMs: Math.max(1, state.resetAtMs - WEEK_MS), choices });
     delete state.legacyPending;
   }
-  advanceWeeklyRewards(state, ctx.lockoutNowMs(), ctx.weeklyRaidResetMs, (pool) =>
+  advanceWeeklyRewards(state, nowMs, nextReset, (pool) =>
     needsWeeklyBossTable(pool)
       ? weeklyAvailableBossTables(
           { resetAtMs: state.resetAtMs, choices: [], bossUnlocks: state.weeklyBossUnlocks },
           { pool },
-          meta.cls,
+          cls,
         ).length > 0
-      : weeklyLootPool(pool, meta.cls, state.raidUnlocks).length > 0,
+      : weeklyLootPool(pool, cls, state.raidUnlocks).length > 0,
   );
-  return state;
 }
 export function nearWeeklyKeeper(ctx: SimContext, player: Entity): boolean {
   if (player.dead) return false;

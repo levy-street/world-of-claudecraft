@@ -98,6 +98,15 @@ The effect policy follows the base item for Heroic variants. Normal and Heroic
 boss tables, the general pools, previews and new authoritative rolls all share
 `weeklyRewardFitsClass`.
 
+### Character select
+
+A character whose oldest completed week can be opened or claimed shows a chest line on its
+character select row. The server decides this from the save with `weeklyVaultReady`
+(`src/sim/weekly_reward_ready.ts`) and sends one bit. It settles a copy of the ledger with the
+same `settleWeeklyRewards` the live world uses, so a week that ended offline counts, and
+progress in the running week does not. Like the lockouts beside it, the line reads the last
+save, so a character that is in the world right now can lag until it next saves. Pinned by `tests/weekly_reward_ready.test.ts`.
+
 ### Choosing loot tables
 
 Each unopened dungeon or raid vault starts with "Select which table to roll off" and requires

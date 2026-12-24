@@ -2661,6 +2661,22 @@
     margin-top: 2px;
     line-height: 1.3;
   }
+  /* A Weekly Vault reward is waiting: the vault chest beside its label. */
+  .char-row .char-vault-hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-accent);
+    font-size: 11px;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .char-row .char-vault-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
   /* Raid lockouts the character still carries: a native <details> disclosure
      (the news panel's pattern) whose summary is the label plus the locked
      count behind a rotating triangle, and whose body lists one line per

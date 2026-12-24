@@ -35,6 +35,7 @@ function mountRow(): { row: HTMLLIElement; summary: HTMLElement; details: HTMLDe
     {
       online: false,
       zoneId: 'mirefen_marsh',
+      weeklyVaultReady: true,
       raidLockouts: {
         nythraxis_boss_arena: NOW + 2 * HOUR,
         'worldboss:thunzharr_waking_peak': NOW + HOUR,
@@ -107,5 +108,32 @@ describe('character-select lockout disclosure (real browser)', () => {
     } finally {
       document.removeEventListener('click', onDocClick);
     }
+  });
+});
+
+describe('character-select Weekly Vault line (real browser)', () => {
+  it.each([
+    ['desktop', 1280, 800, ''],
+    ['landscape phone', 844, 390, 'mobile-touch'],
+  ] as const)('shows a loaded chest and its full label on %s', async (_name, w, h, bodyClass) => {
+    await page.viewport(w, h);
+    document.body.className = bodyClass;
+    const { row } = mountRow();
+    const line = row.querySelector('.char-vault-hint') as HTMLElement;
+    const icon = line.querySelector('img') as HTMLImageElement;
+    await icon.decode();
+    expect(icon.getBoundingClientRect().width).toBeCloseTo(24, 0);
+    expect(line.textContent).toBe('Your weekly rewards are ready');
+    expect(line.scrollWidth).toBeLessThanOrEqual(line.clientWidth);
+    const column = (row.querySelector('.char-id') as HTMLElement).getBoundingClientRect();
+    expect(line.getBoundingClientRect().right).toBeLessThanOrEqual(column.right + EPSILON);
+  });
+
+  it('is part of the row: clicking it selects the character', () => {
+    const { row } = mountRow();
+    let selected = 0;
+    wireCharselectRow(row, { select: () => selected++, enter: () => {} });
+    (row.querySelector('.char-vault-icon') as HTMLElement).click();
+    expect(selected).toBe(1);
   });
 });

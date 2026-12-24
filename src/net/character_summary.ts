@@ -51,4 +51,7 @@ export interface CharacterSummary {
    *  snapshot `lockouts` shape). Absent on an older server. Character select
    *  lists them under the zone line with a countdown. */
   raidLockouts?: Record<string, number>;
+  /** A completed week's Weekly Vault reward is waiting to be collected (decided
+   *  by the server from the save and its clock). Absent on an older server. */
+  weeklyVaultReady?: boolean;
 }
