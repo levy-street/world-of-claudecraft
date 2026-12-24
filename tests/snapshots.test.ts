@@ -5869,6 +5869,7 @@ const ALL_DELTA_KEYS = [
   'ggoal',
   'gprof',
   'guildBank',
+  'gvault',
   'hbl',
   'hill',
   'hirat',
@@ -6029,6 +6030,7 @@ const TERSE_TO_IWORLD: Record<string, string> = {
   ggoal: 'gatheringGoal',
   gprof: 'gatheringProficiency',
   guildBank: 'guildBankInfo',
+  gvault: 'guildVaultInfo',
   hill: 'hillInfo',
   hirat: 'hitRating',
   hmarks: 'heroicMarks',
@@ -6221,6 +6223,8 @@ function dirtyEveryDeltaField(): {
     treasury: 12345,
     inventory: [{ itemId: 'wolf_fang', count: 4 }],
     purchasedSlots: 30, // opened (24) + one expansion: a valid ladder position
+    vaultRungs: 1,
+    vault: [{ itemId: 'copper_ore', count: 9 }],
   });
 
   // Direct PlayerMeta fields.
@@ -6885,6 +6889,13 @@ describe('full self-state snapshot delta fixture', () => {
     // by-reference adoption, the gate-flip explicit null) live in
     // tests/vault_wire.test.ts.
     expect(client.craftVaultStock).toBeNull();
+    // gvault -> guildVaultInfo: the shared material vault string
+    expect(client.guildVaultInfo).toEqual({
+      rungs: 1,
+      capacityPerMaterial: 100,
+      nextRungPrice: 250000, // rung-2 literal
+      rows: [{ itemId: 'copper_ore', count: 9, materialSources: [{ count: 9, source: {} }] }],
+    });
     expect(client.guildBankInfo).not.toBeNull(); // guildBank -> guildBankInfo
     // guild bank mirror: the membership-gated boundary clone survives the wire
     // whole, canEdit included (the client renders read-only panes from it)
@@ -6895,8 +6906,23 @@ describe('full self-state snapshot delta fixture', () => {
       slots: [{ itemId: 'wolf_fang', count: 4, materialSources: [{ count: 4, source: {} }] }],
       capacity: 30,
       purchasedSlots: 30,
-      nextExpansionPrice: 50000, // rung-2 literal
+      nextExpansionPrice: 1250, // rung-2 literal
       canEdit: true,
+      rights: [
+        'bankDepositGold',
+        'bankWithdrawGold',
+        'bankDepositItems',
+        'bankWithdrawItems',
+        'bankDepositMaterials',
+        'bankWithdrawMaterials',
+      ],
+      generalCapacity: 30,
+      materialsCapacity: 0,
+      generalUsed: 1,
+      materialsUsed: 0,
+      socketsUnlocked: 0,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: 937500, // first socket literal
     });
     expect(client.activeLootRolls().map((r) => r.rollId)).toEqual([1]); // lroll -> lootRollPrompts
     // mloot -> masterLootPrompts, via the activeMasterLootRolls() accessor. Roll 2
@@ -7575,7 +7601,7 @@ describe('gather node cooldown wire round trip (ncd)', () => {
 });
 
 describe('delta-key contract pins (anti-drift)', () => {
-  it('ALL_DELTA_KEYS contains exactly 136 unique keys in sorted order', () => {
+  it('ALL_DELTA_KEYS contains exactly 137 unique keys in sorted order', () => {
     // 109 plus the release batch's pending Town Focus and Spell Crit core keys (113),
     // plus the courier's three keys and the Shardpike trial's lance, lrest and lguide (119).
     // +2: the courier's courierTravelTicks and courierLegTicks (PR 4281), for 124.
@@ -7644,8 +7670,8 @@ describe('delta-key contract pins (anti-drift)', () => {
     // +1: Lantern Hall's weekly contract board gcon (server/quest_snapshot_wire.ts), for 125.
     // Courier vault and other-character stores add one owner delta key.
     // +1: the portrait menu's unapplied claim tier udiff (server/self_scalar_wire.ts).
-    expect(ALL_DELTA_KEYS).toHaveLength(136);
-    expect(new Set(ALL_DELTA_KEYS).size).toBe(136);
+    expect(ALL_DELTA_KEYS).toHaveLength(137);
+    expect(new Set(ALL_DELTA_KEYS).size).toBe(137);
     expect([...ALL_DELTA_KEYS]).toEqual([...ALL_DELTA_KEYS].sort());
   });
 
@@ -7747,7 +7773,7 @@ describe('delta-key contract pins (anti-drift)', () => {
     // whose key is not a delta key at all, and the obvious repair for the red
     // that would cause is to add it to ALL_DELTA_KEYS, permanently weakening the
     // registry this pin exists to police.
-    const DELTA_CALL = /(?<![.\w$])(?:maybe(?:Raw|Serialized)?|emit)\(\s*['"](\w+)['"]/g;
+    const DELTA_CALL = /(?<![.\w$])(?:maybe(?:Raw|Serialized)?|emit(?:Raw)?)\(\s*['"](\w+)['"]/g;
     const re = new RegExp(DELTA_CALL.source, 'g');
     const scraped = new Set<string>();
     for (let m = re.exec(src); m !== null; m = re.exec(src)) scraped.add(m[1]);
@@ -7767,6 +7793,8 @@ describe('delta-key contract pins (anti-drift)', () => {
     expect(scraped.has('bpsl')).toBe(true);
     expect(scraped.has('vault')).toBe(true);
     expect(scraped.has('cvault')).toBe(true);
+    // emitRaw is maybeRaw under the name the bank emitter receives it.
+    expect(scraped.has('gvault')).toBe(true);
     expect(scraped.has('courier')).toBe(true);
     expect(scraped.has('courierData')).toBe(true);
     expect(scraped.has('courierTravelTicks')).toBe(true);
@@ -7826,7 +7854,7 @@ describe('delta-key contract pins (anti-drift)', () => {
     // Lantern Hall's contract board gcon (quest_snapshot_wire.ts) makes 125.
     // Courier vault and other-character stores add one owner delta key.
     // The unapplied claim tier udiff (self_scalar_wire.ts) adds one more.
-    expect(scraped.size).toBe(136);
+    expect(scraped.size).toBe(137);
     expect([...scraped].sort()).toEqual([...ALL_DELTA_KEYS].sort());
   });
 

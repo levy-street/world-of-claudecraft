@@ -63,6 +63,29 @@ describe('GuildBankPanel', () => {
     grantPermissions();
   });
 
+  it('lists the material vault, and flags the row that blocks disband', async () => {
+    bankResponse = {
+      ...BANK,
+      slots: [],
+      vault: {
+        rungs: 2,
+        capacityPerMaterial: 200,
+        rows: [
+          { itemId: 'copper_ore', count: 150, dormant: false },
+          { itemId: 'spider_leg', count: 4, dormant: true },
+        ],
+      },
+    };
+    render(GuildBankPanel, { guildId: 12 });
+
+    const row = (await screen.findByText('copper_ore')).closest('tr') as HTMLElement;
+    expect(within(row).getByText('150')).toBeInTheDocument();
+    expect(within(row).getByText(t('guilds.bankStatusNormal'))).toBeInTheDocument();
+    const stuck = screen.getByText('spider_leg').closest('tr') as HTMLElement;
+    expect(within(stuck).getByText(t('guilds.bankStatusStuck'))).toBeInTheDocument();
+    expect(screen.getByText(t('guilds.bankVaultNote', { cap: '200' }))).toBeInTheDocument();
+  });
+
   it('shows the treasury, the slot budget, and every slot with its index', async () => {
     render(GuildBankPanel, { guildId: 12 });
 

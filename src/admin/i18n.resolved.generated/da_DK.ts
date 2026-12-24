@@ -596,6 +596,8 @@ export const da_DK: AdminTranslations = {
   "guilds.bankStatusStuck": "Fastlåst",
   "guilds.bankStatusNormal": "Kan tages ud",
   "guilds.bankRefresh": "Opdater bank",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Fjern genstand",
   "guilds.bankPurgeTitle": "Fjern en fastlåst genstand fra laugsbanken",
   "guilds.bankPurgeClose": "Luk dialogen for fjernelse af genstand",

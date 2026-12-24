@@ -92,9 +92,19 @@ import {
   type GuildBankOpDelta,
   type GuildBankState,
 } from '../src/sim/guild_bank';
+import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
 import { captureMaterialStackSelection } from '../src/sim/material_stack_selection';
 import { type CharacterState, Sim } from '../src/sim/sim';
 import type { Entity } from '../src/sim/types';
+
+// A book's socket defaults (nothing unlocked, nothing socketed): the live
+// book carries them, the persisted shape omits them.
+const NO_SOCKETS = {
+  unlockedSockets: 0,
+  socketBags: [null, null, null, null],
+  vault: [],
+  vaultRungs: 0,
+};
 
 const GUILD_ID = 913;
 const BANKERS = ['bursar_fernando', 'bursar_petra_vell', 'bursar_aldous_crane'];
@@ -326,10 +336,16 @@ describe('loadGuildBanksIntoSim (the boot load, against a REAL Sim)', () => {
     // The boot load sanitizes (normalizeLoadedMaterialSlot), so the unsigned
     // legacy wolf_fang stack picks up its exact provenance on the way in.
     expect(sim.guildBanks.get(7)).toEqual({
+      ...NO_SOCKETS,
       ...book,
       inventory: [{ itemId: 'wolf_fang', count: 2, materialSources: [{ count: 2, source: {} }] }],
     });
-    expect(sim.guildBanks.get(8)).toEqual({ treasury: 0, inventory: [], purchasedSlots: 0 });
+    expect(sim.guildBanks.get(8)).toEqual({
+      ...NO_SOCKETS,
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 0,
+    });
   });
 
   it('SKIPS an oversized row entirely: no book, ops stay inert, nothing to overwrite it', () => {
@@ -377,10 +393,15 @@ describe('loadGuildBanksIntoSim (the boot load, against a REAL Sim)', () => {
       { guildId: 7, data: 'not an object', oversized: false },
       { guildId: 8, data: [1, 2, 3], oversized: false },
       { guildId: 9, data: { treasury: 5, inventory: 'nope', purchasedSlots: 0 }, oversized: false },
+      {
+        guildId: 11,
+        data: { treasury: 5, inventory: [], purchasedSlots: 24, vault: 'nope' },
+        oversized: false,
+      },
       // A well-shaped book still loads (per-slot salvage stays sanitize's job).
       { guildId: 10, data: { treasury: 5, inventory: [], purchasedSlots: 0 }, oversized: false },
     ]);
-    expect(result.malformed).toEqual([7, 8, 9]);
+    expect(result.malformed).toEqual([7, 8, 9, 11]);
     expect(result.loaded).toEqual([10]);
     expect(sim.guildBanks.has(7)).toBe(false);
     expect(sim.guildBanks.has(8)).toBe(false);
@@ -403,6 +424,7 @@ describe('GameServer.loadGuildBanks (boot retry)', () => {
 
     expect(dbMock.loadGuildBankRow).toHaveBeenCalledWith(GUILD_ID);
     expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({
+      ...NO_SOCKETS,
       treasury: 321,
       inventory: [],
       purchasedSlots: 24,
@@ -486,7 +508,7 @@ describe('the round trip (serialize -> reload on a fresh Sim)', () => {
     // Restart shape: a fresh sim boot-loads the serialized row.
     const sim2 = new Sim({ seed: 99, playerClass: 'mage', autoEquip: false });
     loadGuildBanksIntoSim(sim2, [{ guildId: GUILD_ID, data: serialized, oversized: false }]);
-    expect(sim2.guildBanks.get(GUILD_ID)).toEqual(serialized);
+    expect(sim2.guildBanks.get(GUILD_ID)).toEqual({ ...NO_SOCKETS, ...serialized });
     expect(sim2.serializeGuildBank(GUILD_ID)).toEqual(serialized);
   });
 });
@@ -522,6 +544,7 @@ describe('the dispatch observer: ledger rows + the dirty mark', () => {
     // The sim resolved rung 0: purse-paid, 24 slots granted, treasury as-was.
     expect(meta.copper).toBe(10_000);
     expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({
+      ...NO_SOCKETS,
       treasury: 5_000,
       inventory: [],
       purchasedSlots: 24,
@@ -560,7 +583,7 @@ describe('the dispatch observer: ledger rows + the dirty mark', () => {
     dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
     const ops = queuedLedgerRows(session).slice(-2);
     expect(ops.map((o) => o.op)).toEqual(['deposit_gold', 'buy_slots']);
-    expect(ops[1].copperDelta).toBe(-25_000); // rung 1, treasury-paid
+    expect(ops[1].copperDelta).toBe(-625); // rung 1, treasury-paid
   });
 
   it('a tampered below-base count still records open_bank (the rung derivation matches the sim)', () => {
@@ -723,6 +746,7 @@ describe('the escrow save arm (GameServer.saveCharacter)', () => {
     await priv(server).saveCharacter(session);
     // Live state returned to durable truth; the doomed session's mark cleared.
     expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({
+      ...NO_SOCKETS,
       treasury: 100_000,
       inventory: [],
       purchasedSlots: 24,
@@ -1187,7 +1211,18 @@ describe('collectGuildBankDeltas (the null-serialize skip, unit)', () => {
 
   it("skips guilds whose live book is absent and carries the session's OWN deltas", () => {
     const books = new Map<number, GuildBankState>([
-      [7, { treasury: 5, inventory: [], purchasedSlots: 0 }],
+      [
+        7,
+        {
+          treasury: 5,
+          inventory: [],
+          purchasedSlots: 0,
+          unlockedSockets: 0,
+          socketBags: [null, null, null, null],
+          vault: [],
+          vaultRungs: 0,
+        },
+      ],
     ]);
     const logs = new Map<number, GuildBankOpDelta[]>([
       [7, [delta(5)]],
@@ -1566,6 +1601,7 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     expect(dbMock.saveCharacterAndGuildBankState).not.toHaveBeenCalled();
     expect(queuedLedgerRows(session).filter((row) => row.op === 'create_fee')).toEqual([]);
     expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({
+      ...NO_SOCKETS,
       treasury: 0,
       inventory: [],
       purchasedSlots: 0,
@@ -2019,7 +2055,9 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     expect(server.sim.guildBanks.has(GUILD_ID)).toBe(true);
     expect(membershipSpy).toHaveBeenCalledWith(session.pid, {
       guildId: GUILD_ID,
+      guildName: 'Iron Vanguard',
       rank: 'leader',
+      bankRights: [...GUILD_BANK_RIGHTS],
     });
     const events = sent.flatMap((m) => ((m as { list?: unknown[] }).list ?? []) as never[]);
     expect(events).toContainEqual({
@@ -2061,7 +2099,9 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     expect(server.sim.guildBanks.has(GUILD_ID)).toBe(true);
     expect(membershipSpy).toHaveBeenCalledWith(session.pid, {
       guildId: GUILD_ID,
+      guildName: 'Iron Vanguard',
       rank: 'leader',
+      bankRights: [...GUILD_BANK_RIGHTS],
     });
     expect(kickSpy).toHaveBeenCalled();
     const events = sent.flatMap((message) => {
@@ -2484,7 +2524,7 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     dbMock.saveCharacterAndMarketState.mockResolvedValue(true);
     // Live state returned to durable truth: the unflushable withdrawal is
     // gone from the live book (its character half never persisted either).
-    expect(server.sim.guildBanks.get(GUILD_ID)).toEqual(durable);
+    expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({ ...NO_SOCKETS, ...durable });
     expect(session.dirtyGuildBanks.size).toBe(0);
   }, 30_000);
 });
@@ -3468,7 +3508,15 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
     // persist. Refuse instead. An UNRELATED online player is not a carrier.
     const server = new GameServer();
     joinServer(server, 1, 'Stranger'); // no guild membership stamped
-    seatBook(server, { treasury: 0, inventory: [{ ...DORMANT_SLOT }], purchasedSlots: 24 });
+    seatBook(server, {
+      treasury: 0,
+      inventory: [{ ...DORMANT_SLOT }],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
+    });
     expect(await server.adminPurgeGuildBankSlot(GUILD_ID, 0, 'wolf_fang', OPERATOR)).toEqual({
       ok: false,
       reason: 'no_carrier',
@@ -3485,7 +3533,15 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
     const server = new GameServer();
     const session = joinServer(server, 1, 'Unavailable').session;
     stampMember(server, session, 'officer');
-    seatBook(server, { treasury: 0, inventory: [{ ...DORMANT_SLOT }], purchasedSlots: 24 });
+    seatBook(server, {
+      treasury: 0,
+      inventory: [{ ...DORMANT_SLOT }],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
+    });
     makeUnusable(session);
 
     await expect(
@@ -3499,7 +3555,15 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
     const server = new GameServer();
     const session = joinServer(server, 1, 'LeavingDuringLookup').session;
     stampMember(server, session, 'officer');
-    seatBook(server, { treasury: 0, inventory: [{ ...DORMANT_SLOT }], purchasedSlots: 24 });
+    seatBook(server, {
+      treasury: 0,
+      inventory: [{ ...DORMANT_SLOT }],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
+    });
     let releaseLookup!: () => void;
     vi.spyOn(priv(server).socialDb, 'guildMembersFresh').mockImplementationOnce(
       () =>
@@ -3524,7 +3588,15 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
     const officer = joinServer(server, 2, 'Boss').session;
     stampMember(server, member, 'member');
     stampMember(server, officer, 'officer');
-    seatBook(server, { treasury: 0, inventory: [{ ...DORMANT_SLOT }], purchasedSlots: 24 });
+    seatBook(server, {
+      treasury: 0,
+      inventory: [{ ...DORMANT_SLOT }],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
+    });
     const result = await server.adminPurgeGuildBankSlot(GUILD_ID, 0, 'wolf_fang', OPERATOR);
     expect(result.ok && result.carrierCharacterId).toBe(officer.characterId);
     // Neither session keeps a mark: the awaited save released the officer's.
@@ -3536,7 +3608,15 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
     const server = new GameServer();
     const member = joinServer(server, 1, 'Grunt').session;
     stampMember(server, member, 'member');
-    seatBook(server, { treasury: 0, inventory: [{ ...DORMANT_SLOT }], purchasedSlots: 24 });
+    seatBook(server, {
+      treasury: 0,
+      inventory: [{ ...DORMANT_SLOT }],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+      vault: [],
+      vaultRungs: 0,
+    });
     const result = await server.adminPurgeGuildBankSlot(GUILD_ID, 0, 'wolf_fang', OPERATOR);
     expect(result.ok && result.carrierCharacterId).toBe(member.characterId);
   });

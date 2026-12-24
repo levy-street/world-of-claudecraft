@@ -93,6 +93,9 @@ describe('buildGuildBankLogView: row mapping', () => {
       ['open_bank', 'openBank', { itemId: null, count: null, copper: 90_000 }],
       ['create_fee', 'charterFee', { itemId: null, count: null, copper: 10_000 }],
       ['admin_purge', 'adminPurge', {}],
+      ['unlock_socket', 'unlockSocket', { itemId: null, count: null, copper: 937_500 }],
+      ['socket_bag', 'socketBag', { itemId: 'linen_bag', count: 1 }],
+      ['unsocket_bag', 'unsocketBag', { itemId: 'linen_bag', count: 1 }],
     ];
     for (const [op, kind, over] of cases) {
       const row = guildBankLogRow(entry({ op, ...over }));
@@ -128,6 +131,27 @@ describe('buildGuildBankLogView: row mapping', () => {
     expect(guildBankLogRow(entry({ itemId: null }))).toBeNull();
     expect(guildBankLogRow(entry({ count: null }))).toBeNull();
     expect(guildBankLogRow(entry({ count: 0 }))).toBeNull();
+  });
+
+  it('a socket unlock is a MONEY row; socketing and unsocketing are ITEM rows', () => {
+    const unlock = guildBankLogRow(
+      entry({ op: 'unlock_socket', itemId: null, count: null, copper: 937_500 }),
+    );
+    expect(unlock?.kind).toBe('unlockSocket');
+    expect(unlock?.copper).toBe(937_500);
+    expect(unlock?.itemId).toBeNull();
+    // A zero-copper unlock moved nothing and is dropped like any money row.
+    expect(
+      guildBankLogRow(entry({ op: 'unlock_socket', itemId: null, count: null, copper: 0 })),
+    ).toBeNull();
+    for (const op of ['socket_bag', 'unsocket_bag'] as const) {
+      const row = guildBankLogRow(entry({ op, itemId: 'linen_bag', count: 1 }));
+      expect(row?.itemId, op).toBe('linen_bag');
+      expect(row?.count, op).toBe(1);
+      expect(row?.copper, op).toBe(0);
+      // An item op with no item is half a sentence: dropped.
+      expect(guildBankLogRow(entry({ op, itemId: null, count: 1 })), op).toBeNull();
+    }
   });
 
   it('drops a money row that moved nothing', () => {

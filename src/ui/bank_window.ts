@@ -19,7 +19,6 @@
 import { NATIVE_APP } from '../client_origin';
 import { audio } from '../game/audio';
 import { ITEMS } from '../sim/data';
-import { guildBankRungsBought } from '../sim/guild_bank';
 import { vaultMaterialIds } from '../sim/materials_vault';
 import type { IWorld } from '../world_api';
 import * as accountBank from './account_bank_window';
@@ -74,6 +73,7 @@ import { markDialogRoot } from './dialog_root';
 import { itemDisplayName } from './entity_i18n';
 import { esc } from './esc';
 import { captureFocusKey, findFocusKey, focusedWithin, restoreFirstEnabled } from './focus_restore';
+import { guildBankSignature } from './guild_bank_signature_core';
 import {
   GUILD_PANEL_ID,
   GUILD_TAB_ID,
@@ -427,16 +427,29 @@ export class BankWindow {
     return (
       this.opened &&
       this.tab === 'guild' &&
-      // ONLY the contents view routes bag clicks. The log is a reading surface:
+      // The log never routes bag clicks: it is a reading surface:
       // a bag click while the player is reading the history must not silently
       // deposit the item they clicked (the whole point of that routing is that
       // the guild grid is on screen to drop into).
-      this.guildPane.activeView === 'contents' &&
-      // A READ-ONLY viewer's contents pane is a reading surface too (every
-      // member sees the bank, only officer-plus may deposit): their bag click
-      // must not arm the guild deposit, so it falls to the same speak-path the
-      // Log view uses (bankOpen stays true, both deposit modes stay off).
+      // The Materials view routes too, once the vault is unlocked: materials only
+      // (guildVaultViewActive), since the item grid is not on screen there.
+      (this.guildPane.activeView === 'contents' || this.guildVaultViewActive) &&
+      // canEdit is ANY bank right: a viewer with none arms nothing (bankOpen stays
+      // true, both deposit modes stay off, the Log view's speak-path). A viewer who
+      // may only withdraw still arms it: the click then lands on the bags' rank
+      // refusal (bags_view.ts guildBankDepositBlockedRank), which says why.
       (this.deps.world().guildBankInfo?.canEdit ?? false)
+    );
+  }
+
+  /** True on the guild pane's Materials view with the guild vault unlocked: a
+   *  bag click there may only deposit a material. */
+  get guildVaultViewActive(): boolean {
+    return (
+      this.opened &&
+      this.tab === 'guild' &&
+      this.guildPane.activeView === 'vault' &&
+      (this.deps.world().guildVaultInfo?.rungs ?? 0) > 0
     );
   }
 
@@ -836,10 +849,9 @@ export class BankWindow {
     }
     // The guild half rides the same signature: a guild op echo, an expansion,
     // the tab APPEARING or DISAPPEARING (guild loss, reconcile window), and a
-    // canEdit flip (promotion or demotion at the banker: the buttons, action
+    // rights change (promotion or demotion at the banker: the buttons, action
     // rows, note, and bag-click routing all change with it) each repaint; null
-    // collapses the whole guild arm so the strip drops and
-    // the pane falls back to Personal in render(). Deliberately purse-free
+    // collapses the guild arm, so render() falls back to Personal. Purse-free
     // (the guild enablement reads snapshot state only, see guild_bank_view.ts)
     // with ONE exception, scoped exactly like the vault purse term below:
     // only while the guild pane is SHOWING, the bank is UNOPENED
@@ -927,31 +939,7 @@ export class BankWindow {
           ? hasVaultDepositable(this.deps.world().inventory, vaultMaterialIds())
           : null,
       ],
-      g && [
-        g.treasury,
-        g.capacity,
-        g.purchasedSlots,
-        g.nextExpansionPrice,
-        g.slots,
-        g.canEdit,
-        // ...and only while the guild pane is showing AND a rung-0 price is
-        // actually quoted: with a null price the pane renders no open row
-        // (phase 09: the client never invents a price), and on another tab
-        // the marker is not rendered at all, so there is nothing to keep
-        // fresh. Coarsened to the affordability boolean the row actually
-        // renders, so copper churn on the same side of the price never
-        // repaints (the vault purse term's exact shape, three terms up).
-        // guildBankRungsBought, not a bare === 0: the pane's own unopened
-        // predicate (guild_bank_view.ts) treats ANY sub-first-rung value as
-        // unopened, so the two must agree or a legacy row could render a
-        // marker this term never refreshes.
-        this.tab === 'guild' &&
-        guildBankRungsBought(g.purchasedSlots) === 0 &&
-        g.canEdit &&
-        g.nextExpansionPrice !== null
-          ? this.deps.world().copper >= g.nextExpansionPrice
-          : null,
-      ],
+      guildBankSignature(this.deps.world(), this.tab === 'guild'),
       // The activity log's own repaint arm, and NULL unless the log view is
       // actually open: the log is fetched on demand by reading it, so pulling
       // it into the signature unconditionally would make every officer standing

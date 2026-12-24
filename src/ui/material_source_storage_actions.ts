@@ -102,6 +102,32 @@ export function guildMaterialWithdrawSelection(
   };
 }
 
+export function guildVaultMaterialWithdrawSelection(
+  world: IWorld,
+  itemId: string,
+  rowIndex: number,
+  afterMove: () => void,
+): MaterialSourcesSelectionFactory {
+  return () => {
+    const rows = world.guildVaultInfo?.rows;
+    if (!rows) return null;
+    const captured = captureMaterialSourceTransfer(rows, itemId, rowIndex);
+    if (!captured) return null;
+    return {
+      sources: captured.sources,
+      stepSize: stackSizeOf(ITEMS[itemId]),
+      onConfirm: (selected) => {
+        world.guildVaultWithdraw(
+          rowIndex,
+          selected.count,
+          selectedMaterialSourceTransfer(captured, selected),
+        );
+        afterMove();
+      },
+    };
+  };
+}
+
 export function vaultMaterialWithdrawSelection(
   world: IWorld,
   itemId: string,

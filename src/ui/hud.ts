@@ -5224,9 +5224,8 @@ export class Hud {
     hideTooltip: () => this.hideTooltip(),
     consumePeek: () => this.peekGuard.consume(),
     cancelPetFeed: () => this.cancelPetFeed(),
-    // Non-trapping focus capture/return (bags is a non-modal companion of vendor /
-    // trade / market): NOT windowFocus('#bags'), which would install a Tab trap and
-    // break the inventory cluster.
+    // Non-trapping focus capture/return (bags is a non-modal companion window):
+    // NOT windowFocus('#bags'), whose Tab trap would break the inventory cluster.
     captureFocus: () => this.focusManager.activeFocusable(),
     restoreFocus: (target) => this.focusManager.restore(target),
     renderCharIfOpen: () => this.renderCharIfOpen(),
@@ -5237,6 +5236,7 @@ export class Hud {
     isBankOpen: () => this.bankWindow.isOpen,
     isPersonalBankTab: () => this.bankWindow.personalTabActive,
     isGuildBankTab: () => this.bankWindow.guildTabActive,
+    isGuildVaultView: () => this.bankWindow.guildVaultViewActive,
     isVaultBankTab: () => this.bankWindow.vaultTabActive,
     pendingPetFeed: () => this.pendingPetFeed,
     closeVendor: () => this.closeVendor(),

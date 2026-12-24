@@ -3,9 +3,11 @@ import { ITEMS as REAL_ITEMS } from '../src/sim/data';
 import {
   GUILD_BANK_EXPANSION_SLOTS,
   GUILD_BANK_RUNG_PRICES,
+  GUILD_BANK_SOCKET_PRICES,
   GUILD_BANK_TREASURY_CAP,
   guildBankPipeRefusal,
 } from '../src/sim/guild_bank';
+import { GUILD_BANK_RIGHTS, type GuildBankRight } from '../src/sim/guild_bank_rights';
 import type { InvSlot } from '../src/sim/types';
 import {
   buildGuildBankView,
@@ -17,6 +19,7 @@ import {
   guildBankSlotAction,
   guildBankSlotDormant,
   guildBankSlotFocusKeys,
+  hasOpenGuildBankSocket,
 } from '../src/ui/guild_bank_view';
 import type { GuildBankInfo } from '../src/world_api';
 
@@ -32,7 +35,14 @@ import type { GuildBankInfo } from '../src/world_api';
 // The def dimensions the client pipe predicate reads, plus quality for the tint.
 const ITEMS: Record<
   string,
-  { quality?: string; kind?: string; soulbound?: boolean; noMarketList?: boolean }
+  {
+    quality?: string;
+    kind?: string;
+    soulbound?: boolean;
+    noMarketList?: boolean;
+    bagSlots?: number;
+    materialsOnly?: boolean;
+  }
 > = {
   sword: { quality: 'rare', kind: 'weapon' },
   potion: { quality: 'common', kind: 'potion' },
@@ -40,6 +50,8 @@ const ITEMS: Record<
   mark: { quality: 'rare', kind: 'tool', soulbound: true },
   riftplate: { quality: 'uncommon', kind: 'armor', noMarketList: true },
   bread: { kind: 'food' }, // quality-less -> 'common'
+  pack: { quality: 'uncommon', kind: 'bag', bagSlots: 10 },
+  satchel: { quality: 'common', kind: 'bag', bagSlots: 12, materialsOnly: true },
 };
 const lookup: GuildBankItemLookup = (id) => ITEMS[id];
 
@@ -54,6 +66,13 @@ function guildInfo(over: Partial<GuildBankInfo> = {}): GuildBankInfo {
     capacity: 12,
     purchasedSlots: 24,
     nextExpansionPrice: GUILD_BANK_RUNG_PRICES[1],
+    generalCapacity: 12,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketPrice: GUILD_BANK_SOCKET_PRICES[0],
     canEdit: true,
     ...over,
   };
@@ -69,7 +88,7 @@ describe('buildGuildBankView', () => {
     if (view.kind !== 'guild') throw new Error('expected guild');
     expect(view.empty).toBe(true);
     expect(view.slots).toEqual([]);
-    expect(view.capacity).toEqual({ used: 0, total: 12, purchasedSlots: 24 });
+    expect(view.capacity).toEqual({ used: 0, total: 12, purchasedSlots: 24, pools: null });
     expect(view.emptyCells).toBe(12);
     expect(view.hasDormant).toBe(false);
   });
@@ -297,14 +316,14 @@ describe('guildBankSlotAction', () => {
   const instanced: InvSlot = { itemId: 'sword', count: 3, instance: { signer: 'Ada' } };
 
   it('withdraws whole on a plain click', () => {
-    expect(guildBankSlotAction(stack, 2, false, false, false)).toEqual({
+    expect(guildBankSlotAction(stack, 2, false, false, true)).toEqual({
       kind: 'withdraw',
       slotIndex: 2,
     });
   });
 
   it('opens the split prompt on shift over a splittable fungible stack', () => {
-    expect(guildBankSlotAction(stack, 1, true, false, false)).toEqual({
+    expect(guildBankSlotAction(stack, 1, true, false, true)).toEqual({
       kind: 'withdrawPartial',
       slotIndex: 1,
       max: 5,
@@ -312,29 +331,29 @@ describe('guildBankSlotAction', () => {
   });
 
   it('never splits a single count or an instanced stack (moves whole)', () => {
-    expect(guildBankSlotAction(single, 0, true, false, false)).toEqual({
+    expect(guildBankSlotAction(single, 0, true, false, true)).toEqual({
       kind: 'withdraw',
       slotIndex: 0,
     });
-    expect(guildBankSlotAction(instanced, 3, true, false, false)).toEqual({
+    expect(guildBankSlotAction(instanced, 3, true, false, true)).toEqual({
       kind: 'withdraw',
       slotIndex: 3,
     });
   });
 
   it('a DORMANT slot always sends the plain withdraw (round-tripping to the sim refusal), never the split prompt', () => {
-    expect(guildBankSlotAction(stack, 1, true, true, false)).toEqual({
+    expect(guildBankSlotAction(stack, 1, true, true, true)).toEqual({
       kind: 'withdraw',
       slotIndex: 1,
     });
-    expect(guildBankSlotAction(stack, 1, false, true, false)).toEqual({
+    expect(guildBankSlotAction(stack, 1, false, true, true)).toEqual({
       kind: 'withdraw',
       slotIndex: 1,
     });
   });
 
   it('an empty cell is a no-op', () => {
-    expect(guildBankSlotAction(undefined, 9, false, false, false)).toEqual({ kind: 'none' });
+    expect(guildBankSlotAction(undefined, 9, false, false, true)).toEqual({ kind: 'none' });
   });
 });
 
@@ -459,7 +478,7 @@ describe('ClientWorld-vs-Sim parity', () => {
     const cliView = buildGuildBankView(cliInfo, lookup, 0);
     expect(cliView).toEqual(simView);
     if (simView.kind !== 'guild') throw new Error('expected guild');
-    expect(simView.readOnly).toBe(true);
+    expect(simView.access).toBe('none');
     expect(simView.buy).toBeNull();
   });
 
@@ -472,7 +491,7 @@ describe('ClientWorld-vs-Sim parity', () => {
     delete (skewed as Partial<GuildBankInfo>).canEdit;
     const view = buildGuildBankView(skewed, lookup, 0);
     if (view.kind !== 'guild') throw new Error('expected guild');
-    expect(view.readOnly).toBe(true);
+    expect(view.access).toBe('none');
     expect(view.treasury.canDepositGold).toBe(false);
     expect(view.buy).toBeNull();
   });
@@ -503,7 +522,7 @@ describe('the UNOPENED pane model (rung 0: purse-paid opening)', () => {
     // already renders), never a client-invented price.
     const view = buildGuildBankView(unopened({ nextExpansionPrice: null }), lookup, 10_000_000);
     if (view.kind !== 'unopened') throw new Error('expected unopened');
-    expect(view.readOnly).toBe(false);
+    expect(view.access).toBe('full');
     expect(view.open).toBeNull();
   });
 
@@ -548,10 +567,10 @@ describe('the READ-ONLY member view (canEdit false)', () => {
   it('an officer-plus snapshot is not read-only; a member snapshot is', () => {
     const officer = buildGuildBankView(guildInfo(), lookup, 0);
     if (officer.kind !== 'guild') throw new Error('expected guild');
-    expect(officer.readOnly).toBe(false);
+    expect(officer.access).toBe('full');
     const member = buildGuildBankView(guildInfo({ canEdit: false }), lookup, 0);
     if (member.kind !== 'guild') throw new Error('expected guild');
-    expect(member.readOnly).toBe(true);
+    expect(member.access).toBe('none');
   });
 
   it('withholds every mutating affordance: gold buttons off, no buy panel', () => {
@@ -580,7 +599,7 @@ describe('the READ-ONLY member view (canEdit false)', () => {
       10_000_000, // a rich purse must not conjure the officer-only open row
     );
     if (view.kind !== 'unopened') throw new Error('expected unopened');
-    expect(view.readOnly).toBe(true);
+    expect(view.access).toBe('none');
     expect(view.open).toBeNull();
     expect(view.treasury.canDepositGold).toBe(false);
     expect(view.treasury.canWithdrawGold).toBe(false);
@@ -588,10 +607,226 @@ describe('the READ-ONLY member view (canEdit false)', () => {
 
   it('a read-only slot click does NOTHING: no withdraw, no split prompt', () => {
     const stack: InvSlot = { itemId: 'potion', count: 5 };
-    expect(guildBankSlotAction(stack, 2, false, false, true)).toEqual({ kind: 'none' });
-    expect(guildBankSlotAction(stack, 2, true, false, true)).toEqual({ kind: 'none' });
+    expect(guildBankSlotAction(stack, 2, false, false, false)).toEqual({ kind: 'none' });
+    expect(guildBankSlotAction(stack, 2, true, false, false)).toEqual({ kind: 'none' });
     // The dormant arm is inert too (no refusal round-trip for a viewer who
     // was told the pane is read-only).
-    expect(guildBankSlotAction(stack, 2, false, true, true)).toEqual({ kind: 'none' });
+    expect(guildBankSlotAction(stack, 2, false, true, false)).toEqual({ kind: 'none' });
+  });
+});
+
+describe('a rank holding only some bank rights', () => {
+  const rich = { treasury: 10_000_000, socketsUnlocked: 1 };
+  const view = (rights: GuildBankRight[], over: Partial<GuildBankInfo> = {}) => {
+    const v = buildGuildBankView(
+      guildInfo({ ...rich, canEdit: rights.length > 0, rights, ...over }),
+      lookup,
+      0,
+    );
+    if (v.kind !== 'guild') throw new Error('expected guild');
+    return v;
+  };
+
+  it('reads as limited, and each right turns on exactly its own control', () => {
+    const controls = (rights: GuildBankRight[]) => {
+      const v = view(rights, {
+        slots: [
+          { itemId: 'sword', count: 1 },
+          { itemId: 'copper_ore', count: 5 },
+        ],
+      });
+      return {
+        depositGold: v.treasury.canDepositGold,
+        withdrawGold: v.treasury.canWithdrawGold,
+        buy: v.buy !== null,
+        unlock: v.sockets.canUnlock,
+        socket: v.sockets.canSocket,
+        unsocket: v.sockets.canUnsocket,
+        takeItem: v.slots[0].canWithdraw,
+        takeMaterial: v.slots[1].canWithdraw,
+      };
+    };
+    const off = controls([]);
+    expect(Object.values(off).some(Boolean)).toBe(false);
+    const on: Record<GuildBankRight, Partial<typeof off>> = {
+      bankDepositGold: { depositGold: true },
+      bankWithdrawGold: { withdrawGold: true, buy: true, unlock: true },
+      bankDepositItems: { socket: true },
+      bankWithdrawItems: { unsocket: true, takeItem: true },
+      bankDepositMaterials: {},
+      bankWithdrawMaterials: { takeMaterial: true },
+    };
+    for (const right of GUILD_BANK_RIGHTS) {
+      expect(controls([right]), right).toEqual({ ...off, ...on[right] });
+      expect(view([right]).access, right).toBe('some');
+    }
+  });
+
+  it('names the gold moves the RANK rules out, never an empty or a full treasury', () => {
+    const blocked = (rights: GuildBankRight[], over: Partial<GuildBankInfo> = {}) =>
+      view(rights, over).treasury.rankBlocked;
+    expect(blocked(['bankDepositItems'])).toEqual(['deposit', 'withdraw']);
+    expect(blocked(['bankDepositGold'])).toEqual(['withdraw']);
+    expect(blocked(['bankWithdrawGold'])).toEqual(['deposit']);
+    expect(blocked([...GUILD_BANK_RIGHTS], { treasury: 0 })).toEqual([]);
+    // No right at all: the pane's own note already says it.
+    expect(blocked([])).toEqual([]);
+  });
+
+  it('an older server that sends no rights list still reads canEdit', () => {
+    expect(view([], { canEdit: true, rights: undefined }).access).toBe('full');
+    expect(view([], { canEdit: false, rights: undefined }).access).toBe('none');
+    expect(view([...GUILD_BANK_RIGHTS]).access).toBe('full');
+  });
+});
+
+// Bag sockets: the opened pane carries the personal bank's socket cells (the
+// shared bankSocketCells rule) plus the guild-only facts: the TREASURY (never
+// the purse) affords the next unlock, and a read-only viewer gets an inert row.
+describe('buildGuildBankView: bag sockets', () => {
+  const opened = (over: Partial<GuildBankInfo>) => {
+    const view = buildGuildBankView(guildInfo(over), lookup, 0);
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    return view;
+  };
+
+  it('a fresh bank shows four locked sockets with only the next one priced', () => {
+    const view = opened({});
+    expect(view.sockets.cells).toEqual([
+      { kind: 'locked', socket: 0, unlockCost: GUILD_BANK_SOCKET_PRICES[0] },
+      { kind: 'locked', socket: 1, unlockCost: null },
+      { kind: 'locked', socket: 2, unlockCost: null },
+      { kind: 'locked', socket: 3, unlockCost: null },
+    ]);
+    expect(view.sockets).toMatchObject({
+      canUnlock: true,
+      canSocket: true,
+      canUnsocket: true,
+    });
+  });
+
+  it('maps unlocked sockets to empty and filled cells with the bag slot line', () => {
+    const view = opened({
+      socketsUnlocked: 3,
+      socketBags: ['pack', null, 'satchel', null],
+      nextSocketPrice: GUILD_BANK_SOCKET_PRICES[3],
+    });
+    expect(view.sockets.cells[0]).toMatchObject({
+      kind: 'filled',
+      itemId: 'pack',
+      slots: 10,
+      slotsLineKey: 'itemUi.tooltip.bagSlots',
+    });
+    expect(view.sockets.cells[1]).toEqual({ kind: 'empty', socket: 1 });
+    // A materials-only satchel names the materials pool its slots buy.
+    expect(view.sockets.cells[2]).toMatchObject({
+      kind: 'filled',
+      itemId: 'satchel',
+      slotsLineKey: 'itemUi.tooltip.bagSlotsMaterials',
+    });
+    expect(view.sockets.cells[3]).toEqual({
+      kind: 'locked',
+      socket: 3,
+      unlockCost: GUILD_BANK_SOCKET_PRICES[3],
+    });
+  });
+
+  it('a maxed bank prices nothing', () => {
+    const view = opened({
+      socketsUnlocked: 4,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: null,
+    });
+    expect(view.sockets.cells.every((c) => c.kind === 'empty')).toBe(true);
+    expect(view.sockets.unlockAffordable).toBe(false);
+  });
+
+  it('affordability reads the treasury at the exact price edge, never the purse', () => {
+    const price = GUILD_BANK_SOCKET_PRICES[0];
+    expect(opened({ treasury: price }).sockets.unlockAffordable).toBe(true);
+    expect(opened({ treasury: price - 1 }).sockets.unlockAffordable).toBe(false);
+    // A rich purse does not buy a guild socket.
+    const rich = buildGuildBankView(guildInfo({ treasury: 0 }), lookup, 10_000_000_000);
+    if (rich.kind !== 'guild') throw new Error('expected guild');
+    expect(rich.sockets.unlockAffordable).toBe(false);
+  });
+
+  it('a read-only viewer gets the same cells, flagged read-only', () => {
+    const view = opened({
+      canEdit: false,
+      socketsUnlocked: 1,
+      socketBags: ['pack', null, null, null],
+    });
+    expect(view.sockets).toMatchObject({
+      canUnlock: false,
+      canSocket: false,
+      canUnsocket: false,
+    });
+    expect(view.sockets.cells[0]).toMatchObject({ kind: 'filled', itemId: 'pack' });
+  });
+});
+
+describe('buildGuildBankView: the two capacity pools', () => {
+  it('omits the pool split while no materials pool exists', () => {
+    const view = buildGuildBankView(guildInfo({}), lookup, 0);
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    expect(view.capacity.pools).toBeNull();
+  });
+
+  it('reports both pools verbatim once a materials satchel adds one', () => {
+    const view = buildGuildBankView(
+      guildInfo({
+        capacity: 36,
+        generalCapacity: 24,
+        materialsCapacity: 12,
+        generalUsed: 5,
+        materialsUsed: 3,
+      }),
+      lookup,
+      0,
+    );
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    expect(view.capacity.pools).toEqual({
+      generalUsed: 5,
+      generalTotal: 24,
+      materialsUsed: 3,
+      materialsTotal: 12,
+    });
+  });
+
+  it('keeps the split visible when materials are stranded past a removed satchel', () => {
+    const view = buildGuildBankView(
+      guildInfo({ generalCapacity: 24, materialsCapacity: 0, materialsUsed: 2 }),
+      lookup,
+      0,
+    );
+    if (view.kind !== 'guild') throw new Error('expected guild');
+    expect(view.capacity.pools?.materialsUsed).toBe(2);
+  });
+});
+
+describe('hasOpenGuildBankSocket: the bags-side socket click gate', () => {
+  it('is true only for an editor with an EMPTY unlocked socket', () => {
+    const base = { canEdit: true, socketsUnlocked: 2, socketBags: ['pack', null, null, null] };
+    expect(hasOpenGuildBankSocket(base)).toBe(true);
+    expect(hasOpenGuildBankSocket({ ...base, socketBags: ['pack', 'satchel', null, null] })).toBe(
+      false,
+    );
+    // The empty sockets past the unlocked count are locked, not open.
+    expect(hasOpenGuildBankSocket({ ...base, socketsUnlocked: 0 })).toBe(false);
+    expect(hasOpenGuildBankSocket({ ...base, canEdit: false })).toBe(false);
+    // Some other right is not enough: a socketed bag is an item deposit.
+    expect(hasOpenGuildBankSocket({ ...base, rights: ['bankWithdrawItems'] })).toBe(false);
+    expect(hasOpenGuildBankSocket({ ...base, rights: ['bankDepositItems'] })).toBe(true);
+  });
+
+  it('is false for a missing snapshot or a thin fake without socket fields', () => {
+    expect(hasOpenGuildBankSocket(null)).toBe(false);
+    expect(hasOpenGuildBankSocket(undefined)).toBe(false);
+    expect(
+      hasOpenGuildBankSocket({ canEdit: true } as unknown as Parameters<
+        typeof hasOpenGuildBankSocket
+      >[0]),
+    ).toBe(false);
   });
 });

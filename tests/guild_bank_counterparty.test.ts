@@ -290,6 +290,31 @@ describe('stampCounterpartyDeltas (pure)', () => {
     expect(counterpartyIdle(left)).toBe(true);
   });
 
+  it('splits one item id between a vault row and a slot row by the units each moved', () => {
+    const deltas: CounterpartyStampTarget[] = [
+      { itemId: 'wolf_fang', count: 4 },
+      { itemId: 'wolf_fang', count: 2 },
+    ];
+    const left = stampCounterpartyDeltas(
+      deltas,
+      counterpartyMovement(actor(0, [{ itemId: 'wolf_fang', count: 6 }]), actor(0, [])),
+    );
+    expect(deltas.map((d) => d.counterpartyCount)).toEqual([-4, -2]);
+    expect(counterpartyIdle(left)).toBe(true);
+  });
+
+  it('lands a split shortfall on the last row, never hiding it', () => {
+    const deltas: CounterpartyStampTarget[] = [
+      { itemId: 'wolf_fang', count: 4 },
+      { itemId: 'wolf_fang', count: 2 },
+    ];
+    stampCounterpartyDeltas(
+      deltas,
+      counterpartyMovement(actor(0, [{ itemId: 'wolf_fang', count: 5 }]), actor(0, [])),
+    );
+    expect(deltas.map((d) => d.counterpartyCount)).toEqual([-4, -1]);
+  });
+
   it('always stamps NUMBERS, so a null column can only mean pre-feature', () => {
     const deltas: CounterpartyStampTarget[] = [{ itemId: 'copper_ore' }];
     stampCounterpartyDeltas(deltas, counterpartyMovement(actor(0, []), actor(0, [])));
@@ -441,7 +466,7 @@ describe('the counterparty side, end to end through the dispatch observer', () =
       ['withdraw_gold', -15_000, 15_000],
       ['deposit', 0, 0],
       ['withdraw', 0, 0],
-      ['buy_slots', -25_000, 0],
+      ['buy_slots', -625, 0],
     ]);
     expect(ledgerRows().map((r) => [r.op, r.count, r.counterparty_count])).toEqual([
       ['deposit_gold', null, 0],

@@ -624,9 +624,11 @@ describe('guild_bank_log: the transaction history query', () => {
     const call = dbMock.loadGuildBankLogPage.mock.calls[0];
     expect([...(call[2] as string[])].sort()).toEqual([
       'buy_slots',
+      'buy_vault_rung',
       'create_fee',
       'deposit_gold',
       'open_bank',
+      'unlock_socket',
       'withdraw_gold',
     ]);
     expect(call[3]).toBe(500);

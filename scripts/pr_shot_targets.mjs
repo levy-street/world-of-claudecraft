@@ -6040,6 +6040,85 @@ export const TARGETS = [
     },
   },
   {
+    key: 'guild-vault',
+    label: 'Guild bank Materials view: the unlock offer, and a stocked vault',
+    when: ['ui/guild_vault', 'sim/guild_vault'],
+    variants: [
+      { key: 'locked', beforeLoad: seedClassicOnLowPreset },
+      { key: 'stocked', stocked: true, beforeLoad: seedClassicOnLowPreset },
+      { key: 'locked-mobile', mobile: true, beforeLoad: seedClassicOnLowPreset },
+      { key: 'stocked-mobile', stocked: true, mobile: true, beforeLoad: seedClassicOnLowPreset },
+      {
+        key: 'stocked-mobile-scrolled',
+        stocked: true,
+        scrolled: true,
+        mobile: true,
+        beforeLoad: seedClassicOnLowPreset,
+      },
+    ],
+    async capture(page, variant) {
+      await page.waitForFunction(() => window.__game?.sim?.player, { timeout: 90000 });
+      await dismissEntryOverlays(page);
+      const staged = await page.evaluate((stocked) => {
+        const sim = window.__game.sim;
+        // Guilds are server state, so the offline world gets one by hand.
+        sim.loadGuildBank(1, {
+          treasury: 3_450_000,
+          purchasedSlots: 24,
+          inventory: [{ itemId: 'wolf_fang', count: 12 }],
+          vaultRungs: stocked ? 2 : 0,
+          vault: stocked
+            ? [
+                { itemId: 'goldleaf_herb', count: 200 },
+                { itemId: 'rough_hide', count: 64 },
+                { itemId: 'arcane_essence', count: 9 },
+              ]
+            : [],
+        });
+        sim.setPlayerGuildMembership(sim.playerId, { guildId: 1, rank: 'leader' });
+        // The offline world pins both reads to null; answer them the server's way.
+        const live = (name, read) => Object.defineProperty(sim, name, { get: read });
+        live('guildBankInfo', () => sim.guildBankInfoFor(sim.playerId));
+        const vault = {
+          rungs: stocked ? 2 : 0,
+          capacityPerMaterial: stocked ? 200 : 0,
+          nextRungPrice: stocked ? 300_000 : 200_000,
+          rows: sim.guildBanks.get(1).vault,
+        };
+        live('guildVaultInfo', () => vault);
+        const banker = [...sim.entities.values()].find(
+          (e) => e.kind === 'npc' && e.templateId === 'bursar_fernando',
+        );
+        const p = sim.entities.get(sim.playerId);
+        p.pos = { ...banker.pos };
+        p.prevPos = { ...p.pos };
+        sim.rebucket(p);
+        return sim.guildBankInfo !== null;
+      }, variant?.stocked === true);
+      if (!staged) throw new Error('guild bank staging failed');
+      await wait(1000);
+      await page.waitForFunction(
+        () => !document.querySelector('#loading-screen')?.classList.contains('visible'),
+        { timeout: 300000, polling: 200 },
+      );
+      await page.evaluate(() => window.__game?.hud?.openBank?.());
+      if (!(await pollForSize(page, '#bank-window .bank-tab[data-tab="guild"]'))) {
+        throw new Error('guild tab did not mount');
+      }
+      await page.evaluate(() => {
+        document.querySelector('#bank-window .bank-tab[data-tab="guild"]')?.click();
+        // Absent before the vault existed: that capture stays on Contents.
+        document.querySelector('#bank-window .gbank-view-tab[data-tab="vault"]')?.click();
+      });
+      await wait(700);
+      if (variant?.scrolled) {
+        await page.evaluate(() => document.querySelector('#bank-window')?.scrollTo(0, 9999));
+        await wait(300);
+      }
+      return { clip: '#bank-window' };
+    },
+  },
+  {
     key: 'bank-sockets',
     label: 'Bank bag sockets: filled, empty, priced next-unlock, and later locked cells',
     when: ['ui/bank_view', 'ui/bank_window', 'sim/bank_sockets', 'server/bank_wire'],

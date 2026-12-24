@@ -596,6 +596,8 @@ export const sv_SE: AdminTranslations = {
   "guilds.bankStatusStuck": "Fastlåst",
   "guilds.bankStatusNormal": "Uttagbar",
   "guilds.bankRefresh": "Uppdatera bank",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Ta bort föremål",
   "guilds.bankPurgeTitle": "Ta bort ett fastlåst föremål i gillesbanken",
   "guilds.bankPurgeClose": "Stäng dialogrutan för borttagning av föremål",

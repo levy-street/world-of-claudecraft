@@ -5,7 +5,13 @@
 
 import { BANK_BAG_SOCKETS, BANK_EXPANSION_SLOTS, BANK_PURCHASED_SLOTS_MAX } from '../sim/bank';
 import { MAX_INSTANCE_STRING_LENGTH } from '../sim/item_instance_load';
-import type { BankBonusSource, BankInfo, GuildBankInfo, VaultInfo } from '../world_api';
+import type {
+  BankBonusSource,
+  BankInfo,
+  GuildBankInfo,
+  GuildVaultInfo,
+  VaultInfo,
+} from '../world_api';
 // isRecord is the ONE record predicate both snapshot wire decoders share (the
 // strict prototype-checking form; see its comment in vault_snapshot_wire.ts).
 import { isRecord, isWireBankSlot } from './vault_snapshot_wire';
@@ -276,15 +282,31 @@ export function applyBankSelfWire(
   }
 }
 
+/** Decode `self.gvault`, the guild material vault. Undefined means malformed and
+ *  keeps the prior mirror; null is the gate closure. */
+export function decodeGuildVaultInfoWire(value: unknown): GuildVaultInfo | null | undefined {
+  if (value === null) return null;
+  if (!isRecord(value) || !Array.isArray(value.rows)) return undefined;
+  const count = (n: unknown): boolean => Number.isSafeInteger(n) && Number(n) >= 0;
+  if (!count(value.rungs) || !count(value.capacityPerMaterial)) return undefined;
+  if (value.nextRungPrice !== null && !count(value.nextRungPrice)) return undefined;
+  if (!value.rows.every(isWireBankSlot)) return undefined;
+  return value as unknown as GuildVaultInfo;
+}
+
 export function applyGuildBankSelfWire(
-  target: { guildBankInfo: GuildBankInfo | null },
-  s: { guildBank?: GuildBankInfo | null },
+  target: { guildBankInfo: GuildBankInfo | null; guildVaultInfo: GuildVaultInfo | null },
+  s: { guildBank?: GuildBankInfo | null; gvault?: unknown },
   resetLog: () => void,
 ): void {
+  if (s.gvault !== undefined) {
+    const decoded = decodeGuildVaultInfoWire(s.gvault);
+    if (decoded !== undefined) target.guildVaultInfo = decoded;
+  }
   // `guildBank` follows the same delta contract; the server encodes null
   // away from a banker, on death, and outside a guild (the proximity +
   // membership gate lives in sim guildBankInfoFor; any rank sees it, the
-  // snapshot's canEdit flag marks officer-plus).
+  // snapshot's `rights` say what the viewer may do).
   if (s.guildBank !== undefined) {
     // BOTH EDGES of the gate reset the activity log, not just the losing
     // one. Losing it (walked away, died, left or switched guild)
