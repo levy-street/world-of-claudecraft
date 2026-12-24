@@ -108,6 +108,9 @@ export interface BagMode {
    *  beside guildBankDeposit; absent reads as allowed). */
   guildDepositItems?: boolean;
   guildDepositMaterials?: boolean;
+  /** The guild pane shows its Materials view: only a material may be deposited
+   *  (meaningful only beside guildBankDeposit). */
+  guildMaterialsOnly?: boolean;
   /** The bank window is open ON ITS VAULT TAB with the Materials Vault
    *  unlocked: a click deposits the material into the vault. The wiring sets
    *  at most ONE of the three bank deposit modes (keyed off the bank window's
@@ -262,6 +265,7 @@ export function bagItemAction(
     if (item.soulbound) return 'guildBankDepositBlockedSoulbound';
     if (item.noMarketList || isTransferLockedInstance(instance))
       return 'guildBankDepositBlockedNoTransfer';
+    if (mode.guildMaterialsOnly && !item.vaultMaterial) return 'vaultDepositBlockedNotMaterial';
     if (!guildRankMayDeposit(item, mode)) return 'guildBankDepositBlockedRank';
     // The guild socket arm, the bankSocketBag twin: a payload-free bag with an
     // open guild socket SOCKETS; anything else (a payload-bearing copy, a full
@@ -568,14 +572,16 @@ export function bagTooltipHintKey(
       item.noMarketList ||
       isTransferLockedInstance(instance)
       ? 'hudChrome.bank.guildCannotDeposit'
-      : !guildRankMayDeposit(item, mode)
-        ? 'hudChrome.bank.guildNoDepositHint'
-        : item.kind === 'bag' &&
-            mode.guildBankSocketable === true &&
-            !instance &&
-            craftedRecipeId === undefined
-          ? 'hudChrome.bank.guildSocketHint'
-          : 'hudChrome.bank.guildDepositHint';
+      : mode.guildMaterialsOnly && !item.vaultMaterial
+        ? 'hudChrome.bank.vaultCannotDeposit'
+        : !guildRankMayDeposit(item, mode)
+          ? 'hudChrome.bank.guildNoDepositHint'
+          : item.kind === 'bag' &&
+              mode.guildBankSocketable === true &&
+              !instance &&
+              craftedRecipeId === undefined
+            ? 'hudChrome.bank.guildSocketHint'
+            : 'hudChrome.bank.guildDepositHint';
   }
   if (mode.bankDeposit) {
     if (item.kind === 'quest') return 'hudChrome.bank.cannotDeposit';

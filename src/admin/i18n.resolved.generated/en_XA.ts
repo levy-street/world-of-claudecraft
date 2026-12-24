@@ -596,6 +596,8 @@ export const en_XA: AdminTranslations = {
   "guilds.bankStatusStuck": "[Šţúçķ]",
   "guilds.bankStatusNormal": "[Ŵíţĥðŕáŵáƀļé]",
   "guilds.bankRefresh": "[Ŕéƒŕéšĥ ƀáñķ]",
+  "guilds.bankVaultTitle": "[Ɱáţéŕíáļ ʋáúļţ]",
+  "guilds.bankVaultNote": "[Úþ ţó {cap} óƒ éáçĥ ɱáţéŕíáļ. Éʋéŕýţĥíñĝ šţóŕéð ĥéŕé áļšó ĥáš ţó ƀé ŵíţĥðŕáŵñ ƀéƒóŕé ţĥé ĝúíļð çáñ ðíšƀáñð.]",
   "guilds.bankPurgeAction": "[Ŕéɱóʋé íţéɱ]",
   "guilds.bankPurgeTitle": "[Ŕéɱóʋé á šţúçķ ĝúíļð ƀáñķ íţéɱ]",
   "guilds.bankPurgeClose": "[Çļóšé ţĥé ŕéɱóʋé-íţéɱ ðíáļóĝ]",

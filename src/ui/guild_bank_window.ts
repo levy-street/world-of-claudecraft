@@ -60,6 +60,7 @@ import {
   guildBankGoldWithdrawMax,
   guildBankSlotAction,
 } from './guild_bank_view';
+import { GuildVaultPane } from './guild_vault_window';
 import { formatMoney, t } from './i18n';
 import { QUALITY_COLOR } from './icons';
 import { itemHistoryProvenanceFor } from './item_history_access_view';
@@ -126,10 +127,10 @@ export interface GuildBankTabDeps extends PainterHostPresentation {
   requestRender(): void;
 }
 
-/** The two views inside the Guild pane: the bank itself, and its transaction
- *  history (the `log` id is the wire-era name and stays: it is a DOM/test hook,
+/** The views inside the Guild pane: the bank itself, its material vault
+ *  (guild_vault_window.ts), and its transaction history (the `log` id is the wire-era name and stays: it is a DOM/test hook,
  *  not player text). */
-export type GuildBankPaneView = 'contents' | 'log';
+export type GuildBankPaneView = 'contents' | 'vault' | 'log';
 
 /** The Guild pane's role=tabpanel element id. Exported so BankWindow can point
  *  the outer Guild tab's aria-controls at it: the pane holds a nested tab list,
@@ -186,12 +187,14 @@ export class GuildBankTab {
   // reused with the guild's own confirm wording and the guild mirror as its
   // snapshot. Its refusals arrive through onDefinitivePurchaseRefusal.
   private readonly socketPurchase: BankSocketPurchaseController;
+  private readonly vaultPane: GuildVaultPane;
 
   constructor(private readonly deps: GuildBankTabDeps) {
     const timers = {
       schedule: (callback: () => void, delayMs: number) => window.setTimeout(callback, delayMs),
       cancel: (handle: number) => window.clearTimeout(handle),
     };
+    this.vaultPane = new GuildVaultPane(deps);
     this.purchaseEcho = new StorageRungEchoLatch(timers, () => this.deps.requestRender());
     this.socketPurchase = new BankSocketPurchaseController({
       timers,
@@ -241,6 +244,7 @@ export class GuildBankTab {
     this.prevAccess = null;
     this.priceChangedStatus = null;
     this.socketPurchase.clearStatus();
+    this.vaultPane.reset();
   }
 
   /**
@@ -279,14 +283,15 @@ export class GuildBankTab {
   }
 
   /** Release an in-flight rung or socket unlock when the authoritative command
-   *  path refuses it. One routing target covers both latches
+   *  path refuses it. One routing target covers every latch
    *  (storage_rung_echo_core.ts GUILD_REFUSALS): releasing the one that was
    *  not in flight is a no-op, and a released latch only re-enables a button
    *  whose next click re-checks the live mirror. */
   onDefinitivePurchaseRefusal(): boolean {
     const rung = this.purchaseEcho.refuse();
     const socket = this.socketPurchase.refuse();
-    return rung || socket;
+    const vault = this.vaultPane.refuse();
+    return rung || socket || vault;
   }
 
   /** Append the guild pane sections (capacity, treasury, grid, buy row; for
@@ -316,6 +321,8 @@ export class GuildBankTab {
     // The Contents / Log sub-strip, INSIDE the panel. It renders for the
     // UNOPENED bank too: the treasury works from day one, so a bank nobody has
     // opened can already have gold movements and a charter fee worth reading.
+    if (this.view === 'vault' && !this.deps.world().guildVaultInfo) this.view = 'contents';
+    if (this.view !== 'vault') this.vaultPane.pauseStatusTimer();
     this.renderViewStrip(el);
     if (this.view === 'log') {
       // Reading the log is what REQUESTS it (cold data, no snapshot key), so
@@ -328,6 +335,22 @@ export class GuildBankTab {
           textOf: (row) => this.logPane.searchText(row),
         }),
       );
+      return;
+    }
+    if (this.view === 'vault') {
+      if (model.access !== 'full') {
+        el.appendChild(this.buildNote(ACCESS_NOTE_KEY[model.access], announceAccess));
+      }
+      const vault = this.vaultPane.model();
+      // Hidden here means the bank itself is unopened: the vault comes after it.
+      if (vault.kind === 'hidden') {
+        el.appendChild(this.buildNote('hudChrome.bank.guildUnopenedNote'));
+      } else {
+        // Upgrades are paid from the treasury, so its balance shows here too;
+        // moving gold stays on Contents, which leaves a phone room for the list.
+        el.appendChild(this.buildTreasuryBalance(model.treasury));
+        this.vaultPane.renderInto(el, vault);
+      }
       return;
     }
     this.appendPriceChangedStatus(el);
@@ -476,6 +499,9 @@ export class GuildBankTab {
           selectedClass: 'on is-on',
           tabs: [
             { id: 'contents', label: t('hudChrome.bank.guildContentsTab') },
+            ...(this.deps.world().guildVaultInfo
+              ? [{ id: 'vault', label: t('hudChrome.bank.guildVaultTab') }]
+              : []),
             { id: 'log', label: t('hudChrome.bank.guildHistoryTab') },
           ],
           selected: this.view,
@@ -483,7 +509,7 @@ export class GuildBankTab {
       ),
     );
     wireTabStrip(el, 'gbank-view-tab', (id, focusFollow) => {
-      if (id !== 'contents' && id !== 'log') return;
+      if (id !== 'contents' && id !== 'vault' && id !== 'log') return;
       if (this.view !== id) audio.click();
       this.view = id;
       this.deps.requestRender();
@@ -511,12 +537,8 @@ export class GuildBankTab {
     el.appendChild(this.buildTreasuryRow(treasury));
   }
 
-  // The treasury header row: label + coin readout + the two gold actions.
-  // Shared by the opened AND unopened panes (gold ops work from day one).
-  // Enablement comes from the pure model (snapshot state only, never the live
-  // purse, so the window's purse-free refresh signature stays honest; the
-  // unopened pane's OPEN row is the one purse-read exception, see buildOpenRow).
-  private buildTreasuryRow(treasury: GuildBankTreasuryModel): HTMLElement {
+  // The label and coin readout every treasury row opens with.
+  private buildTreasuryBalance(treasury: GuildBankTreasuryModel): HTMLElement {
     const row = document.createElement('div');
     row.className = 'gbank-treasury';
     const label = document.createElement('span');
@@ -525,6 +547,17 @@ export class GuildBankTab {
     const amount = document.createElement('span');
     amount.className = 'gbank-treasury-amount';
     amount.innerHTML = this.deps.moneyHtml(treasury.copper);
+    row.append(label, amount);
+    return row;
+  }
+
+  // The treasury header row: label + coin readout + the two gold actions.
+  // Shared by the opened AND unopened panes (gold ops work from day one).
+  // Enablement comes from the pure model (snapshot state only, never the live
+  // purse, so the window's purse-free refresh signature stays honest; the
+  // unopened pane's OPEN row is the one purse-read exception, see buildOpenRow).
+  private buildTreasuryRow(treasury: GuildBankTreasuryModel): HTMLElement {
+    const row = this.buildTreasuryBalance(treasury);
     const actions = document.createElement('div');
     actions.className = 'gbank-treasury-actions';
     const deposit = document.createElement('button');
@@ -540,7 +573,7 @@ export class GuildBankTab {
     withdraw.disabled = !treasury.canWithdrawGold;
     withdraw.addEventListener('click', () => this.showGoldPrompt('withdraw', treasury.copper));
     actions.append(deposit, withdraw);
-    row.append(label, amount, actions);
+    row.append(actions);
     return row;
   }
 

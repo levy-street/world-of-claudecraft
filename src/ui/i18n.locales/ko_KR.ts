@@ -14019,6 +14019,18 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildSocketRowAria': '길드 은행 가방 칸',
   'hudChrome.bank.guildSocketEmptyHint': '가방에서 가방을 클릭하면 길드 은행에 보관합니다',
   'hudChrome.bank.guildSocketUnlockAria': '{price}(으)로 길드 은행 가방 칸 해금',
+  'hudChrome.bank.guildVaultTab': '재료',
+  'hudChrome.bank.guildVaultLockedIntro':
+    '길드 재료 보관소를 개방하면 길드가 제작 재료를 쌓아 둘 수 있습니다. 재료마다 전용 공간이 있으며 각각 최대 {cap}개까지 보관됩니다.',
+  'hudChrome.bank.guildVaultCraftNote':
+    '여기에 보관된 재료는 제작에 사용되지 않습니다. 먼저 꺼내 주세요.',
+  'hudChrome.bank.guildVaultEmpty':
+    '길드가 보관한 재료가 없습니다. 가방의 재료를 클릭하면 보관할 수 있습니다.',
+  'hudChrome.bank.guildVaultSearchNoMatch': '길드 보관소에 검색과 일치하는 재료가 없습니다.',
+  'hudChrome.bank.guildVaultUnlockConfirm':
+    '길드 금고에서 {price}(으)로 길드 재료 보관소를 개방하시겠습니까?',
+  'hudChrome.bank.guildVaultUpgradeConfirm':
+    '길드 금고에서 {price}(으)로 각 재료의 보관 한도를 {cap}개로 확장하시겠습니까?',
   'hudChrome.bank.guildSocketUnlockConfirm':
     '길드 금고에서 {price}을(를) 지불해 길드 은행 가방 칸을 해금하시겠습니까?',
   'hudChrome.bank.guildSocketHint': '클릭하여 이 가방을 길드 은행 칸에 넣습니다',
@@ -18518,6 +18530,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.social.guildBankBody':
     '길드는 자기만의 금고도 가집니다. 본거지 마을의 은행원에게 다가가 은행을 열고 길드 탭으로 넘어가면, 길드가 함께 소유한 동전 금고와 물품 창고가 있습니다. 구성원이라면 누구나 열어 안에 무엇이 있는지 볼 수 있고, 누가 무엇을 더 할 수 있는지는 창에 분명히 적혀 있습니다. 실제로 손을 댈 수 있는 사람은 길드장과 장교뿐이라 이들만 동전과 물건을 넣고 다시 나눠 줄 수 있으며, 모든 입고와 출고는 길드가 읽을 수 있는 기록에 남으므로 흔적 없이 움직이는 것은 없습니다.',
   'guide.social.guildBankHeading': '길드 은행',
+  'guide.social.guildBankVaultBody':
+    '길드는 금고의 돈으로 제작 재료 전용 보관소를 개방하고, 비용을 더 치러 재료별 보관 한도를 늘릴 수도 있습니다. 넣은 재료는 이 보관소에 먼저 들어가고, 다 들어가지 못한 재료는 일반 칸을 차지합니다. 길드가 보관한 재료는 제작에 절대 사용되지 않으므로, 재료를 꺼낼 권한이 있는 길드원이 먼저 꺼내야 합니다.',
   'guide.social.guildBankRulesBody':
     '물품 창고는 처음에 닫혀 있습니다. 여는 길드원이 자기 주머니를 털어 열고, 이후에는 금고에서 비용을 치러 넓힐 수 있습니다. 퀘스트 물품과 영혼 귀속된 물건, 시장이 받지 않는 장비는 우편이나 시장과 마찬가지로 들어가지 못하므로, 길드 은행은 아직 주인이 바뀔 수 있는 물건을 위한 곳입니다.',
   'guide.social.guildBoardBody':

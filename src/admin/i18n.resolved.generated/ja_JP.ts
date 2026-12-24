@@ -596,6 +596,8 @@ export const ja_JP: AdminTranslations = {
   "guilds.bankStatusStuck": "詰まり",
   "guilds.bankStatusNormal": "引き出し可能",
   "guilds.bankRefresh": "銀行を更新",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "アイテムを削除",
   "guilds.bankPurgeTitle": "詰まったギルド銀行アイテムを削除",
   "guilds.bankPurgeClose": "アイテム削除ダイアログを閉じる",

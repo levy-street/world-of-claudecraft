@@ -3968,6 +3968,8 @@ export const guideStrings = {
       'That is how every guild starts out. On the Ranks tab of the guild window the leader decides, rank by rank, who may deposit and who may withdraw, with separate choices for gold, items, and crafting materials. Widening the bank spends guild gold, so it takes the right to withdraw gold.',
     guildBankRulesBody:
       'The item store starts closed. The member who opens it pays out of their own pocket, and the guild can pay from the treasury to widen it later. Quest items, anything soulbound, and gear the Market will not take stay out of it, the same as the mail and the Market, so the bank is for goods that can still change hands.',
+    guildBankVaultBody:
+      'The guild can also unlock a vault just for crafting materials, paid from the treasury, and pay again to raise how much of each material it holds. Materials you deposit go there first, and any that no longer fit take ordinary slots. Crafting never uses materials held by the guild: somebody with the right to withdraw them has to take them out first.',
 
     // Linking your Discord account: nameplate colors, staff chat tags, status ladder.
     discordLinkBody:

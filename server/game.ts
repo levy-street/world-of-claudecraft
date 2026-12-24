@@ -112,7 +112,7 @@ import { AccountPresenceHost } from './account_presence_host';
 import { restoreAccountSanctions } from './account_sanctions_runtime';
 import { type ActivityDetectDeps, detectActivityEvent } from './activity_detect';
 import { recordOnlineSample } from './admin_db';
-import { type AdminGuildBankView, adminGuildBankView } from './admin_guild_bank_view';
+import { type AdminGuildBankView, adminGuildBankStateFor } from './admin_guild_bank_view';
 import { type AdminLiveLocation, adminLiveLocation } from './admin_live_location';
 import { offensiveName } from './auth';
 import type { BackgroundDbGate } from './background_db_gate';
@@ -4767,8 +4767,7 @@ export class GameServer {
    *  no mutation, nothing marked dirty. */
   adminGuildBankState(guildId: number): AdminGuildBankView | null {
     if (!Number.isInteger(guildId) || guildId <= 0) return null;
-    const info = this.sim.guildBankInfoForGuild(guildId);
-    return info === null ? null : adminGuildBankView(info);
+    return adminGuildBankStateFor(this.sim, guildId);
   }
 
   /** The OPERATOR escape hatch for a dormant guild bank slot (the admin route

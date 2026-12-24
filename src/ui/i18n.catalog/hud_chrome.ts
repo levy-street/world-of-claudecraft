@@ -7793,6 +7793,17 @@ export const hudChromeStrings = {
     // shipped locale rows for the retired "50 most recent" surface.
     // (Wordy values, M16: the five non-Latin fills land in this same change.)
     guildHistoryTab: 'History',
+    // The Materials view: the guild material vault (src/sim/guild_vault.ts).
+    guildVaultTab: 'Materials',
+    guildVaultLockedIntro:
+      'Unlock a vault where the guild can stockpile crafting materials. Every material gets its own space, up to {cap} each.',
+    guildVaultCraftNote: 'Crafting never uses materials stored here. Withdraw them first.',
+    guildVaultEmpty:
+      'The guild has no materials stored here. Click a material in your bags to deposit it.',
+    guildVaultSearchNoMatch: 'No materials in the guild vault match your search.',
+    guildVaultUnlockConfirm: 'Unlock the guild material vault for {price} from the guild treasury?',
+    guildVaultUpgradeConfirm:
+      'Raise the limit to {cap} of each material for {price} from the guild treasury?',
     logAria: 'Guild bank activity log',
     // {count} is interpolated from GUILD_BANK_LOG_LIMIT at the painter
     // boundary: a baked-in number would lie in six languages the moment the

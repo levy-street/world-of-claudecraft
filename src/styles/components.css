@@ -10956,6 +10956,7 @@
   /* The member read-only legends (its own class, never a second
      gbank-dormant-note: the dormant selector must stay unambiguous). */
   .gbank-readonly-note,
+  .gbank-vault-note,
   .gbank-gold-note {
     flex: none;
     font-size: 11px;
@@ -10965,6 +10966,10 @@
   .bank-item.gbank-dormant {
     border-style: dashed;
   }
+  .vault-row.gbank-dormant {
+    border-style: dashed;
+  }
+  .vault-row.gbank-dormant .item-icon,
   .bank-item.gbank-dormant .item-icon {
     filter: grayscale(1) brightness(0.55);
   }
@@ -10977,6 +10982,13 @@
     color: var(--gold-dim);
     pointer-events: none;
   }
+  .gbank-vault-lock {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--gold-dim);
+  }
+  .gbank-vault-lock .ui-icon,
   .gbank-dormant-mark .ui-icon {
     width: 100%;
     height: 100%;

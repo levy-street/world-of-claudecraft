@@ -596,6 +596,8 @@ export const vi_VN: AdminTranslations = {
   "guilds.bankStatusStuck": "Bị kẹt",
   "guilds.bankStatusNormal": "Có thể rút",
   "guilds.bankRefresh": "Làm mới ngân hàng",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Xóa vật phẩm",
   "guilds.bankPurgeTitle": "Xóa một vật phẩm bị kẹt trong ngân hàng bang hội",
   "guilds.bankPurgeClose": "Đóng hộp thoại xóa vật phẩm",

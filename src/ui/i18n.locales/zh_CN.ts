@@ -15022,6 +15022,15 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildSocketRowAria': '公会银行背包插槽',
   'hudChrome.bank.guildSocketEmptyHint': '点击背包中的一个包，将其存入公会银行',
   'hudChrome.bank.guildSocketUnlockAria': '花费{price}解锁一个公会银行背包插槽',
+  'hudChrome.bank.guildVaultTab': '材料',
+  'hudChrome.bank.guildVaultLockedIntro':
+    '解锁公会材料仓库，让公会囤积制造材料。每种材料都有自己的空间，最多可存{cap}个。',
+  'hudChrome.bank.guildVaultCraftNote': '制造时绝不会使用存放在这里的材料，请先将其取出。',
+  'hudChrome.bank.guildVaultEmpty': '公会还没有在这里存放材料。点击背包中的材料即可存入。',
+  'hudChrome.bank.guildVaultSearchNoMatch': '公会仓库中没有符合搜索条件的材料。',
+  'hudChrome.bank.guildVaultUnlockConfirm': '从公会金库花费{price}解锁公会材料仓库？',
+  'hudChrome.bank.guildVaultUpgradeConfirm':
+    '从公会金库花费{price}，将每种材料的存放上限提升至{cap}？',
   'hudChrome.bank.guildSocketUnlockConfirm': '从公会金库花费{price}解锁一个公会银行背包插槽？',
   'hudChrome.bank.guildSocketHint': '点击将此包放入公会银行插槽',
   'hudChrome.bank.logActionUnlockSocket': '解锁了背包插槽',
@@ -19327,6 +19336,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.social.guildBankBody':
     '公会也有属于自己的金库。走到某个大本营城镇的银行管理员面前，打开你的银行，切换到“公会”标签页：在那里你会看到一份钱币金库，以及公会共同拥有的物品仓储。每位成员都能打开来看看里面有什么，面板也会清清楚楚地写明谁能做得更多。只有会长和官员可以动手，把钱币和货物存进去、再发放出来，而每一笔存取都会写进公会可以查阅的日志，所以没有任何东西会不留记录地被搬走。',
   'guide.social.guildBankHeading': '公会银行',
+  'guide.social.guildBankVaultBody':
+    '公会还可以用金库的钱解锁一座专门存放制造材料的仓库，并继续付费提高每种材料的存放上限。存入的材料会优先放进这座仓库，放不下的部分则占用普通格子。制造时绝不会使用公会存放的材料：必须先由有权取出材料的成员把它们取出来。',
   'guide.social.guildBankRulesBody':
     '物品仓储一开始是关着的。由开启它的成员自掏腰包，之后公会可以用金库里的钱把它扩大。任务物品、一切灵魂绑定的东西，以及世界市场不收的装备，都进不去，规则与邮件和市场一致，所以公会银行装的是那些仍然可以易手的货物。',
   'guide.social.guildBoardBody':

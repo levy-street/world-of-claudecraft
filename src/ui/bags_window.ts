@@ -273,6 +273,8 @@ export interface BagsWindowDeps extends PainterHostPresentation {
    *  bank instead (by the viewer's guild bank rights; the tab exists only while guildBankInfo
    *  is non-null, so this can never be true for a member or offline). */
   isGuildBankTab(): boolean;
+  /** The guild pane's Materials view is up: a click may only deposit a material. */
+  isGuildVaultView?(): boolean;
   /** The bank window is open ON ITS VAULT TAB with the Materials Vault
    *  unlocked: a click deposits the material into the vault. The locked
    *  offer pane arms nothing (a purchase surface, the guild Log rule). */
@@ -2223,6 +2225,7 @@ export class BagsWindow {
         this.deps.isGuildBankTab() && hasOpenGuildBankSocket(this.deps.world().guildBankInfo),
       guildDepositItems: this.guildRankCan('bankDepositItems'),
       guildDepositMaterials: this.guildRankCan('bankDepositMaterials'),
+      guildMaterialsOnly: this.deps.isGuildVaultView?.() === true,
       vaultDeposit: this.deps.isVaultBankTab(),
       petFeed: this.deps.pendingPetFeed(),
     };

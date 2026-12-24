@@ -510,7 +510,9 @@ const UI_PURE_CORES = [
   'src/ui/account_bank_view.ts',
   'src/ui/vault_search.ts',
   'src/ui/guild_bank_log_view.ts',
+  'src/ui/guild_bank_signature_core.ts',
   'src/ui/guild_bank_view.ts',
+  'src/ui/guild_vault_view.ts',
   'src/ui/item_set_tooltip_view.ts',
   'src/ui/weapon_proc_view.ts',
   'src/ui/controller_options_view.ts',
@@ -3256,6 +3258,7 @@ const UI_DOM_MODULES = [
   'src/ui/guild_bank_log_window.ts',
   // The guild bank bag-socket row painter (builds its cells with `document`).
   'src/ui/guild_bank_socket_row.ts',
+  'src/ui/guild_vault_window.ts',
   'src/ui/guild_bank_window.ts',
   'src/ui/hud/professions/harvest_journal_window.ts',
   'src/ui/hud/professions/harvest_preference_picker.ts',

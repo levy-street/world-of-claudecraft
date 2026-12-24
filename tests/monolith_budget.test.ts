@@ -2681,7 +2681,9 @@ const MONOLITHS: MonolithRow[] = [
     // Held by extracting the pane tab model and markup to bank_tabs_view.
     // Weekly reward host binding now lives with the weekly pane.
     // Account panel eligibility and request guards moved beside its painter.
-    ceiling: 1782,
+    // LOWERED 1782 -> 1770: the guild repaint signature moved to
+    // guild_bank_signature_core.ts, ahead of the guild material vault view.
+    ceiling: 1770,
     seam: 'a pure view-core plus a thin painter sibling (src/ui/CLAUDE.md)',
   },
   {

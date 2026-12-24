@@ -14068,6 +14068,18 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildSocketRowAria': 'ギルド銀行のバッグスロット',
   'hudChrome.bank.guildSocketEmptyHint': 'バッグ内のバッグをクリックしてギルド銀行に収納します',
   'hudChrome.bank.guildSocketUnlockAria': '{price}でギルド銀行のバッグスロットを解放',
+  'hudChrome.bank.guildVaultTab': '素材',
+  'hudChrome.bank.guildVaultLockedIntro':
+    'ギルド素材保管庫を開放すると、ギルドで製作素材を蓄えられます。素材ごとに専用の枠があり、それぞれ最大{cap}個まで保管できます。',
+  'hudChrome.bank.guildVaultCraftNote':
+    'ここに保管した素材が製作に使われることはありません。先に引き出してください。',
+  'hudChrome.bank.guildVaultEmpty':
+    'ギルドの素材はまだ保管されていません。バッグの素材をクリックすると預けられます。',
+  'hudChrome.bank.guildVaultSearchNoMatch': '検索条件に一致する素材がギルド保管庫にありません。',
+  'hudChrome.bank.guildVaultUnlockConfirm':
+    'ギルド金庫から{price}でギルド素材保管庫を開放しますか？',
+  'hudChrome.bank.guildVaultUpgradeConfirm':
+    'ギルド金庫から{price}で各素材の保管上限を{cap}個に拡張しますか？',
   'hudChrome.bank.guildSocketUnlockConfirm':
     'ギルド金庫から{price}を支払ってギルド銀行のバッグスロットを解放しますか？',
   'hudChrome.bank.guildSocketHint': 'クリックしてこのバッグをギルド銀行のスロットに収めます',
@@ -18570,6 +18582,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.social.guildBankBody':
     'ギルドは自前の保管庫も持っています。拠点の町の銀行係のもとへ行って銀行を開き、「ギルド」タブに切り替えてください。そこにはコインの金庫と、ギルドが共同で所有するアイテムの蓄えがあります。メンバーは誰でも開いて中身を見られますし、それ以上に何ができるのかはパネルにはっきり書かれています。実際に動かせるのはギルドリーダーとオフィサーだけで、コインや品物を預け入れ、また渡し出せます。預け入れと引き出しはすべてギルドが読めるログに記録されるので、記録に残らないまま動くものはありません。',
   'guide.social.guildBankHeading': 'ギルド銀行',
+  'guide.social.guildBankVaultBody':
+    'ギルドは金庫の資金で製作素材専用の保管庫を開放し、さらに支払って素材ごとの保管上限を広げることもできます。預けた素材はまずこの保管庫に入り、入りきらない分は通常のスロットに入ります。ギルドが保管する素材が製作に使われることはありません。素材を引き出す権限を持つメンバーが、先に取り出す必要があります。',
   'guide.social.guildBankRulesBody':
     'アイテムの蓄えは、最初は閉じています。開くメンバーが自腹で支払い、あとからギルドが金庫の資金で広げられます。クエストアイテム、ソウルバウンドのもの、世界市場が扱わない装備は入れられません。メールや世界市場と同じ扱いで、つまりギルド銀行は、まだ人手を渡れる品物のためのものです。',
   'guide.social.guildBoardBody':
