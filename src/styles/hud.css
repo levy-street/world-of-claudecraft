@@ -2305,6 +2305,7 @@
   #unit-tooltip-anchor.tf-unlocked,
   #pf-resource-frame.tf-unlocked,
   #hill-bar.tf-unlocked,
+  #extra-action.tf-unlocked,
   #meters-window.tf-unlocked {
     cursor: var(--cursor-move, move);
     outline: 1px dashed var(--gold);
@@ -2326,6 +2327,7 @@
   #priest-charge-frame.tf-unlocked,
   #proc-overlay.tf-unlocked,
   #hill-bar.tf-unlocked,
+  #extra-action.tf-unlocked,
   #talking-head.tf-unlocked {
     pointer-events: auto;
   }
@@ -2460,6 +2462,7 @@
   .hud-frame-group > .tf-move-btn,
   .focus-target-row > .tf-move-btn,
   #unit-tooltip-anchor .tf-move-btn,
+  #extra-action .tf-move-btn,
   #meters-window .tf-move-btn {
     position: absolute;
     top: -10px;
@@ -2500,6 +2503,7 @@
   .hud-frame-group > .tf-move-btn:focus-visible,
   .focus-target-row > .tf-move-btn:focus-visible,
   #unit-tooltip-anchor .tf-move-btn:focus-visible,
+  #extra-action .tf-move-btn:focus-visible,
   #meters-window .tf-move-btn:focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 1px;
@@ -2668,6 +2672,16 @@
   body.interface-unlocked .warlock-doom-frame.tf-unlocked,
   body.interface-unlocked #talking-head.tf-unlocked {
     display: flex !important;
+    opacity: 0.55;
+  }
+  /* The EXTRA ACTION button exists only while a fight grants it, so editing
+     force-shows its frame around the sample button (interface_unlock_preview.ts).
+     A button granted mid-edit (.xa-live) stays at full strength and replaces
+     the sample: it is live encounter information, never a proxy. */
+  body.interface-unlocked #extra-action.tf-unlocked {
+    display: flex !important;
+  }
+  body.interface-unlocked #extra-action.tf-unlocked:not(.xa-live) {
     opacity: 0.55;
   }
   /* The trackers are block flow (and an empty docked one is folded away by
@@ -2879,6 +2893,19 @@
     flex-direction: column;
     align-items: stretch;
     gap: var(--party-frame-spacing, 4px);
+  }
+  /* The extra action sample: the button's own slot markup, IN FLOW like the
+     party sample so the frame's box is the true footprint of one button. The id
+     outranks .xa-slot's stock display: none further down. */
+  #extra-action > .tf-preview-extra-action {
+    position: static;
+    inset: auto;
+    padding: 0;
+    display: flex;
+    gap: 5px;
+  }
+  #extra-action.xa-live > .tf-preview-extra-action {
+    display: none;
   }
   /* lockPlayerFrameToActionBar (Frames Settings menu): the bars own the
      frame's spot, so its corner move button folds away entirely (display

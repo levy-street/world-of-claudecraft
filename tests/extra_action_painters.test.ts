@@ -3,15 +3,21 @@
 // first visible frame, then only re-stated (a rebuild would drop focus and an in-flight
 // tap); the button's click presses, unless it is the tail of a touch peek.
 
-import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RIFT_KIT_AURA } from '../src/sim/content/rift/rift_boss_kit_tuning';
 import type { RiftBossKitView } from '../src/sim/rift/rift_boss_kit/types';
-import { extraActionChatSeat } from '../src/ui/hud/extra_action/extra_action_button';
+import {
+  createExtraActionButton,
+  extraActionChatSeat,
+} from '../src/ui/hud/extra_action/extra_action_button';
 import { ExtraActionPainter } from '../src/ui/hud/extra_action/extra_action_painter';
 import { extraActionState } from '../src/ui/hud/extra_action/extra_action_view';
 import { RiftDuelPainter } from '../src/ui/hud/rift/rift_duel_painter';
 import { riftDuelState } from '../src/ui/hud/rift/rift_duel_view';
 import type { PainterHostWriters } from '../src/ui/painter_host';
+import type { IWorld } from '../src/world_api';
 
 // happy-dom has no 2D canvas: stand the procedural icon in with its id.
 vi.mock('../src/ui/icons', () => ({
@@ -201,5 +207,74 @@ describe('extraActionChatSeat (the buttons sit above the chat box)', () => {
   it('no visible chat leaves the stylesheet fallback in charge', () => {
     expect(extraActionChatSeat(null, 900)).toBeNull();
     expect(extraActionChatSeat({ left: 0, top: 0, width: 0, height: 0 }, 900)).toBeNull();
+  });
+});
+
+describe('the interface editor placeholder', () => {
+  afterEach(() => {
+    document.body.className = '';
+    document.body.innerHTML = '';
+  });
+
+  const mount = () => {
+    document.body.innerHTML = '<div id="chatlog-wrap"></div><div id="extra-action"></div>';
+    const chat = document.getElementById('chatlog-wrap') as HTMLElement;
+    chat.getBoundingClientRect = () =>
+      ({ left: 300, top: 400, width: 500, height: 300 }) as DOMRect;
+    const player = {
+      dead: false,
+      auras: [] as { id: string; remaining: number; duration: number }[],
+      cooldowns: new Map(),
+      castingAbility: null,
+      castRemaining: 0,
+      castTotal: 0,
+    };
+    const button = createExtraActionButton(
+      document,
+      writers,
+      () => ({ player }) as unknown as IWorld,
+    );
+    return { button, player, root: document.getElementById('extra-action') as HTMLElement };
+  };
+
+  it('seats the empty frame over the live chat box only once the interface unlocks', () => {
+    const { button, root } = mount();
+    button.paint();
+    expect(root.style.getPropertyValue('--xa-chat-left')).toBe('');
+    document.body.classList.add('interface-unlocked');
+    button.paint();
+    expect(root.style.getPropertyValue('--xa-chat-left')).toBe('300px');
+    expect(root.classList.contains('xa-live')).toBe(false);
+  });
+
+  it('marks the frame live exactly while a fight grants a button', () => {
+    const { button, player, root } = mount();
+    document.body.classList.add('interface-unlocked');
+    player.auras = [{ id: RIFT_KIT_AURA.frozenHeart, remaining: 6, duration: 9 }];
+    button.paint();
+    expect(root.classList.contains('xa-live')).toBe(true);
+    player.auras = [];
+    button.paint();
+    expect(root.classList.contains('xa-live')).toBe(false);
+  });
+
+  it('is force-shown, grabbable and outlined while unlocked', () => {
+    const css = readFileSync(
+      join(import.meta.dirname, '..', 'src', 'styles', 'hud.css'),
+      'utf8',
+    ).replace(/\r\n/g, '\n');
+    const rules = (selector: string) =>
+      [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter((m) => m[1].split(',').some((s) => s.trim() === selector))
+        .map((m) => m[2])
+        .join('\n');
+    // The painter writes display: none inline, so only !important can show the frame.
+    expect(rules('body.interface-unlocked #extra-action.tf-unlocked')).toContain(
+      'display: flex !important;',
+    );
+    // The root is click-through in play: without this the drag never starts.
+    expect(rules('#extra-action.tf-unlocked')).toContain('pointer-events: auto;');
+    expect(rules('#extra-action.tf-unlocked')).toContain('outline: 1px dashed var(--gold);');
+    expect(rules('#extra-action .tf-move-btn')).toContain('position: absolute;');
   });
 });

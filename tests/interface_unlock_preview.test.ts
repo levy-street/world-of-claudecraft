@@ -24,6 +24,7 @@ const HOST_IDS = [
   'pet-frame',
   'castbar',
   'swingbar',
+  'extra-action',
 ];
 
 beforeEach(() => {
@@ -55,6 +56,20 @@ describe('InterfaceUnlockPreview', () => {
     // The class-independent samples still mount.
     expect(previews('buff-bar')).toHaveLength(1);
     expect(previews('castbar')).toHaveLength(1);
+  });
+
+  it('samples the extra action button inert, with its real art and localized name', () => {
+    const preview = new InterfaceUnlockPreview(document);
+    preview.setActive(true);
+    const [sample] = previews('extra-action');
+    expect(sample?.querySelector('.xa-btn .xa-icon')?.getAttribute('src')).toContain(
+      'stub:ability:rift_purify',
+    );
+    expect(sample?.querySelector('.xa-name')?.textContent).toBe('Purify');
+    // A picture of the button, never a second pressable or focusable one.
+    expect(sample?.querySelector('button')).toBeNull();
+    preview.setActive(false);
+    expect(previews('extra-action')).toEqual([]);
   });
 
   it('aura rows sample with kind aura, and lock removes every overlay', () => {
