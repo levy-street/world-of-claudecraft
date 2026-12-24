@@ -390,9 +390,12 @@ export function shelterSpot(
  * two duelist spots it implies (square to the line to the boss, `half` out
  * either side): every spot must be open floor on the boss's tier, at least
  * `minBossDist` from the boss and `minGroupDist` from the group's centroid.
+ * The whole ring must also be joined to the boss by clear floor (ringInRoom):
+ * ground beyond the room's walls reads as open, so an open spot alone could be
+ * outside the room, where a duelist could never walk back in.
  * Bearings start straight AWAY from the group and sweep round both ways;
  * each bearing tries the distances in `dists` (farthest first). Null when
- * nothing in the room fits (the caller keeps the old beside-the-boss ring).
+ * nothing in the room fits (the caller falls back to duelRingFallback).
  */
 export function duelRingSpot(
   probe: FloorProbe,
@@ -423,6 +426,7 @@ export function duelRingSpot(
       for (const d of opts.dists) {
         const c = { x: boss.x + Math.sin(a) * d, z: boss.z + Math.cos(a) * d };
         if (!probe.open(c.x, c.z, opts.ringRadius * 0.5) || !onTier(c)) continue;
+        if (!ringInRoom(probe, boss, c, opts.ringRadius, opts.bodyRadius)) continue;
         const side = a + Math.PI / 2;
         const spots = [-1, 1].map((s) => ({
           x: c.x + Math.sin(side) * opts.half * s,
@@ -436,6 +440,92 @@ export function duelRingSpot(
   return null;
 }
 
+/** Is the ring at `c` wholly inside the boss's room: clear floor (stairs
+ *  included, never a drop) from him to its centre, and from there out to every
+ *  bearing of its wall plus the body that may be thrown out against it? */
+function ringInRoom(
+  probe: FloorProbe,
+  boss: Pt,
+  c: Pt,
+  ringRadius: number,
+  bodyRadius: number,
+): boolean {
+  const reaches = (from: Pt, to: Pt): boolean => {
+    const end = clearToward(probe, from, to, bodyRadius);
+    return end.x === to.x && end.z === to.z;
+  };
+  if (!reaches(boss, c)) return false;
+  const rim = ringRadius + bodyRadius;
+  for (let k = 0; k < DUEL_RING_STEPS; k++) {
+    const a = (k * 2 * Math.PI) / DUEL_RING_STEPS;
+    const p = { x: c.x + Math.sin(a) * rim, z: c.z + Math.cos(a) * rim };
+    if (!reaches(c, p)) return false;
+  }
+  return true;
+}
+
+/**
+ * The duel ring when no spot clears the boss's splash (duelRingSpot is null):
+ * the nearest thing to `offset` yards from him that is wholly inside the room.
+ * Bearings start TOWARD the group (floor somebody is standing on) and sweep
+ * round both ways, at `offset` first and then closer in. The boss's own spot
+ * when even that finds nothing: always in the room, never past a wall.
+ */
+export function duelRingFallback(
+  probe: FloorProbe,
+  opts: {
+    boss: Pt;
+    group: Pt | null;
+    facing: number;
+    offset: number;
+    ringRadius: number;
+    bodyRadius: number;
+  },
+): Pt {
+  const { boss, group } = opts;
+  let base = opts.facing;
+  if (group && Math.hypot(group.x - boss.x, group.z - boss.z) >= 0.5)
+    base = Math.atan2(group.x - boss.x, group.z - boss.z);
+  for (const share of DUEL_RING_FALLBACK_SHARES) {
+    const d = opts.offset * share;
+    for (let k = 0; k <= DUEL_RING_STEPS / 2; k++) {
+      for (const sign of k === 0 ? [1] : [1, -1]) {
+        const a = base + (sign * k * 2 * Math.PI) / DUEL_RING_STEPS;
+        const c = { x: boss.x + Math.sin(a) * d, z: boss.z + Math.cos(a) * d };
+        if (ringInRoom(probe, boss, c, opts.ringRadius, opts.bodyRadius)) return c;
+      }
+    }
+  }
+  return { x: boss.x, z: boss.z };
+}
+
+/** How far a body may be moved from `from` toward `to`: the farthest point of
+ *  the straight line reached over clear floor, so a forced move never carries
+ *  anyone into or past a wall. Stairs are walked (the rise is judged step by
+ *  step); a sheer drop between tiers stops it like a wall does. `from` itself
+ *  when it is boxed in. */
+export function clearToward(probe: FloorProbe, from: Pt, to: Pt, r: number): Pt {
+  const dx = to.x - from.x;
+  const dz = to.z - from.z;
+  const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.5));
+  let last: Pt = { x: from.x, z: from.z };
+  let lift = probe.lift(from.x, from.z);
+  for (let i = 1; i <= n; i++) {
+    const p =
+      i === n ? { x: to.x, z: to.z } : { x: from.x + (dx * i) / n, z: from.z + (dz * i) / n };
+    const at = probe.lift(p.x, p.z);
+    if (!probe.open(p.x, p.z, r) || Math.abs(at - lift) > STAIR_MAX_STEP_RISE) break;
+    lift = at;
+    last = p;
+  }
+  return last;
+}
+
+/** Most the floor may rise or drop over one half-yard step of a forced move:
+ *  above any rift staircase's slope, below a sheer tier edge. */
+const STAIR_MAX_STEP_RISE = 0.3;
+/** The fallback ring's distances, as a share of its offset (farthest first). */
+const DUEL_RING_FALLBACK_SHARES: readonly number[] = [1, 0.8, 0.6, 0.4, 0.2];
 /** Most the duel ring's floor may rise or drop from the boss's. */
 const DUEL_RING_MAX_RISE = 0.08;
 /** Bearings tried round the boss for the duel ring. */

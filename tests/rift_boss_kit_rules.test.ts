@@ -13,7 +13,6 @@ import {
   divideShadeCount,
   divideSkeletonCount,
   duelDecided,
-  duelRingCenter,
   duelStaminaPool,
   duelWinner,
   heartHoldLimit,
@@ -162,16 +161,11 @@ describe('Durgan: duel resolution', () => {
     expect(pickPair([5], 0, 0)).toBeNull();
   });
 
-  it('the ring holds duelists inside and sits toward the group', () => {
+  it('the ring holds duelists inside', () => {
     expect(clampIntoRing({ x: 1, z: 0 }, { x: 0, z: 0 }, 3.6)).toBeNull();
     const back = clampIntoRing({ x: 10, z: 0 }, { x: 0, z: 0 }, 3.6);
     expect(back?.x).toBeCloseTo(3.25, 5);
     expect(back?.z).toBeCloseTo(0, 5);
-    const c = duelRingCenter({ x: 0, z: 0 }, { x: 0, z: 20 }, 0, 10);
-    expect(c.x).toBeCloseTo(0, 5);
-    expect(c.z).toBeCloseTo(10, 5);
-    const f = duelRingCenter({ x: 0, z: 0 }, null, Math.PI / 2, 10);
-    expect(f.x).toBeCloseTo(10, 5);
   });
 });
 

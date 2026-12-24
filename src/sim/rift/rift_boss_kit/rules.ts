@@ -200,25 +200,6 @@ export function pushOutOfRing(
   return { x: center.x + (dx / d) * outer, z: center.z + (dz / d) * outer };
 }
 
-/** Where the duel ring goes: `offset` yards from the boss toward where the
- *  group stands (the open floor), so it is always inside the room. */
-export function duelRingCenter(
-  boss: { x: number; z: number },
-  groupCentroid: { x: number; z: number } | null,
-  facing: number,
-  offset: number,
-): { x: number; z: number } {
-  let dx = groupCentroid ? groupCentroid.x - boss.x : 0;
-  let dz = groupCentroid ? groupCentroid.z - boss.z : 0;
-  let d = Math.sqrt(dx * dx + dz * dz);
-  if (d < 0.5) {
-    dx = Math.sin(facing);
-    dz = Math.cos(facing);
-    d = 1;
-  }
-  return { x: boss.x + (dx / d) * offset, z: boss.z + (dz / d) * offset };
-}
-
 /** The purify channel completes after `purifySec` uninterrupted seconds. */
 export function purifyComplete(elapsedSec: number, purifySec: number): boolean {
   return elapsedSec >= purifySec - 1e-6;

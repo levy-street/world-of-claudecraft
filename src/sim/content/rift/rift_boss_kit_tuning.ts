@@ -305,8 +305,9 @@ export const RIFT_KIT_TUNING = {
      *  a bout. Each duelist stands at least `ringMinBossDist` from him (his
      *  Seismic Stomp reaches 12) and `ringMinGroupDist` from the group (his
      *  Sweeping Arc reaches 9 round whoever he is hitting). Only when the
-     *  room has no such spot does the ring fall back to `ringOffset` beside
-     *  him (2026-12-13 bot test: a duelist at 10 yd died to the Arc). */
+     *  room has no such spot does the ring fall back to `ringOffset` or
+     *  less from him, still inside the walls (2026-12-13 bot test: a
+     *  duelist at 10 yd died to the Arc). */
     ringDists: [15, 14, 13.5] as readonly number[],
     ringMinBossDist: 13,
     ringMinGroupDist: 10.5,
