@@ -51,6 +51,10 @@ const ACTION_KEY: Record<GuildBankLogRowKind, TranslationKey> = {
   openBank: 'hudChrome.bank.logActionOpenBank',
   charterFee: 'hudChrome.bank.logActionCharterFee',
   adminPurge: 'hudChrome.bank.logActionAdminPurge',
+  unlockSocket: 'hudChrome.bank.logActionUnlockSocket',
+  socketBag: 'hudChrome.bank.logActionSocketBag',
+  unsocketBag: 'hudChrome.bank.logActionUnsocketBag',
+  upgradeVault: 'hudChrome.bank.logActionUpgradeVault',
 };
 
 /** Kinds that put something INTO the guild's holdings; every other kind takes
@@ -59,6 +63,7 @@ const ACTION_KEY: Record<GuildBankLogRowKind, TranslationKey> = {
 const INBOUND_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKind>([
   'depositItem',
   'depositMoney',
+  'socketBag',
 ]);
 
 /** The column headers, in column order. */
@@ -360,6 +365,8 @@ export class GuildBankLogPane {
       case 'depositItem':
       case 'withdrawItem':
       case 'adminPurge':
+      case 'socketBag':
+      case 'unsocketBag':
         return t('hudChrome.bank.logDetailItem', {
           count: this.count(row.count),
           item: this.itemName(row.itemId),
@@ -369,6 +376,8 @@ export class GuildBankLogPane {
       case 'buySlots':
       case 'openBank':
       case 'charterFee':
+      case 'unlockSocket':
+      case 'upgradeVault':
         return formatMoney(row.copper);
       default: {
         const unreachable: never = row.kind;

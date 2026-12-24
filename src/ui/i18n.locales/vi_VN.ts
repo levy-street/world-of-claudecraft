@@ -705,8 +705,6 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Trò Chuyện Sĩ Quan',
   'hudChrome.guildRanks.perm.promote': 'Thăng Chức',
   'hudChrome.guildRanks.perm.remove': 'Loại Bỏ',
-  'hudChrome.guildRanks.permHint.bank':
-    'Gửi và rút đồng xu và vật phẩm trong ngân hàng bang hội. Mọi thành viên đều có thể xem nó.',
   'hudChrome.guildRanks.permHint.events': 'Thêm và xóa các sự kiện lịch bang hội.',
   'hudChrome.guildRanks.permHint.invite': 'Mời người chơi vào bang hội và trả lời cam kết của họ.',
   'hudChrome.guildRanks.permHint.motd': 'Chỉnh sửa bảng tin bang hội.',
@@ -4891,8 +4889,6 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'hud.combat.floatingBlock': '{amount} Đỡ Đòn',
   'hud.keybinds.actions.arena': 'PvP (Cánh Đồng Trũng Gai và Đấu Trường)',
   'hudChrome.auraEffect.carriedFlag': 'Bạn đang mang cờ địch. Hủy hiệu ứng này để thả nó xuống.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Chỉ sĩ quan bang hội mới có thể thay đổi ngân hàng bang hội.',
   'hudChrome.bank.guildUnopenedNote': 'Ngân hàng bang hội chưa được mở.',
   'hudChrome.bank.logUnavailable': 'Không thể đọc nhật ký ngân hàng bang hội lúc này.',
   'hudChrome.bg.azure': 'Xanh Lam',

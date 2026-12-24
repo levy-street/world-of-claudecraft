@@ -9,10 +9,11 @@
 //   If the original log replays cleanly onto a book, the compacted log
 //   replays cleanly onto the SAME book and leaves it in the SAME state.
 //
-// (Pinned in tests/guild_bank_persistence.test.ts.) Slot ops are the only
-// order-sensitive entries (each carries an absolute before/after ladder
-// witness), so the log is split into segments AROUND them and only the gold
-// and item entries inside a segment are netted. Within one segment:
+// (Pinned in tests/guild_bank_persistence.test.ts.) Slot ops and socket ops
+// are the only order-sensitive entries (each carries an absolute witness: the
+// ladder's before/after, or the one socket it touched), so the log is split
+// into segments AROUND them and only the gold and item entries inside a
+// segment are netted. Within one segment:
 //
 //   - every gold delta collapses into at most ONE net copperDelta entry;
 //   - item deltas collapse per (itemId, canonical instance, craftedRecipeId),
@@ -45,7 +46,11 @@ import { type GuildBankOpDelta, guildBankDeltaIdentityKey } from '../src/sim/gui
 // entries here that the replay and the inverse treat as distinct.
 const identityKey = guildBankDeltaIdentityKey;
 
-const isSlotOp = (d: GuildBankOpDelta): boolean => d.op === 'open_bank' || d.op === 'buy_slots';
+const isSocketOp = (d: GuildBankOpDelta): boolean =>
+  d.op === 'unlock_socket' || d.op === 'socket_bag' || d.op === 'unsocket_bag';
+const isSlotOp = (d: GuildBankOpDelta): boolean =>
+  d.op === 'open_bank' || d.op === 'buy_slots' || d.op === 'buy_vault_rung' || isSocketOp(d);
+
 const isGoldOp = (d: GuildBankOpDelta): boolean =>
   d.op === 'deposit_gold' || d.op === 'withdraw_gold';
 
@@ -124,10 +129,11 @@ export function compactGuildBankOpLog(log: readonly GuildBankOpDelta[]): GuildBa
     if (isSlotOp(d)) {
       out.push(...compactSegment(segment));
       segment = [];
-      // Slot ops stay verbatim and in place: each carries an absolute ladder
-      // witness (before/after) that both the replay and the inverse depend on,
-      // and a book only ever climbs seven rungs in its whole lifetime, so they
-      // are not a growth term.
+      // Slot and socket ops stay verbatim and in place: each carries an
+      // absolute witness that both the replay and the inverse depend on. A
+      // book only climbs its ladder rungs and socket unlocks once in its whole
+      // lifetime, and the cancellation above removes the repeatable bag
+      // round trips, so none of them is a growth term.
       out.push(d);
       continue;
     }

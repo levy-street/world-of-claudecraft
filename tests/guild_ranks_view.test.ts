@@ -26,7 +26,7 @@ import type { GuildInfo, GuildMemberInfo, SocialInfo } from '../src/world_api';
 const LADDER: GuildRankDef[] = [
   { id: 'leader', name: '', perms: [...GUILD_RANK_PERMISSIONS] },
   { id: 'officer', name: 'Council', perms: ['invite', 'remove'] },
-  { id: 'r1', name: '', perms: ['bank'] },
+  { id: 'r1', name: '', perms: ['bankDepositItems'] },
   { id: 'member', name: '', perms: [] },
 ];
 
@@ -72,13 +72,13 @@ function social(rank: string, ranks?: GuildRankDef[]): SocialInfo {
 describe('guildLadder / viewerGuildCan', () => {
   it('an older server frame (no ladder) resolves to the default ladder', () => {
     expect(guildLadder(social('officer').guild)).toEqual(defaultGuildRankLadder());
-    expect(viewerGuildCan(social('officer').guild, 'bank')).toBe(true);
+    expect(viewerGuildCan(social('officer').guild, 'bankDepositItems')).toBe(true);
     expect(viewerGuildCan(social('officer').guild, 'promote')).toBe(false);
   });
 
   it('follows a custom ladder, fails closed on unknown ids, and answers false guildless', () => {
-    expect(viewerGuildCan(social('r1', LADDER).guild, 'bank')).toBe(true);
-    expect(viewerGuildCan(social('officer', LADDER).guild, 'bank')).toBe(false);
+    expect(viewerGuildCan(social('r1', LADDER).guild, 'bankDepositItems')).toBe(true);
+    expect(viewerGuildCan(social('officer', LADDER).guild, 'bankDepositItems')).toBe(false);
     expect(viewerGuildCan(social('r9', LADDER).guild, 'invite')).toBe(false);
     expect(viewerGuildCan(null, 'invite')).toBe(false);
     expect(viewerGuildCan(undefined, 'invite')).toBe(false);
@@ -113,7 +113,11 @@ describe('guildRanksPanelView (the Ranks tab)', () => {
     ]);
     expect(view.rows[0].locked).toBe(true);
     expect(Object.values(view.rows[0].perms).every(Boolean)).toBe(true);
-    expect(view.rows[1].perms).toMatchObject({ invite: true, remove: true, bank: false });
+    expect(view.rows[1].perms).toMatchObject({
+      invite: true,
+      remove: true,
+      bankDepositItems: false,
+    });
   });
 
   it('counts holders per rank, an unknown id counting at the joining rank', () => {

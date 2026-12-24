@@ -103,7 +103,7 @@ describe('storageRungRefusalTargets', () => {
       'You are busy. Try again in a moment.',
       'You are too far from the banker.',
       'You must be in a guild to use the guild bank.',
-      'Only guild officers may use the guild bank.',
+      'Your guild rank does not allow that in the guild bank.',
       'The guild bank is closing. Try again in a moment.',
       'Something unrelated failed.',
     ]) {

@@ -43,6 +43,7 @@ const NO_MODE: BagMode = {
   bankDeposit: false,
   bankSocketable: false,
   guildBankDeposit: false,
+  guildBankSocketable: false,
   vaultDeposit: false,
   petFeed: false,
 };
@@ -645,6 +646,62 @@ describe('bagItemAction bank socket arm (phase 07)', () => {
   });
 });
 
+describe('bagItemAction guild bank socket arm', () => {
+  const GUILD_SOCKET_MODE: BagMode = {
+    ...NO_MODE,
+    bankOpen: true,
+    guildBankDeposit: true,
+    guildBankSocketable: true,
+  };
+
+  it('sockets a payload-free bag into the guild bank while a socket is open', () => {
+    expect(bagItemAction(ITEMS.pouch, GUILD_SOCKET_MODE)).toBe('guildBankSocketBag');
+  });
+
+  it('falls back to the plain guild deposit per blocked dimension, one arm each', () => {
+    expect(bagItemAction(ITEMS.pouch, { ...GUILD_SOCKET_MODE, guildBankSocketable: false })).toBe(
+      'guildBankDeposit',
+    );
+    expect(bagItemAction(ITEMS.pouch, GUILD_SOCKET_MODE, { signer: 'Maker' })).toBe(
+      'guildBankDeposit',
+    );
+    expect(bagItemAction(ITEMS.pouch, GUILD_SOCKET_MODE, undefined, 'tailoring_linen_pouch')).toBe(
+      'guildBankDeposit',
+    );
+    expect(bagItemAction(ITEMS.sword, GUILD_SOCKET_MODE)).toBe('guildBankDeposit');
+    // The personal socket flag never arms the guild arm.
+    expect(
+      bagItemAction(ITEMS.pouch, {
+        ...GUILD_SOCKET_MODE,
+        guildBankSocketable: false,
+        bankSocketable: true,
+      }),
+    ).toBe('guildBankDeposit');
+  });
+
+  it('keeps the guild deny checks ABOVE the socket arm', () => {
+    expect(bagItemAction(ITEMS.questItem, GUILD_SOCKET_MODE)).toBe('guildBankDepositBlockedQuest');
+  });
+
+  it('the hover hint mirrors the click arm exactly, dimension for dimension', () => {
+    expect(bagTooltipHintKey(ITEMS.pouch, GUILD_SOCKET_MODE)).toBe(
+      'hudChrome.bank.guildSocketHint',
+    );
+    expect(
+      bagTooltipHintKey(ITEMS.pouch, { ...GUILD_SOCKET_MODE, guildBankSocketable: false }),
+    ).toBe('hudChrome.bank.guildDepositHint');
+    expect(bagTooltipHintKey(ITEMS.pouch, GUILD_SOCKET_MODE, { signer: 'Maker' })).toBe(
+      'hudChrome.bank.guildDepositHint',
+    );
+    expect(
+      bagTooltipHintKey(ITEMS.pouch, GUILD_SOCKET_MODE, undefined, 'tailoring_linen_pouch'),
+    ).toBe('hudChrome.bank.guildDepositHint');
+    expect(bagTooltipHintKey(ITEMS.sword, GUILD_SOCKET_MODE)).toBe(
+      'hudChrome.bank.guildDepositHint',
+    );
+  });
+});
+
 describe('bag mode chain order pin (insertion guard)', () => {
   // Pins the RELATIVE order between simultaneously-on modes, not just each mode
   // alone (the priority-order test above flips one flag at a time, so a ladder
@@ -664,6 +721,8 @@ describe('bag mode chain order pin (insertion guard)', () => {
     // its bag arm too (socket over deposit for a payload-free bag).
     bankSocketable: true,
     guildBankDeposit: true,
+    // The guild twin of bankSocketable: a modifier inside the guild rung.
+    guildBankSocketable: true,
     // ON, like every other rung: the guard's whole job is to walk EVERY rung
     // in ladder order (an off flag would let the vault rung move without a
     // red, defeating the insertion guard by value).
@@ -683,6 +742,11 @@ describe('bag mode chain order pin (insertion guard)', () => {
     mode = { ...mode, vendorOpen: false };
     expect(bagItemAction(ITEMS.sword, mode)).toBe('guildBankDeposit');
     expect(bagItemAction(ITEMS.questItem, mode)).toBe('guildBankDepositBlockedQuest');
+    // The guild rung's bag arm: socket while the guild bank has an open
+    // socket; peel the modifier and the same click deposits the bag.
+    expect(bagItemAction(ITEMS.pouch, mode)).toBe('guildBankSocketBag');
+    mode = { ...mode, guildBankSocketable: false };
+    expect(bagItemAction(ITEMS.pouch, mode)).toBe('guildBankDeposit');
     mode = { ...mode, guildBankDeposit: false };
     expect(bagItemAction(ITEMS.sword, mode)).toBe('bankDeposit');
     expect(bagItemAction(ITEMS.questItem, mode)).toBe('bankDepositBlockedQuest');
@@ -845,6 +909,9 @@ describe('bag mode chain order pin (insertion guard)', () => {
     expect(bagTooltipHintKey(ITEMS.sword, mode, { boundTo: 7 })).toBe(
       'hudChrome.bank.guildCannotDeposit',
     );
+    expect(bagTooltipHintKey(ITEMS.pouch, mode)).toBe('hudChrome.bank.guildSocketHint');
+    mode = { ...mode, guildBankSocketable: false };
+    expect(bagTooltipHintKey(ITEMS.pouch, mode)).toBe('hudChrome.bank.guildDepositHint');
     mode = { ...mode, guildBankDeposit: false };
     expect(bagTooltipHintKey(ITEMS.sword, mode)).toBe('hudChrome.bank.depositHint');
     expect(bagTooltipHintKey(ITEMS.questItem, mode)).toBe('hudChrome.bank.cannotDeposit');

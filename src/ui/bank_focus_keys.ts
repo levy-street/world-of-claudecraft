@@ -34,6 +34,11 @@ export function annotateGuildFocusKeys(el: HTMLElement, model: GuildBankViewMode
   if (deposit) deposit.dataset.focusKey = 'gbank:deposit-gold';
   if (withdraw) withdraw.dataset.focusKey = 'gbank:withdraw-gold';
   stampFocusKey(el, '.bank-buy-btn', 'gbank:buy');
+  // The bag-socket row paints one cell per socket in socket order, so the
+  // cell index IS the socket index (guild_bank_socket_row.ts).
+  el.querySelectorAll<HTMLElement>('.gbank-sockets .bank-socket').forEach((cell, i) => {
+    cell.dataset.focusKey = `gbank:socket:${i}`;
+  });
   // The history's controls. The Show older button vanishes while its page
   // loads, so a restore aimed at it falls through the ladder to Close; the
   // chips are always present and re-land exactly.

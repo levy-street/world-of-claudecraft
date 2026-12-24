@@ -15,6 +15,10 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
 - Base `release/v0.34.0`, branch `feature/guild-bank`. PR A (`feature/guild-social-v1`)
   lands first; rebase this branch over the release branch after it merges (both touch
   `server/social.ts` / `server/game.ts` social wiring).
+- SUPERSEDED for edits (custom ranks, per-right bank access): `GUILD_BANK_EDIT_RANKS`
+  and `requireOfficerBook`, named below and in later entries, are gone. Each op checks
+  one of six per-rank rights (`src/sim/guild_bank_rights.ts`, `requireGuildBankRight`);
+  see `docs/prd/guild-custom-ranks.md`. The entries below are kept as history.
 - Officer+ only (leader included): see, deposit, withdraw, buy expansions. Members get no
   snapshot data and no UI tab.
   REVISED (2026-08-06, v0.35 member read-only view): the VIEW gate is now guild-wide.
@@ -465,6 +469,46 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
   ALWAYS a table lookup indexed by bought-rung count, never client-supplied.
   `GUILD_BANK_LADDER_POSITIONS = [0, 24, 30, 36, 42, 48, 54, 60]` is the set of
   valid purchasedSlots values; sanitize floors onto it (max 60 slots).
+  **Superseded by the personal-bank lockstep (guild bank bag sockets):** rung 0
+  stays the 9g purse-paid opening (24 slots); rungs 1..12 now mirror the personal
+  bank's twelve +6 expansions (`BANK_EXPANSION_PRICES`) at the personal price plus
+  25% (625c..150g; 301g12s50c total), so `GUILD_BANK_LADDER_POSITIONS` runs
+  0, 24, 30, ..., 96 (max 96 slots). Every position of the old ladder is still a
+  valid position, so no bought slot is lost. Pinned by `tests/guild_bank.test.ts`.
+- `GUILD_BANK_BAG_SOCKETS = 4` and `GUILD_BANK_SOCKET_PRICES = [937_500, 1_250_000,
+  1_562_500, 1_875_000]` copper (the personal `BANK_SOCKET_PRICES` plus 25%). Sockets
+  unlock in order from the TREASURY once the bank is open; the Guild Master and
+  ranks with the bank permission socket and unsocket any tradeable bag (the
+  anonymous-pipe policy refuses soulbound and untradeable bags), one socket per
+  command, never a swap. Socketed bag slots join the book's general/materials
+  pools (`guildBankPools`), exactly like the personal bank. The persisted row
+  omits `unlockedSockets` and `socketBags` while they sit at their defaults.
+  Code: `src/sim/guild_bank_sockets.ts` (ops), `src/sim/guild_bank_socket_replay.ts`
+  (escrow replay), pinned by `tests/guild_bank_sockets.test.ts` and
+  `tests/server/guild_bank_socket_ledger.test.ts`.
+- **Material vault:** a second store on the same book (`vault`, `vaultRungs`),
+  bought from the treasury one rung at a time (`GUILD_VAULT_RUNG_PRICES`; the
+  first rung unlocks it, the whole ladder costs 1000g). Each rung holds
+  `GUILD_VAULT_UNITS_PER_RUNG` more of EACH material. `guild_bank_deposit` fills
+  the vault first and sends only the excess to the ordinary slots, all or
+  nothing; materials already in ordinary slots stay there on unlock.
+  - **Crafting never draws from it.** Materials are withdrawn first. Pinned by
+    behavior and by a source scan in `tests/guild_vault_crafting.test.ts`.
+  - Rights: a vault withdrawal needs `bankWithdrawMaterials`, a rung needs
+    `bankWithdrawGold`.
+  - Ledger ops `vault_deposit`, `vault_withdraw`, `buy_vault_rung`; a deposit
+    split over both stores writes one row per store. A rung carries its `vaultRung`
+    compare-and-swap witness, like a socket's `socketIndex`.
+  - `book.vault` is COPY-ON-WRITE: never mutate it in place. Its identity is the
+    revision the shared `gvault` wire string and the ledger diff rely on.
+  - A deposit is refused while the book would pass `GUILD_BOOK_DEPOSIT_MAX_BYTES`
+    (exact per-gatherer sources grow with contributors); withdrawing always works.
+  - FORWARD-ONLY: a server build from before the vault drops both fields when it
+    saves the book. Do not roll back past this release once a vault is unlocked.
+  - Code: `src/sim/guild_vault_store.ts` (capacity, routing, replay),
+    `src/sim/guild_vault.ts` (commands), `server/guild_vault_ledger.ts`,
+    `server/guild_vault_wire.ts`; pinned by `tests/guild_vault.test.ts` and
+    `tests/server/guild_vault_ledger.test.ts`.
 - `GUILD_BANK_TREASURY_CAP = 1_000_000_000` copper (100,000 gold). Deposits that would
   exceed it are refused with an error, never truncated.
 

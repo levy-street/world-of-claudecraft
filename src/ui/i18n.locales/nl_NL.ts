@@ -740,7 +740,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Officierenchat',
   'hudChrome.guildRanks.perm.promote': 'Promoveren',
   'hudChrome.guildRanks.perm.remove': 'Verwijderen',
-  'hudChrome.guildRanks.permHint.bank': 'Stort en stort munten en items in de gildebankkluis.',
   'hudChrome.guildRanks.permHint.events': 'Voeg gilde-agendagebeurtenissen toe en verwijder ze.',
   'hudChrome.guildRanks.permHint.invite':
     'Nodig spelers uit voor de gilde en beantwoord hun beloften.',
@@ -4955,8 +4954,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': "PvP (Doornholte-Velden en Arena's)",
   'hudChrome.auraEffect.carriedFlag':
     'Je draagt de vlag van de vijand. Zeg deze buff op om hem te laten vallen.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Alleen gildeofficieren kunnen wijzigingen aanbrengen in de gildebank.',
   'hudChrome.bank.guildUnopenedNote': 'De gildebank is nog niet geopend.',
   'hudChrome.bank.logUnavailable':
     'Het logboek van de gildebank kan op dit moment niet worden gelezen.',
