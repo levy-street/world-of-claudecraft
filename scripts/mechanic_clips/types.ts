@@ -43,6 +43,8 @@ export interface ClipScenario {
   /** Runs once after the pull, before the clip clock starts. */
   setup?: (stage: ClipStage) => void;
   cues: readonly Cue[];
+  /** Runs every tick of the clip, for steps that follow a moving danger. */
+  track?: (stage: ClipStage) => void;
   camera: readonly CameraKey[];
   /** What must have happened by the end, or the staging is broken. */
   verify: (stage: ClipStage) => string | null;

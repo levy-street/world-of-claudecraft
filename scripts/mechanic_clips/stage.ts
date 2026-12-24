@@ -18,7 +18,7 @@ export interface BossStaging {
   arenaId: string;
   /** Names the practice raid command reuses, in roster order. */
   botNames: readonly string[];
-  raidCommand: (difficulty: string) => string;
+  raidCommands: (difficulty: string) => readonly string[];
   /** Park every mechanic the scene did not ask for. Runs every tick. */
   quiet: (boss: Entity, allowed: ReadonlySet<string>) => void;
 }
@@ -29,6 +29,8 @@ interface Raider {
   goal: { x: number; z: number } | null;
   busy: boolean;
   targetId: number | null;
+  /** The enemy a melee raider is running after. */
+  chasing: Entity | null;
   nextCastTick: number;
 }
 
@@ -82,7 +84,7 @@ export class ClipStage {
       if (!meta) throw new Error(`no meta for ${name}`);
       meta.isDevBot = true;
     }
-    this.say(staging.raidCommand(scenario.difficulty));
+    for (const command of staging.raidCommands(scenario.difficulty)) this.say(command);
     const instance = sim.instances.find(
       (c) => c.dungeonId === staging.arenaId && c.partyKey === sim.ctx.instanceKeyFor(sim.playerId),
     );
@@ -112,6 +114,7 @@ export class ClipStage {
         goal: null,
         busy: true,
         targetId: null,
+        chasing: null,
         nextCastTick: 0,
       });
     }
@@ -143,15 +146,21 @@ export class ClipStage {
   /** Put the world back so another scene can be staged in the same game. */
   strike(): void {
     const { sim } = this;
-    const instance = sim.instances.find((c) => c.mobIds.includes(this.boss.id));
-    if (instance) freeInstance(sim.ctx, instance);
-    sim.stopAutoAttack(this.tank.id);
-    leaveDungeon(sim.ctx, this.tank.id);
-    for (const r of this.raiders.values()) sim.removePlayer(r.entity.id);
-    this.tank.auras = [];
-    this.tank.inCombat = false;
-    this.tank.targetId = null;
-    this.tank.cooldowns.clear();
+    const { player } = sim;
+    // Every claim, not just the boss's room: a raid passes through others on
+    // its way in. A scene that failed half way is struck the same way.
+    for (const instance of sim.instances) {
+      if (instance.partyKey !== null) freeInstance(sim.ctx, instance);
+    }
+    sim.stopAutoAttack(player.id);
+    leaveDungeon(sim.ctx, player.id);
+    for (const meta of [...sim.players.values()]) {
+      if (meta.isDevBot) sim.removePlayer(meta.entityId);
+    }
+    player.auras = [];
+    player.inCombat = false;
+    player.targetId = null;
+    player.cooldowns.clear();
     this.emptyWorldAround(new Set());
     sim.drainEvents();
   }
@@ -168,6 +177,7 @@ export class ClipStage {
       while (this.cueIndex < cues.length && cues[this.cueIndex].at <= this.seconds + 1e-6) {
         cues[this.cueIndex++].run(this);
       }
+      this.scenario.track?.(this);
     }
     this.drive();
     const events = this.sim.tick();
@@ -241,7 +251,10 @@ export class ClipStage {
 
   /** A dev command, spaced past the chat limiter. */
   say(command: string): void {
+    const { hp } = this.boss ?? {};
     this.sim.chat(command);
+    // A phase trigger sets his health: hold him there from now on.
+    if (this.holdHp > 0 && this.boss.hp !== hp) this.holdHp = this.boss.hp;
     this.sim.drainEvents().forEach((e) => {
       // The game reports some successes as error toasts; only a dev refusal counts.
       if (e.type === 'error' && e.text.startsWith('[dev]'))
@@ -272,6 +285,7 @@ export class ClipStage {
     const r = this.raiders.get(name);
     if (!r) throw new Error(`${this.scenario.id}: no raider ${name}`);
     r.goal = goal;
+    r.chasing = null;
   }
 
   moveTank(spot: Spot): void {
@@ -314,14 +328,32 @@ export class ClipStage {
 
   /** Send every raider standing in (or near) a circle to the nearest clear ground. */
   leaveCircles(circles: readonly { x: number; z: number }[], radius: number): void {
-    const clear = (p: { x: number; z: number }) =>
-      circles.every((c) => Math.hypot(p.x - c.x, p.z - c.z) > radius + 1.5);
-    for (const [name, r] of this.raiders) {
-      const { x, z } = r.entity.pos;
+    this.leaveArea((p) => circles.every((c) => Math.hypot(p.x - c.x, p.z - c.z) > radius + 1.5));
+  }
+
+  /** Send every raider who is not on `clear` ground to the nearest that is. */
+  leaveArea(clear: (p: { x: number; z: number }) => boolean, withTank = false): void {
+    const bodies = [...this.raiders].map(([name, r]) => ({ name, entity: r.entity }));
+    for (const { name, entity } of withTank
+      ? [...bodies, { name: '', entity: this.tank }]
+      : bodies) {
+      const { x, z } = entity.pos;
       if (clear({ x, z })) continue;
       const goal = nearestClear({ x, z }, clear);
-      if (goal) this.moveToWorld(name, goal);
+      if (!goal) continue;
+      if (name) this.moveToWorld(name, goal);
+      else this.tankGoal = goal;
     }
+  }
+
+  /** Who the named boss ability has damaged so far in the clip. */
+  hitBy(ability: string): string[] {
+    const hit = this.events.flatMap((e) =>
+      e.type === 'damage' && e.ability === ability
+        ? [e.targetId === this.tank.id ? 'tank' : (this.nameOf(e.targetId) ?? '')]
+        : [],
+    );
+    return [...new Set(hit)].filter(Boolean);
   }
 
   private place(e: Entity, spot: Spot): void {
@@ -349,6 +381,9 @@ export class ClipStage {
       sim.startAutoAttack(this.tank.id);
     }
     for (const r of this.raiders.values()) {
+      if (r.goal && r.chasing && !r.chasing.dead) {
+        r.goal = { x: r.chasing.pos.x, z: r.chasing.pos.z };
+      }
       if (this.walk(r.entity, r.goal)) r.goal = null;
       if (r.goal || r.busy || this.tick < r.nextCastTick || this.tick < 0) continue;
       this.fill(r);
@@ -377,7 +412,10 @@ export class ClipStage {
     const gap = Math.hypot(target.pos.x - e.pos.x, target.pos.z - e.pos.z);
     if (!r.spec.spell) {
       if (!e.autoAttack) sim.startAutoAttack(e.id);
-      if (gap > MELEE_REACH && target !== this.boss) r.goal = { x: target.pos.x, z: target.pos.z };
+      if (gap > MELEE_REACH && target !== this.boss) {
+        r.goal = { x: target.pos.x, z: target.pos.z };
+        r.chasing = target;
+      }
       return;
     }
     if (gap > CAST_REACH) {

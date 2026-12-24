@@ -27,8 +27,9 @@ const FPS = 30;
 // Drawn at twice the clip size and scaled down, which is the antialiasing.
 const DRAWN = { width: 1280, height: 720 };
 const CLIP = { width: 640, height: 360 };
+/** Kilobits per second for a clip that stays under 1 MB, players may be on mobile data. */
+const rateFor = (seconds) => Math.min(1000, Math.floor(7400 / seconds));
 const DIRECTOR = '/scripts/mechanic_clips/page.ts';
-const MANIFEST = 'src/ui/boss_journal/mechanic_clip_manifest.ts';
 const wanted = process.argv.slice(2);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -79,13 +80,23 @@ async function newGame(browser) {
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.log('  page error:', e.message));
   await page.evaluateOnNewDocument(installHold, PRESET);
-  await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'load', timeout: 180000 });
-  const booted = await enterOfflineGame(page, {
-    charName: 'Tank',
-    gameBootTimeoutMs: 180000,
-    selectorTimeoutMs: 90000,
-    settleMs: 3000,
-  });
+  let booted = false;
+  // On a busy machine the first load can stall before the class cards appear.
+  for (let tries = 1; !booted; tries++) {
+    try {
+      await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'load', timeout: 180000 });
+      booted = await enterOfflineGame(page, {
+        charName: 'Tank',
+        gameBootTimeoutMs: 180000,
+        selectorTimeoutMs: 60000,
+        settleMs: 3000,
+      });
+      if (!booted) break;
+    } catch (error) {
+      if (tries === 3) throw error;
+      console.log(`start ${tries} stalled, loading again: ${error.message}`);
+    }
+  }
   if (!booted) throw new Error('the offline world did not boot');
   return page;
 }
@@ -128,9 +139,9 @@ async function film(page, clip) {
       '-crf',
       '23',
       '-maxrate',
-      '1000k',
+      `${rateFor(clip.seconds)}k`,
       '-bufsize',
-      '2000k',
+      `${rateFor(clip.seconds)}k`,
       '-movflags',
       '+faststart',
       `${base}.mp4`,
@@ -165,26 +176,24 @@ function hashName(base) {
   return file;
 }
 
-/** Rewrite the filmed rows; a refilmed clip is unpublished until it is uploaded. */
+/** A refilmed clip is unpublished until its new file is uploaded. */
 async function saveManifest(rows) {
-  const { MECHANIC_CLIPS } = await vite.ssrLoadModule(`/${MANIFEST}`);
-  const clips = { ...MECHANIC_CLIPS };
-  for (const { id, file, behaviour } of rows) {
-    const published = clips[id]?.file === file && clips[id].published;
-    clips[id] = { file, behaviour, published };
-  }
-  const body = Object.keys(clips)
-    .sort()
-    .map((id) => {
-      const { file, behaviour, published } = clips[id];
-      return `  '${id}': {\n    file: '${file}',\n    behaviour: '${behaviour}',\n    published: ${published},\n  },\n`;
-    })
-    .join('');
-  const head = fs.readFileSync(MANIFEST, 'utf8').split('export const MECHANIC_CLIPS')[0];
-  fs.writeFileSync(
-    MANIFEST,
-    `${head}export const MECHANIC_CLIPS: Readonly<Record<string, MechanicClipRow>> = {\n${body}};\n`,
+  const load = (name) => vite.ssrLoadModule(`/scripts/mechanic_clips/${name}.ts`);
+  const [{ sceneFor }, { looksFingerprint }, { saveRows }] = [
+    await load('scenarios/index'),
+    await load('looks'),
+    await load('manifest_file'),
+  ];
+  const { MECHANIC_CLIPS } = await vite.ssrLoadModule(
+    '/src/ui/boss_journal/mechanic_clip_manifest.ts',
   );
+  const changed = {};
+  for (const { id, file, behaviour } of rows) {
+    const same = MECHANIC_CLIPS[id]?.file === file && MECHANIC_CLIPS[id].status === 'published';
+    const looks = looksFingerprint(sceneFor(id).scenario);
+    changed[id] = { file, behaviour, looks, status: same ? 'published' : 'filmed' };
+  }
+  saveRows(changed);
 }
 
 fs.mkdirSync(OUT, { recursive: true });

@@ -129,6 +129,7 @@ describe('/dev ignivar trigger', () => {
       ['brand', (f) => f.auras('ignivar_brand_of_the_pyre') > 0],
       ['torrent', (f) => f.boss.castingAbility === 'Searing Torrent'],
       ['rain', (f) => f.boss.castingAbility === 'Rain of Cinders'],
+      ['meteors', (f) => (f.boss.ignivar?.meteorPoints.length ?? 0) > 0],
       ['rays', (f) => f.boss.castingAbility === 'Revolving Inferno'],
       ['wave', (f) => f.boss.castingAbility === 'Forge Wave'],
     ];

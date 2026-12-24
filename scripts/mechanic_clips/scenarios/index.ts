@@ -2,7 +2,9 @@
 
 import type { BossStaging } from '../stage';
 import type { ClipScenario } from '../types';
+import { IGNIVAR_SCENARIOS, IGNIVAR_STAGING } from './ignivar';
 import { NYTHRAXIS_SCENARIOS, NYTHRAXIS_STAGING } from './nythraxis';
+import { VARKHUL_SCENARIOS, VARKHUL_STAGING } from './varkhul';
 
 export interface BossScenes {
   staging: BossStaging;
@@ -11,6 +13,8 @@ export interface BossScenes {
 
 export const BOSS_SCENES: readonly BossScenes[] = [
   { staging: NYTHRAXIS_STAGING, scenarios: NYTHRAXIS_SCENARIOS },
+  { staging: IGNIVAR_STAGING, scenarios: IGNIVAR_SCENARIOS },
+  { staging: VARKHUL_STAGING, scenarios: VARKHUL_SCENARIOS },
 ];
 
 export function sceneFor(id: string): { staging: BossStaging; scenario: ClipScenario } | null {
@@ -23,6 +27,3 @@ export function sceneFor(id: string): { staging: BossStaging; scenario: ClipScen
 
 /** Clip id to the reason a live mechanic deliberately has no clip. */
 export const NO_CLIP: Readonly<Record<string, string>> = {};
-
-/** Raid bosses whose scenes are still to be written. */
-export const BOSS_BACKLOG: readonly string[] = ['ignivar', 'varkhul'];

@@ -16,6 +16,7 @@ export const IGNIVAR_DEV_TRIGGERS = [
   'brand',
   'torrent',
   'rain',
+  'meteors',
   'rays',
   'wave',
   'chains',
@@ -67,6 +68,9 @@ export function triggerIgnivarMechanic(
         st.finalNextFrontal = 'skyfire';
       }
       return ok('Rain of Cinders: next tick, after any cast in flight.');
+    case 'meteors':
+      st.meteorTimer = DT;
+      return ok('Falling Cinders: next tick, whatever else he is casting.');
     case 'rays':
       st.rotatingRaysTimer = DT;
       return ok('Revolving Inferno: next tick, after any cast in flight.');

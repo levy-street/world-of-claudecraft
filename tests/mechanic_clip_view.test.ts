@@ -5,7 +5,12 @@ import {
   mechanicClipId,
 } from '../src/ui/boss_journal/mechanic_clip_view';
 
-const row = { file: 'raid_nythraxis_soul-rend.0a1b2c3d', behaviour: 'x', published: false };
+const row = {
+  file: 'raid_nythraxis_soul-rend.0a1b2c3d',
+  behaviour: 'x',
+  looks: 'y',
+  status: 'filmed',
+} as const;
 
 describe('mechanic clips in the boss guide', () => {
   it('names a clip by source, boss and mechanic', () => {
@@ -18,7 +23,7 @@ describe('mechanic clips in the boss guide', () => {
   });
 
   it('shows an unpublished clip in the dev client only', () => {
-    const clips = { a: row, b: { ...row, published: true } };
+    const clips = { a: row, b: { ...row, status: 'published' } as const };
     expect(mechanicClipFor('a', false, clips)).toBeNull();
     expect(mechanicClipFor('a', true, clips)?.video).toBe(`/tmp/mechanic_clips/${row.file}.mp4`);
     expect(mechanicClipFor('b', false, clips)).toEqual({
@@ -26,6 +31,12 @@ describe('mechanic clips in the boss guide', () => {
       video: `https://updates.worldofclaudecraft.com/mechanic-clips/${row.file}.mp4`,
       poster: `https://updates.worldofclaudecraft.com/mechanic-clips/${row.file}.webp`,
     });
+  });
+
+  it('hides an outdated clip everywhere', () => {
+    const clips = { a: { ...row, status: 'outdated' } as const };
+    expect(mechanicClipFor('a', false, clips)).toBeNull();
+    expect(mechanicClipFor('a', true, clips)).toBeNull();
   });
 
   it('has no clip for an unknown id, an inherited property name included', () => {

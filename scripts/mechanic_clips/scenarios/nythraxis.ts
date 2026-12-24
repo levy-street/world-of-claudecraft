@@ -5,7 +5,8 @@
 
 import type { Entity } from '../../../src/sim/types';
 import type { BossStaging, ClipStage } from '../stage';
-import type { ClipScenario, RaiderSpec, Spot } from '../types';
+import type { ClipScenario, Spot } from '../types';
+import { raid } from './raid';
 
 const ARENA = 'nythraxis_boss_arena';
 const BOSS = 'nythraxis_scourge_of_thornpeak';
@@ -29,7 +30,7 @@ export const NYTHRAXIS_STAGING: BossStaging = {
   bossTemplateId: BOSS,
   arenaId: ARENA,
   botNames: Array.from({ length: 9 }, (_, i) => `NythraxisBot${i + 1}`),
-  raidCommand: (difficulty) => `/dev nythraxisraid ${difficulty}`,
+  raidCommands: (difficulty) => [`/dev nythraxisraid ${difficulty}`],
   quiet: (boss, allowed) => {
     const st = boss.nythraxis;
     if (!st) return;
@@ -55,30 +56,6 @@ function phaseTwo(stage: ClipStage): void {
   stage.say('/dev nyx phase2');
   stage.advanceUntil('phase 2', () => state(stage).phase === 2, 45);
   stage.advance(20 * 12);
-}
-
-const tookDamage = (stage: ClipStage, ability: string): string[] =>
-  stage.events.flatMap((e) =>
-    e.type === 'damage' && e.ability === ability
-      ? [e.targetId === stage.tank.id ? 'tank' : (stage.nameOf(e.targetId) ?? '')].filter(Boolean)
-      : [],
-  );
-
-/** Melee at the boss's back, casters in an arc on his flanks. */
-function raid(bossAt: Spot, overrides: Record<string, Spot> = {}): RaiderSpec[] {
-  const [x, z] = bossAt;
-  const at = (name: string, dx: number, dz: number): Spot => overrides[name] ?? [x + dx, z + dz];
-  return [
-    { name: 'axe', cls: 'warrior', at: at('axe', -2.5, 5) },
-    { name: 'blade', cls: 'rogue', at: at('blade', 0.5, 5.6) },
-    { name: 'hammer', cls: 'paladin', at: at('hammer', 3.2, 4.6) },
-    { name: 'bow', cls: 'hunter', at: at('bow', 15, 0), spell: 'arcane_shot' },
-    { name: 'frost', cls: 'mage', at: at('frost', -14, -3), spell: 'frostbolt' },
-    { name: 'shadow', cls: 'warlock', at: at('shadow', 13, -7), spell: 'shadow_bolt' },
-    { name: 'light', cls: 'priest', at: at('light', -11, -10), spell: 'smite' },
-    { name: 'wild', cls: 'druid', at: at('wild', -16, 4), spell: 'wrath' },
-    { name: 'storm', cls: 'shaman', at: at('storm', 6.5, -9.5), spell: 'lightning_bolt' },
-  ];
 }
 
 const HALL: Spot = [0, 82];
@@ -125,7 +102,7 @@ const gravebreaker: ClipScenario = {
   ],
   verify: (s) => {
     if ((state(s).gravebreakerCasts ?? 0) < 1) return 'Gravebreaker never landed';
-    const hit = tookDamage(s, 'Gravebreaker');
+    const hit = s.hitBy('Gravebreaker');
     return hit.length ? `Gravebreaker hit ${hit.join(', ')}` : null;
   },
 };
@@ -149,7 +126,7 @@ const graveEruption: ClipScenario = {
   camera: hallCamera(7.5),
   verify: (s) => {
     if (!state(s).graveFlames?.length) return 'no ground is burning at the end';
-    const hit = tookDamage(s, 'Grave Eruption');
+    const hit = s.hitBy('Grave Eruption');
     return hit.length ? `the eruption hit ${hit.join(', ')}` : null;
   },
 };
@@ -276,7 +253,7 @@ const soulRend: ClipScenario = {
     { at: 10, pos: [5, 11, 53], look: [0, 1.5, 73] },
   ],
   verify: (s) => {
-    const hit = [...new Set(tookDamage(s, 'Soul Rend'))];
+    const hit = s.hitBy('Soul Rend');
     if (hit.length !== 3) return `Soul Rend detonated on ${hit.length} of 3 marks`;
     const at = hit.map((n) => s.raider(n).pos);
     const spread = Math.max(...at.flatMap((a) => at.map((b) => Math.hypot(a.x - b.x, a.z - b.z))));
@@ -363,7 +340,7 @@ const kingsWrath: ClipScenario = {
   ],
   verify: (s) => {
     if (state(s).phase !== 3) return 'phase 3 never began';
-    const hit = tookDamage(s, 'Grave Eruption');
+    const hit = s.hitBy('Grave Eruption');
     return hit.length ? `the eruption hit ${hit.join(', ')}` : null;
   },
 };

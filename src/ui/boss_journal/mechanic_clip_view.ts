@@ -29,7 +29,7 @@ export function mechanicClipFor(
   clips: Readonly<Record<string, MechanicClipRow>> = MECHANIC_CLIPS,
 ): MechanicClip | null {
   const row = Object.hasOwn(clips, id) ? clips[id] : undefined;
-  if (!row || (!local && !row.published)) return null;
+  if (!row || row.status === 'outdated' || (!local && row.status !== 'published')) return null;
   const base = (local ? LOCAL_CLIPS : CLIP_HOST) + row.file;
   return { id, video: `${base}.mp4`, poster: `${base}.webp` };
 }

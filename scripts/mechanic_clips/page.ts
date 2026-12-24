@@ -11,6 +11,13 @@ import type { CameraKey, ClipScenario } from './types';
 
 const FPS = 30;
 
+/** World-space readouts the encounter draws: a clip carries no text or numbers. */
+const LABELS = new Set([
+  'varkhul-forge-heat-percent',
+  'varkhul-forge-wave-status',
+  'varkhul-worldfire-countdown',
+]);
+
 /** Installed by capture.mjs before any page script runs. */
 interface ClipClock {
   held: boolean;
@@ -19,10 +26,17 @@ interface ClipClock {
   random: number;
 }
 
+interface SceneNode {
+  name: string;
+  layers: { mask: number; disableAll(): void };
+  traverse(visit: (node: SceneNode) => void): void;
+}
+
 interface GameHook {
   sim: Sim;
   hud: { handleEvents(events: SimEvent[]): void };
   renderer: {
+    scene: SceneNode;
     camera: { position: { clone(): Vec } };
     editorCam: { pos: Vec; target: Vec } | null;
     showNameplates: boolean;
@@ -110,7 +124,8 @@ export function verdict(): { problem: string | null; behaviour: string } {
 }
 
 function draw(dt: number, jump: boolean): void {
-  if (!stage || !scenario) return;
+  // A scene that failed to build has nobody to draw.
+  if (!stage?.boss || !scenario) return;
   const { renderer } = host.__game;
   const seconds = stage.seconds + accumulator;
   const { pos, look } = cameraAt(scenario.camera, seconds);
@@ -124,8 +139,22 @@ function draw(dt: number, jump: boolean): void {
   const { player } = host.__game.sim;
   const { targetId } = player;
   player.targetId = null;
-  renderer.sync(Math.min(1, accumulator / DT), dt, null, 0, null, jump, true);
+  const alpha = Math.min(1, accumulator / DT);
+  renderer.sync(alpha, dt, null, 0, null, jump, true);
+  // A label first appears inside a sync, so that picture is drawn again.
+  if (hideLabels(renderer.scene)) renderer.sync(alpha, 0, null, 0, null, jump, true);
   player.targetId = targetId;
+}
+
+/** The encounter keeps setting `visible`, so labels leave every layer instead. */
+function hideLabels(scene: SceneNode): boolean {
+  let found = false;
+  scene.traverse((node) => {
+    if (!LABELS.has(node.name) || node.layers.mask === 0) return;
+    node.layers.disableAll();
+    found = true;
+  });
+  return found;
 }
 
 function cameraAt(keys: readonly CameraKey[], at: number): Pick<CameraKey, 'pos' | 'look'> {
