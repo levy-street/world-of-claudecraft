@@ -38,6 +38,7 @@ import {
 } from './bank_ledger';
 import type { BankLedgerAdmission, BankLedgerAdmissionHandle } from './bank_ledger_admission';
 import { BANK_VAULT_LEDGER_ROW_BURST, bankVaultLedgerMaxRows } from './bank_vault_ledger_guard';
+import { guildVaultWireJson } from './guild_vault_wire';
 import { readMaterialSourceTransferWire } from './material_source_transfer_wire';
 import { personalBankLedgerRowBound } from './personal_bank_ledger_row_bound';
 import { storagePurchaseInFlight } from './storage_purchases';
@@ -431,11 +432,13 @@ export function emitGuildAndWeeklySelfKeys(
   sim: { ctx: SimContext; guildBankInfoFor(pid: number): GuildBankInfo | null },
   viewerPid: number,
   pid: number,
+  emitRaw: (key: string, serialized: string) => void,
 ): void {
+  emitRaw('gvault', guildVaultWireJson(sim.ctx, pid));
   // guild bank info follows the same pattern with a stricter gate: null
   // unless the player is alive, at a banker, AND stamped into a guild whose
   // book is loaded (sim guildBankInfoFor; ANY rank sees it, the snapshot's
-  // canEdit flag marks officer-plus), so the guildless and walked-away/dead/
+  // `rights` say what the viewer may do), so the guildless and walked-away/dead/
   // departed members all read null. Not heavy-gated for the same reason as
   // bank: it can change from OTHER members' deposits, not just this
   // session's own commands.

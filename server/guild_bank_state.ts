@@ -13,7 +13,9 @@ import {
   type GuildBankOpDelta,
   type GuildBankState,
   netGuildBankOpLogForReplay,
+  type SavedGuildBankState,
   sanitizeGuildBankState,
+  savedGuildBankState,
 } from '../src/sim/guild_bank';
 import type { GuildBankRow } from './db';
 
@@ -67,8 +69,9 @@ export class GuildBankEscrowRefused extends Error {
 // enough: the replay deliberately skips the capacity re-check, so a book that
 // grew past the bound would become permanently unreadable and every later save
 // would refuse forever. Refusing the WRITE keeps the row inside the bound the
-// read enforces. A legitimate book is a few KB (60 slots at most), so this can
-// only fire on a tampered one.
+// read enforces. A legitimate book stays far below it (96 ladder slots plus
+// four socketed bags' slots; pinned in tests/server/guild_bank_socket_ledger.test.ts),
+// so this can only fire on a tampered one.
 //
 // The unit is load-bearing and must match both SQL gates, which measure
 // `octet_length(data::text)`, i.e. UTF-8 BYTES (server/db.ts writeGuildBankRow
@@ -109,8 +112,11 @@ export interface GuildBankBootResult {
 export function isMalformedGuildBankRow(data: unknown): boolean {
   if (data === null || data === undefined) return false;
   if (typeof data !== 'object' || Array.isArray(data)) return true;
-  const d = data as { inventory?: unknown };
-  return d.inventory !== undefined && !Array.isArray(d.inventory);
+  const d = data as { inventory?: unknown; vault?: unknown };
+  return (
+    (d.inventory !== undefined && !Array.isArray(d.inventory)) ||
+    (d.vault !== undefined && !Array.isArray(d.vault))
+  );
 }
 
 // Inject every realm guild's book into the LIVE sim through the ONE load path.
@@ -163,7 +169,7 @@ export function mergeGuildBankRow(
   durableRaw: unknown,
   deltas: readonly GuildBankOpDelta[],
   opts: { oversized?: boolean } = {},
-): { data: GuildBankState | null; result: Omit<GuildBankWriteResult, 'guildId'> } {
+): { data: SavedGuildBankState | null; result: Omit<GuildBankWriteResult, 'guildId'> } {
   if (opts.oversized || isMalformedGuildBankRow(durableRaw)) {
     return { data: null, result: { written: false, deficit: null, rowUnusable: true } };
   }
@@ -193,12 +199,15 @@ export function mergeGuildBankRow(
 // The size bound applies to EVERY arm that would write, the netted rescue
 // included: a row that crossed it would be skipped by the read bound from then
 // on, which quarantines every officer of that guild forever and makes the boot
-// load skip the book. A legitimate book is a few KB (60 slots at most), so
-// this can only fire on a tampered one.
-function sized(data: GuildBankState): {
-  data: GuildBankState | null;
+// load skip the book. A legitimate book stays far below it (96 ladder slots
+// plus four socketed bags' slots), so this can only fire on a tampered one.
+function sized(book: GuildBankState): {
+  data: SavedGuildBankState | null;
   result: Omit<GuildBankWriteResult, 'guildId'>;
 } {
+  // The persisted shape omits the socket fields at their defaults, so a book
+  // that never touched a socket writes the exact bytes it wrote before.
+  const data = savedGuildBankState(book);
   // BYTES, not string length: the SQL gates measure octet_length(data::text).
   // See the constant's note for why the mismatch quarantines a book forever.
   if (Buffer.byteLength(JSON.stringify(data), 'utf8') > GUILD_BANK_MERGED_MAX_BYTES) {

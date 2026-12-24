@@ -766,8 +766,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Chat degli ufficiali',
   'hudChrome.guildRanks.perm.promote': 'Promuovi',
   'hudChrome.guildRanks.perm.remove': 'Rimuovi',
-  'hudChrome.guildRanks.permHint.bank':
-    'Deposita e preleva rame e oggetti dalla banca della gilda. Ogni membro può visualizzarla.',
   'hudChrome.guildRanks.permHint.events': 'Aggiungi e rimuovi eventi dal calendario della gilda.',
   'hudChrome.guildRanks.permHint.invite':
     'Invita giocatori nella gilda e rispondi ai loro giuramenti.',
@@ -5018,8 +5016,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Campi di Thornhollow e Arene)',
   'hudChrome.auraEffect.carriedFlag':
     'Stai portando la bandiera nemica. Annulla questo effetto per lasciarla cadere.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Solo gli ufficiali di gilda possono apportare modifiche alla banca di gilda.',
   'hudChrome.bank.guildUnopenedNote': 'La banca di gilda non è ancora stata aperta.',
   'hudChrome.bank.logUnavailable':
     'Il registro della banca di gilda non può essere letto al momento.',

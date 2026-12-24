@@ -27,7 +27,8 @@
 // account id, no character id or name, no realm, no IP, no depositor (the book
 // keeps none).
 
-import { guildBankPipeRefusal } from '../src/sim/guild_bank';
+import { type GuildBankState, guildBankPipeRefusal } from '../src/sim/guild_bank';
+import { guildVaultCapacity } from '../src/sim/guild_vault_store';
 import type { GuildBankInfo } from '../src/world_api';
 
 /** One book slot as an operator sees it. `index` is the index into the live
@@ -42,6 +43,30 @@ export interface AdminGuildBankSlotView {
   dormant: boolean;
 }
 
+/** One material vault row. The purge does not reach the vault, so a dormant row
+ *  is a diagnosis only. */
+export interface AdminGuildVaultRowView {
+  itemId: string;
+  count: number;
+  dormant: boolean;
+}
+
+/** The two reads the operator view is built from. */
+export interface AdminGuildBankSource {
+  readonly guildBanks: ReadonlyMap<number, GuildBankState>;
+  guildBankInfoForGuild(guildId: number): GuildBankInfo | null;
+}
+
+/** One guild's bank for an operator, null when it has no loaded book. */
+export function adminGuildBankStateFor(
+  sim: AdminGuildBankSource,
+  guildId: number,
+): AdminGuildBankView | null {
+  const info = sim.guildBankInfoForGuild(guildId);
+  const book = sim.guildBanks.get(guildId);
+  return info && book ? adminGuildBankView(info, book) : null;
+}
+
 /** One guild's bank, operator view. Counts are derived here rather than in the
  *  dashboard so the panel and any future consumer agree on what "used" and
  *  "stuck" mean. */
@@ -54,11 +79,21 @@ export interface AdminGuildBankView {
   /** How many of `slots` are dormant: the "can this guild disband" answer. */
   dormantSlots: number;
   slots: AdminGuildBankSlotView[];
+  /** The bare bag id in each bag socket (null = empty). A socketed bag is an
+   *  item the guild owns, so it blocks disband exactly like a slot copy does;
+   *  surfacing it here is what explains a disband refusal on a book whose
+   *  slot list is empty. */
+  socketBags: (string | null)[];
+  /** The guild material vault. Every row blocks disband like a slot does. */
+  vault: { rungs: number; capacityPerMaterial: number; rows: AdminGuildVaultRowView[] };
 }
 
 /** Project the ungated book snapshot onto the operator payload. Pure: no db, no
- *  runtime, no live sim reference (its input is already a boundary clone). */
-export function adminGuildBankView(info: GuildBankInfo): AdminGuildBankView {
+ *  runtime; the live `book` is read for its vault and never kept. */
+export function adminGuildBankView(
+  info: GuildBankInfo,
+  book: Pick<GuildBankState, 'vaultRungs' | 'vault'>,
+): AdminGuildBankView {
   const slots = info.slots.map((slot, index) => ({
     index,
     itemId: slot.itemId,
@@ -72,5 +107,15 @@ export function adminGuildBankView(info: GuildBankInfo): AdminGuildBankView {
     usedSlots: slots.length,
     dormantSlots: slots.reduce((n, slot) => n + (slot.dormant ? 1 : 0), 0),
     slots,
+    socketBags: [...info.socketBags],
+    vault: {
+      rungs: book.vaultRungs,
+      capacityPerMaterial: guildVaultCapacity(book.vaultRungs),
+      rows: book.vault.map((row) => ({
+        itemId: row.itemId,
+        count: row.count,
+        dormant: guildBankPipeRefusal(row) !== null,
+      })),
+    },
   };
 }

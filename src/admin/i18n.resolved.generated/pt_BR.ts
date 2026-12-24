@@ -596,6 +596,8 @@ export const pt_BR: AdminTranslations = {
   "guilds.bankStatusStuck": "Travado",
   "guilds.bankStatusNormal": "Pode ser retirado",
   "guilds.bankRefresh": "Atualizar banco",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Remover item",
   "guilds.bankPurgeTitle": "Remover um item travado do banco da guilda",
   "guilds.bankPurgeClose": "Fechar a caixa de diálogo de remoção de item",

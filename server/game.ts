@@ -112,7 +112,7 @@ import { AccountPresenceHost } from './account_presence_host';
 import { restoreAccountSanctions } from './account_sanctions_runtime';
 import { type ActivityDetectDeps, detectActivityEvent } from './activity_detect';
 import { recordOnlineSample } from './admin_db';
-import { type AdminGuildBankView, adminGuildBankView } from './admin_guild_bank_view';
+import { type AdminGuildBankView, adminGuildBankStateFor } from './admin_guild_bank_view';
 import { type AdminLiveLocation, adminLiveLocation } from './admin_live_location';
 import { offensiveName } from './auth';
 import type { BackgroundDbGate } from './background_db_gate';
@@ -298,7 +298,7 @@ import {
 } from './guild_bank_gold_notice';
 import { createGuildBankLazyLoader, type GuildBankLazyLoader } from './guild_bank_lazy_loader';
 import { bustGuildBankLog, GUILD_BANK_LOG_VISIBLE_OPS } from './guild_bank_log';
-import { deliverGuildBankLog } from './guild_bank_log_delivery';
+import { deliverGuildBankLog, guildBankLogGuildFor } from './guild_bank_log_delivery';
 import {
   consumeGuildBankLogReadToken,
   createGuildBankLogReadGuard,
@@ -699,7 +699,7 @@ export const SELF_WIRE_PHASES = [
   'df',
   'market',
   'mail',
-  'bank', // bank + bpsl + vault + cvault + guildBank (mixed postures: bisect a spike)
+  'bank', // bank + bpsl + vault + cvault + guildBank + gvault (mixed postures: bisect a spike)
   'courier', // owner-only pose and revision-gated cargo/bank
   'loot', // lroll, lrollg, mloot
   'delve',
@@ -1089,7 +1089,7 @@ export interface ClientSession
   // every SYNCHRONOUS stamp from a committed membership/rank mutation
   // (onGuildMembershipChanged); sendSocialSnapshot captures it before its DB
   // read and skips its own (possibly staler) stamp when the fence moved, so an
-  // in-flight snapshot can never roll the guild bank's officer gate back to a
+  // in-flight snapshot can never roll the guild bank's rights gate back to a
   // pre-demote rank.
   guildStampSeq: number;
   // Guild books this session dirtied (guild id -> a per-mark seq), awaiting the
@@ -2330,17 +2330,14 @@ export class GameServer {
       // (setPlayerGuildMembership) so the two can never diverge. The seq bump
       // fences the async snapshot chokepoint (sendSocialSnapshot): a snapshot
       // whose DB read STARTED before this commit must never re-apply its stale
-      // rank over this fresher stamp, because the guild bank's officer gate
+      // rank over this fresher stamp, because the guild bank's rights gate
       // reads it (a stale officer stamp is privilege-escalation-shaped).
       onGuildMembershipChanged: (id, membership) => {
         const s = this.sessionByCharacterId(id);
         if (!s) return; // offline: nothing live to stamp; the join path covers them
         s.guildStampSeq++;
         this.sim.setPlayerGuild(s.pid, membership?.guildName ?? '');
-        this.sim.setPlayerGuildMembership(
-          s.pid,
-          membership ? { guildId: membership.guildId, rank: membership.rank } : null,
-        );
+        this.sim.setPlayerGuildMembership(s.pid, membership);
       },
       // The paid creator has already committed the empty durable row beside
       // the founder charge and receipt. This hook mirrors only that known
@@ -4746,24 +4743,14 @@ export class GameServer {
   /** Answer one history request; authority is re-checked after the awaited read. */
   private sendGuildBankLog(session: ClientSession, pid: number, request: unknown): void {
     deliverGuildBankLog({
-      guildId: this.guildBankLogGuildFor(pid),
+      guildId: guildBankLogGuildFor(this.sim, pid),
       request,
       stillAuthorized: (guildId) =>
-        !session.left && session.pid === pid && this.guildBankLogGuildFor(pid) === guildId,
+        !session.left && session.pid === pid && guildBankLogGuildFor(this.sim, pid) === guildId,
       send: (frame) => this.send(session, frame),
       recordReadFailure: () => gameMetricsCounters().guildBankIncident('log_read_failed'),
       logError: (message, error) => console.error(message, error),
     });
-  }
-
-  /** The guild whose bank log this pid may read, or null when it may read
-   *  none. The single place the log's authorization is decided, shared by the
-   *  request gate and the post-await re-check so the two can never drift. */
-  private guildBankLogGuildFor(pid: number): number | null {
-    const guildId = this.sim.meta(pid)?.guildMembership?.guildId;
-    if (guildId === undefined) return null;
-    // The rank + proximity + alive + book-loaded gate, reused verbatim.
-    return this.sim.guildBankInfoFor(pid) === null ? null : guildId;
   }
 
   /** The OPERATOR READ of one guild's live bank (the admin route in
@@ -4780,8 +4767,7 @@ export class GameServer {
    *  no mutation, nothing marked dirty. */
   adminGuildBankState(guildId: number): AdminGuildBankView | null {
     if (!Number.isInteger(guildId) || guildId <= 0) return null;
-    const info = this.sim.guildBankInfoForGuild(guildId);
-    return info === null ? null : adminGuildBankView(info);
+    return adminGuildBankStateFor(this.sim, guildId);
   }
 
   /** The OPERATOR escape hatch for a dormant guild bank slot (the admin route
@@ -7518,7 +7504,7 @@ export class GameServer {
       case 'weekly_loot_spec':
         void dispatchWeeklyRewardCommand(this, session, command, msg);
         break;
-      // Guild Bank: the five officer-plus book mutations, dispatched by
+      // Guild Bank: the rights-gated book and socket mutations, dispatched by
       // server/guild_bank_wire.ts (shape checks) through runGuildBankOp
       // (ledger evidence + the guild gold notice). The guard token is drawn
       // here, once per frame, before the shape check.
@@ -7527,6 +7513,12 @@ export class GameServer {
       case 'guild_bank_deposit':
       case 'guild_bank_withdraw':
       case 'guild_bank_buy_slots':
+      case 'guild_bank_unlock_socket':
+      case 'guild_bank_socket_bag':
+      case 'guild_bank_unsocket_bag':
+      case 'guild_vault_withdraw':
+      case 'guild_vault_buy_rung':
+      case 'guild_bank_deposit_materials':
         if (!this.consumeGuildBankOp(session, receivedAtMs / 1000)) break;
         dispatchGuildBankCommand(
           {
@@ -8544,7 +8536,7 @@ export class GameServer {
     // DIFFERENT sessions are all documented at the emission in bank_wire.ts.
     emitBankSelfKeys(maybe, this.sim, session, anchorSession);
     emitVaultSelfKeys(maybe, this.sim, session, anchorSession.pid);
-    emitGuildAndWeeklySelfKeys(maybe, this.sim, session.pid, anchorSession.pid);
+    emitGuildAndWeeklySelfKeys(maybe, this.sim, session.pid, anchorSession.pid, maybeRaw);
     selfLap?.('self.bank');
     courierWire.emitCourierSelfKeys(maybe, this.sim, session);
     selfLap?.('self.courier');

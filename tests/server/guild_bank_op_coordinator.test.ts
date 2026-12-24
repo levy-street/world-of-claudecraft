@@ -17,6 +17,13 @@ const book = (overrides: Partial<GuildBankInfo> = {}): GuildBankInfo => ({
   purchasedSlots: 24,
   nextExpansionPrice: 1_000,
   canEdit: true,
+  generalCapacity: 24,
+  materialsCapacity: 0,
+  generalUsed: 0,
+  materialsUsed: 0,
+  socketsUnlocked: 0,
+  socketBags: [null, null, null, null],
+  nextSocketPrice: null,
   ...overrides,
 });
 
@@ -56,6 +63,9 @@ function makeRig() {
       sourceUnits: new Map(),
       copper: 0,
       ladder: false,
+      sockets: false,
+      vaultSourceUnits: new Map(),
+      vaultRung: false,
     }),
   );
   const flushUnsettledGuildBook = vi.fn();
@@ -63,7 +73,7 @@ function makeRig() {
   const logError = vi.fn();
   const notifyGuildGoldMovement = vi.fn();
   const host: GuildBankOpHostPort = {
-    sim: { meta, guildBankInfoFor, guildBankInfoForGuild },
+    sim: { ctx: { guildBanks: new Map() }, meta, guildBankInfoFor, guildBankInfoForGuild },
     guildBankDeleteInFlight,
     sendPlayerNotice,
     bankLedgerNeedsSave,
@@ -700,6 +710,9 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
     sourceUnits: new Map(),
     copper: 0,
     ladder: false,
+    sockets: false,
+    vaultSourceUnits: new Map(),
+    vaultRung: false,
   });
 
   it('refuses an unsettled withdraw BEFORE admission: no reservation, no mutation, notice, flush, incident', () => {
@@ -719,8 +732,8 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
   });
 
   it('never gates a READ-ONLY view: a plain member buys neither an incident nor a flush', () => {
-    // guildBankInfoFor hands every member a view; only officer-plus get
-    // canEdit. The sim refuses the member's op on rank, and the gate must not
+    // guildBankInfoFor hands every member a view; only a rank with some bank
+    // right gets canEdit. The sim refuses the member's op on rank, and the gate must not
     // run first (it would count an incident and flush a holder for a request
     // that can never succeed).
     const rig = makeRig();
@@ -733,6 +746,32 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
     expect(rig.sendPlayerNotice).not.toHaveBeenCalled();
     expect(rig.flushUnsettledGuildBook).not.toHaveBeenCalled();
     expect(rig.recordGuildBankIncident).not.toHaveBeenCalledWith('unsettled_refused');
+  });
+
+  it('never gates an op whose own right the viewer lacks, though they may do other things', () => {
+    // spider_leg is a material: the items right does not cover it.
+    const rig = makeRig();
+    rig.state.playerBook = book({
+      slots: [slot('spider_leg', 20)],
+      canEdit: true,
+      rights: ['bankWithdrawItems', 'bankDepositMaterials'],
+    });
+    rig.unsettledGuildBook.mockReturnValue(unsettledLegs());
+    const run = vi.fn();
+    runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'withdraw', run, { slot: 0 });
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(rig.unsettledGuildBook).not.toHaveBeenCalled();
+    expect(rig.flushUnsettledGuildBook).not.toHaveBeenCalled();
+    // The same viewer holding the materials right meets the gate.
+    rig.state.playerBook = book({
+      slots: [slot('spider_leg', 20)],
+      canEdit: true,
+      rights: ['bankWithdrawMaterials'],
+    });
+    const gated = vi.fn();
+    runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'withdraw', gated, { slot: 0 });
+    expect(gated).not.toHaveBeenCalled();
+    expect(rig.sendPlayerNotice).toHaveBeenCalledWith(NOTICE);
   });
 
   it('passes a settled withdraw through to admission and the mutation, with no notice and no flush', () => {
@@ -761,6 +800,9 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
       sourceUnits: new Map(),
       copper: 50_000,
       ladder: true,
+      sockets: false,
+      vaultSourceUnits: new Map(),
+      vaultRung: false,
     });
     const deposit = vi.fn();
     runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'deposit', deposit, { slot: 0 });

@@ -840,8 +840,6 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Chat de oficiales',
   'hudChrome.guildRanks.perm.promote': 'Ascender',
   'hudChrome.guildRanks.perm.remove': 'Expulsar',
-  'hudChrome.guildRanks.permHint.bank':
-    'Depositar y retirar cobre y objetos del banco de la hermandad. Cualquier miembro puede consultarlo.',
   'hudChrome.guildRanks.permHint.events': 'Añadir y quitar eventos del calendario de la hermandad.',
   'hudChrome.guildRanks.permHint.invite':
     'Invitar jugadores a la hermandad y responder a sus compromisos.',
@@ -4760,8 +4758,6 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'JcJ (Thornhollow Fields y Arenas)',
   'hudChrome.auraEffect.carriedFlag':
     'Llevas la bandera enemiga. Cancela este beneficio para soltarla.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Solo los oficiales de la hermandad pueden hacer cambios en el banco de la hermandad.',
   'hudChrome.bank.guildUnopenedNote': 'El banco de la hermandad aún no se ha abierto.',
   'hudChrome.bank.logUnavailable':
     'El registro del banco de la hermandad no se puede leer en este momento.',

@@ -468,14 +468,22 @@ describe('loadGuildBankLogRows: the activity log statement', () => {
     await loadGuildBankLogPage(
       913,
       50,
-      ['deposit_gold', 'withdraw_gold', 'buy_slots', 'open_bank', 'create_fee'],
+      [
+        'deposit_gold',
+        'withdraw_gold',
+        'buy_slots',
+        'open_bank',
+        'create_fee',
+        'unlock_socket',
+        'buy_vault_rung',
+      ],
       400,
     );
     const [sql, params] = client.query.mock.calls.find((c) =>
       String(c[0]).includes('FROM bank_ledger'),
     ) as [string, unknown[]];
     expect(sql).toContain(
-      "bl.op IN ('buy_slots', 'create_fee', 'deposit_gold', 'open_bank', 'withdraw_gold')",
+      "bl.op IN ('buy_slots', 'buy_vault_rung', 'create_fee', 'deposit_gold', 'open_bank', 'unlock_socket', 'withdraw_gold')",
     );
     expect(sql).not.toContain('ANY(');
     expect(sql).toContain('bl.id < $4');

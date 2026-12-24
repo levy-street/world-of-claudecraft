@@ -596,6 +596,8 @@ export const ko_KR: AdminTranslations = {
   "guilds.bankStatusStuck": "잠김",
   "guilds.bankStatusNormal": "인출 가능",
   "guilds.bankRefresh": "은행 새로고침",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "아이템 삭제",
   "guilds.bankPurgeTitle": "잠긴 길드 은행 아이템 삭제",
   "guilds.bankPurgeClose": "아이템 삭제 대화상자 닫기",

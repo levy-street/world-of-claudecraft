@@ -3423,6 +3423,27 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.invite': '초대',
   'hudChrome.guildRanks.perm.remove': '제거',
   'hudChrome.guildRanks.perm.promote': '승급',
+  'hudChrome.guildRanks.perm.bankDepositGold': '골드 입금',
+  'hudChrome.guildRanks.perm.bankWithdrawGold': '골드 출금',
+  'hudChrome.guildRanks.perm.bankDepositItems': '아이템 보관',
+  'hudChrome.guildRanks.perm.bankWithdrawItems': '아이템 꺼내기',
+  'hudChrome.guildRanks.perm.bankDepositMaterials': '재료 보관',
+  'hudChrome.guildRanks.perm.bankWithdrawMaterials': '재료 꺼내기',
+  'hudChrome.guildRanks.permHint.bankDepositGold': '길드 금고에 돈을 넣습니다.',
+  'hudChrome.guildRanks.permHint.bankWithdrawGold':
+    '길드 금고에서 돈을 꺼내고, 은행 칸과 가방 칸을 사는 데 씁니다.',
+  'hudChrome.guildRanks.permHint.bankDepositItems': '재료를 제외한 아이템을 길드 은행에 넣습니다.',
+  'hudChrome.guildRanks.permHint.bankWithdrawItems':
+    '재료를 제외한 아이템을 길드 은행에서 꺼냅니다.',
+  'hudChrome.guildRanks.permHint.bankDepositMaterials': '제작 재료를 길드 은행에 넣습니다.',
+  'hudChrome.guildRanks.permHint.bankWithdrawMaterials': '제작 재료를 길드 은행에서 꺼냅니다.',
+  'hudChrome.guildRanks.bankNote':
+    '길드 은행: 아이템은 제작 재료를 제외한 모든 것을 뜻하며, 골드 꺼내기에는 은행 칸과 가방 소켓 구매도 포함됩니다.',
+  'hudChrome.guildRanks.bankGold': '골드',
+  'hudChrome.guildRanks.bankItems': '아이템',
+  'hudChrome.guildRanks.bankMaterials': '재료',
+  'hudChrome.guildRanks.bankDeposit': '넣기',
+  'hudChrome.guildRanks.bankWithdraw': '꺼내기',
   'hudChrome.guildRanks.perm.bank': '길드 은행',
   'hudChrome.guildRanks.perm.officerChat': '간부 대화',
   'hudChrome.guildRanks.perm.motd': '게시판',
@@ -3431,8 +3452,6 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.remove': '자신보다 낮은 등급의 구성원을 제거합니다.',
   'hudChrome.guildRanks.permHint.promote':
     '자신보다 낮은 등급의 구성원을 승급하거나 강등하되, 자신의 바로 아래 등급까지만 올릴 수 있습니다.',
-  'hudChrome.guildRanks.permHint.bank':
-    '길드 은행에 동전과 아이템을 넣고 꺼냅니다. 모든 구성원이 볼 수 있습니다.',
   'hudChrome.guildRanks.permHint.officerChat': '간부 대화를 읽고 말합니다.',
   'hudChrome.guildRanks.permHint.motd': '길드 게시판을 편집합니다.',
   'hudChrome.guildRanks.permHint.events': '길드 달력 일정을 추가하고 제거합니다.',
@@ -13943,7 +13962,15 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildOpenAccept': '개설',
   'hudChrome.bank.guildOpenNote': '길드 금고가 아닌 본인의 소지금에서 지불됩니다',
   'hudChrome.bank.guildPurseShort': '소지금 부족',
-  'hudChrome.bank.guildReadOnlyNote': '길드 장교만 길드 은행을 변경할 수 있습니다.',
+  'hudChrome.bank.guildViewOnlyNote':
+    '현재 길드 등급으로는 길드 은행을 볼 수만 있고 변경할 수는 없습니다.',
+  'hudChrome.bank.guildLimitedNote':
+    '현재 길드 등급으로는 길드 은행에서 일부 작업만 할 수 있습니다.',
+  'hudChrome.bank.guildNoWithdrawHint': '현재 길드 등급으로는 이것을 꺼낼 수 없습니다.',
+  'hudChrome.bank.guildNoDepositHint': '현재 길드 등급으로는 이것을 넣을 수 없습니다.',
+  'hudChrome.bank.guildNoDepositItems': '현재 길드 등급으로는 아이템을 넣을 수 없습니다.',
+  'hudChrome.bank.guildNoDepositGold': '현재 길드 등급으로는 골드를 넣을 수 없습니다.',
+  'hudChrome.bank.guildNoWithdrawGold': '현재 길드 등급으로는 골드를 꺼낼 수 없습니다.',
   'hudChrome.bank.guildUnopenedNote': '길드 은행이 아직 개설되지 않았습니다.',
   'hudChrome.bank.guildDormantNote': '잠긴 아이템은 꺼낼 수 없으며 길드 해산을 막습니다.',
   'hudChrome.bank.guildDormantHint': '이 아이템은 길드 은행에 잠겨 있어 꺼낼 수 없습니다.',
@@ -13989,6 +14016,30 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.logActionOpenBank': '은행 개설',
   'hudChrome.bank.logActionCharterFee': '창설 수수료 지불',
   'hudChrome.bank.logActionAdminPurge': '삭제',
+  'hudChrome.bank.guildSocketRowAria': '길드 은행 가방 칸',
+  'hudChrome.bank.guildSocketEmptyHint': '가방에서 가방을 클릭하면 길드 은행에 보관합니다',
+  'hudChrome.bank.guildSocketUnlockAria': '{price}(으)로 길드 은행 가방 칸 해금',
+  'hudChrome.bank.guildVaultTab': '재료',
+  'hudChrome.bank.guildVaultLockedIntro':
+    '길드 재료 보관소를 개방하면 길드가 제작 재료를 쌓아 둘 수 있습니다. 재료마다 전용 공간이 있으며 각각 최대 {cap}개까지 보관됩니다.',
+  'hudChrome.bank.guildVaultCraftNote':
+    '여기에 보관된 재료는 제작에 사용되지 않습니다. 먼저 꺼내 주세요.',
+  'hudChrome.bank.guildVaultEmpty':
+    '길드가 보관한 재료가 없습니다. 가방의 재료를 클릭하면 보관할 수 있습니다.',
+  'hudChrome.bank.guildVaultSearchNoMatch': '길드 보관소에 검색과 일치하는 재료가 없습니다.',
+  'hudChrome.bank.guildVaultUnlockConfirm':
+    '길드 금고에서 {price}(으)로 길드 재료 보관소를 개방하시겠습니까?',
+  'hudChrome.bank.guildVaultDepositAllTooltip':
+    '가방에 있는 모든 재료를 길드에 보관합니다. 재료 보관소를 먼저 채우고 나머지는 일반 칸에 넣습니다. 잠긴 재료와 귀속된 재료는 그대로 남습니다.',
+  'hudChrome.bank.guildVaultUpgradeConfirm':
+    '길드 금고에서 {price}(으)로 각 재료의 보관 한도를 {cap}개로 확장하시겠습니까?',
+  'hudChrome.bank.guildSocketUnlockConfirm':
+    '길드 금고에서 {price}을(를) 지불해 길드 은행 가방 칸을 해금하시겠습니까?',
+  'hudChrome.bank.guildSocketHint': '클릭하여 이 가방을 길드 은행 칸에 넣습니다',
+  'hudChrome.bank.logActionUnlockSocket': '가방 칸 해금',
+  'hudChrome.bank.logActionUpgradeVault': '재료 금고 강화',
+  'hudChrome.bank.logActionSocketBag': '가방 넣음',
+  'hudChrome.bank.logActionUnsocketBag': '가방 꺼냄',
   'hudChrome.bank.logActorAdmin': '관리자',
   'hudChrome.bank.logDetailItem': '{item} {count}개',
   'hudChrome.bank.logSearchPlaceholder': '이 기록 검색',
@@ -17934,7 +17985,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.formatsNote':
     '던전과 공격대는 세 가지 인스턴스 형식 가운데 하나입니다. 탐굴은 한두 명이 즐기는 짧은 잠행이고, 균열은 세계 곳곳에 찢어지듯 열려 파티를 매번 새로 지어진 던전으로 끌어들이는 틈입니다.',
   'guide.economy.guildBankNote':
-    '길드도 개인 은행 곁에 자기만의 금고를 둡니다. 같은 출납관에게서 열고 같은 창의 탭으로 넘어가면 되며, 동전을 함께 모으는 금고이자 물건을 함께 쌓아 두는 창고입니다. 길드원은 누구나 들여다볼 수 있고, 물건을 넣고 꺼낼 수 있는 것은 장교들입니다. 자세한 내용은 친목 페이지에 있습니다.',
+    '길드도 개인 은행 곁에 자기만의 금고를 둡니다. 같은 출납관에게서 열고 같은 창의 탭으로 넘어가면 되며, 동전을 함께 모으는 금고이자 물건을 함께 쌓아 두는 창고입니다. 길드원은 누구나 들여다볼 수 있고, 누가 물건을 넣고 꺼낼 수 있는지는 길드 등급에 따라 정해집니다. 자세한 내용은 친목 페이지에 있습니다.',
   'guide.economy.honorBody':
     '다른 플레이어와 싸우면 세 번째 화폐인 명예를 얻습니다. 순위가 걸린 투기장 승부에서 이기면 명예가 들어오고, 쏜할로우 평원에서 끝까지 치른 경기는 이기든 지든 명예를 주므로, 평원에서 힘껏 싸운 패배는 결코 헛된 경기가 아닙니다. 명예는 동전과 섞이는 일 없이 캐릭터 정보창에 따로 쌓입니다. 명예는 명예 병참장교에게서 쓰는데, 이스트브룩의 퓨리와 하이워치의 전쟁원수 드레이븐 콜이며 두 사람은 하나의 재고를 함께 씁니다. 오직 명예로만 살 수 있는 워페어 방어구 계열과 장신구, 무기가 그곳에 있습니다. 이 구매는 되돌릴 수 없고 장비는 사는 순간 여러분에게 귀속되므로, 확인을 누르기 전에 물건을 잘 읽어 보세요. 명예를 어떻게 얻는지는 투기장 페이지에서 다룹니다.',
   'guide.editorPage.buildBody':
@@ -18476,11 +18527,15 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '공략 인원을 채우겠다고 파티 찾기 채널에서 외칠 필요는 없습니다. 던전 찾기를 열어 원하는 공략과 맡을 수 있는 역할을 고른 뒤, 혼자서든 이미 있는 파티와 함께든 대기열에 참가하세요. 던전 찾기는 역할이 모두 갖춰질 때까지 기다렸다가 모두에게 동시에 파티를 제안합니다. 각자에게 수락을 묻는 창이 뜨고, 마지막 사람이 예를 누르는 순간 파티가 만들어집니다. 제안을 거절하거나 그냥 흘려보내면 다음 제안까지 짧은 대기 시간이 붙으므로, 줄은 계속 앞으로 나아갑니다.',
   'guide.social.finderHeading': '파티 찾기',
   'guide.social.finderMore': '각 던전 안에 무엇이 있는지 보기',
+  'guide.social.guildBankRanksBody':
+    '모든 길드는 이렇게 시작합니다. 길드장은 길드 창의 등급 탭에서 누가 넣고 누가 꺼낼 수 있는지 등급별로 정하며, 골드, 아이템, 제작 재료를 따로 설정할 수 있습니다. 은행 확장에는 길드 골드가 들기 때문에 골드를 꺼낼 권한이 필요합니다.',
   'guide.social.guildBankBody':
     '길드는 자기만의 금고도 가집니다. 본거지 마을의 은행원에게 다가가 은행을 열고 길드 탭으로 넘어가면, 길드가 함께 소유한 동전 금고와 물품 창고가 있습니다. 구성원이라면 누구나 열어 안에 무엇이 있는지 볼 수 있고, 누가 무엇을 더 할 수 있는지는 창에 분명히 적혀 있습니다. 실제로 손을 댈 수 있는 사람은 길드장과 장교뿐이라 이들만 동전과 물건을 넣고 다시 나눠 줄 수 있으며, 모든 입고와 출고는 길드가 읽을 수 있는 기록에 남으므로 흔적 없이 움직이는 것은 없습니다.',
   'guide.social.guildBankHeading': '길드 은행',
+  'guide.social.guildBankVaultBody':
+    '길드는 금고의 돈으로 제작 재료 전용 보관소를 개방하고, 비용을 더 치러 재료별 보관 한도를 늘릴 수도 있습니다. 넣은 재료는 이 보관소에 먼저 들어가고, 다 들어가지 못한 재료는 일반 칸을 차지합니다. 길드가 보관한 재료는 제작에 절대 사용되지 않으므로, 재료를 꺼낼 권한이 있는 길드원이 먼저 꺼내야 합니다.',
   'guide.social.guildBankRulesBody':
-    '물품 창고는 처음에 닫혀 있습니다. 장교가 자기 주머니를 털어 열고, 이후에는 금고에서 비용을 치러 넓힐 수 있습니다. 퀘스트 물품과 영혼 귀속된 물건, 시장이 받지 않는 장비는 우편이나 시장과 마찬가지로 들어가지 못하므로, 길드 은행은 아직 주인이 바뀔 수 있는 물건을 위한 곳입니다.',
+    '물품 창고는 처음에 닫혀 있습니다. 여는 길드원이 자기 주머니를 털어 열고, 이후에는 금고에서 비용을 치러 넓힐 수 있습니다. 퀘스트 물품과 영혼 귀속된 물건, 시장이 받지 않는 장비는 우편이나 시장과 마찬가지로 들어가지 못하므로, 길드 은행은 아직 주인이 바뀔 수 있는 물건을 위한 곳입니다.',
   'guide.social.guildBoardBody':
     '길드에도 순위가 매겨집니다. 순위표 창에는 플레이어 순위 옆에 길드 순위가 함께 있어 구성원들이 함께 쌓아 올린 것을 기준으로 길드를 줄 세우므로, 활발한 길드라면 자기 자리를 확인할 수 있습니다.',
   'guide.social.jailBody':

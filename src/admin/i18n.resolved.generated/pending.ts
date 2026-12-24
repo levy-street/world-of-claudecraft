@@ -10,25 +10,85 @@
 // and `pretest`). Reproducibility is checked by tests/i18n_admin_catalog.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "es_ES": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "fr_FR": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "fr_CA": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
-  "zh_CN": [],
-  "zh_TW": [],
-  "ko_KR": [],
-  "ja_JP": [],
-  "pt_BR": [],
-  "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "it_IT": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "de_DE": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "zh_CN": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "zh_TW": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "ko_KR": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "ja_JP": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "pt_BR": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "ru_RU": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "cs_CZ": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "nl_NL": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "pl_PL": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "id_ID": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "tr_TR": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "sv_SE": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "vi_VN": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ],
+  "da_DK": [
+    "guilds.bankVaultNote",
+    "guilds.bankVaultTitle"
+  ]
 };

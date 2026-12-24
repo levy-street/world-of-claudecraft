@@ -4350,7 +4350,11 @@ export interface BankLedgerRow {
     // this vocabulary needed no DDL change, like craft_consume above.
     | 'unlock_socket'
     | 'socket_bag'
-    | 'unsocket_bag';
+    | 'unsocket_bag'
+    // The guild material vault, guild-only (server/guild_vault_ledger.ts).
+    | 'vault_deposit'
+    | 'vault_withdraw'
+    | 'buy_vault_rung';
   itemId: string | null;
   count: number | null;
   instance: unknown;

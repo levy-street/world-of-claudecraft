@@ -5,11 +5,17 @@
 // IWorldGuildBank facet commands, dormant (pipe-refused) slots render visibly
 // distinct and are NEVER hidden (the carried-forward Phase 3 QA line), and
 // walking away / losing the rank empties the Guild tab state cleanly.
+
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { stackSizeOf } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
-import { GUILD_BANK_RUNG_PRICES, GUILD_BANK_TREASURY_CAP } from '../src/sim/guild_bank';
+import {
+  GUILD_BANK_RUNG_PRICES,
+  GUILD_BANK_SOCKET_PRICES,
+  GUILD_BANK_TREASURY_CAP,
+} from '../src/sim/guild_bank';
+import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
 import type { InvSlot } from '../src/sim/types';
 import { BankWindow, type BankWindowDeps } from '../src/ui/bank_window';
 import {
@@ -60,6 +66,13 @@ function guildInfo(over: Partial<GuildBankInfo> = {}): GuildBankInfo {
     capacity: 12,
     purchasedSlots: 24,
     nextExpansionPrice: GUILD_BANK_RUNG_PRICES[1],
+    generalCapacity: 12,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketPrice: GUILD_BANK_SOCKET_PRICES[0],
     canEdit: true,
     ...over,
   };
@@ -1403,7 +1416,7 @@ describe('the READ-ONLY member pane (canEdit false)', () => {
     expect(buttons.every((b) => b.disabled)).toBe(true);
     expect(h.root.querySelector('.gbank-buy-row')).toBeNull();
     expect(h.root.querySelector('.gbank-readonly-note')?.textContent).toBe(
-      'Only guild officers can make changes to the guild bank.',
+      'Your guild rank can look at the guild bank, but not change it.',
     );
   });
 
@@ -1453,7 +1466,7 @@ describe('the READ-ONLY member pane (canEdit false)', () => {
       (n) => n.textContent,
     );
     expect(notes).toEqual([
-      'Only guild officers can make changes to the guild bank.',
+      'Your guild rank can look at the guild bank, but not change it.',
       'The guild bank has not been opened yet.',
     ]);
   });
@@ -1482,7 +1495,7 @@ describe('the READ-ONLY member pane (canEdit false)', () => {
     expect(h.window.guildTabActive).toBe(false);
   });
 
-  it('the read-only note announces ONLY on the demotion edge, never on steady repaints', () => {
+  it('the read-only note announces ONLY on a paint where the rights changed, never on steady repaints', () => {
     // First paint as a member: informational, not an event; no live region.
     const h = harness(memberInfo({ treasury: 60_000 }));
     h.window.open();
@@ -1504,8 +1517,32 @@ describe('the READ-ONLY member pane (canEdit false)', () => {
     h.world.guildBankInfo = memberInfo({ treasury: 70_000 });
     h.window.refreshIfChanged();
     const steady = h.root.querySelector('.gbank-readonly-note');
-    expect(steady?.textContent).toBe('Only guild officers can make changes to the guild bank.');
+    expect(steady?.textContent).toBe(
+      'Your guild rank can look at the guild bank, but not change it.',
+    );
     expect(steady?.getAttribute('role')).toBeNull();
+  });
+
+  it('a rank with some rights says so, and a rights-only change repaints', () => {
+    const slots = [{ itemId: plainId, count: 5 }];
+    const h = harness(guildInfo({ slots, rights: ['bankDepositGold'] }));
+    h.window.open();
+    clickGuildTab(h);
+    const note = () => h.root.querySelector('.gbank-readonly-note')?.textContent;
+    const cell = () => h.root.querySelector('.bank-grid .bank-item') as HTMLElement;
+    expect(note()).toBe('Your guild rank allows only some actions in the guild bank.');
+    const goldNotes = () =>
+      [...h.root.querySelectorAll('.gbank-gold-note')].map((n) => n.textContent);
+    expect(goldNotes()).toEqual(['Your guild rank cannot withdraw gold.']);
+    cell().click();
+    expect(h.calls.filter((c) => c.startsWith('guildBankWithdraw'))).toEqual([]);
+    // canEdit stays true: only the rights list moved.
+    h.world.guildBankInfo = guildInfo({ slots, rights: [...GUILD_BANK_RIGHTS] });
+    h.window.refreshIfChanged();
+    expect(note()).toBeUndefined();
+    expect(goldNotes()).toEqual([]);
+    cell().click();
+    expect(h.calls.filter((c) => c.startsWith('guildBankWithdraw'))).toHaveLength(1);
   });
 
   it('a canEdit flip mid-open repaints: promotion enables, demotion disables', () => {

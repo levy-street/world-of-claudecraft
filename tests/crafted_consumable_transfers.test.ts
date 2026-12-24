@@ -28,6 +28,12 @@ const mixed = (): InvSlot => ({
   ],
 });
 
+const NO_SOCKETS = {
+  unlockedSockets: 0,
+  socketBags: [null, null, null, null],
+  vault: [],
+  vaultRungs: 0,
+};
 describe('crafted consumable custody', () => {
   it('projects only new potion sources into guild replay while leaving material audits unchanged', async () => {
     const legacy: InvSlot = {
@@ -43,6 +49,13 @@ describe('crafted consumable custody', () => {
       purchasedSlots: 24,
       nextExpansionPrice: 25_000,
       canEdit: true,
+      generalCapacity: 24,
+      materialsCapacity: 0,
+      generalUsed: 0,
+      materialsUsed: 0,
+      socketsUnlocked: 0,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: null,
     });
     const delta = diffGuildBankOp('deposit', info([legacy]), info([mixed()]));
     expect(delta).toEqual([
@@ -58,7 +71,7 @@ describe('crafted consumable custody', () => {
       },
     ]);
     const replay = delta.map((row) => ({ ...row, op: 'deposit' as const })) as GuildBankOpDelta[];
-    const book = { treasury: 0, inventory: [legacy], purchasedSlots: 24 };
+    const book = { treasury: 0, inventory: [legacy], purchasedSlots: 24, ...NO_SOCKETS };
     expect(applyGuildBankDeltasTo(book, replay)).toBeNull();
     expect(book.inventory).toEqual([mixed()]);
     revertGuildBankDeltasTo(book, replay);
@@ -165,7 +178,7 @@ describe('crafted consumable custody', () => {
   );
 
   it('replays and rolls back exact guild-bank source deltas', () => {
-    const book = { treasury: 0, inventory: [mixed()], purchasedSlots: 24 };
+    const book = { treasury: 0, inventory: [mixed()], purchasedSlots: 24, ...NO_SOCKETS };
     const delta: GuildBankOpDelta = {
       op: 'withdraw',
       itemId: POTION,

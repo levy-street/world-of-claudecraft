@@ -9,7 +9,7 @@
 // the hard-word screen on titles). A frame that fails its shape check is
 // dropped silently, exactly as the inline arms did.
 
-import { GUILD_RANK_MAX } from '../src/sim/guild_ranks';
+import { GUILD_RANK_LADDER_VERSION, GUILD_RANK_MAX } from '../src/sim/guild_ranks';
 import type { SocialActor } from './social';
 
 export type GuildRankCommandName = 'guild_promote' | 'guild_demote' | 'guild_set_ranks';
@@ -19,6 +19,8 @@ export interface GuildRankCommandTarget {
   guildPromote(actor: SocialActor, name: string): Promise<void>;
   guildDemote(actor: SocialActor, name: string): Promise<void>;
   guildSetRanks(actor: SocialActor, ladder: unknown): Promise<void>;
+  /** Tell the sender their client is too old to save ranks. */
+  guildRanksOutdated(actor: SocialActor): void;
 }
 
 /**
@@ -27,6 +29,9 @@ export interface GuildRankCommandTarget {
  * started promise (null when the frame was dropped) so a test can await it.
  * The ladder is bounded here BEFORE the service touches it: at most
  * GUILD_RANK_MAX entries, so an oversized array costs one length check.
+ * A well-shaped save from a client built against another permission vocabulary
+ * is refused with a refresh message: it has already dropped every permission
+ * it does not know, so saving it would silently revoke them guild-wide.
  */
 export function dispatchGuildRankCommand(
   social: GuildRankCommandTarget,
@@ -39,7 +44,8 @@ export function dispatchGuildRankCommand(
   if (command === 'guild_set_ranks') {
     const ranks = msg.ranks;
     if (Array.isArray(ranks) && ranks.length <= GUILD_RANK_MAX) {
-      run = social.guildSetRanks(actor, ranks);
+      if (msg.v === GUILD_RANK_LADDER_VERSION) run = social.guildSetRanks(actor, ranks);
+      else social.guildRanksOutdated(actor);
     }
   } else if (typeof msg.name === 'string') {
     run =

@@ -4,6 +4,7 @@
 
 import type { Pool } from 'pg';
 import {
+  encodeGuildRankLadder,
   GUILD_RANK_LEADER_ID,
   GUILD_RANK_MEMBER_ID,
   type GuildRankDef,
@@ -536,7 +537,7 @@ export class PgSocialDb implements SocialDb {
            SELECT 1 FROM guild_members
            WHERE guild_id = $1 AND character_id = $3 AND rank = '${GUILD_RANK_LEADER_ID}'
          )`,
-        [guildId, JSON.stringify(ladder), leaderCharId],
+        [guildId, JSON.stringify(encodeGuildRankLadder(ladder)), leaderCharId],
       );
       if ((res.rowCount ?? 0) === 0) {
         await client.query('ROLLBACK');
@@ -636,17 +637,17 @@ export class PgSocialDb implements SocialDb {
     }
   }
 
-  async removeGuildMember(charId: number): Promise<void> {
-    // RETURNING costs nothing extra (the row is already read to be deleted)
-    // and is the only way this method learns which guild's roster cache to
-    // bust: its signature carries no guildId, only the character.
+  async removeGuildMember(charId: number, guildId: number): Promise<boolean> {
+    // The guild_id predicate is setGuildRank's: a removal decided against guild A
+    // must never delete the row the target has since taken in guild B.
     const res = await this.pool.query(
-      'DELETE FROM guild_members WHERE character_id = $1 RETURNING guild_id',
-      [charId],
+      'DELETE FROM guild_members WHERE character_id = $1 AND guild_id = $2',
+      [charId, guildId],
     );
-    const guildId = res.rows[0]?.guild_id;
-    if (guildId !== undefined) this.guildRoster.bust(Number(guildId));
     bustAdminGuildListReads();
+    const removed = (res.rowCount ?? 0) > 0;
+    if (removed) this.guildRoster.bust(guildId);
+    return removed;
   }
 
   async setGuildRank(charId: number, guildId: number, rank: GuildRankId): Promise<boolean> {

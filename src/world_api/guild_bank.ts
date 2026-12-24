@@ -1,13 +1,15 @@
+import type { GuildBankRight } from '../sim/guild_bank_rights';
 import type { MaterialSourceTransferSelection } from '../sim/material_source_transfer_selection';
 import type { InvSlot } from '../sim/types';
 
 // ---------------------------------------------------------------------------
 // The Guild Bank: a shared, guild-owned treasury plus pooled item store, the
 // guild-scale sibling of the personal bank (bank.ts). Every guild member can
-// SEE it (the snapshot streams to any stamped member at a banker, `canEdit`
-// false), but only officer-plus (leader included) can EDIT: every op (deposit,
-// withdraw, gold moves, slot purchases) refuses a plain member server-side, and
-// the client renders the member view read-only. guildBankInfo streams only
+// SEE it (the snapshot streams to any stamped member at a banker), but ACTING
+// needs a right the member's guild rank holds: deposit and retrieve are granted
+// separately for gold, items, and materials, and buying space needs retrieve
+// gold. Every op re-checks its right server-side; the client only disables
+// what the snapshot's `rights` do not allow. guildBankInfo streams only
 // while a member stands at a banker NPC (the bankInfo pattern); offline
 // play never has a guild, so the offline Sim reads null and every command is
 // inert. A new guild's bank is UNOPENED (0 item slots; treasury gold ops work
@@ -25,7 +27,23 @@ import type { InvSlot } from '../sim/types';
 export interface GuildBankInfo {
   treasury: number; // copper the guild holds, within [0, GUILD_BANK_TREASURY_CAP]
   slots: InvSlot[]; // the pooled contents (a boundary clone, never a live sim reference)
-  capacity: number; // total slot budget: the granted slots of every bought rung
+  // Total slot budget for DISPLAY: the granted slots of every bought rung plus
+  // every socketed bag's slots (generalCapacity + materialsCapacity). Never a
+  // fit answer: a materials bag's slots take only materials.
+  capacity: number;
+  // The two-pool split the deposit gate enforces (src/sim/bag_pools.ts): the
+  // ladder plus general bags feed `general`, materials bags feed `materials`;
+  // the used counts follow the same materials-first allocation rule.
+  generalCapacity: number;
+  materialsCapacity: number;
+  generalUsed: number;
+  materialsUsed: number;
+  // Bag sockets: unlocked in order from the TREASURY, each holding one bag
+  // whose slots join the budget above.
+  socketsUnlocked: number; // 0..GUILD_BANK_BAG_SOCKETS
+  socketBags: (string | null)[]; // bare bag id per socket, null = empty (a boundary clone)
+  // Copper price of the NEXT socket unlock (treasury-paid), null once all are unlocked.
+  nextSocketPrice: number | null;
   // Granted slots across bought ladder rungs, always a value from
   // GUILD_BANK_LADDER_POSITIONS: 0 while the bank is UNOPENED (the client
   // derives the open-the-bank pane from this), 24 once opened, +6 per expansion.
@@ -33,18 +51,32 @@ export interface GuildBankInfo {
   // Copper price of the NEXT ladder rung (table lookup, never client-supplied;
   // rung 0 is purse-paid, rungs 1+ treasury-paid), null once the ladder is done.
   nextExpansionPrice: number | null;
-  // True for officer-plus (leader included), the ranks the op gate accepts;
-  // false for a plain member, whose view is READ-ONLY. Server-computed from the
-  // membership stamp, never client-derived: the UI renders from this flag, and
-  // the sim refuses every op regardless of what a tampered client sends.
+  // True when the viewer holds ANY guild bank right; false renders the whole
+  // pane READ-ONLY. Server-computed from the membership stamp, never
+  // client-derived: the sim refuses every op regardless of what a tampered
+  // client sends.
   canEdit: boolean;
+  // Exactly what the viewer may do, from the same stamp the op gates check.
+  // Read it through guildBankViewerCan (src/sim/guild_bank_rights.ts): a
+  // snapshot from a server that predates the rights carries only canEdit.
+  rights?: GuildBankRight[];
+}
+
+/** The guild MATERIAL VAULT (src/sim/guild_vault.ts): bulk material stock beside
+ *  the item slots, identical for every member (what the viewer may DO stays on
+ *  GuildBankInfo.rights). Crafting never draws from it. */
+export interface GuildVaultInfo {
+  rungs: number; // rungs bought from the treasury, 0 while the vault is LOCKED
+  capacityPerMaterial: number; // units of EACH material it holds, 0 while locked
+  nextRungPrice: number | null; // treasury copper of the next rung (the first unlocks), null at max
+  rows: InvSlot[]; // one row per material identity; a withdraw names the row's index
 }
 
 // ---------------------------------------------------------------------------
-// The guild bank ACTIVITY LOG: the social trust mechanism the officer-only
+// The guild bank ACTIVITY LOG: the social trust mechanism the per-rank
 // EDIT design rests on. Every guild bank op already writes an append-only
 // `bank_ledger` row; this read is what lets the guild SEE those rows, so a
-// quiet drain by one officer is visible to the rest instead of being knowledge
+// quiet drain by one member is visible to the rest instead of being knowledge
 // that exists only in the operator's database. Readable by EVERY guild member
 // (the same membership gate as the bank view itself), which is the point:
 // the members whose pooled goods the officers steward can see what moved.
@@ -83,14 +115,21 @@ export type GuildBankLogOp =
   | 'buy_slots' // a treasury-paid expansion rung
   | 'open_bank' // ladder rung 0, opened from the officer's own purse
   | 'create_fee' // the founder's charter fee (a purse payment, not a treasury move)
-  | 'admin_purge'; // an operator removed a stuck item; NEVER a guildmate's doing
+  | 'admin_purge' // an operator removed a stuck item; NEVER a guildmate's doing
+  | 'unlock_socket' // a treasury-paid bag socket unlock
+  | 'socket_bag' // a bag went into a bag socket (one bag, item fields set)
+  | 'unsocket_bag' // a bag came out of a bag socket
+  | 'vault_deposit' // a material went into the material vault
+  | 'vault_withdraw' // a material came out of it
+  | 'buy_vault_rung'; // a treasury-paid vault unlock or upgrade
 
 /**
  * The TRANSACTION HISTORY filter: which slice of the visible ops one read asks
- * for. `all` is every visible op; `items` is the two item moves plus the
- * operator purge (the three ops that change the book's contents); `money` is
- * every copper movement (treasury moves and the purse-paid ladder/charter
- * payments). A CLOSED vocabulary on the seam because the server turns it into
+ * for. `all` is every visible op; `items` is the two item moves, the two bag
+ * socket moves and the operator purge (the ops that change the book's
+ * contents); `money` is every copper movement (treasury moves, the
+ * treasury-paid socket unlocks and the purse-paid ladder/charter payments). A
+ * CLOSED vocabulary on the seam because the server turns it into
  * the SQL op predicate: the client never names ops on the wire, only a kind,
  * so a tampered request can widen nothing (a kind outside this set is read as
  * `all`, which is the widest thing a member may see anyway).
@@ -117,6 +156,12 @@ export const GUILD_BANK_LOG_OP_KIND: Readonly<
   buy_slots: 'money',
   open_bank: 'money',
   create_fee: 'money',
+  unlock_socket: 'money',
+  socket_bag: 'items',
+  unsocket_bag: 'items',
+  vault_deposit: 'items',
+  vault_withdraw: 'items',
+  buy_vault_rung: 'money',
 };
 
 /** Coerce anything (a wire field, a remembered setting) to a kind, `all` when
@@ -177,6 +222,8 @@ export interface IWorldGuildBank {
   // Non-null only while a guild member (any rank) stands at a banker NPC;
   // `canEdit` says whether the viewer may act on it or only look.
   guildBankInfo: GuildBankInfo | null;
+  // The material vault, null exactly when guildBankInfo is.
+  guildVaultInfo: GuildVaultInfo | null;
   /** The guild bank activity log, fetched ON DEMAND: calling this is what
    *  REQUESTS it (there is no snapshot key for it), so a caller must only call
    *  it while the log view is actually on screen.
@@ -213,4 +260,27 @@ export interface IWorldGuildBank {
     selection?: MaterialSourceTransferSelection,
   ): void;
   guildBankBuySlots(): void;
+  // --- Guild bank bag sockets: rights-gated, banker-gated, every rule in the
+  // sim (src/sim/guild_bank_sockets.ts). Offline: inert (no guild). ---
+  // Buy the next socket from the guild treasury.
+  guildBankUnlockSocket(): void;
+  // Socket a carried bag into an unlocked, EMPTY socket (the first empty one
+  // when `socket` is omitted; an occupied socket is refused, never swapped).
+  // `target` names the exact carried copy, the equipBag named-slot idiom.
+  guildBankSocketBag(itemId: string, socket?: number, target?: { slotIndex: number }): void;
+  // Return the socketed bag to the acting officer's bags.
+  guildBankUnsocketBag(socket: number): void;
+  // Deposit every carried material, vault first, as one command
+  // (src/sim/guild_bank_deposit_all.ts).
+  guildBankDepositMaterials(): void;
+  // --- Guild material vault: same gates (src/sim/guild_vault.ts). Depositing has
+  // no command here: guildBankDeposit fills the vault first. Offline: inert. ---
+  // Take units of one guildVaultInfo row into the bags (omit count = all of it).
+  guildVaultWithdraw(
+    rowIndex: number,
+    count?: number,
+    selection?: MaterialSourceTransferSelection,
+  ): void;
+  // Buy the next vault rung from the guild treasury; the first unlocks the vault.
+  guildVaultBuyRung(): void;
 }

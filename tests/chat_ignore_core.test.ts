@@ -112,7 +112,7 @@ describe('resolvePlayerSocialFlags online (the server graph is the source of tru
           rank,
           ranks: [
             { id: 'leader', name: '', perms: [] },
-            { id: 'officer', name: '', perms: ['bank'] },
+            { id: 'officer', name: '', perms: ['bankDepositItems'] },
             { id: 'r1', name: 'Recruiter', perms: ['invite'] },
             { id: 'member', name: '', perms: [] },
           ],

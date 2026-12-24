@@ -6053,6 +6053,10 @@
   body.mobile-touch .raid-groups {
     grid-template-columns: 1fr;
   }
+  /* The whole row of a rank's checkbox is the tap target. */
+  body.mobile-touch .soc-ranks-perm label {
+    min-height: 40px;
+  }
   /* Who tab on a touch-narrow window: three tracks (dot, name, level), and
      the class / zone / guild trio (.soc-who-meta, display: contents on the
      desktop grid) becomes ONE wrapped line under the name, so no column is
@@ -7087,7 +7091,9 @@
       margin: 0 0 2px;
       font-size: 10px;
     }
-    body.mobile-touch #bank-window .gbank-readonly-note {
+    body.mobile-touch #bank-window .gbank-readonly-note,
+    body.mobile-touch #bank-window .gbank-vault-note,
+    body.mobile-touch #bank-window .gbank-gold-note {
       margin: 0 0 2px;
       font-size: 10px;
     }
@@ -7270,6 +7276,22 @@
        chips inside the same window would inherit a horizontal ban. */
     body.mobile-touch #bank-window:has(.bank-footer) .bank-scroll,
     body.mobile-touch.bank-open #bank-window:has(.bank-footer) .bank-scroll {
+      flex: none;
+      overflow: visible;
+      touch-action: auto;
+    }
+    /* The guild's Materials view takes the same single scroller: its prose and
+       search box leave a nested list about one row tall. No pinned footer, since
+       its guild-gold button is confirmed in a prompt of its own. */
+    body.mobile-touch #bank-window:has(.gbank-vault-note),
+    body.mobile-touch.bank-open #bank-window:has(.gbank-vault-note) {
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scroll-padding-top: calc(48px + var(--spacing-sm));
+    }
+    body.mobile-touch #bank-window:has(.gbank-vault-note) .gbank-pane,
+    body.mobile-touch #bank-window:has(.gbank-vault-note) .bank-scroll {
       flex: none;
       overflow: visible;
       touch-action: auto;

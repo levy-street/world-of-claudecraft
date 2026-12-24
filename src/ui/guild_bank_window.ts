@@ -3,7 +3,7 @@
 // expansion purchase; for an UNOPENED bank the treasury plus the purse-paid
 // open-the-bank row) from the structured GuildBankViewModel
 // (guild_bank_view.ts). Every guild member sees the pane; a plain member's
-// view is READ-ONLY (the model's readOnly flag): gold buttons disabled, the
+// view is READ-ONLY (the model's access 'none'): gold buttons disabled, the
 // officer action rows absent, slot clicks inert (inspect-only), and an
 // always-visible note saying who can act. The pure core decides slot flags
 // (dormant, unknown), capacity, action enablement and the buy panel; this thin
@@ -38,16 +38,19 @@ import { bagFineMark } from './bag_fine_mark_view';
 import { bagInstanceGlyphKind } from './bag_instance_glyph_view';
 import { showBuyConfirmPrompt } from './bank_buy_prompt';
 import { showQuantityPrompt } from './bank_quantity_prompt';
+import { BankSocketPurchaseController } from './bank_socket_purchase_controller';
 import { appendBankStatusLine, type BankStatusAnnouncementState } from './bank_status_line';
 import { formatCount } from './count_format';
 import { itemDisplayName } from './entity_i18n';
 import { esc } from './esc';
 import { buildGuildBankLogView, guildBankLogSignature } from './guild_bank_log_view';
 import { GuildBankLogPane } from './guild_bank_log_window';
+import { buildGuildBankSocketRow } from './guild_bank_socket_row';
 import {
   buildGuildBankView,
   clampGoldAmount,
   coinFieldsToCopper,
+  type GuildBankAccess,
   type GuildBankBuySlotsModel,
   type GuildBankOpenModel,
   type GuildBankSlotModel,
@@ -57,6 +60,7 @@ import {
   guildBankGoldWithdrawMax,
   guildBankSlotAction,
 } from './guild_bank_view';
+import { GuildVaultPane } from './guild_vault_window';
 import { formatMoney, t } from './i18n';
 import { QUALITY_COLOR } from './icons';
 import { itemHistoryProvenanceFor } from './item_history_access_view';
@@ -85,6 +89,12 @@ import { wornItemCellParts } from './worn_item_cell_view';
 // The unranked quality fallback as a CSS custom property (mirrors bank_window's
 // QUALITY_DEFAULT_COLOR; kept local so the pane stays independently importable).
 const QUALITY_DEFAULT_COLOR = 'var(--color-quality-default)';
+
+// The always-visible line saying why controls are off for this viewer's rank.
+const ACCESS_NOTE_KEY = {
+  some: 'hudChrome.bank.guildLimitedNote',
+  none: 'hudChrome.bank.guildViewOnlyNote',
+} as const;
 
 /**
  * BankWindow-supplied glue. The icon/money/tooltip painters are the shared
@@ -117,10 +127,10 @@ export interface GuildBankTabDeps extends PainterHostPresentation {
   requestRender(): void;
 }
 
-/** The two views inside the Guild pane: the bank itself, and its transaction
- *  history (the `log` id is the wire-era name and stays: it is a DOM/test hook,
+/** The views inside the Guild pane: the bank itself, its material vault
+ *  (guild_vault_window.ts), and its transaction history (the `log` id is the wire-era name and stays: it is a DOM/test hook,
  *  not player text). */
-export type GuildBankPaneView = 'contents' | 'log';
+export type GuildBankPaneView = 'contents' | 'vault' | 'log';
 
 /** The Guild pane's role=tabpanel element id. Exported so BankWindow can point
  *  the outer Guild tab's aria-controls at it: the pane holds a nested tab list,
@@ -173,15 +183,38 @@ export class GuildBankTab {
   // so repaints/language switches preserve visible feedback without replaying
   // an already-heard announcement.
   private priceChangedStatus: BankStatusAnnouncementState | null = null;
+  // The bag-socket unlock's consent/echo latch: the personal row's controller,
+  // reused with the guild's own confirm wording and the guild mirror as its
+  // snapshot. Its refusals arrive through onDefinitivePurchaseRefusal.
+  private readonly socketPurchase: BankSocketPurchaseController;
+  private readonly vaultPane: GuildVaultPane;
 
   constructor(private readonly deps: GuildBankTabDeps) {
-    this.purchaseEcho = new StorageRungEchoLatch(
-      {
-        schedule: (callback, delayMs) => window.setTimeout(callback, delayMs),
-        cancel: (handle) => window.clearTimeout(handle),
+    const timers = {
+      schedule: (callback: () => void, delayMs: number) => window.setTimeout(callback, delayMs),
+      cancel: (handle: number) => window.clearTimeout(handle),
+    };
+    this.vaultPane = new GuildVaultPane(deps);
+    this.purchaseEcho = new StorageRungEchoLatch(timers, () => this.deps.requestRender());
+    this.socketPurchase = new BankSocketPurchaseController({
+      timers,
+      current: () => {
+        const info = this.deps.world().guildBankInfo;
+        return info
+          ? { socketsUnlocked: info.socketsUnlocked, nextSocketCost: info.nextSocketPrice }
+          : null;
       },
-      () => this.deps.requestRender(),
-    );
+      send: () => {
+        this.deps.world().guildBankUnlockSocket();
+        audio.coin();
+      },
+      repaint: () => this.deps.requestRender(),
+      root: () => this.deps.root(),
+      installPromptDialog: (prompt, opener, close) =>
+        this.deps.installPromptDialog(prompt, opener, close),
+      dismissSiblings: () => this.deps.dismissPrompts(),
+      confirmText: (price) => t('hudChrome.bank.guildSocketUnlockConfirm', { price }),
+    });
   }
 
   /** The active sub-view, for BankWindow's per-pane scroll scoping. */
@@ -189,13 +222,13 @@ export class GuildBankTab {
     return this.view;
   }
 
-  // Whether the LAST paint of this pane was read-only, or null before any
+  // The viewer's access at the LAST paint of this pane, or null before any
   // paint (and again after close). The one edge detector behind the read-only
   // note's announcement: a demotion mid-view must be VOICED (the surface
   // changed under the viewer), while a steady read-only pane repainting on
   // another member's op echo must not re-announce the same sentence, and every
   // repaint re-inserts the node, so a permanently-live region would.
-  private prevReadOnly: boolean | null = null;
+  private prevAccess: GuildBankAccess | null = null;
 
   /** Reset to the bank contents. BankWindow calls this on close so a reopened
    *  bank never starts on the log (and never refetches it unasked); the
@@ -208,8 +241,10 @@ export class GuildBankTab {
     this.view = 'contents';
     this.logKind = 'all';
     this.logQuery = '';
-    this.prevReadOnly = null;
+    this.prevAccess = null;
     this.priceChangedStatus = null;
+    this.socketPurchase.clearStatus();
+    this.vaultPane.reset();
   }
 
   /**
@@ -239,6 +274,7 @@ export class GuildBankTab {
   model(): GuildBankViewModel {
     const world = this.deps.world();
     this.purchaseEcho.observe(world.guildBankInfo?.purchasedSlots);
+    this.socketPurchase.observeRevision(world.guildBankInfo?.socketsUnlocked);
     // knownItemDef, never a raw ITEMS index: a prototype key ('constructor',
     // '__proto__') indexes to a truthy Function, which would send an unknown
     // server item id down the KNOWN arm below. The release's stale-client sweep
@@ -246,9 +282,16 @@ export class GuildBankTab {
     return buildGuildBankView(world.guildBankInfo, (id) => knownItemDef(ITEMS, id), world.copper);
   }
 
-  /** Release an in-flight rung when the authoritative command path refuses it. */
+  /** Release an in-flight rung or socket unlock when the authoritative command
+   *  path refuses it. One routing target covers every latch
+   *  (storage_rung_echo_core.ts GUILD_REFUSALS): releasing the one that was
+   *  not in flight is a no-op, and a released latch only re-enables a button
+   *  whose next click re-checks the live mirror. */
   onDefinitivePurchaseRefusal(): boolean {
-    return this.purchaseEcho.refuse();
+    const rung = this.purchaseEcho.refuse();
+    const socket = this.socketPurchase.refuse();
+    const vault = this.vaultPane.refuse();
+    return rung || socket || vault;
   }
 
   /** Append the guild pane sections (capacity, treasury, grid, buy row; for
@@ -259,10 +302,11 @@ export class GuildBankTab {
    *  per paint, never two). */
   renderInto(root: HTMLElement, model: GuildBankViewModel): void {
     if (model.kind === 'hidden') return; // raced null: BankWindow falls back next paint
-    // The DEMOTION edge (editable on the last paint, read-only on this one):
-    // the only paint whose read-only note carries live-region semantics.
-    const announceReadOnly = model.readOnly && this.prevReadOnly === false;
-    this.prevReadOnly = model.readOnly;
+    // The ACCESS edge (full, some or none changed since the last paint):
+    // the only paint whose access note carries live-region semantics.
+    const announceAccess =
+      model.access !== 'full' && this.prevAccess !== null && this.prevAccess !== model.access;
+    this.prevAccess = model.access;
     // A REAL role=tabpanel, unlike the personal pane, which mounts flat. This
     // pane holds a nested tab list, and an inner tablist with no owning panel
     // reads to a screen reader as a second unrelated top-level strip that came
@@ -277,6 +321,8 @@ export class GuildBankTab {
     // The Contents / Log sub-strip, INSIDE the panel. It renders for the
     // UNOPENED bank too: the treasury works from day one, so a bank nobody has
     // opened can already have gold movements and a charter fee worth reading.
+    if (this.view === 'vault' && !this.deps.world().guildVaultInfo) this.view = 'contents';
+    if (this.view !== 'vault') this.vaultPane.pauseStatusTimer();
     this.renderViewStrip(el);
     if (this.view === 'log') {
       // Reading the log is what REQUESTS it (cold data, no snapshot key), so
@@ -291,6 +337,22 @@ export class GuildBankTab {
       );
       return;
     }
+    if (this.view === 'vault') {
+      if (model.access !== 'full') {
+        el.appendChild(this.buildNote(ACCESS_NOTE_KEY[model.access], announceAccess));
+      }
+      const vault = this.vaultPane.model();
+      // Hidden here means the bank itself is unopened: the vault comes after it.
+      if (vault.kind === 'hidden') {
+        el.appendChild(this.buildNote('hudChrome.bank.guildUnopenedNote'));
+      } else {
+        // Upgrades are paid from the treasury, so its balance shows here too;
+        // moving gold stays on Contents, which leaves a phone room for the list.
+        el.appendChild(this.buildTreasuryBalance(model.treasury));
+        this.vaultPane.renderInto(el, vault);
+      }
+      return;
+    }
     this.appendPriceChangedStatus(el);
     if (model.kind === 'unopened') {
       // No rung bought yet: the treasury works from day one, the item store
@@ -300,15 +362,15 @@ export class GuildBankTab {
       // before they are met, and a second line names the unopened state the
       // missing open row would otherwise have carried (without it the member
       // pane reads as empty or broken rather than not-yet-opened).
-      if (model.readOnly) {
-        el.appendChild(this.buildNote('hudChrome.bank.guildReadOnlyNote', announceReadOnly));
+      if (model.access !== 'full') {
+        el.appendChild(this.buildNote(ACCESS_NOTE_KEY[model.access], announceAccess));
       }
-      el.appendChild(this.buildTreasuryRow(model.treasury));
+      this.appendTreasury(el, model.treasury);
       // The unopened note rides EVERY pane without an open row, not only the
       // read-only one: since phase 09 the core also models open null for an
       // editing officer whose snapshot quotes no price (unreachable off a real
       // sim, but the pane must never read as empty rather than not-yet-opened).
-      if (model.readOnly || !model.open) {
+      if (!model.open) {
         el.appendChild(this.buildNote('hudChrome.bank.guildUnopenedNote'));
       }
       if (model.open) el.appendChild(this.buildOpenRow(model.open));
@@ -321,12 +383,46 @@ export class GuildBankTab {
     capacity.textContent = t('hudChrome.bank.capacity', { used, total });
     capacity.setAttribute('aria-label', t('hudChrome.bank.guildCapacityAria', { used, total }));
     el.appendChild(capacity);
+    const pools = model.capacity.pools;
+    if (pools) {
+      // A socketed materials bag splits the budget: say both pools in words
+      // (the personal meter's tooltip lines, reused), so a refused deposit
+      // with room left on the total line explains itself.
+      const split = document.createElement('div');
+      split.className = 'gbank-capacity-pools';
+      const general = document.createElement('span');
+      general.textContent = t('hudChrome.bank.meterPoolGeneral', {
+        used: this.fmt(pools.generalUsed),
+        total: this.fmt(pools.generalTotal),
+      });
+      const materials = document.createElement('span');
+      materials.textContent = t('hudChrome.bank.meterPoolMaterials', {
+        used: this.fmt(pools.materialsUsed),
+        total: this.fmt(pools.materialsTotal),
+      });
+      split.append(general, materials);
+      el.appendChild(split);
+    }
     // The read-only note lands BEFORE the treasury row (assistive tech should
     // meet the explanation before the disabled controls it explains).
-    if (model.readOnly) {
-      el.appendChild(this.buildNote('hudChrome.bank.guildReadOnlyNote', announceReadOnly));
+    if (model.access !== 'full') {
+      el.appendChild(this.buildNote(ACCESS_NOTE_KEY[model.access], announceAccess));
     }
-    el.appendChild(this.buildTreasuryRow(model.treasury));
+    this.appendTreasury(el, model.treasury);
+    el.appendChild(
+      buildGuildBankSocketRow(model.sockets, {
+        world: () => this.deps.world(),
+        hideTooltip: () => this.deps.hideTooltip(),
+        consumePeek: () => this.deps.consumePeek(),
+        onInventoryChanged: () => this.deps.onInventoryChanged(),
+        itemIcon: (item, quality) => this.deps.itemIcon(item, quality),
+        itemTooltip: (item, instance, sources) => this.deps.itemTooltip(item, instance, sources),
+        attachTooltip: (target, html, isSpell) => this.deps.attachTooltip(target, html, isSpell),
+        moneyHtml: (copper) => this.deps.moneyHtml(copper),
+        purchase: this.socketPurchase,
+      }),
+    );
+    this.socketPurchase.appendStatus(el);
     if (model.hasDormant) {
       // The dormant legend is always-visible TEXT (never tooltip-only, the
       // mobile rule): these slots cannot leave and block disbanding the guild.
@@ -342,8 +438,8 @@ export class GuildBankTab {
     this.fillGrid(grid, model);
     scroll.appendChild(grid);
     el.appendChild(scroll);
-    // A read-only viewer gets no expansion footer (model.buy is null): buying
-    // slots is an officer action and the note above already says so.
+    // No expansion footer without the withdraw-gold right (model.buy is null):
+    // the note above already says the rank is limited.
     if (model.buy) el.appendChild(this.buildBuyRow(model.buy));
   }
 
@@ -352,12 +448,14 @@ export class GuildBankTab {
   // why every mutating affordance is missing instead of discovering dead
   // buttons. Its OWN class (not a second `gbank-dormant-note`), so the
   // dormant-legend selector stays unambiguous in tests and styling.
-  // `live` is true ONLY on the demotion-edge paint (see prevReadOnly): that
+  // `live` is true ONLY on the access-edge paint (see prevAccess): that
   // one insert carries role=status + polite aria-live so the mid-view rank
   // change is voiced (the gold prompt errorLine precedent), while steady
   // read-only repaints stay silent divs and never re-announce.
   private buildNote(
-    key: 'hudChrome.bank.guildReadOnlyNote' | 'hudChrome.bank.guildUnopenedNote',
+    key:
+      | (typeof ACCESS_NOTE_KEY)[keyof typeof ACCESS_NOTE_KEY]
+      | 'hudChrome.bank.guildUnopenedNote',
     live = false,
   ) {
     const note = document.createElement('div');
@@ -401,6 +499,9 @@ export class GuildBankTab {
           selectedClass: 'on is-on',
           tabs: [
             { id: 'contents', label: t('hudChrome.bank.guildContentsTab') },
+            ...(this.deps.world().guildVaultInfo
+              ? [{ id: 'vault', label: t('hudChrome.bank.guildVaultTab') }]
+              : []),
             { id: 'log', label: t('hudChrome.bank.guildHistoryTab') },
           ],
           selected: this.view,
@@ -408,7 +509,7 @@ export class GuildBankTab {
       ),
     );
     wireTabStrip(el, 'gbank-view-tab', (id, focusFollow) => {
-      if (id !== 'contents' && id !== 'log') return;
+      if (id !== 'contents' && id !== 'vault' && id !== 'log') return;
       if (this.view !== id) audio.click();
       this.view = id;
       this.deps.requestRender();
@@ -420,12 +521,24 @@ export class GuildBankTab {
     return formatCount(n);
   }
 
-  // The treasury header row: label + coin readout + the two gold actions.
-  // Shared by the opened AND unopened panes (gold ops work from day one).
-  // Enablement comes from the pure model (snapshot state only, never the live
-  // purse, so the window's purse-free refresh signature stays honest; the
-  // unopened pane's OPEN row is the one purse-read exception, see buildOpenRow).
-  private buildTreasuryRow(treasury: GuildBankTreasuryModel): HTMLElement {
+  /** The treasury row, preceded by a line for each gold move the viewer's rank
+   *  rules out (met before the disabled button it explains). */
+  private appendTreasury(el: HTMLElement, treasury: GuildBankTreasuryModel): void {
+    for (const move of treasury.rankBlocked) {
+      const note = document.createElement('div');
+      note.className = 'gbank-gold-note';
+      note.textContent = t(
+        move === 'deposit'
+          ? 'hudChrome.bank.guildNoDepositGold'
+          : 'hudChrome.bank.guildNoWithdrawGold',
+      );
+      el.appendChild(note);
+    }
+    el.appendChild(this.buildTreasuryRow(treasury));
+  }
+
+  // The label and coin readout every treasury row opens with.
+  private buildTreasuryBalance(treasury: GuildBankTreasuryModel): HTMLElement {
     const row = document.createElement('div');
     row.className = 'gbank-treasury';
     const label = document.createElement('span');
@@ -434,6 +547,17 @@ export class GuildBankTab {
     const amount = document.createElement('span');
     amount.className = 'gbank-treasury-amount';
     amount.innerHTML = this.deps.moneyHtml(treasury.copper);
+    row.append(label, amount);
+    return row;
+  }
+
+  // The treasury header row: label + coin readout + the two gold actions.
+  // Shared by the opened AND unopened panes (gold ops work from day one).
+  // Enablement comes from the pure model (snapshot state only, never the live
+  // purse, so the window's purse-free refresh signature stays honest; the
+  // unopened pane's OPEN row is the one purse-read exception, see buildOpenRow).
+  private buildTreasuryRow(treasury: GuildBankTreasuryModel): HTMLElement {
+    const row = this.buildTreasuryBalance(treasury);
     const actions = document.createElement('div');
     actions.className = 'gbank-treasury-actions';
     const deposit = document.createElement('button');
@@ -449,7 +573,7 @@ export class GuildBankTab {
     withdraw.disabled = !treasury.canWithdrawGold;
     withdraw.addEventListener('click', () => this.showGoldPrompt('withdraw', treasury.copper));
     actions.append(deposit, withdraw);
-    row.append(label, amount, actions);
+    row.append(actions);
     return row;
   }
 
@@ -561,18 +685,18 @@ export class GuildBankTab {
     // NO filter/sort layer and NO unknown-id drop: every slot renders at its
     // wire index, dormant ones visibly distinct (the carried-forward line).
     for (const slot of model.slots) {
-      // The exact-source withdraw session (absent on a read-only pane and on a
-      // dormant slot, where no withdraw exists) rides both doors into the
+      // The exact-source withdraw session (absent when the rank may not take it
+      // out and on a dormant slot, where no withdraw exists) rides both doors into the
       // dialog: desktop right-click and the touch-only Sources button.
       const withdrawSelection =
-        model.readOnly || slot.dormant
+        !slot.canWithdraw || slot.dormant
           ? undefined
           : guildMaterialWithdrawSelection(this.deps.world(), slot.itemId, slot.slotIndex, () => {
               this.deps.hideTooltip();
               this.deps.onInventoryChanged();
               this.deps.requestRender();
             });
-      const cell = this.buildCell(slot, model.readOnly, withdrawSelection);
+      const cell = this.buildCell(slot, withdrawSelection);
       const item = knownItemDef(ITEMS, slot.itemId);
       const itemName = item ? itemDisplayName(item) : slot.itemId;
       grid.appendChild(cell);
@@ -601,7 +725,6 @@ export class GuildBankTab {
 
   private buildCell(
     slot: GuildBankSlotModel,
-    readOnly: boolean,
     withdrawSelection: MaterialSourcesSelectionFactory,
   ): HTMLElement {
     const item = knownItemDef(ITEMS, slot.itemId);
@@ -646,13 +769,13 @@ export class GuildBankTab {
         slot.showCount ? esc(t('itemUi.bags.stackCount', { count })) : ''
       }</span>${mark}`;
       this.deps.attachTooltip(cell, () => {
-        // A read-only viewer's tooltip advertises NO withdraw affordance: the
-        // click is inert for them, and a hint that lies is worse than none.
+        // A viewer whose rank may not take this out is told so: the click is
+        // inert for them, and a withdraw hint would lie.
         // The dormant hint stays (it explains the lock mark, an item fact).
         const hint = slot.dormant
           ? `<div class="tt-sub">${esc(t('hudChrome.bank.guildDormantHint'))}</div>`
-          : readOnly
-            ? ''
+          : !slot.canWithdraw
+            ? `<div class="tt-sub">${esc(t('hudChrome.bank.guildNoWithdrawHint'))}</div>`
             : `<div class="tt-sub">${esc(t('hudChrome.bank.withdrawHint'))}</div>${
                 slot.showCount && !slot.instance
                   ? `<div class="tt-sub">${esc(t('hudChrome.bank.withdrawPartialHint'))}</div>`
@@ -678,12 +801,12 @@ export class GuildBankTab {
       this.deps.attachTooltip(cell, () => {
         const hint = slot.dormant
           ? t('hudChrome.bank.guildDormantHint')
-          : readOnly
-            ? null
-            : t('hudChrome.bank.withdrawHint');
-        return `<div class="tt-title">${esc(t('hudChrome.bank.guildUnknownItem'))}</div><div class="tt-sub">${esc(slot.itemId)}</div>${
-          hint === null ? '' : `<div class="tt-sub">${esc(hint)}</div>`
-        }`;
+          : t(
+              slot.canWithdraw
+                ? 'hudChrome.bank.withdrawHint'
+                : 'hudChrome.bank.guildNoWithdrawHint',
+            );
+        return `<div class="tt-title">${esc(t('hudChrome.bank.guildUnknownItem'))}</div><div class="tt-sub">${esc(slot.itemId)}</div><div class="tt-sub">${esc(hint)}</div>`;
       });
     }
     attachMaterialSourcesContextMenu(
@@ -718,17 +841,17 @@ export class GuildBankTab {
             },
           ),
     );
-    // A read-only cell stays FOCUSABLE (the tooltip inspection is the point)
+    // A cell the viewer may not empty stays FOCUSABLE (the tooltip inspection is the point)
     // but must not announce as actionable: its click is inert by design, and
     // a control that promises action and does nothing is worse than one that
     // says it is disabled (the treasury buttons' disabled precedent).
-    if (readOnly) cell.setAttribute('aria-disabled', 'true');
+    if (!slot.canWithdraw) cell.setAttribute('aria-disabled', 'true');
     cell.addEventListener('click', (ev) => {
       if (this.deps.consumePeek()) {
         this.deps.hideTooltip();
         return;
       }
-      this.onSlotClick(slot, ev.shiftKey, readOnly);
+      this.onSlotClick(slot, ev.shiftKey);
     });
     return cell;
   }
@@ -737,14 +860,14 @@ export class GuildBankTab {
   // sim's localized refusal); shift-click on a splittable non-dormant stack
   // opens the quantity prompt; a read-only viewer's click does nothing (the
   // pure core answers 'none'). The pure guildBankSlotAction decides which.
-  private onSlotClick(slot: GuildBankSlotModel, shift: boolean, readOnly: boolean): void {
+  private onSlotClick(slot: GuildBankSlotModel, shift: boolean): void {
     const live = this.deps.world().guildBankInfo?.slots[slot.slotIndex];
     // Identity guard, the prompt-submit rule applied to the PLAIN click too: in
     // a multi-officer book another officer's op can shift indices a tick before
     // this click sends, and withdrawing the WRONG item is worse than a no-op
     // (the next repaint shows the moved grid).
     if (live && live.itemId !== slot.itemId) return;
-    const action = guildBankSlotAction(live, slot.slotIndex, shift, slot.dormant, readOnly);
+    const action = guildBankSlotAction(live, slot.slotIndex, shift, slot.dormant, slot.canWithdraw);
     if (action.kind === 'withdraw') {
       this.deps.world().guildBankWithdraw(action.slotIndex);
       audio.click();

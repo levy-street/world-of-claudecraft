@@ -4954,6 +4954,26 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.invite': '邀请',
   'hudChrome.guildRanks.perm.remove': '移除',
   'hudChrome.guildRanks.perm.promote': '晋升',
+  'hudChrome.guildRanks.perm.bankDepositGold': '存入金币',
+  'hudChrome.guildRanks.perm.bankWithdrawGold': '取出金币',
+  'hudChrome.guildRanks.perm.bankDepositItems': '存入物品',
+  'hudChrome.guildRanks.perm.bankWithdrawItems': '取出物品',
+  'hudChrome.guildRanks.perm.bankDepositMaterials': '存入材料',
+  'hudChrome.guildRanks.perm.bankWithdrawMaterials': '取出材料',
+  'hudChrome.guildRanks.permHint.bankDepositGold': '向公会金库存入钱币。',
+  'hudChrome.guildRanks.permHint.bankWithdrawGold':
+    '从公会金库取出钱币，并用于购买银行格子和背包插槽。',
+  'hudChrome.guildRanks.permHint.bankDepositItems': '向公会银行存入物品，材料除外。',
+  'hudChrome.guildRanks.permHint.bankWithdrawItems': '从公会银行取出物品，材料除外。',
+  'hudChrome.guildRanks.permHint.bankDepositMaterials': '向公会银行存入制作材料。',
+  'hudChrome.guildRanks.permHint.bankWithdrawMaterials': '从公会银行取出制作材料。',
+  'hudChrome.guildRanks.bankNote':
+    '公会银行：物品指制作材料以外的一切；取出金币的权限也包括购买银行格子和背包插槽。',
+  'hudChrome.guildRanks.bankGold': '金币',
+  'hudChrome.guildRanks.bankItems': '物品',
+  'hudChrome.guildRanks.bankMaterials': '材料',
+  'hudChrome.guildRanks.bankDeposit': '存入',
+  'hudChrome.guildRanks.bankWithdraw': '取出',
   'hudChrome.guildRanks.perm.bank': '公会银行',
   'hudChrome.guildRanks.perm.officerChat': '官员聊天',
   'hudChrome.guildRanks.perm.motd': '公告栏',
@@ -4962,7 +4982,6 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.remove': '移除低于自己阶级的成员。',
   'hudChrome.guildRanks.permHint.promote':
     '晋升和降级低于自己阶级的成员，最高只能升到比自己低一级。',
-  'hudChrome.guildRanks.permHint.bank': '在公会银行存入和取出铜币与物品。所有成员都可以查看。',
   'hudChrome.guildRanks.permHint.officerChat': '阅读并使用官员聊天。',
   'hudChrome.guildRanks.permHint.motd': '编辑公会公告栏。',
   'hudChrome.guildRanks.permHint.events': '添加和移除公会日历事件。',
@@ -14948,7 +14967,13 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildOpenAccept': '开启',
   'hudChrome.bank.guildOpenNote': '由你自己支付，而非公会金库',
   'hudChrome.bank.guildPurseShort': '金钱不足',
-  'hudChrome.bank.guildReadOnlyNote': '只有公会官员才能更改公会银行。',
+  'hudChrome.bank.guildViewOnlyNote': '你的公会阶级可以查看公会银行，但不能更改。',
+  'hudChrome.bank.guildLimitedNote': '你的公会阶级只能在公会银行中进行部分操作。',
+  'hudChrome.bank.guildNoWithdrawHint': '你的公会阶级不能取出此物品。',
+  'hudChrome.bank.guildNoDepositHint': '你的公会阶级不能存入此物品。',
+  'hudChrome.bank.guildNoDepositItems': '你的公会阶级不能存入物品。',
+  'hudChrome.bank.guildNoDepositGold': '你的公会阶级不能存入金币。',
+  'hudChrome.bank.guildNoWithdrawGold': '你的公会阶级不能取出金币。',
   'hudChrome.bank.guildUnopenedNote': '公会银行尚未开通。',
   'hudChrome.bank.guildDormantNote': '锁定的物品无法取出，并会阻止解散公会。',
   'hudChrome.bank.guildDormantHint': '该物品已锁定在公会银行中，无法取出。',
@@ -14994,6 +15019,26 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.logActionOpenBank': '开设了银行',
   'hudChrome.bank.logActionCharterFee': '支付了创建费',
   'hudChrome.bank.logActionAdminPurge': '移除',
+  'hudChrome.bank.guildSocketRowAria': '公会银行背包插槽',
+  'hudChrome.bank.guildSocketEmptyHint': '点击背包中的一个包，将其存入公会银行',
+  'hudChrome.bank.guildSocketUnlockAria': '花费{price}解锁一个公会银行背包插槽',
+  'hudChrome.bank.guildVaultTab': '材料',
+  'hudChrome.bank.guildVaultLockedIntro':
+    '解锁公会材料仓库，让公会囤积制造材料。每种材料都有自己的空间，最多可存{cap}个。',
+  'hudChrome.bank.guildVaultCraftNote': '制造时绝不会使用存放在这里的材料，请先将其取出。',
+  'hudChrome.bank.guildVaultEmpty': '公会还没有在这里存放材料。点击背包中的材料即可存入。',
+  'hudChrome.bank.guildVaultSearchNoMatch': '公会仓库中没有符合搜索条件的材料。',
+  'hudChrome.bank.guildVaultUnlockConfirm': '从公会金库花费{price}解锁公会材料仓库？',
+  'hudChrome.bank.guildVaultDepositAllTooltip':
+    '将背包中的所有材料存入公会：先放入材料仓库，再占用普通格子。已锁定和已绑定的材料会留在你身上。',
+  'hudChrome.bank.guildVaultUpgradeConfirm':
+    '从公会金库花费{price}，将每种材料的存放上限提升至{cap}？',
+  'hudChrome.bank.guildSocketUnlockConfirm': '从公会金库花费{price}解锁一个公会银行背包插槽？',
+  'hudChrome.bank.guildSocketHint': '点击将此包放入公会银行插槽',
+  'hudChrome.bank.logActionUnlockSocket': '解锁了背包插槽',
+  'hudChrome.bank.logActionUpgradeVault': '升级了材料宝库',
+  'hudChrome.bank.logActionSocketBag': '放入了背包',
+  'hudChrome.bank.logActionUnsocketBag': '取出了背包',
   'hudChrome.bank.logActorAdmin': '管理员',
   'hudChrome.bank.logDetailItem': '{item} x{count}',
   'hudChrome.bank.logSearchPlaceholder': '搜索此历史',
@@ -18762,7 +18807,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.formatsNote':
     '地下城与团队副本是三种副本形式之一。探秘是供一到两人进行的短小下潜；而裂隙是在世界中自行撕开的裂口，会把一支队伍投进一座每次都全新生成的地下城。',
   'guide.economy.guildBankNote':
-    '在你个人的银行之外，公会还守着一座自己的金库，在同一位司库处开启，并从同一个窗口的一个标签页进入：一份共享的钱币储备，加上一处集中存放货物的仓库。每位成员都可以查看它，而能把东西存进取出的只有官员。社交页面有更详细的说明。',
+    '在你个人的银行之外，公会还守着一座自己的金库，在同一位司库处开启，并从同一个窗口的一个标签页进入：一份共享的钱币储备，加上一处集中存放货物的仓库。每位成员都可以查看它，而谁能存入取出则由公会阶级决定。社交页面有更详细的说明。',
   'guide.economy.honorBody':
     '与其他玩家作战会带来第三种货币：荣誉。赢下一场排位竞技场对决可以获得荣誉，而在荆谷原野打满一整场比赛，无论胜负都会发放荣誉，所以原野上的一场苦战永远不算白打。荣誉积攒在你的角色面板上，绝不与你的钱币混在一起。你可以在荣誉军需官处花掉它，也就是东溪镇的 FURY 与高守哨站的 Warmarshal Draven Kole，两人共用同一批存货：整套战争护甲系列、饰品与武器，都只有荣誉买得到。这些购买是最终的，装备在你买下的那一刻便绑定于你，所以确认之前先把它读清楚。竞技场页面讲的是荣誉本身如何挣得。',
   'guide.editorPage.buildBody':
@@ -19288,11 +19333,15 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
     '你不必在“寻求组队”频道里喊人才能凑齐一趟。打开地下城查找器，选好你想跑的内容和你愿意承担的职责，独自或者带着现成的队伍加入队列。查找器会一直等到职责配齐，然后同时向所有人发出邀请：一个弹窗请你们每个人确认，最后一个人点下同意的瞬间，队伍就成立了。拒绝邀请或者让它超时，会让你先进入一小段冷却，之后才会再收到下一次邀请，好让这条队伍一直往前走。',
   'guide.social.finderHeading': '寻找队伍',
   'guide.social.finderMore': '看看每个地下城里都有什么',
+  'guide.social.guildBankRanksBody':
+    '每个公会起初都是如此。在公会窗口的阶级标签页中，会长可以逐个阶级决定谁能存入、谁能取出，金币、物品和制作材料分别设置。扩充银行会花费公会金币，因此需要取出金币的权限。',
   'guide.social.guildBankBody':
     '公会也有属于自己的金库。走到某个大本营城镇的银行管理员面前，打开你的银行，切换到“公会”标签页：在那里你会看到一份钱币金库，以及公会共同拥有的物品仓储。每位成员都能打开来看看里面有什么，面板也会清清楚楚地写明谁能做得更多。只有会长和官员可以动手，把钱币和货物存进去、再发放出来，而每一笔存取都会写进公会可以查阅的日志，所以没有任何东西会不留记录地被搬走。',
   'guide.social.guildBankHeading': '公会银行',
+  'guide.social.guildBankVaultBody':
+    '公会还可以用金库的钱解锁一座专门存放制造材料的仓库，并继续付费提高每种材料的存放上限。存入的材料会优先放进这座仓库，放不下的部分则占用普通格子。制造时绝不会使用公会存放的材料：必须先由有权取出材料的成员把它们取出来。',
   'guide.social.guildBankRulesBody':
-    '物品仓储一开始是关着的。由一名官员自掏腰包把它开出来，之后公会可以用金库里的钱把它扩大。任务物品、一切灵魂绑定的东西，以及世界市场不收的装备，都进不去，规则与邮件和市场一致，所以公会银行装的是那些仍然可以易手的货物。',
+    '物品仓储一开始是关着的。由开启它的成员自掏腰包，之后公会可以用金库里的钱把它扩大。任务物品、一切灵魂绑定的东西，以及世界市场不收的装备，都进不去，规则与邮件和市场一致，所以公会银行装的是那些仍然可以易手的货物。',
   'guide.social.guildBoardBody':
     '公会同样会被排名。排行榜窗口在玩家榜之外还留有一块公会榜，按成员们共同赚得的成绩为公会排名，所以一个热闹的公会能看到自己身处何位。',
   'guide.social.jailBody':

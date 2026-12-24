@@ -596,6 +596,8 @@ export const cs_CZ: AdminTranslations = {
   "guilds.bankStatusStuck": "Uvízlý",
   "guilds.bankStatusNormal": "Lze vybrat",
   "guilds.bankRefresh": "Obnovit banku",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Odstranit předmět",
   "guilds.bankPurgeTitle": "Odstranit uvízlý předmět z cechovní banky",
   "guilds.bankPurgeClose": "Zavřít dialog pro odstranění předmětu",

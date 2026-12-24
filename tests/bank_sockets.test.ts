@@ -1078,8 +1078,12 @@ describe('persistence', () => {
     // The serialize predicate's socketBags disjunct is belt-and-braces, NOT a
     // rescue: if a decrement ever landed, sanitize would drop a bag stranded
     // in a now-locked socket on the next load. Pin the invariant that keeps
-    // that path unreachable: the only mutation of unlockedSockets in shipped
-    // code is the single += 1 in bankUnlockSocket.
+    // that path unreachable: the only mutation of a PERSONAL bank's
+    // unlockedSockets in shipped code is the single += 1 in bankUnlockSocket.
+    // The guild book's writers are listed beside it: its live unlock (+= 1),
+    // the save shape copy, and the escrow replay pair, whose inverse lowers the
+    // count only while the socket it re-locks holds no bag
+    // (guild_bank_socket_replay.ts), so no bag can be stranded there either.
     //
     // The matcher takes the BRACKET form as well as the dotted one, because
     // `bank['unlockedSockets'] = 0` is the same write and a dotted-only scan
@@ -1120,7 +1124,13 @@ describe('persistence', () => {
       }
     };
     for (const d of ['src', 'server', 'headless']) walk(join(root, d));
-    expect(writers).toEqual(['src/sim/bank_sockets.ts: meta.bank.unlockedSockets += 1;']);
+    expect(writers).toEqual([
+      'src/sim/bank_sockets.ts: meta.bank.unlockedSockets += 1;',
+      'src/sim/guild_bank.ts: if (book.unlockedSockets > 0) saved.unlockedSockets = book.unlockedSockets;',
+      'src/sim/guild_bank_socket_replay.ts: book.unlockedSockets = i + 1;',
+      'src/sim/guild_bank_socket_replay.ts: book.unlockedSockets = i;',
+      'src/sim/guild_bank_sockets.ts: book.unlockedSockets += 1;',
+    ]);
   });
 });
 

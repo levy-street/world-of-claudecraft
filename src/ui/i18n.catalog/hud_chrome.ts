@@ -1997,7 +1997,14 @@ export const hudChromeStrings = {
       invite: 'Invite',
       remove: 'Remove',
       promote: 'Promote',
+      // The group header over the six bank rights below.
       bank: 'Guild Bank',
+      bankDepositGold: 'Deposit gold',
+      bankWithdrawGold: 'Withdraw gold',
+      bankDepositItems: 'Deposit items',
+      bankWithdrawItems: 'Withdraw items',
+      bankDepositMaterials: 'Deposit materials',
+      bankWithdrawMaterials: 'Withdraw materials',
       officerChat: 'Officer Chat',
       motd: 'Billboard',
       events: 'Calendar',
@@ -2007,11 +2014,26 @@ export const hudChromeStrings = {
       invite: 'Invite players to the guild and answer their pledges.',
       remove: 'Remove members who hold a lower rank.',
       promote: 'Promote and demote members who hold a lower rank, up to one rank below their own.',
-      bank: 'Deposit and withdraw copper and items in the guild bank. Every member can view it.',
+      bankDepositGold: 'Put money into the guild treasury.',
+      bankWithdrawGold:
+        'Take money out of the guild treasury, and spend it on bank slots and bag sockets.',
+      bankDepositItems: 'Put items into the guild bank, except materials.',
+      bankWithdrawItems: 'Take items out of the guild bank, except materials.',
+      bankDepositMaterials: 'Put crafting materials into the guild bank.',
+      bankWithdrawMaterials: 'Take crafting materials out of the guild bank.',
       officerChat: 'Read and speak in officer chat.',
       motd: 'Edit the guild billboard.',
       events: 'Add and remove guild calendar events.',
     },
+    // Sub-headers under the Guild Bank group: what moves, then which way.
+    // Always visible under the intro (a card layout has no column headings).
+    bankNote:
+      'Guild bank: items means everything except crafting materials, and withdrawing gold also covers buying bank slots and bag sockets.',
+    bankGold: 'Gold',
+    bankItems: 'Items',
+    bankMaterials: 'Materials',
+    bankDeposit: 'Deposit',
+    bankWithdraw: 'Withdraw',
     // Accessible names for the per-row controls ({rank} is the row's label).
     titleLabel: 'Title for {rank}',
     permLabel: '{perm} for {rank}',
@@ -7657,7 +7679,7 @@ export const hudChromeStrings = {
     vaultDepositHint: 'Click to deposit into your vault',
     vaultCannotDeposit: 'Cannot go in the vault',
     // The Guild tab (guild bank): the Personal/Guild strip renders only while
-    // guildBankInfo is non-null (officer-plus standing at a banker, online).
+    // guildBankInfo is non-null (a guild member standing at a banker, online).
     // Withdraw/deposit prompt bodies reuse the personal keys above; the gold
     // prompts reuse itemUi.money.* for the coin field labels. (Wordy values,
     // M16: the five non-Latin fills land in this same change.)
@@ -7702,6 +7724,21 @@ export const hudChromeStrings = {
       'Purchase {count} additional guild bank slots for {price} from the guild treasury?',
     guildBuyNote: 'Paid from the guild treasury',
     guildTreasuryShort: 'Treasury short',
+    // The guild bank's bag-socket row (src/sim/guild_bank_sockets.ts): four
+    // sockets unlocked in order from the guild TREASURY, each holding one bag
+    // whose slots join the guild bank. Prices are interpolated from the WIRE
+    // (nextSocketPrice), never a client constant. The locked, unlock-hint,
+    // unsocket-hint and empty-aria lines REUSE the personal socket keys above.
+    // (Wordy values, M16: the five non-Latin fills land in this same change.)
+    guildSocketRowAria: 'Guild bank bag sockets',
+    // "in the guild bank", never "here": the bags-side click fills the FIRST
+    // empty unlocked socket (tooltip-writing.md: write from the live mechanic).
+    guildSocketEmptyHint: 'Click a bag in your bags to store it in the guild bank',
+    guildSocketUnlockAria: 'Unlock a guild bank bag socket for {price}',
+    guildSocketUnlockConfirm: 'Unlock a guild bank bag socket for {price} from the guild treasury?',
+    // The bags-side hover while the Guild tab is open and an unlocked guild
+    // socket is empty (the socket arm of the guild-deposit click ladder).
+    guildSocketHint: 'Click to socket this bag into the guild bank',
     // The UNOPENED pane (ladder rung 0): a new guild's bank has no item slots
     // until an officer opens it, paid from the CLICKING OFFICER'S OWN PURSE
     // (never the treasury). The row mirrors the expansion row's contract
@@ -7712,12 +7749,18 @@ export const hudChromeStrings = {
     guildOpenAccept: 'Open',
     guildOpenNote: 'Paid from your own money, not the guild treasury',
     guildPurseShort: 'Not enough money',
-    // The read-only legend a plain member sees: every guild member can VIEW
-    // the bank (v0.35), only officer-plus can act, and the pane says so up
-    // front instead of leaving dead buttons to be discovered. Always-visible
+    // The access legends: every guild member can VIEW the bank (v0.35), what
+    // else they may do is set by their rank's bank rights, and the pane says so
+    // up front instead of leaving dead buttons to be discovered. Always-visible
     // text, the dormant-note precedent.
     // (Wordy values, M16: the five non-Latin fills land in this same change.)
-    guildReadOnlyNote: 'Only guild officers can make changes to the guild bank.',
+    guildViewOnlyNote: 'Your guild rank can look at the guild bank, but not change it.',
+    guildLimitedNote: 'Your guild rank allows only some actions in the guild bank.',
+    guildNoWithdrawHint: 'Your guild rank cannot withdraw this.',
+    guildNoDepositHint: 'Your guild rank cannot deposit this.',
+    guildNoDepositItems: 'Your guild rank cannot deposit items.',
+    guildNoDepositGold: 'Your guild rank cannot deposit gold.',
+    guildNoWithdrawGold: 'Your guild rank cannot withdraw gold.',
     // The member-facing line of the UNOPENED pane: the officer pane explains
     // that state through the open-the-bank row, which a read-only viewer does
     // not get, and a treasury with no grid and no explanation reads as broken.
@@ -7735,7 +7778,7 @@ export const hudChromeStrings = {
     // all right now (empty purse on deposit, full treasury, empty treasury).
     guildGoldCannotMove: 'That amount cannot be moved right now.',
     // The Guild pane's Contents / Log sub-strip and the ACTIVITY LOG itself.
-    // The log is the social trust mechanism the officer-only EDIT design rests
+    // The log is the social trust mechanism the per-rank EDIT design rests
     // on: every op already writes an audit row, and this is what lets the
     // whole guild (every member reads it, v0.35) see
     // who moved shared property. Sentences are plain language with the actor
@@ -7750,6 +7793,19 @@ export const hudChromeStrings = {
     // shipped locale rows for the retired "50 most recent" surface.
     // (Wordy values, M16: the five non-Latin fills land in this same change.)
     guildHistoryTab: 'History',
+    // The Materials view: the guild material vault (src/sim/guild_vault.ts).
+    guildVaultTab: 'Materials',
+    guildVaultLockedIntro:
+      'Unlock a vault where the guild can stockpile crafting materials. Every material gets its own space, up to {cap} each.',
+    guildVaultCraftNote: 'Crafting never uses materials stored here. Withdraw them first.',
+    guildVaultEmpty:
+      'The guild has no materials stored here. Click a material in your bags to deposit it.',
+    guildVaultSearchNoMatch: 'No materials in the guild vault match your search.',
+    guildVaultUnlockConfirm: 'Unlock the guild material vault for {price} from the guild treasury?',
+    guildVaultDepositAllTooltip:
+      'Sends every material in your bags to the guild: the vault first, then ordinary slots. Locked and bound materials stay with you.',
+    guildVaultUpgradeConfirm:
+      'Raise the limit to {cap} of each material for {price} from the guild treasury?',
     logAria: 'Guild bank activity log',
     // {count} is interpolated from GUILD_BANK_LOG_LIMIT at the painter
     // boundary: a baked-in number would lie in six languages the moment the
@@ -7786,6 +7842,12 @@ export const hudChromeStrings = {
     logActionOpenBank: 'Opened the bank',
     logActionCharterFee: 'Paid the charter fee',
     logActionAdminPurge: 'Removed',
+    // Guild bank bag sockets: the treasury-paid unlock and the two bag moves
+    // (the bag rides the DETAILS column like any item row).
+    logActionUnlockSocket: 'Unlocked a bag socket',
+    logActionUpgradeVault: 'Upgraded the material vault',
+    logActionSocketBag: 'Socketed a bag',
+    logActionUnsocketBag: 'Unsocketed a bag',
     logActorAdmin: 'An administrator',
     // {count} from formatNumber, {item} the localized item name.
     logDetailItem: '{count} {item}',

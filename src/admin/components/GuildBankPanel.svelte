@@ -128,9 +128,9 @@
 
     {#if bank.purchasedSlots === 0}
       <div class="empty">{t('guilds.bankUnopened')}</div>
-    {:else if bank.slots.length === 0}
+    {:else if bank.slots.length === 0 && !bank.vault?.rows.length}
       <div class="empty">{t('guilds.bankEmpty')}</div>
-    {:else}
+    {:else if bank.slots.length > 0}
       <div class="table-scroll">
         <table>
           <thead>
@@ -167,6 +167,39 @@
           </tbody>
         </table>
       </div>
+    {/if}
+
+    {#if bank.vault && (bank.vault.rungs > 0 || bank.vault.rows.length > 0)}
+      <h3>{t('guilds.bankVaultTitle')}</h3>
+      <p class="vault-note">
+        {t('guilds.bankVaultNote', { cap: fmtNumber(bank.vault.capacityPerMaterial) })}
+      </p>
+      {#if bank.vault.rows.length > 0}
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{t('guilds.bankColItem')}</th>
+                <th class="num">{t('guilds.bankColCount')}</th>
+                <th>{t('guilds.bankColStatus')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each bank.vault.rows as row, i (i)}
+                <tr class:dormant={row.dormant}>
+                  <td>{row.itemId}</td>
+                  <td class="num">{fmtNumber(row.count)}</td>
+                  <td>
+                    <Badge variant={row.dormant ? 'warn' : 'neutral'}>
+                      {row.dormant ? t('guilds.bankStatusStuck') : t('guilds.bankStatusNormal')}
+                    </Badge>
+                  </td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {/if}
     {/if}
   {/if}
 </Panel>
@@ -216,6 +249,12 @@
 
   dd.stuck {
     color: var(--badge-warn-text);
+  }
+
+  .vault-note {
+    margin: 0 0 12px;
+    color: var(--text-dim);
+    font-size: 12px;
   }
 
   .stuck-explainer,
