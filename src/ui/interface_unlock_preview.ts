@@ -13,6 +13,7 @@
 // Deliberately unregistered in tests/architecture.test.ts: its module sweep
 // holds this file to no browser globals, satisfied by the injected Document.
 
+import { extraActionDisplayName } from './extra_action_name';
 import { t } from './i18n';
 import { iconDataUrl } from './icons';
 
@@ -21,6 +22,8 @@ import { iconDataUrl } from './icons';
 const PREVIEW_BUFFS = ['battle_shout', 'arcane_intellect', 'renew', 'blessing_of_might'];
 const PREVIEW_DEBUFFS = ['rend', 'curse_of_agony', 'frostbite'];
 const PREVIEW_ICON_SIZE = 24;
+/** The extra action the empty #extra-action frame samples (sim/extra_action.ts). */
+const PREVIEW_EXTRA_ACTION = { id: 'rift_purify' } as const;
 /** Sample fill fractions: mid-cast and mid-swing read as live bars. */
 const PREVIEW_CAST_FRAC = 0.62;
 const PREVIEW_SWING_FRAC = 0.45;
@@ -67,6 +70,7 @@ export class InterfaceUnlockPreview {
       this.barSample(PREVIEW_CAST_FRAC, t('hudChrome.interfaceUnlock.previewSpell'), 'cast'),
     );
     this.mount('swingbar', this.barSample(PREVIEW_SWING_FRAC, '', 'swing'));
+    this.mount('extra-action', this.extraActionSample());
   }
 
   private mount(elementId: string, node: HTMLElement): void {
@@ -103,6 +107,24 @@ export class InterfaceUnlockPreview {
   private partyColumn(): HTMLElement {
     const shell = this.shell('tf-preview-party');
     this.buildPartySample?.(shell);
+    return shell;
+  }
+
+  /** One sample extra action button, wearing the live button's own classes (so it
+   *  is the real size) but built from inert elements: nothing here is pressable. */
+  private extraActionSample(): HTMLElement {
+    const shell = this.shell('tf-preview-extra-action xa-slot');
+    const button = this.doc.createElement('span');
+    button.className = 'xa-btn';
+    const icon = this.doc.createElement('img');
+    icon.className = 'xa-icon';
+    icon.src = iconDataUrl('ability', PREVIEW_EXTRA_ACTION.id);
+    icon.alt = '';
+    button.appendChild(icon);
+    const name = this.doc.createElement('span');
+    name.className = 'xa-name';
+    name.textContent = extraActionDisplayName(PREVIEW_EXTRA_ACTION);
+    shell.append(button, name);
     return shell;
   }
 
