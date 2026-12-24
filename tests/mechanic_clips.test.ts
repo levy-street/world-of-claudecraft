@@ -96,6 +96,8 @@ describe('scenes played back to back', () => {
   it('leave nothing behind for the next one, whatever boss it has', () => {
     const sim = replayWorld();
     for (const id of [
+      // Twice in a row is how every scene is filmed: rehearsal, then take.
+      'raid/varkhul/makers-brand',
       'raid/varkhul/makers-brand',
       'raid/ignivar/forge-strike',
       'raid/varkhul/cinder-orbs',
@@ -111,6 +113,8 @@ describe('scenes played back to back', () => {
       // The capture films them this way, the replay plays each one alone.
       expect(stage.fingerprint(), id).toBe(replay(found.scenario).fingerprint());
       stage.strike();
+      const { pendingProjectiles, delayedEvents, groundAoEs } = sim.ctx;
+      expect([pendingProjectiles, delayedEvents, groundAoEs]).toEqual([[], [], []]);
       expect(sim.instances.filter((claim) => claim.partyKey !== null)).toEqual([]);
       expect(sim.players.size).toBe(1);
     }

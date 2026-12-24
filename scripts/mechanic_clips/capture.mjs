@@ -10,7 +10,6 @@
 // Env: CLIP_PORT (5197), CLIP_OUT (tmp/mechanic_clips), CLIP_ANGLE (metal on a
 // Mac; swiftshader works anywhere but is slow), CLIP_PRESET (4).
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import ffmpegPath from 'ffmpeg-static';
@@ -18,6 +17,7 @@ import puppeteer from 'puppeteer-core';
 import { createServer } from 'vite';
 import { BROWSER_PATH } from '../browser_path.mjs';
 import { enterOfflineGame } from '../enter_offline_game.mjs';
+import { clipHash } from './clip_name.mjs';
 
 const PORT = Number(process.env.CLIP_PORT ?? 5197);
 const OUT = process.env.CLIP_OUT ?? path.join('tmp', 'mechanic_clips');
@@ -163,14 +163,12 @@ async function film(page, clip) {
 /** Content-hashed names, so a refilmed clip can be cached forever. */
 function hashName(base) {
   const stem = path.basename(base);
-  const hash = createHash('sha256')
-    .update(fs.readFileSync(`${base}.mp4`))
-    .digest('hex');
+  const hash = clipHash(base);
   for (const old of fs.readdirSync(OUT)) {
     if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.(mp4|webp)$`).test(old))
       fs.rmSync(path.join(OUT, old));
   }
-  const file = `${stem}.${hash.slice(0, 8)}`;
+  const file = `${stem}.${hash}`;
   for (const ext of ['mp4', 'webp'])
     fs.renameSync(`${base}.${ext}`, path.join(OUT, `${file}.${ext}`));
   return file;

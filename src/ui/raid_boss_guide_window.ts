@@ -170,7 +170,12 @@ export class RaidBossGuideWindow {
       deps.modelTouchQueue,
     ),
   ) {
-    this.clipPlayer = new MechanicClipPlayer(doc);
+    this.clipPlayer = new MechanicClipPlayer(doc, () =>
+      this.deps
+        .root()
+        .querySelector<HTMLElement>(`[data-mechanic="${this.expandedMechanicId}"]`)
+        ?.focus(),
+    );
     this.button = doc.createElement('button');
     this.button.type = 'button';
     this.button.className = 'party-boss-guide-button';
@@ -300,7 +305,7 @@ export class RaidBossGuideWindow {
     if (root.style.display !== 'block') return;
     this.deps.hideTooltip();
     this.modelController.destroy();
-    this.clipPlayer.destroy();
+    this.clipPlayer.reset();
     root.style.display = 'none';
     this.deps.restoreFocus(focusFallback ?? this.openerFocus);
     this.openerFocus = null;

@@ -48,6 +48,31 @@ describe('MechanicClipPlayer', () => {
     expect(play).toHaveBeenCalledOnce();
   });
 
+  it.each(['game', 'system'])('waits for a click with reduced motion set in the %s', (where) => {
+    if (where === 'game') document.body.className = 'reduce-motion';
+    else {
+      vi.spyOn(window, 'matchMedia').mockImplementation(
+        (query) =>
+          ({ matches: query === '(prefers-reduced-motion: reduce)' }) as unknown as MediaQueryList,
+      );
+    }
+    player.mount(slot(), clip('a'), labels);
+    expect(play).not.toHaveBeenCalled();
+    expect(button().getAttribute('aria-label')).toBe('Play clip');
+  });
+
+  it('downloads nothing before it plays, and stays inside the page on a phone', () => {
+    player.mount(slot(), clip('a'), labels);
+    expect(video()?.preload).toBe('none');
+    expect(video()?.playsInline).toBe(true);
+  });
+
+  it('offers play again when the browser refuses to start', async () => {
+    play.mockRejectedValue(new Error('refused'));
+    player.mount(slot(), clip('a'), labels);
+    await vi.waitFor(() => expect(button().getAttribute('aria-label')).toBe('Play clip'));
+  });
+
   it('keeps the element and the pause when the guide rebuilds its HTML', () => {
     player.mount(slot(), clip('a'), labels);
     const first = video();
@@ -66,6 +91,22 @@ describe('MechanicClipPlayer', () => {
     expect(document.querySelector('#slot')).toBeNull();
     player.mount(slot(), clip('a'), labels);
     expect(document.querySelector('#slot')).toBeNull();
+    // Until the guide is closed and opened again.
+    player.reset();
+    player.mount(slot(), clip('a'), labels);
+    expect(video()).not.toBeNull();
+  });
+
+  it('reports lost focus only when the failed clip held it', () => {
+    const lost = vi.fn();
+    player = new MechanicClipPlayer(document, lost);
+    player.mount(slot(), clip('a'), labels);
+    video()?.dispatchEvent(new Event('error'));
+    expect(lost).not.toHaveBeenCalled();
+    player.mount(slot(), clip('b'), labels);
+    button().focus();
+    video()?.dispatchEvent(new Event('error'));
+    expect(lost).toHaveBeenCalledOnce();
   });
 
   it('lets go of the download when destroyed', () => {

@@ -53,7 +53,8 @@ Run this on the release branch. It never blocks a release.
 5. Commit the manifest. If steps 2 to 4 have to wait, commit it after step 1:
    the guide then shows text for those mechanics.
 
-Uploaded files are never overwritten or deleted, so older app versions keep the
+A file name carries a hash of the video and its poster, so uploaded files are
+never changed or deleted: older app versions keep the
 clips they were built with. The desktop app plays clips only from a build whose
 security policy lists the folder (`CSP_ORIGINS.clips` in
 `electron/shell_guards.cjs`).

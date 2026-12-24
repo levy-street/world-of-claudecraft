@@ -12735,6 +12735,13 @@
   #raid-boss-guide-window .rbg-clip-toggle[data-playing="true"]::before {
     clip-path: polygon(10% 0, 40% 0, 40% 100%, 60% 100%, 60% 0, 90% 0, 90% 100%, 10% 100%);
   }
+  /* The icon is a background, which forced colors would paint over. */
+  @media (forced-colors: active) {
+    #raid-boss-guide-window .rbg-clip-toggle::before {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
   /* The five-player dungeon pages (src/ui/boss_journal/): rank and defeated
      marks on the boss tabs, the Heroic callout, role tips, trade-off cards,
      the always-visible ability summary and the two-tier damage line. Every

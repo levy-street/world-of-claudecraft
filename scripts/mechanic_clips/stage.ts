@@ -162,6 +162,10 @@ export class ClipStage {
     player.targetId = null;
     player.cooldowns.clear();
     this.emptyWorldAround(new Set());
+    // The next scene reuses entity ids: a bolt still in the air would find them.
+    sim.ctx.pendingProjectiles = [];
+    sim.ctx.delayedEvents = [];
+    sim.ctx.groundAoEs.length = 0;
     sim.drainEvents();
   }
 
@@ -252,6 +256,8 @@ export class ClipStage {
   /** A dev command, spaced past the chat limiter. */
   say(command: string): void {
     const { hp } = this.boss ?? {};
+    // The chat limiter would drop a command without a word.
+    this.sim.ctx.chatTokens.delete(this.sim.playerId);
     this.sim.chat(command);
     // A phase trigger sets his health: hold him there from now on.
     if (this.holdHp > 0 && this.boss.hp !== hp) this.holdHp = this.boss.hp;

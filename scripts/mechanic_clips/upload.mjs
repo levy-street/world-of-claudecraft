@@ -13,11 +13,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
 import { awsEndpointArgs } from '../ota/publish_bundle.mjs';
+import { clipHash } from './clip_name.mjs';
 
 const OUT = process.env.CLIP_OUT ?? path.join('tmp', 'mechanic_clips');
 const PREFIX = 'mechanic-clips';
 const TYPES = { mp4: 'video/mp4', webp: 'image/webp' };
-const publish = process.argv.includes('--publish');
+const args = process.argv.slice(2);
+const publish = args.includes('--publish');
+const unknown = args.filter((arg) => arg !== '--publish');
+if (unknown.length) throw new Error(`unknown option ${unknown.join(' ')}; only --publish exists`);
 const bucket = process.env.OTA_S3_BUCKET;
 if (publish && !bucket) throw new Error('set OTA_S3_BUCKET (docs/ota-updates.md)');
 const endpoint = awsEndpointArgs(process.env.OTA_S3_ENDPOINT_URL);
@@ -38,15 +42,23 @@ try {
   // Look for every file first, so a half-present set uploads nothing.
   const missing = files.filter((file) => !fs.existsSync(path.join(OUT, file)));
   if (missing.length) throw new Error(`not in ${OUT}, film them again: ${missing.join(', ')}`);
+  const altered = ready.filter(
+    ({ row }) => clipHash(path.join(OUT, row.file)) !== row.file.split('.').pop(),
+  );
+  if (altered.length) {
+    throw new Error(
+      `changed since filming, film them again: ${altered.map((c) => c.id).join(', ')}`,
+    );
+  }
   for (const file of files) {
-    const args = [
+    const command = [
       ...['s3', 'cp', path.join(OUT, file), `s3://${bucket ?? 'BUCKET'}/${PREFIX}/${file}`],
       ...['--content-type', TYPES[file.split('.').pop()]],
       ...['--cache-control', 'public, max-age=31536000, immutable'],
       ...endpoint,
     ];
-    if (publish) execFileSync('aws', args, { stdio: 'inherit' });
-    else console.log(`would run: aws ${args.join(' ')}`);
+    if (publish) execFileSync('aws', command, { stdio: 'inherit' });
+    else console.log(`would run: aws ${command.join(' ')}`);
   }
   if (publish) {
     saveRows(Object.fromEntries(ready.map((c) => [c.id, { ...c.row, status: 'published' }])));

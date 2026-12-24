@@ -95,6 +95,19 @@ describe('RaidBossGuideWindow', () => {
     expect(root.querySelector('[data-detail="gravebreaker"]')).not.toBeNull();
     expect(root.querySelector('[data-clip-slot]')).toBeNull();
     expect(video?.hasAttribute('src')).toBe(false);
+
+    toggle('soul-rend');
+    const reopened = root.querySelector('video');
+    expect(reopened?.hasAttribute('src')).toBe(true);
+    guide.close();
+    expect(reopened?.hasAttribute('src')).toBe(false);
+
+    // A clip that fails under the keyboard hands focus back to its mechanic.
+    guide.syncAvailability(NYTHRAXIS_BOSS_ARENA_ID)?.click();
+    if (!root.querySelector('video')) toggle('soul-rend');
+    root.querySelector<HTMLButtonElement>('.rbg-clip-toggle')?.focus();
+    root.querySelector('video')?.dispatchEvent(new Event('error'));
+    expect(document.activeElement).toBe(root.querySelector('[data-mechanic="soul-rend"]'));
     vi.restoreAllMocks();
   });
 

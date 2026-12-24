@@ -20,7 +20,11 @@ export class MechanicClipPlayer {
   private wantsPlay = false;
   private readonly failed = new Set<string>();
 
-  constructor(private readonly doc: Document = document) {}
+  /** `onFocusLost`: a failed clip took the focused button with it. */
+  constructor(
+    private readonly doc: Document = document,
+    private readonly onFocusLost: () => void = () => {},
+  ) {}
 
   mount(slot: HTMLElement, clip: MechanicClip, labels: MechanicClipLabels): void {
     if (this.failed.has(clip.id)) {
@@ -48,6 +52,12 @@ export class MechanicClipPlayer {
     video.load();
   }
 
+  /** The guide closed: stop, and give a clip that failed another chance. */
+  reset(): void {
+    this.destroy();
+    this.failed.clear();
+  }
+
   private build(clip: MechanicClip): void {
     this.destroy();
     this.clipId = clip.id;
@@ -65,8 +75,10 @@ export class MechanicClipPlayer {
       if (this.video !== video) return;
       this.failed.add(clip.id);
       const slot = video.parentElement;
+      const focused = this.doc.activeElement === this.button;
       this.destroy();
       slot?.remove();
+      if (focused) this.onFocusLost();
     });
     const button = this.doc.createElement('button');
     button.type = 'button';
@@ -80,10 +92,13 @@ export class MechanicClipPlayer {
     video.addEventListener('click', toggle);
     this.video = video;
     this.button = button;
-    const view = this.doc.defaultView;
+    const { defaultView: view, body } = this.doc;
     this.wantsPlay = mechanicClipAutoplays({
-      reducedMotion: view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
-      touch: this.doc.body.classList.contains('mobile-touch'),
+      // The game's own setting, or the system's.
+      reducedMotion:
+        body.classList.contains('reduce-motion') ||
+        (view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false),
+      touch: body.classList.contains('mobile-touch'),
     });
   }
 
