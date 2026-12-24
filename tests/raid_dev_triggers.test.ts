@@ -225,6 +225,8 @@ describe('/dev varkhul trigger', () => {
     expect(st.forgeBeamWindow).toMatch(/^pressure_/);
     fight.fires('finale');
     expect(st.masterpieceTriggered).toBe(true);
+    st.forgeBeamWindow = 'idle';
+    fight.refuses('beam', difficulty === 'heroic' ? /Worldfire leaves only/ : /finale has started/);
     if (difficulty === 'heroic') fight.refuses('orbs', /Worldfire leaves only/);
   });
 });
@@ -254,11 +256,12 @@ describe('both raid trigger commands', () => {
     const hp = fight.boss.hp;
     Object.defineProperty(fight.sim.ctx, 'devCommands', { get: () => false, configurable: true });
     for (const trigger of name === 'ignivar' ? IGNIVAR_DEV_TRIGGERS : VARKHUL_DEV_TRIGGERS) {
+      // Without a fresh allowance the chat limiter drops most of these unseen.
+      fight.sim.ctx.chatTokens.delete(fight.sim.playerId);
       fight.sim.chat(`/dev ${name} trigger ${trigger}`);
     }
-    expect(
-      fight.sim.drainEvents().some((e) => 'text' in e && /^\[dev\]/.test(String(e.text))),
-    ).toBe(false);
+    const said = fight.sim.drainEvents().flatMap((e) => ('text' in e ? [String(e.text)] : []));
+    expect(said.filter((text) => /^\[dev\]|too quickly/.test(text))).toEqual([]);
     expect(JSON.stringify(fight.boss.ignivar ?? fight.boss.varkhul)).toBe(before);
     expect(fight.boss.hp).toBe(hp);
   });

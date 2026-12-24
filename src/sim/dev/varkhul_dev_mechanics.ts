@@ -102,6 +102,9 @@ function triggerBeam(
   assemblyDone: boolean,
 ): RaidDevTriggerResult {
   if (st.forgeBeamWindow !== 'idle') return no('A Crucible Beam is already up.');
+  if (st.forgeBeamFinalTriggered || st.masterpieceTriggered) {
+    return no('The finale has started and brings its own beams.');
+  }
   if (assemblyDone ? st.forgeBeamPressureTriggered : st.forgeBeamTeachingTriggered) {
     return no(
       assemblyDone
