@@ -466,6 +466,13 @@ For off-box safety, sync the directory to S3 occasionally:
   every realm in one pass, and treat a rollback as a restore-from-backup decision. A
   `STORAGE_PRICES` override that still lists five `vaultUpgrades` entries is now
   rejected at boot and that dimension falls back to the compiled ladder (logged).
+- **Guild material vault (v0.46.0)**: the guild bank book gains `vault` and
+  `vaultRungs`, and a binary from before this release drops both the next time it
+  saves that guild's book. Rolling back across it is ITEM-DESTRUCTIVE for every guild
+  that unlocked the vault: all of its vault stock and the upgrades it paid for (up to
+  1000g of treasury) are gone. The same loss happens without a rollback if an old
+  process serves the guild's realm after the unlock. Cut over every realm in one pass,
+  and treat a rollback as a restore-from-backup decision.
 - **Vault identity rows over the bag stack size (v0.43.0)**: the Materials Vault now
   packs one row per material identity at the vault's own row size, so a row can hold
   more than the 20-unit bag stack (four legacy rows of twenty fold into one row of
