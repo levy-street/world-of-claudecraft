@@ -11,6 +11,7 @@ import { weeklyVaultReady } from '../src/sim/weekly_reward_ready';
 import { WEEKLY_BOSS_TABLES, weeklyBossLootPool } from '../src/sim/weekly_reward_tables';
 import {
   emptyWeeklyRewards,
+  setWeeklyLootSpec,
   WEEKLY_KEEPER_ENTITY_ID,
   WEEKLY_KEEPER_ID,
   type WeeklyRewardState,
@@ -54,10 +55,11 @@ function save(
 }
 
 /** Log in, open everything the keeper offers, claim one item. */
-function collect(state: State, now: number, cls: PlayerClass = 'mage') {
+function collect(state: State, now: number, cls: PlayerClass = 'mage', clearFocus = false) {
   const sim = host(now);
   const pid = sim.addPlayer(cls, 'Collector', { state: JSON.parse(JSON.stringify(state)) });
   sim.entities.get(pid)!.pos = { ...sim.entities.get(WEEKLY_KEEPER_ENTITY_ID)!.pos };
+  if (clearFocus) setWeeklyLootSpec(sim.ctx, null, pid);
   const batch = weeklyRewardInfoFor(sim.ctx, pid)!.state.vaults[0];
   const before = sim.players.get(pid)!.weeklyRewards!.claimSequence;
   if (batch) {
@@ -89,6 +91,26 @@ describe('weeklyVaultReady', () => {
       expect(weeklyVaultReady(saved as never, 'mage', 20, RESET)).toBe(false);
     expectReady(save({}), RESET - 1, false);
     expectReady(save({}), RESET + 5 * WEEK, false);
+  });
+
+  it('reads damaged saves as not ready instead of throwing', () => {
+    const week = { resetAtMs: RESET - WEEK, choices: [{ pool: 'world' }] };
+    const damaged = [null, 5, { resetAtMs: 1 }, { resetAtMs: 1, choices: [null, 7] }];
+    for (const deedStats of [null, 7, { dungeonClears: null }, { dungeonClears: 'x' }])
+      expect(
+        weeklyVaultReady(
+          {
+            weeklyRewards: { resetAtMs: RESET, dungeons: [1], vaults: damaged },
+            deedStats,
+          } as never,
+          'mage',
+          20,
+          RESET,
+        ),
+      ).toBe(false);
+    const good = { weeklyRewards: { resetAtMs: RESET, lootSpec: 'fire', vaults: [week] } };
+    expect(weeklyVaultReady(good as never, 'mage', 20, RESET - 1)).toBe(true);
+    expect(weeklyVaultReady(good as never, 'retired' as PlayerClass, 20, RESET - 1)).toBe(false);
   });
 
   it('ignores progress in the running week and counts it once that week ends offline', () => {
@@ -141,6 +163,16 @@ describe('weeklyVaultReady', () => {
     expect(weeklyVaultReady(second, 'mage', 20, RESET - 1)).toBe(false);
   });
 
+  it('judges only the oldest week, which blocks the ones behind it', () => {
+    const later = {
+      resetAtMs: RESET - WEEK,
+      choices: [{ pool: 'world' as const, itemId: weeklyLootPool('world', 'mage')[0] }],
+    };
+    const blocked = { resetAtMs: RESET - 2 * WEEK, choices: [{ pool: 'world' as const }] };
+    expectReady(save({ vaults: [later] }, { level: 5 }), RESET - 1, true);
+    expectReady(save({ vaults: [blocked, later] }, { level: 5 }), RESET - 1, false);
+  });
+
   it('counts opened rewards and openings interrupted before or after the save', () => {
     const itemId = weeklyLootPool('world', 'mage')[0];
     for (const choice of [
@@ -185,6 +217,8 @@ describe('weeklyVaultReady', () => {
       { cls: found.cls },
     );
     expect(weeklyVaultReady(state, found.cls, 20, RESET - 1)).toBe(true);
+    // The live half: once the player clears the focus at the keeper, it opens and claims.
+    expect(collect(state, RESET - 1, found.cls, true).claimed).toBe(true);
   });
 
   it('never mutates the save it reads', () => {

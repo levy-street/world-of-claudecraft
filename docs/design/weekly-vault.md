@@ -104,7 +104,8 @@ A character whose oldest completed week can be opened or claimed shows a chest l
 character select row. The server decides this from the save with `weeklyVaultReady`
 (`src/sim/weekly_reward_ready.ts`) and sends one bit. It settles a copy of the ledger with the
 same `settleWeeklyRewards` the live world uses, so a week that ended offline counts, and
-progress in the running week does not. Pinned by `tests/weekly_reward_ready.test.ts`.
+progress in the running week does not. Like the lockouts beside it, the line reads the last
+save, so a character that is in the world right now can lag until it next saves. Pinned by `tests/weekly_reward_ready.test.ts`.
 
 ### Choosing loot tables
 

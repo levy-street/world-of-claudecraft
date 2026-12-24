@@ -3,7 +3,7 @@
 // flag a roster row without booting a Sim. The save is settled by the same function the live
 // world runs on login, so a week that ended while the character was offline already counts.
 import type { CharacterState } from './character_state';
-import type { PlayerClass } from './types';
+import { ALL_CLASSES, type PlayerClass } from './types';
 import { weeklyRewardAvailability } from './weekly_reward_availability';
 import {
   sanitizeWeeklyRewards,
@@ -29,6 +29,8 @@ export function weeklyVaultReady(
 ): boolean {
   const raw = saved?.weeklyRewards;
   if (!raw || typeof raw !== 'object' || !mayHoldReward(raw, nowMs)) return false;
+  // The class column is free text: a retired class must not fail its account's whole list.
+  if (!ALL_CLASSES.includes(cls)) return false;
   // A fresh copy: the caller's save is never touched.
   const state = sanitizeWeeklyRewards(raw, false, cls);
   if (!state) return false;
