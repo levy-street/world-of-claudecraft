@@ -4501,6 +4501,9 @@ export const pl_PL: EnTranslations = {
       "damageRange": "{min} do {max}",
       "finderOpen": "Przewodnik po bossie",
       "finderOpenLabel": "Otwórz przewodnik bossa {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul wykuł Ignivara jako herolda, żywą pieczęć i klucz do Wewnętrznego Tygla. To starcie sprawdza kontrolę nad kanałami wodnymi, precyzyjny ruch oraz szybkie, priorytetowe obrażenia.",
         "phaseOpeningName": "Herold się budzi",

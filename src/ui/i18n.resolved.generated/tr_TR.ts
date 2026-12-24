@@ -4501,6 +4501,9 @@ export const tr_TR: EnTranslations = {
       "damageRange": "{min} ila {max}",
       "finderOpen": "Patron Rehberi",
       "finderOpenLabel": "{boss} için baş düşman rehberini aç",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul, Ignivar'ı bir haberci, yaşayan bir mühür ve İç Pota'nın anahtarı olarak dövdü. Bu karşılaşma su kanalı kontrolünü, hassas hareketi ve hızlı öncelik hasarını sınar.",
         "phaseOpeningName": "Haberci Uyanıyor",

@@ -3846,6 +3846,13 @@
   }
   /* Dungeon pages: four or five bosses ride one horizontal strip instead of a
      two-column grid, so the journal keeps its height on a landscape phone. */
+  body.mobile-touch #raid-boss-guide-window .rbg-clip {
+    max-width: none;
+  }
+  body.mobile-touch #raid-boss-guide-window .rbg-clip-toggle {
+    width: 44px;
+    height: 44px;
+  }
   body.mobile-touch #raid-boss-guide-window .rbg-boss-nav-dungeon {
     display: flex;
     flex-direction: row;

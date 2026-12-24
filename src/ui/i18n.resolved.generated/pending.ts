@@ -9,25 +9,85 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "es_ES": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "fr_FR": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "fr_CA": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "de_DE": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "nl_NL": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "pl_PL": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "id_ID": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "tr_TR": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "sv_SE": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "vi_VN": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ],
+  "da_DK": [
+    "hudChrome.raidBossGuide.clipLabel",
+    "hudChrome.raidBossGuide.clipPause",
+    "hudChrome.raidBossGuide.clipPlay"
+  ]
 };

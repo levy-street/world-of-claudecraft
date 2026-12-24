@@ -4501,6 +4501,9 @@ export const es: EnTranslations = {
       "damageRange": "{min} a {max}",
       "finderOpen": "Guía de jefes",
       "finderOpenLabel": "Abrir la guía de jefe de {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul forjó a Ignivar como heraldo, sello viviente y llave de el Crisol Interior. El encuentro pone a prueba el control de los conductos de agua, el movimiento preciso y el daño prioritario rápido.",
         "phaseOpeningName": "El Heraldo Despierta",

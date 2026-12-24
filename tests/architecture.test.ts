@@ -418,6 +418,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/battleground/battleground_proposal_view.ts',
   'src/ui/raid_boss_guide_view.ts',
   'src/ui/boss_journal/journal_view.ts',
+  'src/ui/boss_journal/mechanic_clip_view.ts',
   'src/ui/raid_lockout_view.ts',
   'src/ui/restart_strip_core.ts',
   'src/ui/playtime_view.ts',
@@ -3379,6 +3380,7 @@ const UI_DOM_MODULES = [
   'src/ui/hud/professions/professions_window.ts',
   'src/ui/raid_boss_guide_window.ts',
   'src/ui/raid_boss_guide_model_controller.ts',
+  'src/ui/boss_journal/mechanic_clip_player.ts',
   'src/ui/hud/chat/ready_check_leader_window.ts',
   // The binder that gives a purchase-intent ledger a durable half. It reaches
   // localStorage (through the safe_local_storage seam, the one sanctioned door)

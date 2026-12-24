@@ -4501,6 +4501,9 @@ export const en_XA: EnTranslations = {
       "damageRange": "[{min} ţó {max}]",
       "finderOpen": "[Ɓóšš Ĝúíðé]",
       "finderOpenLabel": "[Óþéñ ţĥé ƀóšš ĝúíðé ƒóŕ {boss}]",
+      "clipLabel": "[Çļíþ óƒ {ability}]",
+      "clipPlay": "[Þļáý çļíþ]",
+      "clipPause": "[Þáúšé çļíþ]",
       "ignivar": {
         "overview": "[Ʋáŕķĥúļ ƒóŕĝéð Íĝñíʋáŕ áš á ĥéŕáļð, á ļíʋíñĝ šéáļ, áñð ţĥé ķéý ţó ţĥé Íññéŕ Çŕúçíƀļé. Ţĥé éñçóúñţéŕ ţéšţš ŵáţéŕ-çóñðúíţ çóñţŕóļ, þŕéçíšé ɱóʋéɱéñţ, áñð ƒášţ þŕíóŕíţý ðáɱáĝé.]",
         "phaseOpeningName": "[Ţĥé Ĥéŕáļð Áŵáķéñš]",

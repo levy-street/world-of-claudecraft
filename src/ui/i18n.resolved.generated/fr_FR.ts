@@ -4501,6 +4501,9 @@ export const fr_FR: EnTranslations = {
       "damageRange": "{min} à {max}",
       "finderOpen": "Guide de boss",
       "finderOpenLabel": "Ouvrir le guide du boss {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul a forgé Ignivar comme un héraut, un sceau vivant, et la clé du Creuset intérieur. Cette rencontre teste le contrôle des conduits d'eau, la précision des déplacements, et la rapidité des dégâts prioritaires.",
         "phaseOpeningName": "Le Héraut s'éveille",

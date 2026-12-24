@@ -24751,6 +24751,9 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.raidBossGuide.damageCompare': 'Обычный {normal} | Героический {heroic}',
   'hudChrome.raidBossGuide.finderOpen': 'Тактика на босса',
   'hudChrome.raidBossGuide.finderOpenLabel': 'Открыть тактику на босса: {boss}',
+  'hudChrome.raidBossGuide.clipLabel': 'Видео: {ability}',
+  'hudChrome.raidBossGuide.clipPlay': 'Воспроизвести видео',
+  'hudChrome.raidBossGuide.clipPause': 'Приостановить видео',
   'bossJournal.common.enrageName': 'Бешенство',
   'bossJournal.common.phaseEnrageSummary':
     'При здоровье ниже {health} босс впадает в бешенство до конца боя.',

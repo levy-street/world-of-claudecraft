@@ -4501,6 +4501,9 @@ export const it_IT: EnTranslations = {
       "damageRange": "{min} a {max}",
       "finderOpen": "Guida al boss",
       "finderOpenLabel": "Apri la guida al boss {boss}",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul forgiò Ignivar come araldo, sigillo vivente e chiave del Crogiolo Interiore. Lo scontro mette alla prova il controllo dei condotti d'acqua, il movimento preciso e i danni prioritari rapidi.",
         "phaseOpeningName": "L'Araldo si Risveglia",

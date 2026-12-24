@@ -4501,6 +4501,9 @@ export const de_DE: EnTranslations = {
       "damageRange": "{min} bis {max}",
       "finderOpen": "Bossführer",
       "finderOpenLabel": "Bossführer für {boss} öffnen",
+      "clipLabel": "Clip of {ability}",
+      "clipPlay": "Play clip",
+      "clipPause": "Pause clip",
       "ignivar": {
         "overview": "Varkhul schmiedete Ignivar als Herold, lebendiges Siegel und Schlüssel zum Inneren Schmelztiegel. Die Begegnung prüft die Kontrolle der Wasserkanäle, präzise Bewegung und schnellen Prioritätsschaden.",
         "phaseOpeningName": "Der Herold erwacht",

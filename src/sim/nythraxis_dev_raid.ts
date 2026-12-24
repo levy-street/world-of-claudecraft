@@ -192,6 +192,7 @@ export function setupNythraxisDevRaid(
 }
 
 export const NYTHRAXIS_DEV_MECHANICS = [
+  'gravebreaker',
   'curse',
   'spike',
   'eruption',
@@ -247,6 +248,9 @@ export function pokeNythraxisDevMechanic(
   const wardPhase = st.phase === 2 || st.phase === 3;
   const difficulty = arenaInstanceOf(ctx, pid)?.difficulty ?? 'normal';
   switch (verb) {
+    case 'gravebreaker':
+      st.gravebreakerTimer = DT;
+      return { ok: true, message: 'Gravebreaker: released on his next landed swing.' };
     case 'curse':
       st.dreadCurseTimer = DT;
       return { ok: true, message: 'Dread Curse: next tick (the boss must be in melee reach).' };

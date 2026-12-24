@@ -4501,6 +4501,9 @@ export const ja_JP: EnTranslations = {
       "damageRange": "{min}から{max}",
       "finderOpen": "ボス攻略",
       "finderOpenLabel": "{boss}のボス攻略を開く",
+      "clipLabel": "{ability}の映像",
+      "clipPlay": "映像を再生",
+      "clipPause": "映像を一時停止",
       "ignivar": {
         "overview": "ヴァークルはイグニヴァルを先触れ、生ける封印、そして内なるるつぼへの鍵として鍛造した。この戦闘では水路の制御、正確な移動、優先目標への素早い攻撃が試される。",
         "phaseOpeningName": "先触れの目覚め",
