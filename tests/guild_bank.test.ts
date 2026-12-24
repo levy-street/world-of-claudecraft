@@ -11,13 +11,14 @@
 // Constants and capacities are pinned to LITERAL numbers (never compared to the
 // exported constant, which would be a zero-protection self-comparison), so a
 // table regression flips an assertion.
+
 import { describe, expect, it } from 'vitest';
 // Type-only import (erased at compile, never executed): pins the sim-side rank
 // redeclaration to the server's source of truth so the two cannot drift silently.
 import type { GuildRank as ServerGuildRank } from '../server/social';
 import { ClientWorld } from '../src/net/online';
 import { bagCapacity, stackSizeOf } from '../src/sim/bags';
-import { sanitizeBankState } from '../src/sim/bank';
+import { BANK_EXPANSION_PRICES, BANK_EXPANSION_SLOTS, sanitizeBankState } from '../src/sim/bank';
 import { RIFT_ESSENCE_ITEM_ID } from '../src/sim/content/rift/items';
 import { BUILTIN_WORLD, ITEMS, QUESTS } from '../src/sim/data';
 import {
@@ -43,6 +44,7 @@ import {
   revertGuildBankDeltasTo,
   sanitizeGuildBankState,
 } from '../src/sim/guild_bank';
+import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
 import { isMaterialItemId, materialItemIds } from '../src/sim/material_ids';
 import { materialPayloadKey } from '../src/sim/material_payload_identity';
 import { materialSourceKey } from '../src/sim/material_sources';
@@ -52,15 +54,26 @@ import { isStackProvenanceItemId } from '../src/sim/stack_provenance_ids';
 import type { Entity, InvSlot, WorldContent } from '../src/sim/types';
 import { META_EXCLUDE, samplePlayerMeta } from './parity/trace';
 
-// The 7-rung ladder from docs/guild-bank/state.md, pinned as literals: rung 0
-// OPENS the bank (24 slots, PURSE-paid); rungs 1..6 are the treasury-paid
-// 6-slot expansions.
-const PRICES = [90000, 25000, 50000, 100000, 250000, 500000, 1000000];
-const RUNGS = [24, 6, 6, 6, 6, 6, 6];
-const POSITIONS = [0, 24, 30, 36, 42, 48, 54, 60]; // every valid purchasedSlots value
-const EXPANSION_TOTAL = 1925000; // 192g50s across the six treasury expansions (rungs 1..6)
+// The 13-rung ladder, pinned as literals: rung 0 OPENS the bank (24 slots,
+// PURSE-paid); rungs 1..12 are the treasury-paid 6-slot expansions, the
+// personal bank's twelve steps at its prices plus 25%.
+const PRICES = [
+  90000, 625, 1250, 3125, 6250, 12500, 25000, 50000, 100000, 187500, 375000, 750000, 1500000,
+];
+const RUNGS = [24, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6];
+// every valid purchasedSlots value
+const POSITIONS = [0, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96];
+const EXPANSION_TOTAL = 3011250; // 301g12s50c across the twelve treasury expansions
+const MAX_RUNGS = PRICES.length;
+const NO_SOCKETS = { unlockedSockets: 0, socketBags: [null, null, null, null] };
 
-const EMPTY: GuildBankState = { treasury: 0, inventory: [], purchasedSlots: 0 };
+const EMPTY: GuildBankState = {
+  treasury: 0,
+  inventory: [],
+  purchasedSlots: 0,
+  unlockedSockets: 0,
+  socketBags: [null, null, null, null],
+};
 
 // Non-reagent junk keeps the indivisibility and fractional-flooring controls
 // outside both material and crafted-consumable source accounting.
@@ -93,6 +106,27 @@ describe('guild bank constants (state.md contract)', () => {
     expect(GUILD_BANK_TREASURY_CAP).toBe(1000000000);
   });
 
+  it('prices every treasury rung at the personal expansion price plus 25%, step for step', () => {
+    // The guild ladder MATCHES the personal one in steps (rung 1+ grant the
+    // personal BANK_EXPANSION_SLOTS each, and there are as many of them) and
+    // costs a quarter more, rung for rung. A personal retune reds this pin
+    // instead of silently repricing (or not repricing) the guild ladder.
+    expect(GUILD_BANK_EXPANSION_SLOTS).toBe(BANK_EXPANSION_SLOTS);
+    expect(GUILD_BANK_RUNG_PRICES.length - 1).toBe(BANK_EXPANSION_PRICES.length);
+    expect(GUILD_BANK_RUNG_PRICES.slice(1)).toEqual(
+      BANK_EXPANSION_PRICES.map((price) => price * 1.25),
+    );
+    // Every price is an exact copper amount (no fractional copper).
+    for (const price of GUILD_BANK_RUNG_PRICES) expect(Number.isSafeInteger(price)).toBe(true);
+  });
+
+  it('keeps every position of the retired six-rung ladder valid, so no bought slot is lost', () => {
+    for (const old of [0, 24, 30, 36, 42, 48, 54, 60]) {
+      expect(GUILD_BANK_LADDER_POSITIONS).toContain(old);
+      expect(sanitizeGuildBankState({ purchasedSlots: old }).purchasedSlots).toBe(old);
+    }
+  });
+
   it('pins the rank ladder to the server contract values', () => {
     expect([...GUILD_RANKS]).toEqual(['leader', 'officer', 'member']);
   });
@@ -100,27 +134,41 @@ describe('guild bank constants (state.md contract)', () => {
 
 describe('guildBankCapacity + guildBankNextExpansionPrice', () => {
   it('walks the full ladder: capacity per rung count and the next price at each step', () => {
-    for (let rungs = 0; rungs <= 7; rungs++) {
+    for (let rungs = 0; rungs <= MAX_RUNGS; rungs++) {
       const bank: GuildBankState = {
         treasury: 0,
         inventory: [],
         purchasedSlots: POSITIONS[rungs],
+        unlockedSockets: 0,
+        socketBags: [null, null, null, null],
       };
       expect(guildBankRungsBought(bank.purchasedSlots)).toBe(rungs);
       expect(guildBankCapacity(bank)).toBe(POSITIONS[rungs]);
-      expect(guildBankNextExpansionPrice(bank)).toBe(rungs < 7 ? PRICES[rungs] : null);
+      expect(guildBankNextExpansionPrice(bank)).toBe(rungs < MAX_RUNGS ? PRICES[rungs] : null);
     }
   });
 
   it('an UNOPENED bank (no rung bought) has 0 slots and rung 0 as the next price', () => {
-    const unopened: GuildBankState = { treasury: 0, inventory: [], purchasedSlots: 0 };
+    const unopened: GuildBankState = {
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 0,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
     expect(guildBankCapacity(unopened)).toBe(0);
     expect(guildBankNextExpansionPrice(unopened)).toBe(90000); // the purse-paid opening
   });
 
-  it('maxed banks report 60 slots and no further price', () => {
-    const maxed: GuildBankState = { treasury: 0, inventory: [], purchasedSlots: 60 };
-    expect(guildBankCapacity(maxed)).toBe(60);
+  it('maxed banks report 96 slots and no further price', () => {
+    const maxed: GuildBankState = {
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 96,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
+    expect(guildBankCapacity(maxed)).toBe(96);
     expect(guildBankNextExpansionPrice(maxed)).toBeNull();
   });
 
@@ -129,11 +177,23 @@ describe('guildBankCapacity + guildBankNextExpansionPrice', () => {
     // pin it anyway so the floor cannot silently become a round-up (price
     // skip): a count below the opened base indexes rung 0, a count between
     // positions indexes the last rung actually reached.
-    const odd: GuildBankState = { treasury: 0, inventory: [], purchasedSlots: 7 };
+    const odd: GuildBankState = {
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 7,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
     expect(guildBankNextExpansionPrice(odd)).toBe(90000); // rung 0: 7 never opened the bank
     expect(guildBankCapacity(odd)).toBe(0);
-    const between: GuildBankState = { treasury: 0, inventory: [], purchasedSlots: 29 };
-    expect(guildBankNextExpansionPrice(between)).toBe(25000); // rung 1, not rung 2
+    const between: GuildBankState = {
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 29,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
+    expect(guildBankNextExpansionPrice(between)).toBe(625); // rung 1, not rung 2
     expect(guildBankCapacity(between)).toBe(24);
   });
 });
@@ -172,7 +232,7 @@ describe('sanitizeGuildBankState (the ONE load path)', () => {
     expect(t(undefined)).toBe(0);
   });
 
-  it('floors purchasedSlots to a VALID ladder position within [0, 60]', () => {
+  it('floors purchasedSlots to a VALID ladder position within [0, 96]', () => {
     const ps = (v: unknown) => sanitizeGuildBankState({ purchasedSlots: v }).purchasedSlots;
     // Every valid position round-trips unchanged.
     for (const pos of POSITIONS) expect(ps(pos), String(pos)).toBe(pos);
@@ -187,11 +247,13 @@ describe('sanitizeGuildBankState (the ONE load path)', () => {
     expect(ps(35)).toBe(30);
     expect(ps(59)).toBe(54);
     expect(ps(61)).toBe(60);
-    expect(ps(9999)).toBe(60);
+    expect(ps(95)).toBe(90);
+    expect(ps(97)).toBe(96);
+    expect(ps(9999)).toBe(96);
     expect(ps(-6)).toBe(0);
     expect(ps(30.9)).toBe(30);
     expect(ps(Number.NaN)).toBe(0);
-    expect(ps(Number.POSITIVE_INFINITY)).toBe(60);
+    expect(ps(Number.POSITIVE_INFINITY)).toBe(96);
     expect(ps('x')).toBe(0);
   });
 
@@ -423,7 +485,12 @@ describe('the per-guild book map (Sim.guildBanks + load/serialize seam)', () => 
   it('loadGuildBank installs a sanitized book on the live Sim-owned map', () => {
     const sim = freshSim();
     sim.loadGuildBank(3, { treasury: -50, purchasedSlots: 27, inventory: 'nope' });
-    expect(sim.guildBanks.get(3)).toEqual({ treasury: 0, inventory: [], purchasedSlots: 24 });
+    expect(sim.guildBanks.get(3)).toEqual({
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 24,
+      ...NO_SOCKETS,
+    });
   });
 
   it('is load-once: a second load never clobbers a live book (unflushed deposits)', () => {
@@ -440,11 +507,17 @@ describe('the per-guild book map (Sim.guildBanks + load/serialize seam)', () => 
       treasury: 500,
       purchasedSlots: 24,
       inventory: [{ itemId: 'wolf_fang', count: 3, materialSources: [{ source: {}, count: 3 }] }],
+      ...NO_SOCKETS,
     });
     // Evict-then-load is the sanctioned reload path (Phase 3 disband/maintenance).
     sim.guildBanks.delete(3);
     sim.loadGuildBank(3, { treasury: 9, purchasedSlots: 0, inventory: [] });
-    expect(sim.guildBanks.get(3)).toEqual({ treasury: 9, purchasedSlots: 0, inventory: [] });
+    expect(sim.guildBanks.get(3)).toEqual({
+      treasury: 9,
+      purchasedSlots: 0,
+      inventory: [],
+      ...NO_SOCKETS,
+    });
   });
 
   it('ignores a non-positive or non-integer guild id (no garbage keys)', () => {
@@ -477,7 +550,10 @@ describe('the per-guild book map (Sim.guildBanks + load/serialize seam)', () => 
     const book = sim.guildBanks.get(5);
     expect(book).toBeDefined();
     const save = sim.serializeGuildBank(5);
-    expect(save).toEqual(book);
+    // The persisted shape omits the socket fields while they sit at their
+    // defaults (the legacy-bytes rule), so it equals the book once they load back.
+    expect(save).not.toHaveProperty('socketBags');
+    expect({ ...NO_SOCKETS, ...save }).toEqual(book);
     expect(save).not.toBe(book);
     expect(save?.inventory).not.toBe(book?.inventory);
     expect(save?.inventory[0]).not.toBe(book?.inventory[0]);
@@ -493,7 +569,7 @@ describe('the per-guild book map (Sim.guildBanks + load/serialize seam)', () => 
       save.treasury = 0;
       save.inventory.pop();
     }
-    expect(sim.serializeGuildBank(5)).toEqual(book);
+    expect({ ...NO_SOCKETS, ...sim.serializeGuildBank(5) }).toEqual(book);
   });
 
   it('starts empty offline: the offline sim never creates a book', () => {
@@ -512,7 +588,11 @@ describe('the session-only guild membership stamp (PlayerMeta.guildMembership)',
     const stamp = { guildId: 3, rank: 'officer' as const };
     sim.setPlayerGuildMembership(sim.playerId, stamp);
     const meta = sim.players.get(sim.playerId);
-    expect(meta?.guildMembership).toEqual({ guildId: 3, rank: 'officer' });
+    expect(meta?.guildMembership).toEqual({
+      guildId: 3,
+      rank: 'officer',
+      bankRights: [...GUILD_BANK_RIGHTS],
+    });
     // Cloned: the sim must never alias the host's object.
     expect(meta?.guildMembership).not.toBe(stamp);
   });
@@ -521,7 +601,11 @@ describe('the session-only guild membership stamp (PlayerMeta.guildMembership)',
     const sim = freshSim();
     sim.setPlayerGuildMembership(sim.playerId, { guildId: 3, rank: 'member' });
     sim.setPlayerGuildMembership(sim.playerId, { guildId: 3, rank: 'leader' });
-    expect(sim.players.get(sim.playerId)?.guildMembership).toEqual({ guildId: 3, rank: 'leader' });
+    expect(sim.players.get(sim.playerId)?.guildMembership).toEqual({
+      guildId: 3,
+      rank: 'leader',
+      bankRights: [...GUILD_BANK_RIGHTS],
+    });
   });
 
   it('null clears the stamp (leave/kick/disband path)', () => {
@@ -820,7 +904,7 @@ describe('guild bank ops: the shared refusal dimensions (every op, one axis at a
       op.run(sim);
       expect(fingerprint(sim), op.name).toBe(before);
       expect(
-        hasErr(sim.drainEvents(), 'Only guild officers may use the guild bank.'),
+        hasErr(sim.drainEvents(), 'Your guild rank does not allow that in the guild bank.'),
         op.name,
       ).toBe(true);
     }
@@ -871,7 +955,7 @@ describe('guild bank ops: the shared refusal dimensions (every op, one axis at a
     ]);
     sim.guildBankBuySlotsFor(sim.playerId);
     expect(book(sim).purchasedSlots).toBe(30); // opened base 24 + one 6-slot expansion
-    expect(book(sim).treasury).toBe(76_500); // 101500 - 25000 (rung-1 price literal)
+    expect(book(sim).treasury).toBe(100_875); // 101500 - 625 (rung-1 price literal)
   });
 });
 
@@ -1641,19 +1725,19 @@ describe('guildBankDepositFor / guildBankWithdrawFor (items)', () => {
 });
 
 describe('guildBankBuySlotsFor', () => {
-  it('walks the whole ladder: rung 0 from the PURSE, rungs 1..6 from the treasury', () => {
-    const sim = makeOfficerSim({ treasury: 1_925_000, purchasedSlots: 0 }); // unopened
+  it('walks the whole ladder: rung 0 from the PURSE, rungs 1..12 from the treasury', () => {
+    const sim = makeOfficerSim({ treasury: EXPANSION_TOTAL, purchasedSlots: 0 }); // unopened
     meta(sim).copper = 90_000; // exactly rung 0's purse price
     sim.drainEvents();
     // Rung 0: opening. The purse pays 9g; the treasury never moves.
     sim.guildBankBuySlotsFor(sim.playerId);
     expect(meta(sim).copper).toBe(0);
-    expect(book(sim).treasury).toBe(1_925_000);
+    expect(book(sim).treasury).toBe(EXPANSION_TOTAL);
     expect(book(sim).purchasedSlots).toBe(24);
     expect(hasLog(sim.drainEvents(), 'You open the guild bank.')).toBe(true);
-    // Rungs 1..6: the 192g50s treasury expansions at the literal prices.
-    const prices = [25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000];
-    let treasury = 1_925_000;
+    // Rungs 1..12: the 301g12s50c treasury expansions at the literal prices.
+    const prices = PRICES.slice(1);
+    let treasury = EXPANSION_TOTAL;
     for (let rung = 0; rung < prices.length; rung++) {
       sim.guildBankBuySlotsFor(sim.playerId);
       treasury -= prices[rung];
@@ -1661,7 +1745,7 @@ describe('guildBankBuySlotsFor', () => {
       expect(book(sim).purchasedSlots).toBe(24 + 6 * (rung + 1));
     }
     expect(book(sim).treasury).toBe(0);
-    expect(book(sim).purchasedSlots).toBe(60); // the ladder cap
+    expect(book(sim).purchasedSlots).toBe(96); // the ladder cap
     // Rungs 1+ are paid from the TREASURY only: the purse never moved again.
     expect(meta(sim).copper).toBe(0);
     expect(hasLog(sim.drainEvents(), 'You purchase additional guild bank slots.')).toBe(true);
@@ -1687,12 +1771,12 @@ describe('guildBankBuySlotsFor', () => {
     expect(book(sim).purchasedSlots).toBe(24);
     expect(guildBankCapacity(book(sim))).toBe(24);
     expect(hasLog(sim.drainEvents(), 'You open the guild bank.')).toBe(true);
-    // The NEXT purchase is rung 1: treasury-paid at 2g50s.
-    expect(guildBankNextExpansionPrice(book(sim))).toBe(25_000);
+    // The NEXT purchase is rung 1: treasury-paid at 6s25c.
+    expect(guildBankNextExpansionPrice(book(sim))).toBe(625);
   });
 
   it('refuses at the ladder end, mutating nothing', () => {
-    const sim = makeOfficerSim({ treasury: 10_000_000, purchasedSlots: 60 });
+    const sim = makeOfficerSim({ treasury: 10_000_000, purchasedSlots: 96 });
     const before = fingerprint(sim);
     sim.drainEvents();
     sim.guildBankBuySlotsFor(sim.playerId);
@@ -1701,7 +1785,7 @@ describe('guildBankBuySlotsFor', () => {
   });
 
   it('refuses when the treasury cannot afford the table price, mutating nothing', () => {
-    const sim = makeOfficerSim({ treasury: 24_999 }); // opened: next is rung 1
+    const sim = makeOfficerSim({ treasury: 624 }); // opened: next is rung 1 (625)
     meta(sim).copper = 10_000_000; // personal wealth must NOT substitute
     const before = fingerprint(sim);
     sim.drainEvents();
@@ -1720,9 +1804,17 @@ describe('guildBankInfoFor (the maybe(guildBank) stream read)', () => {
       treasury: 12_345,
       slots: [{ itemId: 'wolf_fang', count: 2, instance: { signer: 'Ana' } }],
       capacity: 30,
+      generalCapacity: 30,
+      materialsCapacity: 0,
+      generalUsed: 1,
+      materialsUsed: 0,
       purchasedSlots: 30,
-      nextExpansionPrice: 50_000, // rung-2 literal
-      canEdit: true, // officer-plus viewer
+      nextExpansionPrice: 1_250, // rung-2 literal
+      socketsUnlocked: 0,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: 937_500, // socket 1 literal
+      canEdit: true,
+      rights: [...GUILD_BANK_RIGHTS], // officer-plus viewer
     });
     // Boundary clone: mutating the returned view never reaches the live book.
     if (!info) throw new Error('unreachable');
@@ -1794,9 +1886,9 @@ describe('guildBankInfoFor (the maybe(guildBank) stream read)', () => {
   });
 
   it('reports a null nextExpansionPrice once the ladder is exhausted', () => {
-    const sim = makeOfficerSim({ purchasedSlots: 60 });
+    const sim = makeOfficerSim({ purchasedSlots: 96 });
     expect(sim.guildBankInfoFor(sim.playerId)?.nextExpansionPrice).toBeNull();
-    expect(sim.guildBankInfoFor(sim.playerId)?.capacity).toBe(60);
+    expect(sim.guildBankInfoFor(sim.playerId)?.capacity).toBe(96);
   });
 
   it('reports an UNOPENED bank as 0 capacity with rung 0 as the next price', () => {
@@ -1807,9 +1899,17 @@ describe('guildBankInfoFor (the maybe(guildBank) stream read)', () => {
       treasury: 4_242,
       slots: [],
       capacity: 0,
+      generalCapacity: 0,
+      materialsCapacity: 0,
+      generalUsed: 0,
+      materialsUsed: 0,
       purchasedSlots: 0,
       nextExpansionPrice: 90_000, // the purse-paid opening price literal
-      canEdit: true, // officer-plus viewer
+      socketsUnlocked: 0,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: 937_500,
+      canEdit: true,
+      rights: [...GUILD_BANK_RIGHTS], // officer-plus viewer
     });
   });
 
@@ -1892,7 +1992,7 @@ describe('guild bank authorization: the rank allowlist and per-guild isolation',
     }
   });
 
-  it('a rank outside the edit allowlist fails CLOSED on ops (the future-rank arm)', () => {
+  it('a rank outside the built-in tiers fails CLOSED on ops (the future-rank arm)', () => {
     // Stands in for a rank added to the ladder later (an initiate tier). The
     // stamp normalizer only admits current GUILD_RANKS, so the future rank is
     // written straight onto the meta, exactly as a later normalizer would.
@@ -1907,7 +2007,9 @@ describe('guild bank authorization: the rank allowlist and per-guild isolation',
     sim.drainEvents();
     sim.guildBankDepositGoldFor(sim.playerId, 1_000);
     expect(fingerprint(sim)).toBe(before);
-    expect(hasErr(sim.drainEvents(), 'Only guild officers may use the guild bank.')).toBe(true);
+    expect(
+      hasErr(sim.drainEvents(), 'Your guild rank does not allow that in the guild bank.'),
+    ).toBe(true);
     expect(sim.guildBankInfoFor(sim.playerId)?.canEdit).toBe(false);
   });
 
@@ -1940,10 +2042,10 @@ describe('guild bank authorization: the rank allowlist and per-guild isolation',
     sim.guildBankBuySlotsFor(sim.playerId);
     // Every mutation landed in the stamped guild's book; the other is untouched.
     expect(JSON.stringify(sim.guildBanks.get(OTHER_GUILD))).toBe(otherBefore);
-    expect(book(sim).treasury).toBe(100_000 + 1_000 - 500 - 25_000);
+    expect(book(sim).treasury).toBe(100_000 + 1_000 - 500 - 625);
     // And the read reports the stamped guild's book, never the other's.
     const info = sim.guildBankInfoFor(sim.playerId);
-    expect(info?.treasury).toBe(75_500);
+    expect(info?.treasury).toBe(99_875);
     expect(info?.slots).toEqual([]);
   });
 
@@ -1988,7 +2090,9 @@ describe('guild bank ops: the stale-rank scenario and determinism', () => {
     sim.drainEvents();
     sim.guildBankDepositGoldFor(sim.playerId, 1_000);
     expect(book(sim).treasury).toBe(11_000); // the NEXT op is already refused
-    expect(hasErr(sim.drainEvents(), 'Only guild officers may use the guild bank.')).toBe(true);
+    expect(
+      hasErr(sim.drainEvents(), 'Your guild rank does not allow that in the guild bank.'),
+    ).toBe(true);
     // Still a member: the stream stays (read-only), the edit verdict is gone.
     expect(sim.guildBankInfoFor(sim.playerId)?.canEdit).toBe(false);
   });
@@ -2326,14 +2430,14 @@ describe('revertGuildBankDeltas (the unflushable-session surgical undo)', () => 
     const sim = makeOfficerSim({ treasury: 40_000, purchasedSlots: 0 });
     meta(sim).copper = 90_000;
     sim.guildBankBuySlotsFor(sim.playerId); // open: 0 -> 24 (purse)
-    sim.guildBankBuySlotsFor(sim.playerId); // expand: 24 -> 30 (treasury 40k - 25k)
+    sim.guildBankBuySlotsFor(sim.playerId); // expand: 24 -> 30 (treasury 40k - 625)
     expect(book(sim).purchasedSlots).toBe(30);
-    expect(book(sim).treasury).toBe(15_000);
+    expect(book(sim).treasury).toBe(39_375);
     sim.revertGuildBankDeltas(GUILD_ID, [OPEN_DELTA]);
     expect(GUILD_BANK_LADDER_POSITIONS).toContain(book(sim).purchasedSlots); // valid position
     expect(book(sim).purchasedSlots).toBe(30); // the grant stays: nothing destroyed
     expect(guildBankCapacity(book(sim))).toBe(30);
-    expect(book(sim).treasury).toBe(15_000); // untouched either way
+    expect(book(sim).treasury).toBe(39_375); // untouched either way
   });
 
   it('reverts newest-first over a mixed batch, draws no rng, and no-ops on an absent book', () => {
@@ -2613,6 +2717,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       treasury: Math.floor(rnd() * 200_000),
       inventory,
       purchasedSlots: GUILD_BANK_LADDER_POSITIONS[rung],
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
     };
   }
 
@@ -2720,6 +2826,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
     const book = (a: number, b: number): GuildBankState => ({
       treasury: 0,
       purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
       inventory: [
         {
           itemId: 'copper_ore',
@@ -2742,6 +2850,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
     const split: GuildBankState = {
       treasury: 0,
       purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
       inventory: [
         { itemId: 'copper_ore', count: 4, materialSources: [{ source: ana, count: 4 }] },
         { itemId: 'copper_ore', count: 2, materialSources: [{ source: bru, count: 2 }] },
@@ -2756,6 +2866,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
     const book: GuildBankState = {
       treasury: 0,
       purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
       inventory: [
         {
           itemId: 'copper_ore',
@@ -2816,7 +2928,13 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlotsAfter: 30,
     };
     for (const at of [0, 30, 36, 60]) {
-      const book: GuildBankState = { treasury: 100_000, inventory: [], purchasedSlots: at };
+      const book: GuildBankState = {
+        treasury: 100_000,
+        inventory: [],
+        purchasedSlots: at,
+        unlockedSockets: 0,
+        socketBags: [null, null, null, null],
+      };
       expect(`at ${at}: ${applyGuildBankDeltasTo(book, [expansion])?.kind}`).toBe(
         `at ${at}: ladder_behind`,
       );
@@ -2824,16 +2942,22 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       // ...and the inverse declines on exactly the same bases.
       revertGuildBankDeltasTo(book, [expansion]);
       expect(`at ${at} undone: ${book.purchasedSlots}/${book.treasury}`).toBe(
-        at === 30 ? 'at 30 undone: 24/125000' : `at ${at} undone: ${at}/100000`,
+        at === 30 ? 'at 30 undone: 24/100625' : `at ${at} undone: ${at}/100000`,
       );
     }
     // On the base the witness names, both directions move, and the round trip
     // is the identity.
-    const exact: GuildBankState = { treasury: 100_000, inventory: [], purchasedSlots: 24 };
+    const exact: GuildBankState = {
+      treasury: 100_000,
+      inventory: [],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
     expect(applyGuildBankDeltasTo(exact, [expansion])).toBeNull();
-    expect(exact).toEqual({ treasury: 75_000, inventory: [], purchasedSlots: 30 });
+    expect(exact).toEqual({ ...NO_SOCKETS, treasury: 99_375, inventory: [], purchasedSlots: 30 });
     revertGuildBankDeltasTo(exact, [expansion]);
-    expect(exact).toEqual({ treasury: 100_000, inventory: [], purchasedSlots: 24 });
+    expect(exact).toEqual({ ...NO_SOCKETS, treasury: 100_000, inventory: [], purchasedSlots: 24 });
   });
 
   it('a rung is NEVER granted without its charge (all-or-nothing, unlike gold)', () => {
@@ -2852,7 +2976,13 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlotsAfter: 30,
     };
     for (const treasury of [0, 1, GUILD_BANK_RUNG_PRICES[1] - 1]) {
-      const book: GuildBankState = { treasury, inventory: [], purchasedSlots: 24 };
+      const book: GuildBankState = {
+        treasury,
+        inventory: [],
+        purchasedSlots: 24,
+        unlockedSockets: 0,
+        socketBags: [null, null, null, null],
+      };
       const r = applyGuildBankDeltasTo(book, [expansion]);
       expect(`treasury ${treasury}: ${r?.kind}`).toBe(`treasury ${treasury}: treasury_underflow`);
       expect(book.purchasedSlots).toBe(24); // no free rung
@@ -2917,6 +3047,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       treasury: 200_000,
       inventory: [{ itemId: 'wolf_fang', count: 2 }],
       purchasedSlots: 0,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
     });
     for (const log of logs) {
       const ordered = base();
@@ -2938,7 +3070,13 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
     // And the netted form ORDERS the single gold move last, which is the whole
     // point: the ordered replay of this same log stalls on the intermediate
     // dip below zero when the base is smaller.
-    const small: GuildBankState = { treasury: 100_000, inventory: [], purchasedSlots: 0 };
+    const small: GuildBankState = {
+      treasury: 100_000,
+      inventory: [],
+      purchasedSlots: 0,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
     expect(applyGuildBankDeltasTo({ ...small, inventory: [] }, logs[0])?.kind).toBe(
       'treasury_underflow',
     );
@@ -2966,6 +3104,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       treasury: 10_000,
       inventory: [{ itemId: 'wolf_fang', count: 3, instance: { boundTo: 7 } }],
       purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
     });
     // A lone purge survives netting and removes exactly its copies.
     const netted = base();
@@ -3031,19 +3171,31 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       purchasedSlotsBefore: 24,
       purchasedSlotsAfter: 30,
     };
-    const book: GuildBankState = { treasury: 100_000, inventory: [], purchasedSlots: 24 };
+    const book: GuildBankState = {
+      treasury: 100_000,
+      inventory: [],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
     expect(applyGuildBankDeltasTo(book, [expansion])).toBeNull();
     expect(book.purchasedSlots).toBe(30);
-    expect(book.treasury).toBe(75_000);
+    expect(book.treasury).toBe(99_375);
     // The second replay moves NOTHING: not the ladder (a relative record would
     // have granted the rung twice) and not the treasury either.
     expect(applyGuildBankDeltasTo(book, [expansion])?.kind).toBe('ladder_behind');
     expect(book.purchasedSlots).toBe(30);
-    expect(book.treasury).toBe(75_000);
+    expect(book.treasury).toBe(99_375);
     // A base BELOW the op's own `before` REFUSES: the officer who bought the
     // lower rung has not committed, so raising here would grant rungs durable
     // truth cannot justify. Nothing moves, and the save is retried.
-    const behind: GuildBankState = { treasury: 100_000, inventory: [], purchasedSlots: 0 };
+    const behind: GuildBankState = {
+      treasury: 100_000,
+      inventory: [],
+      purchasedSlots: 0,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    };
     expect(applyGuildBankDeltasTo(behind, [expansion])).toEqual({
       kind: 'ladder_behind',
       op: 'buy_slots',
@@ -3061,7 +3213,13 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
     // never durably lost, which mints it permanently. It reports the shortfall
     // instead, and a PARTLY covered delta rides on as a residual the next save
     // retries.
-    const empty = (): GuildBankState => ({ treasury: 0, inventory: [], purchasedSlots: 24 });
+    const empty = (): GuildBankState => ({
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
+    });
     const goldOut: GuildBankOpDelta = {
       op: 'withdraw_gold',
       itemId: null,
@@ -3103,6 +3261,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       treasury: 0,
       inventory: [{ itemId: 'wolf_fang', count: 2 }],
       purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
     };
     const half = applyGuildBankDeltasTo(partial, [fangsOut]);
     expect(half?.shortfall).toBe(2);
@@ -3116,6 +3276,8 @@ describe('applyGuildBankDeltasTo / revertGuildBankDeltasTo (the forward + invers
       treasury: 0,
       inventory: [{ itemId: 'iron_sword', count: 1 }],
       purchasedSlots: 24,
+      unlockedSockets: 0,
+      socketBags: [null, null, null, null],
     };
     expect(
       applyGuildBankDeltasTo(crafted, [

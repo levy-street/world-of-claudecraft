@@ -57,6 +57,13 @@ function book(
     purchasedSlots,
     nextExpansionPrice: purchasedSlots === 0 ? 10_000 : 50_000,
     canEdit: true,
+    generalCapacity: 24,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketPrice: null,
     ...overrides,
   };
 }
@@ -132,6 +139,7 @@ describe('holderContribution and the sum over holders', () => {
       sourceUnits: new Map(),
       copper: 20_000,
       ladder: true,
+      sockets: false,
     });
   });
 
@@ -305,8 +313,15 @@ describe('the dependency a refusal names, and who feeds it', () => {
 });
 
 describe('the gated op set', () => {
-  it('gates withdraws, gold withdraws, and rung purchases; never deposits or the operator purge', () => {
-    expect([...GUILD_BANK_GATED_OPS]).toEqual(['withdraw', 'withdraw_gold', 'buy_slots']);
+  it('gates withdraws, gold withdraws, rung purchases, and socket ops; never deposits or the operator purge', () => {
+    expect([...GUILD_BANK_GATED_OPS]).toEqual([
+      'withdraw',
+      'withdraw_gold',
+      'buy_slots',
+      'unlock_socket',
+      'socket_bag',
+      'unsocket_bag',
+    ]);
     for (const op of ['deposit', 'deposit_gold', 'open_bank', 'admin_purge']) {
       expect(isGuildBankGatedOp(op)).toBe(false);
     }

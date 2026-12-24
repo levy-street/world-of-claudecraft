@@ -1367,6 +1367,7 @@ describe('ensureSchema wires every schema module at boot', () => {
       'bank_ledger_container_money_recent',
       'woc_market_sales_realm_created',
       'referrals_referrer_referee',
+      'bank_ledger_container_money_v2',
     ]);
     const guildPrefix = CONCURRENT_INDEX_MIGRATIONS.find(
       (m) => m.name === 'guilds_realm_lower_name_prefix',

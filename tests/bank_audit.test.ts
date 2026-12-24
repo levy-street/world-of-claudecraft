@@ -40,6 +40,7 @@ vi.mock('pg', () => ({
 
 import {
   BANK_SOCKET_PRICES as AUDIT_BANK_SOCKET_PRICES,
+  GUILD_BANK_SOCKET_PRICES as AUDIT_GUILD_BANK_SOCKET_PRICES,
   auditBank,
   auditStoragePurchases,
   type BankAuditFinding,
@@ -59,7 +60,11 @@ import {
   VAULT_MAX_RUNG,
 } from '../scripts/bank_audit.mjs';
 import { BANK_SOCKET_PRICES } from '../src/sim/bank';
-import { GUILD_BANK_LADDER_POSITIONS, GUILD_BANK_RUNG_SLOTS } from '../src/sim/guild_bank';
+import {
+  GUILD_BANK_LADDER_POSITIONS,
+  GUILD_BANK_RUNG_SLOTS,
+  GUILD_BANK_SOCKET_PRICES,
+} from '../src/sim/guild_bank';
 import { VAULT_UPGRADE_PRICES } from '../src/sim/materials_vault';
 
 // A raw-source .toContain() is comment-gameable: commenting the pinned line out
@@ -1692,6 +1697,8 @@ describe('the audit ladder mirror (lockstep with src/sim/guild_bank.ts)', () => 
     // price retune landing in bank.ts without the .mjs mirror would make the
     // per-position price check flag every legitimate unlock.
     expect([...AUDIT_BANK_SOCKET_PRICES]).toEqual([...BANK_SOCKET_PRICES]);
+    // The guild socket ladder (treasury-paid), the same hazard for guild rows.
+    expect([...AUDIT_GUILD_BANK_SOCKET_PRICES]).toEqual([...GUILD_BANK_SOCKET_PRICES]);
   });
 });
 
@@ -2703,6 +2710,209 @@ describe('auditBank (guild container, admin_purge)', () => {
   });
 });
 
+// Guild bank bag sockets: the guild socket store replays per GUILD on the
+// personal store's rules, against the treasury-paid guild socket ladder.
+describe('auditBank (guild container, bag sockets)', () => {
+  // One clean guild history with BOTH halves of every row recorded: the
+  // founder's fee, the purse-paid opening, a treasury deposit, two treasury
+  // socket unlocks, two bags socketed, one taken back out.
+  const SOCKET_SESSION: BankLedgerAuditRow[] = [
+    G({ id: 1, op: 'create_fee', copper_delta: -10000, counterparty_copper_delta: -10000 }),
+    G({
+      id: 2,
+      op: 'open_bank',
+      copper_delta: -90000,
+      purchased_slots_after: 24,
+      counterparty_copper_delta: -90000,
+      counterparty_count: 0,
+    }),
+    G({
+      id: 3,
+      op: 'deposit_gold',
+      copper_delta: 2_500_000,
+      purchased_slots_after: 24,
+      counterparty_copper_delta: -2_500_000,
+      counterparty_count: 0,
+    }),
+    G({
+      id: 4,
+      op: 'unlock_socket',
+      copper_delta: -937_500,
+      purchased_slots_after: 24,
+      counterparty_copper_delta: 0,
+      counterparty_count: 0,
+    }),
+    G({
+      id: 5,
+      op: 'unlock_socket',
+      copper_delta: -1_250_000,
+      purchased_slots_after: 24,
+      counterparty_copper_delta: 0,
+      counterparty_count: 0,
+    }),
+    G({
+      id: 6,
+      character_id: 2,
+      op: 'socket_bag',
+      item_id: 'bag_a',
+      count: 1,
+      purchased_slots_after: 24,
+      counterparty_copper_delta: 0,
+      counterparty_count: -1,
+    }),
+    G({
+      id: 7,
+      op: 'socket_bag',
+      item_id: 'bag_b',
+      count: 1,
+      purchased_slots_after: 24,
+      counterparty_copper_delta: 0,
+      counterparty_count: -1,
+    }),
+    G({
+      id: 8,
+      character_id: 3,
+      op: 'unsocket_bag',
+      item_id: 'bag_a',
+      count: 1,
+      purchased_slots_after: 24,
+      counterparty_copper_delta: 0,
+      counterparty_count: 1,
+    }),
+  ];
+  // Treasury 2_500_000 - 937_500 - 1_250_000: the unlocks MUST join the
+  // treasury replay for this book to reconcile.
+  const socketBook = (data: Record<string, unknown> = {}) => [
+    {
+      guild_id: 913,
+      realm: 'Claudemoon',
+      data: {
+        treasury: 312_500,
+        inventory: [],
+        purchasedSlots: 24,
+        unlockedSockets: 2,
+        socketBags: [null, 'bag_b', null, null],
+        ...data,
+      },
+    },
+  ];
+  const kindsOf = (
+    rows: BankLedgerAuditRow[],
+    book: { guild_id: number; realm: string; data: unknown }[] = socketBook(),
+  ) => guildKindsFor(auditBank({ ledgerRows: rows, characters: [], guildBanks: book }), 913);
+
+  it('a clean guild socket history reconciles against the book with zero findings', () => {
+    expect(
+      auditBank({ ledgerRows: SOCKET_SESSION, characters: [], guildBanks: socketBook() }),
+    ).toEqual([]);
+  });
+
+  it('an unlock moves TREASURY copper: a book that never paid it does not reconcile', () => {
+    expect(kindsOf(SOCKET_SESSION, socketBook({ treasury: 2_500_000 }))).toEqual([
+      'treasury_mismatch',
+    ]);
+  });
+
+  it('checks each guild unlock against the GUILD socket ladder, not the personal one', () => {
+    // 750_000 is the personal first socket: honest on a character, wrong here.
+    const rows = SOCKET_SESSION.map((r) => (r.id === 4 ? { ...r, copper_delta: -750_000 } : r));
+    expect(kindsOf(rows, socketBook({ treasury: 500_000 }))).toEqual(['bad_socket_price']);
+  });
+
+  it('flags a fifth guild unlock as past the ladder', () => {
+    const unlocks = [937_500, 1_250_000, 1_562_500, 1_875_000, 1_875_000].map((price, i) =>
+      G({
+        id: 10 + i,
+        op: 'unlock_socket',
+        copper_delta: -price,
+        purchased_slots_after: 24,
+      }),
+    );
+    const kinds = kindsOf(
+      [
+        G({ id: 1, op: 'deposit_gold', copper_delta: 7_500_000, purchased_slots_after: 24 }),
+        ...unlocks,
+      ],
+      [
+        {
+          guild_id: 913,
+          realm: 'Claudemoon',
+          data: { treasury: 0, inventory: [], purchasedSlots: 24, unlockedSockets: 4 },
+        },
+      ],
+    );
+    expect(kinds).toContain('socket_unlock_past_ladder');
+  });
+
+  it('flags an unlock count the book does not show', () => {
+    expect(kindsOf(SOCKET_SESSION, socketBook({ unlockedSockets: 1 }))).toEqual([
+      'socket_unlock_mismatch',
+    ]);
+  });
+
+  it('flags an unsocket of a bag the guild never socketed (negative_socket_net)', () => {
+    const rows = SOCKET_SESSION.filter((r) => r.id !== 6);
+    expect(kindsOf(rows)).toEqual(['negative_socket_net', 'socket_ledger_state_mismatch']);
+  });
+
+  it('flags a socketed bag no ledger row explains', () => {
+    expect(
+      kindsOf(SOCKET_SESSION, socketBook({ socketBags: ['bag_c', 'bag_b', null, null] })),
+    ).toEqual(['socket_ledger_state_mismatch']);
+  });
+
+  it('keeps the guild socket store SEPARATE from the guild slot book', () => {
+    // A bag sitting in a book slot does not explain a bag in a socket.
+    expect(
+      kindsOf(
+        SOCKET_SESSION,
+        socketBook({
+          inventory: [{ itemId: 'bag_b', count: 1 }],
+          socketBags: [null, null, null, null],
+        }),
+      ),
+    ).toEqual(['ledger_state_mismatch', 'socket_ledger_state_mismatch']);
+  });
+
+  it('balances every guild socket op arm on its counterparty side', () => {
+    const perOp: [number, Partial<BankLedgerAuditRow>, string][] = [
+      [4, { counterparty_copper_delta: -937_500 }, 'counterparty_copper_imbalance'], // purse charged too
+      [6, { counterparty_count: 0 }, 'counterparty_item_imbalance'], // bag socketed from nowhere
+      [8, { counterparty_count: 2 }, 'counterparty_item_imbalance'], // unsocket handed two bags
+    ];
+    for (const [id, patch, kind] of perOp) {
+      const rows = SOCKET_SESSION.map((r) => (r.id === id ? { ...r, ...patch } : r));
+      expect(`${id}:${kindsOf(rows).join(',')}`).toBe(`${id}:${kind}`);
+    }
+  });
+
+  it('a disbanded guild skips the unlock count but still reconciles socketed bags against empty', () => {
+    // No book row: every bag came back out, so only the unlocks survive.
+    const emptied = [
+      ...SOCKET_SESSION,
+      G({ id: 9, op: 'unsocket_bag', item_id: 'bag_b', count: 1, purchased_slots_after: 24 }),
+    ];
+    expect(kindsOf(emptied, [])).toEqual(['treasury_mismatch']);
+    // A bag still socketed at the last row has nowhere to have gone.
+    expect(kindsOf(SOCKET_SESSION, [])).toEqual([
+      'treasury_mismatch',
+      'socket_ledger_state_mismatch',
+    ]);
+  });
+
+  it('accepts every position of the twelve-rung guild ladder and nothing past it', () => {
+    const rows = [30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102].map((after, i) =>
+      G({ id: 20 + i, op: 'buy_slots', copper_delta: -625, purchased_slots_after: after }),
+    );
+    const bad = auditBank({ ledgerRows: rows, characters: [] }).filter(
+      (f) => f.kind === 'bad_buy_position',
+    );
+    expect(bad.map((f) => f.detail)).toEqual([
+      expect.stringContaining('purchased_slots_after 102'),
+    ]);
+  });
+});
+
 describe('formatReport (guild rows)', () => {
   it('summarizes the guild container and names the guild in FINDING lines', () => {
     const rows = [G({ id: 1, character_id: 1, op: 'deposit', item_id: 'wolf_fang', count: 2 })];
@@ -3036,19 +3246,22 @@ describe('auditBank (bank socket store, Phase 07)', () => {
     expect(findings.map((f) => f.kind)).not.toContain('unknown_op');
   });
 
-  it('flags a socket op on any container but personal', () => {
+  it('flags a socket op on any container but personal or guild', () => {
     const findings = auditBank({
       ledgerRows: [
         V({ id: 1, op: 'socket_bag', item_id: 'bag_a', count: 1 }),
-        G({ id: 2, op: 'unlock_socket', copper_delta: -1000000, purchased_slots_after: 24 }),
+        G({ id: 2, op: 'unlock_socket', copper_delta: -937500, purchased_slots_after: 24 }),
+        L({ id: 3, op: 'unsocket_bag', item_id: 'bag_a', count: 1, container: 'mystery' }),
       ],
       characters: [],
       guildBanks: [],
     });
     const outside = findings.filter((f) => f.kind === 'socket_op_outside_personal');
+    // The guild row is a legal guild socket unlock now; only the vault and the
+    // unknown container are mis-labeled writers.
     expect(outside.map((f) => f.detail)).toEqual([
       expect.stringContaining("socket_bag row 1 has container 'vault'"),
-      expect.stringContaining("unlock_socket row 2 has container 'guild'"),
+      expect.stringContaining("unsocket_bag row 3 has container 'mystery'"),
     ]);
   });
 

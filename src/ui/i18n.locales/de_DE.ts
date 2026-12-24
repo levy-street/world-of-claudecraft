@@ -760,15 +760,11 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Offizierschat',
   'hudChrome.guildRanks.perm.promote': 'Befördern',
   'hudChrome.guildRanks.perm.remove': 'Entfernen',
-  'hudChrome.guildRanks.permHint.bank':
-    'Kupfer und Gegenstände in der Gildenbank einzahlen und abheben. Jedes Mitglied kann sie einsehen.',
   'hudChrome.guildRanks.permHint.events': 'Termine im Gildenkalender hinzufügen und entfernen.',
   'hudChrome.guildRanks.permHint.invite':
     'Spieler in die Gilde einladen und ihre Beitrittsgesuche beantworten.',
   'hudChrome.guildRanks.permHint.motd': 'Das Schwarze Brett der Gilde bearbeiten.',
   'hudChrome.guildRanks.permHint.officerChat': 'Den Offizierschat lesen und darin schreiben.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Mitglieder mit einem niedrigeren Rang befördern und degradieren, bis zu einem Rang unter dem eigenen.',
   'hudChrome.guildRanks.permHint.remove': 'Mitglieder mit einem niedrigeren Rang entfernen.',
   'hudChrome.guildRanks.permLabel': '{perm} für {rank}',
   'hudChrome.guildRanks.promoteTo': '{name} zu {rank} befördern',
@@ -5021,8 +5017,6 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Thornhollow-Felder und Arenen)',
   'hudChrome.auraEffect.carriedFlag':
     'Ihr tragt die gegnerische Flagge. Hebt diesen Effekt auf, um sie fallen zu lassen.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Nur Gildenoffiziere dürfen Änderungen an der Gildenbank vornehmen.',
   'hudChrome.bank.guildUnopenedNote': 'Die Gildenbank wurde noch nicht eröffnet.',
   'hudChrome.bank.logUnavailable':
     'Das Protokoll der Gildenbank kann derzeit nicht gelesen werden.',

@@ -127,8 +127,11 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Only the Guild Master may remove an officer.',
     'guild.onlyGmChangeRanks': 'Only the Guild Master may change ranks.',
     'guild.belowRankOnly': 'You can only do that to members below your own rank.',
+    'guild.bankRightsBeyond':
+      'You cannot move a member to a rank with guild bank rights you do not have.',
     'guild.titleNotAllowed': 'That rank title is not allowed.',
     'guild.ladderUpdated': 'The guild ranks have been updated.',
+    'guild.clientOutdated': 'Your game is out of date. Reload it before changing guild ranks.',
     'guild.rankNumbered': 'Rank {n}',
     'guild.useTransfer': 'Use a guild transfer to hand over leadership.',
     'guild.alreadyRank': '{name} is already {rank}.',
@@ -300,8 +303,11 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Only the Guild Master may remove an officer.',
     'guild.onlyGmChangeRanks': 'Only the Guild Master may change ranks.',
     'guild.belowRankOnly': 'You can only do that to members below your own rank.',
+    'guild.bankRightsBeyond':
+      'You cannot move a member to a rank with guild bank rights you do not have.',
     'guild.titleNotAllowed': 'That rank title is not allowed.',
     'guild.ladderUpdated': 'The guild ranks have been updated.',
+    'guild.clientOutdated': 'Your game is out of date. Reload it before changing guild ranks.',
     'guild.rankNumbered': 'Rank {n}',
     'guild.useTransfer': 'Use a guild transfer to hand over leadership.',
     'guild.alreadyRank': '{name} is already {rank}.',
@@ -466,8 +472,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Solo el Maestro de hermandad puede expulsar a un oficial.',
     'guild.onlyGmChangeRanks': 'Solo el Maestro de hermandad puede cambiar los rangos.',
     'guild.belowRankOnly': 'Solo puedes hacer eso con miembros de rango inferior al tuyo.',
+    'guild.bankRightsBeyond':
+      'No puedes mover a un miembro a un rango con derechos del banco de hermandad que tú no tienes.',
     'guild.titleNotAllowed': 'Ese título de rango no está permitido.',
     'guild.ladderUpdated': 'Se han actualizado los rangos de la hermandad.',
+    'guild.clientOutdated':
+      'Tu juego no está actualizado. Recárgalo antes de cambiar los rangos de la hermandad.',
     'guild.rankNumbered': 'Rango {n}',
     'guild.useTransfer': 'Usa una transferencia de hermandad para ceder el liderazgo.',
     'guild.alreadyRank': '{name} ya es {rank}.',
@@ -635,8 +645,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Solo el Maestro de hermandad puede expulsar a un oficial.',
     'guild.onlyGmChangeRanks': 'Solo el Maestro de hermandad puede cambiar los rangos.',
     'guild.belowRankOnly': 'Solo puedes hacer eso con miembros de rango inferior al tuyo.',
+    'guild.bankRightsBeyond':
+      'No puedes mover a un miembro a un rango con derechos del banco de hermandad que tú no tienes.',
     'guild.titleNotAllowed': 'Ese título de rango no está permitido.',
     'guild.ladderUpdated': 'Se han actualizado los rangos de la hermandad.',
+    'guild.clientOutdated':
+      'Tu juego no está actualizado. Recárgalo antes de cambiar los rangos de la hermandad.',
     'guild.rankNumbered': 'Rango {n}',
     'guild.useTransfer': 'Usa una transferencia de hermandad para ceder el liderazgo.',
     'guild.alreadyRank': '{name} ya es {rank}.',
@@ -805,8 +819,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Seul le maître de guilde peut renvoyer un officier.',
     'guild.onlyGmChangeRanks': 'Seul le maître de guilde peut modifier les rangs.',
     'guild.belowRankOnly': "Vous ne pouvez faire cela qu'aux membres de rang inférieur au vôtre.",
+    'guild.bankRightsBeyond':
+      "Vous ne pouvez pas placer un membre à un rang doté de droits de banque de guilde que vous n'avez pas.",
     'guild.titleNotAllowed': "Ce titre de rang n'est pas autorisé.",
     'guild.ladderUpdated': 'Les rangs de la guilde ont été mis à jour.',
+    'guild.clientOutdated':
+      "Votre jeu n'est pas à jour. Rechargez-le avant de modifier les rangs de la guilde.",
     'guild.rankNumbered': 'Rang {n}',
     'guild.useTransfer': 'Utilisez un transfert de guilde pour céder le commandement.',
     'guild.alreadyRank': '{name} est déjà {rank}.',
@@ -975,8 +993,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Seul le maître de guilde peut retirer un officier.',
     'guild.onlyGmChangeRanks': 'Seul le maître de guilde peut modifier les rangs.',
     'guild.belowRankOnly': "Vous ne pouvez faire cela qu'aux membres de rang inférieur au vôtre.",
+    'guild.bankRightsBeyond':
+      "Vous ne pouvez pas placer un membre à un rang doté de droits de banque de guilde que vous n'avez pas.",
     'guild.titleNotAllowed': "Ce titre de rang n'est pas autorisé.",
     'guild.ladderUpdated': 'Les rangs de la guilde ont été mis à jour.',
+    'guild.clientOutdated':
+      "Votre jeu n'est pas à jour. Rechargez-le avant de modifier les rangs de la guilde.",
     'guild.rankNumbered': 'Rang {n}',
     'guild.useTransfer': 'Utilisez un transfert de guilde pour céder le commandement.',
     'guild.alreadyRank': '{name} est déjà {rank}.',
@@ -1139,8 +1161,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Solo il Maestro di Gilda può rimuovere un ufficiale.',
     'guild.onlyGmChangeRanks': 'Solo il Maestro di Gilda può cambiare i gradi.',
     'guild.belowRankOnly': 'Puoi farlo solo con i membri di grado inferiore al tuo.',
+    'guild.bankRightsBeyond':
+      'Non puoi spostare un membro a un grado con diritti sulla banca di gilda che tu non hai.',
     'guild.titleNotAllowed': 'Quel titolo di grado non è consentito.',
     'guild.ladderUpdated': 'I gradi della gilda sono stati aggiornati.',
+    'guild.clientOutdated':
+      'Il gioco non è aggiornato. Ricaricalo prima di modificare i gradi della gilda.',
     'guild.rankNumbered': 'Grado {n}',
     'guild.useTransfer': 'Usa un trasferimento di gilda per cedere il comando.',
     'guild.alreadyRank': '{name} è già {rank}.',
@@ -1308,8 +1334,11 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Nur der Gildenmeister kann einen Offizier entfernen.',
     'guild.onlyGmChangeRanks': 'Nur der Gildenmeister kann Ränge ändern.',
     'guild.belowRankOnly': 'Ihr könnt das nur bei Mitgliedern unter Eurem eigenen Rang tun.',
+    'guild.bankRightsBeyond':
+      'Ihr könnt kein Mitglied auf einen Rang setzen, der Gildenbankrechte hat, die Euch fehlen.',
     'guild.titleNotAllowed': 'Dieser Rangtitel ist nicht erlaubt.',
     'guild.ladderUpdated': 'Die Gildenränge wurden aktualisiert.',
+    'guild.clientOutdated': 'Euer Spiel ist veraltet. Ladet es neu, bevor Ihr Gildenränge ändert.',
     'guild.rankNumbered': 'Rang {n}',
     'guild.useTransfer': 'Benutzt eine Gildenübertragung, um die Führung abzugeben.',
     'guild.alreadyRank': '{name} ist bereits {rank}.',
@@ -1465,8 +1494,10 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': '只有会长才能移除官员。',
     'guild.onlyGmChangeRanks': '只有会长才能更改职位。',
     'guild.belowRankOnly': '你只能对职位低于你的成员这样做。',
+    'guild.bankRightsBeyond': '你不能将成员调整到拥有你所没有的公会银行权限的职位。',
     'guild.titleNotAllowed': '该职位名称不被允许。',
     'guild.ladderUpdated': '公会职位已更新。',
+    'guild.clientOutdated': '你的游戏版本已过期。请重新加载后再更改公会职位。',
     'guild.rankNumbered': '职位 {n}',
     'guild.useTransfer': '请使用公会转让来移交会长职位。',
     'guild.alreadyRank': '{name}已经是{rank}。',
@@ -1619,8 +1650,10 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': '只有會長才能移除幹部。',
     'guild.onlyGmChangeRanks': '只有會長才能變更階級。',
     'guild.belowRankOnly': '你只能對階級低於你的成員這麼做。',
+    'guild.bankRightsBeyond': '你不能將成員調整到擁有你所沒有的公會銀行權限的階級。',
     'guild.titleNotAllowed': '該階級名稱不被允許。',
     'guild.ladderUpdated': '公會階級已更新。',
+    'guild.clientOutdated': '你的遊戲版本已過期。請重新載入後再更改公會階級。',
     'guild.rankNumbered': '階級 {n}',
     'guild.useTransfer': '請使用公會轉讓來移交領導權。',
     'guild.alreadyRank': '{name} 已經是{rank}。',
@@ -1777,8 +1810,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': '길드장만 장교를 추방할 수 있습니다.',
     'guild.onlyGmChangeRanks': '길드장만 등급을 변경할 수 있습니다.',
     'guild.belowRankOnly': '자신보다 낮은 등급의 길드원에게만 할 수 있습니다.',
+    'guild.bankRightsBeyond':
+      '자신에게 없는 길드 은행 권한을 가진 등급으로 길드원을 옮길 수 없습니다.',
     'guild.titleNotAllowed': '허용되지 않는 등급 이름입니다.',
     'guild.ladderUpdated': '길드 등급이 변경되었습니다.',
+    'guild.clientOutdated':
+      '게임 버전이 오래되었습니다. 길드 등급을 변경하기 전에 다시 불러오세요.',
     'guild.rankNumbered': '{n}등급',
     'guild.useTransfer': '길드 양도를 사용하여 길드장을 넘기십시오.',
     'guild.alreadyRank': '{name}님은 이미 {rank}입니다.',
@@ -1936,8 +1973,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'オフィサーを除名できるのはギルドマスターのみです。',
     'guild.onlyGmChangeRanks': 'ランクを変更できるのはギルドマスターのみです。',
     'guild.belowRankOnly': 'それができるのは自分より下のランクのメンバーだけです。',
+    'guild.bankRightsBeyond':
+      '自分が持っていないギルド銀行の権限を持つランクへメンバーを移すことはできません。',
     'guild.titleNotAllowed': 'そのランク名は使用できません。',
     'guild.ladderUpdated': 'ギルドのランクが更新されました。',
+    'guild.clientOutdated':
+      'ゲームのバージョンが古くなっています。ギルドのランクを変更する前に再読み込みしてください。',
     'guild.rankNumbered': 'ランク{n}',
     'guild.useTransfer': 'リーダーシップを引き継ぐにはギルド移譲を使用してください。',
     'guild.alreadyRank': '{name}はすでに{rank}です。',
@@ -2103,8 +2144,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Apenas o Mestre da Guilda pode remover um oficial.',
     'guild.onlyGmChangeRanks': 'Apenas o Mestre da Guilda pode alterar os cargos.',
     'guild.belowRankOnly': 'Você só pode fazer isso com membros de cargo inferior ao seu.',
+    'guild.bankRightsBeyond':
+      'Você não pode mover um membro para um cargo com direitos do banco da guilda que você não tem.',
     'guild.titleNotAllowed': 'Esse título de cargo não é permitido.',
     'guild.ladderUpdated': 'Os cargos da guilda foram atualizados.',
+    'guild.clientOutdated':
+      'Seu jogo está desatualizado. Recarregue-o antes de alterar os cargos da guilda.',
     'guild.rankNumbered': 'Cargo {n}',
     'guild.useTransfer': 'Use uma transferência de guilda para passar a liderança.',
     'guild.alreadyRank': '{name} já é {rank}.',
@@ -2266,8 +2311,12 @@ export const DICT: Record<string, Record<string, string>> = {
     'guild.onlyGmRemoveOfficer': 'Только глава гильдии может исключить офицера.',
     'guild.onlyGmChangeRanks': 'Только глава гильдии может изменять звания.',
     'guild.belowRankOnly': 'Это можно сделать только с участниками ниже вашего звания.',
+    'guild.bankRightsBeyond':
+      'Нельзя перевести участника на звание с правами банка гильдии, которых нет у вас.',
     'guild.titleNotAllowed': 'Такое название звания недопустимо.',
     'guild.ladderUpdated': 'Звания гильдии обновлены.',
+    'guild.clientOutdated':
+      'Ваша версия игры устарела. Перезагрузите игру, прежде чем менять звания гильдии.',
     'guild.rankNumbered': 'Звание {n}',
     'guild.useTransfer': 'Чтобы передать лидерство, воспользуйтесь передачей гильдии.',
     'guild.alreadyRank': '{name} уже {rank}.',

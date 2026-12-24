@@ -731,14 +731,10 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Officerchatt',
   'hudChrome.guildRanks.perm.promote': 'Befordra',
   'hudChrome.guildRanks.perm.remove': 'Ta bort',
-  'hudChrome.guildRanks.permHint.bank':
-    'Sätta in och ta ut koppar och föremål i gillbanken. Varje medlem kan se den.',
   'hudChrome.guildRanks.permHint.events': 'Lägg till och ta bort gillekalenderhändelser.',
   'hudChrome.guildRanks.permHint.invite': 'Bjud in spelare till gillen och besvara deras löften.',
   'hudChrome.guildRanks.permHint.motd': 'Redigera gillens anslagstavla.',
   'hudChrome.guildRanks.permHint.officerChat': 'Läs och tala i officerchatt.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Befordra och degradera medlemmar som innehar en lägre rang, upp till en rang under deras egen.',
   'hudChrome.guildRanks.permHint.remove': 'Ta bort medlemmar som innehar en lägre rang.',
   'hudChrome.guildRanks.permLabel': '{perm} för {rank}',
   'hudChrome.guildRanks.promoteTo': 'Befordra {name} till {rank}',
@@ -4882,7 +4878,6 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Törnhålefälten och arenor)',
   'hudChrome.auraEffect.carriedFlag':
     'Du bär på fiendens flagga. Avbryt den här förstärkningen för att tappa den.',
-  'hudChrome.bank.guildReadOnlyNote': 'Bara gillesofficerare kan göra ändringar i gillesbanken.',
   'hudChrome.bank.guildUnopenedNote': 'Gillesbanken har inte öppnats än.',
   'hudChrome.bank.logUnavailable': 'Gillesbankens logg kan inte läsas just nu.',
   'hudChrome.bg.azure': 'Azurblå',

@@ -152,7 +152,7 @@ const baseEnTable = {
     'The lantern gutters out and the planks fall away! Hit it with your own weapon: every blow lands in full.',
   'log.musterPikeDrillReturn': 'The drillmaster takes the pike back to the rack.',
   'error.bankBorrowedGear': 'You cannot store borrowed gear in the bank.',
-  // Guild Bank (src/sim/guild_bank.ts): the officer-plus shared treasury +
+  // Guild Bank (src/sim/guild_bank.ts): the rights-gated shared treasury +
   // item store. The error.* lines are the refusal toasts (too-far, quest-item,
   // and "Not enough money." reuse the existing rows above / the hud arm); the
   // log.* lines are the success notices. The four parameterized log.* rows are
@@ -165,7 +165,7 @@ const baseEnTable = {
   // The guild-bank refusal names its own feature instead, so this row is the
   // ONE that renders it.
   'error.guildBankNoGuild': 'You must be in a guild to use the guild bank.',
-  'error.guildBankRank': 'Only guild officers may use the guild bank.',
+  'error.guildBankRank': 'Your guild rank does not allow that in the guild bank.',
   'error.guildBankFull': 'The guild bank is full.',
   // The granularity no_fit refusal (guildBankDeposit, MoveResult.noFitCause
   // 'instanced_units'): free slots exist but the indivisible payload cannot
@@ -199,6 +199,19 @@ const baseEnTable = {
   'log.guildBankWithdrawGold': 'You withdraw {money} from the guild treasury.',
   'log.guildBankDepositItem': 'You deposit {item} into the guild bank.',
   'log.guildBankWithdrawItem': 'You withdraw {item} from the guild bank.',
+  // Guild bank bag sockets (src/sim/guild_bank_sockets.ts). The too-far,
+  // no-such-item, special-property, bags-full and pipe-policy refusals REUSE
+  // the rows above. The three placeholder lines are matched by RULES entries;
+  // the rest register in the EXACT matcher.
+  'error.guildBankSocketUnopened': 'Open the guild bank before unlocking a bag socket.',
+  'error.guildBankSocketMax': 'The guild bank has no more bag sockets to unlock.',
+  'error.guildBankSocketCannotAfford': 'Your guild cannot afford that bag socket.',
+  'error.guildBankSocketNoneOpen': 'The guild bank has no open bag socket.',
+  'error.guildBankSocketInUse': 'That guild bank bag socket is already in use.',
+  'log.guildBankSocketUnlocked':
+    'You unlock a guild bank bag socket for {money} from the guild treasury.',
+  'log.guildBankBagSocketed': 'You socket {item} into the guild bank.',
+  'log.guildBankBagUnsocketed': 'You take {item} out of the guild bank.',
   'error.specLevel': 'You may choose a specialization at level {level}.',
   'error.equipLevel': 'You must be level {level} to equip that.',
   'error.mountLevel': 'You must be level {level} to ride that mount.',
@@ -2589,8 +2602,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Tu Diezmademonio necesita un enemigo afectado por Endecha de Descomposición.',
     'error.guildBankNoGuild': 'Debes estar en una hermandad para usar el banco de la hermandad.',
-    'error.guildBankRank':
-      'Solo los oficiales de la hermandad pueden usar el banco de la hermandad.',
+    'error.guildBankRank': 'Tu rango de hermandad no permite eso en el banco de la hermandad.',
     'error.guildBankFull': 'El banco de la hermandad está lleno.',
     'error.guildBankStackIndivisible':
       'Ese montón no se puede dividir para caber en el espacio que queda en el banco de la hermandad.',
@@ -3938,8 +3950,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Tu Diezmademonio necesita un enemigo afectado por Endecha de Descomposición.',
     'error.guildBankNoGuild': 'Debes estar en una hermandad para usar el banco de la hermandad.',
-    'error.guildBankRank':
-      'Solo los oficiales de la hermandad pueden usar el banco de la hermandad.',
+    'error.guildBankRank': 'Tu rango de hermandad no permite eso en el banco de la hermandad.',
     'error.guildBankFull': 'El banco de la hermandad está lleno.',
     'error.guildBankStackIndivisible':
       'Ese montón no se puede dividir para caber en el espacio que queda en el banco de la hermandad.',
@@ -5299,7 +5310,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       "Votre Démon de dîme a besoin d'un ennemi affecté par Chant funèbre de pourriture.",
     'error.guildBankNoGuild': 'Vous devez être dans une guilde pour utiliser la banque de guilde.',
-    'error.guildBankRank': 'Seuls les officiers de la guilde peuvent utiliser la banque de guilde.',
+    'error.guildBankRank': 'Votre rang de guilde ne permet pas cela dans la banque de guilde.',
     'error.guildBankFull': 'La banque de guilde est pleine.',
     'error.guildBankStackIndivisible':
       "Cette pile ne peut pas être divisée pour tenir dans l'espace restant de la banque de guilde.",
@@ -6764,7 +6775,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       "Votre Démon de dîme a besoin d'un ennemi affecté par Chant funèbre de pourriture.",
     'error.guildBankNoGuild': 'Vous devez être dans une guilde pour utiliser la banque de guilde.',
-    'error.guildBankRank': 'Seuls les officiers de la guilde peuvent utiliser la banque de guilde.',
+    'error.guildBankRank': 'Votre rang de guilde ne permet pas cela dans la banque de guilde.',
     'error.guildBankFull': 'La banque de guilde est pleine.',
     'error.guildBankStackIndivisible':
       "Cette pile ne peut pas être divisée pour tenir dans l'espace restant de la banque de guilde.",
@@ -8462,7 +8473,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Il tuo Demone della Decima richiede un nemico affetto da Canto Funebre della Putrefazione.',
     'error.guildBankNoGuild': 'Devi essere in una gilda per usare la banca della gilda.',
-    'error.guildBankRank': 'Solo gli ufficiali della gilda possono usare la banca della gilda.',
+    'error.guildBankRank': 'Il tuo grado di gilda non lo consente nella banca della gilda.',
     'error.guildBankFull': 'La banca della gilda è piena.',
     'error.guildBankStackIndivisible':
       'Quella pila non può essere divisa per entrare nello spazio rimasto nella banca della gilda.',
@@ -9907,7 +9918,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Euer Zehntteufel benötigt einen Gegner mit Klagelied des Verfalls.',
     'error.guildBankNoGuild': 'Ihr müsst in einer Gilde sein, um die Gildenbank zu benutzen.',
-    'error.guildBankRank': 'Nur Gildenoffiziere dürfen die Gildenbank benutzen.',
+    'error.guildBankRank': 'Euer Gildenrang erlaubt das in der Gildenbank nicht.',
     'error.guildBankFull': 'Die Gildenbank ist voll.',
     'error.guildBankStackIndivisible':
       'Dieser Stapel kann nicht geteilt werden, um in den restlichen Platz der Gildenbank zu passen.',
@@ -11359,7 +11370,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '甲壳之肤阻止攻击。',
     'error.tithefiendNeedsDirge': '你的什一魔需要一个受腐朽挽歌影响的敌人。',
     'error.guildBankNoGuild': '你必须加入公会才能使用公会银行。',
-    'error.guildBankRank': '只有公会官员才能使用公会银行。',
+    'error.guildBankRank': '你的公会阶级不允许在公会银行中这样做。',
     'error.guildBankFull': '公会银行已满。',
     'error.guildBankStackIndivisible': '该物品堆无法拆分，放不进公会银行的剩余空间。',
     'error.guildBankSoulbound': '你无法将灵魂绑定的物品存入公会银行。',
@@ -12644,7 +12655,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '甲殼之膚阻止攻擊。',
     'error.tithefiendNeedsDirge': '你的什一魔需要一個受腐朽輓歌影響的敵人。',
     'error.guildBankNoGuild': '你必須加入公會才能使用公會銀行。',
-    'error.guildBankRank': '只有公會幹部才能使用公會銀行。',
+    'error.guildBankRank': '你的公會階級不允許在公會銀行中這樣做。',
     'error.guildBankFull': '公會銀行已滿。',
     'error.guildBankStackIndivisible': '該物品堆無法拆分，放不進公會銀行的剩餘空間。',
     'error.guildBankSoulbound': '你無法將靈魂綁定物品存入公會銀行。',
@@ -13930,7 +13941,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '갑각 피부 상태에서는 공격할 수 없습니다.',
     'error.tithefiendNeedsDirge': '십일조 악마에게는 부패의 만가에 걸린 적이 필요합니다.',
     'error.guildBankNoGuild': '길드 은행을 사용하려면 길드에 소속되어 있어야 합니다.',
-    'error.guildBankRank': '길드 임원만 길드 은행을 사용할 수 있습니다.',
+    'error.guildBankRank': '현재 길드 등급으로는 길드 은행에서 그렇게 할 수 없습니다.',
     'error.guildBankFull': '길드 은행이 가득 찼습니다.',
     'error.guildBankStackIndivisible':
       '해당 묶음은 나눌 수 없어 길드 은행에 남은 공간에 넣을 수 없습니다.',
@@ -15255,7 +15266,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '甲殻の皮膚により攻撃できません。',
     'error.tithefiendNeedsDirge': 'タイスフィーンドには腐朽の葬送歌を受けた敵が必要です。',
     'error.guildBankNoGuild': 'ギルド銀行を利用するにはギルドに加入している必要があります。',
-    'error.guildBankRank': 'ギルド銀行を利用できるのはギルド幹部のみです。',
+    'error.guildBankRank': 'あなたのギルドランクではギルド銀行でその操作はできません。',
     'error.guildBankFull': 'ギルド銀行がいっぱいです。',
     'error.guildBankStackIndivisible':
       'そのスタックは分割できないため、ギルド銀行の残りのスペースに収まりません。',
@@ -16581,7 +16592,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Seu Demônio do Dízimo precisa de um inimigo afetado por Réquiem da Ruína.',
     'error.guildBankNoGuild': 'Você precisa estar em uma guilda para usar o banco da guilda.',
-    'error.guildBankRank': 'Somente oficiais da guilda podem usar o banco da guilda.',
+    'error.guildBankRank': 'Seu cargo na guilda não permite isso no banco da guilda.',
     'error.guildBankFull': 'O banco da guilda está cheio.',
     'error.guildBankStackIndivisible':
       'Essa pilha não pode ser dividida para caber no espaço restante do banco da guilda.',
@@ -18020,7 +18031,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Вашему демону десятины нужен противник под действием Панихиды распада.',
     'error.guildBankNoGuild': 'Чтобы пользоваться банком гильдии, нужно состоять в гильдии.',
-    'error.guildBankRank': 'Пользоваться банком гильдии могут только офицеры гильдии.',
+    'error.guildBankRank': 'Ваш ранг в гильдии не позволяет этого в банке гильдии.',
     'error.guildBankFull': 'Банк гильдии полон.',
     'error.guildBankStackIndivisible':
       'Эту стопку нельзя разделить, чтобы она поместилась в оставшееся место банка гильдии.',
@@ -19348,7 +19359,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Stavíš {item}.',
     'log.placeStationThe': 'Stavíš {item}.',
     'error.guildBankNoGuild': 'Pro použití cechovní banky musíš být v cechu.',
-    'error.guildBankRank': 'Cechovní banku smí používat pouze důstojníci.',
+    'error.guildBankRank': 'Tvoje cechovní hodnost to v cechovní bance nedovoluje.',
     'error.guildBankFull': 'Cechovní banka je plná.',
     'error.guildBankQuestItem': 'Úkolové předměty nelze ukládat do cechovní banky.',
     'error.guildBankSoulbound': 'Předměty vázané na duši nelze ukládat do cechovní banky.',
@@ -20128,7 +20139,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Je zet {item} op.',
     'log.placeStationThe': 'Je zet {item} op.',
     'error.guildBankNoGuild': 'Je moet in een gilde zitten om de gildebank te gebruiken.',
-    'error.guildBankRank': 'Alleen gildeofficieren mogen de gildebank gebruiken.',
+    'error.guildBankRank': 'Je gilderang staat dat niet toe in de gildebank.',
     'error.guildBankFull': 'De gildebank is vol.',
     'error.guildBankQuestItem': 'Je kunt geen questvoorwerpen in de gildebank opslaan.',
     'error.guildBankSoulbound': 'Je kunt geen zielsgebonden voorwerpen in de gildebank opslaan.',
@@ -20903,7 +20914,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Rozstawiasz {item}.',
     'log.placeStationThe': 'Rozstawiasz {item}.',
     'error.guildBankNoGuild': 'Musisz należeć do gildii, aby korzystać z banku gildii.',
-    'error.guildBankRank': 'Tylko oficerowie gildii mogą korzystać z banku gildii.',
+    'error.guildBankRank': 'Twoja ranga w gildii nie pozwala na to w banku gildii.',
     'error.guildBankFull': 'Bank gildii jest pełny.',
     'error.guildBankQuestItem': 'Nie możesz przechowywać przedmiotów zadań w banku gildii.',
     'error.guildBankSoulbound':
@@ -21678,7 +21689,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Kamu memasang {item}.',
     'log.placeStationThe': 'Kamu memasang {item}.',
     'error.guildBankNoGuild': 'Kamu harus berada dalam sebuah guild untuk menggunakan bank guild.',
-    'error.guildBankRank': 'Hanya perwira guild yang boleh menggunakan bank guild.',
+    'error.guildBankRank': 'Pangkat guild-mu tidak mengizinkan itu di bank guild.',
     'error.guildBankFull': 'Bank guild penuh.',
     'error.guildBankQuestItem': 'Kamu tidak bisa menyimpan barang misi di bank guild.',
     'error.guildBankSoulbound': 'Kamu tidak bisa menyimpan barang terikat jiwa di bank guild.',
@@ -22452,7 +22463,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': '{item} kuruyorsun.',
     'log.placeStationThe': '{item} kuruyorsun.',
     'error.guildBankNoGuild': 'Lonca bankasını kullanmak için bir loncada olmalısın.',
-    'error.guildBankRank': 'Lonca bankasını yalnızca subaylar kullanabilir.',
+    'error.guildBankRank': 'Lonca rütben lonca bankasında buna izin vermiyor.',
     'error.guildBankFull': 'Lonca bankası dolu.',
     'error.guildBankQuestItem': 'Görev eşyalarını lonca bankasında saklayamazsın.',
     'error.guildBankSoulbound': 'Ruha bağlı eşyaları lonca bankasında saklayamazsın.',
@@ -23220,7 +23231,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Du sätter upp {item}.',
     'log.placeStationThe': 'Du sätter upp {item}.',
     'error.guildBankNoGuild': 'Du måste vara med i ett gille för att använda gillesbanken.',
-    'error.guildBankRank': 'Endast gillesofficerare får använda gillesbanken.',
+    'error.guildBankRank': 'Din gillesrang tillåter inte det i gillesbanken.',
     'error.guildBankFull': 'Gillesbanken är full.',
     'error.guildBankQuestItem': 'Du kan inte förvara uppdragsföremål i gillesbanken.',
     'error.guildBankSoulbound': 'Du kan inte förvara själsbundna föremål i gillesbanken.',
@@ -23993,7 +24004,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Bạn dựng {item}.',
     'log.placeStationThe': 'Bạn dựng {item}.',
     'error.guildBankNoGuild': 'Bạn phải ở trong một bang hội để sử dụng ngân hàng bang hội.',
-    'error.guildBankRank': 'Chỉ sĩ quan bang hội mới có thể sử dụng ngân hàng bang hội.',
+    'error.guildBankRank': 'Cấp bậc bang hội của bạn không cho phép làm vậy trong ngân hàng bang hội.',
     'error.guildBankFull': 'Ngân hàng bang hội đã đầy.',
     'error.guildBankQuestItem': 'Bạn không thể cất vật phẩm nhiệm vụ trong ngân hàng bang hội.',
     'error.guildBankSoulbound':
@@ -24765,7 +24776,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Du stiller {item} op.',
     'log.placeStationThe': 'Du stiller {item} op.',
     'error.guildBankNoGuild': 'Du skal være i et laug for at bruge laugsbanken.',
-    'error.guildBankRank': 'Kun laugsofficerer må bruge laugsbanken.',
+    'error.guildBankRank': 'Din laugsrang tillader ikke det i laugsbanken.',
     'error.guildBankFull': 'Laugsbanken er fuld.',
     'error.guildBankQuestItem': 'Du kan ikke opbevare opgavegenstande i laugsbanken.',
     'error.guildBankSoulbound': 'Du kan ikke opbevare sjælebundne genstande i laugsbanken.',
@@ -31124,6 +31135,21 @@ const RULES: Rule[] = [
   {
     re: /^You withdraw (.+) from the guild bank\.$/,
     build: (m) => tSim('log.guildBankWithdrawItem', { item: locItem(m[1]) }),
+  },
+  // Guild bank bag sockets (src/sim/guild_bank_sockets.ts): the unlock notice
+  // splices the sim-formatted price verbatim like the treasury rows above;
+  // the bag names re-localize through the entity dictionary.
+  {
+    re: /^You unlock a guild bank bag socket for (.+) from the guild treasury\.$/,
+    build: (m) => tSim('log.guildBankSocketUnlocked', { money: m[1] }),
+  },
+  {
+    re: /^You socket (.+) into the guild bank\.$/,
+    build: (m) => tSim('log.guildBankBagSocketed', { item: locItem(m[1]) }),
+  },
+  {
+    re: /^You take (.+) out of the guild bank\.$/,
+    build: (m) => tSim('log.guildBankBagUnsocketed', { item: locItem(m[1]) }),
   },
   // World PvP (/pvp flag): the parametrized notices and kill/defeat lines
   // (src/sim/pvp/world_pvp.ts). Player names splice through verbatim; the

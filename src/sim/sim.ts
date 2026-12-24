@@ -1428,7 +1428,7 @@ export interface PlayerMeta
   // bank.bonusSlots. Excluded from the parity meta sample (tests/parity/trace.ts).
   bankBonusSources: BankBonusSource[];
   // Server-stamped guild membership (guild id + rank), the authorization input
-  // the Guild Bank's officer-plus gate reads; written only through
+  // the Guild Bank's rights gate reads; written only through
   // setPlayerGuildMembership (guild_bank.ts). Session-only exactly like
   // bankBonusSources: guilds live in the server social DB, so this is never
   // serialized into CharacterState (the server re-stamps at join and on every
@@ -1870,19 +1870,6 @@ export interface PendingMobRespawn {
 // the shape, so a counter added without a matching zero cannot ship. Re-exported
 // here so headless/env_server.ts's import stays byte-identical.
 export type { RewardCounters };
-
-// The offline guild bank log answer: a FROZEN empty ready view. Offline play
-// never has a guild (guilds live in the server social DB) and there is no
-// bank_ledger to read, so the log is empty rather than loading or refused. One
-// shared frozen instance so the inert facet arm can never be mutated by a
-// caller into a per-Sim divergence.
-const OFFLINE_GUILD_BANK_LOG: import('../world_api').GuildBankLogView = Object.freeze({
-  state: 'ready' as const,
-  kind: 'all' as const,
-  entries: Object.freeze([]) as readonly import('../world_api').GuildBankLogEntry[],
-  more: false,
-  olderPending: false,
-});
 
 // isPetClass relocated to types.ts (P1b; imported in the './types' block above). The
 // cast-toggle predicates (isFormToggle/isToggleBuff/isStealthToggle/preservesStealth/
@@ -9241,6 +9228,9 @@ export class Sim {
   guildBankDeposit(_slotIndex: number, _count?: number): void {}
   guildBankWithdraw(_slotIndex: number, _count?: number): void {}
   guildBankBuySlots(): void {}
+  guildBankUnlockSocket(): void {}
+  guildBankSocketBag(_itemId: string, _socket?: number, _target?: { slotIndex: number }): void {}
+  guildBankUnsocketBag(_socket: number): void {}
   /** Offline has no guild and no bank_ledger, so the log is EMPTY and READY,
    *  never 'loading' (nothing is ever in flight) and never 'refused' (nothing
    *  declined it). The Guild pane never renders offline anyway, so this is the
@@ -9248,7 +9238,7 @@ export class Sim {
   guildBankLog(
     _kind?: import('../world_api').GuildBankLogKind,
   ): import('../world_api').GuildBankLogView {
-    return OFFLINE_GUILD_BANK_LOG;
+    return guildBankMod.OFFLINE_GUILD_BANK_LOG;
   }
   guildBankLogOlder(): void {}
   // The Who roster is a realm read, so offline it is null and the request inert.
@@ -9939,7 +9929,7 @@ export class Sim {
     guildBankMod.loadGuildBank(this.ctx, guildId, raw);
   }
 
-  serializeGuildBank(guildId: number): GuildBankState | null {
+  serializeGuildBank(guildId: number): guildBankMod.SavedGuildBankState | null {
     return guildBankMod.serializeGuildBank(this.ctx, guildId);
   }
 

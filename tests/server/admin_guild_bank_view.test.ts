@@ -60,6 +60,7 @@ describe('adminGuildBankView (the operator projection)', () => {
       purchasedSlots: 30,
       usedSlots: 3,
       dormantSlots: 2,
+      socketBags: [null, null, null, null],
       slots: [
         { index: 0, itemId: PLAIN, count: 3, dormant: false },
         { index: 1, itemId: SOULBOUND, count: 1, dormant: true },
@@ -136,6 +137,13 @@ describe('adminGuildBankView (the operator projection)', () => {
       purchasedSlots: 0,
       nextExpansionPrice: 90_000,
       canEdit: true,
+      generalCapacity: 0,
+      materialsCapacity: 0,
+      generalUsed: 0,
+      materialsUsed: 0,
+      socketsUnlocked: 0,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: 937_500,
     } satisfies GuildBankInfo);
     expect(empty).toEqual({
       treasury: 0,
@@ -143,8 +151,22 @@ describe('adminGuildBankView (the operator projection)', () => {
       purchasedSlots: 0,
       usedSlots: 0,
       dormantSlots: 0,
+      socketBags: [null, null, null, null],
       slots: [],
     });
+  });
+
+  it('shows the socketed bags so an operator sees what the sockets hold', () => {
+    const sim = simWithBook([{ itemId: PLAIN, count: 1 }]);
+    const live = sim.guildBanks.get(GUILD_ID);
+    if (!live) throw new Error('expected a loaded book');
+    live.unlockedSockets = 2;
+    live.socketBags[1] = 'silkspun_satchel';
+    const view = viewOf(sim);
+    expect(view.socketBags).toEqual([null, 'silkspun_satchel', null, null]);
+    // A copy, never the live array: editing the view cannot reach the book.
+    view.socketBags[0] = 'silkspun_satchel';
+    expect(live.socketBags[0]).toBeNull();
   });
 
   it('keeps the index it hands out equal to the live book index (the purge argument)', () => {

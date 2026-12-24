@@ -4954,6 +4954,26 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.invite': '邀請',
   'hudChrome.guildRanks.perm.remove': '移除',
   'hudChrome.guildRanks.perm.promote': '晉升',
+  'hudChrome.guildRanks.perm.bankDepositGold': '存入金幣',
+  'hudChrome.guildRanks.perm.bankWithdrawGold': '取出金幣',
+  'hudChrome.guildRanks.perm.bankDepositItems': '存入物品',
+  'hudChrome.guildRanks.perm.bankWithdrawItems': '取出物品',
+  'hudChrome.guildRanks.perm.bankDepositMaterials': '存入材料',
+  'hudChrome.guildRanks.perm.bankWithdrawMaterials': '取出材料',
+  'hudChrome.guildRanks.permHint.bankDepositGold': '向公會金庫存入錢幣。',
+  'hudChrome.guildRanks.permHint.bankWithdrawGold':
+    '從公會金庫取出錢幣，並用於購買銀行格子和背包插槽。',
+  'hudChrome.guildRanks.permHint.bankDepositItems': '向公會銀行存入物品，材料除外。',
+  'hudChrome.guildRanks.permHint.bankWithdrawItems': '從公會銀行取出物品，材料除外。',
+  'hudChrome.guildRanks.permHint.bankDepositMaterials': '向公會銀行存入製作材料。',
+  'hudChrome.guildRanks.permHint.bankWithdrawMaterials': '從公會銀行取出製作材料。',
+  'hudChrome.guildRanks.bankNote':
+    '公會銀行：物品指製作材料以外的一切；取出金幣的權限也包括購買銀行格子和背包插槽。',
+  'hudChrome.guildRanks.bankGold': '金幣',
+  'hudChrome.guildRanks.bankItems': '物品',
+  'hudChrome.guildRanks.bankMaterials': '材料',
+  'hudChrome.guildRanks.bankDeposit': '存入',
+  'hudChrome.guildRanks.bankWithdraw': '取出',
   'hudChrome.guildRanks.perm.bank': '公會銀行',
   'hudChrome.guildRanks.perm.officerChat': '幹部聊天',
   'hudChrome.guildRanks.perm.motd': '公告欄',
@@ -4961,8 +4981,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': '邀請玩家加入公會並處理他們的申請。',
   'hudChrome.guildRanks.permHint.remove': '移除低於自己階級的成員。',
   'hudChrome.guildRanks.permHint.promote':
-    '晉升和降級低於自己階級的成員，最高只能升到比自己低一級。',
-  'hudChrome.guildRanks.permHint.bank': '在公會銀行存入和取出銅幣與物品。所有成員都可以查看。',
+    '晉升和降級低於自己階級的成員，最高只能升到比自己低一級。不能透過調整給予自己沒有的公會銀行權限。',
   'hudChrome.guildRanks.permHint.officerChat': '閱讀並使用幹部聊天。',
   'hudChrome.guildRanks.permHint.motd': '編輯公會公告欄。',
   'hudChrome.guildRanks.permHint.events': '新增和移除公會行事曆事件。',
@@ -14948,7 +14967,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildOpenAccept': '開啟',
   'hudChrome.bank.guildOpenNote': '由你自己支付，而非公會金庫',
   'hudChrome.bank.guildPurseShort': '金錢不足',
-  'hudChrome.bank.guildReadOnlyNote': '只有公會幹部才能更改公會銀行。',
+  'hudChrome.bank.guildViewOnlyNote': '你的公會階級可以查看公會銀行，但不能更改。',
+  'hudChrome.bank.guildLimitedNote': '你的公會階級只能在公會銀行中進行部分操作。',
+  'hudChrome.bank.guildNoWithdrawHint': '你的公會階級不能取出此物品。',
+  'hudChrome.bank.guildNoDepositHint': '你的公會階級不能存入此物品。',
+  'hudChrome.bank.guildNoDepositItems': '你的公會階級不能存入物品。',
+  'hudChrome.bank.guildNoDepositGold': '你的公會階級不能存入金幣。',
+  'hudChrome.bank.guildNoWithdrawGold': '你的公會階級不能取出金幣。',
   'hudChrome.bank.guildUnopenedNote': '公會銀行尚未開通。',
   'hudChrome.bank.guildDormantNote': '鎖定的物品無法取出，並會阻止解散公會。',
   'hudChrome.bank.guildDormantHint': '該物品已鎖定在公會銀行中，無法取出。',
@@ -14994,6 +15019,14 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.logActionOpenBank': '開設了銀行',
   'hudChrome.bank.logActionCharterFee': '支付了創建費',
   'hudChrome.bank.logActionAdminPurge': '移除',
+  'hudChrome.bank.guildSocketRowAria': '公會銀行背包插槽',
+  'hudChrome.bank.guildSocketEmptyHint': '點擊背包中的一個包，將其存入公會銀行',
+  'hudChrome.bank.guildSocketUnlockAria': '花費{price}解鎖一個公會銀行背包插槽',
+  'hudChrome.bank.guildSocketUnlockConfirm': '從公會金庫花費{price}解鎖一個公會銀行背包插槽？',
+  'hudChrome.bank.guildSocketHint': '點擊將此包放入公會銀行插槽',
+  'hudChrome.bank.logActionUnlockSocket': '解鎖了背包插槽',
+  'hudChrome.bank.logActionSocketBag': '放入了背包',
+  'hudChrome.bank.logActionUnsocketBag': '取出了背包',
   'hudChrome.bank.logActorAdmin': '管理員',
   'hudChrome.bank.logDetailItem': '{item} x{count}',
   'hudChrome.bank.logSearchPlaceholder': '搜尋此歷史',
@@ -18767,7 +18800,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.formatsNote':
     '地城與團隊副本是三種副本形式之一。秘探是供一到兩人進行的短程探索，而裂隙則是在世界各處撕裂而開的裂口，會把一支隊伍送進一座每次都重新生成的地城。',
   'guide.economy.guildBankNote':
-    '在你的個人金庫之外，你的公會還有一座自己的倉庫，由同一位司庫開啟，並從同一個視窗的分頁進入：一份共享的錢幣庫，以及一批集中存放的貨物。每位成員都能查看，而能把東西存進取出的則是幹部。詳情請見社群頁面。',
+    '在你的個人金庫之外，你的公會還有一座自己的倉庫，由同一位司庫開啟，並從同一個視窗的分頁進入：一份共享的錢幣庫，以及一批集中存放的貨物。每位成員都能查看，而誰能存入取出則由公會階級決定。詳情請見社群頁面。',
   'guide.economy.honorBody':
     '與其他玩家作戰會帶來第三種貨幣：榮譽。贏得一場排位競技場對決會給予榮譽，而在荊谷原野打完的一場比賽無論勝負都會給予榮譽，因此在原野上一場苦戰落敗，絕不算白打。榮譽會累積在你的角色資訊面板上，永遠不會與你的錢幣混在一起。你可以在榮譽軍需官處花用它，東溪的怒焰與高望的戰帥德拉文·科爾共用同一批存貨：那些只有榮譽買得到的戰爭護甲家族、飾品與武器。這些購買一律不可退，而裝備會在你買下的那一刻與你綁定，所以在確認之前請先把它看清楚。競技場頁面說明榮譽如何賺取。',
   'guide.editorPage.buildBody':
@@ -19293,11 +19326,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '你不必在「尋找隊伍」頻道裡大喊也能湊滿一趟旅程。打開地城搜尋器，選擇你想跑的內容與你願意擔任的定位，然後獨自或帶著現有的隊伍加入排隊。搜尋器會一直等到定位湊齊，再同時把隊伍提供給所有人：一個彈出視窗請你們每個人確認，等最後一人點下同意，隊伍便當場成形。拒絕一次邀請，或讓它逾時，會讓你進入一段短暫的冷卻，之後排隊才會再提供下一次，好讓隊伍持續往前推進。',
   'guide.social.finderHeading': '尋找隊伍',
   'guide.social.finderMore': '看看每座地城裡有什麼',
+  'guide.social.guildBankRanksBody':
+    '每個公會起初都是如此。在公會視窗的階級分頁中，會長可以逐個階級決定誰能存入、誰能取出，金幣、物品和製作材料分別設定。擴充銀行會花費公會金幣，因此需要取出金幣的權限。',
   'guide.social.guildBankBody':
     '公會也保有屬於自己的一座金庫。走到任一主據點城鎮的銀行員面前，開啟你的銀行，再切換到「公會」分頁：那裡有一筆錢幣構成的公會金庫，以及一批公會共同持有的物品。每位成員都能打開它、看看裡頭有什麼，而面板也明白寫著誰能做得更多。只有會長與幹部能夠動手，存入錢幣與貨物、再把它們發放出去，而且每一筆存入與取出都會寫進一份公會讀得到的日誌，因此沒有任何東西能在無紀錄的情況下移動。',
   'guide.social.guildBankHeading': '公會銀行',
   'guide.social.guildBankRulesBody':
-    '物品倉庫一開始是關閉的。由一位幹部自掏腰包開通，之後公會可以從公會金庫出錢把它擴大。任務物品、任何已綁定的東西，以及世界市場不收的裝備，都進不了它，這和郵件與世界市場的規矩相同，因此公會銀行是給那些仍能易手的貨物用的。',
+    '物品倉庫一開始是關閉的。由開通它的成員自掏腰包，之後公會可以從公會金庫出錢把它擴大。任務物品、任何已綁定的東西，以及世界市場不收的裝備，都進不了它，這和郵件與世界市場的規矩相同，因此公會銀行是給那些仍能易手的貨物用的。',
   'guide.social.guildBoardBody':
     '公會也有排名。排行榜視窗在玩家榜旁邊另設一份公會榜，依成員共同掙得的成績為各公會排名，好讓活躍的公會看見自己站在哪裡。',
   'guide.social.jailBody':

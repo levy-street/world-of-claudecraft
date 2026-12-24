@@ -16,6 +16,7 @@ import {
   validateGuildName,
 } from '../server/social';
 import type { ChatSenderFlair } from '../src/sim/account_flair';
+import { GUILD_BANK_RIGHTS, type GuildBankRight } from '../src/sim/guild_bank_rights';
 import {
   defaultGuildRankLadder,
   type GuildRankDef,
@@ -302,8 +303,11 @@ class FakeDb implements SocialDb {
     this.members.set(c, { guildId, rank });
     return 'ok';
   }
-  async removeGuildMember(c: number): Promise<void> {
-    this.members.delete(c);
+  async removeGuildMember(c: number, guildId: number): Promise<boolean> {
+    // Mirrors the real predicate: a member who has since joined another guild
+    // is not this guild's to remove.
+    if (this.members.get(c)?.guildId !== guildId) return false;
+    return this.members.delete(c);
   }
   async setGuildRank(c: number, guildId: number, rank: string): Promise<boolean> {
     // Mirrors the real predicate: character AND guild must both match, and the
@@ -539,11 +543,21 @@ class FakeTransport implements SocialTransport {
   // online or not: the real transport no-ops offline ids itself.
   membershipStamps: {
     id: number;
-    membership: { guildId: number; guildName: string; rank: GuildRank } | null;
+    membership: {
+      guildId: number;
+      guildName: string;
+      rank: GuildRank;
+      bankRights?: GuildBankRight[];
+    } | null;
   }[] = [];
   onGuildMembershipChanged(
     id: number,
-    membership: { guildId: number; guildName: string; rank: GuildRank } | null,
+    membership: {
+      guildId: number;
+      guildName: string;
+      rank: GuildRank;
+      bankRights?: GuildBankRight[];
+    } | null,
   ): void {
     this.membershipStamps.push({ id, membership });
   }
@@ -1163,7 +1177,12 @@ describe('guilds', () => {
     expect(calls).toEqual([['Atomic Banner', 1]]);
     expect(screened.tx.membershipStamps).toContainEqual({
       id: 1,
-      membership: { guildId: 41, guildName: 'Atomic Banner', rank: 'leader' },
+      membership: {
+        guildId: 41,
+        guildName: 'Atomic Banner',
+        rank: 'leader',
+        bankRights: [...GUILD_BANK_RIGHTS],
+      },
     });
     expect(screened.tx.created).toContainEqual({ id: 1, guildId: 41 });
     expect(screened.tx.founded).toEqual([1]);
@@ -1834,7 +1853,9 @@ describe('guild membership stamps (onGuildMembershipChanged)', () => {
 
   it('create stamps the founder as leader, exactly once', async () => {
     await h.svc.guildCreate(h.actor(1), 'Iron Vanguard');
-    expect(h.tx.membershipStamps).toEqual([{ id: 1, membership: { ...G, rank: 'leader' } }]);
+    expect(h.tx.membershipStamps).toEqual([
+      { id: 1, membership: { ...G, rank: 'leader', bankRights: [...GUILD_BANK_RIGHTS] } },
+    ]);
   });
 
   it('a refused create (name taken / already in a guild) stamps nothing', async () => {
@@ -1850,7 +1871,9 @@ describe('guild membership stamps (onGuildMembershipChanged)', () => {
     await h.svc.guildCreate(h.actor(1), 'Iron Vanguard');
     h.tx.membershipStamps = [];
     await joinBet();
-    expect(h.tx.membershipStamps).toEqual([{ id: 2, membership: { ...G, rank: 'member' } }]);
+    expect(h.tx.membershipStamps).toEqual([
+      { id: 2, membership: { ...G, rank: 'member', bankRights: [] } },
+    ]);
     h.tx.membershipStamps = [];
     await h.svc.guildAccept(h.actor(3)); // no invite at all
     expect(h.tx.membershipStamps).toEqual([]);
@@ -1861,10 +1884,14 @@ describe('guild membership stamps (onGuildMembershipChanged)', () => {
     await joinBet();
     h.tx.membershipStamps = [];
     await h.svc.guildPromote(h.actor(1), 'Bet');
-    expect(h.tx.membershipStamps).toEqual([{ id: 2, membership: { ...G, rank: 'officer' } }]);
+    expect(h.tx.membershipStamps).toEqual([
+      { id: 2, membership: { ...G, rank: 'officer', bankRights: [...GUILD_BANK_RIGHTS] } },
+    ]);
     h.tx.membershipStamps = [];
     await h.svc.guildDemote(h.actor(1), 'Bet');
-    expect(h.tx.membershipStamps).toEqual([{ id: 2, membership: { ...G, rank: 'member' } }]);
+    expect(h.tx.membershipStamps).toEqual([
+      { id: 2, membership: { ...G, rank: 'member', bankRights: [] } },
+    ]);
     h.tx.membershipStamps = [];
     await h.svc.guildDemote(h.actor(2), 'Aleph'); // not the leader: refused
     await h.svc.guildPromote(h.actor(1), 'Gimel'); // not in the guild: refused
@@ -1874,7 +1901,7 @@ describe('guild membership stamps (onGuildMembershipChanged)', () => {
 
   it('a promote whose UPDATE matched no row (target left mid-flight) stamps NOTHING', async () => {
     // The privilege-escalation race the predicated setGuildRank closes: the
-    // leader promotes Bet, but Bet's guildLeave commits between the rank step's
+    // leader promotes Bet, but Bet's removal commits between the rank step's
     // membership read and its UPDATE. The write matches zero rows, so the
     // service must refuse and never stamp the officer rank the DB refused
     // (the guild bank's officer gate honors the stamp, and a removed
@@ -1883,13 +1910,13 @@ describe('guild membership stamps (onGuildMembershipChanged)', () => {
     await joinBet();
     const realSetGuildRank = h.db.setGuildRank.bind(h.db);
     h.db.setGuildRank = async (c, guildId, rank) => {
-      await h.svc.guildLeave(h.actor(2)); // the leave commits just before the UPDATE
+      // Outside this process's per-guild queue (another realm process).
+      await h.db.removeGuildMember(2, 1);
       return realSetGuildRank(c, guildId, rank);
     };
     h.tx.membershipStamps = [];
     await h.svc.guildPromote(h.actor(1), 'Bet');
-    // Only the leave's own null stamp: no officer stamp may follow it.
-    expect(h.tx.membershipStamps).toEqual([{ id: 2, membership: null }]);
+    expect(h.tx.membershipStamps).toEqual([]);
     expect(await h.db.guildMembership(2)).toBeNull();
   });
 
@@ -1901,23 +1928,283 @@ describe('guild membership stamps (onGuildMembershipChanged)', () => {
     await joinBet();
     const realSetGuildRank = h.db.setGuildRank.bind(h.db);
     h.db.setGuildRank = async (c, guildId, rank) => {
-      await h.svc.guildLeave(h.actor(2));
+      await h.db.removeGuildMember(2, 1);
       await h.svc.guildCreate(h.actor(2), 'Second Banner');
       return realSetGuildRank(c, guildId, rank);
     };
     h.tx.membershipStamps = [];
     await h.svc.guildPromote(h.actor(1), 'Bet');
-    // The leave's null stamp and the create's leader stamp for guild B, and
-    // nothing else: no officer-in-A stamp, and B's row keeps its leader rank.
+    // The create's leader stamp for guild B, and nothing else: no officer-in-A stamp, and B's row keeps its leader rank.
     expect(h.tx.membershipStamps).toEqual([
-      { id: 2, membership: null },
-      { id: 2, membership: { guildId: 2, guildName: 'Second Banner', rank: 'leader' } },
+      {
+        id: 2,
+        membership: {
+          guildId: 2,
+          guildName: 'Second Banner',
+          rank: 'leader',
+          bankRights: [...GUILD_BANK_RIGHTS],
+        },
+      },
     ]);
     expect(await h.db.guildMembership(2)).toMatchObject({
       guildId: 2,
       guildName: 'Second Banner',
       rank: 'leader',
     });
+  });
+
+  // Two authority changes in one guild must finish in order: each reads the
+  // ladder or the roster, waits on the database, then stamps the live bank
+  // rights. Interleaved, the stale one could stamp last and keep rights the
+  // guild had just taken away.
+  const gate = () => {
+    let open = () => {};
+    const wait = new Promise<void>((res) => {
+      open = res;
+    });
+    return { open, wait };
+  };
+  const settle = () => new Promise((res) => setTimeout(res, 0));
+  const lastStamp = (id: number) =>
+    h.tx.membershipStamps.filter((s) => s.id === id).at(-1)?.membership;
+  const noBankLadder = () =>
+    defaultGuildRankLadder().map((r) => (r.id === 'officer' ? { ...r, perms: [] } : r));
+
+  it('a promote overlapping a ladder save cannot stamp rights the save took away', async () => {
+    await h.svc.guildCreate(h.actor(1), 'Iron Vanguard');
+    await joinBet();
+    const held = gate();
+    const real = h.db.setGuildRank.bind(h.db);
+    h.db.setGuildRank = async (c, guildId, rank) => {
+      const moved = await real(c, guildId, rank);
+      await held.wait; // the promote already read the OLD ladder
+      return moved;
+    };
+    const promote = h.svc.guildPromote(h.actor(1), 'Bet');
+    await settle();
+    const save = h.svc.guildSetRanks(h.actor(1), noBankLadder());
+    await settle();
+    held.open();
+    await Promise.all([promote, save]);
+    expect((await h.db.guildMembership(2))?.rank).toBe('officer');
+    expect(lastStamp(2)).toEqual({ ...G, rank: 'member', bankRights: [] });
+  });
+
+  it('a disband overlapping a ladder save leaves nobody stamped into the dead guild', async () => {
+    await h.svc.guildCreate(h.actor(1), 'Iron Vanguard');
+    await joinBet();
+    const held = gate();
+    const real = h.db.guildMembers.bind(h.db);
+    let first = true;
+    h.db.guildMembers = async (guildId) => {
+      const rows = await real(guildId);
+      if (first) {
+        first = false;
+        await held.wait; // the save already read the full roster
+      }
+      return rows;
+    };
+    const save = h.svc.guildSetRanks(h.actor(1), defaultGuildRankLadder());
+    await settle();
+    const disband = h.svc.guildDisband(h.actor(1));
+    await settle();
+    held.open();
+    await Promise.all([save, disband]);
+    expect(await h.db.guildMembership(2)).toBeNull();
+    expect(lastStamp(1)).toBeNull();
+    expect(lastStamp(2)).toBeNull();
+  });
+
+  it('a leave overlapping a ladder save cannot be stamped back into the guild', async () => {
+    await h.svc.guildCreate(h.actor(1), 'Iron Vanguard');
+    await joinBet();
+    await h.svc.guildPromote(h.actor(1), 'Bet');
+    const held = gate();
+    const real = h.db.guildMembers.bind(h.db);
+    let first = true;
+    h.db.guildMembers = async (guildId) => {
+      const rows = await real(guildId);
+      if (first) {
+        first = false;
+        await held.wait; // the save already read Bet as a member
+      }
+      return rows;
+    };
+    const save = h.svc.guildSetRanks(h.actor(1), defaultGuildRankLadder());
+    await settle();
+    const leave = h.svc.guildLeave(h.actor(2));
+    await settle();
+    held.open();
+    await Promise.all([save, leave]);
+    expect(await h.db.guildMembership(2)).toBeNull();
+    expect(lastStamp(2)).toBeNull();
+  });
+
+  // The job ahead of a queued one can change the very facts it was allowed on.
+  // Each pair below holds the first job open inside the database, starts the
+  // second (whose early check still passes), then lets both finish.
+  const overlap = async (
+    method: 'transferGuildLeader' | 'setGuildRank' | 'setGuildRankLadder' | 'addGuildMemberAtomic',
+    first: () => Promise<unknown>,
+    second: () => Promise<unknown>,
+  ) => {
+    const held = gate();
+    const db = h.db as unknown as Record<string, (...args: unknown[]) => Promise<unknown>>;
+    const real = db[method].bind(h.db);
+    db[method] = async (...args) => {
+      db[method] = real;
+      await held.wait;
+      const result = await real(...args);
+      await settle(); // committed, not yet stamped
+      return result;
+    };
+    const a = first();
+    await settle();
+    const b = second();
+    await settle();
+    held.open();
+    await Promise.all([a, b]);
+  };
+  const joinGimel = async () => {
+    await h.svc.guildInvite(h.actor(1), 'Gimel');
+    await h.svc.guildAccept(h.actor(3));
+  };
+  // Aleph leads, Bet is an officer, Gimel a member.
+  const trio = async () => {
+    await h.svc.guildCreate(h.actor(1), 'Iron Vanguard');
+    await joinBet();
+    await h.svc.guildPromote(h.actor(1), 'Bet');
+    await joinGimel();
+    h.tx.clear();
+    h.tx.membershipStamps = [];
+  };
+  const rankOf = async (id: number) => (await h.db.guildMembership(id))?.rank ?? null;
+
+  it('a kick cannot remove a member who was just handed leadership', async () => {
+    await trio();
+    await overlap(
+      'transferGuildLeader',
+      () => h.svc.guildTransferLeader(h.actor(1), 'Gimel'),
+      () => h.svc.guildKick(h.actor(2), 'Gimel'),
+    );
+    expect(await rankOf(3)).toBe('leader');
+    expect(lastStamp(3)?.rank).toBe('leader');
+    expect(h.tx.errorsFor(2)).toEqual(['You cannot remove the Guild Master.']);
+  });
+
+  it('a leave is refused once the leaver has been handed leadership', async () => {
+    await trio();
+    await overlap(
+      'transferGuildLeader',
+      () => h.svc.guildTransferLeader(h.actor(1), 'Gimel'),
+      () => h.svc.guildLeave(h.actor(3)),
+    );
+    expect(await rankOf(3)).toBe('leader');
+    expect(lastStamp(3)?.rank).toBe('leader');
+  });
+
+  it('a disband is refused once the leader has handed leadership over', async () => {
+    await trio();
+    await overlap(
+      'transferGuildLeader',
+      () => h.svc.guildTransferLeader(h.actor(1), 'Bet'),
+      () => h.svc.guildDisband(h.actor(1)),
+    );
+    expect(h.db.guildCount()).toBe(1);
+    expect(await rankOf(2)).toBe('leader');
+    expect(h.tx.errorsFor(1)).toEqual(['Only the Guild Master may disband the guild.']);
+  });
+
+  it('a kick is refused once its actor has been demoted, or their rank lost the permission', async () => {
+    await trio();
+    await overlap(
+      'setGuildRank',
+      () => h.svc.guildDemote(h.actor(1), 'Bet'),
+      () => h.svc.guildKick(h.actor(2), 'Gimel'),
+    );
+    expect(await rankOf(3)).toBe('member');
+    await h.svc.guildPromote(h.actor(1), 'Bet');
+    await overlap(
+      'setGuildRankLadder',
+      () => h.svc.guildSetRanks(h.actor(1), noBankLadder()), // an officer with no permissions
+      () => h.svc.guildKick(h.actor(2), 'Gimel'),
+    );
+    expect(await rankOf(3)).toBe('member');
+  });
+
+  it('a kick is refused once its target has been promoted beside the actor', async () => {
+    await trio();
+    await overlap(
+      'setGuildRank',
+      () => h.svc.guildPromote(h.actor(1), 'Gimel'),
+      () => h.svc.guildKick(h.actor(2), 'Gimel'),
+    );
+    expect(await rankOf(3)).toBe('officer');
+    expect(lastStamp(3)?.rank).toBe('officer');
+  });
+
+  it('a kick overlapping an accept cannot be stamped back into the guild', async () => {
+    await h.svc.guildCreate(h.actor(1), 'Iron Vanguard');
+    await h.svc.guildInvite(h.actor(1), 'Gimel');
+    const realAdd = h.db.addGuildMemberAtomic.bind(h.db);
+    let kick: Promise<void> | undefined;
+    h.db.addGuildMemberAtomic = async (...args) => {
+      const result = await realAdd(...args);
+      kick = h.svc.guildKick(h.actor(1), 'Gimel'); // seated, not yet stamped
+      await settle();
+      return result;
+    };
+    await h.svc.guildAccept(h.actor(3));
+    await kick;
+    expect(await rankOf(3)).toBeNull();
+    expect(lastStamp(3)).toBeNull();
+  });
+
+  it('a promote queued behind a ladder save stamps the NEW rights', async () => {
+    await trio();
+    await overlap(
+      'setGuildRankLadder',
+      () => h.svc.guildSetRanks(h.actor(1), noBankLadder()),
+      () => h.svc.guildPromote(h.actor(1), 'Gimel'),
+    );
+    expect(await rankOf(3)).toBe('officer');
+    expect(lastStamp(3)).toEqual({ ...G, rank: 'member', bankRights: [] });
+  });
+
+  it('a leave overlapping a promote cannot be stamped back into the guild', async () => {
+    await trio();
+    await overlap(
+      'setGuildRank',
+      () => h.svc.guildPromote(h.actor(1), 'Gimel'),
+      () => h.svc.guildLeave(h.actor(3)),
+    );
+    expect(await rankOf(3)).toBeNull();
+    expect(lastStamp(3)).toBeNull();
+  });
+
+  it('a kick whose target moved to another guild first removes and stamps nothing', async () => {
+    await trio();
+    const real = h.db.removeGuildMember.bind(h.db);
+    h.db.removeGuildMember = async (c, guildId) => {
+      // Outside this process's per-guild queue (another realm process).
+      await real(3, 1);
+      await h.db.createGuildWithLeader('Second Banner', 3);
+      return real(c, guildId);
+    };
+    await h.svc.guildKick(h.actor(1), 'Gimel');
+    expect(await h.db.guildMembership(3)).toMatchObject({ guildId: 2, rank: 'leader' });
+    expect(h.tx.membershipStamps).toEqual([]);
+    expect(h.tx.errorsFor(1)).toEqual(['Gimel is not in your guild.']);
+  });
+
+  it('a ladder save whose roster read fails changes nothing', async () => {
+    await trio();
+    h.db.guildMembers = async () => {
+      throw new Error('database unavailable');
+    };
+    await expect(h.svc.guildSetRanks(h.actor(1), noBankLadder())).rejects.toThrow();
+    expect(await h.db.guildRanks(1)).toEqual(defaultGuildRankLadder());
+    expect(h.tx.membershipStamps).toEqual([]);
   });
 
   it('kick stamps the target null (even offline); a refused kick stamps nothing', async () => {
@@ -1956,8 +2243,8 @@ describe('guild membership stamps (onGuildMembershipChanged)', () => {
     h.tx.membershipStamps = [];
     await h.svc.guildTransferLeader(h.actor(1), 'Bet');
     expect(h.tx.membershipStamps).toEqual([
-      { id: 2, membership: { ...G, rank: 'leader' } },
-      { id: 1, membership: { ...G, rank: 'officer' } },
+      { id: 2, membership: { ...G, rank: 'leader', bankRights: [...GUILD_BANK_RIGHTS] } },
+      { id: 1, membership: { ...G, rank: 'officer', bankRights: [...GUILD_BANK_RIGHTS] } },
     ]);
     h.tx.membershipStamps = [];
     await h.svc.guildTransferLeader(h.actor(1), 'Bet'); // no longer leader: refused
@@ -2511,7 +2798,15 @@ describe('guild bank persistence hooks (Guild Bank Phase 3)', () => {
     // Ordering: the membership stamp (the authorization input) landed BEFORE
     // the seed/fee hook, in the same synchronous success arm.
     expect(h.tx.membershipStamps).toEqual([
-      { id: 1, membership: { guildId: 1, guildName: 'Iron Vanguard', rank: 'leader' } },
+      {
+        id: 1,
+        membership: {
+          guildId: 1,
+          guildName: 'Iron Vanguard',
+          rank: 'leader',
+          bankRights: [...GUILD_BANK_RIGHTS],
+        },
+      },
     ]);
     // Refusals after: duplicate name, already guilded. No further hook calls.
     await expect(h.svc.guildCreate(h.actor(2), 'iron vanguard')).resolves.toBe(false);
@@ -2876,6 +3171,12 @@ describe('guild pledges', () => {
     await h.svc.guildPledgeDecide(h.actor(2), 'Aspirant', true);
     expect(await h.db.guildMembership(4)).toMatchObject({ guildName: 'Bookbinders' });
     expect(await h.db.pledgeOf(4)).toBeNull();
+    // Stamped with the seat, for a login that raced it: the joining rank, no rights.
+    expect(h.tx.membershipStamps.filter((s) => s.id === 4).at(-1)?.membership).toMatchObject({
+      guildName: 'Bookbinders',
+      rank: 'member',
+      bankRights: [],
+    });
   });
 
   it('accepting a pledger who blocks the officer stays silent and leaves the request standing', async () => {
@@ -3343,7 +3644,7 @@ describe('guild custom ranks', () => {
     'invite',
     'remove',
     'promote',
-    'bank',
+    ...GUILD_BANK_RIGHTS,
     'officerChat',
     'motd',
     'events',
@@ -3378,7 +3679,11 @@ describe('guild custom ranks', () => {
   const ladder = (officerPerms: GuildRankDef['perms'] = ['invite', 'remove', 'promote']) => [
     { id: 'leader', name: '', perms: ALL },
     { id: 'officer', name: '', perms: officerPerms },
-    { id: 'r1', name: 'Veteran', perms: ['bank', 'officerChat'] as GuildRankDef['perms'] },
+    {
+      id: 'r1',
+      name: 'Veteran',
+      perms: [...GUILD_BANK_RIGHTS, 'officerChat'] as GuildRankDef['perms'],
+    },
     { id: 'r2', name: '', perms: [] as GuildRankDef['perms'] },
     { id: 'member', name: '', perms: [] as GuildRankDef['perms'] },
   ];
@@ -3436,8 +3741,14 @@ describe('guild custom ranks', () => {
     ]);
     // The officer lost the default ladder's bank permission: its live stamp
     // drops to the read-only tier in the same call (never a stale officer).
-    expect(h.tx.membershipStamps).toContainEqual({ id: 2, membership: { ...G, rank: 'member' } });
-    expect(h.tx.membershipStamps).toContainEqual({ id: 1, membership: { ...G, rank: 'leader' } });
+    expect(h.tx.membershipStamps).toContainEqual({
+      id: 2,
+      membership: { ...G, rank: 'member', bankRights: [] },
+    });
+    expect(h.tx.membershipStamps).toContainEqual({
+      id: 1,
+      membership: { ...G, rank: 'leader', bankRights: [...GUILD_BANK_RIGHTS] },
+    });
   });
 
   it('a Guild Master who lost leadership mid-save is refused by the compare-and-set', async () => {
@@ -3463,15 +3774,24 @@ describe('guild custom ranks', () => {
     await h.svc.guildPromote(h.actor(1), 'Vet'); // r2 -> r1 (Veteran, holds the bank)
     expect(h.tx.textFor(4)).toContain('Vet is now [Veteran].');
     expect(h.tx.membershipStamps).toEqual([
-      { id: 3, membership: { ...G, rank: 'member' } },
-      { id: 3, membership: { ...G, rank: 'officer' } },
+      { id: 3, membership: { ...G, rank: 'member', bankRights: [] } },
+      { id: 3, membership: { ...G, rank: 'officer', bankRights: [...GUILD_BANK_RIGHTS] } },
     ]);
     expect((await h.db.guildMembership(3))?.rank).toBe('r1');
   });
 
+  it('a save from an outdated game writes nothing and says to reload', async () => {
+    const h = await seated();
+    h.svc.guildRanksOutdated(h.actor(1));
+    expect(h.tx.errorsFor(1)).toEqual([
+      'Your game is out of date. Reload it before changing guild ranks.',
+    ]);
+    expect(await h.db.guildRanks(1)).toEqual(defaultGuildRankLadder());
+  });
+
   it('an officer granted Promote lifts members up to one rank below its own, never beside it', async () => {
     const h = await seated();
-    await h.svc.guildSetRanks(h.actor(1), ladder());
+    await h.svc.guildSetRanks(h.actor(1), ladder(['promote', ...GUILD_BANK_RIGHTS]));
     h.tx.clear();
     await h.svc.guildPromote(h.actor(2), 'Vet'); // member -> r2
     await h.svc.guildPromote(h.actor(2), 'Vet'); // r2 -> r1
@@ -3482,6 +3802,41 @@ describe('guild custom ranks', () => {
     h.tx.clear();
     await h.svc.guildDemote(h.actor(2), 'Lead'); // the Guild Master is out of reach
     expect(h.tx.errorsFor(2)).toEqual(['You can only do that to members below your own rank.']);
+  });
+
+  it('refuses a promotion into a rank with bank rights the promoter lacks', async () => {
+    const h = await seated();
+    await h.svc.guildSetRanks(h.actor(1), ladder()); // the officer promotes but has no bank
+    await h.svc.guildPromote(h.actor(2), 'Vet'); // member -> r2, no bank there: allowed
+    h.tx.clear();
+    h.tx.membershipStamps = [];
+    await h.svc.guildPromote(h.actor(2), 'Vet'); // r2 -> r1 holds the bank
+    expect(h.tx.errorsFor(2)).toEqual([
+      'You cannot move a member to a rank with guild bank rights you do not have.',
+    ]);
+    expect((await h.db.guildMembership(3))?.rank).toBe('r2');
+    expect(h.tx.membershipStamps).toEqual([]);
+    expect(h.tx.textFor(4)).toEqual([]);
+    await h.svc.guildPromote(h.actor(1), 'Vet'); // the Guild Master still may
+    expect((await h.db.guildMembership(3))?.rank).toBe('r1');
+  });
+
+  it('refuses a demotion that would hand out bank rights the demoter lacks', async () => {
+    const h = await seated();
+    const next = ladder();
+    next[2].perms = [];
+    next[3].perms = ['bankWithdrawGold']; // the LOWER rank holds the treasury
+    await h.svc.guildSetRanks(h.actor(1), next);
+    await h.svc.guildPromote(h.actor(1), 'Vet');
+    await h.svc.guildPromote(h.actor(1), 'Vet'); // Vet -> r1
+    h.tx.clear();
+    h.tx.membershipStamps = [];
+    await h.svc.guildDemote(h.actor(2), 'Vet');
+    expect(h.tx.errorsFor(2)).toEqual([
+      'You cannot move a member to a rank with guild bank rights you do not have.',
+    ]);
+    expect((await h.db.guildMembership(3))?.rank).toBe('r1');
+    expect(h.tx.membershipStamps).toEqual([]);
   });
 
   it('the default ladder keeps the pre-ladder rank-change refusals word for word', async () => {
@@ -3502,7 +3857,10 @@ describe('guild custom ranks', () => {
     const without = ladder().filter((r) => r.id !== 'r1');
     await h.svc.guildSetRanks(h.actor(1), without);
     expect((await h.db.guildMembership(3))?.rank).toBe('member');
-    expect(h.tx.membershipStamps).toContainEqual({ id: 3, membership: { ...G, rank: 'member' } });
+    expect(h.tx.membershipStamps).toContainEqual({
+      id: 3,
+      membership: { ...G, rank: 'member', bankRights: [] },
+    });
   });
 
   it('invite follows the ladder: a granted custom rank may, a revoked officer may not', async () => {
@@ -3599,7 +3957,10 @@ describe('guild custom ranks', () => {
     await h.svc.guildTransferLeader(h.actor(1), 'Rook');
     expect((await h.db.guildMembership(1))?.rank).toBe('r1');
     // r1 holds the bank, so the stepped-down leader keeps vault access.
-    expect(h.tx.membershipStamps).toContainEqual({ id: 1, membership: { ...G, rank: 'officer' } });
+    expect(h.tx.membershipStamps).toContainEqual({
+      id: 1,
+      membership: { ...G, rank: 'officer', bankRights: [...GUILD_BANK_RIGHTS] },
+    });
   });
 
   it('an id the ladder does not know reads as the joining rank everywhere', async () => {

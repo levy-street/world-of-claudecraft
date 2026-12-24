@@ -6895,8 +6895,23 @@ describe('full self-state snapshot delta fixture', () => {
       slots: [{ itemId: 'wolf_fang', count: 4, materialSources: [{ count: 4, source: {} }] }],
       capacity: 30,
       purchasedSlots: 30,
-      nextExpansionPrice: 50000, // rung-2 literal
+      nextExpansionPrice: 1250, // rung-2 literal
       canEdit: true,
+      rights: [
+        'bankDepositGold',
+        'bankWithdrawGold',
+        'bankDepositItems',
+        'bankWithdrawItems',
+        'bankDepositMaterials',
+        'bankWithdrawMaterials',
+      ],
+      generalCapacity: 30,
+      materialsCapacity: 0,
+      generalUsed: 1,
+      materialsUsed: 0,
+      socketsUnlocked: 0,
+      socketBags: [null, null, null, null],
+      nextSocketPrice: 937500, // first socket literal
     });
     expect(client.activeLootRolls().map((r) => r.rollId)).toEqual([1]); // lroll -> lootRollPrompts
     // mloot -> masterLootPrompts, via the activeMasterLootRolls() accessor. Roll 2

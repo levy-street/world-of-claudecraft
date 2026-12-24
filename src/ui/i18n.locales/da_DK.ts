@@ -715,15 +715,11 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Officerchats',
   'hudChrome.guildRanks.perm.promote': 'Forfrem',
   'hudChrome.guildRanks.perm.remove': 'Fjern',
-  'hudChrome.guildRanks.permHint.bank':
-    'Indsæt og hent kobber og genstande i laugbanken. Alle medlemmer kan se den.',
   'hudChrome.guildRanks.permHint.events': 'Tilføj og fjern laugkalenderarrangementer.',
   'hudChrome.guildRanks.permHint.invite':
     'Inviter spillere til lauget og svar på deres pantsætninger.',
   'hudChrome.guildRanks.permHint.motd': 'Rediger laugoplysningstavlen.',
   'hudChrome.guildRanks.permHint.officerChat': 'Læs og tale i officerchats.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Forfrem og nedgrader medlemmer der holder en lavere rang, op til en rang under deres egen.',
   'hudChrome.guildRanks.permHint.remove': 'Fjern medlemmer der holder en lavere rang.',
   'hudChrome.guildRanks.permLabel': '{perm} for {rank}',
   'hudChrome.guildRanks.promoteTo': 'Forfrem {name} til {rank}',
@@ -4864,7 +4860,6 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Tornehulemarkerne og arenaer)',
   'hudChrome.auraEffect.carriedFlag':
     'Du bærer fjendens flag. Annuller denne styrkelse for at tabe det.',
-  'hudChrome.bank.guildReadOnlyNote': 'Kun laugsofficerer kan foretage ændringer i laugsbanken.',
   'hudChrome.bank.guildUnopenedNote': 'Laugsbanken er endnu ikke åbnet.',
   'hudChrome.bank.logUnavailable': 'Laugsbankens log kan ikke læses lige nu.',
   'hudChrome.bg.azure': 'Azurblå',

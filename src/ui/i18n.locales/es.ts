@@ -840,15 +840,11 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Chat de oficiales',
   'hudChrome.guildRanks.perm.promote': 'Ascender',
   'hudChrome.guildRanks.perm.remove': 'Expulsar',
-  'hudChrome.guildRanks.permHint.bank':
-    'Depositar y retirar cobre y objetos del banco de la hermandad. Cualquier miembro puede consultarlo.',
   'hudChrome.guildRanks.permHint.events': 'Añadir y quitar eventos del calendario de la hermandad.',
   'hudChrome.guildRanks.permHint.invite':
     'Invitar jugadores a la hermandad y responder a sus compromisos.',
   'hudChrome.guildRanks.permHint.motd': 'Editar el mensaje del día de la hermandad.',
   'hudChrome.guildRanks.permHint.officerChat': 'Leer y hablar en el chat de oficiales.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Ascender y degradar a miembros con un rango inferior, hasta un rango por debajo del propio.',
   'hudChrome.guildRanks.permHint.remove': 'Expulsar a miembros con un rango inferior.',
   'hudChrome.guildRanks.permLabel': '{perm} para {rank}',
   'hudChrome.guildRanks.promoteTo': 'Ascender a {name} a {rank}',
@@ -4760,8 +4756,6 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'JcJ (Thornhollow Fields y Arenas)',
   'hudChrome.auraEffect.carriedFlag':
     'Llevas la bandera enemiga. Cancela este beneficio para soltarla.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Solo los oficiales de la hermandad pueden hacer cambios en el banco de la hermandad.',
   'hudChrome.bank.guildUnopenedNote': 'El banco de la hermandad aún no se ha abierto.',
   'hudChrome.bank.logUnavailable':
     'El registro del banco de la hermandad no se puede leer en este momento.',

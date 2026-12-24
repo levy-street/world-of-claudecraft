@@ -48,13 +48,27 @@ flowchart LR
 | Invite | invite players, answer pledges, see the pledge dashboard, edit the recruiting settings | Guild Master, Officer |
 | Remove | remove members who hold a lower rank | Guild Master, Officer |
 | Promote | move members of a lower rank up or down one step, never to their own rank or above | Guild Master |
-| Guild Bank | deposit and withdraw at the guild bank (every member can always view it) | Guild Master, Officer |
+| Deposit / Withdraw gold | move money in or out of the guild treasury; withdraw also covers buying slots and socket unlocks | Guild Master, Officer |
+| Deposit / Withdraw items | move anything that is not a crafting material, socketed bags included | Guild Master, Officer |
+| Deposit / Withdraw materials | move crafting materials, wherever in the bank they sit | Guild Master, Officer |
 | Officer Chat | read and speak in officer chat | Guild Master, Officer |
 | Billboard | edit the guild billboard | Guild Master, Officer |
 | Calendar | add and remove guild calendar events | Guild Master, Officer |
 
+The six guild bank rights replaced one `bank` permission. Every member can always
+view the bank. A ladder stored with the old permission loads as all six, so no
+guild changes until its Guild Master edits the Ranks tab. A rank save carries
+`GUILD_RANK_LADDER_VERSION`: a client from before the split would send the ladder
+back without rights it cannot show, so the server refuses its save with a reload
+message instead.
+
 Every power over another member reaches **strictly lower** ranks only, which is
 what keeps an officer from removing another officer, exactly as before.
+
+Nobody hands out a guild bank right their own rank lacks. A promotion is refused
+when the new rank holds such a right. A demotion is refused only when it would add
+one, since a lower rank can hold more bank rights; taking rights away is never
+blocked. The Guild Master holds every right, so neither rule reaches them.
 
 A guild that never edits its ranks stores no ladder (the `guilds.ranks` column is
 NULL) and resolves to the default ladder above, whose rules are byte-for-byte the
@@ -71,7 +85,7 @@ pre-ladder ones. Existing `guild_members.rank` values (`leader`, `officer`,
   officer chat, billboard, calendar, pledge notifications, the snapshot's pledge
   list) resolves through the core. `guildSetRanks` is Guild Master only, validates
   the whole ladder, screens titles with the chat hard-word tier, and re-stamps
-  every member's live guild bank tier after the write. Pinned by the
+  every member's live guild bank rights after the write. Pinned by the
   `guild custom ranks` block in `tests/social_system.test.ts`.
 - `server/social_db.ts`: the `guilds.ranks` JSONB column; the ladder rides the
   membership read (no extra query per gate); the ladder write is a
@@ -86,13 +100,15 @@ pre-ladder ones. Existing `guild_members.rank` values (`leader`, `officer`,
 
 ### The guild bank stays on its own gate
 
-The sim's guild bank gate (`src/sim/guild_bank.ts`) is a positive allowlist over
-the built-in tiers and reads a session-only membership stamp. The sim never learns
-rank names: the server collapses a member's rank to a tier before it stamps
-(`guildBankStampRank`: the Guild Master stamps `leader`, a rank holding Guild Bank
-stamps `officer`, every other rank stamps `member`, the read-only view). A ladder
-edit that revokes the bank from a rank re-stamps its holders in the same call, so
-no stale officer stamp survives the save.
+The sim's guild bank gate (`src/sim/guild_bank.ts`) reads a session-only
+membership stamp and never learns rank names: the server collapses a member's rank
+to the built-in tier plus the list of bank rights it holds before it stamps
+(`guildBankStamp`). Each op checks the one right `guildBankOpRight` names for it. A
+ladder edit that takes a right from a rank re-stamps its holders in the same call.
+Joins, promotes, ladder saves, transfers, leaves, kicks and disbands for one guild
+run one at a time (`guildAuthority` in `server/social.ts`), and each re-reads the
+memberships it decides on once its turn comes, so an overlapping pair can neither
+leave a stale stamp behind nor act on a rank that has since changed.
 
 ```mermaid
 sequenceDiagram
@@ -104,7 +120,7 @@ sequenceDiagram
   S->>S: sanitize ladder and screen titles
   S->>DB: CAS write ladder and reset dropped ranks
   DB-->>S: committed
-  S->>Sim: restamp every member bank tier
+  S->>Sim: restamp every member's bank rights
   S-->>GM: ranks updated notice and snapshot push
 ```
 

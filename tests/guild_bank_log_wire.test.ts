@@ -154,6 +154,20 @@ describe('decodeGuildBankLogFrame', () => {
     });
   });
 
+  it('keeps the three bag-socket ops (they are guild history, not diagnostics)', () => {
+    const rows = [
+      wireRow({ id: 7, op: 'unlock_socket', itemId: null, count: null, copper: 937_500 }),
+      wireRow({ id: 8, op: 'socket_bag', itemId: 'linen_bag', count: 1 }),
+      wireRow({ id: 9, op: 'unsocket_bag', itemId: 'linen_bag', count: 1 }),
+    ];
+    const decoded = decodeGuildBankLogFrame({ t: 'gbanklog', ok: true, entries: rows });
+    expect(decoded?.entries.map((e) => e.op)).toEqual([
+      'unlock_socket',
+      'socket_bag',
+      'unsocket_bag',
+    ]);
+  });
+
   it('drops a row whose op is not renderable, the diagnostic ops included', () => {
     // The client re-states the server's allowlist independently, so a server
     // that ever regressed could still not render operator forensics as guild

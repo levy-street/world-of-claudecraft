@@ -11,6 +11,7 @@
 
 import type { ChatSenderFlair } from '../src/sim/account_flair';
 import { GUILD_CREATION_FEE_COPPER } from '../src/sim/guild_bank';
+import type { GuildBankRight } from '../src/sim/guild_bank_rights';
 import { pledgeCooldownActive } from '../src/sim/guild_pledge_ladder';
 import {
   effectiveGuildRankId,
@@ -19,11 +20,12 @@ import {
   GUILD_RANK_OFFICER_ID,
   type GuildRankDef,
   type GuildRankId,
-  guildBankStampRank,
+  guildBankStamp,
   guildRankCan,
   guildRankCanRemove,
   guildRankDemoteTo,
   guildRankIndex,
+  guildRankMoveBeyondBankRights,
   guildRankOutranks,
   guildRankPromoteTo,
   guildStepDownRankId,
@@ -46,12 +48,14 @@ import {
 } from './account_friends_db';
 import type { GuildPledgeSettingsInput } from './guild_pledge_settings_cmd';
 import { type PresenceSubject, presenceHiddenFrom } from './presence_privacy';
+import { createKeyedSerialWriter } from './serial_writer';
 
 // The built-in rank TIERS: the vocabulary of the live sim's guild membership
 // stamp (src/sim/guild_bank.ts GUILD_RANKS, pinned lockstep by
 // tests/guild_bank.test.ts). A member's STORED rank is a GuildRankId on the
 // guild's ladder (src/sim/guild_ranks.ts), which the service collapses to one
-// of these tiers only when it stamps the sim (guildBankStampRank).
+// of these tiers, plus the exact bank rights, only when it stamps the sim
+// (guildBankStamp).
 export type GuildRank = 'leader' | 'officer' | 'member';
 export type { GuildRankDef, GuildRankId };
 
@@ -248,7 +252,9 @@ export interface SocialDb {
     rank: GuildRankId,
     requirePledge?: boolean,
   ): Promise<'ok' | 'full' | 'already_member' | 'no_guild' | 'no_pledge'>;
-  removeGuildMember(charId: number): Promise<void>;
+  /** Remove a member's row from THIS guild; false when it holds none (they left,
+   *  or moved to another guild), so nothing changed and nothing may be stamped. */
+  removeGuildMember(charId: number, guildId: number): Promise<boolean>;
   // Rank write predicated on BOTH the character and the guild the caller
   // authorized against, returning whether a row actually moved. False means
   // the target left that guild (or switched guilds) between the caller's
@@ -397,17 +403,22 @@ export interface SocialTransport {
   // A guild membership or rank mutation just COMMITTED in the DB for this
   // character. The transport owner re-stamps the live sim SYNCHRONOUSLY (the
   // session-only PlayerMeta.guildMembership stamp plus the nameplate guild
-  // name, one combined entry point), because the Guild Bank's officer-plus
-  // gate reads the stamped rank: routing this through the async pushSnapshot
+  // name, one combined entry point), because the Guild Bank's
+  // rights gate reads the stamp: routing this through the async pushSnapshot
   // path alone would leave a stale-rank window between the DB commit and the
   // snapshot's arrival. Called with null on leave, kick, and disband. Offline
   // characters have no live sim state to stamp (the owner no-ops); the join
   // path re-stamps them from the snapshot chokepoint. `rank` is the built-in
-  // TIER (GuildRank), never a ladder rank id: the service collapses the
-  // member's rank through the guild's ladder first (guildBankStampRank).
+  // TIER (GuildRank), never a ladder rank id, and `bankRights` is exactly what
+  // that rank may do in the guild bank (guildBankStamp computes both).
   onGuildMembershipChanged(
     characterId: number,
-    membership: { guildId: number; guildName: string; rank: GuildRank } | null,
+    membership: {
+      guildId: number;
+      guildName: string;
+      rank: GuildRank;
+      bankRights: GuildBankRight[];
+    } | null,
   ): void;
   // The guild CREATE just committed (the same success arm that stamps the
   // founder, after onGuildMembershipChanged). The transport owner seeds the
@@ -607,18 +618,30 @@ function rankLabel(ladder: readonly GuildRankDef[], id: GuildRankId): string {
   return builtIn ?? `[Rank ${index}]`;
 }
 
-/** The built-in tier a snapshot's viewer stamps onto the live sim (the guild
- *  bank gate, see GuildRank): their rank collapsed through the snapshot's own
- *  ladder, which a frame from an older builder may omit (the default ladder
- *  then, whose tiers are the pre-ladder ranks). */
-export function guildStampRankOf(guild: {
+/** The bank authority a snapshot's viewer stamps onto the live sim: their rank
+ *  read through the snapshot's own ladder, which a frame from an older builder
+ *  may omit (the default ladder then, whose tiers are the pre-ladder ranks). */
+export function guildBankStampOf(guild: {
   rank: GuildRankId;
   ranks?: readonly GuildRankDef[];
-}): GuildRank {
-  return guildBankStampRank(guild.ranks ?? resolveGuildRankLadder(null), guild.rank);
+}): ReturnType<typeof guildBankStamp> {
+  return guildBankStamp(guild.ranks ?? resolveGuildRankLadder(null), guild.rank);
 }
 
 export class SocialService {
+  /** One guild's authority changes (rank moves, ladder saves, transfers,
+   *  removals), strictly one at a time from the ladder read through the commit
+   *  to the live stamp. Without it, a promote that read the old ladder could
+   *  stamp its rights AFTER a ladder save revoked them, and a save could
+   *  re-stamp a member whose removal committed after its roster read. Every
+   *  queued body re-reads the memberships it decides on: a check made before the
+   *  wait may be about a guild that a job ahead of it has since changed (a kick
+   *  of the member who was just handed leadership). Checks before the queue only
+   *  spare a certain refusal its turn. One process owns a realm's guilds, so an
+   *  in-process queue is enough. A queued body must never enqueue for the same
+   *  guild (it would wait on itself). */
+  private readonly guildAuthority = createKeyedSerialWriter<number>();
+
   private pendingGuildInvites = new Map<
     number,
     {
@@ -1368,7 +1391,7 @@ export class SocialService {
       this.tx.onGuildMembershipChanged(actor.characterId, {
         guildId: result.guildId,
         guildName: name,
-        rank: 'leader',
+        ...guildBankStamp(resolveGuildRankLadder(null), GUILD_RANK_LEADER_ID),
       }),
     );
     // Same success arm, right after the stamp: mirror the already-committed
@@ -1472,7 +1495,26 @@ export class SocialService {
       this.err(actor.characterId, 'The guild invitation has expired.');
       return;
     }
-    const result = await this.db.addGuildMemberAtomic(invite.guildId, actor.characterId, 'member');
+    const result = await this.guildAuthority.enqueue(invite.guildId, async () => {
+      const seated = await this.db.addGuildMemberAtomic(
+        invite.guildId,
+        actor.characterId,
+        'member',
+      );
+      // Seated in the DB: stamp the live sim before a queued kick or disband can
+      // run. The 'member' tier is the fail-closed stamp (no bank rights): the
+      // invite carries no ladder, so a guild whose joining rank holds bank rights
+      // gets them exactly from the pushGuild snapshot below, never a wider one.
+      if (seated === 'ok') {
+        this.tx.onGuildMembershipChanged(actor.characterId, {
+          guildId: invite.guildId,
+          guildName: invite.guildName,
+          rank: 'member',
+          bankRights: [],
+        });
+      }
+      return seated;
+    });
     if (result === 'no_guild') {
       this.err(actor.characterId, 'That guild no longer exists.');
       return;
@@ -1489,15 +1531,6 @@ export class SocialService {
     // one way or the other).
     const priorPledge = await this.db.pledgeOf(actor.characterId);
     await this.db.deletePledge(actor.characterId);
-    // Seated in the DB: stamp the live sim before any push resolves. The
-    // 'member' tier is the fail-closed stamp (read-only vault): the invite
-    // carries no ladder, so a guild whose joining rank holds the vault gets
-    // its exact tier from the pushGuild snapshot below, never a wider one.
-    this.tx.onGuildMembershipChanged(actor.characterId, {
-      guildId: invite.guildId,
-      guildName: invite.guildName,
-      rank: 'member',
-    });
     if (priorPledge) {
       // Restamp the live pledge tag from durable truth (now empty): the guild
       // label shadows it while guilded, but without the restamp a later guild
@@ -1694,12 +1727,25 @@ export class SocialService {
     target: { id: number; name: string },
     membership: { guildId: number; guildName: string; ranks: GuildRankDef[] },
   ): Promise<void> {
-    const result = await this.db.addGuildMemberAtomic(
-      membership.guildId,
-      target.id,
-      'member',
-      true,
-    );
+    const result = await this.guildAuthority.enqueue(membership.guildId, async () => {
+      const seat = await this.db.addGuildMemberAtomic(
+        membership.guildId,
+        target.id,
+        'member',
+        true,
+      );
+      if (seat !== 'ok') return seat;
+      // A no-op while they stay offline; covers a login racing the seat.
+      const seated = await this.db.guildMembership(target.id);
+      if (seated?.guildId === membership.guildId) {
+        this.tx.onGuildMembershipChanged(target.id, {
+          guildId: seated.guildId,
+          guildName: seated.guildName,
+          ...guildBankStamp(seated.ranks, seated.rank),
+        });
+      }
+      return seat;
+    });
     if (result === 'no_guild') {
       this.err(actor.characterId, 'That guild no longer exists.');
       return;
@@ -1731,12 +1777,7 @@ export class SocialService {
     // guild said "we do want you", docs/prd/guild-pledge-board.md).
     const accountId = await this.db.accountIdForCharacter(target.id);
     if (accountId !== null) await this.db.wipePledgeLadder(membership.guildId, accountId);
-    // No-ops while they stay offline; covers a login racing the seat.
-    this.tx.onGuildMembershipChanged(target.id, {
-      guildId: membership.guildId,
-      guildName: membership.guildName,
-      rank: guildBankStampRank(membership.ranks, GUILD_RANK_MEMBER_ID),
-    });
+    // No-op while they stay offline; covers a login racing the seat.
     await this.refreshPledgeBadge(target.id);
     await this.broadcastGuild(membership.guildId, [
       { type: 'log', text: `${target.name} has joined the guild.`, color: '#40ff7f' },
@@ -1818,78 +1859,99 @@ export class SocialService {
       this.err(actor.characterId, 'You are not in a guild.');
       return;
     }
-    const members = await this.db.guildMembers(membership.guildId);
-    const others = members.filter((m) => m.id !== actor.characterId);
-    // classic-MMO rule: the Guild Master cannot quit while others remain — they must
-    // hand leadership over (Promote to Guild Master) or disband the guild.
-    if (membership.rank === 'leader' && others.length > 0) {
+    const { guildId, guildName } = membership;
+    const left = await this.guildAuthority.enqueue(guildId, () => this.leaveQueued(actor, guildId));
+    if (left === null) return;
+    if (left === 'last') {
+      this.info(
+        actor.characterId,
+        `You have left <${guildName}>. The guild has disbanded.`,
+        '#ffd100',
+      );
+    } else {
+      await this.broadcastGuild(guildId, [
+        { type: 'log', text: `${actor.name} has left the guild.`, color: '#ffd100' },
+      ]);
+      this.info(actor.characterId, `You have left <${guildName}>.`);
+      await this.pushGuild(guildId);
+    }
+    this.push(actor.characterId);
+  }
+
+  /** guildLeave's body, inside the guild's authority queue. Returns whether the
+   *  guild lives on ('left') or went with its last member ('last'), or null when
+   *  the leaver was refused (and told why). */
+  private async leaveQueued(actor: SocialActor, guildId: number): Promise<'left' | 'last' | null> {
+    const membership = await this.db.guildMembership(actor.characterId);
+    if (membership?.guildId !== guildId) {
+      this.err(actor.characterId, 'You are not in a guild.');
+      return null;
+    }
+    const members = await this.db.guildMembers(guildId);
+    const last = !members.some((m) => m.id !== actor.characterId);
+    // classic-MMO rule: the Guild Master cannot quit while others remain; they
+    // must hand leadership over (Promote to Guild Master) or disband the guild.
+    if (membership.rank === 'leader' && !last) {
       this.err(
         actor.characterId,
         'As Guild Master you must promote a new leader or disband the guild before leaving.',
       );
-      return;
+      return null;
     }
-    // Last member out DELETES the guild below, which cascades the guild_banks
-    // row away exactly like /gdisband, so the SAME empty-bank guard must hold
-    // here: a solo Guild Master's /gquit with a stocked bank would otherwise
-    // destroy the book's copper and items. Checked BEFORE the member row is
-    // removed, so a refusal leaves the membership untouched; fails CLOSED on
-    // an unloaded book (null holdings), because an unloaded book cannot prove
-    // the persisted row is empty.
-    let deleteWindow = false;
-    if (others.length === 0) {
-      const holdings = this.tx.beginGuildBankDelete(membership.guildId);
-      deleteWindow = holdings !== null;
-      if (!holdings || holdings.copper > 0 || holdings.items > 0) {
-        if (deleteWindow) this.tx.endGuildBankDelete(membership.guildId);
-        this.err(
-          actor.characterId,
-          'The guild bank must be emptied before the guild can be disbanded.',
-        );
-        return;
+    const remove = async (): Promise<boolean> => {
+      if (!(await this.db.removeGuildMember(actor.characterId, guildId))) {
+        this.err(actor.characterId, 'You are not in a guild.');
+        return false;
       }
-    }
-    try {
-      await this.finishGuildLeave(actor, membership, others);
-    } finally {
-      // The window spans the guard to the DELETE and its post-commit hooks;
-      // releasing it early (or not at all) is what reopens the gap.
-      if (deleteWindow) this.tx.endGuildBankDelete(membership.guildId);
-    }
-  }
-
-  /** The committed tail of guildLeave, after the empty-bank guard: the member
-   *  row, the stamp clear, and (for the last member out) the guilds DELETE that
-   *  cascades the book row away. Split out so the caller can hold the
-   *  guild-delete window across all of it with one try/finally. */
-  private async finishGuildLeave(
-    actor: SocialActor,
-    membership: { guildId: number; guildName: string },
-    others: { id: number }[],
-  ): Promise<void> {
-    await this.db.removeGuildMember(actor.characterId);
-    // Removed in the DB: clear the live sim stamp before any push resolves
-    // (both arms below; the guild bank rank gate must not see a stale rank).
-    this.tx.onGuildMembershipChanged(actor.characterId, null);
-    if (others.length === 0) {
-      // last member out: the guild ceases to exist
-      await this.db.deleteGuild(membership.guildId);
+      // Removed in the DB: clear the live sim stamp before any push resolves
+      // (the guild bank gate must not see a stale rank).
+      this.tx.onGuildMembershipChanged(actor.characterId, null);
+      return true;
+    };
+    if (!last) return (await remove()) ? 'left' : null;
+    // Last member out DELETES the guild, which cascades the guild_banks row away
+    // exactly like /gdisband, so the SAME empty-bank guard must hold here.
+    const deleted = await this.withEmptyGuildBank(actor, guildId, async () => {
+      if (!(await remove())) return false;
+      await this.db.deleteGuild(guildId);
       // Committed: evict the (empty) book, the same post-DELETE hook as
       // guildDisband, so no stale book survives keyed to a dead guild id.
-      this.tx.onGuildDisbanded(membership.guildId);
-      this.info(
+      this.tx.onGuildDisbanded(guildId);
+      return true;
+    });
+    return deleted ? 'last' : null;
+  }
+
+  /** Run a guilds DELETE behind the empty-bank guard. The DELETE cascades the
+   *  guild_banks row away, so a bank holding ANY copper or item would be
+   *  destroyed with it. The LIVE sim book is authoritative (every flushed op came
+   *  from it); null means no book is loaded, which fails CLOSED, because an
+   *  unloaded book cannot prove the persisted row is empty (the oversized-row
+   *  boot skip is exactly this state, and its row must survive).
+   *
+   *  The guard OPENS the guild-delete window and holds it across `body`: its
+   *  awaits are not tick-gated, so a bank op landing between the guard and the
+   *  DELETE would otherwise be destroyed by the cascade with its dirty mark wiped
+   *  by onGuildDisbanded. Returns false when refused (the actor is told). */
+  private async withEmptyGuildBank(
+    actor: SocialActor,
+    guildId: number,
+    body: () => Promise<boolean>,
+  ): Promise<boolean> {
+    const holdings = this.tx.beginGuildBankDelete(guildId);
+    if (!holdings || holdings.copper > 0 || holdings.items > 0) {
+      if (holdings) this.tx.endGuildBankDelete(guildId);
+      this.err(
         actor.characterId,
-        `You have left <${membership.guildName}>. The guild has disbanded.`,
-        '#ffd100',
+        'The guild bank must be emptied before the guild can be disbanded.',
       );
-    } else {
-      await this.broadcastGuild(membership.guildId, [
-        { type: 'log', text: `${actor.name} has left the guild.`, color: '#ffd100' },
-      ]);
-      this.info(actor.characterId, `You have left <${membership.guildName}>.`);
-      await this.pushGuild(membership.guildId);
+      return false;
     }
-    this.push(actor.characterId);
+    try {
+      return await body();
+    } finally {
+      this.tx.endGuildBankDelete(guildId);
+    }
   }
 
   // /gleader: hand the Guild Master title to another member. The former
@@ -1914,13 +1976,31 @@ export class SocialService {
       this.err(actor.characterId, `${target.name} is not in your guild.`);
       return;
     }
-    const stepDownRank = guildStepDownRankId(membership.ranks);
-    const result = await this.db.transferGuildLeader(
-      membership.guildId,
-      actor.characterId,
-      target.id,
-      stepDownRank,
-    );
+    const result = await this.guildAuthority.enqueue(membership.guildId, async () => {
+      const ladder = await this.db.guildRanks(membership.guildId);
+      const stepDownRank = guildStepDownRankId(ladder);
+      const moved = await this.db.transferGuildLeader(
+        membership.guildId,
+        actor.characterId,
+        target.id,
+        stepDownRank,
+      );
+      if (moved !== 'ok') return moved;
+      // Both rows moved in one DB transaction (target -> leader, former leader
+      // -> the ladder's most senior rank below it): stamp both live sims before
+      // any push resolves.
+      for (const [id, rank] of [
+        [target.id, GUILD_RANK_LEADER_ID],
+        [actor.characterId, stepDownRank],
+      ] as const) {
+        this.tx.onGuildMembershipChanged(id, {
+          guildId: membership.guildId,
+          guildName: membership.guildName,
+          ...guildBankStamp(ladder, rank),
+        });
+      }
+      return moved;
+    });
     if (result === 'no_guild') {
       this.err(actor.characterId, 'That guild no longer exists.');
       return;
@@ -1934,19 +2014,6 @@ export class SocialService {
       this.err(actor.characterId, `${target.name} is not in your guild.`);
       return;
     }
-    // Both rows moved in one DB transaction (target -> leader, former leader
-    // -> the ladder's most senior rank below it): stamp both live sims before
-    // any push resolves.
-    this.tx.onGuildMembershipChanged(target.id, {
-      guildId: membership.guildId,
-      guildName: membership.guildName,
-      rank: 'leader',
-    });
-    this.tx.onGuildMembershipChanged(actor.characterId, {
-      guildId: membership.guildId,
-      guildName: membership.guildName,
-      rank: guildBankStampRank(membership.ranks, stepDownRank),
-    });
     await this.broadcastGuild(membership.guildId, [
       {
         type: 'log',
@@ -1968,44 +2035,32 @@ export class SocialService {
       this.err(actor.characterId, 'Only the Guild Master may disband the guild.');
       return;
     }
-    // The guild bank guard: the guilds DELETE below cascades the guild_banks
-    // row away, so a disband while the bank holds ANY copper or item would
-    // destroy them. The LIVE sim book is authoritative here (every flushed op
-    // came from it); null means no book is loaded, which fails CLOSED, because
-    // an unloaded book cannot prove the persisted row is empty (the oversized-
-    // row boot skip is exactly this state, and its row must survive).
-    //
-    // The guard OPENS the guild-delete window and holds it all the way to the
-    // DELETE: the guildMembers read below is an await, and a dispatched guild
-    // bank op is not tick-gated, so an op landing in that gap was previously
-    // destroyed by the cascade with its dirty mark wiped by onGuildDisbanded.
-    const holdings = this.tx.beginGuildBankDelete(membership.guildId);
-    if (!holdings || holdings.copper > 0 || holdings.items > 0) {
-      if (holdings) this.tx.endGuildBankDelete(membership.guildId);
-      this.err(
-        actor.characterId,
-        'The guild bank must be emptied before the guild can be disbanded.',
-      );
-      return;
-    }
-    try {
-      const members = await this.db.guildMembers(membership.guildId);
-      await this.db.deleteGuild(membership.guildId);
-      // Committed: evict the (empty) book from the live sim AFTER the guard
-      // passed, so the map stays bounded and a re-created guild id starts fresh.
-      this.tx.onGuildDisbanded(membership.guildId);
-      for (const m of members) {
-        // Every member's stamp clears, online or not (the transport no-ops for
-        // characters with no live session; they re-stamp null at next join).
-        this.tx.onGuildMembershipChanged(m.id, null);
-        if (this.tx.isOnline(m.id)) {
-          this.info(m.id, `<${membership.guildName}> has been disbanded.`, '#ffd100');
-          this.push(m.id);
-        }
+    const { guildId, guildName } = membership;
+    await this.guildAuthority.enqueue(guildId, async () => {
+      const current = await this.db.guildMembership(actor.characterId);
+      if (current?.guildId !== guildId || current.rank !== 'leader') {
+        // Handed leadership over (or left) while this waited its turn.
+        this.err(actor.characterId, 'Only the Guild Master may disband the guild.');
+        return;
       }
-    } finally {
-      this.tx.endGuildBankDelete(membership.guildId);
-    }
+      await this.withEmptyGuildBank(actor, guildId, async () => {
+        const members = await this.db.guildMembers(guildId);
+        await this.db.deleteGuild(guildId);
+        // Committed: evict the (empty) book from the live sim AFTER the guard
+        // passed, so the map stays bounded and a re-created guild id starts fresh.
+        this.tx.onGuildDisbanded(guildId);
+        for (const m of members) {
+          // Every member's stamp clears, online or not (the transport no-ops for
+          // characters with no live session; they re-stamp null at next join).
+          this.tx.onGuildMembershipChanged(m.id, null);
+          if (this.tx.isOnline(m.id)) {
+            this.info(m.id, `<${guildName}> has been disbanded.`, '#ffd100');
+            this.push(m.id);
+          }
+        }
+        return true;
+      });
+    });
   }
 
   async guildKick(actor: SocialActor, name: string): Promise<void> {
@@ -2014,29 +2069,65 @@ export class SocialService {
       this.err(actor.characterId, 'You are not in a guild.');
       return;
     }
+    if (!guildRankCan(membership.ranks, membership.rank, 'remove')) {
+      this.err(actor.characterId, 'Only officers and the Guild Master may remove members.');
+      return;
+    }
+    const { guildId, guildName } = membership;
+    const target = await this.guildAuthority.enqueue(guildId, () =>
+      this.kickQueued(actor, name, guildId),
+    );
+    if (!target) return;
+    if (this.tx.isOnline(target.id)) {
+      this.info(target.id, `You have been removed from <${guildName}>.`, '#ffd100');
+      this.push(target.id);
+    }
+    await this.broadcastGuild(guildId, [
+      {
+        type: 'log',
+        text: `${target.name} has been removed from the guild by ${actor.name}.`,
+        color: '#ffd100',
+      },
+    ]);
+    await this.pushGuild(guildId);
+  }
+
+  /** guildKick's body, inside the guild's authority queue: every check here is as
+   *  fresh as the delete. Returns the removed member, or null when the actor was
+   *  refused (and told why). */
+  private async kickQueued(
+    actor: SocialActor,
+    name: string,
+    guildId: number,
+  ): Promise<{ id: number; name: string } | null> {
+    const membership = await this.db.guildMembership(actor.characterId);
+    if (membership?.guildId !== guildId) {
+      this.err(actor.characterId, 'You are not in a guild.');
+      return null;
+    }
     const ladder = membership.ranks;
     if (!guildRankCan(ladder, membership.rank, 'remove')) {
       this.err(actor.characterId, 'Only officers and the Guild Master may remove members.');
-      return;
+      return null;
     }
     const target = await this.db.findCharacterByName(String(name ?? '').trim());
     if (!target) {
       this.err(actor.characterId, `No character named '${name}'.`);
-      return;
+      return null;
     }
     if (target.id === actor.characterId) {
       this.err(actor.characterId, 'Use Leave Guild to remove yourself.');
-      return;
+      return null;
     }
     const targetMembership = await this.db.guildMembership(target.id);
     if (!targetMembership || targetMembership.guildId !== membership.guildId) {
       this.err(actor.characterId, `${target.name} is not in your guild.`);
-      return;
+      return null;
     }
     const targetRank = effectiveGuildRankId(ladder, targetMembership.rank);
     if (targetRank === GUILD_RANK_LEADER_ID) {
       this.err(actor.characterId, 'You cannot remove the Guild Master.');
-      return;
+      return null;
     }
     // A rank's powers over another member reach strictly LOWER ranks only.
     if (!guildRankCanRemove(ladder, membership.rank, targetRank)) {
@@ -2046,30 +2137,23 @@ export class SocialService {
           ? 'Only the Guild Master may remove an officer.'
           : 'You can only do that to members below your own rank.',
       );
-      return;
+      return null;
     }
-    await this.db.removeGuildMember(target.id);
+    if (!(await this.db.removeGuildMember(target.id, guildId))) {
+      this.err(actor.characterId, `${target.name} is not in your guild.`);
+      return null;
+    }
     // Removed in the DB: clear the live sim stamp before any push resolves.
     this.tx.onGuildMembershipChanged(target.id, null);
-    if (this.tx.isOnline(target.id)) {
-      this.info(target.id, `You have been removed from <${membership.guildName}>.`, '#ffd100');
-      this.push(target.id);
-    }
-    await this.broadcastGuild(membership.guildId, [
-      {
-        type: 'log',
-        text: `${target.name} has been removed from the guild by ${actor.name}.`,
-        color: '#ffd100',
-      },
-    ]);
-    await this.pushGuild(membership.guildId);
+    return target;
   }
 
   // /gpromote and /gdemote: move a member ONE rank up or down the guild's
   // ladder. Gated on the 'promote' permission (the Guild Master's alone on
   // the default ladder), and only ever between ranks strictly below the
-  // actor's own: nobody lifts a member to their own rank or above, and the
-  // Guild Master title itself only moves by transfer.
+  // actor's own: nobody lifts a member to their own rank or above, nobody hands
+  // out guild bank rights their own rank lacks, and the Guild Master title
+  // itself only moves by transfer.
   async guildPromote(actor: SocialActor, name: string): Promise<void> {
     await this.guildStepRank(actor, name, 'promote');
   }
@@ -2088,25 +2172,61 @@ export class SocialService {
       this.err(actor.characterId, 'You are not in a guild.');
       return;
     }
+    // A certain refusal never takes a turn: any member can send this command,
+    // and a queue full of them would hold up the Guild Master's own changes.
+    if (!guildRankCan(membership.ranks, membership.rank, 'promote')) {
+      this.err(actor.characterId, 'Only the Guild Master may change ranks.');
+      return;
+    }
+    const { guildId } = membership;
+    const text = await this.guildAuthority.enqueue(guildId, () =>
+      this.stepRankQueued(actor, name, direction, guildId),
+    );
+    if (text === null) return;
+    await this.broadcastGuild(guildId, [{ type: 'log', text, color: '#40ff7f' }]);
+    await this.pushGuild(guildId);
+  }
+
+  /** guildStepRank's body, inside the guild's authority queue: every read here
+   *  is as fresh as the write. Returns the guild's announcement, or null when
+   *  the actor was refused (and told why). */
+  private async stepRankQueued(
+    actor: SocialActor,
+    name: string,
+    direction: 'promote' | 'demote',
+    guildId: number,
+  ): Promise<string | null> {
+    const membership = await this.db.guildMembership(actor.characterId);
+    if (membership?.guildId !== guildId) {
+      this.err(actor.characterId, 'You are not in a guild.');
+      return null;
+    }
     const ladder = membership.ranks;
     if (!guildRankCan(ladder, membership.rank, 'promote')) {
       this.err(actor.characterId, 'Only the Guild Master may change ranks.');
-      return;
+      return null;
     }
     const target = await this.db.findCharacterByName(String(name ?? '').trim());
     if (!target || target.id === actor.characterId) {
       this.err(actor.characterId, `No such guild member '${name}'.`);
-      return;
+      return null;
     }
     const targetMembership = await this.db.guildMembership(target.id);
     if (!targetMembership || targetMembership.guildId !== membership.guildId) {
       this.err(actor.characterId, `${target.name} is not in your guild.`);
-      return;
+      return null;
     }
     const targetRank = effectiveGuildRankId(ladder, targetMembership.rank);
     if (!guildRankOutranks(ladder, membership.rank, targetRank)) {
       this.err(actor.characterId, 'You can only do that to members below your own rank.');
-      return;
+      return null;
+    }
+    if (guildRankMoveBeyondBankRights(ladder, membership.rank, targetRank, direction)) {
+      this.err(
+        actor.characterId,
+        'You cannot move a member to a rank with guild bank rights you do not have.',
+      );
+      return null;
     }
     const rank =
       direction === 'promote'
@@ -2124,7 +2244,7 @@ export class SocialService {
           ? `${target.name} is already ${rankLabel(ladder, targetRank)}.`
           : 'You can only do that to members below your own rank.',
       );
-      return;
+      return null;
     }
     const moved = await this.db.setGuildRank(target.id, membership.guildId, rank);
     if (!moved) {
@@ -2132,24 +2252,21 @@ export class SocialService {
       // switch committed between the membership read above and the UPDATE):
       // the predicated write matched no row, so NOTHING changed in the DB and
       // NOTHING may be stamped. Stamping here would assert a rank the DB
-      // refused, which the guild bank's officer gate would honor: privilege
+      // refused, which the guild bank's rights gate would honor: privilege
       // escalation with no corrective push (a removed character is no longer
       // in pushGuild's member list).
       this.err(actor.characterId, `${target.name} is not in your guild.`);
-      return;
+      return null;
     }
     // Rank moved in the DB (row confirmed): stamp the live sim before any
-    // push resolves. A demote lands on the guild bank's officer gate
+    // push resolves. A demote lands on the guild bank's rights gate
     // IMMEDIATELY (the stale-rank window is privilege-escalation-shaped).
     this.tx.onGuildMembershipChanged(target.id, {
       guildId: membership.guildId,
       guildName: membership.guildName,
-      rank: guildBankStampRank(ladder, rank),
+      ...guildBankStamp(ladder, rank),
     });
-    await this.broadcastGuild(membership.guildId, [
-      { type: 'log', text: `${target.name} is now ${rankLabel(ladder, rank)}.`, color: '#40ff7f' },
-    ]);
-    await this.pushGuild(membership.guildId);
+    return `${target.name} is now ${rankLabel(ladder, rank)}.`;
   }
 
   // Replace the guild's rank ladder (docs/prd/guild-custom-ranks.md): the
@@ -2176,29 +2293,41 @@ export class SocialService {
       this.err(actor.characterId, 'That rank title is not allowed.');
       return;
     }
-    const saved = await this.db.setGuildRankLadder(membership.guildId, actor.characterId, ladder);
+    const saved = await this.guildAuthority.enqueue(membership.guildId, async () => {
+      // Read BEFORE the commit: a roster read that fails after it would leave
+      // revoked rights live on every online member with nothing to correct them.
+      const members = await this.db.guildMembers(membership.guildId);
+      const ok = await this.db.setGuildRankLadder(membership.guildId, actor.characterId, ladder);
+      if (!ok) return false;
+      // Committed: every member's permissions may have moved (regranted or
+      // revoked bank rights; a deleted rank's holders, whose old id the new
+      // ladder reads as the joining rank), so re-stamp every member before any
+      // push resolves. The transport no-ops for offline members; they stamp
+      // from durable truth at their next join.
+      for (const m of members) {
+        this.tx.onGuildMembershipChanged(m.id, {
+          guildId: membership.guildId,
+          guildName: membership.guildName,
+          ...guildBankStamp(ladder, m.rank),
+        });
+      }
+      return true;
+    });
     if (!saved) {
       // Lost leadership between the gate above and the compare-and-set.
       this.err(actor.characterId, 'Only the Guild Master may change ranks.');
       return;
     }
-    // Committed: every member's permissions may have moved (a regranted or
-    // revoked vault, a deleted rank's holders now at the joining rank), so
-    // re-stamp every member's live vault tier before any push resolves. The
-    // transport no-ops for offline members; they stamp from durable truth at
-    // their next join.
-    const members = await this.db.guildMembers(membership.guildId);
-    for (const m of members) {
-      this.tx.onGuildMembershipChanged(m.id, {
-        guildId: membership.guildId,
-        guildName: membership.guildName,
-        rank: guildBankStampRank(ladder, m.rank),
-      });
-    }
     await this.broadcastGuild(membership.guildId, [
       { type: 'log', text: 'The guild ranks have been updated.', color: '#40ff7f' },
     ]);
     await this.pushGuild(membership.guildId);
+  }
+
+  /** A rank save from a client that predates the current permissions (see
+   *  GUILD_RANK_LADDER_VERSION): nothing is written. */
+  guildRanksOutdated(actor: SocialActor): void {
+    this.err(actor.characterId, 'Your game is out of date. Reload it before changing guild ranks.');
   }
 
   async guildChat(actor: SocialActor, rawText: string): Promise<boolean> {
