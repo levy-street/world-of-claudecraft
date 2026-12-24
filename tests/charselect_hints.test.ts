@@ -9,6 +9,7 @@ import {
   charselectHintsHtml,
   charselectLockoutRows,
   charselectLockoutsHtml,
+  charselectVaultHtml,
   charselectZoneLabel,
   inLockoutDisclosure,
   wireCharselectRow,
@@ -315,5 +316,46 @@ describe('wireCharselectRow', () => {
     expect(fire('keydown', outside, 'Tab')).toBe(false);
     expect(fire('keydown', outside, 'Escape')).toBe(false);
     expect(log).toEqual([]);
+  });
+});
+
+describe('charselectVaultHtml', () => {
+  it('shows the chest, a visible label and where to collect only when a reward is ready', () => {
+    setLanguage('en');
+    expect(charselectVaultHtml({ online: false, weeklyVaultReady: true })).toBe(
+      '<span class="char-vault-hint" title="Rewards are waiting. Visit the Vault Keeper in Eastbrook to open and claim."><img class="char-vault-icon" src="/ui/chrome/chest.webp" alt="" draggable="false">Your weekly rewards are ready</span>',
+    );
+    expect(charselectVaultHtml({ online: false, weeklyVaultReady: false })).toBe('');
+    // An older server sends no field.
+    expect(charselectVaultHtml({ online: false })).toBe('');
+  });
+
+  it('sits between the location and the lockouts, on an in-world row too', () => {
+    setLanguage('en');
+    const html = charselectHintsHtml(
+      {
+        online: true,
+        zoneId: 'mirefen_marsh',
+        weeklyVaultReady: true,
+        raidLockouts: { nythraxis_boss_arena: NOW + HOUR },
+      },
+      NOW,
+    );
+    const order = ['char-zone-hint', 'char-vault-hint', 'char-lockout-hint', 'char-inworld-hint'];
+    const at = order.map((cls) => html.indexOf(`class="${cls}"`));
+    expect(at.every((i) => i >= 0)).toBe(true);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
+  it('follows the active language', async () => {
+    await ensureLocaleLoaded('ja_JP');
+    setLanguage('ja_JP');
+    try {
+      const html = charselectVaultHtml({ online: false, weeklyVaultReady: true });
+      expect(html).toContain(esc(t('hudChrome.weeklyRewards.readyTitle')));
+      expect(html).not.toContain('Your weekly rewards are ready');
+    } finally {
+      setLanguage('en');
+    }
   });
 });

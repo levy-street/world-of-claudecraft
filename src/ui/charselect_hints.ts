@@ -1,9 +1,10 @@
 // The hint lines under a character-select roster row's level line: the zone
 // the character stands in (so the owner can see where every character is
 // without logging each one in), the raid lockouts it still carries (named and
-// timed through the same rule as the in-world minimap badge), and the in-world
-// notice for a character another session holds. Pure string builder, no DOM:
-// main.ts drops the markup into the row it composes.
+// timed through the same rule as the in-world minimap badge), whether a Weekly
+// Vault reward is waiting, and the in-world notice for a character another
+// session holds. Pure string builder, no DOM: main.ts drops the markup into the
+// row it composes.
 //
 // The countdown subtracts the caller's clock from the server's absolute unlock
 // epoch, exactly as the in-world badge does (online.ts raidLockouts()), so a
@@ -12,6 +13,7 @@
 // keeps that reading until the roster refetches (realm, sort or language
 // change, or re-entry), which the minute granularity makes harmless.
 import { LOCKOUT_KIND_ORDER, lockoutKind, type RaidLockoutKind } from '../sim/raid_lockout_state';
+import { chromeIconUrl } from './chrome_icon_art';
 import { zoneDisplayName } from './entity_i18n';
 import { esc } from './esc';
 import { formatNumber, t } from './i18n';
@@ -25,6 +27,8 @@ export interface CharselectHintSource {
   /** Lockout id -> absolute unlock epoch ms (the server already dropped expired
    *  entries; the row drops any that lapse between the fetch and the paint). */
   raidLockouts?: Record<string, number> | null;
+  /** The server found a collectable Weekly Vault reward on this character. */
+  weeklyVaultReady?: boolean;
 }
 
 /** One roster-row lockout, ready to render: the localized raid name and the
@@ -109,6 +113,18 @@ export function charselectLockoutsHtml(c: CharselectHintSource, nowMs: number): 
   return `<details class="char-lockout-hint"><summary class="char-lockout-label">${esc(summary)}</summary>${groups}</details>`;
 }
 
+/** The Weekly Vault line: the vault window's chest beside its "ready" title. The
+ *  label is visible, not hover-only, so touch players and screen readers get
+ *  it too; the tooltip only adds where to collect. '' when nothing is ready. */
+export function charselectVaultHtml(c: CharselectHintSource): string {
+  if (c.weeklyVaultReady !== true) return '';
+  return `<span class="char-vault-hint" title="${esc(
+    t('hudChrome.weeklyRewards.previewClaimNotice'),
+  )}"><img class="char-vault-icon" src="${chromeIconUrl('chest')}" alt="" draggable="false">${esc(
+    t('hudChrome.weeklyRewards.readyTitle'),
+  )}</span>`;
+}
+
 /** The slice of a DOM event the row wiring reads. Duck-typed (with the row
  *  host below) so this module stays host-agnostic: no DOM globals, and a test
  *  passes fakes. */
@@ -166,9 +182,9 @@ export function charselectHintsHtml(c: CharselectHintSource, nowMs: number): str
   const zoneHint = zone
     ? `<span class="char-zone-hint">${esc(t('character.currentLocation', { zone }))}</span>`
     : '';
-  // Lockouts sit between the zone and the in-world notice: both state lines
-  // first, the warning that explains the Take Over button last, nearest the
-  // row's actions.
+  // The vault and lockout lines sit between the zone and the in-world notice:
+  // state lines first, the warning that explains the Take Over button last,
+  // nearest the row's actions.
   const lockoutHint = charselectLockoutsHtml(c, nowMs);
   // Online characters explain themselves on their own hint line (below the
   // class) instead of a terse "(in world)" suffix, so the reason for the Take
@@ -176,5 +192,5 @@ export function charselectHintsHtml(c: CharselectHintSource, nowMs: number): str
   const inWorldHint = c.online
     ? `<span class="char-inworld-hint">${esc(t('character.inWorldHint'))}</span>`
     : '';
-  return `${zoneHint}${lockoutHint}${inWorldHint}`;
+  return `${zoneHint}${charselectVaultHtml(c)}${lockoutHint}${inWorldHint}`;
 }

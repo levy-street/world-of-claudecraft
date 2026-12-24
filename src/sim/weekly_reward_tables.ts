@@ -9,7 +9,6 @@ import {
 import { DUNGEONS, ITEMS, MOBS } from './data';
 import { RAID_MIN_PLAYERS } from './item_level';
 import { heroicLootItemId } from './loot/heroic_item';
-import type { PlayerMeta } from './sim';
 import type { PlayerClass } from './types';
 import { weeklyLootSpecFitsItem } from './weekly_loot_spec';
 import { weeklyRewardFitsClass, weeklyRewardItemAllowed } from './weekly_reward_eligibility';
@@ -98,11 +97,12 @@ export function weeklyBossTable(id: unknown) {
 }
 
 /** Import only proven final-boss clears, never infer that intermediate bosses died. */
-export function historicalWeeklyBossUnlocks(meta: PlayerMeta): WeeklyBossUnlocks {
+export function historicalWeeklyBossUnlocks(
+  clears: Readonly<Record<string, number>>,
+): WeeklyBossUnlocks {
   const unlocks: WeeklyBossUnlocks = {};
   for (const { bossId, dungeonId } of WEEKLY_BOSS_TABLES) {
     if (HEROIC_DUNGEON_TUNING[dungeonId].finalBossId !== bossId) continue;
-    const clears = meta.deedStats.dungeonClears;
     const tier = clears[`${dungeonId}:heroic`] > 0 ? 2 : clears[dungeonId] > 0 ? 1 : 0;
     if (tier) unlocks[bossId] = tier;
   }
