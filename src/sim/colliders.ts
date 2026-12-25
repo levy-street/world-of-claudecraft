@@ -1576,7 +1576,7 @@ function collidersInCell(grid: ColliderGrid, seed: number, gx: number, gz: numbe
   return combined;
 }
 
-function instanceLocal(
+export function instanceLocal(
   x: number,
   z: number,
 ): {
