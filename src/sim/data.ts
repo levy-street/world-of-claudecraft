@@ -1740,6 +1740,13 @@ export function isRiftPos(x: number): boolean {
   return x >= RIFT_BAND_X_MIN && x < RIFT_BAND_X_MAX;
 }
 
+/** The interiors whose entry sets the player's heading (teleport_arrival.ts
+ *  faceInstanceEntry): dungeons, rift floors and Buried Hoards. A client's own heading
+ *  counts there again only once it has acknowledged the entry. */
+export function isEntryFacingInterior(x: number): boolean {
+  return dungeonAt(x) !== null || isRiftPos(x);
+}
+
 // Rift-floor origin for a far-off z, slot-major then floor-minor. Mirrors
 // arenaOriginAt: the renderer uses it to place the generated interior at the
 // same origin the sim spawned it (callers always probe positions already

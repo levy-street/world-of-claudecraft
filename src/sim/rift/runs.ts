@@ -35,6 +35,7 @@ import {
 import { cancelProfessionSessionOnDisplacement } from '../professions/session_teardown';
 import { shadowActionsLocked } from '../shadow_action_lock';
 import type { SimContext } from '../sim_context';
+import { faceInstanceEntry } from '../teleport_arrival';
 import {
   finishLocalVaultAttempt,
   mayEnterVaultPortal,
@@ -969,7 +970,7 @@ export function enterRift(
   p.pos = ctx.groundPos(origin.x + floor.entry.x, origin.z + floor.entry.z);
   p.prevPos = { ...p.pos };
   ctx.rebucket(p);
-  p.facing = 0;
+  faceInstanceEntry(p, r.meta.moveInput);
   p.targetId = null;
   p.autoAttack = false;
   inst.emptyFor = 0;
@@ -1058,14 +1059,15 @@ export function descendRift(ctx: SimContext, pid?: number): void {
 
   for (const id of descenders) {
     const e = ctx.entities.get(id);
-    if (!e) continue;
+    const meta = ctx.players.get(id);
+    if (!e || !meta) continue;
     // Same every-teleport teardown as the entry above: a descender can be
     // mid-cast at the moment the floor advances under the whole party.
     cancelProfessionSessionOnDisplacement(ctx, e);
     e.pos = { ...entryPos };
     e.prevPos = { ...e.pos };
     ctx.rebucket(e);
-    e.facing = 0;
+    faceInstanceEntry(e, meta.moveInput);
     e.targetId = null;
     e.autoAttack = false;
     emitRiftState(ctx, id, inst, true);
