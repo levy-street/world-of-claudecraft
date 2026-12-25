@@ -21147,6 +21147,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.controller.deviceDisconnected': '未检测到手柄',
   'hudChrome.crafting.materialsFooter': '仓库中的材料会自动取用。可在制作站学习更多配方。',
   'hudChrome.partyFrames.header': '队伍',
+  'hudChrome.partyFrames.connectionLost': '{name}已断开连接。',
+  'hudChrome.partyFrames.connectionBack': '{name}已重新连接。',
   'hudChrome.professions.retentionFooter': '重置专业后保留60%的技能。',
   'hudChrome.professions.tutorialLink': '专业教程',
   'hudChrome.marketWindow.mixedListingsFooter':
@@ -22037,6 +22039,7 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerCancel': '取消',
   'hudChrome.bags.reorderLocked': '锁定物品会留在原背包格。解锁后才能移动。',
   'hudChrome.nameplate.bountyTag': '悬赏',
+  'hudChrome.nameplate.disconnectedTag': '已断线',
   'hudChrome.keybindLayout.title': '键盘布局',
   'hudChrome.keybindLayout.open': '转换',
   'hudChrome.keybindLayout.from': '热键原布局',

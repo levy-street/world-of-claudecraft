@@ -5050,6 +5050,7 @@ export const cs_CZ: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "PRYČ",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Cena {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Odměna za hlavu",
@@ -5103,6 +5104,8 @@ export const cs_CZ: EnTranslations = {
     "partyFrames": {
       "header": "Strana",
       "section": "Rámečky skupiny a raidu",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Možnosti rámečků skupiny",
       "unlock": "Přesunout rámečky skupiny a raidu",
       "lock": "Zamknout rámečky skupiny a raidu",

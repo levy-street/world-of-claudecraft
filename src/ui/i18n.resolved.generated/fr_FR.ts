@@ -5050,6 +5050,7 @@ export const fr_FR: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Prime {honor}",
       "pvpTag": "JcJ",
       "bountyTag": "Prime",
@@ -5103,6 +5104,8 @@ export const fr_FR: EnTranslations = {
     "partyFrames": {
       "header": "Faire la fête",
       "section": "Cadres de groupe et de raid",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Options des cadres de groupe",
       "unlock": "Déplacer les cadres de groupe et de raid",
       "lock": "Verrouiller les cadres de groupe et de raid",

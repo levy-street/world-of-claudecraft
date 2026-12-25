@@ -107,7 +107,11 @@ function stateOf(painter: NameplatePainter, id: number): NameplateCanvasState {
   return state;
 }
 
-function harness(targets: Entity[], isHostilePlayer: (e: Entity) => boolean = () => false) {
+function harness(
+  targets: Entity[],
+  isHostilePlayer: (e: Entity) => boolean = () => false,
+  partyInfo: unknown = null,
+) {
   const me = entity({ id: 1, name: 'Me', pos: { x: 0, y: 0, z: 3 } as Entity['pos'] });
   const views = new Map<number, EntityView>();
   for (const target of targets) views.set(target.id, view());
@@ -122,6 +126,7 @@ function harness(targets: Entity[], isHostilePlayer: (e: Entity) => boolean = ()
     entities,
     markerFor: () => null,
     questState: () => 'available',
+    partyInfo,
   } as unknown as IWorld;
   const layer = document.createElement('div');
   const painter = new NameplatePainter({
@@ -194,6 +199,27 @@ describe('the nameplate <PvP> tag', () => {
     expect(state.name).toBe('<PvP> Aleph');
     painter.update(true);
     expect(state.name).toBe('<PvP> Bet');
+  });
+});
+
+describe('the nameplate <Disconnected> tag', () => {
+  it('marks only a group member the server reports as lost, in place of <AFK>', () => {
+    const members = [
+      { pid: 1, connected: 0 },
+      { pid: 2, connected: 0 },
+      { pid: 3, connected: 1 },
+    ];
+    const lost = entity({ id: 2, name: 'Aleph', afk: true });
+    const fine = entity({ id: 3, name: 'Bet', afk: true });
+    const stranger = entity({ id: 4, name: 'Gimel' });
+    const { painter } = harness([lost, fine, stranger], () => false, { members });
+    painter.update(true);
+    expect(stateOf(painter, 2).name).toBe('<Disconnected> Aleph');
+    expect(stateOf(painter, 3).name).toBe('<AFK> Bet');
+    expect(stateOf(painter, 4).name).toBe('Gimel');
+    members[1].connected = 1;
+    painter.update(true);
+    expect(stateOf(painter, 2).name).toBe('<AFK> Aleph');
   });
 });
 

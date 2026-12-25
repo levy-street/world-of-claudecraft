@@ -5050,6 +5050,7 @@ export const sv_SE: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "BV",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Belöning {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Skottpengar",
@@ -5103,6 +5104,8 @@ export const sv_SE: EnTranslations = {
     "partyFrames": {
       "header": "Party",
       "section": "Grupp- och raidramar",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Alternativ för gruppramar",
       "unlock": "Flytta grupp- och raidramar",
       "lock": "Lås grupp- och raidramar",

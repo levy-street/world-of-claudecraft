@@ -5050,6 +5050,7 @@ export const it_IT: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Taglia {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Taglia",
@@ -5103,6 +5104,8 @@ export const it_IT: EnTranslations = {
     "partyFrames": {
       "header": "Festa",
       "section": "Riquadri gruppo e incursione",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Opzioni riquadro gruppo",
       "unlock": "Sposta i riquadri di gruppo e incursione",
       "lock": "Blocca i riquadri di gruppo e incursione",

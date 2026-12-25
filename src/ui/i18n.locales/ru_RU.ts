@@ -22614,6 +22614,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.crafting.materialsFooter':
     'Материалы из хранилища используются автоматически. Новые рецепты можно изучить у станка.',
   'hudChrome.partyFrames.header': 'Группа',
+  'hudChrome.partyFrames.connectionLost': '{name}: соединение потеряно.',
+  'hudChrome.partyFrames.connectionBack': '{name}: соединение восстановлено.',
   'hudChrome.professions.retentionFooter': 'При смене специализации сохраняется 60% навыка.',
   'hudChrome.professions.tutorialLink': 'Обучение профессиям',
   'hudChrome.marketWindow.mixedListingsFooter':
@@ -23593,6 +23595,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bags.reorderLocked':
     'Закрепленные предметы остаются в своих ячейках. Снимите закрепление, чтобы переместить.',
   'hudChrome.nameplate.bountyTag': 'Награда',
+  'hudChrome.nameplate.disconnectedTag': 'Нет связи',
   'hudChrome.keybindLayout.title': 'Раскладка клавиатуры',
   'hudChrome.keybindLayout.open': 'Преобразовать',
   'hudChrome.keybindLayout.from': 'Горячие клавиши для',

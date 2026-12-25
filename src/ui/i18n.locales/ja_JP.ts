@@ -20517,6 +20517,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.crafting.materialsFooter':
     '保管庫の素材は自動的に使用されます。ステーションでさらにレシピを習得できます。',
   'hudChrome.partyFrames.header': 'パーティ',
+  'hudChrome.partyFrames.connectionLost': '{name}の接続が切れました。',
+  'hudChrome.partyFrames.connectionBack': '{name}が再接続しました。',
   'hudChrome.professions.retentionFooter': 'リスペック時はスキルの60%を保持します。',
   'hudChrome.professions.tutorialLink': '専門技能チュートリアル',
   'hudChrome.marketWindow.mixedListingsFooter':
@@ -21462,6 +21464,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bags.reorderLocked':
     'ロックされたアイテムはバッグ枠に残ります。移動するにはロックを解除してください。',
   'hudChrome.nameplate.bountyTag': '賞金首',
+  'hudChrome.nameplate.disconnectedTag': '切断',
   'hudChrome.keybindLayout.title': 'キーボード配列',
   'hudChrome.keybindLayout.open': '変換',
   'hudChrome.keybindLayout.from': 'ホットキーの元配列',

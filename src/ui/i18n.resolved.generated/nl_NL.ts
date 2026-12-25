@@ -5050,6 +5050,7 @@ export const nl_NL: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Premie {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Premie",
@@ -5103,6 +5104,8 @@ export const nl_NL: EnTranslations = {
     "partyFrames": {
       "header": "Feest",
       "section": "Groeps- en raidframes",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Groepsframe-opties",
       "unlock": "Groeps- en raidframes verplaatsen",
       "lock": "Groeps- en raidframes vergrendelen",

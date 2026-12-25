@@ -20466,6 +20466,8 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.crafting.materialsFooter':
     '보관함의 재료는 자동으로 사용됩니다. 작업대에서 더 많은 제작법을 배우세요.',
   'hudChrome.partyFrames.header': '파티',
+  'hudChrome.partyFrames.connectionLost': '{name}님의 연결이 끊어졌습니다.',
+  'hudChrome.partyFrames.connectionBack': '{name}님이 다시 연결되었습니다.',
   'hudChrome.professions.retentionFooter': '전문 기술 재설정 시 숙련도의 60%가 유지됩니다.',
   'hudChrome.professions.tutorialLink': '전문 기술 튜토리얼',
   'hudChrome.marketWindow.mixedListingsFooter':
@@ -21425,6 +21427,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerCancel': '취소',
   'hudChrome.bags.reorderLocked': '잠긴 아이템은 가방 칸에 남습니다. 이동하려면 잠금을 해제하세요.',
   'hudChrome.nameplate.bountyTag': '현상금',
+  'hudChrome.nameplate.disconnectedTag': '연결 끊김',
   'hudChrome.keybindLayout.title': '키보드 배열',
   'hudChrome.keybindLayout.open': '변환',
   'hudChrome.keybindLayout.from': '단축키 원본 배열',

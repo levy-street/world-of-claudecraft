@@ -812,6 +812,7 @@ import { PaladinDevotionPainter } from './paladin_devotion_painter';
 import { createPaladinDevotionView } from './paladin_devotion_view';
 import { PartyBelowTargetPainter } from './party_below_target_painter';
 import { loadPartyCollapsed, savePartyCollapsed } from './party_collapse';
+import { PartyConnectionNotices } from './party_connection_notices';
 import type { PartyRowAuraDeps } from './party_frame_row';
 import {
   partyFrameSignature,
@@ -4885,6 +4886,7 @@ export class Hud {
   // + click/contextmenu re-attach. The pool owns #party-frames; updatePartyFrames
   // feeds it the pure selectPartyFrameMembers result only when the cheap signature
   // changed. All closures are lazy, so this field initializer is safe.
+  private readonly partyConnection = new PartyConnectionNotices();
   private readonly partyFramesPainter = new PartyFramesPainter(
     this.writerFacet,
     this.partyFramesEl,
@@ -16693,6 +16695,7 @@ export class Hud {
     const target =
       this.sim.player.targetId !== null ? this.sim.entities.get(this.sim.player.targetId) : null;
     const info = this.sim.partyInfo;
+    this.partyConnection.update(info, this.sim.playerId, (s) => this.log(s, HUD_LOG.NOTICE));
     const dungeonId = info ? (dungeonAt(this.sim.player.pos.x)?.id ?? null) : null;
     this.partyFramesPainter.setGuideControl(this.raidBossGuideWindow.syncAvailability(dungeonId));
     // Re-seat below the target only when its measured stack overlaps this column.

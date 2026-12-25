@@ -5050,6 +5050,7 @@ export const zh_TW: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "暫離",
+      "disconnectedTag": "已斷線",
       "hillBountyTag": "懸賞 {honor}",
       "pvpTag": "PvP",
       "bountyTag": "懸賞",
@@ -5103,6 +5104,8 @@ export const zh_TW: EnTranslations = {
     "partyFrames": {
       "header": "隊伍",
       "section": "隊伍和團隊框體",
+      "connectionLost": "{name}已中斷連線。",
+      "connectionBack": "{name}已重新連線。",
       "optionsSection": "隊伍框體選項",
       "unlock": "移動隊伍和團隊框體",
       "lock": "鎖定隊伍和團隊框體",

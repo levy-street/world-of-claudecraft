@@ -5050,6 +5050,7 @@ export const tr_TR: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "UZAKTA",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Ödül {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Baş ödülü",
@@ -5103,6 +5104,8 @@ export const tr_TR: EnTranslations = {
     "partyFrames": {
       "header": "Parti",
       "section": "Grup ve Akın Çerçeveleri",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Grup Çerçevesi Seçenekleri",
       "unlock": "Grup ve akın çerçevelerini taşı",
       "lock": "Grup ve akın çerçevelerini kilitle",

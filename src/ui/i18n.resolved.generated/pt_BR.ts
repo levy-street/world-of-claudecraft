@@ -5050,6 +5050,7 @@ export const pt_BR: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Recompensa {honor}",
       "pvpTag": "JcJ",
       "bountyTag": "Recompensa pela cabeça",
@@ -5103,6 +5104,8 @@ export const pt_BR: EnTranslations = {
     "partyFrames": {
       "header": "Festa",
       "section": "Quadros de grupo e raide",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Opções de Quadros de Grupo",
       "unlock": "Mover quadros de grupo e raide",
       "lock": "Bloquear quadros de grupo e raide",

@@ -5050,6 +5050,7 @@ export const ja_JP: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "退席",
+      "disconnectedTag": "切断",
       "hillBountyTag": "賞金 {honor}",
       "pvpTag": "PvP",
       "bountyTag": "賞金首",
@@ -5103,6 +5104,8 @@ export const ja_JP: EnTranslations = {
     "partyFrames": {
       "header": "パーティ",
       "section": "パーティ・レイドフレーム",
+      "connectionLost": "{name}の接続が切れました。",
+      "connectionBack": "{name}が再接続しました。",
       "optionsSection": "パーティフレーム設定",
       "unlock": "パーティ・レイドフレームを移動",
       "lock": "パーティ・レイドフレームを固定",

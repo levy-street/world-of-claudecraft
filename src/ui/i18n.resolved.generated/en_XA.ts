@@ -5050,6 +5050,7 @@ export const en_XA: EnTranslations = {
       "mobLevel": "[{level}]",
       "mobEliteLevel": "[{level}+]",
       "afkTag": "[ÁƑĶ]",
+      "disconnectedTag": "[Ðíšçóññéçţéð]",
       "hillBountyTag": "[Ɓóúñţý {honor}]",
       "pvpTag": "[ÞʋÞ]",
       "bountyTag": "[Ɓóúñţý]",
@@ -5103,6 +5104,8 @@ export const en_XA: EnTranslations = {
     "partyFrames": {
       "header": "[Þáŕţý]",
       "section": "[Þáŕţý áñð Ŕáíð Ƒŕáɱéš]",
+      "connectionLost": "[{name} ļóšţ çóññéçţíóñ.]",
+      "connectionBack": "[{name} ĥáš ŕéçóññéçţéð.]",
       "optionsSection": "[Þáŕţý Ƒŕáɱé Óþţíóñš]",
       "unlock": "[Ɱóʋé þáŕţý áñð ŕáíð ƒŕáɱéš]",
       "lock": "[Ļóçķ þáŕţý áñð ŕáíð ƒŕáɱéš]",

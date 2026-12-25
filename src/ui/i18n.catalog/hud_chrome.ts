@@ -6403,6 +6403,10 @@ export const hudChromeStrings = {
     // /afk tag prefixed to a player's overhead name (nameplate_painter.ts wraps
     // it in angle brackets: "<AFK> Name"). Short label, not a sentence.
     afkTag: 'AFK',
+    // A group member whose connection dropped, same bracket convention as
+    // afkTag and shown in its place. Only the player's own group sees it.
+    // Wordy (M16), so the five non-Latin fills ship in this same change.
+    disconnectedTag: 'Disconnected',
     // King of the Hill: the Honor this player is worth while a kill streak runs
     // (src/ui/hill_bounty_tag.ts wraps it in < >, like the PvP and AFK tags).
     hillBountyTag: 'Bounty {honor}',
@@ -6507,6 +6511,10 @@ export const hudChromeStrings = {
   partyFrames: {
     header: 'Party',
     section: 'Party and Raid Frames',
+    // Chat lines when a group member's connection drops and when it returns
+    // (src/ui/party_connection_notices.ts). Wordy (M16): fills land here too.
+    connectionLost: '{name} lost connection.',
+    connectionBack: '{name} has reconnected.',
     // The Frames tab's one labelled subsection (options window): every
     // declarative row there tunes the party frames now. Wordy (M16):
     // non-Latin fills land in this change.
