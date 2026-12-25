@@ -109,7 +109,7 @@ function noPetError(ctx: SimContext, e: Entity, fallback = 'You have no pet.'): 
 // Encounter-authored movement locks freeze the owner's direct command surface too.
 // This guard intentionally lives only on user-issued commands: passive pet AI and
 // system lifecycle operations (summon/restore/stow) remain encounter-owned.
-function petCommandBlockedByControl(ctx: SimContext, owner: Entity): boolean {
+export function petCommandBlockedByControl(ctx: SimContext, owner: Entity): boolean {
   const meta = ctx.players.get(owner.id);
   if (
     meta &&

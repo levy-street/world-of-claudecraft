@@ -92,14 +92,14 @@ describe('ClientWorld Talent V2 authority boundary', () => {
     client.loadouts = [mirrored];
     client.activeLoadout = 0;
 
-    client.saveLoadout('New build', [], { spec: 'fury', rows: {} });
+    client.saveSet({ name: 'New build', bar: [], alloc: { spec: 'fury', rows: {} } });
     client.deleteLoadout(0);
 
     expect(client.loadouts).toEqual([mirrored]);
     expect(client.activeLoadout).toBe(0);
     expect(client.talents).toEqual({ spec: null, rows: {} });
     expect((client as any).cmd).toHaveBeenNthCalledWith(1, {
-      cmd: 'saveLoadout',
+      cmd: 'saveSet',
       name: 'New build',
       bar: [],
       alloc: { spec: 'fury', rows: {} },

@@ -425,6 +425,24 @@ export class CooldownManagerController {
     this.layer.classList.toggle('placement', on);
   }
 
+  /** The store key a saved set snapshots for its device prefs. */
+  get storageKey(): string {
+    return this.store.storageKey;
+  }
+
+  /** Cold path: a saved set wrote this character's stored layout back, so re-read
+   *  it and rebuild every group and button from it. */
+  reloadFromStorage(): void {
+    this.store.reload();
+    this.groups = this.store.getGroups();
+    this.layout = this.store.getLayout();
+    this.seen = this.store.getSeen();
+    this.seenIds.clear();
+    for (const aura of this.seen) this.seenIds.add(aura.id);
+    this.layer.style.setProperty('--cdm-idle-opacity', String(this.layout.idleOpacity));
+    this.rebuild();
+  }
+
   /** Cold path: re-mint every group and button and re-arm the view. */
   private rebuild(): void {
     this.clearHover();

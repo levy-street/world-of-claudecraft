@@ -96,7 +96,9 @@ export const HEAVY_SELF_CMDS = new Set<string>([
   'setSpec',
   'selectTalentRow',
   'saveLoadout',
+  'saveSet',
   'switchLoadout',
+  'renameLoadout',
   'deleteLoadout',
   'change_skin',
   'unequip_mech_chroma',
@@ -185,6 +187,13 @@ export const HEAVY_SELF_ARM_MARKED_CMDS = new Set<string>([
   'market_sweep',
   'market_order_place',
   'market_order_fill',
+  // Class sets: save, rename and apply pass the per-session set-write throttle
+  // (server/set_write_throttle.ts) first, so a throttled or malformed frame must
+  // not buy a heavy re-serialize either. A sim-side refusal still marks, as above.
+  'saveLoadout',
+  'saveSet',
+  'renameLoadout',
+  'switchLoadout',
 ]);
 
 /** Whether `cmd` marks the heavy self dirty at RECEIPT (the pre-switch line):

@@ -1244,6 +1244,8 @@ describe('S3: every sim.ts emit is recognized (drift guard)', () => {
     // EXACT map through src/ui/trinket_sim_i18n.ts.
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/combat/trinkets.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/talents.ts'), 'utf8'),
+    // Saved sets' save/apply/delete lines moved out of talents.ts with the set module.
+    fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/class_sets.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/progression/xp.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/mob/mob_swing.ts'), 'utf8'),
     fs.readFileSync(path.resolve(process.cwd(), 'src/sim/mob/lifecycle.ts'), 'utf8'),

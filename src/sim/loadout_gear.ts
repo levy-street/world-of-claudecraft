@@ -34,6 +34,12 @@ export interface SavedGearPiece {
   /** `itemCopyPin` of the copy that was worn, a plain one included. An empty pin (a
    *  damaged save) matches nothing. */
   pin: string;
+  /** The copy's tracked guid (epic and legendary copies carry one, see
+   *  ItemInstancePayload.guid), when it had one. A guid never changes for the life
+   *  of the copy, while the pin does whenever an enchant or seal lands on it.
+   *  OMITTED for an untracked copy, and on sets saved before this field existed
+   *  (their pin still holds the guid, see savedGuid in loadout_gear_match.ts). */
+  guid?: string;
 }
 
 /** The worn set a loadout captured, sparse by equip slot. */
@@ -81,7 +87,9 @@ export function buildGearSet(
     // itemCopyPin is the SINGLE authority on both sides. No `instance ? ... : ''`
     // short-circuit: it made a crafted-but-unenchanted copy pin as the empty
     // string on one side and as a real fingerprint on the other.
-    out[key] = { itemId, pin: itemCopyPin(wornAsBagSlot(itemId, equipmentInstance?.[key])) };
+    const worn = wornAsBagSlot(itemId, equipmentInstance?.[key]);
+    const guid = worn.instance?.guid;
+    out[key] = { itemId, pin: itemCopyPin(worn), ...(guid ? { guid } : {}) };
   }
   return out;
 }
@@ -93,7 +101,11 @@ export function cloneGearSet(set: SavedGearSet): SavedGearSet {
   const out: SavedGearSet = {};
   for (const [slot, piece] of Object.entries(set) as [EquipSlot, SavedGearPiece | undefined][]) {
     if (piece && typeof piece.itemId === 'string' && piece.itemId !== '') {
-      out[slot] = { itemId: piece.itemId, pin: typeof piece.pin === 'string' ? piece.pin : '' };
+      out[slot] = {
+        itemId: piece.itemId,
+        pin: typeof piece.pin === 'string' ? piece.pin : '',
+        ...(typeof piece.guid === 'string' && piece.guid !== '' ? { guid: piece.guid } : {}),
+      };
     }
   }
   return out;
@@ -242,9 +254,11 @@ export function planGearSwap(
     } else if (found?.worn) {
       plan.moves.push({ slot, itemId, from: found.worn });
     } else {
-      const taken = held.some(
-        (h, i) => h.free < 1 && (grades.get(slot)?.[i] ?? GEAR_MATCH.NONE) > GEAR_MATCH.NONE,
+      const fits = held.filter(
+        (_, i) => (grades.get(slot)?.[i] ?? GEAR_MATCH.NONE) > GEAR_MATCH.NONE,
       );
+      // A free one left over means the choice was in doubt, not that a copy is lacking.
+      const taken = fits.length > 0 && fits.every((h) => h.free < 1);
       const any = held.some((h) => h.copy.itemId === itemId);
       const reason = taken ? 'takenByOtherSlot' : any ? 'copyGone' : 'notHeld';
       plan.unavailable.push({ slot, itemId, reason });

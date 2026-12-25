@@ -1,4 +1,4 @@
-// Putting a saved loadout's gear on (progression/talents.ts switchTalentLoadout,
+// Putting a saved set's gear on (progression/class_sets.ts applyClassSet,
 // after the talents have committed). loadout_gear.ts decides which copy each slot
 // wants; this module gets them all on through the ordinary equip command.
 //

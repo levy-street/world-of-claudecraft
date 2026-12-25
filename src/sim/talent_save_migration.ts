@@ -1,3 +1,8 @@
+import type {
+  ActionBarFormLayout,
+  ActionBarLayout,
+  ActionBarSlotAction,
+} from '../world_api/action_bar';
 import { hasFormRequirement } from './combat/form_requirement';
 import { ABILITIES, abilitiesKnownAt } from './content/classes';
 import {
@@ -109,6 +114,36 @@ function migrateLoadoutBar(
   return bar;
 }
 
+/**
+ * A set's bar layout through the same scrub its legacy bar gets: every ability the
+ * migrated allocation no longer knows becomes an empty slot, in every form bar.
+ * Item and pet shortcuts do not depend on talents and are kept. Never re-seeds:
+ * the layout is the player's own arrangement, so only what died is removed.
+ */
+function scrubLayoutAbilities(
+  cls: PlayerClass,
+  level: number,
+  allocation: TalentAllocation,
+  layout: ActionBarLayout,
+): ActionBarLayout {
+  const mods = computeTalentModifiers(cls, allocation, level);
+  const known = new Set(abilitiesKnownAt(cls, level, mods).map((entry) => entry.def.id));
+  const keep = (action: ActionBarSlotAction | null | undefined) =>
+    action && (action.type !== 'ability' || known.has(action.id)) ? action : null;
+  const forms: ActionBarLayout['forms'] = {};
+  for (const [key, form] of Object.entries(layout.forms) as [
+    keyof ActionBarLayout['forms'],
+    ActionBarFormLayout | undefined,
+  ][]) {
+    if (!form) continue;
+    forms[key] = {
+      bar: form.bar.map(keep),
+      ...('attack' in form ? { attack: keep(form.attack) } : {}),
+    };
+  }
+  return { v: layout.v, forms };
+}
+
 function migrateLoadouts(
   cls: PlayerClass,
   level: number,
@@ -121,11 +156,16 @@ function migrateLoadouts(
     activeLoadout: repaired.activeLoadout,
     loadouts: repaired.loadouts.map((loadout) => {
       const alloc = freeRepick ? { spec: loadout.alloc.spec, rows: {} } : loadout.alloc;
+      const layout = loadout.layout
+        ? scrubLayoutAbilities(cls, level, alloc, loadout.layout)
+        : null;
       return {
         name: loadout.name,
         alloc,
         bar: migrateLoadoutBar(cls, level, alloc, loadout.bar),
         ...(loadout.gear ? { gear: cloneGearSet(loadout.gear) } : {}),
+        ...(layout ? { layout } : {}),
+        ...(loadout.pet ? { pet: loadout.pet } : {}),
       };
     }),
   };

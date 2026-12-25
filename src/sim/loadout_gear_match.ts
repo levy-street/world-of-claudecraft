@@ -52,6 +52,13 @@ const IMPROVEMENTS: readonly (keyof ItemInstancePayload)[] = [
   'name',
 ];
 
+/** The identity a saved piece stores (SavedGearPiece in loadout_gear.ts). */
+interface SavedCopy {
+  itemId: string;
+  pin: string;
+  guid?: string;
+}
+
 interface PinnedCopy {
   craftedRecipeId: string | undefined;
   payload: ItemInstancePayload;
@@ -95,6 +102,18 @@ export function copyLikeness(copy: InvSlot): string {
   return fingerprint({ craftedRecipeId, payload: instance ?? {} }, BOOKKEEPING);
 }
 
+/** The tracked guid a saved piece names. A set saved before the piece stored it on
+ *  its own still carries it inside the pin. */
+export function savedGuid(want: SavedCopy): string | undefined {
+  return want.guid ?? parsePin(want.pin)?.payload.guid;
+}
+
+/** `copyLikeness` of the saved copy, or null when the pin cannot be read. */
+export function savedLikeness(want: SavedCopy): string | null {
+  const saved = parsePin(want.pin);
+  return saved && fingerprint(saved, BOOKKEEPING);
+}
+
 /** The parts of an improvable field that no improvement ever changes. */
 function origin(copy: PinnedCopy): Record<string, unknown> {
   return {
@@ -127,21 +146,21 @@ function improvedFrom(saved: ItemInstancePayload, held: ItemInstancePayload): bo
 }
 
 /** Grade `copy` (in BAG shape, see `wornAsBagSlot`) against a saved piece. */
-export function gearMatch(want: { itemId: string; pin: string }, copy: InvSlot): GearMatch {
+export function gearMatch(want: SavedCopy, copy: InvSlot): GearMatch {
   if (copy.itemId !== want.itemId || copy.count < 1) return GEAR_MATCH.NONE;
   if (itemCopyPin(copy) === want.pin) return GEAR_MATCH.EXACT;
+  const guid = savedGuid(want);
+  const heldGuid = copy.instance?.guid;
+  if (guid !== undefined && guid === heldGuid) return GEAR_MATCH.TRACKED;
   const saved = parsePin(want.pin);
   if (!saved) return GEAR_MATCH.NONE;
   const held: PinnedCopy = {
     craftedRecipeId: copy.craftedRecipeId,
     payload: copy.instance ?? {},
   };
-  if (saved.payload.guid !== undefined && saved.payload.guid === held.payload.guid) {
-    return GEAR_MATCH.TRACKED;
-  }
   if (fingerprint(saved, BOOKKEEPING) === fingerprint(held, BOOKKEEPING)) return GEAR_MATCH.SAME;
   // Two different guids are two different copies, never one copy that changed.
-  if (saved.payload.guid !== undefined && held.payload.guid !== undefined) return GEAR_MATCH.NONE;
+  if (guid !== undefined && heldGuid !== undefined) return GEAR_MATCH.NONE;
   if (!improvedFrom(saved.payload, held.payload)) return GEAR_MATCH.NONE;
   const drop = [...BOOKKEEPING, ...IMPROVEMENTS];
   return fingerprint(saved, drop, origin(saved)) === fingerprint(held, drop, origin(held))

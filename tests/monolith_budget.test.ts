@@ -554,9 +554,8 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    // LOWERED 17736 -> 17693: the loadout gear result lines moved out to
-    // src/ui/loadout_gear_notice_view.ts. Exact count, zero slack.
-    ceiling: 17693,
+    // LOWERED 17736 -> 17696 with saved sets: the saved-set controller and panel (src/ui/hud/sets/) took the loadout bar switch out.
+    ceiling: 17696,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {
@@ -1320,7 +1319,8 @@ const MONOLITHS: MonolithRow[] = [
     // riding progression lives in riding_training.ts. wc -l on the merged tree.
     // 11485 after the courier full-bank sync (PR 4598). wc -l.
     // 11490 with the difficulty menu fix (PR 4625) merged ahead of its landing. wc -l.
-    ceiling: 11410,
+    // LOWERED 11410 -> 11407 with saved sets: the saved-set wrappers moved to progression/class_sets.ts.
+    ceiling: 11407,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {
@@ -1863,7 +1863,8 @@ const MONOLITHS: MonolithRow[] = [
     // Membership boot wiring lives with its service factory.
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 9696,
+    // LOWERED 9696 -> 9680 with saved sets: the set command bodies live in server/set_commands.ts (one dispatch call here), metered by server/set_write_throttle.ts.
+    ceiling: 9680,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {
@@ -2678,7 +2679,10 @@ const MONOLITHS: MonolithRow[] = [
     // Held by extracting the pane tab model and markup to bank_tabs_view.
     // Weekly reward host binding now lives with the weekly pane.
     // Account panel eligibility and request guards moved beside its painter.
-    ceiling: 1782,
+    // LOWERED 1782 -> 1771 by the bag tabs change: the category-chip label
+    // table it duplicated from the bags window moved to the shared
+    // src/ui/bag_category_labels.ts. Exact count, zero slack.
+    ceiling: 1771,
     seam: 'a pure view-core plus a thin painter sibling (src/ui/CLAUDE.md)',
   },
   {

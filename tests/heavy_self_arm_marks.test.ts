@@ -15,7 +15,7 @@ import {
 } from '../server/heavy_self';
 
 describe('the arm-marked subset', () => {
-  it('is exactly the Perfecting, farming, market sweep, and buy-order command family', () => {
+  it('is exactly the Perfecting, farming, market sweep, buy-order, and class set command family', () => {
     expect([...HEAVY_SELF_ARM_MARKED_CMDS].sort()).toEqual(
       [
         'convert_husks',
@@ -26,7 +26,11 @@ describe('the arm-marked subset', () => {
         'perfect_item',
         'place_feast',
         'plant_crop',
+        'renameLoadout',
+        'saveLoadout',
+        'saveSet',
         'swap_perfecting_ranks',
+        'switchLoadout',
       ].sort(),
     );
   });

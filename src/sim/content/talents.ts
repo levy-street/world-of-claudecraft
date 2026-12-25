@@ -1,5 +1,6 @@
+import type { ActionBarLayout } from '../../world_api/action_bar';
 import type { SavedGearSet } from '../loadout_gear';
-import type { AbilityEffect, AuraKind, ResourceType } from '../types';
+import type { AbilityEffect, AuraKind, PetMode, ResourceType } from '../types';
 import { ALL_CLASSES, MAX_LEVEL, type PlayerClass } from '../types';
 import { specBaselineFor } from './spec_baselines';
 import {
@@ -382,18 +383,39 @@ export function cloneAllocation(allocation: TalentAllocation): TalentAllocation 
   return { spec: allocation.spec, rows: { ...allocation.rows } };
 }
 
+/** A set's pet stance: the live pet's mode and its auto-ability toggles, captured
+ *  when the set is saved and re-applied to whatever pet is out when the set is
+ *  applied. Every field optional so a partial capture stays honest. */
+export interface SavedSetPet {
+  mode?: PetMode;
+  autoTaunt?: boolean;
+  autoWaterJet?: boolean;
+  autoSkill?: boolean;
+}
+
+/**
+ * A saved set: everything that makes up a character's class setup, applied in one
+ * action (the character sheet's Sets panel, the talents window, or `/set <name>`).
+ * The persisted and wire field is still `loadouts`, and the record keeps its
+ * original fields, so every build saved before sets existed loads as a set.
+ */
 export interface SavedLoadout {
   name: string;
   alloc: TalentAllocation;
+  /** The normal bar's ability ids (SAVED_LOADOUT_BAR_SLOTS). Kept beside `layout`
+   *  so a set saved before layouts existed still restores its bar. */
   bar: (string | null)[];
-  /** The worn set this loadout captured, if the player opted in at save time
-   *  (src/sim/loadout_gear.ts). OMITTED, never set to undefined, when gear was not
-   *  captured: it is additive persistence, so an old save loads unchanged and the
-   *  snapshot shape stays byte-identical for every loadout that carries no set.
-   *
-   *  Opt-in rather than automatic on purpose. Someone saving a talent build for a
-   *  dungeon should not have their gear swap as a side effect of applying it. */
+  /** The worn set (src/sim/loadout_gear.ts). OMITTED, never undefined, when the
+   *  set captured no gear, so a talent-only record keeps its byte-identical shape.
+   *  Every set saved through the Sets panel captures it. */
   gear?: SavedGearSet;
+  /** The whole action-bar arrangement in view when the set was saved: every form
+   *  bar (druid Bear/Cat, rogue Stealth), the Attack slot, item and pet shortcuts.
+   *  `specs` is never stored: a set's normal bar IS its spec's bar. Bounded by
+   *  sanitizeSetLayout (src/sim/class_set_record.ts). OMITTED on older records. */
+  layout?: ActionBarLayout;
+  /** The pet stance (SavedSetPet), for a class with a pet out at save time. */
+  pet?: SavedSetPet;
 }
 
 export const MAX_LOADOUTS = 10;

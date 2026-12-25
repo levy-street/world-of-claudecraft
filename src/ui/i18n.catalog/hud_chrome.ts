@@ -4094,6 +4094,7 @@ export const hudChromeStrings = {
     skills: 'Skills',
     reputation: 'Reputation',
     currencies: 'Currencies',
+    sets: 'Sets',
     // The sheet's bottom tab strip: the paperdoll tab and the skills tab read
     // as Character and Professions there (stats/skills keep their ids).
     character: 'Character',
@@ -4349,9 +4350,52 @@ export const hudChromeStrings = {
     gearNotHeld: "You no longer have {n} of this build's saved pieces.",
     gearCopyGone: '{n} saved pieces were not the copy this build pinned.',
     gearTakenByOtherSlot: '{n} saved pieces need another copy you do not have.',
-    gearBlocked: '{n} saved pieces could not be equipped.',
+    gearBlocked: '{n} saved pieces could not be equipped right now.',
     // Names the pieces behind the counts above; {items} is a list of item links.
     gearMissed: 'Not equipped: {items}',
+    // The talents window's build menu entry that opens the character sheet's Sets tab.
+    manageSets: 'Manage sets',
+  },
+  // Saved sets: the character sheet's Sets tab (gear, talents and spec, action
+  // bars, pet stance, key bindings and cooldown/aura layouts in one save), the
+  // set tag on gear tooltips, and the /set chat command's replies. A set name is
+  // the player's own text and is spliced in as {name}.
+  sets: {
+    heading: 'Saved sets',
+    intro:
+      'A set saves your gear, talents and spec, action bars and pet stance. Key bindings and cooldown and aura layouts come back on this device only.',
+    chatHint: 'Type /set and a set name in chat to switch sets.',
+    empty: 'No saved sets yet.',
+    newSet: 'New set',
+    defaultName: 'Set {n}',
+    namePrompt: 'Name this set:',
+    saveAs: 'Save set as',
+    save: 'Save',
+    equip: 'Equip',
+    update: 'Update',
+    rename: 'Rename',
+    delete: 'Delete',
+    active: 'Active',
+    summary: '{spec}, {pieces}',
+    equipAria: 'Equip set {name}',
+    updateAria: 'Update set {name} with your current setup',
+    renameAria: 'Rename set {name}',
+    deleteAria: 'Delete set {name}',
+    updateTitle: 'Update set',
+    updateBody: 'Replace "{name}" with your current gear, talents and action bars?',
+    updateConfirm: 'Replace',
+    overwriteTitle: 'Replace set?',
+    overwriteBody: 'A set named "{name}" already exists. Replace it with your current setup?',
+    deleteTitle: 'Delete set',
+    deleteBody: 'Delete the set "{name}"? Your gear and talents stay as they are.',
+    renameTitle: 'Rename set',
+    renamePrompt: 'New name:',
+    nameTaken: 'A set named "{name}" already exists.',
+    limit: 'You can save at most {n} sets.',
+    tagLine: 'Sets: {names}',
+    commandUsage: 'Type /set and a set name. Your sets: {names}',
+    commandNoSets: 'You have no saved sets. Save one on the Sets tab of your character sheet.',
+    commandNotFound: 'You have no set named "{name}".',
   },
   // One-off chat-log tips shown at HUD bootstrap. The /join command tokens stay
   // literal (they are commands); the surrounding prose localizes.
@@ -4621,6 +4665,14 @@ export const hudChromeStrings = {
     // The native-tooltip text on the buff-bar overflow badge (hudChrome.unitFrame.
     // buffOverflowLabel): {count} buffs are active but past the low-tier cap, so their
     // icon is hidden. Read tPlural('hudChrome.plurals.buffsHidden', count).
+    // The gear count on a Sets tab row (hudChrome.sets.summary's {pieces}).
+    // Read tPlural('hudChrome.plurals.setPieces', count).
+    setPieces: {
+      one: '{count} piece',
+      few: '{count} pieces',
+      many: '{count} pieces',
+      other: '{count} pieces',
+    },
     buffsHidden: {
       one: '{count} more buff is active but hidden on this graphics preset',
       few: '{count} more buffs are active but hidden on this graphics preset',
@@ -4765,6 +4817,14 @@ export const hudChromeStrings = {
     trinketSlot: 'Trinket',
     unequipAria: 'Unequip {item}',
     unequipHint: 'Click ×, right-click, or drag to bags to unequip',
+    // The slot picker (slot_picker_controller.ts): click a slot to list what fits.
+    pickerHint: 'Click to see what you can equip here',
+    pickerTitle: 'Equip: {slot}',
+    pickerEmpty: 'Nothing in your bags fits this slot',
+    pickerItemLevel: 'Item Level {n}',
+    pickerDeltaUp: '+{n}',
+    pickerDeltaDown: '-{n}',
+    pickerDeltaSame: '=',
     // The helmet-visibility eye on the head socket: each string is the action
     // the press performs (so the shown-state button says "Hide helmet").
     hideHelmAria: 'Hide helmet',
@@ -5315,6 +5375,7 @@ export const hudChromeStrings = {
     // that grid is a derived list, its squares hold no bag position, so honoring the drop
     // would move a stack the player never aimed at. Say so instead of doing nothing.
     reorderNeedsRecent: 'Clear the filter and sort by Recent to rearrange your bags',
+    reorderNeedsSectionsOff: 'Turn Sections off to rearrange your bags',
     // Refusal when a drag would move a locked stack, or drop onto one: a locked
     // item is pinned to its bag slot (src/sim/inventory_order.ts isCellPinned).
     reorderLocked: 'Locked items stay in their bag slot. Unlock it to move it.',
@@ -5360,7 +5421,27 @@ export const hudChromeStrings = {
     // visible count badge is aria-hidden, so this whole phrase carries the
     // number for assistive tech. {count} is already formatNumber'd by the host.
     filterQuestCountAria: 'Quest, {count} items',
+    // The player's locked copies (src/sim/item_lock.ts): the lock IS the
+    // favorite mark, so this chip shows exactly what Lock Item protected.
+    filterFavourite: 'Favorites',
+    // Exactly what the vendor's Sell Junk would sell (junkSellableSlot).
+    filterJunk: 'Junk',
+    // Accessible name for the Junk chip when it has a count badge (the badge
+    // itself is aria-hidden). {count} is already formatNumber'd by the host.
+    filterJunkCountAria: 'Junk, {count} items',
     filterMount: 'Mounts',
+    // The bag view size select (bag_view_size_core.ts): presentation only.
+    viewSizeAria: 'Bag view size',
+    viewSizeCompact: 'Compact',
+    viewSizeLarge: 'Large',
+    viewSizeList: 'List',
+    // Bag captions (bag_sections_core.ts). Slot captions reuse the itemUi.slots keys.
+    sectionsButton: 'Sections',
+    sectionsHint: 'Group your bags under headings by item type and slot',
+    sectionOneHand: 'One-Hand',
+    sectionOther: 'Other',
+    sectionLocked: 'Locked',
+    sectionGearSetFallback: 'Set {n}',
     sortAria: 'Sort bag items',
     sortRecent: 'Recent',
     sortQuality: 'Quality',

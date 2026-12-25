@@ -448,6 +448,27 @@ describe('which copy is used, judged over everything held and worn', () => {
     expect(r.swap(index).result).toMatchObject({ equipped: 1, missed: [] });
   });
 
+  it('puts on another copy with the very same stats when the tracked one is gone', () => {
+    const r = rig();
+    const index = r.save('A', { neck: { id: 't_neck', instance: { guid: 'g-1' } } });
+    r.wear({});
+    r.bag({ itemId: 't_neck', count: 1, instance: { guid: 'g-2' } });
+    expect(r.swap(index).result).toMatchObject({ equipped: 1, copyGone: 0, missed: [] });
+    expect(r.meta.equipmentInstance.neck?.guid).toBe('g-2');
+  });
+
+  it('does not ask for another copy while two that could be it are in the bags', () => {
+    const r = rig();
+    const index = r.save('A', { ring1: 't_ring_a', ring2: 't_ring_a' });
+    r.wear({});
+    r.bag(
+      't_ring_a',
+      { itemId: 't_ring_a', count: 1, instance: { enchant: 'x' } },
+      { itemId: 't_ring_a', count: 1, instance: { enchant: 'y' } },
+    );
+    expect(r.swap(index).result).toMatchObject({ equipped: 1, copyGone: 1, takenByOtherSlot: 0 });
+  });
+
   it('leaves a lone changed ring on the finger it is on', () => {
     const r = rig();
     const index = r.save('A', { ring1: 't_ring_a', ring2: 't_ring_a' });
