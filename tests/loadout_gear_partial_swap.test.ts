@@ -162,9 +162,6 @@ describe('worn-count limits do not depend on slot order', () => {
         ring1: 't_mw_ring_1',
         ring2: 't_mw_ring_2',
       });
-      expect(toA.result).toMatchObject({ equipped: 4, blocked: 0, missed: [] });
-      expect(toA.errors, 'a swap that works shows no refusal').toEqual([]);
-
       const toB = r.swap(b);
       expect(r.meta.equipment).toEqual({
         neck: 't_mw_neck',
@@ -172,8 +169,11 @@ describe('worn-count limits do not depend on slot order', () => {
         ring1: 't_ring_a',
         ring2: 't_ring_b',
       });
-      expect(toB.result).toMatchObject({ equipped: 4, blocked: 0, missed: [] });
-      expect(toB.errors).toEqual([]);
+      // The gear is checked both ways before the report, so a failure names the swap.
+      for (const { result, errors } of [toA, toB]) {
+        expect(result).toMatchObject({ equipped: 4, blocked: 0, missed: [] });
+        expect(errors, 'a swap that works shows no refusal').toEqual([]);
+      }
     }
     expect(holdings(r.meta)).toEqual(before);
   });
