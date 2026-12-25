@@ -8,11 +8,12 @@
 //
 // Both are the same mechanic (a level-scaled whole-stat-block drain that cannot be shed by
 // dying or relogging) with different ceilings, so they share one leaf module. It imports
-// only ./types and the ./moderation leaf, so every death and respawn site (combat/damage,
-// spirit, entity_roster, delves/runs) plus the two clean-slate wipes (social/arena,
-// social/fiesta) can share the "which auras survive this wipe" predicates and the
+// only ./types, the ./moderation leaf and the ./content/trinkets data, so every death and
+// respawn site (combat/damage, spirit, entity_roster, delves/runs) plus the two clean-slate
+// wipes (social/arena, social/fiesta) can share the "which auras survive this wipe" predicates and the
 // level-scaled duration WITHOUT an import cycle (spirit <-> entity_roster both need it).
 
+import { TRINKET_AURA } from './content/trinkets';
 import { CHEATER_MARK_AURA_ID } from './moderation';
 import { type Aura, MAX_LEVEL } from './types';
 
@@ -140,13 +141,18 @@ export function unstuckSicknessDuration(level: number): number {
 // pinned: behavior per mode in tests/arena.test.ts (seat, end, send-home),
 // tests/battleground.test.ts, tests/yumi_match.test.ts and tests/fiesta.test.ts;
 // the three caller sets, literally, in tests/resurrection.test.ts.
+//
+// The Barrowstone Heart's Stone Statue is the one unbreakable control that does NOT
+// survive. No encounter script owns it: the wearer's own trinket applies it, and only its
+// own timer ends it. That timer pauses while dead, so a statue carried through a forced
+// death (encounter_wipe.ts, the Forge Chains failure) would root the ghost for good.
 export function aurasSurvivingDeath(auras: readonly Aura[]): Aura[] {
   return auras.filter(
     (a) =>
       SICKNESS_AURA_IDS.has(a.id) ||
       a.kind === 'cauterize_fatigue' ||
       a.id === CHEATER_MARK_AURA_ID ||
-      a.unbreakableControl === true ||
+      (a.unbreakableControl === true && a.id !== TRINKET_AURA.stoneStatue) ||
       a.flask === true,
   );
 }
