@@ -88,6 +88,13 @@ function fingerprint(
   });
 }
 
+/** Equal for copies that differ only by bookkeeping, so choosing between them cannot
+ *  matter. */
+export function copyLikeness(copy: InvSlot): string {
+  const { craftedRecipeId, instance } = copy;
+  return fingerprint({ craftedRecipeId, payload: instance ?? {} }, BOOKKEEPING);
+}
+
 /** The parts of an improvable field that no improvement ever changes. */
 function origin(copy: PinnedCopy): Record<string, unknown> {
   return {

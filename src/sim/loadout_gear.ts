@@ -25,7 +25,7 @@
 // the whole decision with plain arrays and no Sim.
 
 import { itemCopyPin } from './item_copy_ref';
-import { GEAR_MATCH, gearMatch } from './loadout_gear_match';
+import { copyLikeness, GEAR_MATCH, gearMatch } from './loadout_gear_match';
 import { ALL_EQUIP_SLOTS, type EquipSlot, type InvSlot, type ItemInstancePayload } from './types';
 
 /** One saved slot: which item, and which COPY of it. */
@@ -159,8 +159,9 @@ interface HeldCopy {
  * together is what keeps two rings of one id apart: a copy one slot has a better
  * claim to is never offered to the other.
  *
- * A CHANGED copy is a guess, so those are dealt out last and only when there is no
- * real choice: every candidate is alike, or there is a slot for each. A saved
+ * A CHANGED copy is a guess, so those are dealt out last. A slot keeps the one it
+ * wears (most likely enchanted right there), and the rest are used only when there is
+ * no real choice: every candidate is alike, or there is a slot for each. A saved
  * enchanted piece never settles for a plain or differently enchanted copy: equipping
  * a piece without the expected stats, silently, is the exact failure this feature
  * exists to avoid.
@@ -211,20 +212,23 @@ export function planGearSwap(
     for (const slot of open()) assign(slot, candidates(slot, grade)[0]);
   }
 
+  const changed = (slot: EquipSlot) => candidates(slot, GEAR_MATCH.CHANGED);
+  for (const slot of open()) {
+    assign(
+      slot,
+      changed(slot).find((h) => h.worn === slot),
+    );
+  }
   for (const itemId of ids) {
-    const changed = (slot: EquipSlot) => candidates(slot, GEAR_MATCH.CHANGED);
     // The slot with the fewest options picks first, so it is not left without one.
     const slots = open()
       .filter((slot) => piece(slot).itemId === itemId && changed(slot).length > 0)
       .sort((a, b) => changed(a).length - changed(b).length);
     const choices = new Set(slots.flatMap(changed));
     const units = [...choices].reduce((sum, h) => sum + h.free, 0);
-    const alike = new Set([...choices].map((h) => itemCopyPin(h.copy))).size <= 1;
+    const alike = new Set([...choices].map((h) => copyLikeness(h.copy))).size <= 1;
     if (!alike && units > slots.length) continue;
-    for (const slot of slots) {
-      const options = changed(slot);
-      assign(slot, options.find((h) => h.worn === slot) ?? options[0]);
-    }
+    for (const slot of slots) assign(slot, changed(slot)[0]);
   }
 
   const plan: GearSwapPlan = { equips: [], moves: [], alreadyWorn: [], unavailable: [] };

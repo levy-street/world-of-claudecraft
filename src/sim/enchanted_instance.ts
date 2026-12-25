@@ -5,7 +5,7 @@
 import type { ItemInstancePayload } from './types';
 
 /** The authoritative already-enchanted read for one instance payload: the
- *  explicit `enchant` marker (written by resolveApplyEnchant below), or, for
+ *  explicit `enchant` marker (written by enchanting.ts resolveApplyEnchant), or, for
  *  legacy enchanted copies that predate the marker, bare rolled.stats WITHOUT
  *  rolled.masterwork (before the masterwork model, applyEnchant was
  *  the ONLY writer of rolled.stats, so bare stats meant enchanted; a

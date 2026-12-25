@@ -170,8 +170,11 @@ export function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGear
       if (refusedByWorn(meta, slot, bagIndex) || lacksRoomForDisplaced(meta, slot, itemId)) {
         continue;
       }
+      const copy = meta.inventory[bagIndex];
+      const { count } = copy;
       equipItem(ctx, itemId, pid, slot, bagIndex);
-      if (planFor(meta, set).alreadyWorn.includes(slot)) return true;
+      // Any change makes this plan's bag indices stale, so the caller plans again.
+      if (meta.inventory[bagIndex] !== copy || copy.count !== count) return true;
     }
     return false;
   };

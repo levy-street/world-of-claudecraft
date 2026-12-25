@@ -431,6 +431,33 @@ describe('which copy is used, judged over everything held and worn', () => {
     expect(r.swap(index).result).toMatchObject({ equipped: 0, alreadyWorn: 1, missed: [] });
   });
 
+  it('keeps the enchanted piece it wears even with another changed copy in the bags', () => {
+    const r = rig();
+    const index = r.save('A', { neck: 't_neck' });
+    r.wear({ neck: at('t_neck', { enchant: 'x' }) });
+    r.bag(copy('t_neck', { enchant: 'y' }));
+    expect(r.swap(index).result).toMatchObject({ alreadyWorn: 1, copyGone: 0, missed: [] });
+    expect(r.meta.equipmentInstance.neck?.enchant).toBe('x');
+  });
+
+  it('does not call two copies ambiguous when only a lock tells them apart', () => {
+    const r = rig();
+    const index = r.save('A', { neck: 't_neck' });
+    r.wear({});
+    r.bag(copy('t_neck', { enchant: 'x' }), copy('t_neck', { enchant: 'x', locked: true }));
+    expect(r.swap(index).result).toMatchObject({ equipped: 1, missed: [] });
+  });
+
+  it('leaves a lone changed ring on the finger it is on', () => {
+    const r = rig();
+    const index = r.save('A', { ring1: 't_ring_a', ring2: 't_ring_a' });
+    r.wear({ ring2: at('t_ring_a', { enchant: 'x' }) });
+    r.bag();
+    const { result } = r.swap(index);
+    expect(r.meta.equipment).toEqual({ ring2: 't_ring_a' });
+    expect(result).toMatchObject({ equipped: 0, alreadyWorn: 1, takenByOtherSlot: 1 });
+  });
+
   it('prefers the copy that differs only by its lock over another enchant', () => {
     const r = rig();
     const index = r.save('A', { neck: at('t_neck', { enchant: 'x' }) });
