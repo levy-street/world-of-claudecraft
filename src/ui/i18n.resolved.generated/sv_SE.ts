@@ -3778,7 +3778,9 @@ export const sv_SE: EnTranslations = {
       "gearRestored": "Återställde {n} utrustningsdelar från detta bygge.",
       "gearNotHeld": "Du har inte längre {n} av detta bygges sparade delar.",
       "gearCopyGone": "{n} sparade delar var inte den kopia detta bygge fäste.",
-      "gearTakenByOtherSlot": "{n} sparade delar behöver en annan kopia du inte har."
+      "gearTakenByOtherSlot": "{n} sparade delar behöver en annan kopia du inte har.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Tips: skriv /join world eller /join lfg för att chatta med spelare över hela världen."

@@ -3778,7 +3778,9 @@ export const nl_NL: EnTranslations = {
       "gearRestored": "{n} uitrustingsstukken van deze build hersteld.",
       "gearNotHeld": "Je hebt {n} van de opgeslagen stukken van deze build niet meer.",
       "gearCopyGone": "{n} opgeslagen stukken waren niet de kopie die deze build had vastgezet.",
-      "gearTakenByOtherSlot": "{n} opgeslagen stukken hebben een andere kopie nodig die je niet hebt."
+      "gearTakenByOtherSlot": "{n} opgeslagen stukken hebben een andere kopie nodig die je niet hebt.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Tip: typ /join world of /join lfg om te chatten met spelers over de hele wereld."

@@ -3778,7 +3778,9 @@ export const cs_CZ: EnTranslations = {
       "gearRestored": "Obnoveno {n} kusů výbavy z této sestavy.",
       "gearNotHeld": "Už nemáš {n} z uložených kusů výbavy této sestavy.",
       "gearCopyGone": "{n} uložených kusů výbavy nebylo tou kopií, kterou tato sestava připnula.",
-      "gearTakenByOtherSlot": "{n} uložených kusů výbavy potřebuje jinou kopii, kterou nemáš."
+      "gearTakenByOtherSlot": "{n} uložených kusů výbavy potřebuje jinou kopii, kterou nemáš.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Tip: napiš /join world nebo /join lfg a chatuj s hráči napříč světem."

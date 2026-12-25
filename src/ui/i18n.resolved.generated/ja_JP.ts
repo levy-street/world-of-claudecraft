@@ -3778,7 +3778,9 @@ export const ja_JP: EnTranslations = {
       "gearRestored": "このビルドから装備{n}点を復元しました。",
       "gearNotHeld": "このビルドが保存した装備{n}点をもう所持していません。",
       "gearCopyGone": "装備{n}点は、このビルドが指定した個体ではありません。",
-      "gearTakenByOtherSlot": "装備{n}点には、所持していない別の個体が必要です。"
+      "gearTakenByOtherSlot": "装備{n}点には、所持していない別の個体が必要です。",
+      "gearBlocked": "保存した装備{n}点を装備できませんでした。",
+      "gearMissed": "未装備: {items}"
     },
     "tips": {
       "joinChannels": "ヒント：/join world または /join lfg と入力すると、ワールド全体のプレイヤーとチャットできます。"

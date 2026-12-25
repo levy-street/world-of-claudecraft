@@ -3778,7 +3778,9 @@ export const tr_TR: EnTranslations = {
       "gearRestored": "Bu yapıdan {n} teçhizat parçası geri yüklendi.",
       "gearNotHeld": "Artık bu yapının kaydedilmiş parçalarından {n} tanesine sahip değilsin.",
       "gearCopyGone": "{n} kaydedilmiş parça, bu yapının sabitlediği kopya değildi.",
-      "gearTakenByOtherSlot": "{n} kaydedilmiş parça, sahip olmadığın başka bir kopyaya ihtiyaç duyuyor."
+      "gearTakenByOtherSlot": "{n} kaydedilmiş parça, sahip olmadığın başka bir kopyaya ihtiyaç duyuyor.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "İpucu: Dünya genelindeki oyuncularla sohbet etmek için /join world ya da /join lfg yaz."

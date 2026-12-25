@@ -3778,7 +3778,9 @@ export const id_ID: EnTranslations = {
       "gearRestored": "Memulihkan {n} potongan perlengkapan dari bangun ini.",
       "gearNotHeld": "Kamu tidak lagi memiliki {n} potongan tersimpan dari bangun ini.",
       "gearCopyGone": "{n} potongan tersimpan bukan salinan yang ditetapkan bangun ini.",
-      "gearTakenByOtherSlot": "{n} potongan tersimpan membutuhkan salinan lain yang tidak kamu miliki."
+      "gearTakenByOtherSlot": "{n} potongan tersimpan membutuhkan salinan lain yang tidak kamu miliki.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Tips: ketik /join world atau /join lfg untuk mengobrol dengan pemain di seluruh dunia."

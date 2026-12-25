@@ -3778,7 +3778,9 @@ export const es: EnTranslations = {
       "gearRestored": "Se restauraron {n} piezas de equipo de esta configuración.",
       "gearNotHeld": "Ya no tienes {n} de las piezas guardadas de esta configuración.",
       "gearCopyGone": "{n} piezas guardadas no eran la copia que fijó esta configuración.",
-      "gearTakenByOtherSlot": "{n} piezas guardadas necesitan otra copia que no tienes."
+      "gearTakenByOtherSlot": "{n} piezas guardadas necesitan otra copia que no tienes.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Consejo: escribe /join world o /join lfg para chatear con jugadores de todas partes del mundo."

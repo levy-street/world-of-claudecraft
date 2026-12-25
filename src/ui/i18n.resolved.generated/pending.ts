@@ -9,25 +9,70 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "es_ES": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "fr_FR": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "fr_CA": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "de_DE": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "nl_NL": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "pl_PL": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "id_ID": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "tr_TR": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "sv_SE": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "vi_VN": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ],
+  "da_DK": [
+    "hudChrome.talents.gearBlocked",
+    "hudChrome.talents.gearMissed"
+  ]
 };

@@ -3778,7 +3778,9 @@ export const fr_CA: EnTranslations = {
       "gearRestored": "{n} pièces d'équipement de cette configuration ont été restaurées.",
       "gearNotHeld": "Vous ne possédez plus {n} des pièces enregistrées de cette configuration.",
       "gearCopyGone": "{n} pièces enregistrées n'étaient pas la copie fixée par cette configuration.",
-      "gearTakenByOtherSlot": "{n} pièces enregistrées ont besoin d'une autre copie que vous ne possédez pas."
+      "gearTakenByOtherSlot": "{n} pièces enregistrées ont besoin d'une autre copie que vous ne possédez pas.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Conseil : tapez /join world ou /join lfg pour discuter avec les joueurs du monde entier."

@@ -3778,7 +3778,9 @@ export const vi_VN: EnTranslations = {
       "gearRestored": "Đã khôi phục {n} món trang bị từ cấu hình này.",
       "gearNotHeld": "Bạn không còn giữ {n} món trang bị đã lưu của cấu hình này nữa.",
       "gearCopyGone": "{n} món đã lưu không phải là bản mà cấu hình này đã ghim.",
-      "gearTakenByOtherSlot": "{n} món đã lưu cần một bản khác mà bạn không có."
+      "gearTakenByOtherSlot": "{n} món đã lưu cần một bản khác mà bạn không có.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Mẹo: gõ /join world hoặc /join lfg để trò chuyện với người chơi khắp thế giới."

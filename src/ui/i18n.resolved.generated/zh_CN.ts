@@ -3778,7 +3778,9 @@ export const zh_CN: EnTranslations = {
       "gearRestored": "已从此配置恢复 {n} 件装备。",
       "gearNotHeld": "你已不再拥有该配置保存的 {n} 件装备。",
       "gearCopyGone": "有 {n} 件装备不是该配置锁定的那一件。",
-      "gearTakenByOtherSlot": "有 {n} 件装备需要你没有的另一件副本。"
+      "gearTakenByOtherSlot": "有 {n} 件装备需要你没有的另一件副本。",
+      "gearBlocked": "有 {n} 件已保存的装备无法穿戴。",
+      "gearMissed": "未装备：{items}"
     },
     "tips": {
       "joinChannels": "提示：输入 /join world 或 /join lfg，与全服玩家聊天。"

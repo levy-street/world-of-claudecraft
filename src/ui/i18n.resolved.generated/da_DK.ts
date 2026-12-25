@@ -3778,7 +3778,9 @@ export const da_DK: EnTranslations = {
       "gearRestored": "Gendannede {n} udstyrsstykker fra denne build.",
       "gearNotHeld": "Du har ikke længere {n} af denne builds gemte stykker.",
       "gearCopyGone": "{n} gemte stykker var ikke den kopi, som denne build fastlåste.",
-      "gearTakenByOtherSlot": "{n} gemte stykker kræver en anden kopi, du ikke har."
+      "gearTakenByOtherSlot": "{n} gemte stykker kræver en anden kopi, du ikke har.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Tip: skriv /join world eller /join lfg for at chatte med spillere på tværs af verdenen."

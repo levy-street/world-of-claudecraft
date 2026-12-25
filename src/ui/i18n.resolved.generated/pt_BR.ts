@@ -3778,7 +3778,9 @@ export const pt_BR: EnTranslations = {
       "gearRestored": "Restauradas {n} peças de equipamento desta build.",
       "gearNotHeld": "Você não tem mais {n} das peças salvas desta build.",
       "gearCopyGone": "{n} peças salvas não eram a cópia que esta build fixou.",
-      "gearTakenByOtherSlot": "{n} peças salvas precisam de outra cópia que você não possui."
+      "gearTakenByOtherSlot": "{n} peças salvas precisam de outra cópia que você não possui.",
+      "gearBlocked": "{n} saved pieces could not be equipped.",
+      "gearMissed": "Not equipped: {items}"
     },
     "tips": {
       "joinChannels": "Dica: digite /join world ou /join lfg para conversar com jogadores do mundo inteiro."
