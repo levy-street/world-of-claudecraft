@@ -18,6 +18,7 @@ import {
 } from '../src/sim/content/trinkets';
 import { DUNGEON_X_THRESHOLD, ITEMS, MOBS } from '../src/sim/data';
 import { BALGATH_DEV_LOOT_ITEM_IDS } from '../src/sim/dev/balgath_dev_loot';
+import { resolveEncounterWipe } from '../src/sim/encounters/encounter_wipe';
 import { createMob, FOREMAN_SHAPE_SCALE } from '../src/sim/entity';
 import { itemLevel, primaryStatSum } from '../src/sim/item_level';
 import { applyKnockback } from '../src/sim/knockback';
@@ -540,6 +541,28 @@ describe('Barrowstone Heart: the stone statue', () => {
     ctxOf(sim).arenaMatches.delete(p.id);
     expect(auraOf(p, TRINKET_AURA.stoneStatue)).toBeUndefined();
     expect(p.cooldowns.get(trinketCooldownKey('barrowstone_heart')) ?? 0).toBe(0);
+  });
+
+  it('leaves the ghost free to run when an encounter wipe kills through the statue', () => {
+    const sim = wearing('barrowstone_heart');
+    const wolf = foe(sim, 0, 3);
+    const p = sim.player;
+    resolveEncounterWipe(ctxOf(sim), wolf, [p], 'Terminal Wipe');
+    // The Heart did answer the lethal hit; the wipe then killed through it.
+    expect(p.cooldowns.get(trinketCooldownKey('barrowstone_heart'))).toBe(180);
+    expect(p.dead).toBe(true);
+    expect(auraOf(p, TRINKET_AURA.stoneStatue)).toBeUndefined();
+
+    sim.releaseSpirit();
+    expect(p.ghost).toBe(true);
+    const from = { ...p.pos };
+    const meta = sim.players.get(p.id);
+    if (!meta) throw new Error('No player meta');
+    for (let i = 0; i < Math.round(1 / DT); i++) {
+      meta.moveInput.forward = true;
+      sim.tick();
+    }
+    expect(Math.hypot(p.pos.x - from.x, p.pos.z - from.z)).toBeGreaterThan(1);
   });
 
   it('has nothing to use: the press is refused and costs nothing', () => {

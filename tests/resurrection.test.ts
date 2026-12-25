@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { TRINKET_AURA } from '../src/sim/content/trinkets';
 import { CHEATER_MARK_AURA_ID } from '../src/sim/moderation';
 import {
   aurasSurvivingCleanSlate,
@@ -128,6 +129,17 @@ describe('resurrection: aurasSurvivingDeath predicate', () => {
     const scriptedStun = { ...aura('scripted_stun'), unbreakableControl: true } as const;
 
     expect(aurasSurvivingDeath([aura('rejuvenation'), scriptedStun])).toEqual([scriptedStun]);
+  });
+
+  it('drops the Stone Statue, an unbreakable control no encounter script releases', () => {
+    const statue = {
+      ...aura(TRINKET_AURA.stoneStatue),
+      kind: 'stasis',
+      unbreakableControl: true,
+    } as const;
+    const scriptedStasis = { ...statue, id: 'scripted_stasis' } as const;
+
+    expect(aurasSurvivingDeath([statue, scriptedStasis])).toEqual([scriptedStasis]);
   });
 
   it('keeps a FLASK-marked aura, the fourth surviving class', () => {
