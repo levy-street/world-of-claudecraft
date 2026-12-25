@@ -1,11 +1,12 @@
 // Screenshot what a saved build does to worn gear, in the offline client.
 //
-// Two builds each wear two Masterwrought pieces (the cap) in different slots. The
-// capture saves both, wears the first, applies the second, and shoots the character
-// window and the chat. A second shot applies a build whose neck piece is gone.
+// Two builds share two rings, worn the other way round. The first build's amulet and
+// girdle are locked in the bags after the save, as a player protecting them would.
+// The capture applies the first build and shoots the character window and the chat. A
+// second shot applies it again with the amulet gone.
 //
-// Before the fix the neck and waist of the second build stay in the bags, because
-// the two Masterwrought rings are still worn when those slots are tried.
+// Without the fix nothing changes: a lock makes a copy differ from the saved one, and
+// a ring worn on the other hand is not looked for.
 //
 // Env: GAME_URL, SHOT_VIEWPORT (desktop|mobile), SHOT_OUT_PREFIX.
 
@@ -62,27 +63,32 @@ try {
     sim.player.gm = true;
     const none = Array(12).fill(null);
     const wearAndSave = (name, set) => {
-      for (const [slot, id] of Object.entries(set)) {
-        sim.addItem(id, 1);
-        if (sim.equipment[slot]) sim.unequipItem(slot);
-      }
+      // Everything off first, so a ring both builds use is not granted twice.
+      for (const slot of Object.keys(set)) if (sim.equipment[slot]) sim.unequipItem(slot);
+      for (const id of Object.values(set)) if (sim.countItem(id) === 0) sim.addItem(id, 1);
       for (const [slot, id] of Object.entries(set)) sim.equipItem(id, undefined, slot);
       for (const [slot, id] of Object.entries(set))
         if (sim.equipment[slot] !== id) throw new Error(`setup: ${slot} is not ${id}`);
       return sim.saveLoadout(name, none, sim.talents, true);
     };
     const tank = wearAndSave('Tank', {
-      neck: 'wyrmfall_pendant',
-      waist: 'spiritweld_girdle',
+      neck: 'burnished_thorium_amulet',
+      waist: 'boundstone_girdle',
       ring1: 'weighted_thorium_band',
       ring2: 'gleaming_thorium_loop',
     });
     const damage = wearAndSave('Damage', {
-      neck: 'burnished_thorium_amulet',
-      waist: 'boundstone_girdle',
-      ring1: 'warhewn_signet',
-      ring2: 'prismglass_loop',
+      neck: 'wyrmfall_pendant',
+      waist: 'spiritweld_girdle',
+      ring1: 'gleaming_thorium_loop',
+      ring2: 'weighted_thorium_band',
     });
+    for (const id of ['burnished_thorium_amulet', 'boundstone_girdle']) {
+      const slotIndex = sim.inventory.findIndex((s) => s.itemId === id);
+      sim.setItemLocked(id, true, { slotIndex });
+      if (!sim.inventory.some((s) => s.itemId === id && s.instance?.locked))
+        throw new Error(`setup: ${id} is not locked`);
+    }
     window.__builds = { tank, damage };
   });
   const chatText = () => page.evaluate(() => document.querySelector('#chatlog').innerText);
@@ -126,7 +132,7 @@ try {
   await apply('tank', 'swap');
   await page.evaluate(() => window.__game.sim.switchLoadout(window.__builds.damage));
   await chatShows('Damage');
-  await apply('tank', 'missing', 'wyrmfall_pendant');
+  await apply('tank', 'missing', 'burnished_thorium_amulet');
 } finally {
   await browser.close();
 }
