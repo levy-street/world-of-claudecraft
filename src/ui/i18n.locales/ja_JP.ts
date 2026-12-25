@@ -4241,6 +4241,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.gearNotHeld': 'このビルドが保存した装備{n}点をもう所持していません。',
   'hudChrome.talents.gearCopyGone': '装備{n}点は、このビルドが指定した個体ではありません。',
   'hudChrome.talents.gearTakenByOtherSlot': '装備{n}点には、所持していない別の個体が必要です。',
+  'hudChrome.talents.gearBlocked': '保存した装備{n}点を装備できませんでした。',
+  'hudChrome.talents.gearMissed': '未装備: {items}',
   'hudChrome.talents.gearRestored': 'このビルドから装備{n}点を復元しました。',
   'hudChrome.talents.defaultBuildName': 'ビルド {n}',
   'hudChrome.tips.joinChannels':

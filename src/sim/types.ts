@@ -10698,6 +10698,12 @@ export type SimEvent = { pid?: number } & (
       notHeld: number;
       copyGone: number;
       takenByOtherSlot: number;
+      /** Saved pieces the player holds but may not wear right now (level, class or
+       *  spec, a worn-count limit, no bag room for what comes off). The equip path
+       *  has already emitted the specific refusal for each. */
+      blocked: number;
+      /** The item id behind every count above, so the client can name the pieces. */
+      missed: string[];
     }
   | {
       type: 'salvageResult';

@@ -722,6 +722,7 @@ import { bindActionDisplayName } from './keybind_action_names_core';
 import { knownItemDef, ownEntry } from './known_item';
 import { LeaderboardWindow } from './leaderboard_window';
 import { ReannounceMarker } from './live_region_reannounce';
+import { loadoutGearNotice } from './loadout_gear_notice';
 import { chatBubbleKind, isCombatFlavorLog, logEventCue } from './log_event_route';
 import { craftedLineBody, lootQualityReceiptBody } from './loot_quality_receipt';
 import { lootQualityAriaName } from './loot_quality_view';
@@ -11680,43 +11681,9 @@ export class Hud {
           } else this.showError(t(toast.key));
           break;
         }
-        case 'loadoutGearResult': {
-          // A loadout with a captured gear set was applied. The sim sends COUNTS
-          // only, so all the copy lives here. Two separate lines rather than one
-          // combined sentence: what came back and what is missing are different
-          // pieces of news, and the missing line is the one a player has to act on.
-          if (ev.equipped > 0) {
-            this.log(
-              t('hudChrome.talents.gearRestored', { n: formatNumber(ev.equipped) }),
-              HUD_LOG.NOTICE,
-            );
-          }
-          // Three distinct reasons, three distinct lines. The event schema and the
-          // planner's doc exist to tell them apart, and "you no longer own it" is
-          // different news from "that enchanted copy is gone" or "you only have one
-          // of these". Collapsing them threw the distinction away at the last step.
-          if (ev.notHeld > 0) {
-            this.log(
-              t('hudChrome.talents.gearNotHeld', { n: formatNumber(ev.notHeld) }),
-              HUD_LOG.SHORTFALL,
-            );
-          }
-          if (ev.copyGone > 0) {
-            this.log(
-              t('hudChrome.talents.gearCopyGone', { n: formatNumber(ev.copyGone) }),
-              HUD_LOG.SHORTFALL,
-            );
-          }
-          if (ev.takenByOtherSlot > 0) {
-            this.log(
-              t('hudChrome.talents.gearTakenByOtherSlot', {
-                n: formatNumber(ev.takenByOtherSlot),
-              }),
-              HUD_LOG.SHORTFALL,
-            );
-          }
+        case 'loadoutGearResult':
+          for (const line of loadoutGearNotice(ev)) this.log(line.text, line.color);
           break;
-        }
         case 'salvageResult': {
           // Enchanting salvage outcome (Professions 2.0): same shape as
           // disenchantResult above, minus the secondary (salvage yields one

@@ -25,6 +25,7 @@
 // the whole decision with plain arrays and no Sim.
 
 import { itemCopyPin } from './item_copy_ref';
+import { GEAR_MATCH, gearMatch } from './loadout_gear_match';
 import { ALL_EQUIP_SLOTS, type EquipSlot, type InvSlot, type ItemInstancePayload } from './types';
 
 /** One saved slot: which item, and which COPY of it. */
@@ -112,8 +113,8 @@ export interface UnavailableEquip {
   slot: EquipSlot;
   itemId: string;
   /** `notHeld`: no copy of the id in the bags at all.
-   *  `copyGone`: copies exist but none matches the saved pin (the enchant was
-   *  applied to a different copy, or this one was sold, disenchanted, or traded).
+   *  `copyGone`: copies exist but none is the saved one (this one was sold,
+   *  disenchanted, or traded, or several changed copies could each be it).
    *  `takenByOtherSlot`: the matching copy exists but an earlier slot in this same
    *  swap already claimed it. The honest case is a set saved with one ring in both
    *  ring slots, where the player simply owns one. Distinct from the other two on
@@ -131,35 +132,93 @@ export interface GearSwapPlan {
   unavailable: UnavailableEquip[];
 }
 
+/** Where one saved slot stands against the worn gear and the bags. */
+export type SlotResolution =
+  | { kind: 'worn' }
+  | { kind: 'bag'; bagIndex: number }
+  | { kind: 'unavailable'; reason: UnavailableEquip['reason'] };
+
+/**
+ * Resolve ONE slot of `set`. The best grade wins (loadout_gear_match.ts), and the
+ * worn copy wins a tie, so nothing is swapped for an equivalent.
+ *
+ * A CHANGED copy is used only when no better one exists, exactly one copy qualifies
+ * across the bags and this slot, and no other saved slot has a better claim to it.
+ */
+export function resolveSavedSlot(
+  set: SavedGearSet,
+  slot: EquipSlot,
+  inventory: readonly InvSlot[],
+  equipment: Partial<Record<EquipSlot, string>>,
+  equipmentInstance: Partial<Record<EquipSlot, ItemInstancePayload>> | undefined,
+  claimed: ReadonlySet<number> = new Set(),
+): SlotResolution {
+  const want = set[slot];
+  if (!want) return { kind: 'worn' };
+  const others = (Object.keys(set) as EquipSlot[]).filter((other) => other !== slot);
+  const spokenFor = (copy: InvSlot): boolean =>
+    others.some((other) => {
+      const piece = set[other];
+      return piece !== undefined && gearMatch(piece, copy) > GEAR_MATCH.CHANGED;
+    });
+
+  const wornId = equipment[slot];
+  const worn = wornId ? wornAsBagSlot(wornId, equipmentInstance?.[slot]) : undefined;
+  const wornMatch = worn ? gearMatch(want, worn) : GEAR_MATCH.NONE;
+  let changedCopies = worn && wornMatch === GEAR_MATCH.CHANGED && !spokenFor(worn) ? 1 : 0;
+  const wornChanged = changedCopies === 1;
+
+  let best: number = GEAR_MATCH.CHANGED;
+  let bestIndex = -1;
+  let changedIndex = -1;
+  let sawId = false;
+  let sawClaimedMatch = false;
+  for (let i = 0; i < inventory.length; i++) {
+    const copy = inventory[i];
+    if (copy.itemId !== want.itemId || copy.count < 1) continue;
+    // Counted BEFORE the claim check, so "held but taken" stays distinguishable
+    // from "not held at all".
+    sawId = true;
+    const match = gearMatch(want, copy);
+    if (match === GEAR_MATCH.NONE) continue;
+    if (claimed.has(i)) {
+      if (match > GEAR_MATCH.CHANGED) sawClaimedMatch = true;
+      continue;
+    }
+    if (match === GEAR_MATCH.CHANGED) {
+      if (spokenFor(copy)) continue;
+      changedCopies += copy.count;
+      changedIndex = i;
+    } else if (match > best) {
+      best = match;
+      bestIndex = i;
+    }
+  }
+
+  if (wornMatch > GEAR_MATCH.CHANGED && wornMatch >= best) return { kind: 'worn' };
+  if (bestIndex >= 0) return { kind: 'bag', bagIndex: bestIndex };
+  if (changedCopies === 1) {
+    return wornChanged ? { kind: 'worn' } : { kind: 'bag', bagIndex: changedIndex };
+  }
+  const reason = sawClaimedMatch ? 'takenByOtherSlot' : sawId ? 'copyGone' : 'notHeld';
+  return { kind: 'unavailable', reason };
+}
+
 /**
  * Decide what a swap to `set` would do against the bags and worn gear as they are
  * right now. Pure: nothing here changes state.
  *
- * Resolution per slot, in order:
- *   1. Already wearing that exact copy (id AND pin match) -> alreadyWorn.
- *   2. A bag copy whose id AND pin both match -> equip it.
- *   3. Otherwise unavailable, distinguishing "none held" from "the copy is gone".
- *
- * There is deliberately NO looser second pass. A plain saved piece pins to the
- * empty string and so does every plain bag copy, which means step 2 already treats
- * interchangeable copies as interchangeable. What it will never do is settle a
- * saved ENCHANTED piece for a plain copy of the same id: equipping a piece
- * carrying none of the expected stats, silently, is the exact failure this feature
- * exists to avoid. Reporting it unavailable is what lets the player SEE that
- * something is missing.
+ * Each slot goes through `resolveSavedSlot`: already worn, a bag copy to equip, or
+ * unavailable with a reason. A saved ENCHANTED piece never settles for a plain copy
+ * of the same id: equipping a piece carrying none of the expected stats, silently,
+ * is the exact failure this feature exists to avoid.
  *
  * Each bag index is claimed at most once, so two ring slots saved from two copies
- * of one id cannot both resolve onto the same stack. (The live apply path in
- * progression/talents.ts re-plans per slot against the live bags, which gets the
- * same property for free; the claim set is what makes a WHOLE-set plan coherent
- * for a caller that wants to inspect one before acting.)
+ * of one id cannot both resolve onto the same stack.
  *
- * KNOWN LIMITATION, pinned by a test rather than left to be discovered: this
- * searches the BAGS only. A set whose pieces are currently worn in each other's
- * slots (two rings exchanged between ring1 and ring2) reports them unavailable and
- * never corrects itself, because neither is in a bag. Fixing it means unequipping
- * within the set first, which is a larger change than this feature needs; the
- * common case (a set sitting in bags) is unaffected.
+ * This searches the BAGS only, so a piece worn in a DIFFERENT slot of the set reads
+ * as unavailable here. The live apply (progression/loadout_gear_apply.ts) resolves
+ * one slot at a time and moves such pieces between slots itself.
  */
 export function planGearSwap(
   set: SavedGearSet,
@@ -174,51 +233,16 @@ export function planGearSwap(
 
   // Ordered by ALL_EQUIP_SLOTS rather than alphabetically. Both are deterministic
   // (which is what the sim requires), but the canonical order matches the rest of
-  // the equipment surface and makes displacement interactions predictable: the
-  // hands resolve before the armor that cannot displace them.
-  const wanted = new Set(Object.keys(set) as EquipSlot[]);
-  const slots = ALL_EQUIP_SLOTS.filter((slot) => wanted.has(slot));
-
-  for (const slot of slots) {
+  // the equipment surface.
+  for (const slot of ALL_EQUIP_SLOTS) {
     const want = set[slot];
     if (!want) continue;
-
-    const wornId = equipment[slot];
-    if (wornId === want.itemId) {
-      const wornPin = itemCopyPin(wornAsBagSlot(wornId, equipmentInstance?.[slot]));
-      if (wornPin === want.pin) {
-        alreadyWorn.push(slot);
-        continue;
-      }
-    }
-
-    let match = -1;
-    let sawId = false;
-    let sawClaimedMatch = false;
-    for (let i = 0; i < inventory.length; i++) {
-      const bagSlot = inventory[i];
-      if (bagSlot.itemId !== want.itemId || bagSlot.count < 1) continue;
-      // Counted BEFORE the claim check, so "held but taken" stays distinguishable
-      // from "not held at all".
-      sawId = true;
-      // itemCopyPin unconditionally: the old `instance ? pin : ''` short-circuit
-      // gave a crafted-but-unenchanted copy the empty pin on this side while the
-      // saved side fingerprinted it properly, so a crafted piece could never match.
-      if (itemCopyPin(bagSlot) !== want.pin) continue;
-      if (claimed.has(i)) {
-        sawClaimedMatch = true;
-        continue;
-      }
-      match = i;
-      break;
-    }
-    if (match >= 0) {
-      claimed.add(match);
-      equips.push({ slot, itemId: want.itemId, bagIndex: match });
-      continue;
-    }
-    const reason = sawClaimedMatch ? 'takenByOtherSlot' : sawId ? 'copyGone' : 'notHeld';
-    unavailable.push({ slot, itemId: want.itemId, reason });
+    const found = resolveSavedSlot(set, slot, inventory, equipment, equipmentInstance, claimed);
+    if (found.kind === 'worn') alreadyWorn.push(slot);
+    else if (found.kind === 'bag') {
+      claimed.add(found.bagIndex);
+      equips.push({ slot, itemId: want.itemId, bagIndex: found.bagIndex });
+    } else unavailable.push({ slot, itemId: want.itemId, reason: found.reason });
   }
 
   return { equips, alreadyWorn, unavailable };

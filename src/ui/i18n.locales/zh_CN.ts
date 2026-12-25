@@ -5709,6 +5709,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.talents.gearNotHeld': '你已不再拥有该配置保存的 {n} 件装备。',
   'hudChrome.talents.gearCopyGone': '有 {n} 件装备不是该配置锁定的那一件。',
   'hudChrome.talents.gearTakenByOtherSlot': '有 {n} 件装备需要你没有的另一件副本。',
+  'hudChrome.talents.gearBlocked': '有 {n} 件已保存的装备无法穿戴。',
+  'hudChrome.talents.gearMissed': '未装备：{items}',
   'hudChrome.talents.gearRestored': '已从此配置恢复 {n} 件装备。',
   'hudChrome.talents.defaultBuildName': '配置 {n}',
   'hudChrome.tips.joinChannels': '提示：输入 /join world 或 /join lfg，与全服玩家聊天。',

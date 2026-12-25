@@ -4349,6 +4349,9 @@ export const hudChromeStrings = {
     gearNotHeld: "You no longer have {n} of this build's saved pieces.",
     gearCopyGone: '{n} saved pieces were not the copy this build pinned.',
     gearTakenByOtherSlot: '{n} saved pieces need another copy you do not have.',
+    gearBlocked: '{n} saved pieces could not be equipped.',
+    // Names the pieces behind the counts above; {items} is a list of item links.
+    gearMissed: 'Not equipped: {items}',
   },
   // One-off chat-log tips shown at HUD bootstrap. The /join command tokens stay
   // literal (they are commands); the surrounding prose localizes.
