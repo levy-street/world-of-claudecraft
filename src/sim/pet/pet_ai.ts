@@ -48,6 +48,7 @@ import { packlordPetHasteMultiplier } from '../combat/hunter_packlord';
 import { hunterPetDamageMultiplier } from '../combat/hunter_shared';
 import { isMobSpellResisted } from '../combat/spell_resist';
 import { isDelvePos, MOBS } from '../data';
+import { meleeStoppedByWall } from '../melee_walls';
 import { isEvadingWildMob } from '../mob/evade_immunity';
 import { questGateBlocksAggro } from '../mob/quest_gated_aggro';
 import { isTrivialTo } from '../mob/targeting';
@@ -189,7 +190,8 @@ export function updatePet(ctx: SimContext, pet: Entity): void {
     const reach = ranged ? ranged.range : MELEE_RANGE * 0.8;
     const d = dist2d(pet.pos, target.pos);
     if (tryUseWarlockPetSkill(ctx, pet, target, petRangedAttack)) return;
-    if (d > reach) {
+    // A melee pet behind a wall is out of reach, like its owner (melee_walls.ts).
+    if (d > reach || (!ranged && meleeStoppedByWall(ctx, pet, target))) {
       if (!ctx.isRooted(pet))
         ctx.moveToward(pet, target.pos, pet.moveSpeed * ctx.moveSpeedMult(pet));
       pet.swingTimer = Math.max(0, pet.swingTimer - DT);

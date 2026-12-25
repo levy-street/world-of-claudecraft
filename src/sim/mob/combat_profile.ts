@@ -7,6 +7,7 @@ import {
   pinInPlace,
   releasePin,
 } from '../instances/instance_combat_hold';
+import { meleeStoppedByWall } from '../melee_walls';
 import {
   combatProfileForMob,
   DEFAULT_MOB_COMBAT_PROFILE,
@@ -106,17 +107,20 @@ export function mobEffectiveMeleeRange(mob: Entity): number {
 }
 
 function mobCanReachMeleeTarget(
+  ctx: SimContext,
   mob: Entity,
   target: Entity,
   reach = mobEffectiveMeleeRange(mob),
 ): boolean {
   return (
-    Math.abs(mob.pos.y - target.pos.y) <= Math.max(4, reach) && dist2d(mob.pos, target.pos) <= reach
+    Math.abs(mob.pos.y - target.pos.y) <= Math.max(4, reach) &&
+    dist2d(mob.pos, target.pos) <= reach &&
+    !meleeStoppedByWall(ctx, mob, target)
   );
 }
 
 export function tryMobMeleeSwingInRange(ctx: SimContext, mob: Entity, target: Entity): boolean {
-  if (!mobCanReachMeleeTarget(mob, target)) {
+  if (!mobCanReachMeleeTarget(ctx, mob, target)) {
     mob.autoAttack = false;
     return false;
   }
@@ -302,7 +306,7 @@ export function updateMobCombatProfile(
       target,
       meleeReach,
       chaseSpeed,
-      mobCanReachMeleeTarget(mob, target, meleeReach),
+      mobCanReachMeleeTarget(ctx, mob, target, meleeReach),
     )
   ) {
     onChaseStalled(mob, instanceHold);
@@ -338,7 +342,7 @@ export function holdPinnedMob(ctx: SimContext, mob: Entity): void {
   const reached =
     spell !== undefined
       ? dist2d(mob.pos, target.pos) <= reach
-      : mobCanReachMeleeTarget(mob, target, reach);
+      : mobCanReachMeleeTarget(ctx, mob, target, reach);
   if (
     reached &&
     !(
@@ -507,7 +511,7 @@ function updatePursuitProfileCombat(
     tryMobMeleeSwingInRange(ctx, mob, target);
   }
 
-  if (!mobCanReachMeleeTarget(mob, target, profile.desiredRange)) {
+  if (!mobCanReachMeleeTarget(ctx, mob, target, profile.desiredRange)) {
     if (!ctx.isRooted(mob)) {
       // Straight at the target, and (a mob that leashes; chase_route.ts
       // leaves bosses and pets out itself) round a wall the straight chase has
@@ -532,5 +536,5 @@ function updatePursuitProfileCombat(
   ) {
     tryMobMeleeSwingInRange(ctx, mob, target);
   }
-  mob.aiState = mobCanReachMeleeTarget(mob, target) ? 'attack' : 'chase';
+  mob.aiState = mobCanReachMeleeTarget(ctx, mob, target) ? 'attack' : 'chase';
 }

@@ -25,7 +25,7 @@ import type {
   ToolEffectSlotView,
 } from '../world_api';
 import type { GroundAimPointXZ } from '../world_api/combat';
-import { abilityNeedsLineOfSight } from './ability_line_of_sight';
+import { abilityNeedsLineOfSight, meleeAbilityWalled } from './ability_line_of_sight';
 import { offlineActionBarRestore } from './action_bar_restore';
 import { auraSaveFragment, restorePersistedAuras } from './aura_persist';
 import { playerStartPos, type SpawnSlots, setPlaytestGod } from './authored_world_hooks';
@@ -6714,7 +6714,8 @@ export class Sim {
   }
 
   private lineOfSightBlocked(source: Entity, target: Entity, ability: AbilityDef): boolean {
-    return abilityNeedsLineOfSight(ability, source) && !this.hasLineOfSight(source, target);
+    if (abilityNeedsLineOfSight(ability, source)) return !this.hasLineOfSight(source, target);
+    return meleeAbilityWalled(this.ctx, ability, source, target);
   }
 
   private pushbackCast(p: Entity): void {

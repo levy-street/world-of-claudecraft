@@ -116,8 +116,9 @@ export function chaseStalledUnreachable(
     !!template?.keepOut && insideKeepOut(template.keepOut, target.pos.x, target.pos.z);
   if (template?.phasesThroughObstacles && !heldOut) return false;
   // In reach is fighting fine: melee in swing range, casters standing at spell
-  // range on purpose. Also covers a mob close enough to hit through thin walls
-  // (mob melee has no line-of-sight check), which is a fight, not a stall.
+  // range on purpose. The caller decides melee reach: in a dungeon, raid or rift a
+  // target behind a wall is out of reach (melee_walls.ts); elsewhere a mob
+  // close enough to hit through a thin wall is in a fight, not a stall.
   if (inReach) {
     mob.chaseStall = 0;
     return false;

@@ -1,4 +1,5 @@
 import { gliderActionsLocked } from '../glider_action_lock';
+import { meleeStoppedByWall } from '../melee_walls';
 import { shadowActionsLocked } from '../shadow_action_lock';
 // Player auto-attack + the melee/ranged white-hit table, extracted from the Sim
 // monolith (C5). This module owns:
@@ -186,6 +187,7 @@ export function startAutoAttack(ctx: SimContext, pid?: number): void {
   if (
     !rangedAutoWouldFire &&
     d <= effectivePlayerAttackRange(t, MELEE_RANGE, meleeReachActor(ctx, p)) &&
+    !meleeStoppedByWall(ctx, p, t) &&
     !p.castingAbility &&
     t.kind === 'mob' &&
     t.hostile &&
@@ -289,6 +291,8 @@ export function tryPlayerSwing(ctx: SimContext, p: Entity, meta: PlayerMeta): vo
   // combatant pressed against a wall could swing through it. See sibling
   // logic in Sim.abilityNeedsLineOfSight.
   if (isArenaPos(p.pos.x) && !ctx.hasLineOfSight(p, t)) return;
+  // Dungeon, raid and rift walls stop a swing too (melee_walls.ts).
+  if (meleeStoppedByWall(ctx, p, t)) return;
   ctx.breakGhostWolf(p);
   const dualWieldWhiteMissPenalty = hasDualWieldWhiteMissPenalty(ctx, p, meta);
 
