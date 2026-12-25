@@ -1,8 +1,8 @@
 // Server-side fence for client heading packets already in flight when a
-// dungeon entry resets the authoritative facing. Movement continues while the
+// dungeon or rift entry resets the authoritative facing. Movement continues while the
 // client waits to acknowledge the exact entry generation from its snapshot.
 
-import { dungeonAt } from '../src/sim/data';
+import { isEntryFacingInterior } from '../src/sim/data';
 import type { MoveInputFrame } from '../src/sim/move_input';
 import type { Entity, MoveInput } from '../src/sim/types';
 import {
@@ -109,6 +109,16 @@ function moveInputAfterDungeonEntryFence(input: MoveInput, blockTurn: boolean): 
   return blockTurn ? { ...input, turnLeft: false, turnRight: false } : input;
 }
 
+/** True from the tick an entry lands until the client acknowledges it: any heading or turn
+ *  queued before then belongs to the far side of the door. */
+export function dungeonEntryFacingPending(
+  current: DungeonEntryFacingFence,
+  entity: Entity,
+): boolean {
+  if (!current.enabled || !isEntryFacingInterior(entity.pos.x)) return false;
+  return current.requiredEntrySeq !== null || (entity.dungeonEntrySeq ?? 0) !== current.entrySeq;
+}
+
 function parseDungeonEntryFacingAck(raw: unknown): number | null {
   return Number.isSafeInteger(raw) && (raw as number) >= 0 ? (raw as number) : null;
 }
@@ -121,7 +131,7 @@ export function decideDungeonEntryInput(
 ): DungeonEntryInputDecision {
   const decision = filterDungeonEntryFacing(
     current,
-    dungeonAt(entity.pos.x) !== null,
+    isEntryFacingInterior(entity.pos.x),
     entity.dungeonEntrySeq ?? 0,
     entity.facing,
     frame.facing,

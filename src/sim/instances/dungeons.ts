@@ -60,7 +60,7 @@ import type { InstanceSlot, Party, PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import { arenaQueueLeave } from '../social/arena';
 import { resurrectOnInstanceReentry } from '../spirit';
-import { settleTeleportArrival } from '../teleport_arrival';
+import { faceInstanceEntry, settleTeleportArrival } from '../teleport_arrival';
 import { dropThreat } from '../threat';
 import {
   dist2d,
@@ -774,11 +774,7 @@ export function enterDungeon(
   p.prevPos = { ...p.pos };
   ctx.rebucket(p);
   settleTeleportArrival(p);
-  p.facing = 0;
-  p.prevFacing = 0;
-  p.dungeonEntrySeq = (p.dungeonEntrySeq ?? 0) + 1;
-  r.meta.moveInput.turnLeft = false;
-  r.meta.moveInput.turnRight = false;
+  faceInstanceEntry(p, r.meta.moveInput);
   p.targetId = null;
   p.autoAttack = false;
   inst.emptyFor = 0;

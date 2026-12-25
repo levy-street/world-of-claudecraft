@@ -1,8 +1,8 @@
-// Synchronous input fencing for authoritative dungeon-entry snapshots. The
+// Synchronous input fencing for authoritative dungeon and rift entry snapshots. The
 // exact sim generation proves this client observed the landing before its
 // queued camera heading regains authority.
 
-import { dungeonAt, isDungeonEntryTransition } from '../sim/data';
+import { isDungeonEntryTransition, isEntryFacingInterior } from '../sim/data';
 
 export interface DungeonEntrySnapshotFacingUpdate {
   entrySeq: number | null;
@@ -22,7 +22,7 @@ export function dungeonEntrySnapshotFacing(
   const hasWireEntrySeq = Number.isSafeInteger(wireEntrySeq) && (wireEntrySeq as number) >= 0;
   const entrySeq = hasWireEntrySeq ? (wireEntrySeq as number) : currentEntrySeq;
   const entryAck =
-    dungeonAt(toX) !== null &&
+    isEntryFacingInterior(toX) &&
     entrySeq !== null &&
     ((currentEntrySeq === null && entrySeq > 0) ||
       (currentEntrySeq !== null && entrySeq > currentEntrySeq))

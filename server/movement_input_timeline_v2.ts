@@ -12,7 +12,11 @@ import type { PlayerMeta, Sim } from '../src/sim/sim';
 import type { SimContext } from '../src/sim/sim_context';
 import { type Entity, emptyMoveInput, type MoveInput, type Vec3 } from '../src/sim/types';
 import { noteBattlegroundWallPressure } from '../src/sim/unstuck';
-import { type DungeonEntryFacingFence, decideDungeonEntryInput } from './dungeon_entry_facing';
+import {
+  type DungeonEntryFacingFence,
+  decideDungeonEntryInput,
+  dungeonEntryFacingPending,
+} from './dungeon_entry_facing';
 import {
   createMovementOverrideSessionState,
   type MovementOverrideSessionState,
@@ -81,8 +85,8 @@ export function applyMovementInputFrame(
   // wire versions from one place. What it checks is a property of THIS packet
   // (does its `de` acknowledge the entry generation the server forced?), not of
   // the tick the input eventually drives, so deciding here is sound; a v2 frame
-  // then carries the already-fenced moveInput and facing into the timeline and
-  // the deferred apply needs no fence state of its own.
+  // then carries the already-fenced moveInput and facing into the timeline. The
+  // deferred apply only has to drop the heading of a frame queued BEFORE the entry.
   const decision = decideDungeonEntryInput(
     session.dungeonEntryFacing,
     entity,
@@ -141,7 +145,15 @@ export function consumeMovementFramesV2(
     lastPos.x = entity.pos.x;
     lastPos.y = entity.pos.y;
     lastPos.z = entity.pos.z;
-    const frame = session.movementTimeline.consumeNext(bodyAtRest);
+    const queued = session.movementTimeline.consumeNext(bodyAtRest);
+    const frame =
+      queued && dungeonEntryFacingPending(session.dungeonEntryFacing, entity)
+        ? {
+            ...queued,
+            mi: { ...queued.mi, turnLeft: false, turnRight: false },
+            facing: null,
+          }
+        : queued;
     if (!frame) {
       noteBattlegroundWallPressure(sim.ctx, meta, entity);
       Object.assign(meta.moveInput, emptyMoveInput());

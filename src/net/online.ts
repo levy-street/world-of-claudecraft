@@ -47,9 +47,9 @@ import { WEAPON_SKINS } from '../sim/content/weapon_skins';
 import {
   ALL_RECIPES,
   CLASSES,
-  dungeonAt,
   farmPatchesInActiveWorld,
   getActiveWorldContent,
+  isEntryFacingInterior,
   NPCS,
   resolveDelveShopOffers,
 } from '../sim/data';
@@ -2739,7 +2739,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
           this.moveInput.turnRight = false;
           this.pendingDungeonEntryFacing = w.f;
           this.sendInput(now, 'forced-facing');
-        } else if (dungeonAt(w.x) === null) this.pendingDungeonEntryFacing = null;
+        } else if (!isEntryFacingInterior(w.x)) this.pendingDungeonEntryFacing = null;
       }
       const wasDead = e.dead;
       const nowDead = !!w.dead;

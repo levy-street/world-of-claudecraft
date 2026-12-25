@@ -7636,7 +7636,7 @@ export interface Entity extends ClientMirroredEntityFields {
   prevPos: Vec3; // for render interpolation
   facing: number; // radians, 0 = +Z
   prevFacing: number;
-  // Monotonic, transient generation for successful dungeon entries. Online
+  // Monotonic, transient generation for successful dungeon and rift floor entries. Online
   // clients acknowledge this exact value before their facing regains authority.
   dungeonEntrySeq?: number;
   // online clients only: when this entity's last wire update landed and the
