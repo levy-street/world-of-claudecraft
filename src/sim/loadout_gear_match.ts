@@ -14,6 +14,7 @@
 //
 // Pure leaf: no SimContext, no rng, no clock.
 
+import { isEnchantedInstance } from './enchanted_instance';
 import { itemCopyPin } from './item_copy_ref';
 import type { InvSlot, ItemInstancePayload } from './types';
 
@@ -21,9 +22,9 @@ import type { InvSlot, ItemInstancePayload } from './types';
  *  EXACT: the pin is unchanged.
  *  TRACKED: the same guid, so the same physical copy whatever changed on it.
  *  SAME: identical apart from bookkeeping that carries no stats.
- *  CHANGED: consistent with the saved copy having been enchanted or upgraded since.
- *    A guess rather than an identity, so a caller may use it only when a single
- *    copy qualifies. */
+ *  CHANGED: consistent with the saved copy having been enchanted or upgraded since,
+ *    and no worse than it. A guess rather than an identity, so a caller may use it
+ *    only when the choice is not in doubt. */
 export const GEAR_MATCH = { NONE: 0, CHANGED: 1, SAME: 2, TRACKED: 3, EXACT: 4 } as const;
 export type GearMatch = (typeof GEAR_MATCH)[keyof typeof GEAR_MATCH];
 
@@ -95,13 +96,26 @@ function origin(copy: PinnedCopy): Record<string, unknown> {
   };
 }
 
-/** Enchanted, legacy copies included (bare baked stats with no masterwork mark). */
-function enchanted(payload: ItemInstancePayload): boolean {
-  if (payload.enchant !== undefined) return true;
-  return (
-    payload.rolled?.stats !== undefined &&
-    payload.rolled.masterwork !== true &&
-    payload.rift === undefined
+/** Could `held` be the saved copy after improvements, losing nothing the player
+ *  saved? The two enchants must agree once the save has one: a PvP and a PvE copy of
+ *  one item are what gear sets exist to keep apart, and swapping one for the other
+ *  is silent. */
+function improvedFrom(saved: ItemInstancePayload, held: ItemInstancePayload): boolean {
+  if (isEnchantedInstance(saved)) {
+    if (!isEnchantedInstance(held) || saved.enchant !== held.enchant) return false;
+  }
+  if (saved.perfected && !held.perfected) return false;
+  if (!held.perfected && (saved.perfecting ?? 0) > (held.perfecting ?? 0)) return false;
+  if ((saved.rift?.upgradeLevel ?? 0) > (held.rift?.upgradeLevel ?? 0)) return false;
+  if (saved.rolled?.quality !== undefined && saved.rolled.quality !== held.rolled?.quality) {
+    // Promotion to legendary is the only step a kept copy takes.
+    if (held.rolled?.quality !== 'legendary') return false;
+  }
+  // Enchants and Perfecting only ever add to the baked stats. A rift band's line is
+  // rebuilt from its rank instead, and the level check above covers it.
+  if (saved.rift) return true;
+  return Object.entries(saved.rolled?.stats ?? {}).every(
+    ([stat, value]) => (held.rolled?.stats?.[stat] ?? 0) >= value,
   );
 }
 
@@ -121,9 +135,7 @@ export function gearMatch(want: { itemId: string; pin: string }, copy: InvSlot):
   if (fingerprint(saved, BOOKKEEPING) === fingerprint(held, BOOKKEEPING)) return GEAR_MATCH.SAME;
   // Two different guids are two different copies, never one copy that changed.
   if (saved.payload.guid !== undefined && held.payload.guid !== undefined) return GEAR_MATCH.NONE;
-  // An enchanted piece never settles for an unenchanted copy: the slot would look
-  // right and carry none of the stats the player saved.
-  if (enchanted(saved.payload) && !enchanted(held.payload)) return GEAR_MATCH.NONE;
+  if (!improvedFrom(saved.payload, held.payload)) return GEAR_MATCH.NONE;
   const drop = [...BOOKKEEPING, ...IMPROVEMENTS];
   return fingerprint(saved, drop, origin(saved)) === fingerprint(held, drop, origin(held))
     ? GEAR_MATCH.CHANGED

@@ -6,19 +6,24 @@
 // outgoing set is still half worn: two worn Masterwrought pieces block the first
 // incoming one, a legendary blocks its own family in another slot, a two-hander
 // displaces a hand into full bags. One pass in slot order therefore left some
-// slots changed and some not. So a piece that cannot go on YET waits, and passes
-// repeat while any of them moves something.
+// slots changed and some not. So a piece that cannot go on YET waits while
+// the others go first.
 //
-// What repeated passes alone cannot finish:
+// What waiting alone cannot finish:
 //   - a saved piece worn in ANOTHER slot (rings the other way round): the two slots
 //     trade places, which needs no bag room;
 //   - a worn piece the set does not want, blocking one it does: it comes off first.
 //
-// Slots are resolved against the LIVE bags immediately before each equip, never up
-// front: an equip splices its stack out and shifts every higher index.
+// A step never undoes a slot that already wears its saved piece. Two saved hands that
+// cannot coexist (a build saved again under a spec that turns the weapon into a
+// two-hander keeps its older gear) would otherwise displace each other forever.
+//
+// planGearSwap is asked again after EVERY change: an equip splices its stack out and
+// shifts every higher bag index.
 //
 // Draws no rng.
 
+import { bagsFullError } from '../bags';
 import { ITEMS } from '../data';
 import { recalcPlayerStats } from '../entity';
 import {
@@ -30,8 +35,7 @@ import {
 } from '../equipment_rules';
 import { meetsLevelRequirement } from '../item_level_req';
 import { canReturnEquippedItemToBags, equipItem, unequipItem } from '../items';
-import { resolveSavedSlot, type SavedGearSet, wornAsBagSlot } from '../loadout_gear';
-import { GEAR_MATCH, gearMatch } from '../loadout_gear_match';
+import { type GearSwapPlan, planGearSwap, type SavedGearSet, wornAsBagSlot } from '../loadout_gear';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import { ALL_EQUIP_SLOTS, type EquipSlot } from '../types';
@@ -39,8 +43,15 @@ import { refreshModsForEquipmentChange } from './talents';
 
 const lookup = (id: string) => ITEMS[id];
 
-function resolve(meta: PlayerMeta, set: SavedGearSet, slot: EquipSlot) {
-  return resolveSavedSlot(set, slot, meta.inventory, meta.equipment, meta.equipmentInstance);
+function planFor(meta: PlayerMeta, set: SavedGearSet): GearSwapPlan {
+  return planGearSwap(set, meta.inventory, meta.equipment, meta.equipmentInstance);
+}
+
+/** The other hand an equip into `slot` would push off, if any. */
+function displacedBy(meta: PlayerMeta, slot: EquipSlot, itemId: string): EquipSlot | null {
+  const def = ITEMS[itemId];
+  if (!def) return null;
+  return displacedSlotForEquip(def, slot, meta.equipment, lookup, meta.cls, meta.talents.spec);
 }
 
 /** The class, spec and level rules, which no reordering can satisfy. */
@@ -65,14 +76,7 @@ function refusedByWorn(
   const copy = meta.inventory[bagIndex];
   const def = ITEMS[copy.itemId];
   if (!def) return true;
-  const displaced = displacedSlotForEquip(
-    def,
-    slot,
-    meta.equipment,
-    lookup,
-    meta.cls,
-    meta.talents.spec,
-  );
+  const displaced = displacedBy(meta, slot, copy.itemId);
   const ignore = [slot, ...(displaced ? [displaced] : []), ...(without ? [without] : [])];
   return (
     uniqueEquipConflictSlot(
@@ -96,44 +100,10 @@ function refusedByWorn(
 
 /** Would the hand this equip displaces have nowhere to go? */
 function lacksRoomForDisplaced(meta: PlayerMeta, slot: EquipSlot, itemId: string): boolean {
-  const displaced = displacedSlotForEquip(
-    ITEMS[itemId],
-    slot,
-    meta.equipment,
-    lookup,
-    meta.cls,
-    meta.talents.spec,
-  );
+  const displaced = displacedBy(meta, slot, itemId);
   const displacedId = displaced ? meta.equipment[displaced] : undefined;
   if (!displaced || !displacedId || !meta.equipment[slot]) return false;
   return !canReturnEquippedItemToBags(meta, displacedId, meta.equipmentInstance[displaced]);
-}
-
-/** Slots wearing something the set does not want there. */
-function sparedSlots(meta: PlayerMeta, set: SavedGearSet, except: EquipSlot): EquipSlot[] {
-  return ALL_EQUIP_SLOTS.filter(
-    (other) =>
-      other !== except &&
-      meta.equipment[other] !== undefined &&
-      (!set[other] || resolve(meta, set, other).kind !== 'worn'),
-  );
-}
-
-/** The other slot wearing the copy `slot` wants, when that slot does not want it. */
-function wornElsewhere(
-  meta: PlayerMeta,
-  set: SavedGearSet,
-  slot: EquipSlot,
-): EquipSlot | undefined {
-  const want = set[slot];
-  if (!want) return undefined;
-  return sparedSlots(meta, set, slot).find(
-    (other) =>
-      gearMatch(
-        want,
-        wornAsBagSlot(meta.equipment[other] as string, meta.equipmentInstance[other]),
-      ) > GEAR_MATCH.CHANGED,
-  );
 }
 
 /** Trade the worn pieces of two slots in place. False when either piece may not go
@@ -163,6 +133,16 @@ function tradeSlots(ctx: SimContext, meta: PlayerMeta, slot: EquipSlot, other: E
   return true;
 }
 
+/** Worn pieces that may come off for a blocked one, least missed first: slots the set
+ *  leaves out before slots whose saved piece is still to come or gone, hands last. */
+function spareSlots(meta: PlayerMeta, set: SavedGearSet, plan: GearSwapPlan): EquipSlot[] {
+  const cost = (slot: EquipSlot) =>
+    (set[slot] ? 1 : 0) + (slot === 'mainhand' || slot === 'offhand' ? 2 : 0);
+  return ALL_EQUIP_SLOTS.filter(
+    (slot) => meta.equipment[slot] !== undefined && !plan.alreadyWorn.includes(slot),
+  ).sort((a, b) => cost(a) - cost(b));
+}
+
 /**
  * Put a saved gear set on.
  *
@@ -171,101 +151,99 @@ function tradeSlots(ctx: SimContext, meta: PlayerMeta, slot: EquipSlot, other: E
  */
 export function applySavedGear(ctx: SimContext, meta: PlayerMeta, set: SavedGearSet): void {
   const pid = meta.entityId;
-  const wanted = ALL_EQUIP_SLOTS.filter((slot) => set[slot] !== undefined);
-  const settled = (slot: EquipSlot) => resolve(meta, set, slot).kind === 'worn';
-  const wornBefore = new Set(wanted.filter(settled));
+  const wornBefore = new Set(planFor(meta, set).alreadyWorn);
 
-  /** One attempt at one slot: true when it changed something worn. */
-  const attempt = (slot: EquipSlot): boolean => {
-    const found = resolve(meta, set, slot);
-    if (found.kind === 'worn') return false;
-    if (found.kind === 'unavailable') {
-      const other = wornElsewhere(meta, set, slot);
-      return other !== undefined && tradeSlots(ctx, meta, slot, other);
-    }
-    const { itemId } = meta.inventory[found.bagIndex];
-    if (
-      !mayWear(ctx, meta, itemId, slot) ||
-      refusedByWorn(meta, slot, found.bagIndex) ||
-      lacksRoomForDisplaced(meta, slot, itemId)
-    ) {
-      return false;
-    }
-    equipItem(ctx, itemId, pid, slot, found.bagIndex);
-    return settled(slot);
+  /** The rules no other step of this swap can lift for the piece. */
+  const canEverGoOn = (plan: GearSwapPlan, slot: EquipSlot, itemId: string): boolean => {
+    const displaced = displacedBy(meta, slot, itemId);
+    if (displaced && plan.alreadyWorn.includes(displaced)) return false;
+    return mayWear(ctx, meta, itemId, slot);
   };
 
-  /** Nothing can move as things stand: take off ONE worn piece the set does not
-   *  want where it is, if that lets a saved piece on. */
-  const makeWay = (): boolean => {
-    for (const slot of wanted) {
-      const found = resolve(meta, set, slot);
-      let blocker: EquipSlot | undefined;
-      if (found.kind === 'unavailable') {
-        const itemId = set[slot]?.itemId;
-        if (itemId && mayWear(ctx, meta, itemId, slot)) blocker = wornElsewhere(meta, set, slot);
-      } else if (found.kind === 'bag') {
-        const { bagIndex } = found;
-        if (!mayWear(ctx, meta, meta.inventory[bagIndex].itemId, slot)) continue;
-        if (!refusedByWorn(meta, slot, bagIndex)) continue;
-        blocker = sparedSlots(meta, set, slot).find(
-          (other) => !refusedByWorn(meta, slot, bagIndex, other),
-        );
+  /** Settle the first slot that can settle as things stand. */
+  const settleOne = (plan: GearSwapPlan): boolean => {
+    for (const { slot, itemId, from } of plan.moves) {
+      if (canEverGoOn(plan, slot, itemId) && tradeSlots(ctx, meta, slot, from)) return true;
+    }
+    for (const { slot, itemId, bagIndex } of plan.equips) {
+      if (!canEverGoOn(plan, slot, itemId)) continue;
+      if (refusedByWorn(meta, slot, bagIndex) || lacksRoomForDisplaced(meta, slot, itemId)) {
+        continue;
       }
-      if (!blocker) continue;
-      const payload = meta.equipmentInstance[blocker];
-      const wornId = meta.equipment[blocker] as string;
-      if (!canReturnEquippedItemToBags(meta, wornId, payload)) continue;
-      if (unequipItem(ctx, blocker, pid)) return true;
+      equipItem(ctx, itemId, pid, slot, bagIndex);
+      if (planFor(meta, set).alreadyWorn.includes(slot)) return true;
     }
     return false;
   };
 
-  // Every productive step settles a slot or takes off an unwanted piece, so the
-  // bound is generous; it only guarantees termination.
-  for (let step = 0; step < ALL_EQUIP_SLOTS.length * 2; step++) {
-    let moved = false;
-    for (const slot of wanted) if (attempt(slot)) moved = true;
-    // Re-read every slot: a two-hander can displace a hand that had settled.
-    if (wanted.every(settled)) break;
-    if (!moved && !makeWay()) break;
-  }
+  /** Would taking `blocker` off leave bag room for it, and then for the hand that the
+   *  piece going into `slot` displaces? */
+  const roomToMakeWay = (blocker: EquipSlot, slot: EquipSlot, itemId: string): boolean => {
+    const wornId = meta.equipment[blocker];
+    if (!wornId) return false;
+    const payload = meta.equipmentInstance[blocker];
+    if (!canReturnEquippedItemToBags(meta, wornId, payload)) return false;
+    const after = { ...meta, inventory: [...meta.inventory, wornAsBagSlot(wornId, payload)] };
+    return !lacksRoomForDisplaced(after, slot, itemId);
+  };
 
-  const counts = { notHeld: 0, copyGone: 0, takenByOtherSlot: 0, blocked: 0 };
-  const missed: string[] = [];
-  for (const slot of wanted) {
-    const want = set[slot];
-    if (!want) continue;
-    const found = resolve(meta, set, slot);
-    if (found.kind === 'worn') continue;
-    if (found.kind === 'bag') {
-      // Held but not wearable now. Run the real command once so the player gets its
-      // specific refusal line.
-      equipItem(ctx, meta.inventory[found.bagIndex].itemId, pid, slot, found.bagIndex);
-      if (settled(slot)) continue;
-      counts.blocked++;
-    } else {
-      // Every copy that would do is on, in another slot of this same set.
-      const taken = ALL_EQUIP_SLOTS.some((other) => {
-        const wornId = other === slot ? undefined : meta.equipment[other];
-        if (!wornId) return false;
-        const copy = wornAsBagSlot(wornId, meta.equipmentInstance[other]);
-        return gearMatch(want, copy) > GEAR_MATCH.CHANGED;
-      });
-      if (taken && wornElsewhere(meta, set, slot)) counts.blocked++;
-      else counts[taken ? 'takenByOtherSlot' : found.reason]++;
+  /** Nothing can settle as things stand: take off ONE worn piece the set does not
+   *  want where it is, if that lets a saved piece on. */
+  const makeWay = (plan: GearSwapPlan): boolean => {
+    for (const { slot, itemId, from } of plan.moves) {
+      if (!canEverGoOn(plan, slot, itemId) || !roomToMakeWay(from, slot, itemId)) continue;
+      if (unequipItem(ctx, from, pid)) return true;
     }
-    missed.push(want.itemId);
+    for (const { slot, itemId, bagIndex } of plan.equips) {
+      if (!canEverGoOn(plan, slot, itemId) || !refusedByWorn(meta, slot, bagIndex)) continue;
+      const blocker = spareSlots(meta, set, plan).find(
+        (other) =>
+          other !== slot &&
+          !refusedByWorn(meta, slot, bagIndex, other) &&
+          roomToMakeWay(other, slot, itemId),
+      );
+      if (blocker && unequipItem(ctx, blocker, pid)) return true;
+    }
+    return false;
+  };
+
+  // Every step settles a slot or takes off an unwanted piece, and neither is ever
+  // undone, so this ends by itself. The bound only makes that unconditional.
+  let plan = planFor(meta, set);
+  for (let step = 0; step < ALL_EQUIP_SLOTS.length * 2; step++) {
+    if (!settleOne(plan) && !makeWay(plan)) break;
+    plan = planFor(meta, set);
   }
 
-  const worn = wanted.filter(settled);
-  const alreadyWorn = worn.filter((slot) => wornBefore.has(slot)).length;
+  // Held but not wearable now: give the specific reason, once per piece.
+  for (const { slot, itemId, bagIndex } of plan.equips) {
+    const displaced = displacedBy(meta, slot, itemId);
+    if (displaced && plan.alreadyWorn.includes(displaced)) {
+      ctx.error(pid, 'You cannot equip that.');
+    } else {
+      equipItem(ctx, itemId, pid, slot, bagIndex); // Refuses, and says why.
+    }
+  }
+  for (const { slot, itemId } of plan.moves) {
+    if (canEverGoOn(plan, slot, itemId)) bagsFullError(ctx, pid);
+    else ctx.error(pid, 'You cannot equip that.');
+  }
+
+  const counts = { notHeld: 0, copyGone: 0, takenByOtherSlot: 0 };
+  for (const { reason } of plan.unavailable) counts[reason]++;
+  const missing = new Set(
+    [...plan.equips, ...plan.moves, ...plan.unavailable].map(({ slot }) => slot),
+  );
+  const alreadyWorn = plan.alreadyWorn.filter((slot) => wornBefore.has(slot)).length;
   ctx.emit({
     type: 'loadoutGearResult',
     pid,
-    equipped: worn.length - alreadyWorn,
+    equipped: plan.alreadyWorn.length - alreadyWorn,
     alreadyWorn,
     ...counts,
-    missed,
+    blocked: plan.equips.length + plan.moves.length,
+    missed: ALL_EQUIP_SLOTS.filter((slot) => missing.has(slot)).map(
+      (slot) => set[slot]?.itemId ?? '',
+    ),
   });
 }

@@ -49,7 +49,7 @@ export const HUD_LOG = {
   CALL: '#ffd24a',
   /** The arena queue state (queued with a position, left the queue). */
   QUEUE: '#ffa040',
-  /** A gear-restore shortfall: a piece not held, a copy gone, a slot taken. */
+  /** A gear-restore shortfall: a piece not held, a copy gone, a slot taken, one blocked. */
   SHORTFALL: '#ff8a5c',
   /** Quest progress and guild notices on the parchment register. */
   PROGRESS: '#dcd29f',

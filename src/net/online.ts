@@ -10,6 +10,7 @@ import { applyCharacterRoster, type CharacterMembership } from './character_rost
 import { applyCourierSelfWire } from './courier_wire';
 import { activeRaidLockouts, activeRiftBossDeathZones, riftMs } from './dungeon_mirror_views';
 import { decodeWeeklyRewardInfo, sendWeekly, type WeeklyRewardInfo } from './weekly_rewards_wire';
+import { applyWornEquipmentWire } from './worn_equipment_wire';
 // Online play: REST auth client + WebSocket world mirror.
 
 import { App } from '@capacitor/app';
@@ -3137,8 +3138,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
       if (applyMaterialInventoryWire(this, s)) this.invChanged = true;
       if (typeof s.mbr === 'boolean') e.membershipActive = s.mbr;
       if (s.mbr === false) this.accountBankInfo = null;
-      if (s.equip !== undefined) this.equipment = s.equip;
-      if (s.einst !== undefined) this.equipmentInstances = s.einst ?? {};
+      if (applyWornEquipmentWire(this, s)) this.invChanged = true;
       // IWorldCosmetics facet (W7) self-decode: cosmetics is delta-guarded (a
       // missing field keeps the prior mirror); normalizeAccountCosmetics rebuilds it.
       if (s.cosmetics !== undefined) {

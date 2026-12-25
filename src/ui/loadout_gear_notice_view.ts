@@ -9,7 +9,7 @@
 import type { SimEvent } from '../sim/types';
 import { grantItemToken } from './grant_line_view';
 import { HUD_LOG } from './hud_tones';
-import { formatNumber, t } from './i18n';
+import { formatList, formatNumber, t } from './i18n';
 
 export type LoadoutGearResult = Extract<SimEvent, { type: 'loadoutGearResult' }>;
 
@@ -40,7 +40,7 @@ export function loadoutGearNotice(ev: LoadoutGearResult): LoadoutGearLine[] {
   if (ev.missed?.length) {
     lines.push({
       text: t('hudChrome.talents.gearMissed', {
-        items: ev.missed.map(grantItemToken).join(' '),
+        items: formatList(ev.missed.map(grantItemToken)),
       }),
       color: HUD_LOG.SHORTFALL,
     });

@@ -722,7 +722,7 @@ import { bindActionDisplayName } from './keybind_action_names_core';
 import { knownItemDef, ownEntry } from './known_item';
 import { LeaderboardWindow } from './leaderboard_window';
 import { ReannounceMarker } from './live_region_reannounce';
-import { loadoutGearNotice } from './loadout_gear_notice';
+import { loadoutGearNotice } from './loadout_gear_notice_view';
 import { chatBubbleKind, isCombatFlavorLog, logEventCue } from './log_event_route';
 import { craftedLineBody, lootQualityReceiptBody } from './loot_quality_receipt';
 import { lootQualityAriaName } from './loot_quality_view';
@@ -11683,6 +11683,7 @@ export class Hud {
         }
         case 'loadoutGearResult':
           for (const line of loadoutGearNotice(ev)) this.log(line.text, line.color);
+          this.renderCharIfOpen();
           break;
         case 'salvageResult': {
           // Enchanting salvage outcome (Professions 2.0): same shape as
