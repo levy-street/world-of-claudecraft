@@ -5050,6 +5050,7 @@ export const pl_PL: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Nagroda {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Nagroda za głowę",
@@ -5103,6 +5104,8 @@ export const pl_PL: EnTranslations = {
     "partyFrames": {
       "header": "Impreza",
       "section": "Ramki grupy i rajdu",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Opcje ramek drużyny",
       "unlock": "Przenieś ramki grupy i rajdu",
       "lock": "Zablokuj ramki grupy i rajdu",

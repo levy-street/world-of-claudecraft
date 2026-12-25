@@ -5050,6 +5050,7 @@ export const en: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Bounty {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Bounty",
@@ -5103,6 +5104,8 @@ export const en: EnTranslations = {
     "partyFrames": {
       "header": "Party",
       "section": "Party and Raid Frames",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Party Frame Options",
       "unlock": "Move party and raid frames",
       "lock": "Lock party and raid frames",

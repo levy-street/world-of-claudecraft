@@ -9,25 +9,85 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "es_ES": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "fr_FR": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "fr_CA": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "de_DE": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "nl_NL": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "pl_PL": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "id_ID": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "tr_TR": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "sv_SE": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "vi_VN": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ],
+  "da_DK": [
+    "hudChrome.nameplate.disconnectedTag",
+    "hudChrome.partyFrames.connectionBack",
+    "hudChrome.partyFrames.connectionLost"
+  ]
 };

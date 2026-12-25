@@ -5050,6 +5050,7 @@ export const de_DE: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Kopfgeld {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Kopfgeld",
@@ -5103,6 +5104,8 @@ export const de_DE: EnTranslations = {
     "partyFrames": {
       "header": "Party",
       "section": "Gruppen- und Schlachtzugsrahmen",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Gruppenrahmen-Optionen",
       "unlock": "Gruppen- und Schlachtzugsrahmen verschieben",
       "lock": "Gruppen- und Schlachtzugsrahmen sperren",

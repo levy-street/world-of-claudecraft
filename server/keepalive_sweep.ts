@@ -67,6 +67,12 @@ export function socketSilentPastDeadline(ws: object, lastSweepAtMs: number): boo
   return lastSweepAtMs - lastFrameAt >= WS_SILENCE_DEADLINE_MS;
 }
 
+/** How long a socket has been silent (ms), or 0 for one that has not spoken yet. */
+export function socketSilenceMs(ws: object, nowMs: number): number {
+  const lastFrameAt = lastFrameAtBySocket.get(ws);
+  return lastFrameAt === undefined ? 0 : Math.max(0, nowMs - lastFrameAt);
+}
+
 // The sweep's per-session verdict: reap (terminate into the linkdead grace)
 // when the previous ping went unanswered and this sweep ran on time, OR when
 // the socket's proven silence has passed the hard deadline regardless of how

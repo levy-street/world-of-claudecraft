@@ -424,6 +424,7 @@ import {
   type ParseSubsystem,
   readBuildVersion,
 } from './parse';
+import { PartyConnectionSignal } from './party_connection_signal';
 import { PartyFrameProjectionCache } from './party_frame_projection';
 import { applyBoostKitToPlayer, pbeBoostEnabled } from './pbe_boost';
 import type { PerfCaptureResult, PerfCaptureStatus } from './perf_capture_types';
@@ -1529,6 +1530,7 @@ export class GameServer {
   // per session) so every viewer still gates together in one pass and the memo
   // above builds once. `>=` against this, never `tickCount % interval`:
   private readonly partyFrameProjectionCache = new PartyFrameProjectionCache();
+  private readonly partySignal = new PartyConnectionSignal(this.clients, () => this.sim);
   private lastWireSweepTick = 0;
   private interval: NodeJS.Timeout | null = null;
   private draining = false;
@@ -2546,6 +2548,7 @@ export class GameServer {
           }
           this.recordPerfCaptureCallback(ticksRun);
           this.expireLinkdeadSessions();
+          this.partySignal.sweep();
           this.storageRecoverySweep.run();
           // Anchor the achieved-rate meter to the wall clock (hrtime), never to
           // callback counts: late timer fires and the dt clamp are exactly the
@@ -8762,10 +8765,7 @@ export class GameServer {
             // Effective health Rewind could currently restore to this member
             // (combat/rewind.ts); 0 for members with no recent recorded loss.
             rewind: rewindHealAmount(damageTakenWithin(e, this.sim.tickCount), e.hp, e.maxHp),
-            connected:
-              meta.isDevBot || (this.clients.has(mPid) && !this.clients.get(mPid)?.linkdead)
-                ? 1
-                : 0,
+            connected: meta.isDevBot || this.partySignal.connected(mPid) ? 1 : 0,
             hasAggro: aggroTargets.has(mPid) ? 1 : 0,
             incomingHeal: incomingHeals.get(mPid) ?? 0,
           },

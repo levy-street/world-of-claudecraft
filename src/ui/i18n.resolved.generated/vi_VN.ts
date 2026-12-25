@@ -5050,6 +5050,7 @@ export const vi_VN: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "VắngMặt",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Tiền Thưởng {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Truy nã",
@@ -5103,6 +5104,8 @@ export const vi_VN: EnTranslations = {
     "partyFrames": {
       "header": "Tiệc tùng",
       "section": "Khung Tổ Đội và Raid",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Tùy Chọn Khung Tổ Đội",
       "unlock": "Di chuyển khung tổ đội và raid",
       "lock": "Khóa khung tổ đội và raid",

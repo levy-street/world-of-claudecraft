@@ -292,6 +292,10 @@ export class NameplatePainter {
   // pass so the corpse indicator (corpseIndicatorFor) can answer loot rights
   // without a per-plate allocation; empty when solo.
   private readonly viewerPartyIds: number[] = [];
+  // The group members the server reports as not connected (PartyMemberInfo
+  // .connected). Read from the viewer's own group only, so a World PvP enemy
+  // never learns that a player has dropped.
+  private readonly lostPartyIds: number[] = [];
 
   constructor(deps: NameplatePainterDeps) {
     this.views = deps.views;
@@ -338,9 +342,13 @@ export class NameplatePainter {
     // lazily below; throttled passes reuse it (see the field's rationale).
     if (fullPass) this.questMarkerCtx = null;
     this.viewerPartyIds.length = 0;
+    this.lostPartyIds.length = 0;
     const partyMembers = world.partyInfo?.members;
     if (partyMembers) {
-      for (const member of partyMembers) this.viewerPartyIds.push(member.pid);
+      for (const member of partyMembers) {
+        this.viewerPartyIds.push(member.pid);
+        if (member.connected === 0 && member.pid !== player.id) this.lostPartyIds.push(member.pid);
+      }
     }
 
     for (const [id, view] of this.views) {
@@ -807,12 +815,19 @@ export class NameplatePainter {
       // is the hostile-to-me verdict on top of it.
       state.pvpFlag = entity.pvpFlag === true;
       const pvpTag = state.pvpFlag ? `<${t('hudChrome.nameplate.pvpTag')}> ` : '';
-      const afkTag = entity.afk ? `<${t('hudChrome.nameplate.afkTag')}> ` : '';
+      // A lost connection outranks AFK: it is the one that explains a member
+      // standing still in a fight.
+      // The `?.` covers a content resolver built without the constructor (tests).
+      const awayTag = this.lostPartyIds?.includes(entity.id)
+        ? `<${t('hudChrome.nameplate.disconnectedTag')}> `
+        : entity.afk
+          ? `<${t('hudChrome.nameplate.afkTag')}> `
+          : '';
       // The bounty's non-colour cue (forced colours flatten the blood red).
       const bountyTag = state.bounty ? `<${t('hudChrome.nameplate.bountyTag')}> ` : '';
       const hillLabel = hillBountyTagLabel(entity);
       const hillTag = hillLabel ? `${hillLabel} ` : '';
-      state.name = `${bountyTag}${pvpTag}${hillTag}${afkTag}${baseName}`;
+      state.name = `${bountyTag}${pvpTag}${hillTag}${awayTag}${baseName}`;
       state.nameColor = roleColor ?? '#7fb8ff';
       // A member's line is their guild; a PLEDGE (docs/prd/guild-pledge-board.md)
       // borrows the same line with the localized pledge wording, so an

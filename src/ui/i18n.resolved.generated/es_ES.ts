@@ -5050,6 +5050,7 @@ export const es_ES: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Recompensa {honor}",
       "pvpTag": "JcJ",
       "bountyTag": "Recompensa por captura",
@@ -5103,6 +5104,8 @@ export const es_ES: EnTranslations = {
     "partyFrames": {
       "header": "Fiesta",
       "section": "Marcos de grupo y banda",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Opciones de marcos de grupo",
       "unlock": "Mover marcos de grupo y banda",
       "lock": "Fijar marcos de grupo y banda",

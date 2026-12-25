@@ -5050,6 +5050,7 @@ export const ko_KR: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "자리비움",
+      "disconnectedTag": "연결 끊김",
       "hillBountyTag": "현상금 {honor}",
       "pvpTag": "PvP",
       "bountyTag": "현상금",
@@ -5103,6 +5104,8 @@ export const ko_KR: EnTranslations = {
     "partyFrames": {
       "header": "파티",
       "section": "파티 및 공격대 프레임",
+      "connectionLost": "{name}님의 연결이 끊어졌습니다.",
+      "connectionBack": "{name}님이 다시 연결되었습니다.",
       "optionsSection": "파티 프레임 옵션",
       "unlock": "파티 및 공격대 프레임 이동",
       "lock": "파티 및 공격대 프레임 고정",

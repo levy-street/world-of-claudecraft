@@ -5050,6 +5050,7 @@ export const da_DK: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Dusør {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Dusør",
@@ -5103,6 +5104,8 @@ export const da_DK: EnTranslations = {
     "partyFrames": {
       "header": "Parti",
       "section": "Gruppe- og raidrammer",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Indstillinger for gruppens rammer",
       "unlock": "Flyt gruppe- og raidrammer",
       "lock": "Lås gruppe- og raidrammer",

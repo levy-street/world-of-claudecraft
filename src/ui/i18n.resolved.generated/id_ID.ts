@@ -5050,6 +5050,7 @@ export const id_ID: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Disconnected",
       "hillBountyTag": "Hadiah {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Buruan berhadiah",
@@ -5103,6 +5104,8 @@ export const id_ID: EnTranslations = {
     "partyFrames": {
       "header": "Berpesta",
       "section": "Bingkai Grup dan Raid",
+      "connectionLost": "{name} lost connection.",
+      "connectionBack": "{name} has reconnected.",
       "optionsSection": "Opsi Bingkai Party",
       "unlock": "Pindahkan bingkai grup dan raid",
       "lock": "Kunci bingkai grup dan raid",

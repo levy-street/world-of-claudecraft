@@ -21154,6 +21154,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.controller.deviceDisconnected': '未偵測到手把',
   'hudChrome.crafting.materialsFooter': '保管庫中的材料會自動取用。可在製作站學習更多配方。',
   'hudChrome.partyFrames.header': '隊伍',
+  'hudChrome.partyFrames.connectionLost': '{name}已中斷連線。',
+  'hudChrome.partyFrames.connectionBack': '{name}已重新連線。',
   'hudChrome.professions.retentionFooter': '重置專業後保留60%的技能。',
   'hudChrome.professions.tutorialLink': '專業教學',
   'hudChrome.marketWindow.mixedListingsFooter':
@@ -22053,6 +22055,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.treasureMap.inkPickerCancel': '取消',
   'hudChrome.bags.reorderLocked': '鎖定物品會留在原背包格。解鎖後才能移動。',
   'hudChrome.nameplate.bountyTag': '懸賞',
+  'hudChrome.nameplate.disconnectedTag': '已斷線',
   'hudChrome.keybindLayout.title': '鍵盤布局',
   'hudChrome.keybindLayout.open': '轉換',
   'hudChrome.keybindLayout.from': '熱鍵原布局',

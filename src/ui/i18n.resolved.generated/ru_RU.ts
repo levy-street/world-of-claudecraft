@@ -5050,6 +5050,7 @@ export const ru_RU: EnTranslations = {
       "mobLevel": "{level}",
       "mobEliteLevel": "{level}+",
       "afkTag": "AFK",
+      "disconnectedTag": "Нет связи",
       "hillBountyTag": "Награда {honor}",
       "pvpTag": "PvP",
       "bountyTag": "Награда",
@@ -5103,6 +5104,8 @@ export const ru_RU: EnTranslations = {
     "partyFrames": {
       "header": "Группа",
       "section": "Рамки группы и рейда",
+      "connectionLost": "{name}: соединение потеряно.",
+      "connectionBack": "{name}: соединение восстановлено.",
       "optionsSection": "Настройки фреймов группы",
       "unlock": "Переместить рамки группы и рейда",
       "lock": "Закрепить рамки группы и рейда",
