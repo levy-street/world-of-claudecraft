@@ -88,13 +88,18 @@ describe('canonical Talent V2 live mutations', () => {
     expect(events.some((event) => event.type === 'learnAbility' && event.pid === pid)).toBe(false);
   });
 
-  it('blocks loadout deletion in combat and rejects unsafe indexes', () => {
+  it('lets a set be deleted in combat, since deleting changes no talents, and rejects unsafe indexes', () => {
     const sim = maxLevelWarrior();
     expect(sim.saveLoadout('one', [])).toBe(0);
     expect(sim.saveLoadout('two', [])).toBe(1);
+    expect(sim.saveLoadout('three', [])).toBe(2);
+    const talents = structuredClone(sim.talents);
     sim.player.inCombat = true;
 
-    expect(sim.deleteLoadout(1)).toBe(false);
+    // Deleting used to auto-apply the next set's talents, so it needed the combat
+    // lock. It applies nothing now, so it is allowed and the live talents hold.
+    expect(sim.deleteLoadout(2)).toBe(true);
+    expect(sim.talents).toEqual(talents);
     expect(sim.loadouts.map((loadout) => loadout.name)).toEqual(['one', 'two']);
 
     sim.player.inCombat = false;

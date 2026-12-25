@@ -20,19 +20,26 @@
 // set that re-benched your enchant on every swap would be worse than no feature.
 //
 // This module is PURE: it decides, it never mutates. `planGearSwap` returns what
-// to equip, what is already correct, and what could not be found, and the caller
-// performs the equips and owns the refusal. That split is what lets a Vitest drive
+// to equip, what to move between slots, what is already correct, and what could not
+// be found, and the caller performs the changes and owns the refusal. That split is what lets a Vitest drive
 // the whole decision with plain arrays and no Sim.
 
 import { itemCopyPin } from './item_copy_ref';
+import { copyLikeness, GEAR_MATCH, gearMatch } from './loadout_gear_match';
 import { ALL_EQUIP_SLOTS, type EquipSlot, type InvSlot, type ItemInstancePayload } from './types';
 
 /** One saved slot: which item, and which COPY of it. */
 export interface SavedGearPiece {
   itemId: string;
-  /** `itemCopyPin` of the copy that was worn. Empty for a plain piece carrying no
-   *  payload, which is the common case and matches the pin of any plain copy. */
+  /** `itemCopyPin` of the copy that was worn, a plain one included. An empty pin (a
+   *  damaged save) matches nothing. */
   pin: string;
+  /** The copy's tracked guid (epic and legendary copies carry one, see
+   *  ItemInstancePayload.guid), when it had one. A guid never changes for the life
+   *  of the copy, while the pin does whenever an enchant or seal lands on it.
+   *  OMITTED for an untracked copy, and on sets saved before this field existed
+   *  (their pin still holds the guid, see savedGuid in loadout_gear_match.ts). */
+  guid?: string;
 }
 
 /** The worn set a loadout captured, sparse by equip slot. */
@@ -80,7 +87,9 @@ export function buildGearSet(
     // itemCopyPin is the SINGLE authority on both sides. No `instance ? ... : ''`
     // short-circuit: it made a crafted-but-unenchanted copy pin as the empty
     // string on one side and as a real fingerprint on the other.
-    out[key] = { itemId, pin: itemCopyPin(wornAsBagSlot(itemId, equipmentInstance?.[key])) };
+    const worn = wornAsBagSlot(itemId, equipmentInstance?.[key]);
+    const guid = worn.instance?.guid;
+    out[key] = { itemId, pin: itemCopyPin(worn), ...(guid ? { guid } : {}) };
   }
   return out;
 }
@@ -92,7 +101,11 @@ export function cloneGearSet(set: SavedGearSet): SavedGearSet {
   const out: SavedGearSet = {};
   for (const [slot, piece] of Object.entries(set) as [EquipSlot, SavedGearPiece | undefined][]) {
     if (piece && typeof piece.itemId === 'string' && piece.itemId !== '') {
-      out[slot] = { itemId: piece.itemId, pin: typeof piece.pin === 'string' ? piece.pin : '' };
+      out[slot] = {
+        itemId: piece.itemId,
+        pin: typeof piece.pin === 'string' ? piece.pin : '',
+        ...(typeof piece.guid === 'string' && piece.guid !== '' ? { guid: piece.guid } : {}),
+      };
     }
   }
   return out;
@@ -107,59 +120,63 @@ export interface PlannedEquip {
   bagIndex: number;
 }
 
-/** A saved piece that could not be equipped, and why. */
+/** A saved piece that is worn already, in another slot. */
+export interface PlannedMove {
+  slot: EquipSlot;
+  itemId: string;
+  from: EquipSlot;
+}
+
+/** A saved piece that could not be found, and why. */
 export interface UnavailableEquip {
   slot: EquipSlot;
   itemId: string;
-  /** `notHeld`: no copy of the id in the bags at all.
-   *  `copyGone`: copies exist but none matches the saved pin (the enchant was
-   *  applied to a different copy, or this one was sold, disenchanted, or traded).
-   *  `takenByOtherSlot`: the matching copy exists but an earlier slot in this same
-   *  swap already claimed it. The honest case is a set saved with one ring in both
-   *  ring slots, where the player simply owns one. Distinct from the other two on
-   *  purpose: "you only have one of these" is a different message from "that copy
-   *  is gone", and collapsing them would misinform the player. */
+  /** `notHeld`: no copy of the id in the bags or worn.
+   *  `copyGone`: copies exist but none is the saved one (this one was sold,
+   *  disenchanted, or traded, or more changed copies qualify than slots want them).
+   *  `takenByOtherSlot`: a copy that would do exists but another slot of this set
+   *  has it. The honest case is a set saved with one ring in both ring slots, where
+   *  the player simply owns one. Distinct from the other two on purpose: "you only
+   *  have one of these" is a different message from "that copy is gone", and
+   *  collapsing them would misinform the player. */
   reason: 'notHeld' | 'copyGone' | 'takenByOtherSlot';
 }
 
 export interface GearSwapPlan {
-  /** Equips to perform, in slot order. */
+  /** Pieces to equip from the bags, in slot order. */
   equips: PlannedEquip[];
-  /** Slots already wearing the exact saved copy, so nothing to do. */
+  /** Pieces to move over from another worn slot, in slot order. */
+  moves: PlannedMove[];
+  /** Slots already wearing their saved piece, so nothing to do. */
   alreadyWorn: EquipSlot[];
   /** Saved pieces that could not be found. */
   unavailable: UnavailableEquip[];
+}
+
+/** One held copy (or bag stack) of a wanted item, and how many units are free. */
+interface HeldCopy {
+  copy: InvSlot;
+  free: number;
+  worn?: EquipSlot;
+  bagIndex?: number;
 }
 
 /**
  * Decide what a swap to `set` would do against the bags and worn gear as they are
  * right now. Pure: nothing here changes state.
  *
- * Resolution per slot, in order:
- *   1. Already wearing that exact copy (id AND pin match) -> alreadyWorn.
- *   2. A bag copy whose id AND pin both match -> equip it.
- *   3. Otherwise unavailable, distinguishing "none held" from "the copy is gone".
+ * Every copy the player has, worn or bagged, is assigned to at most one saved slot,
+ * best grade first (loadout_gear_match.ts). At equal grade a slot keeps what it
+ * wears, then takes from the bags, then from another worn slot. Judging all slots
+ * together is what keeps two rings of one id apart: a copy one slot has a better
+ * claim to is never offered to the other.
  *
- * There is deliberately NO looser second pass. A plain saved piece pins to the
- * empty string and so does every plain bag copy, which means step 2 already treats
- * interchangeable copies as interchangeable. What it will never do is settle a
- * saved ENCHANTED piece for a plain copy of the same id: equipping a piece
- * carrying none of the expected stats, silently, is the exact failure this feature
- * exists to avoid. Reporting it unavailable is what lets the player SEE that
- * something is missing.
- *
- * Each bag index is claimed at most once, so two ring slots saved from two copies
- * of one id cannot both resolve onto the same stack. (The live apply path in
- * progression/talents.ts re-plans per slot against the live bags, which gets the
- * same property for free; the claim set is what makes a WHOLE-set plan coherent
- * for a caller that wants to inspect one before acting.)
- *
- * KNOWN LIMITATION, pinned by a test rather than left to be discovered: this
- * searches the BAGS only. A set whose pieces are currently worn in each other's
- * slots (two rings exchanged between ring1 and ring2) reports them unavailable and
- * never corrects itself, because neither is in a bag. Fixing it means unequipping
- * within the set first, which is a larger change than this feature needs; the
- * common case (a set sitting in bags) is unaffected.
+ * A CHANGED copy is a guess, so those are dealt out last. A slot keeps the one it
+ * wears (most likely enchanted right there), and the rest are used only when there is
+ * no real choice: every candidate is alike, or there is a slot for each. A saved
+ * enchanted piece never settles for a plain or differently enchanted copy: equipping
+ * a piece without the expected stats, silently, is the exact failure this feature
+ * exists to avoid.
  */
 export function planGearSwap(
   set: SavedGearSet,
@@ -167,59 +184,85 @@ export function planGearSwap(
   equipment: Partial<Record<EquipSlot, string>>,
   equipmentInstance: Partial<Record<EquipSlot, ItemInstancePayload>> | undefined,
 ): GearSwapPlan {
-  const equips: PlannedEquip[] = [];
-  const alreadyWorn: EquipSlot[] = [];
-  const unavailable: UnavailableEquip[] = [];
-  const claimed = new Set<number>();
+  // ALL_EQUIP_SLOTS order rather than key order: deterministic, and it matches the
+  // rest of the equipment surface.
+  const wanted = ALL_EQUIP_SLOTS.filter((slot) => set[slot] !== undefined);
+  const piece = (slot: EquipSlot) => set[slot] as SavedGearPiece;
+  const ids = new Set(wanted.map((slot) => piece(slot).itemId));
 
-  // Ordered by ALL_EQUIP_SLOTS rather than alphabetically. Both are deterministic
-  // (which is what the sim requires), but the canonical order matches the rest of
-  // the equipment surface and makes displacement interactions predictable: the
-  // hands resolve before the armor that cannot displace them.
-  const wanted = new Set(Object.keys(set) as EquipSlot[]);
-  const slots = ALL_EQUIP_SLOTS.filter((slot) => wanted.has(slot));
-
-  for (const slot of slots) {
-    const want = set[slot];
-    if (!want) continue;
-
-    const wornId = equipment[slot];
-    if (wornId === want.itemId) {
-      const wornPin = itemCopyPin(wornAsBagSlot(wornId, equipmentInstance?.[slot]));
-      if (wornPin === want.pin) {
-        alreadyWorn.push(slot);
-        continue;
-      }
+  const held: HeldCopy[] = [];
+  inventory.forEach((copy, bagIndex) => {
+    if (ids.has(copy.itemId) && copy.count >= 1) held.push({ copy, free: copy.count, bagIndex });
+  });
+  for (const worn of ALL_EQUIP_SLOTS) {
+    const itemId = equipment[worn];
+    if (itemId && ids.has(itemId)) {
+      held.push({ copy: wornAsBagSlot(itemId, equipmentInstance?.[worn]), free: 1, worn });
     }
-
-    let match = -1;
-    let sawId = false;
-    let sawClaimedMatch = false;
-    for (let i = 0; i < inventory.length; i++) {
-      const bagSlot = inventory[i];
-      if (bagSlot.itemId !== want.itemId || bagSlot.count < 1) continue;
-      // Counted BEFORE the claim check, so "held but taken" stays distinguishable
-      // from "not held at all".
-      sawId = true;
-      // itemCopyPin unconditionally: the old `instance ? pin : ''` short-circuit
-      // gave a crafted-but-unenchanted copy the empty pin on this side while the
-      // saved side fingerprinted it properly, so a crafted piece could never match.
-      if (itemCopyPin(bagSlot) !== want.pin) continue;
-      if (claimed.has(i)) {
-        sawClaimedMatch = true;
-        continue;
-      }
-      match = i;
-      break;
-    }
-    if (match >= 0) {
-      claimed.add(match);
-      equips.push({ slot, itemId: want.itemId, bagIndex: match });
-      continue;
-    }
-    const reason = sawClaimedMatch ? 'takenByOtherSlot' : sawId ? 'copyGone' : 'notHeld';
-    unavailable.push({ slot, itemId: want.itemId, reason });
   }
 
-  return { equips, alreadyWorn, unavailable };
+  const grades = new Map(
+    wanted.map((slot) => [slot, held.map((h) => gearMatch(piece(slot), h.copy))]),
+  );
+  const candidates = (slot: EquipSlot, grade: number): HeldCopy[] =>
+    held.filter((h, i) => h.free > 0 && grades.get(slot)?.[i] === grade);
+  const assigned = new Map<EquipSlot, HeldCopy>();
+  const open = () => wanted.filter((slot) => !assigned.has(slot));
+  const assign = (slot: EquipSlot, h: HeldCopy | undefined): void => {
+    if (!h) return;
+    h.free--;
+    assigned.set(slot, h);
+  };
+
+  for (const grade of [GEAR_MATCH.EXACT, GEAR_MATCH.TRACKED, GEAR_MATCH.SAME]) {
+    for (const slot of open()) {
+      assign(
+        slot,
+        candidates(slot, grade).find((h) => h.worn === slot),
+      );
+    }
+    for (const slot of open()) assign(slot, candidates(slot, grade)[0]);
+  }
+
+  const changed = (slot: EquipSlot) => candidates(slot, GEAR_MATCH.CHANGED);
+  for (const slot of open()) {
+    assign(
+      slot,
+      changed(slot).find((h) => h.worn === slot),
+    );
+  }
+  for (const itemId of ids) {
+    // The slot with the fewest options picks first, so it is not left without one.
+    const slots = open()
+      .filter((slot) => piece(slot).itemId === itemId && changed(slot).length > 0)
+      .sort((a, b) => changed(a).length - changed(b).length);
+    const choices = new Set(slots.flatMap(changed));
+    const units = [...choices].reduce((sum, h) => sum + h.free, 0);
+    const alike = new Set([...choices].map((h) => copyLikeness(h.copy))).size <= 1;
+    if (!alike && units > slots.length) continue;
+    for (const slot of slots) assign(slot, changed(slot)[0]);
+  }
+
+  const plan: GearSwapPlan = { equips: [], moves: [], alreadyWorn: [], unavailable: [] };
+  for (const slot of wanted) {
+    const { itemId } = piece(slot);
+    const found = assigned.get(slot);
+    if (found?.bagIndex !== undefined) {
+      plan.equips.push({ slot, itemId, bagIndex: found.bagIndex });
+    } else if (found?.worn === slot) {
+      plan.alreadyWorn.push(slot);
+    } else if (found?.worn) {
+      plan.moves.push({ slot, itemId, from: found.worn });
+    } else {
+      const fits = held.filter(
+        (_, i) => (grades.get(slot)?.[i] ?? GEAR_MATCH.NONE) > GEAR_MATCH.NONE,
+      );
+      // A free one left over means the choice was in doubt, not that a copy is lacking.
+      const taken = fits.length > 0 && fits.every((h) => h.free < 1);
+      const any = held.some((h) => h.copy.itemId === itemId);
+      const reason = taken ? 'takenByOtherSlot' : any ? 'copyGone' : 'notHeld';
+      plan.unavailable.push({ slot, itemId, reason });
+    }
+  }
+  return plan;
 }

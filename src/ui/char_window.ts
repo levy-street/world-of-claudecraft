@@ -22,6 +22,7 @@ import { CRAFT_RING } from '../sim/content/professions';
 import { ITEMS } from '../sim/data';
 import { type EquipSlot, type ItemDef, type ItemInstancePayload, isMechWearer } from '../sim/types';
 import type { IWorld } from '../world_api';
+import type { CtxMenuSeam } from './bag_item_action_menu';
 import { STAT_PANELS } from './char_stats_view';
 import {
   buildCharacterSidebarView,
@@ -62,6 +63,7 @@ import {
 } from './portrait_chip';
 import { qualityGlowShadow } from './quality_glow';
 import { tSim } from './sim_i18n';
+import { closeSlotPickerIfOpen, openSlotPicker } from './slot_picker_controller';
 import type { StatId } from './stat_tooltip';
 import { focusActiveTab, wireTabStrip } from './tab_strip_painter';
 import { tabStripHtml, tabStripModel } from './tab_strip_view';
@@ -77,6 +79,7 @@ const SLOT_EMPTY_BORDER_COLOR = 'var(--color-slot-empty-border)';
 
 const CHARACTER_SIDEBAR_LABEL_KEYS: Record<CharacterSidebarTab, TranslationKey> = {
   stats: 'hudChrome.charSidebar.character',
+  sets: 'hudChrome.charSidebar.sets',
   progression: 'hudChrome.charSidebar.progression',
   skills: 'hudChrome.charSidebar.professions',
   reputation: 'hudChrome.charSidebar.reputation',
@@ -163,6 +166,8 @@ export interface CharWindowDeps extends Omit<PainterHostPresentation, 'itemToolt
   renderPreview(): void;
   /** Paint the cosmetic skin picker into the skin row (HUD-owned cosmetics). */
   renderSkinPicker(): void;
+  /** The Sets tab's rail beside the paperdoll (src/ui/hud/sets/sets_tab.ts). */
+  setsPanel: { html(): string; wire(root: HTMLElement): void };
   openPlayerCard(): void;
   openPrestige(): void;
   /** Open the Book of Deeds (the active-title line's button). */
@@ -178,6 +183,12 @@ export interface CharWindowDeps extends Omit<PainterHostPresentation, 'itemToolt
   renderBags(): void;
   /** Refusal toast for a drop the socket will not take. */
   showError(text: string): void;
+  /** The shared #ctx-menu seam the slot picker opens on (slot_picker_controller.ts). */
+  ctxMenu: CtxMenuSeam;
+  isMobileLayout(): boolean;
+  /** True when this click is the release of a touch long-press tooltip peek
+   *  (the shared Hud TouchPeekGuard), so the slot picker must not open. */
+  consumePeek(): boolean;
   /** Whether the player's composed kit has a head piece to hide at all: some
    *  class kits ship no head geometry (a helmless set, see ARMOR_BY_SET), and
    *  the eye must not offer a toggle that can never change anything. */
@@ -237,6 +248,8 @@ export class CharWindow {
     const el = this.deps.root();
     if (el.style.display !== 'block') return;
     el.style.display = 'none';
+    // A slot picker left open would still equip into a sheet nobody can see.
+    closeSlotPickerIfOpen(this.deps);
     this.deps.hideTooltip();
     this.deps.restoreFocus(this.openerFocus);
     this.openerFocus = null;
@@ -244,6 +257,14 @@ export class CharWindow {
 
   renderIfOpen(): void {
     if (this.isOpen) this.render();
+  }
+
+  /** Open the sheet on `tab` (the talents window's Manage sets entry), or switch
+   *  an open sheet to it. */
+  openTab(tab: CharacterSidebarTab): void {
+    this.sidebarTab = tab;
+    if (this.isOpen) this.render();
+    else this.toggle();
   }
 
   /** The title chip carries the player's own COMPOSED face, and that portrait
@@ -282,6 +303,9 @@ export class CharWindow {
     const focusedControl = focusedWithin(el);
     const focusedAct = focusedControl?.dataset.act ?? null;
     const focusedTab = focusedControl?.dataset.tab ?? null;
+    // A paperdoll slot row is a focus stop too (it opens the slot picker), and its
+    // stable identity is the equipment key it already carries.
+    const focusedSlot = focusedControl?.dataset.equipSlot ?? null;
     const hadFocus = focusedControl !== null;
     const world = this.deps.world();
     const p = world.player;
@@ -329,6 +353,9 @@ export class CharWindow {
     html += '<div class="char-sheet">';
     if (sidebar.selected === 'stats') {
       html += `<div class="char-body char-body--sheet">${paperdoll}<aside id="char-sidebar-panel" class="char-sidebar-panel char-stats-rail" role="tabpanel" tabindex="0" ${panelLabel}>${this.statsRailHtml(world)}</aside></div><div class="char-attr-row stat-panel attrs-tiles">${this.attributeTilesHtml()}</div>`;
+    } else if (sidebar.selected === 'sets') {
+      // Sets keep the paperdoll in view: a set is what you are wearing.
+      html += `<div class="char-body char-body--sheet">${paperdoll}<aside id="char-sidebar-panel" class="char-sidebar-panel char-stats-rail char-sets-rail" role="tabpanel" tabindex="0" ${panelLabel}>${this.deps.setsPanel.html()}</aside></div>`;
     } else {
       html += `<div class="char-body char-body--tab"><div id="char-sidebar-panel" class="char-sidebar-panel char-tab-panel" role="tabpanel" tabindex="0" ${panelLabel}>${this.sidebarHtml(world, sidebar.selected)}</div></div>`;
     }
@@ -349,6 +376,7 @@ export class CharWindow {
     )}<div class="pc-share-row"><button type="button" class="btn ui-btn char-cosmetics-btn" data-act="open-cosmetics">${esc(t('hudChrome.cosmetics.title'))}</button><button type="button" class="pc-share-btn ui-btn ui-btn--red" data-act="share-card">${SHARE_GLYPH}<span>${esc(t('playerCard.shareButton'))}</span></button></div></footer></div>`;
     el.innerHTML = html;
     hydratePortraits(el);
+    if (sidebar.selected === 'sets') this.deps.setsPanel.wire(el);
     wireTabStrip(el, 'char-sidebar-tab', (id, focusFollow) => {
       this.sidebarTab = buildCharacterSidebarView(id).selected;
       this.render();
@@ -444,7 +472,17 @@ export class CharWindow {
             (control) => control.dataset.tab === focusedTab,
           )
         : undefined;
-      restoreFirstEnabled([sameAct, sameTab, el.querySelector<HTMLElement>('[data-close]')]);
+      const sameSlot = focusedSlot
+        ? [...el.querySelectorAll<HTMLElement>('.equip-slot[data-equip-slot]')].find(
+            (row) => row.dataset.equipSlot === focusedSlot,
+          )
+        : undefined;
+      restoreFirstEnabled([
+        sameAct,
+        sameTab,
+        sameSlot,
+        el.querySelector<HTMLElement>('[data-close]'),
+      ]);
     }
   }
 
@@ -608,6 +646,7 @@ export class CharWindow {
     // the touch hit test (item_drop_hit_test.ts), which has no drop event to read.
     row.dataset.equipSlot = slot;
     this.bindEquipDropTarget(row, slot);
+    this.bindSlotPicker(row, slot);
     // The row describes the worn COPY, not just its def (the all-surfaces
     // item-cell rule, one authority: worn_item_cell_view.ts): instance-effective
     // quality colors the line and drives the icon's q-<quality> rim (so a
@@ -688,7 +727,7 @@ export class CharWindow {
               }),
             )}</div>`
           : '';
-        return `${this.deps.wornItemTooltip(item, instance)}${mwLine}<div class="tt-sub">${esc(t('hudChrome.paperdoll.unequipHint'))}</div>`;
+        return `${this.deps.wornItemTooltip(item, instance)}${mwLine}<div class="tt-sub">${esc(t('hudChrome.paperdoll.unequipHint'))}</div><div class="tt-sub">${esc(t('hudChrome.paperdoll.pickerHint'))}</div>`;
       });
       // Corner x: a styled glyph control (not an in-game icon), revealed on
       // hover/focus and always shown on touch where right-click is unavailable.
@@ -734,6 +773,11 @@ export class CharWindow {
     } else {
       // Empty slot: still swallow the native menu so right-click feels consistent.
       row.addEventListener('contextmenu', (ev) => ev.preventDefault());
+      this.deps.attachTooltip(
+        row,
+        () =>
+          `<div class="tt-name">${esc(this.deps.slotName(slot))}</div><div class="tt-sub">${esc(t('hudChrome.paperdoll.pickerHint'))}</div>`,
+      );
     }
     return row;
   }
@@ -887,6 +931,38 @@ export class CharWindow {
         slot,
         named === undefined ? undefined : { slotIndex: named },
       );
+    });
+  }
+
+  // Click (or Enter / Space) a paperdoll slot to list the bag copies it would
+  // take, best first (slot_picker_controller.ts). The row's own buttons (the
+  // corner x, the helm eye) stop propagation, and a drag never fires a click, so
+  // this only answers a plain press on the slot itself. The row is not given a
+  // button role: it holds those buttons, and a button may not nest controls.
+  private bindSlotPicker(row: HTMLElement, slot: EquipSlot): void {
+    row.tabIndex = 0;
+    row.addEventListener('click', (ev) => {
+      // The release of a touch long-press tooltip peek is not a press (the bags'
+      // TouchPeekGuard rule): it must not also open the picker over the tooltip.
+      if (this.deps.consumePeek()) return;
+      this.openSlotPicker(slot, row, ev);
+    });
+    row.addEventListener('keydown', (ev) => {
+      if (ev.target !== row || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+      ev.preventDefault();
+      this.openSlotPicker(slot, row, null);
+    });
+  }
+
+  /** Open the picker for one paperdoll slot. Public so a test can drive it. A
+   *  keyboard pick hands focus back to the slot after the equip rebuilds the
+   *  sheet, the corner-x unequip's rule (doUnequip). */
+  openSlotPicker(slot: EquipSlot, anchor: HTMLElement, ev: MouseEvent | null): void {
+    openSlotPicker(this.deps, slot, anchor, ev, (itemId, equipSlot, copy) => {
+      this.dropOnEquipSlot(itemId, equipSlot, copy);
+      if (ev) return;
+      const rebuilt = document.getElementById(`equip-slot-${slot}`);
+      this.deps.restoreFocus(rebuilt instanceof HTMLElement ? rebuilt : null);
     });
   }
 

@@ -82,9 +82,12 @@ const W7_TAGS: Readonly<Record<string, string>> = {
   respec: 'IWorldTalents',
   setSpec: 'IWorldTalents',
   selectTalentRow: 'IWorldTalents',
-  saveLoadout: 'IWorldTalents',
   switchLoadout: 'IWorldTalents',
   deleteLoadout: 'IWorldTalents',
+  // Saved sets: saveSet replaced the client's saveLoadout send (now dispatch-only,
+  // so its row went with it, per the COMMAND_FACETS header), and renameLoadout is new.
+  saveSet: 'IWorldTalents',
+  renameLoadout: 'IWorldTalents',
   change_skin: 'IWorldCosmetics',
   claim_event_skin: 'IWorldCosmetics',
   unequip_mech_chroma: 'IWorldCosmetics',

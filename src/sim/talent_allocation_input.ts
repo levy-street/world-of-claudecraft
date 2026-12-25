@@ -4,6 +4,7 @@ import {
   type TalentAllocation,
   type TalentRowLevel,
 } from './content/talents';
+import type { SaveSetRequest } from './progression/class_sets';
 
 const MAX_TALENT_ID_LENGTH = 64;
 const ALLOCATION_KEYS = new Set(['spec', 'rows']);
@@ -66,4 +67,32 @@ export function parseTalentAllocation(value: unknown): TalentAllocation | null {
   }
 
   return { spec, rows };
+}
+
+/**
+ * Boundary parser for a save frame: the new `saveSet` and the pre-sets
+ * `saveLoadout` carry the same fields. Null when the frame cannot be a save (no
+ * string name, or an `alloc` key that does not parse). `captureGear` is strict
+ * `=== true` so an absent or malformed field never opts a player in; `layout` is
+ * passed through untrusted, because the sim bounds it (sanitizeSetLayout).
+ */
+export function parseSaveSetRequest(msg: Record<string, unknown>): SaveSetRequest | null {
+  if (typeof msg.name !== 'string') return null;
+  let alloc: TalentAllocation | undefined;
+  if (Object.hasOwn(msg, 'alloc')) {
+    const parsed = parseTalentAllocation(msg.alloc);
+    if (!parsed) return null;
+    alloc = parsed;
+  }
+  return {
+    name: msg.name,
+    bar: Array.isArray(msg.bar) ? msg.bar : [],
+    alloc,
+    captureGear: msg.captureGear === true,
+    ...(Object.hasOwn(msg, 'layout') ? { layout: msg.layout } : {}),
+    // Echoed back verbatim on setSaved, so only a bounded non-negative integer.
+    ...(Number.isSafeInteger(msg.requestId) && (msg.requestId as number) >= 0
+      ? { requestId: msg.requestId as number }
+      : {}),
+  };
 }

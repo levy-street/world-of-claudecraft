@@ -2487,7 +2487,7 @@ describe('live sites grant in the same run (retro cannot mask a broken site)', (
     expect(meta.deedsEarned.has('prog_full_build')).toBe(true);
   });
 
-  it('deleteLoadout: auto-applying the next loadout on delete makes its talent deeds land in-tick', () => {
+  it('deleteLoadout: deleting the active set applies nothing, so no talent deed moves', () => {
     const sim = makeSim();
     sim.setPlayerLevel(MAX_LEVEL);
     const { meta } = primary(sim);
@@ -2502,18 +2502,17 @@ describe('live sites grant in the same run (retro cannot mask a broken site)', (
     expect(sim.saveLoadout('Spec', [], warriorSpecCapstoneBuild())).toBe(0);
     expect(sim.saveLoadout('Plain', [], plainBuild)).toBe(1);
     // Drain the save marks; the live build is spec-less, so the spec deeds stay
-    // unearned. This isolates the delete auto-apply as the only remaining site.
+    // unearned.
     sim.tick();
     expect(meta.talents.spec).toBeNull();
     expect(meta.deedsEarned.has('prog_specialized')).toBe(false);
-    expect(meta.deedsEarned.has('prog_deep_roots')).toBe(false);
-    // Deleting the active spec-less loadout auto-applies slot 0 (the
-    // spec+capstone build), which must re-check the talent deeds.
+    // Deleting the active set used to auto-apply slot 0. It no longer applies
+    // anything, so the live build and its deeds stay exactly as they were.
     expect(sim.deleteLoadout(1)).toBe(true);
-    expect(meta.talents.spec).toBe('arms'); // slot 0 auto-applied
+    expect(meta.talents.spec).toBeNull();
     sim.tick();
-    expect(meta.deedsEarned.has('prog_specialized')).toBe(true);
-    expect(meta.deedsEarned.has('prog_deep_roots')).toBe(true);
+    expect(meta.deedsEarned.has('prog_specialized')).toBe(false);
+    expect(meta.deedsEarned.has('prog_deep_roots')).toBe(false);
   });
 
   it('potion drink: a Battlefield Experience trickle crossing 75 skill makes the craft deed land in-tick', () => {

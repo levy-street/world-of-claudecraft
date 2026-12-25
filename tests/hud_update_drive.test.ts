@@ -200,11 +200,11 @@ const HUD_UPDATE_DRIVES: readonly DriveRow[] = [
     why: 'reads the STATIC graphics-preset stamp that tiers several cadences below it; no DOM write',
   },
   {
-    call: 'this.resolvePendingLoadoutBar',
+    call: 'this.sets.tick',
     band: 'frame',
     gate: '',
     surface: 'none',
-    why: 'applies a server-acked loadout bar swap the moment activeLoadout confirms (v0.29 class stack); early-returns to bookkeeping only on ordinary frames, no DOM write',
+    why: 'drops a saved-set apply the server never confirmed (src/ui/hud/sets/set_controller.ts); one clock compare, no DOM write, no allocation',
   },
   {
     call: 'this.reconcileSfx',

@@ -1025,6 +1025,7 @@ export const guideStrings = {
     bags: 'What you are carrying, best quality first, with your money at the end.',
     abilities: 'The abilities you have learned.',
     talents: 'Your specialization, and how many of your six talent rows you have chosen so far.',
+    set: 'Switch to one of your saved sets by name: its gear, talents, action bars and pet stance all change together.',
     quests: 'Your active quest log, with the progress on each objective.',
     completed: 'The quests you have already turned in, in the order you finished them.',
     session: 'What you have done since you logged in: kills, deaths, damage and experience.',

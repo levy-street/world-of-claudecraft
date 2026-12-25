@@ -653,7 +653,9 @@ describe('Sim loadouts and stable hot-path bake', () => {
     expect(sim.talents).toEqual(before);
   });
 
-  it('repairs an untrusted next loadout before auto-applying it on deletion', () => {
+  it('deleting the active set clears the marker and never applies another set', () => {
+    // It used to auto-apply the NEXT set's talents, which left the deleted set's
+    // bar and gear on under someone else's talents. Deleting is not applying.
     const sim = new Sim({ seed: 7, playerClass: 'warrior', world: EMPTY_TEST_WORLD });
     sim.setPlayerLevel(8);
     expect(sim.saveLoadout('Safe', [], allocation('arms', { 5: 'war_row_double_charge' }))).toBe(0);
@@ -664,10 +666,12 @@ describe('Sim loadouts and stable hot-path bake', () => {
       bar: [],
     });
     meta.activeLoadout = 0;
+    const before = structuredClone(meta.talents);
 
     expect(sim.deleteLoadout(0)).toBe(true);
-    expect(meta.talents).toEqual(allocation('arms'));
-    expect(validateAllocation('warrior', meta.talents, 8)).toEqual({ ok: true });
+    expect(meta.talents, 'talents untouched').toEqual(before);
+    expect(meta.activeLoadout, 'no set is active').toBe(-1);
+    expect(meta.loadouts.map((set) => set.name)).toEqual(['Tampered']);
   });
 
   it('keeps the precomputed known set stable across ticks', () => {

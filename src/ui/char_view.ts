@@ -40,10 +40,17 @@ export interface PaperdollView {
   weapons: PaperdollSlot[];
 }
 
-export type CharacterSidebarTab = 'stats' | 'progression' | 'skills' | 'reputation' | 'currencies';
+export type CharacterSidebarTab =
+  | 'stats'
+  | 'sets'
+  | 'progression'
+  | 'skills'
+  | 'reputation'
+  | 'currencies';
 
 export const CHARACTER_SIDEBAR_TABS: readonly CharacterSidebarTab[] = [
   'stats',
+  'sets',
   'reputation',
   'currencies',
   'progression',

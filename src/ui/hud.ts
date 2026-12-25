@@ -177,7 +177,7 @@ import {
   isToggleAuraKind,
 } from './auras_view';
 import { claudiumLauncherHtml } from './bag_currency_html';
-import { BagItemActionMenu, CTX_MENU_PICKER_CLASS } from './bag_item_action_menu';
+import { BagItemActionMenu, CTX_MENU_PICKER_CLASS, type CtxMenuSeam } from './bag_item_action_menu';
 import { bagSlotsLineKey, bagsWindowShown } from './bags_view';
 import { BagsWindow, dismissBagPrompts } from './bags_window';
 import { BankWindow } from './bank_window';
@@ -636,6 +636,13 @@ import { advanceFactionTierObservation } from './hud/reputation/faction_tier_cel
 import { RiftMapPainter } from './hud/rift';
 import { RiftFloorTrackerController } from './hud/rift/rift_floor_tracker_controller';
 import { RiftForgeWindow, riftForgeInReach } from './hud/rift_forge';
+import {
+  keybindPrefSource,
+  SetController,
+  SetDevicePrefs,
+  SetsPanel,
+  setPrefSources,
+} from './hud/sets';
 import { createShardpikeBar, shardpikeBlindFeedback } from './hud/shardpike';
 import { skullBagTooltipLines } from './hud/skull_bag';
 import { StanceBarController } from './hud/stance';
@@ -660,7 +667,7 @@ import {
   sellJunkButtonState,
   type VendorMultiple,
 } from './hud/vendor/vendor_view';
-import { renderVendorWindow } from './hud/vendor/vendor_window';
+import { renderVendorWindow, resetVendorGoodsFilter } from './hud/vendor/vendor_window';
 import { buildWarfareVendorView, warfareShopViewer } from './hud/vendor/warfare_vendor_view';
 import {
   renderWarfareVendorWindow,
@@ -922,6 +929,7 @@ import {
   MOTD_RESULT_KEYS,
 } from './result_code_keys';
 import { isTalentRowUnlockLevel } from './row_unlock_toast';
+import { safeLocalStorage } from './safe_local_storage';
 import { seasonalItemTooltipLines } from './seasonal_item_tooltip';
 import { selfPreviewSubject, selfTryOnBody } from './self_preview_subject';
 import { localizeServerText } from './server_i18n';
@@ -4255,7 +4263,7 @@ export class Hud {
   }
 
   maybeHandleLocalChatCommand(raw: string): boolean {
-    return this.chatWindow.maybeHandleLocalChatCommand(raw);
+    return this.sets.handleChatCommand(raw) || this.chatWindow.maybeHandleLocalChatCommand(raw);
   }
 
   activeChatPlaceholder(): string {
@@ -5169,15 +5177,48 @@ export class Hud {
     selectRow: (level, optionId) => this.sim.selectTalentRow(level, optionId),
     applyTalents: (allocation) => this.sim.applyTalents(allocation),
     respec: () => this.sim.respec(),
-    currentBar: () => this.hotbarActions.map((a) => (a && a.type === 'ability' ? a.id : null)),
-    saveLoadout: (name, bar, alloc, captureGear) =>
-      this.sim.saveLoadout(name, bar, alloc, captureGear),
-    switchLoadout: (i, bar, alloc) => this.requestLoadoutSwitch(i, bar, alloc),
-    deleteLoadout: (i) => this.sim.deleteLoadout(i),
+    saveSet: (name, alloc) => this.sets.save(name, alloc),
+    newSet: (alloc) => this.setsPanel.promptNew(alloc),
+    applySet: (i) => this.sets.apply(i),
+    deleteSet: (i) => this.sets.delete(i),
+    openSets: () => this.charWindow.openTab('sets'),
     inputDialog: (opts) => this.inputDialog(opts),
     confirmDialog: (title, body, okText, cancelText, onOk) =>
       this.confirmDialog(title, body, okText, cancelText, onOk),
     showError: (text) => this.showError(text),
+  });
+  // Saved sets (src/ui/hud/sets/): the controller, then the sheet's Sets tab panel.
+  private readonly sets: SetController = new SetController({
+    world: () => this.sim,
+    actionBar: () => this.actionBarController,
+    currentBar: () => this.hotbarActions.map((a) => (a && a.type === 'ability' ? a.id : null)),
+    barChanged: () => this.saveSlotMap(),
+    prefs: new SetDevicePrefs(
+      safeLocalStorage(),
+      () => `${this.sim.cfg.playerClass}:${this.sim.player.name}`,
+      () =>
+        setPrefSources(
+          keybindPrefSource(this.keybinds, () => this.refreshKeybindLabels()),
+          this.cooldownManager,
+          this.auraOverlayController,
+        ),
+    ),
+    log: (text, tone) => this.log(text, tone === 'notice' ? HUD_LOG.NOTICE : HUD_LOG.SHORTFALL),
+    showError: (text) => this.showError(text),
+    changed: () => {
+      this.charWindow.renderIfOpen();
+      this.talentsWindow.render();
+    },
+    now: () => performance.now(),
+    spectating: () => typeof this.sim.spectating === 'string',
+  });
+  private readonly setsPanel = new SetsPanel({
+    sets: this.sets,
+    playerClass: () => this.sim.cfg.playerClass,
+    activeIndex: () => this.sim.activeLoadout,
+    inputDialog: (opts) => this.inputDialog(opts),
+    confirmDialog: (title, body, okText, cancelText, onOk) =>
+      this.confirmDialog(title, body, okText, cancelText, onOk),
   });
   // Social painter has no item rows, so it needs no PainterHostPresentation bag; it
   // reads the world and routes shared whisper, prompt and focus chrome through closures.
@@ -5290,17 +5331,20 @@ export class Hud {
   // Composes the shared #ctx-menu popup family (placePopupAt + keepPopupOnScreen,
   // bindContextMenuActions) and the one confirm-dialog family; the bags window
   // opens it via the openItemActionMenu dep above.
+  // One #ctx-menu seam, shared by the bag item menu and the paperdoll slot picker.
+  private readonly ctxMenuSeam: CtxMenuSeam = {
+    element: () => $('#ctx-menu'),
+    place: (element, x, y, reserveRight, reserveBottom) => {
+      this.placePopupAt(element, x, y, reserveRight, reserveBottom);
+      this.keepPopupOnScreen(element);
+    },
+    bind: (onActivate) => this.bindContextMenuActions(onActivate),
+    close: () => this.closeContextMenu(),
+  };
   private readonly bagItemActionMenu = new BagItemActionMenu({
     openMaterialSources: openMaterialSourcesDialog,
     world: () => this.sim,
-    ctxMenu: {
-      element: () => $('#ctx-menu'),
-      place: (element, x, y, reserveRight, reserveBottom) => {
-        this.placePopupAt(element, x, y, reserveRight, reserveBottom);
-        this.keepPopupOnScreen(element);
-      },
-      bind: (onActivate) => this.bindContextMenuActions(onActivate),
-    },
+    ctxMenu: this.ctxMenuSeam,
     confirmDialog: (title, body, okText, cancelText, onOk) =>
       this.confirmDialog(title, body, okText, cancelText, onOk),
     slotName: (slot) => itemSlotName(slot),
@@ -5724,6 +5768,7 @@ export class Hud {
     },
     renderPreview: () => this.renderCharPreview(),
     renderSkinPicker: () => this.renderCharSkinPicker(),
+    setsPanel: this.setsPanel,
     openPlayerCard: () => {
       void this.playerCard.open();
     },
@@ -5734,6 +5779,9 @@ export class Hud {
     dragState: this.itemDragState,
     renderBags: () => this.renderBags(),
     showError: (text) => this.showError(text),
+    ctxMenu: this.ctxMenuSeam,
+    isMobileLayout: () => this.isMobileLayout(),
+    consumePeek: () => this.peekGuard.consume(),
     helmSlotAvailable: () => helmSlotAvailableForEntity(this.sim.player, modularLookFor),
     helmHidden: () => this.sim.player?.helmHidden ?? false,
     toggleHelm: () => {
@@ -6409,6 +6457,7 @@ export class Hud {
       }
       html += `<div class="tt-sub">${qualityKindHtml}</div>`;
     }
+    if (!inspectedWearer) html += this.sets?.tagLineHtml(item.id, instance) ?? '';
     // Weapon type (Sword/Dagger/Mace/...) as its own plain line under the
     // quality/kind line and above the slot/handedness line, classic-style, so a
     // player can tell a dagger from a sword at a glance (rogues need daggers). It
@@ -8516,7 +8565,7 @@ export class Hud {
     if (slowHud) this.updateInstanceDifficultyBadge();
     if (slowHud) this.dailyRewardsLauncher.refresh();
     this.maybeRestoreActionBarLayout();
-    this.resolvePendingLoadoutBar();
+    this.sets.tick();
     this.syncActiveHotbarForm();
     this.syncSlotMap(); // picks up newly learned abilities mid-session
     this.focusTargets.update(now, targetFrameNonSelfIntervalMs(fxTier));
@@ -11680,43 +11729,11 @@ export class Hud {
           } else this.showError(t(toast.key));
           break;
         }
-        case 'loadoutGearResult': {
-          // A loadout with a captured gear set was applied. The sim sends COUNTS
-          // only, so all the copy lives here. Two separate lines rather than one
-          // combined sentence: what came back and what is missing are different
-          // pieces of news, and the missing line is the one a player has to act on.
-          if (ev.equipped > 0) {
-            this.log(
-              t('hudChrome.talents.gearRestored', { n: formatNumber(ev.equipped) }),
-              HUD_LOG.NOTICE,
-            );
-          }
-          // Three distinct reasons, three distinct lines. The event schema and the
-          // planner's doc exist to tell them apart, and "you no longer own it" is
-          // different news from "that enchanted copy is gone" or "you only have one
-          // of these". Collapsing them threw the distinction away at the last step.
-          if (ev.notHeld > 0) {
-            this.log(
-              t('hudChrome.talents.gearNotHeld', { n: formatNumber(ev.notHeld) }),
-              HUD_LOG.SHORTFALL,
-            );
-          }
-          if (ev.copyGone > 0) {
-            this.log(
-              t('hudChrome.talents.gearCopyGone', { n: formatNumber(ev.copyGone) }),
-              HUD_LOG.SHORTFALL,
-            );
-          }
-          if (ev.takenByOtherSlot > 0) {
-            this.log(
-              t('hudChrome.talents.gearTakenByOtherSlot', {
-                n: formatNumber(ev.takenByOtherSlot),
-              }),
-              HUD_LOG.SHORTFALL,
-            );
-          }
+        case 'loadoutGearResult':
+        case 'setApplied':
+        case 'setSaved':
+          this.sets.onEvent(ev);
           break;
-        }
         case 'salvageResult': {
           // Enchanting salvage outcome (Professions 2.0): same shape as
           // disenchantResult above, minus the secondary (salvage yields one
@@ -14408,6 +14425,7 @@ export class Hud {
     // still aims at the previous merchant and the window repaints under a
     // held inert.
     dismissBuyQuantityPrompts($('#vendor-window'));
+    resetVendorGoodsFilter($('#vendor-window'));
     this.openVendorNpcId = npcId;
     this.vendorQtyMultiple = 1;
     document.body.classList.add('vendor-open');
@@ -14470,6 +14488,7 @@ export class Hud {
           this.vendorQtyMultiple = multiple;
           this.renderVendor();
         },
+        onFilterChange: () => this.renderVendor(),
         // The custom prompt's cap (Q19): the sim's own bag-fit math in row
         // units, read from the live IWorld inventory at click time. An
         // unknown id (a stale bundle behind the server) caps at 0 and the
@@ -16592,7 +16611,7 @@ export class Hud {
   // window (tree, spec tabs, loadout footer) lives in TalentsWindow; Hud stays the
   // coordinator (closeOtherWindows needs its private window state). The staged build
   // commits through the server-authoritative IWorld on save / loadout switch /
-  // delete (saveLoadout / switchLoadout / deleteLoadout), never inline.
+  // delete (saveSet / switchLoadout / deleteLoadout), never inline.
   // -------------------------------------------------------------------------
 
   toggleTalents(): void {
@@ -16603,54 +16622,6 @@ export class Hud {
     }
     this.closeOtherWindows('#talents-window');
     this.talentsWindow.open();
-  }
-
-  // Restore a saved loadout's action bar into the per-class slot map. The rule
-  // (target-allocation ability set, kept item shortcuts, the granted-spell heal)
-  // lives in ActionBarController.applyLoadout; this only persists the result.
-  private applyLoadoutBar(bar: (string | null)[], alloc: TalentAllocation): void {
-    this.actionBarController.applyLoadout(bar, alloc);
-    this.saveSlotMap();
-  }
-
-  private pendingLoadoutBar: {
-    index: number;
-    bar: (string | null)[];
-    alloc: TalentAllocation;
-    requestedAt: number;
-  } | null = null;
-
-  /** Apply a saved bar only after the authoritative world confirms the loadout.
-   *  Offline Sim confirms synchronously; ClientWorld waits for its snapshot. */
-  private requestLoadoutSwitch(
-    index: number,
-    bar: (string | null)[],
-    alloc: TalentAllocation,
-  ): void {
-    this.sim.switchLoadout(index);
-    if (this.sim.activeLoadout === index) {
-      this.pendingLoadoutBar = null;
-      this.applyLoadoutBar(bar, alloc);
-      return;
-    }
-    this.pendingLoadoutBar = {
-      index,
-      bar: [...bar],
-      alloc: { spec: alloc.spec, rows: { ...alloc.rows } },
-      requestedAt: performance.now(),
-    };
-  }
-
-  private resolvePendingLoadoutBar(): void {
-    const pending = this.pendingLoadoutBar;
-    if (!pending) return;
-    if (this.sim.activeLoadout === pending.index) {
-      this.pendingLoadoutBar = null;
-      this.applyLoadoutBar(pending.bar, pending.alloc);
-      return;
-    }
-    // A rejected command must never mutate the bar or wait forever.
-    if (performance.now() - pending.requestedAt > 5000) this.pendingLoadoutBar = null;
   }
 
   // -------------------------------------------------------------------------

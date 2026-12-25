@@ -10,6 +10,7 @@ import { applyCharacterRoster, type CharacterMembership } from './character_rost
 import { applyCourierSelfWire } from './courier_wire';
 import { activeRaidLockouts, activeRiftBossDeathZones, riftMs } from './dungeon_mirror_views';
 import { decodeWeeklyRewardInfo, sendWeekly, type WeeklyRewardInfo } from './weekly_rewards_wire';
+import { applyWornEquipmentWire } from './worn_equipment_wire';
 // Online play: REST auth client + WebSocket world mirror.
 
 import { App } from '@capacitor/app';
@@ -68,6 +69,7 @@ import type { HarvestPreference } from '../sim/professions/harvest_preference';
 import type { PerfectingSwapRequest } from '../sim/professions/perfecting_swap';
 import type { TownFocusPendingView } from '../sim/professions/town_focus_pending';
 import { emptyCraftSkills } from '../sim/professions/wheel';
+import type { SaveSetRequest } from '../sim/progression/class_sets';
 import { isResting } from '../sim/progression/xp';
 import {
   accountReliquaryOwnershipOpts,
@@ -3137,8 +3139,7 @@ export class ClientWorld extends ReconWireState implements IWorld {
       if (applyMaterialInventoryWire(this, s)) this.invChanged = true;
       if (typeof s.mbr === 'boolean') e.membershipActive = s.mbr;
       if (s.mbr === false) this.accountBankInfo = null;
-      if (s.equip !== undefined) this.equipment = s.equip;
-      if (s.einst !== undefined) this.equipmentInstances = s.einst ?? {};
+      if (applyWornEquipmentWire(this, s)) this.invChanged = true;
       // IWorldCosmetics facet (W7) self-decode: cosmetics is delta-guarded (a
       // missing field keeps the prior mirror); normalizeAccountCosmetics rebuilds it.
       if (s.cosmetics !== undefined) {
@@ -5270,19 +5271,11 @@ export class ClientWorld extends ReconWireState implements IWorld {
   selectTalentRow(level: TalentRowLevel, optionId: string | null): void {
     this.cmd({ cmd: 'selectTalentRow', level, optionId });
   }
-  saveLoadout(
-    name: string,
-    bar: (string | null)[],
-    alloc?: TalentAllocation,
-    captureGear?: boolean,
-  ): void {
-    // `captureGear` rides only when true, the craftItem `commission` idiom: an
-    // ordinary talent-only save sends a byte-identical message to before.
-    if (captureGear === true) {
-      this.cmd({ cmd: 'saveLoadout', name, bar, alloc, captureGear: true });
-    } else {
-      this.cmd({ cmd: 'saveLoadout', name, bar, alloc });
-    }
+  saveSet(request: SaveSetRequest): void {
+    this.cmd({ cmd: 'saveSet', ...request });
+  }
+  renameLoadout(index: number, name: string): void {
+    this.cmd({ cmd: 'renameLoadout', index, name });
   }
   switchLoadout(index: number): void {
     this.cmd({ cmd: 'switchLoadout', index });

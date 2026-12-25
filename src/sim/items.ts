@@ -236,7 +236,9 @@ function returnEquippedItemToBags(
   return fresh;
 }
 
-function canReturnEquippedItemToBags(
+/** Whether the bags have room for a worn piece coming off. Exported for the loadout
+ *  gear apply, which waits for room instead of running into the refusal. */
+export function canReturnEquippedItemToBags(
   meta: PlayerMeta,
   itemId: string,
   payload?: ItemInstancePayload,

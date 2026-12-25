@@ -178,6 +178,26 @@ describe('bag money-row freshness on a money-only delta (#2373)', () => {
     expect(client.consumeInventoryChanged()).toBe(true);
   });
 
+  it('raises for a trade between two worn slots, which moves nothing in the bags', () => {
+    const { server, fc, session, sim, client } = setup();
+    const meta = sim.players.get(session.pid)!;
+    meta.equipment.ring1 = 'weighted_thorium_band';
+    meta.equipment.ring2 = 'gleaming_thorium_loop';
+    (client as any).applySnapshot(collect(server, fc, session));
+    client.consumeInventoryChanged();
+
+    // The shape a saved set's ring trade leaves (sim/progression/loadout_gear_apply.ts).
+    const snap = { ...lastSnap(fc.sent), self: { ...lastSnap(fc.sent).self } };
+    for (const key of ['inv', 'bags', 'buyback', 'copper']) delete snap.self[key];
+    snap.self.equip = { ring1: 'gleaming_thorium_loop', ring2: 'weighted_thorium_band' };
+    (client as any).applySnapshot(snap);
+    expect(client.equipment.ring1).toBe('gleaming_thorium_loop');
+    expect(client.consumeInventoryChanged()).toBe(true);
+    delete snap.self.equip;
+    (client as any).applySnapshot(snap);
+    expect(client.consumeInventoryChanged()).toBe(false);
+  });
+
   it('stays quiet when the purse did NOT move (no 20 Hz repaint)', () => {
     const { server, fc, session, client } = setup();
     const snap = collect(server, fc, session);

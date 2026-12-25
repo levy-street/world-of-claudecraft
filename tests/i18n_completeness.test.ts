@@ -546,6 +546,8 @@ describe('i18n CLDR pluralization', () => {
       'reliquarySearchResults',
       'reliquaryToGo',
       'secondsRemaining',
+      // The Sets tab row's gear count (class sets).
+      'setPieces',
       'wocMarketSellChoose',
       'wocTradeIneligible',
     ]);

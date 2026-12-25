@@ -10698,6 +10698,34 @@ export type SimEvent = { pid?: number } & (
       notHeld: number;
       copyGone: number;
       takenByOtherSlot: number;
+      /** Saved pieces the player holds but may not wear right now (level, class or
+       *  spec, a worn-count limit, no bag room for what comes off). An error line
+       *  with the reason goes out before this event for each. Optional so a server
+       *  that predates it still reads as zero. */
+      blocked?: number;
+      /** The item id behind every count above, so the client can name the pieces. */
+      missed?: string[];
+    }
+  | {
+      /** A saved set was applied (src/sim/progression/class_sets.ts). The
+       *  client installs the set's bar and device prefs on this, so a refused
+       *  apply (in combat, an arena match) never changes the bar. */
+      type: 'setApplied';
+      pid: number;
+      index: number;
+    }
+  | {
+      /** A set save or rename was accepted (src/sim/progression/class_sets.ts).
+       *  The client commits the device prefs it staged for that write on this,
+       *  so a refused or dropped write keeps the set's old snapshot. `from` is
+       *  the old name on a rename; `requestId` ties a save's event to the one
+       *  request it confirms. */
+      type: 'setSaved';
+      pid: number;
+      name: string;
+      from?: string;
+      /** The save's SaveSetRequest.requestId, echoed (absent on a rename). */
+      requestId?: number;
     }
   | {
       type: 'salvageResult';

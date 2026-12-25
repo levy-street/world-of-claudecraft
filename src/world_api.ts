@@ -1009,6 +1009,11 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
+  // Saved sets (IWorldTalents.saveSet / renameLoadout; src/sim/progression/class_sets.ts).
+  // saveSet replaces the positional saveLoadout send. Appended at the END because
+  // wire tokens are never reordered.
+  'saveSet',
+  'renameLoadout',
 ] as const;
 
 // The union both the send path (`online.ts`) and the dispatch switch
@@ -1045,6 +1050,9 @@ export const DISPATCH_ONLY_COMMANDS = [
   // ladder replaced enchants with gem ratings; the server dispatches it as a
   // no-op tombstone (server/game.ts).
   'rift_enchant_item',
+  // The pre-sets positional save. ClientWorld sends saveSet now; the server still
+  // dispatches this for a client bundle that predates sets, during a rollout.
+  'saveLoadout',
 ] as const satisfies readonly CommandName[];
 
 export type DispatchOnlyCommand = (typeof DISPATCH_ONLY_COMMANDS)[number];
@@ -1172,8 +1180,9 @@ export const COMMAND_FACETS = {
   respec: 'IWorldTalents',
   setSpec: 'IWorldTalents',
   selectTalentRow: 'IWorldTalents',
-  saveLoadout: 'IWorldTalents',
   switchLoadout: 'IWorldTalents',
+  saveSet: 'IWorldTalents',
+  renameLoadout: 'IWorldTalents',
   deleteLoadout: 'IWorldTalents',
   // IWorldCosmetics: skin + mech-chroma equips (snake_case wire strings, by design).
   change_skin: 'IWorldCosmetics',

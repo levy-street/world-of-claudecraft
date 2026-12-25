@@ -31,7 +31,7 @@ import {
 const GIRDLE = 'warfare_girdle';
 const BOOTS = 'warfare_boots';
 
-const enchant = (id: string): ItemInstancePayload => ({ enchantId: id }) as ItemInstancePayload;
+const enchant = (id: string): ItemInstancePayload => ({ enchant: id });
 
 const plain = (itemId: string, count = 1): InvSlot => ({ itemId, count });
 const withPayload = (itemId: string, instance: ItemInstancePayload, count = 1): InvSlot => ({
@@ -324,18 +324,19 @@ describe('the persisted gear set is sanitized on load (untrusted JSONB)', () => 
   });
 });
 
-describe('the worn-slot limitation is real and pinned', () => {
-  it('reports pieces worn in EACH OTHER slots as unavailable (documented limit)', () => {
-    // Not a bug being hidden: planGearSwap searches the bags only, so two rings
-    // exchanged between ring1 and ring2 cannot resolve. Pinned so the limit is a
-    // decision rather than a surprise, and so a future fix has a test to flip.
+describe('pieces worn in each other slots', () => {
+  it('plans a move for each, not a missing piece', () => {
     const set: SavedGearSet = {
       ring1: { itemId: GIRDLE, pin: pinOf(plain(GIRDLE)) },
       ring2: { itemId: BOOTS, pin: pinOf(plain(BOOTS)) },
     };
     const plan = planGearSwap(set, [], { ring1: BOOTS, ring2: GIRDLE }, undefined);
-    expect(plan.equips, 'neither can be resolved from an empty bag').toEqual([]);
-    expect(plan.unavailable.map((u) => u.reason)).toEqual(['notHeld', 'notHeld']);
+    expect(plan.moves).toEqual([
+      { slot: 'ring1', itemId: GIRDLE, from: 'ring2' },
+      { slot: 'ring2', itemId: BOOTS, from: 'ring1' },
+    ]);
+    expect(plan.equips).toEqual([]);
+    expect(plan.unavailable).toEqual([]);
   });
 });
 

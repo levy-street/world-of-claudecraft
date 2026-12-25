@@ -164,6 +164,7 @@ describe('talents_window: W7 visible footer actions', () => {
     document.body.appendChild(root);
     const inputDialog = vi.fn();
     const respec = vi.fn();
+    const newSet = vi.fn();
     const win = new TalentsWindow(
       stubDeps({
         root: () => root,
@@ -172,10 +173,10 @@ describe('talents_window: W7 visible footer actions', () => {
         currentAllocation: () => allocation,
         activeLoadout: () => -1,
         loadouts: () => [],
-        currentBar: () => [],
         captureFocus: () => null,
         inputDialog,
         respec,
+        newSet,
       }),
     );
     win.open();
@@ -184,13 +185,15 @@ describe('talents_window: W7 visible footer actions', () => {
         .querySelector<HTMLButtonElement>(`.tal-foot-actions [data-menu-action="${action}"]`)
         ?.click();
 
+    // With no active set, Save names a NEW set through the shared Sets prompt,
+    // carrying the staged allocation.
     click('save');
-    expect(inputDialog).toHaveBeenCalledTimes(1);
+    expect(newSet).toHaveBeenCalledWith(allocation);
     click('import');
-    expect(inputDialog).toHaveBeenCalledTimes(2);
+    expect(inputDialog).toHaveBeenCalledTimes(1);
     click('export');
-    expect(inputDialog).toHaveBeenCalledTimes(3);
-    expect(inputDialog.mock.calls[2][0]).toMatchObject({ readOnly: true, copy: true });
+    expect(inputDialog).toHaveBeenCalledTimes(2);
+    expect(inputDialog.mock.calls[1][0]).toMatchObject({ readOnly: true, copy: true });
     click('clear');
     expect(respec).toHaveBeenCalledOnce();
   });
@@ -210,7 +213,6 @@ describe('talents_window: spec card baseline line', () => {
         currentAllocation: () => ({ spec: null, rows: {} }),
         activeLoadout: () => -1,
         loadouts: () => [],
-        currentBar: () => [],
         captureFocus: () => null,
       }),
     ).open();
