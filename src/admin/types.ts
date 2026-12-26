@@ -164,7 +164,7 @@ export interface DetectionCalibrationData {
 }
 
 export interface LivePlayerLocation {
-  kind: 'overworld' | 'dungeon' | 'delve';
+  kind: 'overworld' | 'dungeon' | 'delve' | 'rift' | 'pvp';
   zoneId: string | null;
   zone: string;
   instanceId: string | null;

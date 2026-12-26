@@ -4,7 +4,6 @@
 // resets a cooldown. The game loop supplies the sim reads, the in-world
 // broadcast, and the General chat route (mute, hard-word and quota gates stay
 // in server/game.ts); nothing here touches sockets or the database.
-import { DUNGEONS, zoneAt } from '../src/sim/data';
 import { parseRelayCommand, relayCommandById } from '../src/sim/discord_relay';
 import { FinderAdvertCooldowns, type FinderAdvertTarget } from '../src/sim/social/finder_advert';
 import type { Entity } from '../src/sim/types';
@@ -22,6 +21,8 @@ export interface RelaySender {
 
 export interface CommunityRelayDeps {
   entity(pid: number): Entity | undefined;
+  /** Where the poster is, as /who names it (server/instance_zone_name.ts). */
+  zoneName(e: Entity): string;
   broadcastSystem(text: string): void;
   error(sender: RelaySender, text: string): void;
   nowMs?(): number;
@@ -94,11 +95,7 @@ export class CommunityRelay {
     if (!command) return false;
     const e = this.deps.entity(session.pid);
     const cls = e ? e.templateId.charAt(0).toUpperCase() + e.templateId.slice(1) : '';
-    const zone = e
-      ? e.dungeonId
-        ? (DUNGEONS[e.dungeonId]?.name ?? e.dungeonId)
-        : zoneAt(e.pos.x, e.pos.z).name
-      : REALM;
+    const zone = e ? this.deps.zoneName(e) : REALM;
     enqueueRelay({
       commandId: command.id,
       tag: command.tag,
