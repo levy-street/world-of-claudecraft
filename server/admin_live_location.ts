@@ -2,20 +2,22 @@
 // server/game.ts under the monolith ratchet: a pure function of the sim's instance and
 // delve lookups plus the static zone/dungeon/delve tables, so it needs no GameServer
 // state. Dungeon first (a claimed slot or a door-stamped id), then a delve run, then a
-// rift floor (its zone is the one the entrance stands in), else the overworld zone with
-// its nearest named POI inside ADMIN_LOCATION_POI_RADIUS.
+// rift floor (its zone is the one the entrance stands in), then a PvP venue (named as
+// its own zone, it has no entrance), else the overworld zone with its nearest named POI
+// inside ADMIN_LOCATION_POI_RADIUS.
 
 import { DELVES, DUNGEONS, isRiftPos, zoneAt } from '../src/sim/data';
+import { RIFT_ZONE_NAME } from '../src/sim/instance_zone_names';
 import { riftInstanceAtPos } from '../src/sim/rift/runs';
-import { RIFT_ZONE_NAME } from '../src/sim/rift/zone_names';
 import type { Sim } from '../src/sim/sim';
 import type { Entity } from '../src/sim/types';
+import { pvpVenueName } from './instance_zone_name';
 import { round2 } from './tick_perf_log';
 
 const ADMIN_LOCATION_POI_RADIUS = 32;
 
 export interface AdminLiveLocation {
-  kind: 'overworld' | 'dungeon' | 'delve' | 'rift';
+  kind: 'overworld' | 'dungeon' | 'delve' | 'rift' | 'pvp';
   zoneId: string | null;
   zone: string;
   instanceId: string | null;
@@ -75,6 +77,21 @@ export function adminLiveLocation(
       instanceId: null,
       instance: RIFT_ZONE_NAME,
       instanceSlot: rift?.slot ?? null,
+      poiIndex: null,
+      poi: null,
+      poiDistance: null,
+    };
+  }
+
+  const venue = pvpVenueName(e.pos.x);
+  if (venue) {
+    return {
+      kind: 'pvp',
+      zoneId: null,
+      zone: venue,
+      instanceId: null,
+      instance: null,
+      instanceSlot: null,
       poiIndex: null,
       poi: null,
       poiDistance: null,

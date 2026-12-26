@@ -47,6 +47,28 @@ describe('admin location display', () => {
     expect(display.details).toContain('Zone: Eastbrook Vale');
   });
 
+  it('uses the venue as the primary PvP location, with no type line', () => {
+    const display = locationDisplay({
+      x: 103_600,
+      z: -1250,
+      location: {
+        kind: 'pvp',
+        zoneId: null,
+        zone: 'The Ashen Coliseum',
+        instanceId: null,
+        instance: null,
+        instanceSlot: null,
+        poiIndex: null,
+        poi: null,
+        poiDistance: null,
+      },
+    });
+
+    expect(display.primary).toBe('The Ashen Coliseum');
+    expect(display.details[0]).toBe('Zone: The Ashen Coliseum');
+    expect(display.details.some((line) => line.includes('location.kind'))).toBe(false);
+  });
+
   it('uses the instance name as the primary dungeon location', () => {
     const display = locationDisplay({
       x: 900,

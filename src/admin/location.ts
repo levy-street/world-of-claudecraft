@@ -45,10 +45,10 @@ export function locationDisplay(input: LocationInput): LocationDisplay {
       ? poiLabel(location.zoneId, location.poiIndex, location.poi)
       : null;
   const primary = landmark ?? instance ?? zone;
-  const details = [
-    t('location.type', { value: t(`location.kind.${location.kind}`) }),
-    t('location.zone', { value: zone }),
-  ];
+  const details = [t('location.zone', { value: zone })];
+  // A PvP venue is its own zone, so it needs no separate type line.
+  if (location.kind !== 'pvp')
+    details.unshift(t('location.type', { value: t(`location.kind.${location.kind}`) }));
   if (instance) details.push(t('location.instance', { value: instance }));
   if (location.instanceSlot !== null)
     details.push(t('location.slot', { value: location.instanceSlot }));

@@ -2190,8 +2190,8 @@ export class GameServer {
 
   // Live location + activity of an online character, for friend/guild rosters
   // and /who. A player inside a dungeon, delve or rift reports the instance name
-  // and the 'dungeon' status (server/instance_zone_name.ts), not the overworld
-  // zone the instance coordinates happen to fall under.
+  // and the 'dungeon' status (server/instance_zone_name.ts); a PvP match reports
+  // its venue but keeps the ordinary status.
   private presenceOf(session: ClientSession): Presence {
     const e = this.sim.entities.get(session.pid);
     if (!e) return { zone: 'Unknown', status: 'online' };
@@ -2204,7 +2204,7 @@ export class GameServer {
     // AFK is the lowest-priority active state: a dead/instanced/in-combat player
     // reports that first, but an idle /afk player shows 'afk' over plain 'online'.
     else if (this.sim.meta(session.pid)?.away?.mode === 'afk') status = 'afk';
-    const zone = instanceZone ?? zoneAt(pos.x, pos.z).name;
+    const zone = instanceZone ?? playerZoneName(this.sim, e);
     return { zone, status, x: pos.x, z: pos.z };
   }
 

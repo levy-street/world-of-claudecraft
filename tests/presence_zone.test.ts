@@ -16,7 +16,15 @@ vi.mock('../server/db', () => ({
 import { adminLiveLocation } from '../server/admin_live_location';
 import { drainRelay } from '../server/discord_relay';
 import { GameServer } from '../server/game';
-import { delveOrigin, instanceOrigin, isRiftPos, riftInstanceOrigin } from '../src/sim/data';
+import {
+  arenaOrigin,
+  battlegroundOrigin,
+  delveOrigin,
+  instanceOrigin,
+  isRiftPos,
+  riftInstanceOrigin,
+  yumiMazeOrigin,
+} from '../src/sim/data';
 
 function makeServerWithPlayer(): { server: any; session: any; entity: any } {
   const server: any = new GameServer();
@@ -103,6 +111,30 @@ describe('presenceOf zone resolution', () => {
     }
   });
 
+  it.each([
+    ['The Ashen Coliseum', arenaOrigin(0)],
+    ['Thornhollow Fields', battlegroundOrigin(0)],
+    ['Protect Yumi', yumiMazeOrigin(0)],
+  ])('names the PvP venue %s and keeps the ordinary status', (venue, origin) => {
+    const { server, session, entity } = makeServerWithPlayer();
+    const home = { x: entity.pos.x, z: entity.pos.z };
+    entity.pos.x = origin.x;
+    entity.pos.z = origin.z;
+    expect(server.presenceOf(session)).toMatchObject({ zone: venue, status: 'online' });
+    entity.inCombat = true;
+    expect(server.presenceOf(session)).toMatchObject({ zone: venue, status: 'combat' });
+    expect(adminLiveLocation(server.sim, entity)).toMatchObject({
+      kind: 'pvp',
+      zoneId: null,
+      zone: venue,
+      instance: null,
+    });
+    entity.inCombat = false;
+    entity.pos.x = home.x;
+    entity.pos.z = home.z;
+    expect(server.presenceOf(session)).toMatchObject({ zone: 'Eastbrook Vale', status: 'online' });
+  });
+
   it('gives a Discord community post the same location as presence', () => {
     const { server, session, entity } = makeServerWithPlayer();
     const postedZone = () => {
@@ -120,6 +152,9 @@ describe('presenceOf zone resolution', () => {
     entity.pos.x = origin.x;
     entity.pos.z = origin.z;
     expect(postedZone()).toEqual(['The Hollow Crypt']);
+    entity.pos.x = arenaOrigin(0).x;
+    entity.pos.z = arenaOrigin(0).z;
+    expect(postedZone()).toEqual(['The Ashen Coliseum']);
   });
 
   it('shows staff a rift, with the zone its entrance stands in', () => {
