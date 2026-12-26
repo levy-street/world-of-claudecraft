@@ -16,18 +16,7 @@ import { DEEDS } from '../src/sim/content/deeds';
 import { mountDef } from '../src/sim/content/mounts';
 import { RELIQUARY_PAGES_BY_ID } from '../src/sim/content/reliquary';
 import { MECH_CHROMAS } from '../src/sim/content/skins';
-import {
-  DELVES,
-  DUNGEON_X_THRESHOLD,
-  DUNGEONS,
-  delveAt,
-  dungeonAt,
-  ITEMS,
-  isBgPos,
-  isDelvePos,
-  MOBS,
-  zoneAt,
-} from '../src/sim/data';
+import { DELVES, ITEMS, isBgPos, MOBS, zoneAt } from '../src/sim/data';
 import { devTierIndexForMergedPrs } from '../src/sim/dev_tier';
 import { gmHiddenFrom } from '../src/sim/gm_presence';
 import type { GuildBankOpDelta } from '../src/sim/guild_bank';
@@ -331,6 +320,7 @@ import { heavySelfMarkOnAccept, heavySelfMarkOnReceipt, isHeavySelfEvent } from 
 import { type HotbarLayoutState, HotbarLayoutStore, hotbarLayoutState } from './hotbar_layout';
 import { gameMetricsCounters, type WsDropCause } from './http/game_signals';
 import { foldReceivedInputSeq } from './input_seq';
+import { instanceZoneName, playerZoneName } from './instance_zone_name';
 import { buildSharedInterestCandidates } from './interest_candidates';
 import {
   BG_MATCH_DROP_RADIUS,
@@ -1543,6 +1533,7 @@ export class GameServer {
   private dailyRewardActivityInterval: NodeJS.Timeout | null = null;
   private readonly relay = new CommunityRelay({
     entity: (pid) => this.sim.entities.get(pid),
+    zoneName: (e) => playerZoneName(this.sim, e),
     broadcastSystem: (text) => this.broadcastSystem(text),
     error: (s, text) =>
       this.send(s as ClientSession, { t: 'events', list: [{ type: 'error', text }] }),
@@ -2197,29 +2188,15 @@ export class GameServer {
     if (announce) this.sendSystemNotice(moderator, 'Returned from jail visitor area.');
   }
 
-  // The instance (dungeon OR delve) an entity is inside, named as its own zone,
-  // or null when the entity is in the overworld (or an arena, which is not a
-  // dungeon). Resolved in order: an explicit dungeonId portal field, then a
-  // delve position, then any other far-off instance-space x as a dungeon. A
-  // failed lookup returns null so callers fall back to the overworld zone
-  // rather than ever surfacing a raw id.
-  private instanceZoneName(e: Entity): string | null {
-    const pos = e.pos;
-    if (e.dungeonId) return DUNGEONS[e.dungeonId]?.name ?? e.dungeonId;
-    if (isDelvePos(pos.x)) return delveAt(pos.x)?.name ?? null;
-    if (pos.x > DUNGEON_X_THRESHOLD) return dungeonAt(pos.x)?.name ?? null;
-    return null;
-  }
-
   // Live location + activity of an online character, for friend/guild rosters
-  // and /who. A player inside any instance (dungeon or delve) reports the
-  // instance name and the 'dungeon' status, not the overworld zone the instance
-  // coordinates happen to fall under.
+  // and /who. A player inside a dungeon, delve or rift reports the instance name
+  // and the 'dungeon' status (server/instance_zone_name.ts), not the overworld
+  // zone the instance coordinates happen to fall under.
   private presenceOf(session: ClientSession): Presence {
     const e = this.sim.entities.get(session.pid);
     if (!e) return { zone: 'Unknown', status: 'online' };
     const pos = e.pos;
-    const instanceZone = this.instanceZoneName(e);
+    const instanceZone = instanceZoneName(this.sim, e);
     let status: PresenceStatus = 'online';
     if (e.dead) status = 'dead';
     else if (instanceZone != null) status = 'dungeon';

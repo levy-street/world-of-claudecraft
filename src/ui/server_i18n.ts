@@ -9,6 +9,7 @@
 // names are spliced through verbatim (not translatable); ranks, leave reasons,
 // /who class + zone + status are themselves localized.
 import { CLASSES, DUNGEONS, ZONES } from '../sim/data';
+import { HOARD_ZONE_NAME, RIFT_ZONE_NAME } from '../sim/rift/zone_names';
 import type { PlayerClass } from '../sim/types';
 import { tEntity } from './entity_i18n';
 import {
@@ -2394,7 +2395,8 @@ function localizeServerDuration(s: string): string {
   return tServer(count === '1' ? one : many, { count });
 }
 
-// Reverse maps for the English zone/dungeon name the /who roster carries.
+// Reverse maps for the English zone/dungeon/rift name the /who roster and the
+// friend and guild rosters carry.
 const zoneNameToId = new Map<string, string>();
 for (const z of ZONES) zoneNameToId.set(z.name, z.id);
 const dungeonNameToId = new Map<string, string>();
@@ -2405,6 +2407,8 @@ export function localizeZone(name: string): string {
   if (zid) return tEntity({ kind: 'zone', id: zid, field: 'name' });
   const did = dungeonNameToId.get(name);
   if (did) return tEntity({ kind: 'dungeon', id: did, field: 'name' });
+  if (name === RIFT_ZONE_NAME) return t('hudChrome.riftTracker.title');
+  if (name === HOARD_ZONE_NAME) return t('hudChrome.riftTracker.hoardTitle');
   return name;
 }
 // Only localize real class ids; guard so the catch-all who.row rule cannot feed

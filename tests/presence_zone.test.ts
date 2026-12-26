@@ -13,8 +13,10 @@ vi.mock('../server/db', () => ({
   grantAccountMechChroma: vi.fn(async () => ({ completedQuestIds: [], mechChromaIds: [] })),
 }));
 
+import { adminLiveLocation } from '../server/admin_live_location';
+import { drainRelay } from '../server/discord_relay';
 import { GameServer } from '../server/game';
-import { delveOrigin, instanceOrigin } from '../src/sim/data';
+import { delveOrigin, instanceOrigin, isRiftPos, riftInstanceOrigin } from '../src/sim/data';
 
 function makeServerWithPlayer(): { server: any; session: any; entity: any } {
   const server: any = new GameServer();
@@ -64,6 +66,74 @@ describe('presenceOf zone resolution', () => {
     const presence = server.presenceOf(session);
     expect(presence.zone).toBe('The Collapsed Reliquary');
     expect(presence.status).toBe('dungeon');
+  });
+
+  it('names the rift from entry to exit, then the overworld zone again', () => {
+    const { server, session, entity } = makeServerWithPlayer();
+    expect(server.presenceOf(session).zone).toBe('Eastbrook Vale');
+
+    server.sim.enterRift(4242, 20, session.pid);
+    expect(isRiftPos(entity.pos.x)).toBe(true);
+    expect(server.presenceOf(session)).toMatchObject({ zone: 'Rift', status: 'dungeon' });
+
+    server.sim.leaveRift(session.pid);
+    expect(isRiftPos(entity.pos.x)).toBe(false);
+    expect(server.presenceOf(session)).toMatchObject({ zone: 'Eastbrook Vale', status: 'online' });
+  });
+
+  it('names a treasure hoard, which borrows a rift slot, as a Buried Hoard', () => {
+    const { server, session } = makeServerWithPlayer();
+    server.sim.enterRift(4242, 20, session.pid);
+    const run = server.sim.riftInstances.find((i: any) => i.partyKey !== null);
+    run.vault = { rarity: 'common', ownerPid: session.pid, headCount: 1, level: 20 };
+    expect(server.presenceOf(session)).toMatchObject({ zone: 'Buried Hoard', status: 'dungeon' });
+  });
+
+  it('never falls back to an overworld zone on any rift slot or floor', () => {
+    const { server, session, entity } = makeServerWithPlayer();
+    for (const [slot, floor] of [
+      [0, 0],
+      [0, 5],
+      [63, 0],
+    ]) {
+      const origin = riftInstanceOrigin(slot, floor);
+      entity.pos.x = origin.x;
+      entity.pos.z = origin.z;
+      expect(server.presenceOf(session).zone).toBe('Rift');
+    }
+  });
+
+  it('gives a Discord community post the same location as presence', () => {
+    const { server, session, entity } = makeServerWithPlayer();
+    const postedZone = () => {
+      server.relay.relayCooldown.clear();
+      expect(server.relay.handleRelayCommand(session, '!lfg one more')).toBe(true);
+      return drainRelay().map((item) => item.zone);
+    };
+    drainRelay();
+    expect(postedZone()).toEqual(['Eastbrook Vale']);
+    server.sim.enterRift(4242, 20, session.pid);
+    expect(postedZone()).toEqual(['Rift']);
+    server.sim.leaveRift(session.pid);
+    // A player inside a dungeon carries no dungeonId, so only the position names it.
+    const origin = instanceOrigin(0, 0);
+    entity.pos.x = origin.x;
+    entity.pos.z = origin.z;
+    expect(postedZone()).toEqual(['The Hollow Crypt']);
+  });
+
+  it('shows staff a rift, with the zone its entrance stands in', () => {
+    const { server, session, entity } = makeServerWithPlayer();
+    expect(adminLiveLocation(server.sim, entity).kind).toBe('overworld');
+    server.sim.enterRift(4242, 20, session.pid);
+    expect(adminLiveLocation(server.sim, entity)).toMatchObject({
+      kind: 'rift',
+      instance: 'Rift',
+      zoneId: 'eastbrook_vale',
+      poi: null,
+    });
+    server.sim.leaveRift(session.pid);
+    expect(adminLiveLocation(server.sim, entity).kind).toBe('overworld');
   });
 
   it('reports "afk" status for an idle player flagged away in afk mode', () => {

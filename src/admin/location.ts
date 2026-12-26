@@ -20,6 +20,7 @@ export function formatCoordinates(x: number, z: number): string {
 }
 
 function instanceLabel(location: LivePlayerLocation): string | null {
+  if (location.kind === 'rift') return t('location.kind.rift');
   if (!location.instanceId) return location.instance;
   if (location.kind === 'delve') return delveIdLabel(location.instanceId, location.instance);
   if (location.kind === 'dungeon') return dungeonIdLabel(location.instanceId, location.instance);

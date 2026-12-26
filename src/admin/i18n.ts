@@ -393,7 +393,8 @@ for (const [key, value] of Object.entries(DICT.en)) {
     key.startsWith('zone.') ||
     key.startsWith('dungeon.') ||
     key.startsWith('delve.') ||
-    key.startsWith('poi.')
+    key.startsWith('poi.') ||
+    key === 'location.kind.rift'
   )
     ZONE_NAME_TO_KEY.set(value, key);
 }

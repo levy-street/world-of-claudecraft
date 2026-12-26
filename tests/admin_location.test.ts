@@ -26,6 +26,27 @@ describe('admin location display', () => {
     expect(display.details).toContain('Distance: 4 yd');
   });
 
+  it('uses the rift label as the primary rift location', () => {
+    const display = locationDisplay({
+      x: 109_000,
+      z: -1250,
+      location: {
+        kind: 'rift',
+        zoneId: 'eastbrook_vale',
+        zone: 'Eastbrook Vale',
+        instanceId: null,
+        instance: 'Rift',
+        instanceSlot: 0,
+        poiIndex: null,
+        poi: null,
+        poiDistance: null,
+      },
+    });
+
+    expect(display.primary).toBe('Rift');
+    expect(display.details).toContain('Zone: Eastbrook Vale');
+  });
+
   it('uses the instance name as the primary dungeon location', () => {
     const display = locationDisplay({
       x: 900,

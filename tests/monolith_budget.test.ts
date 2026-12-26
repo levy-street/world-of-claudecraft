@@ -1861,7 +1861,9 @@ const MONOLITHS: MonolithRow[] = [
     // Membership boot wiring lives with its service factory.
     // Main ce21c7a66f5 sync: parent pins 9758 (Halloween) and 9693 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    ceiling: 9696,
+    // LOWERED to 9671: naming the instance a player is in moved to
+    // server/instance_zone_name.ts. wc -l.
+    ceiling: 9671,
     seam: 'a sibling server module; see the hot-path seams in server/CLAUDE.md',
   },
   {
