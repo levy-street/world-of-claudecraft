@@ -496,7 +496,8 @@ export function boneBurst(ctx: SimContext, p: Entity): boolean {
     );
     if (divide) {
       divide.skeletonIds = divide.skeletonIds.filter((id) => id !== p.id);
-      (state.divideReturned ??= []).push(p.id);
+      state.divideReturned ??= [];
+      state.divideReturned.push(p.id);
       divide.livingIds.push(p.id);
       divide.livingIds.sort((a, b) => a - b);
       state.dirty = true;
