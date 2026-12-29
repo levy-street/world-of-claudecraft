@@ -119,9 +119,9 @@ describe('extra action view', () => {
     expect(extraActionState(input({ auras, slot: 0 })).def?.id).toBe('rift_bone_claw');
     expect(extraActionState(input({ auras, slot: 1 })).def?.id).toBe('rift_bone_wall');
     expect(extraActionState(input({ auras, slot: 2 })).def?.id).toBe('rift_bone_burst');
-    // A Grave Divide skeleton has no Burst.
+    // A Grave Divide skeleton can always return to flesh.
     const divide = [{ id: RIFT_KIT_AURA.skeletonDivide, remaining: 10, duration: 20 }];
-    expect(extraActionState(input({ auras: divide, slot: 2 })).visible).toBe(false);
+    expect(extraActionState(input({ auras: divide, slot: 2 })).def?.id).toBe('rift_bone_burst');
     // Purify never fills a side slot.
     expect(extraActionState(input({ slot: 1 })).visible).toBe(false);
   });

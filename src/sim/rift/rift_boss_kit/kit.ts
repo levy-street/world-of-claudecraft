@@ -220,7 +220,7 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       everySec: T.skeleton.everySec,
       slot: 'a',
       busy: true,
-      start: (ctx, _i, boss, state, players) => (startSkeleton(ctx, boss, state, players), true),
+      start: (ctx, _i, boss, state, players) => startSkeleton(ctx, boss, state, players),
     },
     {
       key: 'divide',

@@ -347,8 +347,8 @@ describe('Ossenth, the Gravecaller', () => {
     const living = sim.entities.get(dv.livingIds[0]) as Entity;
     expect(bones.riftKitForm).toBe('divide');
     expect(living.riftKitForm).toBeUndefined();
-    // A divide skeleton has Claw and Bone Wall, never Burst.
-    expect(extraActionForSlot(bones, 2)).toBeNull();
+    // A divide skeleton keeps Burst so it can always return to flesh.
+    expect(extraActionForSlot(bones, 2)?.id).toBe('rift_bone_burst');
     const shade = sim.entities.get(dv.shadeIds[0]) as Entity;
     expect(shade.templateId).toBe('rift_grave_shade');
     expect(shade.riftKitShade).toBe(boss.id);
@@ -380,6 +380,36 @@ describe('Ossenth, the Gravecaller', () => {
     expect(bones.riftKitForm).toBeUndefined();
     expect(boss.hp).toBeGreaterThan(before - 1);
     expect(sim.entities.has(shade.id)).toBe(false);
+  });
+
+  it('Grave Divide Burst returns a skeleton to flesh without damaging Ossenth', () => {
+    const { sim, inst, boss, partner } = bossFloor('rift_boss_necro', 'B', {
+      partner: true,
+      gm: false,
+    });
+    const p = partner as Entity;
+    engage(sim);
+    force(inst, 'divide');
+    until(sim, () => !!effect(inst, 'divide'), 2, [sim.player, p]);
+    const divide = effect(inst, 'divide') as Extract<RiftKitEffectView, { kind: 'divide' }>;
+    const bones = sim.entities.get(divide.skeletonIds[0]) as Entity;
+    const originalLiving = [...divide.livingIds];
+    bones.pos = { ...boss.pos };
+    const bossHp = boss.hp;
+
+    sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[2], bones.id);
+
+    expect(bones.riftKitForm).toBeUndefined();
+    expect(divide.skeletonIds).not.toContain(bones.id);
+    expect(divide.livingIds).toContain(bones.id);
+    expect(boss.hp).toBe(bossHp);
+    expect(wears(bones, RIFT_KIT_AURA.skeletonDivide)).toBe(false);
+    expect(extraActionForSlot(bones, 2)).toBeNull();
+
+    until(sim, () => divide.window === 2, 25, [sim.player, p]);
+    expect(divide.skeletonIds).toEqual(originalLiving);
+    expect(divide.livingIds).toEqual([bones.id]);
+    expect(bones.riftKitForm).toBeUndefined();
   });
 });
 

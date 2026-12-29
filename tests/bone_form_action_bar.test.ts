@@ -2,7 +2,7 @@
 // Ossenth's skeleton form REPLACES the action bar with the form's three buttons
 // (src/ui/hud/vehicle/bone_form_action_bar_view.ts + its controller). Pins: the bar is up
 // only while a skeleton aura locks the spellbook, its cells are the extra action slots in
-// order (a Grave Divide skeleton has no Burst), cooldowns read through, and the slot keys
+// order, cooldowns read through, and the slot keys
 // route to the extra action press instead of the saved bars.
 import { describe, expect, it, vi } from 'vitest';
 import { RIFT_KIT_AURA } from '../src/sim/content/rift/rift_boss_kit_tuning';
@@ -53,11 +53,11 @@ describe('bone form action bar', () => {
     expect(s.slots[1].cooldownPercent).toBeGreaterThan(0);
   });
 
-  it('a Grave Divide skeleton has no Burst cell', () => {
+  it('a Grave Divide skeleton keeps the Burst return option', () => {
     const view = createBoneFormBarView();
     const s = view.tick(player(RIFT_KIT_AURA.skeletonDivide), () => '');
-    expect(s.slots[2].kind).toBe('empty');
-    expect(s.slots[2].usable).toBe(false);
+    expect(s.slots[2].abilityId).toBe('rift_bone_burst');
+    expect(s.slots[2].usable).toBe(true);
   });
 
   it('blocks the saved bars while up so the slot keys route to the form', () => {

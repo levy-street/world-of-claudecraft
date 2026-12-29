@@ -350,7 +350,7 @@ export const hudChromeStrings = {
       rift_bone_wall:
         "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
       rift_bone_burst:
-        'Shatter your own bones and return to your living form at once, from anywhere. With the Gravecaller within {burstRange} yd the burst also deals {burstPct}% of his maximum health; farther away it only breaks the curse.',
+        'Shatter your own bones and return to your living form at once, from anywhere. During Skeletal Curse, being within {burstRange} yd of the Gravecaller also deals {burstPct}% of his maximum health; during Grave Divide it only ends the skeleton form.',
       // rift_boss_kit/ember.ts dischargeHeat; the meter is the Forge Heat aura.
       rift_heat_discharge:
         'Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second.',

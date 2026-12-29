@@ -17,6 +17,7 @@ import {
 import { riftInstanceOrigin } from '../src/sim/data';
 import { EXTRA_ACTION_SLOT_ABILITY_IDS, extraActionById } from '../src/sim/extra_action';
 import { riftKitHitHook } from '../src/sim/rift/rift_boss_kit/hit_hook';
+import { startSkeleton } from '../src/sim/rift/rift_boss_kit/necro';
 import {
   divideMaxBones,
   divideShadeCount,
@@ -387,9 +388,31 @@ describe('tooltips state the new rules', () => {
   it('the Burst card says it works from anywhere and only hits him in range', () => {
     const html = extraActionTooltipHtml(extraActionById('rift_bone_burst') as never);
     expect(html).toContain('from anywhere');
-    expect(html).toContain('only breaks the curse');
+    expect(html).toContain('during Grave Divide it only ends the skeleton form');
     expect(html).toContain(`${RIFT_KIT_TUNING.skeleton.burst.range} yd`);
   });
+});
+
+it.each([
+  { aggro: true, dpsThreat: 105 },
+  { aggro: false, dpsThreat: 10 },
+])('Skeletal Curse protects the tank with active aggro $aggro', ({ aggro, dpsThreat }) => {
+  const { sim, inst, boss, partner } = bossFloor('rift_boss_necro', 'C', {
+    partner: true,
+    gm: false,
+  });
+  const tank = sim.player;
+  const dps = partner as Entity;
+  tick(sim);
+  const state = inst.riftBossKit;
+  if (!state) throw new Error('kit did not start');
+  boss.threat.set(tank.id, 100);
+  boss.threat.set(dps.id, dpsThreat);
+  boss.aggroTargetId = aggro ? tank.id : null;
+  startSkeleton(sim.ctx, boss, state, [tank, dps]);
+  const skeleton = state.effects.find((entry) => entry.kind === 'skeleton');
+  expect(skeleton?.targetId).toBe(dps.id);
+  expect(tank.auras.some((a) => a.id === RIFT_KIT_AURA.skeleton)).toBe(false);
 });
 
 describe('the five-player cap', () => {
