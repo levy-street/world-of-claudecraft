@@ -2194,7 +2194,7 @@ export const vi_VN: EnTranslations = {
       "permHint": {
         "invite": "Mời người chơi vào bang hội và trả lời cam kết của họ.",
         "remove": "Loại bỏ các thành viên nắm giữ hạng thấp hơn.",
-        "promote": "Thăng chức và giáng chức các thành viên nắm giữ hạng thấp hơn, lên đến một hạng dưới chính họ.",
+        "promote": "Promote and demote members who hold a lower rank, up to one rank below their own. A move cannot give guild bank rights the mover lacks.",
         "bankDepositGold": "Put money into the guild treasury.",
         "bankWithdrawGold": "Take money out of the guild treasury, and spend it on bank slots and bag sockets.",
         "bankDepositItems": "Put items into the guild bank, except materials.",

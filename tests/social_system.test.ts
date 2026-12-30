@@ -3791,7 +3791,7 @@ describe('guild custom ranks', () => {
 
   it('an officer granted Promote lifts members up to one rank below its own, never beside it', async () => {
     const h = await seated();
-    await h.svc.guildSetRanks(h.actor(1), ladder());
+    await h.svc.guildSetRanks(h.actor(1), ladder(['promote', ...GUILD_BANK_RIGHTS]));
     h.tx.clear();
     await h.svc.guildPromote(h.actor(2), 'Vet'); // member -> r2
     await h.svc.guildPromote(h.actor(2), 'Vet'); // r2 -> r1
@@ -3802,6 +3802,41 @@ describe('guild custom ranks', () => {
     h.tx.clear();
     await h.svc.guildDemote(h.actor(2), 'Lead'); // the Guild Master is out of reach
     expect(h.tx.errorsFor(2)).toEqual(['You can only do that to members below your own rank.']);
+  });
+
+  it('refuses a promotion into a rank with bank rights the promoter lacks', async () => {
+    const h = await seated();
+    await h.svc.guildSetRanks(h.actor(1), ladder()); // the officer promotes but has no bank
+    await h.svc.guildPromote(h.actor(2), 'Vet'); // member -> r2, no bank there: allowed
+    h.tx.clear();
+    h.tx.membershipStamps = [];
+    await h.svc.guildPromote(h.actor(2), 'Vet'); // r2 -> r1 holds the bank
+    expect(h.tx.errorsFor(2)).toEqual([
+      'You cannot move a member to a rank with guild bank rights you do not have.',
+    ]);
+    expect((await h.db.guildMembership(3))?.rank).toBe('r2');
+    expect(h.tx.membershipStamps).toEqual([]);
+    expect(h.tx.textFor(4)).toEqual([]);
+    await h.svc.guildPromote(h.actor(1), 'Vet'); // the Guild Master still may
+    expect((await h.db.guildMembership(3))?.rank).toBe('r1');
+  });
+
+  it('refuses a demotion that would hand out bank rights the demoter lacks', async () => {
+    const h = await seated();
+    const next = ladder();
+    next[2].perms = [];
+    next[3].perms = ['bankWithdrawGold']; // the LOWER rank holds the treasury
+    await h.svc.guildSetRanks(h.actor(1), next);
+    await h.svc.guildPromote(h.actor(1), 'Vet');
+    await h.svc.guildPromote(h.actor(1), 'Vet'); // Vet -> r1
+    h.tx.clear();
+    h.tx.membershipStamps = [];
+    await h.svc.guildDemote(h.actor(2), 'Vet');
+    expect(h.tx.errorsFor(2)).toEqual([
+      'You cannot move a member to a rank with guild bank rights you do not have.',
+    ]);
+    expect((await h.db.guildMembership(3))?.rank).toBe('r1');
+    expect(h.tx.membershipStamps).toEqual([]);
   });
 
   it('the default ladder keeps the pre-ladder rank-change refusals word for word', async () => {

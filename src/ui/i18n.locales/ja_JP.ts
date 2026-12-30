@@ -3476,7 +3476,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': 'プレイヤーをギルドに招待し、申請に応答できます。',
   'hudChrome.guildRanks.permHint.remove': '自分より低いランクのメンバーを除名できます。',
   'hudChrome.guildRanks.permHint.promote':
-    '自分より低いランクのメンバーを昇格または降格できます。ただし自分の一つ下のランクまでです。',
+    '自分より低いランクのメンバーを昇格または降格できます。ただし自分の一つ下のランクまでです。自分が持っていないギルド銀行の権限を与える変更はできません。',
   'hudChrome.guildRanks.permHint.officerChat': '役員チャットを読み、発言できます。',
   'hudChrome.guildRanks.permHint.motd': 'ギルド掲示板を編集できます。',
   'hudChrome.guildRanks.permHint.events': 'ギルドカレンダーの予定を追加、削除できます。',

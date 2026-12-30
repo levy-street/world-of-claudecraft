@@ -65,6 +65,11 @@ message instead.
 Every power over another member reaches **strictly lower** ranks only, which is
 what keeps an officer from removing another officer, exactly as before.
 
+Nobody hands out a guild bank right their own rank lacks. A promotion is refused
+when the new rank holds such a right. A demotion is refused only when it would add
+one, since a lower rank can hold more bank rights; taking rights away is never
+blocked. The Guild Master holds every right, so neither rule reaches them.
+
 A guild that never edits its ranks stores no ladder (the `guilds.ranks` column is
 NULL) and resolves to the default ladder above, whose rules are byte-for-byte the
 pre-ladder ones. Existing `guild_members.rank` values (`leader`, `officer`,

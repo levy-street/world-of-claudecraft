@@ -729,8 +729,6 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': 'Undang pemain ke guild dan jawab janji mereka.',
   'hudChrome.guildRanks.permHint.motd': 'Edit papan pengumuman guild.',
   'hudChrome.guildRanks.permHint.officerChat': 'Baca dan berbicara di obrolan perwira.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Promosikan dan turunkan anggota yang memiliki pangkat lebih rendah, hingga satu pangkat di bawah pangkat mereka.',
   'hudChrome.guildRanks.permHint.remove': 'Hapus anggota yang memiliki pangkat lebih rendah.',
   'hudChrome.guildRanks.permLabel': '{perm} untuk {rank}',
   'hudChrome.guildRanks.promoteTo': 'Promosikan {name} ke {rank}',

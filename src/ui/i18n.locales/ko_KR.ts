@@ -3451,7 +3451,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': '플레이어를 길드에 초대하고 가입 신청에 응답합니다.',
   'hudChrome.guildRanks.permHint.remove': '자신보다 낮은 등급의 구성원을 제거합니다.',
   'hudChrome.guildRanks.permHint.promote':
-    '자신보다 낮은 등급의 구성원을 승급하거나 강등하되, 자신의 바로 아래 등급까지만 올릴 수 있습니다.',
+    '자신보다 낮은 등급의 구성원을 승급하거나 강등하되, 자신의 바로 아래 등급까지만 올릴 수 있습니다. 자신에게 없는 길드 은행 권한을 주는 변경은 할 수 없습니다.',
   'hudChrome.guildRanks.permHint.officerChat': '간부 대화를 읽고 말합니다.',
   'hudChrome.guildRanks.permHint.motd': '길드 게시판을 편집합니다.',
   'hudChrome.guildRanks.permHint.events': '길드 달력 일정을 추가하고 제거합니다.',

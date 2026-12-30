@@ -727,8 +727,6 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Zapraszaj graczy do gildii i odpowiadaj na ich przysięgi.',
   'hudChrome.guildRanks.permHint.motd': 'Edytuj tablicę ogłoszeń gildii.',
   'hudChrome.guildRanks.permHint.officerChat': 'Czytaj i mów w czacie oficerów.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Awansuj i degraduj członków posiadających niższą rangę, do jednej rangi poniżej ich.',
   'hudChrome.guildRanks.permHint.remove': 'Usuwaj członków posiadających niższą rangę.',
   'hudChrome.guildRanks.permLabel': '{perm} dla {rank}',
   'hudChrome.guildRanks.promoteTo': 'Awansuj {name} do {rank}',

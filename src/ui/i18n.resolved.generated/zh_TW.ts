@@ -2194,7 +2194,7 @@ export const zh_TW: EnTranslations = {
       "permHint": {
         "invite": "邀請玩家加入公會並處理他們的申請。",
         "remove": "移除低於自己階級的成員。",
-        "promote": "晉升和降級低於自己階級的成員，最高只能升到比自己低一級。",
+        "promote": "晉升和降級低於自己階級的成員，最高只能升到比自己低一級。不能透過調整給予自己沒有的公會銀行權限。",
         "bankDepositGold": "向公會金庫存入錢幣。",
         "bankWithdrawGold": "從公會金庫取出錢幣，並用於購買銀行格子和背包插槽。",
         "bankDepositItems": "向公會銀行存入物品，材料除外。",

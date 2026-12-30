@@ -736,8 +736,6 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Zvát hráče do cechu a odpovídat na jejich žádosti o přijetí.',
   'hudChrome.guildRanks.permHint.motd': 'Upravovat cechovní nástěnku.',
   'hudChrome.guildRanks.permHint.officerChat': 'Číst a psát v důstojnickém chatu.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Povyšovat a snižovat členy s nižší hodností, až po jednu hodnost pod svou vlastní.',
   'hudChrome.guildRanks.permHint.remove': 'Vylučovat členy s nižší hodností.',
   'hudChrome.guildRanks.permLabel': '{perm} pro {rank}',
   'hudChrome.guildRanks.promoteTo': 'Povýšit {name} na {rank}',

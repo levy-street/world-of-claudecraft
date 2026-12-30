@@ -2194,7 +2194,7 @@ export const da_DK: EnTranslations = {
       "permHint": {
         "invite": "Inviter spillere til lauget og svar på deres pantsætninger.",
         "remove": "Fjern medlemmer der holder en lavere rang.",
-        "promote": "Forfrem og nedgrader medlemmer der holder en lavere rang, op til en rang under deres egen.",
+        "promote": "Promote and demote members who hold a lower rank, up to one rank below their own. A move cannot give guild bank rights the mover lacks.",
         "bankDepositGold": "Put money into the guild treasury.",
         "bankWithdrawGold": "Take money out of the guild treasury, and spend it on bank slots and bag sockets.",
         "bankDepositItems": "Put items into the guild bank, except materials.",

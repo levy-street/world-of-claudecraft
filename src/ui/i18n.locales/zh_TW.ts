@@ -4981,7 +4981,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': '邀請玩家加入公會並處理他們的申請。',
   'hudChrome.guildRanks.permHint.remove': '移除低於自己階級的成員。',
   'hudChrome.guildRanks.permHint.promote':
-    '晉升和降級低於自己階級的成員，最高只能升到比自己低一級。',
+    '晉升和降級低於自己階級的成員，最高只能升到比自己低一級。不能透過調整給予自己沒有的公會銀行權限。',
   'hudChrome.guildRanks.permHint.officerChat': '閱讀並使用幹部聊天。',
   'hudChrome.guildRanks.permHint.motd': '編輯公會公告欄。',
   'hudChrome.guildRanks.permHint.events': '新增和移除公會行事曆事件。',

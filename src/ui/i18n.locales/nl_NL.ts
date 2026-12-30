@@ -745,8 +745,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Nodig spelers uit voor de gilde en beantwoord hun beloften.',
   'hudChrome.guildRanks.permHint.motd': 'Bewerk het gilde-mededelingenbord.',
   'hudChrome.guildRanks.permHint.officerChat': 'Lees en spreek in de officierenchat.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Promoveer en degrade leden die een lagere rang hebben, zolang je toestemming voor dit recht hebt.',
   'hudChrome.guildRanks.permHint.remove': 'Verwijder leden die een lagere rang hebben.',
   'hudChrome.guildRanks.permLabel': '{perm} voor {rank}',
   'hudChrome.guildRanks.promoteTo': 'Promoveer {name} naar {rank}',

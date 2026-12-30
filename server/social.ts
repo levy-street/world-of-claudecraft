@@ -25,6 +25,7 @@ import {
   guildRankCanRemove,
   guildRankDemoteTo,
   guildRankIndex,
+  guildRankMoveBeyondBankRights,
   guildRankOutranks,
   guildRankPromoteTo,
   guildStepDownRankId,
@@ -2150,8 +2151,9 @@ export class SocialService {
   // /gpromote and /gdemote: move a member ONE rank up or down the guild's
   // ladder. Gated on the 'promote' permission (the Guild Master's alone on
   // the default ladder), and only ever between ranks strictly below the
-  // actor's own: nobody lifts a member to their own rank or above, and the
-  // Guild Master title itself only moves by transfer.
+  // actor's own: nobody lifts a member to their own rank or above, nobody hands
+  // out guild bank rights their own rank lacks, and the Guild Master title
+  // itself only moves by transfer.
   async guildPromote(actor: SocialActor, name: string): Promise<void> {
     await this.guildStepRank(actor, name, 'promote');
   }
@@ -2217,6 +2219,13 @@ export class SocialService {
     const targetRank = effectiveGuildRankId(ladder, targetMembership.rank);
     if (!guildRankOutranks(ladder, membership.rank, targetRank)) {
       this.err(actor.characterId, 'You can only do that to members below your own rank.');
+      return null;
+    }
+    if (guildRankMoveBeyondBankRights(ladder, membership.rank, targetRank, direction)) {
+      this.err(
+        actor.characterId,
+        'You cannot move a member to a rank with guild bank rights you do not have.',
+      );
       return null;
     }
     const rank =
