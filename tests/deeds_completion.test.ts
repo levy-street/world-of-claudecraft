@@ -156,6 +156,10 @@ describe('the real catalog', () => {
       'col_set_wyrmshadow',
       'col_seven_regalia',
       'col_true_colors',
+      // Four rare gems are required by both socket deeds and their meta.
+      'dgn_flawless_resonance',
+      'dgn_master_of_the_rift',
+      'dgn_transcendence',
       'hid_bountiful_coffer',
       'hid_forgebreaker',
       'hid_roll_hundred',

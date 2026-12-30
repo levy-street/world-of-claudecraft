@@ -454,7 +454,7 @@ describe('Reliquary Conqueror catalog structure', () => {
     // page completion for finished players, per docs/design/reliquary.md.
     // The three excludeFromCompletion pages add
     // slots and 0 to BOTH pairs: the Vault of Ages contributes four retired
-    // slots and horizons_riftbound the three class-personal Riftbound bands,
+    // slots and horizons_riftbound the three retired Riftbound bands,
     // plus the personal Forgebreaker quest craft. The flag keeps each page out of owned AND total (the dedicated
     // vault and riftbound pins in this file and tests/reliquary_state.test.ts
     // hold both sides), so none of these pages moves these two literals.
@@ -493,7 +493,8 @@ describe('Reliquary Conqueror catalog structure', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 558.
     // Two referral reward mounts and nightwing_chimera join Horizons. Wobbles the
     // Slime (a developer mount, pending its route) takes one more slot: 567.
-    expect(full).toEqual({ owned: 581, total: 581 });
+    // 586 with the locked-out helper title chain's five title slots.
+    expect(full).toEqual({ owned: 587, total: 587 });
     // The Warfare Season 2 Vanguard Gallery (135 set pieces and four weapons)
     // is class-personal and sits outside completion, so it moves neither pair.
     const character = catalogCharacterCompletion({
@@ -530,7 +531,8 @@ describe('Reliquary Conqueror catalog structure', () => {
     // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 529;
     // 532 with the two referral reward mounts and nightwing_chimera; 537 with
     // Wobbles the Slime's character-scoped mount slot.
-    expect(character).toEqual({ owned: 551, total: 551 });
+    // 556 with the locked-out helper title chain's five title slots.
+    expect(character).toEqual({ owned: 557, total: 557 });
     // The Warfare Season 2 page is class-personal, outside completion.
   });
 
@@ -596,7 +598,8 @@ describe('Reliquary Conqueror catalog structure', () => {
       // +32 at the 2026-09-28 merge into feature/buried-hoards: the Buried Hoards page: 682.
       // +13 the Mirefen world boss page (seven relics, his staff and five trinkets): 695.
       // + the five-dungeon rework (PR 4352) on the v0.45.0 integration: 745.
-    ).toBe(777); // plus two referral reward mounts, nightwing_chimera and wobbles_slime
+      // +5 the locked-out helper title chain's title slots, +1 Master of the Rift: 783.
+    ).toBe(783); // plus two referral reward mounts, nightwing_chimera and wobbles_slime
     // Distinct mark ids: the 10 shipped before Phase 21, the 19 rare-slain
     // proofs of conquerors_rares_of_the_realm, the two craft masterwork
     // marks (masterwork:jewelcrafting, masterwork:inscription), and the
@@ -1334,8 +1337,8 @@ describe('Reliquary Rift page pins against live rift content', () => {
     // clear-time epics, S legendaries), so the page can never trail
     // rift/items.ts: a new array member reds here (and the hint table in
     // content/reliquary.ts reds tsc) until the curator authors it. The
-    // first-clear bands are deliberately ABSENT: they are class-personal and
-    // live on horizons_riftbound (the derivation pin below).
+    // legacy Riftbound bands are deliberately ABSENT: the first-clear drop is
+    // retired and they live on horizons_riftbound (the derivation pin below).
     expect(itemRelicIds(page)).toEqual([
       ...RIFT_RARE_ITEM_IDS,
       ...RIFT_EPIC_ITEM_IDS,
@@ -1393,14 +1396,14 @@ describe('Reliquary Rift page pins against live rift content', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('the first-clear mint site covers exactly the Riftbound band array', () => {
-    // The horizons_riftbound page composition and the activity pin both read
-    // RIFT_GEAR_ITEM_IDS, so between themselves they are a self-comparison: a
-    // fourth id appended to the array would page a slot the mint site never
-    // awards while both stayed green. This arm binds the array to the
-    // independent shellForClass literals in src/sim/rift/progression.ts:
-    // minting over EVERY playable class must produce the array as a set, in
-    // both directions.
+  it('the legacy Riftbound shell factory covers exactly the band array', () => {
+    // The retired horizons_riftbound page spreads RIFT_GEAR_ITEM_IDS, so the
+    // page pin alone is a self-comparison: a fourth id appended to the array
+    // would page a slot no legacy shell ever carried while both stayed green.
+    // This arm binds the array to the independent shellForClass literals in
+    // src/sim/rift/progression.ts (the save-compat factory the legacy bands
+    // still load through): building over EVERY playable class must produce
+    // the array as a set, in both directions.
     const minted = new Set(
       (Object.keys(CLASSES) as PlayerClass[]).map(
         (cls) => createRiftGearInstance('rift-mint-pin', 'C', cls, 1).itemId,
@@ -1410,38 +1413,39 @@ describe('Reliquary Rift page pins against live rift content', () => {
   });
 });
 
-describe('Reliquary Riftbound page (class-personal, outside completion)', () => {
+describe('Reliquary Riftbound page (retired, outside completion)', () => {
   const riftbound = RELIQUARY_PAGES_BY_ID.horizons_riftbound;
 
   it('derives its slots from the live Riftbound band array, in array order', () => {
     // EQUALITY in ORDER against the live array, both directions at once: the
     // page spreads RIFT_GEAR_ITEM_IDS, so a fourth band reds here until it is
     // paged, and a band removed from the content reds here until the page
-    // drops it. The array is bound to the independent shellForClass mint
-    // literals by the mint-site arm in the Rift describe above, so this pin
-    // plus that arm reach the write site.
+    // drops it. The array is bound to the independent shellForClass literals
+    // by the shell-factory arm in the Rift describe above.
     expect(riftbound).toBeDefined();
     expect(itemRelicIds(riftbound)).toEqual([...RIFT_GEAR_ITEM_IDS]);
     expect([...RIFT_GEAR_ITEM_IDS]).toEqual(itemRelicIds(riftbound));
     expect(riftbound.relics.length).toBe(3);
   });
 
-  it('is a horizons page flagged personal, with every slot hinted at the first clear', () => {
+  it('is a horizons page, retired-flagged, with no clear meter and no source hints', () => {
     // NOT conquerors: the shelf-shape pin forbids an unearnable conquerors
-    // slot (the capstone gate walks that shelf), and no character can ever
-    // hold more than one band. Unlike the retired vault this page IS hinted:
-    // the bands have a real live door, they are simply not all reachable by
-    // one character.
+    // slot (the capstone gate walks that shelf). The Riftforged Band rework
+    // (docs/design/riftforged-band.md) retired the first-clear band drop, so
+    // the page takes the Vault of Ages shape: retired and sourceless, because
+    // a hint would name a door that no longer awards anything.
     expect(riftbound.shelf).toBe('horizons');
-    expect(riftbound.excludeFromCompletion).toBe('personal');
+    expect(riftbound.excludeFromCompletion).toBe('retired');
     expect(riftbound.clearSource).toEqual({ kind: 'none' });
     expect(riftbound.secondaryClearSource).toBeUndefined();
     expect(riftbound.sourceDefault).toBeUndefined();
     for (const relic of riftbound.relics) {
-      expect(reliquaryRelicSource(riftbound, relic)).toEqual([
-        { sourceKind: 'activity', sourceId: 'rift_first_clear' },
-      ]);
+      expect(relic.source, `${riftbound.id} relic carries a source hint`).toBeUndefined();
+      expect(reliquaryRelicSource(riftbound, relic)).toEqual([]);
     }
+    // The retired activity left with the page's hints: no activity id can
+    // name the first-clear race any more.
+    expect(RELIQUARY_ACTIVITY_SOURCE_IDS as readonly string[]).not.toContain('rift_first_clear');
   });
 
   it('moves NEITHER side of either completion pair (both-sides exclusion, measured)', () => {
@@ -1463,8 +1467,8 @@ describe('Reliquary Riftbound page (class-personal, outside completion)', () => 
     expect(catalogCharacterCompletion(surfaces)).toEqual(
       catalogCharacterCompletion(surfaces, noBands),
     );
-    // And owning ONLY a band (the realistic case: one per character) scores
-    // zero in both pairs.
+    // And owning ONLY a band (the realistic case: a veteran holds at most one)
+    // scores zero in both pairs.
     const oneBand = new Set([RIFT_GEAR_ITEM_IDS[0]]);
     expect(catalogRelicCompletion({ itemsDiscovered: oneBand }).owned).toBe(0);
     expect(catalogCharacterCompletion({ itemsDiscovered: oneBand }).owned).toBe(0);
@@ -1479,7 +1483,7 @@ describe('Reliquary outside-completion pages (the flagged set)', () => {
     // Catalog-wide companion to the per-page pins: the flag is the one lever
     // that removes a page from every completion pair, so its whole membership
     // is pinned in one place. Forgebreaker's approved one-time, class-restricted
-    // shaping adds the third personal page without widening completion.
+    // shaping adds a personal page without widening completion.
     expect(
       RELIQUARY_PAGES.filter((p) => p.excludeFromCompletion !== undefined).map((p) => [
         p.id,
@@ -1487,7 +1491,7 @@ describe('Reliquary outside-completion pages (the flagged set)', () => {
       ]),
     ).toEqual([
       ['horizons_vault_of_ages', 'retired'],
-      ['horizons_riftbound', 'personal'],
+      ['horizons_riftbound', 'retired'],
       ['professions_forgebreaker', 'personal'],
       // Class-locked Warfare Season 2 stock: no single character can fill it.
       ['conquerors_vanguard_gallery', 'personal'],
@@ -1497,6 +1501,23 @@ describe('Reliquary outside-completion pages (the flagged set)', () => {
     // undefined last by spec, so the unflagged majority is asserted too.
     const reasons = new Set(RELIQUARY_PAGES.map((p) => p.excludeFromCompletion));
     expect([...reasons].sort()).toEqual(['personal', 'retired', undefined]);
+  });
+
+  it('every retired page is sourceless (no page default, no per-relic hints)', () => {
+    // Catalog-wide form of the per-page vault and riftbound pins: a retired
+    // relic has no door left to name, so any hint on a retired page would turn
+    // the Reliquary into an acquisition-route surface for content that can no
+    // longer be won. Derived from the flag, so a future retirement is held to
+    // the same rule the moment it is flagged.
+    const retired = RELIQUARY_PAGES.filter((p) => p.excludeFromCompletion === 'retired');
+    expect(retired.map((p) => p.id)).toEqual(['horizons_vault_of_ages', 'horizons_riftbound']);
+    for (const page of retired) {
+      expect(page.sourceDefault, `${page.id} sourceDefault`).toBeUndefined();
+      for (const relic of page.relics) {
+        expect(relic.source, `${page.id} relic carries a source hint`).toBeUndefined();
+        expect(reliquaryRelicSource(page, relic)).toEqual([]);
+      }
+    }
   });
 });
 
@@ -2703,7 +2724,7 @@ describe('Reliquary Horizons shelf (Phase 8)', () => {
       ]),
     ).toEqual([
       ['horizons_vault_of_ages', 'retired'],
-      ['horizons_riftbound', 'personal'],
+      ['horizons_riftbound', 'retired'],
     ]);
   });
 
@@ -2985,13 +3006,6 @@ const DELVE_AWARDABLE_IDS = new Map<string, Set<string>>(
 const ACTIVITY_AWARDS: Readonly<Record<string, readonly string[]>> = {
   corpse_harvest: ['gather_event:perfect_specimen', ...Object.values(HARVEST_COMPONENT_SPECIMENS)],
   masterwork_craft: ['masterwork:first'],
-  // Derived from the live array: addRiftProgressionLoot mints one
-  // class-matched band per winner of a ranked rift's first-clear race, and
-  // horizons_riftbound is the page that catalogs them. The claim that
-  // createRiftGearInstance covers exactly this array is NOT free here (the
-  // mint literals live in shellForClass); the mint-site arm in the Rift page
-  // describe pins it over every class.
-  rift_first_clear: RIFT_GEAR_ITEM_IDS,
   // Derived from the live piece list: treasure_vault.ts payOne rolls one piece
   // (at the tier the map buys, each tier discovering its piece through
   // ItemDef.relicOf) when an entrant opens a hoard's reward chest.
@@ -3391,15 +3405,13 @@ const EXPECTED_DISTINCT_SOURCES: Record<string, number> = {
   // Crucible raid's flawless title + the three faction standing Champion
   // titles + the Clue Scroll Treasure Hunter title + the Drowned Temple lore
   // guide's Witness of the Choir.
-  horizons_titles: 64, // +3 Lantern Hall's quartermaster titles
+  horizons_titles: 70, // +3 Lantern Hall's quartermaster titles, +5 the locked-out helper chain, +1 Master of the Rift
   // 29 = 27 distinct rift mobs across the ten rare multi-hints (eight theme
   // bosses + both citadel bosses + 17 trash carriers), plus the B and S rank
   // doors. The rift_first_clear activity left with the bands.
   conquerors_the_rift: 30,
   // The one reward-chest activity door, on all 32 pieces.
   conquerors_buried_hoards: 1,
-  // The one first-clear activity door, on all three bands (Phase 21).
-  horizons_riftbound: 1,
   // 24 = the 19 rares plus the 5 zones they camp across (vale, marsh, peaks,
   // hollow, drakelands).
   conquerors_rares_of_the_realm: 24,
@@ -3419,6 +3431,9 @@ const EXPECTED_DISTINCT_SOURCES: Record<string, number> = {
   // The retired vault is deliberately sourceless (excludeFromCompletion:
   // retired relics have no door to name), so it resolves to zero sources.
   horizons_vault_of_ages: 0,
+  // The Riftbound bands retired with the first-clear drop (Riftforged Band
+  // rework): sourceless for the same reason as the vault.
+  horizons_riftbound: 0,
 };
 
 /** Pages whose relics provably come from more than one source, so a page-level
@@ -3458,8 +3473,8 @@ const KNOWN_MULTI_SOURCE_PAGES = [
   'horizons_weapon_skins',
   // The Rift page spans every themed environment's mobs plus two rank doors:
   // the widest conquerors page there is. (Its first-clear activity door left
-  // with the bands; horizons_riftbound is single-source and pinned at 1 in
-  // EXPECTED_DISTINCT_SOURCES instead.)
+  // with the bands, which now sit on the retired, sourceless
+  // horizons_riftbound page.)
   'conquerors_the_rift',
   // The realm-rare pair (Phase 21): each spans the named rares of five (marks)
   // or four (spoils) zones, which is the point of a realm-wide page.
@@ -4033,7 +4048,6 @@ describe('Reliquary source hints resolve against live content', () => {
     expect([...RELIQUARY_ACTIVITY_SOURCE_IDS]).toEqual([
       'corpse_harvest',
       'masterwork_craft',
-      'rift_first_clear',
       'buried_hoard',
       'referral_cards',
       'lantern_hall_quartermaster',
@@ -4110,9 +4124,7 @@ describe('Reliquary source hints resolve against live content', () => {
     // itself: src/sim/interaction.ts awards gather_event:perfect_specimen plus
     // the HARVEST_COMPONENT_SPECIMENS jackpots on a corpse harvest,
     // src/sim/professions/crafting.ts writes masterwork:first on the first
-    // lifetime masterwork proc, and src/sim/rift/progression.ts
-    // addRiftProgressionLoot mints the Riftbound bands for a ranked rift's
-    // first-clear winners. Both directions are pinned, so an activity that
+    // lifetime masterwork proc. Both directions are pinned, so an activity that
     // stopped awarding a slot (or a slot that quietly joined one) reds.
     const bySlotKind = new Map<string, string[]>();
     let checked = 0;
@@ -4141,14 +4153,6 @@ describe('Reliquary source hints resolve against live content', () => {
     expect(bySlotKind.get('corpse_harvest:mark')).toEqual(['gather_event:perfect_specimen']);
     expect(bySlotKind.get('masterwork_craft:mark')).toEqual(['masterwork:first']);
     expect(bySlotKind.get('referral_cards:mount')).toEqual(['wobbles_slime', 'referral_raptor']);
-    // The rift first-clear ITEM slots are EXACTLY the live Riftbound band
-    // array, the same bidirectional regime as the corpse-harvest specimens
-    // above. The array itself is bound to the independent mint literals by
-    // the mint-site arm in the Rift page describe, so this line plus that arm
-    // reach the write site; alone, both sides here read the same array.
-    expect([...(bySlotKind.get('rift_first_clear:item') ?? [])].sort()).toEqual(
-      [...RIFT_GEAR_ITEM_IDS].sort(),
-    );
     // The Buried Hoard ITEM slots are EXACTLY the hoard pieces plus the five
     // specimens its reward chest pays, spelled literally so a hint that leaks
     // onto any other relic fails here.
@@ -4162,7 +4166,8 @@ describe('Reliquary source hints resolve against live content', () => {
         'prime_cut',
       ].sort(),
     );
-    // Vacuity floor: five specimens, the two marks, and the three bands.
+    // Vacuity floor: five specimens, the two marks, and the referral and
+    // Lantern Hall slots.
     expect(checked).toBeGreaterThanOrEqual(10);
   });
 
@@ -4270,9 +4275,11 @@ describe('Reliquary source hint coverage', () => {
     // that no longer awards anything), so the vault stays deliberately
     // sourceless and never joins SOURCE_PENDING_RULING. The retired-guard test
     // holds the exemption honest from the other side (the vault page must
-    // author zero hints). The exemption is scoped to that ONE reason: a
-    // 'personal' page sits outside completion but its relics have a real live
-    // door (the first-clear mint), so it stays inside this obligation.
+    // author zero hints), and the retired-page arm in this file holds every
+    // retired page (the vault and the Riftbound bands) to zero hints. The
+    // exemption is scoped to that ONE reason: a 'personal' page sits outside
+    // completion but its relics have a real live door, so it stays inside this
+    // obligation.
     const unhinted: string[] = [];
     for (const { page, relic, slotId } of RELIC_SLOTS) {
       if (page.excludeFromCompletion === 'retired') continue;
@@ -4310,8 +4317,9 @@ describe('Reliquary source hint coverage', () => {
     // three daggers the v0.36.0 release merge added, keeping the original slack.
     const hinted = RELIC_SLOTS.length - retiredSlots - actuallyUnhinted.size;
     expect(hinted).toBeGreaterThanOrEqual(368);
-    // The retired arm stays snug too: exactly the vault's four slots today.
-    expect(retiredSlots).toBe(4);
+    // The retired arm stays snug too: exactly the vault's four slots plus the
+    // three retired Riftbound bands today.
+    expect(retiredSlots).toBe(7);
   });
 
   it('no relic authors an EMPTY hint list (a sourceless slot stays keyless)', () => {
@@ -4851,9 +4859,10 @@ describe('Reliquary source hint coverage', () => {
     expect(groundObjectIds.filter((id) => watchedAwardIds.has(id))).toEqual([]);
     // The Rift's own item family. Phase 21 EXECUTED the inclusion decision:
     // the whole chase ladder (rares, clear-time epics, the two legendaries on
-    // conquerors_the_rift, the first-clear bands on horizons_riftbound) is
-    // catalogued, so the watched set inside RIFT_ITEMS is EXACTLY those four
-    // arrays, and the currency
+    // conquerors_the_rift) is catalogued and hinted, so the watched set inside
+    // RIFT_ITEMS is EXACTLY those three arrays. The legacy Riftbound bands sit
+    // on the retired, sourceless horizons_riftbound page, so they carry no
+    // hint and are not watched; the currency
     // ids (essence + the three gems) stay outside the catalog. Equality in
     // both directions: a new RIFT_ITEMS id cannot quietly join a page, nor
     // sit unwatched, without a decision landing here.
@@ -4869,12 +4878,7 @@ describe('Reliquary source hint coverage', () => {
     );
     for (const id of RIFT_TRINKETS) expect(watchedAwardIds.has(id), id).toBe(true);
     expect(cataloguedRift).toEqual(
-      [
-        ...RIFT_RARE_ITEM_IDS,
-        ...RIFT_GEAR_ITEM_IDS,
-        ...RIFT_EPIC_ITEM_IDS,
-        ...RIFT_LEGENDARY_ITEM_IDS,
-      ]
+      [...RIFT_RARE_ITEM_IDS, ...RIFT_EPIC_ITEM_IDS, ...RIFT_LEGENDARY_ITEM_IDS]
         .filter((id) => !RIFT_TRINKETS.includes(id))
         .sort(),
     );

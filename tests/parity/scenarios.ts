@@ -23,6 +23,7 @@
 
 import { supportHeightAt } from '../../src/sim/colliders';
 import { CORPSE_DURATION } from '../../src/sim/combat/damage';
+import { RIFT_ESSENCE_ITEM_ID } from '../../src/sim/content/rift/items';
 import {
   arenaOrigin,
   DELVES,
@@ -82,7 +83,9 @@ import {
   PERFECTING_SKILL_REQ,
 } from '../../src/sim/professions/perfecting';
 import { stationsOfType } from '../../src/sim/professions/stations';
+import { spawnNaturalRiftPortal } from '../../src/sim/rift/portals';
 import { riftRankForBaseLevel } from '../../src/sim/rift/ranks';
+import { riftRankedEssenceChances } from '../../src/sim/rift/rift_essence_drop';
 import { type ArenaMatch, type PlayerMeta, Sim } from '../../src/sim/sim';
 import { ARENA_MIN_LEVEL } from '../../src/sim/social/arena';
 import { addThreat } from '../../src/sim/threat';
@@ -3200,16 +3203,18 @@ function dungeonInstances(): Scenario {
   };
 }
 
-// Dungeon raid lockout (I1): a five-strong attuned raid is blocked from re-entering
-// the Nythraxis arena by an active raid lockout. Exercises enterDungeon's raid gating
-// (convertPartyToRaid + canEnterNythraxisRaid attunement) and the isRaidLocked block
-// emitting "You are locked to Nythraxis Raid Arena." (no rng drawn).
+// Dungeon raid lockout (I1): a five-strong attuned raid whose leader holds an
+// active Nythraxis lockout still enters the arena, as a loot-less helper
+// (loot/locked_helper_loot.ts): no lockout bars the door any more. Exercises
+// enterDungeon's raid gating (convertPartyToRaid + canEnterNythraxisRaid
+// attunement) and the locked leader minting the arena claim (claimInstance
+// spawns draw rng) with no "You are locked to ..." emit.
 function dungeonRaidLockout(): Scenario {
   return {
     name: 'dungeon_raid_lockout',
     coverage: [
-      'enterDungeon raid gating: convertPartyToRaid + canEnterNythraxisRaid attunement (~14640)',
-      'isRaidLocked active lockout blocks entry (~14706) + locked-to-arena emit',
+      'enterDungeon raid gating: convertPartyToRaid + canEnterNythraxisRaid attunement',
+      'a locked raider enters the arena as a helper: active lockout, no lockout emit, live claim minted',
     ],
     sampleEvery: 10,
     build: () => new Sim({ seed: 1017, playerClass: 'warrior', noPlayer: true }),
@@ -3227,8 +3232,9 @@ function dungeonRaidLockout(): Scenario {
       meta.questsDone.add('q_nythraxis_bound_guardian'); // attune past the royal-door seal
       meta.raidLockouts.set('nythraxis_boss_arena', 999999999); // active lockout (far future ms)
       rec.snapshot('locked');
-      sim.enterDungeon('nythraxis_boss_arena', leader); // blocked by isRaidLocked
-      rec.snapshot('lockout-blocked');
+      sim.enterDungeon('nythraxis_boss_arena', leader); // admitted as a helper despite the lock
+      rec.notes.leaderId = leader;
+      rec.snapshot('entered-as-helper');
       rec.tick(1);
     },
   };
@@ -8015,6 +8021,124 @@ function mobCastSightRoute(): Scenario {
   };
 }
 
+// Riftforged Band first-clear race: a NATURAL ranked portal run driven
+// through the real race claim, so awardRiftFirstClearRewards
+// (rift/riftforged_rewards.ts) runs from completeRiftClear's claimed-race arm.
+// The rift_clear_rewards ladder above cannot reach it: dev entry never backs a
+// RiftEvent, so its claim carries no event and the first-clear arm is skipped.
+// Every floor mob here dies through dealDamage (lethal), not a dead-flag stamp,
+// so handleDeath runs the REAL rollLoot, and inside a ranked run that is where
+// rift_essence_drop.ts re-prices the essence entries: each trash kill rolls its
+// one essence entry at RIFT_TRASH_ESSENCE_CHANCE[rank], and the theme boss's two
+// entries roll at the rank's flat RIFT_BOSS_ESSENCE (chance 1 or 0, one draw
+// each). The boss kill then lets the 1 Hz sweep claim the race and pay the
+// corpse ladder followed by the first-clear reward: per-winner gem rolls, the
+// one-draw transmute pattern partition, the vault-gear chance (plus its two
+// rollHoardBossDrop draws on a hit) and the quality roll on the new slots.
+// The portal comes from spawnNaturalRiftPortal, whose rank and rift seed roll
+// on the portal's OWN sub-stream (portalRng), so the shared stream sees only
+// the kills and the payout. The portal is pinned to The Galecrest at S rank
+// (every gem row reachable, and immune to rank-weight retunes), and seed 247
+// was HUNTED (seeds 1 to 247, after the rank-floor retune) for the first run
+// that lands every other arm at once: a gem hit on an S-only row (an _sss
+// gem), the pattern partition AND the vault-gear chance both hitting (so the
+// golden pins the pattern pick and the two rollHoardBossDrop draws, not only
+// misses), and at least one trash corpse dropping essence at the S chance.
+// The winner, the boss and every killed floor mob are sampled, so the
+// essence outcomes and the delivered rewards sit in the state digest beside
+// the draw digest.
+const RIFT_FIRST_CLEAR_RACE_SEED = 247;
+function riftFirstClearRace(seed = RIFT_FIRST_CLEAR_RACE_SEED): Scenario {
+  return {
+    name: 'rift_first_clear_race',
+    coverage: [
+      'natural ranked portal entry (spawnNaturalRiftPortal + enterRift with the portal)',
+      'real rollLoot on every floor kill with rift_essence_drop rank-priced essence chances (trash and theme boss)',
+      'completeRiftClear race-claim arm: awardRiftFirstClearRewards after addRiftClearGearLoot',
+      'first-clear draws: per-winner gem ladder, transmute pattern next(), vault-gear chance + rollHoardBossDrop, enemy quality roll',
+      'first-clear delivery: rank essence straight into the winner bags',
+    ],
+    build: () => new Sim({ seed, playerClass: 'warrior', autoEquip: true }),
+    drive(rec: Recorder) {
+      const sim = rec.sim;
+      sim.setPlayerLevel(20);
+      const p = sim.player as AnyEntity;
+      beef(p);
+      p.gm = true; // survive floor hazards while the run is walked, auras still apply
+      // Zone and rank pinned, so retuning the natural rank weights or the
+      // eligible-zone list can never move this scenario off its S portal.
+      if (!spawnNaturalRiftPortal(sim.ctx, 0, { zoneId: 'galecrest', tier: 'S' })) {
+        throw new Error('rift_first_clear_race: no portal');
+      }
+      const portalInfo = requireValue(sim.naturalRiftPortals[0], 'natural rift portal');
+      const portal = requireEntity(sim, portalInfo.id, 'natural rift portal entity');
+      sim.enterRift(
+        requireValue(portal.riftSeed, 'portal rift seed'),
+        requireValue(portal.riftBaseLevel, 'portal base level'),
+        sim.playerId,
+        undefined,
+        portal,
+      );
+      const inst = requireValue(
+        sim.riftInstances.find((i) => i.partyKey !== null),
+        'rift_first_clear_race instance',
+      );
+      const event = requireValue(
+        sim.riftEvents.find((candidate) => candidate.eventId === inst.eventId),
+        'rift_first_clear_race event',
+      );
+      rec.notes.tier = event.tier;
+      rec.notes.eventId = event.eventId;
+      const killed: { id: number; templateId: string; chances: readonly number[] | null }[] = [];
+      // Kill every listed floor mob through the real death path. The ranked
+      // chances are read BEFORE the kill (the lookup keys on inst.mobIds), so
+      // the coverage test can prove rollLoot saw a re-priced entry.
+      const killFloor = (skipBoss: boolean): void => {
+        for (const id of [...inst.mobIds]) {
+          if (skipBoss && id === inst.bossId) continue;
+          const mob = sim.entities.get(id) as AnyEntity | undefined;
+          if (!mob || mob.dead) continue;
+          killed.push({
+            id,
+            templateId: mob.templateId,
+            chances: riftRankedEssenceChances(sim.ctx, mob),
+          });
+          rec.track(id);
+          lethal(sim, p, mob);
+        }
+      };
+      rec.snapshot('entered');
+      while (inst.floorIndex < inst.floorCount - 1) {
+        killFloor(true);
+        rec.snapshot(`floor-${inst.floorIndex}-killed`);
+        inst.litPylons = new Set(inst.pylonIds);
+        inst.puzzleSolved = true;
+        rec.tick(20); // guarantees exactly one 1 Hz sweep: openDescent runs
+        const desc = requireEntity(
+          sim,
+          requireValue(inst.descentId, 'rift descent id'),
+          'rift descent object',
+        );
+        teleport(sim, p, desc.pos.x, desc.pos.z);
+        rec.tick(1); // updateRiftTriggers walks the descent: next floor spawns
+        rec.snapshot(`descended-to-${inst.floorIndex}`);
+      }
+      const bossId = requireValue(inst.bossId, 'rift boss id');
+      rec.notes.bossId = bossId;
+      killFloor(false);
+      rec.snapshot('boss-killed');
+      const boss = requireEntity(sim, bossId, 'rift floor boss');
+      rec.notes.bossCorpseEssence = (boss.loot?.items ?? [])
+        .filter((item) => item.itemId === RIFT_ESSENCE_ITEM_ID)
+        .reduce((sum, item) => sum + item.count, 0);
+      rec.notes.bossCorpseItemsBeforeClear = (boss.loot?.items ?? []).length;
+      rec.notes.killed = killed;
+      rec.tick(25); // covers the stamp tick plus one full sweep window: the race claim pays
+      rec.snapshot('first-clear-paid');
+    },
+  };
+}
+
 export const SCENARIOS: Scenario[] = [
   soloWarrior(),
   soloMage(),
@@ -8125,4 +8249,7 @@ export const SCENARIOS: Scenario[] = [
   bopPartyTradeEligibility(),
   // Appended on the same tiling rule: it lands in the final shard.
   mobCastSightRoute(),
+  // The Riftforged Band first-clear race (natural portal, real kills, race
+  // claim). Appended on the same tiling rule: it lands in the final shard.
+  riftFirstClearRace(),
 ];

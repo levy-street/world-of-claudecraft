@@ -17,6 +17,7 @@ export const HEAVY_SELF_CMDS = new Set<string>([
   'rift_upgrade_item',
   'rift_enchant_item',
   'rift_socket_gem',
+  'rift_band_forge',
   'equip_bag',
   'unequip_bag',
   'use',

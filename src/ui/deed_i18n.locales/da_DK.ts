@@ -1375,4 +1375,50 @@ export const table: DeedLocaleTable = {
     desc: 'Gennemfør hele Græskarlygternes aften: besejr Gamle Halmgrin, find alle Hjemsøgte græskar, afslut alle Hesters ærinder, bank på alle døre, og forskræk en byboer i hver af de tre byer.',
     title: 'den græskarsvorne',
   },
+  dgn_helper_helper: {
+    name: 'Hjælper',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 10 gange, mens du allerede har den turs byttespærring.',
+    title: 'Hjælperen',
+  },
+  dgn_helper_assistant: {
+    name: 'Assistent',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 25 gange, mens du allerede har den turs byttespærring.',
+    title: 'Assistenten',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Edsholder',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 50 gange, mens du allerede har den turs byttespærring.',
+    title: 'Edsholderen',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Lysbærer',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 100 gange, mens du allerede har den turs byttespærring.',
+    title: 'Lysbæreren',
+  },
+  dgn_helper_selfless: {
+    name: 'Uselvisk',
+    desc: 'Hjælp en gruppe med at besejre den sidste boss i et fangehul eller raid 250 gange, mens du allerede har den turs byttespærring.',
+    title: 'den Uselviske',
+  },
+  dgn_riftforged: {
+    name: 'Riftsmedet',
+    desc: 'Smed dit første Riftsmedede Bånd.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Bundet til det Hinsidige',
+    desc: 'Opgrader dit Riftsmedede Bånd til det legendariske Transcendensens Ring.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Fejlfri Resonans',
+    desc: 'Fyld alle fire sokler i Transcendensens Ring med juveler af rang SS eller højere.',
+  },
+  dgn_transcendence: {
+    name: 'Transcendens',
+    desc: 'Fyld alle fire sokler i Transcendensens Ring med juveler af rang SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Riftens Mester',
+    desc: 'Opnå Riftsmedet, Bundet til det Hinsidige, Fejlfri Resonans og Transcendens.',
+    title: 'Riftens Mester',
+  },
 };

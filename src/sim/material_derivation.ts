@@ -34,6 +34,10 @@ export interface MaterialSourceTables {
   /** Keepsakes that stack with per-unit provenance like a material, though no
    *  recipe consumes them (the World PvP trophy skull, pvp/world_pvp_trophy.ts). */
   trophyMaterialItemIds: readonly string[];
+  /** Rift Forge currency (rift/rift_vault_materials.ts): Rift Essence and the
+   *  rift gems. Kind 'tool' by design, so these ids are the ONE source the
+   *  junk-kind filter does not apply to; each still needs a live catalog def. */
+  riftForgeMaterialItemIds: readonly string[];
   items: typeof ITEMS;
 }
 
@@ -114,5 +118,12 @@ export function deriveMaterialItemIds(tables: MaterialSourceTables): ReadonlySet
   // skull each unit is through the same per-unit source buckets a gathered
   // material uses, so it rides every custody path those buckets already ride.
   for (const id of tables.trophyMaterialItemIds) sources.add(id);
-  return readonlySetView([...sources].filter((id) => tables.items[id]?.kind === 'junk'));
+  const derived = [...sources].filter((id) => tables.items[id]?.kind === 'junk');
+  // Rift Forge currency stacks in the Materials Vault even though it is kind
+  // 'tool' (its icons, bag filter and kind label stay the tool ones), so it is
+  // admitted by name, past the kind filter, whenever the catalog defines it.
+  for (const id of tables.riftForgeMaterialItemIds) {
+    if (tables.items[id] !== undefined) derived.push(id);
+  }
+  return readonlySetView(derived);
 }

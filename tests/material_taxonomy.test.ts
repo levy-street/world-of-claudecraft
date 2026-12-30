@@ -38,6 +38,7 @@ import { NODE_MATERIAL_TABLE } from '../src/sim/professions/gathering';
 import { MATERIAL_GRADES } from '../src/sim/professions/material_grades';
 import { SALVAGE_MATERIAL_BY_QUALITY } from '../src/sim/professions/salvage';
 import { WORLD_PVP_TROPHY_MATERIAL_ITEM_IDS } from '../src/sim/pvp/world_pvp_trophy';
+import { RIFT_VAULT_MATERIAL_ITEM_IDS } from '../src/sim/rift/rift_vault_materials';
 
 // The ruled material set, exactly (staples in; grey trash and the allowlisted
 // oddments out; raw fishing catches IN as junk cooking reagents). A diff here is a
@@ -293,7 +294,9 @@ const VENDOR_STAPLES = [
 
 describe('MATERIAL_ITEM_IDS: the honest material set, exactly', () => {
   it('equals the ruled material set by exact-set equality', () => {
-    expect([...MATERIAL_ITEM_IDS].sort()).toEqual([...HONEST_MATERIALS]);
+    expect([...MATERIAL_ITEM_IDS].sort()).toEqual(
+      [...HONEST_MATERIALS, ...RIFT_VAULT_MATERIAL_ITEM_IDS].sort(),
+    );
   });
 
   it('contains every vendor staple by name (Q6: staples are IN)', () => {
@@ -302,11 +305,12 @@ describe('MATERIAL_ITEM_IDS: the honest material set, exactly', () => {
     }
   });
 
-  it('every member is a real, non-poor, junk-kind catalog item', () => {
+  it('every member is a real, non-poor catalog item: junk-kind, or the named rift currency', () => {
+    const rift = new Set(RIFT_VAULT_MATERIAL_ITEM_IDS);
     for (const id of MATERIAL_ITEM_IDS) {
       const def = ITEMS[id];
       expect(def, `${id} has no ITEMS def`).toBeTruthy();
-      expect(def?.kind, `${id} is kind ${def?.kind}`).toBe('junk');
+      expect(def?.kind, `${id} is kind ${def?.kind}`).toBe(rift.has(id) ? 'tool' : 'junk');
       expect(def?.quality, `${id} is quality poor`).not.toBe('poor');
     }
   });
@@ -341,8 +345,11 @@ describe('MATERIAL_ITEM_IDS: class exclusions, keyed on KIND against the live ca
     for (const kind of censused) {
       expect(kinds.has(kind), `catalog carries no kind-${kind} item`).toBe(true);
     }
+    // The one by-name exception: the Rift Forge currency (essence and gems)
+    // is kind 'tool' and stocks in the Materials Vault on purpose.
+    const rift = new Set(RIFT_VAULT_MATERIAL_ITEM_IDS);
     for (const def of Object.values(ITEMS)) {
-      if (def.kind === 'junk') continue;
+      if (def.kind === 'junk' || rift.has(def.id)) continue;
       expect(MATERIAL_ITEM_IDS.has(def.id), `${def.id} (kind ${def.kind})`).toBe(false);
     }
   });
@@ -573,6 +580,7 @@ describe('deriveMaterialItemIds: every source table is actually consulted (injec
     enchants: ENCHANTS,
     recipePendingMaterialItemIds: CRUCIBLE_RECIPE_PENDING_MATERIAL_ITEM_IDS,
     trophyMaterialItemIds: WORLD_PVP_TROPHY_MATERIAL_ITEM_IDS,
+    riftForgeMaterialItemIds: RIFT_VAULT_MATERIAL_ITEM_IDS,
     items: ITEMS,
   };
   // The probe def rides the real catalog so the junk-kind filter sees it.
@@ -644,9 +652,34 @@ describe('deriveMaterialItemIds: every source table is actually consulted (injec
       const derived = deriveMaterialItemIds({ ...BASE, ...override, items: itemsWithProbe });
       // Exact both ways with failure locality: the probe joined, nothing else
       // moved, and a red names the id instead of a bare boolean.
-      expect([...derived].sort()).toEqual([...HONEST_MATERIALS, PROBE].sort());
+      expect([...derived].sort()).toEqual(
+        [...HONEST_MATERIALS, ...RIFT_VAULT_MATERIAL_ITEM_IDS, PROBE].sort(),
+      );
     });
   }
+
+  it('the rift forge source admits a tool-kind id by name, past the kind filter', () => {
+    const toolProbe: typeof ITEMS = {
+      ...ITEMS,
+      [PROBE]: { ...ITEMS.simple_fishing_pole, id: PROBE, name: 'Taxonomy Probe' },
+    };
+    const derived = deriveMaterialItemIds({
+      ...BASE,
+      riftForgeMaterialItemIds: [...RIFT_VAULT_MATERIAL_ITEM_IDS, PROBE],
+      items: toolProbe,
+    });
+    expect([...derived].sort()).toEqual(
+      [...HONEST_MATERIALS, ...RIFT_VAULT_MATERIAL_ITEM_IDS, PROBE].sort(),
+    );
+  });
+
+  it('the rift forge source still drops an id the catalog does not define', () => {
+    const derived = deriveMaterialItemIds({
+      ...BASE,
+      riftForgeMaterialItemIds: [...RIFT_VAULT_MATERIAL_ITEM_IDS, PROBE],
+    });
+    expect(derived.has(PROBE)).toBe(false);
+  });
 
   it('the kind filter applies to every source: a non-junk probe derives OUT everywhere', () => {
     const toolProbe: typeof ITEMS = {

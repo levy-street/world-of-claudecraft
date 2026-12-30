@@ -22,8 +22,10 @@ import { emptyZoneProps } from '../types';
 export const AMBERFALL_ZONE: ZoneDef = {
   id: 'amberfall',
   name: 'The Amberfall',
-  // No natural Rift portals in the northern row (Amberfall, Frostveil,
-  // Drakelands): maintainer decision, pinned in tests/rift_portals.test.ts.
+  // The northern row (Amberfall, Frostveil, Drakelands) opens only A and S
+  // rifts; the rank floors (content/rift/rank_floors.ts) keep it at S, S, A.
+  riftPortalEligible: true,
+  riftTierWeights: { A: 0.35, S: 0.65 },
   zMin: 1820,
   zMax: 2380,
   xMin: -540,

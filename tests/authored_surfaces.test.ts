@@ -136,6 +136,8 @@ const AUTHORED_ATLAS_DEFS = [
   // swarmling bat and the skeleton minion, carrying their authored atlas with them.
   'form_trick_bat',
   'form_trick_skeleton',
+  // Ossenth's cursed skeleton (rift_kit_form_looks.ts): the same minion, player-sized in bone.
+  'form_rift_skeleton',
   // ...and the Gurglegreen Cauldron's goblin: the Coinsack Scurrier, resized the same way.
   'form_costume_goblin',
   // The one authored PLAYER body: the WOC warrior (woc_warrior.glb, its own
@@ -448,8 +450,9 @@ describe('authored surfaces', () => {
     // the two Varkhul drops, the eight starter models, the 23 field models, the 50
     // rare models (37 pack finishes and 13 repaints of them) and the 27 epic models
     // plus Balgath's three on the v0.45.0 integration (the Foreman's Barrowmaul, the
-    // Shardpike and the Craterglass Stave)
-    expect(AUTHORED_HELD_MODELS.size).toBe(113);
+    // Shardpike and the Craterglass Stave) and Voidsong
+    expect(isAuthoredHeldModelUrl(itemWeaponModelUrl('voidsong_dirk') ?? '')).toBe(true);
+    expect(AUTHORED_HELD_MODELS.size).toBe(114);
   });
 
   it('flags exactly the replaced creature and mount rigs, never a player body', () => {

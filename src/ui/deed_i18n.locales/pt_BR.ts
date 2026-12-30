@@ -1569,4 +1569,50 @@ export const table: DeedLocaleTable = {
     desc: 'Complete toda a Noite das Abóboras: derrote o Velho Thatchgrin, encontre todas as Abóboras assombradas, conclua todas as tarefas de Hester, bata a todas as portas e assuste um morador em cada uma das três cidades.',
     title: 'o Juramentado das Abóboras',
   },
+  dgn_helper_helper: {
+    name: 'Ajudante',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 10 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    title: 'Ajudante',
+  },
+  dgn_helper_assistant: {
+    name: 'Assistente',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 25 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    title: 'Assistente',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Guardião do Juramento',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 50 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    title: 'Guardião do Juramento',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Portador da Luz',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 100 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    title: 'Portador da Luz',
+  },
+  dgn_helper_selfless: {
+    name: 'Altruísta',
+    desc: 'Ajude um grupo a derrotar o chefe final de uma masmorra ou raide 250 vezes enquanto já possui o bloqueio de saque daquela incursão.',
+    title: 'Altruísta',
+  },
+  dgn_riftforged: {
+    name: 'Forjado na Fenda',
+    desc: 'Forje seu primeiro Anel Forjado na Fenda.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Ligado ao Além',
+    desc: 'Aprimore seu Anel Forjado na Fenda até o lendário Anel da Transcendência.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Ressonância Impecável',
+    desc: 'Preencha os quatro encaixes do Anel da Transcendência com gemas de nível SS ou superior.',
+  },
+  dgn_transcendence: {
+    name: 'Transcendência',
+    desc: 'Preencha os quatro encaixes do Anel da Transcendência com gemas de nível SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Mestre da Fenda',
+    desc: 'Conquiste Forjado na Fenda, Ligado ao Além, Ressonância Impecável e Transcendência.',
+    title: 'Mestre da Fenda',
+  },
 };

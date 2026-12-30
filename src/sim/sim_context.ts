@@ -24,6 +24,7 @@ import type { DeedRuntime } from './deeds';
 import type { DelayedEvent, GroundAoE } from './entity_roster';
 import type { GuildBankState } from './guild_bank';
 import type { InventoryGrantOptions } from './inventory_grant';
+import type { HelperLootScale } from './loot/locked_helper_loot';
 import type { PendingLootRoll } from './loot/loot_roll';
 import type { MarketListing } from './market';
 import { materialItemIds } from './material_ids';
@@ -527,8 +528,10 @@ export interface SimContextCallbacks {
   ): void;
   leaveRift(pid?: number): void;
   /** Tell the client a member is being moved off the rift floor at `from` by a
-   *  non-exit teleport (spirit release, /unstuck); spirit.ts cannot import rift/runs. */
-  emitRiftDeparture(pid: number, from: Vec3): void;
+   *  non-exit teleport (spirit release, /unstuck); with `to` (a landed move, the
+   *  resurrection teleport) also onto the floor at `to`. spirit.ts cannot import
+   *  rift/runs. */
+  emitRiftDeparture(pid: number, from: Vec3, to?: Vec3): void;
   /** Open an off-path hidden rift treasure chest (interact -> loot, no lockpick). */
   riftOpenTreasure(objectId: number, pid?: number): void;
   dungeonDifficulty(pid?: number): DungeonDifficulty;
@@ -644,6 +647,7 @@ export interface SimContextCallbacks {
     meta: PlayerMeta,
     eligible?: PlayerMeta[],
     contributors?: PlayerMeta[],
+    helperLoot?: { scale: HelperLootScale | null; helpers: readonly PlayerMeta[] } | null,
   ): void;
   // World-boss personal loot: an independent roll of the boss's loot table per
   // contributor (gated once-per-day per boss). Owned by world_boss.ts.

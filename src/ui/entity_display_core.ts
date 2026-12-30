@@ -27,6 +27,7 @@ import { mobileStationTitleFor } from './hud/professions/mobile_station_title';
 import { formatNumber, t } from './i18n';
 import { kitObjectDisplayName } from './kit_object_name';
 import { professionTrainerLabel } from './profession_trainer_label_core';
+import { riftBossAliasDisplayName } from './rift_boss_alias_name';
 import { localizeSimAuraName } from './sim_i18n';
 import { forgeObjectLabel } from './world_quest_forge_view';
 
@@ -49,7 +50,7 @@ export function mobDisplayName(mobId: string): string {
 /** Hover titles retain a buddy's nickname and identify its original companion type. */
 export function mobHoverIdentity(entity: Entity): { name: string; buddyType?: string } {
   const typeName = mobDisplayName(entity.templateId);
-  if (!isBuddyMob(entity)) return { name: typeName };
+  if (!isBuddyMob(entity)) return { name: riftBossAliasDisplayName(entity) ?? typeName };
   const name = entityDisplayName(entity);
   return { name, buddyType: name !== typeName ? typeName : undefined };
 }
@@ -136,7 +137,8 @@ export function delveDisplayName(delveId: string): string {
 // that copy HERE verbatim, still pinned by tests/entity_display_name.test.ts.
 //
 // The rules, unchanged from the hud.ts original plus the Phase 12 feast arm:
-//  - a WILD mob names by its template through the entity dictionary;
+//  - a WILD mob names by its template through the entity dictionary, except a
+//    ranked-rift boss wearing its rift-only alias (rift_boss_alias_name.ts);
 //  - an OWNED mob (a pet or a summon, except the necromancy undead, which
 //    keep their template identity) carries a sim-authored name, localized
 //    through the aura-name matcher with the raw name as the fallback;
@@ -201,9 +203,14 @@ export function entityDisplayName(entity: Entity): string {
       return entity.name === MOBS[entity.templateId]?.name
         ? tEntity({ kind: 'mob', id: entity.templateId, field: 'name' })
         : entity.name;
-    return entity.ownerId !== null && !isNecromancyUndead(entity)
-      ? (localizeSimAuraName(entity.name) ?? entity.name)
-      : tEntity({ kind: 'mob', id: entity.templateId, field: 'name' });
+    if (entity.ownerId !== null && !isNecromancyUndead(entity))
+      return localizeSimAuraName(entity.name) ?? entity.name;
+    // A ranked-rift boss wears its rift-only alias (rift_boss_alias_name.ts); the same
+    // template in a Buried Hoard vault keeps its template name below.
+    return (
+      riftBossAliasDisplayName(entity) ??
+      tEntity({ kind: 'mob', id: entity.templateId, field: 'name' })
+    );
   }
   if (entity.kind === 'npc') return tEntity({ kind: 'npc', id: entity.templateId, field: 'name' });
   if (entity.kind === 'object') {

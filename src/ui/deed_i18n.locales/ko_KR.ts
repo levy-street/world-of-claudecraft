@@ -49,6 +49,52 @@ export const table: DeedLocaleTable = {
     name: '균열 군주',
     desc: '균열이 생성될 수 있는 가장 어려운 등급인 S등급 균열을 정복하십시오.',
   },
+  dgn_helper_helper: {
+    name: '조력자',
+    desc: '해당 공략의 전리품 귀속이 이미 적용된 상태에서 파티가 던전이나 공격대의 마지막 우두머리를 처치하도록 10번 도우십시오.',
+    title: '조력자',
+  },
+  dgn_helper_assistant: {
+    name: '보좌관',
+    desc: '해당 공략의 전리품 귀속이 이미 적용된 상태에서 파티가 던전이나 공격대의 마지막 우두머리를 처치하도록 25번 도우십시오.',
+    title: '보좌관',
+  },
+  dgn_helper_oathkeeper: {
+    name: '맹세의 수호자',
+    desc: '해당 공략의 전리품 귀속이 이미 적용된 상태에서 파티가 던전이나 공격대의 마지막 우두머리를 처치하도록 50번 도우십시오.',
+    title: '맹세의 수호자',
+  },
+  dgn_helper_lightbearer: {
+    name: '빛의 인도자',
+    desc: '해당 공략의 전리품 귀속이 이미 적용된 상태에서 파티가 던전이나 공격대의 마지막 우두머리를 처치하도록 100번 도우십시오.',
+    title: '빛의 인도자',
+  },
+  dgn_helper_selfless: {
+    name: '헌신자',
+    desc: '해당 공략의 전리품 귀속이 이미 적용된 상태에서 파티가 던전이나 공격대의 마지막 우두머리를 처치하도록 250번 도우십시오.',
+    title: '헌신자',
+  },
+  dgn_riftforged: {
+    name: '균열 단조',
+    desc: '처음으로 균열 단조 반지를 제작하십시오.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: '저 너머와의 결속',
+    desc: '균열 단조 반지를 전설 등급인 초월의 반지로 강화하십시오.',
+  },
+  dgn_flawless_resonance: {
+    name: '완벽한 공명',
+    desc: '초월의 반지의 소켓 4개를 모두 SS등급 이상의 보석으로 채우십시오.',
+  },
+  dgn_transcendence: {
+    name: '초월',
+    desc: '초월의 반지의 소켓 4개를 모두 SSS등급 보석으로 채우십시오.',
+  },
+  dgn_master_of_the_rift: {
+    name: '균열의 지배자',
+    desc: '균열 단조, 저 너머와의 결속, 완벽한 공명, 초월 업적을 모두 달성하십시오.',
+    title: '균열의 지배자',
+  },
   col_reliquary_rank_2: {
     name: '전리품 수호자',
     desc: '성물고에서 큐레이터 등급 2를 달성하십시오 (고유 성물 10종 수록).',

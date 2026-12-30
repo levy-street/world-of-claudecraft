@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Cincin Rift',
-    desc: 'Cincin Rift pribadi, ditempa untuk setiap jawara dalam kelompok yang meraih penyelesaian pertama sebuah Rift berperingkat. Setiap karakter hanya bisa memiliki miliknya sendiri.',
+    desc: 'Cincin Rift dari perlombaan Rift pertama. Cincin ini tidak lagi ditempa; halaman ini menghormati para jawara yang menyimpannya.',
   },
   conquerors_ignivar: {
     name: 'Tungku Mata Air Terakhir',

@@ -43,8 +43,8 @@ describe('dispatchRiftCommand', () => {
         sim as never,
         { cmd: 'rift_socket_gem', item: 'band', gem: 'rift_gem_azure', slot: '2' },
         7,
-      )?.action,
-    ).toBe('socket');
+      ),
+    ).toMatchObject({ action: 'socket' });
     expect(calls).toEqual([
       ['upgrade', 'band', 7, 3],
       // A string slot is not an integer: undefined, never 0 or 2.
@@ -69,6 +69,80 @@ describe('dispatchRiftCommand', () => {
       dispatchRiftCommand(sim as never, { cmd: 'rift_socket_gem', item: 'band', gem: 1 }, 7),
     ).toBeNull();
     expect(dispatchRiftCommand(sim as never, { cmd: 'salvage_item', item: 'band' }, 7)).toBeNull();
+    expect(calls).toEqual([]);
+  });
+  it('parses every rift_band_forge op strictly and forwards the request with the pid', () => {
+    const calls: unknown[][] = [];
+    const sim = {
+      riftBandForge: (...args: unknown[]) => {
+        calls.push(args);
+        return { ok: true, op: (args[0] as { op: string }).op };
+      },
+    };
+    const send = (msg: Record<string, unknown>) =>
+      dispatchRiftCommand(sim as never, { cmd: 'rift_band_forge', ...msg }, 9);
+    expect(send({ op: 'forge' })?.ok).toBe(true);
+    send({ op: 'reframe', frameSlot: 4, preview: '0:0:2:1' });
+    send({ op: 'forge', frameSlot: 4 });
+    send({ op: 'forge', frameSlot: 255 });
+    send({ op: 'insert', socket: 2, gem: 'rift_gem_azure' });
+    send({ op: 'remove', socket: 0 });
+    send({ op: 'rankUp' });
+    send({ op: 'transmute', gem: 'rift_gem_amber_d', colour: 'onyx' });
+    send({ op: 'buyPattern', colour: 'verdant' });
+    expect(calls).toEqual([
+      [{ op: 'forge' }, 9],
+      [{ op: 'reframe', frameSlot: 4, preview: '0:0:2:1' }, 9],
+      [{ op: 'forge', frameSlot: 4 }, 9],
+      [{ op: 'forge', frameSlot: 255 }, 9],
+      [{ op: 'insert', socket: 2, gemId: 'rift_gem_azure' }, 9],
+      [{ op: 'remove', socket: 0 }, 9],
+      [{ op: 'rankUp' }, 9],
+      [{ op: 'transmute', gemId: 'rift_gem_amber_d', colour: 'onyx' }, 9],
+      [{ op: 'buyPattern', colour: 'verdant' }, 9],
+    ]);
+  });
+
+  it('answers null for every malformed rift_band_forge frame without touching the sim', () => {
+    const calls: unknown[][] = [];
+    const sim = {
+      riftBandForge: (...args: unknown[]) => {
+        calls.push(args);
+        return { ok: true, op: 'forge' };
+      },
+    };
+    const bad: Record<string, unknown>[] = [
+      {},
+      { op: 'enchant' },
+      { op: 7 },
+      { op: 'reframe', frameSlot: 1 },
+      { op: 'reframe', frameSlot: -1, preview: 'x' },
+      { op: 'forge', frameSlot: '2' },
+      { op: 'forge', frameSlot: 1.5 },
+      { op: 'forge', frameSlot: -1 },
+      { op: 'forge', frameSlot: 256 },
+      { op: 'forge', frameSlot: Number.MAX_SAFE_INTEGER },
+      { op: 'insert', socket: 4, gem: 'rift_gem_azure' },
+      { op: 'insert', socket: -1, gem: 'rift_gem_azure' },
+      { op: 'insert', socket: 1.5, gem: 'rift_gem_azure' },
+      { op: 'insert', socket: '1', gem: 'rift_gem_azure' },
+      { op: 'insert', socket: 1 },
+      { op: 'insert', socket: 1, gem: 3 },
+      { op: 'insert', socket: 1, gem: 'x'.repeat(65) },
+      { op: 'remove' },
+      { op: 'remove', socket: 9 },
+      { op: 'transmute', gem: 'rift_gem_amber_d' },
+      { op: 'transmute', gem: 'rift_gem_amber_d', colour: 'teal' },
+      { op: 'transmute', colour: 'onyx' },
+      { op: 'buyPattern' },
+      { op: 'buyPattern', colour: 'toString' },
+    ];
+    for (const msg of bad) {
+      expect(
+        dispatchRiftCommand(sim as never, { cmd: 'rift_band_forge', ...msg }, 9),
+        JSON.stringify(msg),
+      ).toBeNull();
+    }
     expect(calls).toEqual([]);
   });
 });

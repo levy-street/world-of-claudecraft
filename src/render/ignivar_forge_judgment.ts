@@ -194,6 +194,13 @@ function buildSafeMarker(): THREE.Group {
   return marker;
 }
 
+/** One Forge Judgment shelter (the floor, the rim, the fissures and the safe
+ *  marker), built at IGNIVAR_JUDGMENT_SHELTER_RADIUS: reused, scaled, by
+ *  Mavrok's Cinder Hail in a ranked rift (src/render/rift_kit_ember_fx.ts). */
+export function buildIgnivarForgeShelterVisual(index = 0): THREE.Group {
+  return buildShelter(index);
+}
+
 function buildShelter(index: number): THREE.Group {
   const shelter = new THREE.Group();
   shelter.name = `ignivarForgeJudgmentShelter:${index}`;

@@ -976,13 +976,17 @@ describe('masterwrought R18 and farming D24: the displacement guard', () => {
     // recipe_potion_of_invisibility silverleaf 3 + goldleaf 3) and reduce
     // nothing anywhere, so silverleaf goes 28 to 34 and goldleaf 33 to 36
     // while sunpetal holds.
+    // RE-MEASURED for the Riftforged Band rows (src/sim/content/rift/
+    // band_recipes.ts): the three Inscription Rift Settings carry sunpetal
+    // 1 + 2 + 2 (recipe_rift_setting_b, _a, _s) and reduce nothing anywhere,
+    // so sunpetal goes 58 to 63 while silverleaf and goldleaf hold.
     // The claim this arm makes has never been "the numbers do not move"; it is
     // "herbalism loses nothing", and a total that only ever climbs is what says
     // so.
     expect(totals).toEqual({
       silverleaf_herb: 34,
       goldleaf_herb: 36,
-      sunpetal_herb: 58,
+      sunpetal_herb: 63,
     });
   });
 

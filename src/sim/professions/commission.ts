@@ -35,6 +35,7 @@
 import { bagPools, countFit } from '../bags';
 import { ITEMS } from '../data';
 import { recordTrackedChange } from '../item_tracking';
+import { RIFTFORGED_BAND_ITEM_ID } from '../rift/riftforged_band';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import {
@@ -54,9 +55,16 @@ export function isCommissionEligibleKind(kind: ItemDef['kind'] | undefined): boo
 }
 
 /** The def-level form of the opt-in rule. Soulbound equipment is owner-only,
- *  not a deliverable commission. Everything ineligible ignores the flag at craft time. */
+ *  not a deliverable commission, and the Riftforged Band is bound by design
+ *  (one per character), so the Maker's Bond never offers it. Everything
+ *  ineligible ignores the flag at craft time. */
 export function isCommissionEligible(def: ItemDef | undefined): boolean {
-  return !!def && !def.soulbound && isCommissionEligibleKind(def.kind);
+  return (
+    !!def &&
+    !def.soulbound &&
+    def.id !== RIFTFORGED_BAND_ITEM_ID &&
+    isCommissionEligibleKind(def.kind)
+  );
 }
 
 // The unbind fee ladder, in copper, indexed from the uncommon rung of
@@ -203,7 +211,9 @@ export function resolveUnbind(
   const def = ITEMS[itemId];
   if (!def) return { ok: false, itemId, fee: 0 };
   const fee = unbindFeeFor(def);
-  if (!isCommissionEligible(def)) {
+  // The Riftforged Band is bound by design (one per character), and a load
+  // re-binds it anyway: unbinding it would only waste the fee.
+  if (!isCommissionEligible(def) || itemId === RIFTFORGED_BAND_ITEM_ID) {
     return { ok: false, itemId, reason: 'unbind_not_eligible', fee };
   }
   const boundIdx = meta ? firstBoundSlotIndex(meta, itemId) : -1;

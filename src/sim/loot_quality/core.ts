@@ -35,7 +35,12 @@ export function createLootQuality(rng: Pick<Rng, 'int'>): LootQualityDescriptor 
   };
 }
 
+/** Whether a fresh copy of `item` takes the permanent quality roll: slotted
+ *  gear of uncommon or better, plus a declared slotless carrier (the Band
+ *  Frame, whose tier passes to the band it forges). A carrier has no slot and
+ *  no stats, so the stat and item-level bonus paths stay inert for it. */
 export function isEligibleLootQualityItem(item: ItemDef): boolean {
+  if (item.lootQualityCarrier === true) return true;
   return (
     !!item.slot &&
     ['weapon', 'armor', 'held_offhand'].includes(item.kind) &&
@@ -129,8 +134,24 @@ export function qualityBonusesAtLevel(
   quality: LootQualityDescriptor,
   level: number,
 ): Record<string, number> {
-  const bonus = qualityPrimaryBonuses(item, quality, level);
-  const increase = quality.tier * 2;
+  return {
+    ...qualityPrimaryBonuses(item, quality, level),
+    ...itemLevelLineBonuses(item, level, quality.tier * 2),
+  };
+}
+
+/** The non-primary lines an item gains when it is raised `increase` item
+ *  levels above `level`: armor and ratings linear in the rise, Spell and
+ *  Healing Power along their own item-model lanes. The one rule both loot
+ *  quality and Crucible Perfecting use to raise a piece's item level. Keys
+ *  match the rolled.stats merge (the def's `healPower` lands as
+ *  `healingPower`); a line the item does not carry is omitted. */
+export function itemLevelLineBonuses(
+  item: ItemDef,
+  level: number,
+  increase: number,
+): Record<string, number> {
+  const bonus: Record<string, number> = {};
   if ((item.stats?.armor ?? 0) > 0)
     bonus.armor = Math.round((item.stats!.armor! * increase) / level);
   // Preserve the item's fraction of its existing lane, without multiplying gems or enchants.

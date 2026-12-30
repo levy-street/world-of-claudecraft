@@ -106,6 +106,17 @@ const mobileCss = readSource('../src/styles/hud.mobile.css');
 const hudChromeCatalog = readSource('../src/ui/i18n.catalog/hud_chrome.ts');
 
 describe('WOC Store window contract', () => {
+  it('opens as a flex column whose body fills a resized window', () => {
+    // components.css makes #daily-rewards-window a flex column; only an inline
+    // display:flex lays it out as one (a .window opens by inline display), and
+    // the body must be the .window-fill child or a dragged-shorter window clips
+    // rows the player can never scroll to.
+    expect(storeWindow).toContain("root.style.display = 'flex';");
+    expect(storeWindow).toContain("return this.deps.root().style.display === 'flex';");
+    expect(storeWindow).not.toContain("'block'");
+    expect(dailyRewardsChrome.match(/class="dr-body woc-store-body window-fill"/g)).toHaveLength(2);
+  });
+
   it('opens on the Cosmetic Store tab beside Memberships, with no Daily Rewards tab', () => {
     expect(storeWindow).toContain("private tab: 'store' | 'memberships' | 'rewards' = 'store'");
     expect(dailyRewardsChrome).toContain('data-woc-store-tab="store"');
@@ -683,9 +694,9 @@ describe('WOC Store window contract', () => {
     // focusKeyAttr joined the import when the top-up button gained a key (phase 17
     // QA): a pin on the whole import LINE is a same-change obligation for any
     // widening, which is the point of pinning the line rather than the symbols.
-    // findFocusKey joined with the Memberships tab, whose repaint restores focus by key.
+    // Membership focus restoration lives in its dedicated painter.
     expect(storeWindow).toContain(
-      "import { captureFocusKey, findFocusKey, focusedWithin, focusKeyAttr } from './focus_restore'",
+      "import { captureFocusKey, focusedWithin, focusKeyAttr } from './focus_restore'",
     );
     // restoreFirstEnabled moved BEHIND store_focus_policy in Phase 15 QA, so the
     // reach this pin used to have over the shared helper is kept by following it

@@ -59,6 +59,19 @@ vi.mock('../server/db', () => ({
   })),
 }));
 
+// As in game_sessions.test.ts, wire/save fixtures do not start the separately
+// tested referral outbox or its constructor-owned polling timer.
+vi.mock('../server/referral_game_adapter', () => ({
+  ReferralGameAdapter: class {
+    cards = { isBusy: () => false };
+    attach() {}
+    detach() {}
+    observe() {}
+    command() {}
+    async stop() {}
+  },
+}));
+
 import { createBackgroundDbGate } from '../server/background_db_gate';
 import { COSMETIC_OP_BURST, COSMETIC_OP_REFILL_PER_SECOND } from '../server/cosmetic_op_guard';
 import {
@@ -74,7 +87,6 @@ import { gameMetricsCounters } from '../server/http/game_signals';
 import { MembershipGameServices } from '../server/membership_game_services';
 import { consumeMovementFramesV2 } from '../server/movement_input_timeline_v2';
 import { updateMovementOverrideEpochs } from '../server/movement_override_epoch';
-import { ReferralGameAdapter } from '../server/referral_game_adapter';
 import { KeyedSerialWriteAborted } from '../server/serial_writer';
 import { corpseLootAvailability } from '../src/game/corpse_loot_availability';
 import { EMPTY_MST_CRAFTS } from '../src/net/crafting_wire';
@@ -139,6 +151,20 @@ import {
   joinServer,
   lastSnap,
 } from './helpers/bare_client';
+
+beforeEach(() => {
+  // Wire fixtures supply their own state. Account-service hydration has separate
+  // suites and cannot use this file's deliberately minimal DB mock. Leaving it
+  // running creates hundreds of async fixture errors that can outlive teardown.
+  const hydration = GameServer.prototype as unknown as {
+    initSocial(): Promise<void>;
+    sendSocialSnapshot(characterId: number): Promise<void>;
+  };
+  vi.spyOn(hydration, 'initSocial').mockResolvedValue();
+  vi.spyOn(hydration, 'sendSocialSnapshot').mockResolvedValue();
+  vi.spyOn(MembershipGameServices.prototype, 'onJoin').mockImplementation(() => {});
+});
+afterEach(() => vi.restoreAllMocks());
 
 // Wire round-trip fixtures only read the player entity they build, never ambient
 // world content, so strip camps/npcs/ground objects to keep each direct Sim cheap
@@ -3066,15 +3092,6 @@ describe('legendary celebration events reach the client (phase 13)', () => {
 
 describe('autosaves', () => {
   beforeEach(() => {
-    // Join-time social, referral and membership reads share this gate too.
-    // Their own suites cover admission; isolate them here so these exact
-    // permit counts measure only the real save producers and FIFO ordering.
-    vi.spyOn(
-      GameServer.prototype as unknown as { initSocial(): Promise<void> },
-      'initSocial',
-    ).mockResolvedValue();
-    vi.spyOn(ReferralGameAdapter.prototype, 'attach').mockImplementation(() => {});
-    vi.spyOn(MembershipGameServices.prototype, 'onJoin').mockImplementation(() => {});
     vi.mocked(saveCharacterState).mockReset();
     vi.mocked(saveCharacterState).mockResolvedValue(true);
     vi.mocked(saveCharacterAndGuildBankState).mockReset();
@@ -3088,7 +3105,6 @@ describe('autosaves', () => {
     vi.mocked(saveMailPartitions).mockReset();
     vi.mocked(saveMailPartitions).mockResolvedValue();
   });
-  afterEach(() => vi.restoreAllMocks());
 
   it('skips overlapping saveAll runs while saving each current session once', async () => {
     const server = new GameServer();
@@ -5924,6 +5940,7 @@ const ALL_DELTA_KEYS = [
   'tfocus',
   'tfpend',
   'tmap',
+  'tmapf',
   'tot',
   'trade',
   'tslot',
@@ -6074,6 +6091,7 @@ const TERSE_TO_IWORLD: Record<string, string> = {
   tfocus: 'townFocus',
   tfpend: 'townFocusPending',
   tmap: 'treasureMap',
+  tmapf: 'treasureMapStatus',
   tot: 'trickOrTreatedToday',
   tslot: 'toolEffectSlots',
   udiff: 'unappliedDungeonDifficulty',
@@ -6251,6 +6269,10 @@ function dirtyEveryDeltaField(): {
   meta.clueHunt = { huntId: CLUE_HUNTS[0].id, step: 1 };
   meta.factionCurrencies = { rift_watch: 17, church_order: 29, automatons: 41 };
   meta.treasureMap = { rarity: 'epic', siteId: TREASURE_SITES[0].id, seed: 78123 };
+  meta.treasureMapFocus = {
+    switchReadyAtMs: FAR_FUTURE_MS,
+    setAside: { rare: { siteId: TREASURE_SITES[1].id, seed: 99321 } },
+  };
   meta.alliedHearthstoneAttunement = 'automatons';
   server.sim.worldQuestExpiresAtMs = FAR_FUTURE_MS;
   meta.worldQuestLog.set('wq_eastbrook_bandits', {
@@ -6741,6 +6763,16 @@ describe('full self-state snapshot delta fixture', () => {
     expect(client.treasureMap).toEqual({ rarity: 'epic', siteId: TREASURE_SITES[0].id });
     expect(client.alliedHearthstoneAttunement).toBe('automatons');
     expect(lastSnap(fc.sent).self.tmap).not.toHaveProperty('seed');
+    expect(client.treasureMapStatus()).toEqual({
+      switchMs: 600_000,
+      restMs: 0,
+      openHoardMs: 0,
+      setAside: { rare: TREASURE_SITES[1].id },
+    });
+    expect(lastSnap(fc.sent).self.tmapf).toEqual({
+      sw: FAR_FUTURE_MS,
+      aside: { rare: TREASURE_SITES[1].id },
+    });
 
     // --- fields that decode onto the player ENTITY (client.player), not the client ---
     expect(client.player.cooldowns.get('heroic_strike')).toBe(5); // cds -> e.cooldowns
@@ -7575,7 +7607,7 @@ describe('gather node cooldown wire round trip (ncd)', () => {
 });
 
 describe('delta-key contract pins (anti-drift)', () => {
-  it('ALL_DELTA_KEYS contains exactly 136 unique keys in sorted order', () => {
+  it('ALL_DELTA_KEYS contains exactly 137 unique keys in sorted order', () => {
     // 109 plus the release batch's pending Town Focus and Spell Crit core keys (113),
     // plus the courier's three keys and the Shardpike trial's lance, lrest and lguide (119).
     // +2: the courier's courierTravelTicks and courierLegTicks (PR 4281), for 124.
@@ -7644,8 +7676,9 @@ describe('delta-key contract pins (anti-drift)', () => {
     // +1: Lantern Hall's weekly contract board gcon (server/quest_snapshot_wire.ts), for 125.
     // Courier vault and other-character stores add one owner delta key.
     // +1: the portrait menu's unapplied claim tier udiff (server/self_scalar_wire.ts).
-    expect(ALL_DELTA_KEYS).toHaveLength(136);
-    expect(new Set(ALL_DELTA_KEYS).size).toBe(136);
+    // +1: the treasure map switch timer tmapf (server/quest_snapshot_wire.ts).
+    expect(ALL_DELTA_KEYS).toHaveLength(137);
+    expect(new Set(ALL_DELTA_KEYS).size).toBe(137);
     expect([...ALL_DELTA_KEYS]).toEqual([...ALL_DELTA_KEYS].sort());
   });
 
@@ -7826,7 +7859,8 @@ describe('delta-key contract pins (anti-drift)', () => {
     // Lantern Hall's contract board gcon (quest_snapshot_wire.ts) makes 125.
     // Courier vault and other-character stores add one owner delta key.
     // The unapplied claim tier udiff (self_scalar_wire.ts) adds one more.
-    expect(scraped.size).toBe(136);
+    // The treasure map switch timer tmapf (quest_snapshot_wire.ts) adds one more.
+    expect(scraped.size).toBe(137);
     expect([...scraped].sort()).toEqual([...ALL_DELTA_KEYS].sort());
   });
 

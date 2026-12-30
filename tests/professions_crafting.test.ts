@@ -25,6 +25,7 @@ import {
   TOOL_RECIPES,
   TROPHY_RECIPES,
 } from '../src/sim/content/recipes';
+import { RIFTFORGED_BAND_RECIPES } from '../src/sim/content/rift/band_recipes';
 import { STATIONS } from '../src/sim/data';
 import {
   hasRecipeMaterials,
@@ -469,6 +470,8 @@ describe('craftItem command (#1127)', () => {
       // into feature/buried-hoards): 204 to 209.
       ...FACTION_REWARD_RECIPES,
       ...BUDDY_CHARM_RECIPES,
+      // The six Riftforged Band rows (content/rift/band_recipes.ts): 209 to 215.
+      ...RIFTFORGED_BAND_RECIPES,
     ]
       .map((r) => r.id)
       .sort();
@@ -498,9 +501,11 @@ describe('craftItem command (#1127)', () => {
         CRUCIBLE_COLLECTION_RECIPES.length +
         FORGEBREAKER_RECIPES.length +
         FACTION_REWARD_RECIPES.length +
-        BUDDY_CHARM_RECIPES.length,
+        BUDDY_CHARM_RECIPES.length +
+        RIFTFORGED_BAND_RECIPES.length,
     );
     expect(FACTION_REWARD_RECIPES).toHaveLength(5);
+    expect(RIFTFORGED_BAND_RECIPES).toHaveLength(6);
     expect(CRUCIBLE_COLLECTION_RECIPES).toHaveLength(33);
     expect(FORGEBREAKER_RECIPES.map((recipe) => recipe.id)).toEqual([
       'recipe_varkhul_forgebreaker',

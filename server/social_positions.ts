@@ -15,6 +15,9 @@ import { canShowInWho, type WhoVisibilitySession } from './who_roster';
 
 export interface SocialPositionSession extends WhoVisibilitySession {
   socialTrackedIds?: number[];
+  /** Teardown has begun: still mapped by character id until the leave save
+   *  resolves, but already offline to every presence read. */
+  left?: boolean;
 }
 
 /** What the push needs from GameServer, so it never reaches into the coordinator. */
@@ -45,7 +48,9 @@ export function broadcastSocialPositions<S extends SocialPositionSession>(
     const list: SocialPositionRow[] = [];
     for (const id of ids) {
       const other = host.sessionByCharacterId(id);
-      if (!other) continue; // offline: snapshots own the online/offline flip
+      // offline (or leaving): snapshots own the online/offline flip. The client
+      // folds every row in as online, so a leaving session must not ride here.
+      if (!other || other.left) continue;
       if (!canShowInWho(session, other)) continue;
       const loc = host.presenceOf(other);
       if (loc.x === undefined || loc.z === undefined) continue;

@@ -1,6 +1,8 @@
+import { RIFTFORGED_BAND_ITEM_ID } from '../rift/riftforged_band';
 import { GOURDLIGHT_TOYS } from './gourdlight_eve';
 
 export const ITEM_BASE_COOLDOWNS: Readonly<Record<string, number>> = Object.freeze({
+  [RIFTFORGED_BAND_ITEM_ID]: 900,
   allied_hearthstone: 900,
   rift_feather_glider: 120,
   clockwork_target_dummy: 300,

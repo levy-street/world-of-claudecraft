@@ -306,6 +306,16 @@
     text-align: center;
     opacity: 0.8;
   }
+  #treasure-map-window .tmap-wait {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    text-align: center;
+  }
+  #treasure-map-window .tmap-wait:empty {
+    display: none;
+  }
   /* The Cartographer's Ink map picker (ink_map_picker_controller.ts), a
      #prompt-stack tenant: one row per map the ink could redraw. */
   #prompt-stack .tmap-ink-prompt {
@@ -3694,6 +3704,56 @@
   #rift-forge-window .rf-status-error {
     color: var(--color-text-error);
   }
+  /* The Riftforged Band section above the legacy cards: the band card (or the
+     forge offer), the transmute panel and the pattern shop, each an .rf-ring
+     card. Its lines wrap so the pickers drop under their label at phone width. */
+  #rift-forge-window .rf-band {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #rift-forge-window .rf-band-heading {
+    font-family: var(--title-font);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+  }
+  #rift-forge-window .rf-band-subheading {
+    font-family: var(--title-font);
+    font-size: 13px;
+  }
+  #rift-forge-window .rf-band .rf-line {
+    flex-wrap: wrap;
+  }
+  #rift-forge-window .rf-band .rf-line-label {
+    flex: 1 1 12rem;
+    overflow-wrap: anywhere;
+  }
+  #rift-forge-window .rf-band .rf-select {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 14rem;
+  }
+  #rift-forge-window .rf-band [role="alert"] {
+    color: var(--color-text-error);
+    font-size: 12px;
+  }
+  #rift-forge-window .rf-band-summary {
+    gap: 4px 12px;
+  }
+  #rift-forge-window .rf-band-stat {
+    color: var(--color-text-success);
+  }
+  #rift-forge-window .rf-band-socket-kind {
+    color: var(--color-text-muted);
+  }
+  #rift-forge-window .rf-band-socket .rf-line-label,
+  #rift-forge-window .rf-band-pattern .rf-line-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
   /* The signpost guild board's own chrome: the roster drill-in's back/header
      row and the rank chips; everything else rides the lb-* family. */
   #guild-board-window .gb-roster-link {
@@ -3955,10 +4015,18 @@
   #tooltip .gb-presence-line .gb-rank-chip.gb-rank-leader {
     color: var(--gold);
   }
+  /* The window lives inside the zoomed #ui, so both viewport clamps divide by
+     --window-scale (the shared .window clamp's rule); a raw vh cap re-multiplied
+     by the zoom ran the store off the bottom of the screen at any UI scale above
+     1. It opens as a flex COLUMN (daily_rewards_window.ts sets the inline
+     display:flex): the body shrinks into whatever the cap leaves under the head
+     and tab strip, and once a drag sizes the window its .window-fill body takes
+     the new height instead of running under the clipped edge. */
   #daily-rewards-window {
     top: 24px;
-    width: min(1040px, calc(100vw - 40px));
-    max-height: calc(100vh - 48px);
+    width: min(1040px, calc(var(--app-vw, 100vw) / var(--window-scale) - 40px));
+    max-height: calc(var(--app-vh, 100vh) / var(--window-scale) - 48px);
+    flex-direction: column;
     background:
       radial-gradient(circle at 76% 8%, rgb(34 144 191 / 16%), transparent 34%),
       linear-gradient(155deg, #07121b 0%, #081018 52%, #050a0f 100%);
@@ -4026,8 +4094,14 @@
     }
   }
   #daily-rewards-window .woc-store-body {
-    max-height: calc(100vh - 148px);
+    max-height: none;
     padding: 14px;
+  }
+  /* Rewards-only mode has no tab strip: block flow collapsed the header's 8px
+     margin-bottom with this body's 8px margin-top, and the flex column does not
+     collapse margins, so drop one to keep the single 8px gap. */
+  #daily-rewards-window > .panel-title + .dr-body {
+    margin-top: 0;
   }
   .woc-store-hero {
     position: relative;
@@ -4086,7 +4160,8 @@
   [data-subscription-section] p {
     margin-block: var(--spacing-sm);
   }
-  /* Memberships tab: one badge per membership, price on top, benefits beneath. */
+  /* Memberships tab: one column per membership. Art on top, then title, price and the
+     purchase controls, then what it gives. */
   .membership-badges {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -4097,6 +4172,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    overflow: hidden;
     padding: 16px;
     border: 1px solid var(--color-membership-border);
     border-radius: 10px;
@@ -4109,6 +4185,16 @@
   .membership-badge--current {
     border-color: var(--color-membership-current);
     box-shadow: 0 0 0 1px var(--color-membership-current) inset;
+  }
+  .membership-badge-art {
+    display: block;
+    width: calc(100% + 32px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: -16px -16px 6px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-membership-border);
   }
   .membership-badge-head h3 {
     margin: 0;
@@ -4134,14 +4220,28 @@
   .membership-badge-benefits {
     margin: 0;
     padding-left: 18px;
+    list-style: disc;
+  }
+  .membership-badge-benefits li + li {
+    margin-top: 4px;
   }
   .membership-badge-action {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: auto;
-    padding-top: 8px;
+    padding-top: 4px;
+  }
+  .membership-badge-action p:empty {
+    display: none;
+  }
+  .membership-badge-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-membership-border);
   }
   .membership-badge-action .ui-btn {
     min-height: 40px;
@@ -9618,6 +9718,20 @@
     display: inline-flex;
     position: relative;
     flex: 0 0 auto;
+  }
+  .equip-quality-socket > .equip-riftwalk {
+    position: absolute;
+    bottom: calc(-1 * var(--spacing-xs));
+    right: calc(-1 * var(--spacing-xs));
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .equip-quality-socket > .equip-riftwalk > img {
+    width: 100%;
+    height: 100%;
   }
   .equip-quality-socket > .loot-quality-badge {
     position: absolute;
@@ -28214,6 +28328,76 @@
     gap: 10px;
   }
   .weekly-ready-actions .ui-btn {
+    min-height: 40px;
+  }
+  /* Store purchase dialogs (src/ui/purchase_reward_dialogs.ts): the loot window a paid
+     reward opens, and the membership congratulation. */
+  .purchase-reward-prompt {
+    box-sizing: border-box;
+    width: min(440px, calc(100vw - 32px));
+    min-width: 0;
+    padding: 24px;
+    pointer-events: auto;
+    text-align: center;
+  }
+  .purchase-reward-prompt .prompt-text {
+    margin: 0 0 12px;
+    color: var(--color-gold);
+    font-size: 20px;
+  }
+  .purchase-loot-items {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+  .purchase-loot-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-membership-border);
+    border-radius: 6px;
+    background: var(--color-membership-surface);
+  }
+  .purchase-loot-row img {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+  .purchase-loot-name {
+    flex: 1;
+    font-weight: 600;
+  }
+  .purchase-loot-name[data-quality="uncommon"] {
+    color: var(--color-quality-uncommon);
+  }
+  .purchase-loot-name[data-quality="rare"] {
+    color: var(--color-quality-rare);
+  }
+  .purchase-loot-name[data-quality="epic"] {
+    color: var(--color-quality-epic);
+  }
+  .purchase-loot-name[data-quality="legendary"] {
+    color: var(--color-quality-legendary);
+  }
+  .purchase-loot-count {
+    color: var(--color-text-muted);
+  }
+  .purchase-reward-description {
+    margin: 0 0 18px;
+    color: var(--color-text-light);
+    line-height: 1.5;
+  }
+  .purchase-reward-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .purchase-reward-actions .ui-btn {
     min-height: 40px;
   }
   .weekly-confirm-panel {

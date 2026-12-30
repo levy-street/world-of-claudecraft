@@ -242,7 +242,10 @@ export const RETIRED_KEYS = [
   // retired body's replacement renders in its place (masterwroughtBodyLegendary,
   // identityBodyOneMeal, enchantsNoteInfusionLive, tableBodyOneMeal); the old
   // keys keep their reviewed overlay fills until the release fill retires them.
-  'guide.gear.masterwroughtBody',
+  // Crucible Perfecting retune (2026-12-01): the legendary sub-cap now equals
+  // the equip cap, so masterwroughtBodyLegendary's "at most one legendary"
+  // clause is false and masterwroughtBody renders again (its fills stand).
+  'guide.gear.masterwroughtBodyLegendary',
   'guide.profPages.craftProse.cooking.identityBody',
   'guide.profPages.ench.enchantsNoteOffhand',
   'guide.profPages.farm.tableBody',

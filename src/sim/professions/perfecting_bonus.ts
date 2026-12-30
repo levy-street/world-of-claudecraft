@@ -1,7 +1,23 @@
 // Per-copy Perfecting contributions are immutable for the new raid collections.
 // Swaps remove the old piece's exact contribution and apply the other piece's
 // own saved profile. Existing Masterwrought tuning remains source level 28.
-import { crucibleCollectionForItem } from '../content/crucible_collections';
+//
+// A Perfected Crucible collection piece reads as the WHOLE item at
+// COLLECTION_PERFECTING_SOURCE_INCREASE item levels above its craft: the
+// frozen per-copy primary record (`perfectingBonus`, baked into rolled.stats
+// at the rank-4 stamp and moved exactly by swaps) carries the primary lines,
+// and perfectedCollectionTopUp below derives everything else from the def
+// through the loot-quality item-level rule (ratings, flat armor, Spell and
+// Healing Power, plus the primary difference
+// for a copy minted under an earlier, smaller increase). The top-up is never
+// stored: it follows the `perfected` flag through the shared active-stats
+// projection (item_instance_stats.ts), so combat, tooltips and comparison
+// read one number, swaps carry it with the flag, and copies Perfected before
+// this rule existed are lifted with no save migration.
+import {
+  CRUCIBLE_COLLECTION_RECIPE_LEVEL,
+  crucibleCollectionForItem,
+} from '../content/crucible_collections';
 import {
   PRIMARY_STATS,
   primaryStatBudget,
@@ -10,15 +26,20 @@ import {
   TWOHAND_STAT_MULT,
   tierDeltaStats,
 } from '../item_budget';
+import { itemLevelLineBonuses } from '../loot_quality/core';
 import type { CoreStats, ItemDef, ItemInstancePayload } from '../types';
 import type { ProfessionRecipeRecord } from './types';
 
 export const PERFECTED_SOURCE_LEVEL = 28;
-export const COLLECTION_PERFECTING_SOURCE_INCREASE = 3;
+export const COLLECTION_PERFECTING_SOURCE_INCREASE = 6;
 export const MAX_PERFECTING_BONUS_STAT = 10000;
 
+function itemLevelAtSource(def: ItemDef, sourceLevel: number): number {
+  return Math.max(1, sourceLevel + (QUALITY_ILVL_BONUS[def.quality ?? 'common'] ?? 0));
+}
+
 function budgetAtSource(def: ItemDef, sourceLevel: number): number {
-  const ilvl = Math.max(1, sourceLevel + (QUALITY_ILVL_BONUS[def.quality ?? 'common'] ?? 0));
+  const ilvl = itemLevelAtSource(def, sourceLevel);
   const base = primaryStatBudget(ilvl, def.quality, def.slot, slotStatMultForItem(def));
   return def.kind === 'weapon' && def.hand === 'twohand'
     ? Math.round(base * TWOHAND_STAT_MULT)
@@ -79,4 +100,52 @@ export function withPerfectingBonus(
   if (!def || !crucibleCollectionForItem(def.id) || payload.perfectingBonus !== undefined)
     return payload;
   return { ...payload, perfectingBonus: perfectedBonusStats(def, recipe) ?? {} };
+}
+
+/** The full Perfected delta of a Crucible collection piece over its crafted
+ *  self: the primary lines at the raised source level (perfectedBonusStats),
+ *  and every other line raised by the same item-level rule loot quality uses
+ *  (itemLevelLineBonuses), so one rise of N item levels grows a piece the
+ *  same way in both systems. Null off-collection. */
+export function perfectedCollectionProfile(def: ItemDef): Record<string, number> | null {
+  if (!crucibleCollectionForItem(def.id) || !def.slot || !def.stats) return null;
+  const level = CRUCIBLE_COLLECTION_RECIPE_LEVEL;
+  const profile: Record<string, number> = {};
+  // A zero primary share (the largest-remainder pass can leave one) is no line.
+  for (const [stat, value] of Object.entries(perfectedBonusStats(def, { level }) ?? {})) {
+    if (value) profile[stat] = value;
+  }
+  const lines = itemLevelLineBonuses(
+    def,
+    itemLevelAtSource(def, level),
+    COLLECTION_PERFECTING_SOURCE_INCREASE,
+  );
+  for (const [key, delta] of Object.entries(lines)) {
+    if (delta !== 0) profile[key] = (profile[key] ?? 0) + delta;
+  }
+  return profile;
+}
+
+/** What a Perfected collection copy adds ON TOP of its rolled.stats: the
+ *  profile above minus the primary record already baked there. Undefined
+ *  for an unperfected or off-collection copy. A Perfected copy with no
+ *  record (unreachable for a collection copy: the first attempt mints one)
+ *  is read as having baked the current primary formula. */
+export function perfectedCollectionTopUp(
+  def: ItemDef | undefined,
+  instance: ItemInstancePayload | undefined,
+): Record<string, number> | undefined {
+  if (!def || instance?.perfected !== true) return undefined;
+  const profile = perfectedCollectionProfile(def);
+  if (!profile) return undefined;
+  const baked: Partial<Record<string, number>> =
+    instance.perfectingBonus ??
+    perfectedBonusStats(def, { level: CRUCIBLE_COLLECTION_RECIPE_LEVEL }) ??
+    {};
+  const topUp: Record<string, number> = {};
+  for (const key of new Set([...Object.keys(profile), ...Object.keys(baked)])) {
+    const delta = (profile[key] ?? 0) - (baked[key] ?? 0);
+    if (delta !== 0) topUp[key] = delta;
+  }
+  return topUp;
 }

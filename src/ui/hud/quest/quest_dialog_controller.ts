@@ -181,7 +181,6 @@ export class QuestDialogController {
     // sim's interact emits the window-opening event, identical on every host.
     if (
       NPCS[npc.templateId]?.banker ||
-      NPCS[npc.templateId]?.riftForge ||
       NPCS[npc.templateId]?.weeklyEmissary ||
       npc.templateId === WEEKLY_KEEPER_ID ||
       isGuildServiceNpc(npc.templateId)
@@ -515,6 +514,7 @@ export class QuestDialogController {
     this.lastGuideState = guideView?.state ?? null;
     if (
       closeIfEmpty &&
+      !definition?.riftForge &&
       gossipMenuIsEmpty({
         questCount: interesting.length,
         discussionCount: discussionQuests.length,
@@ -669,6 +669,9 @@ export class QuestDialogController {
       // gate, so the empty-menu check needs no new arm).
       html += `<button type="button" class="qd-list-item ui-btn ui-btn--plate" data-unbind="1" aria-label="${esc(t('hudChrome.unbind.dialogOptionAria', { name: npcName }))}"><span class="gold">${svgIcon('crafting')}</span> ${esc(t('hudChrome.unbind.dialogOption'))}</button>`;
     }
+    if (definition?.riftForge) {
+      html += `<button type="button" class="qd-list-item ui-btn ui-btn--plate" data-rift-forge="1"><span class="gold">${svgIcon('crafting')}</span> ${esc(t('hudChrome.riftForge.title'))}</button>`;
+    }
     if (hasMarket) {
       html += `<button type="button" class="qd-list-item ui-btn ui-btn--plate" data-market="1" aria-label="${esc(t('questUi.dialog.worldMarketAria'))}"><span class="gold">${svgIcon('market')}</span> ${esc(t('questUi.dialog.worldMarket'))}</button>`;
     }
@@ -726,6 +729,11 @@ export class QuestDialogController {
       this.bindRoute('[data-crafting]', () => this.deps.openCrafting(masterCraft));
     }
     this.bindRoute('[data-unbind]', () => this.deps.openUnbind(npc.id));
+    this.bindRoute('[data-rift-forge]', () => {
+      const liveWorld = this.deps.world();
+      liveWorld.targetEntity(npc.id);
+      liveWorld.interact();
+    });
     this.bindRoute('[data-market]', this.deps.openMarket);
     this.bindRoute('[data-world-quest-board]', this.deps.openWorldQuestBoard);
     this.bindRoute('[data-delve-board]', () => this.deps.openDelveBoard(npc.id));

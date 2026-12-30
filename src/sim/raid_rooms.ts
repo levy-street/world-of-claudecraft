@@ -26,3 +26,11 @@ export const DAILY_LOCKOUT_RAID_ROOMS: ReadonlySet<string> = new Set(['nythraxis
 export function isRaidRoom(dungeonId: string): boolean {
   return WEEKLY_LOCKOUT_RAID_ROOMS.has(dungeonId) || DAILY_LOCKOUT_RAID_ROOMS.has(dungeonId);
 }
+
+// Difficulty-scoped lockout key: heroic clears lock beside the normal key, so
+// the two difficulties never consume each other's daily lockout. Lives in this
+// leaf (re-exported by instances/dungeons.ts) so the loot layer can name a
+// claim's lockout without importing the instance machinery.
+export function heroicLockoutId(dungeonId: string): string {
+  return `${dungeonId}:heroic`;
+}

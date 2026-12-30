@@ -384,6 +384,8 @@ export interface RiftInstance {
   bossDeathZones: Array<{ x: number; z: number; radius: number; remaining: number; total: number }>;
   /** Runtime-only Buried Hoard boss kit. Ordinary Rifts never create it. */
   hoardBoss?: HoardBossState;
+  /** Ranked-rift boss kit state (rift_boss_kit/); never on a vault floor. */
+  riftBossKit?: import('./rift_boss_kit/types').RiftBossKitState;
   /** Runtime-only Storm Caller Lightning Strikes (hoard_lightning_strike.ts). */
   hoardStrikes?: HoardLightningStrikeState;
   hoardAddCasts?: HoardAddCastState;

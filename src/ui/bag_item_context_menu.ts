@@ -18,7 +18,7 @@
 import { ENCHANTS } from '../sim/content/enchants';
 import { isItemLocked } from '../sim/item_lock';
 import type { MaterialComposition } from '../sim/material_sources';
-import { isDisenchantable, isEnchantedInstance } from '../sim/professions/enchanting';
+import { canDisenchantItem, isEnchantedInstance } from '../sim/professions/enchanting';
 import { isSalvageable } from '../sim/professions/salvage';
 import { isSunderable } from '../sim/professions/sundering';
 import { isStackProvenanceItemId } from '../sim/stack_provenance_ids';
@@ -104,7 +104,7 @@ export function bagItemNewActions(
   includeMaterialActions = false,
 ): BagItemNewActionId[] {
   const out: BagItemNewActionId[] = [];
-  if (isDisenchantable(def)) out.push('disenchant');
+  if (canDisenchantItem(def)) out.push('disenchant');
   if (isSalvageable(def) && !isItemLocked(instance)) out.push('salvage');
   if (isSunderable(def)) out.push('sunder');
   if (isEnchantReagentItem(itemId)) out.push('applyEnchant');

@@ -31,6 +31,7 @@ import { worldPvpOnPlayerAided } from '../pvp';
 import type { SimContext } from '../sim_context';
 import { addThreat, HEAL_THREAT_FACTOR } from '../threat';
 import type { Entity } from '../types';
+import { ECHO_ID } from '../voidsong';
 import { onCraftedCollectionHeal } from './crafted_collection_effects';
 import { sporemenderHealingDoneMult } from './druid_sporemender';
 import { runWeaponProcs } from './equip_procs';
@@ -42,6 +43,7 @@ import {
 import { paladinHealingDoneMultiplier } from './paladin_support';
 import { onSpellCrit } from './talent_procs';
 import { onTrinketHeal } from './trinkets';
+import { storeEcho } from './voidsong';
 
 // Combined incoming-healing multiplier from Mortal Wound debuffs (classic
 // Mortal Strike): each reduces healing the target receives; multiple stack
@@ -154,7 +156,7 @@ export function applyHeal(
   // double-count. Rides the event for parses (fidelity 7.1).
   const overheal = beforeClamp - healed;
   target.hp += healed;
-  if (abilityId !== 'enchant_weapon_lastflame_zeal') {
+  if (abilityId !== ECHO_ID && abilityId !== 'enchant_weapon_lastflame_zeal') {
     onCraftedCollectionHeal(ctx, source, target, overheal);
   }
   if (!alreadyResolved)
@@ -166,10 +168,11 @@ export function applyHeal(
     amount: healed,
     crit,
     ability,
+    ...(abilityId === ECHO_ID ? { abilityId } : {}),
     ...(absorbed > 0 ? { absorbed } : {}),
     ...(overheal > 0 ? { overheal } : {}),
   });
-  healingThreat(ctx, source, target, healed);
+  healingThreat(ctx, source, target, healed, abilityId);
   recordQueueHealing(ctx, source, target, healed);
   // Thornhollow Fields: real healing on an ally is support, and a kill that
   // ally helps land pays the healer an assist. Only healing that actually
@@ -233,8 +236,10 @@ export function healingThreat(
   source: Entity,
   target: Entity,
   healed: number,
+  abilityId?: string | null,
 ): void {
   if (source.kind !== 'player' || healed <= 0) return;
+  if (abilityId !== ECHO_ID) storeEcho(ctx, source, healed);
   const total = healed * HEAL_THREAT_FACTOR * ctx.threatMod(source, 'physical');
   const aware: Entity[] = [];
   for (const m of ctx.entities.values()) {

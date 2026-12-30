@@ -3,12 +3,14 @@ import type { LayoutCollider } from '../src/sim/colliders';
 import { RIFT_THEMES } from '../src/sim/content/rift/themes';
 import { DUNGEON_WALL_X } from '../src/sim/dungeon_layout';
 import { polygonContainsPoint } from '../src/sim/geometry2d';
+import { RIFT_FLOOR_CAP } from '../src/sim/rift/ranks';
 import {
   generateRiftFloor,
   generateRiftPlan,
   isSetPieceSeed,
   riftFloorColliders,
   riftFloorCount,
+  riftRolledFloorCount,
 } from '../src/sim/rift/rift_gen';
 
 const BODY_R = 0.6;
@@ -61,10 +63,13 @@ describe('rift generator: determinism', () => {
         expect(riftFloorCount(s)).toBe(2);
         continue;
       }
-      const n = riftFloorCount(s);
-      expect(n).toBeGreaterThanOrEqual(3);
-      expect(n).toBeLessThanOrEqual(6);
-      expect(riftFloorCount(s)).toBe(n);
+      // The seed rolls 3 to 6 floors; every rift runs at most RIFT_FLOOR_CAP of them.
+      const rolled = riftRolledFloorCount(s);
+      expect(rolled).toBeGreaterThanOrEqual(3);
+      expect(rolled).toBeLessThanOrEqual(6);
+      expect(riftRolledFloorCount(s)).toBe(rolled);
+      expect(riftFloorCount(s)).toBe(Math.min(rolled, RIFT_FLOOR_CAP));
+      expect(riftFloorCount(s)).toBe(3);
     }
   });
 });
