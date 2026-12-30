@@ -473,6 +473,7 @@ describe('loadGuildBankLogRows: the activity log statement', () => {
         'withdraw_gold',
         'buy_slots',
         'open_bank',
+        'refund_slots',
         'create_fee',
         'unlock_socket',
         'buy_vault_rung',
@@ -483,7 +484,7 @@ describe('loadGuildBankLogRows: the activity log statement', () => {
       String(c[0]).includes('FROM bank_ledger'),
     ) as [string, unknown[]];
     expect(sql).toContain(
-      "bl.op IN ('buy_slots', 'buy_vault_rung', 'create_fee', 'deposit_gold', 'open_bank', 'unlock_socket', 'withdraw_gold')",
+      "bl.op IN ('buy_slots', 'buy_vault_rung', 'create_fee', 'deposit_gold', 'open_bank', 'refund_slots', 'unlock_socket', 'withdraw_gold')",
     );
     expect(sql).not.toContain('ANY(');
     expect(sql).toContain('bl.id < $4');

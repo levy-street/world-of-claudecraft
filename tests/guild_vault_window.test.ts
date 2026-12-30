@@ -7,7 +7,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { bagPools, stackSizeOf } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
-import { GUILD_BANK_RUNG_PRICES, GUILD_BANK_SOCKET_PRICES } from '../src/sim/guild_bank';
 import type { GuildBankRight } from '../src/sim/guild_bank_rights';
 import { GUILD_VAULT_RUNG_PRICES, guildVaultCapacity } from '../src/sim/guild_vault_store';
 import type { InvSlot } from '../src/sim/types';
@@ -33,14 +32,15 @@ const bank = (over: Partial<GuildBankInfo> = {}): GuildBankInfo => ({
   slots: [],
   capacity: 24,
   purchasedSlots: 24,
-  nextExpansionPrice: GUILD_BANK_RUNG_PRICES[1],
+  level: 2,
+  nextLevelSlots: 85,
   generalCapacity: 24,
   materialsCapacity: 0,
   generalUsed: 0,
   materialsUsed: 0,
   socketsUnlocked: 0,
   socketBags: [null, null, null, null],
-  nextSocketPrice: GUILD_BANK_SOCKET_PRICES[0],
+  nextSocketLevel: 3,
   canEdit: true,
   rights: ALL,
   ...over,
@@ -153,9 +153,19 @@ describe('the Materials tab', () => {
     expect(h.window.guildVaultViewActive).toBe(false);
   });
 
-  it('says the bank is unopened instead of offering a vault nobody can buy yet', () => {
-    const h = open(bank({ purchasedSlots: 0, capacity: 0 }), vault(0));
-    expect(h.one('.gbank-pane')?.textContent).toContain(t('hudChrome.bank.guildUnopenedNote'));
+  it('says the bank is closed instead of offering a vault nobody can buy yet', () => {
+    // Below guild level 2 the bank takes no deposits, so the vault cannot be
+    // bought; the pane says why in words.
+    const h = open(bank({ level: 1, capacity: 0 }), vault(0));
+    expect(h.one('.gbank-pane')?.textContent).toContain(t('hudChrome.bank.guildClosedNote'));
+    expect(h.one('.vault-upgrade-btn')).toBeNull();
+  });
+
+  it('a closed bank that still holds a vault shows it, withdraw-only, with no upgrade offer', () => {
+    // A level-1 guild never loses its stored materials: the rows stay
+    // reachable, only the purchase is withheld.
+    const h = open(bank({ level: 1, capacity: 0 }), vault(1, [{ itemId: HIDE, count: 5 }]));
+    expect(h.one('.gbank-pane')?.textContent).not.toContain(t('hudChrome.bank.guildClosedNote'));
     expect(h.one('.vault-upgrade-btn')).toBeNull();
   });
 });

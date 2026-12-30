@@ -397,7 +397,7 @@ const GUILD_BANK_TAGS: Readonly<Record<string, string>> = {
   guild_bank_withdraw_gold: 'IWorldGuildBank',
   guild_bank_deposit: 'IWorldGuildBank',
   guild_bank_withdraw: 'IWorldGuildBank',
-  guild_bank_buy_slots: 'IWorldGuildBank',
+  // guild_bank_buy_slots is retired: the guild level sizes the bank.
   guild_vault_withdraw: 'IWorldGuildBank',
   guild_vault_buy_rung: 'IWorldGuildBank',
   guild_bank_deposit_materials: 'IWorldGuildBank',
@@ -418,7 +418,6 @@ describe('command facet tags (guild bank)', () => {
   it('keeps the guild-bank cluster distinct from the personal bank_* tokens', () => {
     // The wire strings, pinned literally: a rename is a protocol break.
     expect(Object.keys(GUILD_BANK_TAGS).sort()).toEqual([
-      'guild_bank_buy_slots',
       'guild_bank_deposit',
       'guild_bank_deposit_gold',
       'guild_bank_deposit_materials',

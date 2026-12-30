@@ -1369,6 +1369,7 @@ describe('ensureSchema wires every schema module at boot', () => {
       'referrals_referrer_referee',
       'bank_ledger_container_money_v2',
       'bank_ledger_container_money_v3',
+      'bank_ledger_container_money_v4',
     ]);
     const guildPrefix = CONCURRENT_INDEX_MIGRATIONS.find(
       (m) => m.name === 'guilds_realm_lower_name_prefix',

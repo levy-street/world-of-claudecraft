@@ -1,9 +1,10 @@
-// Guild bank bag sockets: the three rights-gated socket commands, the guild
-// sibling of the personal bank's bank_sockets.ts. Four sockets sit as a tier
-// ABOVE the slot ladder; each unlock is bought from the guild TREASURY, in
-// order, cheapest first (GUILD_BANK_SOCKET_PRICES, the personal socket prices
-// plus 25%), and each unlocked socket holds one bag whose slots join the
-// book's two-pool budget (guild_bank.ts guildBankPools).
+// Guild bank bag sockets: the rights-gated socket commands, the guild sibling
+// of the personal bank's bank_sockets.ts. Four sockets sit beside the
+// level-driven slot count; they open FREE with the guild level
+// (guild_level.ts GUILD_BANK_SOCKET_LEVELS, read through guild_bank.ts
+// guildBankOpenSockets), and each open socket holds one bag whose slots join
+// the book's two-pool budget (guild_bank.ts guildBankPools). The retired paid
+// unlock is gone: its op name survives only as an inert escrow replay arm.
 //
 // Same validation order as every guild bank op (guild_bank.ts header):
 // resolve, dead check, banker proximity, shape, policy (the bank right via
@@ -11,8 +12,12 @@
 // then the atomic mutation, then the notice. NO refusal path mutates anything.
 //
 // Where the guild rules deliberately differ from the personal bank's:
-// - The bank must be OPEN (ladder rung 0 bought) before a socket can be
-//   unlocked: socket capacity on an unopened bank would sidestep the opening.
+// - The bank must be OPEN (guild level 2, guild_level.ts GUILD_BANK_OPEN_LEVEL)
+//   before a bag can be socketed: a socket is an item deposit, and a level-1
+//   bank takes no deposits at all.
+// - A socket past the open count (a guild whose level later fell, or a book
+//   from the retired paid unlock) keeps its bag: it adds no slots, is never
+//   destroyed, and can still be unsocketed.
 // - Socketing into an OCCUPIED socket is refused rather than swapped. A swap
 //   is two moves (one bag out, one in) under one command, and the guild escrow
 //   records every command as one op; keeping a socket command to exactly one
@@ -37,12 +42,11 @@
 import { addStacked, bagPools, bagsFullError, canAddItem } from './bags';
 import { nearBanker } from './bank';
 import { ITEMS } from './data';
-import { formatMoney } from './format_money';
 import {
   GUILD_BANK_BAG_SOCKETS,
-  GUILD_BANK_SOCKET_PRICES,
+  guildBankLevelOpen,
+  guildBankOpenSockets,
   guildBankPipeRefusal,
-  guildBankRungsBought,
   requireGuildBankRight,
   resolveActor,
 } from './guild_bank';
@@ -56,43 +60,7 @@ import type { SimContext } from './sim_context';
 const inRange = (socket: number): boolean =>
   Number.isInteger(socket) && socket >= 0 && socket < GUILD_BANK_BAG_SOCKETS;
 
-/** Buy the next guild bank bag socket from the TREASURY, at the table price
- *  for the current unlock count (never client-supplied). Refused while the
- *  bank is unopened, at the socket ceiling, and when the treasury cannot cover
- *  the price; no refusal mutates. */
-export function guildBankUnlockSocket(ctx: SimContext, pid: number): void {
-  const r = resolveActor(ctx, pid);
-  if (!r) return;
-  const { meta, e: p } = r;
-  if (p.dead) return; // the market/mail town-service idiom: dead players bank nothing
-  if (!nearBanker(ctx, p)) {
-    ctx.error(meta.entityId, 'You are too far from the banker.');
-    return;
-  }
-  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
-  if (!book) return;
-  if (guildBankRungsBought(book.purchasedSlots) === 0) {
-    ctx.error(meta.entityId, 'Open the guild bank before unlocking a bag socket.');
-    return;
-  }
-  const price = GUILD_BANK_SOCKET_PRICES[book.unlockedSockets] ?? null;
-  if (price === null) {
-    ctx.error(meta.entityId, 'The guild bank has no more bag sockets to unlock.');
-    return;
-  }
-  if (book.treasury < price) {
-    ctx.error(meta.entityId, 'Your guild cannot afford that bag socket.');
-    return;
-  }
-  book.treasury -= price;
-  book.unlockedSockets += 1;
-  ctx.notice(
-    meta.entityId,
-    `You unlock a guild bank bag socket for ${formatMoney(price)} from the guild treasury.`,
-  );
-}
-
-/** Socket a carried bag into an unlocked, EMPTY guild bank socket (the first
+/** Socket a carried bag into an open, EMPTY guild bank socket (the first
  *  empty one when `socket` is omitted). `slotIndex` names the exact carried
  *  copy to consume (the equipBag named-slot idiom); an id-only call takes the
  *  newest matching copy. */
@@ -118,11 +86,16 @@ export function guildBankSocketBag(
   if (slotIndex !== undefined && (!Number.isInteger(slotIndex) || slotIndex < 0)) return;
   const book = requireGuildBankRight(ctx, meta, 'bankDepositItems');
   if (!book) return;
+  if (!guildBankLevelOpen(book)) {
+    ctx.error(meta.entityId, 'The guild bank opens at guild level 2.');
+    return;
+  }
+  const open = guildBankOpenSockets(book);
   let target = socket;
   if (target === undefined) {
-    // First empty UNLOCKED socket; the load path never keeps a bag in a
-    // locked one, so the scan is bounded by the unlock count.
-    target = book.socketBags.findIndex((id, i) => i < book.unlockedSockets && id === null);
+    // First empty OPEN socket: a bag kept in a socket past the open count
+    // never makes that socket a target.
+    target = book.socketBags.findIndex((id, i) => i < open && id === null);
     if (target === -1) {
       ctx.error(meta.entityId, 'The guild bank has no open bag socket.');
       return;
@@ -130,7 +103,7 @@ export function guildBankSocketBag(
   }
   // A locked target is malformed (the UI never offers one): silent, the
   // bank_sockets.ts inRange idiom.
-  if (target >= book.unlockedSockets) return;
+  if (target >= open) return;
   if (book.socketBags[target] !== null) {
     ctx.error(meta.entityId, 'That guild bank bag socket is already in use.');
     return;
@@ -196,6 +169,7 @@ export function guildBankUnsocketBag(ctx: SimContext, socket: number, pid: numbe
   book.socketBags[socket] = null;
   addStacked(meta.inventory, itemId, 1);
   ctx.onInventoryChangedForQuests(meta);
+  // Any socket, open or not: a bag kept past the open count comes out too.
   // def is always defined (the load path admits only real bag ids into a
   // socket and guildBankSocketBag re-checks); the ?? arm is crash-proofing.
   ctx.notice(meta.entityId, `You take ${ITEMS[itemId]?.name ?? itemId} out of the guild bank.`);

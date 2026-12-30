@@ -49,6 +49,7 @@ const ACTION_KEY: Record<GuildBankLogRowKind, TranslationKey> = {
   withdrawMoney: 'hudChrome.bank.logActionWithdraw',
   buySlots: 'hudChrome.bank.logActionBuySlots',
   openBank: 'hudChrome.bank.logActionOpenBank',
+  refundSlots: 'hudChrome.bank.logActionRefundSlots',
   charterFee: 'hudChrome.bank.logActionCharterFee',
   adminPurge: 'hudChrome.bank.logActionAdminPurge',
   unlockSocket: 'hudChrome.bank.logActionUnlockSocket',
@@ -64,6 +65,7 @@ const INBOUND_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowK
   'depositItem',
   'depositMoney',
   'socketBag',
+  'refundSlots',
 ]);
 
 /** The column headers, in column order. */
@@ -375,6 +377,7 @@ export class GuildBankLogPane {
       case 'withdrawMoney':
       case 'buySlots':
       case 'openBank':
+      case 'refundSlots':
       case 'charterFee':
       case 'unlockSocket':
       case 'upgradeVault':

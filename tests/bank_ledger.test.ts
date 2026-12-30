@@ -1740,14 +1740,14 @@ function ginfo(
   treasury: number,
   slots: GuildBankInfo['slots'] = [],
   purchasedSlots = 0,
-  nextExpansionPrice: number | null = 50000,
 ): GuildBankInfo {
   return {
     treasury,
     slots,
     capacity: 12 + purchasedSlots,
     purchasedSlots,
-    nextExpansionPrice,
+    level: 2,
+    nextLevelSlots: 85,
     canEdit: true,
     generalCapacity: 12 + purchasedSlots,
     materialsCapacity: 0,
@@ -1755,7 +1755,7 @@ function ginfo(
     materialsUsed: 0,
     socketsUnlocked: 0,
     socketBags: [null, null, null, null],
-    nextSocketPrice: null,
+    nextSocketLevel: 3,
   };
 }
 
@@ -1888,39 +1888,11 @@ describe('diffGuildBankOp (pure)', () => {
     ]);
   });
 
-  it('buy_slots negates the BEFORE table price the treasury paid', () => {
-    expect(
-      diffGuildBankOp('buy_slots', ginfo(60000, [], 24, 25000), ginfo(35000, [], 30, 50000)),
-    ).toEqual([
-      {
-        itemId: null,
-        count: null,
-        instance: null,
-        // ABSOLUTE: the guild escrow log replays a slot op as "raise the
-        // ladder to at least 30, but only from 24", never as a relative +6.
-        copperDelta: -25000,
-        purchasedSlotsBefore: 24,
-        purchasedSlotsAfter: 30,
-      },
-    ]);
-  });
-
-  it('open_bank (rung 0) negates the BEFORE table price the officer PURSE paid', () => {
-    // The 0 -> 24 opening: the row records the purse copper (the treasury
-    // never moved between the snapshots), and the audit's treasury replay
-    // excludes the op like create_fee.
-    expect(
-      diffGuildBankOp('open_bank', ginfo(60000, [], 0, 90000), ginfo(60000, [], 24, 25000)),
-    ).toEqual([
-      {
-        itemId: null,
-        count: null,
-        instance: null,
-        copperDelta: -90000,
-        purchasedSlotsBefore: 0,
-        purchasedSlotsAfter: 24,
-      },
-    ]);
+  it('the retired ladder ops (buy_slots, open_bank) emit no delta at all', () => {
+    // Bank slots come from the guild level now, so nothing produces either op;
+    // a stray call must never write a ledger row or move the treasury.
+    expect(diffGuildBankOp('buy_slots', ginfo(60000, [], 24), ginfo(35000, [], 30))).toEqual([]);
+    expect(diffGuildBankOp('open_bank', ginfo(60000, [], 0), ginfo(60000, [], 24))).toEqual([]);
   });
 
   it('ALWAYS sets the ladder before-witness on every guild delta it emits', () => {
@@ -1932,8 +1904,6 @@ describe('diffGuildBankOp (pure)', () => {
       diffGuildBankOp('withdraw_gold', ginfo(1500), ginfo(0)),
       diffGuildBankOp('deposit', ginfo(0, []), ginfo(0, [{ itemId: 'wolf_fang', count: 1 }])),
       diffGuildBankOp('withdraw', ginfo(0, [{ itemId: 'wolf_fang', count: 1 }]), ginfo(0, [])),
-      diffGuildBankOp('buy_slots', ginfo(60000, [], 24, 25000), ginfo(35000, [], 30, 50000)),
-      diffGuildBankOp('open_bank', ginfo(0, [], 0, 90000), ginfo(0, [], 24, 25000)),
     ];
     for (const deltas of cases) {
       expect(deltas.length).toBe(1);

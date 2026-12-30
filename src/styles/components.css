@@ -10963,8 +10963,24 @@
     color: var(--color-text-muted);
     margin: 0 0 4px;
   }
+  /* The guild level line under the guild pane's capacity counter: what sizes
+     the bank and what the next guild level adds. */
+  .gbank-level {
+    flex: none;
+    margin: 0 0 6px;
+    color: var(--gold-dim);
+    font-size: 11px;
+    text-align: right;
+  }
   .bank-item.gbank-dormant {
     border-style: dashed;
+  }
+  /* A bag kept in a guild bank socket the guild level no longer opens: it adds
+     no slots but can still be taken out, so it stays clickable and reads as
+     dormant (the dashed border the dormant slot uses). */
+  .bank-socket.gbank-socket-inactive {
+    border-style: dashed;
+    opacity: 0.6;
   }
   .vault-row.gbank-dormant {
     border-style: dashed;

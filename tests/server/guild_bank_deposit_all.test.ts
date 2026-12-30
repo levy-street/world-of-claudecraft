@@ -59,8 +59,12 @@ function rig(saved: object, inventory: InvSlot[], bankRights?: GuildBankRight[])
     rank: 'officer',
     ...(bankRights ? { bankRights } : {}),
   });
-  const start = { treasury: 0, inventory: [], purchasedSlots: 24, ...saved };
+  // The bank opens at guild level 2 (70 slots); a `level` key in `saved`
+  // stamps another level, the session-only stamp the server makes at load.
+  const { level = 2, ...rest } = saved as { level?: number };
+  const start = { treasury: 0, inventory: [], purchasedSlots: 24, ...rest };
   sim.loadGuildBank(GUILD_ID, start);
+  sim.setGuildBankLevel(GUILD_ID, level);
   const meta = sim.meta(sim.playerId);
   if (!meta) throw new Error('missing meta');
   meta.inventory = inventory;
@@ -154,7 +158,8 @@ describe('guild deposit-all', () => {
   });
 
   it('takes the part of a stack that fits and says some stayed', () => {
-    const filler = Array.from({ length: 24 }, () => ({ itemId: POLE, count: 1 }));
+    // Level 2 opens 70 ordinary slots; fill every one.
+    const filler = Array.from({ length: 70 }, () => ({ itemId: POLE, count: 1 }));
     const r = rig({ inventory: filler, vaultRungs: 1, vault: [ore(90)] }, [ore(20)]);
     r.send();
     expect(units(r.meta.inventory, ORE)).toBe(10);
@@ -165,7 +170,7 @@ describe('guild deposit-all', () => {
   });
 
   it('says the bank is full when nothing fits, and moves nothing', () => {
-    const filler = Array.from({ length: 24 }, () => ({ itemId: POLE, count: 1 }));
+    const filler = Array.from({ length: 70 }, () => ({ itemId: POLE, count: 1 }));
     const r = rig({ inventory: filler }, [ore(20)]);
     const before = JSON.stringify([r.meta.inventory, r.book()]);
     r.send();

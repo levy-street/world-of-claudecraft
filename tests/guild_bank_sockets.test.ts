@@ -1,8 +1,12 @@
-// Guild bank bag sockets: the sim half. Pins the socket price table against
-// the personal bank (plus 25%), the three socket ops on the REAL Sim through
-// the module entry points the server wire calls (src/sim/guild_bank_sockets.ts),
-// the load/save shape of the socket fields, and the escrow replay pair
-// (src/sim/guild_bank_socket_replay.ts) with its compare-and-swap witness.
+// Guild bank bag sockets: the sim half. Sockets open FREE with the guild level
+// (src/sim/guild_level.ts GUILD_BANK_SOCKET_LEVELS: 3, 6, 9, 12). Pins the
+// retired paid-unlock price table (the refund and the audit still price it),
+// the two socket ops on the REAL Sim through the module entry points the
+// server wire calls (src/sim/guild_bank_sockets.ts), the level gates (no
+// socketing below level 2, only into sockets the level opened, a bag kept
+// past them still comes out), the load/save shape of the socket fields, and
+// the escrow replay pair (src/sim/guild_bank_socket_replay.ts) with its
+// compare-and-swap witness.
 
 import { describe, expect, it } from 'vitest';
 import { bagCapacity } from '../src/sim/bags';
@@ -16,18 +20,15 @@ import {
   type GuildBankState,
   guildBankCapacity,
   guildBankHoldings,
-  guildBankNextSocketPrice,
+  guildBankOpenSockets,
   guildBankPools,
   netGuildBankOpLogForReplay,
   revertGuildBankDeltasTo,
   sanitizeGuildBankState,
   savedGuildBankState,
 } from '../src/sim/guild_bank';
-import {
-  guildBankSocketBag,
-  guildBankUnlockSocket,
-  guildBankUnsocketBag,
-} from '../src/sim/guild_bank_sockets';
+import { guildBankSocketBag, guildBankUnsocketBag } from '../src/sim/guild_bank_sockets';
+import { guildBankSlotsForLevel } from '../src/sim/guild_level';
 import { Sim } from '../src/sim/sim';
 import type { Entity, WorldContent } from '../src/sim/types';
 
@@ -63,6 +64,8 @@ function officerSim(
     purchasedSlots?: number;
     unlockedSockets?: number;
     socketBags?: (string | null)[];
+    /** The guild level stamped on the book: 12 (all four sockets) unless set. */
+    level?: number;
   } = {},
 ): Sim {
   const sim = new Sim({ seed: 42, playerClass: 'warrior', autoEquip: false, world: WORLD });
@@ -75,6 +78,7 @@ function officerSim(
     unlockedSockets: opts.unlockedSockets ?? 0,
     socketBags: opts.socketBags ?? [null, null, null, null],
   });
+  sim.setGuildBankLevel(GUILD_ID, opts.level ?? 12);
   sim.drainEvents();
   return sim;
 }
@@ -102,79 +106,119 @@ const fingerprint = (sim: Sim): string =>
   JSON.stringify({ copper: meta(sim).copper, inv: meta(sim).inventory, book: book(sim) });
 
 describe('guild bank socket constants', () => {
-  it('has as many sockets as the personal bank, each priced at the personal price plus 25%', () => {
+  it('has as many sockets as the personal bank; the retired unlock prices stay pinned', () => {
     expect(GUILD_BANK_BAG_SOCKETS).toBe(BANK_BAG_SOCKETS);
+    // Nothing sells a socket any more, but the one-time refund and the audit
+    // replay of old unlock_socket rows still price what was paid.
     expect([...GUILD_BANK_SOCKET_PRICES]).toEqual([937_500, 1_250_000, 1_562_500, 1_875_000]);
     expect([...GUILD_BANK_SOCKET_PRICES]).toEqual(BANK_SOCKET_PRICES.map((p) => p * 1.25));
   });
-
-  it('prices the next unlock by the unlock count and returns null once all are unlocked', () => {
-    const b = sanitizeGuildBankState({ purchasedSlots: 24 });
-    for (let n = 0; n < GUILD_BANK_BAG_SOCKETS; n++) {
-      b.unlockedSockets = n;
-      expect(guildBankNextSocketPrice(b)).toBe(GUILD_BANK_SOCKET_PRICES[n]);
-    }
-    b.unlockedSockets = GUILD_BANK_BAG_SOCKETS;
-    expect(guildBankNextSocketPrice(b)).toBeNull();
-  });
 });
 
-describe('guildBankUnlockSocket', () => {
-  it('charges the treasury the table price, in order, and never the purse', () => {
-    const sim = officerSim({ treasury: 10_000_000 });
-    meta(sim).copper = 5;
-    guildBankUnlockSocket(sim.ctx, sim.playerId);
-    expect(book(sim).unlockedSockets).toBe(1);
-    expect(book(sim).treasury).toBe(10_000_000 - 937_500);
-    guildBankUnlockSocket(sim.ctx, sim.playerId);
-    expect(book(sim).unlockedSockets).toBe(2);
-    expect(book(sim).treasury).toBe(10_000_000 - 937_500 - 1_250_000);
-    expect(meta(sim).copper).toBe(5);
+const CLOSED = 'The guild bank opens at guild level 2.';
+
+describe('the guild level opens the sockets (free, nothing to buy)', () => {
+  it('opens one socket at each of levels 3, 6, 9 and 12, whatever unlock count was saved', () => {
+    for (const [level, open] of [
+      [1, 0],
+      [2, 0],
+      [3, 1],
+      [5, 1],
+      [6, 2],
+      [9, 3],
+      [12, 4],
+      [20, 4],
+    ] as const) {
+      const sim = officerSim({ level, unlockedSockets: 4 });
+      expect(guildBankOpenSockets(book(sim)), `level ${level}`).toBe(open);
+      expect(sim.guildBankInfoFor(sim.playerId)?.socketsUnlocked, `level ${level}`).toBe(open);
+    }
   });
 
-  it('refuses an unopened bank, a short treasury, and the ceiling without mutating', () => {
-    const unopened = officerSim({ purchasedSlots: 0 });
-    let before = fingerprint(unopened);
-    guildBankUnlockSocket(unopened.ctx, unopened.playerId);
-    expect(fingerprint(unopened)).toBe(before);
-    expect(errors(unopened)).toContain('Open the guild bank before unlocking a bag socket.');
-
-    const poor = officerSim({ treasury: 937_499 });
-    before = fingerprint(poor);
-    guildBankUnlockSocket(poor.ctx, poor.playerId);
-    expect(fingerprint(poor)).toBe(before);
-    expect(errors(poor)).toContain('Your guild cannot afford that bag socket.');
-
-    const full = officerSim({ unlockedSockets: GUILD_BANK_BAG_SOCKETS });
-    before = fingerprint(full);
-    guildBankUnlockSocket(full.ctx, full.playerId);
-    expect(fingerprint(full)).toBe(before);
-    expect(errors(full)).toContain('The guild bank has no more bag sockets to unlock.');
+  it('names the level that opens the next socket, null once all four are open', () => {
+    const at = (level: number) => {
+      const sim = officerSim({ level });
+      return sim.guildBankInfoFor(sim.playerId)?.nextSocketLevel;
+    };
+    expect([1, 2, 3, 5, 6, 9, 11, 12, 20].map(at)).toEqual([3, 3, 6, 6, 9, 12, 12, null, null]);
   });
 
-  it('refuses a plain member (officer-plus only)', () => {
-    const sim = officerSim({ rank: 'member' });
+  it('level 1 and level 2 refuse socketing a bag (level 1 with the closed line), moving nothing', () => {
+    const closed = officerSim({ level: 1 });
+    closed.addItem(BAG, 1);
+    let before = fingerprint(closed);
+    guildBankSocketBag(closed.ctx, BAG, undefined, closed.playerId);
+    guildBankSocketBag(closed.ctx, BAG, 0, closed.playerId);
+    expect(fingerprint(closed)).toBe(before);
+    expect(errors(closed)).toContain(CLOSED);
+    // Level 2 is open but has no socket yet: no open socket to fill.
+    const two = officerSim({ level: 2 });
+    two.addItem(BAG, 1);
+    before = fingerprint(two);
+    guildBankSocketBag(two.ctx, BAG, undefined, two.playerId);
+    guildBankSocketBag(two.ctx, BAG, 0, two.playerId);
+    expect(fingerprint(two)).toBe(before);
+    expect(errors(two)).toContain('The guild bank has no open bag socket.');
+  });
+
+  it('socketing reaches only the sockets the level opened', () => {
+    const sim = officerSim({ level: 6 }); // two sockets open
+    sim.addItem(BAG, 3);
+    guildBankSocketBag(sim.ctx, BAG, undefined, sim.playerId);
+    guildBankSocketBag(sim.ctx, BAG, undefined, sim.playerId);
+    expect(book(sim).socketBags).toEqual([BAG, BAG, null, null]);
     const before = fingerprint(sim);
-    guildBankUnlockSocket(sim.ctx, sim.playerId);
+    guildBankSocketBag(sim.ctx, BAG, undefined, sim.playerId); // none left open
+    guildBankSocketBag(sim.ctx, BAG, 2, sim.playerId); // a locked target is silent
     expect(fingerprint(sim)).toBe(before);
+    expect(errors(sim)).toContain('The guild bank has no open bag socket.');
+  });
+
+  it('a bag kept in a socket past the open count adds no slots, is kept on save, and comes out', () => {
+    // A book from the retired paid unlock: four bags socketed, but the guild
+    // level opens only one socket.
+    const sim = officerSim({
+      level: 3,
+      unlockedSockets: 4,
+      socketBags: [BAG, BAG, BAG, BAG],
+    });
+    const bagSlots = ITEMS[BAG].bagSlots ?? 0;
+    const pools = guildBankPools(book(sim));
+    expect(pools.general + pools.materials).toBe(guildBankSlotsForLevel(3) + bagSlots);
+    expect(book(sim).socketBags).toEqual([BAG, BAG, BAG, BAG]);
+    expect(savedGuildBankState(book(sim)).socketBags).toEqual([BAG, BAG, BAG, BAG]);
+    guildBankUnsocketBag(sim.ctx, 3, sim.playerId);
+    expect(book(sim).socketBags).toEqual([BAG, BAG, BAG, null]);
+    expect(carried(sim, BAG)).toBe(1);
+    // Once out, that socket is not a target until the level opens it.
+    const before = fingerprint(sim);
+    guildBankSocketBag(sim.ctx, BAG, 3, sim.playerId);
+    expect(fingerprint(sim)).toBe(before);
+  });
+
+  it('a level-1 guild can still take every socketed bag out (withdraw-only)', () => {
+    const sim = officerSim({ level: 1, socketBags: [BAG, null, null, null] });
+    guildBankUnsocketBag(sim.ctx, 0, sim.playerId);
+    expect(book(sim).socketBags[0]).toBeNull();
+    expect(carried(sim, BAG)).toBe(1);
   });
 });
 
 describe('guildBankSocketBag / guildBankUnsocketBag', () => {
   it('moves a carried bag into the first open socket and grows the pools by its slots', () => {
-    const sim = officerSim({ unlockedSockets: 2 });
+    const sim = officerSim({ level: 6 });
     sim.addItem(BAG, 1);
     const general = guildBankPools(book(sim)).general;
     guildBankSocketBag(sim.ctx, BAG, undefined, sim.playerId);
     expect(book(sim).socketBags).toEqual([BAG, null, null, null]);
     expect(carried(sim, BAG)).toBe(0);
     expect(guildBankPools(book(sim)).general).toBe(general + (ITEMS[BAG].bagSlots ?? 0));
-    // The ladder capacity is untouched: the bag adds a pool, not a rung.
-    expect(guildBankCapacity(book(sim))).toBe(24);
+    // The level capacity is untouched: the bag adds to a pool, not the level.
+    expect(guildBankCapacity(book(sim))).toBe(guildBankSlotsForLevel(6));
   });
 
   it('round-trips the bag back into the bags, and a socketed bag blocks disband', () => {
-    const sim = officerSim({ unlockedSockets: 1 });
+    const sim = officerSim({ level: 3 });
     sim.addItem(BAG, 1);
     guildBankSocketBag(sim.ctx, BAG, 0, sim.playerId);
     expect(guildBankHoldings(sim.ctx, GUILD_ID)).toEqual({ copper: 10_000_000, items: 1 });
@@ -185,7 +229,7 @@ describe('guildBankSocketBag / guildBankUnsocketBag', () => {
   });
 
   it('refuses an occupied socket rather than swapping, and a locked socket silently', () => {
-    const sim = officerSim({ unlockedSockets: 1, socketBags: [BAG, null, null, null] });
+    const sim = officerSim({ level: 3, socketBags: [BAG, null, null, null] });
     sim.addItem(BAG, 1);
     let before = fingerprint(sim);
     guildBankSocketBag(sim.ctx, BAG, 0, sim.playerId);
@@ -200,7 +244,7 @@ describe('guildBankSocketBag / guildBankUnsocketBag', () => {
   });
 
   it('refuses a soulbound bag through the anonymous-pipe policy', () => {
-    const sim = officerSim({ unlockedSockets: 1 });
+    const sim = officerSim({ level: 3 });
     sim.addItem(SOULBOUND_BAG, 1);
     const before = fingerprint(sim);
     guildBankSocketBag(sim.ctx, SOULBOUND_BAG, 0, sim.playerId);
@@ -209,7 +253,7 @@ describe('guildBankSocketBag / guildBankUnsocketBag', () => {
   });
 
   it('refuses a non-bag id and an out-of-range socket as malformed input', () => {
-    const sim = officerSim({ unlockedSockets: 4 });
+    const sim = officerSim({ level: 12 });
     sim.addItem(BAG, 1);
     const before = fingerprint(sim);
     guildBankSocketBag(sim.ctx, 'wolf_fang', 0, sim.playerId);
@@ -221,13 +265,13 @@ describe('guildBankSocketBag / guildBankUnsocketBag', () => {
   });
 
   it('refuses a member, and an unsocket into full bags, without mutating', () => {
-    const member = officerSim({ rank: 'member', unlockedSockets: 1 });
+    const member = officerSim({ rank: 'member', level: 3 });
     member.addItem(BAG, 1);
     let before = fingerprint(member);
     guildBankSocketBag(member.ctx, BAG, 0, member.playerId);
     expect(fingerprint(member)).toBe(before);
 
-    const full = officerSim({ unlockedSockets: 1, socketBags: [BAG, null, null, null] });
+    const full = officerSim({ level: 3, socketBags: [BAG, null, null, null] });
     const m = meta(full);
     // Fill every carried slot with unstackable copies so the bag cannot fit.
     for (let i = m.inventory.length; i < bagCapacity(m.bags); i++) {
@@ -258,7 +302,7 @@ describe('the socket fields on load and save', () => {
     expect(sanitizeGuildBankState(saved)).toEqual(b);
   });
 
-  it('clamps the unlock count and moves an illegal socket entry into the inventory, never destroying it', () => {
+  it('clamps the unlock count, keeps a bag in any socket, and moves a non-bag entry into the inventory', () => {
     const b = sanitizeGuildBankState({
       purchasedSlots: 24,
       unlockedSockets: 99,
@@ -268,13 +312,15 @@ describe('the socket fields on load and save', () => {
     expect(b.socketBags).toEqual([BAG, null, null, null]);
     expect(b.inventory.map((s) => s.itemId)).toContain('wolf_fang');
 
-    const locked = sanitizeGuildBankState({
+    // A bag past the saved unlock count stays socketed: sockets open with the
+    // guild level, stamped after load, so the load path never ejects one.
+    const past = sanitizeGuildBankState({
       purchasedSlots: 24,
-      unlockedSockets: 1,
+      unlockedSockets: 0,
       socketBags: [null, BAG, null, null],
     });
-    expect(locked.socketBags).toEqual([null, null, null, null]);
-    expect(locked.inventory).toEqual([expect.objectContaining({ itemId: BAG, count: 1 })]);
+    expect(past.socketBags).toEqual([null, BAG, null, null]);
+    expect(past.inventory).toEqual([]);
   });
 });
 
@@ -307,7 +353,7 @@ const base = (over: Partial<GuildBankState> = {}): GuildBankState => ({
 });
 
 describe('the socket replay (forward + inverse compare-and-swap)', () => {
-  it('replays an unlock only onto the base its index names, and the round trip is the identity', () => {
+  it('a legacy unlock replays only onto the base its index names, and the round trip is the identity', () => {
     const exact = base();
     expect(applyGuildBankDeltasTo(exact, [socketDelta('unlock_socket', 0)])).toBeNull();
     expect(exact.unlockedSockets).toBe(1);
@@ -342,13 +388,23 @@ describe('the socket replay (forward + inverse compare-and-swap)', () => {
     const open = base({ unlockedSockets: 1 });
     expect(applyGuildBankDeltasTo(open, [socketDelta('socket_bag', 0)])).toBeNull();
     expect(open.socketBags[0]).toBe(BAG);
-    // Socketing into an occupied or locked socket conflicts.
+    // Socketing into an occupied socket conflicts.
     expect(applyGuildBankDeltasTo(open, [socketDelta('socket_bag', 0)])?.kind).toBe(
       'socket_conflict',
     );
-    expect(applyGuildBankDeltasTo(open, [socketDelta('socket_bag', 1)])?.kind).toBe(
-      'socket_conflict',
-    );
+    // The replay never asks whether a socket is OPEN: the level is
+    // session-only, never in the durable base, and the sim judged it when the
+    // op ran. A durable base whose saved unlock count is 0 (every refunded
+    // book) still takes the socket.
+    const refunded = base({ unlockedSockets: 0 });
+    expect(applyGuildBankDeltasTo(refunded, [socketDelta('socket_bag', 1)])).toBeNull();
+    expect(refunded.socketBags[1]).toBe(BAG);
+    revertGuildBankDeltasTo(refunded, [socketDelta('socket_bag', 1)]);
+    expect(refunded.socketBags[1]).toBeNull();
+    // And an unsocket's inverse puts the bag back there too.
+    const out = base({ unlockedSockets: 0 });
+    revertGuildBankDeltasTo(out, [socketDelta('unsocket_bag', 2)]);
+    expect(out.socketBags[2]).toBe(BAG);
     // Unsocket needs exactly that bag there.
     expect(
       applyGuildBankDeltasTo(open, [socketDelta('unsocket_bag', 0, { itemId: 'linen_pouch' })])
@@ -379,10 +435,14 @@ describe('the socket replay (forward + inverse compare-and-swap)', () => {
   it('a mixed log reports the FIRST conflict, naming the op that hit it', () => {
     // The caller discards the partially replayed book on any deficit (the
     // applier's all-or-nothing contract), so the deficit is what matters.
-    const log = [socketDelta('unlock_socket', 0), socketDelta('socket_bag', 1)];
+    const log = [
+      socketDelta('socket_bag', 0),
+      socketDelta('unsocket_bag', 1),
+      socketDelta('socket_bag', 0),
+    ];
     const deficit = applyGuildBankDeltasTo(base(), log);
     expect(deficit?.kind).toBe('socket_conflict');
-    expect(deficit?.op).toBe('socket_bag');
+    expect(deficit?.op).toBe('unsocket_bag');
   });
 
   it('netting keeps socket ops in order and lifts the unlock charge into the copper total', () => {

@@ -8,7 +8,7 @@ import { VAULT_UPGRADE_PRICES } from '../src/sim/materials_vault';
 
 // The storage-price authority guard (Bank Storage phase 09): clients RENDER
 // wire prices (BankInfo.nextExpansionCost / nextSocketCost,
-// VaultInfo.nextUpgradeCost, GuildBankInfo.nextExpansionPrice) and never
+// VaultInfo.nextUpgradeCost; the guild bank no longer sells slots) and never
 // decide a cost themselves, so a server-side price retune (the
 // SimConfig.storagePrices override) reaches every client without a bundle
 // update and no stale client can quote a price the server no longer charges.

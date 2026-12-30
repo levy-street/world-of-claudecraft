@@ -9226,8 +9226,6 @@ export class Sim {
   guildBankWithdrawGold(_amount: number): void {}
   guildBankDeposit(_slotIndex: number, _count?: number): void {}
   guildBankWithdraw(_slotIndex: number, _count?: number): void {}
-  guildBankBuySlots(): void {}
-  guildBankUnlockSocket(): void {}
   guildBankSocketBag(_itemId: string, _socket?: number, _target?: { slotIndex: number }): void {}
   guildBankUnsocketBag(_socket: number): void {}
   guildVaultWithdraw(_rowIndex: number, _count?: number): void {}
@@ -9998,8 +9996,9 @@ export class Sim {
     guildBankMod.guildBankWithdraw(this.ctx, slotIndex, count, pid, selection);
   }
 
-  guildBankBuySlotsFor(pid: number): void {
-    guildBankMod.guildBankBuySlots(this.ctx, pid);
+  /** The server's level stamp for a loaded book (guild_bank.ts stampGuildBankLevel). */
+  setGuildBankLevel(guildId: number, level: number): void {
+    guildBankMod.stampGuildBankLevel(this.ctx, guildId, level);
   }
 
   guildBankInfoFor(pid: number): import('../world_api').GuildBankInfo | null {

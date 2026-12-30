@@ -1129,8 +1129,11 @@ describe('persistence', () => {
       'src/sim/guild_bank.ts: if (book.unlockedSockets > 0) saved.unlockedSockets = book.unlockedSockets;',
       'src/sim/guild_bank_socket_replay.ts: book.unlockedSockets = i + 1;',
       'src/sim/guild_bank_socket_replay.ts: book.unlockedSockets = i;',
-      'src/sim/guild_bank_sockets.ts: book.unlockedSockets += 1;',
     ]);
+    // The guild bank's paid unlock is retired (sockets open by guild level), so
+    // its live writer is gone; the replay arms above stay for old ledger rows.
+    // The one-time boot refund zeroes the GUILD book's count in SQL
+    // (server/guild_bank_level_refund.ts), never a personal bank's.
   });
 });
 

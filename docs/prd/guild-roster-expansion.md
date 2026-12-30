@@ -69,6 +69,21 @@ backoffice reads, the page compare-and-set, and the world map's label budget
 are all bounded by it. If the economy ever grows past the curve, the cap is
 still one constant.
 
+## Guild level and the account rule (2026-12-30)
+
+Each roster page is a GUILD LEVEL: level = pages bought + 1
+(`src/sim/guild_level.ts`), and the level sizes the guild bank (none at level 1,
+70 slots at level 2, up to 300 at level 20, and a free bag socket at each of
+levels 3, 6, 9 and 12; docs/guild-bank/state.md). To buy
+the next page the guild must hold at least 10% of its current seats, rounded
+up, as DIFFERENT player accounts (`guildLevelAccountsRequired`; alts on one
+account count once), so a one-player guild cannot level its bank into extra
+storage. The service checks it before charging (refusal `needAccounts`, with
+the counts) and the compare-and-set re-checks it inside the purchase
+transaction (`GUILD_ROSTER_PAGE_CAS_SQL`), so a member leaving mid-purchase
+misses the write. The expand confirm names the level it reaches, the accounts
+it needs and the bank size it brings.
+
 ## Who pays, and from where
 
 The Guild Master pays from their OWN purse, the guild creation fee precedent.

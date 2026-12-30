@@ -164,7 +164,8 @@ describe('buyGuildRosterPageAtomic: the committed path', () => {
     expect(mocks.lock).toHaveBeenCalledWith(h.transaction, 5);
     const [cas, receipt] = h.transaction.query.mock.calls;
     expect(sqlOf(cas)).toBe(GUILD_ROSTER_PAGE_CAS_SQL);
-    expect(cas[1]).toEqual([42, 2, GUILD_ROSTER_MAX_PAGES, 7]);
+    // $5: the different accounts a 2-page guild (140 seats) needs, 10% rounded up.
+    expect(cas[1]).toEqual([42, 2, GUILD_ROSTER_MAX_PAGES, 7, 14]);
     expect(sqlOf(receipt)).toBe(GUILD_ROSTER_RECEIPT_INSERT_SQL);
     expect(receipt[1]).toEqual(['roster:test', 42, 3, 7, 400_000]);
     // The fenced save rides the same transaction with the lease and the lock.

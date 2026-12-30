@@ -46,7 +46,7 @@ vi.mock('../server/db', () => ({
       return { rows: [] };
     }),
   },
-  GUILD_BANK_ROW_MAX_BYTES: 262144,
+  GUILD_BANK_ROW_MAX_BYTES: 1_572_864,
   saveCharacterState: dbMock.saveCharacterState,
   saveCharacterAndGuildBankState: dbMock.saveCharacterAndGuildBankState,
   saveCharacterAndMarketState: dbMock.saveCharacterAndMarketState,
@@ -205,6 +205,7 @@ function officerSetup(server: GameServer, session: ClientSession, treasury = 100
   moveToBanker(server, session.pid);
   stampMember(server, session, 'officer');
   server.sim.loadGuildBank(GUILD_ID, { treasury, inventory: [], purchasedSlots: 24 });
+  server.sim.setGuildBankLevel(GUILD_ID, 2);
   // Durable truth starts EQUAL to the live book, exactly as the boot load
   // leaves it: the live book is loaded FROM the row.
   durableBooks.set(GUILD_ID, { treasury, inventory: [], purchasedSlots: 24 });
@@ -335,16 +336,20 @@ describe('loadGuildBanksIntoSim (the boot load, against a REAL Sim)', () => {
     expect(sim.guildBanks.has(8)).toBe(true);
     // The boot load sanitizes (normalizeLoadedMaterialSlot), so the unsigned
     // legacy wolf_fang stack picks up its exact provenance on the way in.
+    // The load also stamps the session-only guild level (rows without
+    // rosterPages read as 0 pages, level 1); the saved shape never carries it.
     expect(sim.guildBanks.get(7)).toEqual({
       ...NO_SOCKETS,
       ...book,
       inventory: [{ itemId: 'wolf_fang', count: 2, materialSources: [{ count: 2, source: {} }] }],
+      level: 1,
     });
     expect(sim.guildBanks.get(8)).toEqual({
       ...NO_SOCKETS,
       treasury: 0,
       inventory: [],
       purchasedSlots: 0,
+      level: 1,
     });
   });
 
@@ -428,6 +433,7 @@ describe('GameServer.loadGuildBanks (boot retry)', () => {
       treasury: 321,
       inventory: [],
       purchasedSlots: 24,
+      level: 1,
     });
   });
 
@@ -491,7 +497,7 @@ describe('GameServer.loadGuildBanks (boot retry)', () => {
 });
 
 describe('the round trip (serialize -> reload on a fresh Sim)', () => {
-  it('a book with treasury, plain and instanced stacks, and expansions deep-equals', () => {
+  it('a book with treasury, plain and instanced stacks, and its saved slot count deep-equals', () => {
     const server = new GameServer();
     const { session } = joinServer(server, 1, 'Round');
     officerSetup(server, session, 60_000);
@@ -501,15 +507,33 @@ describe('the round trip (serialize -> reload on a fresh Sim)', () => {
     const idx = meta.inventory.findIndex((s) => s.itemId === 'wolf_fang');
     dispatch(server, session, { cmd: 'guild_bank_deposit', slot: idx, count: 4 });
     dispatch(server, session, { cmd: 'guild_bank_deposit_gold', amount: 12_345 });
-    dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
     const serialized = server.sim.serializeGuildBank(GUILD_ID);
     expect(serialized).not.toBeNull();
 
     // Restart shape: a fresh sim boot-loads the serialized row.
     const sim2 = new Sim({ seed: 99, playerClass: 'mage', autoEquip: false });
-    loadGuildBanksIntoSim(sim2, [{ guildId: GUILD_ID, data: serialized, oversized: false }]);
-    expect(sim2.guildBanks.get(GUILD_ID)).toEqual({ ...NO_SOCKETS, ...serialized });
+    loadGuildBanksIntoSim(sim2, [
+      { guildId: GUILD_ID, data: serialized, oversized: false, rosterPages: 3 },
+    ]);
+    // The live book is the saved shape plus the level stamped from the roster.
+    expect(sim2.guildBanks.get(GUILD_ID)).toEqual({ ...NO_SOCKETS, ...serialized, level: 4 });
     expect(sim2.serializeGuildBank(GUILD_ID)).toEqual(serialized);
+  });
+
+  it('a saved row carrying a tampered level is ignored: the roster decides, the save never has one', () => {
+    const sim = new Sim({ seed: 5, playerClass: 'warrior', autoEquip: false });
+    loadGuildBanksIntoSim(sim, [
+      {
+        guildId: GUILD_ID,
+        data: { treasury: 10, inventory: [], purchasedSlots: 0, level: 46 },
+        oversized: false,
+        rosterPages: 1,
+      },
+    ]);
+    expect(sim.guildBanks.get(GUILD_ID)?.level).toBe(2);
+    const saved = sim.serializeGuildBank(GUILD_ID);
+    expect(saved).not.toBeNull();
+    expect(Object.keys(saved as object)).not.toContain('level');
   });
 });
 
@@ -531,116 +555,30 @@ describe('the dispatch observer: ledger rows + the dirty mark', () => {
     });
   });
 
-  it('opening the bank (rung 0) queues an open_bank row: purse charged, treasury untouched', () => {
-    const server = new GameServer();
-    const { session } = joinServer(server, 1, 'Opener');
-    moveToBanker(server, session.pid);
-    server.sim.setPlayerGuildMembership(session.pid, { guildId: GUILD_ID, rank: 'officer' });
-    server.sim.loadGuildBank(GUILD_ID, { treasury: 5_000, inventory: [], purchasedSlots: 0 });
-    const meta = server.sim.players.get(session.pid);
-    if (!meta) throw new Error('missing meta');
-    meta.copper = 100_000;
-    dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
-    // The sim resolved rung 0: purse-paid, 24 slots granted, treasury as-was.
-    expect(meta.copper).toBe(10_000);
-    expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({
-      ...NO_SOCKETS,
-      treasury: 5_000,
-      inventory: [],
-      purchasedSlots: 24,
-    });
-    expect([...session.dirtyGuildBanks.keys()]).toEqual([GUILD_ID]);
-    // The observer renamed the op: open_bank, never buy_slots (the audit's
-    // treasury replay excludes purse-paid rows by this name).
-    expect(session.unflushedGuildBankOps.get(GUILD_ID)).toEqual([
-      {
-        op: 'open_bank',
-        itemId: null,
-        count: null,
-        instance: null,
-        craftedRecipeId: null,
-        materialSources: null,
-        copperDelta: -90_000,
-        // ABSOLUTE, never relative: "this op moved the ladder 0 -> 24". A
-        // relative "+24" replayed onto a base that already opened would grant
-        // the rung twice.
-        purchasedSlotsBefore: 0,
-        purchasedSlotsAfter: 24,
-      },
-    ]);
-    expect(queuedLedgerRows(session)).toHaveLength(1);
-    expect(queuedLedgerRows(session)[0]).toMatchObject({
-      characterId: 1,
-      op: 'open_bank',
-      copperDelta: -90_000,
-      purchasedSlotsAfter: 24,
-      container: 'guild',
-      containerId: GUILD_ID,
-    });
-    // A later expansion still records plain buy_slots from the treasury.
-    meta.copper = 100_000; // refill the purse for the treasury top-up deposit
-    dispatch(server, session, { cmd: 'guild_bank_deposit_gold', amount: 30_000 });
-    dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
-    const ops = queuedLedgerRows(session).slice(-2);
-    expect(ops.map((o) => o.op)).toEqual(['deposit_gold', 'buy_slots']);
-    expect(ops[1].copperDelta).toBe(-625); // rung 1, treasury-paid
-  });
-
-  it('a tampered below-base count still records open_bank (the rung derivation matches the sim)', () => {
-    // A live count below the opened base is NOT a valid ladder position, but
-    // the sim's buy op floors it to rung 0 and charges the PURSE. The
-    // observer must derive the rung the same way (guildBankRungsBought), not
-    // compare against literal zero: naming this row buy_slots would count
-    // purse copper in the audit's treasury replay and let a later revert
-    // mint 90_000 treasury copper.
-    const server = new GameServer();
-    const { session } = joinServer(server, 1, 'TamperedOpen');
-    moveToBanker(server, session.pid);
-    server.sim.setPlayerGuildMembership(session.pid, { guildId: GUILD_ID, rank: 'officer' });
-    server.sim.loadGuildBank(GUILD_ID, { treasury: 5_000, inventory: [], purchasedSlots: 0 });
-    const book = server.sim.guildBanks.get(GUILD_ID);
-    if (!book) throw new Error('missing book');
-    book.purchasedSlots = 6; // hostile: below the 24-slot base (load-path floor bypassed)
-    const meta = server.sim.players.get(session.pid);
-    if (!meta) throw new Error('missing meta');
-    meta.copper = 100_000;
-    dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
-    expect(meta.copper).toBe(10_000); // rung 0: purse-paid
-    expect(server.sim.guildBanks.get(GUILD_ID)?.treasury).toBe(5_000); // never the treasury
-    expect(queuedLedgerRows(session)).toHaveLength(1);
-    expect(queuedLedgerRows(session)[0]).toMatchObject({
-      op: 'open_bank',
-      copperDelta: -90_000,
-      // purchasedSlotsBefore is NOT a ledger column (insertBankLedgerRow picks
-      // its columns explicitly); it rides the in-memory delta only, asserted
-      // just below.
-      purchasedSlotsAfter: 30,
-    });
-    // The tampered live count IS the op's own before witness, so a replay
-    // demands durable truth already stand at (or past) it rather than
-    // granting the rung onto a base that never paid for it.
-    expect(session.unflushedGuildBankOps.get(GUILD_ID)?.[0]).toMatchObject({
-      op: 'open_bank',
-      purchasedSlotsBefore: 6,
-      purchasedSlotsAfter: 30,
-    });
-  });
-
-  it('a purse-poor rung-0 open is refused: no row, nothing dirty, nothing granted', async () => {
-    const server = new GameServer();
-    const { session } = joinServer(server, 1, 'PoorOpener');
-    moveToBanker(server, session.pid);
-    server.sim.setPlayerGuildMembership(session.pid, { guildId: GUILD_ID, rank: 'officer' });
-    server.sim.loadGuildBank(GUILD_ID, { treasury: 10_000_000, inventory: [], purchasedSlots: 0 });
-    const meta = server.sim.players.get(session.pid);
-    if (!meta) throw new Error('missing meta');
-    meta.copper = 89_999; // treasury wealth must not substitute for the purse
-    dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
-    expect(meta.copper).toBe(89_999);
-    expect(server.sim.guildBanks.get(GUILD_ID)?.purchasedSlots).toBe(0);
+  it('the retired buy command is inert: no row, nothing dirty, no pocket moves', async () => {
+    // Bank slots come from the guild level now (src/sim/guild_level.ts); a
+    // stale client still sending guild_bank_buy_slots must reach nothing,
+    // whether the book is unopened or opened and whatever either pocket holds.
+    for (const purchasedSlots of [0, 24]) {
+      const server = new GameServer();
+      const { session } = joinServer(server, 1, `StaleBuyer${purchasedSlots}`);
+      moveToBanker(server, session.pid);
+      server.sim.setPlayerGuildMembership(session.pid, { guildId: GUILD_ID, rank: 'officer' });
+      server.sim.loadGuildBank(GUILD_ID, { treasury: 10_000_000, inventory: [], purchasedSlots });
+      server.sim.setGuildBankLevel(GUILD_ID, 2);
+      const meta = server.sim.players.get(session.pid);
+      if (!meta) throw new Error('missing meta');
+      meta.copper = 100_000;
+      dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
+      expect(meta.copper).toBe(100_000);
+      expect(server.sim.guildBanks.get(GUILD_ID)?.purchasedSlots).toBe(purchasedSlots);
+      expect(server.sim.guildBanks.get(GUILD_ID)?.treasury).toBe(10_000_000);
+      expect(session.dirtyGuildBanks.size).toBe(0);
+      expect(session.unflushedGuildBankOps.get(GUILD_ID) ?? []).toEqual([]);
+      expect(queuedLedgerRows(session)).toHaveLength(0);
+    }
     await bankLedgerIdle();
     expect(dbMock.insertBankLedgerRow).not.toHaveBeenCalled();
-    expect(session.dirtyGuildBanks.size).toBe(0);
   });
 
   it('a refused op (treasury short) writes NO row and marks nothing dirty', async () => {
@@ -745,8 +683,8 @@ describe('the escrow save arm (GameServer.saveCharacter)', () => {
     dbMock.saveCharacterAndGuildBankState.mockResolvedValueOnce(false);
     await priv(server).saveCharacter(session);
     // Live state returned to durable truth; the doomed session's mark cleared.
-    expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({
-      ...NO_SOCKETS,
+    // (The saved shape: the live book also carries the session-only level.)
+    expect(server.sim.serializeGuildBank(GUILD_ID)).toEqual({
       treasury: 100_000,
       inventory: [],
       purchasedSlots: 24,
@@ -1295,15 +1233,15 @@ describe('mergeGuildBankRow (the escrow merge, unit)', () => {
     // through to a write. One 3-byte character per code unit, sized to sit
     // UNDER the bound by string length and OVER it by bytes; the assertions
     // below fix both measurements so a future edit cannot make this vacuous.
-    const padding = '一'.repeat(100_000); // 100k units, 300k UTF-8 bytes
+    const padding = '一'.repeat(600_000); // 600k units, 1.8M UTF-8 bytes
     const book = {
       treasury: 0,
       inventory: [{ itemId: padding, count: 1 }],
       purchasedSlots: 24,
     };
     const serialized = JSON.stringify(book);
-    expect(serialized.length).toBeLessThan(262_144); // would have PASSED the old gate
-    expect(Buffer.byteLength(serialized, 'utf8')).toBeGreaterThan(262_144); // SQL sees this
+    expect(serialized.length).toBeLessThan(1_572_864); // would have PASSED the old gate
+    expect(Buffer.byteLength(serialized, 'utf8')).toBeGreaterThan(1_572_864); // SQL sees this
     const merged = mergeGuildBankRow(book, []);
     expect(merged.data).toBeNull();
     expect(merged.result.rowUnusable).toBe(true);
@@ -1311,7 +1249,7 @@ describe('mergeGuildBankRow (the escrow merge, unit)', () => {
     // Control: the same book with ASCII padding of the same BYTE size is
     // refused too, and an ordinary book still writes. Without these the test
     // could pass on a gate that refuses everything.
-    const ascii = { ...book, inventory: [{ itemId: 'a'.repeat(300_000), count: 1 }] };
+    const ascii = { ...book, inventory: [{ itemId: 'a'.repeat(1_800_000), count: 1 }] };
     expect(mergeGuildBankRow(ascii, []).result.rowUnusable).toBe(true);
     const ordinary = {
       treasury: 5,
@@ -2210,6 +2148,7 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     joinServer(server, 1, 'Reader');
     expect(priv(server).social.tx.beginGuildBankDelete(GUILD_ID)).toBeNull();
     server.sim.loadGuildBank(GUILD_ID, { treasury: 42, inventory: [], purchasedSlots: 0 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     expect(priv(server).social.tx.beginGuildBankDelete(GUILD_ID)).toEqual({ copper: 42, items: 0 });
   });
 
@@ -2231,22 +2170,19 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     expect(priv(server).social.tx.beginGuildBankDelete(GUILD_ID)).toEqual({ copper: 0, items: 0 });
   });
 
-  // Two officers alternating LADDER rungs: officer A's rung waits on officer
-  // B's opening while officer B's next rung waits on officer A's, so neither
-  // replay can ever apply first. (This used to be described as the ONLY shape
-  // that can deadlock both replays, gold and items being unable to: true for
-  // one fungible, false for two item identities, which is the 2026-09-01
-  // production incident the unsettled gate now refuses at dispatch; see the
-  // gate's own describe block below.) The gate refuses a rung on top of an
-  // unsettled one, so the deadlock is SEEDED under it: B's opening and both
-  // gold deposits go through dispatch (never gated), the two rungs are
-  // dispatched with the other officer hidden from the gate.
+  // Two officers swapping two item identities: officer A takes officer B's
+  // unsettled venom glands while officer B takes officer A's unsettled spider
+  // legs, so neither replay can ever apply first (each withdraw needs the
+  // other's deposit to be durable). This is the 2026-09-01 production shape
+  // the unsettled gate now refuses at dispatch (see the gate's own describe
+  // block below), so the deadlock is SEEDED under it: the deposits go through
+  // dispatch, the two cross withdrawals are dispatched with the other officer
+  // hidden from the gate. (It used to be seeded with two alternating paid
+  // ladder rungs; the ladder is retired, the bank's size comes from the guild
+  // level.) Both gold deposits stay so the purse arithmetic below is unchanged.
   function ladderDeadlock(server: GameServer, a: ClientSession, b: ClientSession): void {
     officerSetup(server, a, 0);
-    durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 0 });
-    const book = server.sim.guildBanks.get(GUILD_ID);
-    if (!book) throw new Error('missing book');
-    book.purchasedSlots = 0; // unopened, matching the durable row
+    durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     moveToBanker(server, b.pid);
     const bMeta = server.sim.players.get(b.pid);
     if (!bMeta) throw new Error('missing meta');
@@ -2255,20 +2191,39 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
       server.sim.setPlayerGuildMembership(a.pid, { guildId: GUILD_ID, rank: 'officer' });
       server.sim.setPlayerGuildMembership(b.pid, { guildId: GUILD_ID, rank: 'officer' });
     };
+    const bagSlot = (pid: number, itemId: string): number => {
+      const idx = server.sim.players.get(pid)?.inventory.findIndex((x) => x.itemId === itemId);
+      if (idx === undefined || idx < 0) throw new Error(`${itemId} is not in the bags of ${pid}`);
+      return idx;
+    };
+    const bookSlot = (itemId: string): number => {
+      const idx = server.sim.guildBanks
+        .get(GUILD_ID)
+        ?.inventory.findIndex((x) => x?.itemId === itemId);
+      if (idx === undefined || idx < 0) throw new Error(`${itemId} is not in the book`);
+      return idx;
+    };
+    server.sim.addItem('spider_leg', 20, a.pid);
+    server.sim.addItem('venom_gland', 20, b.pid);
     stampBoth();
-    dispatch(server, b, { cmd: 'guild_bank_buy_slots' }); // B opens, 0 -> 24
-    stampBoth();
+    dispatch(server, a, { cmd: 'guild_bank_deposit', slot: bagSlot(a.pid, 'spider_leg') });
     dispatch(server, a, { cmd: 'guild_bank_deposit_gold', amount: 25_000 });
-    // A buys rung 1, 24 -> 30, on top of B's unsettled opening.
-    dispatchUnderGate(server, a, { cmd: 'guild_bank_buy_slots' }, [b]);
     stampBoth();
+    dispatch(server, b, { cmd: 'guild_bank_deposit', slot: bagSlot(b.pid, 'venom_gland') });
     dispatch(server, b, { cmd: 'guild_bank_deposit_gold', amount: 50_000 });
-    // B buys rung 2, 30 -> 36, on top of A's unsettled rung.
-    dispatchUnderGate(server, b, { cmd: 'guild_bank_buy_slots' }, [a]);
     stampBoth();
-    expect(server.sim.guildBanks.get(GUILD_ID)?.purchasedSlots).toBe(36);
-    // Neither log can be replayed: A's rung needs the ladder at exactly 24
-    // (B's opening), B's needs it at exactly 30 (A's rung).
+    // A takes B's unsettled glands; B takes A's unsettled legs.
+    dispatchUnderGate(server, a, { cmd: 'guild_bank_withdraw', slot: bookSlot('venom_gland') }, [
+      b,
+    ]);
+    stampBoth();
+    dispatchUnderGate(server, b, { cmd: 'guild_bank_withdraw', slot: bookSlot('spider_leg') }, [a]);
+    stampBoth();
+    const live = server.sim.guildBanks.get(GUILD_ID);
+    expect(live?.inventory.filter((x) => x !== null)).toEqual([]);
+    expect(live?.treasury).toBe(75_000);
+    // Neither log can be replayed: A's withdraw needs B's glands durable, B's
+    // needs A's legs durable.
     expect(a.dirtyGuildBanks.has(GUILD_ID)).toBe(true);
     expect(b.dirtyGuildBanks.has(GUILD_ID)).toBe(true);
   }
@@ -2524,7 +2479,7 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
     dbMock.saveCharacterAndMarketState.mockResolvedValue(true);
     // Live state returned to durable truth: the unflushable withdrawal is
     // gone from the live book (its character half never persisted either).
-    expect(server.sim.guildBanks.get(GUILD_ID)).toEqual({ ...NO_SOCKETS, ...durable });
+    expect(server.sim.serializeGuildBank(GUILD_ID)).toEqual(durable);
     expect(session.dirtyGuildBanks.size).toBe(0);
   }, 30_000);
 });
@@ -2684,30 +2639,6 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     expect(a.escrowQuarantined).toBe(false);
     expect(durableBook()).toEqual({ treasury: 0, inventory: [], purchasedSlots: 24 });
     expect(durableChars.get(1)?.copper).toBe(640_000);
-  });
-
-  it("a rung bought on top of another officer's unsettled rung is refused, never deadlocked", async () => {
-    const server = new GameServer();
-    const aJoin = joinServer(server, 1, 'RungA');
-    const a = aJoin.session;
-    const b = joinServer(server, 2, 'OpenerB').session;
-    officerSetup(server, a, 0);
-    durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 0 });
-    liveBook(server).purchasedSlots = 0; // unopened, matching the durable row
-    secondOfficer(server, b);
-    dispatch(server, b, { cmd: 'guild_bank_buy_slots' }); // B opens, 0 -> 24, unsettled
-    expect(liveBook(server).purchasedSlots).toBe(24);
-    dispatch(server, a, { cmd: 'guild_bank_deposit_gold', amount: 100_000 });
-    dispatch(server, a, { cmd: 'guild_bank_buy_slots' }); // refused: B's opening is unsettled
-    expect(notices(aJoin.sent)).toContain(NOTICE);
-    expect(liveBook(server).purchasedSlots).toBe(24);
-    await vi.waitFor(() => expect(b.dirtyGuildBanks.size).toBe(0));
-    restamp(server, a);
-    dispatch(server, a, { cmd: 'guild_bank_buy_slots' });
-    expect(liveBook(server).purchasedSlots).toBe(30);
-    expect(await priv(server).saveCharacter(a)).toBe(true);
-    expect(a.escrowQuarantined).toBe(false);
-    expect(durableBook()).toEqual(expect.objectContaining({ purchasedSlots: 30 }));
   });
 
   it('refuses selected unsettled material sources at dispatch and flushes their depositor', async () => {
@@ -3721,6 +3652,7 @@ describe('adminPurgeGuildBankSlot (the operator escape hatch)', () => {
     moveToBanker(server, session.pid);
     stampMember(server, session, 'officer', { durable: false }); // kicked since login
     server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     seatDormant(server);
 

@@ -223,6 +223,9 @@ export const KNOWN_OPS = new Set([
   'withdraw_gold',
   'create_fee',
   'open_bank',
+  // The one-time refund of the retired guild ladder (server/guild_bank_level_refund.ts):
+  // treasury copper minted back, with the book's purchasedSlots reset to 0.
+  'refund_slots',
   ESCROW_DEFICIT_OP,
   'admin_purge',
   COUNTERPARTY_ORPHAN_OP,
@@ -280,7 +283,9 @@ function bookCopperDelta(row) {
     case 'buy_slots':
     case 'unlock_socket':
     case 'buy_vault_rung':
-      // A guild socket unlock and a vault rung are TREASURY-paid, like buy_slots.
+    // A guild socket unlock and a vault rung are TREASURY-paid, like buy_slots.
+    case 'refund_slots':
+      // The retired ladder and socket refund is a TREASURY credit.
       return Number(row.copper_delta) || 0;
     default:
       // open_bank / create_fee are purse-paid; item ops and purges move none.
@@ -298,6 +303,10 @@ function copperSinkOf(row) {
     case 'buy_vault_rung':
       // copper_delta is the negated price on all five, so the burn is its
       // negation. A ladder rung, a socket, and a creation fee are paid to nobody.
+      return -(Number(row.copper_delta) || 0);
+    case 'refund_slots':
+      // The ladder refund pays the treasury back what the retired rungs burned:
+      // a deliberate mint, so its sink is negative (the world gained copper).
       return -(Number(row.copper_delta) || 0);
     default:
       return 0;
@@ -942,6 +951,32 @@ function checkRowShape(row, findings) {
         detail: `${row.op} row ${row.id} has copper_delta ${String(row.copper_delta)}`,
       });
     }
+  } else if (row.op === 'refund_slots') {
+    // The one-time refund of the retired guild ladder: a positive treasury
+    // credit that resets the book's purchasedSlots to 0 and moves no item.
+    if (row.count != null) {
+      findings.push({
+        ...base,
+        kind: 'count_on_refund',
+        detail: `refund_slots row ${row.id} carries a count ${String(row.count)}`,
+      });
+    }
+    // Zero is legal: a treasury already at its cap is credited nothing, and
+    // the row still records the reset.
+    if (Number(row.copper_delta) < 0) {
+      findings.push({
+        ...base,
+        kind: 'negative_refund',
+        detail: `refund_slots row ${row.id} has copper_delta ${String(row.copper_delta)}`,
+      });
+    }
+    if (Number(row.purchased_slots_after) !== 0) {
+      findings.push({
+        ...base,
+        kind: 'slots_on_refund',
+        detail: `refund_slots row ${row.id} has purchased_slots_after ${String(row.purchased_slots_after)}`,
+      });
+    }
   } else if (row.op === 'create_fee') {
     // The founder's purse paid the (positive) creation fee; a newborn guild
     // has no expansions yet.
@@ -985,6 +1020,7 @@ function checkRowShape(row, findings) {
     row.op === 'withdraw_gold' ||
     row.op === 'create_fee' ||
     row.op === 'open_bank' ||
+    row.op === 'refund_slots' ||
     row.op === 'admin_purge' ||
     GUILD_VAULT_OPS.has(row.op) ||
     row.op === ESCROW_DEFICIT_OP ||
@@ -1128,6 +1164,12 @@ function replaySocketStore(groupRows, base, findings, prices, retired) {
         });
       }
       unlockRows += 1;
+    } else if (row.op === 'refund_slots') {
+      // The one-time guild refund (server/guild_bank_level_refund.ts) pays the
+      // socket unlocks back and resets the book's unlockedSockets to 0, so the
+      // unlock count the state must match restarts with it. The socketed bags
+      // themselves stay (the refund never moves an item).
+      unlockRows = 0;
     }
   }
   return { socketNet, unlockRows };
@@ -1386,6 +1428,14 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
       // the commands that actually move the guild ladder. Personal and vault
       // rows remain one-character FIFO streams, where every row is ordered.
       if (group.container === 'guild') {
+        // The ladder refund resets the book to 0 at boot, after every earlier
+        // row committed, so it restarts both the final witness and the
+        // regression scan (later rows observe the reset book).
+        if (row.op === 'refund_slots') {
+          finalPurchased = after;
+          prevPurchased = null;
+          continue;
+        }
         finalPurchased = finalPurchased === null ? after : Math.max(finalPurchased, after);
         if (row.op !== 'open_bank' && row.op !== 'buy_slots') continue;
       }
@@ -1476,10 +1526,10 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
     }
 
     if (group.container === 'guild') {
-      // Treasury replay: deposit_gold, withdraw_gold, buy_slots, and
-      // unlock_socket (and buy_vault_rung) all move TREASURY copper; create_fee (the founder's
-      // purse) and open_bank (the opening officer's purse, ladder rung 0) are
-      // excluded.
+      // Treasury replay: deposit_gold, withdraw_gold, buy_slots,
+      // unlock_socket, buy_vault_rung and the retired ladder's refund_slots all
+      // move TREASURY copper; create_fee (the founder's purse) and open_bank
+      // (the opening officer's purse, ladder rung 0) are excluded.
       // More copper leaving the treasury than ever entered it is a
       // dupe/corruption signature. As with item replay above, rows from
       // different officers' atomic saves may interleave in an order that
@@ -1493,7 +1543,8 @@ export function auditBank({ ledgerRows, characters, guildBanks, projectPersonalS
           row.op !== 'withdraw_gold' &&
           row.op !== 'buy_slots' &&
           row.op !== 'unlock_socket' &&
-          row.op !== 'buy_vault_rung'
+          row.op !== 'buy_vault_rung' &&
+          row.op !== 'refund_slots'
         ) {
           continue;
         }

@@ -8,9 +8,9 @@
 // hidden: one the pipe policy refuses blocks disbanding, so it renders locked,
 // and an id this bundle does not know stays withdrawable.
 
-import { guildBankRungsBought } from '../sim/guild_bank';
 import { isGuildDepositAllSlot } from '../sim/guild_bank_deposit_all';
 import { guildBankViewerCan } from '../sim/guild_bank_rights';
+import { GUILD_BANK_OPEN_LEVEL } from '../sim/guild_level';
 import { guildVaultCapacity } from '../sim/guild_vault_store';
 import type { MaterialComposition } from '../sim/material_sources';
 import { baseMaterialFor } from '../sim/professions/material_grades';
@@ -78,19 +78,30 @@ export function guildVaultRowIdentity(
   return canonical([row.itemId, row.instance ?? null, row.craftedRecipeId ?? null]);
 }
 
-/** Hidden while the vault is not on the wire (an older server) and while the
- *  bank is unopened: the vault cannot be bought before the bank itself. */
+/** True below the guild level that opens the bank (src/sim/guild_level.ts):
+ *  the bank takes no deposits and the vault cannot be bought. An older
+ *  server's snapshot without a level reads as level 1. */
+function guildBankClosed(guild: GuildBankInfo): boolean {
+  const level = Number.isInteger(guild.level) ? guild.level : 1;
+  return level < GUILD_BANK_OPEN_LEVEL;
+}
+
+/** Hidden while the vault is not on the wire (an older server), and while the
+ *  bank is CLOSED (below the opening guild level) with no vault to show: the
+ *  vault cannot be bought before the bank opens. A closed bank that still has
+ *  a vault (rungs or stock) shows it, withdraw-only, so nothing is stranded. */
 export function buildGuildVaultView(
   guild: GuildBankInfo | null | undefined,
   vault: GuildVaultInfo | null | undefined,
   lookup: GuildBankItemLookup,
 ): GuildVaultViewModel {
-  if (!guild || !vault || guildBankRungsBought(guild.purchasedSlots) === 0)
-    return { kind: 'hidden' };
+  if (!guild || !vault) return { kind: 'hidden' };
+  const closed = guildBankClosed(guild);
+  if (closed && vault.rungs === 0 && vault.rows.length === 0) return { kind: 'hidden' };
   const price = vault.nextRungPrice;
   const nextCap = guildVaultCapacity(vault.rungs + 1);
   const offer =
-    price === null || !guildBankViewerCan(guild, 'bankWithdrawGold')
+    closed || price === null || !guildBankViewerCan(guild, 'bankWithdrawGold')
       ? null
       : { rungs: vault.rungs, price, cap: nextCap, affordable: guild.treasury >= price };
   // Stock outlives a locked vault only on a damaged book; it must stay reachable.
@@ -163,6 +174,8 @@ export function guildDepositAllState(
 ): 'hidden' | 'disabled' | 'ready' {
   if (!guild || !vault || vault.rungs === 0) return 'hidden';
   if (!guildBankViewerCan(guild, 'bankDepositMaterials')) return 'hidden';
+  // A closed bank refuses every item deposit, so it offers none.
+  if (guildBankClosed(guild)) return 'hidden';
   return inventory.some(isGuildDepositAllSlot) ? 'ready' : 'disabled';
 }
 

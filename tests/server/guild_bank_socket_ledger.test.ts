@@ -17,12 +17,11 @@ import { GUILD_BANK_MERGED_MAX_BYTES } from '../../server/guild_bank_state';
 import { ITEMS } from '../../src/sim/data';
 import {
   GUILD_BANK_BAG_SOCKETS,
-  GUILD_BANK_LADDER_POSITIONS,
-  GUILD_BANK_SOCKET_PRICES,
   type GuildBankOpDelta,
   type GuildBankState,
   savedGuildBankState,
 } from '../../src/sim/guild_bank';
+import { GUILD_BANK_MAX_SLOTS } from '../../src/sim/guild_level';
 import type { GuildBankInfo } from '../../src/world_api';
 
 const BAG = 'silkspun_satchel';
@@ -33,7 +32,8 @@ function info(overrides: Partial<GuildBankInfo> = {}): GuildBankInfo {
     slots: [],
     capacity: 24,
     purchasedSlots: 24,
-    nextExpansionPrice: 625,
+    level: 2,
+    nextLevelSlots: 85,
     canEdit: true,
     generalCapacity: 24,
     materialsCapacity: 0,
@@ -41,7 +41,7 @@ function info(overrides: Partial<GuildBankInfo> = {}): GuildBankInfo {
     materialsUsed: 0,
     socketsUnlocked: 0,
     socketBags: [null, null, null, null],
-    nextSocketPrice: GUILD_BANK_SOCKET_PRICES[0],
+    nextSocketLevel: 3,
     ...overrides,
   };
 }
@@ -66,24 +66,13 @@ const unsocketBag = (socketIndex: number, itemId = BAG) =>
   delta('unsocket_bag', { itemId, count: 1, socketIndex });
 
 describe('diffGuildBankOp: the socket arm', () => {
-  it('records an unlock as the treasury charge with the unlocked socket as its witness', () => {
-    const before = info({ socketsUnlocked: 1, nextSocketPrice: GUILD_BANK_SOCKET_PRICES[1] });
-    const after = info({
-      socketsUnlocked: 2,
-      treasury: 5_000_000 - GUILD_BANK_SOCKET_PRICES[1],
-      nextSocketPrice: GUILD_BANK_SOCKET_PRICES[2],
-    });
-    expect(diffGuildBankOp('unlock_socket', before, after)).toEqual([
-      {
-        itemId: null,
-        count: null,
-        instance: null,
-        copperDelta: -1_250_000,
-        socketIndex: 1,
-        purchasedSlotsBefore: 24,
-        purchasedSlotsAfter: 24,
-      },
-    ]);
+  it('records nothing for the retired paid unlock, nor for a socket the guild level opened', () => {
+    // Sockets open free with the guild level: a level-up moves socketsUnlocked
+    // with no bag and no copper, and the retired unlock op diffs to nothing.
+    const before = info({ socketsUnlocked: 1 });
+    const after = info({ socketsUnlocked: 2, treasury: 5_000_000 - 1_250_000 });
+    expect(diffGuildBankOp('unlock_socket', before, after)).toEqual([]);
+    expect(diffGuildBankOp('socket_bag', before, info({ socketsUnlocked: 2 }))).toEqual([]);
   });
 
   it('records a socket_bag and an unsocket_bag as one bare bag on the changed socket', () => {
@@ -168,12 +157,11 @@ describe('compactGuildBankOpLog: socket ops', () => {
 
 describe('the unsettled gate: socket ops', () => {
   const refusal = (
-    op: 'unlock_socket' | 'socket_bag' | 'unsocket_bag',
+    op: 'socket_bag' | 'unsocket_bag',
     request: GuildBankOpRequest,
     live: GuildBankInfo,
     logs: readonly (readonly GuildBankOpDelta[])[],
   ) => guildBankUnsettledRefusal(op, request, live, unsettledGuildBook(logs));
-  const unlock0 = delta('unlock_socket', { copperDelta: -937_500, socketIndex: 0 });
 
   it('blocks any socket op while another holder has an outstanding socket op', () => {
     const live = info({ socketsUnlocked: 2, socketBags: [BAG, null, null, null] });
@@ -181,61 +169,52 @@ describe('the unsettled gate: socket ops', () => {
     expect(refusal('socket_bag', { socket: 1 }, live, logs)).toEqual({ kind: 'sockets' });
     expect(refusal('socket_bag', {}, live, logs)).toEqual({ kind: 'sockets' });
     expect(refusal('unsocket_bag', { socket: 0 }, live, logs)).toEqual({ kind: 'sockets' });
-    expect(
-      refusal('unlock_socket', {}, info({ socketsUnlocked: 1, nextSocketPrice: 1_250_000 }), [
-        [unlock0],
-      ]),
-    ).toEqual({ kind: 'sockets' });
   });
 
-  it('holds an unlock behind another holder outstanding opening or expansion', () => {
-    const opened = delta('open_bank', {
-      copperDelta: -90_000,
-      purchasedSlotsBefore: 0,
-      purchasedSlotsAfter: 24,
+  it('judges an unsocket from a socket past the open count like any other', () => {
+    // A bag kept in a socket the guild level has not opened can still come
+    // out, so the gate must see it rather than pass it as a sim refusal.
+    const live = info({ socketsUnlocked: 1, socketBags: [null, BAG, null, null] });
+    expect(refusal('unsocket_bag', { socket: 1 }, live, [])).toBeNull();
+    expect(refusal('unsocket_bag', { socket: 1 }, live, [[socketBag(0)]])).toEqual({
+      kind: 'sockets',
     });
-    expect(refusal('unlock_socket', {}, info(), [[opened]])).toEqual({ kind: 'ladder' });
+    // But that socket is never a socket_bag target.
+    expect(
+      refusal('socket_bag', { socket: 2 }, info({ socketsUnlocked: 1 }), [[socketBag(0)]]),
+    ).toBeNull();
   });
 
   it('passes every socket op on a settled book', () => {
     const live = info({ socketsUnlocked: 2, socketBags: [BAG, null, null, null] });
     expect(refusal('socket_bag', { socket: 1 }, live, [])).toBeNull();
     expect(refusal('unsocket_bag', { socket: 0 }, live, [])).toBeNull();
-    expect(refusal('unlock_socket', {}, live, [])).toBeNull();
   });
 
   it('passes a request the sim refuses anyway, unjudged', () => {
     const live = info({ socketsUnlocked: 1, socketBags: [BAG, null, null, null] });
     const logs = [[socketBag(0)]];
-    // No open socket, a locked target, an empty unsocket target, an unopened bank.
+    // No open socket, a locked target, an empty unsocket target.
     expect(refusal('socket_bag', {}, live, logs)).toBeNull();
     expect(refusal('socket_bag', { socket: 2 }, live, logs)).toBeNull();
     expect(refusal('unsocket_bag', { socket: 3 }, live, logs)).toBeNull();
-    expect(refusal('unlock_socket', {}, info({ purchasedSlots: 0 }), [[unlock0]])).toBeNull();
-  });
-
-  it('holds an unlock the settled treasury cannot cover while another holder deposited copper', () => {
-    const live = info({ treasury: 1_000_000 });
-    const deposited = [[delta('deposit_gold', { copperDelta: 500_000 })]];
-    expect(refusal('unlock_socket', {}, live, deposited)).toEqual({ kind: 'copper' });
-    expect(refusal('unlock_socket', {}, info({ treasury: 2_000_000 }), deposited)).toBeNull();
   });
 });
 
 describe('the merged-row size bound fits a full legitimate book', () => {
-  it('a book at the ladder top with the four largest bags, every slot heavy, stays far below it', () => {
+  it('a book at the top guild level with the four largest bags, every slot heavy, stays far below it', () => {
     const bags = Object.values(ITEMS)
       .filter((def) => def.kind === 'bag' && !def.soulbound && !def.noMarketList)
       .sort((a, b) => (b.bagSlots ?? 0) - (a.bagSlots ?? 0))
       .slice(0, GUILD_BANK_BAG_SOCKETS);
-    const ladderTop = GUILD_BANK_LADDER_POSITIONS[GUILD_BANK_LADDER_POSITIONS.length - 1];
-    const slots = ladderTop + bags.reduce((n, def) => n + (def.bagSlots ?? 0), 0);
+    const top = GUILD_BANK_MAX_SLOTS;
+    const slots = top + bags.reduce((n, def) => n + (def.bagSlots ?? 0), 0);
     // Every slot carries an instance payload with a long signer and several
     // material sources: heavier than any real slot.
     const book: GuildBankState = {
       treasury: 999_999_999,
-      purchasedSlots: ladderTop,
-      unlockedSockets: GUILD_BANK_BAG_SOCKETS,
+      purchasedSlots: 0,
+      unlockedSockets: 0,
       socketBags: bags.map((def) => def.id),
       vault: [],
       vaultRungs: 0,
@@ -250,7 +229,7 @@ describe('the merged-row size bound fits a full legitimate book', () => {
       })) as GuildBankState['inventory'],
     };
     const bytes = Buffer.byteLength(JSON.stringify(savedGuildBankState(book)), 'utf8');
-    expect(slots).toBeGreaterThan(ladderTop);
+    expect(slots).toBeGreaterThan(top);
     expect(bytes).toBeLessThan(GUILD_BANK_MERGED_MAX_BYTES / 2);
   });
 });

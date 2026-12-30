@@ -326,7 +326,9 @@ type Step =
   | { k: 'withdraw'; a: ActorIndex; pick: number; whole: boolean; cnt: number }
   | { k: 'deposit_gold'; a: ActorIndex; amt: number }
   | { k: 'withdraw_gold'; a: ActorIndex; amt: number }
-  | { k: 'buy'; a: ActorIndex } // rung 0 opens the bank (purse), rungs 1+ expand (treasury)
+  // The retired buy-slots token: the guild level sizes the bank now, so the
+  // server drops it and the step must move nothing.
+  | { k: 'buy'; a: ActorIndex }
   // injected events
   | { k: 'autosave'; a: ActorIndex }
   | { k: 'saveall' } // the shutdown flush
@@ -853,8 +855,8 @@ function diffTotals(expected: Totals, actual: Totals): string {
 
 // ---------------------------------------------------------------------------
 // The world: a real GameServer, two officer sessions of one guild, both at a
-// banker, with the guild's book UNOPENED so ladder rung 0 (open_bank) is
-// reachable inside the op alphabet.
+// banker, with the guild's book stamped at guild level 2 (70 slots) so item
+// deposits land; the paid ladder is retired, so the buy step is inert.
 // ---------------------------------------------------------------------------
 const BANKERS = ['bursar_fernando', 'bursar_petra_vell', 'bursar_aldous_crane'];
 
@@ -1025,6 +1027,9 @@ async function makeWorld(): Promise<World> {
     inventory: DORMANT_SEED.map((s) => ({ ...s, instance: { ...s.instance } })),
     purchasedSlots: 0,
   });
+  // The guild level sizes the bank (src/sim/guild_level.ts): level 2 opens it
+  // at 70 slots, so deposits land. Level 1 would be withdraw-only.
+  server.sim.setGuildBankLevel(GUILD_ID, 2);
   const w: World = { server, actors, clock: Date.now(), rolledBack: false };
   stampAll(w);
   // Establish the durable baseline: every character row and the book row start
@@ -1194,6 +1199,8 @@ function applyOp(w: World, s: Step): boolean {
       dispatch(w, a, { cmd: 'guild_bank_withdraw_gold', amount: s.amt });
       return true;
     case 'buy':
+      // The retired buy-slots token: the server no longer routes it, so the
+      // step must move nothing (the conservation check proves that).
       dispatch(w, a, { cmd: 'guild_bank_buy_slots' });
       return true;
     default:
@@ -2143,8 +2150,10 @@ describe('P1 conservation across op sequences (no injected events)', () => {
     const { failures, opsSeen } = await sweep(list, cfg, 'effective');
     expect(reportFailures('P1', failures)).toBe('');
     // Coverage floor: every op in the alphabet actually succeeded somewhere.
+    // The retired buy step (the guild level sizes the bank now) must never
+    // succeed, so neither ladder op appears.
     expect([...opsSeen].sort()).toEqual(
-      ['buy_slots', 'deposit', 'deposit_gold', 'open_bank', 'withdraw', 'withdraw_gold'].sort(),
+      ['deposit', 'deposit_gold', 'withdraw', 'withdraw_gold'].sort(),
     );
   }, 240_000);
 });
@@ -2530,15 +2539,13 @@ describe('P6 conservation when a leave flush exhausts its retries', () => {
 describe('coverage of the property sweeps', () => {
   it('reports what was exercised and holds a floor under it', () => {
     process.stderr.write(`\n[conservation coverage] ${coverage.render()}\n`);
-    for (const op of [
-      'deposit',
-      'withdraw',
-      'deposit_gold',
-      'withdraw_gold',
-      'buy_slots',
-      'open_bank',
-    ]) {
+    for (const op of ['deposit', 'withdraw', 'deposit_gold', 'withdraw_gold']) {
       expect(`${op}:${(coverage.ops.get(op) ?? 0) > 40}`).toBe(`${op}:true`);
+    }
+    // The retired ladder ops: the buy step still runs in every sweep, and it
+    // must never land.
+    for (const op of ['buy_slots', 'open_bank']) {
+      expect(`${op}:${coverage.ops.get(op) ?? 0}`).toBe(`${op}:0`);
     }
     for (const ev of [
       'autosave',

@@ -54,8 +54,12 @@ function rig(saved: object, inventory: InvSlot[] = []) {
   sim.player.prevPos = { ...sim.player.pos };
   sim.rebucket(sim.player);
   sim.setPlayerGuildMembership(sim.playerId, { guildId: GUILD_ID, rank: 'officer' });
-  const start = { treasury: 10_000_000, inventory: [], purchasedSlots: 24, ...saved };
+  // The bank opens at guild level 2 (70 slots); a `level` key in `saved`
+  // stamps another level, the session-only stamp the server makes at load.
+  const { level = 2, ...rest } = saved as { level?: number };
+  const start = { treasury: 10_000_000, inventory: [], purchasedSlots: 24, ...rest };
   sim.loadGuildBank(GUILD_ID, start);
+  sim.setGuildBankLevel(GUILD_ID, level);
   const meta = sim.meta(sim.playerId);
   if (!meta) throw new Error('missing meta');
   meta.inventory = inventory;

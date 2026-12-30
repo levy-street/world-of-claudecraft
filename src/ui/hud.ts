@@ -914,6 +914,7 @@ import {
   CALENDAR_RESULT_KEYS,
   GUILD_ROSTER_RESULT_FALLBACK_KEY,
   GUILD_ROSTER_RESULT_KEYS,
+  guildRosterResultValues,
   HONOR_REASON_FALLBACK_KEY,
   HONOR_REASON_KEYS,
   MAIL_RESULT_ERROR_KEYS,
@@ -11951,9 +11952,8 @@ export class Hud {
           break;
         }
         case 'guildRosterResult': {
-          // Every code is a refusal (the success is the guild-wide line below);
-          // {price} is only read by the cannotAfford line.
-          const values = { price: formatLocalizedMoney(ev.price ?? 0) };
+          // Every code is a refusal; the guild-wide line below is the success.
+          const values = guildRosterResultValues(ev, formatLocalizedMoney, formatCount);
           this.showError(
             t(GUILD_ROSTER_RESULT_KEYS[ev.code] ?? GUILD_ROSTER_RESULT_FALLBACK_KEY, values),
           );

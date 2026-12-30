@@ -87,6 +87,7 @@ function atBanker(storage: Storage): Sim {
   if (storage === 'guild bank') {
     sim.setPlayerGuildMembership(sim.playerId, { guildId: GUILD_ID, rank: 'officer' });
     sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    sim.setGuildBankLevel(GUILD_ID, 2);
   }
   return sim;
 }
@@ -235,7 +236,8 @@ describe.each(CASES)('%s %s material source selection', (storage, direction) => 
         count: 20,
       }));
     } else if (storage === 'guild bank') {
-      guildBookOf(rig.sim).inventory = Array.from({ length: 24 }, () => ({
+      // Fill the bank to its level capacity (70 at the stamped level 2).
+      guildBookOf(rig.sim).inventory = Array.from({ length: 70 }, () => ({
         itemId: OTHER_ORE,
         count: 20,
       }));

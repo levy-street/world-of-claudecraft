@@ -342,6 +342,13 @@ class FakeDb implements SocialDb {
   setJoinedAt(id: number, epochMs: number): void {
     this.joinedAts.set(id, epochMs);
   }
+  async guildAccountCount(guildId: number): Promise<number> {
+    const accounts = new Set<number>();
+    for (const [charId, m] of this.members) {
+      if (m.guildId === guildId) accounts.add(await this.accountIdForCharacter(charId));
+    }
+    return accounts.size;
+  }
   async guildMembers(guildId: number): Promise<
     (CharInfo & {
       rank: string;
@@ -3458,9 +3465,40 @@ describe('guild roster expansion', () => {
     const guildId = (await h.db.guildMembership(1))!.guildId;
     await h.db.addGuildMemberAtomic(guildId, 2, 'officer');
     await h.db.addGuildMemberAtomic(guildId, 3, 'member');
+    // Enough different accounts for the account rule through page two
+    // (src/sim/guild_level.ts: 10, 12, then 14): offline members, so no
+    // broadcast below changes.
+    for (let id = 20; id < 31; id += 1) {
+      h.add(id, `Filler${id}`);
+      await h.db.addGuildMemberAtomic(guildId, id, 'member');
+    }
     h.tx.clear();
     return { ...h, guildId };
   }
+
+  it('refuses the next level until enough different accounts are in the guild, charging nothing', async () => {
+    const h = setup();
+    h.add(1, 'Aleph');
+    h.add(2, 'Bet');
+    h.add(3, 'Gimel');
+    h.tx.setOnline(1);
+    h.tx.purse.set(1, 100 * GOLD);
+    await h.svc.guildCreate(h.actor(1), 'Smallfolk');
+    const guildId = (await h.db.guildMembership(1))!.guildId;
+    await h.db.addGuildMemberAtomic(guildId, 2, 'member');
+    await h.db.addGuildMemberAtomic(guildId, 3, 'member');
+    // Character 3 is an alt on character 2's account: it counts once.
+    h.db.accountOf.set(3, h.db.accountOf.get(2) ?? 2 + 1000);
+    h.tx.clear();
+    const purse = h.tx.purse.get(1);
+    await h.svc.guildBuyRosterPage(h.actor(1));
+    expect(rosterEvents(h, 1)).toEqual([
+      { type: 'guildRosterResult', code: 'needAccounts', accounts: { need: 10, have: 2 } },
+    ]);
+    expect(h.tx.purse.get(1)).toBe(purse);
+    expect(h.tx.rosterExpansions).toEqual([]);
+    expect(await h.db.guildMembership(1)).toMatchObject({ rosterPages: 0 });
+  });
 
   it('keeps the server and sim result-code unions in lockstep', () => {
     expect(codesInLockstep).toBe(true);
@@ -3608,8 +3646,9 @@ describe('guild roster expansion', () => {
 
   it('the invite gate and the atomic seat both honour the bought cap', async () => {
     const h = await founded();
-    // Fill the base roster (the founder, the officer, and the member are 3).
-    for (let i = 0; i < GUILD_ROSTER_BASE_MEMBERS - 3; i++) {
+    // Fill the base roster (founded() seats 14: the founder, the officer, the
+    // member, and the eleven account-rule fillers).
+    for (let i = 0; i < GUILD_ROSTER_BASE_MEMBERS - 14; i++) {
       const id = 100 + i;
       h.add(id, `Filler${i}`);
       expect(await h.db.addGuildMemberAtomic(h.guildId, id, 'member')).toBe('ok');

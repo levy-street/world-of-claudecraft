@@ -702,6 +702,11 @@ describe('guildRosterView (the footer read, no row mapping)', () => {
         memberCap: full.memberCap,
         nextRosterPrice: full.nextRosterPrice,
         canExpandRoster: full.canExpandRoster,
+        // 140 seats is two bought pages: guild level 3, 14 accounts (10% of
+        // 140) to reach level 4, whose bank holds 100 slots.
+        level: 3,
+        accountsNeeded: 14,
+        nextBankSlots: 100,
       });
       expect(guildRosterView(social)?.canExpandRoster, rank).toBe(rank === 'leader');
     }

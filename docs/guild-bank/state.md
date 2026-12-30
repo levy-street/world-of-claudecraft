@@ -11,6 +11,61 @@ the log-read index. See "Real-Postgres verification" below. The packet is closed
 and the branch is PR-ready (merged over origin/release/v0.34.0 at fbf4d35a1, full
 gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmation.
 
+## Guild level sizes the bank (2026-12-30, supersedes the paid ladder)
+The paid slot ladder below is RETIRED: nothing buys guild bank slots any more.
+- Guild level = roster pages bought + 1 (`src/sim/guild_level.ts`,
+  `guildLevelForPages`), so level 1 to `GUILD_LEVEL_MAX`. The Guild Master raises it
+  by expanding the roster (docs/prd and `server/social.ts guildBuyRosterPage`), which
+  now ALSO needs `guildLevelAccountsRequired(pages)` different player accounts in the
+  guild: 10% (`GUILD_LEVEL_ACCOUNT_SHARE_PERCENT`) of the current seats, rounded up.
+  The service checks it first (refusal code `needAccounts`, nothing charged) and the
+  roster compare-and-set re-checks it in SQL (`GUILD_ROSTER_PAGE_CAS_SQL`, `$5`), so a
+  member leaving mid-purchase misses the write. Alts on one account count once: this
+  is what stops a one-player guild being used as extra storage or a mule pipe.
+- Bank slots come from the level (`guildBankSlotsForLevel`, table
+  `GUILD_BANK_LEVEL_SLOTS`): none at level 1, 70 at level 2 (`GUILD_BANK_OPEN_LEVEL`),
+  +15 a level to 220 at level 12, +10 a level to 300 at level 20
+  (`GUILD_BANK_MAX_SLOTS`), flat after.
+- Bag sockets open FREE by level (`GUILD_BANK_SOCKET_LEVELS`, levels 3, 6, 9 and 12;
+  `guildBankSocketsForLevel`). The paid `guild_bank_unlock_socket` command is retired
+  (its op name stays in the unions and its old ledger rows replay inertly). A bag may
+  be socketed only into an open socket. A bag already in a socket past the level
+  (a guild that lost seats) is kept, adds no slots (`guildBankPools` counts only open
+  sockets), shows as inactive and can still be taken out. Socket replay never checks
+  the open count, because the level is session-only and absent from the durable base.
+- The level is SESSION-ONLY on the book (`GuildBankState.level`, never saved): the
+  loaders read `guilds.roster_pages` beside the book (`server/guild_bank_row.ts`) and
+  `loadGuildBanksIntoSim` stamps it (`stampGuildBankLevel`); a committed roster page
+  re-stamps it (`server/guild_roster_transport.ts`). An unstamped book is level 1.
+- Below level 2 the bank is WITHDRAW-ONLY: every deposit (a new slot or a top-up of an
+  existing stack, socketing a bag, a vault deposit, deposit-all, a vault rung) refuses
+  with "The guild bank opens at guild level 2." Gold moves are
+  unchanged. A book holding more items than its level gives keeps every item (load
+  never truncates); the pane shows the overflow note and items can still be taken out.
+- ONE-TIME REFUND (`server/guild_bank_level_refund.ts`): at boot, before the books
+  load, every guild on this realm whose saved book still marks paid slots or paid
+  socket unlocks gets ALL of it back into its treasury (the 9g opening included).
+  `guildBankLadderRefund` prices the saved counts from a FROZEN table of what the live
+  realms sold (`GUILD_BANK_LIVE_RUNG_PRICES`, rungs past it from
+  `GUILD_BANK_RUNG_PRICES`) plus `GUILD_BANK_SOCKET_PRICES`, not from ledger rows:
+  ledger rows can be cascaded away by a character delete and are written
+  non-blocking, so a ledger sum could under-refund. The credit is capped at
+  `GUILD_BANK_TREASURY_CAP`; `purchasedSlots` and `unlockedSockets` go to 0 (the done
+  marker, so the pass is idempotent); socketed bags and the material vault are not
+  touched. It runs under `DB_HEAVY_STATEMENT_TIMEOUT_MS`. One
+  transaction per guild writes the book and a `refund_slots` ledger row (money kind,
+  shown anonymously in the activity log, replayed by `scripts/bank_audit.mjs` as a
+  treasury credit with a negative sink). The money-slice partial index has a
+  successor, `bank_ledger_container_money_v4`, whose predicate carries the new op
+  (the v3 literal stays frozen).
+- SIZE CAP: the row bound is 1.5 MB (`GUILD_BANK_ROW_MAX_BYTES` and
+  `GUILD_BANK_MERGED_MAX_BYTES`, 1,572,864 bytes, read and write), and a deposit
+  refuses once it would leave the book past 75% of it (`GUILD_BOOK_DEPOSIT_MAX_BYTES`,
+  1,179,648). `tests/material_source_storage_cost.test.ts` asserts that 300 slots plus
+  four widest bags of maximal premium stacks fit under the deposit bound.
+- Offline: guilds and the guild bank are online-only; the Sim arms are no-ops, so
+  offline play is unchanged.
+
 ## Locked design decisions
 - Base `release/v0.34.0`, branch `feature/guild-bank`. PR A (`feature/guild-social-v1`)
   lands first; rebase this branch over the release branch after it merges (both touch
@@ -78,7 +133,7 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
   so unrelated ledger commands can continue while the database call is in flight.
 - Ledger: same `bank_ledger` table, `container = 'guild'`, `container_id = guild id`, ops
   `deposit_gold | withdraw_gold | deposit | withdraw | buy_slots | open_bank | create_fee`
-  plus the three non-player rows `admin_purge | escrow_deficit | counterparty_orphan`.
+  (plus `refund_slots`, the 2026-12-30 one-time ladder refund) plus the three non-player rows `admin_purge | escrow_deficit | counterparty_orphan`.
   Keep-forever retention re-affirmed with an explicit comment at the retention-sweep
   registration site in `server/main.ts` (it is the anti-dupe audit trail).
 - BOTH SIDES OF EVERY GUILD OP ARE RECORDED (2026-08-03, audit-trail hardening;
@@ -144,7 +199,8 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
     leave, death or walk-away can land in that window; the answer reflects authority at
     DELIVERY time. `GameServer.guildBankLogGuildFor` is the one place that decides it.
   - SHOWN: `deposit | withdraw | deposit_gold | withdraw_gold | buy_slots | open_bank |
-    create_fee | admin_purge`. HIDDEN, never leaving the server: `escrow_deficit` and
+    refund_slots | create_fee | admin_purge` (`refund_slots` and `admin_purge` never
+    name an actor). HIDDEN, never leaving the server: `escrow_deficit` and
     `counterparty_orphan` (diagnostic anomaly rows about a conservation defect, not
     something a player did, and frequently wrong about who was involved). A CLOSED
     ALLOWLIST in SQL and re-stated independently client-side, so a new ledger op is

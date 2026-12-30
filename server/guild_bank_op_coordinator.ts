@@ -6,7 +6,7 @@
 // reads, lifecycle predicates, notices, scheduling, and fixed-cardinality
 // observability sinks it owns.
 
-import { type GuildBankOpDelta, guildBankRungsBought } from '../src/sim/guild_bank';
+import type { GuildBankOpDelta } from '../src/sim/guild_bank';
 import { guildBankOpRight } from '../src/sim/guild_bank_op_rights';
 import { guildBankViewerCan } from '../src/sim/guild_bank_rights';
 import { type GuildVaultSnapshot, guildVaultSnapshot } from '../src/sim/guild_vault';
@@ -117,8 +117,8 @@ export function runGuildBankOp(
     return;
   }
 
-  // The unsettled gate (server/guild_bank_settle_gate.ts): a withdraw, a gold
-  // withdraw, or a rung purchase that would consume value another session has
+  // The unsettled gate (server/guild_bank_settle_gate.ts): a withdraw or a gold
+  // withdraw that would consume value another session has
   // not made durable yet is refused BEFORE admission (nothing mutates, nothing
   // is reserved, no row and no mark), and the holders feeding that dependency
   // are flushed so the retry lands a round trip later. Player targets only:
@@ -206,10 +206,7 @@ export function runGuildBankOp(
 
   try {
     const movement = counterpartyMovement(actorBefore, readCounterparty());
-    const effectiveOp: GuildBankLedgerOp =
-      op === 'buy_slots' && before !== null && guildBankRungsBought(before.purchasedSlots) === 0
-        ? 'open_bank'
-        : op;
+    const effectiveOp: GuildBankLedgerOp = op;
     // Vault first: the order the sim filled the two stores in.
     const deltas = [
       ...diffGuildVault(effectiveOp, before, after, vaultBefore, readVault()),

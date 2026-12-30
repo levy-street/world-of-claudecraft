@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest';
 // The socket commands call the sim's socket module directly over the Sim's
 // ctx (server/guild_bank_wire.ts header), so the module is spied here.
 vi.mock('../../src/sim/guild_bank_sockets', () => ({
-  guildBankUnlockSocket: vi.fn(),
   guildBankSocketBag: vi.fn(),
   guildBankUnsocketBag: vi.fn(),
 }));
@@ -14,11 +13,7 @@ import {
   type GuildBankWireHost,
   isGuildBankCommand,
 } from '../../server/guild_bank_wire';
-import {
-  guildBankSocketBag,
-  guildBankUnlockSocket,
-  guildBankUnsocketBag,
-} from '../../src/sim/guild_bank_sockets';
+import { guildBankSocketBag, guildBankUnsocketBag } from '../../src/sim/guild_bank_sockets';
 import type { SimContext } from '../../src/sim/sim_context';
 
 function makeHost() {
@@ -27,7 +22,6 @@ function makeHost() {
     guildBankWithdrawGoldFor: vi.fn(),
     guildBankDepositFor: vi.fn(),
     guildBankWithdrawFor: vi.fn(),
-    guildBankBuySlotsFor: vi.fn(),
     ctx: { tag: 'ctx' } as unknown as SimContext,
   };
   // The host runner is what the coordinator sits behind; here it just runs
@@ -54,8 +48,6 @@ describe('guild bank wire dispatch', () => {
       'guild_bank_withdraw_gold',
       'guild_bank_deposit',
       'guild_bank_withdraw',
-      'guild_bank_buy_slots',
-      'guild_bank_unlock_socket',
       'guild_bank_socket_bag',
       'guild_bank_unsocket_bag',
       'guild_vault_withdraw',
@@ -64,6 +56,9 @@ describe('guild bank wire dispatch', () => {
     ]);
     for (const cmd of GUILD_BANK_COMMANDS) expect(isGuildBankCommand(cmd)).toBe(true);
     expect(isGuildBankCommand('guild_bank_log')).toBe(false);
+    // The retired paid ops: the guild level sizes the bank and opens sockets.
+    expect(isGuildBankCommand('guild_bank_buy_slots')).toBe(false);
+    expect(isGuildBankCommand('guild_bank_unlock_socket')).toBe(false);
     expect(isGuildBankCommand('vault_deposit')).toBe(false);
   });
 
@@ -107,13 +102,6 @@ describe('guild bank wire dispatch', () => {
     });
   });
 
-  it('routes buy_slots with no payload', () => {
-    const rig = makeHost();
-    dispatchGuildBankCommand(rig.host, 'guild_bank_buy_slots', {}, 7);
-    expect(rig.run).toHaveBeenCalledWith('buy_slots', expect.any(Function), {});
-    expect(rig.sim.guildBankBuySlotsFor).toHaveBeenCalledWith(7);
-  });
-
   it('drops a malformed frame without touching the runner', () => {
     const rig = makeHost();
     dispatchGuildBankCommand(rig.host, 'guild_bank_deposit_gold', { amount: '5000' }, 7);
@@ -131,10 +119,6 @@ describe('guild bank wire dispatch', () => {
 
   it('dispatches the socket commands through the runner with their op labels', () => {
     const { host, sim, run } = makeHost();
-    dispatchGuildBankCommand(host, 'guild_bank_unlock_socket', {}, 7);
-    expect(run).toHaveBeenLastCalledWith('unlock_socket', expect.any(Function), {});
-    expect(guildBankUnlockSocket).toHaveBeenLastCalledWith(sim.ctx, 7);
-
     dispatchGuildBankCommand(host, 'guild_bank_socket_bag', { item: 'linen_bag', slot: 3 }, 7);
     expect(run).toHaveBeenLastCalledWith('socket_bag', expect.any(Function), {
       socket: undefined,

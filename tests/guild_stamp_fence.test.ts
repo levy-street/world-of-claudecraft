@@ -144,7 +144,7 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
   });
 
   it('each guild_bank_* token routes to its OWN sim entry point with the right arguments', () => {
-    // The command_schema counts prove five cases EXIST; nothing proved which
+    // The command_schema counts prove four cases EXIST; nothing proved which
     // handler each reaches. pid and slot are both numbers, so a swapped case
     // or a transposed argument list type-checks and passes every other suite.
     const server = new GameServer();
@@ -156,7 +156,6 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
       'guildBankWithdrawGoldFor',
       'guildBankDepositFor',
       'guildBankWithdrawFor',
-      'guildBankBuySlotsFor',
     ] as const) {
       // biome-ignore lint/suspicious/noExplicitAny: spying the pid-first facade seam
       (server.sim as any)[name] = (...args: unknown[]) => calls.push(`${name}(${args.join(',')})`);
@@ -169,6 +168,7 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
     send({ cmd: 'guild_bank_deposit', slot: 4 });
     send({ cmd: 'guild_bank_withdraw', slot: 5, count: 1 });
     send({ cmd: 'guild_bank_withdraw', slot: 6 });
+    // The retired buy-slots token reaches no sim entry point at all.
     send({ cmd: 'guild_bank_buy_slots' });
     expect(calls).toEqual([
       `guildBankDepositGoldFor(${pid},1500)`,
@@ -180,7 +180,6 @@ describe('the guild membership stamp fence (guildStampSeq)', () => {
       `guildBankDepositFor(${pid},4,,)`, // count omitted stays undefined (whole stack)
       `guildBankWithdrawFor(${pid},5,1,)`,
       `guildBankWithdrawFor(${pid},6,,)`,
-      `guildBankBuySlotsFor(${pid})`,
     ]);
     // Shape rejects never reach the sim at all.
     calls.length = 0;

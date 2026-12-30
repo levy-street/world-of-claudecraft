@@ -3549,6 +3549,12 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.social.roster.result.notLeader': '길드 명단은 길드 마스터만 확장할 수 있습니다.',
   'hudChrome.social.roster.result.maxed': '길드 명단은 더 이상 확장할 수 없습니다.',
   'hudChrome.social.roster.result.cannotAfford': '길드 명단을 확장하려면 {price}이(가) 필요합니다.',
+  'hudChrome.social.roster.level': '길드 레벨 {level}',
+  'hudChrome.social.roster.levelUp': '길드가 레벨 {level}이 됩니다.',
+  'hudChrome.social.roster.accountsRule': '길드에 서로 다른 플레이어 계정 {count}개가 필요합니다.',
+  'hudChrome.social.roster.bankSlots': '길드 은행이 {count}칸으로 늘어납니다.',
+  'hudChrome.social.roster.result.needAccounts':
+    '다음 길드 레벨에는 서로 다른 플레이어 계정 {need}개가 필요합니다. 현재 {have}개입니다.',
   'hudChrome.social.roster.result.retry': '구매 중에 길드 명단이 변경되었습니다. 다시 시도하세요.',
   'hudChrome.party.promoteLeader': '파티장으로 지정',
   'hudChrome.party.inviteUsage': '누구를 초대하시겠습니까? 사용법: /invite <이름>.',
@@ -14015,6 +14021,14 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.logActionBuySlots': '확장 구매',
   'hudChrome.bank.logActionOpenBank': '은행 개설',
   'hudChrome.bank.logActionCharterFee': '창설 수수료 지불',
+  'hudChrome.bank.guildLevelClosed': '길드 레벨 {level}. 길드 은행은 길드 레벨 {open}에 열립니다.',
+  'hudChrome.bank.guildLevelNext': '길드 레벨 {level}: {count}칸. 다음 레벨: {next}칸.',
+  'hudChrome.bank.guildLevelMax': '길드 레벨 {level}: {count}칸, 가장 큰 길드 은행입니다.',
+  'hudChrome.bank.guildClosedNote':
+    '길드 명부를 확장하면 길드 레벨이 오릅니다. 은행이 열리기 전에는 아무것도 맡길 수 없습니다.',
+  'hudChrome.bank.guildOverflowNote':
+    '은행에 레벨 한도보다 많은 물품이 있습니다. 물품은 꺼낼 수 있지만 한도 아래로 내려갈 때까지 아무것도 맡길 수 없습니다.',
+  'hudChrome.bank.logActionRefundSlots': '은행 확장 환불',
   'hudChrome.bank.logActionAdminPurge': '삭제',
   'hudChrome.bank.guildSocketRowAria': '길드 은행 가방 칸',
   'hudChrome.bank.guildSocketEmptyHint': '가방에서 가방을 클릭하면 길드 은행에 보관합니다',
@@ -14036,6 +14050,9 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildSocketUnlockConfirm':
     '길드 금고에서 {price}을(를) 지불해 길드 은행 가방 칸을 해금하시겠습니까?',
   'hudChrome.bank.guildSocketHint': '클릭하여 이 가방을 길드 은행 칸에 넣습니다',
+  'hudChrome.bank.guildSocketOpensAt': '길드 레벨 {level}에 열립니다',
+  'hudChrome.bank.guildSocketInactive':
+    '이 가방 칸은 현재 길드 레벨에서 열리지 않아 가방이 칸을 늘리지 않습니다. 가방은 꺼낼 수 있습니다.',
   'hudChrome.bank.logActionUnlockSocket': '가방 칸 해금',
   'hudChrome.bank.logActionUpgradeVault': '재료 금고 강화',
   'hudChrome.bank.logActionSocketBag': '가방 넣음',

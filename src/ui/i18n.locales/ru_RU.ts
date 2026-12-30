@@ -5366,6 +5366,12 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Расширять состав гильдии может только глава гильдии.',
   'hudChrome.social.roster.result.maxed': 'Состав гильдии больше нельзя расширить.',
   'hudChrome.social.roster.result.cannotAfford': 'Для расширения состава гильдии нужно {price}.',
+  'hudChrome.social.roster.level': 'Уровень гильдии {level}',
+  'hudChrome.social.roster.levelUp': 'Гильдия поднимется до уровня {level}.',
+  'hudChrome.social.roster.accountsRule': 'Нужно разных аккаунтов игроков в гильдии: {count}.',
+  'hudChrome.social.roster.bankSlots': 'Банк гильдии вырастет до {count} ячеек.',
+  'hudChrome.social.roster.result.needAccounts':
+    'Для следующего уровня гильдии нужно разных аккаунтов игроков: {need}. Сейчас: {have}.',
   'hudChrome.social.roster.result.retry':
     'Состав гильдии изменился во время покупки. Попробуйте ещё раз.',
   'hudChrome.party.promoteLeader': 'Назначить лидером',
@@ -16021,6 +16027,17 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.logActionBuySlots': 'Купил расширение',
   'hudChrome.bank.logActionOpenBank': 'Открыл банк',
   'hudChrome.bank.logActionCharterFee': 'Оплатил сбор за устав',
+  'hudChrome.bank.guildLevelClosed':
+    'Уровень гильдии {level}. Банк гильдии откроется на уровне гильдии {open}.',
+  'hudChrome.bank.guildLevelNext':
+    'Уровень гильдии {level}: ячеек: {count}. Следующий уровень: ячеек: {next}.',
+  'hudChrome.bank.guildLevelMax':
+    'Уровень гильдии {level}: ячеек: {count}, это самый большой банк гильдии.',
+  'hudChrome.bank.guildClosedNote':
+    'Расширьте состав гильдии, чтобы повысить её уровень. Пока банк не откроется, ничего нельзя положить.',
+  'hudChrome.bank.guildOverflowNote':
+    'В банке больше предметов, чем позволяет уровень. Предметы можно забрать, но положить ничего нельзя, пока их не станет меньше.',
+  'hudChrome.bank.logActionRefundSlots': 'Расширения банка возвращены',
   'hudChrome.bank.logActionAdminPurge': 'Удалил',
   'hudChrome.bank.guildSocketRowAria': 'Ячейки для сумок банка гильдии',
   'hudChrome.bank.guildSocketEmptyHint': 'Нажмите на сумку в инвентаре, чтобы поместить её в банк гильдии',
@@ -16036,6 +16053,9 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildVaultUpgradeConfirm': 'Увеличить предел до {cap} шт. каждого материала за {price} из казны гильдии?',
   'hudChrome.bank.guildSocketUnlockConfirm': 'Открыть ячейку для сумки банка гильдии за {price} из казны гильдии?',
   'hudChrome.bank.guildSocketHint': 'Нажмите, чтобы поместить эту сумку в ячейку банка гильдии',
+  'hudChrome.bank.guildSocketOpensAt': 'Откроется на уровне гильдии {level}',
+  'hudChrome.bank.guildSocketInactive':
+    'Эта ячейка для сумки не открыта на вашем уровне гильдии, поэтому сумка не добавляет места. Её всё равно можно забрать.',
   'hudChrome.bank.logActionUnlockSocket': 'Открыл ячейку для сумки',
   'hudChrome.bank.logActionUpgradeVault': 'Улучшил хранилище материалов',
   'hudChrome.bank.logActionSocketBag': 'Поместил сумку',

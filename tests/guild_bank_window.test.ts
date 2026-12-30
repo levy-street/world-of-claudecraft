@@ -10,12 +10,9 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { stackSizeOf } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
-import {
-  GUILD_BANK_RUNG_PRICES,
-  GUILD_BANK_SOCKET_PRICES,
-  GUILD_BANK_TREASURY_CAP,
-} from '../src/sim/guild_bank';
+import { GUILD_BANK_TREASURY_CAP } from '../src/sim/guild_bank';
 import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
+import { guildBankNextLevelSlots, guildBankSlotsForLevel } from '../src/sim/guild_level';
 import type { InvSlot } from '../src/sim/types';
 import { BankWindow, type BankWindowDeps } from '../src/ui/bank_window';
 import {
@@ -57,22 +54,23 @@ function personalInfo(): BankInfo {
   };
 }
 
-// The default snapshot is an OPENED bank (rung 0 bought); the unopened-pane
-// suite overrides purchasedSlots to 0.
+// The default snapshot is an OPEN bank (guild level 2); the guild level suite
+// overrides the level (and the capacity it gives).
 function guildInfo(over: Partial<GuildBankInfo> = {}): GuildBankInfo {
   return {
     treasury: 60_000,
     slots: [],
     capacity: 12,
-    purchasedSlots: 24,
-    nextExpansionPrice: GUILD_BANK_RUNG_PRICES[1],
+    purchasedSlots: 0,
+    level: 2,
+    nextLevelSlots: guildBankNextLevelSlots(2),
     generalCapacity: 12,
     materialsCapacity: 0,
     generalUsed: 0,
     materialsUsed: 0,
     socketsUnlocked: 0,
     socketBags: [null, null, null, null],
-    nextSocketPrice: GUILD_BANK_SOCKET_PRICES[0],
+    nextSocketLevel: 3,
     canEdit: true,
     ...over,
   };
@@ -140,7 +138,6 @@ function harness(guild: GuildBankInfo | null): Harness {
     guildBankDeposit: (...a: unknown[]) => calls.push(`guildBankDeposit:${a.join(',')}`),
     guildBankWithdraw: (...a: unknown[]) =>
       calls.push(`guildBankWithdraw:${a.filter((x) => x !== undefined).join(',')}`),
-    guildBankBuySlots: () => calls.push('guildBankBuySlots'),
   };
   const noop = (): void => {};
   const tooltips: Array<() => string> = [];
@@ -166,10 +163,6 @@ function harness(guild: GuildBankInfo | null): Harness {
 
 function clickGuildTab(h: Harness): void {
   (h.root.querySelector('.bank-tab[data-tab="guild"]') as HTMLElement).click();
-}
-
-function clickPersonalTab(h: Harness): void {
-  (h.root.querySelector('.bank-tab[data-tab="personal"]') as HTMLElement).click();
 }
 
 function clickLogTab(h: Harness): void {
@@ -269,7 +262,7 @@ describe('guild tab visibility', () => {
     expect(h.root.querySelector('.gbank-treasury')).toBeNull();
   });
 
-  it('switching to Guild renders the treasury, grid, and buy row; guildTabActive flips', () => {
+  it('switching to Guild renders the treasury, grid, and level line; guildTabActive flips', () => {
     const h = harness(guildInfo({ treasury: 60_000 }));
     h.window.open();
     expect(h.window.guildTabActive).toBe(false);
@@ -277,7 +270,10 @@ describe('guild tab visibility', () => {
     expect(h.window.guildTabActive).toBe(true);
     expect(h.root.querySelector('.gbank-treasury .money-inline')?.textContent).toBe('60000');
     expect(h.root.querySelector('.bank-grid')).not.toBeNull();
-    expect(h.root.querySelector('.gbank-buy-row')).not.toBeNull();
+    expect(h.root.querySelector('.gbank-level')).not.toBeNull();
+    // No gold buys guild bank slots: there is no expansion row at all.
+    expect(h.root.querySelector('.gbank-buy-row')).toBeNull();
+    expect(h.root.querySelector('.bank-buy-btn')).toBeNull();
     // The personal filter toolbar does not exist on the guild pane.
     expect(h.root.querySelector('.bank-filter-bar')).toBeNull();
   });
@@ -445,27 +441,6 @@ describe('guild pane rendering', () => {
     expect(withdrawFull.disabled).toBe(false);
   });
 
-  it('marks an unaffordable expansion with visible text and keeps the button enabled (sim-authoritative refusal)', () => {
-    const price = GUILD_BANK_RUNG_PRICES[1]; // rung 1: the first treasury expansion
-    const h = harness(guildInfo({ treasury: price - 1 }));
-    h.window.open();
-    clickGuildTab(h);
-    const btn = h.root.querySelector<HTMLButtonElement>('.bank-buy-btn');
-    expect(btn?.disabled).toBe(false);
-    expect(btn?.classList.contains('gbank-buy-short')).toBe(true);
-    expect(btn?.querySelector('.gbank-buy-short-label')?.textContent).toBe('Treasury short');
-    expect(h.root.querySelector('.gbank-buy-note')).not.toBeNull();
-    // The affordable arm carries NO marker (a painter that always appends it
-    // must fail here).
-    const rich = harness(guildInfo({ treasury: price }));
-    rich.window.open();
-    clickGuildTab(rich);
-    const richBtn = rich.root.querySelector<HTMLButtonElement>('.bank-buy-btn');
-    expect(richBtn?.disabled).toBe(false);
-    expect(richBtn?.classList.contains('gbank-buy-short')).toBe(false);
-    expect(richBtn?.querySelector('.gbank-buy-short-label')).toBeNull();
-  });
-
   it('escapes interpolated text: a hostile unknown item id cannot inject markup', () => {
     const hostile = '<img src=x onerror="window.pwned=1">';
     const h = harness(guildInfo({ slots: [{ itemId: hostile, count: 1 }] }));
@@ -483,13 +458,99 @@ describe('guild pane rendering', () => {
     expect(probe.querySelector('img')).toBeNull();
     expect(probe.textContent).toContain(hostile);
   });
+});
 
-  it('shows the maxed label once the ladder is exhausted', () => {
-    const h = harness(guildInfo({ nextExpansionPrice: null, purchasedSlots: 60, capacity: 60 }));
+describe('the guild level line and the closed / overflow notes', () => {
+  const atLevel = (level: number, over: Partial<GuildBankInfo> = {}) =>
+    guildInfo({
+      level,
+      capacity: guildBankSlotsForLevel(level),
+      nextLevelSlots: guildBankNextLevelSlots(level),
+      ...over,
+    });
+  const CLOSED_NOTE =
+    'Expand the guild roster to raise the guild level. Nothing can be deposited until the bank opens.';
+  const OVERFLOW_NOTE =
+    'The bank holds more than its level allows. Items can still be withdrawn, but nothing can be deposited until it is back under.';
+  const notesOf = (h: Harness): (string | null)[] =>
+    Array.from(h.root.querySelectorAll('.gbank-readonly-note')).map((n) => n.textContent);
+  const paint = (info: GuildBankInfo): Harness => {
+    const h = harness(info);
     h.window.open();
     clickGuildTab(h);
-    expect(h.root.querySelector('.bank-buy-btn')).toBeNull();
-    expect(h.root.querySelector('.bank-buy-maxed')).not.toBeNull();
+    return h;
+  };
+
+  it('a level-1 bank says it is closed and when it opens, with no grid cells to fill', () => {
+    const h = paint(atLevel(1));
+    expect(h.root.querySelector('.gbank-level')?.textContent).toBe(
+      'Guild level 1. The guild bank opens at guild level 2.',
+    );
+    expect(notesOf(h)).toEqual([CLOSED_NOTE]);
+    expect(h.root.querySelectorAll('.bank-grid .bank-item')).toHaveLength(0);
+    // The treasury still works on a closed bank.
+    const buttons = Array.from(h.root.querySelectorAll('.gbank-gold-btn')) as HTMLButtonElement[];
+    expect(buttons.map((b) => b.disabled)).toEqual([false, false]);
+  });
+
+  it('an open bank quotes its slots and the next level, with no notes', () => {
+    const h = paint(atLevel(2, { slots: [{ itemId: plainId, count: 1 }] }));
+    expect(h.root.querySelector('.gbank-level')?.textContent).toBe(
+      'Guild level 2: 70 slots. Next level: 85 slots.',
+    );
+    expect(notesOf(h)).toEqual([]);
+    // One item plus 69 free cells: the level's 70 slots.
+    expect(h.root.querySelectorAll('.bank-grid .bank-item.empty')).toHaveLength(69);
+  });
+
+  it('the top bank size says it is the largest and quotes no next level', () => {
+    const h = paint(atLevel(20));
+    expect(h.root.querySelector('.gbank-level')?.textContent).toBe(
+      'Guild level 20: 300 slots, the largest guild bank.',
+    );
+  });
+
+  it('a level-1 bank still holding items shows them all, both notes, and still withdraws', () => {
+    const h = paint(
+      atLevel(1, {
+        slots: [
+          { itemId: plainId, count: 5 },
+          { itemId: plainId, count: 2 },
+        ],
+      }),
+    );
+    expect(notesOf(h)).toEqual([CLOSED_NOTE, OVERFLOW_NOTE]);
+    const cells = h.root.querySelectorAll('.bank-grid .bank-item:not(.empty)');
+    expect(cells).toHaveLength(2);
+    (cells[1] as HTMLElement).click();
+    expect(h.calls).toContain('guildBankWithdraw:1');
+  });
+
+  it('the pane is purse-free: a copper change alone never repaints, a level change does', () => {
+    // No purse read remains in the guild signature (the opening was the last
+    // one), so a copper tick must not rebuild the pane and yank focus.
+    const h = paint(atLevel(2, { slots: [{ itemId: plainId, count: 5 }] }));
+    h.window.refreshIfChanged();
+    const cell = h.root.querySelector('.bank-grid .bank-item');
+    expect(cell).not.toBeNull();
+    h.world.copper += 12_345;
+    h.window.refreshIfChanged();
+    expect(h.root.querySelector('.bank-grid .bank-item')).toBe(cell);
+    // A guild level-up (roster expansion) repaints the line and the grid.
+    h.world.guildBankInfo = atLevel(3, { slots: [{ itemId: plainId, count: 5 }] });
+    h.window.refreshIfChanged();
+    expect(h.root.querySelector('.bank-grid .bank-item')).not.toBe(cell);
+    expect(h.root.querySelector('.gbank-level')?.textContent).toBe(
+      'Guild level 3: 85 slots. Next level: 100 slots.',
+    );
+  });
+
+  it('an open bank over its level size shows the overflow note only', () => {
+    const slots = Array.from({ length: 71 }, () => ({ itemId: plainId, count: 1 }));
+    const h = paint(atLevel(2, { slots }));
+    expect(notesOf(h)).toEqual([OVERFLOW_NOTE]);
+    expect(h.root.querySelectorAll('.bank-grid .bank-item:not(.empty)')).toHaveLength(71);
+    expect(h.root.querySelectorAll('.bank-grid .bank-item.empty')).toHaveLength(0);
   });
 });
 
@@ -650,153 +711,17 @@ describe('guild pane actions round-trip through the facet', () => {
     expect(h.calls).toContain('guildBankWithdraw:0');
   });
 
-  it('the expansion confirm sends guildBankBuySlots (price is never client-supplied)', () => {
-    const h = harness(guildInfo());
-    h.window.open();
-    clickGuildTab(h);
-    (h.root.querySelector('.bank-buy-btn') as HTMLElement).click();
-    const prompt = document.querySelector('.gbank-buy-prompt') as HTMLElement;
-    expect(prompt).not.toBeNull();
-    (prompt.querySelector('.btn') as HTMLElement).click();
-    expect(h.calls).toContain('guildBankBuySlots');
-  });
-
-  it('holds an expansion busy across a stale mirror and ignores a second activation', () => {
-    const h = harness(guildInfo());
-    h.window.open();
-    clickGuildTab(h);
-    (h.root.querySelector('.bank-buy-btn') as HTMLElement).click();
-    (document.querySelector('.gbank-buy-prompt .btn') as HTMLElement).click();
-
-    const stale = h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement;
-    expect(h.calls.filter((call) => call === 'guildBankBuySlots')).toHaveLength(1);
-    expect(stale.disabled).toBe(true);
-    expect(stale.getAttribute('aria-busy')).toBe('true');
-    stale.click();
-    expect(document.querySelector('.gbank-buy-prompt')).toBeNull();
-    expect(h.calls.filter((call) => call === 'guildBankBuySlots')).toHaveLength(1);
-
-    h.world.guildBankInfo = guildInfo({
-      purchasedSlots: 30,
-      capacity: 18,
-      treasury: 35_000,
-      nextExpansionPrice: GUILD_BANK_RUNG_PRICES[2],
-    });
-    h.window.refreshIfChanged();
-    const echoed = h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement;
-    expect(echoed.disabled).toBe(false);
-    expect(echoed.hasAttribute('aria-busy')).toBe(false);
-  });
-
-  it('refuses a stale visible offer, announces the refreshed price, and focuses that offer', async () => {
-    const h = harness(guildInfo());
-    h.window.open();
-    clickGuildTab(h);
-    (h.root.querySelector('.bank-buy-btn') as HTMLElement).click();
-    h.world.guildBankInfo = guildInfo({
-      purchasedSlots: 30,
-      capacity: 18,
-      nextExpansionPrice: GUILD_BANK_RUNG_PRICES[2],
-    });
-
-    (document.querySelector('.gbank-buy-prompt .btn') as HTMLElement).click();
-
-    expect(h.calls).not.toContain('guildBankBuySlots');
-    expect(document.querySelector('.gbank-buy-prompt')).toBeNull();
-    const refreshed = h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement;
-    expect(refreshed.textContent).toContain(String(GUILD_BANK_RUNG_PRICES[2]));
-    expect(document.activeElement).toBe(refreshed);
-    const visible = h.root.querySelector('.gbank-purchase-status');
-    const live = h.root.querySelector('[data-gbank-purchase-live]');
-    const message =
-      'The price changed before the purchase completed. Review the refreshed price and confirm again.';
-    expect(visible?.textContent).toBe(message);
-    expect(visible?.getAttribute('aria-live')).toBeNull();
-    expect(live?.getAttribute('role')).toBe('status');
-    expect(live?.getAttribute('aria-live')).toBe('polite');
-    expect(live?.textContent).toBe('');
-    await Promise.resolve();
-    expect(live?.textContent).toBe(message);
-  });
-
-  it('rejects a same-rung price change and focuses the refreshed guild offer', async () => {
-    const h = harness(guildInfo());
-    h.window.open();
-    clickGuildTab(h);
-    (h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement).click();
-
-    // Hold purchasedSlots fixed so only the exact quoted-price guard can
-    // reject this mixed/stale snapshot; the command itself carries no price.
-    h.world.guildBankInfo = guildInfo({ nextExpansionPrice: 77_777 });
-    (document.querySelector('.gbank-buy-prompt .btn') as HTMLButtonElement).click();
-
-    expect(h.calls).not.toContain('guildBankBuySlots');
-    const refreshed = h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement;
-    expect(refreshed.querySelector('.money-inline')?.textContent).toBe('77777');
-    expect(document.activeElement).toBe(refreshed);
-    expect(h.root.querySelector('.gbank-purchase-status')?.textContent).toBe(
-      'The price changed before the purchase completed. Review the refreshed price and confirm again.',
-    );
-    const live = h.root.querySelector('[data-gbank-purchase-live]');
-    expect(live?.textContent).toBe('');
-    await Promise.resolve();
-    expect(live?.textContent).toContain('The price changed before the purchase completed.');
-  });
-
-  it('keeps the latch across close, ignores generic errors, and releases on a guild refusal', () => {
-    const h = harness(guildInfo());
-    h.window.open();
-    clickGuildTab(h);
-    (h.root.querySelector('.bank-buy-btn') as HTMLElement).click();
-    (document.querySelector('.gbank-buy-prompt .btn') as HTMLElement).click();
-    h.window.close();
-    h.window.open();
-    clickGuildTab(h);
-
-    const reopened = h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement;
-    expect(reopened.disabled).toBe(true);
-    h.window.observeStorageText('Not enough money.');
-    expect(reopened.disabled).toBe(true);
-    expect(reopened.getAttribute('aria-busy')).toBe('true');
-
-    h.window.observeStorageText('Your guild cannot afford that expansion.');
-    const released = h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement;
-    expect(released.disabled).toBe(false);
-    expect(released.hasAttribute('aria-busy')).toBe(false);
-  });
-
-  it('repaints and re-enables the stale offer at the literal 12,000ms lost-echo bound', () => {
-    vi.useFakeTimers();
-    try {
-      const h = harness(guildInfo());
-      h.window.open();
-      clickGuildTab(h);
-      (h.root.querySelector('.bank-buy-btn') as HTMLElement).click();
-      (document.querySelector('.gbank-buy-prompt .btn') as HTMLElement).click();
-
-      vi.advanceTimersByTime(11_999);
-      expect(
-        (h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement).disabled,
-      ).toBe(true);
-      vi.advanceTimersByTime(1);
-      const released = h.root.querySelector('.gbank-buy-row .bank-buy-btn') as HTMLButtonElement;
-      expect(released.disabled).toBe(false);
-      expect(released.hasAttribute('aria-busy')).toBe(false);
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
   it('opening a second guild prompt tears the first down (dismissPrompts at every opener)', () => {
     const h = harness(guildInfo());
     h.window.open();
     clickGuildTab(h);
     (h.root.querySelectorAll('.gbank-gold-btn')[0] as HTMLElement).click();
     expect(document.querySelectorAll('.gbank-gold-prompt')).toHaveLength(1);
-    (h.root.querySelector('.bank-buy-btn') as HTMLElement).click();
-    // The buy prompt replaced the gold prompt; prompts never stack.
-    expect(document.querySelector('.gbank-gold-prompt')).toBeNull();
-    expect(document.querySelectorAll('.gbank-buy-prompt')).toHaveLength(1);
+    const first = document.querySelector('.gbank-gold-prompt');
+    (h.root.querySelectorAll('.gbank-gold-btn')[1] as HTMLElement).click();
+    // The withdraw prompt replaced the deposit prompt; prompts never stack.
+    expect(document.querySelectorAll('.gbank-gold-prompt')).toHaveLength(1);
+    expect(document.querySelector('.gbank-gold-prompt')).not.toBe(first);
   });
 
   it('force-closing the window tears down an open guild prompt (no orphaned aria-modal)', () => {
@@ -808,199 +733,6 @@ describe('guild pane actions round-trip through the facet', () => {
     h.window.close();
     expect(document.querySelector('.gbank-gold-prompt')).toBeNull();
     expect(h.root.inert).toBe(false);
-  });
-});
-
-describe('the UNOPENED pane (rung 0: open the guild bank from the officer purse)', () => {
-  const unopened = (over: Partial<GuildBankInfo> = {}) =>
-    guildInfo({ capacity: 0, purchasedSlots: 0, nextExpansionPrice: 90_000, slots: [], ...over });
-
-  it('renders the treasury as normal plus the open row INSTEAD of the slot grid', () => {
-    const h = harness(unopened({ treasury: 60_000 }));
-    h.window.open();
-    clickGuildTab(h);
-    // The tab strip still exists (the pane is reachable) and the treasury
-    // section works from day one.
-    expect(h.root.querySelector('.bank-tabs')).not.toBeNull();
-    expect(h.root.querySelector('.gbank-treasury .money-inline')?.textContent).toBe('60000');
-    const [deposit, withdraw] = Array.from(
-      h.root.querySelectorAll<HTMLButtonElement>('.gbank-gold-btn'),
-    );
-    expect(deposit.disabled).toBe(false);
-    expect(withdraw.disabled).toBe(false);
-    // No grid, no capacity counter, no expansion note text: the open row
-    // replaces them.
-    expect(h.root.querySelector('.bank-grid')).toBeNull();
-    expect(h.root.querySelector('.bank-capacity')).toBeNull();
-    const open = h.root.querySelector('.gbank-open-row .bank-buy-btn') as HTMLButtonElement;
-    expect(open).not.toBeNull();
-    expect(open.textContent).toContain('Open the guild bank');
-    expect(open.querySelector('.money-inline')?.textContent).toBe('90000'); // 9g literal
-    // The payer note is always-visible text: this is the officer's own money.
-    expect(h.root.querySelector('.gbank-open-row .gbank-buy-note')?.textContent).toBe(
-      'Paid from your own money, not the guild treasury',
-    );
-  });
-
-  it('an OFFICER pane with a priceless snapshot renders the unopened note, never an invented price (phase 09)', () => {
-    // nextExpansionPrice null is unreachable off a real sim while unopened,
-    // but since phase 09 the core models it as open null for an officer too
-    // (the client never invents a price): the pane must still name the
-    // unopened state rather than read as empty, while the read-only
-    // explanation stays absent (this viewer can edit).
-    const h = harness(unopened({ nextExpansionPrice: null }));
-    h.window.open();
-    clickGuildTab(h);
-    expect(h.root.querySelector('.gbank-treasury')).not.toBeNull();
-    expect(h.root.querySelector('.gbank-open-row')).toBeNull();
-    const notes = Array.from(h.root.querySelectorAll('.gbank-readonly-note')).map(
-      (n) => n.textContent,
-    );
-    expect(notes).toEqual(['The guild bank has not been opened yet.']);
-  });
-
-  it('marks a purse-poor officer with visible text and keeps the button enabled (sim-authoritative refusal)', () => {
-    const h = harness(unopened({ treasury: 10_000_000 })); // treasury wealth must NOT count
-    h.world.copper = 89_999; // one copper short of 9g
-    h.window.open();
-    clickGuildTab(h);
-    const btn = h.root.querySelector<HTMLButtonElement>('.gbank-open-row .bank-buy-btn');
-    expect(btn?.disabled).toBe(false);
-    expect(btn?.classList.contains('gbank-buy-short')).toBe(true);
-    expect(btn?.querySelector('.gbank-buy-short-label')?.textContent).toBe('Not enough money');
-    // The affordable arm carries NO marker.
-    const rich = harness(unopened());
-    rich.world.copper = 90_000;
-    rich.window.open();
-    clickGuildTab(rich);
-    const richBtn = rich.root.querySelector<HTMLButtonElement>('.gbank-open-row .bank-buy-btn');
-    expect(richBtn?.classList.contains('gbank-buy-short')).toBe(false);
-    expect(richBtn?.querySelector('.gbank-buy-short-label')).toBeNull();
-  });
-
-  it('the open confirm sends guildBankBuySlots (the same token; the sim decides the rung)', () => {
-    const h = harness(unopened());
-    h.world.copper = 100_000;
-    h.window.open();
-    clickGuildTab(h);
-    (h.root.querySelector('.gbank-open-row .bank-buy-btn') as HTMLElement).click();
-    const prompt = document.querySelector('.gbank-open-prompt') as HTMLElement;
-    expect(prompt).not.toBeNull();
-    expect(prompt.textContent).toContain('paid from your own money');
-    (prompt.querySelector('.btn') as HTMLElement).click();
-    expect(h.calls).toContain('guildBankBuySlots');
-  });
-
-  it('a purse change repaints the unopened pane (the one purse read in the signature)', () => {
-    // The refresh signature is deliberately purse-free for the OPENED pane;
-    // while unopened, the shortfall marker reads the purse, so a purse change
-    // must repaint or the marker goes stale.
-    const h = harness(unopened());
-    h.world.copper = 89_999;
-    h.window.open();
-    clickGuildTab(h);
-    expect(
-      h.root.querySelector('.gbank-open-row .bank-buy-btn')?.classList.contains('gbank-buy-short'),
-    ).toBe(true);
-    h.world.copper = 90_000;
-    h.window.refreshIfChanged();
-    expect(
-      h.root.querySelector('.gbank-open-row .bank-buy-btn')?.classList.contains('gbank-buy-short'),
-    ).toBe(false);
-  });
-
-  it('an OPENED pane stays purse-free: a copper change alone never repaints', () => {
-    // The negative arm of the signature's one purse read: once the bank is
-    // opened, enablement is snapshot-only again, so a purse change must NOT
-    // enter the signature (a repaint per copper tick would thrash the pane
-    // and yank keyboard focus for no data change).
-    const h = harness(guildInfo({ slots: [{ itemId: plainId, count: 5 }] }));
-    h.window.open();
-    clickGuildTab(h);
-    // Prime the signature: the very first refreshIfChanged always repaints
-    // (lastSig starts empty), so grab the node from a settled pane.
-    h.window.refreshIfChanged();
-    const cell = h.root.querySelector('.bank-grid .bank-item');
-    expect(cell).not.toBeNull();
-    h.world.copper += 12_345;
-    h.window.refreshIfChanged();
-    // Same DOM node: no rebuild happened (a repaint recreates the grid).
-    expect(h.root.querySelector('.bank-grid .bank-item')).toBe(cell);
-    // Positive control on the same fixture: a SNAPSHOT change still repaints.
-    h.world.guildBankInfo = guildInfo({ slots: [{ itemId: plainId, count: 5 }], treasury: 999 });
-    h.window.refreshIfChanged();
-    expect(h.root.querySelector('.bank-grid .bank-item')).not.toBe(cell);
-  });
-
-  it('the unopened purse term is scoped: priceless, off-tab, and same-side churn stay quiet (phase 09 QA)', () => {
-    // The signature's one guild purse read is scoped exactly like the vault
-    // purse term: guild pane showing, unopened, editable, AND a rung-0 price
-    // quoted, coarsened to the affordability boolean the open row renders.
-    // Priceless: the pane renders NO open row (the client never invents a
-    // price), so copper churn must not repaint it.
-    const h = harness(unopened({ nextExpansionPrice: null }));
-    h.window.open();
-    clickGuildTab(h);
-    h.window.refreshIfChanged(); // settle lastSig
-    const note = h.root.querySelector('.gbank-readonly-note');
-    expect(note).not.toBeNull(); // the unopened note, not an empty pane
-    h.world.copper += 12_345;
-    h.window.refreshIfChanged();
-    expect(h.root.querySelector('.gbank-readonly-note')).toBe(note); // no rebuild
-    // The price arriving IS a snapshot change (repaint), and the pane now
-    // shows the open row with the shortfall marker (copper 17345 < 90000).
-    h.world.guildBankInfo = unopened({ nextExpansionPrice: 90_000 });
-    h.window.refreshIfChanged();
-    const row = h.root.querySelector('.gbank-open-row');
-    expect(row).not.toBeNull();
-    // Same-side copper churn (still short) leaves the boolean unchanged: no
-    // repaint, the coarsening's whole point.
-    h.world.copper += 10_000;
-    h.window.refreshIfChanged();
-    expect(h.root.querySelector('.gbank-open-row')).toBe(row);
-    // Crossing the price flips affordability: repaint.
-    h.world.copper = 90_000;
-    h.window.refreshIfChanged();
-    const afterFlip = h.root.querySelector('.gbank-open-row');
-    expect(afterFlip).not.toBe(row);
-    // Off-tab: back on Personal the marker is not rendered at all, so even a
-    // flip back below the price must not rebuild the window.
-    clickPersonalTab(h);
-    h.window.refreshIfChanged(); // settle the Personal-tab signature
-    const meter = h.root.querySelector('.bank-meter');
-    expect(meter).not.toBeNull();
-    h.world.copper = 1_000; // affordability would flip, but the term is off-tab
-    h.window.refreshIfChanged();
-    expect(h.root.querySelector('.bank-meter')).toBe(meter);
-  });
-
-  it('the guild open confirm carries NO price disclaimer (the ladder is not tunable)', () => {
-    // The negative arm that replaced the flipped phase 08 socket pin: the
-    // disclaimer follows exactly the three STORAGE_PRICES dimensions
-    // (server/storage_prices.ts), and the guild rung ladder is deliberately
-    // outside that seam (the packet ledger's OPEN call), so its confirm must
-    // not grow the line by copy-paste.
-    const h = harness(unopened({ nextExpansionPrice: 90_000 }));
-    h.world.copper = 200_000;
-    h.window.open();
-    clickGuildTab(h);
-    (h.root.querySelector('.gbank-open-row .bank-buy-btn') as HTMLElement).click();
-    const prompt = document.querySelector('.bank-buy-prompt');
-    expect(prompt).not.toBeNull();
-    expect(prompt?.querySelector('.bank-buy-disclaimer')).toBeNull();
-    expect(prompt?.getAttribute('aria-describedby')).toBeNull();
-  });
-
-  it('after opening (the echo flips purchasedSlots to 24) the normal pane renders', () => {
-    const h = harness(unopened());
-    h.window.open();
-    clickGuildTab(h);
-    expect(h.root.querySelector('.bank-grid')).toBeNull();
-    h.world.guildBankInfo = guildInfo({ capacity: 24 }); // opened: 24 slots, rung-1 next
-    h.window.refreshIfChanged();
-    expect(h.root.querySelector('.gbank-open-row')).toBeNull();
-    expect(h.root.querySelector('.bank-grid')).not.toBeNull();
-    expect(h.root.querySelector('.bank-capacity')).not.toBeNull();
   });
 });
 
@@ -1305,10 +1037,8 @@ describe('guild_bank_window: the activity log view', () => {
     expect(h.calls).not.toContain('guildBankLog');
   });
 
-  it('the UNOPENED bank still offers the log (the treasury works from day one)', () => {
-    const h = harness(
-      guildInfo({ purchasedSlots: 0, capacity: 0, nextExpansionPrice: GUILD_BANK_RUNG_PRICES[0] }),
-    );
+  it('a CLOSED (level 1) bank still offers the log (the treasury works from day one)', () => {
+    const h = harness(guildInfo({ level: 1, capacity: 0, nextLevelSlots: 70 }));
     h.window.open();
     clickGuildTab(h);
     expect(h.root.querySelector('.gbank-view-tab[data-tab="log"]')).not.toBeNull();
@@ -1409,12 +1139,11 @@ describe('the READ-ONLY member pane (canEdit false)', () => {
     // The pane renders: treasury readout, grid, the slot itself.
     expect(h.root.querySelector('.gbank-treasury .money-inline')?.textContent).toBe('60000');
     expect(h.root.querySelectorAll('.bank-grid .bank-item:not(.empty)')).toHaveLength(1);
-    // Every mutating affordance is withheld: both gold buttons disabled, no
-    // expansion footer, and the always-visible read-only note says why.
+    // Every mutating affordance is withheld: both gold buttons disabled, and
+    // the always-visible read-only note says why.
     const buttons = Array.from(h.root.querySelectorAll('.gbank-gold-btn')) as HTMLButtonElement[];
     expect(buttons).toHaveLength(2);
     expect(buttons.every((b) => b.disabled)).toBe(true);
-    expect(h.root.querySelector('.gbank-buy-row')).toBeNull();
     expect(h.root.querySelector('.gbank-readonly-note')?.textContent).toBe(
       'Your guild rank can look at the guild bank, but not change it.',
     );
@@ -1453,21 +1182,18 @@ describe('the READ-ONLY member pane (canEdit false)', () => {
     expect(officerTooltip).toContain('Shift-click to withdraw a partial amount');
   });
 
-  it('the member UNOPENED pane names the state: treasury + both notes, never the open row', () => {
-    const h = harness(memberInfo({ capacity: 0, purchasedSlots: 0, nextExpansionPrice: 90_000 }));
+  it('the member CLOSED pane names the state: treasury + the read-only and closed notes', () => {
+    const h = harness(memberInfo({ level: 1, capacity: 0, nextLevelSlots: 70 }));
     h.window.open();
     clickGuildTab(h);
     expect(h.root.querySelector('.gbank-treasury')).not.toBeNull();
-    expect(h.root.querySelector('.gbank-open-row')).toBeNull();
-    // Two legend lines: why the pane is inert, and what state the bank is in
-    // (the officer pane says "unopened" through the open row this viewer does
-    // not get; without this line the member pane reads as broken).
+    // Two legend lines: why the pane is inert, and why the bank holds nothing.
     const notes = Array.from(h.root.querySelectorAll('.gbank-readonly-note')).map(
       (n) => n.textContent,
     );
     expect(notes).toEqual([
       'Your guild rank can look at the guild bank, but not change it.',
-      'The guild bank has not been opened yet.',
+      'Expand the guild roster to raise the guild level. Nothing can be deposited until the bank opens.',
     ]);
   });
 

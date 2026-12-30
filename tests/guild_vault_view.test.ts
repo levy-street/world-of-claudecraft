@@ -9,7 +9,7 @@ import type { GuildBankInfo, GuildVaultInfo } from '../src/world_api';
 
 const HERB = 'goldleaf_herb';
 const guild = (over: Partial<GuildBankInfo> = {}) =>
-  ({ treasury: 1e7, purchasedSlots: 24, canEdit: true, ...over }) as GuildBankInfo;
+  ({ treasury: 1e7, level: 2, canEdit: true, ...over }) as GuildBankInfo;
 const vault = (rungs: number, rows: InvSlot[] = []): GuildVaultInfo => ({
   rungs,
   capacityPerMaterial: guildVaultCapacity(rungs),
@@ -25,10 +25,10 @@ const stocked = (g: GuildBankInfo, v: GuildVaultInfo) => {
 };
 
 describe('buildGuildVaultView', () => {
-  it('is hidden without a bank, without a vault, and before the bank is opened', () => {
+  it('is hidden without a bank, without a vault, and while a guild below level 2 holds nothing', () => {
     expect(build(null, vault(0)).kind).toBe('hidden');
     expect(build(guild(), undefined).kind).toBe('hidden');
-    expect(build(guild({ purchasedSlots: 0 }), vault(0)).kind).toBe('hidden');
+    expect(build(guild({ level: 1 }), vault(0)).kind).toBe('hidden');
   });
 
   it('offers every rung at the wire price with the limit it leads to', () => {

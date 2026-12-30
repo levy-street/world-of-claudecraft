@@ -41,14 +41,15 @@ function guildInfo(slots: InvSlot[]): GuildBankInfo {
     slots,
     capacity: 12,
     purchasedSlots: 24,
-    nextExpansionPrice: null,
     generalCapacity: 12,
     materialsCapacity: 0,
     generalUsed: 0,
     materialsUsed: 0,
     socketsUnlocked: 0,
     socketBags: [null, null, null, null],
-    nextSocketPrice: null,
+    nextSocketLevel: 3,
+    level: 2,
+    nextLevelSlots: 85,
     canEdit: true,
   };
 }
@@ -100,7 +101,6 @@ function harness(slots: InvSlot[]): HTMLElement {
     guildBankWithdrawGold: () => {},
     guildBankDeposit: () => {},
     guildBankWithdraw: () => {},
-    guildBankBuySlots: () => {},
   };
   const noop = (): void => {};
   const deps: BankWindowDeps = {

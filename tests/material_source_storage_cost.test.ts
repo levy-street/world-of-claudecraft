@@ -19,7 +19,9 @@
 //     byte counts and the pass/fail verdict against a ceiling are REPORTED
 //     through the measurement channel, never asserted, because the number
 //     depends on the live content tables and this fixture must not silently
-//     re-base when content moves.
+//     re-base when content moves. One exception: the guild book's slot worst
+//     case is ASSERTED under the deposit bound, because that fit is the
+//     reason the bound has its size (the guild level bank's 1.5 MB cap).
 //   * Nothing here fakes the journal away. The recording clients record the
 //     statements the real planner and the real save path produce.
 //
@@ -49,7 +51,13 @@ import {
 } from '../src/sim/bank';
 import type { CharacterState } from '../src/sim/character_state';
 import { ITEMS } from '../src/sim/data';
-import { GUILD_BANK_LADDER_POSITIONS } from '../src/sim/guild_bank';
+import { GUILD_BANK_BAG_SOCKETS } from '../src/sim/guild_bank';
+import { GUILD_BANK_MAX_SLOTS } from '../src/sim/guild_level';
+import {
+  GUILD_BOOK_DEPOSIT_MAX_BYTES,
+  GUILD_VAULT_RUNG_PRICES,
+  guildVaultCapacity,
+} from '../src/sim/guild_vault_store';
 import { materialItemIds } from '../src/sim/material_ids';
 import {
   canonicalMaterialComposition,
@@ -103,8 +111,12 @@ const BANK_SLOT_CEILING =
   BANK_MAX_BONUS_SLOTS +
   BANK_BAG_SOCKETS * WIDEST_BAG_SLOTS;
 
-/** Guild book slot ceiling: the last rung of the purchase ladder. */
-const GUILD_SLOT_CEILING = GUILD_BANK_LADDER_POSITIONS[GUILD_BANK_LADDER_POSITIONS.length - 1] ?? 0;
+/** Guild book slot ceiling: the guild level table's top (src/sim/guild_level.ts)
+ *  plus every bag socket holding the widest bag. */
+const GUILD_SLOT_CEILING = GUILD_BANK_MAX_SLOTS + GUILD_BANK_BAG_SOCKETS * WIDEST_BAG_SLOTS;
+
+/** Guild vault per-material ceiling: every rung bought. */
+const GUILD_VAULT_ITEM_CEILING = guildVaultCapacity(GUILD_VAULT_RUNG_PRICES.length);
 
 /** Vault per-material ceiling: the unlock rung plus every widening rung. */
 const VAULT_ITEM_CEILING = VAULT_BASE_CAP + (VAULT_UPGRADE_PRICES.length - 1) * VAULT_UPGRADE_STEP;
@@ -371,29 +383,47 @@ describe('material source storage cost: the real caps', () => {
   });
 
   it('records maximal guild book payload bytes against the hard refusal bound', () => {
-    // 262,144 is a HARD bound: a book past it is refused and quarantined
-    // (server/guild_bank_state.ts sized()). Pinned, never raised here.
-    expect(GUILD_BANK_MERGED_MAX_BYTES).toBe(262_144);
+    // 1,572,864 is a HARD bound: a book past it is refused and quarantined
+    // (server/guild_bank_state.ts sized()). The deposit refusal sits at 75%
+    // of it (src/sim/guild_vault_store.ts), the largest book a deposit may
+    // leave behind. Both pinned, never raised here.
+    expect(GUILD_BANK_MERGED_MAX_BYTES).toBe(1_572_864);
+    expect(GUILD_BOOK_DEPOSIT_MAX_BYTES).toBe(1_179_648);
 
     const units = widestMaterial.stack;
+    const vaultRows = MATERIAL_IDS.length;
+    // The largest SLOT book: every level slot and every socketed widest bag
+    // full of maximal stacks. The vault is measured on its own below.
     const book = (shape: (itemId: string, units: number) => MaterialStackSlot) => ({
       treasury: 0,
-      purchasedSlots: GUILD_SLOT_CEILING,
+      purchasedSlots: 0,
       inventory: fill(GUILD_SLOT_CEILING, units, shape),
     });
-
-    const bareBytes = bytes({
-      treasury: 0,
-      purchasedSlots: GUILD_SLOT_CEILING,
-      inventory: fill(GUILD_SLOT_CEILING, units, (itemId, n) => ({ itemId, count: n })),
+    const vault = (shape: (itemId: string, units: number) => MaterialStackSlot) => ({
+      vaultRungs: GUILD_VAULT_RUNG_PRICES.length,
+      vault: fill(vaultRows, GUILD_VAULT_ITEM_CEILING, shape),
     });
+    const plain = (itemId: string, n: number): MaterialStackSlot => ({ itemId, count: n });
+
+    const bareBytes = bytes(book(plain));
     const normalBytes = bytes(book(normalSlot));
     const onlineBytes = bytes(book(maxSlot));
     const premiumBytes = bytes(book(premiumSlot));
+    const vaultNormalBytes = bytes(vault(normalSlot));
+    const vaultPremiumBytes = bytes(vault(premiumSlot));
 
+    expect(GUILD_SLOT_CEILING).toBe(GUILD_BANK_MAX_SLOTS + GUILD_BANK_BAG_SOCKETS * 24);
     expect(premiumBytes).toBeGreaterThan(onlineBytes);
     expect(onlineBytes).toBeGreaterThan(normalBytes);
     expect(normalBytes).toBeGreaterThan(bareBytes);
+    expect(vaultPremiumBytes).toBeGreaterThan(vaultNormalBytes);
+
+    // The cap's sizing claim, asserted: a guild at the top level with every
+    // socket filled by the widest bag, every slot holding a maximal premium
+    // stack, still fits under the DEPOSIT bound (so it never reaches the hard
+    // refusal). The vault cannot make the same promise at one bucket per unit
+    // (reported below); there the deposit refusal is what bounds the book.
+    expect(premiumBytes).toBeLessThan(GUILD_BOOK_DEPOSIT_MAX_BYTES);
 
     // Unlike the character containers above, a guild book row IS this whole
     // payload, so comparing it to the hard bound is a like-for-like comparison
@@ -406,9 +436,15 @@ describe('material source storage cost: the real caps', () => {
       normalBytes,
       onlineMaxBytes: onlineBytes,
       premiumMaxBytes: premiumBytes,
+      vaultRows,
+      vaultUnitsPerRow: GUILD_VAULT_ITEM_CEILING,
+      vaultNormalBytes,
+      vaultPremiumMaxBytes: vaultPremiumBytes,
+      depositBoundBytes: GUILD_BOOK_DEPOSIT_MAX_BYTES,
       hardBoundBytes: GUILD_BANK_MERGED_MAX_BYTES,
       premiumOverHardBound: premiumBytes > GUILD_BANK_MERGED_MAX_BYTES,
       onlineOverHardBound: onlineBytes > GUILD_BANK_MERGED_MAX_BYTES,
+      vaultPremiumOverDepositBound: vaultPremiumBytes > GUILD_BOOK_DEPOSIT_MAX_BYTES,
       // Headroom at the widest legal shape, the operator-facing figure: a book
       // past the bound is refused and quarantined, never truncated.
       premiumHeadroomBytes: GUILD_BANK_MERGED_MAX_BYTES - premiumBytes,

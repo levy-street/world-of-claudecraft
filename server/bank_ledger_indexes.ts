@@ -225,6 +225,10 @@ const LEGACY_GUILD_MONEY_OPS = [
  *  the same rule. */
 const V2_GUILD_MONEY_OPS = [...LEGACY_GUILD_MONEY_OPS, 'unlock_socket'].sort();
 
+/** The set the THIRD money index was built with (the material vault), frozen
+ *  on the same rule. */
+const V3_GUILD_MONEY_OPS = [...V2_GUILD_MONEY_OPS, 'buy_vault_rung'].sort();
+
 const moneyPredicate = (ops: readonly string[]): string =>
   `op IN (${ops.map((op) => `'${op}'`).join(', ')})`;
 
@@ -284,7 +288,7 @@ export const BANK_LEDGER_GUILD_MONEY_V2_INVALID_INDEX_DROP_SQL =
 export const BANK_LEDGER_GUILD_MONEY_V3_INDEX_SQL = `
 CREATE INDEX CONCURRENTLY IF NOT EXISTS bank_ledger_container_money_v3
   ON bank_ledger(container_id, id DESC)
-  WHERE container = 'guild' AND ${BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL};
+  WHERE container = 'guild' AND ${moneyPredicate(V3_GUILD_MONEY_OPS)};
 `;
 
 export const BANK_LEDGER_GUILD_MONEY_V3_INVALID_INDEX_CHECK_SQL = `
@@ -296,3 +300,23 @@ SELECT 1
 
 export const BANK_LEDGER_GUILD_MONEY_V3_INVALID_INDEX_DROP_SQL =
   'DROP INDEX CONCURRENTLY IF EXISTS bank_ledger_container_money_v3';
+
+// The FOURTH money index, built when the retired bank ladder's one-time refund
+// added `refund_slots` (a treasury credit) to the money slice: the v2 story
+// again, one op later. The older three stay for peers still reading with their
+// predicates (each is implied by this superset).
+export const BANK_LEDGER_GUILD_MONEY_V4_INDEX_SQL = `
+CREATE INDEX CONCURRENTLY IF NOT EXISTS bank_ledger_container_money_v4
+  ON bank_ledger(container_id, id DESC)
+  WHERE container = 'guild' AND ${BANK_LEDGER_GUILD_MONEY_OPS_PREDICATE_SQL};
+`;
+
+export const BANK_LEDGER_GUILD_MONEY_V4_INVALID_INDEX_CHECK_SQL = `
+SELECT 1
+  FROM pg_index i
+ WHERE i.indexrelid = to_regclass('bank_ledger_container_money_v4')
+   AND NOT i.indisvalid
+`;
+
+export const BANK_LEDGER_GUILD_MONEY_V4_INVALID_INDEX_DROP_SQL =
+  'DROP INDEX CONCURRENTLY IF EXISTS bank_ledger_container_money_v4';

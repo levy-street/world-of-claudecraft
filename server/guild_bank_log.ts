@@ -95,6 +95,7 @@ export const GUILD_BANK_LOG_VISIBLE_OPS: readonly GuildBankLogOp[] = [
   'withdraw_gold',
   'buy_slots',
   'open_bank',
+  'refund_slots',
   'create_fee',
   'admin_purge',
   // The guild bag sockets: a treasury-paid unlock (money) and the two bag
@@ -122,7 +123,9 @@ const VISIBLE_OPS: ReadonlySet<string> = new Set(GUILD_BANK_LOG_VISIBLE_OPS);
 /** Ops whose actor must NEVER be named. `admin_purge`'s ledger character is the
  *  escrow carrier (a bystander), and its account is the operator, who is not a
  *  guild matter; either name would misattribute a destroyed item. */
-const ANONYMOUS_OPS: ReadonlySet<string> = new Set<GuildBankLogOp>(['admin_purge']);
+// refund_slots is anonymous too: its ledger row names the guild leader only
+// because the table needs a character, the refund was the realm's doing.
+const ANONYMOUS_OPS: ReadonlySet<string> = new Set<GuildBankLogOp>(['admin_purge', 'refund_slots']);
 
 /** How long an installed answer is served without re-querying. Short, but not
  *  the freshness mechanism: the per-guild bust is. This is the ceiling on how

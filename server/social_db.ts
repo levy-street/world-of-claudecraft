@@ -899,6 +899,19 @@ export class PgSocialDb implements SocialDb {
     return this.guildRoster.read(guildId);
   }
 
+  // The account rule's count (src/sim/guild_level.ts): different accounts
+  // behind the guild's characters. Uncached, like the purchase it gates; the
+  // row set is bounded by the roster cap and walks guild_members_guild.
+  async guildAccountCount(guildId: number): Promise<number> {
+    const res = await this.pool.query(
+      `SELECT COUNT(DISTINCT c.account_id)::int AS n
+         FROM guild_members gm JOIN characters c ON c.id = gm.character_id
+        WHERE gm.guild_id = $1`,
+      [guildId],
+    );
+    return Number(res.rows[0]?.n) || 0;
+  }
+
   // Uncached escape hatch: bypasses guildRoster entirely, straight to
   // loadGuildMembers. NOT part of the SocialDb interface (SocialService has no
   // need for it; every one of its guildMembers reads is a display/broadcast

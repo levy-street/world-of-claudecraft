@@ -6222,10 +6222,13 @@ function dirtyEveryDeltaField(): {
   sim.loadGuildBank(7, {
     treasury: 12345,
     inventory: [{ itemId: 'wolf_fang', count: 4 }],
-    purchasedSlots: 30, // opened (24) + one expansion: a valid ladder position
+    purchasedSlots: 30, // a legacy ladder position, kept as saved
     vaultRungs: 1,
     vault: [{ itemId: 'copper_ore', count: 9 }],
   });
+  // The guild level sizes the bank (src/sim/guild_level.ts): level 3 is 85
+  // slots with 100 at the next level, both distinguishable from the defaults.
+  sim.setGuildBankLevel(7, 3);
 
   // Direct PlayerMeta fields.
   // The reins item both dirties `inv` further and flips `mntOwn` (the owned
@@ -6904,9 +6907,10 @@ describe('full self-state snapshot delta fixture', () => {
       // loadGuildBank sanitizes on load (normalizeLoadedMaterialSlot), so an
       // unsigned legacy wolf_fang stack picks up its exact provenance.
       slots: [{ itemId: 'wolf_fang', count: 4, materialSources: [{ count: 4, source: {} }] }],
-      capacity: 30,
+      capacity: 85,
       purchasedSlots: 30,
-      nextExpansionPrice: 1250, // rung-2 literal
+      level: 3,
+      nextLevelSlots: 100,
       canEdit: true,
       rights: [
         'bankDepositGold',
@@ -6916,13 +6920,13 @@ describe('full self-state snapshot delta fixture', () => {
         'bankDepositMaterials',
         'bankWithdrawMaterials',
       ],
-      generalCapacity: 30,
+      generalCapacity: 85,
       materialsCapacity: 0,
       generalUsed: 1,
       materialsUsed: 0,
-      socketsUnlocked: 0,
+      socketsUnlocked: 1, // level 3 opens the first socket
       socketBags: [null, null, null, null],
-      nextSocketPrice: 937500, // first socket literal
+      nextSocketLevel: 6, // the next socket's level literal
     });
     expect(client.activeLootRolls().map((r) => r.rollId)).toEqual([1]); // lroll -> lootRollPrompts
     // mloot -> masterLootPrompts, via the activeMasterLootRolls() accessor. Roll 2

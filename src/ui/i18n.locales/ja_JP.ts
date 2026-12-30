@@ -3574,6 +3574,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.social.roster.result.notLeader': 'ギルド名簿を拡張できるのはギルドマスターだけです。',
   'hudChrome.social.roster.result.maxed': 'ギルド名簿はこれ以上拡張できません。',
   'hudChrome.social.roster.result.cannotAfford': 'ギルド名簿の拡張には{price}が必要です。',
+  'hudChrome.social.roster.level': 'ギルドレベル{level}',
+  'hudChrome.social.roster.levelUp': 'これでギルドはレベル{level}になります。',
+  'hudChrome.social.roster.accountsRule':
+    'ギルドに{count}個の異なるプレイヤーアカウントが必要です。',
+  'hudChrome.social.roster.bankSlots': 'ギルド銀行が{count}スロットに増えます。',
+  'hudChrome.social.roster.result.needAccounts':
+    '次のギルドレベルには{need}個の異なるプレイヤーアカウントが必要です。現在は{have}個です。',
   'hudChrome.social.roster.result.retry':
     '購入中にギルド名簿が変更されました。もう一度お試しください。',
   'hudChrome.party.promoteLeader': 'パーティリーダーに指定',
@@ -14064,6 +14071,16 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.logActionBuySlots': '拡張を購入した',
   'hudChrome.bank.logActionOpenBank': '銀行を開設した',
   'hudChrome.bank.logActionCharterFee': '設立費用を支払った',
+  'hudChrome.bank.guildLevelClosed':
+    'ギルドレベル{level}。ギルド銀行はギルドレベル{open}で開きます。',
+  'hudChrome.bank.guildLevelNext':
+    'ギルドレベル{level}：{count}スロット。次のレベル：{next}スロット。',
+  'hudChrome.bank.guildLevelMax': 'ギルドレベル{level}：{count}スロット、最大のギルド銀行です。',
+  'hudChrome.bank.guildClosedNote':
+    'ギルド名簿を拡張するとギルドレベルが上がります。銀行が開くまで何も預けられません。',
+  'hudChrome.bank.guildOverflowNote':
+    '銀行にはレベルの上限を超える数が入っています。アイテムは引き出せますが、上限を下回るまで何も預けられません。',
+  'hudChrome.bank.logActionRefundSlots': '銀行拡張の返金',
   'hudChrome.bank.logActionAdminPurge': '削除した',
   'hudChrome.bank.guildSocketRowAria': 'ギルド銀行のバッグスロット',
   'hudChrome.bank.guildSocketEmptyHint': 'バッグ内のバッグをクリックしてギルド銀行に収納します',
@@ -14085,6 +14102,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildSocketUnlockConfirm':
     'ギルド金庫から{price}を支払ってギルド銀行のバッグスロットを解放しますか？',
   'hudChrome.bank.guildSocketHint': 'クリックしてこのバッグをギルド銀行のスロットに収めます',
+  'hudChrome.bank.guildSocketOpensAt': 'ギルドレベル{level}で開きます',
+  'hudChrome.bank.guildSocketInactive':
+    'このバッグスロットは現在のギルドレベルでは開いていないため、バッグによるスロットは増えません。取り出すことはできます。',
   'hudChrome.bank.logActionUnlockSocket': 'バッグスロットを解放した',
   'hudChrome.bank.logActionUpgradeVault': '素材保管庫を強化した',
   'hudChrome.bank.logActionSocketBag': 'バッグを収めた',

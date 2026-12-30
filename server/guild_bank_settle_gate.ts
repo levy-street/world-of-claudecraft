@@ -34,8 +34,8 @@ import {
   type GuildBankDeltaDeficit,
   type GuildBankOpDelta,
   guildBankDeltaIdentityKey,
-  guildBankRungsBought,
 } from '../src/sim/guild_bank';
+import { GUILD_BANK_OPEN_LEVEL } from '../src/sim/guild_level';
 import type { GuildVaultSnapshot } from '../src/sim/guild_vault';
 import {
   guildVaultNextRungPrice,
@@ -57,11 +57,11 @@ import {
 export const GUILD_BANK_GATED_OPS = [
   'withdraw',
   'withdraw_gold',
-  'buy_slots',
   // The socket ops: each replays only onto the exact socket state its witness
   // names (src/sim/guild_bank_socket_replay.ts), so a socket op stacked on
-  // another session's unsettled one could never apply first, the ladder rule.
-  'unlock_socket',
+  // another session's unsettled one could never apply first. (The paid
+  // buy_slots and unlock_socket ops are retired: the bank's slots and sockets
+  // come from the guild level, which no op buys.)
   'socket_bag',
   'unsocket_bag',
   'vault_withdraw',
@@ -326,9 +326,9 @@ export function guildBankUnsettledRefusal(
     return take?.dependencyKey ? { kind: 'vault_source_units', key: take.dependencyKey } : null;
   }
   if (op === 'buy_vault_rung') {
-    // unlock_socket's rules, over the vault's own ladder.
+    // A treasury-paid ladder of its own, open from the bank's opening level.
     const price = vault ? guildVaultNextRungPrice({ vaultRungs: vault.rungs }) : null;
-    if (price === null || guildBankRungsBought(live.purchasedSlots) === 0) return null;
+    if (price === null || live.level < GUILD_BANK_OPEN_LEVEL) return null;
     if (price > live.treasury) return null;
     if (unsettled.vaultRung) return { kind: 'vault_rung' };
     if (unsettled.ladder) return { kind: 'ladder' };
@@ -362,52 +362,29 @@ export function guildBankUnsettledRefusal(
       ? { kind: 'source_units', key: materialTake.dependencyKey }
       : null;
   }
-  if (op === 'withdraw_gold') {
-    const amount = request.amount;
-    if (typeof amount !== 'number' || !Number.isSafeInteger(amount) || amount <= 0) return null;
-    if (amount > live.treasury || unsettled.copper <= 0) return null;
-    return amount > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
-  }
-  if (op === 'unlock_socket' || op === 'socket_bag' || op === 'unsocket_bag') {
+  if (op === 'socket_bag' || op === 'unsocket_bag') {
     return socketOpRefusal(op, request, live, unsettled);
   }
-  // buy_slots: the ladder is strictly ordered, so ANY outstanding rung blocks
-  // the next; rung 0 (open_bank) is purse-paid and moves no treasury copper,
-  // rungs 1+ charge the treasury the table price and answer to the copper rule.
-  const price = live.nextExpansionPrice;
-  if (price === null) return null;
-  if (unsettled.ladder) return { kind: 'ladder' };
-  if (guildBankRungsBought(live.purchasedSlots) === 0) return null;
-  if (price > live.treasury || unsettled.copper <= 0) return null;
-  return price > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
+  // withdraw_gold. (The paid slot ladder that used to be gated here is
+  // retired: the bank's size comes from the guild level, which no op buys.)
+  const amount = request.amount;
+  if (typeof amount !== 'number' || !Number.isSafeInteger(amount) || amount <= 0) return null;
+  if (amount > live.treasury || unsettled.copper <= 0) return null;
+  return amount > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
 }
 
 /** The socket arm of guildBankUnsettledRefusal. Mirrors the sim's own
  *  admissibility (src/sim/guild_bank_sockets.ts) so a request the sim refuses
- *  anyway passes through unjudged: an unlock needs an opened bank, a table
- *  price and a treasury that covers it; a socket_bag needs an unlocked empty
- *  target socket; an unsocket_bag needs a bag in the named socket. Any
- *  outstanding socket op of another holder then blocks (the `sockets` rule),
- *  and an unlock also answers to the ladder rule (it replays only onto an
- *  opened bank) and to the treasury copper rule buy_slots uses. */
+ *  anyway passes through unjudged: a socket_bag needs an open (by level)
+ *  empty target socket; an unsocket_bag needs a bag in the named socket, open
+ *  or not. Any outstanding socket op of another holder then blocks (the
+ *  `sockets` rule). */
 function socketOpRefusal(
-  op: 'unlock_socket' | 'socket_bag' | 'unsocket_bag',
+  op: 'socket_bag' | 'unsocket_bag',
   request: GuildBankOpRequest,
   live: GuildBankInfo,
   unsettled: UnsettledGuildBook,
 ): GuildBookDependency | null {
-  if (op === 'unlock_socket') {
-    const price = live.nextSocketPrice;
-    if (price === null || guildBankRungsBought(live.purchasedSlots) === 0) return null;
-    if (price > live.treasury) return null;
-    if (unsettled.sockets) return { kind: 'sockets' };
-    // The unlock replays only onto an opened bank (guild_bank_socket_replay.ts),
-    // so another holder's outstanding opening or expansion blocks it, exactly as
-    // it blocks the next rung.
-    if (unsettled.ladder) return { kind: 'ladder' };
-    if (unsettled.copper <= 0) return null;
-    return price > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
-  }
   const socket = request.socket;
   if (op === 'unsocket_bag') {
     if (!Number.isInteger(socket) || !live.socketBags[socket as number]) return null;

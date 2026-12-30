@@ -628,6 +628,7 @@ describe('guild_bank_log: the transaction history query', () => {
       'create_fee',
       'deposit_gold',
       'open_bank',
+      'refund_slots',
       'unlock_socket',
       'withdraw_gold',
     ]);

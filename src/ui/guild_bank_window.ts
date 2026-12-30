@@ -1,12 +1,12 @@
 // Guild tab pane painter for the Bank window (#bank-window): renders the
-// guild pooled bank (treasury, slot grid, gold deposit/withdraw,
-// expansion purchase; for an UNOPENED bank the treasury plus the purse-paid
-// open-the-bank row) from the structured GuildBankViewModel
+// guild pooled bank (treasury, guild level line, slot grid, gold
+// deposit/withdraw) from the structured GuildBankViewModel
 // (guild_bank_view.ts). Every guild member sees the pane; a plain member's
 // view is READ-ONLY (the model's access 'none'): gold buttons disabled, the
 // officer action rows absent, slot clicks inert (inspect-only), and an
 // always-visible note saying who can act. The pure core decides slot flags
-// (dormant, unknown), capacity, action enablement and the buy panel; this thin
+// (dormant, unknown), capacity, the guild level line, the closed and overflow
+// states, and action enablement; this thin
 // consumer renders that and wires every action back through the
 // IWorldGuildBank facet commands.
 // It is composed by BankWindow (bank_window.ts), which owns the tab strip, the
@@ -36,10 +36,8 @@ import type { GuildBankLogKind, IWorld } from '../world_api';
 import { bagCornerMark, bagRimClasses } from './bag_corner_mark_view';
 import { bagFineMark } from './bag_fine_mark_view';
 import { bagInstanceGlyphKind } from './bag_instance_glyph_view';
-import { showBuyConfirmPrompt } from './bank_buy_prompt';
 import { showQuantityPrompt } from './bank_quantity_prompt';
-import { BankSocketPurchaseController } from './bank_socket_purchase_controller';
-import { appendBankStatusLine, type BankStatusAnnouncementState } from './bank_status_line';
+
 import { formatCount } from './count_format';
 import { itemDisplayName } from './entity_i18n';
 import { esc } from './esc';
@@ -51,8 +49,7 @@ import {
   clampGoldAmount,
   coinFieldsToCopper,
   type GuildBankAccess,
-  type GuildBankBuySlotsModel,
-  type GuildBankOpenModel,
+  type GuildBankLevelModel,
   type GuildBankSlotModel,
   type GuildBankTreasuryModel,
   type GuildBankViewModel,
@@ -80,7 +77,6 @@ import {
 import { materialSourcesForDisplay } from './material_sources_view';
 import type { PainterHostPresentation } from './painter_host';
 import { tSim } from './sim_i18n';
-import { StorageRungEchoLatch } from './storage_rung_echo_core';
 import { focusActiveTab, wireTabStrip } from './tab_strip_painter';
 import { tabStripHtml, tabStripModel } from './tab_strip_view';
 import { svgIcon } from './ui_icons';
@@ -177,44 +173,10 @@ export class GuildBankTab {
       this.deps.requestRender();
     },
   });
-  private readonly purchaseEcho: StorageRungEchoLatch;
-  // A stale confirmation result belongs to the purchase surface, not the
-  // global HUD log: keep the localized key-shaped state beside that surface
-  // so repaints/language switches preserve visible feedback without replaying
-  // an already-heard announcement.
-  private priceChangedStatus: BankStatusAnnouncementState | null = null;
-  // The bag-socket unlock's consent/echo latch: the personal row's controller,
-  // reused with the guild's own confirm wording and the guild mirror as its
-  // snapshot. Its refusals arrive through onDefinitivePurchaseRefusal.
-  private readonly socketPurchase: BankSocketPurchaseController;
   private readonly vaultPane: GuildVaultPane;
 
   constructor(private readonly deps: GuildBankTabDeps) {
-    const timers = {
-      schedule: (callback: () => void, delayMs: number) => window.setTimeout(callback, delayMs),
-      cancel: (handle: number) => window.clearTimeout(handle),
-    };
     this.vaultPane = new GuildVaultPane(deps);
-    this.purchaseEcho = new StorageRungEchoLatch(timers, () => this.deps.requestRender());
-    this.socketPurchase = new BankSocketPurchaseController({
-      timers,
-      current: () => {
-        const info = this.deps.world().guildBankInfo;
-        return info
-          ? { socketsUnlocked: info.socketsUnlocked, nextSocketCost: info.nextSocketPrice }
-          : null;
-      },
-      send: () => {
-        this.deps.world().guildBankUnlockSocket();
-        audio.coin();
-      },
-      repaint: () => this.deps.requestRender(),
-      root: () => this.deps.root(),
-      installPromptDialog: (prompt, opener, close) =>
-        this.deps.installPromptDialog(prompt, opener, close),
-      dismissSiblings: () => this.deps.dismissPrompts(),
-      confirmText: (price) => t('hudChrome.bank.guildSocketUnlockConfirm', { price }),
-    });
   }
 
   /** The active sub-view, for BankWindow's per-pane scroll scoping. */
@@ -242,8 +204,6 @@ export class GuildBankTab {
     this.logKind = 'all';
     this.logQuery = '';
     this.prevAccess = null;
-    this.priceChangedStatus = null;
-    this.socketPurchase.clearStatus();
     this.vaultPane.reset();
   }
 
@@ -268,35 +228,28 @@ export class GuildBankTab {
   }
 
   /** Build the guild pane model from the live world. Exposed so BankWindow can
-   *  branch on 'hidden' (tab fallback) without duplicating the core call. The
-   *  purse rides in for the unopened pane's rung-0 (purse-paid) affordability
-   *  marker; the opened pane ignores it (snapshot-only enablement). */
+   *  branch on 'hidden' (tab fallback) without duplicating the core call. */
   model(): GuildBankViewModel {
     const world = this.deps.world();
-    this.purchaseEcho.observe(world.guildBankInfo?.purchasedSlots);
-    this.socketPurchase.observeRevision(world.guildBankInfo?.socketsUnlocked);
+
     // knownItemDef, never a raw ITEMS index: a prototype key ('constructor',
     // '__proto__') indexes to a truthy Function, which would send an unknown
     // server item id down the KNOWN arm below. The release's stale-client sweep
     // made every other bags/bank read go through this; the guild pane follows.
-    return buildGuildBankView(world.guildBankInfo, (id) => knownItemDef(ITEMS, id), world.copper);
+    return buildGuildBankView(world.guildBankInfo, (id) => knownItemDef(ITEMS, id));
   }
 
-  /** Release an in-flight rung or socket unlock when the authoritative command
-   *  path refuses it. One routing target covers every latch
-   *  (storage_rung_echo_core.ts GUILD_REFUSALS): releasing the one that was
-   *  not in flight is a no-op, and a released latch only re-enables a button
-   *  whose next click re-checks the live mirror. */
+  /** Release an in-flight vault rung purchase when the authoritative command
+   *  path refuses it (storage_rung_echo_core.ts GUILD_REFUSALS). A released
+   *  latch only re-enables a button whose next click re-checks the live
+   *  mirror. (The bank's slots and sockets are no longer bought: they come
+   *  from the guild level.) */
   onDefinitivePurchaseRefusal(): boolean {
-    const rung = this.purchaseEcho.refuse();
-    const socket = this.socketPurchase.refuse();
-    const vault = this.vaultPane.refuse();
-    return rung || socket || vault;
+    return this.vaultPane.refuse();
   }
 
-  /** Append the guild pane sections (capacity, treasury, grid, buy row; for
-   *  an UNOPENED bank: treasury plus the open-the-bank row) to the window
-   *  root. BankWindow has already painted the title + tab strip and
+  /** Append the guild pane sections (capacity, guild level, treasury, grid) to
+   *  the window root. BankWindow has already painted the title + tab strip and
    *  captured the .bank-scroll offset it restores after this returns; it hands
    *  the model it already built for the tab-visibility branch (one core call
    *  per paint, never two). */
@@ -318,9 +271,9 @@ export class GuildBankTab {
     el.setAttribute('role', 'tabpanel');
     el.setAttribute('aria-labelledby', GUILD_TAB_ID);
     root.appendChild(el);
-    // The Contents / Log sub-strip, INSIDE the panel. It renders for the
-    // UNOPENED bank too: the treasury works from day one, so a bank nobody has
-    // opened can already have gold movements and a charter fee worth reading.
+    // The Contents / Log sub-strip, INSIDE the panel. It renders for a CLOSED
+    // bank too: the treasury works from day one, so a level 1 guild can
+    // already have gold movements and a charter fee worth reading.
     if (this.view === 'vault' && !this.deps.world().guildVaultInfo) this.view = 'contents';
     if (this.view !== 'vault') this.vaultPane.pauseStatusTimer();
     this.renderViewStrip(el);
@@ -342,38 +295,15 @@ export class GuildBankTab {
         el.appendChild(this.buildNote(ACCESS_NOTE_KEY[model.access], announceAccess));
       }
       const vault = this.vaultPane.model();
-      // Hidden here means the bank itself is unopened: the vault comes after it.
+      // Hidden here means the bank itself is closed: the vault comes after it.
       if (vault.kind === 'hidden') {
-        el.appendChild(this.buildNote('hudChrome.bank.guildUnopenedNote'));
+        el.appendChild(this.buildNote('hudChrome.bank.guildClosedNote'));
       } else {
         // Upgrades are paid from the treasury, so its balance shows here too;
         // moving gold stays on Contents, which leaves a phone room for the list.
         el.appendChild(this.buildTreasuryBalance(model.treasury));
         this.vaultPane.renderInto(el, vault);
       }
-      return;
-    }
-    this.appendPriceChangedStatus(el);
-    if (model.kind === 'unopened') {
-      // No rung bought yet: the treasury works from day one, the item store
-      // does not exist until an officer opens it from their own purse. A
-      // read-only viewer gets no open row (model.open is null): the read-only
-      // note lands BEFORE the treasury so its disabled buttons are explained
-      // before they are met, and a second line names the unopened state the
-      // missing open row would otherwise have carried (without it the member
-      // pane reads as empty or broken rather than not-yet-opened).
-      if (model.access !== 'full') {
-        el.appendChild(this.buildNote(ACCESS_NOTE_KEY[model.access], announceAccess));
-      }
-      this.appendTreasury(el, model.treasury);
-      // The unopened note rides EVERY pane without an open row, not only the
-      // read-only one: since phase 09 the core also models open null for an
-      // editing officer whose snapshot quotes no price (unreachable off a real
-      // sim, but the pane must never read as empty rather than not-yet-opened).
-      if (!model.open) {
-        el.appendChild(this.buildNote('hudChrome.bank.guildUnopenedNote'));
-      }
-      if (model.open) el.appendChild(this.buildOpenRow(model.open));
       return;
     }
     const capacity = document.createElement('div');
@@ -403,12 +333,19 @@ export class GuildBankTab {
       split.append(general, materials);
       el.appendChild(split);
     }
+    el.appendChild(this.buildLevelLine(model.level));
     // The read-only note lands BEFORE the treasury row (assistive tech should
     // meet the explanation before the disabled controls it explains).
     if (model.access !== 'full') {
       el.appendChild(this.buildNote(ACCESS_NOTE_KEY[model.access], announceAccess));
     }
     this.appendTreasury(el, model.treasury);
+    // The closed and overflow legends: always-visible TEXT (the mobile rule),
+    // so an officer meets the reason before a deposit is refused. A closed
+    // bank says when it opens; one holding more than its level gives (closed
+    // and holding anything included) says its items can still be withdrawn.
+    if (!model.level.open) el.appendChild(this.buildNote('hudChrome.bank.guildClosedNote'));
+    if (model.overflow) el.appendChild(this.buildNote('hudChrome.bank.guildOverflowNote'));
     el.appendChild(
       buildGuildBankSocketRow(model.sockets, {
         world: () => this.deps.world(),
@@ -418,11 +355,8 @@ export class GuildBankTab {
         itemIcon: (item, quality) => this.deps.itemIcon(item, quality),
         itemTooltip: (item, instance, sources) => this.deps.itemTooltip(item, instance, sources),
         attachTooltip: (target, html, isSpell) => this.deps.attachTooltip(target, html, isSpell),
-        moneyHtml: (copper) => this.deps.moneyHtml(copper),
-        purchase: this.socketPurchase,
       }),
     );
-    this.socketPurchase.appendStatus(el);
     if (model.hasDormant) {
       // The dormant legend is always-visible TEXT (never tooltip-only, the
       // mobile rule): these slots cannot leave and block disbanding the guild.
@@ -438,9 +372,26 @@ export class GuildBankTab {
     this.fillGrid(grid, model);
     scroll.appendChild(grid);
     el.appendChild(scroll);
-    // No expansion footer without the withdraw-gold right (model.buy is null):
-    // the note above already says the rank is limited.
-    if (model.buy) el.appendChild(this.buildBuyRow(model.buy));
+  }
+
+  // The guild level line under the capacity counter: what sizes this bank and
+  // what the next guild level brings (the Guild Master raises the level by
+  // expanding the roster; no gold buys bank slots). Shown to every member.
+  private buildLevelLine(level: GuildBankLevelModel): HTMLElement {
+    const line = document.createElement('div');
+    line.className = 'gbank-level';
+    const values = {
+      level: this.fmt(level.level),
+      count: this.fmt(level.slots),
+      next: level.nextSlots === null ? '' : this.fmt(level.nextSlots),
+      open: this.fmt(level.openLevel),
+    };
+    line.textContent = !level.open
+      ? t('hudChrome.bank.guildLevelClosed', values)
+      : level.nextSlots === null
+        ? t('hudChrome.bank.guildLevelMax', values)
+        : t('hudChrome.bank.guildLevelNext', values);
+    return line;
   }
 
   // The read-only legends: always-visible TEXT (never tooltip-only, the
@@ -455,7 +406,8 @@ export class GuildBankTab {
   private buildNote(
     key:
       | (typeof ACCESS_NOTE_KEY)[keyof typeof ACCESS_NOTE_KEY]
-      | 'hudChrome.bank.guildUnopenedNote',
+      | 'hudChrome.bank.guildClosedNote'
+      | 'hudChrome.bank.guildOverflowNote',
     live = false,
   ) {
     const note = document.createElement('div');
@@ -466,21 +418,6 @@ export class GuildBankTab {
     }
     note.textContent = t(key);
     return note;
-  }
-
-  /** Paint stale-offer feedback immediately, then publish it into an empty
-   * mounted live region. The status identity plus connectivity guard prevents
-   * an intervening repaint from speaking through a detached node. */
-  private appendPriceChangedStatus(parent: HTMLElement): void {
-    const status = this.priceChangedStatus;
-    if (!status) return;
-    const text = t('hudChrome.bank.priceChanged');
-    appendBankStatusLine(parent, status, {
-      text,
-      visibleClass: 'gbank-purchase-status',
-      liveDataAttribute: 'data-gbank-purchase-live',
-      isCurrent: () => this.priceChangedStatus === status,
-    });
   }
 
   // The Contents / Log sub-strip: the shared WAI-ARIA tab strip core, the same
@@ -552,10 +489,9 @@ export class GuildBankTab {
   }
 
   // The treasury header row: label + coin readout + the two gold actions.
-  // Shared by the opened AND unopened panes (gold ops work from day one).
+  // Shown open or closed (gold ops work from guild level 1).
   // Enablement comes from the pure model (snapshot state only, never the live
-  // purse, so the window's purse-free refresh signature stays honest; the
-  // unopened pane's OPEN row is the one purse-read exception, see buildOpenRow).
+  // purse, so the window's purse-free refresh signature stays honest).
   private buildTreasuryRow(treasury: GuildBankTreasuryModel): HTMLElement {
     const row = this.buildTreasuryBalance(treasury);
     const actions = document.createElement('div');
@@ -575,106 +511,6 @@ export class GuildBankTab {
     actions.append(deposit, withdraw);
     row.append(actions);
     return row;
-  }
-
-  // The UNOPENED pane's one action row: "Open the guild bank" at rung 0's
-  // table price, paid from the CLICKING OFFICER'S OWN PURSE (never the
-  // treasury). Mirrors the expansion row's contract: never disabled on
-  // affordability (the sim refuses with its own localized 'Not enough
-  // money.'), an unaffordable price carries a visible text marker on top of
-  // the styling class, and the always-visible note says whose money it is.
-  private buildOpenRow(open: GuildBankOpenModel): HTMLElement {
-    const row = document.createElement('div');
-    // `.gbank-open-row` is a structural marker (no CSS rule of its own; the
-    // shared bank-buy-row classes carry the styling): it distinguishes the
-    // open row in tests and DOM tooling.
-    row.className = 'bank-buy-row gbank-buy-row gbank-open-row';
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `bank-buy-btn ui-btn ui-btn--gold${open.affordable ? '' : ' gbank-buy-short'}`;
-    const short = open.affordable
-      ? ''
-      : `<span class="gbank-buy-short-label">${esc(t('hudChrome.bank.guildPurseShort'))}</span>`;
-    btn.innerHTML =
-      `<span class="bank-buy-label">${esc(t('hudChrome.bank.guildOpenBank'))}</span>` +
-      this.deps.moneyHtml(open.price) +
-      short;
-    this.markPurchaseBusy(btn);
-    btn.addEventListener('click', () => this.showOpenBankPrompt(open));
-    row.appendChild(btn);
-    const note = document.createElement('div');
-    note.className = 'gbank-buy-note';
-    note.textContent = t('hudChrome.bank.guildOpenNote');
-    row.appendChild(note);
-    return row;
-  }
-
-  // The open-the-bank confirm: same chrome as the expansion confirm; the wire
-  // token is the same guildBankBuySlots (the sim decides the next rung and
-  // charges the PURSE for rung 0; the price is never client-supplied).
-  // `.gbank-open-prompt` is a structural marker (no CSS rule of its own; the
-  // shared bank-buy-prompt classes carry the styling): it distinguishes the
-  // open confirm in tests and DOM tooling.
-  private showOpenBankPrompt(open: GuildBankOpenModel): void {
-    this.showGuildBuyConfirm({
-      className: 'gbank-open-prompt',
-      text: t('hudChrome.bank.guildOpenConfirm', { price: formatMoney(open.price) }),
-      confirmLabel: t('hudChrome.bank.guildOpenAccept'),
-      offer: open,
-    });
-  }
-
-  // The guild-flavoured wrapper over the FAMILY builder (bank_buy_prompt.ts,
-  // where the fold-in the older version of this comment promised has landed:
-  // the personal, guild, and vault confirms all mount through that one leaf
-  // now). This wrapper owns only the guild marker class and the confirm side
-  // effects. Both callers send the same guildBankBuySlots token; the sim
-  // decides the rung and the payer.
-  private showGuildBuyConfirm(opts: {
-    className?: string;
-    text: string;
-    confirmLabel: string;
-    offer: { purchasedSlots: number; blockSlots: number; price: number };
-  }): void {
-    if (this.purchaseEcho.pending) return;
-    showBuyConfirmPrompt(
-      {
-        installPromptDialog: (prompt, opener, close) =>
-          this.deps.installPromptDialog(prompt, opener, close),
-        dismissSiblings: () => this.deps.dismissPrompts(),
-      },
-      {
-        className: ['gbank-buy-prompt', opts.className].filter(Boolean).join(' '),
-        text: opts.text,
-        confirmLabel: opts.confirmLabel,
-        cancelLabel: t('itemUi.vendor.sellQuantityCancel'),
-        onConfirm: (dismiss) => {
-          const world = this.deps.world();
-          const info = world.guildBankInfo;
-          if (
-            !info ||
-            info.purchasedSlots !== opts.offer.purchasedSlots ||
-            info.nextExpansionPrice !== opts.offer.price ||
-            !this.purchaseEcho.arm(
-              opts.offer.purchasedSlots,
-              opts.offer.purchasedSlots + opts.offer.blockSlots,
-            )
-          ) {
-            this.priceChangedStatus = { announcedText: null };
-            dismiss();
-            this.deps.requestRender();
-            this.focusPurchaseOffer();
-            return;
-          }
-          this.priceChangedStatus = null;
-          world.guildBankBuySlots();
-          audio.coin();
-          dismiss();
-          this.deps.requestRender();
-          this.focusClose();
-        },
-      },
-    );
   }
 
   private fillGrid(grid: HTMLElement, model: GuildBankViewModel & { kind: 'guild' }): void {
@@ -1062,76 +898,9 @@ export class GuildBankTab {
     }, 0);
   }
 
-  // The footer expansion row: the next block's TREASURY price on a buy button,
-  // or a maxed label. Never disabled on affordability (family precedent: the
-  // sim refuses with its own localized line); an unaffordable price carries a
-  // visible text marker on top of the styling class, never color alone.
-  private buildBuyRow(buy: GuildBankBuySlotsModel): HTMLElement {
-    const row = document.createElement('div');
-    row.className = 'bank-buy-row gbank-buy-row';
-    if (buy.maxed || buy.nextPrice === null) {
-      const maxed = document.createElement('span');
-      maxed.className = 'bank-buy-maxed';
-      maxed.textContent = t('hudChrome.bank.buySlotsMaxed');
-      row.appendChild(maxed);
-      return row;
-    }
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `bank-buy-btn ui-btn ui-btn--gold${buy.affordable ? '' : ' gbank-buy-short'}`;
-    const short = buy.affordable
-      ? ''
-      : `<span class="gbank-buy-short-label">${esc(t('hudChrome.bank.guildTreasuryShort'))}</span>`;
-    btn.innerHTML =
-      `<span class="bank-buy-label">${esc(t('hudChrome.bank.buySlots', { count: this.fmt(buy.blockSlots) }))}</span>` +
-      this.deps.moneyHtml(buy.nextPrice) +
-      short;
-    this.markPurchaseBusy(btn);
-    const price = buy.nextPrice;
-    btn.addEventListener('click', () => this.showBuySlotsPrompt(buy, price));
-    row.appendChild(btn);
-    // The treasury-paid note: always-visible text (the price above is the
-    // guild's money, not the officer's purse; saying so prevents mis-reads).
-    const note = document.createElement('div');
-    note.className = 'gbank-buy-note';
-    note.textContent = t('hudChrome.bank.guildBuyNote');
-    row.appendChild(note);
-    return row;
-  }
-
-  private showBuySlotsPrompt(buy: GuildBankBuySlotsModel, price: number): void {
-    this.showGuildBuyConfirm({
-      text: t('hudChrome.bank.guildBuyConfirm', {
-        count: this.fmt(buy.blockSlots),
-        price: formatMoney(price),
-      }),
-      confirmLabel: t('hudChrome.bank.buyConfirmAccept'),
-      offer: {
-        purchasedSlots: buy.purchasedSlots,
-        blockSlots: buy.blockSlots,
-        price,
-      },
-    });
-  }
-
-  private markPurchaseBusy(button: HTMLButtonElement): void {
-    if (!this.purchaseEcho.pending) return;
-    button.disabled = true;
-    button.setAttribute('aria-busy', 'true');
-  }
-
   // Land focus on the window's always-present close button after an op-driven
   // rebuild detached the opener (the personal pane's idiom).
   private focusClose(): void {
     (this.deps.root().querySelector('[data-close]') as HTMLElement | null)?.focus();
-  }
-
-  private focusPurchaseOffer(): void {
-    const root = this.deps.root();
-    const offer = root.querySelector<HTMLElement>(
-      '.gbank-open-row .bank-buy-btn:not(:disabled):not([aria-disabled="true"]), ' +
-        '.gbank-buy-row .bank-buy-btn:not(:disabled):not([aria-disabled="true"])',
-    );
-    (offer ?? root.querySelector<HTMLElement>('[data-close]'))?.focus();
   }
 }

@@ -55,11 +55,11 @@ export const GUILD_VAULT_RUNG_PRICES: readonly number[] = [
   200_000, 250_000, 300_000, 400_000, 500_000, 650_000, 800_000, 900_000, 2_000_000, 4_000_000,
 ];
 
-/** The largest book a DEPOSIT may leave behind, in UTF-8 JSON bytes. The row
- *  bound (262,144 bytes, server/guild_bank_state.ts) refuses the SAVE, which
- *  would roll the depositor back; this refuses the deposit first, with room for
- *  the spaces Postgres adds when it measures jsonb as text. */
-export const GUILD_BOOK_DEPOSIT_MAX_BYTES = 196_608;
+/** The largest book a DEPOSIT may leave behind, in UTF-8 JSON bytes: 75% of
+ *  the row bound (1,572,864 bytes, server/guild_bank_state.ts), which refuses
+ *  the SAVE and would roll the depositor back; this refuses the deposit first,
+ *  with room for the spaces Postgres adds when it measures jsonb as text. */
+export const GUILD_BOOK_DEPOSIT_MAX_BYTES = 1_179_648;
 
 /** How many units of each material the vault holds. 0 while locked. */
 export function guildVaultCapacity(rungs: number): number {

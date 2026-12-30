@@ -10,7 +10,7 @@ import type { GuildBankInfo, GuildVaultInfo } from '../src/world_api';
 const guild = (rights: GuildBankRight[]) =>
   ({
     treasury: 0,
-    purchasedSlots: 24,
+    level: 2,
     slots: [],
     canEdit: true,
     rights,
@@ -31,6 +31,8 @@ describe('guildDepositAllState', () => {
     expect(guildDepositAllState(may, null, [herb])).toBe('hidden');
     expect(guildDepositAllState(may, vault(0), [herb])).toBe('hidden');
     expect(guildDepositAllState(guild(['bankDepositItems']), vault(1), [herb])).toBe('hidden');
+    // A level-1 guild's bank takes no deposits, so the sweep is hidden.
+    expect(guildDepositAllState({ ...may, level: 1 }, vault(1), [herb])).toBe('hidden');
   });
   it('is ready only while the bags hold something the sweep would take', () => {
     expect(guildDepositAllState(may, vault(1), [pole])).toBe('disabled');

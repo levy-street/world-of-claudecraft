@@ -47,6 +47,9 @@ export type GuildBankLogRowKind =
   | 'withdrawMoney'
   | 'buySlots'
   | 'openBank'
+  /** The one-time refund of retired bank-expansion gold into the treasury.
+   *  Never names an actor: the realm paid it, not a guildmate. */
+  | 'refundSlots'
   | 'charterFee'
   /** An operator removed a stuck (pipe-refused) item. Rendered with NO actor
    *  ever: the underlying ledger row's character is the escrow carrier, a
@@ -71,6 +74,7 @@ const ROW_KIND: Record<GuildBankLogOp, GuildBankLogRowKind> = {
   withdraw_gold: 'withdrawMoney',
   buy_slots: 'buySlots',
   open_bank: 'openBank',
+  refund_slots: 'refundSlots',
   create_fee: 'charterFee',
   admin_purge: 'adminPurge',
   unlock_socket: 'unlockSocket',
@@ -97,6 +101,7 @@ const MONEY_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKin
   'withdrawMoney',
   'buySlots',
   'openBank',
+  'refundSlots',
   'charterFee',
   'unlockSocket',
   'upgradeVault',
@@ -105,6 +110,7 @@ const MONEY_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKin
 /** Kinds that NEVER name an actor, whatever the entry claimed. */
 const ANONYMOUS_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKind>([
   'adminPurge',
+  'refundSlots',
 ]);
 
 export interface GuildBankLogRowModel {

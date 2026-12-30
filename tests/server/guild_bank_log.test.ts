@@ -91,6 +91,7 @@ describe('projectGuildBankLogRow: what a guild is allowed to see', () => {
         'deposit_gold',
         'escrow_deficit',
         'open_bank',
+        'refund_slots',
         'socket_bag',
         'unlock_socket',
         'unsocket_bag',
@@ -112,8 +113,18 @@ describe('projectGuildBankLogRow: what a guild is allowed to see', () => {
     expect(row?.itemId).toBe('iron_ore');
   });
 
+  it('the ladder refund is SHOWN but names NOBODY (the leader is only its ledger carrier)', () => {
+    const row = projectGuildBankLogRow(
+      dbRow({ op: 'refund_slots', characterName: 'Leader', copperDelta: 90000 }),
+    );
+    expect(row).not.toBeNull();
+    expect(row?.actor).toBeNull();
+    expect(row?.copper).toBe(90000);
+  });
+
   it('names the actor on every op a guildmate performed', () => {
-    for (const op of GUILD_BANK_LOG_VISIBLE_OPS.filter((o) => o !== 'admin_purge')) {
+    const anonymous = new Set(['admin_purge', 'refund_slots']);
+    for (const op of GUILD_BANK_LOG_VISIBLE_OPS.filter((o) => !anonymous.has(o))) {
       expect(projectGuildBankLogRow(dbRow({ op }))?.actor, `op ${op}`).toBe('Kara');
     }
   });
@@ -560,6 +571,7 @@ describe('the transaction history query: kinds and cursors', () => {
       'create_fee',
       'deposit_gold',
       'open_bank',
+      'refund_slots',
       'unlock_socket',
       'withdraw_gold',
     ]);

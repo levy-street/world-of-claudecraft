@@ -13,13 +13,18 @@
 // model is derived from a Sim and a ClientWorld mirror.
 
 import {
+  guildBankNextLevelSlots,
+  guildLevelAccountsRequired,
+  guildLevelForPages,
+} from '../sim/guild_level';
+import {
   GUILD_RANK_LEADER_ID,
   guildRankCan,
   guildRankCanRemove,
   guildRankDemoteTo,
   guildRankPromoteTo,
 } from '../sim/guild_ranks';
-import { GUILD_ROSTER_BASE_MEMBERS } from '../sim/guild_roster';
+import { GUILD_ROSTER_BASE_MEMBERS, GUILD_ROSTER_PAGE_SEATS } from '../sim/guild_roster';
 import type {
   FriendInfo,
   GuildMemberInfo,
@@ -271,6 +276,12 @@ export interface GuildRosterView {
   memberCap: number;
   nextRosterPrice: number | null;
   canExpandRoster: boolean;
+  /** The guild's level (src/sim/guild_level.ts): one plus its bought pages. */
+  level: number;
+  /** Different player accounts the guild needs before the next page. */
+  accountsNeeded: number;
+  /** Guild bank slots at the next level, or null when the next level adds none. */
+  nextBankSlots: number | null;
 }
 
 /** The roster view WITHOUT the per-member rows guildView also maps: the
@@ -285,10 +296,21 @@ export function guildRosterView(social: SocialInfo | null): GuildRosterView | nu
 
 function rosterOf(guild: NonNullable<SocialInfo['guild']>): GuildRosterView {
   const nextRosterPrice = guild.nextRosterPrice ?? null;
+  const memberCap = guild.memberCap ?? GUILD_ROSTER_BASE_MEMBERS;
+  // The pages the cap was built from: the server sends the cap, never the
+  // count, and the cap is base seats plus whole pages by construction.
+  const pages = Math.max(
+    0,
+    Math.round((memberCap - GUILD_ROSTER_BASE_MEMBERS) / GUILD_ROSTER_PAGE_SEATS),
+  );
+  const level = guildLevelForPages(pages);
   return {
-    memberCap: guild.memberCap ?? GUILD_ROSTER_BASE_MEMBERS,
+    memberCap,
     nextRosterPrice,
     canExpandRoster: guild.rank === 'leader' && nextRosterPrice !== null,
+    level,
+    accountsNeeded: guildLevelAccountsRequired(pages),
+    nextBankSlots: guildBankNextLevelSlots(level),
   };
 }
 

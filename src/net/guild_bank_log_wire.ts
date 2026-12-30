@@ -31,6 +31,7 @@ const RENDERABLE_OPS: ReadonlySet<string> = new Set<GuildBankLogOp>([
   'withdraw_gold',
   'buy_slots',
   'open_bank',
+  'refund_slots',
   'create_fee',
   'admin_purge',
   'unlock_socket',

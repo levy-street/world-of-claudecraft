@@ -219,9 +219,9 @@ async function loginAndEnter(page, username, charName, cls, { mobile = false, re
   await dismissCameraPrompt(page);
 }
 
-// Fund, found, open, and then WORK the bank, so the log has one line of every
-// sentence the pane can draw: the charter fee, the purse-paid opening, a
-// treasury-paid expansion, money in and out, and items in and out.
+// Fund, found, and then WORK the bank, so the log has a line of each
+// sentence a fresh guild can produce: the charter fee, money in and out, and
+// (once the operator has raised the guild level, see below) items in and out.
 async function fundFoundAndWorkTheBank(page) {
   await page.evaluate(() => {
     const cmd = (p) => window.__game.online.cmd(p);
@@ -254,16 +254,14 @@ async function fundFoundAndWorkTheBank(page) {
     timeout: 15000,
     polling: 300,
   });
-  // Rung 0 opens the bank from the acting officer's own purse.
-  await page.evaluate(() => window.__game.world.guildBankBuySlots());
-  await page.waitForFunction(() => (window.__game.world.guildBankInfo?.capacity ?? 0) > 0, {
-    timeout: 10000,
-    polling: 300,
-  });
+  // The guild level sizes the bank now (src/sim/guild_level.ts): a new guild
+  // is level 1, withdraw-only, and no client command raises it on its own
+  // (a roster page needs 10 different accounts). For item deposits, the
+  // OPERATOR raises the guild first, e.g. UPDATE guilds SET roster_pages = 1
+  // WHERE name = '<the guild>' on the dev database, then restarts the server
+  // so the book loads stamped at level 2 (70 slots).
   await sleep(600);
   await page.evaluate(() => window.__game.world.guildBankDepositGold(300000));
-  await sleep(900);
-  await page.evaluate(() => window.__game.world.guildBankBuySlots()); // rung 1: treasury-paid
   await sleep(900);
   for (const id of ['bone_fragments', 'wolf_fang', 'linen_scrap']) {
     await page.evaluate((itemId) => {

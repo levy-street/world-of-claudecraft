@@ -409,11 +409,27 @@ function defaultRankLabel(row: { id: string; index: number }): GuildRankLabel {
 // catalog and overlay text never reaches innerHTML raw. The NUL slot cannot occur
 // in catalog text and esc() leaves it untouched (deed_i18n.ts uses the same token).
 const PRICE_SLOT = '\u0000';
-export function rosterExpandConfirmHtml(seats: string, priceHtml: string): string {
-  return splicePriceHtml(
+export function rosterExpandConfirmHtml(
+  seats: string,
+  priceHtml: string,
+  rule?: { level: string; accounts: string; bankSlots: string | null },
+): string {
+  const sentence = splicePriceHtml(
     esc(t('hudChrome.social.roster.confirm', { seats, price: PRICE_SLOT })),
     priceHtml,
   );
+  if (!rule) return sentence;
+  // The guild level rules (src/sim/guild_level.ts): what the next level needs,
+  // and what it opens in the guild bank. Plain escaped text after the priced
+  // sentence; the server enforces the account rule whatever this says.
+  const lines = [
+    t('hudChrome.social.roster.levelUp', { level: rule.level }),
+    t('hudChrome.social.roster.accountsRule', { count: rule.accounts }),
+  ];
+  if (rule.bankSlots !== null) {
+    lines.push(t('hudChrome.social.roster.bankSlots', { count: rule.bankSlots }));
+  }
+  return `${sentence}<br>${lines.map(esc).join('<br>')}`;
 }
 
 /** Fill EVERY price slot of an escaped sentence with the trusted price markup
@@ -1294,7 +1310,14 @@ export class SocialWindow {
         cap: formatNumber(g.memberCap, { maximumFractionDigits: 0 }),
       }),
     );
-    const head = `<div class="soc-guild-head"><span class="guild-tier-${g.tier}">${esc(g.name)}</span> <span class="gm">${esc(tPlural('hudChrome.plurals.guildMembers', g.memberCount, { rank: rankLabelText(g.rankLabel), count: guildCount }))}</span> <span class="gm" data-field="roster-seats">${seats}</span></div>`;
+    const level = esc(
+      t('hudChrome.social.roster.level', {
+        level: formatNumber(guildRosterView(this.deps.world().socialInfo)?.level ?? 1, {
+          maximumFractionDigits: 0,
+        }),
+      }),
+    );
+    const head = `<div class="soc-guild-head"><span class="guild-tier-${g.tier}">${esc(g.name)}</span> <span class="gm">${esc(tPlural('hudChrome.plurals.guildMembers', g.memberCount, { rank: rankLabelText(g.rankLabel), count: guildCount }))}</span> <span class="gm" data-field="guild-level">${level}</span> <span class="gm" data-field="roster-seats">${seats}</span></div>`;
     // The persisted "hide offline" toggle: a pressed-state button (a single click event
     // through the delegated body handler, unlike a label+checkbox that double-fires).
     const toggle =
@@ -1681,6 +1704,14 @@ export class SocialWindow {
             rosterExpandConfirmHtml(
               formatNumber(GUILD_ROSTER_PAGE_SEATS, { maximumFractionDigits: 0 }),
               moneyHtml(roster.nextRosterPrice, { compact: true, grouping: false }),
+              {
+                level: formatNumber(roster.level + 1, { maximumFractionDigits: 0 }),
+                accounts: formatNumber(roster.accountsNeeded, { maximumFractionDigits: 0 }),
+                bankSlots:
+                  roster.nextBankSlots === null
+                    ? null
+                    : formatNumber(roster.nextBankSlots, { maximumFractionDigits: 0 }),
+              },
             ),
             t('hudChrome.social.roster.confirmAction'),
             () => w.guildBuyRosterPage(),

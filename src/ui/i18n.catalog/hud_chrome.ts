@@ -7726,10 +7726,9 @@ export const hudChromeStrings = {
     guildBuyNote: 'Paid from the guild treasury',
     guildTreasuryShort: 'Treasury short',
     // The guild bank's bag-socket row (src/sim/guild_bank_sockets.ts): four
-    // sockets unlocked in order from the guild TREASURY, each holding one bag
-    // whose slots join the guild bank. Prices are interpolated from the WIRE
-    // (nextSocketPrice), never a client constant. The locked, unlock-hint,
-    // unsocket-hint and empty-aria lines REUSE the personal socket keys above.
+    // sockets that open with the guild level, each holding one bag whose
+    // slots join the guild bank. The locked, unsocket-hint and empty-aria
+    // lines REUSE the personal socket keys above.
     // (Wordy values, M16: the five non-Latin fills land in this same change.)
     guildSocketRowAria: 'Guild bank bag sockets',
     // "in the guild bank", never "here": the bags-side click fills the FIRST
@@ -7740,6 +7739,15 @@ export const hudChromeStrings = {
     // The bags-side hover while the Guild tab is open and an unlocked guild
     // socket is empty (the socket arm of the guild-deposit click ladder).
     guildSocketHint: 'Click to socket this bag into the guild bank',
+    // Sockets open FREE with the guild level (src/sim/guild_level.ts
+    // GUILD_BANK_SOCKET_LEVELS); nothing buys one. {level} is a formatted
+    // number. guildSocketOpensAt is a LOCKED socket's aria and tooltip line;
+    // guildSocketInactive rides the tooltip of a bag still sitting in a socket
+    // the guild level has not opened (it adds no slots and can be taken out).
+    // (Wordy values, M16: the five non-Latin fills land in this same change.)
+    guildSocketOpensAt: 'Opens at guild level {level}',
+    guildSocketInactive:
+      'This socket is not open at your guild level, so the bag adds no slots. You can still take it out.',
     // The UNOPENED pane (ladder rung 0): a new guild's bank has no item slots
     // until an officer opens it, paid from the CLICKING OFFICER'S OWN PURSE
     // (never the treasury). The row mirrors the expansion row's contract
@@ -7766,6 +7774,20 @@ export const hudChromeStrings = {
     // that state through the open-the-bank row, which a read-only viewer does
     // not get, and a treasury with no grid and no explanation reads as broken.
     guildUnopenedNote: 'The guild bank has not been opened yet.',
+    // The guild LEVEL sizes the bank (src/sim/guild_level.ts): no gold buys
+    // slots. The level line sits under the capacity counter: {level} the
+    // guild's level, {count} its bank slots, {next} the next level's slots,
+    // {open} the level that opens the bank. The closed and overflow notes are
+    // always-visible text: a closed bank (below the opening level) takes no
+    // deposits, and a bank holding more than its level gives stays
+    // withdraw-only until it is back under. Nothing in it is ever lost.
+    guildLevelClosed: 'Guild level {level}. The guild bank opens at guild level {open}.',
+    guildLevelNext: 'Guild level {level}: {count} slots. Next level: {next} slots.',
+    guildLevelMax: 'Guild level {level}: {count} slots, the largest guild bank.',
+    guildClosedNote:
+      'Expand the guild roster to raise the guild level. Nothing can be deposited until the bank opens.',
+    guildOverflowNote:
+      'The bank holds more than its level allows. Items can still be withdrawn, but nothing can be deposited until it is back under.',
     guildDormantNote: 'Locked items cannot be withdrawn and prevent disbanding the guild.',
     guildDormantHint: 'This item is locked in the guild bank and cannot be withdrawn.',
     guildDormantAria: '{item}, quantity {count}, cannot be withdrawn',
@@ -7842,6 +7864,7 @@ export const hudChromeStrings = {
     logActionBuySlots: 'Bought an expansion',
     logActionOpenBank: 'Opened the bank',
     logActionCharterFee: 'Paid the charter fee',
+    logActionRefundSlots: 'Bank expansions refunded',
     logActionAdminPurge: 'Removed',
     // Guild bank bag sockets: the treasury-paid unlock and the two bag moves
     // (the bag rides the DETAILS column like any item row).
@@ -8100,10 +8123,21 @@ export const hudChromeStrings = {
         'Expand the guild roster by {seats} seats for {price}? The gold comes from your own purse and is not refunded.',
       confirmAction: 'Expand',
       expandedLine: '{name} has expanded the guild roster to {cap} members.',
+      // Guild level (src/sim/guild_level.ts): one plus the bought pages. {level}
+      // is the level, {count} a formatted number. levelUp, accountsRule and
+      // bankSlots follow the confirm sentence: the level the page reaches, the
+      // different player accounts the guild needs first, and the guild bank
+      // slots that level gives.
+      level: 'Guild level {level}',
+      levelUp: 'This takes the guild to level {level}.',
+      accountsRule: 'Needs {count} different player accounts in the guild.',
+      bankSlots: 'The guild bank grows to {count} slots.',
       result: {
         notLeader: 'Only the Guild Master may expand the guild roster.',
         maxed: 'The guild roster cannot grow any larger.',
         cannotAfford: 'You need {price} to expand the guild roster.',
+        needAccounts:
+          'Your guild needs {need} different player accounts to reach the next guild level. It has {have}.',
         retry: 'The guild roster changed while you were buying. Try again.',
       },
     },

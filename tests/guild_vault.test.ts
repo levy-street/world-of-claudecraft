@@ -67,12 +67,16 @@ function bankSim(saved: object = {}, rights?: GuildBankRight[], rank = 'officer'
     rank: rank as 'officer',
     ...(rights ? { bankRights: rights } : {}),
   } as Parameters<Sim['setPlayerGuildMembership']>[1]);
+  // The bank opens at guild level 2 (70 slots); a `level` key in `saved`
+  // stamps another level, the session-only stamp the server makes at load.
+  const { level = 2, ...rest } = saved as { level?: number };
   sim.loadGuildBank(GUILD_ID, {
     treasury: 10_000_000,
     inventory: [],
     purchasedSlots: 24,
-    ...saved,
+    ...rest,
   });
+  sim.setGuildBankLevel(GUILD_ID, level);
   meta(sim).inventory = [];
   sim.drainEvents();
   return sim;
@@ -149,9 +153,9 @@ describe('vault ladder', () => {
     expect(texts(sim)).toEqual(['The guild material vault cannot be upgraded further.']);
   });
 
-  it('refuses an unopened bank, a short treasury and a rank without retrieve gold', () => {
+  it('refuses a level-1 bank, a short treasury and a rank without retrieve gold', () => {
     const cases: Array<[Sim, string]> = [
-      [bankSim({ purchasedSlots: 0 }), 'Open the guild bank before unlocking its material vault.'],
+      [bankSim({ level: 1 }), 'The guild bank opens at guild level 2.'],
       [bankSim({ treasury: 199_999 }), 'Your guild cannot afford that vault upgrade.'],
     ];
     for (const [sim, line] of cases) {
@@ -196,7 +200,8 @@ describe('deposit routing', () => {
   });
 
   it('refuses the whole deposit when the excess does not fit the slots', () => {
-    const full = Array.from({ length: 24 }, () => ({ itemId: FILLER, count: 1 }));
+    // Level 2 opens 70 ordinary slots; fill every one.
+    const full = Array.from({ length: 70 }, () => ({ itemId: FILLER, count: 1 }));
     const sim = bankSim({ vaultRungs: 1, vault: [ore(95)], inventory: full });
     meta(sim).inventory = [ore(12)];
     const before = shot(sim);
@@ -230,7 +235,7 @@ describe('deposit routing', () => {
   });
 
   it('refuses a deposit past the book size limit, and still allows taking out', () => {
-    const crowd = Array.from({ length: 2600 }, (_, i) => src(i + 1, 1));
+    const crowd = Array.from({ length: 15_000 }, (_, i) => src(i + 1, 1));
     const sim = bankSim({ vaultRungs: 10, vault: [ore(crowd.length, crowd)] });
     expect(JSON.stringify(book(sim)).length).toBeGreaterThan(GUILD_BOOK_DEPOSIT_MAX_BYTES);
     meta(sim).inventory = [{ itemId: HIDE, count: 1 }];
@@ -322,7 +327,12 @@ describe('save and load', () => {
     const sim = bankSim({ treasury: 0, vaultRungs: 3, vault: [ore(250)] });
     const saved = savedGuildBankState(book(sim));
     expect(saved).toMatchObject({ vaultRungs: 3, vault: [{ itemId: ORE, count: 250 }] });
-    expect(sanitizeGuildBankState(JSON.parse(JSON.stringify(saved)))).toEqual(book(sim));
+    // The level is a session-only stamp, never saved, so it is the one field
+    // the round trip drops.
+    expect(sanitizeGuildBankState(JSON.parse(JSON.stringify(saved)))).toEqual({
+      ...book(sim),
+      level: undefined,
+    });
     expect(guildBankHoldings(sim.ctx, GUILD_ID)).toEqual({ copper: 0, items: 1 });
   });
 

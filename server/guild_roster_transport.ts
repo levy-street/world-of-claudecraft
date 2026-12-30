@@ -36,6 +36,8 @@
 
 import { randomUUID } from 'node:crypto';
 import type { CharacterState } from '../src/sim/character_state';
+import { stampGuildBankLevel } from '../src/sim/guild_bank';
+import { guildLevelForPages } from '../src/sim/guild_level';
 import { chargeGuildRosterPage, refundGuildRosterPage } from '../src/sim/guild_roster';
 import type { SimContext } from '../src/sim/sim_context';
 import type { BankLedgerOutboxSnapshot } from './bank_ledger_outbox';
@@ -247,6 +249,9 @@ export function guildRosterTransport(
       log.info(
         `guild ${guildId} roster page ${result.pages} bought by character ${characterId} for ${charged} copper (${batchKey})`,
       );
+      // The page raised the guild's level, which sizes its bank: stamp the
+      // live book now (the boot and lazy loaders stamp it from the row).
+      stampGuildBankLevel(host.sim.ctx, guildId, guildLevelForPages(result.pages));
       if (!host.acknowledgeCharacterSaveEffects(save)) {
         log.error(
           `guild ${guildId} roster page ${result.pages} committed but character ${characterId} could not acknowledge its save effects; abandoning the live session`,

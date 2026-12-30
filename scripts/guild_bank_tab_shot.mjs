@@ -328,18 +328,16 @@ async function fundAndFound(page) {
   });
 }
 
-// Opens the bank (rung 0, paid from the acting officer's own purse) and stocks
-// it through the REAL facet commands: gold in, one treasury expansion, a few
+// Stocks the bank through the REAL facet commands: gold in, then a few
 // material stacks deposited.
 async function openAndStock(page) {
-  await page.evaluate(() => window.__game.world.guildBankBuySlots()); // rung 0: opens
-  await page.waitForFunction(() => (window.__game.world.guildBankInfo?.capacity ?? 0) > 0, {
-    timeout: 10000,
-    polling: 300,
-  });
+  // The guild level sizes the bank now (src/sim/guild_level.ts): a new guild
+  // is level 1, withdraw-only, and no client command raises it on its own
+  // (a roster page needs 10 different accounts). For item deposits, the
+  // OPERATOR raises the guild first, e.g. UPDATE guilds SET roster_pages = 1
+  // WHERE name = '<the guild>' on the dev database, then restarts the server
+  // so the book loads stamped at level 2 (70 slots).
   await page.evaluate(() => window.__game.world.guildBankDepositGold(300000));
-  await sleep(700);
-  await page.evaluate(() => window.__game.world.guildBankBuySlots()); // rung 1: treasury
   await sleep(700);
   for (const id of ['bone_fragments', 'wolf_fang', 'linen_scrap']) {
     await page.evaluate((itemId) => {

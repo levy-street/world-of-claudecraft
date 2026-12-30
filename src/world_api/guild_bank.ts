@@ -7,16 +7,18 @@ import type { InvSlot } from '../sim/types';
 // guild-scale sibling of the personal bank (bank.ts). Every guild member can
 // SEE it (the snapshot streams to any stamped member at a banker), but ACTING
 // needs a right the member's guild rank holds: deposit and retrieve are granted
-// separately for gold, items, and materials, and buying space needs retrieve
-// gold. Every op re-checks its right server-side; the client only disables
-// what the snapshot's `rights` do not allow. guildBankInfo streams only
-// while a member stands at a banker NPC (the bankInfo pattern); offline
+// separately for gold, items, and materials, and buying a vault rung needs
+// retrieve gold. Every op re-checks its right server-side; the client only
+// disables what the snapshot's `rights` do not allow. guildBankInfo streams
+// only while a member stands at a banker NPC (the bankInfo pattern); offline
 // play never has a guild, so the offline Sim reads null and every command is
-// inert. A new guild's bank is UNOPENED (0 item slots; treasury gold ops work
-// from day one): ladder rung 0 opens it for 24 slots, paid from the clicking
-// officer's own purse, and rungs 1+ are treasury-bought 6-slot expansions
-// (GUILD_BANK_RUNG_PRICES in src/sim/guild_bank.ts); the treasury is
-// capped and deposits beyond the cap are refused, never truncated.
+// inert. The bank's item slots and bag sockets come from the GUILD LEVEL, never
+// from gold (src/sim/guild_level.ts): a level 1 guild has no slots and takes no
+// item deposits (treasury gold ops still work), level 2 opens it at 70 slots,
+// it grows with each level up to 300, and sockets open at levels 3, 6, 9 and
+// 12. A bank holding more than its level allows keeps every item and may
+// withdraw them; it only refuses new deposits. The treasury is capped and
+// deposits beyond the cap are refused, never truncated.
 //
 // The guild_bank_* wire tokens, dispatch, and the snapshot mirror are live:
 // ClientWorld sends them and the server acts through the sim's pid-first
@@ -27,30 +29,33 @@ import type { InvSlot } from '../sim/types';
 export interface GuildBankInfo {
   treasury: number; // copper the guild holds, within [0, GUILD_BANK_TREASURY_CAP]
   slots: InvSlot[]; // the pooled contents (a boundary clone, never a live sim reference)
-  // Total slot budget for DISPLAY: the granted slots of every bought rung plus
-  // every socketed bag's slots (generalCapacity + materialsCapacity). Never a
-  // fit answer: a materials bag's slots take only materials.
+  // Total slot budget for DISPLAY: the level's slots plus every bag in an
+  // OPEN socket (generalCapacity + materialsCapacity). Never a fit answer: a
+  // materials bag's slots take only materials.
   capacity: number;
   // The two-pool split the deposit gate enforces (src/sim/bag_pools.ts): the
-  // ladder plus general bags feed `general`, materials bags feed `materials`;
-  // the used counts follow the same materials-first allocation rule.
+  // level slots plus general bags feed `general`, materials bags feed
+  // `materials`; the used counts follow the same materials-first allocation.
   generalCapacity: number;
   materialsCapacity: number;
   generalUsed: number;
   materialsUsed: number;
-  // Bag sockets: unlocked in order from the TREASURY, each holding one bag
-  // whose slots join the budget above.
+  // Bag sockets the guild LEVEL has opened (levels 3, 6, 9 and 12), each
+  // holding one bag whose slots join the budget above.
   socketsUnlocked: number; // 0..GUILD_BANK_BAG_SOCKETS
-  socketBags: (string | null)[]; // bare bag id per socket, null = empty (a boundary clone)
-  // Copper price of the NEXT socket unlock (treasury-paid), null once all are unlocked.
-  nextSocketPrice: number | null;
-  // Granted slots across bought ladder rungs, always a value from
-  // GUILD_BANK_LADDER_POSITIONS: 0 while the bank is UNOPENED (the client
-  // derives the open-the-bank pane from this), 24 once opened, +6 per expansion.
+  // Bare bag id per socket, null = empty (a boundary clone). A bag can sit in a
+  // socket past socketsUnlocked (a book from the retired paid unlock): it adds
+  // no slots and can be taken out.
+  socketBags: (string | null)[];
+  // The guild level that opens the NEXT socket, null once all four are open.
+  nextSocketLevel: number | null;
+  // Slots the book paid for on the RETIRED gold ladder (0 once refunded). It no
+  // longer sizes the bank; the server's escrow carries it as a witness.
   purchasedSlots: number;
-  // Copper price of the NEXT ladder rung (table lookup, never client-supplied;
-  // rung 0 is purse-paid, rungs 1+ treasury-paid), null once the ladder is done.
-  nextExpansionPrice: number | null;
+  // The guild's level (one plus its bought roster pages), server-stamped.
+  level: number;
+  // Bank slots at the next guild level, or null when the next level adds none.
+  nextLevelSlots: number | null;
   // True when the viewer holds ANY guild bank right; false renders the whole
   // pane READ-ONLY. Server-computed from the membership stamp, never
   // client-derived: the sim refuses every op regardless of what a tampered
@@ -114,6 +119,7 @@ export type GuildBankLogOp =
   | 'withdraw_gold' // copper out of it
   | 'buy_slots' // a treasury-paid expansion rung
   | 'open_bank' // ladder rung 0, opened from the officer's own purse
+  | 'refund_slots' // the one-time refund of retired ladder and socket gold into the treasury
   | 'create_fee' // the founder's charter fee (a purse payment, not a treasury move)
   | 'admin_purge' // an operator removed a stuck item; NEVER a guildmate's doing
   | 'unlock_socket' // a treasury-paid bag socket unlock
@@ -155,6 +161,7 @@ export const GUILD_BANK_LOG_OP_KIND: Readonly<
   withdraw_gold: 'money',
   buy_slots: 'money',
   open_bank: 'money',
+  refund_slots: 'money',
   create_fee: 'money',
   unlock_socket: 'money',
   socket_bag: 'items',
@@ -259,16 +266,14 @@ export interface IWorldGuildBank {
     count?: number,
     selection?: MaterialSourceTransferSelection,
   ): void;
-  guildBankBuySlots(): void;
   // --- Guild bank bag sockets: rights-gated, banker-gated, every rule in the
-  // sim (src/sim/guild_bank_sockets.ts). Offline: inert (no guild). ---
-  // Buy the next socket from the guild treasury.
-  guildBankUnlockSocket(): void;
-  // Socket a carried bag into an unlocked, EMPTY socket (the first empty one
+  // sim (src/sim/guild_bank_sockets.ts). Sockets open free with the guild
+  // level; nothing buys one. Offline: inert (no guild). ---
+  // Socket a carried bag into an open, EMPTY socket (the first empty one
   // when `socket` is omitted; an occupied socket is refused, never swapped).
   // `target` names the exact carried copy, the equipBag named-slot idiom.
   guildBankSocketBag(itemId: string, socket?: number, target?: { slotIndex: number }): void;
-  // Return the socketed bag to the acting officer's bags.
+  // Return the socketed bag to the acting officer's bags (any socket).
   guildBankUnsocketBag(socket: number): void;
   // Deposit every carried material, vault first, as one command
   // (src/sim/guild_bank_deposit_all.ts).

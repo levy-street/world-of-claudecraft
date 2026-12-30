@@ -42,6 +42,8 @@ function officerAtBanker(): Sim {
   sim.rebucket(p);
   sim.setPlayerGuildMembership(sim.playerId, { guildId: GUILD_ID, rank: 'officer' });
   sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+  // The guild level sizes the bank: level 2 opens it for deposits.
+  sim.setGuildBankLevel(GUILD_ID, 2);
   return sim;
 }
 

@@ -1,7 +1,7 @@
 // The guild bank COMMAND DISPATCH: the wire-shape checks for the rights-gated
 // book mutations (`guild_bank_deposit_gold`, `_withdraw_gold`, `_deposit`,
-// `_withdraw`, `_buy_slots`), the three bag-socket commands
-// (`guild_bank_unlock_socket`, `_socket_bag`, `_unsocket_bag`) and the two
+// `_withdraw`), the two bag-socket commands (`guild_bank_socket_bag`,
+// `_unsocket_bag`; sockets open free with the guild level) and the two
 // material vault commands (`guild_vault_withdraw`, `_buy_rung`) and the material sweep
 // (`guild_bank_deposit_materials`), extracted from
 // GameServer's message switch the way server/vault_wire.ts took the Materials
@@ -11,7 +11,7 @@
 //
 // Shape-only checks here (the bank_* idiom): the Sim owns every gameplay rule
 // (banker proximity, the rank's bank right via the session membership stamp,
-// quest-bind, treasury cap, table price, capacity). `slot` is a container
+// quest-bind, treasury cap, guild level, capacity). `slot` is a container
 // index, `count` optional (omit = whole stack), `amount` copper. Every op runs
 // through the host's runGuildBankOp (server/guild_bank_op_coordinator.ts): the
 // before/after guildBankInfoFor diff is the ONE success signal, pre-reserving
@@ -23,11 +23,7 @@
 // per message, malformed or not: a flooder pays for every frame it sends.
 
 import { guildBankDepositMaterials, guildDepositAllKinds } from '../src/sim/guild_bank_deposit_all';
-import {
-  guildBankSocketBag,
-  guildBankUnlockSocket,
-  guildBankUnsocketBag,
-} from '../src/sim/guild_bank_sockets';
+import { guildBankSocketBag, guildBankUnsocketBag } from '../src/sim/guild_bank_sockets';
 import { guildVaultBuyRung, guildVaultWithdraw } from '../src/sim/guild_vault';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
 import type { SimContext } from '../src/sim/sim_context';
@@ -40,8 +36,6 @@ export type GuildBankCommandName =
   | 'guild_bank_withdraw_gold'
   | 'guild_bank_deposit'
   | 'guild_bank_withdraw'
-  | 'guild_bank_buy_slots'
-  | 'guild_bank_unlock_socket'
   | 'guild_bank_socket_bag'
   | 'guild_bank_unsocket_bag'
   | 'guild_vault_withdraw'
@@ -53,8 +47,6 @@ export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_withdraw_gold',
   'guild_bank_deposit',
   'guild_bank_withdraw',
-  'guild_bank_buy_slots',
-  'guild_bank_unlock_socket',
   'guild_bank_socket_bag',
   'guild_bank_unsocket_bag',
   'guild_vault_withdraw',
@@ -80,7 +72,6 @@ export interface GuildBankWireSim {
     count?: number,
     selection?: MaterialSourceTransferSelection,
   ): void;
-  guildBankBuySlotsFor(pid: number): void;
 }
 
 export interface GuildBankWireHost {
@@ -163,12 +154,6 @@ export function dispatchGuildBankCommand(
       break;
     case 'guild_vault_buy_rung':
       host.run('buy_vault_rung', () => guildVaultBuyRung(sim.ctx, pid), {});
-      break;
-    case 'guild_bank_buy_slots':
-      host.run('buy_slots', () => sim.guildBankBuySlotsFor(pid), {});
-      break;
-    case 'guild_bank_unlock_socket':
-      host.run('unlock_socket', () => guildBankUnlockSocket(sim.ctx, pid), {});
       break;
     case 'guild_bank_socket_bag': {
       // The bank_socket_bag wire shape: `item` + optional integer `socket` +

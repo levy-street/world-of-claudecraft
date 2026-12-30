@@ -13,11 +13,18 @@
 //     while the book still stands at i + 1 (and socket i holds no bag, so an
 //     undo can never strand a bag in a locked socket).
 //   - socket_bag: socket `i` went from empty to `itemId`. Forward needs socket
-//     i unlocked and empty in the base; the inverse empties it only while it
-//     still holds that bag.
+//     i empty in the base; the inverse empties it only while it still holds
+//     that bag.
 //   - unsocket_bag: socket `i` went from `itemId` to empty. Forward needs the
 //     base to hold exactly that bag there; the inverse puts it back only while
-//     the socket is still empty and unlocked.
+//     the socket is still empty.
+//
+// Sockets OPEN WITH THE GUILD LEVEL (guild_level.ts GUILD_BANK_SOCKET_LEVELS),
+// which is session-only and never in the durable base a save replays onto, so
+// the replay never asks whether a socket is open: the sim judged that when the
+// op ran, and a guild's level never falls. `unlock_socket` is the RETIRED paid
+// unlock: nothing produces it any more, and its arms stay only so a legacy
+// delta still replays exactly as it was recorded.
 //
 // A base that does not match REFUSES the whole replay (the caller's
 // all-or-nothing contract), exactly like a ladder rung on the wrong rung: the
@@ -102,7 +109,7 @@ export function applyGuildBankSocketDelta(
   }
   if (typeof d.itemId !== 'string' || d.itemId === '') return conflict(d);
   if (d.op === 'socket_bag') {
-    if (i >= book.unlockedSockets || book.socketBags[i] !== null) return conflict(d);
+    if (book.socketBags[i] !== null) return conflict(d);
     book.socketBags[i] = d.itemId;
     return null;
   }
@@ -134,5 +141,5 @@ export function revertGuildBankSocketDelta(
     return;
   }
   // unsocket_bag
-  if (book.socketBags[i] === null && i < book.unlockedSockets) book.socketBags[i] = d.itemId;
+  if (book.socketBags[i] === null) book.socketBags[i] = d.itemId;
 }

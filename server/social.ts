@@ -12,6 +12,7 @@
 import type { ChatSenderFlair } from '../src/sim/account_flair';
 import { GUILD_CREATION_FEE_COPPER } from '../src/sim/guild_bank';
 import type { GuildBankRight } from '../src/sim/guild_bank_rights';
+import { guildLevelAccountsRequired } from '../src/sim/guild_level';
 import { pledgeCooldownActive } from '../src/sim/guild_pledge_ladder';
 import {
   effectiveGuildRankId,
@@ -281,6 +282,10 @@ export interface SocialDb {
       joinedAt: number | null;
     })[]
   >;
+  // How many DIFFERENT player accounts the guild's characters belong to: the
+  // account rule's count (src/sim/guild_level.ts). Uncached on purpose: it
+  // gates a purchase, and the purchase re-checks it inside its own write.
+  guildAccountCount(guildId: number): Promise<number>;
   // guild billboard (motd): the officer-set message + setter name on the guilds row
   setGuildMotd(guildId: number, motd: string, setBy: string): Promise<void>;
   guildMotd(guildId: number): Promise<{ motd: string; motdSetBy: string }>;
@@ -503,7 +508,13 @@ export type SocialEvent =
   // Structured roster-expansion refusal, same convention as calendarResult:
   // the client renders the line from the code. `price` (copper) rides only
   // the cannotAfford arm so the line can name the page's price.
-  | { type: 'guildRosterResult'; code: GuildRosterResultCode; price?: number }
+  | {
+      type: 'guildRosterResult';
+      code: GuildRosterResultCode;
+      price?: number;
+      /** needAccounts only: the accounts the next level needs, and how many the guild has. */
+      accounts?: { need: number; have: number };
+    }
   // A guild's roster just grew (the page COMMITTED): delivered to every
   // online member, the buyer included, as the success line. Carries the
   // buyer's display name and the new cap only, never English.
@@ -533,7 +544,13 @@ export type MotdResultCode = 'set' | 'notInGuild' | 'notOfficer';
 // Roster-expansion refusals (all refusals: the success is the guild-wide
 // guildRosterExpanded event). Mirrored in src/sim/types.ts for the client
 // event switch; tests/social_system.test.ts pins the two declarations equal.
-export type GuildRosterResultCode = 'notInGuild' | 'notLeader' | 'maxed' | 'cannotAfford' | 'retry';
+export type GuildRosterResultCode =
+  | 'notInGuild'
+  | 'notLeader'
+  | 'maxed'
+  | 'cannotAfford'
+  | 'needAccounts'
+  | 'retry';
 
 // The outcome of one page purchase as the transport reports it
 // (server/guild_roster_transport.ts): 'ok' carries the pages now bought;
@@ -2538,12 +2555,12 @@ export class SocialService {
     this.tx.deliver(charId, [{ type: 'motdResult', code }]);
   }
 
-  private rosterResult(charId: number, code: GuildRosterResultCode, price?: number): void {
-    this.tx.deliver(charId, [
-      price === undefined
-        ? { type: 'guildRosterResult', code }
-        : { type: 'guildRosterResult', code, price },
-    ]);
+  private rosterResult(
+    charId: number,
+    code: GuildRosterResultCode,
+    extra: { price?: number; accounts?: { need: number; have: number } } = {},
+  ): void {
+    this.tx.deliver(charId, [{ type: 'guildRosterResult', code, ...extra }]);
   }
 
   // Buy the next roster page (docs/prd/guild-roster-expansion.md): Guild
@@ -2572,6 +2589,16 @@ export class SocialService {
       this.rosterResult(actor.characterId, 'maxed');
       return;
     }
+    // The account rule (src/sim/guild_level.ts): checked before the purse is
+    // touched so the refusal can say how many accounts are missing. The write
+    // re-checks it at commit (GUILD_ROSTER_PAGE_CAS_SQL), so a member leaving
+    // mid-purchase misses the write instead of slipping past this read.
+    const need = guildLevelAccountsRequired(membership.rosterPages);
+    const have = await this.db.guildAccountCount(membership.guildId);
+    if (have < need) {
+      this.rosterResult(actor.characterId, 'needAccounts', { accounts: { need, have } });
+      return;
+    }
     const purchase = await this.tx.buyRosterPage(
       actor.characterId,
       membership.guildId,
@@ -2581,7 +2608,7 @@ export class SocialService {
     if (purchase.outcome !== 'ok') {
       switch (purchase.outcome) {
         case 'cannotAfford':
-          this.rosterResult(actor.characterId, 'cannotAfford', price);
+          this.rosterResult(actor.characterId, 'cannotAfford', { price });
           return;
         case 'stale':
           this.rosterResult(actor.characterId, 'retry');

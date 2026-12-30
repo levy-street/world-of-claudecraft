@@ -835,7 +835,6 @@ export const COMMAND_NAMES = [
   'guild_bank_withdraw_gold',
   'guild_bank_deposit',
   'guild_bank_withdraw',
-  'guild_bank_buy_slots',
   // The guild bank ACTIVITY LOG request (the guild-visible history of the
   // append-only bank_ledger rows; readable by every member since the v0.35
   // member read-only view). A pure READ token: it mutates nothing, and
@@ -1010,12 +1009,12 @@ export const COMMAND_NAMES = [
   'guild_buy_cosmetic',
   // Say trick or treat to an NPC (IWorldSeasonal.trickOrTreat; src/sim/seasonal/).
   'trick_or_treat',
-  // Guild bank bag sockets (IWorldGuildBank.guildBankUnlockSocket /
-  // guildBankSocketBag / guildBankUnsocketBag; src/sim/guild_bank_sockets.ts):
-  // the bank_*_socket wire shapes under the guild_bank_* prefix (never a reuse
-  // of the personal tokens). Dispatch is shape-only in server/guild_bank_wire.ts.
+  // Guild bank bag sockets (IWorldGuildBank.guildBankSocketBag /
+  // guildBankUnsocketBag; src/sim/guild_bank_sockets.ts): the bank_*_socket
+  // wire shapes under the guild_bank_* prefix (never a reuse of the personal
+  // tokens). Sockets open free with the guild level, so there is no unlock
+  // token. Dispatch is shape-only in server/guild_bank_wire.ts.
   // Appended at the END because wire tokens are never reordered.
-  'guild_bank_unlock_socket',
   'guild_bank_socket_bag',
   'guild_bank_unsocket_bag',
   // Guild material vault (IWorldGuildBank.guildVaultWithdraw / guildVaultBuyRung;
@@ -1366,11 +1365,9 @@ export const COMMAND_FACETS = {
   guild_bank_withdraw_gold: 'IWorldGuildBank',
   guild_bank_deposit: 'IWorldGuildBank',
   guild_bank_withdraw: 'IWorldGuildBank',
-  guild_bank_buy_slots: 'IWorldGuildBank',
   guild_bank_log: 'IWorldGuildBank',
   // The guild bank bag sockets ride the same facet (same rights gate,
   // same banker proximity); the socket readouts ride guildBankInfo.
-  guild_bank_unlock_socket: 'IWorldGuildBank',
   guild_bank_socket_bag: 'IWorldGuildBank',
   guild_bank_unsocket_bag: 'IWorldGuildBank',
   guild_vault_withdraw: 'IWorldGuildBank',

@@ -121,12 +121,16 @@ describe('storage grants are monotonic: purchasedSlots never decreases', () => {
   });
 
   it('self-audit: the census still sees the known writers and no allowlist row is stale', () => {
-    // The two personal-bank grant rails plus the two guild rung buys: if the
-    // census stops finding increments, the scanner (not the code) broke.
+    // The two personal-bank grant rails: if the census stops finding
+    // increments, the scanner (not the code) broke. The guild bank no longer
+    // grants slots at all (its size comes from the guild level,
+    // src/sim/guild_level.ts), so it has no increment left; its one-time
+    // ladder refund resets the saved count in SQL
+    // (server/guild_bank_level_refund.ts), outside this TS census.
     const increments = writes.filter((write) => write.op === '+=');
     expect(increments.map((w) => w.file)).toContain('src/sim/bank.ts');
-    expect(increments.map((w) => w.file)).toContain('src/sim/guild_bank.ts');
-    expect(increments.length).toBeGreaterThanOrEqual(4);
+    expect(increments.map((w) => w.file)).not.toContain('src/sim/guild_bank.ts');
+    expect(increments.length).toBeGreaterThanOrEqual(2);
 
     // Every allowlisted statement must still exist verbatim: a moved or
     // reworded sanctioned write retires its row in the same change, so the

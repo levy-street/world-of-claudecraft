@@ -198,8 +198,11 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // the v0.45.0 integration's 262/276: 263/277/14.
 // Main commands plus Gourdlight Eve trick-or-treat.
 // The guild bank bag sockets add three commands, each a send plus a dispatch.
-const EXPECTED_SEND_COUNT = 279;
-const EXPECTED_DISPATCH_COUNT = 293;
+// The guild level then sizes the guild bank and opens its sockets, so
+// guild_bank_buy_slots and guild_bank_unlock_socket are retired (sent and
+// dispatched): 277/291.
+const EXPECTED_SEND_COUNT = 277;
+const EXPECTED_DISPATCH_COUNT = 291;
 const EXPECTED_DISPATCH_ONLY_COUNT = 14;
 
 // The chat sub-channel routing switch (server/game.ts `switch
@@ -337,7 +340,7 @@ describe('command schema parity (W0b)', () => {
   it('appends courier dispatch as a complete client/server command pair', () => {
     // The integration adds the dungeon guide answer, then the buddy rename command; the
     // Keep main wire tokens in place and append Gourdlight Eve.
-    expect(COMMAND_NAMES.slice(-13)).toEqual([
+    expect(COMMAND_NAMES.slice(-12)).toEqual([
       'courier_dispatch',
       'dungeon_guide_answer',
       'buddy_rename',
@@ -345,7 +348,6 @@ describe('command schema parity (W0b)', () => {
       'sit_seat',
       'guild_buy_cosmetic',
       'trick_or_treat',
-      'guild_bank_unlock_socket',
       'guild_bank_socket_bag',
       'guild_bank_unsocket_bag',
       'guild_vault_withdraw',

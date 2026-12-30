@@ -15,7 +15,8 @@ const book = (overrides: Partial<GuildBankInfo> = {}): GuildBankInfo => ({
   slots: [],
   capacity: 24,
   purchasedSlots: 24,
-  nextExpansionPrice: 1_000,
+  level: 2,
+  nextLevelSlots: 85,
   canEdit: true,
   generalCapacity: 24,
   materialsCapacity: 0,
@@ -23,7 +24,7 @@ const book = (overrides: Partial<GuildBankInfo> = {}): GuildBankInfo => ({
   materialsUsed: 0,
   socketsUnlocked: 0,
   socketBags: [null, null, null, null],
-  nextSocketPrice: null,
+  nextSocketLevel: 3,
   ...overrides,
 });
 
@@ -330,107 +331,21 @@ describe('guild-bank op coordinator', () => {
     expect(rig.scheduleBankLedgerHighWaterSave).toHaveBeenCalledTimes(1);
   });
 
-  it('classifies a non-position rung zero as open_bank and stages its exact replay delta', () => {
+  it('stages and commits nothing for the retired buy_slots op, even if the book changed', () => {
+    // Bank slots come from the guild level now: nothing produces buy_slots,
+    // and the ledger diff for it is empty, so a stray run writes no row and
+    // leaves no escrow delta to replay.
     const rig = makeRig();
-    rig.state.playerBook = book({
-      capacity: 0,
-      purchasedSlots: 1,
-      nextExpansionPrice: 900,
-    });
-    rig.state.meta = {
-      copper: 1_000,
-      inventory: [],
-      guildMembership: { guildId: 23 },
-    };
-    rig.bankLedgerNeedsSave.mockReturnValue(true);
+    rig.state.playerBook = book({ treasury: 2_000 });
+    rig.state.meta = { copper: 500, inventory: [], guildMembership: { guildId: 23 } };
     const run = () => {
-      rig.state.playerBook = book({
-        capacity: 24,
-        purchasedSlots: 24,
-        nextExpansionPrice: 1_500,
-      });
-      rig.state.meta = {
-        copper: 100,
-        inventory: [],
-        guildMembership: { guildId: 23 },
-      };
+      rig.state.playerBook = book({ treasury: 500, capacity: 30, purchasedSlots: 30 });
     };
 
     runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'buy_slots', run);
 
-    expect(rig.markGuildBankDirty).toHaveBeenCalledWith(23);
-    const log = rig.session.unflushedGuildBankOps.get(23);
-    expect(log).toEqual([
-      {
-        op: 'open_bank',
-        itemId: null,
-        count: null,
-        instance: null,
-        craftedRecipeId: null,
-        materialSources: null,
-        copperDelta: -900,
-        purchasedSlotsBefore: 1,
-        purchasedSlotsAfter: 24,
-      },
-    ]);
-    const [rows, sidecar] = rig.commit.mock.calls[0] ?? [];
-    expect(rows).toEqual([
-      expect.objectContaining({
-        characterId: 7,
-        accountId: 19,
-        op: 'open_bank',
-        containerId: 23,
-        copperDelta: -900,
-        counterpartyCopperDelta: -900,
-        counterpartyCount: 0,
-      }),
-    ]);
-    expect(sidecar).toEqual({ guildId: 23, deltas: log });
-    expect(sidecar?.deltas).not.toBe(log);
-    expect(sidecar?.deltas[0]).toBe(log?.[0]);
-    expect(rig.scheduleBankLedgerHighWaterSave).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps later slot purchases classified as treasury-paid buy_slots', () => {
-    const rig = makeRig();
-    rig.state.playerBook = book({
-      treasury: 2_000,
-      capacity: 24,
-      purchasedSlots: 24,
-      nextExpansionPrice: 1_500,
-    });
-    rig.state.meta = {
-      copper: 500,
-      inventory: [],
-      guildMembership: { guildId: 23 },
-    };
-    const run = () => {
-      rig.state.playerBook = book({
-        treasury: 500,
-        capacity: 30,
-        purchasedSlots: 30,
-        nextExpansionPrice: 3_000,
-      });
-    };
-
-    runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'buy_slots', run);
-
-    const [rows, sidecar] = rig.commit.mock.calls[0] ?? [];
-    expect(rows).toEqual([
-      expect.objectContaining({
-        op: 'buy_slots',
-        copperDelta: -1_500,
-        counterpartyCopperDelta: 0,
-        counterpartyCount: 0,
-      }),
-    ]);
-    expect(sidecar?.deltas).toEqual([
-      expect.objectContaining({
-        op: 'buy_slots',
-        purchasedSlotsBefore: 24,
-        purchasedSlotsAfter: 30,
-      }),
-    ]);
+    expect(rig.commit).not.toHaveBeenCalled();
+    expect(rig.session.unflushedGuildBankOps.size).toBe(0);
   });
 
   it('announces a committed player gold deposit to the guild with the moved magnitude', () => {

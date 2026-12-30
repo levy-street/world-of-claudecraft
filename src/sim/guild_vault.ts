@@ -16,9 +16,9 @@ import { ITEMS } from './data';
 import { formatMoney } from './format_money';
 import {
   type GuildBankState,
+  guildBankLevelOpen,
   guildBankMemberSlotView,
   guildBankPipeRefusal,
-  guildBankRungsBought,
   requireGuildBankRight,
   resolveActor,
 } from './guild_bank';
@@ -101,8 +101,10 @@ export function guildVaultBuyRung(ctx: SimContext, pid: number): void {
   }
   const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
   if (!book) return;
-  if (guildBankRungsBought(book.purchasedSlots) === 0) {
-    ctx.error(meta.entityId, 'Open the guild bank before unlocking its material vault.');
+  // The vault rides the bank's opening: a level-1 bank takes no deposits, so
+  // it gets no vault to buy either (a vault upgrade stays treasury-paid).
+  if (!guildBankLevelOpen(book)) {
+    ctx.error(meta.entityId, 'The guild bank opens at guild level 2.');
     return;
   }
   const price = guildVaultNextRungPrice(book);

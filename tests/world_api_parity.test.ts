@@ -428,8 +428,6 @@ export const IWORLD_MEMBERS = [
   { name: 'guildBankWithdrawGold', kind: 'method' },
   { name: 'guildBankDeposit', kind: 'method' },
   { name: 'guildBankWithdraw', kind: 'method' },
-  { name: 'guildBankBuySlots', kind: 'method' },
-  { name: 'guildBankUnlockSocket', kind: 'method' },
   { name: 'guildBankSocketBag', kind: 'method' },
   { name: 'guildBankUnsocketBag', kind: 'method' },
   { name: 'guildVaultInfo', kind: 'data' },
@@ -1042,9 +1040,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // 474/140/334. The guild material vault adds guildVaultInfo (data),
     // guildVaultWithdraw and guildVaultBuyRung (methods): 477/141/336.
     // Deposit all materials adds guildBankDepositMaterials (method): 478/141/337.
-    expect(IWORLD_MEMBERS.length).toBe(478);
+    // The guild bank's slots and sockets now come from the guild level, so
+    // guildBankBuySlots and guildBankUnlockSocket are retired: 476/141/335.
+    expect(IWORLD_MEMBERS.length).toBe(476);
     expect(DATA_MEMBERS.length).toBe(141);
-    expect(METHOD_MEMBERS.length).toBe(337);
+    expect(METHOD_MEMBERS.length).toBe(335);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1233,7 +1233,6 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'gatheringProficiency',
       'groundAimPlacementPreview',
       'guildAccept',
-      'guildBankBuySlots',
       'guildBankDeposit',
       'guildBankDepositGold',
       'guildBankDepositMaterials',
@@ -1241,7 +1240,6 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'guildBankLog',
       'guildBankLogOlder',
       'guildBankSocketBag',
-      'guildBankUnlockSocket',
       'guildBankUnsocketBag',
       'guildBankWithdraw',
       'guildBankWithdrawGold',
@@ -1800,14 +1798,12 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'friendlyTabTarget',
       'groundAimPlacementPreview',
       'guildAccept',
-      'guildBankBuySlots',
       'guildBankDeposit',
       'guildBankDepositGold',
       'guildBankDepositMaterials',
       'guildBankLog',
       'guildBankLogOlder',
       'guildBankSocketBag',
-      'guildBankUnlockSocket',
       'guildBankUnsocketBag',
       'guildBankWithdraw',
       'guildBankWithdrawGold',
@@ -2522,10 +2518,8 @@ const FACET_GUILD_BANK = [
   'guildBankWithdrawGold',
   'guildBankDeposit',
   'guildBankWithdraw',
-  'guildBankBuySlots',
   'guildBankLog',
   'guildBankLogOlder',
-  'guildBankUnlockSocket',
   'guildBankSocketBag',
   'guildBankUnsocketBag',
   'guildVaultInfo',
@@ -2919,9 +2913,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390), unappliedDungeonDifficulty (PR 4625), and the guild
-    // bank bag sockets (three methods).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(478);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(478);
+    // bank bag sockets (socket and unsocket; the paid unlock and slot purchase
+    // are retired).
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(476);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(476);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

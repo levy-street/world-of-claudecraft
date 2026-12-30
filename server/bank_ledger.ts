@@ -1152,29 +1152,16 @@ export function diffGuildBankOp(
     ];
   }
 
-  if (op === 'unlock_socket' || op === 'socket_bag' || op === 'unsocket_bag') {
+  if (op === 'socket_bag' || op === 'unsocket_bag') {
     return diffGuildBankSocketOp(op, before, after);
   }
 
-  if (op === 'buy_slots' || op === 'open_bank') {
-    if (after.purchasedSlots <= before.purchasedSlots) return [];
-    // The payer covered exactly the BEFORE snapshot's next table price
-    // (non-null by construction on a real purchase); guard null as 0.
-    // buy_slots moved TREASURY copper; open_bank (rung 0) moved the acting
-    // officer's PURSE, so the audit's treasury replay excludes it like
-    // create_fee.
-    const price = before.nextExpansionPrice ?? 0;
-    return [
-      {
-        itemId: null,
-        count: null,
-        instance: null,
-        copperDelta: -price,
-        purchasedSlotsBefore: before.purchasedSlots,
-        purchasedSlotsAfter: after.purchasedSlots,
-      },
-    ];
-  }
+  // The retired paid ladder and paid socket unlock (buy_slots, open_bank,
+  // unlock_socket): nothing produces these ops any more (the bank's slots and
+  // sockets come from the guild level), so a stray call diffs to nothing
+  // rather than reading the book as an item move. Their historical ledger rows
+  // still exist and still render in the log.
+  if (op === 'buy_slots' || op === 'open_bank' || op === 'unlock_socket') return [];
 
   // Item ops: the personal-bank multiset diff over the book's slots, keyed
   // with craftedRecipeId as a THIRD dimension (the personal slotKey has two):
@@ -1308,15 +1295,15 @@ export function guildMaterialDeltas(
 }
 
 /**
- * The socket half of diffGuildBankOp: an unlock grows socketsUnlocked by
- * exactly one (the treasury paying the BEFORE snapshot's quoted price), a
- * socket_bag fills exactly one empty socket, an unsocket_bag empties exactly
- * one. Anything else (a refusal, or a shape no sim path produces) diffs empty
- * and records nothing. The socket index rides the delta as the replay's
- * compare-and-swap witness; the ladder fields carry the unchanged position.
+ * The socket half of diffGuildBankOp: a socket_bag fills exactly one empty
+ * socket, an unsocket_bag empties exactly one. Anything else (a refusal, or a
+ * shape no sim path produces) diffs empty and records nothing. The socket
+ * index rides the delta as the replay's compare-and-swap witness; the ladder
+ * fields carry the unchanged position. (The retired paid unlock diffs to
+ * nothing upstream: sockets open with the guild level.)
  */
 function diffGuildBankSocketOp(
-  op: 'unlock_socket' | 'socket_bag' | 'unsocket_bag',
+  op: 'socket_bag' | 'unsocket_bag',
   before: GuildBankInfo,
   after: GuildBankInfo,
 ): BankOpDelta[] {
@@ -1324,19 +1311,6 @@ function diffGuildBankSocketOp(
     purchasedSlotsBefore: before.purchasedSlots,
     purchasedSlotsAfter: after.purchasedSlots,
   };
-  if (op === 'unlock_socket') {
-    if (after.socketsUnlocked !== before.socketsUnlocked + 1) return [];
-    return [
-      {
-        itemId: null,
-        count: null,
-        instance: null,
-        copperDelta: after.treasury - before.treasury,
-        socketIndex: before.socketsUnlocked,
-        ...ladder,
-      },
-    ];
-  }
   const changed: number[] = [];
   const sockets = Math.max(before.socketBags.length, after.socketBags.length);
   for (let i = 0; i < sockets; i++) {

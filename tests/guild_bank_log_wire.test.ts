@@ -360,9 +360,10 @@ describe('ClientWorld.guildBankLog: the on-demand round trip', () => {
   const GATE = {
     treasury: 0,
     slots: [],
-    capacity: 24,
-    purchasedSlots: 24,
-    nextExpansionPrice: 25_000,
+    capacity: 70,
+    purchasedSlots: 0,
+    level: 2,
+    nextLevelSlots: 85,
   };
 
   it('losing the guild bank gate DROPS the installed rows and re-arms the request', () => {

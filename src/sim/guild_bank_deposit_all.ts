@@ -13,6 +13,7 @@ import { countFit } from './bags';
 import { nearBanker } from './bank';
 import {
   type GuildBankState,
+  guildBankLevelOpen,
   guildBankPipeRefusal,
   guildBankPools,
   requireGuildBankRight,
@@ -91,6 +92,10 @@ export function guildBankDepositMaterials(ctx: SimContext, pid: number): void {
   }
   const book = requireGuildBankRight(ctx, meta, 'bankDepositMaterials');
   if (!book) return;
+  if (!guildBankLevelOpen(book)) {
+    ctx.error(meta.entityId, 'The guild bank opens at guild level 2.');
+    return;
+  }
   const kinds = new Set<string>();
   // Priced once and then spent down: measuring the whole book per stack would
   // cost a full serialization for each.

@@ -574,17 +574,20 @@ describe('saveCharacterAndMarketState carrying guild books (the leave flush)', (
 describe('loadGuildBankRows (the bounded, batched boot read)', () => {
   it('loads one post-boot guild without synthesizing a missing row', async () => {
     dbMock.query.mockResolvedValueOnce({
-      rows: [{ guild_id: 77, has_row: true, data_bytes: 120, data: BOOK }],
+      rows: [{ guild_id: 77, has_row: true, data_bytes: 120, data: BOOK, roster_pages: 3 }],
       rowCount: 1,
     } as never);
 
+    // roster_pages rides the same read so the sim can stamp the guild level.
     await expect(loadGuildBankRow(77)).resolves.toEqual({
       guildId: 77,
       data: BOOK,
       oversized: false,
       dataBytes: 120,
+      rosterPages: 3,
     });
     const [sql, params] = dbMock.query.mock.calls[0] as [string, unknown[]];
+    expect(sql).toContain('g.roster_pages');
     expect(sql).toContain('g.realm = $1 AND g.id = $3');
     expect(sql).toContain('octet_length(gb.data::text)');
     expect(params).toEqual([REALM, GUILD_BANK_ROW_MAX_BYTES, 77]);
@@ -612,7 +615,7 @@ describe('loadGuildBankRows (the bounded, batched boot read)', () => {
   it('reads every realm guild via LEFT JOIN with the size bound applied IN SQL', async () => {
     const client = bootClient([
       [
-        { guild_id: 7, has_row: true, data_bytes: 120, data: BOOK },
+        { guild_id: 7, has_row: true, data_bytes: 120, data: BOOK, roster_pages: 2 },
         { guild_id: 8, has_row: false, data_bytes: 0, data: null }, // pre-feature guild
         {
           guild_id: 9,
@@ -642,6 +645,7 @@ describe('loadGuildBankRows (the bounded, batched boot read)', () => {
     expect(String(sql)).toContain('LATERAL');
     expect(String(sql)).not.toContain('pg_column_size');
     expect(String(sql)).toContain('g.realm = $1');
+    expect(String(sql)).toContain('g.roster_pages');
     expect(params).toEqual([REALM, GUILD_BANK_ROW_MAX_BYTES, 0, GUILD_BANK_BOOT_BATCH]);
 
     // The row with a book hands the PARSED object through untouched; the
@@ -649,13 +653,15 @@ describe('loadGuildBankRows (the bounded, batched boot read)', () => {
     // row is flagged so the boot load SKIPS it (never loads an empty book
     // over a real row).
     expect(rows).toEqual([
-      { guildId: 7, data: BOOK, oversized: false, dataBytes: 120 },
-      { guildId: 8, data: null, oversized: false, dataBytes: 0 },
+      // rosterPages is mapped as read; a missing column reads as 0 pages.
+      { guildId: 7, data: BOOK, oversized: false, dataBytes: 120, rosterPages: 2 },
+      { guildId: 8, data: null, oversized: false, dataBytes: 0, rosterPages: 0 },
       {
         guildId: 9,
         data: null,
         oversized: true,
         dataBytes: GUILD_BANK_ROW_MAX_BYTES + 1,
+        rosterPages: 0,
       },
     ]);
   });
@@ -682,6 +688,6 @@ describe('loadGuildBankRows (the bounded, batched boot read)', () => {
   });
 
   it('pins the row bound itself (a silent widening would unbound the load)', () => {
-    expect(GUILD_BANK_ROW_MAX_BYTES).toBe(262144);
+    expect(GUILD_BANK_ROW_MAX_BYTES).toBe(1_572_864);
   });
 });

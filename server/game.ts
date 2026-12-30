@@ -7512,8 +7512,6 @@ export class GameServer {
       case 'guild_bank_withdraw_gold':
       case 'guild_bank_deposit':
       case 'guild_bank_withdraw':
-      case 'guild_bank_buy_slots':
-      case 'guild_bank_unlock_socket':
       case 'guild_bank_socket_bag':
       case 'guild_bank_unsocket_bag':
       case 'guild_vault_withdraw':

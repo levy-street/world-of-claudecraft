@@ -232,7 +232,6 @@ import {
   GUILD_BANK_TREASURY_CAP,
   type GuildBankOpDelta,
   guildBankPipeRefusal,
-  guildBankRungsBought,
 } from '../src/sim/guild_bank';
 import { Sim } from '../src/sim/sim';
 import type { Entity } from '../src/sim/types';
@@ -368,6 +367,7 @@ describe("another officer's save can no longer launder an unflushed deposit into
     await settle();
     // A newborn (opened) guild bank: birth-complete, treasury 0.
     server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     officer(server, a, 500_000);
     officer(server, b, 50_000);
@@ -419,6 +419,7 @@ describe("another officer's save can no longer launder an unflushed deposit into
     const b = joinServer(server, 2, 'MintB');
     await settle();
     server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     officer(server, a, 500_000);
     officer(server, b, 50_000);
@@ -484,6 +485,7 @@ describe('consume-then-fence can no longer duplicate across two accounts', () =>
     const b = joinServer(server, 2, 'DupeB');
     await settle();
     server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     officer(server, a, 10_000);
     officer(server, b, 10_000);
@@ -554,6 +556,7 @@ describe('consume-then-fence can no longer duplicate across two accounts', () =>
       const b = joinServer(server, 2, `RoundB${round}`);
       await settle();
       server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+      server.sim.setGuildBankLevel(GUILD_ID, 2);
       dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
       officer(server, a, 500_000);
       officer(server, b, 500_000);
@@ -590,6 +593,7 @@ describe('consume-then-fence can no longer duplicate across two accounts', () =>
     const b = joinServer(server, 2, 'GateB');
     await settle();
     server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     officer(server, a, 10_000);
     officer(server, b, 10_000);
@@ -646,6 +650,7 @@ describe('F: treasury cap and purse overflow boundaries', () => {
     const server = new GameServer();
     const s = joinServer(server, 1, 'Edge');
     server.sim.loadGuildBank(GUILD_ID, { treasury, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     officer(server, s, copper);
     return { server, s };
   }
@@ -672,58 +677,21 @@ describe('F: treasury cap and purse overflow boundaries', () => {
     expect(server.sim.guildBanks.get(GUILD_ID)?.treasury).toBe(1);
   });
 
-  it('never lets treasury wealth pay for rung 0, nor the purse pay for rungs 1+', () => {
-    // Rung 0 with an enormous treasury and an empty purse: refused.
-    const { server, s } = soloOfficer(GUILD_BANK_TREASURY_CAP, 0);
+  it('the retired buy command moves nothing: no slots, no treasury, no purse', () => {
+    // The guild bank's size comes from the guild level now; a stale client
+    // still sending guild_bank_buy_slots must not reach any pocket.
+    const { server, s } = soloOfficer(GUILD_BANK_TREASURY_CAP, 5_000_000);
     const unopened = server.sim.guildBanks.get(GUILD_ID);
-    if (!unopened) throw new Error('missing unopened guild bank');
+    if (!unopened) throw new Error('missing guild bank');
     unopened.purchasedSlots = 0;
     dispatch(server, s, { cmd: 'guild_bank_buy_slots' });
     expect(server.sim.guildBanks.get(GUILD_ID)?.purchasedSlots).toBe(0);
     expect(server.sim.guildBanks.get(GUILD_ID)?.treasury).toBe(GUILD_BANK_TREASURY_CAP);
-    // Rung 1 with an enormous purse and an empty treasury: refused.
-    const second = soloOfficer(0, Number.MAX_SAFE_INTEGER - 1);
+    expect(purse(server, s)).toBe(5_000_000);
+    const second = soloOfficer(2_000_000, 0);
     dispatch(second.server, second.s, { cmd: 'guild_bank_buy_slots' });
     expect(second.server.sim.guildBanks.get(GUILD_ID)?.purchasedSlots).toBe(24);
-    expect(purse(second.server, second.s)).toBe(Number.MAX_SAFE_INTEGER - 1);
-  });
-
-  it('walks the whole ladder: every position valid, every charge on the right pocket', () => {
-    const server = new GameServer();
-    const s = joinServer(server, 1, 'Ladder');
-    server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 0 });
-    officer(server, s, 90_000);
-    const positions: number[] = [];
-    const purses: number[] = [];
-    const treasuries: number[] = [];
-    for (let i = 0; i < 14; i++) {
-      // Keep the treasury funded from outside the purse so the two pockets
-      // stay independently observable.
-      const funded = server.sim.guildBanks.get(GUILD_ID);
-      if (!funded) throw new Error('missing ladder guild bank');
-      funded.treasury += 2_000_000;
-      // The ladder has more rungs than the op guard's burst, and this walk
-      // runs at one instant: refill the bucket so the probe measures the
-      // ladder, not the flood guard.
-      s.guildBankOpGuard.tokens = GUILD_BANK_OP_BURST;
-      dispatch(server, s, { cmd: 'guild_bank_buy_slots' });
-      const b = server.sim.guildBanks.get(GUILD_ID);
-      if (!b) throw new Error('missing ladder guild bank after purchase');
-      positions.push(b.purchasedSlots);
-      purses.push(purse(server, s));
-      treasuries.push(b.treasury);
-    }
-    // 14 attempts: rung 0..12 succeed, the 14th is refused at the ladder's end.
-    expect(positions).toEqual([24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 96]);
-    expect(purses[0]).toBe(0); // rung 0 emptied the PURSE
-    expect(purses.every((p) => p === 0)).toBe(true); // and no later rung touched it
-    // Rung 0 took nothing from the treasury; rungs 1..12 took the table price.
-    const spent = treasuries.map((t, i) => 2_000_000 * (i + 1) - t);
-    expect(spent).toEqual([
-      0, 625, 1_875, 5_000, 11_250, 23_750, 48_750, 98_750, 198_750, 386_250, 761_250, 1_511_250,
-      3_011_250, 3_011_250,
-    ]);
-    expect(guildBankRungsBought(96)).toBe(13);
+    expect(second.server.sim.guildBanks.get(GUILD_ID)?.treasury).toBe(2_000_000);
   });
 });
 
@@ -737,6 +705,7 @@ describe('I: the revert path atomically drops the fenced ledger prefix', () => {
     const b = joinServer(server, 2, 'RevB');
     await settle();
     server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     officer(server, a, 100_000);
     officer(server, b, 100_000);
@@ -783,6 +752,7 @@ describe('a saturated ledger outbox cannot mutate the shared guild book', () => 
     const c = joinServer(server, 3, 'OverflowC');
     await settle();
     server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.setGuildBankLevel(GUILD_ID, 2);
     dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
     officer(server, a, 10_000);
     officer(server, c, 10_000);
@@ -871,6 +841,7 @@ describe('F: revert of buy_slots refunds the treasury even when the slots stay',
     // slot undo (24 - 6 = 18, not a ladder position) is skipped, but the
     // treasury refund is unconditional.
     sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    sim.setGuildBankLevel(GUILD_ID, 2);
     const delta: GuildBankOpDelta = {
       op: 'buy_slots',
       itemId: null,

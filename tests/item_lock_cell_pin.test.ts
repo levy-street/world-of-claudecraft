@@ -302,6 +302,7 @@ describe('a locked copy never leaves for storage', () => {
     moveToBanker(sim);
     sim.setPlayerGuildMembership(pid, { guildId: GUILD_ID, rank: 'officer' });
     sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    sim.setGuildBankLevel(GUILD_ID, 2);
     meta.inventory.push({ itemId: FOOD, count: 2 }, { itemId: SET_SWORD, count: 1 });
     sim.setItemLocked(SET_SWORD, true, { slotIndex: 1 });
     sim.drainEvents();

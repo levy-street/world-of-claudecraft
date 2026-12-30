@@ -1595,6 +1595,8 @@ describe('auditBank (vault craft consumption, Phase 04)', () => {
       L({ id: 12, op: 'unlock_socket', copper_delta: -1000000, purchased_slots_after: 0 }),
       L({ id: 13, op: 'socket_bag', item_id: 'travelers_knapsack', count: 1 }),
       L({ id: 14, op: 'unsocket_bag', item_id: 'travelers_knapsack', count: 1 }),
+      // The retired ladder's one-time refund: a treasury credit, slots reset to 0.
+      G({ id: 15, op: 'refund_slots', copper_delta: 90000, purchased_slots_after: 0 }),
     ];
     // The fixture is forced to track KNOWN_OPS: an op added to the set with no
     // fixture row here reds THIS assertion, and a fixture row whose op the
@@ -2122,6 +2124,78 @@ describe('auditBank (the counterparty balance)', () => {
     const clean = formatReport(BALANCED_SESSION, []);
     expect(clean).toContain('unbalanceable): 0');
     expect(clean).not.toContain('highest id with no counterparty side');
+  });
+});
+
+// The retired guild ladder's one-time refund (server/guild_bank_level_refund.ts):
+// the realm credits the treasury what the rungs cost and resets the book's
+// purchasedSlots to 0, so the treasury replay must count the credit and the
+// final-position witness must restart at the reset.
+describe('auditBank (guild container, ladder refund)', () => {
+  const HISTORY: BankLedgerAuditRow[] = [
+    G({ id: 1, op: 'create_fee', copper_delta: -10000 }),
+    G({ id: 2, op: 'open_bank', copper_delta: -90000, purchased_slots_after: 24 }),
+    G({ id: 3, op: 'deposit_gold', copper_delta: 80000, purchased_slots_after: 24 }),
+    G({ id: 4, op: 'buy_slots', copper_delta: -25000, purchased_slots_after: 30 }),
+    G({
+      id: 5,
+      op: 'refund_slots',
+      copper_delta: 115000,
+      purchased_slots_after: 0,
+      counterparty_copper_delta: 0,
+      counterparty_count: 0,
+    }),
+    G({ id: 6, op: 'deposit_gold', copper_delta: 1000, purchased_slots_after: 0 }),
+  ];
+  const book = (data: Record<string, unknown> = {}) => [
+    {
+      guild_id: 913,
+      realm: 'Claudemoon',
+      data: { treasury: 171000, inventory: [], purchasedSlots: 0, ...data },
+    },
+  ];
+
+  it('a refunded guild reconciles: the credit joins the treasury, slots reset to 0', () => {
+    expect(auditBank({ ledgerRows: HISTORY, characters: [], guildBanks: book() })).toEqual([]);
+  });
+
+  it('a book still marking its old slots after the refund row is flagged', () => {
+    const kinds = guildKindsFor(
+      auditBank({ ledgerRows: HISTORY, characters: [], guildBanks: book({ purchasedSlots: 30 }) }),
+      913,
+    );
+    expect(kinds).toContain('purchased_mismatch');
+  });
+
+  it('flags a malformed refund row (a count, a debit, a non-zero position)', () => {
+    const kinds = guildKindsFor(
+      auditBank({
+        ledgerRows: [
+          G({ id: 1, op: 'refund_slots', copper_delta: -5, count: 2, purchased_slots_after: 6 }),
+        ],
+        characters: [],
+      }),
+      913,
+    );
+    expect(kinds).toEqual(
+      expect.arrayContaining(['count_on_refund', 'negative_refund', 'slots_on_refund']),
+    );
+  });
+
+  it('a refund row outside the guild container is flagged', () => {
+    const findings = auditBank({
+      ledgerRows: [L({ id: 1, op: 'refund_slots', copper_delta: 5, purchased_slots_after: 0 })],
+      characters: [],
+    });
+    expect(findings.map((f) => f.kind)).toContain('gold_op_outside_guild');
+  });
+
+  it('the refund row conserves copper on the counterparty balance (a deliberate mint)', () => {
+    const kinds = guildKindsFor(
+      auditBank({ ledgerRows: HISTORY, characters: [], guildBanks: book() }),
+      913,
+    );
+    expect(kinds).not.toContain('counterparty_copper_imbalance');
   });
 });
 

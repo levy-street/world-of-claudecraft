@@ -46,6 +46,15 @@ import {
   revertGuildBankSocketDelta,
 } from './guild_bank_socket_replay';
 import {
+  GUILD_BANK_OPEN_LEVEL,
+  GUILD_LEVEL_MAX,
+  GUILD_LEVEL_MIN,
+  guildBankNextLevelSlots,
+  guildBankNextSocketLevel,
+  guildBankSlotsForLevel,
+  guildBankSocketsForLevel,
+} from './guild_level';
+import {
   applyGuildVaultDelta,
   depositIntoGuildBook,
   guildBookTooLargeFor,
@@ -102,38 +111,32 @@ export const OFFLINE_GUILD_BANK_LOG: GuildBankLogView = Object.freeze({
  *  guild, leader, empty bank, and create_fee receipt. */
 export const GUILD_CREATION_FEE_COPPER = 10_000;
 
-/** Slots one treasury-bought expansion (ladder rungs 1 and up) adds: the
- *  personal bank's step (bank.ts BANK_EXPANSION_SLOTS), so both ladders grow
- *  in the same increments. */
+// THE RETIRED PAID LADDER. The bank's size now comes from the guild's level
+// (src/sim/guild_level.ts), never from gold, so nothing buys these rungs any
+// more. The tables stay because saved books still carry the slots they paid
+// for (`purchasedSlots`, floored onto these positions on load) and old escrow
+// deltas still replay against them; the one-time refund
+// (server/guild_bank_level_refund.ts) prices what each guild paid from its
+// bank_ledger rows, never from these tables, so it is exact whichever price
+// table a rung was sold under.
+
+/** Slots one treasury-bought expansion (ladder rungs 1 and up) added. */
 export const GUILD_BANK_EXPANSION_SLOTS = 6;
 
-/** How many treasury-bought expansions follow the opening rung: the personal
- *  bank's twelve (bank.ts BANK_EXPANSION_PRICES.length), mirrored rather than
- *  imported so a personal retune can never silently reprice the guild ladder
- *  (tests/guild_bank.test.ts pins the two in lockstep). */
+/** How many treasury-bought expansions followed the opening rung. */
 const GUILD_BANK_EXPANSION_COUNT = 12;
 
-/** The slot grant of every ladder rung. A new guild starts with a bank of
- *  ZERO item slots (treasury gold ops work from day one; only the item store
- *  is gated): rung 0 OPENS the bank and grants the 24 base slots, paid from
- *  the CLICKING OFFICER'S OWN PURSE (the one-click classic first-tab
- *  precedent), never the treasury; rungs 1 and up are the treasury-paid
- *  6-slot expansions, the personal bank's twelve steps. */
+/** The slot grant of every retired ladder rung: rung 0 OPENED the bank for 24
+ *  slots, paid from the clicking officer's own purse; rungs 1 and up were the
+ *  treasury-paid 6-slot expansions. */
 export const GUILD_BANK_RUNG_SLOTS: readonly number[] = [
   24,
   ...Array<number>(GUILD_BANK_EXPANSION_COUNT).fill(GUILD_BANK_EXPANSION_SLOTS),
 ];
 
-/** Copper price of each ladder rung, ALWAYS looked up by bought-rung count
- *  (never client-supplied). Rung 0 (9g, opens the bank) is PURSE-paid; rungs
- *  1..12 are TREASURY-paid and cost the personal bank's matching expansion
- *  price plus 25% (bank.ts BANK_EXPANSION_PRICES x 1.25: 6s25c up to 150g,
- *  301g12s50c in total). Max 96 slots (24 on opening + 12 expansions of 6).
- *  Compiled-only, deliberately outside the storage_prices.ts override seam.
- *
- *  A guild that bought rungs under the older six-rung table (2g50s up to
- *  100g) keeps its slots: every old ladder position (0, 24, 30, ..., 60) is
- *  still a position of this ladder, so the load path floors nothing away. */
+/** Copper price of each retired ladder rung under the last table it was sold
+ *  at (rung 0, 9g, purse-paid; rungs 1..12 treasury-paid). Kept for the saved
+ *  ladder positions and old escrow deltas only: nothing charges it any more. */
 export const GUILD_BANK_RUNG_PRICES: readonly number[] = [
   90_000, 625, 1_250, 3_125, 6_250, 12_500, 25_000, 50_000, 100_000, 187_500, 375_000, 750_000,
   1_500_000,
@@ -144,9 +147,12 @@ export const GUILD_BANK_RUNG_PRICES: readonly number[] = [
  *  precedent so the two counts may diverge in a future tuning. */
 export const GUILD_BANK_BAG_SOCKETS = 4;
 
-/** Copper price of each successive guild socket unlock, cheapest first,
- *  TREASURY-paid: the personal socket prices plus 25% (bank.ts
- *  BANK_SOCKET_PRICES x 1.25: 93g75s, 125g, 156g25s, 187g50s). */
+/** RETIRED: the copper price of each successive paid guild socket unlock
+ *  (the personal socket prices plus 25%: 93g75s, 125g, 156g25s, 187g50s).
+ *  Sockets now open free with the guild level (guild_level.ts
+ *  GUILD_BANK_SOCKET_LEVELS); the table stays only so the one-time refund
+ *  (server/guild_bank_level_refund.ts) and the audit replay of old
+ *  'unlock_socket' ledger rows can price what was paid. */
 export const GUILD_BANK_SOCKET_PRICES: readonly number[] = [
   937_500, 1_250_000, 1_562_500, 1_875_000,
 ];
@@ -204,53 +210,85 @@ export interface GuildBankState {
   treasury: number;
   /** The pooled item list; capacity only blocks new deposits (bags.ts sense). */
   inventory: InvSlot[];
-  /** Granted slots across the bought ladder rungs, always a value from
-   *  GUILD_BANK_LADDER_POSITIONS: 0 while the bank is UNOPENED, 24 once rung 0
-   *  opened it, then +6 per treasury expansion. */
+  /** Slots the book paid for on the RETIRED ladder, always a value from
+   *  GUILD_BANK_LADDER_POSITIONS. Nothing raises it any more: the one-time
+   *  refund (server/guild_bank_level_refund.ts) pays it back to the treasury
+   *  and sets it to 0. It no longer sizes the bank; it stays the compare-and-
+   *  swap witness every escrow delta carries (purchasedSlotsBefore/After). */
   purchasedSlots: number;
-  /** Bag sockets bought from the treasury, in order, cheapest first, within
-   *  [0, GUILD_BANK_BAG_SOCKETS]. */
+  /** Retired paid socket unlocks, within [0, GUILD_BANK_BAG_SOCKETS]. Sockets
+   *  now open with the guild level (guildBankOpenSockets); this count stays
+   *  only as the marker the one-time refund reads and resets to 0. */
   unlockedSockets: number;
   /** The bare bag item id in each socket (null = empty), always exactly
-   *  GUILD_BANK_BAG_SOCKETS entries after load, and never a bag in a socket
-   *  past `unlockedSockets`. A socketed bag's slots join the book's two-pool
-   *  budget (guildBankPools), the personal bank's bankPools model. */
+   *  GUILD_BANK_BAG_SOCKETS entries after load. A bag in a socket the level
+   *  has opened adds its slots to the book's two-pool budget
+   *  (guildBankPools); one in a socket past the level's allowance is kept
+   *  (never destroyed) and may be taken out, but adds no slots. */
   socketBags: (string | null)[];
   /** The material vault's rows (guild_vault_store.ts), one per material
    *  identity. COPY-ON-WRITE: replace the array, never edit it in place. */
   vault: readonly InvSlot[];
   /** Vault rungs bought from the treasury; 0 while the vault is locked. */
   vaultRungs: number;
+  /** The guild's level (src/sim/guild_level.ts), stamped by the server from
+   *  guilds.roster_pages whenever the book loads and whenever a page is
+   *  bought (stampGuildBankLevel). SESSION-ONLY, never persisted
+   *  (savedGuildBankState leaves it out): the guilds row is its source of
+   *  truth. Absent reads as level 1, which has no bank slots, so a book the
+   *  server has not stamped yet fails closed to withdraw-only. */
+  level?: number;
 }
 
-/** The bank's current slot budget: the sum of granted slots across bought
- *  rungs (0 while unopened). Over-capacity inventories are tolerated (a
- *  tampered/legacy save may overflow); capacity only blocks new deposits,
- *  exactly like the personal bank. */
+/** The book's level, defaulting to level 1 when unstamped. */
+function bookLevel(bank: GuildBankState): number {
+  return bank.level ?? GUILD_LEVEL_MIN;
+}
+
+/** Whether the book takes item deposits at all (guild level 2 and up,
+ *  guild_level.ts GUILD_BANK_OPEN_LEVEL). Every item-in path (a deposit, a
+ *  top-up of a held stack, a socketed bag, a material vault deposit, Deposit
+ *  all materials) refuses below it; withdrawals and gold never ask. */
+export function guildBankLevelOpen(bank: GuildBankState): boolean {
+  return bookLevel(bank) >= GUILD_BANK_OPEN_LEVEL;
+}
+
+/** The bank's current slot budget, from the guild's level alone
+ *  (guildBankSlotsForLevel: none at level 1, 70 at level 2, up to 300).
+ *  Over-capacity inventories are tolerated and never truncated: a guild whose
+ *  level gives fewer slots than it holds keeps every item and may withdraw
+ *  them, it just cannot deposit until it is back under. */
 export function guildBankCapacity(bank: GuildBankState): number {
-  return GUILD_BANK_LADDER_POSITIONS[guildBankRungsBought(bank.purchasedSlots)];
+  return guildBankSlotsForLevel(bookLevel(bank));
 }
 
-/** The book's two-pool slot budget: the ladder capacity above is the
- *  general-pool base and every socketed bag adds its slots to the pool its
- *  kind feeds, exactly like the personal bank (bank.ts bankPools) and the
- *  carried bags (bag_pools.ts owns the split). Every guild fit gate takes this
- *  split, never the flat ladder number. */
+/** The book's two-pool slot budget: the level capacity above is the
+ *  general-pool base and every bag in a socket the level has OPENED adds its
+ *  slots to the pool its kind feeds, exactly like the personal bank (bank.ts
+ *  bankPools) and the carried bags (bag_pools.ts owns the split). Every guild
+ *  fit gate takes this split, never the flat level number. */
 export function guildBankPools(bank: GuildBankState): PoolCapacity {
-  return poolCapacityOf(guildBankCapacity(bank), bank.socketBags);
+  const open = guildBankOpenSockets(bank);
+  return poolCapacityOf(
+    guildBankCapacity(bank),
+    bank.socketBags.map((id, i) => (i < open ? id : null)),
+  );
 }
 
-/** Copper price of the NEXT socket unlock (table lookup, treasury-paid), or
- *  null once every socket is unlocked. */
-export function guildBankNextSocketPrice(bank: GuildBankState): number | null {
-  return GUILD_BANK_SOCKET_PRICES[bank.unlockedSockets] ?? null;
+/** How many bag sockets the book's level has opened (guild_level.ts
+ *  GUILD_BANK_SOCKET_LEVELS: levels 3, 6, 9 and 12). */
+export function guildBankOpenSockets(bank: GuildBankState): number {
+  return guildBankSocketsForLevel(bookLevel(bank));
 }
 
-/** Copper price of the NEXT ladder rung (a table lookup indexed by
- *  bought-rung count: rung 0 opens the bank, purse-paid; rungs 1+ expand it,
- *  treasury-paid), or null once every rung is bought. */
-export function guildBankNextExpansionPrice(bank: GuildBankState): number | null {
-  return GUILD_BANK_RUNG_PRICES[guildBankRungsBought(bank.purchasedSlots)] ?? null;
+/** Stamp a loaded book with its guild's level (the server's one write path for
+ *  the session-only `level`). A guild with no loaded book is skipped (the load
+ *  path stamps it when it arrives); a non-integer level is ignored and an out-
+ *  of-range one clamps, so a tampered column can never mint slots. */
+export function stampGuildBankLevel(ctx: SimContext, guildId: number, level: number): void {
+  const book = ctx.guildBanks.get(guildId);
+  if (!book || !Number.isInteger(level)) return;
+  book.level = Math.max(GUILD_LEVEL_MIN, Math.min(GUILD_LEVEL_MAX, level));
 }
 
 export function createEmptyGuildBankState(): GuildBankState {
@@ -265,12 +303,14 @@ export function createEmptyGuildBankState(): GuildBankState {
   };
 }
 
-/** The socket half of the load path: unlockedSockets clamps into
- *  [0, GUILD_BANK_BAG_SOCKETS]; a socket entry survives only when it is a real
- *  bag id sitting in an UNLOCKED socket. A bag past the unlock count (or a
- *  non-bag id) would be unpaid capacity, so it does NOT load as a socket, but
- *  the copy itself is never destroyed: it is returned to the inventory as an
- *  ordinary bare-id item, so the book keeps every item it held. */
+/** The socket half of the load path: unlockedSockets (the retired paid-unlock
+ *  count, now only the refund's marker) clamps into [0, GUILD_BANK_BAG_SOCKETS];
+ *  a socket entry survives whenever it is a real bag id. Sockets open with the
+ *  guild LEVEL, which is stamped after load, so the load path cannot judge
+ *  which sockets are open: guildBankPools counts only the opened ones, and a
+ *  bag past them stays socketed and can be taken out. A non-bag id is not a
+ *  legal socket entry, but the copy is never destroyed: it is returned to the
+ *  inventory as an ordinary bare-id item, so the book keeps every item. */
 function sanitizeGuildBankSockets(
   r: { unlockedSockets?: unknown; socketBags?: unknown },
   inventory: InvSlot[],
@@ -284,7 +324,7 @@ function sanitizeGuildBankSockets(
   for (let i = 0; i < raw.length; i++) {
     const id = raw[i];
     if (typeof id !== 'string' || id === '') continue;
-    if (i < unlockedSockets && ITEMS[id]?.kind === 'bag') {
+    if (ITEMS[id]?.kind === 'bag') {
       socketBags[i] = id;
       continue;
     }
@@ -1423,6 +1463,13 @@ export function guildBankDeposit(
     ctx.error(meta.entityId, 'That item is locked and cannot be stored in the guild bank.');
     return;
   }
+  // The level gate: below the opening level the bank takes NOTHING, not even a
+  // top-up of a stack it already holds (moveBetweenContainers would merge into
+  // one with no free slot). Items already stored stay and can be withdrawn.
+  if (!guildBankLevelOpen(book)) {
+    ctx.error(meta.entityId, 'The guild bank opens at guild level 2.');
+    return;
+  }
   let selectedSources: MaterialComposition | undefined;
   if (selection !== undefined) {
     if (selection.itemId !== slot.itemId || selection.target.slotIndex !== slotIndex) return;
@@ -1548,48 +1595,6 @@ export function guildBankWithdraw(
   ctx.notice(meta.entityId, `You withdraw ${itemName} from the guild bank.`);
 }
 
-/** Buy the next ladder rung, at the table price for the current bought-rung
- *  count (never client-supplied). Rung 0 OPENS the bank (24 slots) and is
- *  paid from the CLICKING OFFICER'S OWN PURSE (the one-click classic
- *  first-tab precedent); rungs 1+ are the treasury-paid 6-slot expansions.
- *  Blocked at the ladder's end; no refusal mutates. */
-export function guildBankBuySlots(ctx: SimContext, pid: number): void {
-  const r = resolveActor(ctx, pid);
-  if (!r) return;
-  const { meta, e: p } = r;
-  if (p.dead) return; // the market/mail town-service idiom: dead players bank nothing
-  if (!nearBanker(ctx, p)) {
-    ctx.error(meta.entityId, 'You are too far from the banker.');
-    return;
-  }
-  const book = requireGuildBankRight(ctx, meta, 'bankWithdrawGold');
-  if (!book) return;
-  const rung = guildBankRungsBought(book.purchasedSlots);
-  const price = GUILD_BANK_RUNG_PRICES[rung] ?? null;
-  if (price === null) {
-    ctx.error(meta.entityId, 'The guild bank cannot be expanded further.');
-    return;
-  }
-  if (rung === 0) {
-    // Opening the bank: the officer's own purse pays, never the treasury.
-    if (meta.copper < price) {
-      ctx.error(meta.entityId, 'Not enough money.');
-      return;
-    }
-    meta.copper -= price;
-    book.purchasedSlots += GUILD_BANK_RUNG_SLOTS[0];
-    ctx.notice(meta.entityId, 'You open the guild bank.');
-    return;
-  }
-  if (book.treasury < price) {
-    ctx.error(meta.entityId, 'Your guild cannot afford that expansion.');
-    return;
-  }
-  book.treasury -= price;
-  book.purchasedSlots += GUILD_BANK_RUNG_SLOTS[rung];
-  ctx.notice(meta.entityId, 'You purchase additional guild bank slots.');
-}
-
 /** The wire view of ONE book slot: a boundary clone, downgraded to the public
  *  projection when the pipe policy refuses the copy. Deposits can never seat a
  *  locked copy, so this only ever fires on a tampered or legacy Phase 3 row,
@@ -1696,10 +1701,11 @@ function bookSnapshot(
     generalUsed: occupancy.generalUsed,
     materialsUsed: occupancy.materialsUsed,
     purchasedSlots: book.purchasedSlots,
-    nextExpansionPrice: guildBankNextExpansionPrice(book),
-    socketsUnlocked: book.unlockedSockets,
+    level: bookLevel(book),
+    nextLevelSlots: guildBankNextLevelSlots(bookLevel(book)),
+    socketsUnlocked: guildBankOpenSockets(book),
     socketBags: [...book.socketBags],
-    nextSocketPrice: guildBankNextSocketPrice(book),
+    nextSocketLevel: guildBankNextSocketLevel(bookLevel(book)),
     canEdit: rights.length > 0,
     rights: [...rights],
   };

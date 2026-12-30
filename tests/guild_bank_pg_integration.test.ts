@@ -1014,7 +1014,8 @@ describeDb('guild bank persistence (REAL Postgres)', () => {
       // EXPLAIN exactly what ships (guildBankLogPageSql), never a hand-copied
       // statement: the two-text split exists because of plan shape, so the
       // cursor arm and the money arm are the ones that want the pin. The money
-      // arm must land on its own partial index (bank_ledger_container_money_recent),
+      // arm must land on its own partial index (bank_ledger_container_money_v2, the
+      // successor whose predicate carries the ladder refund's refund_slots),
       // the others on the container index. The check is per-relation
       // (checkRelationUsesPartialIndex), not a flat "no Seq Scan anywhere":
       // the joined `characters` row set is tiny enough that the planner is
@@ -1028,8 +1029,10 @@ describeDb('guild bank persistence (REAL Postgres)', () => {
         'withdraw_gold',
         'buy_slots',
         'open_bank',
+        'refund_slots',
         'create_fee',
         'unlock_socket',
+        'buy_vault_rung',
       ];
       const head = await explain(logDb.guildBankLogPageSql({ cursor: false, money: false }), [
         1,
@@ -1057,7 +1060,7 @@ describeDb('guild bank persistence (REAL Postgres)', () => {
         400,
       ]);
       expect(
-        checkRelationUsesPartialIndex(money, 'bank_ledger', 'bank_ledger_container_money_v3'),
+        checkRelationUsesPartialIndex(money, 'bank_ledger', 'bank_ledger_container_money_v4'),
       ).toEqual({ ok: true });
       // And the reader really takes the money arm for the money slice.
       expect(logDb.isGuildBankMoneySlice(moneyOps)).toBe(true);

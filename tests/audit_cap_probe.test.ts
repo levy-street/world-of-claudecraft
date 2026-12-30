@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { bankDeposit, bankWithdraw } from '../src/sim/bank';
 import { BUILTIN_WORLD } from '../src/sim/data';
 import type { GuildBankOpDelta, GuildRank } from '../src/sim/guild_bank';
+import { guildBankSlotsForLevel } from '../src/sim/guild_level';
 import { Sim } from '../src/sim/sim';
 import type { Entity, WorldContent } from '../src/sim/types';
 
@@ -39,7 +40,7 @@ function moveToBanker(sim: Sim, pid = sim.playerId): Entity {
 }
 
 function makeOfficerSim(
-  opts: { rank?: GuildRank; treasury?: number; purchasedSlots?: number } = {},
+  opts: { rank?: GuildRank; treasury?: number; purchasedSlots?: number; level?: number } = {},
 ): Sim {
   const sim = new Sim({ seed: 42, playerClass: 'warrior', autoEquip: false, world: WORLD });
   moveToBanker(sim);
@@ -49,6 +50,8 @@ function makeOfficerSim(
     inventory: [],
     purchasedSlots: opts.purchasedSlots ?? 24,
   });
+  // Guild level 2 opens the bank (deposits are refused at level 1).
+  sim.setGuildBankLevel(GUILD_ID, opts.level ?? 2);
   return sim;
 }
 
@@ -272,14 +275,6 @@ describe('PROBE G: purchasedSlots ladder through revertGuildBankDeltas', () => {
       }
     }
   });
-
-  it('G4: buying at the ladder top is refused and takes no copper', () => {
-    const sim = makeOfficerSim({ purchasedSlots: 96, treasury: 1_000_000_000 });
-    const before = book(sim).treasury;
-    sim.guildBankBuySlotsFor(sim.playerId);
-    expect(book(sim).purchasedSlots).toBe(96);
-    expect(book(sim).treasury).toBe(before);
-  });
 });
 
 // ---------------------------------------------------------------------------
@@ -371,12 +366,12 @@ describe('PROBE H: hostile scalars never mint or vaporize', () => {
   });
 
   it('H5: an over-capacity book still refuses a NEW-slot deposit', () => {
-    const sim = makeOfficerSim({ purchasedSlots: 24 });
-    for (let i = 0; i < 30; i++) book(sim).inventory.push({ itemId: `mystery_${i}`, count: 1 });
+    const sim = makeOfficerSim({ level: 2 }); // 70 slots
+    for (let i = 0; i < 75; i++) book(sim).inventory.push({ itemId: `mystery_${i}`, count: 1 });
     meta(sim).inventory.length = 0;
     meta(sim).inventory.push({ itemId: 'wolf_fang', count: 1 });
     sim.guildBankDepositFor(sim.playerId, 0);
-    expect(book(sim).inventory.length).toBe(30);
+    expect(book(sim).inventory.length).toBe(75);
     expect(meta(sim).inventory.length).toBe(1);
   });
 
@@ -475,9 +470,10 @@ describe('PROBE E3: fit-vs-grant divergence sweep', () => {
   it('E3a: deposit never overflows the book beyond its pre-existing length', () => {
     for (const src of SHAPES) {
       for (const dst of SHAPES) {
-        for (const cap of [0, 24, 30]) {
+        for (const level of [1, 2, 3]) {
+          const cap = guildBankSlotsForLevel(level);
           for (const count of [undefined, 1, 3, 1000]) {
-            const sim = makeOfficerSim({ purchasedSlots: cap });
+            const sim = makeOfficerSim({ level });
             meta(sim).inventory.length = 0;
             meta(sim).inventory.push(JSON.parse(JSON.stringify(src)));
             book(sim).inventory.push(JSON.parse(JSON.stringify(dst)));

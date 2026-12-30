@@ -5,8 +5,9 @@
 //
 // THE RIGHT FOLLOWS THE THING, NEVER THE PLACE: a material needs the materials
 // right wherever it sits, so the items right can never be used to take ore out
-// of an ordinary slot. Buying space (a slot rung, a bag socket, a vault rung) spends guild
-// gold, so it needs the retrieve-gold right; a socketed bag is an item.
+// of an ordinary slot. Buying a vault rung spends guild gold, so it needs the
+// retrieve-gold right; a socketed bag is an item. (Slots and bag sockets are no
+// longer bought: they come from the guild level.)
 
 import type { GuildBankRight } from './guild_bank_rights';
 import { isMaterialItemId } from './material_ids';
@@ -30,8 +31,6 @@ export function guildBankOpRight(
     | 'withdraw'
     | 'deposit_gold'
     | 'withdraw_gold'
-    | 'buy_slots'
-    | 'unlock_socket'
     | 'socket_bag'
     | 'unsocket_bag'
     | 'vault_withdraw'
@@ -42,8 +41,6 @@ export function guildBankOpRight(
     case 'deposit_gold':
       return 'bankDepositGold';
     case 'withdraw_gold':
-    case 'buy_slots':
-    case 'unlock_socket':
     case 'buy_vault_rung':
       return 'bankWithdrawGold';
     case 'socket_bag':

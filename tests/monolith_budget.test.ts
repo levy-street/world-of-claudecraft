@@ -2255,7 +2255,10 @@ const MONOLITHS: MonolithRow[] = [
     // Referral inserts and eligibility hydration live in referral_armour_db.ts.
     // Composes the existing buddy PR additions with integration extractions.
     // Exact merged size; no additional coordinator logic introduced by resolution.
-    ceiling: 4499,
+    // LOWERED 4499 -> 4416 at the guild level bank: the GuildBankRow shape and
+    // its row mapper moved to server/guild_bank_row.ts (the loaders now also
+    // read roster_pages for the level). Exact count, zero slack.
+    ceiling: 4416,
     seam: 'a domain <domain>_db.ts module with its own *_SCHEMA (server/CLAUDE.md)',
   },
   {

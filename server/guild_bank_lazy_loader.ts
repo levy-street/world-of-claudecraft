@@ -14,7 +14,7 @@ export const GUILD_BANK_LAZY_LOAD_AUTOMATIC_START_WINDOW_MS = 1_000;
 export const GUILD_BANK_LAZY_LOAD_FAILURE_CACHE_MAX = 1_024;
 // One quarter of the durable hard row bound. The paired test pins the relation
 // without pulling persistence modules into this coordinator's runtime graph.
-export const GUILD_BANK_LAZY_LOAD_SOFT_ROW_BYTES = 65_536;
+export const GUILD_BANK_LAZY_LOAD_SOFT_ROW_BYTES = 393_216;
 
 export interface GuildBankLazyLoadRow {
   readonly guildId: number;

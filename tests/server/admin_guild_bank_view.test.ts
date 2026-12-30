@@ -56,9 +56,11 @@ describe('adminGuildBankView (the operator projection)', () => {
       123_456,
       30,
     );
+    // Capacity comes from the guild level, not the saved slot count.
+    sim.setGuildBankLevel(GUILD_ID, 3);
     expect(viewOf(sim)).toEqual({
       treasury: 123_456,
-      capacity: 30,
+      capacity: 85,
       purchasedSlots: 30,
       usedSlots: 3,
       dormantSlots: 2,
@@ -138,7 +140,8 @@ describe('adminGuildBankView (the operator projection)', () => {
       slots: [],
       capacity: 0,
       purchasedSlots: 0,
-      nextExpansionPrice: 90_000,
+      level: 1,
+      nextLevelSlots: 70,
       canEdit: true,
       generalCapacity: 0,
       materialsCapacity: 0,
@@ -146,7 +149,7 @@ describe('adminGuildBankView (the operator projection)', () => {
       materialsUsed: 0,
       socketsUnlocked: 0,
       socketBags: [null, null, null, null],
-      nextSocketPrice: 937_500,
+      nextSocketLevel: 3,
     } satisfies GuildBankInfo;
     const empty = adminGuildBankView(emptyInfo, { vaultRungs: 0, vault: [] });
     expect(empty).toEqual({

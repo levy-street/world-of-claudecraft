@@ -33,7 +33,11 @@ import {
 } from './guild_bank_state';
 import { REALM } from './realm';
 
-export const GUILD_BANK_ROW_MAX_BYTES = 262_144;
+/** The guild_banks row bound, in UTF-8 bytes of `data::text`: the READ side
+ *  (an oversized row is skipped on load, never loaded empty) and the WRITE
+ *  side's SQL gate. Equal to GUILD_BANK_MERGED_MAX_BYTES (server/
+ *  guild_bank_state.ts), whose comment says why 1.5 MiB. */
+export const GUILD_BANK_ROW_MAX_BYTES = 1_572_864;
 
 export interface GuildBankReceiptReplayPlan {
   /** Empty books have no value-moving effect and may be seeded idempotently. */

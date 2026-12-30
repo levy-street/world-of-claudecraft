@@ -11,11 +11,7 @@ import {
   guildBankViewerCan,
   sanitizeGuildBankRights,
 } from '../src/sim/guild_bank_rights';
-import {
-  guildBankSocketBag,
-  guildBankUnlockSocket,
-  guildBankUnsocketBag,
-} from '../src/sim/guild_bank_sockets';
+import { guildBankSocketBag, guildBankUnsocketBag } from '../src/sim/guild_bank_sockets';
 import { guildVaultBuyRung, guildVaultWithdraw } from '../src/sim/guild_vault';
 import { isMaterialItemId } from '../src/sim/material_ids';
 import { Sim } from '../src/sim/sim';
@@ -26,7 +22,7 @@ const MATERIAL = 'wolf_fang';
 const ITEM = 'baked_bread';
 const BAG = 'linen_pouch';
 
-function simWith(bankRights: GuildBankRight[], purchasedSlots = 24): Sim {
+function simWith(bankRights: GuildBankRight[], level = 6): Sim {
   const sim = new Sim({
     seed: 42,
     playerClass: 'warrior',
@@ -45,12 +41,14 @@ function simWith(bankRights: GuildBankRight[], purchasedSlots = 24): Sim {
       { itemId: MATERIAL, count: 2 },
       { itemId: ITEM, count: 2 },
     ],
-    purchasedSlots,
+    purchasedSlots: 24,
     unlockedSockets: 2,
     socketBags: [BAG, null, null, null],
     vaultRungs: 1,
     vault: [{ itemId: MATERIAL, count: 2 }],
   });
+  // Level 6 opens two bag sockets (guild_level.ts GUILD_BANK_SOCKET_LEVELS).
+  sim.setGuildBankLevel(GUILD_ID, level);
   const meta = sim.players.get(sim.playerId);
   if (!meta) throw new Error('missing meta');
   meta.copper = 50_000_000;
@@ -90,18 +88,6 @@ const OPS: {
     op: 'withdraw_gold',
     right: 'bankWithdrawGold',
     run: (s) => s.guildBankWithdrawGoldFor(s.playerId, 10),
-  },
-  {
-    name: 'buy slots',
-    op: 'buy_slots',
-    right: 'bankWithdrawGold',
-    run: (s) => s.guildBankBuySlotsFor(s.playerId),
-  },
-  {
-    name: 'unlock socket',
-    op: 'unlock_socket',
-    right: 'bankWithdrawGold',
-    run: (s) => guildBankUnlockSocket(s.ctx, s.playerId),
   },
   {
     name: 'deposit an item',
@@ -187,15 +173,6 @@ describe('guild bank rights in the sim', () => {
     expect(sim.drainEvents()).toContainEqual(
       expect.objectContaining({ type: 'error', text: REFUSED }),
     );
-  });
-
-  it('opening an unopened bank spends guild authority too, so it needs withdraw gold', () => {
-    const refused = simWith(
-      GUILD_BANK_RIGHTS.filter((r) => r !== 'bankWithdrawGold'),
-      0,
-    );
-    refused.guildBankBuySlotsFor(refused.playerId);
-    expect(refused.guildBanks.get(GUILD_ID)?.purchasedSlots).toBe(0);
   });
 
   it('the snapshot tells the viewer exactly the rights the gates use', () => {
