@@ -15,8 +15,8 @@
 // - The bank must be OPEN (guild level 2, guild_level.ts GUILD_BANK_OPEN_LEVEL)
 //   before a bag can be socketed: a socket is an item deposit, and a level-1
 //   bank takes no deposits at all.
-// - A socket past the open count (a guild whose level later fell, or a book
-//   from the retired paid unlock) keeps its bag: it adds no slots, is never
+// - A socket past the open count (a book from the retired paid unlock; a
+//   guild level never falls) keeps its bag: it adds no slots, is never
 //   destroyed, and can still be unsocketed.
 // - Socketing into an OCCUPIED socket is refused rather than swapped. A swap
 //   is two moves (one bag out, one in) under one command, and the guild escrow

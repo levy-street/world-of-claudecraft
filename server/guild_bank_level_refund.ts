@@ -81,13 +81,17 @@ export interface GuildBankRefundPlan {
 }
 
 /** Work out a saved book's refund, or null when it owes nothing (nothing
- *  paid, or already refunded). Reads the keys the way the one load path does
- *  (sanitizeGuildBankState): a non-number reads as 0, values floor and clamp,
- *  and the slot count floors onto a ladder position. */
+ *  paid, or already refunded). Only a JSON number counts for the two paid
+ *  counters (anything else reads as 0, like the SQL pre-filter); values then
+ *  floor and clamp, and the slot count floors onto a ladder position. */
 export function planGuildBankRefund(data: unknown): GuildBankRefundPlan | null {
   if (!data || typeof data !== 'object') return null;
   const raw = data as { treasury?: unknown; purchasedSlots?: unknown; unlockedSockets?: unknown };
-  const owed = guildBankLadderRefund(Number(raw.purchasedSlots), Number(raw.unlockedSockets));
+  // Only a JSON NUMBER counts, matching the SQL pre-filter
+  // (GUILD_BANK_REFUND_CANDIDATES_SQL, jsonb_typeof = 'number'): a tampered
+  // string or array must never be paid for.
+  const count = (v: unknown): number => (typeof v === 'number' ? v : 0);
+  const owed = guildBankLadderRefund(count(raw.purchasedSlots), count(raw.unlockedSockets));
   if (owed <= 0) return null;
   const treasury = Math.max(
     0,
@@ -184,9 +188,11 @@ export async function refundGuildBankLadder(
       guildId,
     ]);
     await client.query('COMMIT');
-    deps.log.info(
-      `guild ${guildId} bank ladder refunded: ${plan.credited} of ${plan.owed} copper credited to the treasury`,
-    );
+    const line = `guild ${guildId} bank ladder refunded: ${plan.credited} of ${plan.owed} copper credited to the treasury`;
+    // A treasury at its cap takes only what fits and the rest is not retried:
+    // say so loudly so an operator can make the guild whole by hand.
+    if (plan.credited < plan.owed) deps.log.error(`${line} (treasury cap reached)`);
+    else deps.log.info(line);
     return 'refunded';
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});

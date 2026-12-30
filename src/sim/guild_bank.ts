@@ -116,9 +116,9 @@ export const GUILD_CREATION_FEE_COPPER = 10_000;
 // more. The tables stay because saved books still carry the slots they paid
 // for (`purchasedSlots`, floored onto these positions on load) and old escrow
 // deltas still replay against them; the one-time refund
-// (server/guild_bank_level_refund.ts) prices what each guild paid from its
-// bank_ledger rows, never from these tables, so it is exact whichever price
-// table a rung was sold under.
+// (server/guild_bank_level_refund.ts) prices what each guild paid from the
+// frozen LIVE price table there, not from bank_ledger rows (a deleted
+// character cascades its rows away, so a ledger sum could under-refund).
 
 /** Slots one treasury-bought expansion (ladder rungs 1 and up) added. */
 export const GUILD_BANK_EXPANSION_SLOTS = 6;

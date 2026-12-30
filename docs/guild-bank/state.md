@@ -65,6 +65,23 @@ The paid slot ladder below is RETIRED: nothing buys guild bank slots any more.
   four widest bags of maximal premium stacks fit under the deposit bound.
 - Offline: guilds and the guild bank are online-only; the Sim arms are no-ops, so
   offline play is unchanged.
+- DEPLOY AND ROLLBACK: the refund is one-way. Rolling back to a binary from
+  before it leaves refunded books at `purchasedSlots` 0 and `unlockedSockets` 0:
+  the old ladder reads the bank as unopened and sells it again from the refunded
+  treasury, the old socket sanitizer moves every socketed bag into the inventory
+  (nothing destroyed), and a book saved above the old 256 KiB bound is skipped as
+  oversized. Restore from a `pg_dump` taken before the deploy instead. Find books
+  over the old bound with `SELECT guild_id FROM guild_banks WHERE
+  octet_length(data::text) > 262144`. Stop the old realm process before starting
+  the new one (DEPLOY.md), so the refund never runs beside a live old session.
+- AUDIT CASCADE: the refund's `bank_ledger` row names the Guild Master, and
+  `bank_ledger.character_id` cascades on character delete. If that character is
+  deleted, the credit row goes with it and `scripts/bank_audit.mjs` can report
+  a treasury shortfall for that guild; check the boot log line
+  ("bank ladder refunded") before treating it as a dupe.
+- TREASURY CAP: a treasury too close to its cap is credited only what fits; the
+  boot log reports it as an error with both amounts so an operator can make the
+  guild whole by hand.
 
 ## Locked design decisions
 - Base `release/v0.34.0`, branch `feature/guild-bank`. PR A (`feature/guild-social-v1`)

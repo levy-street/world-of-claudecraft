@@ -80,6 +80,10 @@ describe('planGuildBankRefund', () => {
     expect(planGuildBankRefund(null)).toBeNull();
     expect(planGuildBankRefund('junk')).toBeNull();
     expect(planGuildBankRefund({ purchasedSlots: 'x' })).toBeNull();
+    // Only a JSON number is paid for, like the SQL pre-filter: a tampered
+    // numeric string or array never mints a refund.
+    expect(planGuildBankRefund({ purchasedSlots: '24' })).toBeNull();
+    expect(planGuildBankRefund({ purchasedSlots: [60], unlockedSockets: '3' })).toBeNull();
   });
 
   it('refunds the 9g opening for a book at rung 0', () => {
