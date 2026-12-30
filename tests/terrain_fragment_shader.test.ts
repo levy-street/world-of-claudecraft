@@ -29,9 +29,10 @@ function braceDepthAt(source: string, offset: number): number {
   return depth;
 }
 
-async function compileTerrainShader(preset: string): Promise<FakeShader> {
+async function compileTerrainShader(preset: string, nightLights = false): Promise<FakeShader> {
   vi.resetModules();
   vi.stubGlobal('location', { search: `?gfx=${preset}` });
+  if (nightLights) (await import('../src/render/night_light_field')).ensureNightLightField();
   const { terrainInternalsForTest } = await import('../src/render/terrain');
   const shader: FakeShader = {
     uniforms: {},
@@ -248,6 +249,31 @@ describe('insane terrain fragment shader', () => {
     expect(material.transparent).toBe(false);
     expect(material.depthTest).toBe(true);
     expect(material.depthWrite).toBe(true);
+  });
+
+  it('softens visible snow highlights with and without the night light field', async () => {
+    const enabled = await compileTerrainShader('high', true);
+    const { nightLightUniforms } = await import('../src/render/night_light_field');
+    expect(enabled.uniforms.uNightLightCount).toBe(nightLightUniforms().uNightLightCount);
+    const lamp = 'reflectedLight.directDiffuse += wocNLIrradiance';
+    expect(fragmentShader).not.toContain(lamp);
+    for (const [frag, end] of [
+      [fragmentShader, '#include <lights_fragment_end>'],
+      [enabled.fragmentShader, lamp],
+    ]) {
+      const lights = frag.indexOf('#include <lights_fragment_begin>');
+      expect(lights).toBeGreaterThan(-1);
+      expect(frag.indexOf(end)).toBeGreaterThan(lights);
+      const direct = frag.slice(lights, frag.indexOf(end));
+      expect(direct).toContain('if ( wocHasSnow ) {');
+      expect(direct).toContain('float visibleSnow = vExtra.y * (1.0 - wocPaintW);');
+      expect(direct).toContain('reflectedLight.directSpecular *= 1.0 - 0.8 * visibleSnow;');
+      expect(direct).toContain(
+        'float sunlit = smoothstep(0.5, 1.0, luminance(reflectedLight.directDiffuse));',
+      );
+      expect(direct).toContain('reflectedLight.directDiffuse *= 1.0 - 0.2 * visibleSnow * sunlit;');
+      expect(frag).toContain('roughnessFactor, 0.55, snowSpark * 0.8');
+    }
   });
 
   it.each([

@@ -2380,6 +2380,19 @@ function buildSplatMaterial(
           normal = normalize(normal +
             mat3(viewMatrix) * wallPerturb * (vSplat.z * wallW * 1.1 * (1.0 - wocPaintW)));
         }`,
+      )
+      // Low sun catches the snow's specular lobe. At noon even its diffuse
+      // return can trigger bloom. Ease only bright diffuse light, before
+      // indirect light and the night light field, and respect painted cover.
+      .replace(
+        '#include <lights_fragment_begin>',
+        `#include <lights_fragment_begin>
+        if ( wocHasSnow ) {
+          float visibleSnow = vExtra.y * (1.0 - wocPaintW);
+          reflectedLight.directSpecular *= 1.0 - 0.8 * visibleSnow;
+          float sunlit = smoothstep(0.5, 1.0, luminance(reflectedLight.directDiffuse));
+          reflectedLight.directDiffuse *= 1.0 - 0.2 * visibleSnow * sunlit;
+        }`,
       );
     // Night lamplight (night_light_field.ts): every lamp, camp fire, and
     // nearby body contributes REAL irradiance inside the material's lighting
