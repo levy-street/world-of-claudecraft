@@ -535,6 +535,10 @@ ${
   float shadowing = 1.0 / (1.0 + lambdaV + oceanSmithLambda(L.y, sigma));
   float glitter = min(Fh * p / (4.0 * hy2 * hy2 * max(V.y, 0.06)), 40.0) * shadowing;
   vec3 sunSpec = sunRad * glitter * smoothstep(0.0, 0.08, L.y + 0.02);
+  // Grazing reflections can bloom across the shore. Keep glints up to 0.75
+  // unchanged, then ease the peak toward 1.5. One scale preserves the hue.
+  float invPeak = 0.75 / max(0.75, max(sunSpec.r, max(sunSpec.g, sunSpec.b)));
+  sunSpec *= invPeak * (2.0 - invPeak);
 
   // ---- the water body ----
   vec3 bodyLight = ambient * 0.95 + sunRad * sunUp * 0.16;

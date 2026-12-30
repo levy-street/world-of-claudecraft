@@ -47,6 +47,23 @@ describe('ocean surface shader', () => {
     expect(oceanSurfaceFragment(opts())).toContain('for (int i = 0; i < 22; i++)');
   });
 
+  it('softens only bright sun glints before they enter the water colour', () => {
+    for (const ssrSteps of [0, 22]) {
+      const frag = oceanSurfaceFragment(opts({ ssrSteps }));
+      // One RGB scale keeps the hue. For peak p above 0.75 the result is
+      // 1.5 - 0.75^2 / p, even when a grazing reflection maxes out glitter.
+      const sun = frag.indexOf('vec3 sunSpec = sunRad * glitter');
+      const knee = frag.indexOf(
+        'float invPeak = 0.75 / max(0.75, max(sunSpec.r, max(sunSpec.g, sunSpec.b)));',
+      );
+      const scale = frag.indexOf('sunSpec *= invPeak * (2.0 - invPeak);');
+      expect(sun).toBeGreaterThan(-1);
+      expect(knee).toBeGreaterThan(sun);
+      expect(scale).toBeGreaterThan(knee);
+      expect(frag.indexOf('+ sunSpec;')).toBeGreaterThan(scale);
+    }
+  });
+
   it('keeps the palette lab override and the realm character on every arm', () => {
     for (const underside of [false, true]) {
       const frag = oceanSurfaceFragment(opts({ underside }));
