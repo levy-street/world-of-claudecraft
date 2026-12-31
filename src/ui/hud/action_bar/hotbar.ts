@@ -1,3 +1,4 @@
+import { MOUNT_SPELL_ID } from '../../../sim/content/mount_spell';
 import {
   computeTalentModifiers,
   SAVED_LOADOUT_BAR_SLOTS,
@@ -468,7 +469,15 @@ export function applyLoadoutBar(
     if (typeof v === 'string' && abilityExists(v)) return { type: 'ability' as const, id: v };
     // A pet command is not an ability either, so it survives the switch the same way.
     const existing = current[i];
-    return existing?.type === 'item' || existing?.type === 'pet' ? existing : null;
+    if (existing?.type === 'item' || existing?.type === 'pet') return existing;
+    // Nor is Summon Mount part of any build: riding is character state, and a
+    // build saved before Riding was learned must not take it off the bar.
+    const keepsMount =
+      existing?.type === 'ability' &&
+      existing.id === MOUNT_SPELL_ID &&
+      abilityExists(MOUNT_SPELL_ID) &&
+      !normalizedBar.includes(MOUNT_SPELL_ID);
+    return keepsMount ? existing : null;
   });
 }
 

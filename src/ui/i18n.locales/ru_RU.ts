@@ -3231,7 +3231,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.lightning_overload.description':
     'Пассивно: Дуговая стрела и Разветвленная молния с вероятностью 20% вызывают Перегрузку, поражая первую цель повторно на 50% нанесённого урона и даруя 1 Гром. (Стихии)',
   'entities.abilities.summon_mount.description':
-    'Через 1,5 сек. призывает вашего скакуна в выбранном облике. Повторное применение верхом спешивает. Нельзя использовать в бою и на поле боя.',
+    'Призывает вашего скакуна в выбранном облике. Движение прерывает призыв. Повторное применение верхом мгновенно спешивает. Нельзя призвать скакуна в бою, на поле боя и на борту корабля.',
   'entities.abilities.summon_mount.name': 'Призыв транспорта',
   'entities.abilities.thunderstorm.name': 'Раскол бури',
   'entities.abilities.thunderstorm.description':

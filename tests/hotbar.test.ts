@@ -634,6 +634,19 @@ describe('applying a saved talent loadout bar', () => {
     expect(applyLoadoutBar(current, ['no_such_ability'], 1, abilityExists)).toEqual([null]);
   });
 
+  it('keeps Summon Mount where a build saved before Riding left the slot blank', () => {
+    const mount = { type: 'ability' as const, id: 'summon_mount' };
+    const known = (id: string) => id === 'summon_mount' || id === 'fireball';
+    expect(applyLoadoutBar([null, mount], ['fireball', null], 2, known)).toEqual([
+      { type: 'ability', id: 'fireball' },
+      mount,
+    ]);
+    // Saved elsewhere on the build: it moves there and is never duplicated.
+    expect(applyLoadoutBar([null, mount], ['summon_mount', null], 2, known)).toEqual([mount, null]);
+    // Not known (Riding untrained): cleared like any other foreign ability.
+    expect(applyLoadoutBar([null, mount], [null, null], 2, () => false)).toEqual([null, null]);
+  });
+
   it('restores an ability in the last slot of the third row', () => {
     const current = Array(33).fill(null);
     const saved = Array<string | null>(33).fill(null);

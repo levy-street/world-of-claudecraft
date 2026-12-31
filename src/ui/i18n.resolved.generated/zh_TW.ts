@@ -17454,7 +17454,7 @@ export const zh_TW: EnTranslations = {
       },
       "summon_mount": {
         "name": "召喚坐騎",
-        "description": "1.5 秒後召喚你的坐騎，並顯示你選擇的坐騎造型。騎乘時再次使用即可下坐騎。戰鬥中或戰場內無法使用。"
+        "description": "召喚你的坐騎，並顯示你選擇的坐騎造型。移動會取消召喚。騎乘時再次使用可立即下坐騎。戰鬥中、戰場內或船上無法召喚坐騎。"
       },
       "sport_kick": {
         "name": "踢球",

@@ -23,6 +23,6 @@ export const MOUNT_SPELL_ABILITIES: Record<string, AbilityDef> = {
     offGcd: true,
     effects: [],
     description:
-      'Summon your mount after 1.5 sec, wearing your chosen mount look. Use again while riding to dismount. Cannot be used in combat or in a battleground.',
+      'Summon your mount, wearing your chosen mount look. Moving cancels the summon. Use again while riding to dismount instantly. You cannot summon a mount in combat, in a battleground, or aboard a ship.',
   },
 };

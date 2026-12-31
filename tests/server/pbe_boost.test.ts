@@ -338,6 +338,10 @@ describe('applyBoostKitToPlayer (world-join top-up)', () => {
     const bagId = bestBoostBag();
     expect(meta.bags).toEqual(Array(BOOST_BAG_SOCKETS).fill(bagId));
     expect(meta.ridingTrained, 'riding trained').toBe(true);
+    expect(
+      meta.known.some((k) => k.def.id === 'summon_mount'),
+      'mount spell taught',
+    ).toBe(true);
     expect(meta.pbeBoostKit).toBe(BOOST_KIT_VERSION);
     for (const questId of NYTHRAXIS_ATTUNEMENT_QUESTS) {
       expect(meta.questsDone.has(questId), `attuned ${questId}`).toBe(true);

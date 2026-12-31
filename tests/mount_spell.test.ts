@@ -9,6 +9,7 @@ import { applyReferralRewardState } from '../src/sim/referral_rewards';
 import { Sim } from '../src/sim/sim';
 import {
   clearFiestaAugments,
+  fiestaApplyAugments,
   fiestaRestoreChar,
   fiestaStandardize,
 } from '../src/sim/social/fiesta';
@@ -97,14 +98,17 @@ describe('Summon Mount is taught by the riding skill', () => {
     );
   });
 
-  it('survives a Fiesta bout: standardize, clear and restore all keep it', () => {
+  it('survives a Fiesta bout: standardize, augment, clear and restore all keep it', () => {
     const sim = makeWorld();
     const pid = join(sim);
     const meta = sim.players.get(pid)!;
     const e = sim.entities.get(pid)!;
     fiestaStandardize(sim.ctx, meta, e);
     expect(knowsSpell(sim, pid)).toBe(true);
+    fiestaApplyAugments(meta, e);
+    expect(knowsSpell(sim, pid)).toBe(true);
     clearFiestaAugments(meta, e);
+    expect(knowsSpell(sim, pid)).toBe(true);
     fiestaRestoreChar(meta, e);
     expect(knowsSpell(sim, pid)).toBe(true);
   });

@@ -279,8 +279,8 @@ for (const [id, item] of Object.entries(ITEMS)) {
 
 for (const [id, ability] of visibleAbilities) {
   add(titleBy.ability.get(id), section('Description', mediawikiAbilityDescription(ability)) + section('Facts', table([
-    ['Class', link(titleBy.class.get(ability.class), CLASSES[ability.class]?.name ?? ability.class)], ['Learn level', String(ability.learnLevel)], ['Cost', String(ability.cost)], ['Cooldown', ability.cooldown + 's'], ['Range', ability.range ? ability.range + ' yd' : 'Melee/self'], ['School', ability.school],
-  ])) + section('Base effects', bullets(ability.effects.map((effect) => effect.type))) + (ability.ranks?.length ? section('Ranks', table(ability.ranks.map((rank) => ['Rank ' + rank.rank, 'Level ' + rank.level + ', cost ' + rank.cost]))) : ''), ['Abilities', CLASSES[ability.class]?.name ?? ability.class]);
+    ['Class', ability.class === 'general' ? 'Any' : link(titleBy.class.get(ability.class), CLASSES[ability.class]?.name ?? ability.class)], ['Learn level', String(ability.learnLevel)], ['Cost', String(ability.cost)], ['Cooldown', ability.cooldown + 's'], ['Range', ability.range ? ability.range + ' yd' : 'Melee/self'], ['School', ability.school],
+  ])) + section('Base effects', bullets(ability.effects.map((effect) => effect.type))) + (ability.ranks?.length ? section('Ranks', table(ability.ranks.map((rank) => ['Rank ' + rank.rank, 'Level ' + rank.level + ', cost ' + rank.cost]))) : ''), ability.class === 'general' ? ['Abilities'] : ['Abilities', CLASSES[ability.class]?.name ?? ability.class]);
 }
 
 add('All Pages', section('Complete index', bullets(pages.map((page) => link(page.title)).sort())), ['Wiki']);

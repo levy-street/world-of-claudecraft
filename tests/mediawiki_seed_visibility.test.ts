@@ -66,6 +66,7 @@ describe('MediaWiki ability visibility', () => {
     expect(actualTitles).toEqual(expectedTitles);
     expect(xml).not.toContain('<title>Sacred Goad (Ability) (2)</title>');
     expect(xml).not.toContain('[[undefined]]');
+    expect(xml).not.toContain('[[undefined|');
   });
 
   it('publishes a usable static Bear Trap reference without a live tooltip token', () => {

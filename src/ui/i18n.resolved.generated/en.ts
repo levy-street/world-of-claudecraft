@@ -10255,7 +10255,7 @@ export const en: EnTranslations = {
       "firstHeading": "Your first mount",
       "firstBody": "Marla sells the Reins of the Valorsteed for 10 gold after you learn Riding. Holding the reins unlocks the horse appearance in Cosmetics for every character on your account. Riding training already lets you summon a mount without carrying reins, so choose the horse or another owned appearance when you want a different look.",
       "rideHeading": "Getting on and getting off",
-      "rideBody": "Open Cosmetics and choose an appearance on its Mounts tab. The Mount / Dismount key, the backquote key by default, summons your trained mount wearing that appearance. The mobile Mount button does the same. Summoning takes a short channel; getting off is instant. You can change the appearance while mounted without changing your riding speed.\n\nYou can also use reins from your bags or an action bar to select that appearance and summon. Using the appearance you are already riding puts the mount away. Banked or alternate-character reins unlock the same cosmetic without needing to be carried by the rider.",
+      "rideBody": "Open Cosmetics and choose an appearance on its Mounts tab. The Mount / Dismount key, the backquote key by default, summons your trained mount wearing that appearance. The mobile Mount button and the Summon Mount spell, which joins your spellbook when you learn Riding, do the same. Summoning takes a short channel; getting off is instant. You can change the appearance while mounted without changing your riding speed.\n\nYou can also use reins from your bags or an action bar to select that appearance and summon. Using the appearance you are already riding puts the mount away. Banked or alternate-character reins unlock the same cosmetic without needing to be carried by the rider.",
       "breaksHeading": "What puts you back on your feet",
       "breaksBody": "Water always wins. Ride into anything deep enough to swim in and you are down at once, because no ground mount swims, and dying drops you where you fall. You cannot call one while you are in combat, while you are dead or making your way back as a spirit, or at any point during a Thornhollow Fields match, which is fought on foot from the form-up to the final hold: if you were riding while you waited, being seated into the match puts you down with it. Walking into combat or into water partway through a summon cancels it as well.\n\nMost of what you do puts you down too. Swinging at something, starting a cast, harvesting a node, fishing, crafting, enchanting, salvaging, and recharging a profession tool all dismount you the moment you start, so expect to hop off at every vein. Calling a mount also drops any shapeshift form you are holding: you are never both shifted and mounted.",
       "speedHeading": "Riding speed and training",
@@ -17454,7 +17454,7 @@ export const en: EnTranslations = {
       },
       "summon_mount": {
         "name": "Summon Mount",
-        "description": "Summon your mount after 1.5 sec, wearing your chosen mount look. Use again while riding to dismount. Cannot be used in combat or in a battleground."
+        "description": "Summon your mount, wearing your chosen mount look. Moving cancels the summon. Use again while riding to dismount instantly. You cannot summon a mount in combat, in a battleground, or aboard a ship."
       },
       "sport_kick": {
         "name": "Kick",

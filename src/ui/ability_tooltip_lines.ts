@@ -7,6 +7,8 @@
 // Hud state, so a Vitest imports them directly.
 
 import type { DruidCombatForm } from '../sim/combat/form_requirement';
+import { MOUNT_SPELL_ID } from '../sim/content/mount_spell';
+import { MOUNT_SUMMON_SECONDS } from '../sim/mounts';
 import type { ResolvedAbility } from '../sim/sim';
 import type { AbilityDef, Entity, ResourceType } from '../sim/types';
 import { formatAbilityNumber } from './ability_description';
@@ -115,6 +117,12 @@ export function playerSpellHasteFrac(p: Entity | null | undefined): number {
 // cast / channel time exactly as the sim does, so a hasted caster's tooltips reflect the
 // real, faster cast.
 export function abilityCastLine(known: ResolvedAbility, spellHaste = 0): string {
+  // Summon Mount runs the mount system's own channel, which haste never shortens.
+  if (known.def.id === MOUNT_SPELL_ID) {
+    return t('abilityUi.tooltip.castSeconds', {
+      seconds: formatAbilityNumber(MOUNT_SUMMON_SECONDS),
+    });
+  }
   const h = 1 + Math.max(0, spellHaste);
   if (known.def.channel) {
     return t('abilityUi.tooltip.channeledSeconds', {
