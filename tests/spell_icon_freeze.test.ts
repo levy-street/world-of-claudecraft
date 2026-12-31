@@ -58,7 +58,10 @@ const FROZEN_CLASS_DIRS = [
 //              exist and would pin art the ruling deliberately leaves open to art passes.
 //              If the Shardpike ever accumulates live hand-recognized identity, promoting
 //              it is a follow-up ruling, exactly as that doc's "What is NOT frozen" says.
-const EXEMPT_DIRS = new Set(['pet', 'shardpike']);
+//   general:   the Summon Mount spell every class learns from Riding. NOT a class, so
+//              it has no FROZEN_CLASS_DIRS row; its icon is a copy of the Valorsteed
+//              reins art and follows that art if it is ever repainted.
+const EXEMPT_DIRS = new Set(['pet', 'shardpike', 'general']);
 
 // Vacuity floor near the real count (471 at minting time): a manifest that
 // quietly shrank below this is a scan that stopped seeing icons, not a game

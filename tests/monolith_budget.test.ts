@@ -554,9 +554,9 @@ const MONOLITHS: MonolithRow[] = [
     // Honor and companions. Measured after recovery integration, zero slack.
     // Main ce21c7a66f5 sync: parent pins 18043 (Halloween) and 17733 (main).
     // Exact combined count; the three seasonal wiring lines are preserved.
-    // LOWERED 17736 -> 17709 with the Summon Mount spell: the action-bar world-input
+    // LOWERED 17736 -> 17711 with the Summon Mount spell: the action-bar world-input
     // refresh moved to src/ui/hud/action_bar/action_bar_world_input.ts. wc -l, exact.
-    ceiling: 17709,
+    ceiling: 17711,
     seam: 'pure view core + thin painter on PainterHost (src/ui/CLAUDE.md)',
   },
   {

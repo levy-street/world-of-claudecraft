@@ -10,10 +10,12 @@ import { ABILITIES, ITEMS } from '../../../sim/data';
 import type { PlayerClass } from '../../../sim/types';
 import {
   ACTION_BAR_LAYOUT_LEGACY_PROFILE,
+  ACTION_BAR_LAYOUT_PROFILES,
   type ActionBarLayout,
   type ActionBarLayoutProfile,
   type ActionBarLayoutRestore,
   actionBarLayoutIsEmpty,
+  withActionBarLayoutProfile,
 } from '../../../world_api/action_bar';
 import { knownItemDef } from '../../known_item';
 import { isStanceBarAbilityGroup } from '../../stance_bar_view';
@@ -48,6 +50,12 @@ import {
   syncHotbarActions,
   saveAttackSlotAction as writeAttackSlotAction,
 } from './hotbar';
+import {
+  convertMountPage,
+  type LayoutsByProfile,
+  type MountShortcutPlan,
+  planMountShortcuts,
+} from './mount_shortcut_core';
 import {
   ownedClassSpecDefaultAbilityIds,
   ownedDruidFormDefaultAbilityIds,
@@ -154,6 +162,13 @@ export class ActionBarController {
   // outgoing profile only then, so an untouched fallback never becomes a server
   // profile of its own (every ordinary edit already uploaded when it saved).
   private unsavedChanges = false;
+  // The one-time reins-to-Summon-Mount conversion (mount_shortcut_core.ts):
+  // settled for this character, and the cached decision while it is not.
+  private mountShortcutsDone = false;
+  private mountShortcutPlan: MountShortcutPlan | undefined;
+  // Profiles the server holds a copy of (the login document's, plus every one
+  // uploaded since). A profile only seeded from another is not here.
+  private readonly serverProfiles = new Set<ActionBarLayoutProfile>();
 
   constructor(private readonly deps: ActionBarControllerDeps) {
     // A reconnect can be read-only after the spectate label has cleared.
@@ -194,6 +209,13 @@ export class ActionBarController {
    *  when the bars were re-seeded, so the caller can refresh any slot views. */
   restoreLayout(restore: ActionBarLayoutRestore): boolean {
     this.loginRestore = restore;
+    if (restore.source === 'server') {
+      const held = Object.entries(restore.profiles.profiles);
+      for (const [profile] of held) this.serverProfiles.add(profile as ActionBarLayoutProfile);
+      this.mountShortcutsDone = held.some(([, layout]) => layout?.mountSpell === true);
+    } else {
+      this.mountShortcutsDone = this.readMountShortcutMarker();
+    }
     this.reconciledProfiles.add(this.profile);
     if (!this.reconcile(this.profile, null)) return false;
     this.reload();
@@ -283,16 +305,18 @@ export class ActionBarController {
   }
 
   private captureLayout(profile: ActionBarLayoutProfile): ActionBarLayout {
-    return captureActionBarLayout(
+    const layout = captureActionBarLayout(
       this.deps.storage,
       this.deps.playerClass,
       this.deps.playerName,
       profile,
     );
+    return this.mountShortcutsDone ? { ...layout, mountSpell: true } : layout;
   }
 
   private persist(): void {
     if (!this.ready || !this.deps.persistLayout) return;
+    this.serverProfiles.add(this.profile);
     this.deps.persistLayout(this.profile, this.captureLayout(this.profile));
   }
 
@@ -359,6 +383,104 @@ export class ActionBarController {
       known,
       loadoutGrantedAbilityIds(cls, alloc, level),
     );
+  }
+
+  /** Turn a reins button into the Summon Mount spell, once per character
+   *  (mount_shortcut_core.ts owns the rule). It waits for the world-entry restore
+   *  (the stored bars must be the real ones), for the spell, and for `wearLook` to
+   *  put the reins' look on. Runs after syncKnownAbilities, whose last known set it
+   *  reads, and edits the loaded bar in place: a reload would make the next ability
+   *  sync forget what it still has to auto-place. Returns whether bars converted. */
+  replaceMountShortcut(wearLook: (look: string) => boolean): boolean {
+    if (this.mountShortcutsDone || this.loginRestore === null || this.isSpectating()) return false;
+    if (!this.knownAbilityIdsAtLastSync?.has(MOUNT_SPELL_ID)) return false;
+    this.mountShortcutPlan ??= planMountShortcuts(this.layoutsByProfile());
+    const plan = this.mountShortcutPlan;
+    if (plan.kind === 'none') {
+      // Reins the player drags on from now on are deliberate.
+      this.settleMountShortcuts();
+      return false;
+    }
+    if (plan.kind === 'several' || !wearLook(plan.look)) return false;
+    this.settleMountShortcuts();
+    for (const profile of ACTION_BAR_LAYOUT_PROFILES) {
+      const layout = plan.layouts[profile];
+      if (layout) this.storeConvertedLayout(profile, layout);
+    }
+    const page = convertMountPage({ bar: this.actionState, attack: this.attackActionState });
+    this.actionState = page.bar as HotbarAction[];
+    this.attackActionState = (page.attack ?? null) as HotbarAction;
+    return true;
+  }
+
+  /** Every arrangement the character has: the local keys where this session owns
+   *  them, else the login document's copy. */
+  private layoutsByProfile(): LayoutsByProfile {
+    const restore = this.loginRestore;
+    const out: LayoutsByProfile = {};
+    for (const profile of ACTION_BAR_LAYOUT_PROFILES) {
+      out[profile] =
+        restore?.source === 'server' && !this.reconciledProfiles.has(profile)
+          ? restore.profiles.profiles[profile]
+          : this.captureLayout(profile);
+    }
+    return out;
+  }
+
+  private storeConvertedLayout(profile: ActionBarLayoutProfile, layout: ActionBarLayout): void {
+    const restore = this.loginRestore;
+    if (restore?.source === 'server' && !this.reconciledProfiles.has(profile)) {
+      // Not opened yet this session: its first activation reads the login document.
+      this.loginRestore = {
+        source: 'server',
+        profiles: withActionBarLayoutProfile(restore.profiles, profile, layout),
+      };
+    } else {
+      applyActionBarLayout(
+        this.deps.storage,
+        this.deps.playerClass,
+        this.deps.playerName,
+        profile,
+        layout,
+      );
+    }
+    // A profile that only follows another one stays that way: never upload it.
+    if (this.serverProfiles.has(profile)) this.deps.persistLayout?.(profile, layout);
+  }
+
+  private mountShortcutKey(): string {
+    const { playerClass, playerName } = this.deps;
+    const key = actionBarSlotMapKey(
+      playerClass,
+      playerName,
+      ACTION_BAR_LAYOUT_LEGACY_PROFILE,
+      'normal',
+    );
+    return `${key}_mount_spell_v1`;
+  }
+
+  private readMountShortcutMarker(): boolean {
+    try {
+      return this.deps.storage.getItem(this.mountShortcutKey()) === '1';
+    } catch {
+      return true; // No storage: never rewrite a bar whose marker cannot stick.
+    }
+  }
+
+  private settleMountShortcuts(): void {
+    this.mountShortcutsDone = true;
+    try {
+      this.deps.storage.setItem(this.mountShortcutKey(), '1');
+    } catch {
+      // Storage can be unavailable in private browsing modes.
+    }
+  }
+
+  /** An edit while the conversion waits re-decides it over the edited bar. Several
+   *  mounts stays decided for the session: removing one must not
+   *  rewrite the bar mid-play. */
+  private dropPendingMountShortcut(): void {
+    if (this.mountShortcutPlan?.kind === 'replace') this.mountShortcutPlan = undefined;
   }
 
   get attackAction(): HotbarAction {
@@ -659,6 +781,7 @@ export class ActionBarController {
   }
 
   private writeActions(): void {
+    this.dropPendingMountShortcut();
     try {
       this.deps.storage.setItem(this.slotMapKey(), JSON.stringify(this.actionState));
     } catch {
@@ -667,6 +790,7 @@ export class ActionBarController {
   }
 
   private writeAttackAction(): void {
+    this.dropPendingMountShortcut();
     try {
       writeAttackSlotAction(
         this.deps.storage,

@@ -53,7 +53,9 @@ export function hotbarLayoutState(
  * Merge one client save into the stored document. Returns the new document, or
  * null when the payload is dropped: a malformed/oversized layout, or a profile
  * name outside the known set. A save that names no profile comes from a
- * pre-profile client bundle and lands on the legacy (desktop) profile.
+ * pre-profile client bundle and lands on the legacy (desktop) profile. A settled
+ * `mountSpell` marker is sticky: a client too old to know it saves without it,
+ * and losing it would convert reins the player dragged on deliberately.
  */
 export function mergeHotbarLayoutSave(
   current: ActionBarLayoutProfiles | null,
@@ -66,6 +68,8 @@ export function mergeHotbarLayoutSave(
   if (profile === null) return null;
   const layout = sanitizeActionBarLayout(msg.layout);
   if (layout === null) return null;
+  const settled = Object.values(current?.profiles ?? {}).some((held) => held?.mountSpell);
+  if (settled) layout.mountSpell = true;
   return withActionBarLayoutProfile(current, profile, layout);
 }
 
