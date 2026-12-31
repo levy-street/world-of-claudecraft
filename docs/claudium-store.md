@@ -47,6 +47,17 @@ server (`server/claudium_proxy.ts`); the economy service decides which rails are
 native rails response (`rails.sol`, `rails.usdc`, `rails.woc`), so enabling or disabling USDC is
 an economy-service deployment change, not a game-repository change.
 
+### Checking a disabled USDC purchase
+
+Compare the linked wallet's balance with the current quote in the same units. For example,
+4.989999 USDC is one base unit short of 4.99 USDC. A balance on another network cannot
+cover that difference. Check the service's network and token before suggesting a transfer.
+
+For a deployment accepting native USDC on Solana mainnet, a user holding USDC on Base can
+preview a [Base to Solana USDC quote on Bitpont](https://www.bitpont.com/bridge/base/usdc/solana/usdc/).
+Check the destination wallet, fees, and minimum received. Funding is separate from checkout.
+Refresh the wallet balance and pack quote before trying again.
+
 ## Weapon cosmetic identifiers
 
 The game mechanical registry is `src/sim/content/weapon_skins.ts`. It owns IDs, models, rarity,
