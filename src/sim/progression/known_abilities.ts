@@ -10,7 +10,13 @@ export function refreshKnownAbilities(ctx: SimContext, meta: PlayerMeta, announc
   if (!e) return;
   const before = new Map(meta.known.map((k) => [k.def.id, k.rank]));
   meta.known = membershipAbilities(
-    abilitiesKnownAt(meta.cls, e.level, meta.talentMods, meta.questsDone),
+    abilitiesKnownAt(
+      meta.cls,
+      e.level,
+      meta.talentMods,
+      meta.questsDone,
+      meta.ridingTrained === true,
+    ),
     membershipActive(meta, ctx.time),
   );
   if (!announce) return;

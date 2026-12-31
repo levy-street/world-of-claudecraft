@@ -17452,6 +17452,10 @@ export const sv_SE: EnTranslations = {
         "name": "Kurir",
         "description": "Frammana en flygande åsna som bär föremål mellan dina väskor och närmaste bank. Varje resa tar upp till 15 sekunder till banken och upp till 15 sekunder tillbaka, med snabbare flygning på längre sträckor. Välj upp till 24 staplar per resa. Återlämnade föremål får plats även i fulla väskor, sedan försvinner kuriren tills den frammanas igen. Återresan pausas medan du är död eller inne i en instans. Medlemskap krävs för att påbörja en ny resa."
       },
+      "summon_mount": {
+        "name": "Summon Mount",
+        "description": "Summon your mount after 1.5 sec, wearing your chosen mount look. Use again while riding to dismount. Cannot be used in combat or in a battleground."
+      },
       "sport_kick": {
         "name": "Spark",
         "description": "Peta bollen längs marken mot siktpunkten."

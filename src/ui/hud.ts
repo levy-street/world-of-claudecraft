@@ -30,7 +30,7 @@ import {
 } from '../game/ui_tier_knobs';
 import { voice, voiceDistanceGain } from '../game/voice';
 import type { ClaudiumStoreItem } from '../net/economy_sdk';
-import { castBarState, consumeBarState, mountSummonBarState } from '../render/cast_bar';
+import { castBarState, consumeBarState, mountSummonBarStateFor } from '../render/cast_bar';
 import {
   CharacterPreview,
   modularKeyFor,
@@ -391,6 +391,7 @@ import {
   createActionBarView,
 } from './hud/action_bar/action_bar_view';
 import type { ActionBarVisibility } from './hud/action_bar/action_bar_visibility_core';
+import { syncActionBarWorldInput } from './hud/action_bar/action_bar_world_input';
 import {
   confirmPendingAutoAttackEngage,
   deferAutoAttackUntilCastEnd,
@@ -8921,7 +8922,7 @@ export class Hud {
     ) {
       playerCast.visible = false;
     }
-    const playerMountSummon = mountSummonBarState(p.mountCastRemaining, p.mountCastKey);
+    const playerMountSummon = mountSummonBarStateFor(p);
     const playerConsume = consumeBarState(p.eating, p.drinking);
     let playerCastInput = this.playerCastBarInput;
     if (playerCastInput) {
@@ -9018,33 +9019,16 @@ export class Hud {
     // this stays correct on both hosts. Shared by every action-bar-family view
     // below (desktop bar, mobile ring, consumables quick bar).
     const stealthed = playerStealthed(p.auras);
-    let actionBarWorld = this.actionBarWorldInput;
-    if (actionBarWorld) {
-      actionBarWorld.player = p;
-      actionBarWorld.target = target ?? null;
-      actionBarWorld.inventory = sim.inventory;
-      actionBarWorld.wornTrinketId = sim.equipment.trinket;
-      actionBarWorld.stealthed = stealthed;
-      actionBarWorld.paladinSpec = sim.talentSpec;
-      actionBarWorld.playerClass = sim.cfg.playerClass;
-      actionBarWorld.fateThreads = fateThreads;
-      actionBarWorld.entities = sim.entities.values();
-      actionBarWorld.activeAimSlot = this.groundAim.activeSlot();
-    } else {
-      actionBarWorld = {
-        player: p,
-        target: target ?? null,
-        inventory: sim.inventory,
-        wornTrinketId: sim.equipment.trinket,
-        stealthed,
-        paladinSpec: sim.talentSpec,
-        playerClass: sim.cfg.playerClass,
-        fateThreads,
-        entities: sim.entities.values(),
-        activeAimSlot: this.groundAim.activeSlot(),
-      };
-      this.actionBarWorldInput = actionBarWorld;
-    }
+    const actionBarWorld = syncActionBarWorldInput(
+      this.actionBarWorldInput,
+      sim,
+      p,
+      target ?? null,
+      stealthed,
+      fateThreads,
+      this.groundAim.activeSlot(),
+    );
+    this.actionBarWorldInput = actionBarWorld;
     actionBarWorld.pet = this.renderPetBar(pet);
     this.cooldownManager.paint(actionBarWorld);
     this.shardpikeBar.paint(p.dead);

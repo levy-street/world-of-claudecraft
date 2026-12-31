@@ -138,6 +138,12 @@ const classAbilityNamesEn = {
   entities: {
     abilities: abilityTranslations([
       [COURIER_ABILITY.id, COURIER_ABILITY.name, COURIER_ABILITY.description],
+      // The riding skill's class-neutral spell (src/sim/content/mount_spell.ts).
+      [
+        'summon_mount',
+        'Summon Mount',
+        'Summon your mount after 1.5 sec, wearing your chosen mount look. Use again while riding to dismount. Cannot be used in combat or in a battleground.',
+      ],
       // The Vale Cup sport kit (docs/prd/vale-cup.md).
       ['sport_kick', 'Kick', 'Knock the ball along the ground toward the aim point.'],
       [

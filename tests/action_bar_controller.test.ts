@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ActionBarLayoutUploader } from '../src/net/action_bar_upload';
+import { MOUNT_SPELL_ID } from '../src/sim/content/mount_spell';
 import {
   classSpecs,
   rowTreeFor,
@@ -1726,6 +1727,25 @@ describe('spec-granted spells: legacy-seeded spec bars and saved builds', () => 
     controller.syncKnownAbilities();
     expect(abilityIds(controller.actions)).toContain(grantedA[0]);
   });
+
+  it.each([true, false])(
+    'applyLoadout keeps Summon Mount only for a trained rider (%s)',
+    (trained) => {
+      const known = trained ? [...targetKnown, MOUNT_SPELL_ID] : [...targetKnown];
+      const { controller, state } = makeHarness('warlock', known, bar());
+      state.level = level;
+      state.spec = specs[0];
+      controller.applyLoadout(
+        Array.from({ length: ACTION_BAR_ABILITY_SLOTS }, (_, i) =>
+          i === 0 ? MOUNT_SPELL_ID : null,
+        ),
+        allocA,
+      );
+      controller.saveActions();
+      controller.syncKnownAbilities();
+      expect(abilityIds(controller.actions).includes(MOUNT_SPELL_ID)).toBe(trained);
+    },
+  );
 
   it('applyLoadout keeps an item shortcut in a slot the build leaves blank', () => {
     const { controller, state } = makeHarness('warlock', [...targetKnown], bar());

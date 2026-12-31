@@ -317,7 +317,16 @@ export function summonMountItem(ctx: SimContext, pid: number, key: string): bool
   return true;
 }
 
+/** Teach the riding skill, and with it the Summon Mount spell: every
+ *  live grant of `meta.ridingTrained` goes through here, so the known list can
+ *  never miss it (a referral settlement refreshes the list itself). `announce` emits the usual "learned a new ability" line. */
+export function grantRidingSkill(ctx: SimContext, meta: PlayerMeta, announce: boolean): void {
+  meta.ridingTrained = true;
+  ctx.refreshKnownAbilities(meta, announce);
+}
+
 /** Summon the trained ride with the selected cosmetic, or dismount instantly.
+ * Shared by the keybind and the Summon Mount spell (content/mount_spell.ts).
  * The riding lesson lends the same neutral mount before training is complete. */
 export function toggleMount(ctx: SimContext, pid: number): boolean {
   const meta = ctx.players.get(pid);

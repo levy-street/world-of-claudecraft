@@ -115,6 +115,8 @@ export const COOLDOWN_WORLD_FIELDS = [
   // The commanded pet (pet-command slots): inert in the manager's own view,
   // whose descriptors hold no pet slot, but mirrored so no field is frozen.
   'pet',
+  // The Summon Mount icon key: a worn-skin change must repaint the tracked icon.
+  'mountSpellIconKey',
 ] as const satisfies readonly Exclude<keyof ActionBarWorldInput, 'entities'>[];
 
 function copyWorldField<K extends keyof ActionBarWorldInput>(

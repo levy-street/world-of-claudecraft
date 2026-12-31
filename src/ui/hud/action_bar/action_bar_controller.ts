@@ -1,6 +1,7 @@
 import { DRUID_FORM_ENTRY } from '../../../sim/combat/druid_form_entry';
 import { NATURES_BOON_ABILITIES } from '../../../sim/combat/druid_natures_boon';
 import { abilityBelongsToForm, hasFormRequirement } from '../../../sim/combat/form_requirement';
+import { MOUNT_SPELL_ID } from '../../../sim/content/mount_spell';
 import {
   classTalentChoiceAbilityGroups,
   type TalentAllocation,
@@ -349,7 +350,10 @@ export class ActionBarController {
   applyLoadout(bar: readonly (string | null)[], alloc: TalentAllocation): void {
     const cls = this.deps.playerClass;
     const level = this.deps.playerLevel();
-    const known = loadoutKnownAbilityIds(cls, alloc, level);
+    // Riding is character state, never part of a build: the live known list says
+    // whether Summon Mount stays on the bar across the switch.
+    const riding = this.deps.knownAbilityIds().includes(MOUNT_SPELL_ID);
+    const known = loadoutKnownAbilityIds(cls, alloc, level, riding);
     this.replaceActionsForLoadout(
       applyLoadoutBar(this.actionState, bar, ACTION_BAR_ABILITY_SLOTS, (id) => known.has(id)),
       known,
