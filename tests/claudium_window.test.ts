@@ -299,7 +299,7 @@ describe('ClaudiumWindow refresh stability', () => {
     expect(html).toContain('src="/ui/currency/woc_token.webp"');
     expect(html).toContain('src="/claudium/icons/solana-icon.webp"');
     expect(html).toContain('src="/claudium/icons/usdc-icon.webp"');
-    expect(html).toContain('USDC: 12.35');
+    expect(html).toContain('USDC: 12.345678');
     expect(html).toContain('50% off');
 
     root.body.rail('usdc').click();
@@ -310,6 +310,38 @@ describe('ClaudiumWindow refresh stability', () => {
     await flushMicrotasks();
     expect(buys).toEqual([{ rail: 'usdc', sku: 'claudium_500' }]);
   });
+
+  it.each([
+    ['4989999', '4990000', '4.989999', '4.99', true],
+    ['4990000', '4990001', '4.99', '4.990001', true],
+    ['4990000', '4990000', '4.99', '4.99', false],
+  ] as const)(
+    'shows the USDC balance %s and price %s at the purchase boundary',
+    async (usdcBaseUnits, usdcAmountBase, balanceLabel, priceLabel, disabled) => {
+      vi.stubGlobal('document', fakeDocument);
+      const root = new FakeRoot();
+      root.style.display = 'block';
+      const data = nativeSnapshot();
+      const window = new ClaudiumWindow({
+        root: () => asHtml(root),
+        closeOthers: () => {},
+        captureFocus: () => null,
+        restoreFocus: () => {},
+        snapshot: async () => ({
+          ...data,
+          walletBalances: { solLamports: null, usdcBaseUnits, wocBaseUnits: null },
+          nativePrices: [{ sku: 'claudium_500', usdcAmountBase }],
+        }),
+        buy: () => Promise.resolve(),
+      });
+
+      await window.render();
+      root.body.rail('usdc').click();
+      expect(root.body.innerHTML).toContain(`USDC: ${balanceLabel}</span>`);
+      expect(root.body.innerHTML).toContain(`>${priceLabel} USDC</span>`);
+      expect(root.body.sku().disabled).toBe(disabled);
+    },
+  );
 
   it('renders the current service-provided $WOC discount instead of a bundled percentage', async () => {
     vi.stubGlobal('document', fakeDocument);
@@ -460,7 +492,7 @@ describe('ClaudiumWindow refresh stability', () => {
 
     expect(snapshotRead).toHaveBeenCalledTimes(2);
     expect(root.body.innerHTML).toContain('SOL: 1');
-    expect(root.body.innerHTML).toContain('USDC: 12.35');
+    expect(root.body.innerHTML).toContain('USDC: 12.345678');
     expect(root.body.innerHTML).toContain('WOC: 500');
     expect(root.body.innerHTML).toContain('Manage wallet');
   });

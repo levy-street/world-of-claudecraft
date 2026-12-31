@@ -370,7 +370,11 @@ export class ClaudiumWindow {
   private walletBalancesHtml(view: ClaudiumView): string {
     if (view.disabled) return '';
     const sol = this.formatBaseUnits(view.walletBalances.solLamports, 9, 4);
-    const usdc = this.formatBaseUnits(view.walletBalances.usdcBaseUnits, USDC_DECIMALS, 2);
+    const usdc = this.formatBaseUnits(
+      view.walletBalances.usdcBaseUnits,
+      USDC_DECIMALS,
+      USDC_DECIMALS,
+    );
     const woc = this.formatBaseUnits(view.walletBalances.wocBaseUnits, WOC_DECIMALS, 2);
     return (
       `<div class="cl-wallet-balances">` +
@@ -521,7 +525,7 @@ export class ClaudiumWindow {
     }
     if (this.selectedRail === 'usdc') {
       return t('hudChrome.claudium.priceUsdc', {
-        amount: this.formatBaseUnits(row.usdcAmountBase, USDC_DECIMALS, 2),
+        amount: this.formatBaseUnits(row.usdcAmountBase, USDC_DECIMALS, USDC_DECIMALS),
       });
     }
     if (this.selectedRail === 'woc') {
