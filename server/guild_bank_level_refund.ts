@@ -103,14 +103,16 @@ export function planGuildBankRefund(data: unknown): GuildBankRefundPlan | null {
 
 /** This realm's guilds whose saved book still marks paid ladder slots or
  *  paid sockets. A cheap pre-filter only (the transaction below re-reads
- *  under a lock). */
+ *  under a lock). The casts sit inside CASE because Postgres does not promise
+ *  to evaluate an AND left to right: a bare `::numeric` on a malformed string
+ *  value could throw and fail the whole listing on every boot. */
 export const GUILD_BANK_REFUND_CANDIDATES_SQL = `SELECT gb.guild_id
   FROM guild_banks gb JOIN guilds g ON g.id = gb.guild_id
  WHERE g.realm = $1
-   AND ((jsonb_typeof(gb.data->'purchasedSlots') = 'number'
-         AND (gb.data->>'purchasedSlots')::numeric > 0)
-     OR (jsonb_typeof(gb.data->'unlockedSockets') = 'number'
-         AND (gb.data->>'unlockedSockets')::numeric > 0))
+   AND (CASE WHEN jsonb_typeof(gb.data->'purchasedSlots') = 'number'
+             THEN (gb.data->>'purchasedSlots')::numeric > 0 ELSE false END
+     OR CASE WHEN jsonb_typeof(gb.data->'unlockedSockets') = 'number'
+             THEN (gb.data->>'unlockedSockets')::numeric > 0 ELSE false END)
  ORDER BY gb.guild_id`;
 
 export const GUILD_BANK_REFUND_LOCK_SQL = `SELECT gb.data

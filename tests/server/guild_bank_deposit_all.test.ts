@@ -130,6 +130,17 @@ describe('guild deposit-all', () => {
     expect(r.texts()).toContain('Materials deposited into the guild bank: 32.');
   });
 
+  it('refuses the whole sweep at guild level 1 with the closed-bank line', () => {
+    const r = rig({ level: 1 }, [ore(20)]);
+    r.send();
+    expect(units(r.meta.inventory, ORE)).toBe(20);
+    expect(r.book().vault).toEqual([]);
+    expect(r.book().inventory).toEqual([]);
+    expect(r.rows()).toEqual([]);
+    expect(r.log()).toEqual([]);
+    expect(r.texts()).toContain('The guild bank opens at guild level 2.');
+  });
+
   it('fills the vault first at guild level 2, then the ordinary slots past its level size', () => {
     const r = rig({}, [ore(20)]);
     r.send();

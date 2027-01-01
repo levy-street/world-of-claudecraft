@@ -27,9 +27,12 @@
 // the slot ops use (guild_bank_material.ts), aimed at this list. Capacity is
 // not re-checked on replay: the live op already passed it. The RETIRED
 // buy_vault_rung delta (the vault used to be bought rung by rung from the
-// treasury) still replays, recorded ABSOLUTELY (`vaultRung`, the count before
-// the purchase) and compare-and-swapped both ways, so an escrow written by an
-// older process settles cleanly; nothing records a new one.
+// treasury) is still PARSED, recorded ABSOLUTELY (`vaultRung`, the count before
+// the purchase) and compare-and-swapped both ways; nothing records a new one.
+// On a refunded book (`purchasedSlots` 0) its opened-bank check refuses it as
+// `ladder_behind`, so an escrow an older process wrote fails closed (no
+// treasury moves) rather than settling. Escrow lives in memory only, so this
+// is reachable only beside a still-running old process.
 //
 // `src/sim`-pure: no DOM/Three imports, no rng, no clock.
 

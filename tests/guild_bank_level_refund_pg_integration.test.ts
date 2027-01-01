@@ -197,6 +197,28 @@ describeDb('guild bank ladder refund against real Postgres', () => {
     });
   });
 
+  it('leaves a malformed book alone and still refunds the normal one beside it', async () => {
+    // A string count must not make the candidate scan's cast throw (which would
+    // fail the listing, and so every refund, on every boot).
+    const bad = await seedGuild(REALM, {
+      treasury: 3,
+      purchasedSlots: 'abc',
+      unlockedSockets: [1],
+      inventory: [],
+    });
+    const good = await seedGuild(REALM, { treasury: 0, purchasedSlots: 24, inventory: [] });
+    const counts = await refund.refundRetiredGuildBankLadders(deps(REALM));
+    expect(counts.failed).toBe(0);
+    expect(await bookOf(bad.guildId)).toEqual({
+      treasury: 3,
+      purchasedSlots: 'abc',
+      unlockedSockets: [1],
+      inventory: [],
+    });
+    expect(await ledgerOf(bad.guildId)).toHaveLength(0);
+    expect((await bookOf(good.guildId)).treasury).toBe(90_000);
+  });
+
   it('never touches another realm, and skips a guild with no Guild Master', async () => {
     const other = await seedGuild(OTHER_REALM, { treasury: 5, purchasedSlots: 24, inventory: [] });
     const leaderless = await seedGuild(

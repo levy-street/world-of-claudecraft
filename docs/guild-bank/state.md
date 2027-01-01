@@ -74,6 +74,14 @@ The paid slot ladder below is RETIRED: nothing buys guild bank slots any more.
   over the old bound with `SELECT guild_id FROM guild_banks WHERE
   octet_length(data::text) > 262144`. Stop the old realm process before starting
   the new one (DEPLOY.md), so the refund never runs beside a live old session.
+- DEV REALM RESET: the refund prices every ladder rung and socket at the LIVE
+  (v0.45) tables, and never refunds vault rungs (the vault never shipped live).
+  A realm that ran the unmerged stack (#4860 and the stacked bank PRs, such as the
+  dev site) bought at other prices, so before deploying there either restore its
+  `guild_banks` from a pre-stack dump, or zero the retired counters by hand
+  (`UPDATE guild_banks SET data = data - 'vaultRungs' || '{"purchasedSlots":0}'`,
+  plus `unlockedSockets` 0 where present) and credit treasuries as the operator
+  sees fit. Live realms need neither.
 - AUDIT CASCADE: the refund's `bank_ledger` row names the Guild Master, and
   `bank_ledger.character_id` cascades on character delete. If that character is
   deleted, the credit row goes with it and `scripts/bank_audit.mjs` can report
