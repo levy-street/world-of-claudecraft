@@ -556,6 +556,23 @@ center-keyed dressing cap, so a fern under the player can still drop with the or
 up. That residue is cosmetic only (no dressing kind carries a collider) and is left for a
 follow-up rather than paid for with live triangles here.
 
+### Low draws no grass or ground flowers (2027-01-01)
+
+`GFX.grassRadius` is 0 on the Low preset (phones included) and on Advanced with Foliage Density
+at Low, and 0 builds no grass ring: no tufts and no ground flowers. At those densities the sparse
+tufts read as litter on ground that is already tinted green. It is fairness-neutral for the reason
+given for `GFX.grassCardsPerTuft` below: the layer is non-occluding and carries no collider, so
+removing it can only reveal slightly more ground. The Thornhollow battleground's own tufts follow
+the same knob: they top out near half a yard, so they never concealed a player. The render
+budget governor is deliberately unchanged: its grass rung still steps with nothing to shed, because
+pinning it at the floor leaves the lighting and VFX rungs unlocked through recovery and lets them
+cycle on a session hovering near budget.
+
+What stays on Low: bushes, ferns, trees and rocks; the pink flower ring that marks the Thornpeak
+cave mouth (`hollow_gates.ts`) and the Nightbloom's glowing lumen blossoms (`night_features.ts`),
+which are placed landmarks rather than scatter; and any grass patch a map author placed by hand
+(`placed_assets.ts`).
+
 ### The foliage tier ladder gained three knobs (2026-09-02)
 
 Three foliage costs used to be flat across the whole tier ladder above lean, and all three are

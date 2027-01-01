@@ -36,7 +36,7 @@ const EXPECTED_LOW_OVERRIDES = {
   canopyDetail: 'canopyDetail:0',
   canopyDetailTaps: 'canopyDetailTaps:0',
   pixelRatioCap: 'pixelRatioCap:1.48',
-  grassRadius: 'grassRadius:72',
+  grassRadius: 'grassRadius:0',
   grassStep: 'grassStep:2.05',
   grassCardsPerTuft: 'grassCardsPerTuft:2',
   leanFoliage: 'leanFoliage:1',

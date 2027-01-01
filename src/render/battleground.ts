@@ -207,6 +207,8 @@ export interface BattlegroundView {
  *  and lean vary per blade from the same positional hash the offsets use, so
  *  the field is identical on every host. */
 function buildGrass(): THREE.Mesh | null {
+  // Low draws no ground cover anywhere (gfx.ts grassRadius).
+  if (GFX.grassRadius <= 0) return null;
   const patches = bgGrassPatches();
   if (patches.length === 0) return null;
   const perPatch = 5;
@@ -317,6 +319,9 @@ async function buildDecals(heightAt: (x: number, z: number) => number): Promise<
   }
   return out;
 }
+
+/** Test-only seam. */
+export const battlegroundGrassForTest = { buildGrass };
 
 export function buildBattleground(
   origin: { x: number; z: number },

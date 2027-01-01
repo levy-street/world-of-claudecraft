@@ -86,7 +86,7 @@ export const GRAPHICS_DIAL_KEYS: readonly GraphicsDialKey[] = Object.freeze(
  * knobs, so a few tier-only differences cannot round-trip (low's disabled
  * dynamic shadows, ultra's full-res AO, per-tier grass radii). Each row is the
  * closest dial expression of that preset's derived profile:
- * - low: everything at the floor (splat off, sparse tufts, no worn layer,
+ * - low: everything at the floor (splat off, no ground cover, no worn layer,
  *   grade-only post, 1024 shadows).
  * - medium: cavity-only relief + reduced carpet, grade-only post, 2560 shadows
  *   (the exact medium-tier map size).

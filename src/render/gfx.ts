@@ -309,6 +309,8 @@ export interface GfxSettings {
    * low deliberately does not (low must stay monotonically lighter).
    */
   readonly denseDressing: boolean;
+  /** Streamed ground cover (grass tufts and ground flowers) radius in world
+   *  units; 0 builds neither. Bushes, ferns, trees and rocks do not read it. */
   readonly grassRadius: number;
   readonly grassStep: number;
   /**
@@ -1354,17 +1356,21 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
     // lowPlus plus the leanFoliage medium session, which the lowPlus re-key
     // had silently stripped of its denser-dressing compensation.
     denseDressing: lowPlus || (tier === 'medium' && weakIntegratedGpu),
-    grassRadius: tightMemoryProfile
-      ? 34
-      : iosMemoryProfile
-        ? 52
-        : tier === 'low'
-          ? 72
-          : tier === 'medium'
-            ? constrainedMemory
-              ? 62
-              : 76
-            : 82,
+    // Low draws no grass tufts or ground flowers: its sparse two-card tufts read
+    // as litter on ground that is already tinted green. Checked first so the
+    // memory profiles cannot bring them back on a phone running Low.
+    grassRadius:
+      tier === 'low'
+        ? 0
+        : tightMemoryProfile
+          ? 34
+          : iosMemoryProfile
+            ? 52
+            : tier === 'medium'
+              ? constrainedMemory
+                ? 62
+                : 76
+              : 82,
     grassStep: tightMemoryProfile
       ? 3.8
       : iosMemoryProfile
@@ -1465,7 +1471,7 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
     const terrainLevel = levelOf(hints.terrainDetail ?? 1);
     if (terrainLevel === 0) settings = { ...settings, terrainSplat: false, terrainRelief: 0 };
     else settings = { ...settings, terrainRelief: terrainLevel };
-    // Foliage Density: Low keeps the historical sparse card tufts (and no
+    // Foliage Density: Low draws no grass or ground flowers (and no
     // overhaul layers); Medium buys a reduced blade carpet; High the full
     // carpet plus cliff scree and canopy clump detail;
     // Insane extends the carpet ring past the tier ladder's 34u.
@@ -1473,7 +1479,7 @@ function settingsFor(tier: GfxTier, hints?: Partial<GfxRuntimeHints>): GfxSettin
     if (foliageLevel === 0)
       settings = {
         ...settings,
-        grassRadius: 34,
+        grassRadius: 0,
         grassStep: 3.8,
         farGrassDensityFloor: 0.5,
         bladeCarpetRadius: 0,

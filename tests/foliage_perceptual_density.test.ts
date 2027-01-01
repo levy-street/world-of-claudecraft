@@ -26,7 +26,9 @@ vi.mock('../src/render/gfx', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../src/render/gfx')>();
   return {
     ...actual,
-    GFX: actual.gfxInternalsForTest.settingsFor('low'),
+    // A synthetic lean ring: Low itself draws no ground cover (radius 0), so the
+    // radius this suite's numbers were derived at is set explicitly.
+    GFX: { ...actual.gfxInternalsForTest.settingsFor('low'), grassRadius: 72 },
   };
 });
 
@@ -96,7 +98,7 @@ describe('streamed grass perceptual density', () => {
     };
     const submittedAt720p = meshes.reduce((sum, mesh) => sum + mesh.count, 0);
     const submittedByFamilyAt720p = submittedByFamily();
-    // Derivation of the band, at plain low (grassRadius 72, quality 1 at rest, so
+    // Derivation of the band, at the lean ring (grassRadius 72, quality 1 at rest, so
     // activeRadius 72 and the protected radius 0.85 x 72 = 61.2):
     //   - chunks inside 61.2 keep every instance (the protected clause returns 1),
     //     which is most of the field and holds the ratio high;

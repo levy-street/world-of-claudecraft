@@ -31,7 +31,9 @@ vi.mock('../src/render/gfx', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../src/render/gfx')>();
   return {
     ...actual,
-    GFX: actual.gfxInternalsForTest.settingsFor('low'),
+    // A synthetic lean ring: Low itself draws no ground cover (radius 0), so the
+    // radius this suite's numbers were derived at is set explicitly.
+    GFX: { ...actual.gfxInternalsForTest.settingsFor('low'), grassRadius: 72 },
   };
 });
 
