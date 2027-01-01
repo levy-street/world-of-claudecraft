@@ -835,6 +835,8 @@ export const COMMAND_NAMES = [
   'guild_bank_withdraw_gold',
   'guild_bank_deposit',
   'guild_bank_withdraw',
+  // RETIRED (dispatch-only tombstone): the guild level sizes the bank now.
+  'guild_bank_buy_slots',
   // The guild bank ACTIVITY LOG request (the guild-visible history of the
   // append-only bank_ledger rows; readable by every member since the v0.35
   // member read-only view). A pure READ token: it mutates nothing, and
@@ -1012,15 +1014,19 @@ export const COMMAND_NAMES = [
   // Guild bank bag sockets (IWorldGuildBank.guildBankSocketBag /
   // guildBankUnsocketBag; src/sim/guild_bank_sockets.ts): the bank_*_socket
   // wire shapes under the guild_bank_* prefix (never a reuse of the personal
-  // tokens). Sockets open free with the guild level, so there is no unlock
-  // token. Dispatch is shape-only in server/guild_bank_wire.ts.
+  // tokens). Sockets open free with the guild level, so the unlock token is a
+  // retired dispatch-only tombstone. Dispatch is shape-only in
+  // server/guild_bank_wire.ts.
   // Appended at the END because wire tokens are never reordered.
+  'guild_bank_unlock_socket',
   'guild_bank_socket_bag',
   'guild_bank_unsocket_bag',
   // Guild material vault (IWorldGuildBank.guildVaultWithdraw;
   // src/sim/guild_vault.ts). Depositing reuses guild_bank_deposit; the vault
-  // grows with the guild level, so there is no buy token.
+  // grows with the guild level, so the buy token is a retired dispatch-only
+  // tombstone.
   'guild_vault_withdraw',
+  'guild_vault_buy_rung',
   // Deposit all materials (IWorldGuildBank.guildBankDepositMaterials).
   'guild_bank_deposit_materials',
 ] as const;
@@ -1059,6 +1065,14 @@ export const DISPATCH_ONLY_COMMANDS = [
   // ladder replaced enchants with gem ratings; the server dispatches it as a
   // no-op tombstone (server/game.ts).
   'rift_enchant_item',
+  // The retired guild bank purchases (slot ladder, socket unlock, vault rung):
+  // the guild level now sizes the bank, opens its sockets and grows its vault,
+  // so no client sends these, but an older client still may; the server
+  // dispatches them as silent no-op tombstones (server/game.ts), never as an
+  // unknown command the bot detector would count.
+  'guild_bank_buy_slots',
+  'guild_bank_unlock_socket',
+  'guild_vault_buy_rung',
 ] as const satisfies readonly CommandName[];
 
 export type DispatchOnlyCommand = (typeof DISPATCH_ONLY_COMMANDS)[number];

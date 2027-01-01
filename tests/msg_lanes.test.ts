@@ -621,6 +621,25 @@ describe('dispatchMessage lane wiring at the R5 placements', () => {
     expect(session.msgRate.dropsThisSecond).toBe(dropsBefore + 3);
   });
 
+  it('treats the retired guild bank purchase tokens as silent no-ops, not anomalies', () => {
+    // An older client can still send the buy tokens the guild level retired;
+    // they must dispatch as tombstones, never as unknown commands.
+    const server = new GameServer();
+    const session = join(server);
+    const sink = sinkDetector(server);
+    for (const cmd of [
+      'guild_bank_buy_slots',
+      'guild_bank_unlock_socket',
+      'guild_vault_buy_rung',
+    ]) {
+      server.handleMessage(session, JSON.stringify({ t: 'cmd', cmd }));
+    }
+    expect(sink.anomalies).toEqual([]);
+    // Positive control: a truly unknown token still reaches the channel.
+    server.handleMessage(session, JSON.stringify({ t: 'cmd', cmd: 'no_such_command' }));
+    expect(sink.anomalies).toEqual(['unknown_command']);
+  });
+
   it('adds gate drops and lane drops into one abusive second across causes', () => {
     const server = new GameServer();
     const session = join(server);

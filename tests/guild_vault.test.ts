@@ -27,7 +27,7 @@ import {
 import type { MaterialSourceCount } from '../src/sim/material_sources';
 import { Sim } from '../src/sim/sim';
 import type { Entity, InvSlot, WorldContent } from '../src/sim/types';
-import { COMMAND_NAMES } from '../src/world_api';
+import { DISPATCH_ONLY_COMMANDS } from '../src/world_api';
 
 const BANKER = 'bursar_fernando';
 const WORLD: WorldContent = {
@@ -138,9 +138,10 @@ describe('vault size by guild level', () => {
     expect(at(12)).toMatchObject({ capacityPerMaterial: 1000, nextLevelCapacity: null });
   });
 
-  it('is never bought: no vault purchase command exists anywhere', () => {
+  it('is never bought: the purchase token is only a dispatch-only tombstone', () => {
     expect(Object.keys(guildVaultModule)).not.toContain('guildVaultBuyRung');
-    expect(COMMAND_NAMES as readonly string[]).not.toContain('guild_vault_buy_rung');
+    // The wire token stays (append-only), but no client sends it any more.
+    expect(DISPATCH_ONLY_COMMANDS as readonly string[]).toContain('guild_vault_buy_rung');
     expect('guildVaultBuyRung' in new Sim({ seed: 1, playerClass: 'warrior' })).toBe(false);
   });
 
@@ -261,6 +262,26 @@ describe('guildVaultWithdraw', () => {
     guildVaultWithdraw(sim.ctx, 0, undefined, sim.playerId);
     expect(book(sim).vault).toEqual([]);
     expect(total(meta(sim).inventory)).toBe(50);
+  });
+
+  it('keeps and releases stock above the level size, and withdraws at level 1', () => {
+    // A book holding more than its level allows (a dev guild that bought rungs,
+    // or any future retune) loses nothing: the rows load whole, room reads 0 so
+    // a deposit goes to the ordinary slots, and withdrawing still works.
+    const over = bankSim({ vault: [ore(250)] });
+    expect(total(book(over).vault)).toBe(250);
+    meta(over).inventory = [ore(5)];
+    over.guildBankDepositFor(over.playerId, 0);
+    expect(total(book(over).vault)).toBe(250);
+    expect(total(book(over).inventory)).toBe(5);
+    guildVaultWithdraw(over.ctx, 0, 200, over.playerId);
+    expect(total(book(over).vault)).toBe(50);
+    expect(total(meta(over).inventory)).toBe(200);
+    // A closed (level 1) bank still lets its vault stock out.
+    const closed = bankSim({ level: 1, vault: [ore(5)] });
+    guildVaultWithdraw(closed.ctx, 0, undefined, closed.playerId);
+    expect(book(closed).vault).toEqual([]);
+    expect(total(meta(closed).inventory)).toBe(5);
   });
 
   it('refuses full bags and malformed requests without moving anything', () => {

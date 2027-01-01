@@ -198,14 +198,14 @@ const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 // the v0.45.0 integration's 262/276: 263/277/14.
 // Main commands plus Gourdlight Eve trick-or-treat.
 // The guild bank bag sockets add three commands, each a send plus a dispatch.
-// The guild level then sizes the guild bank and opens its sockets, so
-// guild_bank_buy_slots and guild_bank_unlock_socket are retired (sent and
-// dispatched): 277/291.
-// The material vault grows with the guild level too, so guild_vault_buy_rung is
-// retired (sent and dispatched): 276/290.
+// The guild level then sizes the guild bank, opens its sockets and grows its
+// material vault, so guild_bank_buy_slots, guild_bank_unlock_socket and
+// guild_vault_buy_rung are retired as SENDS: 276 sent. All three stay
+// DISPATCHED as no-op tombstones (the wire is append-only and an older client
+// may still send them): 293 dispatched, 17 dispatch-only.
 const EXPECTED_SEND_COUNT = 276;
-const EXPECTED_DISPATCH_COUNT = 290;
-const EXPECTED_DISPATCH_ONLY_COUNT = 14;
+const EXPECTED_DISPATCH_COUNT = 293;
+const EXPECTED_DISPATCH_ONLY_COUNT = 17;
 
 // The chat sub-channel routing switch (server/game.ts `switch
 // (session.rememberedChat.channel)`) is NOT a msg.cmd dispatch; its labels must
@@ -342,7 +342,7 @@ describe('command schema parity (W0b)', () => {
   it('appends courier dispatch as a complete client/server command pair', () => {
     // The integration adds the dungeon guide answer, then the buddy rename command; the
     // Keep main wire tokens in place and append Gourdlight Eve.
-    expect(COMMAND_NAMES.slice(-11)).toEqual([
+    expect(COMMAND_NAMES.slice(-13)).toEqual([
       'courier_dispatch',
       'dungeon_guide_answer',
       'buddy_rename',
@@ -350,9 +350,11 @@ describe('command schema parity (W0b)', () => {
       'sit_seat',
       'guild_buy_cosmetic',
       'trick_or_treat',
+      'guild_bank_unlock_socket',
       'guild_bank_socket_bag',
       'guild_bank_unsocket_bag',
       'guild_vault_withdraw',
+      'guild_vault_buy_rung',
       'guild_bank_deposit_materials',
     ]);
     expect(sendSet.has('guild_buy_cosmetic')).toBe(true);

@@ -6501,6 +6501,10 @@ export class GameServer {
       case 'deliver_commission_order':
         if (typeof msg.order === 'number') sim.deliverCommissionOrder(msg.order, pid);
         break;
+      // Retired guild bank purchase tokens: the same silent no-op tombstone.
+      case 'guild_bank_buy_slots':
+      case 'guild_bank_unlock_socket':
+      case 'guild_vault_buy_rung':
       case 'rift_enchant_item':
         // Retired tombstone: the forge enchant went away with the Riftbound
         // band item-level ladder (rift/band_ladder.ts), but wire tokens are
