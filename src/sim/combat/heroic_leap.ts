@@ -162,30 +162,36 @@ function wasExternallyRelocated(entity: Entity): boolean {
   );
 }
 
+/** `clearsProps` false ends the sweep at the first thing a walker could not pass. The
+ *  crest check knows neither a delve run's own rooms nor its doors, so a haul inside a
+ *  delve passes false. */
 export function sweptLanding(
   ctx: SimContext,
   entity: Entity,
   aim: Vec3,
   feetY: number = entity.pos.y,
+  clearsProps = true,
 ): Vec3 {
+  const grounded = (x: number, z: number) => ctx.resolveMovePoint(x, z, PLAYER_BODY_RADIUS, entity);
+  const atCrest = (x: number, z: number) =>
+    resolvePosition(
+      ctx.cfg.seed,
+      x,
+      z,
+      PLAYER_BODY_RADIUS,
+      false,
+      undefined,
+      { y: feetY + FLIGHT_APEX, lift: 0 },
+      ctx.riftCollisionToken,
+    );
   return sweepLeapLanding(
     ctx.cfg.seed,
     entity.pos.x,
     entity.pos.z,
     feetY,
     aim,
-    (x, z) => ctx.resolveMovePoint(x, z, PLAYER_BODY_RADIUS, entity),
-    (x, z) =>
-      resolvePosition(
-        ctx.cfg.seed,
-        x,
-        z,
-        PLAYER_BODY_RADIUS,
-        false,
-        undefined,
-        { y: feetY + FLIGHT_APEX, lift: 0 },
-        ctx.riftCollisionToken,
-      ),
+    grounded,
+    clearsProps ? atCrest : grounded,
   );
 }
 
@@ -244,6 +250,7 @@ export function advanceHeroicLeap(ctx: SimContext, entity: Entity): boolean {
 
   flight.elapsed += DT;
   entity.pos = pointOnFlight(entity, flight.elapsed);
+  if (flight.landingHeal) entity.hauledTick = ctx.tickCount;
   entity.onGround = false;
   entity.vy = 0;
 

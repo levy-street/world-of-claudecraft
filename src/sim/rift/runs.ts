@@ -1193,7 +1193,10 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
     // reach solid ground at the sheet's edge. `runDespawnDecay` snapshotted prevPos
     // = this tick's pre-move pos, so `pos - prevPos` is the drive this tick, and the
     // glide advances from prevPos each tick (discarding further steering input).
-    if (floor.iceZone) {
+    // A body another player is hauling through the air (the Muster Grapnel) is not
+    // driving on the ice: it neither starts a slide nor keeps one it was in.
+    const hauled = p.hauledTick === ctx.tickCount;
+    if (floor.iceZone && !hauled) {
       const onIce = inIceZone(floor.iceZone, p.pos.x - origin.x, p.pos.z - origin.z);
       const sliding = (p.riftSlideDirX ?? 0) !== 0 || (p.riftSlideDirZ ?? 0) !== 0;
       if (sliding) {
@@ -1238,7 +1241,7 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
       }
     } else if ((p.riftSlideDirX ?? 0) !== 0 || (p.riftSlideDirZ ?? 0) !== 0 || p.riftSliding) {
       p.riftSliding = false;
-      p.riftSlideDirX = 0; // no ice on this floor: never leave a stale slide latched
+      p.riftSlideDirX = 0; // hauled, or no ice on this floor: never leave a stale slide latched
       p.riftSlideDirZ = 0;
     }
     // Puzzle-progress triggers (ice-slide goal, strength boulders, sequence

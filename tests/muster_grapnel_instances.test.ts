@@ -16,9 +16,9 @@ import type { Entity } from '../src/sim/types';
 
 const COOLDOWN = trinketCooldownKey('muster_grapnel');
 
-function party() {
+function party(seed = 4242) {
   const sim = new Sim({
-    seed: 4242,
+    seed,
     playerClass: 'priest',
     autoEquip: true,
     noPlayer: true,
@@ -151,7 +151,83 @@ describe('Muster Grapnel in a rift', () => {
   });
 });
 
+describe('Muster Grapnel on rift ice', () => {
+  /** Both party members on an ice-slide floor, its mobs dead. */
+  function iceRoom() {
+    const { sim, h, a } = party();
+    let seed = 1;
+    while (!generateRiftFloor(seed, 20, 0).iceZone) seed++;
+    sim.enterRift(seed, 20, h.id);
+    const inst = riftInstanceAtPos(sim.ctx, h.pos);
+    if (!inst) throw new Error('missing room');
+    for (const id of inst.mobIds) {
+      const mob = sim.entities.get(id);
+      if (mob && !mob.dead) sim.ctx.handleDeath(mob, h);
+    }
+    inst.memberIds.add(a.id);
+    const ice = generateRiftFloor(inst.seed, inst.baseLevel, inst.floorIndex).iceZone;
+    if (!ice) throw new Error('no ice');
+    const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
+    return { sim, h, a, ice: { ...ice, x: origin.x + ice.x, z: origin.z + ice.z } };
+  }
+
+  it('lands an ally beside a thrower on or off the ice, healed and not sliding', () => {
+    for (const onIce of [true, false]) {
+      const { sim, h, a, ice } = iceRoom();
+      const south = ice.z - ice.hd;
+      place(sim, h, ice.x, onIce ? south + 2 : south - 3);
+      place(sim, a, ice.x, south + 9);
+      sim.tick();
+      a.hp = 1;
+      expectHauled(sim, h, a);
+      expect(a.hp).toBeGreaterThan(100);
+      expect(a.riftSliding ?? false).toBe(false);
+    }
+  });
+
+  it('pulls an ally out of a slide already under way', () => {
+    const { sim, h, a, ice } = iceRoom();
+    place(sim, h, ice.x, ice.z - ice.hd - 3);
+    place(sim, a, ice.x, ice.z - ice.hd + 7);
+    a.riftSlideDirX = 0;
+    a.riftSlideDirZ = 1;
+    a.riftSliding = true;
+    sim.tick();
+    expect(a.riftSliding).toBe(true);
+    expectHauled(sim, h, a);
+    expect(a.riftSliding).toBe(false);
+  });
+});
+
 describe('Muster Grapnel in the other instances', () => {
+  it('still hauls an ally inside one dungeon slot', () => {
+    const { sim, h, a } = party();
+    sim.enterDungeon('hollow_crypt', h.id);
+    sim.enterDungeon('hollow_crypt', a.id);
+    place(sim, a, h.pos.x, h.pos.z + 8);
+    expectHauled(sim, h, a);
+  });
+
+  it('stops at a locked delve door instead of passing through it', () => {
+    let tested = false;
+    for (let seed = 1; seed < 40 && !tested; seed++) {
+      const { sim, h, a } = party(seed);
+      sim.enterDelve('collapsed_reliquary', 'normal', h.id);
+      const run = sim.ctx.delveRunForPlayer(h.id);
+      const door = run?.objectIds
+        .map((id) => ({ e: sim.entities.get(id), state: run.objectState[id] }))
+        .find((o) => o.state?.kind === 'locked_door' && !o.state.open)?.e;
+      if (!door) continue;
+      tested = true;
+      place(sim, h, door.pos.x, door.pos.z + 6);
+      place(sim, a, door.pos.x, door.pos.z - 6);
+      expect(throwAt(sim, h, a)).toEqual([]);
+      fly(sim, a);
+      expect(a.pos.z).toBeLessThan(door.pos.z);
+    }
+    expect(tested).toBe(true);
+  });
+
   it('hauls a duo partner inside one delve run', () => {
     const { sim, h, a } = party();
     sim.enterDelve('collapsed_reliquary', 'normal', h.id);

@@ -25,6 +25,7 @@ import {
   type TrinketUse,
   trinketCooldownKey,
 } from '../content/trinkets';
+import { isDelvePos } from '../data';
 import { shareInstanceSpace } from '../instances/shared_instance';
 import { forceDismount } from '../mounts';
 import { riftPlayerLift } from '../rift/runs';
@@ -378,7 +379,7 @@ function throwGrapnel(
   // Armed in the lift-free frame the movement step flies it in, or a haul off a rift's
   // raised deck drops on its first tick (heroic_leap.ts armHeroicLeap has the full story).
   const feetY = target.pos.y - riftPlayerLift(ctx, target);
-  const landing = sweptLanding(ctx, target, aim, feetY);
+  const landing = sweptLanding(ctx, target, aim, feetY, !isDelvePos(target.pos.x));
   target.chargeTargetId = null;
   target.chargePath = [];
   target.leap = {
