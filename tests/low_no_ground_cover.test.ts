@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GFX_BUCKET_BANDS, GFX_BUDGETS, gfxInternalsForTest } from '../src/render/gfx';
-import { RenderBudgetGovernor } from '../src/render/render_budget';
+import { gfxInternalsForTest } from '../src/render/gfx';
 
 const { settingsFor } = gfxInternalsForTest;
 const source = (path: string): string =>
@@ -26,61 +25,8 @@ describe('Low draws no grass or ground flowers', () => {
     }
   });
 
-  it('skips the ring build and tells the governor', () => {
+  it('skips the ring build', () => {
     expect(source('foliage.ts')).toContain('localGrassDisabled() || GFX.grassRadius <= 0');
-    expect(source('renderer.ts')).toContain('grassRadius: GFX.grassRadius,');
-  });
-
-  it.each(['low', 'high'] as const)('pins the %s grass rung at its floor', (tier) => {
-    const levels = (grassRadius?: number) =>
-      new RenderBudgetGovernor({
-        tier,
-        budget: GFX_BUDGETS[tier],
-        enabled: true,
-        grassRadius,
-      }).reset(1, 0.5, 1).levels;
-    const { min, baseline } = GFX_BUCKET_BANDS[tier].grass;
-    expect(levels(0).grass).toBe(min);
-    expect(levels(72).grass).toBe(baseline);
-    expect(levels().grass).toBe(baseline);
-    // Only the grass rung moves.
-    expect({ ...levels(0), grass: 0 }).toEqual({ ...levels(72), grass: 0 });
-  });
-
-  it('never moves the grass rung, and still sheds lighting, under pressure', () => {
-    const governor = new RenderBudgetGovernor({
-      tier: 'low',
-      budget: GFX_BUDGETS.low,
-      enabled: true,
-      grassRadius: 0,
-    });
-    const start = governor.reset(1, 0.7, 1).levels;
-    const floor = start.grass;
-    const startLighting = start.lighting;
-    const run = (frameMs: number, seconds: number): { lighting: number } => {
-      let lighting = 1;
-      for (let t = 0; t < seconds; t += frameMs / 1000) {
-        const { levels } = governor.update({
-          dt: frameMs / 1000,
-          frameMs,
-          totalMs: frameMs,
-          submitMs: 2,
-          calls: 240,
-          triangles: 600_000,
-          grassVisibleTufts: 0,
-          grassVisibleChunks: 0,
-          activeViews: 12,
-          createdViews: 0,
-          minRenderScale: 0.7,
-          maxRenderScale: 1,
-        });
-        expect(levels.grass).toBe(floor);
-        lighting = levels.lighting;
-      }
-      return { lighting };
-    };
-    expect(run(70, 20).lighting).toBeLessThan(startLighting);
-    run(8, 60);
   });
 
   describe('the Thornhollow battleground tufts', () => {

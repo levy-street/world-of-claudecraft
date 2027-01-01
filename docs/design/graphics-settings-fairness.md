@@ -563,8 +563,10 @@ at Low, and 0 builds no grass ring: no tufts and no ground flowers. At those den
 tufts read as litter on ground that is already tinted green. It is fairness-neutral for the reason
 given for `GFX.grassCardsPerTuft` below: the layer is non-occluding and carries no collider, so
 removing it can only reveal slightly more ground. The Thornhollow battleground's own tufts follow
-the same knob: they top out near half a yard, so they never concealed a player. The governor pins
-its grass rung at the floor in these sessions, so it never spends a step on it.
+the same knob: they top out near half a yard, so they never concealed a player. The render
+budget governor is deliberately unchanged: its grass rung still steps with nothing to shed, because
+pinning it at the floor leaves the lighting and VFX rungs unlocked through recovery and lets them
+cycle on a session hovering near budget.
 
 What stays on Low: bushes, ferns, trees and rocks; the pink flower ring that marks the Thornpeak
 cave mouth (`hollow_gates.ts`) and the Nightbloom's glowing lumen blossoms (`night_features.ts`),

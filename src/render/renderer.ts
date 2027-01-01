@@ -2237,7 +2237,6 @@ export class Renderer {
       tier: GFX.tier,
       budget: GFX.budget,
       enabled: GFX.autoGovernor,
-      grassRadius: GFX.grassRadius,
       terrainDetail: GFX,
       pinnedDetailLevel: terrainDetailLevelPin(),
       pinnedPostLevel: postShedLevelPin(),
