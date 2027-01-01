@@ -171,7 +171,18 @@ export async function refundGuildBankLadder(
   deps: GuildBankRefundDeps,
   guildId: number,
 ): Promise<GuildBankRefundOutcome> {
-  const client = await deps.connect();
+  // The checkout is caught too: a pool timeout for one guild must fail that
+  // guild (retried next boot), never reject the pass and stop the boot before
+  // the banks load.
+  let client: Awaited<ReturnType<GuildBankRefundDeps['connect']>>;
+  try {
+    client = await deps.connect();
+  } catch (error) {
+    deps.log.error(
+      `guild ${guildId} bank refund failed and will retry next boot: ${String(error)}`,
+    );
+    return 'failed';
+  }
   try {
     await client.query('BEGIN');
     // Short deadlines: this runs before listen, one guild after another, so a

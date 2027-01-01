@@ -241,6 +241,26 @@ describe('refundRetiredGuildBankLadders (the boot pass)', () => {
     expect(r.deps.query).toHaveBeenCalledWith(GUILD_BANK_REFUND_CANDIDATES_SQL, ['Claudemoon']);
   });
 
+  it('a pool checkout that fails for one guild is logged as failed and the next still runs', async () => {
+    const r = rig({
+      data: { treasury: 0, purchasedSlots: 24 },
+      leader: { character_id: 7, account_id: 3 },
+      candidates: [1, 2],
+    });
+    const real = r.deps.connect;
+    vi.mocked(real).mockRejectedValueOnce(new Error('timeout exceeded when trying to connect'));
+    await expect(refundRetiredGuildBankLadders(r.deps)).resolves.toEqual({
+      refunded: 1,
+      nothing_owed: 0,
+      no_leader: 0,
+      failed: 1,
+    });
+    expect(real).toHaveBeenCalledTimes(2);
+    expect(r.log.error).toHaveBeenCalledWith(expect.stringContaining('guild 1 bank refund failed'));
+    // Only the guild that got a client releases one.
+    expect(r.release).toHaveBeenCalledOnce();
+  });
+
   it('a failed listing is logged and boot carries on', async () => {
     const r = rig({});
     r.deps.query = vi.fn(async () => {
