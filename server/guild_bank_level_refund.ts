@@ -105,15 +105,20 @@ export function planGuildBankRefund(data: unknown): GuildBankRefundPlan | null {
  *  paid sockets. A cheap pre-filter only (the transaction below re-reads
  *  under a lock). The casts sit inside CASE because Postgres does not promise
  *  to evaluate an AND left to right: a bare `::numeric` on a malformed string
- *  value could throw and fail the whole listing on every boot. */
+ *  value could throw and fail the whole listing on every boot. It filters on
+ *  the book's own realm column (set on every write) so the planner can check
+ *  the cheap realm test before the JSONB expressions, never another realm's. */
 export const GUILD_BANK_REFUND_CANDIDATES_SQL = `SELECT gb.guild_id
-  FROM guild_banks gb JOIN guilds g ON g.id = gb.guild_id
- WHERE g.realm = $1
+  FROM guild_banks gb
+ WHERE gb.realm = $1
    AND (CASE WHEN jsonb_typeof(gb.data->'purchasedSlots') = 'number'
              THEN (gb.data->>'purchasedSlots')::numeric > 0 ELSE false END
      OR CASE WHEN jsonb_typeof(gb.data->'unlockedSockets') = 'number'
              THEN (gb.data->>'unlockedSockets')::numeric > 0 ELSE false END)
  ORDER BY gb.guild_id`;
+
+export const GUILD_BANK_REFUND_DEADLINES_SQL =
+  "SET LOCAL statement_timeout = '5s'; SET LOCAL lock_timeout = '2s'; SET LOCAL idle_in_transaction_session_timeout = '5s'";
 
 export const GUILD_BANK_REFUND_LOCK_SQL = `SELECT gb.data
   FROM guild_banks gb JOIN guilds g ON g.id = gb.guild_id
@@ -169,6 +174,10 @@ export async function refundGuildBankLadder(
   const client = await deps.connect();
   try {
     await client.query('BEGIN');
+    // Short deadlines: this runs before listen, one guild after another, so a
+    // row held by a still-running old process must fail this guild fast (it
+    // retries next boot) rather than stall the boot for the pool default.
+    await client.query(GUILD_BANK_REFUND_DEADLINES_SQL);
     const locked = await client.query(GUILD_BANK_REFUND_LOCK_SQL, [guildId, deps.realm]);
     const plan = planGuildBankRefund(locked.rows[0]?.data);
     if (!plan) {

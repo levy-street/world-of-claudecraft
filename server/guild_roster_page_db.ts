@@ -110,8 +110,11 @@ export type GuildRosterPageResult =
  *  player accounts (the account rule, src/sim/guild_level.ts): a
  *  double-click, a second client, a demotion, or a member leaving while the
  *  purchase is in flight misses the write instead of charging twice or
- *  expanding past a rule the service checked a moment earlier. The count is
- *  bounded by the roster cap and walks guild_members_guild. RETURNING carries
+ *  expanding past a rule the service checked a moment earlier. (The count
+ *  reads the statement snapshot and locks no member rows, so a leave that
+ *  commits within the same milliseconds can still slip past; the window is
+ *  accepted.) The count is bounded by the roster cap and walks
+ *  guild_members_guild. RETURNING carries
  *  the new count for the receipt and the caller's broadcast. */
 export const GUILD_ROSTER_PAGE_CAS_SQL = `UPDATE guilds SET roster_pages = GREATEST(roster_pages, 0) + 1
   WHERE id = $1 AND GREATEST(roster_pages, 0) = $2 AND roster_pages < $3

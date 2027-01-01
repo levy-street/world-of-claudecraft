@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   GUILD_BANK_LIVE_RUNG_PRICES,
   GUILD_BANK_REFUND_CANDIDATES_SQL,
+  GUILD_BANK_REFUND_DEADLINES_SQL,
   GUILD_BANK_REFUND_LEADER_SQL,
   GUILD_BANK_REFUND_LEDGER_SQL,
   GUILD_BANK_REFUND_LOCK_SQL,
@@ -179,22 +180,28 @@ describe('refundGuildBankLadder', () => {
     await expect(refundGuildBankLadder(r.deps, 913)).resolves.toBe('refunded');
     expect(sqls(r.calls)).toEqual([
       'BEGIN',
+      GUILD_BANK_REFUND_DEADLINES_SQL,
       GUILD_BANK_REFUND_LOCK_SQL,
       GUILD_BANK_REFUND_LEADER_SQL,
       GUILD_BANK_REFUND_UPDATE_SQL,
       GUILD_BANK_REFUND_LEDGER_SQL,
       'COMMIT',
     ]);
-    expect(r.calls[1].values).toEqual([913, 'Claudemoon']);
-    expect(r.calls[3].values).toEqual([913, 1000 + 90_000 + 25_000]);
-    expect(r.calls[4].values).toEqual(['Claudemoon', 7, 3, 115_000, 913]);
+    expect(r.calls[2].values).toEqual([913, 'Claudemoon']);
+    expect(r.calls[4].values).toEqual([913, 1000 + 90_000 + 25_000]);
+    expect(r.calls[5].values).toEqual(['Claudemoon', 7, 3, 115_000, 913]);
     expect(r.release).toHaveBeenCalledOnce();
   });
 
   it('rolls back and changes nothing when the locked book owes nothing', async () => {
     const r = rig({ data: { treasury: 5, purchasedSlots: 0 } });
     await expect(refundGuildBankLadder(r.deps, 913)).resolves.toBe('nothing_owed');
-    expect(sqls(r.calls)).toEqual(['BEGIN', GUILD_BANK_REFUND_LOCK_SQL, 'ROLLBACK']);
+    expect(sqls(r.calls)).toEqual([
+      'BEGIN',
+      GUILD_BANK_REFUND_DEADLINES_SQL,
+      GUILD_BANK_REFUND_LOCK_SQL,
+      'ROLLBACK',
+    ]);
   });
 
   it('skips (and retries next boot) a guild with no Guild Master', async () => {
@@ -245,7 +252,10 @@ describe('refundRetiredGuildBankLadders (the boot pass)', () => {
   });
 
   it('the SQL only touches the three keys and names this realm', () => {
-    expect(GUILD_BANK_REFUND_CANDIDATES_SQL).toContain('g.realm = $1');
+    expect(GUILD_BANK_REFUND_CANDIDATES_SQL).toContain('gb.realm = $1');
+    expect(GUILD_BANK_REFUND_CANDIDATES_SQL).not.toContain('JOIN guilds');
+    expect(GUILD_BANK_REFUND_DEADLINES_SQL).toContain("SET LOCAL lock_timeout = '2s'");
+    expect(GUILD_BANK_REFUND_DEADLINES_SQL).toContain("SET LOCAL statement_timeout = '5s'");
     expect(GUILD_BANK_REFUND_CANDIDATES_SQL).toContain("gb.data->>'purchasedSlots'");
     expect(GUILD_BANK_REFUND_CANDIDATES_SQL).toContain("gb.data->>'unlockedSockets'");
     expect(GUILD_BANK_REFUND_LOCK_SQL).toContain('FOR UPDATE OF gb');
