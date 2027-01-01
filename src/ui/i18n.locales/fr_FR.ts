@@ -25,8 +25,6 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     "Lacérez un renfort relevé à moins de {clawRange} yards (votre cible, sinon le plus proche) pour {clawPct}% de sa vie maximale. Si Ossenth est ciblé, ou si aucun renfort n'est à portée, c'est lui que vous lacérez pour {clawBossPct}% de sa vie maximale. Temps de recharge : {cooldown} s. Les autres attaques d'un squelette n'infligent aucun dégât.",
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     "Dressez un mur d'os autour de l'allié ciblé à moins de {wallRange} yards, ou du plus blessé : il absorbe des dégâts égaux à {wallPct}% de la vie maximale de cet allié pendant {wallSec} s. Temps de recharge : {cooldown} s.",
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    "Brisez vos propres os et retrouvez aussitôt votre forme vivante, où que vous soyez. Si l'Appeleur des tombes est à moins de {burstRange} yards, l'éclatement inflige aussi {burstPct}% de sa vie maximale ; plus loin, il ne fait que rompre la malédiction.",
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     "Déversez toute votre Chaleur de la forge sur le Surveillant en une seule gerbe de feu : à pleine chaleur, elle inflige environ {heatSec} s de vos propres dégâts, moins à chaleur plus basse. Nécessite au moins {heatMin} de chaleur. La chaleur monte pendant que vous combattez et ajoute jusqu'à {heatPct}% à vos dégâts ; à {heatMax}, elle vous brûle pour {burnPct}% de votre vie maximale chaque seconde.",
   'hudChrome.boneForm.title': 'Forme squelettique',
@@ -97,8 +95,6 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
     'La faille nourrit son maître : tous ses dégâts sont augmentés de {pct}%, sa pleine puissance.',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     "Un Cœur gelé vous glace chaque seconde. Passez-le à un allié à moins de {range} yards avec le bouton d'action supplémentaire (impossible durant les {lock} premières secondes après l'avoir reçu). Gardez-le plus de {hold} s et il se brise sur tout le monde.",
-  'hudChrome.auraEffect.riftKit.skeleton':
-    "Vous n'êtes plus qu'os pendant {seconds} s : vos sorts et attaques disparaissent et seule la barre d'os fonctionne. Griffez les renforts relevés, dressez un mur autour d'un allié, ou utilisez Éclatement pour y mettre fin aussitôt, où que vous soyez (il touche aussi l'Appeleur des tombes s'il est à portée).",
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     "Votre moitié de la salle n'est plus qu'os pendant {seconds} s : vous seul pouvez blesser les Ombres sépulcrales, et vous ne pouvez pas blesser l'Appeleur des tombes. Griffez les ombres avant que les moitiés ne s'inversent, sinon chacune de celles qui restent le soigne.",
   'hudChrome.auraEffect.riftKit.boneWall': "Un mur d'os absorbe les dégâts que vous subissez.",
@@ -341,8 +337,6 @@ export const fr_FR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.softEnrage': 'La faille nourrit son maître. La Fureur de la faille grandit !',
   'sim.rift.kit.log.heartCarried':
     "Un Cœur gelé bat dans votre poitrine. Passez-le avant qu'il ne se brise !",
-  'sim.rift.kit.log.skeletonCursed':
-    "Votre chair se détache. Utilisez votre barre d'os : Griffe sur les renforts, Mur d'os sur un allié, ou Éclatement sur lui.",
   'sim.rift.kit.log.shadesMend':
     "Les Ombres sépulcrales s'enfoncent dans Ossenth et réparent ses os.",
   'sim.rift.kit.log.corruptionRupture':

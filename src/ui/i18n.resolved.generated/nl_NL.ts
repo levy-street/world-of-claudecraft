@@ -1002,7 +1002,7 @@ export const nl_NL: EnTranslations = {
         "rift_heart_pass": "Gooi het Bevroren Hart naar je bondgenoot als doelwit binnen {passRange} yd, of naar de dichtstbijzijnde bondgenoot als je doelwit er geen is. Zonder bondgenoot binnen bereik verbrijzelt het de dichtstbijzijnde Bevroren Echo (beide breken), en zonder echo slinger je het naar Kaelvyr: hij is {hurlStun} sec verdoofd, verliest {hurlPct}% van zijn maximale gezondheid, en het hart keert {lodgeSec} sec later naar je terug. Het kan niet worden gegooid in de eerste {passLock} sec nadat het bij je aankomt. Elke doorgave maakt het blijvend kouder, en een hart dat te lang wordt vastgehouden spat op iedereen uiteen.",
         "rift_bone_claw": "Haal uit naar een opgewekte add binnen {clawRange} yd (je doelwit, anders de dichtstbijzijnde) voor {clawPct}% van zijn maximale gezondheid. Met Ossenth als doelwit, of geen add binnen bereik, haal je in plaats daarvan naar hem uit voor {clawBossPct}% van zijn maximale gezondheid. {cooldown} sec afkoeltijd. De andere aanvallen van een skelet doen geen schade.",
         "rift_bone_wall": "Trek een muur van bot op rond je bondgenoot als doelwit binnen {wallRange} yd, of de zwaarst gewonde: hij absorbeert {wallSec} sec lang schade gelijk aan {wallPct}% van de maximale gezondheid van die bondgenoot. {cooldown} sec afkoeltijd.",
-        "rift_bone_burst": "Verbrijzel je eigen botten en keer meteen terug naar je levende gedaante, waar je ook bent. Met de Grafroeper binnen {burstRange} yd doet de uitbarsting ook {burstPct}% van zijn maximale gezondheid; verder weg verbreekt ze alleen de vloek.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Stort al je Smidsehitte in één vuurstoot op de Opzichter: bij volle hitte doet die ongeveer {heatSec} sec van je eigen schade, minder bij lagere hitte. Vereist minstens {heatMin} hitte. Hitte stijgt terwijl je vecht en voegt tot {heatPct}% toe aan je schade; bij {heatMax} verbrandt ze je elke seconde voor {burnPct}% van je maximale gezondheid."
       }
     },
@@ -4794,7 +4794,7 @@ export const nl_NL: EnTranslations = {
         "riftFury": "De rift voedt zijn meester: alle schade die hij toebrengt is met {pct}% verhoogd. Elke {every} sec komt er nog {per}% bij.",
         "riftFuryMax": "De rift voedt zijn meester: alle schade die hij toebrengt is met {pct}% verhoogd, zijn volle kracht.",
         "frozenHeart": "Een Bevroren Hart koelt je elke seconde af. Geef het met de Extra Actieknop door aan een bondgenoot binnen {range} yd (niet in de eerste {lock} sec nadat het bij je aankomt). Houd je het langer dan {hold} sec vast, dan spat het op iedereen uiteen.",
-        "skeleton": "Je bent {seconds} sec lang een skelet: je spreuken en aanvallen zijn weg en alleen de bottenbalk werkt. Klauw de herrezen adds, ommuur een bondgenoot, of gebruik Barsten om het meteen te beëindigen, waar je ook bent (het raakt ook de Grafroeper als hij binnen bereik is).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Jouw helft van de zaal is {seconds} sec lang skelet: alleen jij kunt de Grafschimmen schaden, en je kunt de Grafroeper niet schaden. Klauw de schimmen voordat de helften wisselen, anders herstelt elke overgebleven schim hem.",
         "boneWall": "Een muur van bot absorbeert de schade die je oploopt.",
         "silkSnare": "Zijde kleeft aan je: je beweegt {seconds} sec lang {pct}% langzamer. Zhyra bespringt wie haar draden aanraakt, dus stap er voorzichtig overheen.",
@@ -14920,7 +14920,7 @@ export const nl_NL: EnTranslations = {
           "duelWon": "Je wint de uitdaging! Woede van de Kampioen brandt in je.",
           "softEnrage": "De rift voedt zijn meester. Riftwoede groeit!",
           "heartCarried": "Een Bevroren Hart klopt in je borst. Geef het door voordat het uiteenspat!",
-          "skeletonCursed": "Je vlees valt weg. Gebruik je bottenbalk: Klauw de adds, ommuur een bondgenoot, of Barst hem.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "De Grafschimmen zinken in Ossenth weg en herstellen zijn botten.",
           "corruptionRupture": "De afgrond scheurt in je open! Zuiver nu, anders blijft het aan je rijten.",
           "duelSolo": "De Uitdaging van Riftsplijter vereist twee spelers in de zaal. Alleen blijft het duel je bespaard.",

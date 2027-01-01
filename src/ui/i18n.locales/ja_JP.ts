@@ -25988,7 +25988,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.bruteDazed': 'ぐあっ!頭が!',
   'sim.rift.kit.log.heartCarried': '凍てつく心臓があなたの胸で脈打つ。砕ける前に次へ渡せ！',
   'sim.rift.kit.log.skeletonCursed':
-    '肉が剥がれ落ちる。骨のバーを使え：爪で手下を裂き、味方に壁を築き、あるいは奴に炸裂を叩き込め。',
+    '肉が剥がれ落ちる。呪いが終わるまで骨のバーを使え：爪で手下を裂くか、味方に壁を築け。',
   'sim.rift.kit.log.shadesMend': '墓の影がオセンスに沈み込み、その骨を繕う。',
   'sim.rift.kit.name.emberRain': '燃え殻の雹',
   'sim.rift.kit.name.forgeBlast': '炉の爆風',
@@ -26009,13 +26009,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'どこからでも自らの骨を砕き、すぐに生身の姿に戻る。墓を呼ぶ者が{burstRange}ヤード以内にいれば、その最大体力の{burstPct}%も与える。それより遠ければ呪いが解けるだけ。',
+    'どこからでも自らの骨を砕き、すぐに生身の姿に戻る。オセンスは最大体力の{burstHealPct}%を回復する。同じ墓の分断の間は、誰かが炸裂を使うたびに回復量が前回より{burstStepPct}%ずつ増える。',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     '凍てつく心臓が毎秒あなたを凍えさせる。エクストラアクションボタンで{range}ヤード以内の味方に渡せ（届いてから最初の{lock}秒は不可）。{hold}秒より長く持つと全員の上で砕ける。',
   'hudChrome.auraEffect.riftKit.skeleton':
-    '{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下を爪で裂くか、味方に壁を築くか、炸裂でどこからでもすぐに終わらせよ（墓を呼ぶ者が範囲内にいれば彼にも当たる）。',
+    '{seconds}秒間、あなたは骨になる：呪文と攻撃は失われ、骨のバーだけが使える。蘇った手下か墓を呼ぶ者を爪で裂くか、味方に壁を築け。この呪いは途中で終わらせられない。',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     '{seconds}秒間、部屋のあなたの側は骨になる：墓の影を傷つけられるのはあなたたちだけで、墓を呼ぶ者は傷つけられない。両側が入れ替わる前に影を爪で裂け。残った影はすべて彼を癒す。',
   'hudChrome.auraEffect.riftKit.boneWall': '骨の壁があなたの受けるダメージを吸収する。',

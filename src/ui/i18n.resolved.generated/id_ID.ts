@@ -1002,7 +1002,7 @@ export const id_ID: EnTranslations = {
         "rift_heart_pass": "Lemparkan Jantung Beku ke sekutu yang kamu targetkan dalam {passRange} yard, atau ke sekutu terdekat bila targetmu bukan sekutu. Bila tidak ada sekutu dalam jangkauan, ia menghancurkan Gema Beku terdekat (keduanya pecah), dan bila tidak ada gema pula, kamu melemparkannya ke Kaelvyr: ia terpana selama {hurlStun} dtk, menerima {hurlPct}% dari kesehatan maksimalnya, dan jantung itu kembali kepadamu {lodgeSec} dtk kemudian. Tidak bisa dilempar dalam {passLock} dtk pertama setelah sampai padamu. Setiap operan membuatnya semakin dingin untuk selamanya, dan jantung yang dipegang terlalu lama pecah mengenai semua orang.",
         "rift_bone_claw": "Cakar add yang bangkit dalam {clawRange} yard (targetmu, atau yang terdekat) sebesar {clawPct}% dari kesehatan maksimalnya. Bila Ossenth menjadi target, atau tidak ada add dalam jangkauan, cakaran mengenai dirinya sebesar {clawBossPct}% dari kesehatan maksimalnya. Cooldown {cooldown} dtk. Serangan lain sebuah kerangka tidak memberikan kerusakan.",
         "rift_bone_wall": "Bangkitkan dinding tulang di sekitar sekutu yang kamu targetkan dalam {wallRange} yard, atau yang paling terluka: dinding itu menyerap kerusakan sebesar {wallPct}% dari kesehatan maksimal sekutu itu selama {wallSec} dtk. Cooldown {cooldown} dtk.",
-        "rift_bone_burst": "Hancurkan tulangmu sendiri dan segera kembali ke wujud hidupmu, dari mana saja. Bila Pemanggil Kubur berada dalam {burstRange} yard, ledakan itu juga memberikan {burstPct}% dari kesehatan maksimalnya; lebih jauh dari itu, ledakan hanya mematahkan kutukannya.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Curahkan seluruh Panas Tempa-mu ke Sang Pengawas sebagai satu semburan api: pada panas penuh ia memberikan kira-kira {heatSec} dtk kerusakanmu sendiri, lebih sedikit pada panas yang lebih rendah. Membutuhkan setidaknya {heatMin} panas. Panas naik selama kamu bertarung dan menambah hingga {heatPct}% pada kerusakanmu; pada {heatMax} ia membakarmu sebesar {burnPct}% dari kesehatan maksimalmu setiap detik."
       }
     },
@@ -4794,7 +4794,7 @@ export const id_ID: EnTranslations = {
         "riftFury": "Rift memberi makan tuannya: semua kerusakan yang ia berikan meningkat {pct}%. Bertambah {per}% lagi setiap {every} dtk.",
         "riftFuryMax": "Rift memberi makan tuannya: semua kerusakan yang ia berikan meningkat {pct}%, kekuatan penuhnya.",
         "frozenHeart": "Jantung Beku membekukanmu setiap detik. Oper ke sekutu dalam {range} yard dengan Tombol Aksi Ekstra (tidak dalam {lock} dtk pertama setelah ia sampai padamu). Pegang lebih dari {hold} dtk dan ia pecah mengenai semua orang.",
-        "skeleton": "Kamu menjadi tulang belulang selama {seconds} dtk: mantra dan seranganmu hilang dan hanya bilah tulang yang berfungsi. Cakar add yang bangkit, lindungi sekutu dengan dinding, atau Ledakkan untuk segera mengakhirinya dari mana saja (ledakan itu juga mengenai Pemanggil Kubur bila ia dalam jangkauan).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Separuh ruanganmu menjadi tulang belulang selama {seconds} dtk: hanya kamu yang bisa melukai Bayangan Kubur, dan kamu tidak bisa melukai Pemanggil Kubur. Cakar bayangan-bayangan itu sebelum kedua separuh bertukar, atau setiap yang tersisa akan memulihkannya.",
         "boneWall": "Dinding tulang menyerap kerusakan yang kamu terima.",
         "silkSnare": "Sutra melekat padamu: kamu bergerak {pct}% lebih lambat selama {seconds} dtk. Zhyra menerkam siapa pun yang menyentuh benangnya, jadi langkahi benang itu dengan hati-hati.",
@@ -14920,7 +14920,7 @@ export const id_ID: EnTranslations = {
           "duelWon": "Kamu memenangkan tantangan! Amarah Sang Juara membara dalam dirimu.",
           "softEnrage": "Rift memberi makan tuannya. Amarah Rift bertambah!",
           "heartCarried": "Jantung Beku berdetak di dadamu. Operkan sebelum ia pecah!",
-          "skeletonCursed": "Dagingmu luruh. Gunakan bilah tulangmu: Cakar add-nya, lindungi sekutu dengan dinding, atau Ledakkan dia.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Bayangan Kubur meresap ke dalam Ossenth dan memulihkan tulang-tulangnya.",
           "corruptionRupture": "Jurang pecah di dalam dirimu! Murnikan sekarang atau ia akan terus mengoyakmu.",
           "duelSolo": "Tantangan Riftsunder membutuhkan dua pemain di ruangan. Seorang diri, kamu terhindar dari duel.",

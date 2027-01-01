@@ -104,10 +104,9 @@ export const EXTRA_ACTIONS: readonly ExtraActionDef[] = [
     cooldownSec: SK.wall.cooldownSec,
   },
   {
-    // Both skeleton forms can return to flesh. Grave Divide skeletons still
-    // cannot harm the boss, which boneBurst enforces when it lands.
+    // Grave Divide only: the Skeletal Curse cannot be ended early.
     id: 'rift_bone_burst',
-    auraIds: SKELETON_AURAS,
+    auraIds: [RIFT_KIT_AURA.skeletonDivide],
     name: 'Burst',
     channelSec: 0,
     slot: 2,

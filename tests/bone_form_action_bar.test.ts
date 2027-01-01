@@ -38,17 +38,14 @@ describe('bone form action bar', () => {
     expect(boneFormRemaining(player(RIFT_KIT_AURA.skeleton))).toBeCloseTo(9.2, 5);
   });
 
-  it('fills Claw, Bone Wall and Burst in order, with keys and cooldowns', () => {
+  it('fills Claw and Bone Wall in order, with keys and cooldowns, and no Burst under the curse', () => {
     const view = createBoneFormBarView();
     const s = view.tick(player(RIFT_KIT_AURA.skeleton, { cd: 4.2 }), (i) => String(i + 1));
-    expect(s.slots.map((x) => x.abilityId)).toEqual([
-      'rift_bone_claw',
-      'rift_bone_wall',
-      'rift_bone_burst',
-    ]);
+    expect(s.slots.map((x) => x.abilityId)).toEqual(['rift_bone_claw', 'rift_bone_wall', null]);
     expect(s.slots.map((x) => x.keybindLabel)).toEqual(['1', '2', '3']);
     expect(s.slots[0].usable).toBe(true);
     expect(s.slots[1].usable).toBe(false);
+    expect(s.slots[2].usable).toBe(false);
     expect(s.slots[1].cdText).toBe('5');
     expect(s.slots[1].cooldownPercent).toBeGreaterThan(0);
   });

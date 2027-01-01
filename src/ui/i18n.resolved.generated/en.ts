@@ -1002,7 +1002,7 @@ export const en: EnTranslations = {
         "rift_heart_pass": "Throw the Frozen Heart to your targeted ally within {passRange} yd, or to the nearest ally if your target is not one. With no ally in reach it shatters the nearest Frozen Echo (both break), and with no echo either you hurl it at Kaelvyr: he is stunned for {hurlStun} sec, takes {hurlPct}% of his maximum health, and the heart returns to you {lodgeSec} sec later. It cannot be thrown in the first {passLock} sec after it reaches you. Each pass makes it colder for good, and a heart held too long shatters on everyone.",
         "rift_bone_claw": "Rake a raised add within {clawRange} yd (your target, else the nearest) for {clawPct}% of its maximum health. With Ossenth targeted, or no add in reach, it rakes him instead for {clawBossPct}% of his maximum health. {cooldown} sec cooldown. A skeleton's other attacks do no damage.",
         "rift_bone_wall": "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
-        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. During Skeletal Curse, being within {burstRange} yd of the Gravecaller also deals {burstPct}% of his maximum health; during Grave Divide it only ends the skeleton form.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second."
       }
     },
@@ -4794,7 +4794,7 @@ export const en: EnTranslations = {
         "riftFury": "The rift feeds its master: all damage it deals is increased by {pct}%. It gains another {per}% every {every} sec.",
         "riftFuryMax": "The rift feeds its master: all damage it deals is increased by {pct}%, its full strength.",
         "frozenHeart": "A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.",
-        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.",
         "boneWall": "A wall of bone absorbs the damage you take.",
         "silkSnare": "Silk clings to you: you move {pct}% slower for {seconds} sec. Zhyra pounces on whoever touches her threads, so step over them with care.",
@@ -14920,7 +14920,7 @@ export const en: EnTranslations = {
           "duelWon": "You win the challenge! Champion's Fury burns in you.",
           "softEnrage": "The rift feeds its master. Rift Fury grows!",
           "heartCarried": "A Frozen Heart beats in your chest. Pass it on before it shatters!",
-          "skeletonCursed": "Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "The Grave Shades sink into Ossenth and mend his bones.",
           "corruptionRupture": "The abyss ruptures inside you! Purify now or it will keep tearing at you.",
           "duelSolo": "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",

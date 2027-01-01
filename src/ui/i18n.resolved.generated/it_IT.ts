@@ -1002,7 +1002,7 @@ export const it_IT: EnTranslations = {
         "rift_heart_pass": "Lancia il Cuore Gelato all'alleato bersagliato entro {passRange} iarde, o all'alleato più vicino se il tuo bersaglio non lo è. Senza alleati a portata frantuma l'Eco Gelata più vicina (si spezzano entrambi), e se non c'è nemmeno un'eco lo scagli contro Kaelvyr: resta stordito per {hurlStun} sec, subisce il {hurlPct}% della sua salute massima e il cuore ti ritorna {lodgeSec} sec dopo. Non può essere lanciato nei primi {passLock} sec dopo che ti ha raggiunto. Ogni passaggio lo rende più freddo per sempre, e un cuore tenuto troppo a lungo si frantuma su tutti.",
         "rift_bone_claw": "Artiglia uno scagnozzo risorto entro {clawRange} iarde (il tuo bersaglio, altrimenti il più vicino) per il {clawPct}% della sua salute massima. Con Ossenth come bersaglio, o senza scagnozzi a portata, artiglia invece lui per il {clawBossPct}% della sua salute massima. Tempo di recupero di {cooldown} sec. Gli altri attacchi di uno scheletro non infliggono danni.",
         "rift_bone_wall": "Erigi un muro d'ossa attorno all'alleato bersagliato entro {wallRange} iarde, o al più ferito: assorbe danni pari al {wallPct}% della salute massima di quell'alleato per {wallSec} sec. Tempo di recupero di {cooldown} sec.",
-        "rift_bone_burst": "Frantuma le tue stesse ossa e torna subito alla tua forma vivente, da qualsiasi punto. Con l'Evocatore di Tombe entro {burstRange} iarde lo scoppio infligge anche il {burstPct}% della sua salute massima; più lontano spezza soltanto la maledizione.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Riversa tutto il tuo Calore della Forgia sul Sorvegliante in un'unica esplosione di fuoco: a calore pieno infligge circa {heatSec} sec dei tuoi danni, meno a calore inferiore. Richiede almeno {heatMin} di calore. Il calore sale mentre combatti e aggiunge fino al {heatPct}% ai tuoi danni; a {heatMax} ti brucia per il {burnPct}% della tua salute massima ogni secondo."
       }
     },
@@ -4794,7 +4794,7 @@ export const it_IT: EnTranslations = {
         "riftFury": "Lo squarcio nutre il suo padrone: tutti i danni che infligge sono aumentati del {pct}%. Guadagna un altro {per}% ogni {every} sec.",
         "riftFuryMax": "Lo squarcio nutre il suo padrone: tutti i danni che infligge sono aumentati del {pct}%, la sua piena potenza.",
         "frozenHeart": "Un Cuore Gelato ti raggela ogni secondo. Passalo a un alleato entro {range} iarde con il Pulsante Azione Extra (non nei primi {lock} sec dopo che ti ha raggiunto). Tienilo più di {hold} sec e si frantuma su tutti.",
-        "skeleton": "Sei solo ossa per {seconds} sec: i tuoi incantesimi e attacchi spariscono e funziona solo la barra delle ossa. Artiglia gli scagnozzi risorti, proteggi un alleato con un muro o usa Scoppio per porvi fine all'istante da qualsiasi punto (colpisce anche l'Evocatore di Tombe quando è a portata).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "La tua metà della stanza è ossa per {seconds} sec: solo tu puoi ferire le Ombre Sepolcrali, e non puoi ferire l'Evocatore di Tombe. Artiglia le ombre prima che le metà si scambino, o ognuna rimasta lo risanerà.",
         "boneWall": "Un muro d'ossa assorbe i danni che subisci.",
         "silkSnare": "La seta ti si aggrappa addosso: ti muovi più lentamente del {pct}% per {seconds} sec. Zhyra si avventa su chiunque tocchi i suoi fili, quindi scavalcali con cautela.",
@@ -14920,7 +14920,7 @@ export const it_IT: EnTranslations = {
           "duelWon": "Hai vinto la sfida! La Furia del Campione arde in te.",
           "softEnrage": "Lo squarcio nutre il suo padrone. La Furia dello Squarcio cresce!",
           "heartCarried": "Un Cuore Gelato batte nel tuo petto. Passalo prima che si frantumi!",
-          "skeletonCursed": "La tua carne si stacca. Usa la barra delle ossa: Artiglia gli scagnozzi, proteggi un alleato con un muro o colpiscilo con Scoppio.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Le Ombre Sepolcrali sprofondano in Ossenth e gli risanano le ossa.",
           "corruptionRupture": "L'abisso si rompe dentro di te! Purifica subito o continuerà a lacerarti.",
           "duelSolo": "La Sfida di Spezzasquarci richiede due giocatori nella stanza. Da solo, ti viene risparmiato il duello.",

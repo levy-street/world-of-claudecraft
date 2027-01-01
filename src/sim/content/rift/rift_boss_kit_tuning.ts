@@ -500,14 +500,12 @@ export const RIFT_KIT_TUNING = {
     adds: 2,
     /** Claw: an add within range loses this share of its max health. In the
      *  Skeletal Curse it also rakes Ossenth himself (his target, or him when
-     *  no add is in reach) for `bossMaxHpShare`: a fifteenth of Burst, so a
-     *  whole form of claws (12 presses) stays under one Burst. Reach is
-     *  `range` or the player's own melee reach on that body, the larger. */
+     *  no add is in reach) for `bossMaxHpShare` (12 presses in
+     *  a whole form). Reach is `range` or the player's own melee reach on that
+     *  body, the larger. */
     claw: { cooldownSec: 1, range: 6, addMaxHpShare: 0.35, bossMaxHpShare: 0.002 },
     /** Bone Wall: an ally within range gains a shield of this share of THEIR max health. */
     wall: { cooldownSec: 8, range: 30, maxHpShare: 0.25, durationSec: 8 },
-    /** Burst: the boss within range loses this share of his max health, and the form ends. */
-    burst: { range: 30, bossMaxHpShare: 0.03 },
   },
   divide: {
     firstSec: 24,
@@ -522,6 +520,11 @@ export const RIFT_KIT_TUNING = {
     /** A shade still standing at a swap or at the end sinks into the boss and
      *  heals him this share of his max health. */
     shadeHealShare: 0.02,
+    /** Burst returns a skeleton to flesh early and heals the boss this share of
+     *  his max health (one shade's worth), plus `burstHealStep` for every Burst
+     *  already used in the same Divide. */
+    burstHealShare: 0.02,
+    burstHealStep: 0.02,
   },
 
   // ---- Mavrok, Cinder Overseer (ember) ----

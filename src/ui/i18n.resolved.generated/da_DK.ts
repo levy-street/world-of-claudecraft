@@ -1002,7 +1002,7 @@ export const da_DK: EnTranslations = {
         "rift_heart_pass": "Kast det Frosne Hjerte til din valgte allierede inden for {passRange} yd, eller til den nærmeste allierede, hvis dit mål ikke er en. Er ingen allieret inden for rækkevidde, knuser det det nærmeste Frosne Ekko (begge brister), og er der heller intet ekko, slynger du det mod Kaelvyr: han lammes i {hurlStun} sek, tager {hurlPct}% af sit maksimale helbred i skade, og hjertet vender tilbage til dig {lodgeSec} sek senere. Det kan ikke kastes i de første {passLock} sek, efter det når dig. Hver aflevering gør det koldere for altid, og et hjerte, der holdes for længe, splintres over alle.",
         "rift_bone_claw": "Kradser en rejst tilføjet fjende inden for {clawRange} yd (dit mål, ellers den nærmeste) for {clawPct}% af dens maksimale helbred. Med Ossenth som mål, eller ingen tilføjet fjende inden for rækkevidde, kradser den i stedet ham for {clawBossPct}% af hans maksimale helbred. {cooldown} sek nedkøling. Et skelets andre angreb gør ingen skade.",
         "rift_bone_wall": "Rejs en mur af knogler omkring din valgte allierede inden for {wallRange} yd, eller den mest sårede: den absorberer skade svarende til {wallPct}% af den allieredes maksimale helbred i {wallSec} sek. {cooldown} sek nedkøling.",
-        "rift_bone_burst": "Knus dine egne knogler, og vend straks tilbage til din levende skikkelse, hvor som helst fra. Med Gravkalderen inden for {burstRange} yd gør bristet også {burstPct}% af hans maksimale helbred i skade; længere væk bryder det kun forbandelsen.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Hæld al din Smedjehede ud over Opsynsmanden som ét udbrud af ild: ved fuld hede gør det omtrent {heatSec} sek af din egen skade, mindre ved lavere hede. Kræver mindst {heatMin} hede. Heden stiger, mens du kæmper, og lægger op til {heatPct}% til din skade; ved {heatMax} brænder den dig for {burnPct}% af dit maksimale helbred hvert sekund."
       }
     },
@@ -4794,7 +4794,7 @@ export const da_DK: EnTranslations = {
         "riftFury": "Riften nærer sin herre: al skade, den gør, er øget med {pct}%. Den får yderligere {per}% hvert {every} sek.",
         "riftFuryMax": "Riften nærer sin herre: al skade, den gør, er øget med {pct}%, dens fulde styrke.",
         "frozenHeart": "Et Frossent Hjerte afkøler dig hvert sekund. Giv det videre til en allieret inden for {range} yd med den ekstra handlingsknap (ikke i de første {lock} sek, efter det når dig). Holder du det længere end {hold} sek, splintres det over alle.",
-        "skeleton": "Du er knogler i {seconds} sek: dine besværgelser og angreb er væk, og kun knoglebjælken virker. Kløer de rejste tilføjede fjender, byg en mur om en allieret, eller brug Brist for at afslutte det med det samme hvor som helst fra (det rammer også Gravkalderen, når han er inden for rækkevidde).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Din halvdel af rummet er knogler i {seconds} sek: kun du kan skade Gravskyggerne, og du kan ikke skade Gravkalderen. Kløer skyggerne, før halvdelene bytter, ellers heler hver tilbageværende skygge ham.",
         "boneWall": "En mur af knogler absorberer den skade, du tager.",
         "silkSnare": "Silke klæber til dig: du bevæger dig {pct}% langsommere i {seconds} sek. Zhyra springer på enhver, der rører hendes tråde, så træd forsigtigt over dem.",
@@ -14920,7 +14920,7 @@ export const da_DK: EnTranslations = {
           "duelWon": "Du vinder udfordringen! Mesterens Raseri brænder i dig.",
           "softEnrage": "Riften nærer sin herre. Riftraseriet vokser!",
           "heartCarried": "Et Frossent Hjerte banker i dit bryst. Giv det videre, før det splintres!",
-          "skeletonCursed": "Dit kød falder af. Brug din knoglebjælke: Klo de tilføjede fjender, byg en mur om en allieret, eller Brist mod ham.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Gravskyggerne synker ind i Ossenth og heler hans knogler.",
           "corruptionRupture": "Afgrunden brister inde i dig! Rens nu, ellers bliver den ved med at rive i dig.",
           "duelSolo": "Riftkløvers Udfordring kræver to spillere i rummet. Alene slipper du for duellen.",

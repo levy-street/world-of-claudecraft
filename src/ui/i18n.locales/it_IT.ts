@@ -26604,8 +26604,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Un duello buttato ha nutrito il suo disprezzo: tutti i danni che Durgan infligge sono aumentati del {pct}% per il resto dello scontro. Ogni duello buttato aggiunge il {per}%, fino al {max}%.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     'La seta ti si aggrappa addosso: ti muovi più lentamente del {pct}% per {seconds} sec. Zhyra si avventa su chiunque tocchi i suoi fili, quindi scavalcali con cautela.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    "Sei solo ossa per {seconds} sec: i tuoi incantesimi e attacchi spariscono e funziona solo la barra delle ossa. Artiglia gli scagnozzi risorti, proteggi un alleato con un muro o usa Scoppio per porvi fine all'istante da qualsiasi punto (colpisce anche l'Evocatore di Tombe quando è a portata).",
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     "La tua metà della stanza è ossa per {seconds} sec: solo tu puoi ferire le Ombre Sepolcrali, e non puoi ferire l'Evocatore di Tombe. Artiglia le ombre prima che le metà si scambino, o ognuna rimasta lo risanerà.",
   'hudChrome.auraEffect.riftKit.tether':
@@ -26626,8 +26624,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': 'Ora parli in {channel}. Digita /s per tornare a Dire.',
   'hudChrome.chatHints.switchedSay': 'Ora parli in Dire (solo giocatori vicini).',
   'hudChrome.extraAction.label': 'Azione Extra',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    "Frantuma le tue stesse ossa e torna subito alla tua forma vivente, da qualsiasi punto. Con l'Evocatore di Tombe entro {burstRange} iarde lo scoppio infligge anche il {burstPct}% della sua salute massima; più lontano spezza soltanto la maledizione.",
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     'Artiglia uno scagnozzo risorto entro {clawRange} iarde (il tuo bersaglio, altrimenti il più vicino) per il {clawPct}% della sua salute massima. Con Ossenth come bersaglio, o senza scagnozzi a portata, artiglia invece lui per il {clawBossPct}% della sua salute massima. Tempo di recupero di {cooldown} sec. Gli altri attacchi di uno scheletro non infliggono danni.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26845,8 +26841,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
     'Il tuo riflesso esce dal vuoto accanto a te. Abbattilo prima che collassi dentro di te!',
   'sim.rift.kit.log.shadesMend':
     'Le Ombre Sepolcrali sprofondano in Ossenth e gli risanano le ossa.',
-  'sim.rift.kit.log.skeletonCursed':
-    'La tua carne si stacca. Usa la barra delle ossa: Artiglia gli scagnozzi, proteggi un alleato con un muro o colpiscilo con Scoppio.',
   'sim.rift.kit.log.softEnrage':
     'Lo squarcio nutre il suo padrone. La Furia dello Squarcio cresce!',
   'sim.rift.kit.name.ambush': 'Agguato dal Soffitto',

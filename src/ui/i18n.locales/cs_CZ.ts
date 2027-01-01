@@ -25792,8 +25792,6 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
     'Zahozený souboj živí jeho pohrdání: veškeré poškození, které Durgan způsobuje, je zvýšeno o {pct} % do konce boje. Každý zahozený souboj přidá {per} %, nejvýše {max} %.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     'Lepí se na tebe hedvábí: po dobu {seconds} s se pohybuješ o {pct} % pomaleji. Zhyra se vrhá na každého, kdo se dotkne jejích vláken, tak je opatrně překračuj.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Po dobu {seconds} s jsi jen kosti: tvá kouzla a útoky jsou pryč a funguje jen kostěná lišta. Drápni povstalé pomocníky, obeznej spojence zdí, nebo to Výbuchem okamžitě ukonči odkudkoli (zasáhne i Hrobovolajícího, je-li v dosahu).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Tvá polovina místnosti je po dobu {seconds} s jen kosti: jen ty můžeš zraňovat Hrobové stíny a nemůžeš zraňovat Hrobovolajícího. Drápni stíny, než se poloviny prohodí, jinak ho každý zbylý vyléčí.',
   'hudChrome.auraEffect.riftKit.tether':
@@ -25814,8 +25812,6 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': 'Teď píšeš do kanálu {channel}. Napiš /s pro návrat do Říct.',
   'hudChrome.chatHints.switchedSay': 'Teď píšeš do Říct (jen hráči poblíž).',
   'hudChrome.extraAction.label': 'Zvláštní akce',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Roztříštíš vlastní kosti a okamžitě se odkudkoli vrátíš do živé podoby. Je-li Hrobovolající do {burstRange} yardů, výbuch mu navíc způsobí {burstPct} % jeho maximálního zdraví; dál od něj jen zlomí kletbu.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     'Drápneš povstalého pomocníka do {clawRange} yardů (svůj cíl, jinak nejbližšího) za {clawPct} % jeho maximálního zdraví. Máš-li v cíli Ossentha, nebo není žádný pomocník v dosahu, drápneš místo toho jeho za {clawBossPct} % jeho maximálního zdraví. Přebíjení {cooldown} s. Ostatní útoky kostlivce nezpůsobují žádné poškození.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26167,8 +26163,6 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.reflectionSolo':
     'Z prázdnoty vedle tebe vystoupí tvůj odraz. Sraz ho dřív, než se do tebe zhroutí!',
   'sim.rift.kit.log.shadesMend': 'Hrobové stíny se vnoří do Ossentha a zacelí jeho kosti.',
-  'sim.rift.kit.log.skeletonCursed':
-    'Maso z tebe opadává. Použij kostěnou lištu: Drápni pomocníky, obeznej spojence zdí, nebo na něj použij Výbuch.',
   'sim.rift.kit.log.softEnrage': 'Trhlina živí svého pána. Zuřivost trhliny roste!',
   'sim.rift.kit.name.ambush': 'Přepadení ze stropu',
   'sim.rift.kit.name.ambushSplash': 'Jedový cákanec',

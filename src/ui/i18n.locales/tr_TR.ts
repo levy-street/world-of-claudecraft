@@ -25884,8 +25884,6 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
     "Bırakılan bir düello onun küçümsemesini besledi: Durgan'ın verdiği tüm hasar dövüşün geri kalanında %{pct} artar. Bırakılan her düello %{per} ekler, en fazla %{max}.",
   'hudChrome.auraEffect.riftKit.silkSnare':
     'İpek üzerine yapışıyor: {seconds} sn boyunca %{pct} daha yavaş hareket edersin. Zhyra ipliklerine dokunan herkesin üzerine atılır, bu yüzden üzerlerinden dikkatle geç.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    '{seconds} sn boyunca kemiksin: büyülerin ve saldırıların gider, yalnızca kemik çubuğu çalışır. Diriltilmiş yardımcıları Pençele, bir müttefike duvar ör ya da her yerden anında bitirmek için Patlat (Mezarçağıran menzildeyse ona da isabet eder).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     "Odanın senin yarın {seconds} sn boyunca kemik: Mezar Gölgelerine yalnızca sen zarar verebilirsin ve Mezarçağıran'a zarar veremezsin. Yarılar yer değiştirmeden önce gölgeleri Pençele, yoksa geride kalan her biri onu iyileştirir.",
   'hudChrome.auraEffect.riftKit.tether':
@@ -25908,8 +25906,6 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switchedSay':
     'Artık Söyle kanalında konuşuyorsun (yalnızca yakındaki oyuncular).',
   'hudChrome.extraAction.label': 'Ekstra Eylem',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Kendi kemiklerini parçala ve her yerden anında canlı haline dön. Mezarçağıran {burstRange} yarda içindeyse patlama ayrıca onun azami canının %{burstPct} kadarı hasar verir; daha uzaktaysa yalnızca laneti kırar.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     "{clawRange} yarda içindeki diriltilmiş bir yardımcıyı (hedefini, yoksa en yakınını) azami canının %{clawPct} kadarıyla pençele. Ossenth hedefindeyse ya da menzilde yardımcı yoksa onun yerine Ossenth'i azami canının %{clawBossPct} kadarıyla pençeler. {cooldown} sn bekleme süresi. Bir iskeletin diğer saldırıları hasar vermez.",
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26262,8 +26258,6 @@ export const tr_TR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.reflectionSolo':
     'Yansıman hiçlikten çıkıp yanına adım atıyor. İçine çökmeden önce onu yere ser!',
   'sim.rift.kit.log.shadesMend': "Mezar Gölgeleri Ossenth'in içine çöküp kemiklerini onarıyor.",
-  'sim.rift.kit.log.skeletonCursed':
-    'Etin dökülüyor. Kemik çubuğunu kullan: yardımcıları Pençele, bir müttefike duvar ör ya da ona Patlama uygula.',
   'sim.rift.kit.log.softEnrage': 'Yarık efendisini besliyor. Yarık Öfkesi büyüyor!',
   'sim.rift.kit.name.ambush': 'Tavan Pususu',
   'sim.rift.kit.name.ambushSplash': 'Zehir Sıçraması',

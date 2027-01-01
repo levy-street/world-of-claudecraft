@@ -1,13 +1,13 @@
 // Ossenth, the Gravecaller (rift_boss_necro) in a ranked rift.
-//   (a) Skeletal Curse: one player becomes a skeleton for a few seconds and
-//       raises two bonewalkers with them. The skeleton loses their spellbook
-//       and gets a three-button EXTRA ACTION bar instead: Claw (tears an add
-//       apart), Bone Wall (shields an ally) and Burst (a big hit on Ossenth
-//       that ends the form at once). Using the form well, not waiting it out,
-//       is the play.
+//   (a) Skeletal Curse: one DAMAGE DEALER becomes a skeleton and raises two
+//       bonewalkers with them. The skeleton loses their spellbook and gets an
+//       EXTRA ACTION bar instead: Claw (tears an add apart, or rakes Ossenth)
+//       and Bone Wall (shields an ally). Nothing ends the form early.
 //   (b) Grave Divide: half the room turns to bones and Grave Shades rise. The
-//       bones half can only harm the shades (Burst just ends the form),
-//       the living half can only harm Ossenth, while the shades hunt the
+//       bones half can only harm the shades, and may Burst back to flesh at the
+//       price of healing Ossenth, more each time; the tank and the healer are
+//       never bones together (necro_roles.ts).
+//       The living half can only harm Ossenth, while the shades hunt the
 //       living. Every 20 seconds the halves swap. A shade still standing at a
 //       swap sinks into Ossenth and heals him, so the bones must finish their
 //       window's shades before they become the living again.
@@ -23,9 +23,11 @@ import {
   RIFT_KIT_NAMES,
   RIFT_KIT_TUNING,
 } from '../../content/rift/rift_boss_kit_tuning';
+import { partyFrameRole } from '../../party_frame_info';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity, MELEE_RANGE } from '../../types';
 import type { RiftInstance } from '../types';
+import { curseTargets, type NecroRoles, necroRoles, pickDivideBones } from './necro_roles';
 import { divideMaxBones, divideShadeCount, divideSkeletonCount } from './rules';
 import {
   addEffect,
@@ -94,17 +96,19 @@ function boneDown(ctx: SimContext, p: Entity | undefined, mode: 'curse' | 'divid
   if (p.riftKitForm === mode) p.riftKitForm = undefined;
 }
 
-export function startSkeleton(
-  ctx: SimContext,
-  boss: Entity,
-  state: RiftBossKitState,
-  players: readonly Entity[],
-): boolean {
-  if (players.length === 0) return false;
-  // Taunts and pull thresholds can keep the tank below the threat leader.
-  // Fall back to floor threat only when there is no current player target.
+function healBoss(ctx: SimContext, boss: Entity, amount: number): void {
+  const heal = Math.min(boss.maxHp - boss.hp, Math.round(amount));
+  if (heal <= 0) return;
+  boss.hp += heal;
+  ctx.emit({ type: 'heal', targetId: boss.id, amount: heal });
+}
+
+/** Everyone's role on his floor. The player he is on counts as the tank when no
+ *  tank-spec player is here; with no such target, the top of the floor's threat. */
+function roomRoles(ctx: SimContext, boss: Entity, players: readonly Entity[]): NecroRoles {
   let tankId = boss.aggroTargetId;
   if (!players.some((p) => p.id === tankId)) {
+    tankId = null;
     let tankThreat = 0;
     for (const p of players) {
       const threat = boss.threat.get(p.id) ?? 0;
@@ -114,11 +118,30 @@ export function startSkeleton(
       }
     }
   }
-  // Solo players still get the full mechanic.
-  if (players.length === 1) tankId = null;
-  const pool = players.filter((p) => p.id !== tankId && !p.riftKitForm);
+  const specs = players.map((p) => {
+    const meta = ctx.players.get(p.id);
+    const role = meta ? partyFrameRole(meta.talentMods.role, meta.cls, p.auras) : 'dps';
+    return { id: p.id, role };
+  });
+  return necroRoles(specs, tankId);
+}
+
+export function startSkeleton(
+  ctx: SimContext,
+  boss: Entity,
+  state: RiftBossKitState,
+  players: readonly Entity[],
+): boolean {
+  if (players.length === 0) return false;
+  // Damage dealers only: the form cannot be ended early, so it must never take
+  // the tank or the healer out of the fight.
+  const pool = curseTargets(
+    players.filter((p) => !p.riftKitForm).map((p) => p.id),
+    roomRoles(ctx, boss, players),
+  );
   if (pool.length === 0) return false;
-  const victim = pool[ctx.rng.int(0, pool.length - 1)];
+  const victimId = pool[ctx.rng.int(0, pool.length - 1)];
+  const victim = players.find((p) => p.id === victimId) as Entity;
   boneUp(ctx, boss, victim, 'curse', SK.durationSec);
   raise(ctx, boss, state, BONEWALKER_ID, SK.adds);
   addEffect(state, {
@@ -133,7 +156,7 @@ export function startSkeleton(
   state.busy = 'skeleton';
   ctx.emit({
     type: 'log',
-    text: 'Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.',
+    text: 'Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.',
     color: '#b8f5a8',
     pid: victim.id,
   });
@@ -149,14 +172,15 @@ export function startDivide(
 ): boolean {
   const free = players.filter((p) => !p.riftKitForm);
   if (free.length === 0) return false;
-  const pool = [...free];
-  const bones: number[] = [];
-  const count = divideSkeletonCount(free.length);
-  for (let i = 0; i < count && pool.length > 0; i++) {
-    bones.push(pool.splice(ctx.rng.int(0, pool.length - 1), 1)[0].id);
-  }
-  bones.sort((a, b) => a - b);
-  const living = pool.map((p) => p.id);
+  const ids = free.map((p) => p.id);
+  const bones = pickDivideBones(
+    ids,
+    divideSkeletonCount(free.length),
+    roomRoles(ctx, boss, players),
+    (lo, hi) => ctx.rng.int(lo, hi),
+  );
+  const living = ids.filter((id) => !bones.includes(id));
+  state.divideBursts = 0;
   const view: RiftKitDivideView = {
     kind: 'divide',
     id: nextEffectId(state),
@@ -212,11 +236,7 @@ function closeWindow(ctx: SimContext, boss: Entity, state: RiftBossKitState, e: 
   state.raisedIds = state.raisedIds.filter((id) => !e.shadeIds.includes(id));
   e.shadeIds = [];
   if (healed > 0 && !boss.dead) {
-    const heal = Math.min(boss.maxHp - boss.hp, healed);
-    if (heal > 0) {
-      boss.hp += heal;
-      ctx.emit({ type: 'heal', targetId: boss.id, amount: heal });
-    }
+    healBoss(ctx, boss, healed);
     ctx.emit({
       type: 'log',
       text: 'The Grave Shades sink into Ossenth and mend his bones.',
@@ -291,9 +311,12 @@ function tickDivide(
   // five players still never walks more bones than a five-player group's
   // larger half (divideMaxBones); the rest stay living (rng, roster order).
   // Burst restores the living role immediately, but does not grant a second turn.
-  const nextBones = e.livingIds.filter((id) => !returned?.includes(id));
-  const keep = divideMaxBones();
-  while (nextBones.length > keep) nextBones.splice(ctx.rng.int(0, nextBones.length - 1), 1);
+  const nextBones = pickDivideBones(
+    e.livingIds.filter((id) => !returned?.includes(id)),
+    divideMaxBones(),
+    roomRoles(ctx, boss, players),
+    (lo, hi) => ctx.rng.int(lo, hi),
+  );
   const stayLiving = e.livingIds.filter((id) => !nextBones.includes(id));
   e.livingIds = [...e.skeletonIds, ...stayLiving].sort((a, b) => a - b);
   e.skeletonIds = nextBones;
@@ -472,38 +495,33 @@ export function boneWall(ctx: SimContext, p: Entity): boolean {
   return true;
 }
 
-/** Burst: ends either skeleton form from anywhere. Skeletal Curse bones also
- *  hit Ossenth when he is in range. Grave Divide bones only return to flesh. */
+/** Burst (Grave Divide only): back to flesh at once, from anywhere. The price is
+ *  a mended boss: each Burst heals him, and each further one in the same Divide
+ *  heals him more. The Skeletal Curse has no way out but its clock. */
 export function boneBurst(ctx: SimContext, p: Entity): boolean {
   const fight = necroFight(ctx, p);
-  if (!fight || (p.riftKitForm !== 'curse' && p.riftKitForm !== 'divide')) {
+  if (!fight || p.riftKitForm !== 'divide') {
     ctx.error(p.id, 'That ability is not ready yet.');
     return false;
   }
   const { boss, state } = fight;
-  const mode = p.riftKitForm;
-  if (mode === 'curse' && dist2(p, boss) <= SK.burst.range * SK.burst.range) {
-    const amount = Math.max(1, Math.round(boss.maxHp * SK.burst.bossMaxHpShare));
-    ctx.dealDamage(p, boss, amount, false, 'shadow', RIFT_KIT_NAMES.boneBurst, 'hit', true);
-    boneAct(state, 'burst', p.id, boss.id);
-  } else {
-    boneAct(state, 'burst', p.id, p.id);
+  const bursts = state.divideBursts ?? 0;
+  healBoss(ctx, boss, boss.maxHp * (DV.burstHealShare + DV.burstHealStep * bursts));
+  state.divideBursts = bursts + 1;
+  boneAct(state, 'burst', p.id, p.id);
+  const divide = state.effects.find(
+    (effect): effect is RiftKitDivideView =>
+      effect.kind === 'divide' && effect.skeletonIds.includes(p.id),
+  );
+  if (divide) {
+    divide.skeletonIds = divide.skeletonIds.filter((id) => id !== p.id);
+    state.divideReturned ??= [];
+    state.divideReturned.push(p.id);
+    divide.livingIds.push(p.id);
+    divide.livingIds.sort((a, b) => a - b);
+    state.dirty = true;
   }
-  if (mode === 'divide') {
-    const divide = state.effects.find(
-      (effect): effect is RiftKitDivideView =>
-        effect.kind === 'divide' && effect.skeletonIds.includes(p.id),
-    );
-    if (divide) {
-      divide.skeletonIds = divide.skeletonIds.filter((id) => id !== p.id);
-      state.divideReturned ??= [];
-      state.divideReturned.push(p.id);
-      divide.livingIds.push(p.id);
-      divide.livingIds.sort((a, b) => a - b);
-      state.dirty = true;
-    }
-  }
-  boneDown(ctx, p, mode);
+  boneDown(ctx, p, 'divide');
   return true;
 }
 
@@ -517,10 +535,8 @@ export function necroHitRule(
   if (attacker?.riftKitShade !== undefined) return target.riftKitForm ? 'consume' : null;
   if (attacker?.riftKitForm) {
     // A skeleton lands only its own bar: Claw (boneClaw picks a legal target:
-    // the raised, or Ossenth for the curse), and Burst to return to flesh.
-    if (ability === RIFT_KIT_NAMES.boneClaw) return 'land';
-    if (ability === RIFT_KIT_NAMES.boneBurst && attacker.riftKitForm === 'curse') return 'land';
-    return 'consume';
+    // the raised, or Ossenth for the curse).
+    return ability === RIFT_KIT_NAMES.boneClaw ? 'land' : 'consume';
   }
   // The living cannot harm a shade.
   // (Their pets neither: a pet is a mob with an owner.)

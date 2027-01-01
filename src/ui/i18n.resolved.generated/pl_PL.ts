@@ -1002,7 +1002,7 @@ export const pl_PL: EnTranslations = {
         "rift_heart_pass": "Rzuć Zamarznięte Serce do wskazanego sojusznika w promieniu {passRange} jardów albo do najbliższego sojusznika, jeśli twój cel nim nie jest. Gdy żaden sojusznik nie jest w zasięgu, roztrzaskuje najbliższe Zamarznięte Echo (oba pękają), a gdy nie ma też echa, ciskasz nim w Kaelvyra: zostaje ogłuszony na {hurlStun} sek., traci {hurlPct}% swojego maksymalnego zdrowia, a serce wraca do ciebie {lodgeSec} sek. później. Nie można go rzucić w ciągu pierwszych {passLock} sek. po tym, jak do ciebie trafi. Każde podanie trwale je oziębia, a serce trzymane zbyt długo roztrzaskuje się na wszystkich.",
         "rift_bone_claw": "Rozszarp przywołanego sługę w promieniu {clawRange} jardów (twój cel, w przeciwnym razie najbliższy) za {clawPct}% jego maksymalnego zdrowia. Gdy celem jest Ossenth albo żaden sługa nie jest w zasięgu, szarpie zamiast tego jego za {clawBossPct}% jego maksymalnego zdrowia. Odnowienie: {cooldown} sek. Pozostałe ataki szkieletu nie zadają obrażeń.",
         "rift_bone_wall": "Wznieś ścianę kości wokół wskazanego sojusznika w promieniu {wallRange} jardów albo najbardziej rannego: pochłania obrażenia równe {wallPct}% maksymalnego zdrowia tego sojusznika przez {wallSec} sek. Odnowienie: {cooldown} sek.",
-        "rift_bone_burst": "Roztrzaskaj własne kości i natychmiast wróć do żywej postaci, z dowolnego miejsca. Gdy Przywoływacz Grobów jest w promieniu {burstRange} jardów, rozprysk zadaje mu też {burstPct}% jego maksymalnego zdrowia; z dalszej odległości tylko łamie klątwę.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Wlej cały swój Żar Kuźni w Nadzorcę jednym wybuchem ognia: przy pełnym żarze zadaje mniej więcej tyle, ile twoje własne obrażenia z {heatSec} sek., mniej przy niższym żarze. Wymaga co najmniej {heatMin} żaru. Żar rośnie podczas walki i dodaje do {heatPct}% do twoich obrażeń; przy {heatMax} pali cię co sekundę za {burnPct}% twojego maksymalnego zdrowia."
       }
     },
@@ -4794,7 +4794,7 @@ export const pl_PL: EnTranslations = {
         "riftFury": "Szczelina karmi swojego pana: wszystkie zadawane przez niego obrażenia są zwiększone o {pct}%. Co {every} sek. zyskuje kolejne {per}%.",
         "riftFuryMax": "Szczelina karmi swojego pana: wszystkie zadawane przez niego obrażenia są zwiększone o {pct}%, co jest jej pełną siłą.",
         "frozenHeart": "Zamarznięte Serce mrozi cię co sekundę. Przekaż je sojusznikowi w promieniu {range} jardów Przyciskiem Dodatkowej Akcji (nie w ciągu pierwszych {lock} sek. po tym, jak do ciebie trafi). Trzymaj je dłużej niż {hold} sek., a roztrzaska się na wszystkich.",
-        "skeleton": "Przez {seconds} sek. jesteś samymi kośćmi: twoje zaklęcia i ataki znikają i działa tylko pasek kości. Szarp powstałe sługi, otocz sojusznika ścianą albo użyj Rozprysku, by zakończyć to od razu z dowolnego miejsca (trafia też Przywoływacza Grobów, gdy jest w zasięgu).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Twoja połowa sali to przez {seconds} sek. same kości: tylko ty możesz ranić Grobowe Cienie, a nie możesz ranić Przywoływacza Grobów. Rozszarp cienie, zanim połowy się zamienią, inaczej każdy pozostały go uleczy.",
         "boneWall": "Ściana kości pochłania otrzymywane przez ciebie obrażenia.",
         "silkSnare": "Jedwab lepi się do ciebie: poruszasz się o {pct}% wolniej przez {seconds} sek. Zhyra rzuca się na każdego, kto dotknie jej nici, więc przechodź nad nimi ostrożnie.",
@@ -14920,7 +14920,7 @@ export const pl_PL: EnTranslations = {
           "duelWon": "Wygrywasz wyzwanie! Płonie w tobie Furia Czempiona.",
           "softEnrage": "Szczelina karmi swojego pana. Furia Szczeliny rośnie!",
           "heartCarried": "Zamarznięte Serce bije w twojej piersi. Przekaż je dalej, zanim się roztrzaska!",
-          "skeletonCursed": "Twoje ciało odpada. Użyj paska kości: szarp sługi, otocz sojusznika ścianą albo uderz go Rozpryskiem.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Grobowe Cienie wnikają w Ossentha i scalają jego kości.",
           "corruptionRupture": "Otchłań pęka w tobie! Oczyść się teraz, inaczej będzie cię dalej rozdzierać.",
           "duelSolo": "Wyzwanie Rozłupywacza Szczelin wymaga dwóch graczy w sali. W pojedynkę jesteś oszczędzony od pojedynku.",

@@ -25908,8 +25908,6 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
     'En opgivet duel nærede hans foragt: al skade, Durgan gør, er øget med {pct}% resten af kampen. Hver opgivet duel lægger {per}% til, op til {max}%.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     'Silke klæber til dig: du bevæger dig {pct}% langsommere i {seconds} sek. Zhyra springer på enhver, der rører hendes tråde, så træd forsigtigt over dem.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Du er knogler i {seconds} sek: dine besværgelser og angreb er væk, og kun knoglebjælken virker. Kløer de rejste tilføjede fjender, byg en mur om en allieret, eller brug Brist for at afslutte det med det samme hvor som helst fra (det rammer også Gravkalderen, når han er inden for rækkevidde).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Din halvdel af rummet er knogler i {seconds} sek: kun du kan skade Gravskyggerne, og du kan ikke skade Gravkalderen. Kløer skyggerne, før halvdelene bytter, ellers heler hver tilbageværende skygge ham.',
   'hudChrome.auraEffect.riftKit.tether':
@@ -25930,8 +25928,6 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': 'Taler nu i {channel}. Skriv /s for at gå tilbage til Sig.',
   'hudChrome.chatHints.switchedSay': 'Taler nu i Sig (kun spillere i nærheden).',
   'hudChrome.extraAction.label': 'Ekstra handling',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Knus dine egne knogler, og vend straks tilbage til din levende skikkelse, hvor som helst fra. Med Gravkalderen inden for {burstRange} yd gør bristet også {burstPct}% af hans maksimale helbred i skade; længere væk bryder det kun forbandelsen.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     'Kradser en rejst tilføjet fjende inden for {clawRange} yd (dit mål, ellers den nærmeste) for {clawPct}% af dens maksimale helbred. Med Ossenth som mål, eller ingen tilføjet fjende inden for rækkevidde, kradser den i stedet ham for {clawBossPct}% af hans maksimale helbred. {cooldown} sek nedkøling. Et skelets andre angreb gør ingen skade.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26286,8 +26282,6 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.reflectionSolo':
     'Din spejling træder ud af tomrummet ved siden af dig. Slå den ned, før den falder sammen ind i dig!',
   'sim.rift.kit.log.shadesMend': 'Gravskyggerne synker ind i Ossenth og heler hans knogler.',
-  'sim.rift.kit.log.skeletonCursed':
-    'Dit kød falder af. Brug din knoglebjælke: Klo de tilføjede fjender, byg en mur om en allieret, eller Brist mod ham.',
   'sim.rift.kit.log.softEnrage': 'Riften nærer sin herre. Riftraseriet vokser!',
   'sim.rift.kit.name.ambush': 'Loftsbaghold',
   'sim.rift.kit.name.ambushSplash': 'Giftstænk',

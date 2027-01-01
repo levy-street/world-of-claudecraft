@@ -4,8 +4,8 @@
 //     the winner gains Champion's Fury, the loser is Humbled (Durgan hits them
 //     harder), and a thrown duel Humbles both and feeds Durgan Scorn. Nobody
 //     ever loses health to the duel itself.
-//   - Ossenth's Burst ends the Skeletal Curse from anywhere: in range it still
-//     hits him, out of range it only breaks the curse.
+//   - Ossenth's Skeletal Curse never takes the tank (the role rules are in
+//     tests/rift_boss_kit_necro_roles.test.ts).
 //   - Every kit count stops growing at five players (kitGroupSize), so a
 //     raid-size party that gets into a ranked rift meets the five-player kit.
 import { describe, expect, it } from 'vitest';
@@ -14,8 +14,7 @@ import {
   RIFT_KIT_MAX_PLAYERS,
   RIFT_KIT_TUNING,
 } from '../src/sim/content/rift/rift_boss_kit_tuning';
-import { riftInstanceOrigin } from '../src/sim/data';
-import { EXTRA_ACTION_SLOT_ABILITY_IDS, extraActionById } from '../src/sim/extra_action';
+import { extraActionById } from '../src/sim/extra_action';
 import { riftKitHitHook } from '../src/sim/rift/rift_boss_kit/hit_hook';
 import { startSkeleton } from '../src/sim/rift/rift_boss_kit/necro';
 import {
@@ -321,44 +320,6 @@ describe("Durgan's duel end to end", () => {
   });
 });
 
-describe("Ossenth's Burst from anywhere", () => {
-  function cursed() {
-    const floor = bossFloor('rift_boss_necro', 'C', { partner: true, gm: false });
-    const { sim, inst, partner } = floor;
-    tick(sim);
-    force(inst, 'skeleton');
-    for (let i = 0; i < 40 && !effect(inst, 'skeleton'); i++) tick(sim);
-    const sk = effect(inst, 'skeleton');
-    const bones = sk?.targetId === sim.player.id ? sim.player : (partner as Entity);
-    expect(bones.riftKitForm).toBe('curse');
-    return { ...floor, bones };
-  }
-
-  it('out of range it breaks the curse without touching him', () => {
-    const { sim, inst, boss, bones } = cursed();
-    const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
-    const far = RIFT_KIT_TUNING.skeleton.burst.range + 5;
-    const dir = boss.pos.z > origin.z ? -1 : 1;
-    bones.pos = { x: boss.pos.x, y: boss.pos.y, z: boss.pos.z + dir * far };
-    const bossHp = boss.hp;
-    sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[2], bones.id);
-    expect(bones.riftKitForm).toBeUndefined();
-    expect(wears(bones, RIFT_KIT_AURA.skeleton)).toBe(false);
-    expect(boss.hp).toBe(bossHp);
-    tick(sim);
-    expect(effect(inst, 'skeleton')?.phase).toBe('ended');
-  });
-
-  it('in range it still hits him and ends the form', () => {
-    const { sim, boss, bones } = cursed();
-    bones.pos = { ...boss.pos, x: boss.pos.x + 4 };
-    const bossHp = boss.hp;
-    sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[2], bones.id);
-    expect(bones.riftKitForm).toBeUndefined();
-    expect(boss.hp).toBeLessThan(bossHp);
-  });
-});
-
 describe('tooltips state the new rules', () => {
   it('Humbled and Scorn hover cards carry the live numbers', () => {
     const h = riftKitAuraEffectDescriptor({
@@ -385,11 +346,11 @@ describe('tooltips state the new rules', () => {
     );
   });
 
-  it('the Burst card says it works from anywhere and only hits him in range', () => {
+  it('the Burst card says it works from anywhere and what it heals him for', () => {
     const html = extraActionTooltipHtml(extraActionById('rift_bone_burst') as never);
     expect(html).toContain('from anywhere');
-    expect(html).toContain('during Grave Divide it only ends the skeleton form');
-    expect(html).toContain(`${RIFT_KIT_TUNING.skeleton.burst.range} yd`);
+    expect(html).toContain('heals Ossenth for 2% of his maximum health');
+    expect(html).toContain('2% more than the last');
   });
 });
 

@@ -6,7 +6,7 @@
 // The three cells are the EXTRA ACTION slots 0..2 (src/sim/extra_action.ts): the same
 // defs, the same press (src/game/extra_action_press.ts) and the same server validation,
 // so this bar can never offer a button the sim would refuse. A slot the form does not
-// grant (a Grave Divide skeleton has no Burst) shows as an unusable cell.
+// grant (the Skeletal Curse has no Burst) shows as an unusable cell.
 //
 // DOM-free and allocation-light: one ActionBarState mutated in place per tick.
 

@@ -25935,8 +25935,6 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
     'En bortkastad duell gav näring åt hans förakt: all skada Durgan gör ökar med {pct}% under resten av striden. Varje bortkastad duell lägger till {per}%, upp till {max}%.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     'Silke klänger vid dig: du rör dig {pct}% långsammare i {seconds} sek. Zhyra kastar sig över den som rör vid hennes trådar, så kliv försiktigt över dem.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Du är ett skelett i {seconds} sek: dina besvärjelser och attacker är borta och bara benraden fungerar. Klös de väckta hantlangarna, mura in en bundsförvant, eller Spräng för att avsluta det på en gång var du än är (det träffar även Gravkallaren när han är inom räckhåll).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Din halva av salen är skelett i {seconds} sek: bara du kan skada gravskuggorna, och du kan inte skada Gravkallaren. Klös skuggorna innan halvorna byter, annars helar varje kvarvarande skugga honom.',
   'hudChrome.auraEffect.riftKit.tether':
@@ -25957,8 +25955,6 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': 'Pratar nu i {channel}. Skriv /s för att gå tillbaka till Säg.',
   'hudChrome.chatHints.switchedSay': 'Pratar nu i Säg (endast spelare i närheten).',
   'hudChrome.extraAction.label': 'Extra åtgärd',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Krossa dina egna ben och återvänd till din levande form på en gång, var du än är. Med Gravkallaren inom {burstRange} yd gör sprängningen även {burstPct}% av hans maximala hälsa i skada; längre bort bryter den bara förbannelsen.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     'Riv en väckt hantlangare inom {clawRange} yd (ditt mål, annars den närmaste) för {clawPct}% av dess maximala hälsa. Med Ossenth som mål, eller ingen hantlangare inom räckhåll, river den honom i stället för {clawBossPct}% av hans maximala hälsa. {cooldown} sek nedkylning. Ett skeletts andra attacker gör ingen skada.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26313,8 +26309,6 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.reflectionSolo':
     'Din spegelbild kliver ut ur tomrummet bredvid dig. Fäll den innan den kollapsar in i dig!',
   'sim.rift.kit.log.shadesMend': 'Gravskuggorna sjunker in i Ossenth och lagar hans ben.',
-  'sim.rift.kit.log.skeletonCursed':
-    'Ditt kött faller bort. Använd din benrad: Klös hantlangarna, mura in en bundsförvant, eller Spräng honom.',
   'sim.rift.kit.log.softEnrage': 'Revan föder sin mästare. Revraseriet växer!',
   'sim.rift.kit.name.ambush': 'Bakhåll från taket',
   'sim.rift.kit.name.ambushSplash': 'Giftstänk',

@@ -58,7 +58,7 @@ export const RIFT_KIT_LOGS = {
   softEnrage: 'The rift feeds its master. Rift Fury grows!',
   heartCarried: 'A Frozen Heart beats in your chest. Pass it on before it shatters!',
   skeletonCursed:
-    'Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.',
+    'Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.',
   shadesMend: 'The Grave Shades sink into Ossenth and mend his bones.',
   corruptionRupture: 'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
   duelSolo: "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",

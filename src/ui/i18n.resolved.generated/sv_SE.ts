@@ -1002,7 +1002,7 @@ export const sv_SE: EnTranslations = {
         "rift_heart_pass": "Kasta det frusna hjärtat till din utvalda bundsförvant inom {passRange} yd, eller till närmaste bundsförvant om ditt mål inte är en. Utan någon bundsförvant inom räckhåll krossar det närmaste frusna eko (båda går sönder), och utan eko heller slungar du det mot Kaelvyr: han blir bedövad i {hurlStun} sek, tar {hurlPct}% av sin maximala hälsa i skada och hjärtat återvänder till dig {lodgeSec} sek senare. Det kan inte kastas under de första {passLock} sek efter att det nått dig. Varje passning gör det kallare för gott, och ett hjärta som hålls för länge krossas över alla.",
         "rift_bone_claw": "Riv en väckt hantlangare inom {clawRange} yd (ditt mål, annars den närmaste) för {clawPct}% av dess maximala hälsa. Med Ossenth som mål, eller ingen hantlangare inom räckhåll, river den honom i stället för {clawBossPct}% av hans maximala hälsa. {cooldown} sek nedkylning. Ett skeletts andra attacker gör ingen skada.",
         "rift_bone_wall": "Res en mur av ben runt din utvalda bundsförvant inom {wallRange} yd, eller den mest sårade: den absorberar skada motsvarande {wallPct}% av bundsförvantens maximala hälsa i {wallSec} sek. {cooldown} sek nedkylning.",
-        "rift_bone_burst": "Krossa dina egna ben och återvänd till din levande form på en gång, var du än är. Med Gravkallaren inom {burstRange} yd gör sprängningen även {burstPct}% av hans maximala hälsa i skada; längre bort bryter den bara förbannelsen.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Häll all din smedjehetta i Uppsyningsmannen som en enda eldstöt: vid full hetta gör den ungefär {heatSec} sek av din egen skada, mindre vid lägre hetta. Kräver minst {heatMin} i hetta. Hettan stiger medan du strider och lägger till upp till {heatPct}% till din skada; vid {heatMax} bränner den dig för {burnPct}% av din maximala hälsa varje sekund."
       }
     },
@@ -4794,7 +4794,7 @@ export const sv_SE: EnTranslations = {
         "riftFury": "Revan föder sin mästare: all skada den gör ökar med {pct}%. Den får ytterligare {per}% var {every}:e sek.",
         "riftFuryMax": "Revan föder sin mästare: all skada den gör ökar med {pct}%, dess fulla styrka.",
         "frozenHeart": "Ett fruset hjärta kyler dig varje sekund. Skicka det till en bundsförvant inom {range} yd med den extra åtgärdsknappen (inte under de första {lock} sek efter att det nått dig). Håller du det längre än {hold} sek krossas det över alla.",
-        "skeleton": "Du är ett skelett i {seconds} sek: dina besvärjelser och attacker är borta och bara benraden fungerar. Klös de väckta hantlangarna, mura in en bundsförvant, eller Spräng för att avsluta det på en gång var du än är (det träffar även Gravkallaren när han är inom räckhåll).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Din halva av salen är skelett i {seconds} sek: bara du kan skada gravskuggorna, och du kan inte skada Gravkallaren. Klös skuggorna innan halvorna byter, annars helar varje kvarvarande skugga honom.",
         "boneWall": "En mur av ben absorberar skadan du tar.",
         "silkSnare": "Silke klänger vid dig: du rör dig {pct}% långsammare i {seconds} sek. Zhyra kastar sig över den som rör vid hennes trådar, så kliv försiktigt över dem.",
@@ -14920,7 +14920,7 @@ export const sv_SE: EnTranslations = {
           "duelWon": "Du vinner utmaningen! Mästarens raseri brinner i dig.",
           "softEnrage": "Revan föder sin mästare. Revraseriet växer!",
           "heartCarried": "Ett fruset hjärta slår i ditt bröst. Skicka det vidare innan det krossas!",
-          "skeletonCursed": "Ditt kött faller bort. Använd din benrad: Klös hantlangarna, mura in en bundsförvant, eller Spräng honom.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Gravskuggorna sjunker in i Ossenth och lagar hans ben.",
           "corruptionRupture": "Avgrunden brister inuti dig! Rena nu, annars fortsätter den att slita i dig.",
           "duelSolo": "Revklyvarens utmaning kräver två spelare i salen. Ensam slipper du duellen.",

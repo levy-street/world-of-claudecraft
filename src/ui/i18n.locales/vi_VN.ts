@@ -16565,8 +16565,6 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.softEnrage': 'Rạn Nứt tiếp sức cho chủ nhân của nó. Cuồng Nộ Rạn Nứt tăng lên!',
   'sim.rift.kit.log.heartCarried':
     'Một Trái Tim Băng Giá đập trong lồng ngực bạn. Hãy chuyền nó đi trước khi nó vỡ tan!',
-  'sim.rift.kit.log.skeletonCursed':
-    'Thịt da bạn rơi rụng. Dùng thanh xương của bạn: Cào lũ quái, dựng tường cho đồng minh, hoặc Bùng Nổ vào hắn.',
   'sim.rift.kit.log.shadesMend': 'Lũ Bóng Ma Mồ chìm vào Ossenth và hàn gắn xương cốt của hắn.',
   'sim.rift.kit.log.corruptionRupture':
     'Vực thẳm vỡ toác bên trong bạn! Thanh tẩy ngay, nếu không nó sẽ tiếp tục xé rách bạn.',
@@ -23400,8 +23398,6 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Cào một con quái được hồi sinh trong vòng {clawRange} thước (mục tiêu của bạn, hoặc con gần nhất) gây sát thương bằng {clawPct}% máu tối đa của nó. Khi đang nhắm Ossenth, hoặc không có con quái nào trong tầm, nó cào hắn thay vào đó, gây {clawBossPct}% máu tối đa của hắn. Hồi chiêu {cooldown} giây. Các đòn đánh khác của bộ xương không gây sát thương.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     'Dựng một bức tường xương quanh đồng minh bạn đang nhắm trong vòng {wallRange} thước, hoặc đồng minh bị thương nặng nhất: nó hấp thụ sát thương bằng {wallPct}% máu tối đa của đồng minh đó trong {wallSec} giây. Hồi chiêu {cooldown} giây.',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Đập vỡ bộ xương của chính bạn và trở lại hình dạng sống ngay lập tức, từ bất kỳ đâu. Nếu Kẻ Gọi Mồ ở trong vòng {burstRange} thước, cú bùng nổ còn gây sát thương bằng {burstPct}% máu tối đa của hắn; ở xa hơn thì nó chỉ phá giải lời nguyền.',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     'Dồn toàn bộ Nhiệt Lò Rèn của bạn vào Đốc Công thành một luồng lửa bùng nổ: ở mức nhiệt tối đa nó gây khoảng {heatSec} giây sát thương của chính bạn, ít hơn khi nhiệt thấp hơn. Cần ít nhất {heatMin} nhiệt. Nhiệt tăng khi bạn chiến đấu và cộng thêm tối đa {heatPct}% sát thương; khi đạt {heatMax}, nó thiêu đốt bạn {burnPct}% máu tối đa mỗi giây.',
   'hudChrome.boneForm.title': 'Hình Dạng Bộ Xương',
@@ -25789,8 +25785,6 @@ export const vi_VN: Partial<Record<TranslationKey, string>> = {
     'Rạn Nứt tiếp sức cho chủ nhân của nó: mọi sát thương nó gây ra tăng {pct}%, sức mạnh tối đa.',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     'Một Trái Tim Băng Giá làm bạn tê buốt mỗi giây. Chuyển nó cho một đồng minh trong vòng {range} thước bằng Nút Hành Động Phụ (không được trong {lock} giây đầu sau khi nó đến tay bạn). Giữ nó lâu hơn {hold} giây thì nó vỡ tan lên tất cả mọi người.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Bạn chỉ còn là bộ xương trong {seconds} giây: phép và đòn đánh của bạn biến mất, chỉ thanh xương còn hoạt động. Cào lũ quái bị hồi sinh, dựng tường cho đồng minh, hoặc dùng Bùng Nổ để kết thúc ngay lập tức từ bất kỳ đâu (nó cũng đánh trúng Kẻ Gọi Mồ khi hắn ở trong tầm).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Nửa căn phòng của bạn hóa xương trong {seconds} giây: chỉ bạn mới gây hại được cho Bóng Ma Mồ, và bạn không thể gây hại cho Kẻ Gọi Mồ. Cào lũ bóng ma trước khi hai nửa đổi chỗ, nếu không mỗi con còn sót lại sẽ chữa lành cho hắn.',
   'hudChrome.auraEffect.riftKit.boneWall': 'Một bức tường xương hấp thụ sát thương bạn phải nhận.',

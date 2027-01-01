@@ -25987,7 +25987,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.bruteDazed': '크아악! 내 머리!',
   'sim.rift.kit.log.heartCarried': '얼어붙은 심장이 가슴속에서 뛴다. 산산조각 나기 전에 넘겨라!',
   'sim.rift.kit.log.skeletonCursed':
-    '살이 떨어져 나간다. 뼈 바를 사용하라: 할퀴기로 하수인을 찢고, 아군에게 장벽을 세우거나, 그에게 폭발을 날려라.',
+    '살이 떨어져 나간다. 저주가 끝날 때까지 뼈 바를 사용하라: 할퀴기로 하수인을 찢거나 아군에게 장벽을 세워라.',
   'sim.rift.kit.log.shadesMend': '무덤 그림자들이 오센스에게 스며들어 그의 뼈를 고친다.',
   'sim.rift.kit.name.emberRain': '잿불 우박',
   'sim.rift.kit.name.forgeBlast': '용광로 폭발',
@@ -26008,13 +26008,13 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    '어디서든 자신의 뼈를 터뜨려 즉시 살아 있는 모습으로 돌아옵니다. 무덤부름이가 {burstRange}미터 이내에 있으면 그의 최대 생명력의 {burstPct}%만큼 피해도 줍니다. 더 멀리 있으면 저주만 풀립니다.',
+    '어디서든 자신의 뼈를 터뜨려 즉시 살아 있는 모습으로 돌아옵니다. 오센스가 최대 생명력의 {burstHealPct}%만큼 치유되며, 같은 무덤 분단 동안 누구든 폭발을 다시 쓸 때마다 치유량이 이전보다 {burstStepPct}%씩 늘어납니다.',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '모든 용광로의 열기를 감독관에게 한 번의 화염 폭발로 쏟아붓습니다. 열기가 가득하면 자신의 피해량 약 {heatSec}초 분량을 주며, 열기가 낮을수록 적어집니다. 최소 {heatMin}의 열기가 필요합니다. 열기는 싸우는 동안 오르며 피해량을 최대 {heatPct}%까지 높입니다. {heatMax}에 이르면 매초 최대 생명력의 {burnPct}%만큼 자신을 태웁니다.',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     '얼어붙은 심장이 매초 당신을 얼립니다. 추가 행동 버튼으로 {range}미터 이내의 아군에게 넘기십시오(도착한 뒤 처음 {lock}초 동안은 불가). {hold}초보다 오래 쥐고 있으면 모두에게 산산조각 납니다.',
   'hudChrome.auraEffect.riftKit.skeleton':
-    '{seconds}초 동안 뼈가 됩니다: 주문과 공격을 쓸 수 없고 뼈 바만 사용할 수 있습니다. 되살아난 하수인을 할퀴거나, 아군에게 벽을 세우거나, 폭발로 어디서든 즉시 끝내십시오(무덤부름이가 사거리 안에 있으면 그에게도 적중합니다).',
+    '{seconds}초 동안 뼈가 됩니다: 주문과 공격을 쓸 수 없고 뼈 바만 사용할 수 있습니다. 되살아난 하수인이나 무덤부름이를 할퀴거나, 아군에게 벽을 세우십시오. 이 저주는 일찍 끝낼 수 없습니다.',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     '{seconds}초 동안 방의 당신 쪽 절반이 뼈가 됩니다: 무덤 그림자를 해칠 수 있는 것은 당신들뿐이며, 무덤부름이는 해칠 수 없습니다. 양쪽이 바뀌기 전에 그림자를 할퀴십시오. 남은 그림자는 모두 그를 치유합니다.',
   'hudChrome.auraEffect.riftKit.boneWall': '뼈 장벽이 받는 피해를 흡수합니다.',

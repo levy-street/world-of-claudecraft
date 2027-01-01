@@ -114,11 +114,11 @@ describe('extra action view', () => {
     expect(other.channelFrac).toBe(0);
   });
 
-  it('fills each slot from its own rows: a skeleton gets Claw, Bone Wall and Burst', () => {
+  it('fills each slot from its own rows: a skeleton gets Claw and Bone Wall, and Burst only in Grave Divide', () => {
     const auras = [{ id: RIFT_KIT_AURA.skeleton, remaining: 10, duration: 12 }];
     expect(extraActionState(input({ auras, slot: 0 })).def?.id).toBe('rift_bone_claw');
     expect(extraActionState(input({ auras, slot: 1 })).def?.id).toBe('rift_bone_wall');
-    expect(extraActionState(input({ auras, slot: 2 })).def?.id).toBe('rift_bone_burst');
+    expect(extraActionState(input({ auras, slot: 2 })).visible).toBe(false);
     // A Grave Divide skeleton can always return to flesh.
     const divide = [{ id: RIFT_KIT_AURA.skeletonDivide, remaining: 10, duration: 20 }];
     expect(extraActionState(input({ auras: divide, slot: 2 })).def?.id).toBe('rift_bone_burst');
@@ -222,7 +222,10 @@ describe('pressExtraAction', () => {
   });
 
   it('presses a side slot with its own sentinel, only while that slot is filled', () => {
-    const { w, castAbility } = world([{ id: RIFT_KIT_AURA.skeleton }]);
+    const cursed = world([{ id: RIFT_KIT_AURA.skeleton }]);
+    expect(pressExtraAction(cursed.w, 2)).toBe(false);
+    expect(cursed.castAbility).not.toHaveBeenCalled();
+    const { w, castAbility } = world([{ id: RIFT_KIT_AURA.skeletonDivide }]);
     expect(pressExtraAction(w, 2)).toBe(true);
     expect(castAbility).toHaveBeenCalledWith(EXTRA_ACTION_SLOT_ABILITY_IDS[2]);
     const purify = world([{ id: RIFT_KIT_AURA.corruption }]);

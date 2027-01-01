@@ -16689,8 +16689,6 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.duelWon': 'Kamu memenangkan tantangan! Amarah Sang Juara membara dalam dirimu.',
   'sim.rift.kit.log.softEnrage': 'Rift memberi makan tuannya. Amarah Rift bertambah!',
   'sim.rift.kit.log.heartCarried': 'Jantung Beku berdetak di dadamu. Operkan sebelum ia pecah!',
-  'sim.rift.kit.log.skeletonCursed':
-    'Dagingmu luruh. Gunakan bilah tulangmu: Cakar add-nya, lindungi sekutu dengan dinding, atau Ledakkan dia.',
   'sim.rift.kit.log.shadesMend':
     'Bayangan Kubur meresap ke dalam Ossenth dan memulihkan tulang-tulangnya.',
   'sim.rift.kit.log.corruptionRupture':
@@ -24383,8 +24381,6 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Cakar add yang bangkit dalam {clawRange} yard (targetmu, atau yang terdekat) sebesar {clawPct}% dari kesehatan maksimalnya. Bila Ossenth menjadi target, atau tidak ada add dalam jangkauan, cakaran mengenai dirinya sebesar {clawBossPct}% dari kesehatan maksimalnya. Cooldown {cooldown} dtk. Serangan lain sebuah kerangka tidak memberikan kerusakan.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     'Bangkitkan dinding tulang di sekitar sekutu yang kamu targetkan dalam {wallRange} yard, atau yang paling terluka: dinding itu menyerap kerusakan sebesar {wallPct}% dari kesehatan maksimal sekutu itu selama {wallSec} dtk. Cooldown {cooldown} dtk.',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Hancurkan tulangmu sendiri dan segera kembali ke wujud hidupmu, dari mana saja. Bila Pemanggil Kubur berada dalam {burstRange} yard, ledakan itu juga memberikan {burstPct}% dari kesehatan maksimalnya; lebih jauh dari itu, ledakan hanya mematahkan kutukannya.',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     'Curahkan seluruh Panas Tempa-mu ke Sang Pengawas sebagai satu semburan api: pada panas penuh ia memberikan kira-kira {heatSec} dtk kerusakanmu sendiri, lebih sedikit pada panas yang lebih rendah. Membutuhkan setidaknya {heatMin} panas. Panas naik selama kamu bertarung dan menambah hingga {heatPct}% pada kerusakanmu; pada {heatMax} ia membakarmu sebesar {burnPct}% dari kesehatan maksimalmu setiap detik.',
   'hudChrome.boneForm.title': 'Wujud Kerangka',
@@ -26094,8 +26090,6 @@ export const id_ID: Partial<Record<TranslationKey, string>> = {
     'Rift memberi makan tuannya: semua kerusakan yang ia berikan meningkat {pct}%, kekuatan penuhnya.',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     'Jantung Beku membekukanmu setiap detik. Oper ke sekutu dalam {range} yard dengan Tombol Aksi Ekstra (tidak dalam {lock} dtk pertama setelah ia sampai padamu). Pegang lebih dari {hold} dtk dan ia pecah mengenai semua orang.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Kamu menjadi tulang belulang selama {seconds} dtk: mantra dan seranganmu hilang dan hanya bilah tulang yang berfungsi. Cakar add yang bangkit, lindungi sekutu dengan dinding, atau Ledakkan untuk segera mengakhirinya dari mana saja (ledakan itu juga mengenai Pemanggil Kubur bila ia dalam jangkauan).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Separuh ruanganmu menjadi tulang belulang selama {seconds} dtk: hanya kamu yang bisa melukai Bayangan Kubur, dan kamu tidak bisa melukai Pemanggil Kubur. Cakar bayangan-bayangan itu sebelum kedua separuh bertukar, atau setiap yang tersisa akan memulihkannya.',
   'hudChrome.auraEffect.riftKit.boneWall': 'Dinding tulang menyerap kerusakan yang kamu terima.',

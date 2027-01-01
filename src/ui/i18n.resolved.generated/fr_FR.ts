@@ -1002,7 +1002,7 @@ export const fr_FR: EnTranslations = {
         "rift_heart_pass": "Lancez le Cœur gelé à l'allié ciblé à moins de {passRange} yards, ou à l'allié le plus proche si votre cible n'en est pas un. Sans allié à portée, il brise l'Écho gelé le plus proche (les deux se brisent), et sans écho non plus, vous le projetez sur Kaelvyr : il est étourdi pendant {hurlStun} s, perd {hurlPct}% de sa vie maximale, et le cœur vous revient {lodgeSec} s plus tard. Il ne peut pas être lancé durant les {passLock} premières secondes après l'avoir reçu. Chaque passe le rend plus froid pour de bon, et un cœur gardé trop longtemps se brise sur tout le monde.",
         "rift_bone_claw": "Lacérez un renfort relevé à moins de {clawRange} yards (votre cible, sinon le plus proche) pour {clawPct}% de sa vie maximale. Si Ossenth est ciblé, ou si aucun renfort n'est à portée, c'est lui que vous lacérez pour {clawBossPct}% de sa vie maximale. Temps de recharge : {cooldown} s. Les autres attaques d'un squelette n'infligent aucun dégât.",
         "rift_bone_wall": "Dressez un mur d'os autour de l'allié ciblé à moins de {wallRange} yards, ou du plus blessé : il absorbe des dégâts égaux à {wallPct}% de la vie maximale de cet allié pendant {wallSec} s. Temps de recharge : {cooldown} s.",
-        "rift_bone_burst": "Brisez vos propres os et retrouvez aussitôt votre forme vivante, où que vous soyez. Si l'Appeleur des tombes est à moins de {burstRange} yards, l'éclatement inflige aussi {burstPct}% de sa vie maximale ; plus loin, il ne fait que rompre la malédiction.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Déversez toute votre Chaleur de la forge sur le Surveillant en une seule gerbe de feu : à pleine chaleur, elle inflige environ {heatSec} s de vos propres dégâts, moins à chaleur plus basse. Nécessite au moins {heatMin} de chaleur. La chaleur monte pendant que vous combattez et ajoute jusqu'à {heatPct}% à vos dégâts ; à {heatMax}, elle vous brûle pour {burnPct}% de votre vie maximale chaque seconde."
       }
     },
@@ -4794,7 +4794,7 @@ export const fr_FR: EnTranslations = {
         "riftFury": "La faille nourrit son maître : tous ses dégâts sont augmentés de {pct}%. Ils augmentent encore de {per}% toutes les {every} s.",
         "riftFuryMax": "La faille nourrit son maître : tous ses dégâts sont augmentés de {pct}%, sa pleine puissance.",
         "frozenHeart": "Un Cœur gelé vous glace chaque seconde. Passez-le à un allié à moins de {range} yards avec le bouton d'action supplémentaire (impossible durant les {lock} premières secondes après l'avoir reçu). Gardez-le plus de {hold} s et il se brise sur tout le monde.",
-        "skeleton": "Vous n'êtes plus qu'os pendant {seconds} s : vos sorts et attaques disparaissent et seule la barre d'os fonctionne. Griffez les renforts relevés, dressez un mur autour d'un allié, ou utilisez Éclatement pour y mettre fin aussitôt, où que vous soyez (il touche aussi l'Appeleur des tombes s'il est à portée).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Votre moitié de la salle n'est plus qu'os pendant {seconds} s : vous seul pouvez blesser les Ombres sépulcrales, et vous ne pouvez pas blesser l'Appeleur des tombes. Griffez les ombres avant que les moitiés ne s'inversent, sinon chacune de celles qui restent le soigne.",
         "boneWall": "Un mur d'os absorbe les dégâts que vous subissez.",
         "silkSnare": "La soie colle à vous : vous vous déplacez {pct}% moins vite pendant {seconds} s. Zhyra bondit sur quiconque touche ses fils, alors enjambez-les avec prudence.",
@@ -14920,7 +14920,7 @@ export const fr_FR: EnTranslations = {
           "duelWon": "Vous remportez le défi ! La Fureur du champion brûle en vous.",
           "softEnrage": "La faille nourrit son maître. La Fureur de la faille grandit !",
           "heartCarried": "Un Cœur gelé bat dans votre poitrine. Passez-le avant qu'il ne se brise !",
-          "skeletonCursed": "Votre chair se détache. Utilisez votre barre d'os : Griffe sur les renforts, Mur d'os sur un allié, ou Éclatement sur lui.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Les Ombres sépulcrales s'enfoncent dans Ossenth et réparent ses os.",
           "corruptionRupture": "L'abîme se rompt en vous ! Purifiez-vous maintenant ou il continuera de vous déchirer.",
           "duelSolo": "Le Défi de Brise-faille nécessite deux joueurs dans la salle. Seul, vous êtes épargné par le duel.",

@@ -1002,7 +1002,7 @@ export const cs_CZ: EnTranslations = {
         "rift_heart_pass": "Hodíš Zmrzlé srdce spojenci v cíli do {passRange} yardů, nebo nejbližšímu spojenci, pokud tvůj cíl spojencem není. Není-li žádný spojenec v dosahu, roztříští nejbližší Zmrzlou ozvěnu (rozbijí se obě), a není-li ani ozvěna, mrštíš ho po Kaelvyrovi: bude omráčen na {hurlStun} s, utrpí {hurlPct} % svého maximálního zdraví a srdce se ti vrátí o {lodgeSec} s později. Nelze ho hodit během prvních {passLock} s poté, co k tobě dorazí. Každé předání ho natrvalo ochladí a srdce držené příliš dlouho se roztříští na všech.",
         "rift_bone_claw": "Drápneš povstalého pomocníka do {clawRange} yardů (svůj cíl, jinak nejbližšího) za {clawPct} % jeho maximálního zdraví. Máš-li v cíli Ossentha, nebo není žádný pomocník v dosahu, drápneš místo toho jeho za {clawBossPct} % jeho maximálního zdraví. Přebíjení {cooldown} s. Ostatní útoky kostlivce nezpůsobují žádné poškození.",
         "rift_bone_wall": "Vztyčíš kostěnou zeď kolem spojence v cíli do {wallRange} yardů, nebo kolem nejzraněnějšího: po dobu {wallSec} s pohltí poškození rovné {wallPct} % maximálního zdraví toho spojence. Přebíjení {cooldown} s.",
-        "rift_bone_burst": "Roztříštíš vlastní kosti a okamžitě se odkudkoli vrátíš do živé podoby. Je-li Hrobovolající do {burstRange} yardů, výbuch mu navíc způsobí {burstPct} % jeho maximálního zdraví; dál od něj jen zlomí kletbu.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Vlij všechen svůj Žár kovárny do Dozorce jako jeden výbuch ohně: při plném žáru způsobí zhruba {heatSec} s tvého vlastního poškození, při nižším žáru méně. Vyžaduje aspoň {heatMin} žáru. Žár roste, zatímco bojuješ, a přidává až {heatPct} % k tvému poškození; při {heatMax} tě každou sekundu pálí za {burnPct} % tvého maximálního zdraví."
       }
     },
@@ -4794,7 +4794,7 @@ export const cs_CZ: EnTranslations = {
         "riftFury": "Trhlina živí svého pána: veškeré jeho poškození je zvýšeno o {pct} %. Každých {every} s získá dalších {per} %.",
         "riftFuryMax": "Trhlina živí svého pána: veškeré jeho poškození je zvýšeno o {pct} %, na plnou sílu.",
         "frozenHeart": "Zmrzlé srdce tě každou sekundu zmrazuje. Předej ho spojenci do {range} yardů pomocí Tlačítka zvláštní akce (ne během prvních {lock} s poté, co k tobě dorazí). Když ho podržíš déle než {hold} s, roztříští se na všech.",
-        "skeleton": "Po dobu {seconds} s jsi jen kosti: tvá kouzla a útoky jsou pryč a funguje jen kostěná lišta. Drápni povstalé pomocníky, obeznej spojence zdí, nebo to Výbuchem okamžitě ukonči odkudkoli (zasáhne i Hrobovolajícího, je-li v dosahu).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Tvá polovina místnosti je po dobu {seconds} s jen kosti: jen ty můžeš zraňovat Hrobové stíny a nemůžeš zraňovat Hrobovolajícího. Drápni stíny, než se poloviny prohodí, jinak ho každý zbylý vyléčí.",
         "boneWall": "Kostěná zeď pohlcuje poškození, které utrpíš.",
         "silkSnare": "Lepí se na tebe hedvábí: po dobu {seconds} s se pohybuješ o {pct} % pomaleji. Zhyra se vrhá na každého, kdo se dotkne jejích vláken, tak je opatrně překračuj.",
@@ -14920,7 +14920,7 @@ export const cs_CZ: EnTranslations = {
           "duelWon": "Vyhrál(a) jsi výzvu! Hoří v tobě Šampionova zuřivost.",
           "softEnrage": "Trhlina živí svého pána. Zuřivost trhliny roste!",
           "heartCarried": "V hrudi ti bije Zmrzlé srdce. Předej ho dál, než se roztříští!",
-          "skeletonCursed": "Maso z tebe opadává. Použij kostěnou lištu: Drápni pomocníky, obeznej spojence zdí, nebo na něj použij Výbuch.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Hrobové stíny se vnoří do Ossentha a zacelí jeho kosti.",
           "corruptionRupture": "Propast se v tobě protrhla! Očisti se hned, jinak tě bude dál trhat.",
           "duelSolo": "Výzva Trhlinorvače potřebuje v místnosti dva hráče. Sám (sama) jsi souboje ušetřen(a).",

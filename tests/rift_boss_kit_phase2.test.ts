@@ -271,7 +271,7 @@ describe('Zhyra, the Silkmother', () => {
 });
 
 describe('Ossenth, the Gravecaller', () => {
-  it('rank C: the Skeletal Curse locks the spellbook and hands over Claw, Bone Wall and Burst', () => {
+  it('rank C: the Skeletal Curse locks the spellbook, hands over Claw and Bone Wall, and cannot be ended early', () => {
     const { sim, inst, boss, partner } = bossFloor('rift_boss_necro', 'C', {
       partner: true,
       gm: false,
@@ -286,7 +286,7 @@ describe('Ossenth, the Gravecaller', () => {
     expect(wears(bones, RIFT_KIT_AURA.skeleton)).toBe(true);
     expect(extraActionForSlot(bones, 0)?.id).toBe('rift_bone_claw');
     expect(extraActionForSlot(bones, 1)?.id).toBe('rift_bone_wall');
-    expect(extraActionForSlot(bones, 2)?.id).toBe('rift_bone_burst');
+    expect(extraActionForSlot(bones, 2)).toBeNull();
     // The spellbook is locked.
     const errors: SimEvent[] = [];
     sim.castAbility(bones.id === sim.player.id ? 'heroic_strike' : 'fireball', bones.id);
@@ -315,16 +315,18 @@ describe('Ossenth, the Gravecaller', () => {
     bones.targetId = ally.id;
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[1], bones.id);
     expect(wears(ally, RIFT_KIT_AURA.boneWall)).toBe(true);
-    // Burst hits him hard and ends the form at once.
+    // Burst is not on this bar: the press changes nothing, and the clock ends the form.
     bones.pos = { ...boss.pos, x: boss.pos.x + 4 };
+    const beforePress = boss.hp;
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[2], bones.id);
-    expect(boss.hp).toBeLessThanOrEqual(
-      bossHp - Math.round(boss.maxHp * RIFT_KIT_TUNING.skeleton.burst.bossMaxHpShare) * 0.5,
-    );
+    expect(boss.hp).toBe(beforePress);
+    expect(bones.riftKitForm).toBe('curse');
+    until(sim, () => bones.riftKitForm === undefined, RIFT_KIT_TUNING.skeleton.durationSec + 1, [
+      sim.player,
+      p,
+    ]);
     expect(bones.riftKitForm).toBeUndefined();
     expect(wears(bones, RIFT_KIT_AURA.skeleton)).toBe(false);
-    sim.tick();
-    expect(effect(inst, 'skeleton')?.phase).toBe('ended');
     void errors;
   });
 
@@ -382,7 +384,7 @@ describe('Ossenth, the Gravecaller', () => {
     expect(sim.entities.has(shade.id)).toBe(false);
   });
 
-  it('Grave Divide Burst returns a skeleton to flesh without damaging Ossenth', () => {
+  it('Grave Divide Burst returns a skeleton to flesh and heals Ossenth', () => {
     const { sim, inst, boss, partner } = bossFloor('rift_boss_necro', 'B', {
       partner: true,
       gm: false,
@@ -395,6 +397,7 @@ describe('Ossenth, the Gravecaller', () => {
     const bones = sim.entities.get(divide.skeletonIds[0]) as Entity;
     const originalLiving = [...divide.livingIds];
     bones.pos = { ...boss.pos };
+    boss.hp = Math.round(boss.maxHp * 0.5);
     const bossHp = boss.hp;
 
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[2], bones.id);
@@ -402,7 +405,7 @@ describe('Ossenth, the Gravecaller', () => {
     expect(bones.riftKitForm).toBeUndefined();
     expect(divide.skeletonIds).not.toContain(bones.id);
     expect(divide.livingIds).toContain(bones.id);
-    expect(boss.hp).toBe(bossHp);
+    expect(boss.hp - bossHp).toBe(Math.round(boss.maxHp * 0.02));
     expect(wears(bones, RIFT_KIT_AURA.skeletonDivide)).toBe(false);
     expect(extraActionForSlot(bones, 2)).toBeNull();
 

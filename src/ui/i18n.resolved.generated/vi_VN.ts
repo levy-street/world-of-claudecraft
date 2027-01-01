@@ -1002,7 +1002,7 @@ export const vi_VN: EnTranslations = {
         "rift_heart_pass": "Ném Trái Tim Băng Giá cho đồng minh bạn đang nhắm trong vòng {passRange} thước, hoặc cho đồng minh gần nhất nếu mục tiêu của bạn không phải đồng minh. Nếu không có đồng minh nào trong tầm, nó đập vỡ Tiếng Vọng Băng Giá gần nhất (cả hai cùng vỡ), và nếu cũng không có tiếng vọng nào, bạn ném nó vào Kaelvyr: hắn bị choáng {hurlStun} giây, chịu sát thương bằng {hurlPct}% máu tối đa, và trái tim quay về với bạn {lodgeSec} giây sau đó. Không thể ném trong {passLock} giây đầu sau khi nó đến tay bạn. Mỗi lần chuyền làm nó lạnh hơn vĩnh viễn, và một trái tim bị giữ quá lâu sẽ vỡ tan lên tất cả mọi người.",
         "rift_bone_claw": "Cào một con quái được hồi sinh trong vòng {clawRange} thước (mục tiêu của bạn, hoặc con gần nhất) gây sát thương bằng {clawPct}% máu tối đa của nó. Khi đang nhắm Ossenth, hoặc không có con quái nào trong tầm, nó cào hắn thay vào đó, gây {clawBossPct}% máu tối đa của hắn. Hồi chiêu {cooldown} giây. Các đòn đánh khác của bộ xương không gây sát thương.",
         "rift_bone_wall": "Dựng một bức tường xương quanh đồng minh bạn đang nhắm trong vòng {wallRange} thước, hoặc đồng minh bị thương nặng nhất: nó hấp thụ sát thương bằng {wallPct}% máu tối đa của đồng minh đó trong {wallSec} giây. Hồi chiêu {cooldown} giây.",
-        "rift_bone_burst": "Đập vỡ bộ xương của chính bạn và trở lại hình dạng sống ngay lập tức, từ bất kỳ đâu. Nếu Kẻ Gọi Mồ ở trong vòng {burstRange} thước, cú bùng nổ còn gây sát thương bằng {burstPct}% máu tối đa của hắn; ở xa hơn thì nó chỉ phá giải lời nguyền.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Dồn toàn bộ Nhiệt Lò Rèn của bạn vào Đốc Công thành một luồng lửa bùng nổ: ở mức nhiệt tối đa nó gây khoảng {heatSec} giây sát thương của chính bạn, ít hơn khi nhiệt thấp hơn. Cần ít nhất {heatMin} nhiệt. Nhiệt tăng khi bạn chiến đấu và cộng thêm tối đa {heatPct}% sát thương; khi đạt {heatMax}, nó thiêu đốt bạn {burnPct}% máu tối đa mỗi giây."
       }
     },
@@ -4794,7 +4794,7 @@ export const vi_VN: EnTranslations = {
         "riftFury": "Rạn Nứt tiếp sức cho chủ nhân của nó: mọi sát thương nó gây ra tăng {pct}%. Nó tăng thêm {per}% mỗi {every} giây.",
         "riftFuryMax": "Rạn Nứt tiếp sức cho chủ nhân của nó: mọi sát thương nó gây ra tăng {pct}%, sức mạnh tối đa.",
         "frozenHeart": "Một Trái Tim Băng Giá làm bạn tê buốt mỗi giây. Chuyển nó cho một đồng minh trong vòng {range} thước bằng Nút Hành Động Phụ (không được trong {lock} giây đầu sau khi nó đến tay bạn). Giữ nó lâu hơn {hold} giây thì nó vỡ tan lên tất cả mọi người.",
-        "skeleton": "Bạn chỉ còn là bộ xương trong {seconds} giây: phép và đòn đánh của bạn biến mất, chỉ thanh xương còn hoạt động. Cào lũ quái bị hồi sinh, dựng tường cho đồng minh, hoặc dùng Bùng Nổ để kết thúc ngay lập tức từ bất kỳ đâu (nó cũng đánh trúng Kẻ Gọi Mồ khi hắn ở trong tầm).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Nửa căn phòng của bạn hóa xương trong {seconds} giây: chỉ bạn mới gây hại được cho Bóng Ma Mồ, và bạn không thể gây hại cho Kẻ Gọi Mồ. Cào lũ bóng ma trước khi hai nửa đổi chỗ, nếu không mỗi con còn sót lại sẽ chữa lành cho hắn.",
         "boneWall": "Một bức tường xương hấp thụ sát thương bạn phải nhận.",
         "silkSnare": "Tơ bám chặt lấy bạn: bạn di chuyển chậm hơn {pct}% trong {seconds} giây. Zhyra vồ lấy bất kỳ ai chạm vào sợi tơ của ả, nên hãy bước qua chúng thật cẩn thận.",
@@ -14920,7 +14920,7 @@ export const vi_VN: EnTranslations = {
           "duelWon": "Bạn thắng lời thách đấu! Cuồng Nộ Nhà Vô Địch bùng cháy trong bạn.",
           "softEnrage": "Rạn Nứt tiếp sức cho chủ nhân của nó. Cuồng Nộ Rạn Nứt tăng lên!",
           "heartCarried": "Một Trái Tim Băng Giá đập trong lồng ngực bạn. Hãy chuyền nó đi trước khi nó vỡ tan!",
-          "skeletonCursed": "Thịt da bạn rơi rụng. Dùng thanh xương của bạn: Cào lũ quái, dựng tường cho đồng minh, hoặc Bùng Nổ vào hắn.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Lũ Bóng Ma Mồ chìm vào Ossenth và hàn gắn xương cốt của hắn.",
           "corruptionRupture": "Vực thẳm vỡ toác bên trong bạn! Thanh tẩy ngay, nếu không nó sẽ tiếp tục xé rách bạn.",
           "duelSolo": "Lời Thách Đấu Của Kẻ Xé Rạn cần hai người chơi trong phòng. Chỉ có một mình, bạn được miễn trận đấu tay đôi.",

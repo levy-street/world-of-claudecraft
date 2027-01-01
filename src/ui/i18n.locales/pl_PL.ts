@@ -26288,8 +26288,6 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Oddany pojedynek podsycił jego pogardę: wszystkie obrażenia zadawane przez Durgana są zwiększone o {pct}% do końca walki. Każdy oddany pojedynek dodaje {per}%, maksymalnie do {max}%.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     'Jedwab lepi się do ciebie: poruszasz się o {pct}% wolniej przez {seconds} sek. Zhyra rzuca się na każdego, kto dotknie jej nici, więc przechodź nad nimi ostrożnie.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Przez {seconds} sek. jesteś samymi kośćmi: twoje zaklęcia i ataki znikają i działa tylko pasek kości. Szarp powstałe sługi, otocz sojusznika ścianą albo użyj Rozprysku, by zakończyć to od razu z dowolnego miejsca (trafia też Przywoływacza Grobów, gdy jest w zasięgu).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Twoja połowa sali to przez {seconds} sek. same kości: tylko ty możesz ranić Grobowe Cienie, a nie możesz ranić Przywoływacza Grobów. Rozszarp cienie, zanim połowy się zamienią, inaczej każdy pozostały go uleczy.',
   'hudChrome.auraEffect.riftKit.tether':
@@ -26311,8 +26309,6 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
     'Teraz piszesz na kanale {channel}. Wpisz /s, aby wrócić do kanału Mów.',
   'hudChrome.chatHints.switchedSay': 'Teraz piszesz na kanale Mów (tylko gracze w pobliżu).',
   'hudChrome.extraAction.label': 'Dodatkowa akcja',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Roztrzaskaj własne kości i natychmiast wróć do żywej postaci, z dowolnego miejsca. Gdy Przywoływacz Grobów jest w promieniu {burstRange} jardów, rozprysk zadaje mu też {burstPct}% jego maksymalnego zdrowia; z dalszej odległości tylko łamie klątwę.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     'Rozszarp przywołanego sługę w promieniu {clawRange} jardów (twój cel, w przeciwnym razie najbliższy) za {clawPct}% jego maksymalnego zdrowia. Gdy celem jest Ossenth albo żaden sługa nie jest w zasięgu, szarpie zamiast tego jego za {clawBossPct}% jego maksymalnego zdrowia. Odnowienie: {cooldown} sek. Pozostałe ataki szkieletu nie zadają obrażeń.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26516,8 +26512,6 @@ export const pl_PL: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.reflectionSolo':
     'Twoje odbicie wychodzi z pustki obok ciebie. Powal je, zanim zapadnie się w ciebie!',
   'sim.rift.kit.log.shadesMend': 'Grobowe Cienie wnikają w Ossentha i scalają jego kości.',
-  'sim.rift.kit.log.skeletonCursed':
-    'Twoje ciało odpada. Użyj paska kości: szarp sługi, otocz sojusznika ścianą albo uderz go Rozpryskiem.',
   'sim.rift.kit.log.softEnrage': 'Szczelina karmi swojego pana. Furia Szczeliny rośnie!',
   'sim.rift.kit.name.ambush': 'Zasadzka z Sufitu',
   'sim.rift.kit.name.ambushSplash': 'Rozprysk Jadu',

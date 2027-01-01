@@ -25,8 +25,6 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'Araña a un esbirro alzado a menos de {clawRange} m (tu objetivo o, si no, el más cercano) por un {clawPct}% de su salud máxima. Con Ossenth como objetivo, o sin esbirros a tu alcance, lo araña a él por un {clawBossPct}% de su salud máxima. {cooldown} s de reutilización. Los demás ataques de un esqueleto no infligen daño.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     'Alza un muro de hueso alrededor del aliado que tengas como objetivo a menos de {wallRange} m, o del más herido: absorbe daño igual al {wallPct}% de la salud máxima de ese aliado durante {wallSec} s. {cooldown} s de reutilización.',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Haz añicos tus propios huesos y recupera tu forma viva al instante, desde cualquier lugar. Si el Invocador de Tumbas está a menos de {burstRange} m, el estallido también le inflige un {burstPct}% de su salud máxima; más lejos solo rompe la maldición.',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     'Vierte todo tu Calor de la Forja sobre el Capataz en una sola ráfaga de fuego: con el calor al máximo inflige unos {heatSec} s de tu propio daño, menos con menos calor. Necesita al menos {heatMin} de calor. El calor sube mientras combates y añade hasta un {heatPct}% a tu daño; con {heatMax} te quema un {burnPct}% de tu salud máxima cada segundo.',
   'hudChrome.boneForm.title': 'Forma esquelética',
@@ -92,8 +90,6 @@ export const es: Partial<Record<TranslationKey, string>> = {
     'La brecha alimenta a su amo: todo el daño que inflige aumenta un {pct}%, su fuerza máxima.',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     'Un Corazón Helado te congela cada segundo. Pásaselo a un aliado a menos de {range} m con el Botón de acción adicional (no durante los primeros {lock} s tras recibirlo). Si lo retienes más de {hold} s, se hace añicos sobre todos.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Eres solo huesos durante {seconds} s: tus hechizos y ataques desaparecen y solo funciona la barra de hueso. Araña a los esbirros alzados, levanta un muro sobre un aliado o usa Estallido para terminarlo al instante desde cualquier lugar (también golpea al Invocador de Tumbas si está a tu alcance).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Tu mitad de la sala es solo huesos durante {seconds} s: solo tú puedes dañar a las Sombras Sepulcrales, y no puedes dañar al Invocador de Tumbas. Araña a las sombras antes de que las mitades se intercambien, o cada una que quede lo sanará.',
   'hudChrome.auraEffect.riftKit.boneWall': 'Un muro de hueso absorbe el daño que recibes.',
@@ -334,8 +330,6 @@ export const es: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.softEnrage': 'La brecha alimenta a su amo. ¡La Furia de la Brecha crece!',
   'sim.rift.kit.log.heartCarried':
     'Un Corazón Helado late en tu pecho. ¡Pásalo antes de que se haga añicos!',
-  'sim.rift.kit.log.skeletonCursed':
-    'Tu carne se desprende. Usa tu barra de hueso: Araña a los esbirros, levanta un muro sobre un aliado o lánzale un Estallido.',
   'sim.rift.kit.log.shadesMend':
     'Las Sombras Sepulcrales se hunden en Ossenth y le reparan los huesos.',
   'sim.rift.kit.log.corruptionRupture':

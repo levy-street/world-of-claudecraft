@@ -274,7 +274,7 @@ export interface RiftKitPounceView extends EffectBase {
   toZ: number;
 }
 /** Ossenth: a player in skeleton form. 'curse' = the Skeletal Curse (Claw,
- *  Bone Wall, Burst), 'divide' = a Grave Divide skeleton (Claw, Bone Wall,
+ *  Bone Wall), 'divide' = a Grave Divide skeleton (Claw, Bone Wall,
  *  Burst to return to flesh). */
 export interface RiftKitSkeletonView extends EffectBase {
   kind: 'skeleton';
@@ -294,7 +294,7 @@ export interface RiftKitDivideView extends EffectBase {
   shadeIds: number[];
 }
 /** Ossenth: a skeleton's button landing (Claw on an add, Bone Wall on an
- *  ally, Burst on the boss or on self), a short flash for the renderer. */
+ *  ally, Burst on self), a short flash for the renderer. */
 export interface RiftKitBoneActView extends EffectBase {
   kind: 'boneAct';
   action: 'claw' | 'wall' | 'burst';
@@ -459,6 +459,8 @@ export interface RiftBossKitState {
   raisedIds: number[];
   /** Players who already took their skeleton turn and used Burst this window. */
   divideReturned?: number[];
+  /** Bursts used in the current Grave Divide (each one heals Ossenth more). */
+  divideBursts?: number;
   /** Mavrok: heat per player id. */
   heat: Map<number, RiftKitHeatBook>;
   /** Krellun: corruption per player id (0..max). */

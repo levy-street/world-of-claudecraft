@@ -14,7 +14,8 @@ player purifies at will, leaving a pool, + Abyssal Tentacles), Durgan
 into a pillar dazes him), Kaelvyr (`rift_boss_frost`, `frost.ts`: Frozen Heart pass,
 solo throw into an echo or at him, + Frozen Echoes he blinks away from), Zhyra
 (`rift_boss_venom`, `venom.ts`: Ceiling Ambush + Silken Snare), Ossenth
-(`rift_boss_necro`, `necro.ts`: Skeletal Curse bone bar + Grave Divide) and Mavrok
+(`rift_boss_necro`, `necro.ts`: Skeletal Curse bone bar on a damage dealer + Grave
+Divide; who each may take is PURE in `necro_roles.ts`) and Mavrok
 (`rift_boss_ember`, `ember.ts`: personal Forge Heat + Forge Eruption fissures).
 
 ## Map

@@ -1002,7 +1002,7 @@ export const tr_TR: EnTranslations = {
         "rift_heart_pass": "Donmuş Kalp'i {passRange} yarda içindeki hedeflediğin müttefike, hedefin müttefik değilse en yakın müttefike fırlat. Menzilde müttefik yoksa en yakın Donmuş Yankı'yı parçalar (ikisi de kırılır); yankı da yoksa onu Kaelvyr'e savurursun: {hurlStun} sn sersemler, azami canının %{hurlPct} kadarını kaybeder ve kalp {lodgeSec} sn sonra sana geri döner. Sana ulaştıktan sonraki ilk {passLock} sn içinde fırlatılamaz. Her aktarım onu kalıcı olarak daha da soğutur ve çok uzun tutulan bir kalp herkesin üzerinde parçalanır.",
         "rift_bone_claw": "{clawRange} yarda içindeki diriltilmiş bir yardımcıyı (hedefini, yoksa en yakınını) azami canının %{clawPct} kadarıyla pençele. Ossenth hedefindeyse ya da menzilde yardımcı yoksa onun yerine Ossenth'i azami canının %{clawBossPct} kadarıyla pençeler. {cooldown} sn bekleme süresi. Bir iskeletin diğer saldırıları hasar vermez.",
         "rift_bone_wall": "{wallRange} yarda içindeki hedeflediğin müttefikin ya da en yaralı olanın etrafında bir kemik duvarı yükselt: {wallSec} sn boyunca o müttefikin azami canının %{wallPct} kadar hasarı emer. {cooldown} sn bekleme süresi.",
-        "rift_bone_burst": "Kendi kemiklerini parçala ve her yerden anında canlı haline dön. Mezarçağıran {burstRange} yarda içindeyse patlama ayrıca onun azami canının %{burstPct} kadarı hasar verir; daha uzaktaysa yalnızca laneti kırar.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Tüm Ocak Isını tek bir ateş patlaması olarak Gözetmen'e boşalt: tam ısıda yaklaşık {heatSec} sn'lik kendi hasarın kadar vurur, daha düşük ısıda daha az. En az {heatMin} ısı gerekir. Isı sen dövüştükçe yükselir ve hasarına %{heatPct} kadar ekler; {heatMax} ısıda seni her saniye azami canının %{burnPct} kadarıyla yakar."
       }
     },
@@ -4794,7 +4794,7 @@ export const tr_TR: EnTranslations = {
         "riftFury": "Yarık efendisini besliyor: verdiği tüm hasar %{pct} artar. Her {every} sn'de bir %{per} daha kazanır.",
         "riftFuryMax": "Yarık efendisini besliyor: verdiği tüm hasar %{pct} artar, bu onun tam gücüdür.",
         "frozenHeart": "Bir Donmuş Kalp seni her saniye dondurur. Onu Ekstra Eylem Düğmesi ile {range} yarda içindeki bir müttefike aktar (sana ulaştıktan sonraki ilk {lock} sn içinde olmaz). {hold} sn'den uzun tutarsan herkesin üzerinde parçalanır.",
-        "skeleton": "{seconds} sn boyunca kemiksin: büyülerin ve saldırıların gider, yalnızca kemik çubuğu çalışır. Diriltilmiş yardımcıları Pençele, bir müttefike duvar ör ya da her yerden anında bitirmek için Patlat (Mezarçağıran menzildeyse ona da isabet eder).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Odanın senin yarın {seconds} sn boyunca kemik: Mezar Gölgelerine yalnızca sen zarar verebilirsin ve Mezarçağıran'a zarar veremezsin. Yarılar yer değiştirmeden önce gölgeleri Pençele, yoksa geride kalan her biri onu iyileştirir.",
         "boneWall": "Bir kemik duvarı aldığın hasarı emer.",
         "silkSnare": "İpek üzerine yapışıyor: {seconds} sn boyunca %{pct} daha yavaş hareket edersin. Zhyra ipliklerine dokunan herkesin üzerine atılır, bu yüzden üzerlerinden dikkatle geç.",
@@ -14920,7 +14920,7 @@ export const tr_TR: EnTranslations = {
           "duelWon": "Meydan okumayı kazandın! Şampiyonun Öfkesi içinde yanıyor.",
           "softEnrage": "Yarık efendisini besliyor. Yarık Öfkesi büyüyor!",
           "heartCarried": "Göğsünde bir Donmuş Kalp atıyor. Parçalanmadan önce onu aktar!",
-          "skeletonCursed": "Etin dökülüyor. Kemik çubuğunu kullan: yardımcıları Pençele, bir müttefike duvar ör ya da ona Patlama uygula.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "Mezar Gölgeleri Ossenth'in içine çöküp kemiklerini onarıyor.",
           "corruptionRupture": "Uçurum içinde yırtılıyor! Hemen Arındır, yoksa seni parçalamaya devam edecek.",
           "duelSolo": "Yarıkyaran'ın Meydan Okuması için odada iki oyuncu gerekir. Tek başına olduğundan düellodan muafsın.",

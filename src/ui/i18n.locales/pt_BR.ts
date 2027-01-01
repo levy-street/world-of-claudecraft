@@ -26383,8 +26383,6 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
     'Um duelo entregue alimentou o desprezo dele: todo o dano que Durgan causa aumenta em {pct}% pelo resto da luta. Cada duelo entregue adiciona {per}%, até {max}%.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     'A seda gruda em você: você se move {pct}% mais devagar por {seconds} s. Zhyra salta sobre quem toca seus fios, então passe por cima deles com cuidado.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Você é só ossos por {seconds} s: seus feitiços e ataques somem e só a barra de ossos funciona. Arranhe os lacaios erguidos, erga uma muralha num aliado ou use Explosão para encerrar na hora, de qualquer lugar (ela também atinge o Invocador de Túmulos quando ele está ao alcance).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Sua metade da sala vira ossos por {seconds} s: só você pode ferir as Sombras Tumulares, e você não pode ferir o Invocador de Túmulos. Arranhe as sombras antes que as metades troquem, ou cada uma que restar o restaura.',
   'hudChrome.auraEffect.riftKit.tether':
@@ -26405,8 +26403,6 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': 'Agora falando em {channel}. Digite /s para voltar a Dizer.',
   'hudChrome.chatHints.switchedSay': 'Agora falando em Dizer (apenas jogadores próximos).',
   'hudChrome.extraAction.label': 'Ação Extra',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Estilhaça seus próprios ossos e te devolve à forma viva na hora, de qualquer lugar. Com o Invocador de Túmulos a até {burstRange} jardas, a explosão também causa {burstPct}% da vida máxima dele; mais longe, ela só quebra a maldição.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     'Arranha um lacaio erguido a até {clawRange} jardas (seu alvo, ou o mais próximo) em {clawPct}% da vida máxima dele. Com Ossenth como alvo, ou sem lacaio ao alcance, arranha ele em {clawBossPct}% da vida máxima dele. Recarga de {cooldown} s. Os outros ataques de um esqueleto não causam dano.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26614,8 +26610,6 @@ export const pt_BR: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.reflectionSolo':
     'Seu reflexo sai do vazio ao seu lado. Derrube-o antes que ele desmorone sobre você!',
   'sim.rift.kit.log.shadesMend': 'As Sombras Tumulares afundam em Ossenth e restauram seus ossos.',
-  'sim.rift.kit.log.skeletonCursed':
-    'Sua carne se desprende. Use sua barra de ossos: Arranhe os lacaios, erga uma muralha num aliado ou use Explosão nele.',
   'sim.rift.kit.log.softEnrage': 'A fenda alimenta o seu senhor. A Fúria da Fenda cresce!',
   'sim.rift.kit.name.ambush': 'Emboscada do Teto',
   'sim.rift.kit.name.ambushSplash': 'Respingo de Peçonha',

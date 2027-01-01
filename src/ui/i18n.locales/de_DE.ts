@@ -25,8 +25,6 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Kratze einen erweckten Diener im Umkreis von {clawRange} Yard (dein Ziel, sonst den nächsten) um {clawPct}% seiner maximalen Gesundheit. Hast du Ossenth im Ziel oder ist kein Diener in Reichweite, kratzt du stattdessen ihn um {clawBossPct}% seiner maximalen Gesundheit. {cooldown} Sek. Abklingzeit. Die übrigen Angriffe eines Skeletts verursachen keinen Schaden.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     'Errichte einen Knochenwall um deinen anvisierten Verbündeten im Umkreis von {wallRange} Yard oder um den am schwersten verwundeten: Er absorbiert {wallSec} Sek. lang Schaden in Höhe von {wallPct}% der maximalen Gesundheit dieses Verbündeten. {cooldown} Sek. Abklingzeit.',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Zerschmettere deine eigenen Knochen und kehre sofort und von überall in deine lebende Gestalt zurück. Ist der Gräberrufer im Umkreis von {burstRange} Yard, verursacht das Bersten zusätzlich {burstPct}% seiner maximalen Gesundheit; weiter entfernt bricht es nur den Fluch.',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     'Gieße deine gesamte Schmiedehitze als einen einzigen Feuerstoß in den Aufseher: Bei voller Hitze verursacht er etwa {heatSec} Sek. deines eigenen Schadens, bei geringerer Hitze weniger. Benötigt mindestens {heatMin} Hitze. Die Hitze steigt, während du kämpfst, und erhöht deinen Schaden um bis zu {heatPct}%; bei {heatMax} verbrennt sie dich jede Sekunde um {burnPct}% deiner maximalen Gesundheit.',
   'hudChrome.boneForm.title': 'Skelettgestalt',
@@ -94,8 +92,6 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
     'Der Riss nährt seinen Meister: Sämtlicher Schaden, den er verursacht, ist um {pct}% erhöht, seine volle Stärke.',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     'Ein Gefrorenes Herz lässt dich jede Sekunde erstarren. Gib es mit der Extra-Aktionstaste an einen Verbündeten im Umkreis von {range} Yard weiter (nicht in den ersten {lock} Sek., nachdem es dich erreicht hat). Hältst du es länger als {hold} Sek., zerspringt es auf allen.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Du bist {seconds} Sek. lang nur Knochen: Deine Zauber und Angriffe sind fort, und nur die Knochenleiste funktioniert. Kratze die erweckten Diener, ummauere einen Verbündeten oder nutze Bersten, um es von überall sofort zu beenden (es trifft auch den Gräberrufer, wenn er in Reichweite ist).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Deine Hälfte des Raums ist {seconds} Sek. lang nur Knochen: Nur du kannst den Grabschatten schaden, und du kannst dem Gräberrufer nicht schaden. Kratze die Schatten, bevor die Hälften tauschen, sonst heilt ihn jeder verbliebene.',
   'hudChrome.auraEffect.riftKit.boneWall':
@@ -338,8 +334,6 @@ export const de_DE: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.softEnrage': 'Der Riss nährt seinen Meister. Risszorn wächst!',
   'sim.rift.kit.log.heartCarried':
     'Ein Gefrorenes Herz schlägt in deiner Brust. Gib es weiter, bevor es zerspringt!',
-  'sim.rift.kit.log.skeletonCursed':
-    'Dein Fleisch fällt von dir ab. Nutze deine Knochenleiste: Kratze die Diener, ummauere einen Verbündeten oder lass ihn Bersten.',
   'sim.rift.kit.log.shadesMend': 'Die Grabschatten sinken in Ossenth ein und heilen seine Knochen.',
   'sim.rift.kit.log.corruptionRupture':
     'Der Abgrund bricht in dir auf! Läutere dich jetzt, sonst zerreißt er dich weiter.',

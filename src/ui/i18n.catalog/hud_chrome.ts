@@ -350,7 +350,7 @@ export const hudChromeStrings = {
       rift_bone_wall:
         "Raise a wall of bone around your targeted ally within {wallRange} yd, or the most wounded one: it absorbs damage equal to {wallPct}% of that ally's maximum health for {wallSec} sec. {cooldown} sec cooldown.",
       rift_bone_burst:
-        'Shatter your own bones and return to your living form at once, from anywhere. During Skeletal Curse, being within {burstRange} yd of the Gravecaller also deals {burstPct}% of his maximum health; during Grave Divide it only ends the skeleton form.',
+        'Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.',
       // rift_boss_kit/ember.ts dischargeHeat; the meter is the Forge Heat aura.
       rift_heat_discharge:
         'Pour all your Forge Heat into the Overseer as one burst of fire: at full heat it deals about {heatSec} sec of your own damage, less at lower heat. Needs at least {heatMin} heat. Heat rises while you fight and adds up to {heatPct}% to your damage; at {heatMax} it burns you for {burnPct}% of your maximum health every second.',
@@ -6010,7 +6010,7 @@ export const hudChromeStrings = {
       frozenHeart:
         'A Frozen Heart chills you every second. Pass it to an ally within {range} yd with the Extra Action Button (not in the first {lock} sec after it reaches you). Hold it longer than {hold} sec and it shatters on everyone.',
       skeleton:
-        'You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds, wall an ally, or Burst to end it at once from anywhere (it also hits the Gravecaller when he is in range).',
+        'You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.',
       skeletonDivide:
         'Your half of the room is bones for {seconds} sec: only you can harm the Grave Shades, and you cannot harm the Gravecaller. Claw the shades before the halves swap, or every one left mends him.',
       boneWall: 'A wall of bone absorbs the damage you take.',

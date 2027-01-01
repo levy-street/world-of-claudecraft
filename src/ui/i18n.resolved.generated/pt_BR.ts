@@ -1002,7 +1002,7 @@ export const pt_BR: EnTranslations = {
         "rift_heart_pass": "Arremessa o Coração Congelado para o aliado que você tem como alvo a até {passRange} jardas, ou para o aliado mais próximo se seu alvo não for um. Sem aliado ao alcance, ele estilhaça o Eco Congelado mais próximo (os dois se quebram), e sem eco também você o arremessa em Kaelvyr: ele fica atordoado por {hurlStun} s, sofre {hurlPct}% da vida máxima dele, e o coração volta para você {lodgeSec} s depois. Não pode ser arremessado nos primeiros {passLock} s depois que chega até você. Cada passe o deixa mais frio para sempre, e um coração segurado por tempo demais se estilhaça sobre todos.",
         "rift_bone_claw": "Arranha um lacaio erguido a até {clawRange} jardas (seu alvo, ou o mais próximo) em {clawPct}% da vida máxima dele. Com Ossenth como alvo, ou sem lacaio ao alcance, arranha ele em {clawBossPct}% da vida máxima dele. Recarga de {cooldown} s. Os outros ataques de um esqueleto não causam dano.",
         "rift_bone_wall": "Ergue uma muralha de ossos em volta do aliado que você tem como alvo a até {wallRange} jardas, ou do mais ferido: ela absorve dano igual a {wallPct}% da vida máxima desse aliado por {wallSec} s. Recarga de {cooldown} s.",
-        "rift_bone_burst": "Estilhaça seus próprios ossos e te devolve à forma viva na hora, de qualquer lugar. Com o Invocador de Túmulos a até {burstRange} jardas, a explosão também causa {burstPct}% da vida máxima dele; mais longe, ela só quebra a maldição.",
+        "rift_bone_burst": "Shatter your own bones and return to your living form at once, from anywhere. This heals Ossenth for {burstHealPct}% of his maximum health, and each further Burst by anyone in the same Grave Divide heals him for {burstStepPct}% more than the last.",
         "rift_heat_discharge": "Despeja todo o seu Calor da Forja no Supervisor numa única explosão de fogo: com calor máximo, causa cerca de {heatSec} s do seu próprio dano, menos com calor menor. Exige pelo menos {heatMin} de calor. O calor sobe enquanto você luta e adiciona até {heatPct}% ao seu dano; em {heatMax}, ele te queima em {burnPct}% da sua vida máxima a cada segundo."
       }
     },
@@ -4794,7 +4794,7 @@ export const pt_BR: EnTranslations = {
         "riftFury": "A fenda alimenta o seu senhor: todo o dano que ele causa aumenta em {pct}%. Ele ganha mais {per}% a cada {every} s.",
         "riftFuryMax": "A fenda alimenta o seu senhor: todo o dano que ele causa aumenta em {pct}%, sua força total.",
         "frozenHeart": "Um Coração Congelado te gela a cada segundo. Passe-o para um aliado a até {range} jardas com o Botão de Ação Extra (não nos primeiros {lock} s depois que ele chega até você). Segure-o por mais de {hold} s e ele se estilhaça sobre todos.",
-        "skeleton": "Você é só ossos por {seconds} s: seus feitiços e ataques somem e só a barra de ossos funciona. Arranhe os lacaios erguidos, erga uma muralha num aliado ou use Explosão para encerrar na hora, de qualquer lugar (ela também atinge o Invocador de Túmulos quando ele está ao alcance).",
+        "skeleton": "You are bones for {seconds} sec: your spells and attacks are gone and only the bone bar works. Claw the risen adds or the Gravecaller, or wall an ally. The curse cannot be ended early.",
         "skeletonDivide": "Sua metade da sala vira ossos por {seconds} s: só você pode ferir as Sombras Tumulares, e você não pode ferir o Invocador de Túmulos. Arranhe as sombras antes que as metades troquem, ou cada uma que restar o restaura.",
         "boneWall": "Uma muralha de ossos absorve o dano que você recebe.",
         "silkSnare": "A seda gruda em você: você se move {pct}% mais devagar por {seconds} s. Zhyra salta sobre quem toca seus fios, então passe por cima deles com cuidado.",
@@ -14920,7 +14920,7 @@ export const pt_BR: EnTranslations = {
           "duelWon": "Você vence o desafio! A Fúria do Campeão arde em você.",
           "softEnrage": "A fenda alimenta o seu senhor. A Fúria da Fenda cresce!",
           "heartCarried": "Um Coração Congelado bate no seu peito. Passe-o adiante antes que ele se estilhace!",
-          "skeletonCursed": "Sua carne se desprende. Use sua barra de ossos: Arranhe os lacaios, erga uma muralha num aliado ou use Explosão nele.",
+          "skeletonCursed": "Your flesh falls away. Until the curse ends, use your bone bar: Claw the adds or wall an ally.",
           "shadesMend": "As Sombras Tumulares afundam em Ossenth e restauram seus ossos.",
           "corruptionRupture": "O abismo se rompe dentro de você! Purifique agora ou ele continuará a te dilacerar.",
           "duelSolo": "O Desafio de Rasga-fenda exige dois jogadores na sala. Sozinho, você é poupado do duelo.",

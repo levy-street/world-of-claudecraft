@@ -24649,7 +24649,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.yell.bruteDazed': '呃啊！我的頭！',
   'sim.rift.kit.log.heartCarried': '冰封之心在你胸中跳動。在它碎裂之前傳出去！',
   'sim.rift.kit.log.skeletonCursed':
-    '你的血肉剝落了。使用你的骨之快捷列：用利爪撕裂爪牙，為盟友築起骨牆，或對他爆裂。',
+    '你的血肉剝落了。在詛咒結束之前，使用你的骨之快捷列：用利爪撕裂爪牙，或為盟友築起骨牆。',
   'sim.rift.kit.log.shadesMend': '墓穴之影沉入奧森斯體內，修補了他的骨骼。',
   'sim.rift.kit.name.emberRain': '餘燼之雹',
   'sim.rift.kit.name.forgeBlast': '熔爐爆裂',
@@ -24668,13 +24668,13 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    '在任何位置粉碎自己的骸骨，立刻恢復活人形態。若喚墓者在{burstRange}碼內，爆裂還會造成其最大生命值{burstPct}%的傷害；距離更遠時只會解除詛咒。',
+    '在任何位置粉碎自己的骸骨，立刻恢復活人形態。這會為奧森斯恢復其最大生命值的{burstHealPct}%；同一次墓穴分割中，任何人每再使用一次爆裂，治療量都比上一次多{burstStepPct}%。',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。',
   'hudChrome.auraEffect.riftKit.frozenHeart':
     '冰封之心每秒凍傷你。用額外動作按鈕將它傳給{range}碼內的盟友（心臟到達後的前{lock}秒內不可傳遞）。握住超過{hold}秒，它會在所有人身上碎裂。',
   'hudChrome.auraEffect.riftKit.skeleton':
-    '你化為骸骨{seconds}秒：法術和攻擊全部失效，只能使用骸骨動作條。撕裂復活的爪牙、為盟友築起骨牆，或隨時隨地用爆裂立刻結束此形態（若喚墓者在範圍內也會命中他）。',
+    '你化為骸骨{seconds}秒：法術和攻擊全部失效，只能使用骸骨動作條。用利爪撕裂復活的爪牙或喚墓者，或為盟友築起骨牆。此詛咒無法提前結束。',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     '你所在的半邊房間在{seconds}秒內化為骸骨：只有你們能傷害墓穴之影，而你們無法傷害喚墓者。在兩邊交換之前用利爪撕裂墓穴之影，否則每個殘存的影子都會治療他。',
   'hudChrome.auraEffect.riftKit.boneWall': '骨牆吸收你受到的傷害。',

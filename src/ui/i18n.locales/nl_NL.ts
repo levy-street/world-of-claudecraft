@@ -26407,8 +26407,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
     'Een weggegooid duel voedde zijn minachting: alle schade die Durgan toebrengt is voor de rest van het gevecht met {pct}% verhoogd. Elk weggegooid duel voegt {per}% toe, tot {max}%.',
   'hudChrome.auraEffect.riftKit.silkSnare':
     'Zijde kleeft aan je: je beweegt {seconds} sec lang {pct}% langzamer. Zhyra bespringt wie haar draden aanraakt, dus stap er voorzichtig overheen.',
-  'hudChrome.auraEffect.riftKit.skeleton':
-    'Je bent {seconds} sec lang een skelet: je spreuken en aanvallen zijn weg en alleen de bottenbalk werkt. Klauw de herrezen adds, ommuur een bondgenoot, of gebruik Barsten om het meteen te beëindigen, waar je ook bent (het raakt ook de Grafroeper als hij binnen bereik is).',
   'hudChrome.auraEffect.riftKit.skeletonDivide':
     'Jouw helft van de zaal is {seconds} sec lang skelet: alleen jij kunt de Grafschimmen schaden, en je kunt de Grafroeper niet schaden. Klauw de schimmen voordat de helften wisselen, anders herstelt elke overgebleven schim hem.',
   'hudChrome.auraEffect.riftKit.tether':
@@ -26429,8 +26427,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.chatHints.switched': 'Je praat nu in {channel}. Typ /s om terug te gaan naar Zeggen.',
   'hudChrome.chatHints.switchedSay': 'Je praat nu in Zeggen (alleen spelers in de buurt).',
   'hudChrome.extraAction.label': 'Extra actie',
-  'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'Verbrijzel je eigen botten en keer meteen terug naar je levende gedaante, waar je ook bent. Met de Grafroeper binnen {burstRange} yd doet de uitbarsting ook {burstPct}% van zijn maximale gezondheid; verder weg verbreekt ze alleen de vloek.',
   'hudChrome.extraAction.tooltip.rift_bone_claw':
     'Haal uit naar een opgewekte add binnen {clawRange} yd (je doelwit, anders de dichtstbijzijnde) voor {clawPct}% van zijn maximale gezondheid. Met Ossenth als doelwit, of geen add binnen bereik, haal je in plaats daarvan naar hem uit voor {clawBossPct}% van zijn maximale gezondheid. {cooldown} sec afkoeltijd. De andere aanvallen van een skelet doen geen schade.',
   'hudChrome.extraAction.tooltip.rift_bone_wall':
@@ -26632,8 +26628,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'sim.rift.kit.log.reflectionSolo':
     'Je spiegelbeeld stapt naast je uit de leegte. Sla het neer voordat het in je ineenstort!',
   'sim.rift.kit.log.shadesMend': 'De Grafschimmen zinken in Ossenth weg en herstellen zijn botten.',
-  'sim.rift.kit.log.skeletonCursed':
-    'Je vlees valt weg. Gebruik je bottenbalk: Klauw de adds, ommuur een bondgenoot, of Barst hem.',
   'sim.rift.kit.log.softEnrage': 'De rift voedt zijn meester. Riftwoede groeit!',
   'sim.rift.kit.name.ambush': 'Plafondhinderlaag',
   'sim.rift.kit.name.ambushSplash': 'Gifspat',
