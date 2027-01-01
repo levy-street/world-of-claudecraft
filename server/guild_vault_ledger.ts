@@ -1,7 +1,9 @@
 // The vault half of a guild bank op's outcome diff, beside diffGuildBankOp
 // (server/bank_ledger.ts), which reads only the treasury, slots and sockets.
 // Vault stock is a separate store, so its movement is recorded under its own op
-// names and never netted against a slot movement of the same material.
+// names and never netted against a slot movement of the same material. The
+// vault grows with the guild level, so no op buys it: the RETIRED
+// buy_vault_rung op records nothing here.
 //
 // Pure: it compares two snapshots (src/sim/guild_vault.ts guildVaultSnapshot).
 
@@ -21,20 +23,6 @@ export function diffGuildVault(
   vaultAfter: GuildVaultSnapshot | null,
 ): BankOpDelta[] {
   if (!before || !after || !vaultBefore || !vaultAfter) return [];
-  if (op === 'buy_vault_rung') {
-    if (vaultAfter.rungs !== vaultBefore.rungs + 1) return [];
-    return [
-      {
-        itemId: null,
-        count: null,
-        instance: null,
-        copperDelta: after.treasury - before.treasury,
-        purchasedSlotsBefore: before.purchasedSlots,
-        purchasedSlotsAfter: after.purchasedSlots,
-        vaultRung: vaultBefore.rungs,
-      },
-    ];
-  }
   if (op !== 'deposit' && op !== 'vault_withdraw') return [];
   // Copy-on-write rows: the same array means the vault did not move.
   if (vaultBefore.rows === vaultAfter.rows) return [];

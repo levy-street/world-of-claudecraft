@@ -30,14 +30,9 @@ export function guildBankSignature(world: GuildSignatureWorld, showing: boolean)
     guild.rights ?? guild.canEdit,
     // The deposit-all button's state is the one thing here the BAGS decide.
     showing ? guildDepositAllState(guild, vault, world.inventory) : null,
-    // The vault: an unlock moves only rungs, limit and price, and a material
-    // that lands in it moves only the rows. Content and never identity, since
-    // the offline world hands out a fresh clone on every read.
-    vault && [
-      vault.rungs,
-      vault.capacityPerMaterial,
-      vault.nextRungPrice,
-      showing ? vault.rows : null,
-    ],
+    // The vault: a guild level-up moves only its limits, and a material that
+    // lands in it moves only the rows. Content and never identity, since the
+    // offline world hands out a fresh clone on every read.
+    vault && [vault.capacityPerMaterial, vault.nextLevelCapacity, showing ? vault.rows : null],
   ];
 }

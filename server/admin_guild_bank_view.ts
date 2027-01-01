@@ -85,14 +85,14 @@ export interface AdminGuildBankView {
    *  slot list is empty. */
   socketBags: (string | null)[];
   /** The guild material vault. Every row blocks disband like a slot does. */
-  vault: { rungs: number; capacityPerMaterial: number; rows: AdminGuildVaultRowView[] };
+  vault: { capacityPerMaterial: number; rows: AdminGuildVaultRowView[] };
 }
 
 /** Project the ungated book snapshot onto the operator payload. Pure: no db, no
  *  runtime; the live `book` is read for its vault and never kept. */
 export function adminGuildBankView(
   info: GuildBankInfo,
-  book: Pick<GuildBankState, 'vaultRungs' | 'vault'>,
+  book: Pick<GuildBankState, 'level' | 'vault'>,
 ): AdminGuildBankView {
   const slots = info.slots.map((slot, index) => ({
     index,
@@ -109,8 +109,7 @@ export function adminGuildBankView(
     slots,
     socketBags: [...info.socketBags],
     vault: {
-      rungs: book.vaultRungs,
-      capacityPerMaterial: guildVaultCapacity(book.vaultRungs),
+      capacityPerMaterial: guildVaultCapacity(book),
       rows: book.vault.map((row) => ({
         itemId: row.itemId,
         count: row.count,

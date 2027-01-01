@@ -809,6 +809,9 @@ function addBook(t: Totals, book: GuildBankState | null | undefined): void {
   t.copper += Number(book.treasury) || 0;
   t.copper += ladderBurn(Number(book.purchasedSlots) || 0);
   addSlots(t, book.inventory);
+  // The material vault is a store of its own on the same book: at guild level
+  // 2 and up a material deposit lands there first (src/sim/guild_vault_store.ts).
+  addSlots(t, book.vault);
   addPurgeBurn(t, book);
 }
 
@@ -1181,13 +1184,17 @@ function applyOp(w: World, s: Step): boolean {
       return true;
     }
     case 'withdraw': {
+      // One pick over both stores: the ordinary slots first, then the material
+      // vault rows (where a material deposit lands first from guild level 2).
       const book = w.server.sim.guildBanks.get(GUILD_ID);
-      const n = book?.inventory.length ?? 0;
+      const slots = book?.inventory.length ?? 0;
+      const n = slots + (book?.vault.length ?? 0);
       if (n === 0) return false;
-      const slot = Math.min(n - 1, Math.floor(s.pick * n));
+      const index = Math.min(n - 1, Math.floor(s.pick * n));
+      const vaultRow = index >= slots;
       dispatch(w, a, {
-        cmd: 'guild_bank_withdraw',
-        slot,
+        cmd: vaultRow ? 'guild_vault_withdraw' : 'guild_bank_withdraw',
+        slot: vaultRow ? index - slots : index,
         ...(s.whole ? {} : { count: s.cnt }),
       });
       return true;
@@ -1369,7 +1376,7 @@ function dumpState(w: World): string {
   const live = w.server.sim.guildBanks.get(GUILD_ID);
   const dur = sanitizeGuildBankState(store.bookRows.get(GUILD_ID));
   const bookItems = (b: GuildBankState | null | undefined) =>
-    (b?.inventory ?? []).reduce((n, s) => n + (Number(s.count) || 0), 0);
+    [...(b?.inventory ?? []), ...(b?.vault ?? [])].reduce((n, s) => n + (Number(s.count) || 0), 0);
   lines.push(
     `  book LIVE treasury=${live?.treasury} slots=${live?.purchasedSlots} items=${bookItems(live)} | ` +
       `DURABLE treasury=${dur.treasury} slots=${dur.purchasedSlots} items=${bookItems(dur)}`,
@@ -2152,8 +2159,17 @@ describe('P1 conservation across op sequences (no injected events)', () => {
     // Coverage floor: every op in the alphabet actually succeeded somewhere.
     // The retired buy step (the guild level sizes the bank now) must never
     // succeed, so neither ladder op appears.
+    // The material vault's two moves are in the alphabet too: a material
+    // deposit lands in the vault first from guild level 2.
     expect([...opsSeen].sort()).toEqual(
-      ['deposit', 'deposit_gold', 'withdraw', 'withdraw_gold'].sort(),
+      [
+        'deposit',
+        'deposit_gold',
+        'vault_deposit',
+        'vault_withdraw',
+        'withdraw',
+        'withdraw_gold',
+      ].sort(),
     );
   }, 240_000);
 });
@@ -2539,7 +2555,14 @@ describe('P6 conservation when a leave flush exhausts its retries', () => {
 describe('coverage of the property sweeps', () => {
   it('reports what was exercised and holds a floor under it', () => {
     process.stderr.write(`\n[conservation coverage] ${coverage.render()}\n`);
-    for (const op of ['deposit', 'withdraw', 'deposit_gold', 'withdraw_gold']) {
+    for (const op of [
+      'deposit',
+      'withdraw',
+      'deposit_gold',
+      'withdraw_gold',
+      'vault_deposit',
+      'vault_withdraw',
+    ]) {
       expect(`${op}:${(coverage.ops.get(op) ?? 0) > 40}`).toBe(`${op}:true`);
     }
     // The retired ladder ops: the buy step still runs in every sweep, and it

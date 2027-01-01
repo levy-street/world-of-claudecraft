@@ -52,12 +52,12 @@ import {
 import type { CharacterState } from '../src/sim/character_state';
 import { ITEMS } from '../src/sim/data';
 import { GUILD_BANK_BAG_SOCKETS } from '../src/sim/guild_bank';
-import { GUILD_BANK_MAX_SLOTS } from '../src/sim/guild_level';
 import {
-  GUILD_BOOK_DEPOSIT_MAX_BYTES,
-  GUILD_VAULT_RUNG_PRICES,
-  guildVaultCapacity,
-} from '../src/sim/guild_vault_store';
+  GUILD_BANK_MAX_SLOTS,
+  GUILD_LEVEL_MAX,
+  guildVaultCapacityForLevel,
+} from '../src/sim/guild_level';
+import { GUILD_BOOK_DEPOSIT_MAX_BYTES } from '../src/sim/guild_vault_store';
 import { materialItemIds } from '../src/sim/material_ids';
 import {
   canonicalMaterialComposition,
@@ -115,8 +115,9 @@ const BANK_SLOT_CEILING =
  *  plus every bag socket holding the widest bag. */
 const GUILD_SLOT_CEILING = GUILD_BANK_MAX_SLOTS + GUILD_BANK_BAG_SOCKETS * WIDEST_BAG_SLOTS;
 
-/** Guild vault per-material ceiling: every rung bought. */
-const GUILD_VAULT_ITEM_CEILING = guildVaultCapacity(GUILD_VAULT_RUNG_PRICES.length);
+/** Guild vault per-material ceiling: the top guild level's size (1000 from
+ *  level 11, src/sim/guild_level.ts). */
+const GUILD_VAULT_ITEM_CEILING = guildVaultCapacityForLevel(GUILD_LEVEL_MAX);
 
 /** Vault per-material ceiling: the unlock rung plus every widening rung. */
 const VAULT_ITEM_CEILING = VAULT_BASE_CAP + (VAULT_UPGRADE_PRICES.length - 1) * VAULT_UPGRADE_STEP;
@@ -389,6 +390,8 @@ describe('material source storage cost: the real caps', () => {
     // leave behind. Both pinned, never raised here.
     expect(GUILD_BANK_MERGED_MAX_BYTES).toBe(1_572_864);
     expect(GUILD_BOOK_DEPOSIT_MAX_BYTES).toBe(1_179_648);
+    // The vault is measured at its largest size, guild level 11 and up.
+    expect(GUILD_VAULT_ITEM_CEILING).toBe(1000);
 
     const units = widestMaterial.stack;
     const vaultRows = MATERIAL_IDS.length;
@@ -400,7 +403,6 @@ describe('material source storage cost: the real caps', () => {
       inventory: fill(GUILD_SLOT_CEILING, units, shape),
     });
     const vault = (shape: (itemId: string, units: number) => MaterialStackSlot) => ({
-      vaultRungs: GUILD_VAULT_RUNG_PRICES.length,
       vault: fill(vaultRows, GUILD_VAULT_ITEM_CEILING, shape),
     });
     const plain = (itemId: string, n: number): MaterialStackSlot => ({ itemId, count: n });

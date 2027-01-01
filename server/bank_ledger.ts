@@ -124,7 +124,8 @@ export interface BankOpDelta {
   // compare-and-swap witness the replay and the inverse both check. Absent on
   // every other row, personal socket rows included (they never feed a replay).
   socketIndex?: number | null;
-  // The vault rung count before a buy_vault_rung, the same kind of witness.
+  // The vault rung count before a (RETIRED) buy_vault_rung, the same kind of
+  // witness; only an escrow an older process wrote can still carry one.
   vaultRung?: number | null;
   // The op THIS delta records when it differs from the command's own: a deposit
   // that splits between the vault and the slots is two deltas. Absent = the
@@ -1084,8 +1085,10 @@ export type GuildBankLedgerOp =
   | 'unsocket_bag'
   // The guild material vault (src/sim/guild_vault.ts), a store of its own.
   // vault_deposit is never dispatched: it is the vault's share of an ordinary
-  // deposit, recorded per delta. buy_vault_rung is treasury-paid like
-  // unlock_socket. Diffed by server/guild_vault_ledger.ts.
+  // deposit, recorded per delta. buy_vault_rung is RETIRED (the vault grows
+  // with the guild level): kept so a row an older process wrote still parses
+  // and audits, and nothing writes a new one. Diffed by
+  // server/guild_vault_ledger.ts.
   | 'vault_deposit'
   | 'vault_withdraw'
   | 'buy_vault_rung';

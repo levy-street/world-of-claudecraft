@@ -5862,6 +5862,8 @@ export const fr_FR: EnTranslations = {
       "guildLevelNext": "Guild level {level}: {count} slots. Next level: {next} slots.",
       "guildLevelMax": "Guild level {level}: {count} slots, the largest guild bank.",
       "guildNextSocket": "Next bag socket at guild level {level}.",
+      "guildVaultLevelNext": "Guild level {level}: up to {cap} of each material. Next level: {next} of each.",
+      "guildVaultLevelMax": "Guild level {level}: up to {cap} of each material, the largest vault.",
       "guildClosedNote": "Expand the guild roster to raise the guild level. Nothing can be deposited until the bank opens.",
       "guildOverflowNote": "The bank holds more than its level allows. Items can still be withdrawn, but nothing can be deposited until it is back under.",
       "guildDormantNote": "Les objets verrouillés ne peuvent pas être retirés et empêchent la dissolution de la guilde.",

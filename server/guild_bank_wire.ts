@@ -1,8 +1,8 @@
 // The guild bank COMMAND DISPATCH: the wire-shape checks for the rights-gated
 // book mutations (`guild_bank_deposit_gold`, `_withdraw_gold`, `_deposit`,
 // `_withdraw`), the two bag-socket commands (`guild_bank_socket_bag`,
-// `_unsocket_bag`; sockets open free with the guild level) and the two
-// material vault commands (`guild_vault_withdraw`, `_buy_rung`) and the material sweep
+// `_unsocket_bag`; sockets open free with the guild level), the material vault
+// withdraw (`guild_vault_withdraw`; the vault grows with the level) and the material sweep
 // (`guild_bank_deposit_materials`), extracted from
 // GameServer's message switch the way server/vault_wire.ts took the Materials
 // Vault cases. The socket commands call the sim's socket module directly over
@@ -24,7 +24,7 @@
 
 import { guildBankDepositMaterials, guildDepositAllKinds } from '../src/sim/guild_bank_deposit_all';
 import { guildBankSocketBag, guildBankUnsocketBag } from '../src/sim/guild_bank_sockets';
-import { guildVaultBuyRung, guildVaultWithdraw } from '../src/sim/guild_vault';
+import { guildVaultWithdraw } from '../src/sim/guild_vault';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
 import type { SimContext } from '../src/sim/sim_context';
 import type { GuildBankLedgerOp } from './bank_ledger';
@@ -39,7 +39,6 @@ export type GuildBankCommandName =
   | 'guild_bank_socket_bag'
   | 'guild_bank_unsocket_bag'
   | 'guild_vault_withdraw'
-  | 'guild_vault_buy_rung'
   | 'guild_bank_deposit_materials';
 
 export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
@@ -50,7 +49,6 @@ export const GUILD_BANK_COMMANDS: readonly GuildBankCommandName[] = [
   'guild_bank_socket_bag',
   'guild_bank_unsocket_bag',
   'guild_vault_withdraw',
-  'guild_vault_buy_rung',
   'guild_bank_deposit_materials',
 ];
 
@@ -151,9 +149,6 @@ export function dispatchGuildBankCommand(
       host.run('deposit', () => guildBankDepositMaterials(sim.ctx, pid), {
         kinds: guildDepositAllKinds(sim.ctx.players.get(pid)?.inventory ?? []),
       });
-      break;
-    case 'guild_vault_buy_rung':
-      host.run('buy_vault_rung', () => guildVaultBuyRung(sim.ctx, pid), {});
       break;
     case 'guild_bank_socket_bag': {
       // The bank_socket_bag wire shape: `item` + optional integer `socket` +

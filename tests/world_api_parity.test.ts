@@ -432,7 +432,6 @@ export const IWORLD_MEMBERS = [
   { name: 'guildBankUnsocketBag', kind: 'method' },
   { name: 'guildVaultInfo', kind: 'data' },
   { name: 'guildVaultWithdraw', kind: 'method' },
-  { name: 'guildVaultBuyRung', kind: 'method' },
   { name: 'guildBankDepositMaterials', kind: 'method' },
   { name: 'guildBankLog', kind: 'method' },
   { name: 'guildBankLogOlder', kind: 'method' },
@@ -1042,9 +1041,11 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Deposit all materials adds guildBankDepositMaterials (method): 478/141/337.
     // The guild bank's slots and sockets now come from the guild level, so
     // guildBankBuySlots and guildBankUnlockSocket are retired: 476/141/335.
-    expect(IWORLD_MEMBERS.length).toBe(476);
+    // The material vault grows with the guild level too, so guildVaultBuyRung
+    // is retired: 475/141/334.
+    expect(IWORLD_MEMBERS.length).toBe(475);
     expect(DATA_MEMBERS.length).toBe(141);
-    expect(METHOD_MEMBERS.length).toBe(335);
+    expect(METHOD_MEMBERS.length).toBe(334);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1263,7 +1264,6 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'guildSetMotd',
       'guildSetRanks',
       'guildTransfer',
-      'guildVaultBuyRung',
       'guildVaultInfo',
       'guildVaultWithdraw',
       'harvestCorpse',
@@ -1826,7 +1826,6 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'guildSetMotd',
       'guildSetRanks',
       'guildTransfer',
-      'guildVaultBuyRung',
       'guildVaultWithdraw',
       'harvestCorpse',
       'harvestCrop',
@@ -2524,7 +2523,6 @@ const FACET_GUILD_BANK = [
   'guildBankUnsocketBag',
   'guildVaultInfo',
   'guildVaultWithdraw',
-  'guildVaultBuyRung',
   'guildBankDepositMaterials',
 ] as const satisfies readonly (keyof IWorldGuildBank)[];
 type _ExhaustGuildBank = AssertNever<
@@ -2915,8 +2913,8 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // ranks method (PR 4390), unappliedDungeonDifficulty (PR 4625), and the guild
     // bank bag sockets (socket and unsocket; the paid unlock and slot purchase
     // are retired).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(476);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(476);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(475);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(475);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

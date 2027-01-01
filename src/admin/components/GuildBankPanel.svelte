@@ -169,7 +169,7 @@
       </div>
     {/if}
 
-    {#if bank.vault && (bank.vault.rungs > 0 || bank.vault.rows.length > 0)}
+    {#if bank.vault && (bank.vault.capacityPerMaterial > 0 || bank.vault.rows.length > 0)}
       <h3>{t('guilds.bankVaultTitle')}</h3>
       <p class="vault-note">
         {t('guilds.bankVaultNote', { cap: fmtNumber(bank.vault.capacityPerMaterial) })}

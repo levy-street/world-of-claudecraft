@@ -51,7 +51,9 @@
 // The guild's MATERIAL VAULT (src/sim/guild_vault_store.ts) is replayed the same
 // way from 'vault_deposit' / 'vault_withdraw' / 'buy_vault_rung' rows against the
 // book's vault / vaultRungs. A deposit that straddles the vault's limit writes
-// one 'vault_deposit' and one 'deposit' row.
+// one 'vault_deposit' and one 'deposit' row. The vault now grows with the
+// guild level, so nothing writes a 'buy_vault_rung' row any more; the arm stays
+// so a row an older process wrote still replays.
 // A SECOND known class, the lost-unlock cascade: a swallowed unlock_socket
 // row (the tolerated transient write-failure/shutdown-drain hole) shifts
 // every LATER unlock row one rung down the price ladder, so the honest
@@ -199,9 +201,10 @@ export const BANK_SOCKET_RETIRED_PRICES = [[1000000, 2000000, 3500000, 5000000]]
 export const GUILD_BANK_SOCKET_PRICES = [937500, 1250000, 1562500, 1875000];
 export const GUILD_BANK_SOCKET_RETIRED_PRICES = [];
 
-// The guild MATERIAL VAULT ladder (GUILD_VAULT_RUNG_PRICES in
+// The RETIRED guild MATERIAL VAULT ladder (GUILD_VAULT_RUNG_PRICES in
 // src/sim/guild_vault_store.ts), treasury-paid, mirrored and lockstep-pinned the
 // same way: the Nth buy_vault_rung row per guild costs exactly the Nth price.
+// The vault grows with the guild level now; only old rows read this.
 export const GUILD_VAULT_RUNG_PRICES = [
   200000, 250000, 300000, 400000, 500000, 650000, 800000, 900000, 2000000, 4000000,
 ];
@@ -238,7 +241,8 @@ export const KNOWN_OPS = new Set([
   'unlock_socket',
   'socket_bag',
   'unsocket_bag',
-  // The guild material vault: its two item moves and its treasury-paid rung.
+  // The guild material vault: its two item moves and its RETIRED treasury-paid
+  // rung (old rows only; the vault grows with the guild level).
   // A store of its own, replayed below against the book's vault / vaultRungs.
   'vault_deposit',
   'vault_withdraw',

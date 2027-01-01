@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { bagPools, stackSizeOf } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
 import type { GuildBankRight } from '../src/sim/guild_bank_rights';
-import { GUILD_VAULT_RUNG_PRICES, guildVaultCapacity } from '../src/sim/guild_vault_store';
+import { guildVaultCapacityForLevel, guildVaultNextLevelCapacity } from '../src/sim/guild_level';
 import type { InvSlot } from '../src/sim/types';
 import { bagItemAction, bagTooltipHintKey } from '../src/ui/bags_view';
 import { BankWindow, type BankWindowDeps } from '../src/ui/bank_window';
@@ -46,10 +46,10 @@ const bank = (over: Partial<GuildBankInfo> = {}): GuildBankInfo => ({
   ...over,
 });
 
-const vault = (rungs: number, rows: InvSlot[] = []): GuildVaultInfo => ({
-  rungs,
-  capacityPerMaterial: guildVaultCapacity(rungs),
-  nextRungPrice: GUILD_VAULT_RUNG_PRICES[rungs] ?? null,
+// The vault snapshot a server at this guild level sends (guild_vault.ts).
+const vault = (level: number, rows: InvSlot[] = []): GuildVaultInfo => ({
+  capacityPerMaterial: guildVaultCapacityForLevel(level),
+  nextLevelCapacity: guildVaultNextLevelCapacity(level),
   rows,
 });
 
@@ -82,7 +82,6 @@ function open(guild: GuildBankInfo, info: GuildVaultInfo | null | undefined, vie
     copper: 0,
     player: { dead: false },
     guildVaultWithdraw: vi.fn(),
-    guildVaultBuyRung: vi.fn(),
     guildBankWithdraw: vi.fn(),
     guildBankLog: () => ({
       state: 'loading',
@@ -117,114 +116,88 @@ function open(guild: GuildBankInfo, info: GuildVaultInfo | null | undefined, vie
   return { window: window_, root, world, tooltips, one, rows };
 }
 
-/** Press the accepting button of the open purchase prompt. */
-function accept(): void {
-  const buttons = [...document.querySelectorAll<HTMLElement>('.gbank-buy-prompt button')];
-  const yes = buttons.find((b) => b.textContent === t('hudChrome.bank.buyConfirmAccept'));
-  if (!yes) throw new Error('no accept button');
-  yes.click();
-}
-
 beforeEach(() => localStorage.clear());
 
 describe('the Materials tab', () => {
   it('appears only when the server sends a vault', () => {
     expect(open(bank(), undefined).one('.gbank-view-tab[data-tab="vault"]')).toBeNull();
-    expect(open(bank(), vault(0)).one('.gbank-view-tab[data-tab="vault"]')?.textContent).toBe(
+    expect(open(bank(), vault(2)).one('.gbank-view-tab[data-tab="vault"]')?.textContent).toBe(
       'Materials',
     );
   });
 
-  it('shows the treasury balance that pays for upgrades, without the gold buttons', () => {
-    const h = open(bank(), vault(1));
-    expect(h.one('.gbank-treasury-amount .money-inline')?.textContent).toBe(
-      String(bank().treasury),
-    );
+  it('spends no gold, so it shows neither the treasury nor the gold buttons', () => {
+    const h = open(bank(), vault(2));
+    expect(h.one('.gbank-treasury')).toBeNull();
     expect(h.one('.gbank-gold-btn')).toBeNull();
     h.one('.gbank-view-tab[data-tab="contents"]')?.click();
     expect(h.root.querySelectorAll('.gbank-gold-btn')).toHaveLength(2);
   });
 
   it('returns to Contents when the vault stops being sent', () => {
-    const h = open(bank(), vault(1));
+    const h = open(bank(), vault(2));
     h.world.guildVaultInfo = null;
     h.window.refreshIfChanged();
     expect(h.one('.bank-grid')).not.toBeNull();
     expect(h.window.guildVaultViewActive).toBe(false);
   });
 
-  it('says the bank is closed instead of offering a vault nobody can buy yet', () => {
-    // Below guild level 2 the bank takes no deposits, so the vault cannot be
-    // bought; the pane says why in words.
-    const h = open(bank({ level: 1, capacity: 0 }), vault(0));
+  it('says the bank is closed while a level-1 guild has no vault stock', () => {
+    // Below guild level 2 the bank and its vault take no deposits; the pane
+    // says why in words.
+    const h = open(bank({ level: 1, capacity: 0 }), vault(1));
     expect(h.one('.gbank-pane')?.textContent).toContain(t('hudChrome.bank.guildClosedNote'));
     expect(h.one('.vault-upgrade-btn')).toBeNull();
   });
 
-  it('a closed bank that still holds a vault shows it, withdraw-only, with no upgrade offer', () => {
+  it('a closed bank that still holds vault stock shows it, withdraw-only, with the closed line', () => {
     // A level-1 guild never loses its stored materials: the rows stay
-    // reachable, only the purchase is withheld.
+    // reachable, and the level line says when deposits open again.
     const h = open(bank({ level: 1, capacity: 0 }), vault(1, [{ itemId: HIDE, count: 5 }]));
-    expect(h.one('.gbank-pane')?.textContent).not.toContain(t('hudChrome.bank.guildClosedNote'));
-    expect(h.one('.vault-upgrade-btn')).toBeNull();
+    expect(h.one('.gvault-level')?.textContent).toBe(
+      'Guild level 1. The guild bank opens at guild level 2.',
+    );
+    expect(h.rows()).toHaveLength(1);
+    expect(h.one('.vault-deposit-all')).toBeNull();
   });
 });
 
-describe('unlocking and upgrading', () => {
-  it('names the treasury and the price, and sends exactly one command', () => {
-    const h = open(bank(), vault(0));
-    expect(h.one('.vault-locked-intro')?.textContent).toContain('100');
-    expect(h.one('.vault-upgrade-btn .money-inline')?.textContent).toBe('200000');
-    h.one('.vault-upgrade-btn')?.click();
-    expect(document.querySelector('.gbank-buy-prompt')?.textContent).toContain('guild treasury');
-    expect(h.world.guildVaultBuyRung).not.toHaveBeenCalled();
-    accept();
-    expect(h.world.guildVaultBuyRung).toHaveBeenCalledTimes(1);
-    // Held until the mirror shows the new rung, so a second click cannot buy the next.
-    expect(h.one('.vault-upgrade-btn')?.hasAttribute('disabled')).toBe(true);
-    h.world.guildVaultInfo = vault(1);
-    h.window.refreshIfChanged();
-    expect(h.one('.vault-upgrade-btn')?.hasAttribute('disabled')).toBe(false);
-    expect(h.one('.vault-upgrade-btn')?.textContent).toContain('200');
-  });
-
-  it('releases the button when the sim refuses', () => {
-    const h = open(bank(), vault(0));
-    h.one('.vault-upgrade-btn')?.click();
-    accept();
-    h.window.observeStorageText('Your guild cannot afford that vault upgrade.');
-    expect(h.one('.vault-upgrade-btn')?.hasAttribute('disabled')).toBe(false);
-  });
-
-  it('buys nothing when another member bought that rung while the prompt was open', () => {
-    const h = open(bank(), vault(0));
-    h.one('.vault-upgrade-btn')?.click();
-    h.world.guildVaultInfo = vault(1);
-    accept();
-    expect(h.world.guildVaultBuyRung).not.toHaveBeenCalled();
-    expect(h.one('.vault-status')?.textContent).toBe(t('hudChrome.bank.priceChanged'));
-  });
-
-  it('marks a short treasury in words, hides the offer from a rank without withdraw-gold', () => {
-    expect(open(bank({ treasury: 1 }), vault(0)).one('.vault-upgrade-btn')?.textContent).toContain(
-      t('hudChrome.bank.guildTreasuryShort'),
+describe('the level line', () => {
+  it('quotes the guild level size and the next level as text, with nothing to buy', () => {
+    const h = open(bank(), vault(2));
+    expect(h.one('.gvault-level')?.textContent).toBe(
+      'Guild level 2: up to 100 of each material. Next level: 200 of each.',
     );
-    const h = open(bank({ rights: without('bankWithdrawGold') }), vault(0));
     expect(h.one('.vault-upgrade-btn')).toBeNull();
-    expect(h.one('.vault-locked-intro')).not.toBeNull();
+    expect(h.one('.vault-locked-intro')).toBeNull();
+    expect(h.one('.gbank-buy-row')).toBeNull();
+    expect(document.querySelector('.gbank-buy-prompt')).toBeNull();
   });
 
-  it('says fully expanded at the last rung', () => {
-    const h = open(bank(), vault(GUILD_VAULT_RUNG_PRICES.length));
-    expect(h.one('.vault-upgrade-btn')).toBeNull();
-    expect(h.one('.bank-buy-maxed')?.textContent).toBe(t('hudChrome.bank.buySlotsMaxed'));
+  it('says the vault is at its largest from guild level 11', () => {
+    for (const level of [11, 12]) {
+      const h = open(bank({ level }), vault(level));
+      expect(h.one('.gvault-level')?.textContent).toBe(
+        `Guild level ${level}: up to 1,000 of each material, the largest vault.`,
+      );
+    }
+  });
+
+  it('repaints when the guild levels up', () => {
+    const h = open(bank(), vault(2));
+    h.world.guildBankInfo = bank({ level: 3 });
+    h.world.guildVaultInfo = vault(3);
+    h.window.refreshIfChanged();
+    expect(h.one('.gvault-level')?.textContent).toBe(
+      'Guild level 3: up to 200 of each material. Next level: 300 of each.',
+    );
   });
 });
 
 describe('the rows', () => {
   it('always says crafting does not use this stock', () => {
-    for (const rungs of [0, 1]) {
-      expect(open(bank(), vault(rungs)).one('.gbank-vault-note')?.textContent).toBe(
+    for (const level of [2, 11]) {
+      expect(open(bank({ level }), vault(level)).one('.gbank-vault-note')?.textContent).toBe(
         t('hudChrome.bank.guildVaultCraftNote'),
       );
     }
@@ -233,21 +206,21 @@ describe('the rows', () => {
   it('withdraws the clicked row by its live index, after somebody else emptied an earlier one', () => {
     const h = open(
       bank(),
-      vault(1, [
+      vault(2, [
         { itemId: HIDE, count: 4 },
         { itemId: HERB, count: 7 },
       ]),
     );
     const herb = h.rows().find((row) => row.dataset.itemId === HERB);
-    h.world.guildVaultInfo = vault(1, [{ itemId: HERB, count: 7 }]);
+    h.world.guildVaultInfo = vault(2, [{ itemId: HERB, count: 7 }]);
     herb?.click();
     expect(h.world.guildVaultWithdraw.mock.calls).toEqual([[0, 7]]);
   });
 
   it('sends nothing once the clicked material is gone', () => {
-    const h = open(bank(), vault(1, [{ itemId: HIDE, count: 4 }]));
+    const h = open(bank(), vault(2, [{ itemId: HIDE, count: 4 }]));
     const [hide] = h.rows();
-    h.world.guildVaultInfo = vault(1, [{ itemId: HERB, count: 7 }]);
+    h.world.guildVaultInfo = vault(2, [{ itemId: HERB, count: 7 }]);
     hide.click();
     expect(h.world.guildVaultWithdraw).not.toHaveBeenCalled();
   });
@@ -264,7 +237,7 @@ describe('the rows', () => {
   it('lets a rank without the right look but not take', () => {
     const h = open(
       bank({ rights: without('bankWithdrawMaterials') }),
-      vault(1, [{ itemId: HERB, count: 7 }]),
+      vault(2, [{ itemId: HERB, count: 7 }]),
     );
     const [row] = h.rows();
     expect(row.getAttribute('aria-disabled')).toBe('true');
@@ -276,13 +249,13 @@ describe('the rows', () => {
 
   it('shows a stuck row locked, never hidden', () => {
     const stuck: InvSlot = { itemId: HERB, count: 1, instance: { boundTo: 7 } };
-    const h = open(bank(), vault(1, [stuck]));
+    const h = open(bank(), vault(2, [stuck]));
     expect(h.rows()[0].classList.contains('gbank-dormant')).toBe(true);
     expect(h.one('.gbank-dormant-note')).not.toBeNull();
   });
 
   it('keeps an unknown material visible and withdrawable', () => {
-    const h = open(bank(), vault(1, [{ itemId: 'not_a_real_item', count: 3 }]));
+    const h = open(bank(), vault(2, [{ itemId: 'not_a_real_item', count: 3 }]));
     h.rows()[0].click();
     expect(h.world.guildVaultWithdraw).toHaveBeenCalled();
   });
@@ -290,7 +263,7 @@ describe('the rows', () => {
   it('filters by name and keeps the cursor in the search box', () => {
     const h = open(
       bank(),
-      vault(1, [
+      vault(2, [
         { itemId: HIDE, count: 4 },
         { itemId: HERB, count: 7 },
       ]),
@@ -306,7 +279,7 @@ describe('the rows', () => {
   it('keeps focus on a row across a repaint somebody else caused', () => {
     const h = open(
       bank(),
-      vault(1, [
+      vault(2, [
         { itemId: HIDE, count: 4 },
         { itemId: HERB, count: 7 },
       ]),
@@ -314,7 +287,7 @@ describe('the rows', () => {
     h.rows()
       .find((row) => row.dataset.itemId === HERB)
       ?.focus();
-    h.world.guildVaultInfo = vault(1, [{ itemId: HERB, count: 9 }]);
+    h.world.guildVaultInfo = vault(2, [{ itemId: HERB, count: 9 }]);
     h.window.refreshIfChanged();
     expect((document.activeElement as HTMLElement).dataset.itemId).toBe(HERB);
     expect(h.rows()[0].textContent).toContain('9');
@@ -323,26 +296,27 @@ describe('the rows', () => {
 
 describe('repaint gate', () => {
   it('does not rebuild for an equal clone, and does for a changed count', () => {
-    const h = open(bank(), vault(1, [{ itemId: HERB, count: 7 }]));
+    const h = open(bank(), vault(2, [{ itemId: HERB, count: 7 }]));
     h.window.refreshIfChanged();
     const [before] = h.rows();
-    h.world.guildVaultInfo = vault(1, [{ itemId: HERB, count: 7 }]);
+    h.world.guildVaultInfo = vault(2, [{ itemId: HERB, count: 7 }]);
     h.window.refreshIfChanged();
     expect(h.rows()[0]).toBe(before);
-    h.world.guildVaultInfo = vault(1, [{ itemId: HERB, count: 8 }]);
+    h.world.guildVaultInfo = vault(2, [{ itemId: HERB, count: 8 }]);
     h.window.refreshIfChanged();
     expect(h.rows()[0]).not.toBe(before);
   });
 });
 
 describe('what a bag click does beside the Materials view', () => {
-  it('arms deposits only once the vault is unlocked', () => {
-    const locked = open(bank(), vault(0));
-    expect(locked.window.guildTabActive).toBe(false);
-    const unlocked = open(bank(), vault(1));
+  it('arms deposits only once the guild level opens the vault', () => {
+    const closed = open(bank({ level: 1, capacity: 0 }), vault(1, [{ itemId: HIDE, count: 1 }]));
+    expect(closed.window.guildTabActive).toBe(false);
+    expect(closed.window.guildVaultViewActive).toBe(false);
+    const unlocked = open(bank(), vault(2));
     expect(unlocked.window.guildTabActive).toBe(true);
     expect(unlocked.window.guildVaultViewActive).toBe(true);
-    const contents = open(bank(), vault(1), 'contents');
+    const contents = open(bank(), vault(2), 'contents');
     expect(contents.window.guildTabActive).toBe(true);
     expect(contents.window.guildVaultViewActive).toBe(false);
   });

@@ -1,8 +1,9 @@
 // The Materials view of the guild bank pane: the painter for the guild material
 // vault, composed by GuildBankTab (guild_bank_window.ts), which owns the view
 // strip and the pane lifecycle. The pure core (guild_vault_view.ts) decides rows,
-// rights and the rung on offer; this draws them in the personal Materials
-// Vault's row family (.vault-row, vault_window.ts) and sends the two commands.
+// rights and the level line; this draws them in the personal Materials Vault's
+// row family (.vault-row, vault_window.ts) and sends the withdraw and deposit-all
+// commands. Nothing is bought here: the vault grows with the guild level.
 //
 // Cold-pane contract: rebuilt on real data changes only, no layout read, no
 // repeating driver (the status line's timer is one-shot). Prompts carry the bank
@@ -16,7 +17,6 @@ import { ITEMS } from '../sim/data';
 import { isItemLocked } from '../sim/item_lock';
 import { bagCornerMark, bagRimClasses } from './bag_corner_mark_view';
 import { bagInstanceGlyphKind } from './bag_instance_glyph_view';
-import { showBuyConfirmPrompt } from './bank_buy_prompt';
 import { showQuantityPrompt } from './bank_quantity_prompt';
 import { appendBankStatusLine, type BankStatusAnnouncementState } from './bank_status_line';
 import { formatCount } from './count_format';
@@ -26,13 +26,13 @@ import { FOCUS_KEY_ATTR, findFocusKey, restoreFirstEnabled } from './focus_resto
 import type { GuildBankTabDeps } from './guild_bank_window';
 import {
   buildGuildVaultView,
-  type GuildVaultOffer,
+  type GuildVaultLevelModel,
   type GuildVaultRowModel,
   type GuildVaultViewModel,
   guildDepositAllState,
   guildVaultRowIdentity,
 } from './guild_vault_view';
-import { formatMoney, type TranslationKey, t } from './i18n';
+import { type TranslationKey, t } from './i18n';
 import { QUALITY_COLOR } from './icons';
 import {
   cornerMarkHtml,
@@ -50,7 +50,6 @@ import {
   openMaterialSourcesForRow,
 } from './material_sources_dialog';
 import { materialSourcesForDisplay } from './material_sources_view';
-import { StorageRungEchoLatch } from './storage_rung_echo_core';
 import { svgIcon } from './ui_icons';
 import { unknownItemIconHtml } from './unknown_item_icon';
 import { filterVaultRows, vaultSearchTerm } from './vault_search';
@@ -59,8 +58,6 @@ import { vaultWithdrawFit, vaultWithdrawNotice } from './vault_view';
 const QUALITY_DEFAULT_COLOR = 'var(--color-quality-default)';
 const STATUS_MS = 4_000;
 const DEPOSIT_ALL_DESC_ID = 'gvault-deposit-all-desc';
-// The key annotateGuildFocusKeys stamps on the pane's one gold button.
-const BUY_FOCUS_KEY = 'gbank:buy';
 
 const rowFocusKey = (row: GuildVaultRowModel, role: 'row' | 'partial') =>
   `gvault:${role}:${row.key}`;
@@ -75,21 +72,11 @@ export class GuildVaultPane {
   private search = '';
   private status: VaultStatus | null = null;
   private statusTimer: number | null = null;
-  private readonly purchaseEcho: StorageRungEchoLatch;
 
-  constructor(private readonly deps: GuildBankTabDeps) {
-    this.purchaseEcho = new StorageRungEchoLatch(
-      {
-        schedule: (callback, delayMs) => window.setTimeout(callback, delayMs),
-        cancel: (handle) => window.clearTimeout(handle),
-      },
-      () => this.deps.requestRender(),
-    );
-  }
+  constructor(private readonly deps: GuildBankTabDeps) {}
 
   model(): GuildVaultViewModel {
     const world = this.deps.world();
-    this.purchaseEcho.observe(world.guildVaultInfo?.rungs);
     return buildGuildVaultView(world.guildBankInfo, world.guildVaultInfo, (id) =>
       knownItemDef(ITEMS, id),
     );
@@ -106,28 +93,8 @@ export class GuildVaultPane {
     this.statusTimer = null;
   }
 
-  /** Release an in-flight unlock or upgrade the sim refused. */
-  refuse(): boolean {
-    return this.purchaseEcho.refuse();
-  }
-
   renderInto(el: HTMLElement, model: Exclude<GuildVaultViewModel, { kind: 'hidden' }>): void {
-    if (model.kind === 'locked') {
-      const intro = document.createElement('div');
-      intro.className = 'vault-locked-intro ui-card';
-      intro.textContent = t('hudChrome.bank.guildVaultLockedIntro', {
-        cap: formatCount(model.unlockCap),
-      });
-      el.append(intro);
-      this.appendNote(el, 'hudChrome.bank.guildVaultCraftNote');
-      this.appendStatus(el);
-      if (model.offer) el.appendChild(this.buildOffer(model.offer));
-      return;
-    }
-    const cap = document.createElement('div');
-    cap.className = 'bank-capacity vault-cap-note';
-    cap.textContent = t('hudChrome.bank.vaultCapacityNote', { cap: formatCount(model.cap) });
-    el.appendChild(cap);
+    el.appendChild(this.buildLevelLine(model.cap, model.level));
     this.appendNote(el, 'hudChrome.bank.guildVaultCraftNote');
     if (model.hasDormant) {
       const note = document.createElement('div');
@@ -139,16 +106,25 @@ export class GuildVaultPane {
     if (model.rows.length > 0) el.appendChild(this.buildSearch());
     el.appendChild(this.buildList(model.rows));
     this.appendDepositAll(el);
-    if (model.offer) el.appendChild(this.buildOffer(model.offer));
-    else if (model.maxed) {
-      const row = document.createElement('div');
-      row.className = 'bank-buy-row gbank-buy-row';
-      const maxed = document.createElement('span');
-      maxed.className = 'bank-buy-maxed';
-      maxed.textContent = t('hudChrome.bank.buySlotsMaxed');
-      row.appendChild(maxed);
-      el.appendChild(row);
-    }
+  }
+
+  /** The size line as visible TEXT (the mobile rule): what the guild level
+   *  gives now and what the next level adds, or when the vault opens. */
+  private buildLevelLine(cap: number, level: GuildVaultLevelModel): HTMLElement {
+    const line = document.createElement('div');
+    line.className = 'bank-capacity vault-cap-note gvault-level';
+    const values = {
+      level: formatCount(level.level),
+      cap: formatCount(cap),
+      next: level.nextCap === null ? '' : formatCount(level.nextCap),
+      open: formatCount(level.openLevel),
+    };
+    line.textContent = !level.open
+      ? t('hudChrome.bank.guildLevelClosed', values)
+      : level.nextCap === null
+        ? t('hudChrome.bank.guildVaultLevelMax', values)
+        : t('hudChrome.bank.guildVaultLevelNext', values);
+    return line;
   }
 
   private appendNote(el: HTMLElement, key: TranslationKey): void {
@@ -432,71 +408,6 @@ export class GuildVaultPane {
     desc.textContent = tooltip;
     row.append(btn, desc);
     el.appendChild(row);
-  }
-
-  // The unlock or upgrade row. Never disabled for a short treasury: the sim
-  // refuses with its own line, and the shortfall is said in text beside the price.
-  private buildOffer(offer: GuildVaultOffer): HTMLElement {
-    const row = document.createElement('div');
-    row.className = 'bank-buy-row gbank-buy-row';
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `bank-buy-btn ui-btn ui-btn--gold vault-upgrade-btn${offer.affordable ? '' : ' gbank-buy-short'}`;
-    const label =
-      offer.rungs === 0
-        ? t('hudChrome.bank.vaultUnlockButton')
-        : t('hudChrome.bank.vaultUpgrade', { cap: formatCount(offer.cap) });
-    btn.innerHTML =
-      `<span class="bank-buy-label">${esc(label)}</span>${this.deps.moneyHtml(offer.price)}` +
-      (offer.affordable
-        ? ''
-        : `<span class="gbank-buy-short-label">${esc(t('hudChrome.bank.guildTreasuryShort'))}</span>`);
-    if (this.purchaseEcho.pending) {
-      btn.disabled = true;
-      btn.setAttribute('aria-busy', 'true');
-    }
-    btn.addEventListener('click', () => this.showBuy(offer));
-    const note = document.createElement('div');
-    note.className = 'gbank-buy-note';
-    note.textContent = t('hudChrome.bank.guildBuyNote');
-    row.append(btn, note);
-    return row;
-  }
-
-  private showBuy(offer: GuildVaultOffer): void {
-    if (this.purchaseEcho.pending) return;
-    const price = formatMoney(offer.price);
-    showBuyConfirmPrompt(this.promptWiring(), {
-      className: 'gbank-buy-prompt',
-      text:
-        offer.rungs === 0
-          ? t('hudChrome.bank.guildVaultUnlockConfirm', { price })
-          : t('hudChrome.bank.guildVaultUpgradeConfirm', { cap: formatCount(offer.cap), price }),
-      confirmLabel: t('hudChrome.bank.buyConfirmAccept'),
-      cancelLabel: t('itemUi.vendor.sellQuantityCancel'),
-      onConfirm: (dismiss) => {
-        const world = this.deps.world();
-        const live = world.guildVaultInfo;
-        // The command carries no price, so a rung another member bought while
-        // this prompt was open must never turn into buying the next one unseen.
-        const sent =
-          live?.rungs === offer.rungs &&
-          live.nextRungPrice === offer.price &&
-          this.purchaseEcho.arm(offer.rungs, offer.rungs + 1);
-        if (sent) {
-          this.clearStatus();
-          world.guildVaultBuyRung();
-          audio.coin();
-        } else this.setStatus('hudChrome.bank.priceChanged');
-        dismiss();
-        this.deps.requestRender();
-        const root = this.deps.root();
-        restoreFirstEnabled([
-          sent ? null : findFocusKey(root, BUY_FOCUS_KEY),
-          root.querySelector<HTMLElement>('[data-close]'),
-        ]);
-      },
-    });
   }
 
   private promptWiring() {

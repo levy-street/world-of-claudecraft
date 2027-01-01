@@ -13219,6 +13219,8 @@ export type TranslationKeyFlat =
   | 'hudChrome.bank.guildVaultCraftNote'
   | 'hudChrome.bank.guildVaultDepositAllTooltip'
   | 'hudChrome.bank.guildVaultEmpty'
+  | 'hudChrome.bank.guildVaultLevelMax'
+  | 'hudChrome.bank.guildVaultLevelNext'
   | 'hudChrome.bank.guildVaultLockedIntro'
   | 'hudChrome.bank.guildVaultSearchNoMatch'
   | 'hudChrome.bank.guildVaultTab'

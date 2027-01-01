@@ -15028,6 +15028,8 @@ export const zh_CN: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildLevelNext': '公会等级 {level}：{count} 个栏位。下一级：{next} 个栏位。',
   'hudChrome.bank.guildLevelMax': '公会等级 {level}：{count} 个栏位，最大的公会银行。',
   'hudChrome.bank.guildNextSocket': '下一个背包栏位将在公会等级 {level} 开启。',
+  'hudChrome.bank.guildVaultLevelNext': '公会等级 {level}：每种材料最多 {cap} 个。下一级：每种 {next} 个。',
+  'hudChrome.bank.guildVaultLevelMax': '公会等级 {level}：每种材料最多 {cap} 个，最大的仓库。',
   'hudChrome.bank.guildClosedNote': '扩充公会名册即可提升公会等级。银行开启前无法存入任何物品。',
   'hudChrome.bank.guildOverflowNote':
     '银行中的物品超出了当前等级的上限。物品仍可取出，但在回到上限以内之前无法存入任何物品。',

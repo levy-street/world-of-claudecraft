@@ -33,15 +33,13 @@ export function guildBankOpRight(
     | 'withdraw_gold'
     | 'socket_bag'
     | 'unsocket_bag'
-    | 'vault_withdraw'
-    | 'buy_vault_rung',
+    | 'vault_withdraw',
   itemId?: string,
 ): GuildBankRight | null {
   switch (op) {
     case 'deposit_gold':
       return 'bankDepositGold';
     case 'withdraw_gold':
-    case 'buy_vault_rung':
       return 'bankWithdrawGold';
     case 'socket_bag':
       return 'bankDepositItems';

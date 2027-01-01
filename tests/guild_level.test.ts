@@ -8,6 +8,8 @@ import {
   guildBankSlotsForLevel,
   guildLevelAccountsRequired,
   guildLevelForPages,
+  guildVaultCapacityForLevel,
+  guildVaultNextLevelCapacity,
 } from '../src/sim/guild_level';
 import { GUILD_ROSTER_MAX_PAGES } from '../src/sim/guild_roster';
 
@@ -69,5 +71,33 @@ describe('guild bank slots by level (Curve C)', () => {
     for (let i = 1; i < GUILD_BANK_LEVEL_SLOTS.length; i += 1) {
       expect(GUILD_BANK_LEVEL_SLOTS[i]).toBeGreaterThanOrEqual(GUILD_BANK_LEVEL_SLOTS[i - 1]);
     }
+  });
+});
+
+describe('guild material vault size by level', () => {
+  it('is closed at level 1, 100 of each material at level 2, +100 a level', () => {
+    expect(guildVaultCapacityForLevel(1)).toBe(0);
+    expect(guildVaultCapacityForLevel(2)).toBe(100);
+    expect(guildVaultCapacityForLevel(3)).toBe(200);
+    expect(guildVaultCapacityForLevel(10)).toBe(900);
+    expect(guildVaultCapacityForLevel(11)).toBe(1000);
+  });
+
+  it('stops at 1000 from level 11 up, and a bad level reads as closed', () => {
+    expect(guildVaultCapacityForLevel(12)).toBe(1000);
+    expect(guildVaultCapacityForLevel(GUILD_LEVEL_MAX)).toBe(1000);
+    expect(guildVaultCapacityForLevel(999)).toBe(1000);
+    expect(guildVaultCapacityForLevel(0)).toBe(0);
+    expect(guildVaultCapacityForLevel(2.5)).toBe(0);
+    expect(guildVaultCapacityForLevel(Number.NaN)).toBe(0);
+  });
+
+  it('quotes the next level until the vault is full', () => {
+    expect(guildVaultNextLevelCapacity(1)).toBe(100);
+    expect(guildVaultNextLevelCapacity(2)).toBe(200);
+    expect(guildVaultNextLevelCapacity(10)).toBe(1000);
+    expect(guildVaultNextLevelCapacity(11)).toBeNull();
+    expect(guildVaultNextLevelCapacity(12)).toBeNull();
+    expect(guildVaultNextLevelCapacity(GUILD_LEVEL_MAX)).toBeNull();
   });
 });

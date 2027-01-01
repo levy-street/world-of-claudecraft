@@ -239,15 +239,6 @@ export class GuildBankTab {
     return buildGuildBankView(world.guildBankInfo, (id) => knownItemDef(ITEMS, id));
   }
 
-  /** Release an in-flight vault rung purchase when the authoritative command
-   *  path refuses it (storage_rung_echo_core.ts GUILD_REFUSALS). A released
-   *  latch only re-enables a button whose next click re-checks the live
-   *  mirror. (The bank's slots and sockets are no longer bought: they come
-   *  from the guild level.) */
-  onDefinitivePurchaseRefusal(): boolean {
-    return this.vaultPane.refuse();
-  }
-
   /** Append the guild pane sections (capacity, guild level, treasury, grid) to
    *  the window root. BankWindow has already painted the title + tab strip and
    *  captured the .bank-scroll offset it restores after this returns; it hands
@@ -299,9 +290,8 @@ export class GuildBankTab {
       if (vault.kind === 'hidden') {
         el.appendChild(this.buildNote('hudChrome.bank.guildClosedNote'));
       } else {
-        // Upgrades are paid from the treasury, so its balance shows here too;
-        // moving gold stays on Contents, which leaves a phone room for the list.
-        el.appendChild(this.buildTreasuryBalance(model.treasury));
+        // Nothing here spends gold (the vault grows with the guild level), so
+        // the treasury stays on Contents, which leaves a phone room for the list.
         this.vaultPane.renderInto(el, vault);
       }
       return;

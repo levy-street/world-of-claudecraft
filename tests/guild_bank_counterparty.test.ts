@@ -443,11 +443,14 @@ describe('the counterparty side, end to end through the dispatch observer', () =
     dispatch(server, session, { cmd: 'guild_bank_deposit_gold', amount: 40_000 });
     dispatch(server, session, { cmd: 'guild_bank_withdraw_gold', amount: 15_000 });
     const slot = meta.inventory.findIndex((s) => s.itemId === 'wolf_fang');
+    // A material lands in the material vault first from guild level 2
+    // (src/sim/guild_vault_store.ts), so the item pair is the vault's own.
     dispatch(server, session, { cmd: 'guild_bank_deposit', slot, count: 4 });
-    const bookSlot = (server.sim.guildBanks.get(GUILD_ID)?.inventory ?? []).findIndex(
+    const vaultRow = (server.sim.guildBanks.get(GUILD_ID)?.vault ?? []).findIndex(
       (s) => s.itemId === 'wolf_fang',
     );
-    dispatch(server, session, { cmd: 'guild_bank_withdraw', slot: bookSlot, count: 1 });
+    expect(vaultRow).toBe(0);
+    dispatch(server, session, { cmd: 'guild_vault_withdraw', slot: vaultRow, count: 1 });
     // The retired buy-slots token is dropped: it writes no ledger batch.
     dispatch(server, session, { cmd: 'guild_bank_buy_slots' });
     expect(ledgerRows()).toEqual([]);
@@ -456,7 +459,7 @@ describe('the counterparty side, end to end through the dispatch observer', () =
 
     // Every guild row carries BOTH halves, and each one balances.
     const ops = ledgerRows().map((r) => r.op);
-    expect(ops).toEqual(['deposit_gold', 'withdraw_gold', 'deposit', 'withdraw']);
+    expect(ops).toEqual(['deposit_gold', 'withdraw_gold', 'vault_deposit', 'vault_withdraw']);
     for (const row of ledgerRows()) {
       expect(`${row.op}:${row.counterparty_copper_delta}`).not.toBe(`${row.op}:undefined`);
       expect(`${row.op}:${row.counterparty_count}`).not.toBe(`${row.op}:undefined`);
@@ -466,14 +469,14 @@ describe('the counterparty side, end to end through the dispatch observer', () =
     expect(ledgerRows().map((r) => [r.op, r.copper_delta, r.counterparty_copper_delta])).toEqual([
       ['deposit_gold', 40_000, -40_000],
       ['withdraw_gold', -15_000, 15_000],
-      ['deposit', 0, 0],
-      ['withdraw', 0, 0],
+      ['vault_deposit', 0, 0],
+      ['vault_withdraw', 0, 0],
     ]);
     expect(ledgerRows().map((r) => [r.op, r.count, r.counterparty_count])).toEqual([
       ['deposit_gold', null, 0],
       ['withdraw_gold', null, 0],
-      ['deposit', 4, -4],
-      ['withdraw', 1, 1],
+      ['vault_deposit', 4, -4],
+      ['vault_withdraw', 1, 1],
     ]);
 
     expect(audit(server)).toEqual([]);

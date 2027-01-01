@@ -431,7 +431,7 @@ export class BankWindow {
       // a bag click while the player is reading the history must not silently
       // deposit the item they clicked (the whole point of that routing is that
       // the guild grid is on screen to drop into).
-      // The Materials view routes too, once the vault is unlocked: materials only
+      // The Materials view routes too, once the vault is open: materials only
       // (guildVaultViewActive), since the item grid is not on screen there.
       (this.guildPane.activeView === 'contents' || this.guildVaultViewActive) &&
       // canEdit is ANY bank right: a viewer with none arms nothing (bankOpen stays
@@ -442,14 +442,14 @@ export class BankWindow {
     );
   }
 
-  /** True on the guild pane's Materials view with the guild vault unlocked: a
-   *  bag click there may only deposit a material. */
+  /** True on the guild pane's Materials view with the guild vault open (guild
+   *  level 2 and up): a bag click there may only deposit a material. */
   get guildVaultViewActive(): boolean {
     return (
       this.opened &&
       this.tab === 'guild' &&
       this.guildPane.activeView === 'vault' &&
-      (this.deps.world().guildVaultInfo?.rungs ?? 0) > 0
+      (this.deps.world().guildVaultInfo?.capacityPerMaterial ?? 0) > 0
     );
   }
 
@@ -468,9 +468,8 @@ export class BankWindow {
   observeStorageText(text: string): string {
     const target = storageRungRefusalTargets(text);
     const socketCleared = this.socketPurchase.observeText(text);
-    const guildCleared = target.guild ? this.guildPane.onDefinitivePurchaseRefusal() : false;
     const vaultCleared = target.vault ? this.vaultPane.onDefinitivePurchaseRefusal() : false;
-    if ((socketCleared || guildCleared || vaultCleared) && this.opened) {
+    if ((socketCleared || vaultCleared) && this.opened) {
       this.render();
     }
     return text;

@@ -390,8 +390,7 @@ export const RETIRED_KEYS = [
   // The guild bank's paid slot ladder is retired: the bank's size now comes
   // from the guild level (src/sim/guild_level.ts), so the open-the-bank row,
   // the treasury-paid expansion row and its confirm, and the unopened-pane note
-  // have no live UI. (guildBuyNote and guildTreasuryShort stay live: the
-  // material vault's rung row still renders them.)
+  // have no live UI.
   'hudChrome.bank.guildBuyConfirm',
   'hudChrome.bank.guildOpenBank',
   'hudChrome.bank.guildOpenConfirm',
@@ -403,6 +402,15 @@ export const RETIRED_KEYS = [
   // no live UI.
   'hudChrome.bank.guildSocketUnlockAria',
   'hudChrome.bank.guildSocketUnlockConfirm',
+  // The guild material vault grows with the guild level too
+  // (guildVaultCapacityForLevel), so its treasury-paid unlock and upgrade row,
+  // their confirms, the locked intro, and the treasury notes that row showed
+  // have no live UI.
+  'hudChrome.bank.guildBuyNote',
+  'hudChrome.bank.guildTreasuryShort',
+  'hudChrome.bank.guildVaultLockedIntro',
+  'hudChrome.bank.guildVaultUnlockConfirm',
+  'hudChrome.bank.guildVaultUpgradeConfirm',
 ];
 
 export const RETIRED_KEY_SET = new Set(RETIRED_KEYS);

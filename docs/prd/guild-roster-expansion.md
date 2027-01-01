@@ -74,7 +74,9 @@ still one constant.
 Each roster page is a GUILD LEVEL: level = pages bought + 1
 (`src/sim/guild_level.ts`), and the level sizes the guild bank (none at level 1,
 70 slots at level 2, up to 300 at level 20, and a free bag socket at each of
-levels 3, 6, 9 and 12; docs/guild-bank/state.md). To buy
+levels 3, 6, 9 and 12) and its material vault (none at level 1, 100 of each
+material at level 2, +100 a level to 1000 at level 11; docs/guild-bank/state.md).
+To buy
 the next page the guild must hold at least 10% of its current seats, rounded
 up, as DIFFERENT player accounts (`guildLevelAccountsRequired`; alts on one
 account count once), so a one-player guild cannot level its bank into extra

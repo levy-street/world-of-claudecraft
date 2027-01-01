@@ -51,7 +51,6 @@ describe('guild bank wire dispatch', () => {
       'guild_bank_socket_bag',
       'guild_bank_unsocket_bag',
       'guild_vault_withdraw',
-      'guild_vault_buy_rung',
       'guild_bank_deposit_materials',
     ]);
     for (const cmd of GUILD_BANK_COMMANDS) expect(isGuildBankCommand(cmd)).toBe(true);

@@ -6223,7 +6223,6 @@ function dirtyEveryDeltaField(): {
     treasury: 12345,
     inventory: [{ itemId: 'wolf_fang', count: 4 }],
     purchasedSlots: 30, // a legacy ladder position, kept as saved
-    vaultRungs: 1,
     vault: [{ itemId: 'copper_ore', count: 9 }],
   });
   // The guild level sizes the bank (src/sim/guild_level.ts): level 3 is 85
@@ -6893,10 +6892,10 @@ describe('full self-state snapshot delta fixture', () => {
     // tests/vault_wire.test.ts.
     expect(client.craftVaultStock).toBeNull();
     // gvault -> guildVaultInfo: the shared material vault string
+    // Guild level 3 (stamped above) sizes the vault: 200 of each, 300 next.
     expect(client.guildVaultInfo).toEqual({
-      rungs: 1,
-      capacityPerMaterial: 100,
-      nextRungPrice: 250000, // rung-2 literal
+      capacityPerMaterial: 200,
+      nextLevelCapacity: 300,
       rows: [{ itemId: 'copper_ore', count: 9, materialSources: [{ count: 9, source: {} }] }],
     });
     expect(client.guildBankInfo).not.toBeNull(); // guildBank -> guildBankInfo

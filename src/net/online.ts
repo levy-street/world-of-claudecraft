@@ -4694,9 +4694,6 @@ export class ClientWorld extends ReconWireState implements IWorld {
   guildVaultWithdraw(...args: Parameters<typeof materialStorageTransferPayload>): void {
     this.cmd({ cmd: 'guild_vault_withdraw', ...materialStorageTransferPayload(...args) });
   }
-  guildVaultBuyRung(): void {
-    this.cmd({ cmd: 'guild_vault_buy_rung' });
-  }
   guildBankDepositMaterials(): void {
     this.cmd({ cmd: 'guild_bank_deposit_materials' });
   }

@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { bankDeposit, bankWithdraw } from '../src/sim/bank';
 import { BUILTIN_WORLD } from '../src/sim/data';
 import type { GuildBankOpDelta, GuildRank } from '../src/sim/guild_bank';
-import { guildBankSlotsForLevel } from '../src/sim/guild_level';
+import { guildBankSlotsForLevel, guildVaultCapacityForLevel } from '../src/sim/guild_level';
 import { Sim } from '../src/sim/sim';
 import type { Entity, WorldContent } from '../src/sim/types';
 
@@ -45,10 +45,16 @@ function makeOfficerSim(
   const sim = new Sim({ seed: 42, playerClass: 'warrior', autoEquip: false, world: WORLD });
   moveToBanker(sim);
   sim.setPlayerGuildMembership(sim.playerId, { guildId: GUILD_ID, rank: opts.rank ?? 'officer' });
+  const fullVault = guildVaultCapacityForLevel(opts.level ?? 2);
   sim.loadGuildBank(GUILD_ID, {
     treasury: opts.treasury ?? 100_000,
     inventory: [],
     purchasedSlots: opts.purchasedSlots ?? 24,
+    // These probes drive the ORDINARY slot arm of moveBetweenContainers with
+    // a material (wolf_fang). From guild level 2 a material fills the material
+    // vault first (src/sim/guild_vault_store.ts), so the vault starts FULL for
+    // it at the fixture's level: every unit deposited here reaches the slots.
+    vault: fullVault > 0 ? [{ itemId: 'wolf_fang', count: fullVault }] : [],
   });
   // Guild level 2 opens the bank (deposits are refused at level 1).
   sim.setGuildBankLevel(GUILD_ID, opts.level ?? 2);

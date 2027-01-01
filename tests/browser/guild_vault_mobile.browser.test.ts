@@ -1,5 +1,5 @@
 // The guild Materials view on a short landscape phone: the window is its one
-// vertical scroller, so every row and the upgrade button can be reached. A
+// vertical scroller, so the guild level line and every row can be reached. A
 // nested list there was about one row tall.
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -42,10 +42,10 @@ function openMaterials(): HTMLElement {
       generalUsed: 0,
       materialsUsed: 0,
     },
+    // Guild level 2: 100 of each material, 200 at the next level.
     guildVaultInfo: {
-      rungs: 2,
-      capacityPerMaterial: 200,
-      nextRungPrice: 300_000,
+      capacityPerMaterial: 100,
+      nextLevelCapacity: 200,
       rows: ['copper_ore', 'goldleaf_herb', 'rough_hide', 'spider_leg'].map((itemId) => ({
         itemId,
         count: 40,
@@ -86,7 +86,7 @@ for (const [width, height] of [
   [740, 360],
 ]) {
   describe(`the guild Materials view at ${width}x${height}`, () => {
-    it('scrolls as one region and reaches every row and the upgrade button', async () => {
+    it('scrolls as one region and reaches the level line and every row', async () => {
       document.body.className = 'mobile-touch game-active bank-open';
       await page.viewport(width, height);
       document.documentElement.style.setProperty('--app-vw', `${width}px`);
@@ -102,14 +102,18 @@ for (const [width, height] of [
       );
       expect(nested.map((el) => el.className)).toEqual([]);
 
-      root.scrollTop = root.scrollHeight;
       const box = root.getBoundingClientRect();
-      const button = root.querySelector('.vault-upgrade-btn') as HTMLElement;
-      const last = [...root.querySelectorAll('.vault-row')].at(-1) as HTMLElement;
-      expect(button.getBoundingClientRect().bottom).toBeLessThanOrEqual(box.bottom);
-      expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(
-        button.getBoundingClientRect().top,
+      const line = root.querySelector('.gvault-level') as HTMLElement;
+      const rows = [...root.querySelectorAll('.vault-row')] as HTMLElement[];
+      expect(line.textContent).toBe(
+        'Guild level 2: up to 100 of each material. Next level: 200 of each.',
       );
+      expect(line.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+        (rows[0] as HTMLElement).getBoundingClientRect().top,
+      );
+      root.scrollTop = root.scrollHeight;
+      const last = rows.at(-1) as HTMLElement;
+      expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(box.bottom);
     });
   });
 }

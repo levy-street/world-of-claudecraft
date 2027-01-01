@@ -7786,6 +7786,13 @@ export const hudChromeStrings = {
     guildLevelMax: 'Guild level {level}: {count} slots, the largest guild bank.',
     // {level} from formatNumber: the guild level that opens the next bag socket.
     guildNextSocket: 'Next bag socket at guild level {level}.',
+    // The guild material vault's size line (src/sim/guild_level.ts
+    // guildVaultCapacityForLevel): {cap} units of EACH material at guild level
+    // {level}, {next} at the next level, all from formatNumber. Below the
+    // opening level the vault reuses guildLevelClosed.
+    guildVaultLevelNext:
+      'Guild level {level}: up to {cap} of each material. Next level: {next} of each.',
+    guildVaultLevelMax: 'Guild level {level}: up to {cap} of each material, the largest vault.',
     guildClosedNote:
       'Expand the guild roster to raise the guild level. Nothing can be deposited until the bank opens.',
     guildOverflowNote:

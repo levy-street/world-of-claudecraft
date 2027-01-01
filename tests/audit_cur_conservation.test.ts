@@ -241,6 +241,17 @@ dbMock.merge.fn = (durable, deltas) => mergeGuildBankRow(durable, deltas);
 dbMock.merge.refused = GuildBankEscrowRefused;
 
 const GUILD_ID = 913;
+
+// The scenarios that move wolf_fang (a material) through the ORDINARY slots
+// start from this book. From guild level 2 a material fills the material vault
+// first (src/sim/guild_vault_store.ts), so the vault starts FULL for it (100 at
+// level 2) and every fang deposited there reaches the slots as before.
+const startBook = () => ({
+  treasury: 0,
+  inventory: [],
+  purchasedSlots: 24,
+  vault: [{ itemId: 'wolf_fang', count: 100, materialSources: [{ count: 100, source: {} }] }],
+});
 const BANKERS = ['bursar_fernando', 'bursar_petra_vell', 'bursar_aldous_crane'];
 
 function fakeWs(): { sent: unknown[]; ws: unknown } {
@@ -484,9 +495,9 @@ describe('consume-then-fence can no longer duplicate across two accounts', () =>
     const a = joinServer(server, 1, 'DupeA');
     const b = joinServer(server, 2, 'DupeB');
     await settle();
-    server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.loadGuildBank(GUILD_ID, startBook());
     server.sim.setGuildBankLevel(GUILD_ID, 2);
-    dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    dbMock.durableBooks.set(GUILD_ID, startBook());
     officer(server, a, 10_000);
     officer(server, b, 10_000);
     server.sim.addItem('wolf_fang', 4, a.pid);
@@ -592,9 +603,9 @@ describe('consume-then-fence can no longer duplicate across two accounts', () =>
     const a = joinServer(server, 1, 'GateA');
     const b = joinServer(server, 2, 'GateB');
     await settle();
-    server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.loadGuildBank(GUILD_ID, startBook());
     server.sim.setGuildBankLevel(GUILD_ID, 2);
-    dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    dbMock.durableBooks.set(GUILD_ID, startBook());
     officer(server, a, 10_000);
     officer(server, b, 10_000);
     server.sim.addItem('wolf_fang', 4, a.pid);
@@ -751,9 +762,9 @@ describe('a saturated ledger outbox cannot mutate the shared guild book', () => 
     const a = joinServer(server, 1, 'HolderA');
     const c = joinServer(server, 3, 'OverflowC');
     await settle();
-    server.sim.loadGuildBank(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    server.sim.loadGuildBank(GUILD_ID, startBook());
     server.sim.setGuildBankLevel(GUILD_ID, 2);
-    dbMock.durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    dbMock.durableBooks.set(GUILD_ID, startBook());
     officer(server, a, 10_000);
     officer(server, c, 10_000);
     server.sim.addItem('wolf_fang', 4, a.pid);

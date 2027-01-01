@@ -7,8 +7,7 @@ import type { InvSlot } from '../sim/types';
 // guild-scale sibling of the personal bank (bank.ts). Every guild member can
 // SEE it (the snapshot streams to any stamped member at a banker), but ACTING
 // needs a right the member's guild rank holds: deposit and retrieve are granted
-// separately for gold, items, and materials, and buying a vault rung needs
-// retrieve gold. Every op re-checks its right server-side; the client only
+// separately for gold, items, and materials. Every op re-checks its right server-side; the client only
 // disables what the snapshot's `rights` do not allow. guildBankInfo streams
 // only while a member stands at a banker NPC (the bankInfo pattern); offline
 // play never has a guild, so the offline Sim reads null and every command is
@@ -71,9 +70,10 @@ export interface GuildBankInfo {
  *  the item slots, identical for every member (what the viewer may DO stays on
  *  GuildBankInfo.rights). Crafting never draws from it. */
 export interface GuildVaultInfo {
-  rungs: number; // rungs bought from the treasury, 0 while the vault is LOCKED
-  capacityPerMaterial: number; // units of EACH material it holds, 0 while locked
-  nextRungPrice: number | null; // treasury copper of the next rung (the first unlocks), null at max
+  // Units of EACH material it holds, from the guild level alone (0 at level 1,
+  // 100 at level 2, +100 a level to 1000 at level 11; src/sim/guild_level.ts).
+  capacityPerMaterial: number;
+  nextLevelCapacity: number | null; // the same at the next guild level, null once it adds none
   rows: InvSlot[]; // one row per material identity; a withdraw names the row's index
 }
 
@@ -127,7 +127,7 @@ export type GuildBankLogOp =
   | 'unsocket_bag' // a bag came out of a bag socket
   | 'vault_deposit' // a material went into the material vault
   | 'vault_withdraw' // a material came out of it
-  | 'buy_vault_rung'; // a treasury-paid vault unlock or upgrade
+  | 'buy_vault_rung'; // RETIRED: a treasury-paid vault rung (the vault now grows with the guild level)
 
 /**
  * The TRANSACTION HISTORY filter: which slice of the visible ops one read asks
@@ -286,6 +286,4 @@ export interface IWorldGuildBank {
     count?: number,
     selection?: MaterialSourceTransferSelection,
   ): void;
-  // Buy the next vault rung from the guild treasury; the first unlocks the vault.
-  guildVaultBuyRung(): void;
 }

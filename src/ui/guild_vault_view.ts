@@ -1,6 +1,6 @@
 // Pure view-core for the Materials view of the guild bank pane: the guild
 // material vault (IWorld guildVaultInfo) mapped to a flat render model the
-// painter (guild_vault_window.ts) draws. DOM/i18n-free; money stays raw copper.
+// painter (guild_vault_window.ts) draws. DOM/i18n-free.
 // Registered in UI_PURE_CORES; tested in tests/guild_vault_view.test.ts.
 //
 // What the viewer may DO comes from GuildBankInfo.rights, never from the vault
@@ -11,7 +11,6 @@
 import { isGuildDepositAllSlot } from '../sim/guild_bank_deposit_all';
 import { guildBankViewerCan } from '../sim/guild_bank_rights';
 import { GUILD_BANK_OPEN_LEVEL } from '../sim/guild_level';
-import { guildVaultCapacity } from '../sim/guild_vault_store';
 import type { MaterialComposition } from '../sim/material_sources';
 import { baseMaterialFor } from '../sim/professions/material_grades';
 import type { InvSlot, ItemInstancePayload } from '../sim/types';
@@ -47,27 +46,27 @@ export interface GuildVaultRowModel {
   materialSources?: MaterialComposition;
 }
 
-/** The next rung on offer. `affordable` reads the TREASURY and only styles:
- *  the sim refuses with its own line. */
-export interface GuildVaultOffer {
-  rungs: number;
-  price: number;
-  /** Units of each material the vault holds once this rung is bought. */
-  cap: number;
-  affordable: boolean;
+/** The vault's level line: its size comes from the guild level alone
+ *  (src/sim/guild_level.ts guildVaultCapacityForLevel), never from gold. */
+export interface GuildVaultLevelModel {
+  level: number;
+  /** False below the opening level: nothing can be deposited. */
+  open: boolean;
+  openLevel: number;
+  /** Units of each material the vault holds at the NEXT guild level, null
+   *  once a level adds none. */
+  nextCap: number | null;
 }
 
 export type GuildVaultViewModel =
   | { kind: 'hidden' }
-  | { kind: 'locked'; unlockCap: number; offer: GuildVaultOffer | null }
   | {
       kind: 'vault';
+      /** Units of EACH material the vault holds now (0 while closed). */
       cap: number;
+      level: GuildVaultLevelModel;
       rows: GuildVaultRowModel[];
       hasDormant: boolean;
-      maxed: boolean;
-      /** Null at the last rung, and for a rank that may not spend guild gold. */
-      offer: GuildVaultOffer | null;
     };
 
 /** What makes two rows the same stock. Sources are left out on purpose: a
@@ -78,18 +77,22 @@ export function guildVaultRowIdentity(
   return canonical([row.itemId, row.instance ?? null, row.craftedRecipeId ?? null]);
 }
 
+/** The guild level, read defensively: an older server's snapshot without a
+ *  level reads as level 1. */
+function guildLevelOf(guild: GuildBankInfo): number {
+  return Number.isInteger(guild.level) ? guild.level : 1;
+}
+
 /** True below the guild level that opens the bank (src/sim/guild_level.ts):
- *  the bank takes no deposits and the vault cannot be bought. An older
- *  server's snapshot without a level reads as level 1. */
+ *  the bank and its vault take no deposits. */
 function guildBankClosed(guild: GuildBankInfo): boolean {
-  const level = Number.isInteger(guild.level) ? guild.level : 1;
-  return level < GUILD_BANK_OPEN_LEVEL;
+  return guildLevelOf(guild) < GUILD_BANK_OPEN_LEVEL;
 }
 
 /** Hidden while the vault is not on the wire (an older server), and while the
- *  bank is CLOSED (below the opening guild level) with no vault to show: the
- *  vault cannot be bought before the bank opens. A closed bank that still has
- *  a vault (rungs or stock) shows it, withdraw-only, so nothing is stranded. */
+ *  bank is CLOSED (below the opening guild level) with nothing in the vault:
+ *  the vault opens with the bank. A closed bank that still holds vault stock
+ *  shows it, withdraw-only, so nothing is stranded. */
 export function buildGuildVaultView(
   guild: GuildBankInfo | null | undefined,
   vault: GuildVaultInfo | null | undefined,
@@ -97,16 +100,13 @@ export function buildGuildVaultView(
 ): GuildVaultViewModel {
   if (!guild || !vault) return { kind: 'hidden' };
   const closed = guildBankClosed(guild);
-  if (closed && vault.rungs === 0 && vault.rows.length === 0) return { kind: 'hidden' };
-  const price = vault.nextRungPrice;
-  const nextCap = guildVaultCapacity(vault.rungs + 1);
-  const offer =
-    closed || price === null || !guildBankViewerCan(guild, 'bankWithdrawGold')
-      ? null
-      : { rungs: vault.rungs, price, cap: nextCap, affordable: guild.treasury >= price };
-  // Stock outlives a locked vault only on a damaged book; it must stay reachable.
-  if (vault.rungs === 0 && vault.rows.length === 0)
-    return { kind: 'locked', unlockCap: nextCap, offer };
+  if (closed && vault.rows.length === 0) return { kind: 'hidden' };
+  const level: GuildVaultLevelModel = {
+    level: guildLevelOf(guild),
+    open: !closed,
+    openLevel: GUILD_BANK_OPEN_LEVEL,
+    nextCap: vault.nextLevelCapacity ?? null,
+  };
   const cap = vault.capacityPerMaterial;
   const totals = new Map<string, number>();
   const copies = new Map<string, number>();
@@ -157,22 +157,21 @@ export function buildGuildVaultView(
   return {
     kind: 'vault',
     cap,
+    level,
     rows,
     hasDormant: rows.some((row) => row.dormant),
-    maxed: price === null,
-    offer,
   };
 }
 
 /** The deposit-all button: absent for a rank that may not deposit materials and
- *  while the vault is locked, disabled when the bags hold nothing it would take.
+ *  while the bank is closed, disabled when the bags hold nothing it would take.
  *  A full vault keeps it enabled: the server's line explains what stayed. */
 export function guildDepositAllState(
   guild: GuildBankInfo | null | undefined,
   vault: GuildVaultInfo | null | undefined,
   inventory: readonly InvSlot[],
 ): 'hidden' | 'disabled' | 'ready' {
-  if (!guild || !vault || vault.rungs === 0) return 'hidden';
+  if (!guild || !vault) return 'hidden';
   if (!guildBankViewerCan(guild, 'bankDepositMaterials')) return 'hidden';
   // A closed bank refuses every item deposit, so it offers none.
   if (guildBankClosed(guild)) return 'hidden';

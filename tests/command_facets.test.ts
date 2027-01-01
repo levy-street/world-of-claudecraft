@@ -397,9 +397,9 @@ const GUILD_BANK_TAGS: Readonly<Record<string, string>> = {
   guild_bank_withdraw_gold: 'IWorldGuildBank',
   guild_bank_deposit: 'IWorldGuildBank',
   guild_bank_withdraw: 'IWorldGuildBank',
-  // guild_bank_buy_slots is retired: the guild level sizes the bank.
+  // guild_bank_buy_slots and guild_vault_buy_rung are retired: the guild level
+  // sizes the bank and its material vault.
   guild_vault_withdraw: 'IWorldGuildBank',
-  guild_vault_buy_rung: 'IWorldGuildBank',
   guild_bank_deposit_materials: 'IWorldGuildBank',
   // The activity log READ request. Tagged like the mutations because it is the
   // same facet's surface; unlike them it answers on its own one-shot frame.
@@ -424,7 +424,6 @@ describe('command facet tags (guild bank)', () => {
       'guild_bank_log',
       'guild_bank_withdraw',
       'guild_bank_withdraw_gold',
-      'guild_vault_buy_rung',
       'guild_vault_withdraw',
     ]);
     // And none of them shadows or reuses a personal-bank tag.

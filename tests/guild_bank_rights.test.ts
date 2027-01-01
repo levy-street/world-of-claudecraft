@@ -12,7 +12,7 @@ import {
   sanitizeGuildBankRights,
 } from '../src/sim/guild_bank_rights';
 import { guildBankSocketBag, guildBankUnsocketBag } from '../src/sim/guild_bank_sockets';
-import { guildVaultBuyRung, guildVaultWithdraw } from '../src/sim/guild_vault';
+import { guildVaultWithdraw } from '../src/sim/guild_vault';
 import { isMaterialItemId } from '../src/sim/material_ids';
 import { Sim } from '../src/sim/sim';
 
@@ -135,12 +135,6 @@ const OPS: {
     itemId: MATERIAL,
     right: 'bankWithdrawMaterials',
     run: (s) => guildVaultWithdraw(s.ctx, 0, 1, s.playerId),
-  },
-  {
-    name: 'buy a material vault rung',
-    op: 'buy_vault_rung',
-    right: 'bankWithdrawGold',
-    run: (s) => guildVaultBuyRung(s.ctx, s.playerId),
   },
 ];
 

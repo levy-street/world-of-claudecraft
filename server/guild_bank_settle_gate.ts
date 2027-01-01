@@ -35,13 +35,8 @@ import {
   type GuildBankOpDelta,
   guildBankDeltaIdentityKey,
 } from '../src/sim/guild_bank';
-import { GUILD_BANK_OPEN_LEVEL } from '../src/sim/guild_level';
 import type { GuildVaultSnapshot } from '../src/sim/guild_vault';
-import {
-  guildVaultNextRungPrice,
-  isGuildVaultItemOp,
-  vaultDeltaAsSlotDelta,
-} from '../src/sim/guild_vault_store';
+import { isGuildVaultItemOp, vaultDeltaAsSlotDelta } from '../src/sim/guild_vault_store';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
 import { isStackProvenanceItemId } from '../src/sim/stack_provenance_ids';
 import type { InvSlot } from '../src/sim/types';
@@ -60,12 +55,12 @@ export const GUILD_BANK_GATED_OPS = [
   // The socket ops: each replays only onto the exact socket state its witness
   // names (src/sim/guild_bank_socket_replay.ts), so a socket op stacked on
   // another session's unsettled one could never apply first. (The paid
-  // buy_slots and unlock_socket ops are retired: the bank's slots and sockets
-  // come from the guild level, which no op buys.)
+  // buy_slots, unlock_socket and buy_vault_rung ops are retired: the bank's
+  // slots, sockets and material vault come from the guild level, which no op
+  // buys.)
   'socket_bag',
   'unsocket_bag',
   'vault_withdraw',
-  'buy_vault_rung',
 ] as const;
 export type GuildBankGatedOp = (typeof GUILD_BANK_GATED_OPS)[number];
 
@@ -156,6 +151,8 @@ export function holderContribution(log: readonly GuildBankOpDelta[]): GuildBookC
       continue;
     }
     if (d.op === 'buy_vault_rung') {
+      // RETIRED (the vault grows with the guild level): only an escrow an
+      // older process wrote can still carry one.
       vaultRung = true;
       copper += Number(d.copperDelta) || 0;
       continue;
@@ -309,8 +306,7 @@ function slotIdentityKey(slot: InvSlot): string {
  *  src/sim/guild_bank.ts (a plain stack takes a floored count within the
  *  stack, a non-material instanced stack moves whole, materials use the exact
  *  source-aware take and selection rules, an amount is a positive safe
- *  integer within the treasury, a rung has a table price the treasury
- *  covers), so the sim's refusal and wording stay authoritative and an
+ *  integer within the treasury), so the sim's refusal and wording stay authoritative and an
  *  inadmissible request never buys a refusal, an incident, or a flush. */
 export function guildBankUnsettledRefusal(
   op: GuildBankGatedOp,
@@ -324,15 +320,6 @@ export function guildBankUnsettledRefusal(
       ? guildBankMaterialWithdrawal(request, vault.rows, unsettled.vaultSourceUnits)
       : null;
     return take?.dependencyKey ? { kind: 'vault_source_units', key: take.dependencyKey } : null;
-  }
-  if (op === 'buy_vault_rung') {
-    // A treasury-paid ladder of its own, open from the bank's opening level.
-    const price = vault ? guildVaultNextRungPrice({ vaultRungs: vault.rungs }) : null;
-    if (price === null || live.level < GUILD_BANK_OPEN_LEVEL) return null;
-    if (price > live.treasury) return null;
-    if (unsettled.vaultRung) return { kind: 'vault_rung' };
-    if (unsettled.ladder) return { kind: 'ladder' };
-    return price > live.treasury - unsettled.copper ? { kind: 'copper' } : null;
   }
   if (op === 'withdraw') {
     const slot = Number.isInteger(request.slot) ? live.slots[request.slot as number] : undefined;

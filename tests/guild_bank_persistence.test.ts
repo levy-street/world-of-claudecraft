@@ -201,14 +201,40 @@ function stampMember(
   dbGuildMembers.set(GUILD_ID, rows);
 }
 
-function officerSetup(server: GameServer, session: ClientSession, treasury = 100_000): void {
+// The suites that drive the ORDINARY slots with materials pass fullVault: from
+// guild level 2 a material fills the material vault first
+// (src/sim/guild_vault_store.ts), so the book's vault starts FULL (100 of each
+// at level 2) for every material used here, and each unit deposited reaches the
+// slots exactly as it did before the vault grew with the guild level.
+const FULL_VAULT_ITEMS = ['copper_ore', 'spider_leg', 'venom_gland', 'wolf_fang'];
+const fullVaultBook = (treasury: number) => ({
+  treasury,
+  inventory: [],
+  purchasedSlots: 24,
+  // The canonical loaded shape (an unattributed material row), so a saved book
+  // compares equal to the seed.
+  vault: FULL_VAULT_ITEMS.map((itemId) => ({
+    itemId,
+    count: 100,
+    materialSources: [{ count: 100, source: {} }],
+  })),
+});
+
+function officerSetup(
+  server: GameServer,
+  session: ClientSession,
+  treasury = 100_000,
+  fullVault = false,
+): void {
   moveToBanker(server, session.pid);
   stampMember(server, session, 'officer');
-  server.sim.loadGuildBank(GUILD_ID, { treasury, inventory: [], purchasedSlots: 24 });
+  const start = () =>
+    fullVault ? fullVaultBook(treasury) : { treasury, inventory: [], purchasedSlots: 24 };
+  server.sim.loadGuildBank(GUILD_ID, start());
   server.sim.setGuildBankLevel(GUILD_ID, 2);
   // Durable truth starts EQUAL to the live book, exactly as the boot load
   // leaves it: the live book is loaded FROM the row.
-  durableBooks.set(GUILD_ID, { treasury, inventory: [], purchasedSlots: 24 });
+  durableBooks.set(GUILD_ID, start());
   const meta = server.sim.players.get(session.pid);
   if (!meta) throw new Error('missing meta');
   meta.copper = 500_000;
@@ -821,7 +847,7 @@ describe('escrow snapshot consistency across the serial-writer wait', () => {
     // longer has this window to test.
     const server = new GameServer();
     const { session } = joinServer(server, 1, 'MidWait');
-    officerSetup(server, session);
+    officerSetup(server, session, 100_000, true);
     server.sim.addItem('wolf_fang', 1);
     // Pre-dirty the book so the save routes through the queued escrow path.
     dispatch(server, session, { cmd: 'guild_bank_deposit_gold', amount: 1_000 });
@@ -2181,8 +2207,8 @@ describe('the guild_create fee gate + the create/disband hooks', () => {
   // ladder rungs; the ladder is retired, the bank's size comes from the guild
   // level.) Both gold deposits stay so the purse arithmetic below is unchanged.
   function ladderDeadlock(server: GameServer, a: ClientSession, b: ClientSession): void {
-    officerSetup(server, a, 0);
-    durableBooks.set(GUILD_ID, { treasury: 0, inventory: [], purchasedSlots: 24 });
+    officerSetup(server, a, 0, true);
+    durableBooks.set(GUILD_ID, fullVaultBook(0));
     moveToBanker(server, b.pid);
     const bMeta = server.sim.players.get(b.pid);
     if (!bMeta) throw new Error('missing meta');
@@ -2565,7 +2591,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const bJoin = joinServer(server, 2, 'Glands');
     const a = aJoin.session;
     const b = bJoin.session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     secondOfficer(server, b);
     server.sim.addItem('spider_leg', 20, a.pid);
     server.sim.addItem('venom_gland', 20, b.pid);
@@ -2605,7 +2631,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     expect(rec.kinds).toEqual(['unsettled_refused', 'unsettled_refused']);
     // The swap went through durably, and the live book equals the durable
     // one: no phantom stack survives for the next officer to trip over.
-    expect(durableBook()).toEqual({ treasury: 0, inventory: [], purchasedSlots: 24 });
+    expect(durableBook()).toEqual(fullVaultBook(0));
     expect(server.sim.serializeGuildBank(GUILD_ID)).toEqual(durableBook());
     expect(durableBags(1)).toContainEqual(
       expect.objectContaining({ itemId: 'venom_gland', count: 20 }),
@@ -2646,7 +2672,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const aJoin = joinServer(server, 1, 'Buyer');
     const a = aJoin.session;
     const b = joinServer(server, 2, 'Gatherer').session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     secondOfficer(server, b);
     server.sim.addItem('copper_ore', 5, a.pid);
     dispatch(server, a, { cmd: 'guild_bank_deposit', slot: bagIndex(server, a.pid, 'copper_ore') });
@@ -2697,7 +2723,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const aJoin = joinServer(server, 1, 'Own');
     const a = aJoin.session;
     const b = joinServer(server, 2, 'Bystander').session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     secondOfficer(server, b);
     server.sim.addItem('spider_leg', 20, a.pid);
     dispatch(server, a, { cmd: 'guild_bank_deposit', slot: bagIndex(server, a.pid, 'spider_leg') });
@@ -2707,7 +2733,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     expect(bookCount(server, 'spider_leg')).toBe(0);
     expect(await priv(server).saveCharacter(a)).toBe(true);
     expect(a.escrowQuarantined).toBe(false);
-    expect(durableBook()).toEqual({ treasury: 0, inventory: [], purchasedSlots: 24 });
+    expect(durableBook()).toEqual(fullVaultBook(0));
   });
 
   it("a departing officer's deposit stays unsettled until their leave flush lands, and only the staying holder is flushed", async () => {
@@ -2716,7 +2742,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const a = aJoin.session;
     const b = joinServer(server, 2, 'Leaver').session;
     const c = joinServer(server, 3, 'Holder').session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     secondOfficer(server, b);
     secondOfficer(server, c);
     server.sim.addItem('spider_leg', 20, b.pid);
@@ -2751,14 +2777,13 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const b = joinServer(server, 2, 'Depositor').session;
     const cJoin = joinServer(server, 3, 'Remover');
     const c = cJoin.session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     secondOfficer(server, b);
     secondOfficer(server, c);
     liveBook(server).inventory.push({ itemId: 'spider_leg', count: 10 });
     durableBooks.set(GUILD_ID, {
-      treasury: 0,
+      ...fullVaultBook(0),
       inventory: [{ itemId: 'spider_leg', count: 10 }],
-      purchasedSlots: 24,
     });
     server.sim.addItem('spider_leg', 10, b.pid);
     dispatch(server, b, { cmd: 'guild_bank_deposit', slot: bagIndex(server, b.pid, 'spider_leg') });
@@ -2785,7 +2810,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     expect(await priv(server).saveCharacter(a)).toBe(true);
     expect(a.escrowQuarantined).toBe(false);
     expect(c.escrowQuarantined).toBe(false);
-    expect(durableBook()).toEqual({ treasury: 0, inventory: [], purchasedSlots: 24 });
+    expect(durableBook()).toEqual(fullVaultBook(0));
     expect(server.sim.serializeGuildBank(GUILD_ID)).toEqual(durableBook());
   });
 
@@ -2794,7 +2819,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const aJoin = joinServer(server, 1, 'Spammer');
     const a = aJoin.session;
     const b = joinServer(server, 2, 'Holder').session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     secondOfficer(server, b);
     server.sim.addItem('spider_leg', 20, b.pid);
     dispatch(server, b, { cmd: 'guild_bank_deposit', slot: bagIndex(server, b.pid, 'spider_leg') });
@@ -2821,7 +2846,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const a = aJoin.session;
     const mJoin = joinServer(server, 2, 'Member');
     const m = mJoin.session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     moveToBanker(server, m.pid);
     stampMember(server, m, 'member');
     server.sim.addItem('spider_leg', 20, a.pid);
@@ -2845,7 +2870,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const a = aJoin.session;
     const legs = joinServer(server, 2, 'LegsHolder').session;
     const copper = joinServer(server, 3, 'CopperHolder').session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     secondOfficer(server, legs);
     secondOfficer(server, copper);
     server.sim.addItem('spider_leg', 20, legs.pid);
@@ -2867,7 +2892,7 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) at the real disp
     const server = new GameServer();
     const aJoin = joinServer(server, 1, 'Taker');
     const a = aJoin.session;
-    officerSetup(server, a, 0);
+    officerSetup(server, a, 0, true);
     const holders: ClientSession[] = [];
     for (let n = 0; n < GUILD_BOOK_FLUSH_FAN_OUT_MAX + 1; n++) {
       const h = joinServer(server, 10 + n, `Holder${n}`).session;

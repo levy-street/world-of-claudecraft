@@ -283,15 +283,21 @@ export function applyBankSelfWire(
 }
 
 /** Decode `self.gvault`, the guild material vault. Undefined means malformed and
- *  keeps the prior mirror; null is the gate closure. */
+ *  keeps the prior mirror; null is the gate closure. A missing
+ *  `nextLevelCapacity` reads as null (nothing quoted), never as malformed. */
 export function decodeGuildVaultInfoWire(value: unknown): GuildVaultInfo | null | undefined {
   if (value === null) return null;
   if (!isRecord(value) || !Array.isArray(value.rows)) return undefined;
   const count = (n: unknown): boolean => Number.isSafeInteger(n) && Number(n) >= 0;
-  if (!count(value.rungs) || !count(value.capacityPerMaterial)) return undefined;
-  if (value.nextRungPrice !== null && !count(value.nextRungPrice)) return undefined;
+  if (!count(value.capacityPerMaterial)) return undefined;
+  const next = value.nextLevelCapacity ?? null;
+  if (next !== null && !count(next)) return undefined;
   if (!value.rows.every(isWireBankSlot)) return undefined;
-  return value as unknown as GuildVaultInfo;
+  return {
+    capacityPerMaterial: value.capacityPerMaterial as number,
+    nextLevelCapacity: next as number | null,
+    rows: value.rows as GuildVaultInfo['rows'],
+  };
 }
 
 export function applyGuildBankSelfWire(

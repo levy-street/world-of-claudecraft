@@ -51,6 +51,7 @@ import {
   GUILD_LEVEL_MAX,
   guildBankSlotsForLevel,
   guildBankSocketsForLevel,
+  guildVaultCapacityForLevel,
 } from '../src/sim/guild_level';
 import { isMaterialItemId, materialItemIds } from '../src/sim/material_ids';
 import { materialPayloadKey } from '../src/sim/material_payload_identity';
@@ -791,7 +792,14 @@ function moveFarFromBankers(sim: Sim, pid = sim.playerId): void {
 // The default book is at guild level 2 (the bank open at 70 slots); pass level: 1
 // for the closed-bank arms. purchasedSlots is only the escrow witness now.
 function makeOfficerSim(
-  opts: { rank?: GuildRank; treasury?: number; purchasedSlots?: number; level?: number } = {},
+  opts: {
+    rank?: GuildRank;
+    treasury?: number;
+    purchasedSlots?: number;
+    level?: number;
+    /** False: start with an EMPTY material vault (the book holds nothing). */
+    fullVault?: boolean;
+  } = {},
 ): Sim {
   const sim = new Sim({
     seed: 42,
@@ -801,10 +809,23 @@ function makeOfficerSim(
   });
   moveToBanker(sim);
   sim.setPlayerGuildMembership(sim.playerId, { guildId: GUILD_ID, rank: opts.rank ?? 'officer' });
+  // These suites drive the ORDINARY slots with materials (wolf_fang,
+  // copper_ore). From guild level 2 a material fills the material vault first
+  // (src/sim/guild_vault_store.ts), so the vault starts FULL for both at the
+  // fixture's level and every unit deposited here reaches the slots.
+  const full = opts.fullVault === false ? 0 : guildVaultCapacityForLevel(opts.level ?? 2);
   sim.loadGuildBank(GUILD_ID, {
     treasury: opts.treasury ?? 100_000,
     inventory: [],
     purchasedSlots: opts.purchasedSlots ?? 24,
+    vault:
+      full > 0
+        ? [
+            { itemId: 'copper_ore', count: full },
+            { itemId: 'linen_scrap', count: full },
+            { itemId: 'wolf_fang', count: full },
+          ]
+        : [],
   });
   sim.setGuildBankLevel(GUILD_ID, opts.level ?? 2);
   return sim;
@@ -1805,7 +1826,7 @@ describe('the guild level gate (level 1 is withdraw-only)', () => {
   });
 
   it('the level is session-only: a save never carries it', () => {
-    const sim = makeOfficerSim({ level: 9 });
+    const sim = makeOfficerSim({ level: 9, fullVault: false });
     expect(Object.keys(sim.serializeGuildBank(GUILD_ID) ?? {}).sort()).toEqual([
       'inventory',
       'purchasedSlots',
@@ -2170,7 +2191,7 @@ describe('evictGuildBank (the sanctioned evict) + guildBankHoldings', () => {
   });
 
   it('holdings reports the live copper and item count, and null with no book', () => {
-    const sim = makeOfficerSim({ treasury: 300 });
+    const sim = makeOfficerSim({ treasury: 300, fullVault: false });
     sim.addItem('wolf_fang', 3);
     const idx = meta(sim).inventory.findIndex((s) => s.itemId === 'wolf_fang');
     sim.guildBankDepositFor(sim.playerId, idx, 3);
@@ -3443,7 +3464,7 @@ describe('purgeDormantGuildBankSlot (the admin escape hatch)', () => {
   it('clears the disband guard once the last dormant slot is gone', () => {
     // The whole reason the hatch exists: guildBankHoldings is the disband
     // guard's read, and a dormant slot keeps it non-zero forever.
-    const sim = makeOfficerSim({ treasury: 0 });
+    const sim = makeOfficerSim({ treasury: 0, fullVault: false });
     book(sim).inventory.push({ itemId: 'final_argument_greatblade', count: 1 });
     expect(sim.guildBankHoldings(GUILD_ID)).toEqual({ copper: 0, items: 1 });
     expect(sim.purgeDormantGuildBankSlot(GUILD_ID, 0, 'final_argument_greatblade')).not.toBeNull();

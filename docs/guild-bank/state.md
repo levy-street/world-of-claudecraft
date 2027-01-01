@@ -38,7 +38,7 @@ The paid slot ladder below is RETIRED: nothing buys guild bank slots any more.
   `loadGuildBanksIntoSim` stamps it (`stampGuildBankLevel`); a committed roster page
   re-stamps it (`server/guild_roster_transport.ts`). An unstamped book is level 1.
 - Below level 2 the bank is WITHDRAW-ONLY: every deposit (a new slot or a top-up of an
-  existing stack, socketing a bag, a vault deposit, deposit-all, a vault rung) refuses
+  existing stack, socketing a bag, a vault deposit, deposit-all) refuses
   with "The guild bank opens at guild level 2." Gold moves are
   unchanged. A book holding more items than its level gives keeps every item (load
   never truncates); the pane shows the overflow note and items can still be taken out.
@@ -559,28 +559,38 @@ The paid slot ladder below is RETIRED: nothing buys guild bank slots any more.
   Code: `src/sim/guild_bank_sockets.ts` (ops), `src/sim/guild_bank_socket_replay.ts`
   (escrow replay), pinned by `tests/guild_bank_sockets.test.ts` and
   `tests/server/guild_bank_socket_ledger.test.ts`.
-- **Material vault:** a second store on the same book (`vault`, `vaultRungs`),
-  bought from the treasury one rung at a time (`GUILD_VAULT_RUNG_PRICES`; the
-  first rung unlocks it, the whole ladder costs 1000g). Each rung holds
-  `GUILD_VAULT_UNITS_PER_RUNG` more of EACH material. `guild_bank_deposit` fills
-  the vault first and sends only the excess to the ordinary slots, all or
-  nothing; materials already in ordinary slots stay there on unlock.
+- **Material vault:** a second store on the same book (`vault`), sized by the
+  guild level like the slots, never bought (`guildVaultCapacityForLevel` in
+  `src/sim/guild_level.ts`): nothing at level 1, then
+  `GUILD_VAULT_UNITS_PER_LEVEL` of EACH material per level from level 2, up to
+  `GUILD_VAULT_MAX_PER_MATERIAL` at level 11. `guild_bank_deposit` fills the
+  vault first and sends only the excess to the ordinary slots, all or nothing;
+  materials already in ordinary slots stay there on a level-up. Level 1 is
+  withdraw-only here too.
+  - RETIRED paid rungs: the vault used to be bought from the treasury rung by
+    rung (`GUILD_VAULT_RUNG_PRICES`, 1000g in all; never on a live realm). The
+    `guild_vault_buy_rung` command is gone; `vaultRungs` still loads and saves,
+    sizes nothing, and stays only as the witness an old `buy_vault_rung` escrow
+    delta compare-and-swaps on. No refund is owed: the paid vault never shipped
+    to a live realm, so only a dev realm that ran it needs its guild books reset.
   - **Crafting never draws from it.** Materials are withdrawn first. Pinned by
     behavior and by a source scan in `tests/guild_vault_crafting.test.ts`.
-  - Rights: a vault withdrawal needs `bankWithdrawMaterials`, a rung needs
-    `bankWithdrawGold`.
-  - Ledger ops `vault_deposit`, `vault_withdraw`, `buy_vault_rung`; a deposit
-    split over both stores writes one row per store. A rung carries its `vaultRung`
-    compare-and-swap witness, like a socket's `socketIndex`.
+  - Rights: a vault withdrawal needs `bankWithdrawMaterials`.
+  - Ledger ops `vault_deposit`, `vault_withdraw`, and the RETIRED `buy_vault_rung`
+    (old rows still parse, replay and audit; nothing writes a new one); a deposit
+    split over both stores writes one row per store. A retired rung delta carries
+    its `vaultRung` compare-and-swap witness, like a socket's `socketIndex`.
   - `book.vault` is COPY-ON-WRITE: never mutate it in place. Its identity is the
     revision the shared `gvault` wire string and the ledger diff rely on.
   - A deposit is refused while the book would pass `GUILD_BOOK_DEPOSIT_MAX_BYTES`
     (exact per-gatherer sources grow with contributors); withdrawing always works.
   - FORWARD-ONLY: a server build from before the vault drops both fields when it
-    saves the book. Do not roll back past this release once a vault is unlocked.
+    saves the book. Do not roll back past this release once a vault holds stock.
   - Code: `src/sim/guild_vault_store.ts` (capacity, routing, replay),
-    `src/sim/guild_vault.ts` (commands), `server/guild_vault_ledger.ts`,
-    `server/guild_vault_wire.ts`; pinned by `tests/guild_vault.test.ts` and
+    `src/sim/guild_vault.ts` (the withdraw command and the read),
+    `server/guild_vault_ledger.ts`,
+    `server/guild_vault_wire.ts` (the shared string rebuilds on a new row array
+    or a new guild level); pinned by `tests/guild_vault.test.ts` and
     `tests/server/guild_vault_ledger.test.ts`.
 - `GUILD_BANK_TREASURY_CAP = 1_000_000_000` copper (100,000 gold). Deposits that would
   exceed it are refused with an error, never truncated.

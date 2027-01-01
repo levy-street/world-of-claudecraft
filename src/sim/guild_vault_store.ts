@@ -1,16 +1,18 @@
-// The guild MATERIAL VAULT's store: prices, capacity, deposit routing, the load
-// rule, and the escrow replay pair for the three vault deltas. The command
-// bodies live beside it in guild_vault.ts.
+// The guild MATERIAL VAULT's store: capacity, deposit routing, the load rule,
+// and the escrow replay pair for the vault deltas. The command body lives
+// beside it in guild_vault.ts.
 //
 // The vault is its own list on the guild book, beside the ordinary slots. A row
 // holds one material identity whole (materials_vault.ts's row rule), so a
-// thousand ore is one row, and the only capacity is per MATERIAL: 100 units for
-// each bought rung, summed over every row of that item id.
+// thousand ore is one row, and the only capacity is per MATERIAL, summed over
+// every row of that item id. The capacity comes from the guild level alone
+// (guild_level.ts guildVaultCapacityForLevel: none at level 1, 100 at level 2,
+// +100 a level to 1000 at level 11), never from gold.
 //
 // ROUTING. A deposited material goes to the vault first; whatever is past that
 // material's limit goes to the ordinary slots, and if it does not fit there the
-// whole deposit is refused. Until the vault is unlocked every material goes to
-// the ordinary slots. Unlocking moves nothing that is already there.
+// whole deposit is refused. A level-1 bank takes no deposits at all (the level
+// gate in guild_bank.ts), and a level-up moves nothing that is already there.
 //
 // NEVER A CRAFTING SOURCE. Nothing under professions/ may read this store:
 // guild materials have to be withdrawn into the bags first
@@ -22,10 +24,12 @@
 // no client ever sees. The field is typed readonly to keep it that way.
 //
 // REPLAY. vault_deposit / vault_withdraw reuse the source-exact material move
-// the slot ops use (guild_bank_material.ts), aimed at this list. A rung is
-// recorded ABSOLUTELY (`vaultRung`, the count before the purchase) and both
-// directions compare-and-swap on it, the ladder and socket rule. Capacity is
-// not re-checked on replay: the live op already passed it.
+// the slot ops use (guild_bank_material.ts), aimed at this list. Capacity is
+// not re-checked on replay: the live op already passed it. The RETIRED
+// buy_vault_rung delta (the vault used to be bought rung by rung from the
+// treasury) still replays, recorded ABSOLUTELY (`vaultRung`, the count before
+// the purchase) and compare-and-swapped both ways, so an escrow written by an
+// older process settles cleanly; nothing records a new one.
 //
 // `src/sim`-pure: no DOM/Three imports, no rng, no clock.
 
@@ -38,6 +42,7 @@ import {
   guildMaterialMoveFor,
   revertGuildMaterialMove,
 } from './guild_bank_material';
+import { GUILD_LEVEL_MIN, guildVaultCapacityForLevel } from './guild_level';
 import { isMaterialItemId } from './material_ids';
 import type { MaterialComposition } from './material_sources';
 import { type MaterialStackSlot, takeMaterialStack } from './material_stack';
@@ -45,12 +50,11 @@ import { stackProvenanceItemIds } from './stack_provenance_ids';
 import type { InvSlot } from './types';
 import { appliedVaultRowAdd, planVaultRowAdd } from './vault_slot_ops';
 
-/** Units of EACH material one bought rung adds. */
-export const GUILD_VAULT_UNITS_PER_RUNG = 100;
-
-/** Copper price of each vault rung, TREASURY-paid, always looked up by the
- *  bought count. The first unlocks the vault. 20g, 25g, 30g, 40g, 50g, 65g,
- *  80g, 90g, 200g, 400g: exactly 1000g in total. */
+/** RETIRED: the copper price of each vault rung the treasury used to buy (20g,
+ *  25g, 30g, 40g, 50g, 65g, 80g, 90g, 200g, 400g). The vault now grows with
+ *  the guild level (guild_level.ts guildVaultCapacityForLevel), so nothing
+ *  charges this; it stays only so an old buy_vault_rung escrow delta and
+ *  ledger row still replay and audit (bank_audit.mjs keeps its own copy). */
 export const GUILD_VAULT_RUNG_PRICES: readonly number[] = [
   200_000, 250_000, 300_000, 400_000, 500_000, 650_000, 800_000, 900_000, 2_000_000, 4_000_000,
 ];
@@ -61,28 +65,32 @@ export const GUILD_VAULT_RUNG_PRICES: readonly number[] = [
  *  with room for the spaces Postgres adds when it measures jsonb as text. */
 export const GUILD_BOOK_DEPOSIT_MAX_BYTES = 1_179_648;
 
-/** How many units of each material the vault holds. 0 while locked. */
-export function guildVaultCapacity(rungs: number): number {
-  return rungs * GUILD_VAULT_UNITS_PER_RUNG;
+/** How many units of each material this book's vault holds, from its stamped
+ *  guild level alone (an unstamped book reads as level 1: 0, withdraw-only). */
+export function guildVaultCapacity(book: Pick<GuildBankState, 'level'>): number {
+  return guildVaultCapacityForLevel(book.level ?? GUILD_LEVEL_MIN);
 }
 
-/** Price of the NEXT rung, or null once every rung is bought. */
+/** RETIRED: the price of the next paid rung, read only by the replay of an old
+ *  buy_vault_rung delta. Null once every rung is bought. */
 export function guildVaultNextRungPrice(book: Pick<GuildBankState, 'vaultRungs'>): number | null {
   return GUILD_VAULT_RUNG_PRICES[book.vaultRungs] ?? null;
 }
 
 /** Units of one material the vault can still take. 0 for anything else. */
 export function guildVaultRoom(
-  book: Pick<GuildBankState, 'vault' | 'vaultRungs'>,
+  book: Pick<GuildBankState, 'vault' | 'level'>,
   itemId: string,
 ): number {
   if (!isMaterialItemId(itemId)) return 0;
   let held = 0;
   for (const row of book.vault) if (row.itemId === itemId) held += row.count;
-  return Math.max(0, guildVaultCapacity(book.vaultRungs) - held);
+  return Math.max(0, guildVaultCapacity(book) - held);
 }
 
-/** Clamp a persisted rung count onto the ladder. */
+/** Clamp a persisted (RETIRED) rung count onto the old ladder. The count no
+ *  longer sizes anything; it stays the witness an old buy_vault_rung delta
+ *  compare-and-swaps on. */
 export function sanitizeGuildVaultRungs(raw: unknown): number {
   return Math.max(0, Math.min(GUILD_VAULT_RUNG_PRICES.length, Math.floor(Number(raw)) || 0));
 }

@@ -229,7 +229,10 @@ export interface GuildBankState {
   /** The material vault's rows (guild_vault_store.ts), one per material
    *  identity. COPY-ON-WRITE: replace the array, never edit it in place. */
   vault: readonly InvSlot[];
-  /** Vault rungs bought from the treasury; 0 while the vault is locked. */
+  /** RETIRED: vault rungs once bought from the treasury. The vault now grows
+   *  with the guild level (guild_level.ts guildVaultCapacityForLevel) and
+   *  nothing reads this for capacity; it still loads and saves so an old
+   *  buy_vault_rung escrow delta keeps its compare-and-swap witness. */
   vaultRungs: number;
   /** The guild's level (src/sim/guild_level.ts), stamped by the server from
    *  guilds.roster_pages whenever the book loads and whenever a page is
@@ -674,8 +677,8 @@ export interface GuildBankOpDelta {
    *  socket ops and optional/additive: every other delta omits it, so a legacy
    *  delta's bytes are unchanged. */
   socketIndex?: number | null;
-  /** The vault rung count BEFORE a buy_vault_rung, its compare-and-swap witness
-   *  (guild_vault_store.ts). Present only on that op. */
+  /** The vault rung count BEFORE a (RETIRED) buy_vault_rung, its compare-and-
+   *  swap witness (guild_vault_store.ts). Present only on that op. */
   vaultRung?: number | null;
 }
 
@@ -1126,7 +1129,8 @@ export function netGuildBankOpLogForReplay(log: readonly GuildBankOpDelta[]): Gu
       continue;
     }
     if (d.op === 'buy_vault_rung') {
-      // A treasury-paid rung, netted like buy_slots below.
+      // A RETIRED treasury-paid rung (only an older process wrote one), netted
+      // like buy_slots below.
       copper += Number(d.copperDelta) || 0;
       out.push({ ...d, copperDelta: 0 });
       continue;

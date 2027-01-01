@@ -1,7 +1,7 @@
 // The pure model behind the guild bank's Materials view (guild_vault_view.ts).
 import { describe, expect, it } from 'vitest';
 import { ITEMS } from '../src/sim/data';
-import { GUILD_VAULT_RUNG_PRICES, guildVaultCapacity } from '../src/sim/guild_vault_store';
+import { guildVaultCapacityForLevel, guildVaultNextLevelCapacity } from '../src/sim/guild_level';
 import { fineMaterialFor } from '../src/sim/professions/material_grades';
 import type { InvSlot } from '../src/sim/types';
 import { buildGuildVaultView, guildVaultRowIdentity } from '../src/ui/guild_vault_view';
@@ -10,10 +10,10 @@ import type { GuildBankInfo, GuildVaultInfo } from '../src/world_api';
 const HERB = 'goldleaf_herb';
 const guild = (over: Partial<GuildBankInfo> = {}) =>
   ({ treasury: 1e7, level: 2, canEdit: true, ...over }) as GuildBankInfo;
-const vault = (rungs: number, rows: InvSlot[] = []): GuildVaultInfo => ({
-  rungs,
-  capacityPerMaterial: guildVaultCapacity(rungs),
-  nextRungPrice: GUILD_VAULT_RUNG_PRICES[rungs] ?? null,
+// The vault snapshot a server at this guild level sends (guild_vault.ts).
+const vault = (level: number, rows: InvSlot[] = []): GuildVaultInfo => ({
+  capacityPerMaterial: guildVaultCapacityForLevel(level),
+  nextLevelCapacity: guildVaultNextLevelCapacity(level),
   rows,
 });
 const build = (g: GuildBankInfo | null, v: GuildVaultInfo | null | undefined) =>
@@ -26,48 +26,44 @@ const stocked = (g: GuildBankInfo, v: GuildVaultInfo) => {
 
 describe('buildGuildVaultView', () => {
   it('is hidden without a bank, without a vault, and while a guild below level 2 holds nothing', () => {
-    expect(build(null, vault(0)).kind).toBe('hidden');
+    expect(build(null, vault(2)).kind).toBe('hidden');
     expect(build(guild(), undefined).kind).toBe('hidden');
-    expect(build(guild({ level: 1 }), vault(0)).kind).toBe('hidden');
+    expect(build(guild({ level: 1 }), vault(1)).kind).toBe('hidden');
   });
 
-  it('offers every rung at the wire price with the limit it leads to', () => {
-    for (let rungs = 0; rungs < GUILD_VAULT_RUNG_PRICES.length; rungs++) {
-      const model = build(guild(), vault(rungs));
-      if (model.kind === 'hidden') throw new Error('hidden');
-      expect(model.offer).toEqual({
-        rungs,
-        price: GUILD_VAULT_RUNG_PRICES[rungs],
-        cap: (rungs + 1) * 100,
-        affordable: true,
-      });
-    }
-    expect(stocked(guild(), vault(GUILD_VAULT_RUNG_PRICES.length))).toMatchObject({
-      maxed: true,
-      offer: null,
+  it('reads its size and the next level from the guild level, with nothing to buy', () => {
+    expect(stocked(guild(), vault(2))).toMatchObject({
+      cap: 100,
+      level: { level: 2, open: true, openLevel: 2, nextCap: 200 },
+      rows: [],
     });
+    expect(stocked(guild({ level: 10 }), vault(10)).level.nextCap).toBe(1000);
+    const top = stocked(guild({ level: 11 }), vault(11));
+    expect(top).toMatchObject({ cap: 1000, level: { level: 11, nextCap: null } });
+    expect(stocked(guild({ level: 12 }), vault(12)).level.nextCap).toBeNull();
+    expect(Object.keys(top)).not.toContain('offer');
   });
 
-  it('compares the price with the treasury, inclusive', () => {
-    const price = GUILD_VAULT_RUNG_PRICES[0];
-    const at = (treasury: number) => build(guild({ treasury }), vault(0));
-    expect(at(price)).toMatchObject({ offer: { affordable: true } });
-    expect(at(price - 1)).toMatchObject({ offer: { affordable: false } });
-  });
-
-  it('keeps stock reachable even if the vault reads locked', () => {
-    const model = stocked(guild(), vault(0, [{ itemId: HERB, count: 5 }]));
+  it('keeps level-1 stock on screen, withdraw-only, with the closed line', () => {
+    const model = stocked(guild({ level: 1 }), vault(1, [{ itemId: HERB, count: 5 }]));
+    expect(model.level).toMatchObject({ level: 1, open: false, openLevel: 2 });
+    expect(model.cap).toBe(0);
     expect(model.rows[0]).toMatchObject({ canWithdraw: true, count: 5 });
+  });
+
+  it('reads an older snapshot without a next-level field as nothing quoted', () => {
+    const old = { capacityPerMaterial: 100, rows: [] } as unknown as GuildVaultInfo;
+    expect(stocked(guild(), old).level.nextCap).toBeNull();
   });
 
   it('counts a material over all its rows and shows a row count only when it differs', () => {
     const signed: InvSlot = { itemId: HERB, count: 40, instance: { signer: 'Ana' } };
-    const { rows } = stocked(guild(), vault(1, [{ itemId: HERB, count: 60 }, signed]));
+    const { rows } = stocked(guild(), vault(2, [{ itemId: HERB, count: 60 }, signed]));
     expect(rows.map((r) => [r.count, r.storedTotal, r.atCap, r.showCount])).toEqual([
       [60, 100, true, true],
       [40, 100, true, true],
     ]);
-    expect(stocked(guild(), vault(1, [signed])).rows[0].showCount).toBe(false);
+    expect(stocked(guild(), vault(2, [signed])).rows[0].showCount).toBe(false);
   });
 
   it('puts a fine grade right under its base grade and keeps the wire index', () => {
@@ -75,7 +71,7 @@ describe('buildGuildVaultView', () => {
     if (!fine) throw new Error('no fine grade');
     const { rows } = stocked(
       guild(),
-      vault(1, [
+      vault(2, [
         { itemId: fine, count: 1 },
         { itemId: 'rough_hide', count: 1 },
         { itemId: HERB, count: 1 },
@@ -89,7 +85,7 @@ describe('buildGuildVaultView', () => {
   });
 
   it('offers a chosen quantity only where one can be taken', () => {
-    const max = (row: InvSlot, g = guild()) => stocked(g, vault(1, [row])).rows[0].partialMax;
+    const max = (row: InvSlot, g = guild()) => stocked(g, vault(2, [row])).rows[0].partialMax;
     expect(max({ itemId: HERB, count: 5 })).toBe(5);
     expect(max({ itemId: HERB, count: 1 })).toBeNull();
     expect(max({ itemId: HERB, count: 5, instance: { boundTo: 3 } })).toBeNull();

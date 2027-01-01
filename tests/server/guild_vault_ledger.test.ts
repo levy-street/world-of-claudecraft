@@ -1,6 +1,8 @@
 // The guild material vault, server half: the outcome diff through the real op
 // coordinator, the counterparty split, the receipt witness, the unsettled gate,
-// the offline audit replay, and the shared snapshot string.
+// the offline audit replay, and the shared snapshot string. The vault grows with
+// the guild level, so nothing buys it; the RETIRED buy_vault_rung row and delta
+// an older process may have written still serialize, replay and audit.
 
 import { describe, expect, it, vi } from 'vitest';
 import { GUILD_VAULT_RUNG_PRICES as AUDIT_PRICES, auditBank } from '../../scripts/bank_audit.mjs';
@@ -13,7 +15,11 @@ import {
   holderContribution,
   SETTLED_BOOK,
 } from '../../server/guild_bank_settle_gate';
-import { dispatchGuildBankCommand, type GuildBankWireHost } from '../../server/guild_bank_wire';
+import {
+  dispatchGuildBankCommand,
+  type GuildBankWireHost,
+  isGuildBankCommand,
+} from '../../server/guild_bank_wire';
 import { guildVaultWireJson } from '../../server/guild_vault_wire';
 import { decodeGuildVaultInfoWire } from '../../src/net/bank_snapshot_wire';
 import { BUILTIN_WORLD } from '../../src/sim/data';
@@ -107,7 +113,7 @@ function rig(saved: object, inventory: InvSlot[] = []) {
 
 describe('a vault op through the coordinator', () => {
   it('records a split deposit as one row per store, each balanced against the bags', () => {
-    const r = rig({ vaultRungs: 1, vault: [ore(95)] }, [ore(12)]);
+    const r = rig({ vault: [ore(95)] }, [ore(12)]);
     r.send('guild_bank_deposit', { slot: 0 });
     expect(r.rows().map((x) => [x.op, x.itemId, x.count, x.counterpartyCount])).toEqual([
       ['vault_deposit', ORE, 5, -5],
@@ -119,21 +125,13 @@ describe('a vault op through the coordinator', () => {
 
   it('replays every op onto the durable book and lands on the live book', () => {
     const r = rig({ vault: [], inventory: [] }, [ore(20, 1), ore(20, 2)]);
-    r.send('guild_vault_buy_rung');
     r.send('guild_bank_deposit', { slot: 0 });
     r.send('guild_bank_deposit', { slot: 0, count: 5 });
     r.send('guild_vault_withdraw', { slot: 0, count: 8 });
-    r.send('guild_vault_buy_rung');
-    expect(r.rows().map((x) => x.op)).toEqual([
-      'buy_vault_rung',
-      'vault_deposit',
-      'vault_deposit',
-      'vault_withdraw',
-      'buy_vault_rung',
-    ]);
+    expect(r.rows().map((x) => x.op)).toEqual(['vault_deposit', 'vault_deposit', 'vault_withdraw']);
     // Through the receipt's own serialized shape, as a real save replays it.
     const effect = serializeBankLedgerGuildEffect({ guildId: GUILD_ID, deltas: r.log() });
-    expect(effect.deltas.map((d) => d.vaultRung)).toEqual([0, undefined, undefined, undefined, 1]);
+    expect(effect.deltas.map((d) => d.vaultRung)).toEqual([undefined, undefined, undefined]);
     const durable = sanitizeGuildBankState(r.start);
     expect(applyGuildBankDeltasTo(durable, r.log())).toBeNull();
     expect(savedGuildBankState(durable)).toEqual(savedGuildBankState(r.live()));
@@ -174,9 +172,9 @@ describe('a vault op through the coordinator', () => {
     expect(findings).toEqual([]);
   });
 
-  it('records nothing for a refused or malformed command', () => {
+  it('records nothing for a refused or malformed command, and has no buy command', () => {
+    expect(isGuildBankCommand('guild_vault_buy_rung')).toBe(false);
     const r = rig({ vault: [], treasury: 5 });
-    r.send('guild_vault_buy_rung');
     r.send('guild_vault_withdraw', { slot: 0 });
     r.send('guild_vault_withdraw', { slot: 'x' });
     r.send('guild_vault_withdraw', {});
@@ -187,7 +185,7 @@ describe('a vault op through the coordinator', () => {
 
 describe('the unsettled gate', () => {
   it("refuses another session's unsaved vault stock, but not slot stock or settled stock", () => {
-    const r = rig({ vaultRungs: 1, vault: [ore(50)] });
+    const r = rig({ vault: [ore(50)] });
     const other = (op: 'deposit' | 'vault_deposit') =>
       holderContribution([
         {
@@ -210,25 +208,13 @@ describe('the unsettled gate', () => {
     expect(contributesTo(other('deposit'), dependency)).toBe(false);
     r.send('guild_vault_withdraw', { slot: 0, count: 30 });
     expect(r.rows()).toHaveLength(1);
-    const s = rig({ vaultRungs: 1, vault: [ore(50)] });
+    const s = rig({ vault: [ore(50)] });
     s.port.unsettledGuildBook.mockReturnValue(other('deposit'));
     s.send('guild_vault_withdraw', { slot: 0 });
     expect(s.rows()).toHaveLength(1);
   });
 
-  it('refuses a rung stacked on an unsaved rung, opening or gold', () => {
-    const cases = [
-      [{ ...SETTLED_BOOK, vaultRung: true }, 'vault_rung'],
-      [{ ...SETTLED_BOOK, ladder: true }, 'ladder'],
-      [{ ...SETTLED_BOOK, copper: 9_900_000 }, 'copper'],
-    ] as const;
-    for (const [unsettled, kind] of cases) {
-      const r = rig({});
-      r.port.unsettledGuildBook.mockReturnValue(unsettled);
-      r.send('guild_vault_buy_rung');
-      expect(r.live().vaultRungs).toBe(0);
-      expect(r.flush.mock.calls[0][1]).toEqual({ kind });
-    }
+  it('still maps a retired rung conflict an older escrow raises to its dependency', () => {
     expect(
       deficitDependency({
         kind: 'vault_conflict',
@@ -261,7 +247,7 @@ describe('the receipt witness', () => {
 });
 
 describe('the audit', () => {
-  it('mirrors the sim price ladder', () => {
+  it('mirrors the retired sim price ladder, which old rows still replay against', () => {
     expect([...AUDIT_PRICES]).toEqual([...GUILD_VAULT_RUNG_PRICES]);
   });
 
@@ -301,24 +287,37 @@ describe('the audit', () => {
 
 describe('the shared snapshot string', () => {
   it('is built once per change, decodes on the client, and closes with the gate', () => {
-    const r = rig({ vaultRungs: 1, vault: [ore(50)] });
+    const r = rig({ vault: [ore(50)] });
     const stringify = vi.spyOn(JSON, 'stringify');
     const first = guildVaultWireJson(r.sim.ctx, r.sim.playerId);
     const builds = stringify.mock.calls.length;
     expect(guildVaultWireJson(r.sim.ctx, r.sim.playerId)).toBe(first);
     expect(stringify.mock.calls.length).toBe(builds);
     stringify.mockRestore();
-    expect(decodeGuildVaultInfoWire(JSON.parse(first))).toMatchObject({
-      rungs: 1,
+    expect(decodeGuildVaultInfoWire(JSON.parse(first))).toEqual({
       capacityPerMaterial: 100,
-      rows: [{ itemId: ORE, count: 50 }],
+      nextLevelCapacity: 200,
+      rows: [expect.objectContaining({ itemId: ORE, count: 50 })],
     });
+    expect(first).not.toContain('rungs');
     r.send('guild_vault_withdraw', { slot: 0, count: 1 });
     expect(guildVaultWireJson(r.sim.ctx, r.sim.playerId)).toContain('"count":49');
-    r.send('guild_vault_buy_rung');
-    expect(guildVaultWireJson(r.sim.ctx, r.sim.playerId)).toContain('"rungs":2');
+    // A guild level-up re-sizes the vault without touching its rows, so the
+    // shared string must rebuild on the level too.
+    r.sim.setGuildBankLevel(GUILD_ID, 3);
+    const leveled = guildVaultWireJson(r.sim.ctx, r.sim.playerId);
+    expect(leveled).toContain('"capacityPerMaterial":200');
+    expect(leveled).toContain('"nextLevelCapacity":300');
     r.sim.player.pos.x += 200;
     expect(guildVaultWireJson(r.sim.ctx, r.sim.playerId)).toBe('null');
     expect(decodeGuildVaultInfoWire({ rungs: 1 })).toBeUndefined();
+    expect(decodeGuildVaultInfoWire({ capacityPerMaterial: 100, rows: [] })).toEqual({
+      capacityPerMaterial: 100,
+      nextLevelCapacity: null,
+      rows: [],
+    });
+    expect(
+      decodeGuildVaultInfoWire({ capacityPerMaterial: 1, nextLevelCapacity: -1, rows: [] }),
+    ).toBeUndefined();
   });
 });

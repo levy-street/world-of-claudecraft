@@ -19,6 +19,10 @@
 //    level adds 15 slots through level 12 and 10 slots through level 20, where
 //    it stops at 300.
 //
+// 3. The guild material vault's size. Like the slots, it comes from the level
+//    alone, never from gold: nothing at level 1, then 100 units of EACH
+//    material at level 2, 100 more every level, up to 1000 at level 11.
+//
 // `src/sim`-pure: no DOM/Three/render-ui-game-net imports, no Math.random or
 // Date.now (enforced by tests/architecture.test.ts). Draws NO rng.
 
@@ -118,4 +122,28 @@ export function guildBankSocketsForLevel(level: number): number {
 /** The level that opens the NEXT bag socket, or null once every socket is open. */
 export function guildBankNextSocketLevel(level: number): number | null {
   return GUILD_BANK_SOCKET_LEVELS[guildBankSocketsForLevel(level)] ?? null;
+}
+
+/** Units of EACH material every level from GUILD_BANK_OPEN_LEVEL adds to the
+ *  guild material vault (src/sim/guild_vault_store.ts). */
+export const GUILD_VAULT_UNITS_PER_LEVEL = 100;
+
+/** The most of one material the guild material vault ever holds (level 11). */
+export const GUILD_VAULT_MAX_PER_MATERIAL = 1000;
+
+/** Units of each material the vault holds at a guild level: 0 at level 1 (the
+ *  closed bank), 100 at level 2, +100 a level, 1000 from level 11 up. */
+export function guildVaultCapacityForLevel(level: number): number {
+  if (!Number.isInteger(level) || level < GUILD_BANK_OPEN_LEVEL) return 0;
+  const levels = Math.min(level, GUILD_LEVEL_MAX) - GUILD_BANK_OPEN_LEVEL + 1;
+  return Math.min(GUILD_VAULT_MAX_PER_MATERIAL, levels * GUILD_VAULT_UNITS_PER_LEVEL);
+}
+
+/** The vault's per-material capacity at the NEXT level up, or null when the
+ *  next level adds none (already at 1000, or the roster cannot grow). */
+export function guildVaultNextLevelCapacity(level: number): number | null {
+  if (!Number.isInteger(level) || level >= GUILD_LEVEL_MAX) return null;
+  const now = guildVaultCapacityForLevel(level);
+  const next = guildVaultCapacityForLevel(Math.max(level, GUILD_LEVEL_MIN) + 1);
+  return next > now ? next : null;
 }

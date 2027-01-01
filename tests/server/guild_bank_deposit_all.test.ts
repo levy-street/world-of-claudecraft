@@ -117,7 +117,7 @@ const units = (rows: readonly InvSlot[], id: string) =>
 
 describe('guild deposit-all', () => {
   it('sweeps every material, fills the vault first, and leaves everything else', () => {
-    const r = rig({ vaultRungs: 1, vault: [ore(90)] }, [
+    const r = rig({ vault: [ore(90)] }, [
       { itemId: POLE, count: 1 },
       ore(20, 1),
       { itemId: HERB, count: 7 },
@@ -130,19 +130,20 @@ describe('guild deposit-all', () => {
     expect(r.texts()).toContain('Materials deposited into the guild bank: 32.');
   });
 
-  it('works before the vault is unlocked, into the ordinary slots', () => {
+  it('fills the vault first at guild level 2, then the ordinary slots past its level size', () => {
     const r = rig({}, [ore(20)]);
     r.send();
-    expect(units(r.book().inventory, ORE)).toBe(20);
-    expect(r.book().vault).toEqual([]);
+    expect(units(r.book().vault, ORE)).toBe(20);
+    expect(r.book().inventory).toEqual([]);
+    // Level 2 holds 100 of each material: a full vault sends the rest to the slots.
+    const full = rig({ vault: [ore(100)] }, [ore(20)]);
+    full.send();
+    expect(units(full.book().vault, ORE)).toBe(100);
+    expect(units(full.book().inventory, ORE)).toBe(20);
   });
 
   it('writes balanced ledger rows and replays onto the durable book exactly', () => {
-    const r = rig({ vaultRungs: 1, vault: [ore(90)] }, [
-      ore(20, 1),
-      { itemId: HERB, count: 7 },
-      ore(5, 2),
-    ]);
+    const r = rig({ vault: [ore(90)] }, [ore(20, 1), { itemId: HERB, count: 7 }, ore(5, 2)]);
     r.send();
     expect(r.incident).not.toHaveBeenCalled();
     const net = (id: string) =>
@@ -160,7 +161,7 @@ describe('guild deposit-all', () => {
   it('takes the part of a stack that fits and says some stayed', () => {
     // Level 2 opens 70 ordinary slots; fill every one.
     const filler = Array.from({ length: 70 }, () => ({ itemId: POLE, count: 1 }));
-    const r = rig({ inventory: filler, vaultRungs: 1, vault: [ore(90)] }, [ore(20)]);
+    const r = rig({ inventory: filler, vault: [ore(90)] }, [ore(20)]);
     r.send();
     expect(units(r.meta.inventory, ORE)).toBe(10);
     expect(units(r.book().vault, ORE)).toBe(100);
@@ -171,7 +172,7 @@ describe('guild deposit-all', () => {
 
   it('says the bank is full when nothing fits, and moves nothing', () => {
     const filler = Array.from({ length: 70 }, () => ({ itemId: POLE, count: 1 }));
-    const r = rig({ inventory: filler }, [ore(20)]);
+    const r = rig({ inventory: filler, vault: [ore(100)] }, [ore(20)]);
     const before = JSON.stringify([r.meta.inventory, r.book()]);
     r.send();
     expect(JSON.stringify([r.meta.inventory, r.book()])).toBe(before);
@@ -180,19 +181,19 @@ describe('guild deposit-all', () => {
   });
 
   it('refuses a rank that may only deposit ordinary items', () => {
-    const r = rig({ vaultRungs: 1 }, [ore(20)], ['bankDepositItems']);
+    const r = rig({}, [ore(20)], ['bankDepositItems']);
     r.send();
     expect(units(r.meta.inventory, ORE)).toBe(20);
     expect(r.rows()).toEqual([]);
   });
 
   it('refuses away from the banker and while dead', () => {
-    const far = rig({ vaultRungs: 1 }, [ore(20)]);
+    const far = rig({}, [ore(20)]);
     far.sim.player.pos.x += 500;
     far.sim.rebucket(far.sim.player);
     far.send();
     expect(units(far.meta.inventory, ORE)).toBe(20);
-    const dead = rig({ vaultRungs: 1 }, [ore(20)]);
+    const dead = rig({}, [ore(20)]);
     dead.sim.player.dead = true;
     dead.send();
     expect(units(dead.meta.inventory, ORE)).toBe(20);
@@ -204,7 +205,7 @@ describe('guild deposit-all', () => {
       { itemId: ORE, count: 1, instance: { boundTo: 9 } },
     ];
     expect(kept.map(isGuildDepositAllSlot)).toEqual([false, false]);
-    const r = rig({ vaultRungs: 1 }, [...kept, ore(3)]);
+    const r = rig({}, [...kept, ore(3)]);
     r.send();
     expect(r.meta.inventory).toEqual(kept);
   });
@@ -216,7 +217,7 @@ describe('guild deposit-all', () => {
       .slice(0, GUILD_DEPOSIT_ALL_MAX_KINDS + 6);
     expect(many.length).toBe(GUILD_DEPOSIT_ALL_MAX_KINDS + 6);
     expect(guildDepositAllKinds(many)).toBe(GUILD_DEPOSIT_ALL_MAX_KINDS);
-    const r = rig({ vaultRungs: 1 }, many);
+    const r = rig({}, many);
     r.send();
     const [maxRows, maxDeltas] = r.tryReserve.mock.calls[0] as unknown as [number, number];
     expect(r.rows().length).toBeLessThanOrEqual(maxRows);

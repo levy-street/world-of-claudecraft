@@ -6041,12 +6041,12 @@ export const TARGETS = [
   },
   {
     key: 'guild-vault',
-    label: 'Guild bank Materials view: the unlock offer, and a stocked vault',
+    label: 'Guild bank Materials view: an empty level-2 vault, and a stocked level-3 vault',
     when: ['ui/guild_vault', 'sim/guild_vault'],
     variants: [
-      { key: 'locked', beforeLoad: seedClassicOnLowPreset },
+      { key: 'empty', beforeLoad: seedClassicOnLowPreset },
       { key: 'stocked', stocked: true, beforeLoad: seedClassicOnLowPreset },
-      { key: 'locked-mobile', mobile: true, beforeLoad: seedClassicOnLowPreset },
+      { key: 'empty-mobile', mobile: true, beforeLoad: seedClassicOnLowPreset },
       { key: 'stocked-mobile', stocked: true, mobile: true, beforeLoad: seedClassicOnLowPreset },
       {
         key: 'stocked-mobile-scrolled',
@@ -6066,7 +6066,6 @@ export const TARGETS = [
           treasury: 3_450_000,
           purchasedSlots: 24,
           inventory: [{ itemId: 'wolf_fang', count: 12 }],
-          vaultRungs: stocked ? 2 : 0,
           vault: stocked
             ? [
                 { itemId: 'goldleaf_herb', count: 200 },
@@ -6076,15 +6075,17 @@ export const TARGETS = [
             : [],
         });
         sim.setPlayerGuildMembership(sim.playerId, { guildId: 1, rank: 'leader' });
+        // The guild level sizes the bank and its material vault (the server
+        // stamps it from the roster): level 3 holds 200 of each material.
+        sim.setGuildBankLevel(1, stocked ? 3 : 2);
         // Something to deposit, so "Deposit all materials" is live.
         if (stocked) sim.addItem('copper_ore', 20);
         // The offline world pins both reads to null; answer them the server's way.
         const live = (name, read) => Object.defineProperty(sim, name, { get: read });
         live('guildBankInfo', () => sim.guildBankInfoFor(sim.playerId));
         const vault = {
-          rungs: stocked ? 2 : 0,
-          capacityPerMaterial: stocked ? 200 : 0,
-          nextRungPrice: stocked ? 300_000 : 200_000,
+          capacityPerMaterial: stocked ? 200 : 100,
+          nextLevelCapacity: stocked ? 300 : 200,
           rows: sim.guildBanks.get(1).vault,
         };
         live('guildVaultInfo', () => vault);

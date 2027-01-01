@@ -65,7 +65,8 @@ describe('adminGuildBankView (the operator projection)', () => {
       usedSlots: 3,
       dormantSlots: 2,
       socketBags: [null, null, null, null],
-      vault: { rungs: 0, capacityPerMaterial: 0, rows: [] },
+      // The vault is sized by the guild level too: 200 of each at level 3.
+      vault: { capacityPerMaterial: 200, rows: [] },
       slots: [
         { index: 0, itemId: PLAIN, count: 3, dormant: false },
         { index: 1, itemId: SOULBOUND, count: 1, dormant: true },
@@ -151,7 +152,7 @@ describe('adminGuildBankView (the operator projection)', () => {
       socketBags: [null, null, null, null],
       nextSocketLevel: 3,
     } satisfies GuildBankInfo;
-    const empty = adminGuildBankView(emptyInfo, { vaultRungs: 0, vault: [] });
+    const empty = adminGuildBankView(emptyInfo, { vault: [] });
     expect(empty).toEqual({
       treasury: 0,
       capacity: 0,
@@ -159,7 +160,7 @@ describe('adminGuildBankView (the operator projection)', () => {
       usedSlots: 0,
       dormantSlots: 0,
       socketBags: [null, null, null, null],
-      vault: { rungs: 0, capacityPerMaterial: 0, rows: [] },
+      vault: { capacityPerMaterial: 0, rows: [] },
       slots: [],
     });
   });
@@ -181,14 +182,15 @@ describe('adminGuildBankView (the operator projection)', () => {
     const sim = simWithBook([]);
     const live = sim.guildBanks.get(GUILD_ID);
     if (!live) throw new Error('expected a loaded book');
-    live.vaultRungs = 2;
+    // A retired rung count sizes nothing: guild level 3 gives 200 of each.
+    live.vaultRungs = 7;
+    sim.setGuildBankLevel(GUILD_ID, 3);
     live.vault = [
       { itemId: 'goldleaf_herb', count: 150 },
       { itemId: 'goldleaf_herb', count: 1, instance: { boundTo: 424_242 } },
     ];
     const view = viewOf(sim);
     expect(view.vault).toEqual({
-      rungs: 2,
       capacityPerMaterial: 200,
       rows: [
         { itemId: 'goldleaf_herb', count: 150, dormant: false },
