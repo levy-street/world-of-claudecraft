@@ -472,9 +472,11 @@ describe('graphics tier resolution', () => {
     // ultra micro-shadow execution.
     expect(adv({ terrainDetail: 0.5 }).terrainRelief).toBe(1);
     expect(adv({ terrainDetail: 2 }).terrainRelief).toBe(3);
-    // Foliage: Low keeps the historical sparse tufts and sheds the overhaul
+    // Foliage: Low draws no grass or ground flowers and sheds the overhaul
     // layers; Medium buys the reduced carpet; Insane extends the ring.
     const foliageLow = adv({ foliageDensity: 0 });
+    expect(foliageLow.grassRadius).toBe(0);
+    expect(adv({ foliageDensity: 0.5 }).grassRadius).toBeGreaterThan(0);
     expect(foliageLow.grassStep).toBe(3.8);
     expect(foliageLow.farGrassDensityFloor).toBe(0.5);
     expect(foliageLow.bladeCarpetRadius).toBe(0);

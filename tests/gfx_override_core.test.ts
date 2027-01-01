@@ -268,8 +268,10 @@ describe('gfx override application', () => {
     // (none of these desktop cases is a constrained-memory profile, which is
     // the one that takes 'quarter'). Named pins:
     // tests/placed_texture_tier_core.test.ts.
+    // The LOW row alone moved when Low stopped drawing grass and ground flowers
+    // (grassRadius 72 -> 0). Named pins: tests/low_no_ground_cover.test.ts.
     expect(hashes).toEqual({
-      low: '92f2725926f8d891875cbd97c9fd184b78848d2aaa062542fbda5ac599f259db',
+      low: '4741c4aad7705631ff873051d8c58ef7fff461c9a74959b04a660a571b14bce1',
       medium: '89be3abe078ab01b9f66b77906f33c327011d6d03ec698ba666d9d1299628890',
       high: '72b73c8b4551103c146cd3142a672e47f0ff0958d44125552ce26831bbd41799',
       ultra: 'ec5adbfe8d406553307fe9a9b790bb260c73d1092d42e9200fa383833a6066ec',

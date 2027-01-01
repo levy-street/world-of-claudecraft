@@ -119,6 +119,9 @@ export interface RenderBudgetGovernorOptions {
   tier: GfxTier;
   budget: GfxRuntimeBudget;
   enabled: boolean;
+  /** The session's ground-cover radius (`GFX.grassRadius`). 0 means no grass is
+   *  built, which holds the grass rung at its floor. */
+  grassRadius?: number;
   /** The session's own static terrain-detail request (the three `GFX` knobs,
    *  snapshotted here): the shed is admitted when it sits above the floor
    *  (an Advanced session on tier high may dial relief 3 and 4 taps) or when
@@ -391,7 +394,14 @@ export class RenderBudgetGovernor {
     this.budget = options.budget;
     this.enabled = options.enabled;
     this.caps = CAPS_BY_TIER[options.tier];
-    this.bands = GFX_BUCKET_BANDS[options.tier];
+    const bands = GFX_BUCKET_BANDS[options.tier];
+    // No ground cover drawn: pin the grass rung at its floor, so the ladder never
+    // spends a cooldown shedding or restoring a layer that is not there.
+    const grassFloor = CAPS_BY_TIER[options.tier].minGrassLevel;
+    this.bands =
+      options.grassRadius === 0
+        ? { ...bands, grass: { ...bands.grass, baseline: grassFloor, max: grassFloor } }
+        : bands;
     this.detailShedApplies =
       this.bands.detail.governable ||
       (options.terrainDetail !== undefined && terrainDetailShedApplies(options.terrainDetail));

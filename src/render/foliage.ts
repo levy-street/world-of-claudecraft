@@ -3616,17 +3616,18 @@ export function buildFoliage(seed: number, webgl?: THREE.WebGLRenderer): Foliage
     const source = drawSources.get(foliageProgramKey(path));
     return source ? [{ ...source, path }] : [];
   });
-  const grass = localGrassDisabled()
-    ? {
-        update(): void {},
-        setQuality(): void {},
-        invalidate(): void {},
-        invalidateRegion(): void {},
-        perfStats(out?: FoliagePerfStats): FoliagePerfStats {
-          return emptyGrassStats(false, 0, out);
-        },
-      }
-    : buildGrassRing(group, seed);
+  const grass =
+    localGrassDisabled() || GFX.grassRadius <= 0
+      ? {
+          update(): void {},
+          setQuality(): void {},
+          invalidate(): void {},
+          invalidateRegion(): void {},
+          perfStats(out?: FoliagePerfStats): FoliagePerfStats {
+            return emptyGrassStats(false, 0, out);
+          },
+        }
+      : buildGrassRing(group, seed);
   freezeStaticMatrices(group);
   return {
     group,

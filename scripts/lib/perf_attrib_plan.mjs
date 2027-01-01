@@ -28,7 +28,7 @@ export const PERF_ATTRIB_KNOB_CASES = [
   // canopyDetail:0 row above does not (canopy_detail_tier_core.ts).
   { knob: 'canopyDetailTaps', gfxo: 'canopyDetailTaps:0' },
   { knob: 'pixelRatioCap', gfxo: 'pixelRatioCap:1.48' },
-  { knob: 'grassRadius', gfxo: 'grassRadius:72' },
+  { knob: 'grassRadius', gfxo: 'grassRadius:0' },
   { knob: 'grassStep', gfxo: 'grassStep:2.05' },
   // The low-preset tuft: the two uprights, no diagonal and no cap card.
   { knob: 'grassCardsPerTuft', gfxo: 'grassCardsPerTuft:2' },
