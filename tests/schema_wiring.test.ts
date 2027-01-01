@@ -166,9 +166,12 @@ import {
   saveMarketState,
 } from '../server/db';
 import { RATELIMIT_PRUNE_SQL } from '../server/ratelimit_db';
-import type { MarketSave } from '../src/sim/sim';
+import type { MarketPartitionSave } from '../src/sim/market_partitions';
 
-const emptyMarket: MarketSave = { listings: [], collections: [], nextListingId: 1 };
+const emptyMarket: MarketPartitionSave = {
+  header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+  partitions: [],
+};
 
 describe('ensureSchema wires every schema module at boot', () => {
   beforeEach(() => {

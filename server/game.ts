@@ -220,7 +220,6 @@ import {
   saveCharacterAndGuildBankState,
   saveCharacterAndMarketState,
   saveCharacterState,
-  saveMarketState,
   saveRiftState,
   touchCharacterLogin,
   walletForAccount,
@@ -360,6 +359,7 @@ import { isPickAction } from './lockpick_action';
 import { mergeCustodyParcelOverlay } from './mail_custody_overlay';
 import { rearmMailPartitionsOnFailure, writeDirtyMailPartitions } from './mail_partition_rearm';
 import { dispatchMarketCommand, marketWirePromptCommand } from './market_commands';
+import { marketDrain, writeDirtyMarketPartitions } from './market_partition_save';
 import { dispatchInventoryGroupingCommand } from './material_stack_wire';
 import { EMPTY_ACCOUNT_COSMETICS, reconcileWornMechChromaForJoin } from './mech_chroma_reconcile';
 import { createMembershipGameServices } from './membership_game_services';
@@ -4081,6 +4081,7 @@ export class GameServer {
         const carriesGuildBooks = session.dirtyGuildBanks.size > 0;
         let mailPartitionsForRearm: { recipientKey: string; letters: MailSave['mail'] }[] = []; // outer scope: catch arm re-arms on failure
         let vaultMail = null as VaultMailSaveCapture | null;
+        const marketHalf = marketDrain(this.sim.market); // its rearm() is the same rule as the mail one
         if (withMail || carriesGuildBooks) {
           // Market/mail/books and the character blob share one fenced queued
           // transaction. Capture their snapshots at write time.
@@ -4108,13 +4109,14 @@ export class GameServer {
               vaultMail = this.vault.captureMailSave(session, withMarket);
               mailPartitionsForRearm = vaultMail.partitions;
             }
+            const market = withMarket ? marketHalf.take() : null;
             const persist = () =>
               withMail
                 ? saveCharacterAndMarketState(
                     session.characterId,
                     snap.level,
                     snap,
-                    withMarket ? this.sim.serializeMarket() : null,
+                    market,
                     mailPartitionsForRearm,
                     session.leaseNonce,
                     guildDeltas,
@@ -4156,6 +4158,7 @@ export class GameServer {
               : await writeThunk();
           } catch (err) {
             rearmMailPartitionsOnFailure(this.sim, mailPartitionsForRearm); // mail half of the rollback
+            marketHalf.rearm();
             this.acknowledgeDurableLedgerPrefixAfterError(session, carriedLedgerSnapshot, err);
             // The whole escrow rolled back: the character half AND every book
             // half. The live sim is now ahead of durable truth for those books
@@ -4225,6 +4228,7 @@ export class GameServer {
         // no deeds, clear no staged work, and stamp no lastSave.
         if (saved === false) {
           rearmMailPartitionsOnFailure(this.sim, mailPartitionsForRearm); // false, not a throw: catch's rearm never ran
+          marketHalf.rearm();
           // Same dupe-sensitive shape as the throw above, reached the other
           // way: the write matched no row, so nothing persisted. Counted only
           // when this save actually carried books (an ordinary fenced-out
@@ -4482,7 +4486,7 @@ export class GameServer {
     }
   }
 
-  // The World Market is shared global state, persisted as a single JSONB blob.
+  // The World Market is shared global state, persisted one row per seller.
   async loadMarket(): Promise<void> {
     try {
       this.sim.loadMarket(await loadMarketState());
@@ -4492,14 +4496,8 @@ export class GameServer {
   }
 
   async saveMarket(sample?: TickProfilerSample): Promise<void> {
-    try {
-      await this.enqueueBackgroundMarketWrite(
-        () => saveMarketState(this.sim.serializeMarket()),
-        sample,
-      );
-    } catch (err) {
-      console.error('failed to save world market:', err);
-    }
+    const enqueue = this.enqueueBackgroundMarketWrite.bind(this);
+    await writeDirtyMarketPartitions<TickProfilerSample>(this.sim.market, enqueue, sample);
   }
 
   async loadMail(): Promise<void> {

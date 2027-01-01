@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import { type MarketPartitionSave, splitMarketSaveBySeller } from '../../src/sim/market_partitions';
 import type { MarketSave } from '../../src/sim/sim';
 
 // Two-realm World Market isolation regression.
@@ -29,11 +30,18 @@ const dbMock = vi.hoisted(() => {
   const store = new Map<string, unknown>();
   const query = vi.fn(async (text: string, params: unknown[] = []) => {
     if (/insert\s+into\s+world_state/i.test(text)) {
-      const raw = params[1];
-      store.set(String(params[0]), typeof raw === 'string' ? JSON.parse(raw) : raw);
-      return { rowCount: 1, rows: [] };
+      const [keys, datas] = params as [string[], string[]];
+      keys.forEach((key, i) => {
+        store.set(key, JSON.parse(datas[i]));
+      });
+      return { rowCount: keys.length, rows: [] };
     }
     if (/from\s+world_state/i.test(text)) {
+      if (params.length === 2) {
+        const [lo, hi] = params as [string, string];
+        const keys = [...store.keys()].filter((k) => k >= lo && k < hi).sort();
+        return { rows: keys.map((k) => ({ key: k, data: store.get(k) })) };
+      }
       const key = String(params[0]);
       return store.has(key) ? { rows: [{ data: store.get(key) }] } : { rows: [] };
     }
@@ -59,7 +67,7 @@ vi.mock('pg', () => ({
 interface MarketDb {
   marketStateKey(realm: string): string;
   loadMarketState(): Promise<MarketSave | null>;
-  saveMarketState(save: MarketSave): Promise<void>;
+  saveMarketState(save: MarketPartitionSave): Promise<void>;
   openMarketWriteGate(): void;
   closeMarketWriteGateForTests?(): void;
 }
@@ -108,27 +116,32 @@ describe('two-realm World Market isolation', () => {
     const dbA = await bootRealm('RealmA');
     expect(dbA.marketStateKey('RealmA')).toBe('market:RealmA');
     dbA.openMarketWriteGate();
-    await dbA.saveMarketState(saveA);
+    await dbA.saveMarketState(splitMarketSaveBySeller(saveA).split);
 
     // RealmB process against the SAME store: it must not disturb RealmA's row.
     const dbB = await bootRealm('RealmB');
     dbB.openMarketWriteGate();
-    await dbB.saveMarketState(saveB);
+    await dbB.saveMarketState(splitMarketSaveBySeller(saveB).split);
 
     // Each realm reloads ITS OWN listings, not the other realm's.
     const dbA2 = await bootRealm('RealmA');
     const loadedA = await dbA2.loadMarketState();
-    expect(loadedA).toEqual(saveA);
-    expect(loadedA).not.toEqual(saveB);
+    expect(loadedA).toMatchObject(saveA);
+    expect(loadedA).not.toMatchObject(saveB);
 
     const dbB2 = await bootRealm('RealmB');
     const loadedB = await dbB2.loadMarketState();
-    expect(loadedB).toEqual(saveB);
-    expect(loadedB).not.toEqual(saveA);
+    expect(loadedB).toMatchObject(saveB);
+    expect(loadedB).not.toMatchObject(saveA);
 
     // The store holds exactly the two realm-scoped keys, and the pre-scoping
     // bare 'market' row was never written by either realm.
-    expect([...dbMock.store.keys()].sort()).toEqual(['market:RealmA', 'market:RealmB']);
+    expect([...dbMock.store.keys()].sort()).toEqual([
+      'market:RealmA:header',
+      'market:RealmA:s:101',
+      'market:RealmB:header',
+      'market:RealmB:s:202',
+    ]);
     expect(dbMock.store.has('market')).toBe(false);
   });
 });

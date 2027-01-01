@@ -177,8 +177,12 @@ describe('aggregateEscrowTotals', () => {
     );
     expect(sql).toMatch(/data->'mail' AS arr/);
     expect(sql).toMatch(
-      /w\.data->'collections' AS arr\s+FROM world_state w WHERE w\.key LIKE 'market:%' OFFSET 0/,
+      /SELECT substr\(w\.key, strpos\(w\.key, ':'\) \+ 1\) AS rest, w\.data\s+FROM world_state w WHERE w\.key LIKE 'market:%' OFFSET 0/,
     );
+    expect(sql).toMatch(/data->'collections' AS arr/);
+    // A realm split per seller is counted from its seller rows alone.
+    expect(sql).toContain("strpos(rest, ':s:') AS partition_sep");
+    expect(sql).toContain("w.key LIKE 'market_partition_done:%'");
     // The malformed-blob guard: the lateral input is CASE-guarded on
     // jsonb_typeof so a non-array 'mail'/'collections' yields zero rows
     // instead of failing the whole sweep statement.

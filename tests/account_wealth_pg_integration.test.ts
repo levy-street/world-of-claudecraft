@@ -196,13 +196,23 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
         { recipientKey: 'AwvOldname', copper: 20 },
       ],
     });
-    await putWorldState(`market:${realm}`, {
+    await putWorldState(`market:${realm}:s:${idKeyed}`, {
       collections: [
         { key: String(idKeyed), copper: 60 },
         { key: 'AwvOldname', copper: 30 },
         { key: '', copper: 999 },
       ],
     });
+    // A realm split per seller: its seller rows count, its retained whole-book
+    // row does not. The next realm has only the marker, so nothing counts.
+    await putWorldState('market:awv-split', { collections: [{ key: 'x', copper: 40_000 }] });
+    await putWorldState('market:awv-split:header', { clock: 1, nextListingId: 1, nextOrderId: 1 });
+    await putWorldState(`market:awv-split:s:${idKeyed}`, {
+      clock: 1,
+      collections: [{ key: String(idKeyed), copper: 11 }],
+    });
+    await putWorldState('market:awv-empty', { collections: [{ key: 'x', copper: 50_000 }] });
+    await putWorldState('market_partition_done:awv-empty', {});
     // Malformed blobs must contribute nothing and fail nothing.
     await putWorldState('mail:awv-badshape', { mail: { not: 'an array' } });
     await putWorldState('mail:awv-scalar', 'just a string');
@@ -211,7 +221,7 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
 
     // --- The parity pin: SQL aggregate == Node oracle on the same rows. ---
     const raw = await pool.query(
-      `SELECT key, data FROM world_state WHERE key LIKE 'mail:%' OR key LIKE 'market:%'`,
+      `SELECT key, data FROM world_state WHERE key LIKE 'mail%' OR key LIKE 'market%'`,
     );
     const oracle = wealth.escrowTotalsFromStateRows(
       raw.rows.map((row) => ({ key: row.key, data: row.data })),
@@ -235,7 +245,7 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
           characterName: null,
           realm: null,
           mailCopper: 805,
-          marketCopper: 60,
+          marketCopper: 71,
         },
         {
           characterId: null,
@@ -270,7 +280,7 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
 
     // --- End to end: resolve + upsert through the real applyEscrowTotals. ---
     await wealthDb.applyEscrowTotals(aggregated);
-    expect(await wealthRow(accountA)).toEqual({ mail: 805, market: 60, total: 865 });
+    expect(await wealthRow(accountA)).toEqual({ mail: 805, market: 71, total: 876 });
     expect(await wealthRow(accountB)).toEqual({ mail: 300, market: 30, total: 330 });
     expect(await wealthRow(accountC)).toEqual({ mail: 20, market: 0, total: 20 });
 
@@ -280,7 +290,9 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
     await putMailPartition(realm, '9007199254740993', []);
     await putMailPartition(realm, '123456789012345678901', []);
     await putWorldState('mail:awv-frostmark', { mail: [] });
-    await putWorldState(`market:${realm}`, { collections: [] });
+    await putWorldState(`market:${realm}:s:${idKeyed}`, { collections: [] });
+    await pool.query(`DELETE FROM world_state WHERE key LIKE 'market:awv-split:s:%'`);
+    await putWorldState('market_partition_done:awv-split', {});
     await wealthDb.applyEscrowTotals(await wealthDb.aggregateEscrowTotals());
     expect(await wealthRow(accountA)).toEqual({ mail: 0, market: 0, total: 0 });
     expect(await wealthRow(accountB)).toEqual({ mail: 0, market: 0, total: 0 });

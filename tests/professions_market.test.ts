@@ -233,7 +233,7 @@ describe('save-on-leave atomicity for a profession-item listing (#1146)', () => 
 
       const state = sim.serializeCharacter(seller);
       expect(state).not.toBeNull();
-      const market = sim.serializeMarket();
+      const market = sim.market.takeDirtyPartitions();
 
       const mailPartitions = sim.takeDirtyMailPartitions(); // no mail action here: empty
       await saveCharacterAndMarketState(
@@ -258,7 +258,9 @@ describe('save-on-leave atomicity for a profession-item listing (#1146)', () => 
       expect((state as unknown as { inventory: { itemId: string }[] }).inventory ?? []).not.toEqual(
         expect.arrayContaining([expect.objectContaining({ itemId: 'bone_fragments' })]),
       );
-      expect(market.listings.some((l) => l.itemId === 'bone_fragments')).toBe(true);
+      expect(market.partitions.map((p) => p.row?.listings?.map((l) => l.itemId))).toEqual([
+        ['bone_fragments'],
+      ]);
     } finally {
       closeMarketWriteGateForTests();
     }

@@ -6,6 +6,24 @@ listings. The change is persistence-only (it does not touch the routing pipeline
 or the `API_DISPATCH` flag), so the dispatch-flag rollback does NOT revert it; the
 rollback here is a data operation on the `world_state` table.
 
+## Since the market was split per seller
+
+A later migration (`server/market_partition_db.ts`) splits each realm's
+`market:<realm>` row into one row per seller, `market:<realm>:s:<seller>`, plus
+`market:<realm>:header`, and records `market_partition_done:<realm>`. On a
+database that carries that marker the procedure below is NOT safe as written:
+
+- `market:<realm>` is a frozen copy from the moment of the split. The seller
+  rows are the live market. A binary from before the split reads only the frozen
+  copy, so every sale, listing, and collection since then is lost to it. Recover
+  from a database backup instead of reverting the binary.
+- Step 2 of "Data rollback" (`LIKE 'market:%'`) deletes the live seller rows too,
+  and leaves the split's marker behind, so the next boot sees an empty market.
+- Never delete a `market_partition_done:<realm>` row to force a second split: it
+  would write the frozen copy over the live rows.
+- Stop the old process for a realm before starting the new one. Anything the old
+  process saves after the split lands in the frozen copy and is never read.
+
 ## What the backfill does
 
 Before realm scoping, every realm process on one `DATABASE_URL` persisted the

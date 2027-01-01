@@ -57,7 +57,8 @@ import {
   saveCharacterState,
   saveCharacterStateOnClient,
 } from '../server/db';
-import { type CharacterState, type MailSave, type MarketSave, Sim } from '../src/sim/sim';
+import type { MarketPartitionSave } from '../src/sim/market_partitions';
+import { type CharacterState, type MailSave, Sim } from '../src/sim/sim';
 
 // A REAL serialized character, not a hand-built stub: the "an ordinary save is
 // silent" claim is only worth anything if the thing measured is what the save
@@ -275,7 +276,10 @@ describe('saveCharacterState: the size signal never gates the write', () => {
 // member is driven here individually. One arm per SAVER, never a single joint
 // case: a signal wired into two of the three would still pass a test that only
 // proved "some path warns".
-const MARKET = { listings: [], collections: {} } as unknown as MarketSave;
+const MARKET: MarketPartitionSave = {
+  header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+  partitions: [],
+};
 // The release's incremental mail write (#3561) narrowed the saver's fifth
 // parameter from a whole MailSave to only the recipient mailboxes dirtied since
 // the last save. Empty is the right fixture here: this suite is about the blob

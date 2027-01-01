@@ -814,8 +814,9 @@ describe('bake and merge wiring order', () => {
     expect(gameSrc).toContain('mailPartitionsForRearm = vaultMail.partitions;');
     expect(vaultSrc).toContain('const partitions = takeMailPartitionsForCharacterSave(');
     expect(gameSrc).toMatch(
-      /saveCharacterAndMarketState\(\s*session\.characterId,\s*snap\.level,\s*snap,\s*withMarket \? this\.sim\.serializeMarket\(\) : null,\s*mailPartitionsForRearm,/,
+      /saveCharacterAndMarketState\(\s*session\.characterId,\s*snap\.level,\s*snap,\s*market,\s*mailPartitionsForRearm,/,
     );
+    expect(gameSrc).toContain('const market = withMarket ? marketHalf.take() : null;');
     expect(gameSrc).toContain('const withMarket = opts.withMarket === true;');
     expect(gameSrc).toMatch(
       /case 'mail_take':\s*if \(typeof msg\.id === 'number'\) this\.vault\.mailTake\(session, msg\.id\);/,
