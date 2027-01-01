@@ -220,7 +220,11 @@ export const RIFT_KIT_MECHANICS: Record<RiftKitBoss, readonly KitMechanic[]> = {
       everySec: T.skeleton.everySec,
       slot: 'a',
       busy: true,
-      start: (ctx, _i, boss, state, players) => startSkeleton(ctx, boss, state, players),
+      start: (ctx, inst, boss, state, players) => {
+        // Solo is the run's membership: a group's last survivor is not solo.
+        const members = [...inst.memberIds].filter((id) => ctx.entities.has(id));
+        return startSkeleton(ctx, boss, state, players, members.length === 1);
+      },
     },
     {
       key: 'divide',

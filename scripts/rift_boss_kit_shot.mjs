@@ -671,12 +671,6 @@ const scenes = {
     });
     await hold(400);
     await shot('ossenth-skeleton-bone-wall');
-    await page.evaluate(() => {
-      const sim = window.__game.sim;
-      sim.castAbility('extra_action_3', sim.player.id);
-    });
-    await hold(400);
-    await shot('ossenth-skeleton-burst');
     await leave();
   },
   async divide() {
@@ -686,6 +680,16 @@ const scenes = {
     await shot('ossenth-divide-split');
     await hold(19000);
     await shot('ossenth-divide-swap');
+    // Whoever is bones after the swap Bursts back to flesh (the curse has no Burst).
+    await page.evaluate(() => {
+      const sim = window.__game.sim;
+      const pid = [sim.player.id, window.__kit.partnerId].find(
+        (id) => sim.entities.get(id)?.riftKitForm === 'divide',
+      );
+      if (pid !== undefined) sim.castAbility('extra_action_3', pid);
+    });
+    await hold(400);
+    await shot('ossenth-divide-burst');
     await leave();
   },
   async heat() {

@@ -321,6 +321,8 @@ describe('Ossenth, the Gravecaller', () => {
     sim.castAbility(EXTRA_ACTION_SLOT_ABILITY_IDS[2], bones.id);
     expect(boss.hp).toBe(beforePress);
     expect(bones.riftKitForm).toBe('curse');
+    hold(sim, RIFT_KIT_TUNING.skeleton.durationSec - 2, [sim.player, p]);
+    expect(bones.riftKitForm).toBe('curse');
     until(sim, () => bones.riftKitForm === undefined, RIFT_KIT_TUNING.skeleton.durationSec + 1, [
       sim.player,
       p,

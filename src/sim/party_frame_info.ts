@@ -5,10 +5,12 @@ import { damageTakenWithin } from './combat/damage_history';
 import { isPlayingDead } from './combat/hunter_play_dead';
 import { rewindHealAmount } from './combat/rewind';
 import { MENDING_CURRENT_ID } from './combat/shaman_spiritmend';
-import type { Role } from './content/talents';
+import { partyFrameRole } from './party_role';
 import type { SimContext } from './sim_context';
-import type { AbilityEffect, Aura, Entity, PlayerClass } from './types';
+import type { AbilityEffect, Aura, Entity } from './types';
 import { PARTY_MEMBER_AURA_CAP } from './types';
+
+export { partyFrameRole };
 
 export interface PartyFrameAuraSummary {
   id: string;
@@ -158,17 +160,6 @@ export function partyFrameIncomingHeals(
     incoming.set(caster.castTargetId, (incoming.get(caster.castTargetId) ?? 0) + amount);
   }
   return incoming;
-}
-
-/** The role a party/raid frame shows for a member. The spec role is the
- * baseline, with one form-aware exception: a tank-spec druid (Wildfang) in
- * Wolf Form (the `form_cat` shapeshift aura) is a melee damage dealer, so the
- * role-sorted raid strip groups it with the damage dealers and keeps the real
- * tanks adjacent. Bruin Form and caster form keep the spec role. Both hosts
- * (offline collectPartyInfo and the server party wire) resolve through here. */
-export function partyFrameRole(role: Role | null, cls: PlayerClass, auras: readonly Aura[]): Role {
-  if (role === 'tank' && cls === 'druid' && auras.some((a) => a.kind === 'form_cat')) return 'dps';
-  return role ?? 'dps';
 }
 
 /** The primary-viewer party frame projection (IWorld partyInfo): one PartyInfo

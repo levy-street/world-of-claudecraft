@@ -24668,7 +24668,7 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    '在任何位置粉碎自己的骸骨，立刻恢復活人形態。這會為奧森斯恢復其最大生命值的{burstHealPct}%；同一次墓穴分割中，任何人每再使用一次爆裂，治療量都比上一次多{burstStepPct}%。',
+    '在任何位置粉碎自己的骸骨，立刻恢復活人形態。這會為奧森斯恢復其最大生命值的{burstHealPct}%；同一次墓穴分割中，任何人每再使用一次爆裂，治療量都比上一次多出其最大生命值的{burstStepPct}%。',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。',
   'hudChrome.auraEffect.riftKit.frozenHeart':

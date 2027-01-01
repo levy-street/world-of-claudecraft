@@ -353,28 +353,9 @@ export class RiftKitNecroFx {
       fx.shards.emit(t.x, t.y + 0.2, t.z, kitCount(fx, 16), 2.5, 6, BONE, 0.8, 0.2, 12, 1);
       return;
     }
-    // Burst: a soul nova on the boss (or, out of his reach, on the skeleton
-    // itself: the curse breaks with no bolt and no hit).
+    // Burst: a soul nova on the skeleton itself as it returns to flesh.
     fx.flashes.spawn(t.x, ty, t.z, 0.5, t.height * 0.8, 0.5, P.core, 1);
     fx.rings.spawn(t.x, t.y + 0.12, t.z, 0.5, t.height * 1.4, 0.6, P.primary, 1);
     fx.sparks.emit(t.x, ty, t.z, kitCount(fx, 26), 9, 3, P.primary, 0.8, 0.14, 2, 0.6);
-    if (e.sourceId === e.targetId) return;
-    if (src)
-      fx.bolts.bolt(
-        src.x,
-        src.y + src.height * 0.6,
-        src.z,
-        t.x,
-        ty,
-        t.z,
-        e.id,
-        0,
-        P.primary,
-        0.09,
-        1,
-        0.12,
-        true,
-      );
-    fx.shake(0.2);
   }
 }

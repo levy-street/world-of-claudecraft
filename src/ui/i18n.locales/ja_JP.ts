@@ -26009,7 +26009,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}ヤード以内のターゲットした味方、または最も傷ついた味方を骨の壁で囲む。その味方の最大体力の{wallPct}%に等しいダメージを{wallSec}秒間吸収する。クールダウン{cooldown}秒。',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    'どこからでも自らの骨を砕き、すぐに生身の姿に戻る。オセンスは最大体力の{burstHealPct}%を回復する。同じ墓の分断の間は、誰かが炸裂を使うたびに回復量が前回より{burstStepPct}%ずつ増える。',
+    'どこからでも自らの骨を砕き、すぐに生身の姿に戻る。オセンスは最大体力の{burstHealPct}%を回復する。同じ墓の分断の間は、誰かが炸裂を使うたびに回復量が前回より最大体力の{burstStepPct}%分ずつ増える。',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '鍛冶場の熱をすべて監督者へ一撃の炎として注ぎ込む。最大の熱では自分のダメージ約{heatSec}秒分を与え、熱が低いほど少なくなる。最低{heatMin}の熱が必要。熱は戦闘中に上昇し、ダメージを最大{heatPct}%高める。{heatMax}に達すると毎秒最大体力の{burnPct}%の炎で自身を焼く。',
   'hudChrome.auraEffect.riftKit.frozenHeart':

@@ -26008,7 +26008,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.extraAction.tooltip.rift_bone_wall':
     '{wallRange}미터 이내의 대상으로 지정한 아군, 또는 가장 많이 다친 아군을 뼈 장벽으로 감쌉니다. {wallSec}초 동안 그 아군의 최대 생명력의 {wallPct}%만큼 피해를 흡수합니다. 재사용 대기시간 {cooldown}초.',
   'hudChrome.extraAction.tooltip.rift_bone_burst':
-    '어디서든 자신의 뼈를 터뜨려 즉시 살아 있는 모습으로 돌아옵니다. 오센스가 최대 생명력의 {burstHealPct}%만큼 치유되며, 같은 무덤 분단 동안 누구든 폭발을 다시 쓸 때마다 치유량이 이전보다 {burstStepPct}%씩 늘어납니다.',
+    '어디서든 자신의 뼈를 터뜨려 즉시 살아 있는 모습으로 돌아옵니다. 오센스가 최대 생명력의 {burstHealPct}%만큼 치유되며, 같은 무덤 분단 동안 누구든 폭발을 다시 쓸 때마다 치유량이 이전보다 최대 생명력의 {burstStepPct}%만큼씩 늘어납니다.',
   'hudChrome.extraAction.tooltip.rift_heat_discharge':
     '모든 용광로의 열기를 감독관에게 한 번의 화염 폭발로 쏟아붓습니다. 열기가 가득하면 자신의 피해량 약 {heatSec}초 분량을 주며, 열기가 낮을수록 적어집니다. 최소 {heatMin}의 열기가 필요합니다. 열기는 싸우는 동안 오르며 피해량을 최대 {heatPct}%까지 높입니다. {heatMax}에 이르면 매초 최대 생명력의 {burnPct}%만큼 자신을 태웁니다.',
   'hudChrome.auraEffect.riftKit.frozenHeart':

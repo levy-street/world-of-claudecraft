@@ -23,7 +23,7 @@ import {
   RIFT_KIT_NAMES,
   RIFT_KIT_TUNING,
 } from '../../content/rift/rift_boss_kit_tuning';
-import { partyFrameRole } from '../../party_frame_info';
+import { partyFrameRole } from '../../party_role';
 import type { SimContext } from '../../sim_context';
 import { DT, type Entity, MELEE_RANGE } from '../../types';
 import type { RiftInstance } from '../types';
@@ -131,6 +131,7 @@ export function startSkeleton(
   boss: Entity,
   state: RiftBossKitState,
   players: readonly Entity[],
+  solo: boolean,
 ): boolean {
   if (players.length === 0) return false;
   // Damage dealers only: the form cannot be ended early, so it must never take
@@ -138,6 +139,7 @@ export function startSkeleton(
   const pool = curseTargets(
     players.filter((p) => !p.riftKitForm).map((p) => p.id),
     roomRoles(ctx, boss, players),
+    solo,
   );
   if (pool.length === 0) return false;
   const victimId = pool[ctx.rng.int(0, pool.length - 1)];

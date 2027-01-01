@@ -1002,7 +1002,7 @@ export const zh_TW: EnTranslations = {
         "rift_heart_pass": "將冰封之心扔給{passRange}碼內你選中的盟友；如果你的目標不是盟友，則扔給最近的盟友。附近沒有盟友時，它會擊碎最近的冰封迴響(兩者一起碎裂)；連迴響也沒有時，你會把它砸向首領：首領被昏迷{hurlStun}秒，受到其最大生命值{hurlPct}%的傷害，心臟在{lodgeSec}秒後回到你手中。心臟到達你身上後的前{passLock}秒內無法扔出。每次傳遞都會讓它永久變得更冷，握得太久的心臟會在所有人身上碎裂。",
         "rift_bone_claw": "撕裂{clawRange}碼內的一個復生爪牙（你的目標，否則為最近的那個），造成其最大生命值{clawPct}%的傷害。若你以奧森斯為目標，或範圍內沒有爪牙，則改為撕裂他，造成其最大生命值{clawBossPct}%的傷害。冷卻時間{cooldown}秒。骸骨的其他攻擊不造成傷害。",
         "rift_bone_wall": "為{wallRange}碼內你選中的盟友（或傷勢最重的盟友）築起骨牆：在{wallSec}秒內吸收相當於該盟友最大生命值{wallPct}%的傷害。冷卻時間{cooldown}秒。",
-        "rift_bone_burst": "在任何位置粉碎自己的骸骨，立刻恢復活人形態。這會為奧森斯恢復其最大生命值的{burstHealPct}%；同一次墓穴分割中，任何人每再使用一次爆裂，治療量都比上一次多{burstStepPct}%。",
+        "rift_bone_burst": "在任何位置粉碎自己的骸骨，立刻恢復活人形態。這會為奧森斯恢復其最大生命值的{burstHealPct}%；同一次墓穴分割中，任何人每再使用一次爆裂，治療量都比上一次多出其最大生命值的{burstStepPct}%。",
         "rift_heat_discharge": "將你所有的熔爐熱能作為一次火焰爆發傾瀉到監工身上：滿熱能時造成約{heatSec}秒你自身的傷害，熱能越低傷害越少。至少需要{heatMin}點熱能。熱能在你戰鬥時上升，最多使你的傷害提高{heatPct}%；達到{heatMax}時，每秒灼燒你最大生命值的{burnPct}%。"
       }
     },

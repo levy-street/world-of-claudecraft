@@ -25,10 +25,10 @@ export function necroRoles(
   return roles;
 }
 
-/** Who the Skeletal Curse may take: damage dealers only. A lone player always
- *  gets the mechanic, whatever their role. */
-export function curseTargets(ids: readonly number[], roles: NecroRoles): number[] {
-  if (roles.size === 1) return [...ids];
+/** Who the Skeletal Curse may take: damage dealers only. A `solo` run always gets
+ *  the mechanic, whatever the player's role. */
+export function curseTargets(ids: readonly number[], roles: NecroRoles, solo: boolean): number[] {
+  if (solo) return [...ids];
   return ids.filter((id) => roles.get(id) === 'dps');
 }
 

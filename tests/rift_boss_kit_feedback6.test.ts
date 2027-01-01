@@ -350,7 +350,7 @@ describe('tooltips state the new rules', () => {
     const html = extraActionTooltipHtml(extraActionById('rift_bone_burst') as never);
     expect(html).toContain('from anywhere');
     expect(html).toContain('heals Ossenth for 2% of his maximum health');
-    expect(html).toContain('2% more than the last');
+    expect(html).toContain('an extra 2% of his maximum health on top of the last');
   });
 });
 
@@ -370,7 +370,7 @@ it.each([
   boss.threat.set(tank.id, 100);
   boss.threat.set(dps.id, dpsThreat);
   boss.aggroTargetId = aggro ? tank.id : null;
-  startSkeleton(sim.ctx, boss, state, [tank, dps]);
+  startSkeleton(sim.ctx, boss, state, [tank, dps], false);
   const skeleton = state.effects.find((entry) => entry.kind === 'skeleton');
   expect(skeleton?.targetId).toBe(dps.id);
   expect(tank.auras.some((a) => a.id === RIFT_KIT_AURA.skeleton)).toBe(false);
