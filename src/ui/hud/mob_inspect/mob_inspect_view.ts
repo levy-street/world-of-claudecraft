@@ -19,6 +19,10 @@
 // coin base where authored, plus the boss's heroic-only append. NOT modeled:
 // the post-roll quality upgrade (rollEnemyLootQuality), which changes a
 // dropped copy's grade, never whether or what drops.
+// Also NOT modeled: the class-lock gate (loot/class_locked_drop.ts), which at
+// kill time hands the share of a soulbound class-locked row nobody eligible can
+// use to the rest of its group. It depends on who is at the kill, so the window
+// shows the authored table: the odds when every class group is represented.
 //
 // Static content is read directly (the Loot Explorer precedent,
 // src/ui/hud/loot_explorer/CLAUDE.md); only the per-spawn combat block needs
