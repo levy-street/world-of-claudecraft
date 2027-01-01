@@ -24,12 +24,11 @@
 // admission preserves the fire-and-forget recorder for isolated callers until
 // every host supplies a character-owned outbox.
 import { bankPurchasedSlotsFor } from '../src/sim/bank';
-import { guildBankMemberWireView } from '../src/sim/guild_bank';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
 import type { SimContext } from '../src/sim/sim_context';
 import type { InvSlot } from '../src/sim/types';
 import { weeklyRewardInfoFor } from '../src/sim/weekly_rewards';
-import type { BankInfo, GuildBankInfo } from '../src/world_api';
+import type { BankInfo } from '../src/world_api';
 import {
   buildBankSocketLedgerRows,
   buildPersonalBankLedgerRows,
@@ -38,6 +37,7 @@ import {
 } from './bank_ledger';
 import type { BankLedgerAdmission, BankLedgerAdmissionHandle } from './bank_ledger_admission';
 import { BANK_VAULT_LEDGER_ROW_BURST, bankVaultLedgerMaxRows } from './bank_vault_ledger_guard';
+import { guildBankSelfWireJson } from './guild_bank_self_wire';
 import { guildVaultWireJson } from './guild_vault_wire';
 import { readMaterialSourceTransferWire } from './material_source_transfer_wire';
 import { personalBankLedgerRowBound } from './personal_bank_ledger_row_bound';
@@ -429,7 +429,7 @@ export function emitBankSelfKeys(
 
 export function emitGuildAndWeeklySelfKeys(
   emit: (key: string, value: unknown) => void,
-  sim: { ctx: SimContext; guildBankInfoFor(pid: number): GuildBankInfo | null },
+  sim: { ctx: SimContext },
   viewerPid: number,
   pid: number,
   emitRaw: (key: string, serialized: string) => void,
@@ -444,7 +444,8 @@ export function emitGuildAndWeeklySelfKeys(
   // session's own commands.
   // The member-facing projection (tracked copies carry only their public
   // history, no guid or character ids); the sim read itself stays full
-  // fidelity for the guild bank ledger.
-  emit('guildBank', guildBankMemberWireView(sim.guildBankInfoFor(pid)));
+  // fidelity for the guild bank ledger. Built once per book change and shared
+  // by every member (server/guild_bank_self_wire.ts), never per member per pass.
+  emitRaw('guildBank', guildBankSelfWireJson(sim.ctx, pid));
   emit('weeklyRewards', viewerPid === pid ? weeklyRewardInfoFor(sim.ctx, pid) : null);
 }

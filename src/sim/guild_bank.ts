@@ -1669,6 +1669,19 @@ export function guildBankMemberWireView(info: GuildBankInfo | null): GuildBankIn
  *  character's bind identity) rides the wire to the guild. The read and the
  *  withdraw gate therefore agree slot for slot. */
 export function guildBankInfoFor(ctx: SimContext, pid: number): GuildBankInfo | null {
+  const viewer = guildBankViewerFor(ctx, pid);
+  return viewer ? bookSnapshot(viewer.book, guildBankSlotView, viewer.rights) : null;
+}
+
+/** The gate guildBankInfoFor applies, without building the snapshot: the
+ *  viewer's loaded book and rights, or null (dead, away from a banker,
+ *  guildless, or no loaded book). The server's shared self-wire cache
+ *  (server/guild_bank_self_wire.ts) gates on this every pass and builds the
+ *  snapshot only when the book changed. */
+export function guildBankViewerFor(
+  ctx: SimContext,
+  pid: number,
+): { readonly book: GuildBankState; readonly rights: readonly GuildBankRight[] } | null {
   const r = resolveActor(ctx, pid);
   if (!r) return null;
   const { meta, e: p } = r;
@@ -1678,7 +1691,18 @@ export function guildBankInfoFor(ctx: SimContext, pid: number): GuildBankInfo | 
   if (!m) return null;
   const book = ctx.guildBanks.get(m.guildId);
   if (!book) return null;
-  return bookSnapshot(book, guildBankSlotView, m.bankRights ?? []);
+  return { book, rights: m.bankRights ?? [] };
+}
+
+/** The member WIRE view of one book for a given rights set: exactly
+ *  guildBankMemberWireView(guildBankInfoFor(...)) for a viewer holding those
+ *  rights, built from the book alone so the server can build it once per
+ *  change and share it across every member. */
+export function guildBankMemberWireSnapshot(
+  book: GuildBankState,
+  rights: readonly GuildBankRight[],
+): GuildBankInfo {
+  return guildBankMemberWireView(bookSnapshot(book, guildBankSlotView, rights)) as GuildBankInfo;
 }
 
 /** The one snapshot shape both reads hand back, parameterized ONLY by how a
