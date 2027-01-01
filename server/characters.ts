@@ -610,14 +610,12 @@ export async function rekeyRenamedCharacterOwnSigner(
  *
  * The purge mutates the LIVE sim through the injected runtime and only then persists:
  * the realm process serving this request is the one running the world, and it
- * re-persists the market and mail blobs from memory, so editing the world_state
- * rows alone (inside db.deleteCharacter, say) would be clobbered within seconds
- * for market (still a whole-blob autosave every cycle) but NOT reliably for mail
- * (#3561: incremental, only the recipients Sim.takeDirtyMailPartitions reports
- * dirty; purgeMailOwner's own call correctly marks the purged recipient dirty, so
- * THIS call site still self-heals, but a direct row edit to some OTHER mailbox no
- * autosave subsequently dirties would no longer be clobbered within seconds the
- * way it always was before). Each save is skipped when its purge reports no
+ * re-persists market and mail rows from memory, so editing the world_state rows
+ * alone (inside db.deleteCharacter, say) would leave memory and disk disagreeing.
+ * Both save incrementally, only the sellers or recipients that changed
+ * (Market.takeDirtyPartitions, Sim.takeDirtyMailPartitions): the purges mark
+ * theirs as changed, but a direct edit to some OTHER row is neither picked up nor
+ * put right until that seller or mailbox is next touched. Each save is skipped when its purge reports no
  * change. This assumes the current one-process-per-realm topology: a second
  * process serving the same realm would re-persist its own un-purged copy. The two
  * saves are deliberately NOT one transaction (unlike the leave path, whose

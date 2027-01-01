@@ -440,6 +440,50 @@ describe('load repairs that must be saved', () => {
     expect(save.partitions.map((p) => p.sellerKey)).toEqual(['102']);
     expect(save.header.nextOrderId).toBe(4);
   });
+
+  it('drops the same order saved twice, so its gold cannot be refunded twice', () => {
+    const load = (buyers: string[]) => {
+      const sim = makeWorld();
+      sim.loadMarket({
+        listings: [],
+        collections: [],
+        orders: buyers.map((buyer) => order(1, buyer, 90)),
+        nextListingId: 1001,
+        nextOrderId: 2,
+      } as unknown as MarketSave);
+      return sim.marketOrders.map((o) => [o.id, o.buyerKey]);
+    };
+    expect(load(['101', '101'])).toEqual([[1, '101']]);
+    // Also when another buyer got to the id first.
+    expect(load(['101', '102', '102'])).toEqual([
+      [1, '101'],
+      [2, '102'],
+    ]);
+  });
+
+  it('keeps every seller for the next save when building this one throws', () => {
+    const sim = makeWorld();
+    const a = addTrader(sim, 'Aldwin', 101);
+    const b = addTrader(sim, 'Brenna', 102);
+    for (const pid of [a, b]) {
+      sim.addItem('wolf_fang', 1, pid);
+      sim.marketList('wolf_fang', 1, 40, pid);
+    }
+    const listing = sim.marketListings.find((l) => l.sellerKey === '102');
+    if (!listing) throw new Error('missing listing');
+    let broken = true;
+    Object.defineProperty(listing, 'price', {
+      enumerable: true,
+      get: () => {
+        if (broken) throw new Error('unreadable');
+        return 40;
+      },
+    });
+    expect(() => sim.market.takeDirtyPartitions()).toThrow('unreadable');
+    broken = false;
+    const save = sim.market.takeDirtyPartitions();
+    expect(save.partitions.map((p) => p.sellerKey).sort()).toEqual(['101', '102']);
+  });
 });
 
 describe('the market clock', () => {

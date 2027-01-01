@@ -4103,9 +4103,9 @@ export class GameServer {
             const guildDeltas = collectDeltas();
             // Drained here, at persist-BUILD time, not inside the closure:
             // this is the same entry-snapshot moment as `snap`, and the outer
-            // mailPartitionsForRearm exists so the catch arm can re-arm them.
-            // A cancelled enqueue rejects into that same arm, so an abort
-            // while waiting on a background-db permit puts them back too.
+            // mailPartitionsForRearm exists so a failed write can re-arm them.
+            // rearmUnlessLanded below does that inside the queued write, also
+            // for an abort while waiting on a background-db permit.
             // A vault-held save captures its mail (and custody refs) here too.
             if (withMail) {
               vaultMail = this.vault.captureMailSave(session, withMarket);

@@ -157,4 +157,30 @@ describeDb('market seller rows (REAL Postgres)', () => {
     await db.saveMarketState(rename);
     expect(await gold()).toEqual([['12', 9]]);
   });
+
+  it('does not deadlock with an older process still saving the whole-book row', async () => {
+    await put('market_backfill_done', {});
+    await put(`market:${realm}`, BOOK);
+    let booting = true;
+    const failures: unknown[] = [];
+    let saves = 0;
+    const olderProcess = async () => {
+      while (booting) {
+        await put(`market:${realm}`, BOOK).then(
+          () => saves++,
+          (err) => failures.push(err),
+        );
+      }
+    };
+    const older = olderProcess();
+    try {
+      await db.ensureSchema();
+    } finally {
+      booting = false;
+      await older;
+    }
+    expect(saves).toBeGreaterThan(0);
+    expect(failures).toEqual([]);
+    expect(await marketKeys()).toContain(`market:${realm}:s:12`);
+  }, 120_000);
 });

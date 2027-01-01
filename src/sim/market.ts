@@ -1583,8 +1583,9 @@ export class Market {
   }
 
   // The whole book. Persist only player listings + collections; house stock is
-  // reseeded each boot so content edits take effect. The server's saves go
-  // through takeDirtyPartitions below instead, which writes only what changed.
+  // reseeded each boot so content edits take effect. Nothing in production saves
+  // through this (the server uses takeDirtyPartitions below, which writes only
+  // what changed): it is the whole-book view tests compare those rows against.
   serializeMarket(): MarketSave {
     return {
       listings: this.marketListings.filter((l) => !l.house).map((l) => this.saveListing(l)),

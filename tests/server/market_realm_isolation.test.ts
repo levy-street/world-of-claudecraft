@@ -126,13 +126,11 @@ describe('two-realm World Market isolation', () => {
     // Each realm reloads ITS OWN listings, not the other realm's.
     const dbA2 = await bootRealm('RealmA');
     const loadedA = await dbA2.loadMarketState();
-    expect(loadedA).toMatchObject(saveA);
-    expect(loadedA).not.toMatchObject(saveB);
+    expect(loadedA).toEqual({ ...saveA, orders: [], nextOrderId: 1, clock: 0 });
 
     const dbB2 = await bootRealm('RealmB');
     const loadedB = await dbB2.loadMarketState();
-    expect(loadedB).toMatchObject(saveB);
-    expect(loadedB).not.toMatchObject(saveA);
+    expect(loadedB).toEqual({ ...saveB, orders: [], nextOrderId: 1, clock: 0 });
 
     // The store holds exactly the two realm-scoped keys, and the pre-scoping
     // bare 'market' row was never written by either realm.

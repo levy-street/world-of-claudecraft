@@ -3998,8 +3998,8 @@ export async function loadWorldState<T>(key: string): Promise<T | null> {
 }
 
 /** The one world_state upsert shape, shared by the single-statement
- *  saveWorldState and the in-transaction blob writers
- *  (saveCharacterAndMarketState, saveMailState): one copy so the
+ *  saveWorldState and the in-transaction blob writer
+ *  (saveMailState): one copy so the
  *  ON CONFLICT contract cannot drift between them. */
 async function upsertWorldStateRowIn(
   query: (text: string, values: unknown[]) => Promise<unknown>,

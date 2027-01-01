@@ -211,6 +211,10 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
       clock: 1,
       collections: [{ key: String(idKeyed), copper: 11 }],
     });
+    // A realm that has not booted the split yet still counts its whole book.
+    await putWorldState('market:awv-unsplit', {
+      collections: [{ key: String(idKeyed), copper: 1000 }],
+    });
     await putWorldState('market:awv-empty', { collections: [{ key: 'x', copper: 50_000 }] });
     await putWorldState('market_partition_done:awv-empty', {});
     // Malformed blobs must contribute nothing and fail nothing.
@@ -245,7 +249,7 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
           characterName: null,
           realm: null,
           mailCopper: 805,
-          marketCopper: 71,
+          marketCopper: 1071,
         },
         {
           characterId: null,
@@ -280,7 +284,7 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
 
     // --- End to end: resolve + upsert through the real applyEscrowTotals. ---
     await wealthDb.applyEscrowTotals(aggregated);
-    expect(await wealthRow(accountA)).toEqual({ mail: 805, market: 71, total: 876 });
+    expect(await wealthRow(accountA)).toEqual({ mail: 805, market: 1071, total: 1876 });
     expect(await wealthRow(accountB)).toEqual({ mail: 300, market: 30, total: 330 });
     expect(await wealthRow(accountC)).toEqual({ mail: 20, market: 0, total: 20 });
 
@@ -291,6 +295,7 @@ describeDb('account wealth escrow aggregation (REAL Postgres)', () => {
     await putMailPartition(realm, '123456789012345678901', []);
     await putWorldState('mail:awv-frostmark', { mail: [] });
     await putWorldState(`market:${realm}:s:${idKeyed}`, { collections: [] });
+    await putWorldState('market:awv-unsplit', { collections: [] });
     await pool.query(`DELETE FROM world_state WHERE key LIKE 'market:awv-split:s:%'`);
     await putWorldState('market_partition_done:awv-split', {});
     await wealthDb.applyEscrowTotals(await wealthDb.aggregateEscrowTotals());

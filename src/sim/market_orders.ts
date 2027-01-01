@@ -632,7 +632,8 @@ export class MarketOrderBook {
   ): string[] {
     this.orders = [];
     this.sortedCache = null;
-    const buyerById = new Map<number, string>();
+    const usedIds = new Set<number>();
+    const seen = new Set<string>(); // id and buyer
     const repeated: MarketOrder[] = [];
     const touched: string[] = [];
     let maxId = 0;
@@ -644,7 +645,9 @@ export class MarketOrderBook {
       const unitPrice = Math.min(this.host.maxPrice(), Math.floor(Number(raw.unitPrice)));
       if (!(count >= 1) || !(unitPrice >= this.host.minPrice())) continue;
       const id = Number.isInteger(raw.id) && (raw.id as number) >= 1 ? (raw.id as number) : 0;
-      if (id === 0 || buyerById.get(id) === buyerKey) continue;
+      const idAndBuyer = `${id}:${buyerKey}`;
+      if (id === 0 || seen.has(idAndBuyer)) continue;
+      seen.add(idAndBuyer);
       if (!ITEMS[raw.itemId])
         console.warn(`market: keeping order with unknown item id ${raw.itemId}`);
       maxId = Math.max(maxId, id);
@@ -661,8 +664,8 @@ export class MarketOrderBook {
         expiresAt:
           now + (Number.isFinite(secondsLeft) ? Math.max(0, secondsLeft) : MARKET_ORDER_DURATION),
       };
-      if (buyerById.has(id)) repeated.push(order);
-      else buyerById.set(id, buyerKey);
+      if (usedIds.has(id)) repeated.push(order);
+      usedIds.add(id);
       this.orders.push(order);
     }
     const saved =

@@ -1,5 +1,5 @@
 // A FIFO serializer for writes to one shared resource (e.g. the single global
-// World Market JSONB row, written by both the 30s autosave and the leave path).
+// World Market's rows, written by both the 30s autosave and the leave path).
 // Each enqueued write runs only after the previous one settles, so the writes
 // execute, and therefore commit, in enqueue order. Reading the to-be-persisted
 // snapshot INSIDE the write thunk then guarantees the last commit carries the

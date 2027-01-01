@@ -30,7 +30,7 @@ vi.mock('../../server/deeds_db', () => ({
   setAccountDeed: vi.fn(async () => undefined),
 }));
 
-import { saveCharacterAndMarketState, saveMarketState } from '../../server/db';
+import { saveCharacterAndMarketState, saveMailPartitions, saveMarketState } from '../../server/db';
 import { GameServer } from '../../server/game';
 
 const SELLER = '9001';
@@ -54,6 +54,7 @@ const stillDirty = (server: GameServer) =>
   server.sim.market.takeDirtyPartitions().partitions.map((p) => p.sellerKey);
 
 beforeEach(() => {
+  vi.mocked(saveMailPartitions).mockReset().mockResolvedValue(undefined);
   vi.mocked(saveMarketState).mockReset().mockResolvedValue(undefined);
   vi.mocked(saveCharacterAndMarketState).mockReset().mockResolvedValue(true);
 });
@@ -164,4 +165,41 @@ describe('market sellers survive a save that does not land', () => {
     vi.mocked(saveCharacterAndMarketState).mockClear();
     expect(await queuedBehindFailure('leave', 'fence miss')).toEqual([SELLER]);
   });
+
+  // Mail rides the same leave flush and the same queue.
+  it.each(['throw', 'fence miss'] as const)(
+    'a mail save queued behind a leave flush that failed (%s) carries its mailboxes',
+    async (failWith) => {
+      const { server, session } = serverWithDirtySeller();
+      const quiet = [
+        vi.spyOn(console, 'error').mockImplementation(() => {}),
+        vi.spyOn(console, 'warn').mockImplementation(() => {}),
+      ];
+      server.sim.takeDirtyMailPartitions();
+      server.sim.markMailPartitionsDirty([SELLER]);
+      let fail: () => void = () => {};
+      vi.mocked(saveCharacterAndMarketState).mockImplementationOnce(
+        () =>
+          new Promise((resolve, reject) => {
+            fail = () => (failWith === 'throw' ? reject(new Error('db down')) : resolve(false));
+          }),
+      );
+      try {
+        const leave = (server as unknown as PrivateServer)
+          .saveCharacter(session, { withMarket: true })
+          .catch(() => {});
+        await vi.waitFor(() => expect(saveCharacterAndMarketState).toHaveBeenCalledTimes(1));
+        const drained = vi.mocked(saveCharacterAndMarketState).mock.calls[0][4];
+        expect(drained?.map((p) => p.recipientKey)).toEqual([SELLER]);
+        const mail = server.saveMail();
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        fail();
+        await Promise.all([leave, mail]);
+        const sent = vi.mocked(saveMailPartitions).mock.calls.map(([p]) => p);
+        expect(sent.map((parts) => parts.map((p) => p.recipientKey))).toEqual([[SELLER]]);
+      } finally {
+        for (const spy of quiet) spy.mockRestore();
+      }
+    },
+  );
 });

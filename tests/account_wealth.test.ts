@@ -56,6 +56,12 @@ describe('parseEscrowStateKey', () => {
     });
     // The header row carries the market's counters, never gold.
     expect(parseEscrowStateKey('market:eastbrook:header')).toBeNull();
+    // An old name-keyed seller who happens to be called that still counts.
+    expect(parseEscrowStateKey('market:eastbrook:s:header')).toEqual({
+      kind: 'market',
+      realm: 'eastbrook',
+      format: 'partition',
+    });
     // The retained pre-scoping rollback artifact and unrelated keys never parse.
     expect(parseEscrowStateKey('market')).toBeNull();
     expect(parseEscrowStateKey('rift:eastbrook')).toBeNull();

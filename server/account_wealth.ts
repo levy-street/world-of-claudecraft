@@ -79,11 +79,14 @@ export function parseEscrowStateKey(key: string): EscrowStateKey | null {
   if (kind !== 'mail' && kind !== 'market') return null;
   const rest = key.slice(sep + 1);
   if (rest === '') return null;
-  // The market header row holds counters, never gold.
-  if (kind === 'market' && rest.endsWith(MARKET_HEADER_KEY_SUFFIX)) return null;
   const infix = kind === 'mail' ? MAIL_RECIPIENT_KEY_INFIX : MARKET_SELLER_KEY_INFIX;
   const ownerSep = rest.indexOf(infix);
-  if (ownerSep === -1) return { kind, realm: rest, format: 'legacy' };
+  if (ownerSep === -1) {
+    // The market header row holds counters, never gold. Checked only when there
+    // is no seller in the key: an old name-keyed seller can be called "header".
+    if (kind === 'market' && rest.endsWith(MARKET_HEADER_KEY_SUFFIX)) return null;
+    return { kind, realm: rest, format: 'legacy' };
+  }
   const realm = rest.slice(0, ownerSep);
   return realm === '' ? null : { kind, realm, format: 'partition' };
 }

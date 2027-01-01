@@ -4,13 +4,12 @@
 // these are the arms that must write nothing, or stop the boot.
 import { describe, expect, it } from 'vitest';
 import { runMarketPartitionBackfill } from '../../server/market_partition_db';
-import type { MarketSave } from '../../src/sim/market';
 
 function fakeClient(stored: Record<string, unknown>) {
   const calls: { text: string; values: unknown[] }[] = [];
   return {
     calls,
-    writes: () => calls.filter((c) => !c.text.trimStart().startsWith('SELECT')),
+    writes: () => calls.filter((c) => !/^\s*(SELECT|LOCK TABLE) /.test(c.text)),
     async query(text: string, values: unknown[] = []) {
       calls.push({ text, values });
       const data = text.startsWith('SELECT') ? stored[String(values[0])] : undefined;
@@ -52,7 +51,8 @@ describe('runMarketPartitionBackfill', () => {
     const client = fakeClient({
       'market:Eastbrook': {
         listings: [listing, null],
-        collections: [{ key: '8', copper: 4, items: [] }],
+        collections: [{ key: '8', copper: 4, items: [] }, null, { key: 8, copper: 3 }],
+        orders: [null, { id: 1, buyerKey: 8, count: 1, unitPrice: 2 }],
         nextListingId: 1002,
       },
     });
@@ -61,9 +61,12 @@ describe('runMarketPartitionBackfill', () => {
       ran: true,
       legacyRowFound: true,
       sellerCount: 2,
-      droppedCount: 1,
+      droppedCount: 5,
     });
-    expect(client.calls[1].text).toContain('FOR UPDATE');
+    // The table before the row: the other way round can deadlock with an older
+    // process still saving (tests/market_partition_pg_integration.test.ts).
+    expect(client.calls[1].text).toBe('LOCK TABLE world_state IN SHARE ROW EXCLUSIVE MODE');
+    expect(client.calls[2].text).toContain('FOR UPDATE');
     const written = client.writes().flatMap((c) => c.values[0] as string | string[]);
     expect(written).toEqual([
       'market:Eastbrook:header',
@@ -71,20 +74,41 @@ describe('runMarketPartitionBackfill', () => {
       'market:Eastbrook:s:8',
       'market_partition_done:Eastbrook',
     ]);
-    expect(lines.join()).toContain('dropped 1 corrupt row(s)');
+    expect(lines.join()).toContain('dropped 5 corrupt row(s)');
   });
 
-  it('refuses to write anything when the split does not add up', async () => {
-    // A count that reads differently each time stands in for a split that lost
-    // goods: the totals before and after no longer agree.
+  // A value that reads higher each time stands in for a split that lost goods:
+  // the totals before and after no longer agree. One case per total, each with
+  // every other total left equal.
+  const climbing = <T extends object>(target: T, field: string, value: (n: number) => unknown) => {
     let reads = 0;
-    const shifty = { ...listing };
-    Object.defineProperty(shifty, 'count', { enumerable: true, get: () => ++reads });
-    const book: MarketSave = {
-      listings: [],
-      collections: [{ key: '7', copper: 0, items: [shifty] }],
-      nextListingId: 1002,
-    };
+    return Object.defineProperty({ ...target }, field, {
+      enumerable: true,
+      get: () => value(++reads),
+    });
+  };
+  const EMPTY = { listings: [], collections: [], nextListingId: 1002 };
+  const order = { id: 1, buyerKey: '7', buyerName: 'A', itemId: 'wolf_fang', count: 1 };
+  it.each([
+    ['listings', climbing(EMPTY, 'listings', (n) => Array(n).fill({ ...listing, count: 0 }))],
+    [
+      'collections',
+      climbing(EMPTY, 'collections', (n) => Array(n).fill({ key: '7', copper: 0, sales: {} })),
+    ],
+    [
+      'collected gold',
+      { ...EMPTY, collections: [climbing({ key: '7', items: [listing] }, 'copper', (n) => n)] },
+    ],
+    [
+      'goods',
+      {
+        ...EMPTY,
+        collections: [{ key: '7', copper: 0, items: [climbing(listing, 'count', (n) => n)] }],
+      },
+    ],
+    ['orders', climbing(EMPTY, 'orders', (n) => Array(n).fill({ ...order, unitPrice: 0 }))],
+    ['order gold', { ...EMPTY, orders: [climbing(order, 'unitPrice', (n) => n)] }],
+  ])('refuses to write anything when the split does not conserve %s', async (_what, book) => {
     const client = fakeClient({ 'market:Eastbrook': book });
     await expect(run(client)).rejects.toThrow('conservation check failed');
     expect(client.writes()).toEqual([]);

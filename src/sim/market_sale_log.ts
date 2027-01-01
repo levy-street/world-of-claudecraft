@@ -11,7 +11,7 @@
 // collection; the sim has no wall clock to stamp (the determinism invariant) and
 // needs none, because the log is drained whole rather than sorted or windowed.
 //
-// The log is CAPPED, because it persists in the market blob and a seller who stays
+// The log is CAPPED, because it persists in the seller's market row and a seller who stays
 // offline across hundreds of sales would otherwise grow one unbounded row. Past the
 // cap the OLDEST rows drop and `omitted` counts them, so the tab can say how many
 // earlier sales it is not listing instead of silently showing a short list. Dropping

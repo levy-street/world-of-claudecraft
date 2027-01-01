@@ -1577,6 +1577,9 @@ describe('ensureSchema wires every schema module at boot', () => {
     // upsert, so a re-run is a no-op.
     expect(applied).toContain('INTO world_state');
     expect(applied).toContain('ON CONFLICT (key) DO UPDATE');
+    // Only the per-seller split (server/market_partition_db.ts) takes this lock,
+    // so it also pins that the boot runs the split.
+    expect(applied).toContain('LOCK TABLE world_state IN SHARE ROW EXCLUSIVE MODE');
   });
 
   it('opens the market write gate only after the boot transaction commits', async () => {

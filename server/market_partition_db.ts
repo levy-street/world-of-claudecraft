@@ -150,7 +150,12 @@ export async function runMarketPartitionBackfill(opts: {
     return { ran: false, legacyRowFound: false, sellerCount: 0, droppedCount: 0 };
   }
 
-  // FOR UPDATE: waits out an older process still autosaving this realm's row.
+  // An older process that is still autosaving this row would deadlock with this
+  // boot: it waits on the row locked below while the trigger DDL later in this
+  // transaction waits on its table lock. Taking that table lock first makes one
+  // side simply wait. (Its later saves still go to the frozen row and are lost,
+  // so the old process must be stopped first all the same.)
+  await client.query('LOCK TABLE world_state IN SHARE ROW EXCLUSIVE MODE');
   const legacy = await client.query('SELECT data FROM world_state WHERE key = $1 FOR UPDATE', [
     marketStateKey(realm),
   ]);
