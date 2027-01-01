@@ -132,6 +132,9 @@ export interface GuildBankLevelModel {
   level: number;
   slots: number;
   nextSlots: number | null;
+  /** The guild level that opens the next bag socket, or null when all four
+   *  are open. Shown as text (never tooltip-only: touch has no hover). */
+  nextSocketLevel: number | null;
   open: boolean;
   openLevel: number;
 }
@@ -264,6 +267,7 @@ export function buildGuildBankView(
       level,
       slots: total,
       nextSlots: info.nextLevelSlots ?? null,
+      nextSocketLevel: info.nextSocketLevel ?? null,
       open: level >= GUILD_BANK_OPEN_LEVEL,
       openLevel: GUILD_BANK_OPEN_LEVEL,
     },

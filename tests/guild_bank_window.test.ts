@@ -12,7 +12,11 @@ import { stackSizeOf } from '../src/sim/bags';
 import { ITEMS } from '../src/sim/data';
 import { GUILD_BANK_TREASURY_CAP } from '../src/sim/guild_bank';
 import { GUILD_BANK_RIGHTS } from '../src/sim/guild_bank_rights';
-import { guildBankNextLevelSlots, guildBankSlotsForLevel } from '../src/sim/guild_level';
+import {
+  guildBankNextLevelSlots,
+  guildBankNextSocketLevel,
+  guildBankSlotsForLevel,
+} from '../src/sim/guild_level';
 import type { InvSlot } from '../src/sim/types';
 import { BankWindow, type BankWindowDeps } from '../src/ui/bank_window';
 import {
@@ -466,6 +470,7 @@ describe('the guild level line and the closed / overflow notes', () => {
       level,
       capacity: guildBankSlotsForLevel(level),
       nextLevelSlots: guildBankNextLevelSlots(level),
+      nextSocketLevel: guildBankNextSocketLevel(level),
       ...over,
     });
   const CLOSED_NOTE =
@@ -508,6 +513,16 @@ describe('the guild level line and the closed / overflow notes', () => {
     expect(h.root.querySelector('.gbank-level')?.textContent).toBe(
       'Guild level 20: 300 slots, the largest guild bank.',
     );
+  });
+
+  it('says as text which guild level opens the next bag socket, and nothing past the last', () => {
+    const socketLine = (level: number) =>
+      paint(atLevel(level)).root.querySelector('.gbank-level-socket')?.textContent ?? null;
+    expect(socketLine(1)).toBe('Next bag socket at guild level 3.');
+    expect(socketLine(3)).toBe('Next bag socket at guild level 6.');
+    expect(socketLine(11)).toBe('Next bag socket at guild level 12.');
+    expect(socketLine(12)).toBeNull();
+    expect(socketLine(20)).toBeNull();
   });
 
   it('a level-1 bank still holding items shows them all, both notes, and still withdraws', () => {

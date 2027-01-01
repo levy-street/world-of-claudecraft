@@ -10964,8 +10964,10 @@
     margin: 0 0 4px;
   }
   /* The guild level line under the guild pane's capacity counter: what sizes
-     the bank and what the next guild level adds. */
-  .gbank-level {
+     the bank and what the next guild level adds, then the level that opens
+     the next bag socket. */
+  .gbank-level,
+  .gbank-level-socket {
     flex: none;
     margin: 0 0 6px;
     color: var(--gold-dim);

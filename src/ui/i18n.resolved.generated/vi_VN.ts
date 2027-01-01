@@ -5861,6 +5861,7 @@ export const vi_VN: EnTranslations = {
       "guildLevelClosed": "Guild level {level}. The guild bank opens at guild level {open}.",
       "guildLevelNext": "Guild level {level}: {count} slots. Next level: {next} slots.",
       "guildLevelMax": "Guild level {level}: {count} slots, the largest guild bank.",
+      "guildNextSocket": "Next bag socket at guild level {level}.",
       "guildClosedNote": "Expand the guild roster to raise the guild level. Nothing can be deposited until the bank opens.",
       "guildOverflowNote": "The bank holds more than its level allows. Items can still be withdrawn, but nothing can be deposited until it is back under.",
       "guildDormantNote": "Vật phẩm bị khóa không thể rút ra và ngăn cản việc giải tán bang hội.",

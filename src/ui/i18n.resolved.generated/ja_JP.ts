@@ -5861,6 +5861,7 @@ export const ja_JP: EnTranslations = {
       "guildLevelClosed": "ギルドレベル{level}。ギルド銀行はギルドレベル{open}で開きます。",
       "guildLevelNext": "ギルドレベル{level}：{count}スロット。次のレベル：{next}スロット。",
       "guildLevelMax": "ギルドレベル{level}：{count}スロット、最大のギルド銀行です。",
+      "guildNextSocket": "次のバッグスロットはギルドレベル{level}で開きます。",
       "guildClosedNote": "ギルド名簿を拡張するとギルドレベルが上がります。銀行が開くまで何も預けられません。",
       "guildOverflowNote": "銀行にはレベルの上限を超える数が入っています。アイテムは引き出せますが、上限を下回るまで何も預けられません。",
       "guildDormantNote": "ロックされたアイテムは引き出せず、ギルドの解散もできなくなります。",

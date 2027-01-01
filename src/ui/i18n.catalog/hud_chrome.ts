@@ -7784,6 +7784,8 @@ export const hudChromeStrings = {
     guildLevelClosed: 'Guild level {level}. The guild bank opens at guild level {open}.',
     guildLevelNext: 'Guild level {level}: {count} slots. Next level: {next} slots.',
     guildLevelMax: 'Guild level {level}: {count} slots, the largest guild bank.',
+    // {level} from formatNumber: the guild level that opens the next bag socket.
+    guildNextSocket: 'Next bag socket at guild level {level}.',
     guildClosedNote:
       'Expand the guild roster to raise the guild level. Nothing can be deposited until the bank opens.',
     guildOverflowNote:

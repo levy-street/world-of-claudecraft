@@ -377,7 +377,8 @@ export class GuildBankTab {
   // The guild level line under the capacity counter: what sizes this bank and
   // what the next guild level brings (the Guild Master raises the level by
   // expanding the roster; no gold buys bank slots). Shown to every member.
-  private buildLevelLine(level: GuildBankLevelModel): HTMLElement {
+  private buildLevelLine(level: GuildBankLevelModel): DocumentFragment {
+    const out = document.createDocumentFragment();
     const line = document.createElement('div');
     line.className = 'gbank-level';
     const values = {
@@ -391,7 +392,19 @@ export class GuildBankTab {
       : level.nextSlots === null
         ? t('hudChrome.bank.guildLevelMax', values)
         : t('hudChrome.bank.guildLevelNext', values);
-    return line;
+    out.appendChild(line);
+    // The next bag socket as visible TEXT (its own line under the level line):
+    // the locked socket cell is only a padlock, and its tooltip cannot be read
+    // on touch.
+    if (level.nextSocketLevel !== null) {
+      const socket = document.createElement('div');
+      socket.className = 'gbank-level-socket';
+      socket.textContent = t('hudChrome.bank.guildNextSocket', {
+        level: this.fmt(level.nextSocketLevel),
+      });
+      out.appendChild(socket);
+    }
+    return out;
   }
 
   // The read-only legends: always-visible TEXT (never tooltip-only, the

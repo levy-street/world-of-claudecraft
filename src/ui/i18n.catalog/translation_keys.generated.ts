@@ -13192,6 +13192,7 @@ export type TranslationKeyFlat =
   | 'hudChrome.bank.guildLevelNext'
   | 'hudChrome.bank.guildLimitedNote'
   | 'hudChrome.bank.guildLogTab'
+  | 'hudChrome.bank.guildNextSocket'
   | 'hudChrome.bank.guildNoDepositGold'
   | 'hudChrome.bank.guildNoDepositHint'
   | 'hudChrome.bank.guildNoDepositItems'

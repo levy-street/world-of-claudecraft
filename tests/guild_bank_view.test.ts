@@ -8,6 +8,7 @@ import {
   GUILD_BANK_SOCKET_LEVELS,
   GUILD_LEVEL_MAX,
   guildBankNextLevelSlots,
+  guildBankNextSocketLevel,
   guildBankSlotsForLevel,
 } from '../src/sim/guild_level';
 import type { InvSlot } from '../src/sim/types';
@@ -690,13 +691,21 @@ describe('the guild level line and overflow (the level sizes the bank)', () => {
       level,
       capacity: guildBankSlotsForLevel(level),
       nextLevelSlots: guildBankNextLevelSlots(level),
+      nextSocketLevel: guildBankNextSocketLevel(level),
       ...over,
     });
 
   it('level 1 is CLOSED: no slots, the opening level next, the opening slot count quoted', () => {
     const view = buildGuildBankView(atLevel(1), lookup);
     if (view.kind !== 'guild') throw new Error('expected guild');
-    expect(view.level).toEqual({ level: 1, slots: 0, nextSlots: 70, open: false, openLevel: 2 });
+    expect(view.level).toEqual({
+      level: 1,
+      slots: 0,
+      nextSlots: 70,
+      open: false,
+      openLevel: 2,
+      nextSocketLevel: 3,
+    });
     expect(GUILD_BANK_OPEN_LEVEL).toBe(2);
     expect(view.capacity).toEqual({ used: 0, total: 0, pools: null });
     expect(view.emptyCells).toBe(0);
@@ -709,7 +718,14 @@ describe('the guild level line and overflow (the level sizes the bank)', () => {
   it('level 2 opens the bank at 70 slots and quotes 85 for level 3', () => {
     const view = buildGuildBankView(atLevel(2), lookup);
     if (view.kind !== 'guild') throw new Error('expected guild');
-    expect(view.level).toEqual({ level: 2, slots: 70, nextSlots: 85, open: true, openLevel: 2 });
+    expect(view.level).toEqual({
+      level: 2,
+      slots: 70,
+      nextSlots: 85,
+      open: true,
+      openLevel: 2,
+      nextSocketLevel: 3,
+    });
     expect(view.emptyCells).toBe(70);
   });
 
@@ -722,6 +738,7 @@ describe('the guild level line and overflow (the level sizes the bank)', () => {
       nextSlots: null,
       open: true,
       openLevel: 2,
+      nextSocketLevel: null,
     });
     expect(GUILD_BANK_MAX_SLOTS).toBe(300);
     // A guild past level 20 keeps the 300 slots and still quotes nothing.

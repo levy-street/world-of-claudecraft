@@ -16033,6 +16033,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Уровень гильдии {level}: ячеек: {count}. Следующий уровень: ячеек: {next}.',
   'hudChrome.bank.guildLevelMax':
     'Уровень гильдии {level}: ячеек: {count}, это самый большой банк гильдии.',
+  'hudChrome.bank.guildNextSocket':
+    'Следующее гнездо для сумки откроется на уровне гильдии {level}.',
   'hudChrome.bank.guildClosedNote':
     'Расширьте состав гильдии, чтобы повысить её уровень. Пока банк не откроется, ничего нельзя положить.',
   'hudChrome.bank.guildOverflowNote':

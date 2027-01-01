@@ -5861,6 +5861,7 @@ export const ko_KR: EnTranslations = {
       "guildLevelClosed": "길드 레벨 {level}. 길드 은행은 길드 레벨 {open}에 열립니다.",
       "guildLevelNext": "길드 레벨 {level}: {count}칸. 다음 레벨: {next}칸.",
       "guildLevelMax": "길드 레벨 {level}: {count}칸, 가장 큰 길드 은행입니다.",
+      "guildNextSocket": "다음 가방 칸은 길드 레벨 {level}에 열립니다.",
       "guildClosedNote": "길드 명부를 확장하면 길드 레벨이 오릅니다. 은행이 열리기 전에는 아무것도 맡길 수 없습니다.",
       "guildOverflowNote": "은행에 레벨 한도보다 많은 물품이 있습니다. 물품은 꺼낼 수 있지만 한도 아래로 내려갈 때까지 아무것도 맡길 수 없습니다.",
       "guildDormantNote": "잠긴 아이템은 꺼낼 수 없으며 길드 해산을 막습니다.",

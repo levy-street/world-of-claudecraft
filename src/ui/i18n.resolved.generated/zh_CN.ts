@@ -5861,6 +5861,7 @@ export const zh_CN: EnTranslations = {
       "guildLevelClosed": "公会等级 {level}。公会银行将在公会等级 {open} 开启。",
       "guildLevelNext": "公会等级 {level}：{count} 个栏位。下一级：{next} 个栏位。",
       "guildLevelMax": "公会等级 {level}：{count} 个栏位，最大的公会银行。",
+      "guildNextSocket": "下一个背包栏位将在公会等级 {level} 开启。",
       "guildClosedNote": "扩充公会名册即可提升公会等级。银行开启前无法存入任何物品。",
       "guildOverflowNote": "银行中的物品超出了当前等级的上限。物品仍可取出，但在回到上限以内之前无法存入任何物品。",
       "guildDormantNote": "锁定的物品无法取出，并会阻止解散公会。",

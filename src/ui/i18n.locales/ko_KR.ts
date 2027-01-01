@@ -14024,6 +14024,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildLevelClosed': '길드 레벨 {level}. 길드 은행은 길드 레벨 {open}에 열립니다.',
   'hudChrome.bank.guildLevelNext': '길드 레벨 {level}: {count}칸. 다음 레벨: {next}칸.',
   'hudChrome.bank.guildLevelMax': '길드 레벨 {level}: {count}칸, 가장 큰 길드 은행입니다.',
+  'hudChrome.bank.guildNextSocket': '다음 가방 칸은 길드 레벨 {level}에 열립니다.',
   'hudChrome.bank.guildClosedNote':
     '길드 명부를 확장하면 길드 레벨이 오릅니다. 은행이 열리기 전에는 아무것도 맡길 수 없습니다.',
   'hudChrome.bank.guildOverflowNote':

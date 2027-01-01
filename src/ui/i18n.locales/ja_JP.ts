@@ -14076,6 +14076,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildLevelNext':
     'ギルドレベル{level}：{count}スロット。次のレベル：{next}スロット。',
   'hudChrome.bank.guildLevelMax': 'ギルドレベル{level}：{count}スロット、最大のギルド銀行です。',
+  'hudChrome.bank.guildNextSocket': '次のバッグスロットはギルドレベル{level}で開きます。',
   'hudChrome.bank.guildClosedNote':
     'ギルド名簿を拡張するとギルドレベルが上がります。銀行が開くまで何も預けられません。',
   'hudChrome.bank.guildOverflowNote':
