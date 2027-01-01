@@ -29,7 +29,8 @@ import {
 } from '../server/db';
 import { REALM } from '../server/realm';
 import type { StorageAppliedEffect } from '../server/storage_purchase_db';
-import type { CharacterState, MailSave, MarketSave } from '../src/sim/sim';
+import type { MarketPartitionSave } from '../src/sim/market_partitions';
+import type { CharacterState, MailSave } from '../src/sim/sim';
 
 // The load-bearing values are pinned as bare literals below, never as the same
 // constant re-derived from itself. The TTL is 90 seconds (three missed 30s
@@ -234,7 +235,10 @@ const STATE = {
   questsDone: [],
   inventory: [],
 } as unknown as CharacterState;
-const MARKET = { listings: [], collections: {} } as unknown as MarketSave;
+const MARKET: MarketPartitionSave = {
+  header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+  partitions: [],
+};
 // A non-empty single-recipient partition: these tests assert BOTH escrow
 // world_state writes land (market + mail), so an empty partitions array
 // (which now issues no mail SQL at all, see save_character_and_market.test.ts)

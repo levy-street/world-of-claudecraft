@@ -220,7 +220,6 @@ import {
   saveCharacterAndGuildBankState,
   saveCharacterAndMarketState,
   saveCharacterState,
-  saveMarketState,
   saveRiftState,
   touchCharacterLogin,
   walletForAccount,
@@ -360,6 +359,11 @@ import { isPickAction } from './lockpick_action';
 import { mergeCustodyParcelOverlay } from './mail_custody_overlay';
 import { rearmMailPartitionsOnFailure, writeDirtyMailPartitions } from './mail_partition_rearm';
 import { dispatchMarketCommand, marketWirePromptCommand } from './market_commands';
+import {
+  marketDrain,
+  rearmUnlessLanded,
+  writeDirtyMarketPartitions,
+} from './market_partition_save';
 import { dispatchInventoryGroupingCommand } from './material_stack_wire';
 import { EMPTY_ACCOUNT_COSMETICS, reconcileWornMechChromaForJoin } from './mech_chroma_reconcile';
 import { createMembershipGameServices } from './membership_game_services';
@@ -1585,12 +1589,11 @@ export class GameServer {
     sendChatNotice: (session, text) => this.sendChatNotice(session, text),
   };
   private readonly presenceHost = presence.presenceHostFrom(this.flairHost, () => this.social);
-  // Serializes every write of the single global Market blob (the 30s periodic
-  // saveMarket/saveMail/saveRifts and the leave-path combined save). All
-  // serialize whole-blob shared state; without a queue their transactions
-  // could commit out of capture order and persist an older snapshot over a
-  // newer one. Snapshots are captured inside the queued thunk, so commit
-  // order equals capture order equals freshness order.
+  // Serializes every write of the shared Market and mail rows (the 30s periodic
+  // saveMarket/saveMail/saveRifts and the leave-path combined save). Without a
+  // queue their transactions could commit out of capture order and persist an
+  // older snapshot over a newer one. Snapshots are captured inside the queued
+  // thunk, so commit order equals capture order equals freshness order.
   // A dirty-book character autosave (opts.withMarket false) does NOT ride
   // this writer: Direction B (docs/guild-bank/escrow-fix-plan.md section 3.6)
   // made book writes a read-modify-write under a per-guild row lock,
@@ -4100,21 +4103,23 @@ export class GameServer {
             const guildDeltas = collectDeltas();
             // Drained here, at persist-BUILD time, not inside the closure:
             // this is the same entry-snapshot moment as `snap`, and the outer
-            // mailPartitionsForRearm exists so the catch arm can re-arm them.
-            // A cancelled enqueue rejects into that same arm, so an abort
-            // while waiting on a background-db permit puts them back too.
+            // mailPartitionsForRearm exists so a failed write can re-arm them.
+            // rearmUnlessLanded below does that inside the queued write, also
+            // for an abort while waiting on a background-db permit.
             // A vault-held save captures its mail (and custody refs) here too.
             if (withMail) {
               vaultMail = this.vault.captureMailSave(session, withMarket);
               mailPartitionsForRearm = vaultMail.partitions;
             }
+            const marketHalf = marketDrain(this.sim.market);
+            const market = withMarket ? marketHalf.take() : null;
             const persist = () =>
               withMail
                 ? saveCharacterAndMarketState(
                     session.characterId,
                     snap.level,
                     snap,
-                    withMarket ? this.sim.serializeMarket() : null,
+                    market,
                     mailPartitionsForRearm,
                     session.leaseNonce,
                     guildDeltas,
@@ -4135,13 +4140,17 @@ export class GameServer {
                     bankLedgerSaveEffects(carriedLedgerSnapshot),
                     opts.signal,
                   );
-            return opts.backgroundDbPermit
-              ? this.withBackgroundDbPermit(persist, opts.signal)
-              : persist();
+            const permit = opts.backgroundDbPermit;
+            const write = () =>
+              permit ? this.withBackgroundDbPermit(persist, opts.signal) : persist();
+            return rearmUnlessLanded(write, () => {
+              marketHalf.rearm();
+              rearmMailPartitionsOnFailure(this.sim, mailPartitionsForRearm);
+            });
           };
           // The leave flush (opts.withMarket) still needs the shared writer's
-          // commit-order guarantee: it writes the whole-blob market and mail
-          // state, which can commit out of capture order without it. A
+          // commit-order guarantee: it writes shared market and mail
+          // rows, which can commit out of capture order without it. A
           // guild-book-only save no longer needs the shared writer: Direction B
           // made book writes a read-modify-write under a per-guild row lock
           // (docs/guild-bank/escrow-fix-plan.md section 3.6), commutative and
@@ -4149,13 +4158,13 @@ export class GameServer {
           // else the shared 'market' writer is doing (a market/mail autosave,
           // or every other guild's dirty-book autosave).
           try {
-            // A vault-held mail save writes whole-blob mail state too, so it
+            // A vault-held mail save writes shared mail rows too, so it
             // keeps the shared writer's commit order like the leave flush.
             saved = withMail
               ? await this.enqueueMarketWriteForSave(opts.signal, writeThunk)
               : await writeThunk();
           } catch (err) {
-            rearmMailPartitionsOnFailure(this.sim, mailPartitionsForRearm); // mail half of the rollback
+            rearmMailPartitionsOnFailure(this.sim, mailPartitionsForRearm); // covers a throw between the drain and the write
             this.acknowledgeDurableLedgerPrefixAfterError(session, carriedLedgerSnapshot, err);
             // The whole escrow rolled back: the character half AND every book
             // half. The live sim is now ahead of durable truth for those books
@@ -4224,7 +4233,6 @@ export class GameServer {
         // A false result is a lease fence miss: nothing persisted, so publish
         // no deeds, clear no staged work, and stamp no lastSave.
         if (saved === false) {
-          rearmMailPartitionsOnFailure(this.sim, mailPartitionsForRearm); // false, not a throw: catch's rearm never ran
           // Same dupe-sensitive shape as the throw above, reached the other
           // way: the write matched no row, so nothing persisted. Counted only
           // when this save actually carried books (an ordinary fenced-out
@@ -4482,7 +4490,7 @@ export class GameServer {
     }
   }
 
-  // The World Market is shared global state, persisted as a single JSONB blob.
+  // The World Market is shared global state, persisted one row per seller.
   async loadMarket(): Promise<void> {
     try {
       this.sim.loadMarket(await loadMarketState());
@@ -4492,14 +4500,8 @@ export class GameServer {
   }
 
   async saveMarket(sample?: TickProfilerSample): Promise<void> {
-    try {
-      await this.enqueueBackgroundMarketWrite(
-        () => saveMarketState(this.sim.serializeMarket()),
-        sample,
-      );
-    } catch (err) {
-      console.error('failed to save world market:', err);
-    }
+    const enqueue = this.enqueueBackgroundMarketWrite.bind(this);
+    await writeDirtyMarketPartitions<TickProfilerSample>(this.sim.market, enqueue, sample);
   }
 
   async loadMail(): Promise<void> {

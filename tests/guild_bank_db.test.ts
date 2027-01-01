@@ -32,7 +32,8 @@ import type { GuildBankSave } from '../server/guild_bank_state';
 import { REALM } from '../server/realm';
 import { SOCIAL_SCHEMA } from '../server/social_db';
 import type { StorageAppliedEffect } from '../server/storage_purchase_db';
-import type { CharacterState, MailSave, MarketSave } from '../src/sim/sim';
+import type { MarketPartitionSave } from '../src/sim/market_partitions';
+import type { CharacterState, MailSave } from '../src/sim/sim';
 
 beforeEach(() => {
   dbMock.query.mockReset();
@@ -136,7 +137,10 @@ const STATE = {
   questsDone: [],
   inventory: [],
 } as unknown as CharacterState;
-const MARKET = { listings: [] } as unknown as MarketSave;
+const MARKET: MarketPartitionSave = {
+  header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+  partitions: [],
+};
 // These tests exercise the guild-bank-carrying transaction shape, not mail
 // content, so an empty partitions array (no dirty mailbox this session) is
 // the right fixture: it issues no mail SQL, matching every assertion below.
@@ -230,7 +234,7 @@ function saveCharacterAndMarketState(
   characterId: number,
   level: number,
   state: CharacterState,
-  market: MarketSave,
+  market: MarketPartitionSave,
   mailPartitions: readonly { recipientKey: string; letters: MailSave['mail'] }[],
   leaseNonce?: string,
   saves?: readonly GuildBankSave[],

@@ -132,9 +132,13 @@ logic module pairs with a `<domain>_db.ts` that owns its SQL).
   FIFO first, THEN the market serial writer; never enqueue from inside a market thunk, an
   open transaction, or another job for the same character.
 - Save cadence: autosave every **30 s** (`AUTOSAVE_SECONDS`), on `leave`, and on
-  `SIGINT`/`SIGTERM` shutdown (`saveAll`). World Market is a per-realm JSONB row (`world_state`
-  key `market:<realm>`), realm-scoped like everything else; the one-shot legacy `'market'` row
-  backfill lives in `server/market_backfill.ts`, its rollback story in
+  `SIGINT`/`SIGTERM` shutdown (`saveAll`). World Market is realm-scoped JSONB in `world_state`, one
+  row per seller (`market:<realm>:s:<seller>`) plus a header row holding the id counters and the
+  market clock, so a save writes only the sellers that changed
+  (`src/sim/market_partitions.ts`, `server/market_partition_db.ts`). Every market mutation names
+  the sellers it touched through `bumpBook`/`bumpCollections`; a drain whose write does not land
+  must be re-armed (`server/market_partition_save.ts`). The whole-book `market:<realm>` and
+  pre-scoping `'market'` rows are frozen rollback artifacts; the rollback story is
   `docs/api-pipeline/phase-20-rollback-runbook.md`.
 - **Character names are globally `UNIQUE`** (catch `23505`, return 409 "name taken").
 - Leaderboards (`topLifetimeXp`, `topArenaRatings`) sort on JSONB expressions and
@@ -260,9 +264,9 @@ that shape.
   ONLY those two writers: per-character blobs and DB round trips are not in it, and a
   job that reports into no phase shows up as `lateness` with nothing to attribute it
   to. Rules: a new realm collection never persists as one whole-book `world_state` blob
-  rewritten on the autosave cadence (the market and rift blobs are the legacy shape,
-  not the template; the mail book was the third until PR #3613 partitioned it per
-  dirty recipient, which is what the fix looks like): write per-row, overlay, or
+  rewritten on the autosave cadence (the rift blob is the last of the legacy shape,
+  not the template; the mail book, per dirty recipient since PR #3613, and the market,
+  per dirty seller, are what the fix looks like): write per-row, overlay, or
   dirty-bucket, so a quiet interval writes nothing; a recurring job's cost, or an
   event-driven durability write's, must not scale with total book size, only with what
   changed or with the bounded result it produces (aggregate inside Postgres when the

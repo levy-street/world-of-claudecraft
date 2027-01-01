@@ -49,60 +49,86 @@ describe('market state realm scoping', () => {
 });
 
 describe('loadMarketState (pure read, backfill owns migration)', () => {
-  it('returns the realm-scoped row when it exists, with a single read', async () => {
-    const own = { listings: [{ id: 7 }], collections: [], nextListingId: 8 };
-    dbMock.query.mockResolvedValueOnce({ rows: [{ data: own }] });
-
-    const loaded = await loadMarketState();
-
-    expect(loaded).toEqual(own);
-    // Exactly one read, keyed to this realm: no marker probe, no legacy read,
-    // no write-back, no transaction.
-    expect(dbMock.query).toHaveBeenCalledTimes(1);
-    expect(dbMock.query.mock.calls[0][1][0]).toBe(`market:${REALM}`);
-    expect(dbMock.connect).not.toHaveBeenCalled();
-  });
-
-  it('returns null when the backfill marker exists and no realm row does (legacy ignored)', async () => {
-    dbMock.query
-      .mockResolvedValueOnce({ rows: [] }) // SELECT market:<realm> -> absent
-      .mockResolvedValueOnce({ rows: [{ data: { backfilledBy: REALM } }] }); // SELECT marker -> present
-
-    const loaded = await loadMarketState();
-
-    // A backfilled database never serves the stale legacy blob: an empty market
-    // for this realm is the correct answer.
-    expect(loaded).toBeNull();
-    // Two reads only: the realm key, then the marker. The bare legacy 'market'
-    // row is never read once the marker is present.
-    expect(dbMock.query).toHaveBeenCalledTimes(2);
-    expect(dbMock.query.mock.calls[0][1][0]).toBe(`market:${REALM}`);
-    expect(dbMock.query.mock.calls[1][1][0]).toBe('market_backfill_done');
-    const keysRead = dbMock.query.mock.calls.map((c) => c[1][0]);
-    expect(keysRead).not.toContain('market');
-    expect(dbMock.connect).not.toHaveBeenCalled();
-  });
-
-  it('falls back to the retained legacy row on a pre-backfill database (no marker), reading only', async () => {
-    const legacy = { listings: [{ id: 3 }], collections: [], nextListingId: 4 };
-    dbMock.query
-      .mockResolvedValueOnce({ rows: [] }) // SELECT market:<realm> -> absent
-      .mockResolvedValueOnce({ rows: [] }) // SELECT marker -> absent
-      .mockResolvedValueOnce({ rows: [{ data: legacy }] }); // SELECT market (legacy) -> present
-
-    const loaded = await loadMarketState();
-
-    expect(loaded).toEqual(legacy);
-    // Three plain reads: realm, marker, then the bare legacy 'market' key.
-    expect(dbMock.query).toHaveBeenCalledTimes(3);
-    expect(dbMock.query.mock.calls[2][1][0]).toBe('market');
-    // The legacy row is READ-ONLY on this path: no adoption INSERT, no DELETE,
-    // and no transaction (the backfill owns adoption, not loadMarketState).
+  const SPLIT_MARKER = `market_partition_done:${REALM}`;
+  // Scripted by key: everything not named here is absent.
+  const stored = (rows: Record<string, unknown>) => {
+    dbMock.query.mockImplementation(async (_sql: string, params: unknown[]) => {
+      if (params.length === 2) {
+        const [lo, hi] = params as [string, string];
+        return {
+          rows: Object.keys(rows)
+            .filter((key) => key >= lo && key < hi)
+            .sort()
+            .map((key) => ({ key, data: rows[key] })),
+        };
+      }
+      const data = rows[params[0] as string];
+      return { rows: data === undefined ? [] : [{ data }] };
+    });
+  };
+  const keysRead = () => dbMock.query.mock.calls.flatMap((c) => c[1] as string[]);
+  const expectReadOnly = () => {
     const sqls = dbMock.query.mock.calls.map((c) => String(c[0]));
-    expect(sqls.every((s) => s.trimStart().startsWith('SELECT'))).toBe(true);
-    expect(sqls.some((s) => /INSERT/i.test(s))).toBe(false);
-    expect(sqls.some((s) => /DELETE/i.test(s))).toBe(false);
+    expect(sqls.every((sql) => sql.trimStart().startsWith('SELECT'))).toBe(true);
     expect(dbMock.connect).not.toHaveBeenCalled();
+  };
+
+  it('puts the realm seller rows back together with a single read, ignoring the old whole row', async () => {
+    stored({
+      [`market:${REALM}`]: { listings: [{ id: 1 }], collections: [], nextListingId: 2 },
+      [`market:${REALM}:header`]: { clock: 50, nextListingId: 9, nextOrderId: 4 },
+      [`market:${REALM}:s:12`]: { clock: 50, listings: [{ id: 8, secondsLeft: 20 }] },
+      [`market:${REALM}:s:7`]: { clock: 30, listings: [{ id: 3, secondsLeft: 90 }] },
+      'market:Otherrealm:s:7': { clock: 50, listings: [{ id: 99, secondsLeft: 1 }] },
+    });
+
+    expect(await loadMarketState()).toEqual({
+      // Id order, and the quiet row aged by the 20 seconds since it was written.
+      listings: [
+        { id: 3, secondsLeft: 70 },
+        { id: 8, secondsLeft: 20 },
+      ],
+      collections: [],
+      orders: [],
+      nextListingId: 9,
+      nextOrderId: 4,
+      clock: 50,
+    });
+    expect(dbMock.query).toHaveBeenCalledTimes(1);
+    expect(dbMock.query.mock.calls[0][0]).toContain('COLLATE "C"');
+    expectReadOnly();
+  });
+
+  it('returns null for a split realm with no rows, never the frozen whole-book row', async () => {
+    stored({
+      [SPLIT_MARKER]: {},
+      [`market:${REALM}`]: { listings: [{ id: 1 }], collections: [], nextListingId: 2 },
+    });
+    expect(await loadMarketState()).toBeNull();
+    expect(keysRead()).not.toContain(`market:${REALM}`);
+    expectReadOnly();
+  });
+
+  it('falls back to the whole-book realm row on a database from before the split', async () => {
+    const own = { listings: [{ id: 7 }], collections: [], nextListingId: 8 };
+    stored({ [`market:${REALM}`]: own, market: { listings: [{ id: 3 }] } });
+    expect(await loadMarketState()).toEqual(own);
+    expect(keysRead()).not.toContain('market');
+    expectReadOnly();
+  });
+
+  it('ignores the pre-scoping row once the realm backfill marker exists', async () => {
+    stored({ market_backfill_done: { backfilledBy: REALM }, market: { listings: [{ id: 3 }] } });
+    expect(await loadMarketState()).toBeNull();
+    expect(keysRead()).not.toContain('market');
+    expectReadOnly();
+  });
+
+  it('falls back to the pre-scoping row when no marker exists at all, reading only', async () => {
+    const legacy = { listings: [{ id: 3 }], collections: [], nextListingId: 4 };
+    stored({ market: legacy });
+    expect(await loadMarketState()).toEqual(legacy);
+    expectReadOnly();
   });
 });
 
@@ -111,17 +137,34 @@ describe('market write gate', () => {
     openMarketWriteGate();
     dbMock.query.mockResolvedValueOnce({ rowCount: 1, rows: [] });
 
-    const save = { listings: [], collections: [], nextListingId: 1 } as never;
-    await saveMarketState(save);
+    await saveMarketState({
+      header: { clock: 4, nextListingId: 1001, nextOrderId: 1 },
+      partitions: [
+        { sellerKey: 'Old: Name', row: null },
+        { sellerKey: '12', row: { clock: 4, collections: [{ key: '12', copper: 3, items: [] }] } },
+      ],
+    });
 
+    // ONE statement: the autosave opens no transaction, so the emptied seller's
+    // removal and the other seller's write must not be able to come apart.
+    expect(dbMock.query).toHaveBeenCalledTimes(1);
     const [sql, params] = dbMock.query.mock.calls[0];
     expect(sql).toContain('INTO world_state');
-    expect(params[0]).toBe(`market:${REALM}`);
+    expect(sql).toContain('DELETE FROM world_state WHERE key = ANY($3::text[])');
+    expect(params[0]).toEqual([`market:${REALM}:header`, `market:${REALM}:s:12`]);
+    expect(params[1].map((d: string) => JSON.parse(d))).toEqual([
+      { clock: 4, nextListingId: 1001, nextOrderId: 1 },
+      { clock: 4, collections: [{ key: '12', copper: 3, items: [] }] },
+    ]);
+    expect(params[2]).toEqual([`market:${REALM}:s:Old%3A%20Name`]);
   });
 
   it('blocks a market write when the gate is closed, issuing no SQL', async () => {
     closeMarketWriteGateForTests();
-    const save = { listings: [], collections: [], nextListingId: 1 } as never;
+    const save = {
+      header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+      partitions: [],
+    };
 
     await expect(saveMarketState(save)).rejects.toThrow(/market write blocked/);
     // A direct saveWorldState to a realm-market key is gated identically.

@@ -33,6 +33,11 @@ import { collapseToLowestPerItem } from './market_collapse';
 import { planListingIds, playerListingIdFloor } from './market_listing_ids';
 import { MARKET_MAX_ORDERS, MarketOrderBook, type MarketOrderSaveRow } from './market_orders';
 import {
+  type MarketPartitionSave,
+  type MarketSellerParts,
+  marketPartitionRow,
+} from './market_partitions';
+import {
   MARKET_PAGE_SIZE,
   type MarketQuery,
   type MarketSort,
@@ -233,6 +238,9 @@ export interface MarketSave {
    *  pre-order save, which loads to an empty board. */
   orders?: MarketOrderSaveRow[];
   nextOrderId?: number;
+  /** Additive: the market clock (market_partitions.ts) this save was assembled
+   *  at. Present only on a save put back together from per-seller rows. */
+  clock?: number;
 }
 
 export class Market {
@@ -259,6 +267,12 @@ export class Market {
   // pinned against exactly that in tests/market_browse_cache.test.ts.
   private bookRev = 0;
   private browseRev = 0;
+  // Seller keys whose saved row is out of date (market_partitions.ts). Every
+  // mutation feeds it through bumpBook/bumpCollections, which take the touched
+  // keys as a REQUIRED argument: one that forgot its key would never be saved.
+  private dirtySellerKeys = new Set<string>();
+  // Market clock minus sim time: what earlier boots already put on the clock.
+  private clockBase = 0;
   private sortedBookCache: { rev: number; source: MarketListing[]; rows: MarketListing[] } | null =
     null;
   // The price-ascending twin of sortedBookCache below (issue 3102): a viewer whose
@@ -296,7 +310,7 @@ export class Market {
       keyBelongsTo: (key, meta) => key === this.marketSellerKey(meta) || key === meta.name,
       collectionFor: (key) => this.collectionFor(key),
       metaByKey: (key) => this.metaByMarketSellerKey(key),
-      bumpBook: () => this.bumpBook(),
+      bumpBook: (touched) => this.bumpBook(touched),
       candidatesFor: (itemId) => this.sweepCandidatesFor(itemId),
       settleListing: (listing, def, meta) => {
         const idx = this.marketListings.indexOf(listing);
@@ -313,13 +327,14 @@ export class Market {
     });
   }
 
-  private bumpBook(): void {
+  private bumpBook(touchedKeys: readonly string[]): void {
     this.bookRev++;
-    this.browseRev++;
+    this.bumpCollections(touchedKeys);
   }
 
-  private bumpCollections(): void {
+  private bumpCollections(touchedKeys: readonly string[]): void {
     this.browseRev++;
+    this.markPartitionsDirty(touchedKeys);
   }
 
   // The whole book, name-then-price sorted, memoized per bookRev. The sort is
@@ -454,7 +469,7 @@ export class Market {
     // to `to` with its gold, or the History tab would lose it on a rename.
     mergeSaleLogs(to.sales, from.sales);
     this.marketCollections.delete(fromKey);
-    this.bumpCollections();
+    this.bumpCollections([fromKey, toKey]);
     return true;
   }
 
@@ -501,7 +516,7 @@ export class Market {
     // isMine sellerName projection), which just moved even when no row
     // matched, and a rename is far too rare for the over-invalidation to
     // matter.
-    this.bumpBook();
+    this.bumpBook([key, oldName, newName]);
     return changed;
   }
 
@@ -532,7 +547,7 @@ export class Market {
     if (this.marketCollections.delete(key)) changed = true;
     if (name !== '' && name !== key && this.marketCollections.delete(name)) changed = true;
     if (this.orderBook.purge(key, name)) changed = true;
-    if (changed) this.bumpBook();
+    if (changed) this.bumpBook([key, name]);
     return changed;
   }
 
@@ -557,7 +572,7 @@ export class Market {
     // never persisted, so without the floor a grown stock table reissues ids an
     // older build already handed to persisted player listings (#2463).
     this.nextListingId = playerListingIdFloor(this.marketListings.map((l) => l.id));
-    this.bumpBook();
+    this.bumpBook([]); // house stock is reseeded every boot, never saved
   }
 
   // List a stack from your bags for sale. The goods are escrowed (pulled from
@@ -717,7 +732,7 @@ export class Market {
         ...(craftedRecipeId === undefined ? {} : { craftedRecipeId }),
       });
     });
-    this.bumpBook();
+    this.bumpBook([sellerKey]);
     this.ctx.emit({
       type: 'loot',
       // biome-ignore lint/style/useTemplate: keep this scanner-friendly shape for i18n extraction.
@@ -861,7 +876,7 @@ export class Market {
         ? {}
         : { craftedRecipeId: escrowed.craftedRecipeId }),
     });
-    this.bumpBook();
+    this.bumpBook([sellerKey]);
     this.ctx.emit({
       type: 'loot',
       text: `Listed ${def.name} on the World Market for ${formatMoney(ask)}.`,
@@ -1042,7 +1057,7 @@ export class Market {
       } else {
         this.marketListings.splice(idx, 1);
       }
-      this.bumpBook();
+      this.bumpBook([listing.sellerKey]);
       let sellerMeta = sellerCache?.get(listing.sellerKey);
       if (sellerMeta === undefined) {
         sellerMeta = this.metaByMarketSellerKey(listing.sellerKey);
@@ -1249,7 +1264,7 @@ export class Market {
       return;
     }
     this.marketListings.splice(idx, 1);
-    this.bumpBook();
+    this.bumpBook([listing.sellerKey]);
     grantCopies(
       this.ctx,
       meta.entityId,
@@ -1286,7 +1301,7 @@ export class Market {
     }
     // Every path past the guard mutates the collection (gold zeroed, items
     // granted or kept), so bump once up front.
-    this.bumpCollections();
+    this.bumpCollections([this.marketSellerKey(meta)]);
     if (col.copper > 0) {
       meta.copper += col.copper;
       this.ctx.emit({
@@ -1345,12 +1360,13 @@ export class Market {
   // Once a second: return expired player listings to their seller's collection.
   private updateMarket(): void {
     if (this.ctx.tickCount % 20 !== 0) return;
-    if (this.orderBook.expire(this.ctx.time)) this.bumpBook();
+    const refundedBuyers = this.orderBook.expire(this.ctx.time);
+    if (refundedBuyers.length > 0) this.bumpBook(refundedBuyers);
     for (let i = this.marketListings.length - 1; i >= 0; i--) {
       const l = this.marketListings[i];
       if (l.house || this.ctx.time < l.expiresAt) continue;
       this.marketListings.splice(i, 1);
-      this.bumpBook();
+      this.bumpBook([l.sellerKey]);
       // Conditional spread: a plain row must not grow an `instance: undefined`/
       // `craftedRecipeId: undefined` key (rows are persisted and diffed
       // byte-for-byte). BOTH are spread independently because a row can carry
@@ -1529,47 +1545,97 @@ export class Market {
     };
   }
 
-  // Persist only player listings + collections; house stock is reseeded each
-  // boot so content edits take effect. secondsLeft survives the time reset.
+  // One player listing as it is saved. secondsLeft survives the time reset.
+  private saveListing(l: MarketListing): MarketSave['listings'][number] {
+    return {
+      id: l.id,
+      sellerKey: l.sellerKey,
+      sellerName: l.sellerName,
+      itemId: l.itemId,
+      count: l.count,
+      price: l.price,
+      ...(l.membershipDiscount === true ? { membershipDiscount: true as const } : {}),
+      secondsLeft: Number.isFinite(l.expiresAt)
+        ? Math.max(0, Math.round(l.expiresAt - this.ctx.time))
+        : MARKET_LISTING_DURATION,
+      // Deep-cloned (never spread): the save must not alias the live book's
+      // mutable rolled/charges maps. Conditional so plain rows are unchanged.
+      ...(l.instance ? { instance: cloneItemInstancePayload(l.instance) } : {}),
+      ...(l.craftedRecipeId === undefined ? {} : { craftedRecipeId: l.craftedRecipeId }),
+      ...(l.materialSources === undefined
+        ? {}
+        : { materialSources: cloneMaterialData(l.materialSources) }),
+    };
+  }
+
+  private saveCollection(key: string, c: MarketCollection): MarketSave['collections'][number] {
+    return {
+      key,
+      copper: c.copper,
+      // cloneInvSlot, not a shallow spread: an instanced return's payload
+      // must not alias between the live collection and the serialized blob.
+      items: c.items.map(cloneInvSlot),
+      // Conditional + deep-cloned, the listing arm's doctrine: a collection
+      // holding only returns writes no `sales` key at all, so blobs that
+      // predate the ledger round-trip byte-identical.
+      ...(isSaleLogEmpty(c.sales) ? {} : { sales: cloneSaleLog(c.sales) }),
+    };
+  }
+
+  // The whole book. Persist only player listings + collections; house stock is
+  // reseeded each boot so content edits take effect. Nothing in production saves
+  // through this (the server uses takeDirtyPartitions below, which writes only
+  // what changed): it is the whole-book view tests compare those rows against.
   serializeMarket(): MarketSave {
     return {
-      listings: this.marketListings
-        .filter((l) => !l.house)
-        .map((l) => ({
-          id: l.id,
-          sellerKey: l.sellerKey,
-          sellerName: l.sellerName,
-          itemId: l.itemId,
-          count: l.count,
-          price: l.price,
-          ...(l.membershipDiscount === true ? { membershipDiscount: true as const } : {}),
-          secondsLeft: Number.isFinite(l.expiresAt)
-            ? Math.max(0, Math.round(l.expiresAt - this.ctx.time))
-            : MARKET_LISTING_DURATION,
-          // Deep-cloned (never spread): the save must not alias the live book's
-          // mutable rolled/charges maps. Conditional so plain rows are unchanged.
-          ...(l.instance ? { instance: cloneItemInstancePayload(l.instance) } : {}),
-          ...(l.craftedRecipeId === undefined ? {} : { craftedRecipeId: l.craftedRecipeId }),
-          ...(l.materialSources === undefined
-            ? {}
-            : { materialSources: cloneMaterialData(l.materialSources) }),
-        })),
-      collections: [...this.marketCollections.entries()].map(([key, c]) => ({
-        key,
-        copper: c.copper,
-        // cloneInvSlot, not a shallow spread: an instanced return's payload
-        // must not alias between the live collection and the serialized blob.
-        items: c.items.map(cloneInvSlot),
-        // Conditional + deep-cloned, the listing arm's doctrine: a collection
-        // holding only returns writes no `sales` key at all, so blobs that
-        // predate the ledger round-trip byte-identical.
-        ...(isSaleLogEmpty(c.sales) ? {} : { sales: cloneSaleLog(c.sales) }),
-      })),
+      listings: this.marketListings.filter((l) => !l.house).map((l) => this.saveListing(l)),
+      collections: [...this.marketCollections].map(([key, c]) => this.saveCollection(key, c)),
       nextListingId: this.nextListingId,
       // Conditional inside serialize(): an untouched board writes no key at
       // all, so blobs from before the board round-trip byte-identical.
       ...this.orderBook.serialize(this.ctx.time),
     };
+  }
+
+  // Everything that changed since the last call, as per-seller rows, and the
+  // header. Clears the dirty set: a caller whose write then fails MUST hand the
+  // keys back through markPartitionsDirty, or those sellers are never retried.
+  // One pass over the book however many sellers are dirty.
+  takeDirtyPartitions(): MarketPartitionSave {
+    const clock = Math.round(this.clockBase + this.ctx.time);
+    const bySeller = new Map<string, MarketSellerParts>();
+    for (const key of this.dirtySellerKeys) {
+      const c = this.marketCollections.get(key);
+      bySeller.set(key, {
+        listings: [],
+        collections: c ? [this.saveCollection(key, c)] : [],
+        orders: [],
+      });
+    }
+    if (bySeller.size > 0) {
+      for (const l of this.marketListings) {
+        if (!l.house) bySeller.get(l.sellerKey)?.listings.push(this.saveListing(l));
+      }
+      for (const o of this.orderBook.orders) {
+        bySeller.get(o.buyerKey)?.orders.push(this.orderBook.saveRow(o, this.ctx.time));
+      }
+    }
+    this.dirtySellerKeys.clear(); // last, so a throw above loses nobody
+    return {
+      header: {
+        clock,
+        nextListingId: this.nextListingId,
+        nextOrderId: this.orderBook.nextId,
+      },
+      partitions: [...bySeller].map(([sellerKey, parts]) => ({
+        sellerKey,
+        row: marketPartitionRow(clock, parts),
+      })),
+    };
+  }
+
+  markPartitionsDirty(sellerKeys: readonly string[]): void {
+    for (const key of sellerKeys) this.dirtySellerKeys.add(key);
   }
 
   loadMarket(save: MarketSave | null | undefined): void {
@@ -1713,9 +1779,24 @@ export class Market {
         `market: reissued ${plan.remapped} persisted listing id(s) that collided or were malformed`,
       );
     }
-    this.reclaimSoulboundListings();
-    this.orderBook.load(save.orders, save.nextOrderId, this.ctx.time);
-    this.bumpBook();
+    // Load repairs that would come out differently on the next boot are saved
+    // from the start: a reissued id, a full duration granted for want of a
+    // readable one (it would be granted again, forever), and a reclaimed
+    // soulbound listing. Clamps that always repeat the same way need no save.
+    const touched = saved.flatMap((l, i) =>
+      plan.ids[i] === l.id && Number.isFinite(l.secondsLeft) ? [] : [String(l.sellerKey ?? '')],
+    );
+    touched.push(...this.reclaimSoulboundListings());
+    touched.push(...this.orderBook.load(save.orders, save.nextOrderId, this.ctx.time));
+    if (typeof save.clock === 'number' && Number.isFinite(save.clock)) {
+      this.clockBase = save.clock - this.ctx.time;
+    } else {
+      // A whole-book save: none of these sellers has a row of its own yet.
+      for (const l of this.marketListings) if (!l.house) touched.push(l.sellerKey);
+      for (const key of this.marketCollections.keys()) touched.push(key);
+      for (const o of this.orderBook.orders) touched.push(o.buyerKey);
+    }
+    this.bumpBook(touched);
   }
 
   // Migration for a listing whose item became SOULBOUND after it was listed (a
@@ -1727,8 +1808,9 @@ export class Market {
   // (a returned listing is removed, so the next save has none; new listings of a
   // soulbound item are already blocked at list time).
   // Bump-site note: relies on its single caller (loadMarket) bumping bookRev
-  // after it returns; a second caller must bump for itself.
-  private reclaimSoulboundListings(): void {
+  // with the returned seller keys; a second caller must bump for itself.
+  private reclaimSoulboundListings(): string[] {
+    const sellerKeys: string[] = [];
     for (let i = this.marketListings.length - 1; i >= 0; i--) {
       const l = this.marketListings[i];
       if (l.house || !ITEMS[l.itemId]?.soulbound) continue;
@@ -1742,6 +1824,8 @@ export class Market {
           ? {}
           : { materialSources: cloneMaterialData(l.materialSources) }),
       });
+      sellerKeys.push(l.sellerKey);
     }
+    return sellerKeys;
   }
 }

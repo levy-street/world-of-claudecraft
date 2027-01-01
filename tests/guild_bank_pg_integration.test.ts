@@ -377,7 +377,10 @@ describeDb('guild bank persistence (REAL Postgres)', () => {
       const charId = await makeCharacter(acct);
       const guildId = await makeGuild();
       await grantLease(charId, 'nonce-leave');
-      const market = { listings: [] } as never;
+      const market = {
+        header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+        partitions: [],
+      };
       // The save's mail argument is the recipient-partition array (no partitions
       // here), not a MailSave object: the save maps it to snapshot custody refs.
       const mail: { recipientKey: string; letters: never[] }[] = [];

@@ -25,7 +25,8 @@ import {
   snapshotPendingCustodyRefs,
 } from '../server/mail_custody_overlay';
 import { REALM } from '../server/realm';
-import type { CharacterState, MailSave, MarketSave } from '../src/sim/sim';
+import type { MarketPartitionSave } from '../src/sim/market_partitions';
+import type { CharacterState, MailSave } from '../src/sim/sim';
 
 beforeEach(() => {
   dbMock.query.mockReset();
@@ -52,7 +53,16 @@ const STATE = {
   questsDone: [],
   inventory: [],
 } as unknown as CharacterState;
-const MARKET = { listings: [], collections: {} } as unknown as MarketSave;
+const MARKET: MarketPartitionSave = {
+  header: { clock: 9, nextListingId: 1001, nextOrderId: 1 },
+  partitions: [
+    {
+      sellerKey: '42',
+      row: { clock: 9, collections: [{ key: '42', copper: 5, items: [] }] },
+    },
+    { sellerKey: 'Oldname', row: null },
+  ],
+};
 // A single dirtied recipient with one letter: enough to exercise the real
 // mail-write branch (an empty partitions array is covered by its own test
 // below, since that is now a materially different code path, not a smaller
@@ -174,12 +184,13 @@ describe('saveCharacterAndMarketState', () => {
     const charCall = client.query.mock.calls.find((c) => /UPDATE characters/i.test(String(c[0])));
     expect(charCall?.[1]).toEqual(expect.arrayContaining([99, 12]));
     const worldCalls = client.query.mock.calls.filter((c) => /world_state/i.test(String(c[0])));
-    const marketCall = worldCalls.find((c) => !/UNNEST/i.test(String(c[0])));
-    const mailCall = worldCalls.find((c) => /UNNEST/i.test(String(c[0])));
-    // The leave-flush market write must use the SAME realm-scoped key
-    // load/saveMarketState uses, never the bare shared 'market' row, or the
+    expect(worldCalls).toHaveLength(2);
+    const [marketCall, mailCall] = worldCalls;
+    // The leave-flush market write must use the SAME realm-scoped seller keys
+    // load/saveMarketState use, never the retained whole-book rows, or the
     // escrow lands in a key nothing reads back on next boot.
-    expect(marketCall?.[1][0]).toBe(`market:${REALM}`);
+    expect(marketCall?.[1][0]).toEqual([`market:${REALM}:header`, `market:${REALM}:s:42`]);
+    expect(marketCall?.[1][2]).toEqual([`market:${REALM}:s:Oldname`]);
     // The mail write is the batched multi-row UPSERT (server/db.ts
     // saveMailPartitions' own shape): one partitioned key per dirty recipient,
     // never the retained legacy mail:<realm> blob key.

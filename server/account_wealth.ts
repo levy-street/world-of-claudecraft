@@ -21,6 +21,11 @@ import type {
 } from './account_wealth_db';
 import { type CachedRead, createCachedRead } from './cached_read';
 import { MAIL_PARTITION_MARKER_PREFIX, MAIL_RECIPIENT_KEY_INFIX } from './mail_partition_backfill';
+import {
+  MARKET_HEADER_KEY_SUFFIX,
+  MARKET_PARTITION_MARKER_PREFIX,
+  MARKET_SELLER_KEY_INFIX,
+} from './market_partition_db';
 
 // Sweep cadence. The database-visible purse only advances on the 30 s
 // character autosave, so a 60 s sweep bounds admin-visible staleness at about
@@ -54,8 +59,9 @@ function positiveCopper(value: unknown): number {
 
 type EscrowStateKey =
   | { kind: 'mail'; realm: string; format: 'legacy' | 'partition' }
-  | { kind: 'market'; realm: string }
-  | { kind: 'mailPartitionMarker'; realm: string };
+  | { kind: 'market'; realm: string; format: 'legacy' | 'partition' }
+  | { kind: 'mailPartitionMarker'; realm: string }
+  | { kind: 'marketPartitionMarker'; realm: string };
 
 /** Classify world_state keys the escrow sweep reads; null for unrelated rows. */
 export function parseEscrowStateKey(key: string): EscrowStateKey | null {
@@ -63,17 +69,26 @@ export function parseEscrowStateKey(key: string): EscrowStateKey | null {
     const realm = key.slice(MAIL_PARTITION_MARKER_PREFIX.length);
     return realm === '' ? null : { kind: 'mailPartitionMarker', realm };
   }
+  if (key.startsWith(MARKET_PARTITION_MARKER_PREFIX)) {
+    const realm = key.slice(MARKET_PARTITION_MARKER_PREFIX.length);
+    return realm === '' ? null : { kind: 'marketPartitionMarker', realm };
+  }
   const sep = key.indexOf(':');
   if (sep === -1) return null;
   const kind = key.slice(0, sep);
   if (kind !== 'mail' && kind !== 'market') return null;
   const rest = key.slice(sep + 1);
   if (rest === '') return null;
-  if (kind === 'market') return { kind, realm: rest };
-  const recipientSep = rest.indexOf(MAIL_RECIPIENT_KEY_INFIX);
-  if (recipientSep === -1) return { kind: 'mail', realm: rest, format: 'legacy' };
-  const realm = rest.slice(0, recipientSep);
-  return realm === '' ? null : { kind: 'mail', realm, format: 'partition' };
+  const infix = kind === 'mail' ? MAIL_RECIPIENT_KEY_INFIX : MARKET_SELLER_KEY_INFIX;
+  const ownerSep = rest.indexOf(infix);
+  if (ownerSep === -1) {
+    // The market header row holds counters, never gold. Checked only when there
+    // is no seller in the key: an old name-keyed seller can be called "header".
+    if (kind === 'market' && rest.endsWith(MARKET_HEADER_KEY_SUFFIX)) return null;
+    return { kind, realm: rest, format: 'legacy' };
+  }
+  const realm = rest.slice(0, ownerSep);
+  return realm === '' ? null : { kind, realm, format: 'partition' };
 }
 
 /**
@@ -97,12 +112,16 @@ export function parseEscrowStateKey(key: string): EscrowStateKey | null {
  */
 export function escrowTotalsFromStateRows(rows: EscrowStateRow[]): EscrowCharacterTotal[] {
   const migratedMailRealms = new Set<string>();
+  const migratedMarketRealms = new Set<string>();
   const parsedRows = rows.map((row) => ({ row, parsed: parseEscrowStateKey(row.key) }));
   for (const { parsed } of parsedRows) {
     if (!parsed) continue;
     if (parsed.kind === 'mailPartitionMarker') migratedMailRealms.add(parsed.realm);
     if (parsed.kind === 'mail' && parsed.format === 'partition')
       migratedMailRealms.add(parsed.realm);
+    if (parsed.kind === 'marketPartitionMarker') migratedMarketRealms.add(parsed.realm);
+    if (parsed.kind === 'market' && parsed.format === 'partition')
+      migratedMarketRealms.add(parsed.realm);
   }
   const byKey = new Map<string, EscrowCharacterTotal>();
   const bucket = (rawKey: string, realm: string): EscrowCharacterTotal | null => {
@@ -128,7 +147,7 @@ export function escrowTotalsFromStateRows(rows: EscrowStateRow[]): EscrowCharact
   };
   for (const { row, parsed } of parsedRows) {
     if (!parsed) continue;
-    if (parsed.kind === 'mailPartitionMarker') continue;
+    if (parsed.kind === 'mailPartitionMarker' || parsed.kind === 'marketPartitionMarker') continue;
     const data = row.data;
     if (typeof data !== 'object' || data === null) continue;
     if (parsed.kind === 'mail') {
@@ -142,6 +161,7 @@ export function escrowTotalsFromStateRows(rows: EscrowStateRow[]): EscrowCharact
         if (entry) entry.mailCopper += copper;
       }
     } else {
+      if (parsed.format === 'legacy' && migratedMarketRealms.has(parsed.realm)) continue;
       const collections = (data as MarketSaveShape).collections;
       if (!Array.isArray(collections)) continue;
       for (const col of collections) {

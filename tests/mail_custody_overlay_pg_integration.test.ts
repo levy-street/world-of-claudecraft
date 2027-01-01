@@ -13,7 +13,8 @@ import { Pool } from 'pg';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { materialSourceConnection } from '../server/material_source_connection';
 import { handleVaultMailTake, VaultMailTakeGuard } from '../server/vault_mail_take_guard';
-import { type CharacterState, type MailSave, type MarketSave, Sim } from '../src/sim/sim';
+import type { MarketPartitionSave } from '../src/sim/market_partitions';
+import { type CharacterState, type MailSave, Sim } from '../src/sim/sim';
 
 const ADMIN_URL = process.env.TEST_DATABASE_URL;
 const VERIFY_DB = 'wocc_mail_custody_verify';
@@ -97,7 +98,10 @@ describeDb('mail custody overlay (REAL Postgres)', () => {
     letter: 'delivery' as const,
     items: [{ itemId: 'rusty_hatchet', count: 1 }],
   };
-  const MARKET = { listings: [], collections: {} } as unknown as MarketSave;
+  const MARKET: MarketPartitionSave = {
+    header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+    partitions: [],
+  };
   const STATE = {
     level: 1,
     questLog: [],

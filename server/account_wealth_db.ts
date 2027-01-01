@@ -22,6 +22,7 @@
 import { BANK_LEDGER_LARGE_MOVEMENT_PREDICATE_SQL } from './bank_ledger_indexes';
 import { DB_HEAVY_STATEMENT_TIMEOUT_MS, pool, runWithStatementTimeout } from './db';
 import { MAIL_PARTITION_MARKER_PREFIX, MAIL_RECIPIENT_KEY_INFIX } from './mail_partition_backfill';
+import { MARKET_PARTITION_MARKER_PREFIX, MARKET_SELLER_KEY_INFIX } from './market_partition_db';
 
 // account_wealth is bounded (one row per account, cascade-deleted with the
 // account), so it needs no retention registration: it can never grow past the
@@ -150,12 +151,13 @@ export interface EscrowStateRow {
 }
 
 /** Every realm's mail and market blob (the escrow inputs the sweep parses in
- *  Node), plus mail partition markers so retained legacy blobs can be ignored.
+ *  Node), plus both partition markers so retained legacy blobs can be ignored.
  *  The retained bare legacy 'market' rollback row does not match 'market:%'. */
 export async function listEscrowStateRows(): Promise<EscrowStateRow[]> {
   const res = await pool.query(
     `SELECT key, data FROM world_state
-     WHERE key LIKE 'mail:%' OR key LIKE 'market:%' OR key LIKE '${MAIL_PARTITION_MARKER_PREFIX}%'`,
+     WHERE key LIKE 'mail:%' OR key LIKE 'market:%' OR key LIKE '${MAIL_PARTITION_MARKER_PREFIX}%'
+        OR key LIKE '${MARKET_PARTITION_MARKER_PREFIX}%'`,
   );
   return res.rows.map((row) => ({ key: row.key, data: row.data }));
 }
@@ -188,7 +190,8 @@ export const ESCROW_AGGREGATE_WORK_MEM = '256MB';
  *  by tests/account_wealth_pg_integration.test.ts): realm is everything after
  *  the key's first colon, partitioned `mail:<realm>:r:*` rows count as mail
  *  for their realm, and a retained legacy `mail:<realm>` row is ignored once
- *  that realm has either a partition marker or any partition row; the bare
+ *  that realm has either a partition marker or any partition row, and the
+ *  market's `market:<realm>:s:*` seller rows follow the same rule; the bare
  *  legacy 'market' rollback row does not match 'market:%' and is excluded; a
  *  letter or collection entry counts only when its recipient key is a string
  *  and its copper is a number whose floor is at least 1; keys are trimmed and
@@ -252,6 +255,31 @@ export async function aggregateEscrowTotals(): Promise<EscrowCharacterTotal[]> {
           UNION
           SELECT realm FROM mail_books WHERE is_partition
         ),
+        market_books AS (
+          SELECT CASE WHEN partition_sep > 0
+                      THEN substr(rest, 1, partition_sep - 1)
+                      ELSE rest
+                 END AS realm,
+                 partition_sep > 0 AS is_partition,
+                 data->'collections' AS arr
+          FROM (
+            SELECT rest, strpos(rest, '${MARKET_SELLER_KEY_INFIX}') AS partition_sep, data
+            FROM (
+              SELECT substr(w.key, strpos(w.key, ':') + 1) AS rest, w.data
+              FROM world_state w WHERE w.key LIKE 'market:%' OFFSET 0
+            ) raw_market
+          ) market_rows
+          WHERE rest <> ''
+          OFFSET 0
+        ),
+        migrated_market_realms AS (
+          SELECT substr(w.key, ${MARKET_PARTITION_MARKER_PREFIX.length + 1}) AS realm
+          FROM world_state w
+          WHERE w.key LIKE '${MARKET_PARTITION_MARKER_PREFIX}%'
+            AND substr(w.key, ${MARKET_PARTITION_MARKER_PREFIX.length + 1}) <> ''
+          UNION
+          SELECT realm FROM market_books WHERE is_partition
+        ),
         books AS (
           SELECT realm, true AS is_mail,
                  CASE WHEN jsonb_typeof(arr) = 'array' THEN arr END AS arr
@@ -261,8 +289,11 @@ export async function aggregateEscrowTotals(): Promise<EscrowCharacterTotal[]> {
           UNION ALL
           SELECT realm, false,
                  CASE WHEN jsonb_typeof(arr) = 'array' THEN arr END
-         FROM (SELECT substr(w.key, strpos(w.key, ':') + 1) AS realm, w.data->'collections' AS arr
-               FROM world_state w WHERE w.key LIKE 'market:%' OFFSET 0) c
+          FROM market_books kb
+          WHERE kb.is_partition
+             OR NOT EXISTS (
+               SELECT 1 FROM migrated_market_realms mkr WHERE mkr.realm = kb.realm
+             )
        ),
        entries AS (
          SELECT b.realm, b.is_mail,

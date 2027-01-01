@@ -80,7 +80,8 @@ import {
   STORAGE_PURCHASE_SCHEMA,
   type StorageAppliedEffect,
 } from '../../server/storage_purchase_db';
-import type { CharacterState, MailSave, MarketSave } from '../../src/sim/sim';
+import type { MarketPartitionSave } from '../../src/sim/market_partitions';
+import type { CharacterState, MailSave } from '../../src/sim/sim';
 
 const OWNER = { realm: REALM, characterId: 42, accountId: 7 } as const;
 const ROW: SerializedBankLedgerOutboxRow = {
@@ -182,7 +183,10 @@ const STATE = {
   questsDone: [],
   inventory: [],
 } as unknown as CharacterState;
-const MARKET = { listings: [], collections: [], nextListingId: 1 } as MarketSave;
+const MARKET: MarketPartitionSave = {
+  header: { clock: 0, nextListingId: 1, nextOrderId: 1 },
+  partitions: [],
+};
 // One non-empty recipient partition: these tests assert BOTH escrow
 // world_state writes land (market + mail), and writeMailPartitions issues no
 // SQL at all for an empty array, which would silently drop that half.

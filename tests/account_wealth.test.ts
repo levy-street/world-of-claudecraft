@@ -43,6 +43,24 @@ describe('parseEscrowStateKey', () => {
     expect(parseEscrowStateKey('market:eastbrook')).toEqual({
       kind: 'market',
       realm: 'eastbrook',
+      format: 'legacy',
+    });
+    expect(parseEscrowStateKey('market:eastbrook:s:12')).toEqual({
+      kind: 'market',
+      realm: 'eastbrook',
+      format: 'partition',
+    });
+    expect(parseEscrowStateKey('market_partition_done:eastbrook')).toEqual({
+      kind: 'marketPartitionMarker',
+      realm: 'eastbrook',
+    });
+    // The header row carries the market's counters, never gold.
+    expect(parseEscrowStateKey('market:eastbrook:header')).toBeNull();
+    // An old name-keyed seller who happens to be called that still counts.
+    expect(parseEscrowStateKey('market:eastbrook:s:header')).toEqual({
+      kind: 'market',
+      realm: 'eastbrook',
+      format: 'partition',
     });
     // The retained pre-scoping rollback artifact and unrelated keys never parse.
     expect(parseEscrowStateKey('market')).toBeNull();
@@ -169,6 +187,31 @@ describe('escrowTotalsFromStateRows', () => {
       },
     ]);
     expect(totals).toEqual([]);
+  });
+
+  it('counts market seller rows once, ignoring the retained whole-book row beside them', () => {
+    const collections = [{ key: '12', copper: 500 }];
+    const westvale = { key: 'market:westvale', data: { collections: [{ key: '12', copper: 7 }] } };
+    const only = (marketCopper: number) => [
+      { characterId: 12, characterName: null, realm: null, mailCopper: 0, marketCopper },
+    ];
+    // By a seller row, with a realm that has not been split yet still counted.
+    expect(
+      escrowTotalsFromStateRows([
+        { key: 'market:eastbrook', data: { collections } },
+        { key: 'market:eastbrook:s:12', data: { clock: 3, collections } },
+        { key: 'market:eastbrook:header', data: { clock: 3, nextListingId: 1, nextOrderId: 1 } },
+        westvale,
+      ]),
+    ).toEqual(only(507));
+    // By the marker alone: every seller has since collected.
+    expect(
+      escrowTotalsFromStateRows([
+        { key: 'market:eastbrook', data: { collections } },
+        { key: 'market_partition_done:eastbrook', data: {} },
+        westvale,
+      ]),
+    ).toEqual(only(7));
   });
 });
 

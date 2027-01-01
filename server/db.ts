@@ -5,6 +5,7 @@ import {
   normalizeAccountFlair,
 } from '../src/sim/account_flair';
 import { LEADERBOARD_MAX } from '../src/sim/leaderboard_page';
+import type { MarketPartitionSave } from '../src/sim/market_partitions';
 import { sanitizeRemovedZone1Content } from '../src/sim/removed_zone1_content';
 import type { CharacterState, MailSave, MarketSave } from '../src/sim/sim';
 import type { ArenaFormat, PlayerClass } from '../src/sim/types';
@@ -116,6 +117,12 @@ import {
   marketStateKey,
   runMarketBackfill,
 } from './market_backfill';
+import {
+  loadMarketPartitions,
+  marketPartitionMarkerKey,
+  runMarketPartitionBackfill,
+  writeMarketPartitions,
+} from './market_partition_db';
 import { MARKET_SOLD_VOLUME_SCHEMA } from './market_sold_volume_db';
 import { materialSourceConnection } from './material_source_connection';
 import {
@@ -1423,6 +1430,10 @@ export async function ensureSchema(): Promise<void> {
         `[market-backfill] applied for realm ${REALM} (legacyRowFound=${backfill.legacyRowFound})`,
       );
     }
+    // Then split this realm's whole `market:<realm>` row per seller, so a save
+    // writes only the sellers that changed (server/market_partition_db.ts).
+    // After the backfill above, which can still write whole realm rows.
+    await runMarketPartitionBackfill({ client, realm: REALM });
     // Partitioned Ravenpost mail backfill (#3561): splits this realm's
     // `mail:<realm>` blob per recipient so autosave can persist only what
     // changed. Runs in the same advisory-lock transaction as the market
@@ -3277,6 +3288,8 @@ export function saveOfflineCharacterState(
 // leave path uses this so a logout flush of bags can never tear away from
 // either escrow.
 //
+// market carries only the sellers changed since the last market save
+// (Market.takeDirtyPartitions), and null leaves the market alone.
 // mailPartitions carries only the recipient mailboxes dirtied since the last
 // mail save (Sim.takeDirtyMailPartitions, #3561), not the whole realm book:
 // the atomicity this function exists for only ever needed to protect the
@@ -3287,7 +3300,7 @@ export async function saveCharacterAndMarketState(
   characterId: number,
   level: number,
   state: CharacterState,
-  market: MarketSave | null,
+  market: MarketPartitionSave | null,
   mailPartitions: readonly { recipientKey: string; letters: MailSave['mail'] }[],
   leaseNonce?: string,
   // Optional guild-book escrow halves dirtied by this session.
@@ -3340,10 +3353,10 @@ export async function saveCharacterAndMarketState(
     // deadline-free inside a fenced save.
     const inTx = (text: string, values: unknown[]) => transaction.query(text, values);
     ledgerWrite = await writeBankLedgerSaveEffectsOnClient(transaction, ledger);
-    // Same realm-scoped key loadMarketState/saveMarketState use: the leave
-    // flush must land where the market is read back, or the escrowed listing
-    // is written to a key nothing loads and the item is stranded on next boot.
-    if (market) await upsertWorldStateRowIn(inTx, marketStateKey(REALM), market);
+    // The same writer saveMarketState uses: the leave flush must land where the
+    // market is read back, or the escrowed listing is written to a key nothing
+    // loads and the item is stranded on next boot.
+    if (market) await writeMarketPartitions(inTx, REALM, market);
     const wroteMailPartitions = mailPartitions.length > 0;
     if (wroteMailPartitions) {
       // Same writeMailPartitions shape as saveMailPartitions (the periodic
@@ -3975,8 +3988,8 @@ export {
 // ---------------------------------------------------------------------------
 // World state: a tiny key→JSONB store for shared, global game state that isn't
 // tied to one character. The World Market (the Merchant's auction house) lives
-// here under the per-realm `market:<realm>` key, listings plus per-seller
-// collections. See loadMarketState/saveMarketState below.
+// here as one row per seller under `market:<realm>:s:<seller>`. See
+// loadMarketState/saveMarketState below.
 // ---------------------------------------------------------------------------
 
 export async function loadWorldState<T>(key: string): Promise<T | null> {
@@ -3985,8 +3998,8 @@ export async function loadWorldState<T>(key: string): Promise<T | null> {
 }
 
 /** The one world_state upsert shape, shared by the single-statement
- *  saveWorldState and the in-transaction blob writers
- *  (saveCharacterAndMarketState, saveMailState): one copy so the
+ *  saveWorldState and the in-transaction blob writer
+ *  (saveMailState): one copy so the
  *  ON CONFLICT contract cannot drift between them. */
 async function upsertWorldStateRowIn(
   query: (text: string, values: unknown[]) => Promise<unknown>,
@@ -4045,7 +4058,10 @@ function assertMarketWriteGateOpen(): void {
 }
 
 // The World Market is realm-scoped like characters, friends, guilds and
-// presence: each realm process keeps its own listings under `market:<realm>`.
+// presence: each realm process keeps its own rows under `market:<realm>:`, one
+// per seller plus a header (server/market_partition_db.ts), so a save writes only
+// the sellers that changed. The whole-book `market:<realm>` row that preceded
+// them is retained, frozen, as the rollback artifact.
 // Before this scoping the market lived in a single bare 'market' row shared by
 // every realm pointed at the same DATABASE_URL, so two realms silently
 // overwrote each other's listings and proceeds (and stomped nextListingId).
@@ -4056,9 +4072,13 @@ function assertMarketWriteGateOpen(): void {
 // artifact, and recording completion in the MARKET_BACKFILL_MARKER_KEY marker
 // row. Every market write is gated on that marker (openMarketWriteGate) so a
 // racing autosave can never overtake the backfill. loadMarketState is a pure
-// READ: it serves the realm row, and only a pre-backfill database (no marker)
-// still falls back to the retained legacy row, never writing or deleting it.
+// READ: it serves the seller rows, and only a pre-backfill database (no marker)
+// still falls back to a retained older row, never writing or deleting it.
 export async function loadMarketState(): Promise<MarketSave | null> {
+  const partitioned = await loadMarketPartitions(pool, REALM);
+  if (partitioned !== null) return partitioned;
+  // No rows, but the split ran: this realm's market is genuinely empty.
+  if ((await loadWorldState<unknown>(marketPartitionMarkerKey(REALM))) !== null) return null;
   const own = await loadWorldState<MarketSave>(marketStateKey(REALM));
   if (own !== null) return own;
   // No realm row. If the ensureSchema backfill has recorded its marker, a
@@ -4074,9 +4094,9 @@ export async function loadMarketState(): Promise<MarketSave | null> {
   return loadWorldState<MarketSave>(LEGACY_MARKET_KEY);
 }
 
-export async function saveMarketState(save: MarketSave): Promise<void> {
+export async function saveMarketState(save: MarketPartitionSave): Promise<void> {
   assertMarketWriteGateOpen();
-  await saveWorldState(marketStateKey(REALM), save);
+  await writeMarketPartitions((text, values) => pool.query(text, values), REALM, save);
 }
 
 // The Ravenpost mail book: realm-scoped like the market. Used to live as one

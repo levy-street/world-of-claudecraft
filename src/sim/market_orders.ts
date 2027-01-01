@@ -189,8 +189,9 @@ export interface MarketOrderHost {
   keyBelongsTo(key: string, meta: PlayerMeta): boolean;
   collectionFor(key: string): MarketCollection;
   metaByKey(key: string): PlayerMeta | null;
-  /** Advance bookRev + browseRev (an order change is a browse-visible change). */
-  bumpBook(): void;
+  /** Advance bookRev + browseRev (an order change is a browse-visible change)
+   *  and mark every named key's saved row out of date. */
+  bumpBook(touchedKeys: readonly string[]): void;
   /** The item's per-unit-sorted, plain, non-house sweep candidates (memoized). */
   candidatesFor(itemId: string): readonly MarketListing[];
   /** Settle one listing into `meta`'s bags: coin out, goods in, seller paid.
@@ -353,7 +354,7 @@ export class MarketOrderBook {
     }
     // Settlements bumped the book already; the new row (or the absence of one)
     // still owes one bump so every viewer's board repaints.
-    this.host.bumpBook();
+    this.host.bumpBook([key]);
     return settled;
   }
 
@@ -418,7 +419,8 @@ export class MarketOrderBook {
     }
     const gross = units * order.unitPrice;
     const proceeds = Math.max(0, Math.floor(gross * (1 - this.host.cutPct(meta))));
-    const col = this.host.collectionFor(this.host.playerKey(meta));
+    const delivererKey = this.host.playerKey(meta);
+    const col = this.host.collectionFor(delivererKey);
     col.copper += proceeds;
     recordSale(col.sales, {
       itemId: order.itemId,
@@ -429,7 +431,7 @@ export class MarketOrderBook {
     });
     order.count -= units;
     if (order.count <= 0) this.orders.splice(this.orders.indexOf(order), 1);
-    this.host.bumpBook();
+    this.host.bumpBook([order.buyerKey, delivererKey]);
     ctx.emit({
       type: 'log',
       text: `Delivered ${def.name} x${units} to ${order.buyerName} for ${formatMoney(gross)} - collect ${formatMoney(proceeds)} from the Merchant.`,
@@ -468,7 +470,7 @@ export class MarketOrderBook {
     const refund = orderEscrow(order);
     this.orders.splice(idx, 1);
     meta.copper += refund;
-    this.host.bumpBook();
+    this.host.bumpBook([order.buyerKey]);
     const def = ITEMS[order.itemId];
     ctx.emit({
       type: 'log',
@@ -520,18 +522,18 @@ export class MarketOrderBook {
   }
 
   /** Once a second (the listing sweep's cadence): refund every expired order's
-   *  escrow into the buyer's collection and drop the row. Returns whether the
-   *  board changed (the caller bumps). An order for a TRACKED def (one placed
+   *  escrow into the buyer's collection and drop the row. Returns the
+   *  refunded buyers' keys (the caller bumps with them). An order for a TRACKED def (one placed
    *  before item tracking, or restored from such a save) expires at once:
    *  every new copy is instanced, so nothing could ever fill it, and holding
    *  the buyer's escrow for the rest of its week helps no one. */
-  expire(now: number): boolean {
-    let changed = false;
+  expire(now: number): string[] {
+    const refundedKeys: string[] = [];
     for (let i = this.orders.length - 1; i >= 0; i--) {
       const o = this.orders[i];
       if (now < o.expiresAt && !isTrackedItemGrant(ITEMS[o.itemId])) continue;
       this.orders.splice(i, 1);
-      changed = true;
+      refundedKeys.push(o.buyerKey);
       const refund = orderEscrow(o);
       this.host.collectionFor(o.buyerKey).copper += refund;
       const buyerMeta = this.host.metaByKey(o.buyerKey);
@@ -544,7 +546,7 @@ export class MarketOrderBook {
         });
       }
     }
-    return changed;
+    return refundedKeys;
   }
 
   countForMeta(meta: PlayerMeta): number {
@@ -582,6 +584,22 @@ export class MarketOrderBook {
     return this.orders.length !== before;
   }
 
+  get nextId(): number {
+    return this.nextOrderId;
+  }
+
+  saveRow(o: MarketOrder, now: number): MarketOrderSaveRow {
+    return {
+      id: o.id,
+      buyerKey: o.buyerKey,
+      buyerName: o.buyerName,
+      itemId: o.itemId,
+      count: o.count,
+      unitPrice: o.unitPrice,
+      secondsLeft: Math.max(0, Math.round(o.expiresAt - now)),
+    };
+  }
+
   /** The additive save keys. An untouched board (no order ever placed) writes
    *  none of them, so pre-order blobs round-trip byte-identical; once the
    *  counter has moved it is always written, even with the board empty, so a
@@ -592,15 +610,7 @@ export class MarketOrderBook {
       ...(this.orders.length === 0
         ? {}
         : {
-            orders: this.orders.map((o) => ({
-              id: o.id,
-              buyerKey: o.buyerKey,
-              buyerName: o.buyerName,
-              itemId: o.itemId,
-              count: o.count,
-              unitPrice: o.unitPrice,
-              secondsLeft: Math.max(0, Math.round(o.expiresAt - now)),
-            })),
+            orders: this.orders.map((o) => this.saveRow(o, now)),
           }),
       nextOrderId: this.nextOrderId,
     };
@@ -611,14 +621,21 @@ export class MarketOrderBook {
    *  or a non-positive count or price is dropped; the price and count are
    *  clamped into the bands place() admits, so no hand-edited save can mint
    *  gold through a cancel; an unknown item id is KEPT dormant so the buyer
-   *  can still withdraw its gold. */
+   *  can still withdraw its gold. A repeated id under the same
+   *  buyer is one row twice and is dropped; under ANOTHER buyer it is that
+   *  buyer's own escrowed gold, so it is reissued. Returns the buyers
+   *  whose saved row must be rewritten because of what the load changed. */
   load(
     rows: readonly Partial<MarketOrderSaveRow>[] | undefined,
     nextOrderId: unknown,
     now: number,
-  ): void {
+  ): string[] {
     this.orders = [];
     this.sortedCache = null;
+    const usedIds = new Set<number>();
+    const seen = new Set<string>(); // id and buyer
+    const repeated: MarketOrder[] = [];
+    const touched: string[] = [];
     let maxId = 0;
     for (const raw of rows ?? []) {
       if (!raw || typeof raw.itemId !== 'string') continue;
@@ -628,12 +645,16 @@ export class MarketOrderBook {
       const unitPrice = Math.min(this.host.maxPrice(), Math.floor(Number(raw.unitPrice)));
       if (!(count >= 1) || !(unitPrice >= this.host.minPrice())) continue;
       const id = Number.isInteger(raw.id) && (raw.id as number) >= 1 ? (raw.id as number) : 0;
-      if (id === 0 || this.orders.some((o) => o.id === id)) continue;
+      const idAndBuyer = `${id}:${buyerKey}`;
+      if (id === 0 || seen.has(idAndBuyer)) continue;
+      seen.add(idAndBuyer);
       if (!ITEMS[raw.itemId])
         console.warn(`market: keeping order with unknown item id ${raw.itemId}`);
       maxId = Math.max(maxId, id);
       const secondsLeft = Number(raw.secondsLeft);
-      this.orders.push({
+      if (typeof raw.secondsLeft !== 'number' || !Number.isFinite(raw.secondsLeft))
+        touched.push(buyerKey);
+      const order: MarketOrder = {
         id,
         buyerKey,
         buyerName: String(raw.buyerName ?? buyerKey),
@@ -642,10 +663,18 @@ export class MarketOrderBook {
         unitPrice,
         expiresAt:
           now + (Number.isFinite(secondsLeft) ? Math.max(0, secondsLeft) : MARKET_ORDER_DURATION),
-      });
+      };
+      if (usedIds.has(id)) repeated.push(order);
+      usedIds.add(id);
+      this.orders.push(order);
     }
     const saved =
       typeof nextOrderId === 'number' && Number.isInteger(nextOrderId) ? nextOrderId : 1;
     this.nextOrderId = Math.max(1, saved, maxId + 1);
+    for (const order of repeated) {
+      order.id = this.nextOrderId++;
+      touched.push(order.buyerKey);
+    }
+    return touched;
   }
 }

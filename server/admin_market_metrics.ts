@@ -1,7 +1,7 @@
 // Admin market metrics: live World Market listing aggregates over the six
 // Masterwrought-era supply buckets (cores, essence, patterns, produce, seeds,
 // compost). The source is the sim's shared listing book (Sim.marketListings,
-// injected from main.ts), never the market:<realm> world_state blob: the live
+// injected from main.ts), never the market rows in world_state: the live
 // in-process book is the truth and this process reports its OWN realm only.
 // Pure derivation + a pure builder here so a Vitest drives both directly; the
 // thin GET handler lives in server/admin.ts.

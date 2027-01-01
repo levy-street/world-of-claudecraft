@@ -13,7 +13,8 @@ import type * as Db from '../../../server/db';
 import type * as DeedsDb from '../../../server/deeds_db';
 import type * as GuildBoardDb from '../../../server/guild_board_db';
 import type * as ModDb from '../../../server/moderation_db';
-import type { CharacterState, MailSave, MarketSave } from '../../../src/sim/sim';
+import type { MarketPartitionSave } from '../../../src/sim/market_partitions';
+import type { CharacterState, MailSave } from '../../../src/sim/sim';
 import type { ArenaFormat, PlayerClass } from '../../../src/sim/types';
 
 // ---------------------------------------------------------------------------
@@ -52,7 +53,7 @@ export interface CharactersDb {
     characterId: number,
     level: number,
     state: CharacterState,
-    market: MarketSave,
+    market: MarketPartitionSave | null,
     mailPartitions: readonly { recipientKey: string; letters: MailSave['mail'] }[],
     leaseNonce?: string,
   ): Promise<boolean>;
@@ -107,7 +108,7 @@ export class FakeCharactersDb implements CharactersDb {
   private readonly recentDeeds = new Map<number, DeedsDb.RecentDeedRow[]>();
   // The last market blob and dirty mail partitions saved alongside a
   // character, for assertions.
-  lastMarket: MarketSave | null = null;
+  lastMarket: MarketPartitionSave | null = null;
   lastMailPartitions: { recipientKey: string; letters: MailSave['mail'] }[] | null = null;
 
   // Test seam: insert a fully-formed row and keep nextId ahead of it.
@@ -223,7 +224,7 @@ export class FakeCharactersDb implements CharactersDb {
     characterId: number,
     level: number,
     state: CharacterState,
-    market: MarketSave,
+    market: MarketPartitionSave | null,
     mailPartitions: readonly { recipientKey: string; letters: MailSave['mail'] }[],
     _leaseNonce?: string,
   ): Promise<boolean> {
