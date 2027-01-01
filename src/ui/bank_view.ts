@@ -125,8 +125,8 @@ export interface BankBuyClaudiumModel {
 // src/ ever read either, while an affordability term in the window's repaint
 // signature forced whole-window rebuilds that changed zero pixels whenever a
 // balance crossed the price. Both fields and that term were dropped in phase 13
-// QA. If a treatment is ever wanted, guild_bank_window.ts's `gbank-buy-short` is
-// the family precedent, and the field comes back WITH its painter.
+// QA. If a treatment is ever wanted, the personal vault's `bank-buy-short-label`
+// is the family precedent, and the field comes back WITH its painter.
 
 /** The expand-slots panel: the next block's copper price (null once maxed), the
  *  block size, the maxed flag the painter disables the button on, and (phase 13)

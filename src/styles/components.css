@@ -11031,21 +11031,9 @@
     text-align: center;
     pointer-events: none;
   }
-  /* Guild buy-row extras: the treasury-paid note and the visible shortfall
-     marker (text on top of the styling class, never color alone). */
-  .gbank-buy-row {
-    flex-wrap: wrap;
-  }
-  .gbank-buy-note {
-    flex-basis: 100%;
-    font-size: 11px;
-    color: var(--color-text-muted);
-    text-align: center;
-  }
-  /* The shortfall label is family-wide since the vault adopted it: the
-     bank-named class is canonical, the gbank-named one stays as the guild
-     pane's alias. */
-  .gbank-buy-short-label,
+  /* The visible shortfall marker on a personal vault purchase (text on top of
+     the styling class, never color alone). The guild bank buys nothing now:
+     its level sizes the bank, opens its sockets and grows its vault. */
   .bank-buy-short-label {
     font-size: 11px;
     color: var(--color-text-error);

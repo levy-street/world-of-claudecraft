@@ -5,9 +5,10 @@
 //
 // THE RIGHT FOLLOWS THE THING, NEVER THE PLACE: a material needs the materials
 // right wherever it sits, so the items right can never be used to take ore out
-// of an ordinary slot. Buying a vault rung spends guild gold, so it needs the
-// retrieve-gold right; a socketed bag is an item. (Slots and bag sockets are no
-// longer bought: they come from the guild level.)
+// of an ordinary slot; a socketed bag is an item. (Nothing is bought any more:
+// the guild level sizes the bank, opens its bag sockets and grows its vault.
+// The retired vault-rung op keeps its retrieve-gold mapping only so an old
+// ledger row still classifies.)
 
 import type { GuildBankRight } from './guild_bank_rights';
 import { isMaterialItemId } from './material_ids';

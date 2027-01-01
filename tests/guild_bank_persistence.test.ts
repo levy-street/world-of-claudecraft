@@ -81,6 +81,7 @@ import {
   nettedReplayRescueCount,
 } from '../server/guild_bank_state';
 import { GUILD_BOOK_FLUSH_FAN_OUT_MAX } from '../server/guild_book_holders';
+import { rememberCommittedGuildLevel } from '../server/guild_level_commits';
 import {
   type GameMetricsCounters,
   type GuildBankIncident,
@@ -544,6 +545,28 @@ describe('the round trip (serialize -> reload on a fresh Sim)', () => {
     // The live book is the saved shape plus the level stamped from the roster.
     expect(sim2.guildBanks.get(GUILD_ID)).toEqual({ ...NO_SOCKETS, ...serialized, level: 4 });
     expect(sim2.serializeGuildBank(GUILD_ID)).toEqual(serialized);
+  });
+
+  it('a lazy load that read the row before a roster commit keeps the committed level', () => {
+    // The race: the load reads roster_pages 0 (level 1), a page commits while it
+    // awaits (the transport stamps nothing, the book is not loaded yet), then
+    // the stale row applies. The noted commit must win, not the stale row.
+    const sim = new Sim({ seed: 6, playerClass: 'warrior', autoEquip: false });
+    rememberCommittedGuildLevel(sim.guildBanks, GUILD_ID, 2);
+    loadGuildBanksIntoSim(sim, [
+      { guildId: GUILD_ID, data: null, oversized: false, rosterPages: 0 },
+    ]);
+    expect(sim.guildBanks.get(GUILD_ID)?.level).toBe(2);
+    // A fresher row above the note still wins, and another Sim never sees it.
+    loadGuildBanksIntoSim(sim, [
+      { guildId: GUILD_ID, data: null, oversized: false, rosterPages: 4 },
+    ]);
+    expect(sim.guildBanks.get(GUILD_ID)?.level).toBe(5);
+    const other = new Sim({ seed: 7, playerClass: 'warrior', autoEquip: false });
+    loadGuildBanksIntoSim(other, [
+      { guildId: GUILD_ID, data: null, oversized: false, rosterPages: 0 },
+    ]);
+    expect(other.guildBanks.get(GUILD_ID)?.level).toBe(1);
   });
 
   it('a saved row carrying a tampered level is ignored: the roster decides, the save never has one', () => {

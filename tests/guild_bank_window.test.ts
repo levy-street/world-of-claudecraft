@@ -515,6 +515,15 @@ describe('the guild level line and the closed / overflow notes', () => {
     );
   });
 
+  it('quotes the level slots alone, never the bag slots a socket adds', () => {
+    // A 20-slot bag socketed at level 3 makes the capacity 105, but the level
+    // line must still read the level's own 85 against the next level's 100.
+    const h = paint(atLevel(3, { capacity: 105 }));
+    expect(h.root.querySelector('.gbank-level')?.textContent).toBe(
+      'Guild level 3: 85 slots. Next level: 100 slots.',
+    );
+  });
+
   it('says as text which guild level opens the next bag socket, and nothing past the last', () => {
     const socketLine = (level: number) =>
       paint(atLevel(level)).root.querySelector('.gbank-level-socket')?.textContent ?? null;

@@ -43,7 +43,11 @@
 import { GUILD_BANK_TREASURY_CAP } from '../sim/guild_bank';
 import { guildBankItemRight } from '../sim/guild_bank_op_rights';
 import { GUILD_BANK_RIGHTS, guildBankViewerCan } from '../sim/guild_bank_rights';
-import { GUILD_BANK_OPEN_LEVEL, GUILD_BANK_SOCKET_LEVELS } from '../sim/guild_level';
+import {
+  GUILD_BANK_OPEN_LEVEL,
+  GUILD_BANK_SOCKET_LEVELS,
+  guildBankSlotsForLevel,
+} from '../sim/guild_level';
 import { isTransferLockedInstance } from '../sim/item_instance_transfer';
 import type { MaterialComposition } from '../sim/material_sources';
 import type { InvSlot, ItemInstancePayload } from '../sim/types';
@@ -265,7 +269,10 @@ export function buildGuildBankView(
     },
     level: {
       level,
-      slots: total,
+      // The LEVEL's own slots, never `total`: socketed bags add their slots to
+      // the capacity, and quoting them here would read as a next level smaller
+      // than this one ("90 slots. Next level: 100").
+      slots: guildBankSlotsForLevel(level),
       nextSlots: info.nextLevelSlots ?? null,
       nextSocketLevel: info.nextSocketLevel ?? null,
       open: level >= GUILD_BANK_OPEN_LEVEL,

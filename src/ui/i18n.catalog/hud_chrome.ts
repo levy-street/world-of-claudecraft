@@ -7566,8 +7566,8 @@ export const hudChromeStrings = {
     // quantity PROMPT, and rewording a dialog title must not silently rename
     // every vault row. (The five non-Latin fills land in this same change.)
     vaultRowWithdrawName: 'Withdraw {item}',
-    // The gold-ladder stale-price notice (vault upgrade, guild bank slots, bag
-    // sockets). Same English as hudChrome.wocStore.priceChanged, but its own
+    // The gold-ladder stale-price notice (the personal vault upgrade, bank slots
+    // and bag sockets; the guild bank buys nothing now). Same English as hudChrome.wocStore.priceChanged, but its own
     // key: those are sim-priced GOLD surfaces, and rewording the Claudium
     // store's notice must not silently reword them. (Wordy value, M16: the
     // five non-Latin fills land in this same change.)

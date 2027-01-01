@@ -19,6 +19,7 @@ import {
 } from '../src/sim/guild_bank';
 import { guildLevelForPages } from '../src/sim/guild_level';
 import type { GuildBankRow } from './db';
+import { loadedGuildLevel } from './guild_level_commits';
 
 // The slice of the Sim facade this module needs (structural, so tests can
 // hand the real Sim and the types never drag the whole class in).
@@ -151,8 +152,10 @@ export function loadGuildBanksIntoSim(
     // shape (items are never destroyed; tampered rows sanitize).
     sim.loadGuildBank(row.guildId, row.data);
     // The level sizes the bank and lives on the guilds row, never in the book:
-    // stamp it on every load (an already-live book takes the fresh value too).
-    sim.setGuildBankLevel(row.guildId, guildLevelForPages(row.rosterPages ?? 0));
+    // stamp it on every load (an already-live book takes the fresh value too),
+    // raised to a level a roster commit reached after this row was read.
+    const rowLevel = guildLevelForPages(row.rosterPages ?? 0);
+    sim.setGuildBankLevel(row.guildId, loadedGuildLevel(sim.guildBanks, row.guildId, rowLevel));
     if (sim.guildBanks.has(row.guildId)) result.loaded.push(row.guildId);
     else result.missing.push(row.guildId);
   }
@@ -210,8 +213,9 @@ export function mergeGuildBankRow(
 // The size bound applies to EVERY arm that would write, the netted rescue
 // included: a row that crossed it would be skipped by the read bound from then
 // on, which quarantines every officer of that guild forever and makes the boot
-// load skip the book. A legitimate book stays far below it (96 ladder slots
-// plus four socketed bags' slots), so this can only fire on a tampered one.
+// load skip the book. A legitimate book stays below it (300 level slots plus
+// four socketed bags' slots and a full material vault, pinned by
+// tests/material_source_storage_cost.test.ts), so only a tampered one trips it.
 function sized(book: GuildBankState): {
   data: SavedGuildBankState | null;
   result: Omit<GuildBankWriteResult, 'guildId'>;
