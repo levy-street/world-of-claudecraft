@@ -20,6 +20,7 @@ import type { RendererPrewarmStats } from './prewarm_compile_lifecycle';
 import type { RenderBudgetState } from './render_budget';
 import type { RenderDiagnosticsSnapshot } from './render_diagnostics';
 import type { RendererFramePhaseMs, RendererWorldPhaseMs } from './renderer_frame_telemetry_core';
+import type { TerrainOcclusionStats } from './terrain_occlusion_cull';
 import type { ZoneStreamingStats } from './zone_prepare_stats';
 
 export type RendererPhase = 'setup' | 'entities' | 'world' | 'nameplates' | 'submit' | 'total';
@@ -117,6 +118,8 @@ export interface RendererPerfStats {
     };
   };
   autoGovernor: boolean;
+  /** Scenery behind hills (terrain_occlusion_cull.ts); null before it runs. */
+  terrainOcclusion?: TerrainOcclusionStats | null;
   budget: GfxRuntimeBudget;
   renderScale: number;
   effectiveRenderScale: number;

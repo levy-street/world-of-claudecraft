@@ -727,6 +727,9 @@ describe('every point-light producer is a carrier source', () => {
       // copy the mask of the source mesh they draw for, never a new layer.
       'render/scenery_detail.ts',
       'render/scenery_detail_batches.ts',
+      // Takes a mesh behind a hill out of the main draw (mask 0) and puts its own
+      // mask back after it: never a new layer, never a light or a camera.
+      'render/terrain_occlusion_cull.ts',
     ]);
   });
 });

@@ -28,6 +28,7 @@ import {
 } from './scenery_detail_placements';
 import { preserveSceneryShadow } from './scenery_detail_shadow';
 import { skipEmptySceneryDraws } from './scenery_empty_draw';
+import { OCCLUSION_PLACEMENTS_KEY } from './terrain_occlusion_cull';
 
 interface ModelLevels {
   source: THREE.BufferGeometry;
@@ -332,6 +333,7 @@ export class SceneryDetailSession {
           }
           const child = new THREE.InstancedMesh(geometry, material, count);
           child.name = `scenery-detail:${level}`;
+          child.userData[OCCLUSION_PLACEMENTS_KEY] = mesh;
           child.matrixAutoUpdate = false;
           child.count = 0;
           child.visible = false;
