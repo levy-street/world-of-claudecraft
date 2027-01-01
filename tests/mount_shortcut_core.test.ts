@@ -32,11 +32,11 @@ const normal = (
 const done = (layout: ActionBarLayout): ActionBarLayout => ({ ...layout, mountSpell: true });
 
 describe('planMountShortcuts', () => {
-  const desktop = (layout: ActionBarLayout) => planMountShortcuts({ desktop: layout });
+  const desktop = (layout: ActionBarLayout) => planMountShortcuts({ desktop: layout }, null);
 
   it('finds nothing on bars without reins', () => {
     expect(desktop(normal([STRIKE, POTION, SPELL, null]))).toEqual({ kind: 'none' });
-    expect(planMountShortcuts({})).toEqual({ kind: 'none' });
+    expect(planMountShortcuts({}, null)).toEqual({ kind: 'none' });
   });
 
   it('puts the spell in the reins slot and leaves the other slots alone', () => {
@@ -79,7 +79,7 @@ describe('planMountShortcuts', () => {
   });
 
   it('returns only the profiles that change', () => {
-    const plan = planMountShortcuts({ desktop: normal([STRIKE]), touch: normal([HORSE]) });
+    const plan = planMountShortcuts({ desktop: normal([STRIKE]), touch: normal([HORSE]) }, null);
     expect(plan).toEqual({
       kind: 'replace',
       look: 'valorsteed',
@@ -96,8 +96,26 @@ describe('planMountShortcuts', () => {
         specs: { arms: { bar: [BEAR] } },
       }),
     ).toEqual({ kind: 'several' });
-    expect(planMountShortcuts({ desktop: normal([HORSE]), touch: normal([BEAR]) })).toEqual({
+    expect(planMountShortcuts({ desktop: normal([HORSE]), touch: normal([BEAR]) }, null)).toEqual({
       kind: 'several',
+    });
+  });
+
+  it('ignores the shared page once the active spec has its own, which hides it', () => {
+    const hidden = (arms: ActionBarSlotAction[]): ActionBarLayout => ({
+      v: 1,
+      forms: { normal: { bar: [HORSE] } },
+      specs: { arms: { bar: arms } },
+    });
+    expect(planMountShortcuts({ desktop: hidden([STRIKE]) }, 'arms')).toEqual({ kind: 'none' });
+    expect(planMountShortcuts({ desktop: hidden([BEAR]) }, 'arms')).toMatchObject({
+      kind: 'replace',
+      look: 'grag_bear',
+    });
+    // Still in view without a spec, or while the spec has no page of its own.
+    expect(planMountShortcuts({ desktop: hidden([BEAR]) }, null)).toEqual({ kind: 'several' });
+    expect(planMountShortcuts({ desktop: hidden([STRIKE]) }, 'fury')).toMatchObject({
+      look: 'valorsteed',
     });
   });
 
@@ -147,10 +165,37 @@ describe('wearMountLook', () => {
         if (look === 'valorsteed') world.player.mountSkinId = look;
       },
     };
-    expect(wearMountLook(world, 'grag_bear')).toBe(false);
-    expect(wearMountLook(world, 'valorsteed')).toBe(true);
-    expect(wearMountLook(world, 'valorsteed')).toBe(true);
+    expect(wearMountLook(world, 'grag_bear', true)).toBe(false);
+    expect(wearMountLook(world, 'valorsteed', true)).toBe(true);
+    expect(wearMountLook(world, 'valorsteed', true)).toBe(true);
     expect(asked).toEqual(['grag_bear', 'valorsteed']);
+  });
+});
+
+describe('wearMountLook for reins out of view', () => {
+  const wearing = (mountSkinId: string | null) => {
+    const world = {
+      player: { mountSkinId },
+      changeMountSkin(look: string) {
+        world.player.mountSkinId = look;
+      },
+    };
+    return world;
+  };
+
+  it('keeps a look the player already chose, and fills in when they have none', () => {
+    const chosen = wearing('rickshaw_mount');
+    expect(wearMountLook(chosen, 'valorsteed', false)).toBe(true);
+    expect(chosen.player.mountSkinId).toBe('rickshaw_mount');
+    const none = wearing(null);
+    expect(wearMountLook(none, 'valorsteed', false)).toBe(true);
+    expect(none.player.mountSkinId).toBe('valorsteed');
+  });
+
+  it('follows reins in view, whatever was worn', () => {
+    const chosen = wearing('rickshaw_mount');
+    expect(wearMountLook(chosen, 'valorsteed', true)).toBe(true);
+    expect(chosen.player.mountSkinId).toBe('valorsteed');
   });
 });
 
@@ -162,6 +207,7 @@ describe('ActionBarController.replaceMountShortcut', () => {
   function device(restore: ActionBarLayoutRestore | null, local?: Bar, storage = new Map()) {
     const persisted: ActionBarLayoutSave[] = [];
     const worn: string[] = [];
+    const views: boolean[] = [];
     const state = {
       known: ['heroic_strike', 'summon_mount'],
       wearable: true,
@@ -197,7 +243,8 @@ describe('ActionBarController.replaceMountShortcut', () => {
       controller.syncSpec();
       controller.syncActiveForm();
       controller.syncKnownAbilities();
-      return controller.replaceMountShortcut((look) => {
+      return controller.replaceMountShortcut((look, inView) => {
+        views.push(inView);
         if (state.wearable) worn.push(look);
         return state.wearable;
       });
@@ -207,7 +254,7 @@ describe('ActionBarController.replaceMountShortcut', () => {
       if (restore) controller.restoreLayout(restore);
     };
     const bar = (count: number) => controller.actions.slice(0, count);
-    return { bar, controller, frame, persisted, start, state, storage, worn };
+    return { bar, controller, frame, persisted, start, state, storage, views, worn };
   }
 
   const server = (profiles: ActionBarLayoutProfiles['profiles']): ActionBarLayoutRestore => ({
@@ -227,6 +274,7 @@ describe('ActionBarController.replaceMountShortcut', () => {
     expect(d.frame()).toBe(true);
     expect(d.bar(2)).toEqual([STRIKE, SPELL]);
     expect(d.worn).toEqual(['valorsteed']);
+    expect(d.views).toEqual([true]);
     expect(d.persisted).toHaveLength(1);
     expect(d.persisted[0].layout.forms.normal?.bar.slice(0, 2)).toEqual([STRIKE, SPELL]);
     expect(d.persisted[0].layout.mountSpell).toBe(true);
@@ -265,6 +313,7 @@ describe('ActionBarController.replaceMountShortcut', () => {
     expect(d.frame()).toBe(true);
     expect(d.bar(2)).toEqual([STRIKE, SPELL]);
     expect(JSON.parse(storage.get(`${KEY}_arms`) ?? '[]')[0]).toEqual(SPELL);
+    expect(d.views).toEqual([false]);
   });
 
   it("does not cost a spec bar seeded from the old shared bar the spec's own spells", () => {

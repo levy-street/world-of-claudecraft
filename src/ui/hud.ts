@@ -7085,7 +7085,9 @@ export class Hud {
   private syncSlotMap(): void {
     if (typeof this.sim.spectating === 'string') return; // a foreign kit must not reseed any bar
     this.actionBarController.syncKnownAbilities();
-    this.actionBarController.replaceMountShortcut((look) => wearMountLook(this.sim, look));
+    this.actionBarController.replaceMountShortcut((look, inView) =>
+      wearMountLook(this.sim, look, inView),
+    );
     // The pad's bar gets the same offer minus passives, and stances ride along
     // because pad mode hides the stance bar: a stance learned after the seed
     // (Defensive Stance, the druid forms) is otherwise unreachable without the

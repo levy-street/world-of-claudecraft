@@ -34,15 +34,27 @@ function reinsMount(action: ActionBarSlotAction | null | undefined): string | nu
   return def.kind === 'mount' ? def.mount : null;
 }
 
-function looksOn(layout: ActionBarLayout): Set<string> {
-  const looks = new Set<string>();
-  for (const page of [...Object.values(layout.forms), ...Object.values(layout.specs ?? {})]) {
-    for (const action of page ? [page.attack, ...page.bar] : []) {
-      const mount = reinsMount(action);
-      if (mount !== null) looks.add(mount);
-    }
-  }
-  return looks;
+function pageLooks(page: ActionBarFormLayout | undefined): string[] {
+  return (page ? [page.attack, ...page.bar] : [])
+    .map(reinsMount)
+    .filter((mount): mount is string => mount !== null);
+}
+
+export function pageHasReins(page: ActionBarFormLayout): boolean {
+  return pageLooks(page).length > 0;
+}
+
+/** The mounts a player can still reach. The shared pre-spec page stays stored after a
+ *  spec page is seeded from it, where nobody can see or clear it, so once the active
+ *  spec has its own page the shared one has no say. */
+function reachableLooks(layout: ActionBarLayout, activeSpec: string | null): string[] {
+  const { normal, ...forms } = layout.forms;
+  const specPage = activeSpec === null ? undefined : layout.specs?.[activeSpec];
+  return [
+    ...(specPage ? [] : pageLooks(normal)),
+    ...Object.values(forms).flatMap(pageLooks),
+    ...Object.values(layout.specs ?? {}).flatMap(pageLooks),
+  ];
 }
 
 /** The page with its reins turned into the spell. The first reins slot on the bar
@@ -75,14 +87,17 @@ function convertPages<K extends string>(
 }
 
 /** Decide the conversion over every arrangement the character has. */
-export function planMountShortcuts(layouts: LayoutsByProfile): MountShortcutPlan {
+export function planMountShortcuts(
+  layouts: LayoutsByProfile,
+  activeSpec: string | null,
+): MountShortcutPlan {
   const looks = new Set<string>();
   const converted: LayoutsByProfile = {};
   for (const profile of ACTION_BAR_LAYOUT_PROFILES) {
     const layout = layouts[profile];
     if (!layout) continue;
-    const found = looksOn(layout);
-    if (found.size === 0) continue;
+    const found = reachableLooks(layout, activeSpec);
+    if (found.length === 0) continue;
     for (const look of found) looks.add(look);
     converted[profile] = {
       ...layout,
@@ -100,11 +115,15 @@ export function planMountShortcuts(layouts: LayoutsByProfile): MountShortcutPlan
 /** Wear this mount's look, reporting whether the world took it. Online a look the
  *  account's list does not hold yet is refused locally (that list arrives after world
  *  entry), so the bar waits for true rather than pointing the spell at another mount.
- *  The server still has the last word on what is worn. */
+ *  The server still has the last word on what is worn. Reins that are not on the bar
+ *  in view never replace a look the player already wears: nothing on screen would
+ *  explain the change. */
 export function wearMountLook(
   world: { changeMountSkin(look: string): void; player: { mountSkinId?: string | null } },
   look: string,
+  inView: boolean,
 ): boolean {
+  if (!inView && world.player.mountSkinId) return true;
   if (world.player.mountSkinId !== look) world.changeMountSkin(look);
   return world.player.mountSkinId === look;
 }

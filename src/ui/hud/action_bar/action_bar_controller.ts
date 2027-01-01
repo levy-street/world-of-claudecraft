@@ -54,6 +54,7 @@ import {
   convertMountPage,
   type LayoutsByProfile,
   type MountShortcutPlan,
+  pageHasReins,
   planMountShortcuts,
 } from './mount_shortcut_core';
 import {
@@ -391,17 +392,22 @@ export class ActionBarController {
    *  put the reins' look on. Runs after syncKnownAbilities, whose last known set it
    *  reads, and edits the loaded bar in place: a reload would make the next ability
    *  sync forget what it still has to auto-place. Returns whether bars converted. */
-  replaceMountShortcut(wearLook: (look: string) => boolean): boolean {
+  replaceMountShortcut(wearLook: (look: string, inView: boolean) => boolean): boolean {
     if (this.mountShortcutsDone || this.loginRestore === null || this.isSpectating()) return false;
     if (!this.knownAbilityIdsAtLastSync?.has(MOUNT_SPELL_ID)) return false;
-    this.mountShortcutPlan ??= planMountShortcuts(this.layoutsByProfile());
+    this.mountShortcutPlan ??= planMountShortcuts(this.layoutsByProfile(), this.activeSpecState);
     const plan = this.mountShortcutPlan;
     if (plan.kind === 'none') {
       // Reins the player drags on from now on are deliberate.
       this.settleMountShortcuts();
       return false;
     }
-    if (plan.kind === 'several' || !wearLook(plan.look)) return false;
+    if (plan.kind === 'several') return false;
+    const inView = pageHasReins({
+      bar: this.actionState,
+      attack: this.isAttackSlotFixed() ? null : this.attackActionState,
+    });
+    if (!wearLook(plan.look, inView)) return false;
     this.settleMountShortcuts();
     for (const profile of ACTION_BAR_LAYOUT_PROFILES) {
       const layout = plan.layouts[profile];
