@@ -124,7 +124,7 @@ describeDb('market seller rows (REAL Postgres)', () => {
     const later = await db.loadMarketState();
     expect(later?.listings.map((l) => [l.id, l.secondsLeft])).toEqual([[1002, 240]]);
     expect(later?.collections).toEqual([]);
-  }, 120_000);
+  }, 60_000);
 
   it('writes and removes sellers in one statement that fails as a whole', async () => {
     await put(`market_partition_done:${realm}`, {});
@@ -182,5 +182,5 @@ describeDb('market seller rows (REAL Postgres)', () => {
     expect(saves).toBeGreaterThan(0);
     expect(failures).toEqual([]);
     expect(await marketKeys()).toContain(`market:${realm}:s:12`);
-  }, 120_000);
+  }, 60_000);
 });
