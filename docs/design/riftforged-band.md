@@ -68,12 +68,20 @@ Each step needs a race win of the exact rank while the quest is active. Every el
 winner receives personal credit. Return to Maelis to collect the soulbound Core.
 Forging that rank opens the next quest. Normal first-clear loot is independent.
 
-| Quest | Race | Core | Profession component |
-|---|---|---|---|
-| A Fracture in Reality | C | Rift Core | Band Frame |
-| Tempered by the Rift | B | Condensed | Rank B Setting |
-| Beyond the Veil | A | Resonating | Rank A Setting |
-| The Heart of the Rift | S | Prismatic | Rank S Setting |
+| Race quest | Race | Core | Crafting quest | Profession component |
+|---|---|---|---|---|
+| A Fracture in Reality | C | Rift Core | A Home for the Spark | Band Frame |
+| Tempered by the Rift | B | Condensed | Closing the Crack | Rank B Setting |
+| Beyond the Veil | A | Resonating | Bells in the Metal | Rank A Setting |
+| The Heart of the Rift | S | Prismatic | The Last Setting | Rank S Setting |
+
+Handing in a race quest opens its crafting quest: obtain the part, then work it at the
+Rift Forge. A bought part counts the same as a crafted one, and the first step stays
+complete once the Forge consumes the part. The crafting quests guide and never gate:
+forging a rank still opens the next race on its own, and a rank already forged
+completes its crafting quest as soon as it is accepted (so owners from before these
+quests can pick them up too). Each offers the standard choose-one leveling armor piece,
+with no XP or money. See `src/sim/rift/band_forge_quests.ts`.
 
 1. Earn the C Core from Maelis.
 2. Jewelcrafting crafts a Band Frame: 6 Fine Osmium Ore (`fine_thorium_ore`) + 10 Rift

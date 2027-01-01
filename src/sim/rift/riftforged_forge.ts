@@ -186,7 +186,7 @@ function forgeBand(
   const core = ctx.removeItem(coreId, 1, pid);
   recordTrackedConsumed(ctx, meta, coreId, core, 'riftBandForge');
   ctx.addItemInstance(RIFTFORGED_BAND_ITEM_ID, band, pid, 1, { callerLogs: true });
-  recordBandForged(meta, rank);
+  recordBandForged(ctx, meta, rank);
   recordBandDeeds(ctx, meta, band.riftBand);
   meta.wireRev++;
   const name = rank === 'S' ? BAND_OF_TRANSCENDENCE_NAME : itemName(RIFTFORGED_BAND_ITEM_ID);
@@ -352,7 +352,7 @@ function rankUpBand(ctx: SimContext, meta: PlayerMeta): RiftBandForgeResult {
   ctx.removeItem(setting, 1, pid);
   // A rank-up keeps every socketed gem: the cap only ever rises.
   band.rank = next;
-  recordBandForged(meta, next);
+  recordBandForged(ctx, meta, next);
   bandChanged(ctx, meta, slot, `rank ${next}`);
   const name = band.rank === 'S' ? BAND_OF_TRANSCENDENCE_NAME : itemName(RIFTFORGED_BAND_ITEM_ID);
   ctx.emit({

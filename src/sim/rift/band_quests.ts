@@ -6,6 +6,7 @@ import { playerHoldsQuestItem } from '../quests/quest_item_presence';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import type { RiftTier } from '../types';
+import { isBandForgeQuest } from './band_forge_quests';
 import {
   BAND_QUEST_IDS,
   BAND_RECOVERY_QUEST_IDS,
@@ -59,10 +60,12 @@ export function restoreBandProgress(meta: PlayerMeta, saved: CharacterState): vo
   }
 }
 
-export function recordBandForged(meta: PlayerMeta, rank: RiftTier): void {
+export function recordBandForged(ctx: SimContext, meta: PlayerMeta, rank: RiftTier): void {
   meta.highestBandRank = rank;
   delete meta.bandLost;
   delete meta.bandRecoveryReady;
+  // The part left the bags before the rank was recorded: credit the forge step now.
+  ctx.onInventoryChangedForQuests(meta);
 }
 
 export function bandForgeRank(meta: PlayerMeta): RiftTier | undefined {
@@ -80,7 +83,8 @@ export function canRankUpBand(meta: PlayerMeta, next: RiftTier): boolean {
 }
 
 export function bandQuestAvailable(id: string, progress?: BandProgress): boolean {
-  if (!id.startsWith('q_band_')) return true;
+  // A forge quest opens on its race quest alone (QuestDef.requiresQuest).
+  if (!id.startsWith('q_band_') || isBandForgeQuest(id)) return true;
   const rank = progress?.highestBandRank;
   if (!rank) return id === BAND_QUEST_IDS.C;
   if (progress.bandLost) return !progress.bandRecoveryReady && id === BAND_RECOVERY_QUEST_IDS[rank];
@@ -89,7 +93,7 @@ export function bandQuestAvailable(id: string, progress?: BandProgress): boolean
 }
 
 export function bandQuestAllowed(ctx: SimContext, meta: PlayerMeta, id: string): boolean {
-  if (!id.startsWith('q_band_')) return true;
+  if (!id.startsWith('q_band_') || isBandForgeQuest(id)) return true;
   return (
     bandQuestAvailable(id, meta) &&
     (!meta.bandLost || !playerHoldsQuestItem(ctx, meta, RIFTFORGED_BAND_ITEM_ID))

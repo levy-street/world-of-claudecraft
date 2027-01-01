@@ -30190,6 +30190,58 @@ export const tr_TR: EnTranslations = {
           }
         }
       },
+      "q_band_forge_c": {
+        "title": "A Home for the Spark",
+        "text": "A spark fades without a home, {playerName}. We need a Band Frame to hold it. A jewelcrafter shapes one from Fine Osmium Ore and Rift Essence. Make it yourself if you know the craft, or trade for one. Then bring the Frame and your Rift Core to my Forge.",
+        "completion": "Listen to it hum. That is your first Riftforged Band, {playerName}. It is small yet, but so was the first break I ever saw. There are stronger cores out there for it.",
+        "objectives": {
+          "0": {
+            "label": "Obtain a Band Frame"
+          },
+          "1": {
+            "label": "Forge a Riftforged Band at the Rift Forge"
+          }
+        }
+      },
+      "q_band_forge_b": {
+        "title": "Closing the Crack",
+        "text": "A stronger core needs a stronger seat. Ask a scribe for a Rank B Rift Setting, or make one yourself if you know Inscription. Rift Essence is the heart of it. Bring it here with your Core and your band, and we will draw that crack closed at the Forge.",
+        "completion": "Run your thumb along it. Not a seam left. The band can hold finer gems now, and it is already pulling toward the next break.",
+        "objectives": {
+          "0": {
+            "label": "Obtain a Rank B Rift Setting"
+          },
+          "1": {
+            "label": "Raise your band to rank B at the Rift Forge"
+          }
+        }
+      },
+      "q_band_forge_a": {
+        "title": "Bells in the Metal",
+        "text": "The echo in that core will shake a plain band apart. Only a Rank A Rift Setting will hold it still. It takes a practiced scribe and a good deal of Rift Essence. Bring me the Setting, your Core and your band, and we will teach it to ring.",
+        "completion": "There. Hold it to your ear, {playerName}. Gullhaven, clear as morning. I had almost forgotten the sound.",
+        "objectives": {
+          "0": {
+            "label": "Obtain a Rank A Rift Setting"
+          },
+          "1": {
+            "label": "Raise your band to rank A at the Rift Forge"
+          }
+        }
+      },
+      "q_band_forge_s": {
+        "title": "The Last Setting",
+        "text": "This is the finest work I know. Find a master scribe for a Rank S Rift Setting. It takes more Rift Essence than any Setting before it. Bring it here with your Core and your band, and we will finish what we started.",
+        "completion": "The Band of Transcendence. I have only ever drawn it, {playerName}, never held one. Wear it, and Riftwalk will carry you back to this meadow whenever you are ready to rest.",
+        "objectives": {
+          "0": {
+            "label": "Obtain a Rank S Rift Setting"
+          },
+          "1": {
+            "label": "Forge the Band of Transcendence at the Rift Forge"
+          }
+        }
+      },
       "q_band_recover_c": {
         "title": "Kaybedilen",
         "text": "Örs senin için dövdüğüm halkayı hatırlıyor, {playerName}. Çekirdeğini yeniden alevlendirmek için C dereceli bir Yarık yarışı daha kazan. Demirhaneme yeni bir Halka Çerçevesi ve 5 Yarık Özü getir. Yeni halkan boş yuvalı ve büyüsüz, C dereceli olacak.",

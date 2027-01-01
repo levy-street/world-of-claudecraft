@@ -2076,13 +2076,13 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // Quest chain and recovery +143, five deeds +178, three Core discovery ids +67.
     // Rift currency in the Materials Vault: 263,621 -> 264,876 (+1,255), the
     // vault stocking Rift Essence and the 50 rift gems as materials.
-    expect(baselineBytes).toBe(264876);
+    expect(baselineBytes).toBe(264876 + 68);
     expect(bytes - baselineBytes).toBe(8284);
     // 266,699 -> 266,721 with Wobbles the Slime's reins (+22, kept).
     // Helper title chain +204 and Crucible Perfecting retune +80 (the same
     // accounted terms as the baseline above), plus the Riftforged Band rework's
-    // +1469 and +388, and the Rift currency vault stock's +1255.
-    expect(bytes).toBe(269764 + 204 + 80 + 1469 + 388 + 1255);
+    // +1469 and +388, its four crafting quest ids (+68), and the Rift currency vault stock's +1255.
+    expect(bytes).toBe(269764 + 204 + 80 + 1469 + 388 + 68 + 1255);
     // The Riftforged Band rework re-minted the warning to 288 KiB, which this
     // envelope now sits under (saves above it would still remain whole).
     expect(bytes).toBeLessThan(CHARACTER_BLOB_WARN_BYTES);
@@ -2473,8 +2473,8 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     process.stdout.write(
       `[referral-blob-growth] ${JSON.stringify({ bytes, stampCardBytes, bankRewardBytes, stampDiscoveryBytes, stampBuddyBytes })}\n`,
     );
-    // The two Band releases add 66 discoveries, six recipes, eight quests
-    // and five deeds. Strip these together (+1,469 and +388 bytes) so
+    // The two Band releases add 66 discoveries, six recipes, twelve quests
+    // and five deeds. Strip these together (+1,469, +388 and +68 bytes) so
     // the historical ledger below replays unchanged.
     const bandItemIds = new Set([
       ...Object.keys(RIFTFORGED_BAND_ITEMS),
@@ -2507,7 +2507,7 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     const bandBytes =
       Buffer.byteLength(JSON.stringify(beforeStampCards), 'utf8') -
       Buffer.byteLength(JSON.stringify(withoutBand), 'utf8');
-    expect(bandBytes).toBe(1469 + 388);
+    expect(bandBytes).toBe(1469 + 388 + 68);
     // Referral armour adds seven discovery ids and no saved entitlement fields.
     // Strip only these entries before replaying the historical growth ledger.
     const referralIds = new Set(Object.keys(REFERRAL_ITEMS));
@@ -3417,8 +3417,10 @@ describe('the whole-character gear-heavy maximal blob (Phase 18 U-MEASURE)', () 
     // RE-BASED for Rift currency in the Materials Vault: 254,229 bytes, exactly
     // +1,255 (Rift Essence and the 50 rift gems stocked as vault materials).
     // Same 381-byte band: 253849..254230.
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(253849);
-    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(254230);
+    // RE-BASED for the band crafting quests: 254,297 bytes, exactly +68 (four ids in
+    // questsDone). Same 381-byte band: 253917..254298.
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeGreaterThan(253917);
+    expect(bytes - gourdlightEveBytes - stampCardBytes, reMint).toBeLessThan(254298);
 
     // The Crucible database review approved 229,376 bytes (224 KiB), the first
     // 32-KiB step above the corrected 209,261-byte pre-field-kit fixture it was

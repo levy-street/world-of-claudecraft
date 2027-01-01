@@ -428,7 +428,8 @@ export function questObjectiveAreas(
         // eventId is a named moment in an encounter (the Foreman's eye put out),
         // not a place, so there is no point the map could honestly circle. The
         // quests that carry one also carry the objective that DOES have an
-        // anchor (the boss himself), which is what the marker follows. An
+        // anchor (the boss himself), which is what the marker follows; the band
+        // crafting quests carry none, so their steps draw nothing. An
         // explicit arm rather than a fall-through so the exhaustiveness guard
         // below keeps its value if a future event ever does earn a location.
         break;

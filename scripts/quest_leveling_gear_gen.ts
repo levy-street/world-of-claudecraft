@@ -52,6 +52,7 @@ import {
   QUEST_REWARD_SPEC_WEIGHTS,
   specStatWeights,
 } from '../src/sim/quests/quest_reward_choice';
+import { BAND_FORGE_QUEST_IDS } from '../src/sim/rift/band_quest_data';
 import type { CoreStats, EquipSlot, ItemDef, PlayerClass, QuestDef } from '../src/sim/types';
 import { MAX_LEVEL } from '../src/sim/types';
 
@@ -426,6 +427,11 @@ function eligible(q: QuestDef): boolean {
   return lvl === undefined || lvl <= MAX_LEVEL;
 }
 
+// Slots rotate by position, so a quest inserted mid-band would move the armor slot
+// of every quest after it, including runs players already have in progress. Quests
+// added to a shipped band are dealt after it instead.
+const DEALT_LAST: ReadonlySet<string> = new Set(Object.values(BAND_FORGE_QUEST_IDS));
+
 const orderIndex = new Map(QUEST_ORDER.map((id, i) => [id, i]));
 const quests = Object.values(QUESTS)
   .filter(eligible)
@@ -550,11 +556,12 @@ for (const id of Object.keys(BLUE_THEMES)) {
 // delivery quest has no level of its own); the unsourced quests continue it. A
 // blue quest keeps its turn in the rotation but takes no green, so adding or
 // removing a blue never reshuffles the other quests' slots.
-const sourced = quests.filter(({ q }) => sourceLevel(q) !== undefined);
-const unsourced = quests.filter(({ q }) => sourceLevel(q) === undefined);
+const dealtLast = quests.filter(({ q }) => DEALT_LAST.has(q.id));
+const sourced = quests.filter(({ q }) => sourceLevel(q) !== undefined && !DEALT_LAST.has(q.id));
+const unsourced = quests.filter(({ q }) => sourceLevel(q) === undefined && !DEALT_LAST.has(q.id));
 const assignment = new Map<string, string[]>();
 const bandCursor = new Map<Band, number>();
-for (const { q, level } of [...sourced, ...unsourced]) {
+for (const { q, level } of [...sourced, ...unsourced, ...dealtLast]) {
   const band = BANDS.find((b) => level <= b.top) ?? BANDS[BANDS.length - 1];
   const i = bandCursor.get(band) ?? 0;
   bandCursor.set(band, i + 1);

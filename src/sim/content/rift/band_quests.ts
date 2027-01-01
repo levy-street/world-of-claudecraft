@@ -1,7 +1,10 @@
 import {
+  BAND_FORGE_QUEST_IDS,
   BAND_QUEST_IDS,
   BAND_RECOVERY_COST,
   BAND_RECOVERY_QUEST_IDS,
+  bandForgedEvent,
+  bandPartEvent,
   bandRaceEvent,
   RIFT_CORE_IDS,
 } from '../../rift/band_quest_data';
@@ -68,6 +71,71 @@ function quest(rank: RiftTier, recovery: boolean): QuestDef {
   };
 }
 
-const rows = RIFT_BAND_RANKS.flatMap((rank) => [quest(rank, false), quest(rank, true)]);
+// The crafting steps between the races. Each opens when its race quest is handed
+// in, and the finished rank opens the next race. Both steps are credited by
+// rift/band_forge_quests.ts; a bought part counts the same as a crafted one.
+const FORGE_STORY: Record<
+  RiftTier,
+  Pick<QuestDef, 'name' | 'text' | 'completionText'> & { part: string; forged: string }
+> = {
+  C: {
+    name: 'A Home for the Spark',
+    text: 'A spark fades without a home, $N. We need a Band Frame to hold it. A jewelcrafter shapes one from Fine Osmium Ore and Rift Essence. Make it yourself if you know the craft, or trade for one. Then bring the Frame and your Rift Core to my Forge.',
+    completionText:
+      'Listen to it hum. That is your first Riftforged Band, $N. It is small yet, but so was the first break I ever saw. There are stronger cores out there for it.',
+    part: 'Obtain a Band Frame',
+    forged: 'Forge a Riftforged Band at the Rift Forge',
+  },
+  B: {
+    name: 'Closing the Crack',
+    text: 'A stronger core needs a stronger seat. Ask a scribe for a Rank B Rift Setting, or make one yourself if you know Inscription. Rift Essence is the heart of it. Bring it here with your Core and your band, and we will draw that crack closed at the Forge.',
+    completionText:
+      'Run your thumb along it. Not a seam left. The band can hold finer gems now, and it is already pulling toward the next break.',
+    part: 'Obtain a Rank B Rift Setting',
+    forged: 'Raise your band to rank B at the Rift Forge',
+  },
+  A: {
+    name: 'Bells in the Metal',
+    text: 'The echo in that core will shake a plain band apart. Only a Rank A Rift Setting will hold it still. It takes a practiced scribe and a good deal of Rift Essence. Bring me the Setting, your Core and your band, and we will teach it to ring.',
+    completionText:
+      'There. Hold it to your ear, $N. Gullhaven, clear as morning. I had almost forgotten the sound.',
+    part: 'Obtain a Rank A Rift Setting',
+    forged: 'Raise your band to rank A at the Rift Forge',
+  },
+  S: {
+    name: 'The Last Setting',
+    text: 'This is the finest work I know. Find a master scribe for a Rank S Rift Setting. It takes more Rift Essence than any Setting before it. Bring it here with your Core and your band, and we will finish what we started.',
+    completionText:
+      'The Band of Transcendence. I have only ever drawn it, $N, never held one. Wear it, and Riftwalk will carry you back to this meadow whenever you are ready to rest.',
+    part: 'Obtain a Rank S Rift Setting',
+    forged: 'Forge the Band of Transcendence at the Rift Forge',
+  },
+};
+
+function forgeQuest(rank: RiftTier): QuestDef {
+  const { part, forged, ...story } = FORGE_STORY[rank];
+  return {
+    id: BAND_FORGE_QUEST_IDS[rank],
+    giverNpcId: 'riftwright_maelis',
+    turnInNpcId: 'riftwright_maelis',
+    minLevel: 20,
+    shareable: false,
+    ...story,
+    requiresQuest: BAND_QUEST_IDS[rank],
+    objectives: [
+      { type: 'event', eventId: bandPartEvent(rank), count: 1, label: part },
+      { type: 'event', eventId: bandForgedEvent(rank), count: 1, label: forged },
+    ],
+    xpReward: 0,
+    copperReward: 0,
+    itemRewards: {},
+  };
+}
+
+const rows = RIFT_BAND_RANKS.flatMap((rank) => [
+  quest(rank, false),
+  forgeQuest(rank),
+  quest(rank, true),
+]);
 export const BAND_QUEST_ORDER = rows.map((q) => q.id);
 export const BAND_QUESTS = Object.fromEntries(rows.map((q) => [q.id, q]));

@@ -1,14 +1,14 @@
 {
   "version": 2,
   "meta": {
-    "id": "live-42924-9b01d6a4-6a772fb4-157d-421e9565-e4972e75",
+    "id": "live-42968-112bf6e7-d99a0cd7-157d-421e9565-e4972e75",
     "name": "Live world",
     "description": "",
     "createdAt": 0,
     "updatedAt": 0,
     "seed": 20061,
     "parentId": "",
-    "overworldBase": "42924-9b01d6a4-6a772fb4",
+    "overworldBase": "42968-112bf6e7-d99a0cd7",
     "overworldRevision": "157d-421e9565-e4972e75"
   },
   "content": {
@@ -5143,12 +5143,16 @@
         "color": 8011658,
         "questIds": [
           "q_band_fracture",
+          "q_band_forge_c",
           "q_band_recover_c",
           "q_band_tempered",
+          "q_band_forge_b",
           "q_band_recover_b",
           "q_band_beyond",
+          "q_band_forge_a",
           "q_band_recover_a",
           "q_band_heart",
+          "q_band_forge_s",
           "q_band_recover_s"
         ],
         "greeting": "The breaks leave more than ruin behind, $C. At level 20 you can take my trials. Win the race at each rank and return for its Core. Start with a Band Frame from a jewelcrafter. Each upgrade takes a Core and a Rift Setting from a scribe. Open the Forge to reclaim a missing Core. Keep the band in your bags while I work."

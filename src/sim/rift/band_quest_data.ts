@@ -26,6 +26,17 @@ export const BAND_RECOVERY_QUEST_IDS: Readonly<Record<RiftTier, string>> = {
   S: 'q_band_recover_s',
 };
 
+/** The crafting step that follows each race: obtain the part, then forge it. */
+export const BAND_FORGE_QUEST_IDS: Readonly<Record<RiftTier, string>> = {
+  C: 'q_band_forge_c',
+  B: 'q_band_forge_b',
+  A: 'q_band_forge_a',
+  S: 'q_band_forge_s',
+};
+
+export const bandPartEvent = (tier: RiftTier): string => `rift_band_part_${tier}`;
+export const bandForgedEvent = (tier: RiftTier): string => `rift_band_forged_${tier}`;
+
 export const bandRaceEvent = (tier: RiftTier, recovery: boolean): string =>
   recovery ? `rift_recovery_win_${tier}` : `rift_race_win_${tier}`;
 

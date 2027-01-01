@@ -24765,6 +24765,34 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.quests.q_band_heart.completion':
     '看看這枚稜彩裂隙核心裡面。那是咱們的草甸。用銘文師製作的 S 級裂隙鑲座，把核心鍛進戒指。無論你走到哪裡，裂隙穿行都能帶你回到我們身邊。',
   'entities.quests.q_band_heart.objectives.0.label': '贏得一場 S 級裂隙競速',
+  'entities.quests.q_band_forge_c.title': '火花之家',
+  'entities.quests.q_band_forge_c.text':
+    '火花沒有安身之處就會熄滅，{playerName}。我們需要一個戒環框架來留住它。珠寶匠能用優質鋨礦石和裂隙精華做出來。你若懂這門手藝就自己做，不懂就去換一個。然後把框架和裂隙核心帶到我的熔爐來。',
+  'entities.quests.q_band_forge_c.completion':
+    '聽，它在嗡鳴。這是你的第一枚裂隙鍛造之戒，{playerName}。它現在還很微小，可我見過的第一道裂隙也是如此。外面還有更強的核心等著它。',
+  'entities.quests.q_band_forge_c.objectives.0.label': '獲得一個戒環框架',
+  'entities.quests.q_band_forge_c.objectives.1.label': '在裂隙熔爐鍛造裂隙鍛造之戒',
+  'entities.quests.q_band_forge_b.title': '彌合裂紋',
+  'entities.quests.q_band_forge_b.text':
+    '更強的核心需要更牢固的鑲座。去找銘文師要一個 B 級裂隙鑲座，你若懂銘文也可以自己做。裂隙精華是其中的關鍵。把它和核心、戒指一起帶來，咱們在熔爐旁把那道裂紋彌合。',
+  'entities.quests.q_band_forge_b.completion':
+    '用拇指摸摸看，一絲縫隙都沒有了。這枚戒指現在能鑲更好的寶石，它已經在被下一道裂隙牽引了。',
+  'entities.quests.q_band_forge_b.objectives.0.label': '獲得一個 B 級裂隙鑲座',
+  'entities.quests.q_band_forge_b.objectives.1.label': '在裂隙熔爐將戒指提升至 B 級',
+  'entities.quests.q_band_forge_a.title': '金屬中的鐘聲',
+  'entities.quests.q_band_forge_a.text':
+    '那枚核心裡的回響會把普通戒指震碎，只有 A 級裂隙鑲座才能穩住它。這需要一位老練的銘文師和大量裂隙精華。把鑲座、核心和戒指帶來，咱們教它如何鳴響。',
+  'entities.quests.q_band_forge_a.completion':
+    '好了，把它貼到耳邊，{playerName}。是鷗港的鐘聲，像清晨一樣清澈。我差點忘了這聲音。',
+  'entities.quests.q_band_forge_a.objectives.0.label': '獲得一個 A 級裂隙鑲座',
+  'entities.quests.q_band_forge_a.objectives.1.label': '在裂隙熔爐將戒指提升至 A 級',
+  'entities.quests.q_band_forge_s.title': '最後的鑲座',
+  'entities.quests.q_band_forge_s.text':
+    '這是我所知最精湛的工藝。去找一位銘文大師，弄到 S 級裂隙鑲座。它耗費的裂隙精華比之前任何鑲座都多。把它和核心、戒指一起帶來，咱們把開了頭的事做完。',
+  'entities.quests.q_band_forge_s.completion':
+    '超凡之戒。我只畫過它，{playerName}，從未親手拿過。戴上它，想歇腳的時候，裂隙穿行隨時會帶你回到這片草甸。',
+  'entities.quests.q_band_forge_s.objectives.0.label': '獲得一個 S 級裂隙鑲座',
+  'entities.quests.q_band_forge_s.objectives.1.label': '在裂隙熔爐鍛造超凡之戒',
   'entities.quests.q_band_recover_c.title': '失而復得',
   'entities.quests.q_band_recover_c.text':
     '鐵砧還記得我為你鍛造的那枚戒指，{playerName}。再贏一場 C 級裂隙競速，就能重新點燃它的核心。帶上一個新戒環框架和 5 個裂隙精華到我的熔爐旁來。重鑄的戒指仍是 C 級，插槽全空，也沒有附魔。',

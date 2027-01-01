@@ -26155,6 +26155,34 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.quests.q_band_heart.completion':
     'この虹色のリフトの核をのぞいてみろ。私たちの草原が見えるだろう。銘文師が作ったSランクのリフトの石座と一緒に指輪に鍛え込むんだ。どこへ行っても、リフト歩行でここへ戻ってこられるぞ。',
   'entities.quests.q_band_heart.objectives.0.label': 'Sランクのリフト競争で勝利する',
+  'entities.quests.q_band_forge_c.title': '火花の居場所',
+  'entities.quests.q_band_forge_c.text':
+    '居場所のない火花は消えてしまうぞ、{playerName}。受け止める指輪の枠が必要だ。宝石細工師なら、上質なオスミウム鉱石とリフトエッセンスで作れる。心得があるなら自分で作るか、誰かから譲ってもらえ。枠とリフトの核を私の炉へ持ってこい。',
+  'entities.quests.q_band_forge_c.completion':
+    'この唸りを聞いてみろ。お前の最初のリフト鍛造の指輪だ、{playerName}。まだ小さいが、私が初めて見た裂け目もそうだった。もっと強い核がこの先で待っているぞ。',
+  'entities.quests.q_band_forge_c.objectives.0.label': '指輪の枠を手に入れる',
+  'entities.quests.q_band_forge_c.objectives.1.label': 'リフトの炉でリフト鍛造の指輪を鍛造する',
+  'entities.quests.q_band_forge_b.title': 'ひびを閉じて',
+  'entities.quests.q_band_forge_b.text':
+    '強い核には強い石座が要る。銘文師にBランクのリフトの石座を頼むか、銘文の心得があるなら自分で作れ。要となるのはリフトエッセンスだ。核と指輪も一緒に持ってこい。炉であのひびを閉じてやろう。',
+  'entities.quests.q_band_forge_b.completion':
+    '親指でなぞってみろ。継ぎ目ひとつ残っていない。これでもっと上等な宝石もはめられる。指輪はもう次の裂け目へ引かれているぞ。',
+  'entities.quests.q_band_forge_b.objectives.0.label': 'Bランクのリフトの石座を手に入れる',
+  'entities.quests.q_band_forge_b.objectives.1.label': 'リフトの炉で指輪をランクBに上げる',
+  'entities.quests.q_band_forge_a.title': '金属に宿る鐘',
+  'entities.quests.q_band_forge_a.text':
+    'その核の響きは、並の指輪なら砕いてしまう。抑えられるのはAランクのリフトの石座だけだ。熟練の銘文師と、たっぷりのリフトエッセンスが要る。石座と核と指輪を持ってくれば、鳴り方を教えてやろう。',
+  'entities.quests.q_band_forge_a.completion':
+    'さあ、耳に当ててみろ、{playerName}。カモメ港の鐘だ。朝のように澄んでいる。この音を忘れかけていたよ。',
+  'entities.quests.q_band_forge_a.objectives.0.label': 'Aランクのリフトの石座を手に入れる',
+  'entities.quests.q_band_forge_a.objectives.1.label': 'リフトの炉で指輪をランクAに上げる',
+  'entities.quests.q_band_forge_s.title': '最後の石座',
+  'entities.quests.q_band_forge_s.text':
+    '私の知る最高の仕事だ。銘文の達人を探し、Sランクのリフトの石座を手に入れろ。これまでのどの石座よりも多くのリフトエッセンスが要る。核と指輪と一緒に持ってこい。始めたことを終わらせよう。',
+  'entities.quests.q_band_forge_s.completion':
+    '超越の指輪だ。図に描いたことはあっても、手にしたことはなかったよ、{playerName}。はめておけ。休みたくなったら、リフト歩行がいつでもこの草原へ連れ戻してくれる。',
+  'entities.quests.q_band_forge_s.objectives.0.label': 'Sランクのリフトの石座を手に入れる',
+  'entities.quests.q_band_forge_s.objectives.1.label': 'リフトの炉で超越の指輪を鍛造する',
   'entities.quests.q_band_recover_c.title': '失われたもの',
   'entities.quests.q_band_recover_c.text':
     '金床はお前に鍛えてやった指輪を覚えているぞ、{playerName}。もう一度Cランクのリフト競争に勝ち、核に再び火をともせ。新しい指輪の枠とリフトエッセンス5個を私の炉へ持ってこい。作り直した指輪はCランクで、ソケットは空、付与効果もないぞ。',

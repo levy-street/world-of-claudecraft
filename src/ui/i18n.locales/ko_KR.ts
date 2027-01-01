@@ -26154,6 +26154,34 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'entities.quests.q_band_heart.completion':
     '이 오색 균열의 핵을 들여다보게. 저 안에 우리 초원이 보이지? 각인사가 만든 S등급 균열 받침과 함께 반지에 벼려 넣게. 어디로 가든 균열 걷기로 우리 곁에 돌아올 수 있을 걸세.',
   'entities.quests.q_band_heart.objectives.0.label': 'S등급 균열 경주에서 승리',
+  'entities.quests.q_band_forge_c.title': '불꽃이 깃들 곳',
+  'entities.quests.q_band_forge_c.text':
+    '깃들 곳 없는 불꽃은 사그라드는 법이네, {playerName}. 불꽃을 담을 반지 틀이 필요해. 보석세공사라면 상급 오스뮴 광석과 균열 정수로 만들 수 있지. 기술이 있다면 직접 만들고, 없다면 거래로 구하게. 그런 다음 틀과 균열의 핵을 내 화로로 가져오게.',
+  'entities.quests.q_band_forge_c.completion':
+    '이 울림을 들어 보게. 자네의 첫 균열 단조 반지일세, {playerName}. 아직은 작지만 내가 처음 본 균열도 그랬지. 더 강한 핵들이 기다리고 있다네.',
+  'entities.quests.q_band_forge_c.objectives.0.label': '반지 틀 구하기',
+  'entities.quests.q_band_forge_c.objectives.1.label': '균열의 화로에서 균열 단조 반지 단조하기',
+  'entities.quests.q_band_forge_b.title': '틈을 메우며',
+  'entities.quests.q_band_forge_b.text':
+    '더 강한 핵에는 더 튼튼한 받침이 필요하네. 각인사에게 B등급 균열 받침을 부탁하거나, 각인을 안다면 직접 만들게. 균열 정수가 가장 중요하지. 핵과 반지도 함께 가져오게. 화로에서 그 틈을 메우세.',
+  'entities.quests.q_band_forge_b.completion':
+    '엄지로 쓸어 보게. 이음매 하나 남지 않았어. 이제 더 좋은 보석도 끼울 수 있고, 반지는 벌써 다음 균열로 이끌리고 있네.',
+  'entities.quests.q_band_forge_b.objectives.0.label': 'B등급 균열 받침 구하기',
+  'entities.quests.q_band_forge_b.objectives.1.label': '균열의 화로에서 반지를 B등급으로 올리기',
+  'entities.quests.q_band_forge_a.title': '금속에 깃든 종소리',
+  'entities.quests.q_band_forge_a.text':
+    '그 핵의 메아리는 평범한 반지를 산산조각 낼 걸세. A등급 균열 받침만이 붙잡아 둘 수 있지. 숙련된 각인사와 넉넉한 균열 정수가 필요하네. 받침과 핵, 반지를 가져오면 울리는 법을 가르쳐 주겠네.',
+  'entities.quests.q_band_forge_a.completion':
+    '자, 귀에 대 보게, {playerName}. 걸헤이븐의 종소리야. 아침처럼 맑군. 하마터면 이 소리를 잊을 뻔했네.',
+  'entities.quests.q_band_forge_a.objectives.0.label': 'A등급 균열 받침 구하기',
+  'entities.quests.q_band_forge_a.objectives.1.label': '균열의 화로에서 반지를 A등급으로 올리기',
+  'entities.quests.q_band_forge_s.title': '마지막 받침',
+  'entities.quests.q_band_forge_s.text':
+    '내가 아는 가장 정교한 작업일세. 각인의 대가를 찾아 S등급 균열 받침을 구하게. 지금까지의 어떤 받침보다 균열 정수가 많이 들지. 핵과 반지를 함께 가져오게. 우리가 시작한 일을 끝맺세.',
+  'entities.quests.q_band_forge_s.completion':
+    '초월의 반지일세. 그려 보기만 했지 손에 쥐어 본 적은 없었다네, {playerName}. 끼고 있게. 쉬고 싶을 때면 균열 걷기가 언제든 자네를 이 초원으로 데려다줄 걸세.',
+  'entities.quests.q_band_forge_s.objectives.0.label': 'S등급 균열 받침 구하기',
+  'entities.quests.q_band_forge_s.objectives.1.label': '균열의 화로에서 초월의 반지 단조하기',
   'entities.quests.q_band_recover_c.title': '잃어버린 것',
   'entities.quests.q_band_recover_c.text':
     '모루는 내가 자네에게 벼려 준 반지를 기억하고 있네, {playerName}. C등급 균열 경주에서 다시 승리해 핵에 불을 지피게. 새 반지 틀과 균열 정수 5개를 내 화로로 가져오게. 새로 만든 반지는 C등급이고 소켓은 비어 있으며 마법부여도 없네.',
