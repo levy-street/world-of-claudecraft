@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
 import { Sim } from '../src/sim/sim';
@@ -113,5 +113,34 @@ describe('mob cleave', () => {
       (e) => e.targetId === nearE.id && e.amount > 0,
     );
     expect(splash).toBeUndefined();
+  });
+
+  // Rift packs bring several of these at once and every landed swing splashes, so
+  // the trash cleave stays short and light: it clips players stacked on the tank.
+  it.each([
+    ['rift_boneclad', 'Sweeping Arc'],
+    ['rift_hellguard', 'Pitsteel Sweep'],
+  ])('%s splashes lightly, and only right beside its target', (templateId, ability) => {
+    expect(MOBS[templateId].cleave).toEqual({ radius: 3.5, mult: 0.25, name: ability });
+
+    const sim = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true });
+    const main = sim.addPlayer('warrior', 'Tank');
+    const near = sim.addPlayer('warrior', 'Stacked');
+    const spread = sim.addPlayer('warrior', 'Spread');
+    const mob = createMob((sim as any).nextId++, MOBS[templateId], 20, { x: 0, y: 0, z: 0 });
+    mob.hostile = true;
+    (sim as any).addEntity(mob);
+    const mainE = placePlayer(sim, main, 1, 0);
+    const nearE = placePlayer(sim, near, 1, 3); // inside 3.5 yd of the target
+    const spreadE = placePlayer(sim, spread, 1, -4); // outside it, inside the old 7 yd
+    const dealt = vi.spyOn((sim as any).ctx, 'dealDamage');
+
+    for (let i = 0; i < 50; i++) {
+      for (const e of [mainE, nearE, spreadE]) e.hp = e.maxHp;
+      (sim as any).mobSwing(mob, mainE);
+    }
+    const splashed = dealt.mock.calls.filter((c) => c[5] === ability).map((c) => c[1]);
+    expect(splashed.length).toBeGreaterThan(0);
+    expect(splashed.every((e) => e === nearE)).toBe(true);
   });
 });
