@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ABILITIES } from '../src/sim/data';
+import { MOUNT_SUMMON_SECONDS } from '../src/sim/mounts';
 import type { ResolvedAbility } from '../src/sim/sim';
 import type { AbilityDef, Entity } from '../src/sim/types';
 import {
@@ -58,6 +59,10 @@ describe('describeAbilitySummary', () => {
 });
 
 describe('abilityCastLine', () => {
+  it('shows the real Summon Mount channel, unshortened by haste', () => {
+    expect(MOUNT_SUMMON_SECONDS).toBe(1.5);
+    expect(abilityCastLine(resolved(ABILITIES.summon_mount), 0.5)).toBe('1.5 sec cast');
+  });
   it('renders Instant for a zero cast time and the seconds for a timed cast', () => {
     expect(abilityCastLine(resolved(ABILITIES.fireball, { castTime: 0 }))).toBe('Instant');
     expect(abilityCastLine(resolved(ABILITIES.fireball))).toBe('1.5 sec cast');

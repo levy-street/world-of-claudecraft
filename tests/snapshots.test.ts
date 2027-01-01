@@ -88,7 +88,8 @@ import {
 import { CLUE_HUNTS } from '../src/sim/content/clue_hunts';
 import { FARM_PATCHES } from '../src/sim/content/farm_patches';
 import { GOURDLIGHT_PUMPKINS } from '../src/sim/content/gourdlight_pumpkins';
-import { RETIRED_MOUNT_SKIN_IDS } from '../src/sim/content/mount_skins';
+import { mountPresentationKey, RETIRED_MOUNT_SKIN_IDS } from '../src/sim/content/mount_skins';
+import { MOUNT_SPELL_ID } from '../src/sim/content/mount_spell';
 import { MOUNT_RACE_START_PLATFORM, type MountKey } from '../src/sim/content/mounts';
 import { CRAFT_RING, STATION_RADIUS } from '../src/sim/content/professions';
 import { COMBO_RECIPES } from '../src/sim/content/recipes';
@@ -101,6 +102,7 @@ import { enterDungeon } from '../src/sim/instances/dungeons';
 import { emptySaleLog } from '../src/sim/market_sale_log';
 import { createCannonEncounter } from '../src/sim/minigames/cannon_encounter';
 import { MOUNT_RACE_COUNTDOWN_TICKS } from '../src/sim/mount_race';
+import { grantRidingSkill } from '../src/sim/mounts';
 import { farmPatchesFor } from '../src/sim/moved_objects';
 import { petOf, serializePet, summonPet } from '../src/sim/pet/pet_commands';
 import { livePlaytimeSeconds } from '../src/sim/playtime';
@@ -10791,6 +10793,60 @@ describe('mount skin identity round trip', () => {
       expect(server.sim.meta(wearer.pid)?.mountSkinId ?? null).toBeNull();
     },
   );
+  // The reported bug, end to end: an alt with Riding and no reins of its own
+  // (another character holds them, so the vendor refuses a second set) casts the
+  // Summon Mount spell from its own client's spellbook and rides, wearing the
+  // account's look on its own client and on a viewer's.
+  it('Summon Mount rides without reins, taught and worn over the wire', () => {
+    const server = new GameServer();
+    const selfFc = fakeWs();
+    const viewerFc = fakeWs();
+    const wearer = joinServer(server, selfFc, 1, 'Skinned');
+    const observer = joinServer(server, viewerFc, 2, 'Observer');
+    wearer.accountCosmetics.mountSkinIds = ['rickshaw_mount'];
+    const meta = server.sim.meta(wearer.pid)!;
+    const self = bareClient(wearer.pid);
+    const viewer = bareClient(observer.pid);
+    const step = (ticks = 1) => {
+      for (let i = 0; i < ticks; i++) {
+        server.sim.tick();
+        broadcast(server);
+        (self as unknown as SnapshotApplier).applySnapshot(lastSnap(selfFc.sent));
+        (viewer as unknown as SnapshotApplier).applySnapshot(lastSnap(viewerFc.sent));
+      }
+    };
+    const cast = () =>
+      server.handleMessage(
+        wearer,
+        JSON.stringify({ t: 'cmd', cmd: 'cast', ability: MOUNT_SPELL_ID }),
+      );
+    const clientKnows = () => self.known.some((k) => k.def.id === MOUNT_SPELL_ID);
+    step();
+    expect(clientKnows()).toBe(false);
+    cast(); // untrained: the server refuses whatever the client sends
+    step(40);
+    expect(self.entities.get(wearer.pid)!.mountKey).toBe('');
+
+    grantRidingSkill(server.sim.ctx, meta, false);
+    step();
+    expect(clientKnows()).toBe(true);
+    expect(meta.inventory.some((s) => s.itemId.startsWith('reins_'))).toBe(false);
+    server.handleMessage(
+      wearer,
+      JSON.stringify({ t: 'cmd', cmd: 'change_mount_skin', skin: 'rickshaw_mount' }),
+    );
+    step();
+    cast();
+    step(40);
+    for (const client of [self, viewer]) {
+      const rider = client.entities.get(wearer.pid)!;
+      expect(rider.mountKey).toBe('valorsteed');
+      expect(mountPresentationKey(rider.mountKey, rider.mountSkinId)).toBe('rickshaw_mount');
+    }
+    cast(); // pressed while riding: dismount
+    step();
+    expect(self.entities.get(wearer.pid)!.mountKey).toBe('');
+  });
   it('shares the identity-update rate limit with other cosmetics', () => {
     const now = vi.spyOn(Date, 'now').mockReturnValue(1_700_000_000_000);
     try {

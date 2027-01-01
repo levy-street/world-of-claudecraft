@@ -39,11 +39,12 @@ import { consumeRequiredAura, hasRequiredAura } from './required_aura';
 import { isDispellableAura } from '../aura_classify';
 import { nearestAttackerId } from '../auto_acquire_target';
 import { completeAlliedHearthstoneCast } from '../content/faction_rewards';
+import { MOUNT_SPELL_ID } from '../content/mount_spell';
 import { ITEMS, isDelvePos, MOBS, zoneAt } from '../data';
 import { recalcPlayerStats } from '../entity';
 import { instanceInfoAt } from '../instances/dungeons';
 import { completeKitUse, validateKitUse } from '../mob/trash_kit/encounter_use';
-import { forceDismount } from '../mounts';
+import { forceDismount, toggleMount } from '../mounts';
 import { canActivateDivineAscension, hasDevotion, spendDevotion } from '../paladin_devotion';
 import { notePetAssistCast } from '../pet/pet_assist';
 import { scalePrimaryHealing } from '../primary_healing';
@@ -1095,6 +1096,13 @@ export function castAbility(
     return;
   }
   meta.lastActiveTick = ctx.tickCount; // a cast attempt is a deliberate action
+  // Summon Mount is the riding toggle, not a spell: the mount system owns every
+  // gate, the channel and the dismount (mounts.ts toggleMount). Handing it over
+  // here keeps the cast path's own rules (GCD, dismount-on-cast) off it.
+  if (res.def.id === MOUNT_SPELL_ID) {
+    toggleMount(ctx, p.id);
+    return;
+  }
   const ability = res.def;
   if (cancelRecedingShell(ctx, p, meta, ability.id)) return;
   if (ability.devotionCost && !hasDevotion(p, ability.devotionCost)) {

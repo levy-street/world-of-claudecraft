@@ -19,6 +19,8 @@ interface PresentationState {
   activeLoadout: number;
   equipment: Partial<Record<EquipSlot, string>>;
   questsDone: Set<string>;
+  /** The mirrored riding skill, which teaches Summon Mount (abilitiesKnownAt). */
+  ridingTrained(): boolean;
 }
 interface TalentWire {
   alloc?: unknown;
@@ -56,7 +58,7 @@ export function buildClientAbilityPresentation(
     activeLoadout,
     mods,
     known: membershipAbilities(
-      abilitiesKnownAt(cls, level, mods, current.questsDone),
+      abilitiesKnownAt(cls, level, mods, current.questsDone, current.ridingTrained()),
       membershipActive,
     ),
   };

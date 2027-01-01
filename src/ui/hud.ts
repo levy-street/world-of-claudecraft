@@ -30,7 +30,7 @@ import {
 } from '../game/ui_tier_knobs';
 import { voice, voiceDistanceGain } from '../game/voice';
 import type { ClaudiumStoreItem } from '../net/economy_sdk';
-import { castBarState, consumeBarState, mountSummonBarState } from '../render/cast_bar';
+import { castBarState, consumeBarState, mountSummonBarStateFor } from '../render/cast_bar';
 import {
   CharacterPreview,
   modularKeyFor,
@@ -391,6 +391,7 @@ import {
   createActionBarView,
 } from './hud/action_bar/action_bar_view';
 import type { ActionBarVisibility } from './hud/action_bar/action_bar_visibility_core';
+import { syncActionBarWorldInput } from './hud/action_bar/action_bar_world_input';
 import {
   confirmPendingAutoAttackEngage,
   deferAutoAttackUntilCastEnd,
@@ -449,6 +450,7 @@ import {
 } from './hud/action_bar/mobile_action_page_view';
 import { buildMobileActionRing } from './hud/action_bar/mobile_action_ring_controller';
 import type { MobileActionRingPainter } from './hud/action_bar/mobile_action_ring_painter';
+import { wearMountLook } from './hud/action_bar/mount_shortcut_core';
 import { petSlotText } from './hud/action_bar/pet_slot_core';
 import { playerStealthed } from './hud/action_bar/player_stealthed';
 import { RADIAL_DIRECTIONS, type RadialDirection } from './hud/action_bar/radial_action_core';
@@ -7083,6 +7085,9 @@ export class Hud {
   private syncSlotMap(): void {
     if (typeof this.sim.spectating === 'string') return; // a foreign kit must not reseed any bar
     this.actionBarController.syncKnownAbilities();
+    this.actionBarController.replaceMountShortcut((look, inView) =>
+      wearMountLook(this.sim, look, inView),
+    );
     // The pad's bar gets the same offer minus passives, and stances ride along
     // because pad mode hides the stance bar: a stance learned after the seed
     // (Defensive Stance, the druid forms) is otherwise unreachable without the
@@ -8921,7 +8926,7 @@ export class Hud {
     ) {
       playerCast.visible = false;
     }
-    const playerMountSummon = mountSummonBarState(p.mountCastRemaining, p.mountCastKey);
+    const playerMountSummon = mountSummonBarStateFor(p);
     const playerConsume = consumeBarState(p.eating, p.drinking);
     let playerCastInput = this.playerCastBarInput;
     if (playerCastInput) {
@@ -9018,33 +9023,16 @@ export class Hud {
     // this stays correct on both hosts. Shared by every action-bar-family view
     // below (desktop bar, mobile ring, consumables quick bar).
     const stealthed = playerStealthed(p.auras);
-    let actionBarWorld = this.actionBarWorldInput;
-    if (actionBarWorld) {
-      actionBarWorld.player = p;
-      actionBarWorld.target = target ?? null;
-      actionBarWorld.inventory = sim.inventory;
-      actionBarWorld.wornTrinketId = sim.equipment.trinket;
-      actionBarWorld.stealthed = stealthed;
-      actionBarWorld.paladinSpec = sim.talentSpec;
-      actionBarWorld.playerClass = sim.cfg.playerClass;
-      actionBarWorld.fateThreads = fateThreads;
-      actionBarWorld.entities = sim.entities.values();
-      actionBarWorld.activeAimSlot = this.groundAim.activeSlot();
-    } else {
-      actionBarWorld = {
-        player: p,
-        target: target ?? null,
-        inventory: sim.inventory,
-        wornTrinketId: sim.equipment.trinket,
-        stealthed,
-        paladinSpec: sim.talentSpec,
-        playerClass: sim.cfg.playerClass,
-        fateThreads,
-        entities: sim.entities.values(),
-        activeAimSlot: this.groundAim.activeSlot(),
-      };
-      this.actionBarWorldInput = actionBarWorld;
-    }
+    const actionBarWorld = syncActionBarWorldInput(
+      this.actionBarWorldInput,
+      sim,
+      p,
+      target ?? null,
+      stealthed,
+      fateThreads,
+      this.groundAim.activeSlot(),
+    );
+    this.actionBarWorldInput = actionBarWorld;
     actionBarWorld.pet = this.renderPetBar(pet);
     this.cooldownManager.paint(actionBarWorld);
     this.shardpikeBar.paint(p.dead);

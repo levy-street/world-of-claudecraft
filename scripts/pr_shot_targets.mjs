@@ -4639,6 +4639,7 @@ export const TARGETS = [
         const meta = game.sim.players.get(p.id);
         if (!meta) return false;
         meta.ridingTrained = true;
+        game.sim.setPlayerLevel(p.level, p.id); // rebuilds the known list (Summon Mount)
         game.sim.addItem('reins_valorsteed', 1, p.id);
         p.mountKey = 'valorsteed';
         p.mountCastRemaining = 0;

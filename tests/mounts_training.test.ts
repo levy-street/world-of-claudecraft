@@ -8,6 +8,7 @@
 // content; this file drives them as-is.
 
 import { describe, expect, it } from 'vitest';
+import { MOUNT_SPELL_ID } from '../src/sim/content/mount_spell';
 import {
   MOUNT_KEYS,
   MOUNT_RACE_COURSE,
@@ -52,7 +53,10 @@ describe('character riding ranks', () => {
         command === 'vendor'
           ? sim.buyItem(npcId, 'riding_training', { expectedRidingTier })
           : sim.learnRiding(npcId, expectedRidingTier);
+      const knowsSpell = () => meta.known.some((k) => k.def.id === MOUNT_SPELL_ID);
+      expect(knowsSpell()).toBe(false);
       buy(0);
+      expect(knowsSpell()).toBe(true); // the purchase itself teaches Summon Mount
       buy(0);
       buy(); // Old clients cannot silently upgrade a trained character.
       expect(sim.ridingTrainingTier()).toBe(1);

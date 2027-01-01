@@ -2992,6 +2992,9 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.lightning_overload.description':
     '被動：電弧箭與叉狀閃電有 20% 機率觸發電弧超載，再次擊中其首個目標，造成 50% 的傷害，並獲得 1 點雷霆。（雷霆召喚）',
   'entities.abilities.lightning_overload.name': '電弧超載',
+  'entities.abilities.summon_mount.description':
+    '召喚你的坐騎，並顯示你選擇的坐騎造型。移動會取消召喚。騎乘時再次使用可立即下坐騎。戰鬥中、戰場內或船上無法召喚坐騎。',
+  'entities.abilities.summon_mount.name': '召喚坐騎',
   'entities.abilities.thunderstorm.description':
     '喚下一記雷鳴，對 10 碼內的敵人造成 {damage} 點自然傷害，並使其減速 50%，持續 5 秒。恢復你最大法力值的 8%。傷害隨法術強度提升。（雷霆召喚）',
   'entities.abilities.thunderstorm.name': '破風雷擊',

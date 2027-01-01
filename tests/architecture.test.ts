@@ -391,6 +391,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/quest/dungeon_guide_dialog_core.ts',
   'src/ui/hud/dungeon/dungeon_guide_speech_view.ts',
   'src/ui/hud/action_bar/trinket_slot_core.ts',
+  'src/ui/hud/action_bar/mount_shortcut_core.ts',
   'src/ui/hud/action_bar/action_bar_item_core.ts',
   'src/ui/hud/quest/prof_intro_hint_core.ts',
   'src/ui/hud/quest/clue_step_row_view.ts',
@@ -534,6 +535,8 @@ const UI_PURE_CORES = [
   // armory_card_view twin for the account-mount SKUs.
   'src/ui/store_mount_card_view.ts',
   'src/ui/mount_inspect_view.ts',
+  // What the Summon Mount spell's icon shows (worn skin, else the summoned mount).
+  'src/ui/mount_spell_icon_core.ts',
   'src/ui/daily_rewards_reason_view.ts',
   // The daily-rewards spin wheel's markup and its landing geometry (Bank Storage
   // phase 17). The overlay ELEMENT lives in the thin painter beside it.

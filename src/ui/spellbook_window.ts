@@ -51,6 +51,7 @@
 // tests/spellbook_tick_repaint.test.ts.
 
 import { audio } from '../game/audio';
+import { MOUNT_SPELL_ID } from '../sim/content/mount_spell';
 import { ABILITIES, CLASSES } from '../sim/data';
 import type { ResolvedAbility } from '../sim/sim';
 import type { AbilityDef } from '../sim/types';
@@ -68,6 +69,8 @@ import {
 } from './hud/action_bar/hotbar';
 import { formatNumber, t } from './i18n';
 import { iconDataUrl } from './icons';
+import { mountSpellIconUrl } from './mount_spell_icon';
+import { mountSpellLook } from './mount_spell_icon_core';
 import { buildSpellbookView, type SpellbookRow } from './spellbook_view';
 import { svgIcon } from './ui_icons';
 
@@ -175,6 +178,10 @@ export class SpellbookWindow {
   // them, because it only hides the root (the nodes stay attached and correct, and
   // re-opening re-renders anyway).
   private attackToggle: HTMLButtonElement | null = null;
+  // The Summon Mount row's icon and the look it was painted for
+  // (refreshMountIconIfChanged); collected at build like the toggles.
+  private mountIcon: HTMLElement | null = null;
+  private mountIconLook = '';
   private readonly rowToggles: RowToggle[] = [];
   // The action-bar state those toggles were painted from. Everything the refresh
   // writes is a function of exactly these three, so an unchanged frame has nothing
@@ -287,6 +294,19 @@ export class SpellbookWindow {
       return;
     }
     this.refreshHotbarControlsIfChanged();
+    this.refreshMountIconIfChanged();
+  }
+
+  // Summon Mount's icon follows the rider's look: the worn mount skin (which the
+  // Cosmetics window can change while the book stays open), else the default mount. One allocation-free look compare per frame, and only
+  // while that row exists; a changed look rewrites just the icon.
+  private refreshMountIconIfChanged(): void {
+    const icon = this.mountIcon;
+    if (!icon) return;
+    const look = this.mountLook();
+    if (look === this.mountIconLook) return;
+    this.mountIconLook = look;
+    icon.style.backgroundImage = `url(${mountSpellIconUrl(look)})`;
   }
 
   /**
@@ -387,6 +407,7 @@ export class SpellbookWindow {
     list.className = 'spell-list';
     list.setAttribute('role', 'list');
     el.appendChild(list);
+    for (const row of view.leadRows) this.appendRow(list, row);
     this.appendAttackRow(list, view.attackOnBar);
     for (const row of view.rows) this.appendRow(list, row);
     if (view.empty) {
@@ -548,6 +569,7 @@ export class SpellbookWindow {
   private forgetToggles(): void {
     this.attackToggle = null;
     this.rowToggles.length = 0;
+    this.mountIcon = null;
   }
 
   // The pinned basic Attack row, first in the list (classic spellbooks lead with
@@ -660,9 +682,13 @@ export class SpellbookWindow {
           })
         : t('abilityUi.spellbook.unlearnedAbilityAria', { name, level: learnLevel }),
     );
-    el.innerHTML = `<div class="spell-icon ui-socket ui-socket--bag" style="background-image:url(${iconDataUrl('ability', row.abilityId)})"></div>
+    el.innerHTML = `<div class="spell-icon ui-socket ui-socket--bag" style="background-image:url(${this.rowIconUrl(row.abilityId)})"></div>
         <div class="spell-text"><div class="spell-name">${esc(name)}${known && known.rank > 1 ? ` <span class="spell-rank">${esc(t('abilityUi.tooltip.rank', { rank: this.formatAbilityNumber(known.rank) }))}</span>` : ''}</div>
         <div class="spell-sub">${locked ? esc(t('abilityUi.spellbook.trainableAtLevel', { level: learnLevel })) : esc(summary)}</div></div>`;
+    if (row.abilityId === MOUNT_SPELL_ID) {
+      this.mountIcon = el.querySelector<HTMLElement>('.spell-icon');
+      this.mountIconLook = this.mountLook();
+    }
     if (known && isAbilityActionBarEligible(def)) {
       const toggle = document.createElement('button');
       toggle.type = 'button';
@@ -774,6 +800,17 @@ export class SpellbookWindow {
     if (!dt) return;
     dt.setData(HOTBAR_ACTION_MIME, encodeHotbarAction(action));
     dt.setData('text/plain', action.id);
+  }
+
+  // Summon Mount's icon follows the rider's look (worn skin, else the default
+  // mount); every other row draws its own ability icon.
+  private rowIconUrl(abilityId: string): string {
+    if (abilityId !== MOUNT_SPELL_ID) return iconDataUrl('ability', abilityId);
+    return mountSpellIconUrl(this.mountLook());
+  }
+
+  private mountLook(): string {
+    return mountSpellLook(this.deps.world().player.mountSkinId);
   }
 
   private abilityName(def: AbilityDef): string {

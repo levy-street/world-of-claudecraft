@@ -17452,6 +17452,10 @@ export const da_DK: EnTranslations = {
         "name": "Kurer",
         "description": "Fremkald et flyvende æsel til at bære genstande mellem dine tasker og den nærmeste bank. Hver rejse tager op til 15 sekunder til banken og op til 15 sekunder tilbage, med hurtigere flyvning på længere ruter. Vælg op til 24 stakke pr. tur. Returnerede genstande opbevares som overskud i fulde tasker, og kureren forsvinder så, indtil den fremkaldes igen. Hjemrejsen sættes på pause, mens du er død eller inde i en instans. Medlemskab kræves for at starte en ny tur."
       },
+      "summon_mount": {
+        "name": "Summon Mount",
+        "description": "Summon your mount, wearing your chosen mount look. Moving cancels the summon. Use again while riding to dismount instantly. You cannot summon a mount in combat, in a battleground, or aboard a ship."
+      },
       "sport_kick": {
         "name": "Spark",
         "description": "Spark bolden langs jorden mod sigtepunktet."

@@ -275,7 +275,10 @@ export function applyReferralRewardState(
     meta.bankWireRev++;
   }
   if (changed('buddies')) meta.buddies = restoreBuddyCollection(after.buddies);
-  if (changed('ridingTrained')) meta.ridingTrained = after.ridingTrained === true;
+  if (changed('ridingTrained')) {
+    meta.ridingTrained = after.ridingTrained === true;
+    ctx.refreshKnownAbilities(meta, true); // Riding teaches Summon Mount.
+  }
   if (changed('mountTrainingFeePaid'))
     meta.mountTrainingFeePaid = after.mountTrainingFeePaid === true;
   meta.referralRewards = after.referralRewards ? structuredClone(after.referralRewards) : undefined;

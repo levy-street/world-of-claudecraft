@@ -92,6 +92,10 @@ export interface ActionBarLayout {
   forms: Partial<Record<ActionBarLayoutForm, ActionBarFormLayout>>;
   // Optional specialization-specific layouts for the normal action bar.
   specs?: Partial<Record<string, ActionBarFormLayout>>;
+  // The one-time reins-to-Summon-Mount conversion is settled for this character
+  // (src/ui/hud/action_bar/mount_shortcut_core.ts). It travels with the bar so a
+  // second device never converts reins the player dragged on afterwards.
+  mountSpell?: true;
 }
 
 // The stored per-character document: one v1 layout per input-surface profile.
@@ -215,6 +219,7 @@ export function sanitizeActionBarLayout(value: unknown): ActionBarLayout | null 
       result.specs = specs;
     }
   }
+  if (value.mountSpell === true) result.mountSpell = true;
   return result;
 }
 

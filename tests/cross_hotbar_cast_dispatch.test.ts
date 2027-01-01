@@ -431,7 +431,10 @@ describe('Hud.castCrossHotbarAction fallback for an action off the desktop bar',
 // filter creeping back here would silently strand Guarded Stance on a pad again.
 describe('Hud.syncSlotMap known-ability offer to the pad', () => {
   interface SyncHarness {
-    actionBarController: { syncKnownAbilities: ReturnType<typeof vi.fn> };
+    actionBarController: {
+      syncKnownAbilities: ReturnType<typeof vi.fn>;
+      replaceMountShortcut: ReturnType<typeof vi.fn>;
+    };
     optionsHooks: { gamepad: { syncCrossHotbarKnown: ReturnType<typeof vi.fn> } };
     sim: { known: { def: AbilityDef }[] };
     currentMobileActionPage: ReturnType<typeof vi.fn>;
@@ -442,7 +445,7 @@ describe('Hud.syncSlotMap known-ability offer to the pad', () => {
    *  player's known list and the gamepad options hook it offers ids to. */
   function makeSyncHud(knownIds: readonly string[]): SyncHarness {
     const hud = Object.create(Hud.prototype) as unknown as SyncHarness;
-    hud.actionBarController = { syncKnownAbilities: vi.fn() };
+    hud.actionBarController = { syncKnownAbilities: vi.fn(), replaceMountShortcut: vi.fn() };
     hud.optionsHooks = { gamepad: { syncCrossHotbarKnown: vi.fn() } };
     // Real content records: what makes an id a stance is the shipped
     // exclusiveGroup, not a shape the test gets to invent for itself.

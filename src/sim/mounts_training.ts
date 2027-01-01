@@ -26,7 +26,7 @@
 
 import { MOUNT_RACE_START_PLATFORM, STABLE_PADDOCK, TRAINING_MOUNT_KEY } from './content/mounts';
 import { QUESTS } from './data';
-import { forceDismount, forceTrainingMount } from './mounts';
+import { forceDismount, forceTrainingMount, grantRidingSkill } from './mounts';
 import {
   BASIC_RIDING_FEE_COPPER,
   ridingMoveSpeedPct,
@@ -133,7 +133,6 @@ export function learnRiding(
     return;
   }
   meta.copper -= fee;
-  meta.ridingTrained = true;
   meta.ridingTier = tier === 0 ? 1 : 2;
   e.ridingTier = meta.ridingTier;
   ctx.notice(
@@ -142,6 +141,7 @@ export function learnRiding(
       ? NOTICE_RIDING_LEARNED
       : `You have learned Advanced Riding. Your mount speed is increased by ${Math.round(ridingMoveSpeedPct(2) * 100)}%.`,
   );
+  grantRidingSkill(ctx, meta, true);
 }
 
 /** Whether this player still needs to clear the course for the accepted riding

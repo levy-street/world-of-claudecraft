@@ -17452,6 +17452,10 @@ export const fr_CA: EnTranslations = {
         "name": "Messager",
         "description": "Invoquez un âne volant pour transporter des objets entre vos sacs et la banque la plus proche. Chaque trajet prend jusqu'à 15 secondes vers la banque et jusqu'à 15 secondes au retour, avec un vol plus rapide sur les longs parcours. Choisissez jusqu'à 24 piles par voyage. Les objets rapportés débordent des sacs pleins, puis le messager disparaît jusqu'à sa prochaine invocation. Le retour est suspendu quand vous êtes mort ou dans une instance. Un abonnement est nécessaire pour commencer un nouveau trajet."
       },
+      "summon_mount": {
+        "name": "Summon Mount",
+        "description": "Summon your mount, wearing your chosen mount look. Moving cancels the summon. Use again while riding to dismount instantly. You cannot summon a mount in combat, in a battleground, or aboard a ship."
+      },
       "sport_kick": {
         "name": "Coup de pied",
         "description": "Poussez le ballon au sol vers le point visé."

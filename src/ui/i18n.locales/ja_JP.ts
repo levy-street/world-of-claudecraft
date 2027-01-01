@@ -1435,6 +1435,9 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'entities.abilities.lightning_overload.description':
     'パッシブ：電弧の矢とスカイブランチには20%の確率でオーバーロードする効果があり、最初の対象に与えたダメージの50%で再度攻撃し、雷鳴を1得ます。（サンダーコール）',
   'entities.abilities.lightning_overload.name': '電弧のオーバーロード',
+  'entities.abilities.summon_mount.description':
+    '選択した外見のマウントを召喚します。移動すると召喚は中断されます。騎乗中にもう一度使うと即座に降ります。戦闘中、戦場、船上ではマウントを召喚できません。',
+  'entities.abilities.summon_mount.name': 'マウント召喚',
   'entities.abilities.thunderstorm.description':
     '雷鳴を呼び下ろし、10ヤード以内の敵に{damage}の自然ダメージを与え、5秒間50%減速させます。最大マナの8%を回復します。ダメージは呪文威力とともに上がります。（サンダーコール）',
   'entities.abilities.thunderstorm.name': '嵐砕き',
