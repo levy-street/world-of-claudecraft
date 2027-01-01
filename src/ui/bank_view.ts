@@ -125,8 +125,8 @@ export interface BankBuyClaudiumModel {
 // src/ ever read either, while an affordability term in the window's repaint
 // signature forced whole-window rebuilds that changed zero pixels whenever a
 // balance crossed the price. Both fields and that term were dropped in phase 13
-// QA. If a treatment is ever wanted, guild_bank_window.ts's `gbank-buy-short` is
-// the family precedent, and the field comes back WITH its painter.
+// QA. If a treatment is ever wanted, the personal vault's `bank-buy-short-label`
+// is the family precedent, and the field comes back WITH its painter.
 
 /** The expand-slots panel: the next block's copper price (null once maxed), the
  *  block size, the maxed flag the painter disables the button on, and (phase 13)
@@ -360,38 +360,51 @@ export function buildBankView(
         cap: s.cap,
       })),
     },
-    // The bag-socket row. Sockets unlock in order, so index < socketsUnlocked
-    // is the unlocked prefix; only the FIRST locked cell offers the wire's
-    // nextSocketCost (the price of exactly that unlock). A filled cell reads
-    // its bag facts through the lookup: an id this bundle predates paints as
-    // a zero-slot general bag rather than vanishing (the grid's R34 rule).
-    sockets: info.socketBags.map((itemId, socket): BankSocketCellModel => {
-      if (socket >= info.socketsUnlocked) {
-        return {
-          kind: 'locked',
-          socket,
-          unlockCost: socket === info.socketsUnlocked ? info.nextSocketCost : null,
-        };
-      }
-      if (itemId === null) return { kind: 'empty', socket };
-      const item = lookup(itemId);
-      return {
-        kind: 'filled',
-        socket,
-        itemId,
-        slots: item?.kind === 'bag' ? (item.bagSlots ?? 0) : 0,
-        slotsLineKey:
-          (item?.kind !== undefined
-            ? bagSlotsLineKey({
-                kind: item.kind,
-                bagSlots: item.bagSlots,
-                materialsOnly: item.materialsOnly,
-              })
-            : null) ?? 'itemUi.tooltip.bagSlots',
-        qualityKey: bagQualityKey(item ?? {}),
-      };
-    }),
+    // The bag-socket row (bankSocketCells owns the rules).
+    sockets: bankSocketCells(info.socketBags, info.socketsUnlocked, info.nextSocketCost, lookup),
   };
+}
+
+/** The bag-socket row cells for any socketed store (the personal bank here,
+ *  the guild bank in guild_bank_view.ts): one cell per socket, always exactly
+ *  socketBags.length. Sockets unlock in order, so index < socketsUnlocked is
+ *  the unlocked prefix; only the FIRST locked cell offers the wire's next
+ *  unlock price (the price of exactly that unlock; never a client table). A
+ *  filled cell reads its bag facts through the lookup: an id this bundle
+ *  predates paints as a zero-slot general bag rather than vanishing (the
+ *  grid's R34 rule). */
+export function bankSocketCells(
+  socketBags: readonly (string | null)[],
+  socketsUnlocked: number,
+  nextUnlockCost: number | null,
+  lookup: BankItemLookup,
+): BankSocketCellModel[] {
+  return socketBags.map((itemId, socket): BankSocketCellModel => {
+    if (socket >= socketsUnlocked) {
+      return {
+        kind: 'locked',
+        socket,
+        unlockCost: socket === socketsUnlocked ? nextUnlockCost : null,
+      };
+    }
+    if (itemId === null) return { kind: 'empty', socket };
+    const item = lookup(itemId);
+    return {
+      kind: 'filled',
+      socket,
+      itemId,
+      slots: item?.kind === 'bag' ? (item.bagSlots ?? 0) : 0,
+      slotsLineKey:
+        (item?.kind !== undefined
+          ? bagSlotsLineKey({
+              kind: item.kind,
+              bagSlots: item.bagSlots,
+              materialsOnly: item.materialsOnly,
+            })
+          : null) ?? 'itemUi.tooltip.bagSlots',
+      qualityKey: bagQualityKey(item ?? {}),
+    };
+  });
 }
 
 /** What a click on a bank slot does: a whole-stack withdraw, the split-stack

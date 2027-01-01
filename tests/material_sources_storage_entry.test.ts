@@ -81,8 +81,16 @@ function guildInfo(): GuildBankInfo {
     slots: [],
     capacity: 24,
     purchasedSlots: 24,
-    nextExpansionPrice: null,
+    level: 2,
+    nextLevelSlots: 85,
     canEdit: true,
+    generalCapacity: 24,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketLevel: 3,
   };
 }
 
@@ -430,7 +438,6 @@ function guildHarness(slots: InvSlot[]): GuildHarness {
           .map((x) => (typeof x === 'object' && x !== null ? JSON.stringify(x) : String(x)))
           .join(',')}`,
       ),
-    guildBankBuySlots: () => calls.push('guildBankBuySlots'),
   };
   const noop = (): void => {};
   const deps: BankWindowDeps = {

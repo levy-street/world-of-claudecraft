@@ -78,7 +78,15 @@ const expectSourcesAgree = (book: GuildBankState): void => {
 };
 
 function bookWith(inventory: InvSlot[]): GuildBankState {
-  return { treasury: 0, inventory, purchasedSlots: 24 };
+  return {
+    treasury: 0,
+    inventory,
+    purchasedSlots: 24,
+    unlockedSockets: 0,
+    socketBags: [null, null, null, null],
+    vault: [],
+    vaultRungs: 0,
+  };
 }
 
 function itemDelta(overrides: Partial<GuildBankOpDelta> = {}): GuildBankOpDelta {

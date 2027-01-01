@@ -154,6 +154,34 @@ describe('decodeGuildBankLogFrame', () => {
     });
   });
 
+  it('keeps the three bag-socket ops (they are guild history, not diagnostics)', () => {
+    const rows = [
+      wireRow({ id: 7, op: 'unlock_socket', itemId: null, count: null, copper: 937_500 }),
+      wireRow({ id: 8, op: 'socket_bag', itemId: 'linen_bag', count: 1 }),
+      wireRow({ id: 9, op: 'unsocket_bag', itemId: 'linen_bag', count: 1 }),
+    ];
+    const decoded = decodeGuildBankLogFrame({ t: 'gbanklog', ok: true, entries: rows });
+    expect(decoded?.entries.map((e) => e.op)).toEqual([
+      'unlock_socket',
+      'socket_bag',
+      'unsocket_bag',
+    ]);
+  });
+
+  it('keeps the three material vault ops', () => {
+    const rows = [
+      wireRow({ id: 7, op: 'buy_vault_rung', itemId: null, count: null, copper: 200_000 }),
+      wireRow({ id: 8, op: 'vault_deposit', itemId: 'copper_ore', count: 5 }),
+      wireRow({ id: 9, op: 'vault_withdraw', itemId: 'copper_ore', count: 5 }),
+    ];
+    const decoded = decodeGuildBankLogFrame({ t: 'gbanklog', ok: true, entries: rows });
+    expect(decoded?.entries.map((e) => e.op)).toEqual([
+      'buy_vault_rung',
+      'vault_deposit',
+      'vault_withdraw',
+    ]);
+  });
+
   it('drops a row whose op is not renderable, the diagnostic ops included', () => {
     // The client re-states the server's allowlist independently, so a server
     // that ever regressed could still not render operator forensics as guild
@@ -332,9 +360,10 @@ describe('ClientWorld.guildBankLog: the on-demand round trip', () => {
   const GATE = {
     treasury: 0,
     slots: [],
-    capacity: 24,
-    purchasedSlots: 24,
-    nextExpansionPrice: 25_000,
+    capacity: 70,
+    purchasedSlots: 0,
+    level: 2,
+    nextLevelSlots: 85,
   };
 
   it('losing the guild bank gate DROPS the installed rows and re-arms the request', () => {

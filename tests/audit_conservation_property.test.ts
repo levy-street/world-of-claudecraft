@@ -326,7 +326,9 @@ type Step =
   | { k: 'withdraw'; a: ActorIndex; pick: number; whole: boolean; cnt: number }
   | { k: 'deposit_gold'; a: ActorIndex; amt: number }
   | { k: 'withdraw_gold'; a: ActorIndex; amt: number }
-  | { k: 'buy'; a: ActorIndex } // rung 0 opens the bank (purse), rungs 1+ expand (treasury)
+  // The retired buy-slots token: the guild level sizes the bank now, so the
+  // server drops it and the step must move nothing.
+  | { k: 'buy'; a: ActorIndex }
   // injected events
   | { k: 'autosave'; a: ActorIndex }
   | { k: 'saveall' } // the shutdown flush
@@ -807,6 +809,9 @@ function addBook(t: Totals, book: GuildBankState | null | undefined): void {
   t.copper += Number(book.treasury) || 0;
   t.copper += ladderBurn(Number(book.purchasedSlots) || 0);
   addSlots(t, book.inventory);
+  // The material vault is a store of its own on the same book: at guild level
+  // 2 and up a material deposit lands there first (src/sim/guild_vault_store.ts).
+  addSlots(t, book.vault);
   addPurgeBurn(t, book);
 }
 
@@ -853,8 +858,8 @@ function diffTotals(expected: Totals, actual: Totals): string {
 
 // ---------------------------------------------------------------------------
 // The world: a real GameServer, two officer sessions of one guild, both at a
-// banker, with the guild's book UNOPENED so ladder rung 0 (open_bank) is
-// reachable inside the op alphabet.
+// banker, with the guild's book stamped at guild level 2 (70 slots) so item
+// deposits land; the paid ladder is retired, so the buy step is inert.
 // ---------------------------------------------------------------------------
 const BANKERS = ['bursar_fernando', 'bursar_petra_vell', 'bursar_aldous_crane'];
 
@@ -1025,6 +1030,9 @@ async function makeWorld(): Promise<World> {
     inventory: DORMANT_SEED.map((s) => ({ ...s, instance: { ...s.instance } })),
     purchasedSlots: 0,
   });
+  // The guild level sizes the bank (src/sim/guild_level.ts): level 2 opens it
+  // at 70 slots, so deposits land. Level 1 would be withdraw-only.
+  server.sim.setGuildBankLevel(GUILD_ID, 2);
   const w: World = { server, actors, clock: Date.now(), rolledBack: false };
   stampAll(w);
   // Establish the durable baseline: every character row and the book row start
@@ -1176,13 +1184,17 @@ function applyOp(w: World, s: Step): boolean {
       return true;
     }
     case 'withdraw': {
+      // One pick over both stores: the ordinary slots first, then the material
+      // vault rows (where a material deposit lands first from guild level 2).
       const book = w.server.sim.guildBanks.get(GUILD_ID);
-      const n = book?.inventory.length ?? 0;
+      const slots = book?.inventory.length ?? 0;
+      const n = slots + (book?.vault.length ?? 0);
       if (n === 0) return false;
-      const slot = Math.min(n - 1, Math.floor(s.pick * n));
+      const index = Math.min(n - 1, Math.floor(s.pick * n));
+      const vaultRow = index >= slots;
       dispatch(w, a, {
-        cmd: 'guild_bank_withdraw',
-        slot,
+        cmd: vaultRow ? 'guild_vault_withdraw' : 'guild_bank_withdraw',
+        slot: vaultRow ? index - slots : index,
         ...(s.whole ? {} : { count: s.cnt }),
       });
       return true;
@@ -1194,6 +1206,8 @@ function applyOp(w: World, s: Step): boolean {
       dispatch(w, a, { cmd: 'guild_bank_withdraw_gold', amount: s.amt });
       return true;
     case 'buy':
+      // The retired buy-slots token: the server no longer routes it, so the
+      // step must move nothing (the conservation check proves that).
       dispatch(w, a, { cmd: 'guild_bank_buy_slots' });
       return true;
     default:
@@ -1362,7 +1376,7 @@ function dumpState(w: World): string {
   const live = w.server.sim.guildBanks.get(GUILD_ID);
   const dur = sanitizeGuildBankState(store.bookRows.get(GUILD_ID));
   const bookItems = (b: GuildBankState | null | undefined) =>
-    (b?.inventory ?? []).reduce((n, s) => n + (Number(s.count) || 0), 0);
+    [...(b?.inventory ?? []), ...(b?.vault ?? [])].reduce((n, s) => n + (Number(s.count) || 0), 0);
   lines.push(
     `  book LIVE treasury=${live?.treasury} slots=${live?.purchasedSlots} items=${bookItems(live)} | ` +
       `DURABLE treasury=${dur.treasury} slots=${dur.purchasedSlots} items=${bookItems(dur)}`,
@@ -2143,8 +2157,19 @@ describe('P1 conservation across op sequences (no injected events)', () => {
     const { failures, opsSeen } = await sweep(list, cfg, 'effective');
     expect(reportFailures('P1', failures)).toBe('');
     // Coverage floor: every op in the alphabet actually succeeded somewhere.
+    // The retired buy step (the guild level sizes the bank now) must never
+    // succeed, so neither ladder op appears.
+    // The material vault's two moves are in the alphabet too: a material
+    // deposit lands in the vault first from guild level 2.
     expect([...opsSeen].sort()).toEqual(
-      ['buy_slots', 'deposit', 'deposit_gold', 'open_bank', 'withdraw', 'withdraw_gold'].sort(),
+      [
+        'deposit',
+        'deposit_gold',
+        'vault_deposit',
+        'vault_withdraw',
+        'withdraw',
+        'withdraw_gold',
+      ].sort(),
     );
   }, 240_000);
 });
@@ -2535,10 +2560,15 @@ describe('coverage of the property sweeps', () => {
       'withdraw',
       'deposit_gold',
       'withdraw_gold',
-      'buy_slots',
-      'open_bank',
+      'vault_deposit',
+      'vault_withdraw',
     ]) {
       expect(`${op}:${(coverage.ops.get(op) ?? 0) > 40}`).toBe(`${op}:true`);
+    }
+    // The retired ladder ops: the buy step still runs in every sweep, and it
+    // must never land.
+    for (const op of ['buy_slots', 'open_bank']) {
+      expect(`${op}:${coverage.ops.get(op) ?? 0}`).toBe(`${op}:0`);
     }
     for (const ev of [
       'autosave',

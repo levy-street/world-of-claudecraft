@@ -34,6 +34,25 @@ export interface GuildBankLogDeliveryHost {
   readonly logError: (message: string, error: unknown) => void;
 }
 
+/** The guild whose bank log this pid may read, or null when it may read
+ *  none. The single place the log's authorization is decided, shared by the
+ *  request gate and the post-await re-check so the two can never drift: the
+ *  rank + proximity + alive + book-loaded gate of the bank view, reused
+ *  verbatim (a pid the view refuses reads no history). */
+export function guildBankLogGuildFor(
+  sim: {
+    meta(
+      pid: number,
+    ): { readonly guildMembership?: { readonly guildId: number } | null } | null | undefined;
+    guildBankInfoFor(pid: number): unknown;
+  },
+  pid: number,
+): number | null {
+  const guildId = sim.meta(pid)?.guildMembership?.guildId;
+  if (guildId === undefined) return null;
+  return sim.guildBankInfoFor(pid) === null ? null : guildId;
+}
+
 export function deliverGuildBankLog(host: GuildBankLogDeliveryHost): void {
   const guildId = host.guildId;
   if (guildId === null) {

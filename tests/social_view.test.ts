@@ -702,6 +702,11 @@ describe('guildRosterView (the footer read, no row mapping)', () => {
         memberCap: full.memberCap,
         nextRosterPrice: full.nextRosterPrice,
         canExpandRoster: full.canExpandRoster,
+        // 140 seats is two bought pages: guild level 3, 14 accounts (10% of
+        // 140) to reach level 4, whose bank holds 100 slots.
+        level: 3,
+        accountsNeeded: 14,
+        nextBankSlots: 100,
       });
       expect(guildRosterView(social)?.canExpandRoster, rank).toBe(rank === 'leader');
     }
@@ -746,6 +751,23 @@ describe('guild custom ranks in the guild-tab view (docs/prd/guild-custom-ranks.
     expect(rows.Scr.demoteLabel).toEqual({ kind: 'custom', name: 'Initiate' });
     expect([rows.Grunt.canKick, rows.Scr.canKick, rows.Me.canKick]).toEqual([true, true, false]);
     expect(rows.Me.canPromote || rows.Me.canDemote || rows.Me.canTransfer).toBe(false);
+  });
+
+  it('offers no promote button into a rank with bank rights the viewer lacks', () => {
+    const social = ladderSocial('officer');
+    const guild = social.guild as GuildInfo;
+    const withBank = (ids: string[]): SocialInfo => ({
+      ...social,
+      guild: {
+        ...guild,
+        ranks: RANKS.map((r) =>
+          ids.includes(r.id) ? { ...r, perms: [...r.perms, 'bankWithdrawGold' as const] } : r,
+        ),
+      },
+    });
+    const lacking = rowsBy(withBank(['r1']), 'Off').Grunt;
+    expect([lacking.canPromote, lacking.promoteLabel]).toEqual([false, null]);
+    expect(rowsBy(withBank(['r1', 'officer']), 'Off').Grunt.canPromote).toBe(true);
   });
 
   it('labels every row and the head from the ladder', () => {

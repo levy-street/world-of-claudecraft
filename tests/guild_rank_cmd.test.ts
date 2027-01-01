@@ -33,8 +33,14 @@ vi.mock('../server/db', () => ({
 
 import { GameServer } from '../server/game';
 import { dispatchGuildRankCommand, type GuildRankCommandTarget } from '../server/guild_rank_cmd';
-import { defaultGuildRankLadder, GUILD_RANK_MAX } from '../src/sim/guild_ranks';
+import {
+  defaultGuildRankLadder,
+  GUILD_RANK_LADDER_VERSION,
+  GUILD_RANK_MAX,
+} from '../src/sim/guild_ranks';
+import { bareClient } from './helpers/bare_client';
 
+const V = GUILD_RANK_LADDER_VERSION;
 const ACTOR = { characterId: 7, name: 'Lead' };
 
 function fakeTarget() {
@@ -42,8 +48,27 @@ function fakeTarget() {
     guildPromote: vi.fn(async () => {}),
     guildDemote: vi.fn(async () => {}),
     guildSetRanks: vi.fn(async () => {}),
+    guildRanksOutdated: vi.fn(),
   } satisfies GuildRankCommandTarget;
 }
+
+describe('the client rank save', () => {
+  it('sends the ladder version and keeps the old bank permission on full-access ranks', () => {
+    // Literal on purpose: a server that expects another number refuses the save.
+    expect(GUILD_RANK_LADDER_VERSION).toBe(2);
+    const client = bareClient(1);
+    const cmd = vi.fn();
+    Object.assign(client, { cmd });
+    const ladder = defaultGuildRankLadder();
+    ladder[1].perms = ['bankDepositGold'];
+    client.guildSetRanks(ladder);
+    expect(cmd).toHaveBeenCalledExactlyOnceWith({
+      cmd: 'guild_set_ranks',
+      ranks: ladder.map((r) => (r.id === 'leader' ? { ...r, perms: [...r.perms, 'bank'] } : r)),
+      v: 2,
+    });
+  });
+});
 
 describe('dispatchGuildRankCommand (shape checks)', () => {
   it('routes promote and demote by name', async () => {
@@ -58,8 +83,18 @@ describe('dispatchGuildRankCommand (shape checks)', () => {
   it('routes a bounded ladder array untouched (the service sanitizes it)', async () => {
     const t = fakeTarget();
     const ranks = defaultGuildRankLadder();
-    await dispatchGuildRankCommand(t, ACTOR, 'guild_set_ranks', { ranks }, vi.fn());
+    await dispatchGuildRankCommand(t, ACTOR, 'guild_set_ranks', { ranks, v: V }, vi.fn());
     expect(t.guildSetRanks).toHaveBeenCalledWith(ACTOR, ranks);
+  });
+
+  it('refuses a ladder from an older client, which would erase the rights it cannot show', async () => {
+    for (const v of [undefined, V - 1, V + 1, String(V)]) {
+      const t = fakeTarget();
+      const ranks = defaultGuildRankLadder();
+      await dispatchGuildRankCommand(t, ACTOR, 'guild_set_ranks', { ranks, v }, vi.fn());
+      expect(t.guildSetRanks).not.toHaveBeenCalled();
+      expect(t.guildRanksOutdated).toHaveBeenCalledExactlyOnceWith(ACTOR);
+    }
   });
 
   it('drops malformed frames without touching the service', () => {
@@ -91,7 +126,7 @@ describe('dispatchGuildRankCommand (shape checks)', () => {
       t,
       ACTOR,
       'guild_set_ranks',
-      { ranks: defaultGuildRankLadder() },
+      { ranks: defaultGuildRankLadder(), v: V },
       onError,
     );
     expect(onError).toHaveBeenCalledWith(boom);
@@ -111,6 +146,7 @@ describe('the rank commands through GameServer.handleMessage', () => {
       guildPromote: vi.fn(async () => {}),
       guildDemote: vi.fn(async () => {}),
       guildSetRanks: vi.fn(async () => {}),
+      guildRanksOutdated: vi.fn(),
     };
     Object.assign(social, spies);
     const send = (msg: Record<string, unknown>) =>
@@ -121,7 +157,7 @@ describe('the rank commands through GameServer.handleMessage', () => {
   it('guild_set_ranks reaches the service with the acting character and the ladder', () => {
     const { spies, send } = joined();
     const ranks = defaultGuildRankLadder();
-    send({ cmd: 'guild_set_ranks', ranks });
+    send({ cmd: 'guild_set_ranks', ranks, v: V });
     expect(spies.guildSetRanks).toHaveBeenCalledTimes(1);
     const [actor, ladder] = spies.guildSetRanks.mock.calls[0] as unknown as [
       { characterId: number; name: string },

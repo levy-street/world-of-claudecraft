@@ -18,6 +18,10 @@ export interface BankSocketPurchaseControllerDeps extends BuyConfirmPromptWiring
   send(): void;
   repaint(): void;
   root(): HTMLElement;
+  /** The confirm sentence for an offer at `price` (already money-formatted).
+   *  Omitted: the personal bank's wording. The guild pane passes its own,
+   *  which names the guild treasury as the payer. */
+  confirmText?(price: string): string;
 }
 
 export class BankSocketPurchaseController {
@@ -38,6 +42,15 @@ export class BankSocketPurchaseController {
 
   clearStatus(): void {
     this.status = null;
+  }
+
+  /** Release an in-flight unlock on a refusal the caller already classified. */
+  refuse(): boolean {
+    return this.core.refuse();
+  }
+
+  get pending(): boolean {
+    return this.core.pending;
   }
 
   markBusy(button: HTMLButtonElement): void {
@@ -62,7 +75,9 @@ export class BankSocketPurchaseController {
   show(offer: BankSocketPurchaseOffer): void {
     if (this.core.pending) return;
     showBuyConfirmPrompt(this.deps, {
-      text: t('hudChrome.bank.socketUnlockConfirm', { price: formatMoney(offer.cost) }),
+      text: this.deps.confirmText
+        ? this.deps.confirmText(formatMoney(offer.cost))
+        : t('hudChrome.bank.socketUnlockConfirm', { price: formatMoney(offer.cost) }),
       secondaryText: t('hudChrome.bank.priceDisclaimer'),
       confirmLabel: t('hudChrome.bank.socketUnlockAccept'),
       cancelLabel: t('itemUi.vendor.sellQuantityCancel'),

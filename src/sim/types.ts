@@ -9233,7 +9233,13 @@ export type MotdResultCode = 'set' | 'notInGuild' | 'notOfficer';
 // GuildRosterResultCode; every code is a refusal, the success is the
 // guild-wide guildRosterExpanded event). Redeclared here because src/sim
 // never imports server/; tests/social_system.test.ts pins the two in lockstep.
-export type GuildRosterResultCode = 'notInGuild' | 'notLeader' | 'maxed' | 'cannotAfford' | 'retry';
+export type GuildRosterResultCode =
+  | 'notInGuild'
+  | 'notLeader'
+  | 'maxed'
+  | 'cannotAfford'
+  | 'needAccounts'
+  | 'retry';
 
 // An in-flight party/raid ready check (social/ready_check.ts). Keyed on Sim by party
 // id. Each member is 'pending' until they answer; anyone still 'pending' when the
@@ -9967,7 +9973,13 @@ export type SimEvent = { pid?: number } & (
   // buyer's name and the new seat cap. Both emitted only by the server's
   // SocialService (the sim never seats guild members); declared here, like
   // calendarResult, so the one client event switch stays exhaustively typed.
-  | { type: 'guildRosterResult'; code: GuildRosterResultCode; price?: number }
+  | {
+      type: 'guildRosterResult';
+      code: GuildRosterResultCode;
+      price?: number;
+      /** needAccounts only: the accounts the next level needs, and how many the guild has. */
+      accounts?: { need: number; have: number };
+    }
   | { type: 'guildRosterExpanded'; byName: string; cap: number }
   // A guildmate's or followed friend's marquee deed unlock. Emitted only by
   // the server's SocialService (the sim never sees other players' social

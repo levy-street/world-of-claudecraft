@@ -33,7 +33,11 @@ import {
 } from './guild_bank_state';
 import { REALM } from './realm';
 
-export const GUILD_BANK_ROW_MAX_BYTES = 262_144;
+/** The guild_banks row bound, in UTF-8 bytes of `data::text`: the READ side
+ *  (an oversized row is skipped on load, never loaded empty) and the WRITE
+ *  side's SQL gate. Equal to GUILD_BANK_MERGED_MAX_BYTES (server/
+ *  guild_bank_state.ts), whose comment says why 1.5 MiB. */
+export const GUILD_BANK_ROW_MAX_BYTES = 1_572_864;
 
 export interface GuildBankReceiptReplayPlan {
   /** Empty books have no value-moving effect and may be seeded idempotently. */
@@ -144,6 +148,9 @@ function replayDelta(delta: SerializedBankLedgerGuildDelta): GuildBankOpDelta {
     // makes this replay move the exact units the command moved, including a
     // count-0 re-attribution whose unit total nets to nothing.
     materialSources: delta.materialSources,
+    // A socket op's compare-and-swap witness, absent on every other op.
+    ...(typeof delta.socketIndex === 'number' ? { socketIndex: delta.socketIndex } : {}),
+    ...(typeof delta.vaultRung === 'number' ? { vaultRung: delta.vaultRung } : {}),
   };
 }
 
@@ -208,9 +215,12 @@ export async function writeClaimedGuildBankEffectsOnClient(
 /** The persisted BEFORE state through the ONE load path, which is exactly the
  *  base mergeGuildBankRow replayed onto. Reached only on a row the merge
  *  accepted, so an oversized or malformed row never gets here (its write is
- *  refused and the transaction aborts before anything is journalled). */
+ *  refused and the transaction aborts before anything is journalled). The item
+ *  slots and the material vault together: the journal records what the guild
+ *  HOLDS, so units it only moved between the two are not a movement. */
 function beforeInventory(durable: unknown): readonly InvSlot[] {
-  return sanitizeGuildBankState(durable).inventory;
+  const { inventory, vault } = sanitizeGuildBankState(durable);
+  return [...inventory, ...vault];
 }
 
 /** Write one guild's book and record what the journal needs about it. `changes`
@@ -250,7 +260,7 @@ async function writeGuildBankRow(
   changes.push({
     guildId: save.guildId,
     before: beforeInventory(durable),
-    after: merged.data.inventory,
+    after: [...merged.data.inventory, ...(merged.data.vault ?? [])],
   });
   await client.query(
     `INSERT INTO guild_banks (guild_id, realm, data, updated_at) VALUES ($1, $2, $3, now())

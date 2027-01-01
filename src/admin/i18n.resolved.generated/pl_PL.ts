@@ -596,6 +596,8 @@ export const pl_PL: AdminTranslations = {
   "guilds.bankStatusStuck": "Zablokowany",
   "guilds.bankStatusNormal": "Można wyjąć",
   "guilds.bankRefresh": "Odśwież bank",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Usuń przedmiot",
   "guilds.bankPurgeTitle": "Usuń zablokowany przedmiot z banku gildii",
   "guilds.bankPurgeClose": "Zamknij okno usuwania przedmiotu",

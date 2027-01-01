@@ -2504,12 +2504,17 @@ describe('the cvault wire signature premise: stock writers are confined', () => 
     // both its install at entry and its clear when the instance resets, and
     // the server's hoard-vault service object (GameServer.vault, server/game.ts).
     // Each is stripped before the patterns run, so any OTHER `.vault = ` in the
-    // same file still reds, and each must match exactly once so a stale entry
-    // reds too.
-    const notTheMaterialsVault = [
-      /\binst\.vault\s*=\s*vaultForPortal\(/g,
-      /\binst\.vault\s*=\s*null;/g,
-      /\bthis\.vault\s*=\s*new VaultGameServices\(/g,
+    // same file still reds, and each must match exactly its stated number of
+    // times so a stale entry reds too. The last three are the guild book's own
+    // stock (GuildBankState.vault, src/sim/guild_vault_store.ts), a separate
+    // store whose wire memo keys on the array it replaces here.
+    const notTheMaterialsVault: readonly (readonly [RegExp, number])[] = [
+      [/\binst\.vault\s*=\s*vaultForPortal\(/g, 1],
+      [/\binst\.vault\s*=\s*null;/g, 1],
+      [/\bthis\.vault\s*=\s*new VaultGameServices\(/g, 1],
+      [/\bsaved\.vault\s*=\s*book\.vault\.map\(/g, 1],
+      [/\bbook\.vault\s*=\s*rows;/g, 3],
+      [/\bbook\.vault\s*=\s*vault;/g, 1],
     ];
     const exemptionHits = notTheMaterialsVault.map(() => 0);
     const offenders: string[] = [];
@@ -2522,7 +2527,7 @@ describe('the cvault wire signature premise: stock writers are confined', () => 
         }
         if (!entry.endsWith('.ts') || entry === 'materials_vault.ts') continue;
         let src = readFileSync(full, 'utf8');
-        notTheMaterialsVault.forEach((exempt, i) => {
+        notTheMaterialsVault.forEach(([exempt], i) => {
           exemptionHits[i] += src.match(exempt)?.length ?? 0;
           src = src.replace(exempt, '');
         });
@@ -2538,7 +2543,7 @@ describe('the cvault wire signature premise: stock writers are confined', () => 
     walk(root);
     const serverRoot = fileURLToPath(new URL('../server', import.meta.url));
     walk(serverRoot);
-    expect(exemptionHits).toEqual(notTheMaterialsVault.map(() => 1));
+    expect(exemptionHits).toEqual(notTheMaterialsVault.map(([, hits]) => hits));
     expect(offenders).toEqual([]);
   });
 });

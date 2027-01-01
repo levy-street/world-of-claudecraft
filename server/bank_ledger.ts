@@ -117,6 +117,20 @@ export interface BankOpDelta {
   // the units it really moved instead of a whole after-stack. Absent on personal
   // and vault rows, on copper-only rows, and on every non-material item.
   materialSources?: readonly MaterialSourceDelta[] | null;
+  // The ONE socket a GUILD socket op touched (src/sim/guild_bank_socket_replay.ts):
+  // the socket unlock_socket unlocked, or the socket whose bag socket_bag /
+  // unsocket_bag changed. Not persisted to bank_ledger (its columns are picked
+  // explicitly); it rides only the guild escrow sidecar, where it is the
+  // compare-and-swap witness the replay and the inverse both check. Absent on
+  // every other row, personal socket rows included (they never feed a replay).
+  socketIndex?: number | null;
+  // The vault rung count before a (RETIRED) buy_vault_rung, the same kind of
+  // witness; only an escrow an older process wrote can still carry one.
+  vaultRung?: number | null;
+  // The op THIS delta records when it differs from the command's own: a deposit
+  // that splits between the vault and the slots is two deltas. Absent = the
+  // command's op.
+  op?: GuildBankLedgerOp;
 }
 
 type BankSlot = BankInfo['slots'][number];
@@ -1058,7 +1072,26 @@ export type GuildBankLedgerOp =
   // one DORMANT slot removed from a guild's book. Its own op name so the audit
   // replay accounts for the removal instead of reading it as an unexplained
   // shortfall, and so an operator can find every purge with one WHERE clause.
-  | 'admin_purge';
+  | 'admin_purge'
+  // The guild bag sockets (src/sim/guild_bank_sockets.ts), sharing the personal
+  // socket trio's op names: unlock_socket is the TREASURY-paid socket rung
+  // (copper_delta the negated table price, replayed with the treasury like
+  // buy_slots), and socket_bag / unsocket_bag move exactly one bare bag between
+  // the acting officer's bags and the book's socket store, a container the
+  // slot replay cannot see. A guild socket command never swaps, so each writes
+  // exactly one row.
+  | 'unlock_socket'
+  | 'socket_bag'
+  | 'unsocket_bag'
+  // The guild material vault (src/sim/guild_vault.ts), a store of its own.
+  // vault_deposit is never dispatched: it is the vault's share of an ordinary
+  // deposit, recorded per delta. buy_vault_rung is RETIRED (the vault grows
+  // with the guild level): kept so a row an older process wrote still parses
+  // and audits, and nothing writes a new one. Diffed by
+  // server/guild_vault_ledger.ts.
+  | 'vault_deposit'
+  | 'vault_withdraw'
+  | 'buy_vault_rung';
 
 export type GuildBankRecordedOp =
   | GuildBankLedgerOp
@@ -1122,25 +1155,16 @@ export function diffGuildBankOp(
     ];
   }
 
-  if (op === 'buy_slots' || op === 'open_bank') {
-    if (after.purchasedSlots <= before.purchasedSlots) return [];
-    // The payer covered exactly the BEFORE snapshot's next table price
-    // (non-null by construction on a real purchase); guard null as 0.
-    // buy_slots moved TREASURY copper; open_bank (rung 0) moved the acting
-    // officer's PURSE, so the audit's treasury replay excludes it like
-    // create_fee.
-    const price = before.nextExpansionPrice ?? 0;
-    return [
-      {
-        itemId: null,
-        count: null,
-        instance: null,
-        copperDelta: -price,
-        purchasedSlotsBefore: before.purchasedSlots,
-        purchasedSlotsAfter: after.purchasedSlots,
-      },
-    ];
+  if (op === 'socket_bag' || op === 'unsocket_bag') {
+    return diffGuildBankSocketOp(op, before, after);
   }
+
+  // The retired paid ladder and paid socket unlock (buy_slots, open_bank,
+  // unlock_socket): nothing produces these ops any more (the bank's slots and
+  // sockets come from the guild level), so a stray call diffs to nothing
+  // rather than reading the book as an item move. Their historical ledger rows
+  // still exist and still render in the log.
+  if (op === 'buy_slots' || op === 'open_bank' || op === 'unlock_socket') return [];
 
   // Item ops: the personal-bank multiset diff over the book's slots, keyed
   // with craftedRecipeId as a THIRD dimension (the personal slotKey has two):
@@ -1237,11 +1261,11 @@ function logGuildSourceAnomaly(detail: string): void {
  * report a whole merged stack as the movement, and replaying that would MINT the
  * units already in the book. Losing an audit line beats minting copies.
  */
-function guildMaterialDeltas(
+export function guildMaterialDeltas(
   op: GuildBankLedgerOp,
   movements: readonly MaterialMovementRow[] | null,
-  before: GuildBankInfo,
-  after: GuildBankInfo,
+  before: Pick<GuildBankInfo, 'purchasedSlots'>,
+  after: Pick<GuildBankInfo, 'purchasedSlots'>,
 ): BankOpDelta[] {
   if (op !== 'deposit' && op !== 'withdraw' && op !== 'admin_purge') return [];
   if (movements === null) {
@@ -1271,6 +1295,37 @@ function guildMaterialDeltas(
     });
   }
   return out;
+}
+
+/**
+ * The socket half of diffGuildBankOp: a socket_bag fills exactly one empty
+ * socket, an unsocket_bag empties exactly one. Anything else (a refusal, or a
+ * shape no sim path produces) diffs empty and records nothing. The socket
+ * index rides the delta as the replay's compare-and-swap witness; the ladder
+ * fields carry the unchanged position. (The retired paid unlock diffs to
+ * nothing upstream: sockets open with the guild level.)
+ */
+function diffGuildBankSocketOp(
+  op: 'socket_bag' | 'unsocket_bag',
+  before: GuildBankInfo,
+  after: GuildBankInfo,
+): BankOpDelta[] {
+  const ladder = {
+    purchasedSlotsBefore: before.purchasedSlots,
+    purchasedSlotsAfter: after.purchasedSlots,
+  };
+  const changed: number[] = [];
+  const sockets = Math.max(before.socketBags.length, after.socketBags.length);
+  for (let i = 0; i < sockets; i++) {
+    if ((before.socketBags[i] ?? null) !== (after.socketBags[i] ?? null)) changed.push(i);
+  }
+  if (changed.length !== 1) return [];
+  const i = changed[0];
+  const wasId = before.socketBags[i] ?? null;
+  const nowId = after.socketBags[i] ?? null;
+  const bag = op === 'socket_bag' ? (wasId === null ? nowId : null) : nowId === null ? wasId : null;
+  if (bag === null) return [];
+  return [{ itemId: bag, count: 1, instance: null, copperDelta: 0, socketIndex: i, ...ladder }];
 }
 
 // Legacy asynchronous writer retained only for terminal anomaly evidence,
@@ -1352,7 +1407,7 @@ export function buildGuildBankLedgerRows(
     realm: REALM,
     characterId: who.characterId,
     accountId: who.accountId,
-    op,
+    op: delta.op ?? op,
     itemId: delta.itemId,
     count: delta.count,
     instance: delta.instance,
@@ -1454,11 +1509,18 @@ export function recordGuildBankEscrowRollback(
     purseCopper += discardedPurseCopper(d.op, Number(d.copperDelta) || 0);
     if (d.itemId !== null && d.itemId === deficit?.itemId) {
       const n = Math.max(0, Math.floor(Number(d.count)) || 0);
-      if (d.op === 'deposit') {
+      if (d.op === 'deposit' || d.op === 'vault_deposit') {
         items += n;
         // The book would have gained the copies, so the bags gave them up.
         purseItems -= n;
-      } else if (d.op === 'withdraw') {
+      } else if (d.op === 'withdraw' || d.op === 'vault_withdraw') {
+        items -= n;
+        purseItems += n;
+      } else if (d.op === 'socket_bag') {
+        // A socketed bag left the bags for the book's socket store.
+        items += n;
+        purseItems -= n;
+      } else if (d.op === 'unsocket_bag') {
         items -= n;
         purseItems += n;
       }

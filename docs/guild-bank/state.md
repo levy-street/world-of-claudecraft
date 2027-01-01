@@ -11,10 +11,94 @@ the log-read index. See "Real-Postgres verification" below. The packet is closed
 and the branch is PR-ready (merged over origin/release/v0.34.0 at fbf4d35a1, full
 gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmation.
 
+## Guild level sizes the bank (2026-12-30, supersedes the paid ladder)
+The paid slot ladder below is RETIRED: nothing buys guild bank slots any more.
+- Guild level = roster pages bought + 1 (`src/sim/guild_level.ts`,
+  `guildLevelForPages`), so level 1 to `GUILD_LEVEL_MAX`. The Guild Master raises it
+  by expanding the roster (docs/prd and `server/social.ts guildBuyRosterPage`), which
+  now ALSO needs `guildLevelAccountsRequired(pages)` different player accounts in the
+  guild: 10% (`GUILD_LEVEL_ACCOUNT_SHARE_PERCENT`) of the current seats, rounded up.
+  The service checks it first (refusal code `needAccounts`, nothing charged) and the
+  roster compare-and-set re-checks it in SQL (`GUILD_ROSTER_PAGE_CAS_SQL`, `$5`), so a
+  member leaving mid-purchase misses the write. Alts on one account count once: this
+  is what stops a one-player guild being used as extra storage or a mule pipe.
+- Bank slots come from the level (`guildBankSlotsForLevel`, table
+  `GUILD_BANK_LEVEL_SLOTS`): none at level 1, 70 at level 2 (`GUILD_BANK_OPEN_LEVEL`),
+  +15 a level to 220 at level 12, +10 a level to 300 at level 20
+  (`GUILD_BANK_MAX_SLOTS`), flat after.
+- Bag sockets open FREE by level (`GUILD_BANK_SOCKET_LEVELS`, levels 3, 6, 9 and 12;
+  `guildBankSocketsForLevel`). The paid `guild_bank_unlock_socket` command is retired
+  (its op name stays in the unions and its old ledger rows replay inertly). A bag may
+  be socketed only into an open socket. A bag already in a socket past the level
+  (a guild that lost seats) is kept, adds no slots (`guildBankPools` counts only open
+  sockets), shows as inactive and can still be taken out. Socket replay never checks
+  the open count, because the level is session-only and absent from the durable base.
+- The level is SESSION-ONLY on the book (`GuildBankState.level`, never saved): the
+  loaders read `guilds.roster_pages` beside the book (`server/guild_bank_row.ts`) and
+  `loadGuildBanksIntoSim` stamps it (`stampGuildBankLevel`); a committed roster page
+  re-stamps it (`server/guild_roster_transport.ts`). An unstamped book is level 1.
+- Below level 2 the bank is WITHDRAW-ONLY: every deposit (a new slot or a top-up of an
+  existing stack, socketing a bag, a vault deposit, deposit-all) refuses
+  with "The guild bank opens at guild level 2." Gold moves are
+  unchanged. A book holding more items than its level gives keeps every item (load
+  never truncates); the pane shows the overflow note and items can still be taken out.
+- ONE-TIME REFUND (`server/guild_bank_level_refund.ts`): at boot, before the books
+  load, every guild on this realm whose saved book still marks paid slots or paid
+  socket unlocks gets ALL of it back into its treasury (the 9g opening included).
+  `guildBankLadderRefund` prices the saved counts from a FROZEN table of what the live
+  realms sold (`GUILD_BANK_LIVE_RUNG_PRICES`, rungs past it from
+  `GUILD_BANK_RUNG_PRICES`) plus `GUILD_BANK_SOCKET_PRICES`, not from ledger rows:
+  ledger rows can be cascaded away by a character delete and are written
+  non-blocking, so a ledger sum could under-refund. The credit is capped at
+  `GUILD_BANK_TREASURY_CAP`; `purchasedSlots` and `unlockedSockets` go to 0 (the done
+  marker, so the pass is idempotent); socketed bags and the material vault are not
+  touched. It runs under `DB_HEAVY_STATEMENT_TIMEOUT_MS`. One
+  transaction per guild writes the book and a `refund_slots` ledger row (money kind,
+  shown anonymously in the activity log, replayed by `scripts/bank_audit.mjs` as a
+  treasury credit with a negative sink). The money-slice partial index has a
+  successor, `bank_ledger_container_money_v4`, whose predicate carries the new op
+  (the v3 literal stays frozen).
+- SIZE CAP: the row bound is 1.5 MB (`GUILD_BANK_ROW_MAX_BYTES` and
+  `GUILD_BANK_MERGED_MAX_BYTES`, 1,572,864 bytes, read and write), and a deposit
+  refuses once it would leave the book past 75% of it (`GUILD_BOOK_DEPOSIT_MAX_BYTES`,
+  1,179,648). `tests/material_source_storage_cost.test.ts` asserts that 300 slots plus
+  four widest bags of maximal premium stacks fit under the deposit bound.
+- Offline: guilds and the guild bank are online-only; the Sim arms are no-ops, so
+  offline play is unchanged.
+- DEPLOY AND ROLLBACK: the refund is one-way. Rolling back to a binary from
+  before it leaves refunded books at `purchasedSlots` 0 and `unlockedSockets` 0:
+  the old ladder reads the bank as unopened and sells it again from the refunded
+  treasury, the old socket sanitizer moves every socketed bag into the inventory
+  (nothing destroyed), and a book saved above the old 256 KiB bound is skipped as
+  oversized. Restore from a `pg_dump` taken before the deploy instead. Find books
+  over the old bound with `SELECT guild_id FROM guild_banks WHERE
+  octet_length(data::text) > 262144`. Stop the old realm process before starting
+  the new one (DEPLOY.md), so the refund never runs beside a live old session.
+- DEV REALM RESET: the refund prices every ladder rung and socket at the LIVE
+  (v0.45) tables, and never refunds vault rungs (the vault never shipped live).
+  A realm that ran the unmerged stack (#4860 and the stacked bank PRs, such as the
+  dev site) bought at other prices, so before deploying there either restore its
+  `guild_banks` from a pre-stack dump, or zero the retired counters by hand
+  (`UPDATE guild_banks SET data = data - 'vaultRungs' || '{"purchasedSlots":0}'`,
+  plus `unlockedSockets` 0 where present) and credit treasuries as the operator
+  sees fit. Live realms need neither.
+- AUDIT CASCADE: the refund's `bank_ledger` row names the Guild Master, and
+  `bank_ledger.character_id` cascades on character delete. If that character is
+  deleted, the credit row goes with it and `scripts/bank_audit.mjs` can report
+  a treasury shortfall for that guild; check the boot log line
+  ("bank ladder refunded") before treating it as a dupe.
+- TREASURY CAP: a treasury too close to its cap is credited only what fits; the
+  boot log reports it as an error with both amounts so an operator can make the
+  guild whole by hand.
+
 ## Locked design decisions
 - Base `release/v0.34.0`, branch `feature/guild-bank`. PR A (`feature/guild-social-v1`)
   lands first; rebase this branch over the release branch after it merges (both touch
   `server/social.ts` / `server/game.ts` social wiring).
+- SUPERSEDED for edits (custom ranks, per-right bank access): `GUILD_BANK_EDIT_RANKS`
+  and `requireOfficerBook`, named below and in later entries, are gone. Each op checks
+  one of six per-rank rights (`src/sim/guild_bank_rights.ts`, `requireGuildBankRight`);
+  see `docs/prd/guild-custom-ranks.md`. The entries below are kept as history.
 - Officer+ only (leader included): see, deposit, withdraw, buy expansions. Members get no
   snapshot data and no UI tab.
   REVISED (2026-08-06, v0.35 member read-only view): the VIEW gate is now guild-wide.
@@ -74,7 +158,7 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
   so unrelated ledger commands can continue while the database call is in flight.
 - Ledger: same `bank_ledger` table, `container = 'guild'`, `container_id = guild id`, ops
   `deposit_gold | withdraw_gold | deposit | withdraw | buy_slots | open_bank | create_fee`
-  plus the three non-player rows `admin_purge | escrow_deficit | counterparty_orphan`.
+  (plus `refund_slots`, the 2026-12-30 one-time ladder refund) plus the three non-player rows `admin_purge | escrow_deficit | counterparty_orphan`.
   Keep-forever retention re-affirmed with an explicit comment at the retention-sweep
   registration site in `server/main.ts` (it is the anti-dupe audit trail).
 - BOTH SIDES OF EVERY GUILD OP ARE RECORDED (2026-08-03, audit-trail hardening;
@@ -140,7 +224,8 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
     leave, death or walk-away can land in that window; the answer reflects authority at
     DELIVERY time. `GameServer.guildBankLogGuildFor` is the one place that decides it.
   - SHOWN: `deposit | withdraw | deposit_gold | withdraw_gold | buy_slots | open_bank |
-    create_fee | admin_purge`. HIDDEN, never leaving the server: `escrow_deficit` and
+    refund_slots | create_fee | admin_purge` (`refund_slots` and `admin_purge` never
+    name an actor). HIDDEN, never leaving the server: `escrow_deficit` and
     `counterparty_orphan` (diagnostic anomaly rows about a conservation defect, not
     something a player did, and frequently wrong about who was involved). A CLOSED
     ALLOWLIST in SQL and re-stated independently client-side, so a new ledger op is
@@ -465,6 +550,56 @@ gate green). Teardown of docs/guild-bank/ awaits the user's explicit confirmatio
   ALWAYS a table lookup indexed by bought-rung count, never client-supplied.
   `GUILD_BANK_LADDER_POSITIONS = [0, 24, 30, 36, 42, 48, 54, 60]` is the set of
   valid purchasedSlots values; sanitize floors onto it (max 60 slots).
+  **Superseded by the personal-bank lockstep (guild bank bag sockets):** rung 0
+  stays the 9g purse-paid opening (24 slots); rungs 1..12 now mirror the personal
+  bank's twelve +6 expansions (`BANK_EXPANSION_PRICES`) at the personal price plus
+  25% (625c..150g; 301g12s50c total), so `GUILD_BANK_LADDER_POSITIONS` runs
+  0, 24, 30, ..., 96 (max 96 slots). Every position of the old ladder is still a
+  valid position, so no bought slot is lost. Pinned by `tests/guild_bank.test.ts`.
+- `GUILD_BANK_BAG_SOCKETS = 4` and `GUILD_BANK_SOCKET_PRICES = [937_500, 1_250_000,
+  1_562_500, 1_875_000]` copper (the personal `BANK_SOCKET_PRICES` plus 25%). Sockets
+  unlock in order from the TREASURY once the bank is open; the Guild Master and
+  ranks with the bank permission socket and unsocket any tradeable bag (the
+  anonymous-pipe policy refuses soulbound and untradeable bags), one socket per
+  command, never a swap. Socketed bag slots join the book's general/materials
+  pools (`guildBankPools`), exactly like the personal bank. The persisted row
+  omits `unlockedSockets` and `socketBags` while they sit at their defaults.
+  Code: `src/sim/guild_bank_sockets.ts` (ops), `src/sim/guild_bank_socket_replay.ts`
+  (escrow replay), pinned by `tests/guild_bank_sockets.test.ts` and
+  `tests/server/guild_bank_socket_ledger.test.ts`.
+- **Material vault:** a second store on the same book (`vault`), sized by the
+  guild level like the slots, never bought (`guildVaultCapacityForLevel` in
+  `src/sim/guild_level.ts`): nothing at level 1, then
+  `GUILD_VAULT_UNITS_PER_LEVEL` of EACH material per level from level 2, up to
+  `GUILD_VAULT_MAX_PER_MATERIAL` at level 11. `guild_bank_deposit` fills the
+  vault first and sends only the excess to the ordinary slots, all or nothing;
+  materials already in ordinary slots stay there on a level-up. Level 1 is
+  withdraw-only here too.
+  - RETIRED paid rungs: the vault used to be bought from the treasury rung by
+    rung (`GUILD_VAULT_RUNG_PRICES`, 1000g in all; never on a live realm). The
+    `guild_vault_buy_rung` command is gone; `vaultRungs` still loads and saves,
+    sizes nothing, and stays only as the witness an old `buy_vault_rung` escrow
+    delta compare-and-swaps on. No refund is owed: the paid vault never shipped
+    to a live realm, so only a dev realm that ran it needs its guild books reset.
+  - **Crafting never draws from it.** Materials are withdrawn first. Pinned by
+    behavior and by a source scan in `tests/guild_vault_crafting.test.ts`.
+  - Rights: a vault withdrawal needs `bankWithdrawMaterials`.
+  - Ledger ops `vault_deposit`, `vault_withdraw`, and the RETIRED `buy_vault_rung`
+    (old rows still parse, replay and audit; nothing writes a new one); a deposit
+    split over both stores writes one row per store. A retired rung delta carries
+    its `vaultRung` compare-and-swap witness, like a socket's `socketIndex`.
+  - `book.vault` is COPY-ON-WRITE: never mutate it in place. Its identity is the
+    revision the shared `gvault` wire string and the ledger diff rely on.
+  - A deposit is refused while the book would pass `GUILD_BOOK_DEPOSIT_MAX_BYTES`
+    (exact per-gatherer sources grow with contributors); withdrawing always works.
+  - FORWARD-ONLY: a server build from before the vault drops both fields when it
+    saves the book. Do not roll back past this release once a vault holds stock.
+  - Code: `src/sim/guild_vault_store.ts` (capacity, routing, replay),
+    `src/sim/guild_vault.ts` (the withdraw command and the read),
+    `server/guild_vault_ledger.ts`,
+    `server/guild_vault_wire.ts` (the shared string rebuilds on a new row array
+    or a new guild level); pinned by `tests/guild_vault.test.ts` and
+    `tests/server/guild_vault_ledger.test.ts`.
 - `GUILD_BANK_TREASURY_CAP = 1_000_000_000` copper (100,000 gold). Deposits that would
   exceed it are refused with an error, never truncated.
 

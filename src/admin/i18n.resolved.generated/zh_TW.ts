@@ -596,6 +596,8 @@ export const zh_TW: AdminTranslations = {
   "guilds.bankStatusStuck": "卡住",
   "guilds.bankStatusNormal": "可取出",
   "guilds.bankRefresh": "重新整理銀行",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "移除物品",
   "guilds.bankPurgeTitle": "移除卡住的公會銀行物品",
   "guilds.bankPurgeClose": "關閉移除物品對話方塊",

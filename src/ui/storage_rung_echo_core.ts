@@ -1,5 +1,5 @@
-// Shared authoritative-echo latch for the personal-bank socket, guild-bank,
-// and Materials Vault gold ladders. All three commands are fire-and-forget and
+// Shared authoritative-echo latch for the personal-bank socket and Materials
+// Vault gold ladders. Both commands are fire-and-forget and
 // carry no quoted price. After one confirmation, the online IWorld mirror can
 // still show the old rung for a tick; enabling that stale button lets a second
 // activation buy the next rung at a price the player never saw. The latch
@@ -74,7 +74,6 @@ export class StorageRungEchoLatch {
 }
 
 export interface StorageRungRefusalTargets {
-  guild: boolean;
   vault: boolean;
 }
 
@@ -85,10 +84,8 @@ export interface StorageRungRefusalTargets {
 // sets silently unmatched (which would latch the buy button for the full
 // lost-echo timeout); the literal pins in tests/storage_rung_echo_core.test.ts
 // still red on a reword so the change is reviewed, not silent.
-const GUILD_REFUSALS = new Set([
-  DICT.en['error.guildBankCannotAfford'],
-  DICT.en['error.guildBankMaxSlots'],
-]);
+// The guild pane has no latch: its slots, bag sockets and material vault all
+// come from the guild level, so nothing there is bought.
 const VAULT_REFUSALS = new Set([
   DICT.en['error.vaultCannotAfford'],
   DICT.en['error.vaultMaxUpgrades'],
@@ -96,7 +93,6 @@ const VAULT_REFUSALS = new Set([
 
 export function storageRungRefusalTargets(text: string): StorageRungRefusalTargets {
   return {
-    guild: GUILD_REFUSALS.has(text),
     vault: VAULT_REFUSALS.has(text),
   };
 }

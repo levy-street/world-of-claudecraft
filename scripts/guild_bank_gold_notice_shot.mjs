@@ -241,11 +241,8 @@ async function fundAndFound(page) {
     timeout: 15000,
     polling: 300,
   });
-  await page.evaluate(() => window.__game.world.guildBankBuySlots());
-  await page.waitForFunction(() => (window.__game.world.guildBankInfo?.capacity ?? 0) > 0, {
-    timeout: 10000,
-    polling: 300,
-  });
+  // Gold moves work at every guild level, so this capture needs no opened
+  // item store (the guild level sizes the bank; src/sim/guild_level.ts).
   await sleep(600);
 }
 

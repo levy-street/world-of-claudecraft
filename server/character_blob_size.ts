@@ -7,7 +7,7 @@
 // would have shown up first as a database incident, not as a log line.
 //
 // WARN-ONLY, and that is the whole design. The guild-bank pair
-// (GUILD_BANK_ROW_MAX_BYTES in server/db.ts, GUILD_BANK_MERGED_MAX_BYTES in
+// (GUILD_BANK_ROW_MAX_BYTES in server/guild_bank_receipt_db.ts, GUILD_BANK_MERGED_MAX_BYTES in
 // server/guild_bank_state.ts) is a HARD bound: an oversized book is skipped on
 // load and refused on write, because a guild bank is a shared ledger where a
 // corrupt row is worse than an inert one. A character blob is the opposite

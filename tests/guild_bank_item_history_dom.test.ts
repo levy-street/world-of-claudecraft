@@ -72,7 +72,15 @@ function harness(slots: InvSlot[], canEdit = true): { root: HTMLElement; bank: B
     slots,
     capacity: 12,
     purchasedSlots: 24,
-    nextExpansionPrice: null,
+    generalCapacity: 12,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketLevel: 3,
+    level: 2,
+    nextLevelSlots: 85,
     canEdit,
   };
   const world = {
@@ -96,7 +104,6 @@ function harness(slots: InvSlot[], canEdit = true): { root: HTMLElement; bank: B
     guildBankWithdrawGold: () => {},
     guildBankDeposit: () => {},
     guildBankWithdraw: () => {},
-    guildBankBuySlots: () => {},
   };
   const noop = (): void => {};
   const deps: BankWindowDeps = {

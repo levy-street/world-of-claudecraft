@@ -84,12 +84,19 @@ describe('projectGuildBankLogRow: what a guild is allowed to see', () => {
       [
         'admin_purge',
         'buy_slots',
+        'buy_vault_rung',
         'counterparty_orphan',
         'create_fee',
         'deposit',
         'deposit_gold',
         'escrow_deficit',
         'open_bank',
+        'refund_slots',
+        'socket_bag',
+        'unlock_socket',
+        'unsocket_bag',
+        'vault_deposit',
+        'vault_withdraw',
         'withdraw',
         'withdraw_gold',
       ].sort(),
@@ -106,8 +113,18 @@ describe('projectGuildBankLogRow: what a guild is allowed to see', () => {
     expect(row?.itemId).toBe('iron_ore');
   });
 
+  it('the ladder refund is SHOWN but names NOBODY (the leader is only its ledger carrier)', () => {
+    const row = projectGuildBankLogRow(
+      dbRow({ op: 'refund_slots', characterName: 'Leader', copperDelta: 90000 }),
+    );
+    expect(row).not.toBeNull();
+    expect(row?.actor).toBeNull();
+    expect(row?.copper).toBe(90000);
+  });
+
   it('names the actor on every op a guildmate performed', () => {
-    for (const op of GUILD_BANK_LOG_VISIBLE_OPS.filter((o) => o !== 'admin_purge')) {
+    const anonymous = new Set(['admin_purge', 'refund_slots']);
+    for (const op of GUILD_BANK_LOG_VISIBLE_OPS.filter((o) => !anonymous.has(o))) {
       expect(projectGuildBankLogRow(dbRow({ op }))?.actor, `op ${op}`).toBe('Kara');
     }
   });
@@ -539,12 +556,23 @@ describe('the money slice rides its partial index', () => {
 describe('the transaction history query: kinds and cursors', () => {
   it('guildBankLogOpsFor narrows the allowlist by the seam classification, and `all` is the allowlist', () => {
     expect(guildBankLogOpsFor('all')).toBe(GUILD_BANK_LOG_VISIBLE_OPS);
-    expect([...guildBankLogOpsFor('items')].sort()).toEqual(['admin_purge', 'deposit', 'withdraw']);
+    expect([...guildBankLogOpsFor('items')].sort()).toEqual([
+      'admin_purge',
+      'deposit',
+      'socket_bag',
+      'unsocket_bag',
+      'vault_deposit',
+      'vault_withdraw',
+      'withdraw',
+    ]);
     expect([...guildBankLogOpsFor('money')].sort()).toEqual([
       'buy_slots',
+      'buy_vault_rung',
       'create_fee',
       'deposit_gold',
       'open_bank',
+      'refund_slots',
+      'unlock_socket',
       'withdraw_gold',
     ]);
     // items + money is exactly the allowlist: no visible op falls through.

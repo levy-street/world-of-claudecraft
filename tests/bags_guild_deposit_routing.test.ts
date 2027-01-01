@@ -6,9 +6,11 @@
 // personal bankDeposit) and which localized sim line each pipe deny shows.
 // The source pins in bags_window.test.ts anchor the text; this proves the
 // dispatch.
+
 import { describe, expect, it } from 'vitest';
 import { ITEMS } from '../src/sim/data';
 import { guildBankPipeRefusal } from '../src/sim/guild_bank';
+import type { GuildBankRight } from '../src/sim/guild_bank_rights';
 import { vaultMaterialIds } from '../src/sim/materials_vault';
 import type { InvSlot } from '../src/sim/types';
 import { type BagMode, bagItemAction } from '../src/ui/bags_view';
@@ -68,6 +70,7 @@ function harness(
    *  hasOpenBankSocket, which tolerates the null every pre-socket scenario
    *  passes (reading it as "no open socket", the away state). */
   bankInfoMirror: import('../src/world_api').BankInfo | null = null,
+  guildRights?: GuildBankRight[],
 ): Harness {
   document.body.innerHTML = '<div id="prompt-stack"></div>';
   const calls: string[] = [];
@@ -103,6 +106,7 @@ function harness(
     bagCapacity: 16,
     copper: 0,
     bankInfo: bankInfoMirror,
+    ...(guildRights ? { guildBankInfo: { canEdit: true, rights: guildRights } } : {}),
     bankDeposit: sink('bankDeposit'),
     bankSocketBag: sink('bankSocketBag'),
     guildBankDeposit: sink('guildBankDeposit'),
@@ -167,6 +171,7 @@ function harness(
     dropOnActionSlot: noop,
     dropOnActionRingSlot: noop,
     openItemActionMenu: noop,
+    openMaterialSources: sink('openMaterialSources'),
   };
   new BagsWindow(deps).render();
   return { root, calls, errors };
@@ -193,6 +198,47 @@ describe('guild-tab bag click routing (behavioral, real BagsWindow)', () => {
     );
     clickCellFor(h.root, plainId);
     expect(h.calls).toEqual(['guildBankDeposit:1']);
+  });
+
+  it('refuses in words, sending nothing, when the rank may not deposit that kind', () => {
+    const inventory = [
+      { itemId: plainId, count: 1 },
+      { itemId: 'wolf_fang', count: 1 },
+    ];
+    const holding = (rights: GuildBankRight[]) =>
+      harness(inventory, true, false, true, false, null, rights);
+    const items = holding(['bankDepositItems']);
+    clickCellFor(items.root, plainId);
+    clickCellFor(items.root, 'wolf_fang');
+    expect(items.calls).toEqual(['guildBankDeposit:0']);
+    expect(items.errors).toEqual(['Your guild rank does not allow that in the guild bank.']);
+    const materials = holding(['bankDepositMaterials']);
+    clickCellFor(materials.root, plainId);
+    clickCellFor(materials.root, 'wolf_fang');
+    expect(materials.calls).toEqual(['guildBankDeposit:1']);
+    expect(materials.errors).toHaveLength(1);
+  });
+
+  it('right-click offers the source deposit picker only to a rank that may deposit it', () => {
+    const inventory: InvSlot[] = [
+      {
+        itemId: 'wolf_fang',
+        count: 2,
+        materialSources: [{ source: { signer: 'Ana' }, count: 2 }],
+      },
+    ];
+    const pickers = (rights: GuildBankRight[]) => {
+      const h = harness(inventory, true, false, true, false, null, rights);
+      const bank = document.createElement('div');
+      bank.id = 'bank-window'; // the picker closes with its bank window
+      document.body.appendChild(bank);
+      h.root
+        .querySelector('button.bag-item')
+        ?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+      return h.calls.filter((c) => c.startsWith('openMaterialSources')).length;
+    };
+    expect(pickers(['bankDepositMaterials'])).toBe(1);
+    expect(pickers(['bankDepositItems'])).toBe(0);
   });
 
   it('keeps routing to the PERSONAL bankDeposit while the Personal tab is active', () => {

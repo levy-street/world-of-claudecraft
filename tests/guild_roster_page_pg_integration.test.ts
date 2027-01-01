@@ -76,7 +76,30 @@ describeDb('guild roster page purchase against real Postgres', () => {
     guildId: number;
   }
 
-  async function seed(rank: 'leader' | 'officer' = 'leader'): Promise<Fixture> {
+  /** Adds `accounts` more members to the guild, one character per NEW account
+   *  (the account rule counts different accounts, src/sim/guild_level.ts). */
+  async function addAccounts(guildId: number, accounts: number): Promise<void> {
+    for (let i = 0; i < accounts; i += 1) {
+      seq += 1;
+      const account = await pool.query(
+        `INSERT INTO accounts (username, password_hash) VALUES ($1, 'x') RETURNING id`,
+        [`roster-filler-${seq}`],
+      );
+      const character = await pool.query(
+        `INSERT INTO characters (account_id, name, class, realm, level, state)
+         VALUES ($1, $2, 'warrior', $3, 10, '{}'::jsonb) RETURNING id`,
+        [Number(account.rows[0].id), `RosterFill${seq}`, REALM_NAME],
+      );
+      await pool.query(
+        `INSERT INTO guild_members (guild_id, character_id, rank) VALUES ($1, $2, 'member')`,
+        [guildId, Number(character.rows[0].id)],
+      );
+    }
+  }
+
+  // Seeds the buyer plus 9 more accounts: exactly the 10 different accounts a
+  // level 1 guild (100 seats, 10%) needs to buy its first roster page.
+  async function seed(rank: 'leader' | 'officer' = 'leader', extraAccounts = 9): Promise<Fixture> {
     seq += 1;
     const account = await pool.query(
       `INSERT INTO accounts (username, password_hash) VALUES ($1, 'x') RETURNING id`,
@@ -103,6 +126,7 @@ describeDb('guild roster page purchase against real Postgres', () => {
       `INSERT INTO guild_members (guild_id, character_id, rank) VALUES ($1, $2, $3)`,
       [guildId, characterId, rank],
     );
+    await addAccounts(guildId, extraAccounts);
     return { accountId, characterId, guildId };
   }
 
@@ -214,6 +238,32 @@ describeDb('guild roster page purchase against real Postgres', () => {
     const state = await rosterState(f);
     expect(state.pages).toBe(1);
     expect(state.receipts).toHaveLength(1);
+  });
+
+  it('too few different accounts misses the compare-and-set, and an alt does not count', async () => {
+    const f = await seed('leader', 8);
+    // A second character on the BUYER's account: 10 characters, 9 accounts.
+    seq += 1;
+    const alt = await pool.query(
+      `INSERT INTO characters (account_id, name, class, realm, level, state)
+       VALUES ($1, $2, 'warrior', $3, 10, '{}'::jsonb) RETURNING id`,
+      [f.accountId, `RosterAlt${seq}`, REALM_NAME],
+    );
+    await pool.query(
+      `INSERT INTO guild_members (guild_id, character_id, rank) VALUES ($1, $2, 'member')`,
+      [f.guildId, Number(alt.rows[0].id)],
+    );
+    await expect(pageDb.buyGuildRosterPageAtomic(deps(), args(f))).resolves.toEqual({
+      durability: 'not_committed',
+      reason: 'stale',
+    });
+    expect(await rosterState(f)).toEqual({ pages: 0, receipts: [], level: 10, copper: 500_000 });
+    // One more different account reaches the 10 the rule needs.
+    await addAccounts(f.guildId, 1);
+    await expect(pageDb.buyGuildRosterPageAtomic(deps(), args(f))).resolves.toEqual({
+      durability: 'committed',
+      pages: 1,
+    });
   });
 
   it('a tampered negative count heals to page one instead of refusing forever', async () => {

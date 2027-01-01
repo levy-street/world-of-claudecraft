@@ -596,6 +596,8 @@ export const es_ES: AdminTranslations = {
   "guilds.bankStatusStuck": "Atascado",
   "guilds.bankStatusNormal": "Retirable",
   "guilds.bankRefresh": "Actualizar banco",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Eliminar objeto",
   "guilds.bankPurgeTitle": "Eliminar un objeto atascado del banco de la hermandad",
   "guilds.bankPurgeClose": "Cerrar el cuadro de diálogo de eliminación de objeto",

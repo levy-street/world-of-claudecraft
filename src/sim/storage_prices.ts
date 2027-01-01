@@ -3,10 +3,9 @@
 // frozen table behind every ctx.storagePrices price read. Exactly THREE
 // tables are in scope, the personal-storage prices of the bank-storage
 // packet: bank slot expansions, bank bag sockets, and Materials Vault rungs.
-// The guild bank rung ladder (guild_bank.ts GUILD_BANK_RUNG_PRICES) is
-// deliberately OUTSIDE the seam and stays compiled-only: making it tunable
-// is a separate maintainer scope call, recorded in the packet ledger; the
-// client still renders it wire-only (tests/storage_price_guard.test.ts).
+// The guild bank's rung ladder (guild_bank.ts GUILD_BANK_RUNG_PRICES) is
+// RETIRED (the guild level sizes the bank) and stays OUTSIDE the seam: it is
+// kept only to replay and audit old rows (tests/storage_price_guard.test.ts).
 // The compiled constants in bank.ts and materials_vault.ts stay both the
 // defaults and the shape contract: an override dimension is accepted only at
 // the exact compiled length, so every table-length read (the purchase caps,

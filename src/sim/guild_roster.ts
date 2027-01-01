@@ -1,6 +1,7 @@
 // Guild roster expansion: how many members a guild may seat, and what the
-// next seat block costs. The guild-scale sibling of the two slot ladders
-// (bank.ts BANK_EXPANSION_PRICES, guild_bank.ts GUILD_BANK_RUNG_PRICES): a
+// next seat block costs. The guild-scale sibling of the personal slot ladder
+// (bank.ts BANK_EXPANSION_PRICES; the guild bank's own ladder is retired, the
+// pages bought here now set the guild level that sizes it): a
 // guild starts at GUILD_ROSTER_BASE_MEMBERS seats and grows in fixed-size
 // PAGES the Guild Master buys, one at a time, from their OWN purse. Purse-paid
 // on purpose (the guild creation fee precedent, reserve-at-gate and refunded

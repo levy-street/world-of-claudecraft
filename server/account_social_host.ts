@@ -1,6 +1,6 @@
 import type { Sim } from '../src/sim/sim';
 import { ACCOUNT_BLOCK_CACHE_MAX, ACCOUNT_BLOCK_RESYNC_BATCH } from './account_friends_db';
-import { guildStampRankOf, type SocialSnapshot } from './social';
+import { guildBankStampOf, type SocialSnapshot } from './social';
 
 export interface AccountSocialSession {
   accountId: number;
@@ -333,7 +333,7 @@ export async function sendAccountSocialSnapshot<S extends AccountSocialSession>(
     deps.sim.setPlayerGuild(session.pid, snap.guild?.name ?? '', { retroDeeds: firstJoin });
     deps.sim.setPlayerGuildMembership(
       session.pid,
-      snap.guild ? { guildId: snap.guild.id, rank: guildStampRankOf(snap.guild) } : null,
+      snap.guild ? { guildId: snap.guild.id, ...guildBankStampOf(snap.guild) } : null,
     );
     deps.sim.setPlayerPledge(
       session.pid,

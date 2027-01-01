@@ -914,6 +914,7 @@ import {
   CALENDAR_RESULT_KEYS,
   GUILD_ROSTER_RESULT_FALLBACK_KEY,
   GUILD_ROSTER_RESULT_KEYS,
+  guildRosterResultValues,
   HONOR_REASON_FALLBACK_KEY,
   HONOR_REASON_KEYS,
   MAIL_RESULT_ERROR_KEYS,
@@ -5224,9 +5225,8 @@ export class Hud {
     hideTooltip: () => this.hideTooltip(),
     consumePeek: () => this.peekGuard.consume(),
     cancelPetFeed: () => this.cancelPetFeed(),
-    // Non-trapping focus capture/return (bags is a non-modal companion of vendor /
-    // trade / market): NOT windowFocus('#bags'), which would install a Tab trap and
-    // break the inventory cluster.
+    // Non-trapping focus capture/return (bags is a non-modal companion window):
+    // NOT windowFocus('#bags'), whose Tab trap would break the inventory cluster.
     captureFocus: () => this.focusManager.activeFocusable(),
     restoreFocus: (target) => this.focusManager.restore(target),
     renderCharIfOpen: () => this.renderCharIfOpen(),
@@ -5237,6 +5237,7 @@ export class Hud {
     isBankOpen: () => this.bankWindow.isOpen,
     isPersonalBankTab: () => this.bankWindow.personalTabActive,
     isGuildBankTab: () => this.bankWindow.guildTabActive,
+    isGuildVaultView: () => this.bankWindow.guildVaultViewActive,
     isVaultBankTab: () => this.bankWindow.vaultTabActive,
     pendingPetFeed: () => this.pendingPetFeed,
     closeVendor: () => this.closeVendor(),
@@ -11951,9 +11952,8 @@ export class Hud {
           break;
         }
         case 'guildRosterResult': {
-          // Every code is a refusal (the success is the guild-wide line below);
-          // {price} is only read by the cannotAfford line.
-          const values = { price: formatLocalizedMoney(ev.price ?? 0) };
+          // Every code is a refusal; the guild-wide line below is the success.
+          const values = guildRosterResultValues(ev, formatLocalizedMoney, formatCount);
           this.showError(
             t(GUILD_ROSTER_RESULT_KEYS[ev.code] ?? GUILD_ROSTER_RESULT_FALLBACK_KEY, values),
           );

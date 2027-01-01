@@ -69,8 +69,24 @@ export const GUILD_ROSTER_RESULT_KEYS: Record<GuildRosterResultCode, Translation
   notLeader: 'hudChrome.social.roster.result.notLeader',
   maxed: 'hudChrome.social.roster.result.maxed',
   cannotAfford: 'hudChrome.social.roster.result.cannotAfford',
+  needAccounts: 'hudChrome.social.roster.result.needAccounts',
   retry: 'hudChrome.social.roster.result.retry',
 };
+
+/** The placeholder values every roster refusal line may read: {price} for
+ *  cannotAfford, {need} and {have} for needAccounts. Missing fields (an older
+ *  server, another code) read as zero, never undefined into t(). */
+export function guildRosterResultValues(
+  ev: { price?: number; accounts?: { need: number; have: number } },
+  money: (copper: number) => string,
+  count: (n: number) => string,
+): Record<'price' | 'need' | 'have', string> {
+  return {
+    price: money(ev.price ?? 0),
+    need: count(ev.accounts?.need ?? 0),
+    have: count(ev.accounts?.have ?? 0),
+  };
+}
 export const GUILD_ROSTER_RESULT_FALLBACK_KEY: TranslationKey =
   'hudChrome.social.roster.result.retry';
 

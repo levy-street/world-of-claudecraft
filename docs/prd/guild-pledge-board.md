@@ -45,7 +45,7 @@ high-score board) with the recruitment column:
 
 ### The guild-side dashboard
 
-- GM and officers (the `GUILD_BANK_EDIT_RANKS` officer-plus family) get a
+- GM and officers (any rank holding the 'invite' permission) get a
   Pledges tab in the guild UI: every open pledge (name, class, level, when),
   with Accept and Reject.
 - Accept, REVISED 2026-08-26 (owner decision): the pledge is the player's

@@ -504,6 +504,14 @@ export interface GuildBankStateData {
   usedSlots: number;
   dormantSlots: number;
   slots: GuildBankSlot[];
+  /** Bag id per guild bank bag socket, null = empty (blocks disband like a slot). */
+  socketBags: (string | null)[];
+  /** The guild material vault (capacity from the guild level, 0 at level 1);
+   *  its rows block disband too. Absent from a server older than the vault. */
+  vault?: {
+    capacityPerMaterial: number;
+    rows: { itemId: string; count: number; dormant: boolean }[];
+  };
 }
 
 export interface IpAssociationsData {

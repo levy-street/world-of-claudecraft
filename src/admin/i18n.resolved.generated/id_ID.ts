@@ -596,6 +596,8 @@ export const id_ID: AdminTranslations = {
   "guilds.bankStatusStuck": "Macet",
   "guilds.bankStatusNormal": "Dapat ditarik",
   "guilds.bankRefresh": "Segarkan bank",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Hapus barang",
   "guilds.bankPurgeTitle": "Hapus barang bank guild yang macet",
   "guilds.bankPurgeClose": "Tutup dialog hapus barang",

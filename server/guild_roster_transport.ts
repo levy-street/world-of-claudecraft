@@ -36,10 +36,13 @@
 
 import { randomUUID } from 'node:crypto';
 import type { CharacterState } from '../src/sim/character_state';
+import { stampGuildBankLevel } from '../src/sim/guild_bank';
+import { guildLevelForPages } from '../src/sim/guild_level';
 import { chargeGuildRosterPage, refundGuildRosterPage } from '../src/sim/guild_roster';
 import type { SimContext } from '../src/sim/sim_context';
 import type { BankLedgerOutboxSnapshot } from './bank_ledger_outbox';
 import { bankLedgerSaveEffects } from './bank_ledger_session';
+import { rememberCommittedGuildLevel } from './guild_level_commits';
 import type { GuildRosterPageArgs, GuildRosterPageResult } from './guild_roster_page_db';
 import type { GuildRosterPurchase, SocialTransport } from './social';
 import type { StorageAppliedEffect } from './storage_purchase_db';
@@ -247,6 +250,12 @@ export function guildRosterTransport(
       log.info(
         `guild ${guildId} roster page ${result.pages} bought by character ${characterId} for ${charged} copper (${batchKey})`,
       );
+      // The page raised the guild's level, which sizes its bank: stamp the
+      // live book now (the boot and lazy loaders stamp it from the row), and
+      // note it for a lazy load that read the row before this commit.
+      const level = guildLevelForPages(result.pages);
+      rememberCommittedGuildLevel(host.sim.ctx.guildBanks, guildId, level);
+      stampGuildBankLevel(host.sim.ctx, guildId, level);
       if (!host.acknowledgeCharacterSaveEffects(save)) {
         log.error(
           `guild ${guildId} roster page ${result.pages} committed but character ${characterId} could not acknowledge its save effects; abandoning the live session`,

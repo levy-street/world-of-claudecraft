@@ -15,8 +15,16 @@ const book = (overrides: Partial<GuildBankInfo> = {}): GuildBankInfo => ({
   slots: [],
   capacity: 24,
   purchasedSlots: 24,
-  nextExpansionPrice: 1_000,
+  level: 2,
+  nextLevelSlots: 85,
   canEdit: true,
+  generalCapacity: 24,
+  materialsCapacity: 0,
+  generalUsed: 0,
+  materialsUsed: 0,
+  socketsUnlocked: 0,
+  socketBags: [null, null, null, null],
+  nextSocketLevel: 3,
   ...overrides,
 });
 
@@ -56,6 +64,9 @@ function makeRig() {
       sourceUnits: new Map(),
       copper: 0,
       ladder: false,
+      sockets: false,
+      vaultSourceUnits: new Map(),
+      vaultRung: false,
     }),
   );
   const flushUnsettledGuildBook = vi.fn();
@@ -63,7 +74,7 @@ function makeRig() {
   const logError = vi.fn();
   const notifyGuildGoldMovement = vi.fn();
   const host: GuildBankOpHostPort = {
-    sim: { meta, guildBankInfoFor, guildBankInfoForGuild },
+    sim: { ctx: { guildBanks: new Map() }, meta, guildBankInfoFor, guildBankInfoForGuild },
     guildBankDeleteInFlight,
     sendPlayerNotice,
     bankLedgerNeedsSave,
@@ -320,107 +331,21 @@ describe('guild-bank op coordinator', () => {
     expect(rig.scheduleBankLedgerHighWaterSave).toHaveBeenCalledTimes(1);
   });
 
-  it('classifies a non-position rung zero as open_bank and stages its exact replay delta', () => {
+  it('stages and commits nothing for the retired buy_slots op, even if the book changed', () => {
+    // Bank slots come from the guild level now: nothing produces buy_slots,
+    // and the ledger diff for it is empty, so a stray run writes no row and
+    // leaves no escrow delta to replay.
     const rig = makeRig();
-    rig.state.playerBook = book({
-      capacity: 0,
-      purchasedSlots: 1,
-      nextExpansionPrice: 900,
-    });
-    rig.state.meta = {
-      copper: 1_000,
-      inventory: [],
-      guildMembership: { guildId: 23 },
-    };
-    rig.bankLedgerNeedsSave.mockReturnValue(true);
+    rig.state.playerBook = book({ treasury: 2_000 });
+    rig.state.meta = { copper: 500, inventory: [], guildMembership: { guildId: 23 } };
     const run = () => {
-      rig.state.playerBook = book({
-        capacity: 24,
-        purchasedSlots: 24,
-        nextExpansionPrice: 1_500,
-      });
-      rig.state.meta = {
-        copper: 100,
-        inventory: [],
-        guildMembership: { guildId: 23 },
-      };
+      rig.state.playerBook = book({ treasury: 500, capacity: 30, purchasedSlots: 30 });
     };
 
     runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'buy_slots', run);
 
-    expect(rig.markGuildBankDirty).toHaveBeenCalledWith(23);
-    const log = rig.session.unflushedGuildBankOps.get(23);
-    expect(log).toEqual([
-      {
-        op: 'open_bank',
-        itemId: null,
-        count: null,
-        instance: null,
-        craftedRecipeId: null,
-        materialSources: null,
-        copperDelta: -900,
-        purchasedSlotsBefore: 1,
-        purchasedSlotsAfter: 24,
-      },
-    ]);
-    const [rows, sidecar] = rig.commit.mock.calls[0] ?? [];
-    expect(rows).toEqual([
-      expect.objectContaining({
-        characterId: 7,
-        accountId: 19,
-        op: 'open_bank',
-        containerId: 23,
-        copperDelta: -900,
-        counterpartyCopperDelta: -900,
-        counterpartyCount: 0,
-      }),
-    ]);
-    expect(sidecar).toEqual({ guildId: 23, deltas: log });
-    expect(sidecar?.deltas).not.toBe(log);
-    expect(sidecar?.deltas[0]).toBe(log?.[0]);
-    expect(rig.scheduleBankLedgerHighWaterSave).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps later slot purchases classified as treasury-paid buy_slots', () => {
-    const rig = makeRig();
-    rig.state.playerBook = book({
-      treasury: 2_000,
-      capacity: 24,
-      purchasedSlots: 24,
-      nextExpansionPrice: 1_500,
-    });
-    rig.state.meta = {
-      copper: 500,
-      inventory: [],
-      guildMembership: { guildId: 23 },
-    };
-    const run = () => {
-      rig.state.playerBook = book({
-        treasury: 500,
-        capacity: 30,
-        purchasedSlots: 30,
-        nextExpansionPrice: 3_000,
-      });
-    };
-
-    runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'buy_slots', run);
-
-    const [rows, sidecar] = rig.commit.mock.calls[0] ?? [];
-    expect(rows).toEqual([
-      expect.objectContaining({
-        op: 'buy_slots',
-        copperDelta: -1_500,
-        counterpartyCopperDelta: 0,
-        counterpartyCount: 0,
-      }),
-    ]);
-    expect(sidecar?.deltas).toEqual([
-      expect.objectContaining({
-        op: 'buy_slots',
-        purchasedSlotsBefore: 24,
-        purchasedSlotsAfter: 30,
-      }),
-    ]);
+    expect(rig.commit).not.toHaveBeenCalled();
+    expect(rig.session.unflushedGuildBankOps.size).toBe(0);
   });
 
   it('announces a committed player gold deposit to the guild with the moved magnitude', () => {
@@ -700,6 +625,9 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
     sourceUnits: new Map(),
     copper: 0,
     ladder: false,
+    sockets: false,
+    vaultSourceUnits: new Map(),
+    vaultRung: false,
   });
 
   it('refuses an unsettled withdraw BEFORE admission: no reservation, no mutation, notice, flush, incident', () => {
@@ -719,8 +647,8 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
   });
 
   it('never gates a READ-ONLY view: a plain member buys neither an incident nor a flush', () => {
-    // guildBankInfoFor hands every member a view; only officer-plus get
-    // canEdit. The sim refuses the member's op on rank, and the gate must not
+    // guildBankInfoFor hands every member a view; only a rank with some bank
+    // right gets canEdit. The sim refuses the member's op on rank, and the gate must not
     // run first (it would count an incident and flush a holder for a request
     // that can never succeed).
     const rig = makeRig();
@@ -733,6 +661,32 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
     expect(rig.sendPlayerNotice).not.toHaveBeenCalled();
     expect(rig.flushUnsettledGuildBook).not.toHaveBeenCalled();
     expect(rig.recordGuildBankIncident).not.toHaveBeenCalledWith('unsettled_refused');
+  });
+
+  it('never gates an op whose own right the viewer lacks, though they may do other things', () => {
+    // spider_leg is a material: the items right does not cover it.
+    const rig = makeRig();
+    rig.state.playerBook = book({
+      slots: [slot('spider_leg', 20)],
+      canEdit: true,
+      rights: ['bankWithdrawItems', 'bankDepositMaterials'],
+    });
+    rig.unsettledGuildBook.mockReturnValue(unsettledLegs());
+    const run = vi.fn();
+    runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'withdraw', run, { slot: 0 });
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(rig.unsettledGuildBook).not.toHaveBeenCalled();
+    expect(rig.flushUnsettledGuildBook).not.toHaveBeenCalled();
+    // The same viewer holding the materials right meets the gate.
+    rig.state.playerBook = book({
+      slots: [slot('spider_leg', 20)],
+      canEdit: true,
+      rights: ['bankWithdrawMaterials'],
+    });
+    const gated = vi.fn();
+    runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'withdraw', gated, { slot: 0 });
+    expect(gated).not.toHaveBeenCalled();
+    expect(rig.sendPlayerNotice).toHaveBeenCalledWith(NOTICE);
   });
 
   it('passes a settled withdraw through to admission and the mutation, with no notice and no flush', () => {
@@ -761,6 +715,9 @@ describe('the unsettled gate (server/guild_bank_settle_gate.ts) inside the coord
       sourceUnits: new Map(),
       copper: 50_000,
       ladder: true,
+      sockets: false,
+      vaultSourceUnits: new Map(),
+      vaultRung: false,
     });
     const deposit = vi.fn();
     runGuildBankOp(rig.host, rig.session, { pid: 5 }, 'deposit', deposit, { slot: 0 });

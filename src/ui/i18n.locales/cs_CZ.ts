@@ -731,15 +731,11 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Důstojnický chat',
   'hudChrome.guildRanks.perm.promote': 'Povyšovat',
   'hudChrome.guildRanks.perm.remove': 'Vylučovat',
-  'hudChrome.guildRanks.permHint.bank':
-    'Vkládat a vybírat měďáky a předměty z cechovní banky. Prohlížet ji může každý člen.',
   'hudChrome.guildRanks.permHint.events': 'Přidávat a odstraňovat události v cechovním kalendáři.',
   'hudChrome.guildRanks.permHint.invite':
     'Zvát hráče do cechu a odpovídat na jejich žádosti o přijetí.',
   'hudChrome.guildRanks.permHint.motd': 'Upravovat cechovní nástěnku.',
   'hudChrome.guildRanks.permHint.officerChat': 'Číst a psát v důstojnickém chatu.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Povyšovat a snižovat členy s nižší hodností, až po jednu hodnost pod svou vlastní.',
   'hudChrome.guildRanks.permHint.remove': 'Vylučovat členy s nižší hodností.',
   'hudChrome.guildRanks.permLabel': '{perm} pro {rank}',
   'hudChrome.guildRanks.promoteTo': 'Povýšit {name} na {rank}',
@@ -4888,7 +4884,6 @@ export const cs_CZ: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Thornhollowská pole a arény)',
   'hudChrome.auraEffect.carriedFlag':
     'Neseš nepřátelskou vlajku. Zrušením tohoto efektu ji upustíš.',
-  'hudChrome.bank.guildReadOnlyNote': 'Cechovní banku mohou upravovat jen důstojníci.',
   'hudChrome.bank.guildUnopenedNote': 'Cechovní banka ještě nebyla otevřena.',
   'hudChrome.bank.logUnavailable': 'Deník cechovní banky teď nelze načíst.',
   'hudChrome.bg.azure': 'Blankytná',

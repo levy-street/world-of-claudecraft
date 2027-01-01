@@ -152,7 +152,7 @@ const baseEnTable = {
     'The lantern gutters out and the planks fall away! Hit it with your own weapon: every blow lands in full.',
   'log.musterPikeDrillReturn': 'The drillmaster takes the pike back to the rack.',
   'error.bankBorrowedGear': 'You cannot store borrowed gear in the bank.',
-  // Guild Bank (src/sim/guild_bank.ts): the officer-plus shared treasury +
+  // Guild Bank (src/sim/guild_bank.ts): the rights-gated shared treasury +
   // item store. The error.* lines are the refusal toasts (too-far, quest-item,
   // and "Not enough money." reuse the existing rows above / the hud arm); the
   // log.* lines are the success notices. The four parameterized log.* rows are
@@ -165,8 +165,11 @@ const baseEnTable = {
   // The guild-bank refusal names its own feature instead, so this row is the
   // ONE that renders it.
   'error.guildBankNoGuild': 'You must be in a guild to use the guild bank.',
-  'error.guildBankRank': 'Only guild officers may use the guild bank.',
+  'error.guildBankRank': 'Your guild rank does not allow that in the guild bank.',
   'error.guildBankFull': 'The guild bank is full.',
+  // The level gate (src/sim/guild_level.ts): below level 2 the bank takes no
+  // deposits; anything already in it can still be withdrawn.
+  'error.guildBankClosed': 'The guild bank opens at guild level 2.',
   // The granularity no_fit refusal (guildBankDeposit, MoveResult.noFitCause
   // 'instanced_units'): free slots exist but the indivisible payload cannot
   // land whole, so "full" would lie.
@@ -186,19 +189,30 @@ const baseEnTable = {
   'error.guildBankTreasuryCap': 'The guild treasury cannot hold that much.',
   'error.guildBankTreasuryShort': 'The guild treasury does not hold that much.',
   'error.guildBankCarryCap': 'You cannot carry that much money.',
-  'error.guildBankCannotAfford': 'Your guild cannot afford that expansion.',
-  'error.guildBankMaxSlots': 'The guild bank cannot be expanded further.',
   // Paid guild creation can be bounded by the process-wide transaction gate
   // or the founder's exact ledger reservation. The server emits this through
   // the social error seam, so it belongs in the same exact matcher as the sim
   // refusals even though the originating authority lives in server/game.ts.
   'error.guildCreateBusy': 'You are busy. Try again in a moment.',
-  'log.guildBankOpened': 'You open the guild bank.',
-  'log.guildBankSlotsPurchased': 'You purchase additional guild bank slots.',
   'log.guildBankDepositGold': 'You deposit {money} into the guild treasury.',
   'log.guildBankWithdrawGold': 'You withdraw {money} from the guild treasury.',
   'log.guildBankDepositItem': 'You deposit {item} into the guild bank.',
+  'log.guildBankDepositMaterials': 'Materials deposited into the guild bank: {count}.',
+  'log.guildBankDepositMaterialsSome':
+    'Materials deposited into the guild bank: {count}. Some stayed in your bags.',
   'log.guildBankWithdrawItem': 'You withdraw {item} from the guild bank.',
+  // Guild bank bag sockets (src/sim/guild_bank_sockets.ts). The too-far,
+  // no-such-item, special-property, bags-full and pipe-policy refusals REUSE
+  // the rows above. The three placeholder lines are matched by RULES entries;
+  // the rest register in the EXACT matcher.
+  'error.guildBankSocketNoneOpen': 'The guild bank has no open bag socket.',
+  'error.guildBankSocketInUse': 'That guild bank bag socket is already in use.',
+  'log.guildBankBagSocketed': 'You socket {item} into the guild bank.',
+  'log.guildBankBagUnsocketed': 'You take {item} out of the guild bank.',
+  // The book size limit. (The guild material vault grows with the guild level,
+  // so it has no purchase lines.)
+  'error.guildBankStorageLimit':
+    'The guild bank has reached its storage limit. Withdraw something first.',
   'error.specLevel': 'You may choose a specialization at level {level}.',
   'error.equipLevel': 'You must be level {level} to equip that.',
   'error.mountLevel': 'You must be level {level} to ride that mount.',
@@ -2589,8 +2603,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Tu Diezmademonio necesita un enemigo afectado por Endecha de Descomposición.',
     'error.guildBankNoGuild': 'Debes estar en una hermandad para usar el banco de la hermandad.',
-    'error.guildBankRank':
-      'Solo los oficiales de la hermandad pueden usar el banco de la hermandad.',
+    'error.guildBankRank': 'Tu rango de hermandad no permite eso en el banco de la hermandad.',
     'error.guildBankFull': 'El banco de la hermandad está lleno.',
     'error.guildBankStackIndivisible':
       'Ese montón no se puede dividir para caber en el espacio que queda en el banco de la hermandad.',
@@ -2602,10 +2615,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'La tesorería de la hermandad no puede contener tanto.',
     'error.guildBankTreasuryShort': 'La tesorería de la hermandad no tiene tanto.',
     'error.guildBankCarryCap': 'No puedes llevar tanto dinero.',
-    'error.guildBankCannotAfford': 'Tu hermandad no puede permitirse esa ampliación.',
-    'error.guildBankMaxSlots': 'El banco de la hermandad no se puede ampliar más.',
-    'log.guildBankOpened': 'Abres el banco de la hermandad.',
-    'log.guildBankSlotsPurchased': 'Compras espacios adicionales del banco de la hermandad.',
     'log.guildBankDepositGold': 'Depositas {money} en la tesorería de la hermandad.',
     'log.guildBankWithdrawGold': 'Retiras {money} de la tesorería de la hermandad.',
     'log.guildBankDepositItem': 'Depositas {item} en el banco de la hermandad.',
@@ -3938,8 +3947,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Tu Diezmademonio necesita un enemigo afectado por Endecha de Descomposición.',
     'error.guildBankNoGuild': 'Debes estar en una hermandad para usar el banco de la hermandad.',
-    'error.guildBankRank':
-      'Solo los oficiales de la hermandad pueden usar el banco de la hermandad.',
+    'error.guildBankRank': 'Tu rango de hermandad no permite eso en el banco de la hermandad.',
     'error.guildBankFull': 'El banco de la hermandad está lleno.',
     'error.guildBankStackIndivisible':
       'Ese montón no se puede dividir para caber en el espacio que queda en el banco de la hermandad.',
@@ -3951,10 +3959,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'La tesorería de la hermandad no puede contener tanto.',
     'error.guildBankTreasuryShort': 'La tesorería de la hermandad no tiene tanto.',
     'error.guildBankCarryCap': 'No puedes llevar tanto dinero.',
-    'error.guildBankCannotAfford': 'Tu hermandad no puede permitirse esa ampliación.',
-    'error.guildBankMaxSlots': 'El banco de la hermandad no se puede ampliar más.',
-    'log.guildBankOpened': 'Abres el banco de la hermandad.',
-    'log.guildBankSlotsPurchased': 'Compras espacios adicionales del banco de la hermandad.',
     'log.guildBankDepositGold': 'Depositas {money} en la tesorería de la hermandad.',
     'log.guildBankWithdrawGold': 'Retiras {money} de la tesorería de la hermandad.',
     'log.guildBankDepositItem': 'Depositas {item} en el banco de la hermandad.',
@@ -5299,7 +5303,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       "Votre Démon de dîme a besoin d'un ennemi affecté par Chant funèbre de pourriture.",
     'error.guildBankNoGuild': 'Vous devez être dans une guilde pour utiliser la banque de guilde.',
-    'error.guildBankRank': 'Seuls les officiers de la guilde peuvent utiliser la banque de guilde.',
+    'error.guildBankRank': 'Votre rang de guilde ne permet pas cela dans la banque de guilde.',
     'error.guildBankFull': 'La banque de guilde est pleine.',
     'error.guildBankStackIndivisible':
       "Cette pile ne peut pas être divisée pour tenir dans l'espace restant de la banque de guilde.",
@@ -5314,11 +5318,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryShort':
       "La trésorerie de la guilde ne dispose pas d'une somme aussi importante.",
     'error.guildBankCarryCap': 'Vous ne pouvez pas transporter une somme aussi importante.',
-    'error.guildBankCannotAfford': "Votre guilde n'a pas les moyens de payer cette extension.",
-    'error.guildBankMaxSlots': 'La banque de guilde ne peut plus être agrandie.',
-    'log.guildBankOpened': 'Vous ouvrez la banque de guilde.',
-    'log.guildBankSlotsPurchased':
-      'Vous achetez des emplacements de banque de guilde supplémentaires.',
     'log.guildBankDepositGold': 'Vous déposez {money} dans la trésorerie de la guilde.',
     'log.guildBankWithdrawGold': 'Vous retirez {money} de la trésorerie de la guilde.',
     'log.guildBankDepositItem': 'Vous déposez {item} dans la banque de guilde.',
@@ -6764,7 +6763,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       "Votre Démon de dîme a besoin d'un ennemi affecté par Chant funèbre de pourriture.",
     'error.guildBankNoGuild': 'Vous devez être dans une guilde pour utiliser la banque de guilde.',
-    'error.guildBankRank': 'Seuls les officiers de la guilde peuvent utiliser la banque de guilde.',
+    'error.guildBankRank': 'Votre rang de guilde ne permet pas cela dans la banque de guilde.',
     'error.guildBankFull': 'La banque de guilde est pleine.',
     'error.guildBankStackIndivisible':
       "Cette pile ne peut pas être divisée pour tenir dans l'espace restant de la banque de guilde.",
@@ -6779,11 +6778,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryShort':
       "La trésorerie de la guilde ne dispose pas d'une somme aussi importante.",
     'error.guildBankCarryCap': 'Vous ne pouvez pas transporter une somme aussi importante.',
-    'error.guildBankCannotAfford': "Votre guilde n'a pas les moyens de payer cette extension.",
-    'error.guildBankMaxSlots': 'La banque de guilde ne peut plus être agrandie.',
-    'log.guildBankOpened': 'Vous ouvrez la banque de guilde.',
-    'log.guildBankSlotsPurchased':
-      'Vous achetez des emplacements de banque de guilde supplémentaires.',
     'log.guildBankDepositGold': 'Vous déposez {money} dans la trésorerie de la guilde.',
     'log.guildBankWithdrawGold': 'Vous retirez {money} de la trésorerie de la guilde.',
     'log.guildBankDepositItem': 'Vous déposez {item} dans la banque de guilde.',
@@ -8462,7 +8456,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Il tuo Demone della Decima richiede un nemico affetto da Canto Funebre della Putrefazione.',
     'error.guildBankNoGuild': 'Devi essere in una gilda per usare la banca della gilda.',
-    'error.guildBankRank': 'Solo gli ufficiali della gilda possono usare la banca della gilda.',
+    'error.guildBankRank': 'Il tuo grado di gilda non lo consente nella banca della gilda.',
     'error.guildBankFull': 'La banca della gilda è piena.',
     'error.guildBankStackIndivisible':
       'Quella pila non può essere divisa per entrare nello spazio rimasto nella banca della gilda.',
@@ -8475,10 +8469,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'La tesoreria della gilda non può contenere una cifra così alta.',
     'error.guildBankTreasuryShort': 'La tesoreria della gilda non contiene una cifra così alta.',
     'error.guildBankCarryCap': 'Non puoi portare con te una cifra così alta.',
-    'error.guildBankCannotAfford': "La tua gilda non può permettersi quell'ampliamento.",
-    'error.guildBankMaxSlots': 'La banca della gilda non può essere ampliata oltre.',
-    'log.guildBankOpened': 'Apri la banca della gilda.',
-    'log.guildBankSlotsPurchased': 'Acquisti spazi aggiuntivi della banca della gilda.',
     'log.guildBankDepositGold': 'Depositi {money} nella tesoreria della gilda.',
     'log.guildBankWithdrawGold': 'Ritiri {money} dalla tesoreria della gilda.',
     'log.guildBankDepositItem': 'Depositi {item} nella banca della gilda.',
@@ -9907,7 +9897,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Euer Zehntteufel benötigt einen Gegner mit Klagelied des Verfalls.',
     'error.guildBankNoGuild': 'Ihr müsst in einer Gilde sein, um die Gildenbank zu benutzen.',
-    'error.guildBankRank': 'Nur Gildenoffiziere dürfen die Gildenbank benutzen.',
+    'error.guildBankRank': 'Euer Gildenrang erlaubt das in der Gildenbank nicht.',
     'error.guildBankFull': 'Die Gildenbank ist voll.',
     'error.guildBankStackIndivisible':
       'Dieser Stapel kann nicht geteilt werden, um in den restlichen Platz der Gildenbank zu passen.',
@@ -9920,10 +9910,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Die Gildenkasse kann nicht so viel fassen.',
     'error.guildBankTreasuryShort': 'Die Gildenkasse enthält nicht so viel.',
     'error.guildBankCarryCap': 'Ihr könnt nicht so viel Geld tragen.',
-    'error.guildBankCannotAfford': 'Eure Gilde kann sich diese Erweiterung nicht leisten.',
-    'error.guildBankMaxSlots': 'Die Gildenbank kann nicht weiter erweitert werden.',
-    'log.guildBankOpened': 'Ihr eröffnet die Gildenbank.',
-    'log.guildBankSlotsPurchased': 'Ihr kauft zusätzliche Gildenbankfächer.',
     'log.guildBankDepositGold': 'Ihr zahlt {money} in die Gildenkasse ein.',
     'log.guildBankWithdrawGold': 'Ihr hebt {money} aus der Gildenkasse ab.',
     'log.guildBankDepositItem': 'Ihr lagert {item} in die Gildenbank ein.',
@@ -11359,7 +11345,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '甲壳之肤阻止攻击。',
     'error.tithefiendNeedsDirge': '你的什一魔需要一个受腐朽挽歌影响的敌人。',
     'error.guildBankNoGuild': '你必须加入公会才能使用公会银行。',
-    'error.guildBankRank': '只有公会官员才能使用公会银行。',
+    'error.guildBankRank': '你的公会阶级不允许在公会银行中这样做。',
     'error.guildBankFull': '公会银行已满。',
     'error.guildBankStackIndivisible': '该物品堆无法拆分，放不进公会银行的剩余空间。',
     'error.guildBankSoulbound': '你无法将灵魂绑定的物品存入公会银行。',
@@ -11367,10 +11353,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': '公会金库无法容纳这么多金钱。',
     'error.guildBankTreasuryShort': '公会金库没有这么多金钱。',
     'error.guildBankCarryCap': '你无法携带这么多金钱。',
-    'error.guildBankCannotAfford': '你的公会无力支付该扩展费用。',
-    'error.guildBankMaxSlots': '公会银行无法再扩展了。',
-    'log.guildBankOpened': '你开启了公会银行。',
-    'log.guildBankSlotsPurchased': '你购买了额外的公会银行格子。',
     'log.guildBankDepositGold': '你向公会金库存入了 {money}。',
     'log.guildBankWithdrawGold': '你从公会金库取出了 {money}。',
     'log.guildBankDepositItem': '你将 {item} 存入了公会银行。',
@@ -11732,6 +11714,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.sellLocked': '该物品已锁定，无法出售。',
     'error.bankLocked': '该物品已锁定，无法存入银行。',
     'error.guildBankLocked': '该物品已锁定，无法存入公会银行。',
+    'error.guildBankClosed': '公会银行将在公会等级 2 开启。',
     'error.vaultItemLocked': '该物品已锁定，无法存入材料库。',
     'error.noBuyback': '该物品无法回购。',
     'error.nailedShut': '它被钉死了。',
@@ -12644,7 +12627,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '甲殼之膚阻止攻擊。',
     'error.tithefiendNeedsDirge': '你的什一魔需要一個受腐朽輓歌影響的敵人。',
     'error.guildBankNoGuild': '你必須加入公會才能使用公會銀行。',
-    'error.guildBankRank': '只有公會幹部才能使用公會銀行。',
+    'error.guildBankRank': '你的公會階級不允許在公會銀行中這樣做。',
     'error.guildBankFull': '公會銀行已滿。',
     'error.guildBankStackIndivisible': '該物品堆無法拆分，放不進公會銀行的剩餘空間。',
     'error.guildBankSoulbound': '你無法將靈魂綁定物品存入公會銀行。',
@@ -12652,10 +12635,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': '公會金庫容納不下這麼多金錢。',
     'error.guildBankTreasuryShort': '公會金庫沒有這麼多金錢。',
     'error.guildBankCarryCap': '你身上無法攜帶這麼多金錢。',
-    'error.guildBankCannotAfford': '你的公會無力支付該擴充費用。',
-    'error.guildBankMaxSlots': '公會銀行無法再擴充了。',
-    'log.guildBankOpened': '你開啟了公會銀行。',
-    'log.guildBankSlotsPurchased': '你購買了額外的公會銀行欄位。',
     'log.guildBankDepositGold': '你將 {money} 存入公會金庫。',
     'log.guildBankWithdrawGold': '你從公會金庫取出了 {money}。',
     'log.guildBankDepositItem': '你將 {item} 存入公會銀行。',
@@ -13017,6 +12996,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.sellLocked': '該物品已鎖定，無法出售。',
     'error.bankLocked': '該物品已鎖定，無法存入銀行。',
     'error.guildBankLocked': '該物品已鎖定，無法存入公會銀行。',
+    'error.guildBankClosed': '公會銀行將在公會等級 2 開啟。',
     'error.vaultItemLocked': '該物品已鎖定，無法存入材料庫。',
     'error.noBuyback': '那件物品無法購回。',
     'error.nailedShut': '它被釘死了。',
@@ -13930,7 +13910,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '갑각 피부 상태에서는 공격할 수 없습니다.',
     'error.tithefiendNeedsDirge': '십일조 악마에게는 부패의 만가에 걸린 적이 필요합니다.',
     'error.guildBankNoGuild': '길드 은행을 사용하려면 길드에 소속되어 있어야 합니다.',
-    'error.guildBankRank': '길드 임원만 길드 은행을 사용할 수 있습니다.',
+    'error.guildBankRank': '현재 길드 등급으로는 길드 은행에서 그렇게 할 수 없습니다.',
     'error.guildBankFull': '길드 은행이 가득 찼습니다.',
     'error.guildBankStackIndivisible':
       '해당 묶음은 나눌 수 없어 길드 은행에 남은 공간에 넣을 수 없습니다.',
@@ -13939,10 +13919,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': '길드 금고는 그만큼 많은 돈을 담을 수 없습니다.',
     'error.guildBankTreasuryShort': '길드 금고에 그만큼의 돈이 없습니다.',
     'error.guildBankCarryCap': '그만큼의 돈을 소지할 수 없습니다.',
-    'error.guildBankCannotAfford': '길드가 그 확장 비용을 지불할 수 없습니다.',
-    'error.guildBankMaxSlots': '길드 은행을 더 이상 확장할 수 없습니다.',
-    'log.guildBankOpened': '길드 은행을 열었습니다.',
-    'log.guildBankSlotsPurchased': '추가 길드 은행 칸을 구매했습니다.',
     'log.guildBankDepositGold': '길드 금고에 {money}을(를) 넣었습니다.',
     'log.guildBankWithdrawGold': '길드 금고에서 {money}을(를) 꺼냈습니다.',
     'log.guildBankDepositItem': '길드 은행에 {item}을(를) 넣었습니다.',
@@ -14311,6 +14287,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.sellLocked': '그 아이템은 잠겨 있어 판매할 수 없습니다.',
     'error.bankLocked': '그 아이템은 잠겨 있어 은행에 보관할 수 없습니다.',
     'error.guildBankLocked': '그 아이템은 잠겨 있어 길드 은행에 보관할 수 없습니다.',
+    'error.guildBankClosed': '길드 은행은 길드 레벨 2에 열립니다.',
     'error.vaultItemLocked': '그 아이템은 잠겨 있어 재료 보관함에 보관할 수 없습니다.',
     'error.noBuyback': '그 아이템은 되살 수 없습니다.',
     'error.nailedShut': '못으로 단단히 박혀 있습니다.',
@@ -15255,7 +15232,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.shellskinPreventsAttacks': '甲殻の皮膚により攻撃できません。',
     'error.tithefiendNeedsDirge': 'タイスフィーンドには腐朽の葬送歌を受けた敵が必要です。',
     'error.guildBankNoGuild': 'ギルド銀行を利用するにはギルドに加入している必要があります。',
-    'error.guildBankRank': 'ギルド銀行を利用できるのはギルド幹部のみです。',
+    'error.guildBankRank': 'あなたのギルドランクではギルド銀行でその操作はできません。',
     'error.guildBankFull': 'ギルド銀行がいっぱいです。',
     'error.guildBankStackIndivisible':
       'そのスタックは分割できないため、ギルド銀行の残りのスペースに収まりません。',
@@ -15264,10 +15241,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'ギルド金庫にはそれだけの額を入れられません。',
     'error.guildBankTreasuryShort': 'ギルド金庫にはそれだけの額がありません。',
     'error.guildBankCarryCap': 'それだけのお金は持ち運べません。',
-    'error.guildBankCannotAfford': 'その拡張を購入するには、ギルドの資金が足りません。',
-    'error.guildBankMaxSlots': 'ギルド銀行をこれ以上拡張できません。',
-    'log.guildBankOpened': 'ギルド銀行を開きました。',
-    'log.guildBankSlotsPurchased': '追加のギルド銀行スロットを購入しました。',
     'log.guildBankDepositGold': 'ギルド金庫に{money}を預けました。',
     'log.guildBankWithdrawGold': 'ギルド金庫から{money}を引き出しました。',
     'log.guildBankDepositItem': 'ギルド銀行に{item}を預けました。',
@@ -15645,6 +15618,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.sellLocked': 'そのアイテムはロックされているため売却できません。',
     'error.bankLocked': 'そのアイテムはロックされているため銀行に預けられません。',
     'error.guildBankLocked': 'そのアイテムはロックされているためギルド銀行に預けられません。',
+    'error.guildBankClosed': 'ギルド銀行はギルドレベル2で開きます。',
     'error.vaultItemLocked': 'そのアイテムはロックされているため素材保管庫に預けられません。',
     'error.noBuyback': 'そのアイテムは買い戻しできません。',
     'error.nailedShut': '釘で打ち付けられています。',
@@ -16581,7 +16555,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Seu Demônio do Dízimo precisa de um inimigo afetado por Réquiem da Ruína.',
     'error.guildBankNoGuild': 'Você precisa estar em uma guilda para usar o banco da guilda.',
-    'error.guildBankRank': 'Somente oficiais da guilda podem usar o banco da guilda.',
+    'error.guildBankRank': 'Seu cargo na guilda não permite isso no banco da guilda.',
     'error.guildBankFull': 'O banco da guilda está cheio.',
     'error.guildBankStackIndivisible':
       'Essa pilha não pode ser dividida para caber no espaço restante do banco da guilda.',
@@ -16592,10 +16566,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'A tesouraria da guilda não pode guardar tanto assim.',
     'error.guildBankTreasuryShort': 'A tesouraria da guilda não tem tanto assim.',
     'error.guildBankCarryCap': 'Você não pode carregar tanto dinheiro assim.',
-    'error.guildBankCannotAfford': 'Sua guilda não pode pagar por essa expansão.',
-    'error.guildBankMaxSlots': 'O banco da guilda não pode ser expandido além disso.',
-    'log.guildBankOpened': 'Você abre o banco da guilda.',
-    'log.guildBankSlotsPurchased': 'Você compra espaços adicionais do banco da guilda.',
     'log.guildBankDepositGold': 'Você deposita {money} na tesouraria da guilda.',
     'log.guildBankWithdrawGold': 'Você retira {money} da tesouraria da guilda.',
     'log.guildBankDepositItem': 'Você deposita {item} no banco da guilda.',
@@ -18020,7 +17990,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.tithefiendNeedsDirge':
       'Вашему демону десятины нужен противник под действием Панихиды распада.',
     'error.guildBankNoGuild': 'Чтобы пользоваться банком гильдии, нужно состоять в гильдии.',
-    'error.guildBankRank': 'Пользоваться банком гильдии могут только офицеры гильдии.',
+    'error.guildBankRank': 'Ваш ранг в гильдии не позволяет этого в банке гильдии.',
     'error.guildBankFull': 'Банк гильдии полон.',
     'error.guildBankStackIndivisible':
       'Эту стопку нельзя разделить, чтобы она поместилась в оставшееся место банка гильдии.',
@@ -18029,10 +17999,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Казна гильдии не может вместить такую сумму.',
     'error.guildBankTreasuryShort': 'В казне гильдии не хватает такой суммы.',
     'error.guildBankCarryCap': 'Вы не можете нести так много денег.',
-    'error.guildBankCannotAfford': 'У вашей гильдии недостаточно денег на это расширение.',
-    'error.guildBankMaxSlots': 'Банк гильдии больше нельзя расширить.',
-    'log.guildBankOpened': 'Вы открываете банк гильдии.',
-    'log.guildBankSlotsPurchased': 'Вы покупаете дополнительные ячейки банка гильдии.',
     'log.guildBankDepositGold': 'Вы кладёте {money} в казну гильдии.',
     'log.guildBankWithdrawGold': 'Вы забираете {money} из казны гильдии.',
     'log.guildBankDepositItem': 'Вы кладёте {item} в банк гильдии.',
@@ -18409,6 +18375,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.sellLocked': 'Этот предмет заблокирован и не может быть продан.',
     'error.bankLocked': 'Этот предмет заблокирован, и его нельзя хранить в банке.',
     'error.guildBankLocked': 'Этот предмет заблокирован, и его нельзя хранить в банке гильдии.',
+    'error.guildBankClosed': 'Банк гильдии откроется на уровне гильдии 2.',
     'error.vaultItemLocked': 'Этот предмет заблокирован, и его нельзя хранить в хранилище.',
     'error.noBuyback': 'Этот предмет недоступен для выкупа.',
     'error.nailedShut': 'Заколочено наглухо.',
@@ -19348,7 +19315,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Stavíš {item}.',
     'log.placeStationThe': 'Stavíš {item}.',
     'error.guildBankNoGuild': 'Pro použití cechovní banky musíš být v cechu.',
-    'error.guildBankRank': 'Cechovní banku smí používat pouze důstojníci.',
+    'error.guildBankRank': 'Tvoje cechovní hodnost to v cechovní bance nedovoluje.',
     'error.guildBankFull': 'Cechovní banka je plná.',
     'error.guildBankQuestItem': 'Úkolové předměty nelze ukládat do cechovní banky.',
     'error.guildBankSoulbound': 'Předměty vázané na duši nelze ukládat do cechovní banky.',
@@ -19357,10 +19324,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Cechovní pokladna tolik nepojme.',
     'error.guildBankTreasuryShort': 'Cechovní pokladna tolik nemá.',
     'error.guildBankCarryCap': 'Tolik peněz neuneseš.',
-    'error.guildBankCannotAfford': 'Tvůj cech si toto rozšíření nemůže dovolit.',
-    'error.guildBankMaxSlots': 'Cechovní banku už nelze dál rozšířit.',
-    'log.guildBankOpened': 'Otevíráš cechovní banku.',
-    'log.guildBankSlotsPurchased': 'Kupuješ další sloty cechovní banky.',
     'log.guildBankDepositGold': 'Ukládáš {money} do cechovní pokladny.',
     'log.guildBankWithdrawGold': 'Vybíráš {money} z cechovní pokladny.',
     'log.guildBankDepositItem': 'Ukládáš {item} do cechovní banky.',
@@ -20128,7 +20091,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Je zet {item} op.',
     'log.placeStationThe': 'Je zet {item} op.',
     'error.guildBankNoGuild': 'Je moet in een gilde zitten om de gildebank te gebruiken.',
-    'error.guildBankRank': 'Alleen gildeofficieren mogen de gildebank gebruiken.',
+    'error.guildBankRank': 'Je gilderang staat dat niet toe in de gildebank.',
     'error.guildBankFull': 'De gildebank is vol.',
     'error.guildBankQuestItem': 'Je kunt geen questvoorwerpen in de gildebank opslaan.',
     'error.guildBankSoulbound': 'Je kunt geen zielsgebonden voorwerpen in de gildebank opslaan.',
@@ -20137,10 +20100,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'De gildekas kan niet zoveel bevatten.',
     'error.guildBankTreasuryShort': 'De gildekas bevat niet zoveel.',
     'error.guildBankCarryCap': 'Je kunt niet zoveel geld dragen.',
-    'error.guildBankCannotAfford': 'Je gilde kan zich die uitbreiding niet veroorloven.',
-    'error.guildBankMaxSlots': 'De gildebank kan niet verder worden uitgebreid.',
-    'log.guildBankOpened': 'Je opent de gildebank.',
-    'log.guildBankSlotsPurchased': 'Je koopt extra gildebankvakken.',
     'log.guildBankDepositGold': 'Je stort {money} in de gildekas.',
     'log.guildBankWithdrawGold': 'Je neemt {money} op uit de gildekas.',
     'log.guildBankDepositItem': 'Je stort {item} in de gildebank.',
@@ -20903,7 +20862,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Rozstawiasz {item}.',
     'log.placeStationThe': 'Rozstawiasz {item}.',
     'error.guildBankNoGuild': 'Musisz należeć do gildii, aby korzystać z banku gildii.',
-    'error.guildBankRank': 'Tylko oficerowie gildii mogą korzystać z banku gildii.',
+    'error.guildBankRank': 'Twoja ranga w gildii nie pozwala na to w banku gildii.',
     'error.guildBankFull': 'Bank gildii jest pełny.',
     'error.guildBankQuestItem': 'Nie możesz przechowywać przedmiotów zadań w banku gildii.',
     'error.guildBankSoulbound':
@@ -20913,10 +20872,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Skarbiec gildii nie pomieści tak dużej kwoty.',
     'error.guildBankTreasuryShort': 'Skarbiec gildii nie ma tak dużej kwoty.',
     'error.guildBankCarryCap': 'Nie możesz nosić przy sobie aż tylu pieniędzy.',
-    'error.guildBankCannotAfford': 'Twoją gildię nie stać na to rozszerzenie.',
-    'error.guildBankMaxSlots': 'Banku gildii nie da się już bardziej rozszerzyć.',
-    'log.guildBankOpened': 'Otwierasz bank gildii.',
-    'log.guildBankSlotsPurchased': 'Kupujesz dodatkowe miejsca w banku gildii.',
     'log.guildBankDepositGold': 'Wpłacasz {money} do skarbca gildii.',
     'log.guildBankWithdrawGold': 'Wypłacasz {money} ze skarbca gildii.',
     'log.guildBankDepositItem': 'Wkładasz {item} do banku gildii.',
@@ -21678,7 +21633,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Kamu memasang {item}.',
     'log.placeStationThe': 'Kamu memasang {item}.',
     'error.guildBankNoGuild': 'Kamu harus berada dalam sebuah guild untuk menggunakan bank guild.',
-    'error.guildBankRank': 'Hanya perwira guild yang boleh menggunakan bank guild.',
+    'error.guildBankRank': 'Pangkat guild-mu tidak mengizinkan itu di bank guild.',
     'error.guildBankFull': 'Bank guild penuh.',
     'error.guildBankQuestItem': 'Kamu tidak bisa menyimpan barang misi di bank guild.',
     'error.guildBankSoulbound': 'Kamu tidak bisa menyimpan barang terikat jiwa di bank guild.',
@@ -21687,10 +21642,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Kas guild tidak bisa menampung sebanyak itu.',
     'error.guildBankTreasuryShort': 'Kas guild tidak memiliki sebanyak itu.',
     'error.guildBankCarryCap': 'Kamu tidak bisa membawa uang sebanyak itu.',
-    'error.guildBankCannotAfford': 'Guildmu tidak mampu membayar perluasan itu.',
-    'error.guildBankMaxSlots': 'Bank guild tidak dapat diperluas lagi.',
-    'log.guildBankOpened': 'Kamu membuka bank guild.',
-    'log.guildBankSlotsPurchased': 'Kamu membeli slot bank guild tambahan.',
     'log.guildBankDepositGold': 'Kamu menyetor {money} ke kas guild.',
     'log.guildBankWithdrawGold': 'Kamu menarik {money} dari kas guild.',
     'log.guildBankDepositItem': 'Kamu menyetor {item} ke bank guild.',
@@ -22452,7 +22403,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': '{item} kuruyorsun.',
     'log.placeStationThe': '{item} kuruyorsun.',
     'error.guildBankNoGuild': 'Lonca bankasını kullanmak için bir loncada olmalısın.',
-    'error.guildBankRank': 'Lonca bankasını yalnızca subaylar kullanabilir.',
+    'error.guildBankRank': 'Lonca rütben lonca bankasında buna izin vermiyor.',
     'error.guildBankFull': 'Lonca bankası dolu.',
     'error.guildBankQuestItem': 'Görev eşyalarını lonca bankasında saklayamazsın.',
     'error.guildBankSoulbound': 'Ruha bağlı eşyaları lonca bankasında saklayamazsın.',
@@ -22461,10 +22412,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Lonca hazinesi bu kadarını tutamaz.',
     'error.guildBankTreasuryShort': 'Lonca hazinesinde bu kadar yok.',
     'error.guildBankCarryCap': 'Bu kadar parayı taşıyamazsın.',
-    'error.guildBankCannotAfford': 'Loncan bu genişletmeyi karşılayamıyor.',
-    'error.guildBankMaxSlots': 'Lonca bankası daha fazla genişletilemez.',
-    'log.guildBankOpened': 'Lonca bankasını açıyorsun.',
-    'log.guildBankSlotsPurchased': 'Ek lonca bankası yuvaları satın alıyorsun.',
     'log.guildBankDepositGold': 'Lonca hazinesine {money} yatırıyorsun.',
     'log.guildBankWithdrawGold': 'Lonca hazinesinden {money} çekiyorsun.',
     'log.guildBankDepositItem': 'Lonca bankasına {item} yatırıyorsun.',
@@ -23220,7 +23167,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Du sätter upp {item}.',
     'log.placeStationThe': 'Du sätter upp {item}.',
     'error.guildBankNoGuild': 'Du måste vara med i ett gille för att använda gillesbanken.',
-    'error.guildBankRank': 'Endast gillesofficerare får använda gillesbanken.',
+    'error.guildBankRank': 'Din gillesrang tillåter inte det i gillesbanken.',
     'error.guildBankFull': 'Gillesbanken är full.',
     'error.guildBankQuestItem': 'Du kan inte förvara uppdragsföremål i gillesbanken.',
     'error.guildBankSoulbound': 'Du kan inte förvara själsbundna föremål i gillesbanken.',
@@ -23229,10 +23176,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Gillets kassa kan inte rymma så mycket.',
     'error.guildBankTreasuryShort': 'Gillets kassa innehåller inte så mycket.',
     'error.guildBankCarryCap': 'Du kan inte bära så mycket pengar.',
-    'error.guildBankCannotAfford': 'Ditt gille har inte råd med den utökningen.',
-    'error.guildBankMaxSlots': 'Gillesbanken kan inte utökas mer.',
-    'log.guildBankOpened': 'Du öppnar gillesbanken.',
-    'log.guildBankSlotsPurchased': 'Du köper fler fack i gillesbanken.',
     'log.guildBankDepositGold': 'Du sätter in {money} i gillets kassa.',
     'log.guildBankWithdrawGold': 'Du tar ut {money} från gillets kassa.',
     'log.guildBankDepositItem': 'Du sätter in {item} i gillesbanken.',
@@ -23993,7 +23936,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Bạn dựng {item}.',
     'log.placeStationThe': 'Bạn dựng {item}.',
     'error.guildBankNoGuild': 'Bạn phải ở trong một bang hội để sử dụng ngân hàng bang hội.',
-    'error.guildBankRank': 'Chỉ sĩ quan bang hội mới có thể sử dụng ngân hàng bang hội.',
+    'error.guildBankRank': 'Cấp bậc bang hội của bạn không cho phép làm vậy trong ngân hàng bang hội.',
     'error.guildBankFull': 'Ngân hàng bang hội đã đầy.',
     'error.guildBankQuestItem': 'Bạn không thể cất vật phẩm nhiệm vụ trong ngân hàng bang hội.',
     'error.guildBankSoulbound':
@@ -24003,10 +23946,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Ngân khố bang hội không thể chứa nhiều đến vậy.',
     'error.guildBankTreasuryShort': 'Ngân khố bang hội không có nhiều đến vậy.',
     'error.guildBankCarryCap': 'Bạn không thể mang theo nhiều tiền đến vậy.',
-    'error.guildBankCannotAfford': 'Bang hội của bạn không đủ khả năng chi trả cho lần mở rộng đó.',
-    'error.guildBankMaxSlots': 'Ngân hàng bang hội không thể mở rộng thêm nữa.',
-    'log.guildBankOpened': 'Bạn mở ngân hàng bang hội.',
-    'log.guildBankSlotsPurchased': 'Bạn mua thêm ô ngân hàng bang hội.',
     'log.guildBankDepositGold': 'Bạn gửi {money} vào ngân khố bang hội.',
     'log.guildBankWithdrawGold': 'Bạn rút {money} từ ngân khố bang hội.',
     'log.guildBankDepositItem': 'Bạn gửi {item} vào ngân hàng bang hội.',
@@ -24765,7 +24704,7 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'log.placeStation': 'Du stiller {item} op.',
     'log.placeStationThe': 'Du stiller {item} op.',
     'error.guildBankNoGuild': 'Du skal være i et laug for at bruge laugsbanken.',
-    'error.guildBankRank': 'Kun laugsofficerer må bruge laugsbanken.',
+    'error.guildBankRank': 'Din laugsrang tillader ikke det i laugsbanken.',
     'error.guildBankFull': 'Laugsbanken er fuld.',
     'error.guildBankQuestItem': 'Du kan ikke opbevare opgavegenstande i laugsbanken.',
     'error.guildBankSoulbound': 'Du kan ikke opbevare sjælebundne genstande i laugsbanken.',
@@ -24774,10 +24713,6 @@ const BASE_DICT: Record<SupportedLanguage, Partial<Record<BaseSimMessageKey, str
     'error.guildBankTreasuryCap': 'Laugets skatkammer kan ikke rumme så meget.',
     'error.guildBankTreasuryShort': 'Laugets skatkammer indeholder ikke så meget.',
     'error.guildBankCarryCap': 'Du kan ikke bære så mange penge.',
-    'error.guildBankCannotAfford': 'Dit laug har ikke råd til den udvidelse.',
-    'error.guildBankMaxSlots': 'Laugsbanken kan ikke udvides yderligere.',
-    'log.guildBankOpened': 'Du åbner laugsbanken.',
-    'log.guildBankSlotsPurchased': 'Du køber flere laugsbankpladser.',
     'log.guildBankDepositGold': 'Du indsætter {money} i laugets skatkammer.',
     'log.guildBankWithdrawGold': 'Du tager {money} ud af laugets skatkammer.',
     'log.guildBankDepositItem': 'Du indsætter {item} i laugsbanken.',
@@ -31118,12 +31053,30 @@ const RULES: Rule[] = [
     build: (m) => tSim('log.guildBankWithdrawGold', { money: m[1] }),
   },
   {
+    re: /^Materials deposited into the guild bank: (\d+)\.$/,
+    build: (m) => tSim('log.guildBankDepositMaterials', { count: formatNumber(Number(m[1])) }),
+  },
+  {
+    re: /^Materials deposited into the guild bank: (\d+)\. Some stayed in your bags\.$/,
+    build: (m) => tSim('log.guildBankDepositMaterialsSome', { count: formatNumber(Number(m[1])) }),
+  },
+  {
     re: /^You deposit (.+) into the guild bank\.$/,
     build: (m) => tSim('log.guildBankDepositItem', { item: locItem(m[1]) }),
   },
   {
     re: /^You withdraw (.+) from the guild bank\.$/,
     build: (m) => tSim('log.guildBankWithdrawItem', { item: locItem(m[1]) }),
+  },
+  // Guild bank bag sockets (src/sim/guild_bank_sockets.ts): the bag names
+  // re-localize through the entity dictionary.
+  {
+    re: /^You socket (.+) into the guild bank\.$/,
+    build: (m) => tSim('log.guildBankBagSocketed', { item: locItem(m[1]) }),
+  },
+  {
+    re: /^You take (.+) out of the guild bank\.$/,
+    build: (m) => tSim('log.guildBankBagUnsocketed', { item: locItem(m[1]) }),
   },
   // World PvP (/pvp flag): the parametrized notices and kill/defeat lines
   // (src/sim/pvp/world_pvp.ts). Player names splice through verbatim; the

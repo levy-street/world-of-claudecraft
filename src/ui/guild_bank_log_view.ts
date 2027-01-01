@@ -3,10 +3,10 @@
 // guildBankLog() mirror. DOM/Three/i18n-free, so every rule below is unit
 // tested in Node (tests/guild_bank_log_view.test.ts).
 //
-// WHY THE HISTORY EXISTS AT ALL: the guild bank is officer-only, so any officer
+// WHY THE HISTORY EXISTS AT ALL: a rank may hold withdraw rights, so any holder
 // can quietly drain shared property. The server has always recorded every op;
 // this view is what lets the guild SEE it, which is the social check that
-// makes officer-only withdrawals defensible.
+// makes rank-gated withdrawals defensible.
 //
 // The core decides the pane STATE (loading / refused / empty / rows), which
 // SENTENCE each row is, the raw values that sentence needs, which filter chip
@@ -47,11 +47,22 @@ export type GuildBankLogRowKind =
   | 'withdrawMoney'
   | 'buySlots'
   | 'openBank'
+  /** The one-time refund of retired bank-expansion gold into the treasury.
+   *  Never names an actor: the realm paid it, not a guildmate. */
+  | 'refundSlots'
   | 'charterFee'
   /** An operator removed a stuck (pipe-refused) item. Rendered with NO actor
    *  ever: the underlying ledger row's character is the escrow carrier, a
    *  bystander, so naming anybody would accuse the wrong person. */
-  | 'adminPurge';
+  | 'adminPurge'
+  /** A treasury-paid bag socket unlock (money). */
+  | 'unlockSocket'
+  /** A bag went into a guild bank bag socket (one bag). */
+  | 'socketBag'
+  /** A bag came out of a guild bank bag socket (one bag). */
+  | 'unsocketBag'
+  /** A treasury-paid material vault unlock or upgrade (money). */
+  | 'upgradeVault';
 
 /** The op-to-sentence map. Exhaustive over GuildBankLogOp by construction (the
  *  Record type), so a new visible op cannot be added to the wire without a
@@ -63,8 +74,16 @@ const ROW_KIND: Record<GuildBankLogOp, GuildBankLogRowKind> = {
   withdraw_gold: 'withdrawMoney',
   buy_slots: 'buySlots',
   open_bank: 'openBank',
+  refund_slots: 'refundSlots',
   create_fee: 'charterFee',
   admin_purge: 'adminPurge',
+  unlock_socket: 'unlockSocket',
+  socket_bag: 'socketBag',
+  unsocket_bag: 'unsocketBag',
+  // A vault move reads exactly like any other item move.
+  vault_deposit: 'depositItem',
+  vault_withdraw: 'withdrawItem',
+  buy_vault_rung: 'upgradeVault',
 };
 
 /** Row kinds that carry an item (and therefore require an itemId + count). */
@@ -72,6 +91,8 @@ const ITEM_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKind
   'depositItem',
   'withdrawItem',
   'adminPurge',
+  'socketBag',
+  'unsocketBag',
 ]);
 
 /** Row kinds that carry money (and therefore require a positive copper). */
@@ -80,12 +101,16 @@ const MONEY_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKin
   'withdrawMoney',
   'buySlots',
   'openBank',
+  'refundSlots',
   'charterFee',
+  'unlockSocket',
+  'upgradeVault',
 ]);
 
 /** Kinds that NEVER name an actor, whatever the entry claimed. */
 const ANONYMOUS_KINDS: ReadonlySet<GuildBankLogRowKind> = new Set<GuildBankLogRowKind>([
   'adminPurge',
+  'refundSlots',
 ]);
 
 export interface GuildBankLogRowModel {

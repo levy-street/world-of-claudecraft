@@ -55,8 +55,16 @@ function book(
     slots,
     capacity: purchasedSlots,
     purchasedSlots,
-    nextExpansionPrice: purchasedSlots === 0 ? 10_000 : 50_000,
+    level: 2,
+    nextLevelSlots: 85,
     canEdit: true,
+    generalCapacity: 24,
+    materialsCapacity: 0,
+    generalUsed: 0,
+    materialsUsed: 0,
+    socketsUnlocked: 0,
+    socketBags: [null, null, null, null],
+    nextSocketLevel: 3,
     ...overrides,
   };
 }
@@ -132,6 +140,9 @@ describe('holderContribution and the sum over holders', () => {
       sourceUnits: new Map(),
       copper: 20_000,
       ladder: true,
+      sockets: false,
+      vaultRung: false,
+      vaultSourceUnits: new Map(),
     });
   });
 
@@ -235,30 +246,6 @@ describe('guildBankUnsettledRefusal: gold and ladder rungs', () => {
     expect(refusal('withdraw_gold', { amount: 40_001 }, live, logs)).toBeNull();
     expect(refusal('withdraw_gold', {}, live, logs)).toBeNull();
   });
-
-  it('refuses a rung purchase while any rung is unsettled (the ladder is strictly ordered)', () => {
-    const live = book([], 500_000, 24);
-    const opened = [[delta({ op: 'open_bank', copperDelta: -10_000, purchasedSlotsAfter: 24 })]];
-    expect(refusal('buy_slots', {}, live, opened)).toEqual({ kind: 'ladder' });
-    expect(refusal('buy_slots', {}, live, [])).toBeNull();
-  });
-
-  it('refuses a treasury-paid rung the settled treasury cannot cover, but never a purse-paid opening', () => {
-    // Rung 1+ costs nextExpansionPrice (50_000 here) from the treasury.
-    const live = book([], 60_000, 24);
-    expect(refusal('buy_slots', {}, live, [[gold(10_000)]])).toBeNull();
-    expect(refusal('buy_slots', {}, live, [[gold(10_001)]])).toEqual({ kind: 'copper' });
-    // Rung 0 opens the bank from the acting officer's own purse: no copper rule.
-    const unopened = book([], 0, 0);
-    expect(refusal('buy_slots', {}, unopened, [[gold(10_000)]])).toBeNull();
-  });
-
-  it('passes a rung the sim refuses itself unjudged (ladder finished, treasury short of the price)', () => {
-    const done = book([], 500_000, 24, { nextExpansionPrice: null });
-    expect(refusal('buy_slots', {}, done, [[gold(10_000)]])).toBeNull();
-    const poor = book([], 40_000, 24);
-    expect(refusal('buy_slots', {}, poor, [[gold(10_000)]])).toBeNull();
-  });
 });
 
 describe('the dependency a refusal names, and who feeds it', () => {
@@ -305,9 +292,23 @@ describe('the dependency a refusal names, and who feeds it', () => {
 });
 
 describe('the gated op set', () => {
-  it('gates withdraws, gold withdraws, and rung purchases; never deposits or the operator purge', () => {
-    expect([...GUILD_BANK_GATED_OPS]).toEqual(['withdraw', 'withdraw_gold', 'buy_slots']);
-    for (const op of ['deposit', 'deposit_gold', 'open_bank', 'admin_purge']) {
+  it('gates withdraws, gold withdraws, vault withdraws, and socket ops; never deposits, the retired paid ops, or the operator purge', () => {
+    expect([...GUILD_BANK_GATED_OPS]).toEqual([
+      'withdraw',
+      'withdraw_gold',
+      'socket_bag',
+      'unsocket_bag',
+      'vault_withdraw',
+    ]);
+    for (const op of [
+      'deposit',
+      'vault_deposit',
+      'deposit_gold',
+      'buy_slots',
+      'unlock_socket',
+      'open_bank',
+      'admin_purge',
+    ]) {
       expect(isGuildBankGatedOp(op)).toBe(false);
     }
   });

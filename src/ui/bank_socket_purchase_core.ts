@@ -61,4 +61,12 @@ export class BankSocketPurchaseCore {
   observeText(text: string): boolean {
     return SOCKET_PURCHASE_REFUSALS.has(text) ? this.echo.refuse() : false;
   }
+
+  /** Release an in-flight unlock on a refusal the caller already classified
+   *  (the guild pane routes its own socket refusals through
+   *  storage_rung_echo_core.ts storageRungRefusalTargets, never this
+   *  personal-only text set). */
+  refuse(): boolean {
+    return this.echo.refuse();
+  }
 }

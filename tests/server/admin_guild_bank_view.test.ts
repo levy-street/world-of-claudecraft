@@ -40,7 +40,9 @@ function simWithBook(slots: InvSlot[], treasury = 100_000, purchasedSlots = 24):
 function viewOf(sim: Sim) {
   const info = sim.guildBankInfoForGuild(GUILD_ID);
   if (!info) throw new Error('missing guild book');
-  return adminGuildBankView(info);
+  const book = sim.guildBanks.get(GUILD_ID);
+  if (!book) throw new Error('missing guild book');
+  return adminGuildBankView(info, book);
 }
 
 describe('adminGuildBankView (the operator projection)', () => {
@@ -54,12 +56,17 @@ describe('adminGuildBankView (the operator projection)', () => {
       123_456,
       30,
     );
+    // Capacity comes from the guild level, not the saved slot count.
+    sim.setGuildBankLevel(GUILD_ID, 3);
     expect(viewOf(sim)).toEqual({
       treasury: 123_456,
-      capacity: 30,
+      capacity: 85,
       purchasedSlots: 30,
       usedSlots: 3,
       dormantSlots: 2,
+      socketBags: [null, null, null, null],
+      // The vault is sized by the guild level too: 200 of each at level 3.
+      vault: { capacityPerMaterial: 200, rows: [] },
       slots: [
         { index: 0, itemId: PLAIN, count: 3, dormant: false },
         { index: 1, itemId: SOULBOUND, count: 1, dormant: true },
@@ -129,22 +136,69 @@ describe('adminGuildBankView (the operator projection)', () => {
   });
 
   it('projects an empty and an unopened book without inventing slots', () => {
-    const empty = adminGuildBankView({
+    const emptyInfo = {
       treasury: 0,
       slots: [],
       capacity: 0,
       purchasedSlots: 0,
-      nextExpansionPrice: 90_000,
+      level: 1,
+      nextLevelSlots: 70,
       canEdit: true,
-    } satisfies GuildBankInfo);
+      generalCapacity: 0,
+      materialsCapacity: 0,
+      generalUsed: 0,
+      materialsUsed: 0,
+      socketsUnlocked: 0,
+      socketBags: [null, null, null, null],
+      nextSocketLevel: 3,
+    } satisfies GuildBankInfo;
+    const empty = adminGuildBankView(emptyInfo, { vault: [] });
     expect(empty).toEqual({
       treasury: 0,
       capacity: 0,
       purchasedSlots: 0,
       usedSlots: 0,
       dormantSlots: 0,
+      socketBags: [null, null, null, null],
+      vault: { capacityPerMaterial: 0, rows: [] },
       slots: [],
     });
+  });
+
+  it('shows the socketed bags so an operator sees what the sockets hold', () => {
+    const sim = simWithBook([{ itemId: PLAIN, count: 1 }]);
+    const live = sim.guildBanks.get(GUILD_ID);
+    if (!live) throw new Error('expected a loaded book');
+    live.unlockedSockets = 2;
+    live.socketBags[1] = 'silkspun_satchel';
+    const view = viewOf(sim);
+    expect(view.socketBags).toEqual([null, 'silkspun_satchel', null, null]);
+    // A copy, never the live array: editing the view cannot reach the book.
+    view.socketBags[0] = 'silkspun_satchel';
+    expect(live.socketBags[0]).toBeNull();
+  });
+
+  it('lists the material vault, which blocks disbanding too, without per-copy payloads', () => {
+    const sim = simWithBook([]);
+    const live = sim.guildBanks.get(GUILD_ID);
+    if (!live) throw new Error('expected a loaded book');
+    // A retired rung count sizes nothing: guild level 3 gives 200 of each.
+    live.vaultRungs = 7;
+    sim.setGuildBankLevel(GUILD_ID, 3);
+    live.vault = [
+      { itemId: 'goldleaf_herb', count: 150 },
+      { itemId: 'goldleaf_herb', count: 1, instance: { boundTo: 424_242 } },
+    ];
+    const view = viewOf(sim);
+    expect(view.vault).toEqual({
+      capacityPerMaterial: 200,
+      rows: [
+        { itemId: 'goldleaf_herb', count: 150, dormant: false },
+        { itemId: 'goldleaf_herb', count: 1, dormant: true },
+      ],
+    });
+    expect(JSON.stringify(view)).not.toContain('424242');
+    expect(view.usedSlots).toBe(0);
   });
 
   it('keeps the index it hands out equal to the live book index (the purge argument)', () => {

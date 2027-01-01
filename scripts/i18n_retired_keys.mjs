@@ -387,6 +387,30 @@ export const RETIRED_KEYS = [
   'guide.combat.unstuckBody',
   'guide.commandsPage.unstuck',
   'guide.glossary.unstuckDef',
+  // The guild bank's paid slot ladder is retired: the bank's size now comes
+  // from the guild level (src/sim/guild_level.ts), so the open-the-bank row,
+  // the treasury-paid expansion row and its confirm, and the unopened-pane note
+  // have no live UI.
+  'hudChrome.bank.guildBuyConfirm',
+  'hudChrome.bank.guildOpenBank',
+  'hudChrome.bank.guildOpenConfirm',
+  'hudChrome.bank.guildOpenAccept',
+  'hudChrome.bank.guildOpenNote',
+  'hudChrome.bank.guildUnopenedNote',
+  // The guild bank's bag sockets open free at guild levels 3, 6, 9 and 12
+  // (GUILD_BANK_SOCKET_LEVELS), so the paid unlock button and its confirm have
+  // no live UI.
+  'hudChrome.bank.guildSocketUnlockAria',
+  'hudChrome.bank.guildSocketUnlockConfirm',
+  // The guild material vault grows with the guild level too
+  // (guildVaultCapacityForLevel), so its treasury-paid unlock and upgrade row,
+  // their confirms, the locked intro, and the treasury notes that row showed
+  // have no live UI.
+  'hudChrome.bank.guildBuyNote',
+  'hudChrome.bank.guildTreasuryShort',
+  'hudChrome.bank.guildVaultLockedIntro',
+  'hudChrome.bank.guildVaultUnlockConfirm',
+  'hudChrome.bank.guildVaultUpgradeConfirm',
 ];
 
 export const RETIRED_KEY_SET = new Set(RETIRED_KEYS);

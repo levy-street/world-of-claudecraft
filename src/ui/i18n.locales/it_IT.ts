@@ -766,15 +766,11 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Chat degli ufficiali',
   'hudChrome.guildRanks.perm.promote': 'Promuovi',
   'hudChrome.guildRanks.perm.remove': 'Rimuovi',
-  'hudChrome.guildRanks.permHint.bank':
-    'Deposita e preleva rame e oggetti dalla banca della gilda. Ogni membro può visualizzarla.',
   'hudChrome.guildRanks.permHint.events': 'Aggiungi e rimuovi eventi dal calendario della gilda.',
   'hudChrome.guildRanks.permHint.invite':
     'Invita giocatori nella gilda e rispondi ai loro giuramenti.',
   'hudChrome.guildRanks.permHint.motd': 'Modifica la bacheca della gilda.',
   'hudChrome.guildRanks.permHint.officerChat': 'Leggi e parla nella chat degli ufficiali.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Promuovi e retrocedi i membri che detengono un grado inferiore, fino a un grado sotto il proprio.',
   'hudChrome.guildRanks.permHint.remove': 'Rimuovi i membri che detengono un grado inferiore.',
   'hudChrome.guildRanks.permLabel': '{perm} per {rank}',
   'hudChrome.guildRanks.promoteTo': 'Promuovi {name} a {rank}',
@@ -5018,8 +5014,6 @@ export const it_IT: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': 'PvP (Campi di Thornhollow e Arene)',
   'hudChrome.auraEffect.carriedFlag':
     'Stai portando la bandiera nemica. Annulla questo effetto per lasciarla cadere.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Solo gli ufficiali di gilda possono apportare modifiche alla banca di gilda.',
   'hudChrome.bank.guildUnopenedNote': 'La banca di gilda non è ancora stata aperta.',
   'hudChrome.bank.logUnavailable':
     'Il registro della banca di gilda non può essere letto al momento.',

@@ -21,6 +21,7 @@
 // color literal here) and the two typeahead timings are named constants.
 
 import { CLASSES } from '../sim/data';
+import { GUILD_BANK_RIGHTS, type GuildBankRight } from '../sim/guild_bank_rights';
 import {
   GUILD_RANK_MAX,
   GUILD_RANK_NAME_MAX,
@@ -242,9 +243,29 @@ const PERM_LABEL: Record<GuildRankPermission, { label: () => string; hint: () =>
     label: () => t('hudChrome.guildRanks.perm.promote'),
     hint: () => t('hudChrome.guildRanks.permHint.promote'),
   },
-  bank: {
-    label: () => t('hudChrome.guildRanks.perm.bank'),
-    hint: () => t('hudChrome.guildRanks.permHint.bank'),
+  bankDepositGold: {
+    label: () => t('hudChrome.guildRanks.perm.bankDepositGold'),
+    hint: () => t('hudChrome.guildRanks.permHint.bankDepositGold'),
+  },
+  bankWithdrawGold: {
+    label: () => t('hudChrome.guildRanks.perm.bankWithdrawGold'),
+    hint: () => t('hudChrome.guildRanks.permHint.bankWithdrawGold'),
+  },
+  bankDepositItems: {
+    label: () => t('hudChrome.guildRanks.perm.bankDepositItems'),
+    hint: () => t('hudChrome.guildRanks.permHint.bankDepositItems'),
+  },
+  bankWithdrawItems: {
+    label: () => t('hudChrome.guildRanks.perm.bankWithdrawItems'),
+    hint: () => t('hudChrome.guildRanks.permHint.bankWithdrawItems'),
+  },
+  bankDepositMaterials: {
+    label: () => t('hudChrome.guildRanks.perm.bankDepositMaterials'),
+    hint: () => t('hudChrome.guildRanks.permHint.bankDepositMaterials'),
+  },
+  bankWithdrawMaterials: {
+    label: () => t('hudChrome.guildRanks.perm.bankWithdrawMaterials'),
+    hint: () => t('hudChrome.guildRanks.permHint.bankWithdrawMaterials'),
   },
   officerChat: {
     label: () => t('hudChrome.guildRanks.perm.officerChat'),
@@ -260,6 +281,43 @@ const PERM_LABEL: Record<GuildRankPermission, { label: () => string; hint: () =>
   },
 };
 
+/** The guild bank's columns sit under a grouped header (Guild Bank, then what
+ *  moves, then the direction). Everything else is one tall header cell. */
+const isBankPerm = (p: GuildRankPermission): p is GuildBankRight =>
+  (GUILD_BANK_RIGHTS as readonly string[]).includes(p);
+const BANK_GROUPS: readonly (() => string)[] = [
+  () => t('hudChrome.guildRanks.bankGold'),
+  () => t('hudChrome.guildRanks.bankItems'),
+  () => t('hudChrome.guildRanks.bankMaterials'),
+];
+
+function ranksHeadHtml(editable: boolean): string {
+  const tall = (cls: string, text: string, hint = ''): string =>
+    `<th scope="col" rowspan="3" class="${cls}"${hint ? ` title="${esc(hint)}"` : ''}>${esc(text)}</th>`;
+  const perms = GUILD_RANK_PERMISSIONS.map((p) => {
+    if (!isBankPerm(p)) return tall('soc-ranks-perm', PERM_LABEL[p].label(), PERM_LABEL[p].hint());
+    if (p !== GUILD_BANK_RIGHTS[0]) return '';
+    return `<th scope="colgroup" colspan="${GUILD_BANK_RIGHTS.length}" class="soc-ranks-group" title="${esc(t('hudChrome.guildRanks.bankNote'))}">${esc(t('hudChrome.guildRanks.perm.bank'))}</th>`;
+  }).join('');
+  const groups = BANK_GROUPS.map(
+    (label) => `<th scope="colgroup" colspan="2" class="soc-ranks-group">${esc(label())}</th>`,
+  ).join('');
+  const directions = GUILD_BANK_RIGHTS.map((p, i) => {
+    const label = t(
+      i % 2 === 0 ? 'hudChrome.guildRanks.bankDeposit' : 'hudChrome.guildRanks.bankWithdraw',
+    );
+    return `<th scope="col" class="soc-ranks-perm" title="${esc(PERM_LABEL[p].hint())}">${esc(label)}</th>`;
+  }).join('');
+  return (
+    `<tr>${tall('soc-ranks-idx', t('hudChrome.guildRanks.colRank'))}` +
+    tall('soc-ranks-title', t('hudChrome.guildRanks.colTitle')) +
+    perms +
+    tall('soc-ranks-count', t('hudChrome.guildRanks.colMembers')) +
+    (editable ? tall('soc-ranks-order', t('hudChrome.guildRanks.colActions')) : '') +
+    `</tr><tr>${groups}</tr><tr>${directions}</tr>`
+  );
+}
+
 /** The data-field a rank title input / permission checkbox carries, keyed by
  *  the stable rank id (never the row index) so a draft survives a reorder. */
 const rankNameField = (id: string): string => `rank-name:${id}`;
@@ -268,7 +326,8 @@ const rankPermField = (id: string, perm: GuildRankPermission): string => `rank-p
 /**
  * The Ranks tab body (docs/prd/guild-custom-ranks.md): the guild's rank table,
  * one row per rank (most senior first), one column per permission, like a
- * classic guild-control sheet. Every member reads it; for the Guild Master the
+ * classic guild-control sheet; a narrow window lays each rank out as a card.
+ * Every member reads it; for the Guild Master the
  * titles are inputs, the permissions live checkboxes, and each middle rank
  * carries reorder and remove controls, with Add and Save under the table.
  * Inputs render their SERVER value as the default so the delegated refresh
@@ -276,18 +335,7 @@ const rankPermField = (id: string, perm: GuildRankPermission): string => `rank-p
  * A stateless builder, exported so the render arm is behavior-testable.
  */
 export function guildRanksPanelHtml(view: GuildRanksPanelView): string {
-  const head =
-    `<tr><th scope="col" class="soc-ranks-idx">${esc(t('hudChrome.guildRanks.colRank'))}</th>` +
-    `<th scope="col" class="soc-ranks-title">${esc(t('hudChrome.guildRanks.colTitle'))}</th>` +
-    GUILD_RANK_PERMISSIONS.map(
-      (p) =>
-        `<th scope="col" class="soc-ranks-perm" title="${esc(PERM_LABEL[p].hint())}">${esc(PERM_LABEL[p].label())}</th>`,
-    ).join('') +
-    `<th scope="col" class="soc-ranks-count">${esc(t('hudChrome.guildRanks.colMembers'))}</th>` +
-    (view.editable
-      ? `<th scope="col" class="soc-ranks-order">${esc(t('hudChrome.guildRanks.colActions'))}</th>`
-      : '') +
-    `</tr>`;
+  const head = ranksHeadHtml(view.editable);
   const rows = view.rows
     .map((r) => {
       const label = rankLabelText(r.label);
@@ -299,9 +347,12 @@ export function guildRanksPanelHtml(view: GuildRanksPanelView): string {
         const aria = esc(
           t('hudChrome.guildRanks.permLabel', { perm: PERM_LABEL[p].label(), rank: label }),
         );
-        const lockTip = r.locked ? ` title="${esc(t('hudChrome.guildRanks.leaderLocked'))}"` : '';
+        // On the cell too: the card layout has no column header to carry the hint.
+        const tip = r.locked ? t('hudChrome.guildRanks.leaderLocked') : PERM_LABEL[p].hint();
         const disabled = !view.editable || r.locked ? ' disabled' : '';
-        return `<td class="soc-ranks-perm"${lockTip}><input class="ui-check" type="checkbox" data-field="${esc(rankPermField(r.id, p))}" aria-label="${aria}"${r.perms[p] ? ' checked' : ''}${disabled}/></td>`;
+        // The visible label is for the narrow card layout, where the column
+        // headers are gone (components.css hides it while the table is wide).
+        return `<td class="soc-ranks-perm" data-perm="${p}" title="${esc(tip)}"><label><input class="ui-check" type="checkbox" data-field="${esc(rankPermField(r.id, p))}" aria-label="${aria}"${r.perms[p] ? ' checked' : ''}${disabled}/><span class="soc-ranks-card-label" aria-hidden="true">${esc(PERM_LABEL[p].label())}</span></label></td>`;
       }).join('');
       const order = view.editable
         ? `<td class="soc-ranks-order">` +
@@ -321,7 +372,7 @@ export function guildRanksPanelHtml(view: GuildRanksPanelView): string {
         `<td class="soc-ranks-idx">${esc(formatNumber(r.index, { maximumFractionDigits: 0 }))}</td>` +
         `<th scope="row" class="soc-ranks-title">${title}</th>` +
         perms +
-        `<td class="soc-ranks-count">${esc(formatNumber(r.memberCount, { maximumFractionDigits: 0 }))}</td>` +
+        `<td class="soc-ranks-count"><span class="soc-ranks-card-label">${esc(t('hudChrome.guildRanks.colMembers'))}</span> ${esc(formatNumber(r.memberCount, { maximumFractionDigits: 0 }))}</td>` +
         order +
         `</tr>`
       );
@@ -336,6 +387,7 @@ export function guildRanksPanelHtml(view: GuildRanksPanelView): string {
   return (
     `<div class="soc-ranks ui-card">` +
     `<div class="soc-ranks-intro">${esc(t(view.editable ? 'hudChrome.guildRanks.introEdit' : 'hudChrome.guildRanks.introView'))}</div>` +
+    `<div class="soc-ranks-intro">${esc(t('hudChrome.guildRanks.bankNote'))}</div>` +
     `<div class="soc-ranks-scroll"><table class="soc-ranks-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>` +
     actions +
     `</div>`
@@ -357,11 +409,27 @@ function defaultRankLabel(row: { id: string; index: number }): GuildRankLabel {
 // catalog and overlay text never reaches innerHTML raw. The NUL slot cannot occur
 // in catalog text and esc() leaves it untouched (deed_i18n.ts uses the same token).
 const PRICE_SLOT = '\u0000';
-export function rosterExpandConfirmHtml(seats: string, priceHtml: string): string {
-  return splicePriceHtml(
+export function rosterExpandConfirmHtml(
+  seats: string,
+  priceHtml: string,
+  rule?: { level: string; accounts: string; bankSlots: string | null },
+): string {
+  const sentence = splicePriceHtml(
     esc(t('hudChrome.social.roster.confirm', { seats, price: PRICE_SLOT })),
     priceHtml,
   );
+  if (!rule) return sentence;
+  // The guild level rules (src/sim/guild_level.ts): what the next level needs,
+  // and what it opens in the guild bank. Plain escaped text after the priced
+  // sentence; the server enforces the account rule whatever this says.
+  const lines = [
+    t('hudChrome.social.roster.levelUp', { level: rule.level }),
+    t('hudChrome.social.roster.accountsRule', { count: rule.accounts }),
+  ];
+  if (rule.bankSlots !== null) {
+    lines.push(t('hudChrome.social.roster.bankSlots', { count: rule.bankSlots }));
+  }
+  return `${sentence}<br>${lines.map(esc).join('<br>')}`;
 }
 
 /** Fill EVERY price slot of an escaped sentence with the trusted price markup
@@ -1242,7 +1310,14 @@ export class SocialWindow {
         cap: formatNumber(g.memberCap, { maximumFractionDigits: 0 }),
       }),
     );
-    const head = `<div class="soc-guild-head"><span class="guild-tier-${g.tier}">${esc(g.name)}</span> <span class="gm">${esc(tPlural('hudChrome.plurals.guildMembers', g.memberCount, { rank: rankLabelText(g.rankLabel), count: guildCount }))}</span> <span class="gm" data-field="roster-seats">${seats}</span></div>`;
+    const level = esc(
+      t('hudChrome.social.roster.level', {
+        level: formatNumber(guildRosterView(this.deps.world().socialInfo)?.level ?? 1, {
+          maximumFractionDigits: 0,
+        }),
+      }),
+    );
+    const head = `<div class="soc-guild-head"><span class="guild-tier-${g.tier}">${esc(g.name)}</span> <span class="gm">${esc(tPlural('hudChrome.plurals.guildMembers', g.memberCount, { rank: rankLabelText(g.rankLabel), count: guildCount }))}</span> <span class="gm" data-field="guild-level">${level}</span> <span class="gm" data-field="roster-seats">${seats}</span></div>`;
     // The persisted "hide offline" toggle: a pressed-state button (a single click event
     // through the delegated body handler, unlike a label+checkbox that double-fires).
     const toggle =
@@ -1629,6 +1704,14 @@ export class SocialWindow {
             rosterExpandConfirmHtml(
               formatNumber(GUILD_ROSTER_PAGE_SEATS, { maximumFractionDigits: 0 }),
               moneyHtml(roster.nextRosterPrice, { compact: true, grouping: false }),
+              {
+                level: formatNumber(roster.level + 1, { maximumFractionDigits: 0 }),
+                accounts: formatNumber(roster.accountsNeeded, { maximumFractionDigits: 0 }),
+                bankSlots:
+                  roster.nextBankSlots === null
+                    ? null
+                    : formatNumber(roster.nextBankSlots, { maximumFractionDigits: 0 }),
+              },
             ),
             t('hudChrome.social.roster.confirmAction'),
             () => w.guildBuyRosterPage(),

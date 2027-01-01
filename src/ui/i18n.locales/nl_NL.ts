@@ -740,14 +740,11 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.officerChat': 'Officierenchat',
   'hudChrome.guildRanks.perm.promote': 'Promoveren',
   'hudChrome.guildRanks.perm.remove': 'Verwijderen',
-  'hudChrome.guildRanks.permHint.bank': 'Stort en stort munten en items in de gildebankkluis.',
   'hudChrome.guildRanks.permHint.events': 'Voeg gilde-agendagebeurtenissen toe en verwijder ze.',
   'hudChrome.guildRanks.permHint.invite':
     'Nodig spelers uit voor de gilde en beantwoord hun beloften.',
   'hudChrome.guildRanks.permHint.motd': 'Bewerk het gilde-mededelingenbord.',
   'hudChrome.guildRanks.permHint.officerChat': 'Lees en spreek in de officierenchat.',
-  'hudChrome.guildRanks.permHint.promote':
-    'Promoveer en degrade leden die een lagere rang hebben, zolang je toestemming voor dit recht hebt.',
   'hudChrome.guildRanks.permHint.remove': 'Verwijder leden die een lagere rang hebben.',
   'hudChrome.guildRanks.permLabel': '{perm} voor {rank}',
   'hudChrome.guildRanks.promoteTo': 'Promoveer {name} naar {rank}',
@@ -4955,8 +4952,6 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hud.keybinds.actions.arena': "PvP (Doornholte-Velden en Arena's)",
   'hudChrome.auraEffect.carriedFlag':
     'Je draagt de vlag van de vijand. Zeg deze buff op om hem te laten vallen.',
-  'hudChrome.bank.guildReadOnlyNote':
-    'Alleen gildeofficieren kunnen wijzigingen aanbrengen in de gildebank.',
   'hudChrome.bank.guildUnopenedNote': 'De gildebank is nog niet geopend.',
   'hudChrome.bank.logUnavailable':
     'Het logboek van de gildebank kan op dit moment niet worden gelezen.',

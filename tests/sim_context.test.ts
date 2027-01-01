@@ -703,8 +703,20 @@ describe('createSimContext (isolated, fake host)', () => {
     const { host } = makeFakeHost();
     const ctx = createSimContext(host);
     expect(ctx.guildBanks).toBe(host.guildBanks);
-    host.guildBanks.set(3, { treasury: 0, inventory: [], purchasedSlots: 0 });
+    host.guildBanks.set(3, {
+      treasury: 0,
+      inventory: [],
+      purchasedSlots: 0,
+      unlockedSockets: 0,
+      vault: [],
+      vaultRungs: 0,
+      socketBags: [null, null, null, null],
+    });
     expect(ctx.guildBanks.get(3)).toEqual({
+      unlockedSockets: 0,
+      vault: [],
+      vaultRungs: 0,
+      socketBags: [null, null, null, null],
       treasury: 0,
       inventory: [],
       purchasedSlots: 0,

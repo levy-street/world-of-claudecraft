@@ -51,11 +51,14 @@ describe('result_code_keys', () => {
     }
   });
 
-  it('pins the roster codes: five refusals, cannotAfford names the price, retry is the fallback', () => {
+  it('pins the roster codes: six refusals, cannotAfford names the price, retry is the fallback', () => {
     expect(Object.keys(GUILD_ROSTER_RESULT_KEYS).sort()).toEqual(
-      ['cannotAfford', 'maxed', 'notInGuild', 'notLeader', 'retry'].sort(),
+      ['cannotAfford', 'maxed', 'needAccounts', 'notInGuild', 'notLeader', 'retry'].sort(),
     );
     expect(resolveDotted(GUILD_ROSTER_RESULT_KEYS.cannotAfford)).toContain('{price}');
+    // The account rule names both counts (src/sim/guild_level.ts).
+    expect(resolveDotted(GUILD_ROSTER_RESULT_KEYS.needAccounts)).toContain('{need}');
+    expect(resolveDotted(GUILD_ROSTER_RESULT_KEYS.needAccounts)).toContain('{have}');
     for (const code of ['maxed', 'notInGuild', 'notLeader', 'retry'] as const) {
       expect(resolveDotted(GUILD_ROSTER_RESULT_KEYS[code]), code).not.toContain('{');
     }

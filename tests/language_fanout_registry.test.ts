@@ -799,9 +799,9 @@ const NOT_A_LANGUAGE_GATE: ReadonlyArray<{
   },
   {
     file: 'guild_bank_window.ts',
-    memos: ['prevReadOnly'],
+    memos: ['prevAccess'],
     reason:
-      'prevReadOnly gates nothing that is drawn: it is the demotion-edge detector deciding only whether the read-only note carries live-region semantics on THIS paint (a mid-view rank loss is voiced once; steady read-only repaints stay silent, the guild_bank_log_window lastAnnounced shape). The note text and every other string are rebuilt unconditionally on each paint, and the pane is repainted wholesale by BankWindow.render(), which the language fan-out already drives, so a locale switch relocalizes the whole Guild tab by itself. The edge cannot fire from a locale switch either: readOnly derives from the snapshot canEdit flag, not from any text.',
+      'prevAccess gates nothing that is drawn: it is the access-edge detector deciding only whether the access note carries live-region semantics on THIS paint (a mid-view rights change is voiced once; steady repaints stay silent, the guild_bank_log_window lastAnnounced shape). The note text and every other string are rebuilt unconditionally on each paint, and the pane is repainted wholesale by BankWindow.render(), which the language fan-out already drives, so a locale switch relocalizes the whole Guild tab by itself. The edge cannot fire from a locale switch either: access derives from the snapshot rights, not from any text.',
   },
   {
     file: 'bags_window.ts',
@@ -1696,8 +1696,8 @@ describe('language fan-out: half 2, every signature-gated src/ui surface is clas
       // assistive-tech RE-ANNOUNCEMENT and nothing that is drawn (argued in the
       // frontend-seam review of that slice; the row states the reasoning).
       // 6 as of the guild bank member read-only view: guild_bank_window's
-      // `prevReadOnly` is the same announcement-only shape (it decides whether
-      // the read-only note is a live region on the demotion-edge paint, never
+      // `prevAccess` is the same announcement-only shape (it decides whether
+      // the access note is a live region on the access-edge paint, never
       // what is drawn; BankWindow.render repaints the pane wholesale and the
       // fan-out already drives it).
       // 7 as of the Reliquary HUD tracker: reliquary_tracker_painter carries the

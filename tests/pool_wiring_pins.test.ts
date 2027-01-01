@@ -480,15 +480,21 @@ describe('two-pool wiring at the migrated sim command boundaries', () => {
     expect(fnBody(bank, 'bankInfoFor')).toContain('return personalBankInfoFor(ctx, pid);');
   });
 
-  it('the guild bank passes its OWN budget through generalOnlyPools, never the bags', () => {
-    // generalOnlyPools is the grep-able "single pool for now" marker bag_pools.ts
-    // documents, and the guild bank legitimately keeps one: the container's own
-    // flat capacity, which has no materials socket of its own. Pinning the
-    // ARGUMENT is what separates that from the revert shape, which reuses the same
-    // helper over the player's bags.
+  it('the guild bank splits its OWN budget through its socketed bags, never the player bags', () => {
+    // The guild bank has bag sockets, so its budget is the personal bank's
+    // two-pool shape: the level capacity is the general base and each bag in
+    // a socket the guild level OPENS feeds the pool its kind feeds (a bag kept
+    // in a socket past the level adds nothing). Pinning the ARGUMENTS (the
+    // book's own capacity and the book's own socket bags, masked to the open
+    // count) is what separates that from a revert shape that reused the
+    // player's bags.
     const guildBank = sourceOf('src/sim/guild_bank.ts');
-    expect(occurrences(guildBank, 'generalOnlyPools(')).toBe(1);
-    expect(guildBank).toContain('generalOnlyPools(guildBankCapacity(book))');
+    expect(occurrences(guildBank, 'generalOnlyPools(')).toBe(0);
+    const pools = fnBody(guildBank, 'guildBankPools');
+    expect(pools).toContain('const open = guildBankOpenSockets(bank);');
+    expect(pools).toContain('guildBankCapacity(bank),');
+    expect(pools).toContain('bank.socketBags.map((id, i) => (i < open ? id : null)),');
+    expect(occurrences(fnBody(guildBank, 'guildBankDeposit'), 'guildBankPools(book)')).toBe(1);
   });
 
   it('the bank UI precheck consumes the WIRE pool split, never a flat total (phase 07)', () => {

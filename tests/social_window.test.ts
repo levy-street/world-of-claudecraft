@@ -621,7 +621,7 @@ describe('social_window: guild custom ranks (docs/prd/guild-custom-ranks.md)', (
   const RANKS = [
     { id: 'leader', name: '', perms: [...GUILD_RANK_PERMISSIONS] },
     { id: 'officer', name: 'Council', perms: ['invite' as const] },
-    { id: 'r1', name: '', perms: ['bank' as const] },
+    { id: 'r1', name: '', perms: ['bankDepositGold' as const] },
     { id: 'member', name: "Keeper's Hand", perms: [] },
   ];
   const social = (rank: string): SocialInfo => ({
@@ -668,7 +668,7 @@ describe('social_window: guild custom ranks (docs/prd/guild-custom-ranks.md)', (
       GUILD_RANK_PERMISSIONS.length,
     );
     expect(html).toContain(
-      'data-field="rank-perm:r1:bank" aria-label="Guild Bank for Rank 2" checked',
+      'data-field="rank-perm:r1:bankDepositGold" aria-label="Deposit gold for Rank 2" checked',
     );
     // Middle ranks reorder and remove; the ends never.
     expect(cells(html, /data-act="rank-(?:up|down|remove)" data-rank="[^"]+"/g)).toEqual([
@@ -679,6 +679,24 @@ describe('social_window: guild custom ranks (docs/prd/guild-custom-ranks.md)', (
     ]);
     expect(html).toContain('data-act="rank-add"');
     expect(html).toContain('data-act="rank-save"');
+  });
+
+  it('the header rows line up with the body: every body column is named once', () => {
+    for (const rank of ['leader', 'officer']) {
+      const html = guildRanksPanelHtml(guildRanksPanelView(social(rank))!);
+      const [top, kinds, directions] = html.split('<thead>')[1].split('</thead>')[0].split('</tr>');
+      const span = (row: string) =>
+        [...row.matchAll(/<th [^>]*>/g)].reduce(
+          (n, m) => n + Number(/colspan="(\d+)"/.exec(m[0])?.[1] ?? 1),
+          0,
+        );
+      const firstRow = html.split('<tbody>')[1].split('</tr>')[0];
+      expect(span(top)).toBe(cells(firstRow, /<t[dh][ >]/g).length);
+      expect(span(kinds)).toBe(6);
+      expect(span(directions)).toBe(6);
+      // The narrow card layout has no header row, so each box says its name.
+      expect(firstRow).toContain('>Withdraw materials</span>');
+    }
   });
 
   it('every other member reads the table: names as text, every checkbox disabled, no controls', () => {

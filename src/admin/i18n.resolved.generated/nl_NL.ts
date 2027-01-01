@@ -596,6 +596,8 @@ export const nl_NL: AdminTranslations = {
   "guilds.bankStatusStuck": "Vastzittend",
   "guilds.bankStatusNormal": "Opneembaar",
   "guilds.bankRefresh": "Bank vernieuwen",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Voorwerp verwijderen",
   "guilds.bankPurgeTitle": "Een vastzittend voorwerp uit de gildebank verwijderen",
   "guilds.bankPurgeClose": "Het dialoogvenster voor het verwijderen van een voorwerp sluiten",

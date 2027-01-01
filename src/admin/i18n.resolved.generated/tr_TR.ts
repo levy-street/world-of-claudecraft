@@ -596,6 +596,8 @@ export const tr_TR: AdminTranslations = {
   "guilds.bankStatusStuck": "Sıkışmış",
   "guilds.bankStatusNormal": "Çekilebilir",
   "guilds.bankRefresh": "Bankayı yenile",
+  "guilds.bankVaultTitle": "Material vault",
+  "guilds.bankVaultNote": "Up to {cap} of each material. Everything stored here also has to be withdrawn before the guild can disband.",
   "guilds.bankPurgeAction": "Eşyayı kaldır",
   "guilds.bankPurgeTitle": "Sıkışmış bir lonca bankası eşyasını kaldır",
   "guilds.bankPurgeClose": "Eşya kaldırma penceresini kapat",

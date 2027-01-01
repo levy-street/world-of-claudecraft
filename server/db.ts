@@ -86,6 +86,7 @@ import {
   prepareGuildBankReceiptReplay,
   writeClaimedGuildBankEffectsOnClient,
 } from './guild_bank_receipt_db';
+import { type GuildBankRow, guildBankRowOf } from './guild_bank_row';
 import type { GuildBankSave, GuildBankWriteResult } from './guild_bank_state';
 import { isUniqueViolation } from './http_util';
 import { ITEM_LEDGER_SCHEMA } from './item_ledger_db';
@@ -3439,29 +3440,9 @@ export async function saveCharacterAndGuildBankState(
   }
 }
 
-// Upper bound on a guild_banks row this process will LOAD, enforced in SQL
-// (octet_length(data::text): UTF-8 BYTES of the serialized blob, which is what
-// the write-side gate in server/guild_bank_state.ts must measure too) so an
-// oversized blob never even crosses the wire. A
-// legitimate book is a few KB (48 slots max by the expansion ladder); a row
-// past this bound is tampered or corrupt, and the boot load SKIPS it entirely,
-// leaving that guild's ops silently inert and the row untouched on disk
-// (items are never destroyed by a load path), rather than loading an empty
-// book that the next save would persist over the real row.
-export interface GuildBankRow {
-  guildId: number;
-  // Parsed JSONB (pg hands objects, never strings), or null when the guild has
-  // no guild_banks row yet (a pre-feature guild: it gets an empty book) or the
-  // row is oversized (skipped; see the flag).
-  data: unknown;
-  oversized: boolean;
-  // Uncompressed serialized size of the stored blob (0 with no row): the boot
-  // load warns well below the hard bound, because a legitimate book is a few
-  // KB and a corrupt-but-well-shaped row far above that would otherwise load
-  // silently and be re-persisted by every save. Optional so test fixtures can
-  // omit it; both loaders always set it.
-  dataBytes?: number;
-}
+// The guild_banks row shape both loaders return, and its one mapper, live in
+// server/guild_bank_row.ts (re-exported here for the existing importers).
+export type { GuildBankRow } from './guild_bank_row';
 
 // Every guild on this realm with its bank book, for the boot load. LEFT JOIN
 // so a guild with no row still appears (data null -> empty book): a realm
@@ -3484,7 +3465,7 @@ export async function loadGuildBankRow(guildId: number): Promise<GuildBankRow | 
     throw new RangeError('guild bank guildId must be a positive safe integer');
   }
   const res = await pool.query(
-    `SELECT g.id AS guild_id,
+    `SELECT g.id AS guild_id, g.roster_pages,
             (gb.guild_id IS NOT NULL) AS has_row,
             b.data_bytes,
             CASE WHEN b.data_bytes <= $2 THEN gb.data ELSE NULL END AS data
@@ -3497,12 +3478,7 @@ export async function loadGuildBankRow(guildId: number): Promise<GuildBankRow | 
   );
   const row = res.rows[0];
   if (!row) return null;
-  return {
-    guildId: Number(row.guild_id),
-    data: row.data ?? null,
-    oversized: row.has_row === true && Number(row.data_bytes) > GUILD_BANK_ROW_MAX_BYTES,
-    dataBytes: Number(row.data_bytes) || 0,
-  };
+  return guildBankRowOf(row, GUILD_BANK_ROW_MAX_BYTES);
 }
 
 export async function loadGuildBankRows(): Promise<GuildBankRow[]> {
@@ -3511,7 +3487,7 @@ export async function loadGuildBankRows(): Promise<GuildBankRow[]> {
   for (;;) {
     const res = await runWithStatementTimeout(DB_HEAVY_STATEMENT_TIMEOUT_MS, (query) =>
       query(
-        `SELECT g.id AS guild_id,
+        `SELECT g.id AS guild_id, g.roster_pages,
                 (gb.guild_id IS NOT NULL) AS has_row,
                 b.data_bytes,
                 CASE WHEN b.data_bytes <= $2 THEN gb.data ELSE NULL END AS data
@@ -3526,12 +3502,7 @@ export async function loadGuildBankRows(): Promise<GuildBankRow[]> {
       ),
     );
     for (const r of res.rows) {
-      out.push({
-        guildId: Number(r.guild_id),
-        data: r.data ?? null,
-        oversized: r.has_row === true && Number(r.data_bytes) > GUILD_BANK_ROW_MAX_BYTES,
-        dataBytes: Number(r.data_bytes) || 0,
-      });
+      out.push(guildBankRowOf(r, GUILD_BANK_ROW_MAX_BYTES));
     }
     if (res.rows.length < GUILD_BANK_BOOT_BATCH) return out;
     lastId = Number(res.rows[res.rows.length - 1].guild_id);
@@ -4316,6 +4287,7 @@ export interface BankLedgerRow {
     | 'withdraw_gold'
     | 'create_fee'
     | 'open_bank'
+    | 'refund_slots'
     // Not an op a player performed: the escrow-deficit ANOMALY marker
     // (server/bank_ledger.ts GUILD_BANK_ESCROW_DEFICIT_OP), the audit trail
     // for value one officer consumed that another never made durable.
@@ -4350,7 +4322,11 @@ export interface BankLedgerRow {
     // this vocabulary needed no DDL change, like craft_consume above.
     | 'unlock_socket'
     | 'socket_bag'
-    | 'unsocket_bag';
+    | 'unsocket_bag'
+    // The guild material vault, guild-only (server/guild_vault_ledger.ts).
+    | 'vault_deposit'
+    | 'vault_withdraw'
+    | 'buy_vault_rung';
   itemId: string | null;
   count: number | null;
   instance: unknown;

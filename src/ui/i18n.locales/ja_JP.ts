@@ -3447,6 +3447,28 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.perm.invite': '招待',
   'hudChrome.guildRanks.perm.remove': '除名',
   'hudChrome.guildRanks.perm.promote': '昇格',
+  'hudChrome.guildRanks.perm.bankDepositGold': 'ゴールドの預け入れ',
+  'hudChrome.guildRanks.perm.bankWithdrawGold': 'ゴールドの引き出し',
+  'hudChrome.guildRanks.perm.bankDepositItems': 'アイテムの預け入れ',
+  'hudChrome.guildRanks.perm.bankWithdrawItems': 'アイテムの引き出し',
+  'hudChrome.guildRanks.perm.bankDepositMaterials': '素材の預け入れ',
+  'hudChrome.guildRanks.perm.bankWithdrawMaterials': '素材の引き出し',
+  'hudChrome.guildRanks.permHint.bankDepositGold': 'ギルド金庫にお金を預け入れます。',
+  'hudChrome.guildRanks.permHint.bankWithdrawGold':
+    'ギルド金庫からお金を引き出し、銀行スロットやバッグスロットの購入に使えます。',
+  'hudChrome.guildRanks.permHint.bankDepositItems':
+    '素材以外のアイテムをギルド銀行に預け入れます。',
+  'hudChrome.guildRanks.permHint.bankWithdrawItems':
+    '素材以外のアイテムをギルド銀行から引き出します。',
+  'hudChrome.guildRanks.permHint.bankDepositMaterials': '製作素材をギルド銀行に預け入れます。',
+  'hudChrome.guildRanks.permHint.bankWithdrawMaterials': '製作素材をギルド銀行から引き出します。',
+  'hudChrome.guildRanks.bankNote':
+    'ギルド銀行: アイテムとは製作素材以外のすべてを指し、ゴールドの引き出しには銀行の枠とバッグソケットの購入も含まれます。',
+  'hudChrome.guildRanks.bankGold': 'ゴールド',
+  'hudChrome.guildRanks.bankItems': 'アイテム',
+  'hudChrome.guildRanks.bankMaterials': '素材',
+  'hudChrome.guildRanks.bankDeposit': '預け入れ',
+  'hudChrome.guildRanks.bankWithdraw': '引き出し',
   'hudChrome.guildRanks.perm.bank': 'ギルド銀行',
   'hudChrome.guildRanks.perm.officerChat': '役員チャット',
   'hudChrome.guildRanks.perm.motd': '掲示板',
@@ -3454,9 +3476,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.guildRanks.permHint.invite': 'プレイヤーをギルドに招待し、申請に応答できます。',
   'hudChrome.guildRanks.permHint.remove': '自分より低いランクのメンバーを除名できます。',
   'hudChrome.guildRanks.permHint.promote':
-    '自分より低いランクのメンバーを昇格または降格できます。ただし自分の一つ下のランクまでです。',
-  'hudChrome.guildRanks.permHint.bank':
-    'ギルド銀行に銅貨やアイテムを預け入れ、引き出せます。全メンバーが閲覧できます。',
+    '自分より低いランクのメンバーを昇格または降格できます。ただし自分の一つ下のランクまでです。自分が持っていないギルド銀行の権限を与える変更はできません。',
   'hudChrome.guildRanks.permHint.officerChat': '役員チャットを読み、発言できます。',
   'hudChrome.guildRanks.permHint.motd': 'ギルド掲示板を編集できます。',
   'hudChrome.guildRanks.permHint.events': 'ギルドカレンダーの予定を追加、削除できます。',
@@ -3554,6 +3574,13 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.social.roster.result.notLeader': 'ギルド名簿を拡張できるのはギルドマスターだけです。',
   'hudChrome.social.roster.result.maxed': 'ギルド名簿はこれ以上拡張できません。',
   'hudChrome.social.roster.result.cannotAfford': 'ギルド名簿の拡張には{price}が必要です。',
+  'hudChrome.social.roster.level': 'ギルドレベル{level}',
+  'hudChrome.social.roster.levelUp': 'これでギルドはレベル{level}になります。',
+  'hudChrome.social.roster.accountsRule':
+    'ギルドに{count}個の異なるプレイヤーアカウントが必要です。',
+  'hudChrome.social.roster.bankSlots': 'ギルド銀行が{count}スロットに増えます。',
+  'hudChrome.social.roster.result.needAccounts':
+    '次のギルドレベルには{need}個の異なるプレイヤーアカウントが必要です。現在は{have}個です。',
   'hudChrome.social.roster.result.retry':
     '購入中にギルド名簿が変更されました。もう一度お試しください。',
   'hudChrome.party.promoteLeader': 'パーティリーダーに指定',
@@ -13991,7 +14018,14 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.guildOpenAccept': '開設',
   'hudChrome.bank.guildOpenNote': 'ギルド金庫ではなく、あなた自身の所持金から支払われます',
   'hudChrome.bank.guildPurseShort': '所持金不足',
-  'hudChrome.bank.guildReadOnlyNote': 'ギルド銀行を変更できるのはギルド役員のみです。',
+  'hudChrome.bank.guildViewOnlyNote':
+    'あなたのギルドランクではギルド銀行の閲覧のみ可能で、変更はできません。',
+  'hudChrome.bank.guildLimitedNote': 'あなたのギルドランクではギルド銀行の一部の操作のみ可能です。',
+  'hudChrome.bank.guildNoWithdrawHint': 'あなたのギルドランクではこれを引き出せません。',
+  'hudChrome.bank.guildNoDepositHint': 'あなたのギルドランクではこれを預け入れられません。',
+  'hudChrome.bank.guildNoDepositItems': 'あなたのギルドランクではアイテムを預け入れられません。',
+  'hudChrome.bank.guildNoDepositGold': 'あなたのギルドランクではゴールドを預け入れられません。',
+  'hudChrome.bank.guildNoWithdrawGold': 'あなたのギルドランクではゴールドを引き出せません。',
   'hudChrome.bank.guildUnopenedNote': 'ギルド銀行はまだ開設されていません。',
   'hudChrome.bank.guildDormantNote':
     'ロックされたアイテムは引き出せず、ギルドの解散もできなくなります。',
@@ -14037,7 +14071,49 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.bank.logActionBuySlots': '拡張を購入した',
   'hudChrome.bank.logActionOpenBank': '銀行を開設した',
   'hudChrome.bank.logActionCharterFee': '設立費用を支払った',
+  'hudChrome.bank.guildLevelClosed':
+    'ギルドレベル{level}。ギルド銀行はギルドレベル{open}で開きます。',
+  'hudChrome.bank.guildLevelNext':
+    'ギルドレベル{level}：{count}スロット。次のレベル：{next}スロット。',
+  'hudChrome.bank.guildLevelMax': 'ギルドレベル{level}：{count}スロット、最大のギルド銀行です。',
+  'hudChrome.bank.guildNextSocket': '次のバッグスロットはギルドレベル{level}で開きます。',
+  'hudChrome.bank.guildVaultLevelNext':
+    'ギルドレベル{level}：各素材は最大{cap}個。次のレベル：各{next}個。',
+  'hudChrome.bank.guildVaultLevelMax':
+    'ギルドレベル{level}：各素材は最大{cap}個、最大の保管庫です。',
+  'hudChrome.bank.guildClosedNote':
+    'ギルド名簿を拡張するとギルドレベルが上がります。銀行が開くまで何も預けられません。',
+  'hudChrome.bank.guildOverflowNote':
+    '銀行にはレベルの上限を超える数が入っています。アイテムは引き出せますが、上限を下回るまで何も預けられません。',
+  'hudChrome.bank.logActionRefundSlots': '銀行拡張の返金',
   'hudChrome.bank.logActionAdminPurge': '削除した',
+  'hudChrome.bank.guildSocketRowAria': 'ギルド銀行のバッグスロット',
+  'hudChrome.bank.guildSocketEmptyHint': 'バッグ内のバッグをクリックしてギルド銀行に収納します',
+  'hudChrome.bank.guildSocketUnlockAria': '{price}でギルド銀行のバッグスロットを解放',
+  'hudChrome.bank.guildVaultTab': '素材',
+  'hudChrome.bank.guildVaultLockedIntro':
+    'ギルド素材保管庫を開放すると、ギルドで製作素材を蓄えられます。素材ごとに専用の枠があり、それぞれ最大{cap}個まで保管できます。',
+  'hudChrome.bank.guildVaultCraftNote':
+    'ここに保管した素材が製作に使われることはありません。先に引き出してください。',
+  'hudChrome.bank.guildVaultEmpty':
+    'ギルドの素材はまだ保管されていません。バッグの素材をクリックすると預けられます。',
+  'hudChrome.bank.guildVaultSearchNoMatch': '検索条件に一致する素材がギルド保管庫にありません。',
+  'hudChrome.bank.guildVaultUnlockConfirm':
+    'ギルド金庫から{price}でギルド素材保管庫を開放しますか？',
+  'hudChrome.bank.guildVaultDepositAllTooltip':
+    'バッグ内のすべての素材をギルドに預けます。まず素材保管庫に入り、次に通常のスロットに入ります。ロック中の素材と帰属済みの素材は手元に残ります。',
+  'hudChrome.bank.guildVaultUpgradeConfirm':
+    'ギルド金庫から{price}で各素材の保管上限を{cap}個に拡張しますか？',
+  'hudChrome.bank.guildSocketUnlockConfirm':
+    'ギルド金庫から{price}を支払ってギルド銀行のバッグスロットを解放しますか？',
+  'hudChrome.bank.guildSocketHint': 'クリックしてこのバッグをギルド銀行のスロットに収めます',
+  'hudChrome.bank.guildSocketOpensAt': 'ギルドレベル{level}で開きます',
+  'hudChrome.bank.guildSocketInactive':
+    'このバッグスロットは現在のギルドレベルでは開いていないため、バッグによるスロットは増えません。取り出すことはできます。',
+  'hudChrome.bank.logActionUnlockSocket': 'バッグスロットを解放した',
+  'hudChrome.bank.logActionUpgradeVault': '素材保管庫を強化した',
+  'hudChrome.bank.logActionSocketBag': 'バッグを収めた',
+  'hudChrome.bank.logActionUnsocketBag': 'バッグを取り出した',
   'hudChrome.bank.logActorAdmin': '管理者',
   'hudChrome.bank.logDetailItem': '{item} x{count}',
   'hudChrome.bank.logSearchPlaceholder': 'この履歴を検索',
@@ -17981,7 +18057,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.dungeonsPage.formatsNote':
     'ダンジョンとレイドは、3つあるインスタンス形式のひとつです。デルヴは1人か2人で潜る短い探索、リフトはワールドに口を開く裂け目で、毎回新しく組み上がるダンジョンへグループを落とし込みます。',
   'guide.economy.guildBankNote':
-    '自分の金庫と並んで、ギルドもまた独自の金庫を持っています。同じ出納官のところで開設でき、同じウィンドウのタブから利用できる、共有の資金と物資の保管庫です。メンバーは誰でも中を見られますが、出し入れができるのは士官だけです。詳しくは交流のページをご覧ください。',
+    '自分の金庫と並んで、ギルドもまた独自の金庫を持っています。同じ出納官のところで開設でき、同じウィンドウのタブから利用できる、共有の資金と物資の保管庫です。メンバーは誰でも中を見られますが、誰が出し入れできるかはギルドのランクで決まります。詳しくは交流のページをご覧ください。',
   'guide.economy.honorBody':
     'ほかのプレイヤーと戦うと、第三の通貨である名誉が手に入ります。ランク制アリーナの勝利で得られ、ソーンホロウ平原の試合は最後まで戦い抜けば勝敗にかかわらず支払われるので、激戦の末の敗北も決して無駄にはなりません。名誉はキャラクターシートに貯まり、所持金と混ざることはありません。使い先は名誉の需品係、イーストブルックのFURYとハイウォッチの戦元帥ドレイヴン・コールで、二人は同じ在庫を共有しています。ウォーフェアの防具系統、装身具、そして名誉でしか買えない武器がそこに並びます。これらの買い物は取り消せず、購入した瞬間に装備はあなたにバインドされるので、確定する前に品物をよく読みましょう。名誉の稼ぎ方についてはアリーナのページで説明しています。',
   'guide.editorPage.buildBody':
@@ -18528,11 +18604,15 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '挑戦の人数を埋めるのに、パーティ募集で声を張り上げる必要はありません。ダンジョンファインダーを開き、行きたい挑戦と引き受けられるロールを選んで、一人でも、すでに組んでいるパーティと一緒でもキューに並びましょう。ファインダーはロールが一式そろうまで待ち、そろったところで全員に同時にグループを提示します。ポップアップが一人ひとりに承諾を求め、最後の一人が承諾した瞬間にパーティが成立します。提示を断ったり、時間切れにしたりすると、次の提示までに短いクールダウンが入るので、列は滞りなく流れていきます。',
   'guide.social.finderHeading': 'グループを見つける',
   'guide.social.finderMore': '各ダンジョンの中身を見る',
+  'guide.social.guildBankRanksBody':
+    'どのギルドも最初はこの設定です。ギルドマスターはギルドウィンドウのランクタブで、預け入れと引き出しができるランクを、ゴールド、アイテム、製作素材ごとに決められます。銀行の拡張にはギルドのゴールドを使うため、ゴールドを引き出す権限が必要です。',
   'guide.social.guildBankBody':
     'ギルドは自前の保管庫も持っています。拠点の町の銀行係のもとへ行って銀行を開き、「ギルド」タブに切り替えてください。そこにはコインの金庫と、ギルドが共同で所有するアイテムの蓄えがあります。メンバーは誰でも開いて中身を見られますし、それ以上に何ができるのかはパネルにはっきり書かれています。実際に動かせるのはギルドリーダーとオフィサーだけで、コインや品物を預け入れ、また渡し出せます。預け入れと引き出しはすべてギルドが読めるログに記録されるので、記録に残らないまま動くものはありません。',
   'guide.social.guildBankHeading': 'ギルド銀行',
+  'guide.social.guildBankVaultBody':
+    'ギルドは金庫の資金で製作素材専用の保管庫を開放し、さらに支払って素材ごとの保管上限を広げることもできます。預けた素材はまずこの保管庫に入り、入りきらない分は通常のスロットに入ります。ギルドが保管する素材が製作に使われることはありません。素材を引き出す権限を持つメンバーが、先に取り出す必要があります。',
   'guide.social.guildBankRulesBody':
-    'アイテムの蓄えは、最初は閉じています。オフィサーが自腹で開き、あとからギルドが金庫の資金で広げられます。クエストアイテム、ソウルバウンドのもの、世界市場が扱わない装備は入れられません。メールや世界市場と同じ扱いで、つまりギルド銀行は、まだ人手を渡れる品物のためのものです。',
+    'アイテムの蓄えは、最初は閉じています。開くメンバーが自腹で支払い、あとからギルドが金庫の資金で広げられます。クエストアイテム、ソウルバウンドのもの、世界市場が扱わない装備は入れられません。メールや世界市場と同じ扱いで、つまりギルド銀行は、まだ人手を渡れる品物のためのものです。',
   'guide.social.guildBoardBody':
     'ギルドにもランキングがあります。ランキングウィンドウにはプレイヤーのボードと並んでギルドのボードがあり、メンバーが共に稼いだものでギルドを順位づけるので、活発なギルドは自分たちの位置を確かめられます。',
   'guide.social.jailBody':

@@ -4,12 +4,12 @@
 // served one PAGE at a time (the newest window, then older pages by cursor)
 // and filtered by KIND (all, items, money).
 //
-// WHY IT EXISTS. Editing the guild bank is officer-only, so any officer can
+// WHY IT EXISTS. Editing the guild bank takes a right the rank holds, so any holder can
 // quietly drain shared property. Every op already writes a bank_ledger row with
 // the actor, the op, the item, the counts and both copper sides; the knowledge
 // has always been there and only the operator could see it. Making officer
 // actions visible to the whole guild is the social trust mechanism that makes
-// officer-only withdrawals defensible in the first place, so this read is a
+// rank-gated withdrawals defensible in the first place, so this read is a
 // FEATURE of the permission model, not a reporting extra, and widening it to
 // the members whose pooled goods the officers steward strengthens it. Paging
 // completes the promise: a recent window answers "who took the ore?", but a
@@ -95,8 +95,19 @@ export const GUILD_BANK_LOG_VISIBLE_OPS: readonly GuildBankLogOp[] = [
   'withdraw_gold',
   'buy_slots',
   'open_bank',
+  'refund_slots',
   'create_fee',
   'admin_purge',
+  // The guild bag sockets: a treasury-paid unlock (money) and the two bag
+  // moves into and out of the socket store (items).
+  'unlock_socket',
+  'socket_bag',
+  'unsocket_bag',
+  // The material vault's two item moves, and its RETIRED treasury-paid rungs
+  // (the vault now grows with the guild level; old rows still read).
+  'vault_deposit',
+  'vault_withdraw',
+  'buy_vault_rung',
 ];
 
 /** The guild-container ops deliberately WITHHELD, named so the exhaustiveness
@@ -113,7 +124,9 @@ const VISIBLE_OPS: ReadonlySet<string> = new Set(GUILD_BANK_LOG_VISIBLE_OPS);
 /** Ops whose actor must NEVER be named. `admin_purge`'s ledger character is the
  *  escrow carrier (a bystander), and its account is the operator, who is not a
  *  guild matter; either name would misattribute a destroyed item. */
-const ANONYMOUS_OPS: ReadonlySet<string> = new Set<GuildBankLogOp>(['admin_purge']);
+// refund_slots is anonymous too: its ledger row names the guild leader only
+// because the table needs a character, the refund was the realm's doing.
+const ANONYMOUS_OPS: ReadonlySet<string> = new Set<GuildBankLogOp>(['admin_purge', 'refund_slots']);
 
 /** How long an installed answer is served without re-querying. Short, but not
  *  the freshness mechanism: the per-guild bust is. This is the ceiling on how

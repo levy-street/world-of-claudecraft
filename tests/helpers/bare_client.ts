@@ -273,6 +273,7 @@ export function bareClient(pid: number, overrides: BareClientOverrides = {}): Cl
   // class initializers exactly; guildBankInfo in particular is read through
   // `!== null` gates, where undefined would behave differently.
   c.guildBankInfo = null;
+  c.guildVaultInfo = null;
   c.guildBankLogMirror = new GuildBankLogMirror();
   c.toolEffectSlots = [];
   c.commissionOrders = [];

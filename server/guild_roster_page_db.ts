@@ -19,6 +19,7 @@
 
 import type { PoolClient } from 'pg';
 import type { CharacterState } from '../src/sim/character_state';
+import { guildLevelAccountsRequired } from '../src/sim/guild_level';
 import { GUILD_ROSTER_MAX_PAGES } from '../src/sim/guild_roster';
 import { bustAdminGuildListReads } from './admin_guilds_read';
 import {
@@ -104,17 +105,28 @@ export type GuildRosterPageResult =
  *  exactly the count the caller priced from (compared FLOORED, the load path
  *  the price came from, and advanced from the same floor, so a tampered
  *  negative column heals to page one instead of looping through a refused
- *  write), the ladder has a page left, and the buyer is STILL the Guild
- *  Master: a double-click, a second client, or a demotion racing the
- *  purchase misses the write instead of charging twice or expanding on a
- *  stale rank. RETURNING carries the new count for the receipt and the
- *  caller's broadcast. */
+ *  write), the ladder has a page left, the buyer is STILL the Guild
+ *  Master, and the guild's characters still belong to at least $5 different
+ *  player accounts (the account rule, src/sim/guild_level.ts): a
+ *  double-click, a second client, a demotion, or a member leaving while the
+ *  purchase is in flight misses the write instead of charging twice or
+ *  expanding past a rule the service checked a moment earlier. (The count
+ *  reads the statement snapshot and locks no member rows, so a leave that
+ *  commits within the same milliseconds can still slip past; the window is
+ *  accepted.) The count is bounded by the roster cap and walks
+ *  guild_members_guild. RETURNING carries
+ *  the new count for the receipt and the caller's broadcast. */
 export const GUILD_ROSTER_PAGE_CAS_SQL = `UPDATE guilds SET roster_pages = GREATEST(roster_pages, 0) + 1
   WHERE id = $1 AND GREATEST(roster_pages, 0) = $2 AND roster_pages < $3
     AND EXISTS (
       SELECT 1 FROM guild_members
        WHERE guild_id = $1 AND character_id = $4 AND rank = 'leader'
     )
+    AND (
+      SELECT COUNT(DISTINCT c.account_id) FROM guild_members gm
+        JOIN characters c ON c.id = gm.character_id
+       WHERE gm.guild_id = $1
+    ) >= $5
   RETURNING roster_pages`;
 
 export const GUILD_ROSTER_RECEIPT_INSERT_SQL = `INSERT INTO guild_roster_receipts
@@ -301,6 +313,7 @@ export async function buyGuildRosterPageAtomic(
       input.expectedPages,
       GUILD_ROSTER_MAX_PAGES,
       input.characterId,
+      guildLevelAccountsRequired(input.expectedPages),
     ]);
     if ((cas.rowCount ?? 0) === 0) {
       const exists = await transaction.query('SELECT 1 FROM guilds WHERE id = $1', [input.guildId]);

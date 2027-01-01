@@ -186,6 +186,7 @@ import {
   createAccount,
   createCharacterCapped,
   createCompanionToken,
+  DB_HEAVY_STATEMENT_TIMEOUT_MS,
   DB_POOL_MAX_CLIENTS,
   deedsBoardRanked,
   deleteCharacter,
@@ -281,6 +282,7 @@ import {
 } from './github';
 import { configureGithubContributorsRuntime, topContributors } from './github_contributors';
 import { pruneGitHubOAuthStates } from './github_db';
+import { refundRetiredGuildBankLadders } from './guild_bank_level_refund';
 import { guildBankLogCacheStats } from './guild_bank_log';
 import { topGuilds } from './guild_board_db';
 import { guildBoardPresence } from './guild_board_presence';
@@ -3729,6 +3731,17 @@ export async function startServer(): Promise<http.Server> {
   // Guild bank books boot-load BEFORE listen() below, so every non-oversized
   // guild's book is live before any player can join (Guild Bank Phase 3: this
   // releases the deliberately silent-inert Phase 2 wire).
+  // The retired paid slot ladder's one-time refund (server/guild_bank_level_refund.ts):
+  // rewrites refunded books in the DB, so it must run before they load.
+  await refundRetiredGuildBankLadders({
+    realm: REALM,
+    // The candidate scan detoasts every book on the realm: give it the heavy
+    // statement budget the bank loaders use, not the default pool timeout.
+    query: (sql, values) =>
+      runWithStatementTimeout(DB_HEAVY_STATEMENT_TIMEOUT_MS, (q) => q(sql, values)),
+    connect: () => pool.connect(),
+    log: { info: (m) => console.log(m), error: (m) => console.error(m) },
+  });
   await game.loadGuildBanks();
   await game.loadRifts();
   await game.loadChatFilter();

@@ -48,6 +48,8 @@ function guildDeltaMatches(
     live.copperDelta === durable.copperDelta &&
     live.purchasedSlotsBefore === durable.purchasedSlotsBefore &&
     live.purchasedSlotsAfter === durable.purchasedSlotsAfter &&
+    (live.socketIndex ?? null) === (durable.socketIndex ?? null) &&
+    (live.vaultRung ?? null) === (durable.vaultRung ?? null) &&
     sameGuildDeltaSources(live, durable)
   );
 }

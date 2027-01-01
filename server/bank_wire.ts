@@ -24,12 +24,11 @@
 // admission preserves the fire-and-forget recorder for isolated callers until
 // every host supplies a character-owned outbox.
 import { bankPurchasedSlotsFor } from '../src/sim/bank';
-import { guildBankMemberWireView } from '../src/sim/guild_bank';
 import type { MaterialSourceTransferSelection } from '../src/sim/material_source_transfer_selection';
 import type { SimContext } from '../src/sim/sim_context';
 import type { InvSlot } from '../src/sim/types';
 import { weeklyRewardInfoFor } from '../src/sim/weekly_rewards';
-import type { BankInfo, GuildBankInfo } from '../src/world_api';
+import type { BankInfo } from '../src/world_api';
 import {
   buildBankSocketLedgerRows,
   buildPersonalBankLedgerRows,
@@ -38,6 +37,8 @@ import {
 } from './bank_ledger';
 import type { BankLedgerAdmission, BankLedgerAdmissionHandle } from './bank_ledger_admission';
 import { BANK_VAULT_LEDGER_ROW_BURST, bankVaultLedgerMaxRows } from './bank_vault_ledger_guard';
+import { guildBankSelfWireJson } from './guild_bank_self_wire';
+import { guildVaultWireJson } from './guild_vault_wire';
 import { readMaterialSourceTransferWire } from './material_source_transfer_wire';
 import { personalBankLedgerRowBound } from './personal_bank_ledger_row_bound';
 import { storagePurchaseInFlight } from './storage_purchases';
@@ -428,20 +429,23 @@ export function emitBankSelfKeys(
 
 export function emitGuildAndWeeklySelfKeys(
   emit: (key: string, value: unknown) => void,
-  sim: { ctx: SimContext; guildBankInfoFor(pid: number): GuildBankInfo | null },
+  sim: { ctx: SimContext },
   viewerPid: number,
   pid: number,
+  emitRaw: (key: string, serialized: string) => void,
 ): void {
+  emitRaw('gvault', guildVaultWireJson(sim.ctx, pid));
   // guild bank info follows the same pattern with a stricter gate: null
   // unless the player is alive, at a banker, AND stamped into a guild whose
   // book is loaded (sim guildBankInfoFor; ANY rank sees it, the snapshot's
-  // canEdit flag marks officer-plus), so the guildless and walked-away/dead/
+  // `rights` say what the viewer may do), so the guildless and walked-away/dead/
   // departed members all read null. Not heavy-gated for the same reason as
   // bank: it can change from OTHER members' deposits, not just this
   // session's own commands.
   // The member-facing projection (tracked copies carry only their public
   // history, no guid or character ids); the sim read itself stays full
-  // fidelity for the guild bank ledger.
-  emit('guildBank', guildBankMemberWireView(sim.guildBankInfoFor(pid)));
+  // fidelity for the guild bank ledger. Built once per book change and shared
+  // by every member (server/guild_bank_self_wire.ts), never per member per pass.
+  emitRaw('guildBank', guildBankSelfWireJson(sim.ctx, pid));
   emit('weeklyRewards', viewerPid === pid ? weeklyRewardInfoFor(sim.ctx, pid) : null);
 }

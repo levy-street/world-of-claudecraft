@@ -13,14 +13,20 @@ import {
   type GuildBankOpDelta,
   type GuildBankState,
   netGuildBankOpLogForReplay,
+  type SavedGuildBankState,
   sanitizeGuildBankState,
+  savedGuildBankState,
 } from '../src/sim/guild_bank';
+import { guildLevelForPages } from '../src/sim/guild_level';
 import type { GuildBankRow } from './db';
+import { loadedGuildLevel } from './guild_level_commits';
 
 // The slice of the Sim facade this module needs (structural, so tests can
 // hand the real Sim and the types never drag the whole class in).
 export interface GuildBankSimPort {
   loadGuildBank(guildId: number, raw: unknown): void;
+  /** Stamp the guild's level onto its loaded book (src/sim/guild_level.ts). */
+  setGuildBankLevel(guildId: number, level: number): void;
   guildBanks: ReadonlyMap<number, unknown>;
 }
 
@@ -67,20 +73,26 @@ export class GuildBankEscrowRefused extends Error {
 // enough: the replay deliberately skips the capacity re-check, so a book that
 // grew past the bound would become permanently unreadable and every later save
 // would refuse forever. Refusing the WRITE keeps the row inside the bound the
-// read enforces. A legitimate book is a few KB (60 slots at most), so this can
-// only fire on a tampered one.
+// read enforces. A legitimate book stays below it: the largest level bank (300
+// slots, src/sim/guild_level.ts) plus four socketed bags' slots and a full
+// material vault, every slot carrying the heaviest material provenance
+// (pinned in tests/material_source_storage_cost.test.ts), and the deposit-time
+// refusal (src/sim/guild_vault_store.ts GUILD_BOOK_DEPOSIT_MAX_BYTES, 75% of
+// this bound) stops a legitimate book well before it, so this can only fire on
+// a tampered one. 1.5 MiB: sized for the 300-slot level bank (the old 256 KiB
+// bound was sized for the 96-slot ladder).
 //
 // The unit is load-bearing and must match both SQL gates, which measure
 // `octet_length(data::text)`, i.e. UTF-8 BYTES (server/db.ts writeGuildBankRow
-// and loadGuildBankRows, same 262,144 bound). Measuring JS string LENGTH here
+// and loadGuildBankRows, same 1,572,864 bound). Measuring JS string LENGTH here
 // instead would count UTF-16 code units, which is smaller than the byte count
 // for every non-ASCII character: a book carrying multi-byte text (a crafter
 // name, a signer, a tampered id) could pass this gate at, say, 200k units while
-// its UTF-8 encoding is past 262,144 bytes, land durable through a SQL gate
+// its UTF-8 encoding is past the bound, land durable through a SQL gate
 // that only bounds the READ side of the same statement, and then be skipped by
 // the boot load as oversized forever. That is exactly the permanent quarantine
 // this bound exists to prevent, so the measurement is Buffer.byteLength.
-export const GUILD_BANK_MERGED_MAX_BYTES = 262_144;
+export const GUILD_BANK_MERGED_MAX_BYTES = 1_572_864;
 
 export interface GuildBankBootResult {
   // Guilds whose book was injected (their sim.guildBanks.has() verified true).
@@ -109,8 +121,11 @@ export interface GuildBankBootResult {
 export function isMalformedGuildBankRow(data: unknown): boolean {
   if (data === null || data === undefined) return false;
   if (typeof data !== 'object' || Array.isArray(data)) return true;
-  const d = data as { inventory?: unknown };
-  return d.inventory !== undefined && !Array.isArray(d.inventory);
+  const d = data as { inventory?: unknown; vault?: unknown };
+  return (
+    (d.inventory !== undefined && !Array.isArray(d.inventory)) ||
+    (d.vault !== undefined && !Array.isArray(d.vault))
+  );
 }
 
 // Inject every realm guild's book into the LIVE sim through the ONE load path.
@@ -136,6 +151,11 @@ export function loadGuildBanksIntoSim(
     // Parsed JSONB in, empty book on null: sanitizeGuildBankState owns the
     // shape (items are never destroyed; tampered rows sanitize).
     sim.loadGuildBank(row.guildId, row.data);
+    // The level sizes the bank and lives on the guilds row, never in the book:
+    // stamp it on every load (an already-live book takes the fresh value too),
+    // raised to a level a roster commit reached after this row was read.
+    const rowLevel = guildLevelForPages(row.rosterPages ?? 0);
+    sim.setGuildBankLevel(row.guildId, loadedGuildLevel(sim.guildBanks, row.guildId, rowLevel));
     if (sim.guildBanks.has(row.guildId)) result.loaded.push(row.guildId);
     else result.missing.push(row.guildId);
   }
@@ -163,7 +183,7 @@ export function mergeGuildBankRow(
   durableRaw: unknown,
   deltas: readonly GuildBankOpDelta[],
   opts: { oversized?: boolean } = {},
-): { data: GuildBankState | null; result: Omit<GuildBankWriteResult, 'guildId'> } {
+): { data: SavedGuildBankState | null; result: Omit<GuildBankWriteResult, 'guildId'> } {
   if (opts.oversized || isMalformedGuildBankRow(durableRaw)) {
     return { data: null, result: { written: false, deficit: null, rowUnusable: true } };
   }
@@ -193,12 +213,16 @@ export function mergeGuildBankRow(
 // The size bound applies to EVERY arm that would write, the netted rescue
 // included: a row that crossed it would be skipped by the read bound from then
 // on, which quarantines every officer of that guild forever and makes the boot
-// load skip the book. A legitimate book is a few KB (60 slots at most), so
-// this can only fire on a tampered one.
-function sized(data: GuildBankState): {
-  data: GuildBankState | null;
+// load skip the book. A legitimate book stays below it (300 level slots plus
+// four socketed bags' slots and a full material vault, pinned by
+// tests/material_source_storage_cost.test.ts), so only a tampered one trips it.
+function sized(book: GuildBankState): {
+  data: SavedGuildBankState | null;
   result: Omit<GuildBankWriteResult, 'guildId'>;
 } {
+  // The persisted shape omits the socket fields at their defaults, so a book
+  // that never touched a socket writes the exact bytes it wrote before.
+  const data = savedGuildBankState(book);
   // BYTES, not string length: the SQL gates measure octet_length(data::text).
   // See the constant's note for why the mismatch quarantines a book forever.
   if (Buffer.byteLength(JSON.stringify(data), 'utf8') > GUILD_BANK_MERGED_MAX_BYTES) {

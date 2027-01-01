@@ -501,6 +501,10 @@ function removeUnits(
   return { ok: true };
 }
 
+/** A store's own way to add a stack, for one whose rows are not bag stacks
+ *  (guild_vault_store.ts). Absent means the ordinary slots' addStacked. */
+export type GuildMaterialGrant = (inventory: InvSlot[], incoming: MaterialStackSlot) => void;
+
 /** Put units into a book through the ONE canonical grant path. `addStacked`
  *  merges only into stacks whose payload and craft provenance match, respects
  *  the per-item stack cap, and carries the exact composition into whatever it
@@ -511,9 +515,14 @@ function grantLegs(
   inventory: InvSlot[],
   move: GuildMaterialMove,
   composition: readonly MaterialSourceCount[],
+  grant?: GuildMaterialGrant,
 ): void {
   const total = compositionTotal(composition);
   if (total <= 0) return;
+  if (grant !== undefined) {
+    grant(inventory, { ...move.identity, count: total, materialSources: composition });
+    return;
+  }
   addStacked(
     inventory,
     move.itemId,
@@ -534,10 +543,11 @@ export function applyGuildMaterialMove(
   inventory: InvSlot[],
   move: GuildMaterialMove,
   materialIds: ReadonlySet<string>,
+  grant?: GuildMaterialGrant,
 ): GuildMaterialApplyResult {
   if (move.kind === 'legacy') {
     if (move.signedCount > 0) {
-      grantLegs(inventory, move, move.composition);
+      grantLegs(inventory, move, move.composition, grant);
       return { ok: true };
     }
     // The signature the old delta DID record constrains the pool; the canonical
@@ -563,7 +573,7 @@ export function applyGuildMaterialMove(
     },
   );
   if (!took.ok) return took;
-  grantLegs(inventory, move, granted);
+  grantLegs(inventory, move, granted, grant);
   return { ok: true };
 }
 
@@ -577,6 +587,7 @@ export function revertGuildMaterialMove(
   inventory: InvSlot[],
   move: GuildMaterialMove,
   materialIds: ReadonlySet<string>,
+  grant?: GuildMaterialGrant,
 ): void {
   if (move.kind === 'legacy') {
     if (move.signedCount > 0) {
@@ -593,7 +604,7 @@ export function revertGuildMaterialMove(
     }
     // Restores the RECORDED projection, which is all an old delta ever knew (see
     // legacyRemovalEligibility's stated migration limit).
-    grantLegs(inventory, move, move.composition);
+    grantLegs(inventory, move, move.composition, grant);
     return;
   }
 
@@ -604,7 +615,7 @@ export function revertGuildMaterialMove(
     selectedSources: granted,
     allowPartial: true,
   });
-  grantLegs(inventory, move, removed);
+  grantLegs(inventory, move, removed, grant);
 }
 
 // THE LOAD PATH IS NOT HERE, deliberately. An earlier cut of this module owned a

@@ -82,17 +82,28 @@ describe('StorageRungEchoLatch', () => {
 
 describe('storageRungRefusalTargets', () => {
   it('maps every purchase-specific authoritative refusal to only its own ladder', () => {
+    // The guild pane buys nothing (its slots, sockets and material vault come
+    // from the guild level), so no guild line releases a latch, the closed
+    // line and the retired vault rung lines included.
     for (const text of [
-      'Your guild cannot afford that expansion.',
-      'The guild bank cannot be expanded further.',
+      'The guild bank opens at guild level 2.',
+      'The guild material vault cannot be upgraded further.',
+      'Your guild cannot afford that vault upgrade.',
     ]) {
-      expect(storageRungRefusalTargets(text), text).toEqual({ guild: true, vault: false });
+      expect(storageRungRefusalTargets(text), text).toEqual({ vault: false });
     }
     for (const text of [
       'You cannot afford that vault upgrade.',
       'Your vault cannot be upgraded further.',
     ]) {
-      expect(storageRungRefusalTargets(text), text).toEqual({ guild: false, vault: true });
+      expect(storageRungRefusalTargets(text), text).toEqual({ vault: true });
+    }
+    // The retired guild ladder refusals target nothing.
+    for (const text of [
+      'Your guild cannot afford that expansion.',
+      'The guild bank cannot be expanded further.',
+    ]) {
+      expect(storageRungRefusalTargets(text), text).toEqual({ vault: false });
     }
   });
 
@@ -103,11 +114,11 @@ describe('storageRungRefusalTargets', () => {
       'You are busy. Try again in a moment.',
       'You are too far from the banker.',
       'You must be in a guild to use the guild bank.',
-      'Only guild officers may use the guild bank.',
+      'Your guild rank does not allow that in the guild bank.',
       'The guild bank is closing. Try again in a moment.',
       'Something unrelated failed.',
     ]) {
-      expect(storageRungRefusalTargets(text), text).toEqual({ guild: false, vault: false });
+      expect(storageRungRefusalTargets(text), text).toEqual({ vault: false });
     }
   });
 });

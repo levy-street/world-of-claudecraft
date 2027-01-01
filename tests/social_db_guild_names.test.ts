@@ -94,7 +94,7 @@ describe('PgSocialDb case-insensitive guild creation', () => {
     const { db } = harness();
 
     await db.deleteGuild(12);
-    await db.removeGuildMember(8);
+    await db.removeGuildMember(8, 12);
     await db.setGuildRank(8, 12, 'officer');
 
     expect(mocks.bustGuildList).toHaveBeenCalledTimes(3);
