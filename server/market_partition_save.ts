@@ -35,6 +35,22 @@ export function marketDrain(market: MarketPartitionSource): MarketDrain {
   };
 }
 
+/** Run one queued write and put its drain back unless it landed: a throw, or a
+ *  lease fence miss (false). Call it INSIDE the queued write. The serial writer
+ *  starts the next write before the failed one's caller hears about it, so a
+ *  rearm in the caller's catch comes too late: the next save would commit
+ *  without those sellers, and at shutdown there is no save after that. */
+export async function rearmUnlessLanded<T>(write: () => Promise<T>, rearm: () => void): Promise<T> {
+  let landed = false;
+  try {
+    const result = await write();
+    landed = result !== false;
+    return result;
+  } finally {
+    if (!landed) rearm();
+  }
+}
+
 /** The autosave. Drains INSIDE the queued write, so a leave flush queued ahead
  *  of it keeps the sellers its own transaction needs. A failure is logged and
  *  retried by the next save. */
@@ -45,9 +61,11 @@ export async function writeDirtyMarketPartitions<Context = unknown>(
 ): Promise<void> {
   const drain = marketDrain(market);
   try {
-    await enqueueWrite(() => saveMarketState(drain.take()), context);
+    await enqueueWrite(
+      () => rearmUnlessLanded(() => saveMarketState(drain.take()), drain.rearm),
+      context,
+    );
   } catch (err) {
-    drain.rearm();
     console.error('failed to save world market:', err);
   }
 }

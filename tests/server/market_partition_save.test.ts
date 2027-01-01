@@ -109,4 +109,59 @@ describe('market sellers survive a save that does not land', () => {
       warn.mockRestore();
     }
   });
+
+  // The next write is already queued when the first one fails. It is the one
+  // that matters at shutdown, where no later save follows it.
+  const queuedBehindFailure = async (
+    first: 'autosave' | 'leave',
+    failWith: 'throw' | 'fence miss',
+  ) => {
+    const { server, session } = serverWithDirtySeller();
+    const quiet = [
+      vi.spyOn(console, 'error').mockImplementation(() => {}),
+      vi.spyOn(console, 'warn').mockImplementation(() => {}),
+    ];
+    let fail: () => void = () => {};
+    const failing = (...args: unknown[]) => {
+      void args;
+      return new Promise<never>((resolve, reject) => {
+        fail = () =>
+          failWith === 'throw' ? reject(new Error('db down')) : resolve(false as never);
+      });
+    };
+    const flush = () =>
+      (server as unknown as PrivateServer).saveCharacter(session, { withMarket: true });
+    try {
+      if (first === 'autosave') vi.mocked(saveMarketState).mockImplementationOnce(failing);
+      else vi.mocked(saveCharacterAndMarketState).mockImplementationOnce(failing);
+      const a = (first === 'autosave' ? server.saveMarket() : flush()).catch(() => {});
+      await vi.waitFor(() =>
+        expect(
+          first === 'autosave' ? saveMarketState : saveCharacterAndMarketState,
+        ).toHaveBeenCalledTimes(1),
+      );
+      const b = first === 'autosave' ? flush() : server.saveMarket();
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      fail();
+      await Promise.all([a, b]);
+      const market =
+        first === 'autosave'
+          ? vi.mocked(saveCharacterAndMarketState).mock.calls[0][3]
+          : vi.mocked(saveMarketState).mock.calls[0][0];
+      return market?.partitions.map((p) => p.sellerKey);
+    } finally {
+      for (const spy of quiet) spy.mockRestore();
+    }
+  };
+
+  it('a leave flush queued behind a failed autosave carries its sellers', async () => {
+    expect(await queuedBehindFailure('autosave', 'throw')).toEqual([SELLER]);
+  });
+
+  it('an autosave queued behind a failed or fenced leave flush carries its sellers', async () => {
+    expect(await queuedBehindFailure('leave', 'throw')).toEqual([SELLER]);
+    vi.mocked(saveMarketState).mockClear();
+    vi.mocked(saveCharacterAndMarketState).mockClear();
+    expect(await queuedBehindFailure('leave', 'fence miss')).toEqual([SELLER]);
+  });
 });

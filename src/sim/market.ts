@@ -267,9 +267,9 @@ export class Market {
   // pinned against exactly that in tests/market_browse_cache.test.ts.
   private bookRev = 0;
   private browseRev = 0;
-  // Seller keys whose saved row is out of date (market_partitions.ts). Fed only
-  // by bumpBook/bumpCollections, which take the touched keys as a REQUIRED
-  // argument: a mutation that forgot its key would never be saved.
+  // Seller keys whose saved row is out of date (market_partitions.ts). Every
+  // mutation feeds it through bumpBook/bumpCollections, which take the touched
+  // keys as a REQUIRED argument: one that forgot its key would never be saved.
   private dirtySellerKeys = new Set<string>();
   // Market clock minus sim time: what earlier boots already put on the clock.
   private clockBase = 0;
@@ -1611,7 +1611,6 @@ export class Market {
         orders: [],
       });
     }
-    this.dirtySellerKeys.clear();
     if (bySeller.size > 0) {
       for (const l of this.marketListings) {
         if (!l.house) bySeller.get(l.sellerKey)?.listings.push(this.saveListing(l));
@@ -1620,6 +1619,7 @@ export class Market {
         bySeller.get(o.buyerKey)?.orders.push(this.orderBook.saveRow(o, this.ctx.time));
       }
     }
+    this.dirtySellerKeys.clear(); // last, so a throw above loses nobody
     return {
       header: {
         clock,
@@ -1778,13 +1778,15 @@ export class Market {
         `market: reissued ${plan.remapped} persisted listing id(s) that collided or were malformed`,
       );
     }
-    // Rows the load itself changed differ from what is on disk, so they are
-    // dirty from the start: a reissued id, and a reclaimed soulbound listing.
+    // Load repairs that would come out differently on the next boot are saved
+    // from the start: a reissued id, a full duration granted for want of a
+    // readable one (it would be granted again, forever), and a reclaimed
+    // soulbound listing. Clamps that always repeat the same way need no save.
     const touched = saved.flatMap((l, i) =>
-      plan.ids[i] === l.id ? [] : [String(l.sellerKey ?? '')],
+      plan.ids[i] === l.id && Number.isFinite(l.secondsLeft) ? [] : [String(l.sellerKey ?? '')],
     );
     touched.push(...this.reclaimSoulboundListings());
-    this.orderBook.load(save.orders, save.nextOrderId, this.ctx.time);
+    touched.push(...this.orderBook.load(save.orders, save.nextOrderId, this.ctx.time));
     if (typeof save.clock === 'number' && Number.isFinite(save.clock)) {
       this.clockBase = save.clock - this.ctx.time;
     } else {

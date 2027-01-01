@@ -55,7 +55,7 @@
 export interface PeriodicSaveWrites {
   /** Every online character's blob (the concurrency-limited sweep). */
   saveCharacters(): Promise<void>;
-  /** The realm-global World Market blob. */
+  /** The World Market sellers that changed. */
   saveMarket(): Promise<void>;
   /** The dirty mail partitions. */
   saveMail(): Promise<void>;

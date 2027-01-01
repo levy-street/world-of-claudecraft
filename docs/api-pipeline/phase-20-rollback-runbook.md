@@ -15,14 +15,18 @@ database that carries that marker the procedure below is NOT safe as written:
 
 - `market:<realm>` is a frozen copy from the moment of the split. The seller
   rows are the live market. A binary from before the split reads only the frozen
-  copy, so every sale, listing, and collection since then is lost to it. Recover
-  from a database backup instead of reverting the binary.
+  copy, so it loses every listing made since then, and also DUPLICATES: an item
+  sold since is in the buyer's bags and back on sale, and collected gold can be
+  collected again. Recover from a database backup instead of reverting the
+  binary, restoring `characters` and `world_state` from the same moment.
 - Step 2 of "Data rollback" (`LIKE 'market:%'`) deletes the live seller rows too,
   and leaves the split's marker behind, so the next boot sees an empty market.
 - Never delete a `market_partition_done:<realm>` row to force a second split: it
   would write the frozen copy over the live rows.
 - Stop the old process for a realm before starting the new one. Anything the old
-  process saves after the split lands in the frozen copy and is never read.
+  process saves after the split lands in the frozen copy and is never read. To
+  check, compare `updated_at` on `market:<realm>` with the marker's: a later one
+  means stranded writes.
 
 ## What the backfill does
 
@@ -81,7 +85,8 @@ Run these against the shared database with every Phase 20 realm process stopped:
 -- 1. Confirm the retained pre-partition snapshot is still present.
 SELECT key, updated_at FROM world_state WHERE key = 'market';
 
--- 2. Delete the per-realm partitions the backfill created.
+-- 2. Delete the per-realm partitions the backfill created. NEVER on a database
+--    with a market_partition_done:<realm> row: this deletes the live market.
 DELETE FROM world_state WHERE key LIKE 'market:%';
 
 -- 3. Delete the completion marker so a later boot re-runs the backfill.

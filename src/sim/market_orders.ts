@@ -621,14 +621,20 @@ export class MarketOrderBook {
    *  or a non-positive count or price is dropped; the price and count are
    *  clamped into the bands place() admits, so no hand-edited save can mint
    *  gold through a cancel; an unknown item id is KEPT dormant so the buyer
-   *  can still withdraw its gold. */
+   *  can still withdraw its gold. A repeated id under the same
+   *  buyer is one row twice and is dropped; under ANOTHER buyer it is that
+   *  buyer's own escrowed gold, so it is reissued. Returns the buyers
+   *  whose saved row must be rewritten because of what the load changed. */
   load(
     rows: readonly Partial<MarketOrderSaveRow>[] | undefined,
     nextOrderId: unknown,
     now: number,
-  ): void {
+  ): string[] {
     this.orders = [];
     this.sortedCache = null;
+    const buyerById = new Map<number, string>();
+    const repeated: MarketOrder[] = [];
+    const touched: string[] = [];
     let maxId = 0;
     for (const raw of rows ?? []) {
       if (!raw || typeof raw.itemId !== 'string') continue;
@@ -638,12 +644,14 @@ export class MarketOrderBook {
       const unitPrice = Math.min(this.host.maxPrice(), Math.floor(Number(raw.unitPrice)));
       if (!(count >= 1) || !(unitPrice >= this.host.minPrice())) continue;
       const id = Number.isInteger(raw.id) && (raw.id as number) >= 1 ? (raw.id as number) : 0;
-      if (id === 0 || this.orders.some((o) => o.id === id)) continue;
+      if (id === 0 || buyerById.get(id) === buyerKey) continue;
       if (!ITEMS[raw.itemId])
         console.warn(`market: keeping order with unknown item id ${raw.itemId}`);
       maxId = Math.max(maxId, id);
       const secondsLeft = Number(raw.secondsLeft);
-      this.orders.push({
+      if (typeof raw.secondsLeft !== 'number' || !Number.isFinite(raw.secondsLeft))
+        touched.push(buyerKey);
+      const order: MarketOrder = {
         id,
         buyerKey,
         buyerName: String(raw.buyerName ?? buyerKey),
@@ -652,10 +660,18 @@ export class MarketOrderBook {
         unitPrice,
         expiresAt:
           now + (Number.isFinite(secondsLeft) ? Math.max(0, secondsLeft) : MARKET_ORDER_DURATION),
-      });
+      };
+      if (buyerById.has(id)) repeated.push(order);
+      else buyerById.set(id, buyerKey);
+      this.orders.push(order);
     }
     const saved =
       typeof nextOrderId === 'number' && Number.isInteger(nextOrderId) ? nextOrderId : 1;
     this.nextOrderId = Math.max(1, saved, maxId + 1);
+    for (const order of repeated) {
+      order.id = this.nextOrderId++;
+      touched.push(order.buyerKey);
+    }
+    return touched;
   }
 }

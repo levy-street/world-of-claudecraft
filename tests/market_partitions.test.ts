@@ -265,11 +265,12 @@ describe('Market.takeDirtyPartitions', () => {
     sim.marketList('wolf_fang', 2, 40, a);
     sim.marketOrderPlace('copper_ore', 3, 5, addTrader(sim, 'Brenna', 102));
     const whole = JSON.parse(JSON.stringify(sim.serializeMarket())) as MarketSave;
+    whole.collections.push({ key: '103', copper: 8, items: [] });
 
     const fromWhole = makeWorld();
     fromWhole.loadMarket(whole);
     const saved = new SavedRows();
-    expect(saved.write(fromWhole)).toEqual(['101', '102']);
+    expect(saved.write(fromWhole)).toEqual(['101', '102', '103']);
 
     const fromRows = makeWorld();
     fromRows.loadMarket(saved.read());
@@ -301,6 +302,143 @@ describe('Market.takeDirtyPartitions', () => {
     const reclaimed = save.partitions.find((p) => p.sellerKey === '103')?.row;
     expect(reclaimed?.listings).toBeUndefined();
     expect(reclaimed?.collections?.[0].items.map((i) => i.itemId)).toEqual([soulbound]);
+  });
+});
+
+describe('rows still keyed by a display name', () => {
+  // Every kind of holding under the old name, the new name, and the id at once.
+  const holding = (key: string, n: number): [string, string] => [
+    key,
+    JSON.stringify({
+      clock: 0,
+      listings: [
+        {
+          id: 1500 + n,
+          sellerKey: key,
+          sellerName: key,
+          itemId: 'worn_sword',
+          count: 1,
+          price: 9,
+          secondsLeft: 500,
+        },
+      ],
+      collections: [{ key, copper: 10, items: [] }],
+      orders: [
+        {
+          id: 1 + n,
+          buyerKey: key,
+          buyerName: key,
+          itemId: 'copper_ore',
+          count: 1,
+          unitPrice: 5,
+          secondsLeft: 500,
+        },
+      ],
+    }),
+  ];
+  const restored = () => {
+    const saved = new SavedRows();
+    for (const [i, key] of ['Aldwin', 'Aldric', '101', 'Brenna'].entries())
+      saved.rows.set(...holding(key, i));
+    const sim = makeWorld();
+    sim.loadMarket(saved.read());
+    return { saved, sim };
+  };
+
+  it('a rename moves them all to the id row and leaves none behind', () => {
+    const { saved, sim } = restored();
+    sim.rekeyMarketSeller(101, 'Aldwin', 'Aldric');
+    saved.write(sim);
+    expect([...saved.rows.keys()].sort()).toEqual(['101', 'Brenna']);
+    expectSavedMatchesLive(saved, sim, 'after the rename');
+    expect(saved.read().collections.find((c) => c.key === '101')?.copper).toBe(30);
+  });
+
+  it('a rename moves listings and orders even where no collection merge names the rows', () => {
+    const saved = new SavedRows();
+    for (const [i, key] of ['Aldwin', 'Aldric'].entries()) {
+      const [, json] = holding(key, i);
+      saved.rows.set(key, JSON.stringify({ ...JSON.parse(json), collections: undefined }));
+    }
+    const sim = makeWorld();
+    sim.loadMarket(saved.read());
+    sim.rekeyMarketSeller(101, 'Aldwin', 'Aldric');
+    saved.write(sim);
+    // A row left under either name would load its goods and gold twice.
+    expect([...saved.rows.keys()]).toEqual(['101']);
+  });
+
+  it('a deletion removes the id row and the name row, and nobody else', () => {
+    const { saved, sim } = restored();
+    sim.purgeMarketSeller(101, 'Aldwin');
+    saved.write(sim);
+    expect([...saved.rows.keys()].sort()).toEqual(['Aldric', 'Brenna']);
+  });
+
+  it('a mere look at pending gold that folds the name row in saves both sides', () => {
+    const { saved, sim } = restored();
+    sim.marketCollectPendingFor(addTrader(sim, 'Aldwin', 101));
+    expect(saved.write(sim)).toEqual(['101', 'Aldwin']);
+    expectSavedMatchesLive(saved, sim, 'after the merge');
+    expect(saved.read().collections.find((c) => c.key === '101')?.copper).toBe(20);
+  });
+});
+
+describe('load repairs that must be saved', () => {
+  const order = (id: number, buyerKey: string, secondsLeft?: unknown) => ({
+    id,
+    buyerKey,
+    buyerName: buyerKey,
+    itemId: 'copper_ore',
+    count: 2,
+    unitPrice: 5,
+    secondsLeft,
+  });
+
+  it('a full duration granted for an unreadable one is granted once, not every boot', () => {
+    const sim = makeWorld();
+    sim.loadMarket({
+      listings: [
+        {
+          id: 1500,
+          sellerKey: '101',
+          sellerName: 'A',
+          itemId: 'wolf_fang',
+          count: 1,
+          price: 9,
+          secondsLeft: null,
+        },
+      ],
+      collections: [],
+      orders: [order(1, '102'), order(2, '103', 90)],
+      nextListingId: 1501,
+      clock: 10,
+    } as unknown as MarketSave);
+    const save = sim.market.takeDirtyPartitions();
+    expect(save.partitions.map((p) => p.sellerKey).sort()).toEqual(['101', '102']);
+    expect(save.partitions.find((p) => p.sellerKey === '101')?.row?.listings?.[0].secondsLeft).toBe(
+      48 * 3600,
+    );
+  });
+
+  it('keeps both orders behind a repeated id, and saves the one it renumbered', () => {
+    const sim = makeWorld();
+    sim.loadMarket({
+      listings: [],
+      collections: [],
+      orders: [order(1, '101', 90), order(1, '102', 90), order(2, '103', 90)],
+      nextListingId: 1001,
+      nextOrderId: 2,
+      clock: 10,
+    } as unknown as MarketSave);
+    expect(sim.marketOrders.map((o) => [o.id, o.buyerKey])).toEqual([
+      [1, '101'],
+      [3, '102'],
+      [2, '103'],
+    ]);
+    const save = sim.market.takeDirtyPartitions();
+    expect(save.partitions.map((p) => p.sellerKey)).toEqual(['102']);
+    expect(save.header.nextOrderId).toBe(4);
   });
 });
 
