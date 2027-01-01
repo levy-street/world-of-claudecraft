@@ -173,25 +173,82 @@ describe('Riftforged Band crafting quests', () => {
     expect(again.questState(id, pid)).toBe('ready');
   });
 
-  it('lets the owner of an S band from before any band quest finish all four', () => {
+  function login(state: unknown) {
+    const sim = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true, autoEquip: false });
+    const pid = sim.addPlayer('warrior', 'Veteran', {
+      state: JSON.parse(JSON.stringify(state)),
+    });
+    return { sim, pid, meta: sim.players.get(pid)! };
+  }
+
+  /** A save with a band forged through `top` by a player who never saw these quests. */
+  function legacySave(top: RiftTier) {
     const sim = world();
     for (const rank of RANKS) {
       race(sim, rank);
       sim.addItem(PARTS[rank], 1);
       forge(sim, rank);
+      if (rank === top) break;
     }
-    const saved = JSON.parse(JSON.stringify(sim.serializeCharacter(sim.playerId)));
+    return sim.serializeCharacter(sim.playerId)!;
+  }
+
+  it.each([
+    ['C', 2800, 1100],
+    ['B', 7800, 3700],
+    ['A', 13000, 6500],
+    ['S', 18300, 31500],
+  ] as const)('pays an existing rank %s owner once, on login', (top, xp, copper) => {
+    const saved = legacySave(top);
+    const first = login(saved);
+    const forged = RANKS.slice(0, RANKS.indexOf(top) + 1);
+    for (const rank of RANKS) {
+      expect(first.meta.questsDone.has(BAND_FORGE_QUEST_IDS[rank]), rank).toBe(
+        forged.includes(rank),
+      );
+    }
+    expect(first.meta.questLog.size).toBe(0);
+    expect(first.meta.lifetimeXp - saved.lifetimeXp!).toBe(xp);
+    expect(first.meta.copper - saved.copper).toBe(copper);
+    expect(first.meta.inventory).toHaveLength(saved.inventory.length);
+
+    const second = login(first.sim.serializeCharacter(first.pid));
+    expect(second.meta.copper).toBe(first.meta.copper);
+    expect(second.meta.lifetimeXp).toBe(first.meta.lifetimeXp);
+  });
+
+  it('pays an owner whose save predates every band quest', () => {
+    const saved = legacySave('S');
     delete saved.highestBandRank;
     saved.questsDone = [];
-    const again = new Sim({ seed: 42, playerClass: 'warrior', noPlayer: true, autoEquip: false });
-    const pid = again.addPlayer('warrior', 'Veteran', { state: saved });
-    moveToRiftForge(again, pid);
-    for (const rank of RANKS) {
-      const id = BAND_FORGE_QUEST_IDS[rank];
-      expect(again.questState(id, pid), rank).toBe('available');
-      again.acceptQuest(id, pid);
-      expect(again.questState(id, pid), rank).toBe('ready');
-    }
+    const { meta } = login(saved);
+    expect(meta.copper - saved.copper).toBe(31500);
+    for (const rank of RANKS) expect(meta.questsDone.has(BAND_FORGE_QUEST_IDS[rank])).toBe(true);
+  });
+
+  it('leaves a forged quest still in the log for the player to hand in', () => {
+    const sim = world();
+    race(sim, 'C');
+    const id = BAND_FORGE_QUEST_IDS.C;
+    sim.acceptQuest(id);
+    sim.addItem(PARTS.C, 1);
+    forge(sim, 'C');
+    const saved = sim.serializeCharacter(sim.playerId)!;
+    const again = login(saved);
+    expect(again.meta.copper).toBe(saved.copper);
+    expect(again.sim.questState(id, again.pid)).toBe('ready');
+    moveToRiftForge(again.sim, again.pid);
+    again.sim.turnInQuest(id, again.pid);
+    expect(again.meta.copper - saved.copper).toBe(1100);
+  });
+
+  it('pays nothing to a player who only won the race', () => {
+    const sim = world();
+    race(sim, 'C');
+    const saved = sim.serializeCharacter(sim.playerId)!;
+    const { meta } = login(saved);
+    expect(meta.copper).toBe(saved.copper);
+    expect(meta.questsDone.has(BAND_FORGE_QUEST_IDS.C)).toBe(false);
   });
 
   it('pins the chain shape and ignores unrelated events', () => {
@@ -206,6 +263,8 @@ describe('Riftforged Band crafting quests', () => {
       expect(quest.requiresQuest).toBe(BAND_QUEST_IDS[rank]);
       expect(quest.giverNpcId).toBe('riftwright_maelis');
       expect(quest.shareable).toBe(false);
+      expect(quest.choiceRewards ?? []).toEqual([]);
+      expect(quest.itemRewards).toEqual({});
     }
     expect(bandForgeStepMet('balgath_blinded', { highestBandRank: 'S' }, () => 1)).toBe(false);
   });

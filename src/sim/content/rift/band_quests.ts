@@ -112,6 +112,15 @@ const FORGE_STORY: Record<
   },
 };
 
+// Priced off shipped level 20 quests: a short errand, then two field quests, then
+// the raid capstones (content/ignivar_raid_lore.ts) for the legendary ring.
+const FORGE_REWARD: Record<RiftTier, Pick<QuestDef, 'xpReward' | 'copperReward'>> = {
+  C: { xpReward: 2800, copperReward: 1100 },
+  B: { xpReward: 5000, copperReward: 2600 },
+  A: { xpReward: 5200, copperReward: 2800 },
+  S: { xpReward: 5300, copperReward: 25000 },
+};
+
 function forgeQuest(rank: RiftTier): QuestDef {
   const { part, forged, ...story } = FORGE_STORY[rank];
   return {
@@ -126,8 +135,7 @@ function forgeQuest(rank: RiftTier): QuestDef {
       { type: 'event', eventId: bandPartEvent(rank), count: 1, label: part },
       { type: 'event', eventId: bandForgedEvent(rank), count: 1, label: forged },
     ],
-    xpReward: 0,
-    copperReward: 0,
+    ...FORGE_REWARD[rank],
     itemRewards: {},
   };
 }

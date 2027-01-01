@@ -79,9 +79,10 @@ Handing in a race quest opens its crafting quest: obtain the part, then work it 
 Rift Forge. A bought part counts the same as a crafted one, and the first step stays
 complete once the Forge consumes the part. The crafting quests guide and never gate:
 forging a rank still opens the next race on its own, and a rank already forged
-completes its crafting quest as soon as it is accepted (so owners from before these
-quests can pick them up too). Each offers the standard choose-one leveling armor piece,
-with no XP or money. See `src/sim/rift/band_forge_quests.ts`.
+completes its crafting quest as soon as it is accepted. They pay XP and money, no armor.
+At login, every rank forged without its quest (all owners from before the quests) is
+completed once with the same payout (`src/sim/quests/band_forge_backfill.ts`). Steps and
+credit: `src/sim/rift/band_forge_quests.ts`.
 
 1. Earn the C Core from Maelis.
 2. Jewelcrafting crafts a Band Frame: 6 Fine Osmium Ore (`fine_thorium_ore`) + 10 Rift

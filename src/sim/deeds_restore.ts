@@ -15,6 +15,7 @@ import {
   setActiveTitle,
   unionLegacyMilestones,
 } from './deeds';
+import { completeForgedBandQuests } from './quests/band_forge_backfill';
 import { restoreReliquaryState, seedAccountLedgerSelf } from './reliquary';
 import { restoreBandDeeds } from './rift/riftforged_deeds';
 import { refillGourdlightMarks } from './seasonal/gourdlight_deed_marks';
@@ -75,6 +76,7 @@ export function runBookOfDeedsJoinRetro(ctx: SimContext, meta: PlayerMeta, playe
   seedItemDiscovery(ctx, meta);
   refillGourdlightMarks(meta);
   restoreBandDeeds(ctx, meta);
+  completeForgedBandQuests(ctx, meta);
   retroFallbackGrants(ctx, meta, player);
   evaluateDeedsFor(ctx, meta, player, true);
   ctx.deedDirtyPids.delete(player.id);
