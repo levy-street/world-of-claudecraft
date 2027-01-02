@@ -1873,7 +1873,7 @@ function tickRiftHazards(
 ): void {
   for (const pid of instancePlayerIds(ctx, inst)) {
     const p = ctx.entities.get(pid);
-    if (!p || p.dead || p.jumping) continue;
+    if (!p || p.dead || p.jumping || p.leap?.landingHeal) continue;
     const lx = p.pos.x - origin.x;
     const lz = p.pos.z - origin.z;
     const tier = riftHazardTierAt(hazards, lx, lz);

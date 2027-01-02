@@ -5,8 +5,9 @@
 // movement step strips, so its first tick read as an outside relocation and dropped it.
 import { describe, expect, it } from 'vitest';
 import { trinketCooldownKey } from '../src/sim/content/trinkets';
-import { arenaOrigin, riftInstanceOrigin } from '../src/sim/data';
+import { arenaOrigin, DUNGEONS, instanceOrigin, riftInstanceOrigin } from '../src/sim/data';
 import { devHoardDestination, enterDevHoard } from '../src/sim/dev/hoard_travel';
+import { shareInstanceSpace } from '../src/sim/instances/shared_instance';
 import { RIFT_RANK_BASE_LEVEL } from '../src/sim/rift/ranks';
 import { generateRiftFloor, riftLiftAt } from '../src/sim/rift/rift_gen';
 import { riftInstanceAtPos } from '../src/sim/rift/runs';
@@ -105,6 +106,7 @@ function expectHauled(sim: Sim, h: Entity, a: Entity): void {
   expect(fly(sim, a)).toBe(true);
   expect(a.leap ?? null).toBeNull();
   expect(gap(h, a)).toBeLessThan(3);
+  expect(h.cooldowns.get(COOLDOWN) ?? 0).toBeGreaterThan(80);
 }
 
 describe('Muster Grapnel in a rift', () => {
@@ -152,13 +154,13 @@ describe('Muster Grapnel in a rift', () => {
 });
 
 /** Both party members on the first generated floor that `has` the feature, mobs dead. */
-function floorWith(has: (floor: RiftFloorPlan) => boolean) {
+function floorWith(has: (floor: RiftFloorPlan) => boolean, baseLevel = 20) {
   const { sim, h, a } = party();
   let seed = 1;
-  while (!has(generateRiftFloor(seed, 20, 0))) {
+  while (!has(generateRiftFloor(seed, baseLevel, 0))) {
     if (++seed > 2000) throw new Error('no such floor in the search');
   }
-  sim.enterRift(seed, 20, h.id);
+  sim.enterRift(seed, baseLevel, h.id);
   const inst = riftInstanceAtPos(sim.ctx, h.pos);
   if (!inst) throw new Error('missing room');
   for (const id of inst.mobIds) {
@@ -171,12 +173,18 @@ function floorWith(has: (floor: RiftFloorPlan) => boolean) {
 }
 
 describe('Muster Grapnel past the rift hazards', () => {
-  it('never throws an ally out through the way-out beacon, in flight or on landing', () => {
+  const WAYS_OUT = ['beaconId', 'exitId', 'descentId'] as const;
+  it.each(WAYS_OUT)('never throws an ally through the %s, in flight or on landing', (way) => {
     // Facing 0 lands the ally on the thrower's far side; PI would land on the beacon.
     for (const facing of [0, Math.PI]) {
       const { sim, h, a, inst } = floorWith((f) => !f.iceZone && !f.gate);
       const beacon = sim.entities.get(inst.beaconId ?? -1);
       if (!beacon) throw new Error('no beacon');
+      // The one object stands in for each way off the floor.
+      inst.beaconId = null;
+      inst[way] = beacon.id;
+      inst.descentOpen = way === 'descentId';
+      const floorIndex = inst.floorIndex;
       place(sim, h, beacon.pos.x + 2.6, beacon.pos.z);
       place(sim, a, beacon.pos.x - 5, beacon.pos.z);
       h.facing = facing;
@@ -184,6 +192,7 @@ describe('Muster Grapnel past the rift hazards', () => {
       expectHauled(sim, h, a);
       expect(a.hp).toBeGreaterThan(100);
       expect(riftInstanceAtPos(sim.ctx, a.pos)).toBe(inst);
+      expect(inst.floorIndex).toBe(floorIndex);
     }
   });
 
@@ -201,6 +210,31 @@ describe('Muster Grapnel past the rift hazards', () => {
     expectHauled(sim, h, a);
     expect(a.hp).toBeGreaterThan(100);
     expect(a.pos.z).toBeLessThan(origin.z + gate.z - gate.hd);
+  });
+
+  it('carries an ally over S-rank lava alive, whenever its burn ticks', () => {
+    const { sim, h, a, floor, origin } = floorWith(
+      (f) => f.hazards.length > 0 && !f.iceZone && !f.gate && f.rollers.length === 0,
+      RIFT_RANK_BASE_LEVEL.S,
+    );
+    a.devGod = false; // the burn must be able to kill
+    const lava = floor.hazards[0];
+    const x = origin.x + lava.x;
+    const south = origin.z + lava.z - (lava.rz ?? lava.r) - 2;
+    const north = origin.z + lava.z + (lava.rz ?? lava.r) + 2;
+    for (let offset = 0; offset < 20; offset++) {
+      place(sim, h, x, south);
+      place(sim, a, x, north);
+      h.facing = Math.PI;
+      h.cooldowns.delete(COOLDOWN);
+      expect(throwAt(sim, h, a)).toEqual([]);
+      expect(fly(sim, a)).toBe(true);
+      expect(a.dead, `offset ${offset}`).toBe(false);
+      sim.tick();
+    }
+    place(sim, a, x, (south + north) / 2);
+    for (let t = 0; t < 20; t++) sim.tick();
+    expect(a.dead, 'standing in it still kills').toBe(true);
   });
 
   it('carries an ally over a rolling boulder that would have bowled them aside', () => {
@@ -246,16 +280,19 @@ describe('Muster Grapnel on rift ice', () => {
   });
 
   it('pulls an ally out of a slide already under way', () => {
-    const { sim, h, a, ice } = iceRoom();
-    place(sim, h, ice.x, ice.z - ice.hd - 3);
-    place(sim, a, ice.x, ice.z - ice.hd + 7);
-    a.riftSlideDirX = 0;
-    a.riftSlideDirZ = 1;
-    a.riftSliding = true;
-    sim.tick();
-    expect(a.riftSliding).toBe(true);
-    expectHauled(sim, h, a);
-    expect(a.riftSliding).toBe(false);
+    for (const throwerZ of [-3, 2]) {
+      const { sim, h, a, ice } = iceRoom();
+      place(sim, h, ice.x, ice.z - ice.hd + throwerZ);
+      place(sim, a, ice.x, ice.z - ice.hd + 9);
+      a.riftSlideDirX = 0;
+      a.riftSlideDirZ = 1;
+      a.riftSliding = true;
+      sim.tick();
+      expect(a.riftSliding).toBe(true);
+      expectHauled(sim, h, a);
+      expect(a.riftSliding).toBe(false);
+      expect(a.riftSlideDirZ).toBe(0);
+    }
   });
 });
 
@@ -282,7 +319,8 @@ describe('Muster Grapnel in the other instances', () => {
       place(sim, h, door.pos.x, door.pos.z + 6);
       place(sim, a, door.pos.x, door.pos.z - 6);
       expect(throwAt(sim, h, a)).toEqual([]);
-      fly(sim, a);
+      expect(fly(sim, a)).toBe(true);
+      expect(a.pos.z).toBeGreaterThan(door.pos.z - 4);
       expect(a.pos.z).toBeLessThan(door.pos.z);
     }
     expect(tested).toBe(true);
@@ -297,6 +335,40 @@ describe('Muster Grapnel in the other instances', () => {
     place(sim, a, run.origin.x, h.pos.z + 9);
     expect(sim.ctx.delveRunForPlayer(a.id)).toBe(run);
     expectHauled(sim, h, a);
+  });
+
+  it('tells two claims of one kind apart, and inside from outside', () => {
+    const { sim, h, a } = party();
+    const outside = { ...a.pos };
+    const same = () => shareInstanceSpace(sim.ctx, h, a);
+    expect(same()).toBe(true);
+
+    const [first, second] = sim.riftInstances;
+    first.partyKey = 'one';
+    second.partyKey = 'two';
+    const at = (e: Entity, o: { x: number; z: number }) => place(sim, e, o.x, o.z);
+    at(h, riftInstanceOrigin(first.slot, first.floorIndex));
+    at(a, riftInstanceOrigin(first.slot, first.floorIndex));
+    expect(same()).toBe(true);
+    at(a, riftInstanceOrigin(second.slot, second.floorIndex));
+    expect(same()).toBe(false);
+
+    at(h, instanceOrigin(DUNGEONS.hollow_crypt.index, 0));
+    at(a, instanceOrigin(DUNGEONS.hollow_crypt.index, 0));
+    expect(same()).toBe(true);
+    at(a, instanceOrigin(DUNGEONS.hollow_crypt.index, 1));
+    expect(same()).toBe(false);
+    at(a, outside);
+    expect(same()).toBe(false);
+
+    const stranger = sim.entities.get(sim.addPlayer('rogue', 'Stranger')) as Entity;
+    sim.setPlayerLevel(20, stranger.id);
+    at(h, outside);
+    sim.enterDelve('collapsed_reliquary', 'normal', h.id);
+    sim.enterDelve('collapsed_reliquary', 'normal', stranger.id);
+    expect(sim.ctx.delveRunForPlayer(h.id)).not.toBeNull();
+    expect(sim.ctx.delveRunForPlayer(stranger.id)).not.toBeNull();
+    expect(shareInstanceSpace(sim.ctx, h, stranger)).toBe(false);
   });
 
   it('stays refused on the arena floor', () => {
