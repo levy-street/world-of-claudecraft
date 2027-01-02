@@ -27415,7 +27415,7 @@ export const sv_SE: EnTranslations = {
         "greeting": "Letar du efter en grupp? Varje krypta, bastion och tempel på kartan har ett namn på min lista. Säg vart du är på väg."
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "Highwatch Regular",
         "greeting": "Been standing here a good while, {className}. You start to keep count."
       },

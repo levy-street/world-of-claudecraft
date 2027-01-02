@@ -606,7 +606,7 @@ export const NPCS: Record<string, NpcDef> = {
   // Gourdlight Eve's keeper (content/gourdlight_eve.ts): a dynamic singleton under a
   // reserved id, raised only while the event runs (seasonal/seasonal_tick.ts).
   ...GOURDLIGHT_EVE_NPCS,
-  // LexQc in the Highwatch square (content/highwatch_lexqc.ts), a dynamic singleton too.
+  // Lex in the Highwatch square (content/highwatch_lexqc.ts), a dynamic singleton too.
   ...LEXQC_NPCS,
 };
 

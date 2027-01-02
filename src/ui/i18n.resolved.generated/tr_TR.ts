@@ -27415,7 +27415,7 @@ export const tr_TR: EnTranslations = {
         "greeting": "Grup mu arıyorsun? Bu haritadaki her mahzenin, kalenin ve tapınağın adı listemde var. Nereye gittiğini söyle."
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "Highwatch Regular",
         "greeting": "Been standing here a good while, {className}. You start to keep count."
       },

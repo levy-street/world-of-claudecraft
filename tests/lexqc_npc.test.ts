@@ -1,4 +1,4 @@
-// LexQc, the Highwatch uptime teller (src/sim/content/highwatch_lexqc.ts): where the NPC stands,
+// Lex, the Highwatch uptime teller (src/sim/content/highwatch_lexqc.ts): where the NPC stands,
 // the spoken lines (src/ui/hud/quest/server_uptime_view.ts) and that the sim clock they read is
 // the age of the running world.
 import { describe, expect, it } from 'vitest';
@@ -18,14 +18,14 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-describe('LexQc in the Highwatch square', () => {
+describe('Lex in the Highwatch square', () => {
   it('stands once, under the reserved id, on the spot the player kept', () => {
     const sim = new Sim({ seed: WORLD_SEED, playerClass: 'warrior' });
     const copies = [...sim.entities.values()].filter((e) => e.templateId === LEXQC_NPC_ID);
     expect(copies.map((e) => e.id)).toEqual([LEXQC_ENTITY_ID]);
     const [lexqc] = copies;
     expect(lexqc.kind).toBe('npc');
-    expect(lexqc.name).toBe('LexQc');
+    expect(lexqc.name).toBe('Lex');
     expect(lexqc.pos.x).toBeCloseTo(8.04, 2);
     expect(lexqc.pos.z).toBeCloseTo(665.79, 2);
     expect(lexqc.facing).toBeCloseTo(-2.124, 3);

@@ -394,7 +394,7 @@ describe('QuestDialogController', () => {
     }
   });
 
-  it('LexQc tells the uptime under the greeting, and no other NPC does', () => {
+  it('Lex tells the uptime under the greeting, and no other NPC does', () => {
     const uptime = (templateId: string) => {
       const talk = harness(npc(10, templateId), 'none', {}, { worldQuestTime: 7_260 });
       talk.controller.open(10);

@@ -27415,7 +27415,7 @@ export const id_ID: EnTranslations = {
         "greeting": "Mencari kelompok? Setiap kripta, benteng, dan kuil di peta ini punya nama di daftarku. Katakan ke mana tujuanmu."
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "Highwatch Regular",
         "greeting": "Been standing here a good while, {className}. You start to keep count."
       },

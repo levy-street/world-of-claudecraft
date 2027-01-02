@@ -27415,7 +27415,7 @@ export const vi_VN: EnTranslations = {
         "greeting": "Tìm nhóm ư? Mỗi hầm mộ, pháo đài, đền trên bản đồ đều có tên trong danh sách tôi. Nói nơi bạn muốn tới đi."
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "Highwatch Regular",
         "greeting": "Been standing here a good while, {className}. You start to keep count."
       },

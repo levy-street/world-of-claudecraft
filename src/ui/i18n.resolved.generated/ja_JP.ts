@@ -27415,7 +27415,7 @@ export const ja_JP: EnTranslations = {
         "greeting": "仲間を探してる？この地図にある墓所も砦も神殿も、みんな私のリストに名前があるわ。どこへ行くのか教えて。"
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "ハイウォッチの常連",
         "greeting": "ここにはずいぶん長く立っているよ、{className}。そのうち数えるようになるものさ。"
       },

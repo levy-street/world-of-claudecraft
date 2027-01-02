@@ -1888,10 +1888,10 @@ export class CharacterVisual {
       this.wocBirthDressed = true;
       this.redressWoc();
     }
-    // A body in its default kit (or an NPC in its own gear) is dressed once and never diffed again (an NPC: the
-    // renderer's worn-set diff, which heals a failed under-armor atlas for a player every
-    // frame, is the players'): its failed atlas is asked for again from here, on the same
-    // cooldown, so the wrong cloth never stays for as long as the body is in view.
+    // A body in its default kit, or an NPC in its own gear, is dressed once and never
+    // diffed again (the renderer's worn-set diff, which heals a failed under-armor atlas
+    // for a player every frame, is the players'): its failed atlas is asked for again from
+    // here, on the same cooldown, so the wrong cloth never stays while the body is in view.
     if (this.wocDefaultDressed || this.wocDressedOnce) this.wocAtlas.retryFailed();
     // The head went live (or a file of it failed): the body draws from this frame on.
     if (this.wocHeadAwaited) this.syncWocHeadWait();

@@ -1,14 +1,14 @@
 {
   "version": 2,
   "meta": {
-    "id": "live-42824-504eb952-a966f422-157d-421e9565-e4972e75",
+    "id": "live-42822-de8a1212-c3eaf4c2-157d-421e9565-e4972e75",
     "name": "Live world",
     "description": "",
     "createdAt": 0,
     "updatedAt": 0,
     "seed": 20061,
     "parentId": "",
-    "overworldBase": "42824-504eb952-a966f422",
+    "overworldBase": "42822-de8a1212-c3eaf4c2",
     "overworldRevision": "157d-421e9565-e4972e75"
   },
   "content": {
@@ -5953,7 +5953,7 @@
       },
       "lexqc": {
         "id": "lexqc",
-        "name": "LexQc",
+        "name": "Lex",
         "title": "Highwatch Regular",
         "pos": {
           "x": 8.04,

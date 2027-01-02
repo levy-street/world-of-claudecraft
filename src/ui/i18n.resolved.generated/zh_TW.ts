@@ -27415,7 +27415,7 @@ export const zh_TW: EnTranslations = {
         "greeting": "在找隊伍嗎？這張地圖上的每座墓穴、堡壘和神殿都在我的名單上。告訴我你要去哪兒。"
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "高望常客",
         "greeting": "我在這兒站了很久了，{className}。站久了，就會開始數日子。"
       },

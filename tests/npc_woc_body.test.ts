@@ -248,7 +248,7 @@ describe('a world NPC on its WOC body', () => {
 });
 
 describe('an NPC that is a player likeness (NpcLookDef.gear)', () => {
-  it('LexQc wears the gear with the helm on, blade sheathed and nothing else in hand', async () => {
+  it('Lex wears the gear with the helm on, blade sheathed and nothing else in hand', async () => {
     const { body, frame, manifest, looks, diff } = await world();
     manifest.VISUALS.player_shaman = manifest.VISUALS[KEY];
     const e = npc('lexqc');

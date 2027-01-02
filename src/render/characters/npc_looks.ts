@@ -3254,7 +3254,7 @@ export const NPC_LOOKS: Record<string, NpcLookDef> = {
     },
     props: 'axe',
   },
-  // LexQc (Highwatch, content/highwatch_lexqc.ts): a player's likeness. That character had
+  // Lex (Highwatch, content/highwatch_lexqc.ts): a player's likeness. That character had
   // no authored face, so this is the creator's default one (what such a player draws), in
   // the gear the character wore, helm on and greatblade sheathed.
   lexqc: {

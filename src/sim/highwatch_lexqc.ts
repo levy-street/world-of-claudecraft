@@ -1,4 +1,4 @@
-// LexQc on the map (content/highwatch_lexqc.ts): raised at world init under a reserved id,
+// Lex on the map (content/highwatch_lexqc.ts): raised at world init under a reserved id,
 // only where the active world carries the record, and never twice. Draws no rng.
 
 import { LEXQC_ENTITY_ID, LEXQC_NPC_ID } from './content/highwatch_lexqc';

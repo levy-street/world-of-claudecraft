@@ -27415,7 +27415,7 @@ export const cs_CZ: EnTranslations = {
         "greeting": "Hledáš skupinu? Každá krypta, bašta a chrám na této mapě má jméno na mém seznamu. Řekni mi, kam míříš."
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "Highwatch Regular",
         "greeting": "Been standing here a good while, {className}. You start to keep count."
       },

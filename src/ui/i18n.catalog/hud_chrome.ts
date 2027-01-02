@@ -9382,7 +9382,7 @@ export const hudChromeStrings = {
     replaceConfirmCostItem: '{name} x{count}',
     replaceConfirmAccept: 'Replace',
   },
-  // What LexQc says under the greeting (hud/quest/server_uptime_view.ts). {uptime} is a
+  // What Lex says under the greeting (hud/quest/server_uptime_view.ts). {uptime} is a
   // localized duration, for example: 2 days, 14 hours, and 16 minutes. It is always in the
   // nominative, so an inflected locale needs a frame that takes one ("Server uptime: ...").
   serverUptime: {

@@ -27415,7 +27415,7 @@ export const ko_KR: EnTranslations = {
         "greeting": "동료를 찾나요? 이 지도에 있는 모든 묘지와 요새와 신전이 내 명단에 있어요. 어디로 가는지 말해 줘요."
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "하이워치 단골",
         "greeting": "여기 꽤 오래 서 있었지, {className}. 그러다 보면 날을 세게 되더군."
       },

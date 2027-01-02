@@ -1054,13 +1054,13 @@ The guild hall at the old stable yard (`src/sim/content/highwatch_guild.ts`, the
 | Rimelight Staff | the guild's frost staff appearance | KEEP. No game staff or item of that name found (Rimlight Studios is an unrelated developer name, Rimelands an unrelated game). |
 | Duskwick Staff | the guild's shadow staff appearance | KEEP. No game staff or item of that name found (only a community roleplay town). "Nightwick Staff" was considered and dropped: Nightwick Abbey is a published tabletop setting. |
 
-### LexQc, the Highwatch regular (web-checked 2027-01-02)
+### Lex, the Highwatch regular (web-checked 2027-01-02)
 
 The uptime teller (`src/sim/content/highwatch_lexqc.ts`).
 
 | Name | Use | Verdict |
 |---|---|---|
-| LexQc | the NPC | KEEP. A player's own character name, used as that player's likeness. No game collision found. |
+| Lex | the NPC | KEEP. A common given name. RuneScape has an NPC called Lex (a boy in Canifis); nothing distinctive is shared. |
 | Highwatch Regular | the title | KEEP. The existing town plus a plain English word. |
 
 ### The sixth lifetime-XP rung: Titan (web-verified 2026-10-01)

@@ -27415,7 +27415,7 @@ export const it_IT: EnTranslations = {
         "greeting": "Cerchi un gruppo? Ogni cripta, bastione e tempio su questa mappa ha un nome nella mia lista. Dimmi dove sei diretto."
       },
       "lexqc": {
-        "name": "LexQc",
+        "name": "Lex",
         "title": "Highwatch Regular",
         "greeting": "Been standing here a good while, {className}. You start to keep count."
       },
