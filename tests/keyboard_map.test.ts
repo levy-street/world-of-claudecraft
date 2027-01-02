@@ -380,13 +380,15 @@ describe('keyboard overview painter', () => {
     await Promise.resolve();
     expect(colemak.optionRow(t('hudChrome.keyboardMap.legendGroup'))).toBeDefined();
     expect(colemak.cap('KeyE').querySelector('.kbm-legend')?.textContent).toBe('F');
-    expect(colemak.cap('KeyE').title).toBe('F: name:strafeRight');
+    // Physical E also carries the Extra Action Button on its shifted layer, and the
+    // title names every binding on the key in the chosen labelling.
+    expect(colemak.cap('KeyE').title).toBe('F: name:strafeRight, Shift+F: name:extraAction');
     colemak.pressOption(
       t('hudChrome.keyboardMap.legendGroup'),
       t('hudChrome.keyboardMap.legendQwerty'),
     );
     expect(localStorage.getItem('woc_keyboard_legends')).toBe('qwerty');
     expect(colemak.cap('KeyE').querySelector('.kbm-legend')?.textContent).toBe('E');
-    expect(colemak.cap('KeyE').title).toBe('E: name:strafeRight');
+    expect(colemak.cap('KeyE').title).toBe('E: name:strafeRight, Shift+E: name:extraAction');
   });
 });

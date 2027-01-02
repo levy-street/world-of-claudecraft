@@ -1,5 +1,7 @@
 import type { ItemDef } from '../../types';
 
+import { RIFTFORGED_BAND_ITEMS } from './band_items';
+
 export const RIFT_ESSENCE_ITEM_ID = 'rift_essence';
 export const RIFT_GEM_IDS = ['rift_gem_crimson', 'rift_gem_azure', 'rift_gem_verdant'] as const;
 export type RiftGemId = (typeof RIFT_GEM_IDS)[number];
@@ -34,7 +36,7 @@ export const RIFT_EPIC_ITEM_IDS = [
 ] as const;
 /** The S-rank chase items. Each rolls its OWN independent chance in
  *  addRiftClearGearLoot rather than being picked from this pool, so a clear that
- *  beats both rolls sheds both. One is class-neutral jewelry, the other a caster
+ *  beats both rolls sheds both. One is class-neutral jewelry, the other a healer
  *  main-hand, so the pair covers every archetype without either being a
  *  consolation prize for the other. */
 export const RIFT_LEGENDARY_ITEM_IDS = ['heart_of_the_rift', 'voidsong_dirk'] as const;
@@ -129,7 +131,7 @@ export const RIFT_ITEMS: Record<string, ItemDef> = {
     name: 'Rift Essence',
     kind: 'tool',
     quality: 'rare',
-    stackSize: 20,
+    stackSize: 99,
     sellValue: 0,
   },
   // Rift gems: one combat rating line each when socketed into a Riftbound
@@ -395,7 +397,7 @@ export const RIFT_ITEMS: Record<string, ItemDef> = {
     hasteRating: RIFT_JEWELRY_RATING,
     sellValue: 12000,
   },
-  // The one legendary chase item: an S-rank clear rolls a slim chance at it.
+  // The necklace half of the S-rank legendary pair.
   // Class-neutral jewelry so it is a chase for every archetype without
   // touching any class's weapon dps ladder.
   heart_of_the_rift: {
@@ -411,72 +413,24 @@ export const RIFT_ITEMS: Record<string, ItemDef> = {
     stats: { sta: 18, str: 8, agi: 8, int: 8 },
     sellValue: 50000,
   },
-  // The caster half of the S-rank chase. Deliberately a DAGGER: the only other
-  // spell-facing legendary is a two-handed staff (deathless_heartwood), so this
-  // is the first main-hand option for a caster who wants an offhand, and it does
-  // not touch any melee dps ladder. Rolls on its own independent 0.3%, so an S
-  // clear can shed both legendaries.
-  //
-  // Stats are the ilvl-37 legendary main-hand budget exactly (49 = 37 * 0.7 *
-  // SLOT_STAT_MULT.mainhand * QUALITY_STAT_MULT.legendary), weighted to
-  // Intellect for throughput with Spirit behind it, matching how the Heartwood
-  // staff splits.
-  //
-  // The weapon LINE is deliberately weak (15-25 at 1.8 = ~11.1 dps, the ilvl-20
-  // rare-dagger band) even though the item is ilvl 37. This is a spell focus, not
-  // a fighting knife: a caster's damage comes off the primary-stat block, which is
-  // at full ilvl-37 legendary budget, so the low dps costs its intended owners
-  // essentially nothing. It exists to keep MELEE classes away. The item carries no
-  // class lock (see below), so the weapon line is the only thing standing between a
-  // rogue and the best Craven Thrust weapon in the game, and it has to be decisive:
-  // every EPIC dagger starts at 14.4 dps / 30 max, so this sits a full tier under
-  // the floor rather than just under the ceiling. Pinned by tests/rift_loot_pools.
-  // Carries NO combat ratings by design, like heart_of_the_rift: rift chase
-  // items differentiate on the primary-stat block (tests/combat_rating.test.ts).
+  // Keep the shipped id for saves and the Reliquary. The one-handed mace
+  // stays open to every class, with a weak swing and healing-only power.
+  // Echo of Grace stores effective healing instead of rolling a weapon proc.
   voidsong_dirk: {
     id: 'voidsong_dirk',
-    name: 'Voidsong, Dirk of the Sundered Veil',
+    name: 'Voidsong, Grace of the Sundered Veil',
     kind: 'weapon',
     slot: 'mainhand',
+    hand: 'onehand',
     quality: 'legendary',
-    // Buffed to the legendary band of the 2026-08-30 ilvl-honesty round
-    // (maintainer direction: every legendary lives at the Thronebane tier,
-    // budget-true at its labeled level; sources in item_level.ts).
     requiredLevel: 20,
-    // dagger: true keeps the skin and the gameplay notion of "dagger" in step
-    // (tests/weapon_skins.test.ts). With no class lock a rogue MAY equip this and
-    // it does count for Craven Thrust / Ambush (weaponStrike + requiresBehind);
-    // the weak damage line is what makes that a downgrade rather than a lure.
-    // The swing stays deliberately WEAK (a caster's white line is dead
-    // weight, and rift_loot_pools pins it under the epic melee dagger floor
-    // so no rogue is tempted); the ilvl-49 band power lives in the caster
-    // axes: the 65-point stat line and the lane-share Spell Power.
-    weapon: { min: 15, max: 25, speed: 1.8, dagger: true },
+    weapon: { min: 15, max: 25, speed: 1.8 },
     stats: { int: 25, spi: 40, sta: 22 },
-    spellPower: 25,
-    // NO requiredClass, deliberately: a class lock is a nerf, and the stat line
-    // already decides who wants this (19 int / 17 spi / 0 agi / 0 str). A paladin
-    // or shaman healer has a real case for it, which the cloth-armor CASTER group
-    // would have wrongly denied. A warrior may equip it and simply never will.
-    // The melee incentive is removed by the weak weapon line above, NOT by a rule.
+    healPower: 50,
+    hasteRating: 70,
+    critRating: 30,
     sellValue: 50000,
-    weaponProcs: [
-      {
-        id: 'voidsong_echo',
-        name: 'Voidsong',
-        trigger: 'spellDamage',
-        chance: 0.15,
-        effects: [
-          {
-            kind: 'dot',
-            name: 'Voidsong',
-            school: 'shadow',
-            perTick: 12,
-            interval: 2,
-            duration: 8,
-          },
-        ],
-      },
-    ],
   },
+  // The Riftforged Band family (band_items.ts, docs/design/riftforged-band.md).
+  ...RIFTFORGED_BAND_ITEMS,
 };

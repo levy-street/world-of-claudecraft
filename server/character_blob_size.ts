@@ -59,7 +59,11 @@
 // bytes (the release 227,869 plus the hoard and faction-quartermaster content,
 // +5,491, itemized in tests/professions_blob_growth.test.ts), past 224 KiB. The
 // next 32-KiB step, now level with the guild-bank row scale; still warn-only.
-export const CHARACTER_BLOB_WARN_BYTES = 262_144;
+// RE-MINTED to 294,912 (288 KiB) with the Riftforged Band rework: its 63 items
+// and 6 recipes put the storage-rich whole-character fixture at 262,949 bytes,
+// past 256 KiB, and the gear-heavy envelope at 271,233. The next 32-KiB step
+// clears both (tests/professions_blob_growth.test.ts); still warn-only.
+export const CHARACTER_BLOB_WARN_BYTES = 294_912;
 
 // The decision, kept pure so it is unit-testable without a database: returns the
 // dev-channel log line for an oversized blob, or null when the size is

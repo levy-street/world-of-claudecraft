@@ -17,6 +17,7 @@ import {
 import { isShieldItem } from '../src/sim/equipment_rules';
 import { freeInstance } from '../src/sim/instances/dungeons';
 import { expectedStatBudget, itemLevel, primaryStatSum } from '../src/sim/item_level';
+import { holdsClaimLockout } from '../src/sim/loot/locked_helper_loot';
 import { Sim } from '../src/sim/sim';
 import {
   type Aura,
@@ -2788,7 +2789,7 @@ describe('Nythraxis raid encounter', () => {
     expect(tank.pos.x).toBeLessThan(3000); // back out to Thornpeak
   });
 
-  it('locks raid members out of the Nythraxis arena until the next realm-local 3 AM reset', () => {
+  it('locks raid members to the Nythraxis arena until the next realm-local 3 AM reset', () => {
     // 2025-06-29 12:00 EDT (16:00 UTC). With the server's realm-local reset injected
     // through the lockout seam, the lockout expires at the next US Eastern 3 AM reset
     // (2025-06-30 03:00 EDT == 07:00 UTC), not 24h from the kill.
@@ -2817,15 +2818,18 @@ describe('Nythraxis raid encounter', () => {
     sim.enterDungeon('nythraxis_boss_arena', tankPid);
     expect(tank.pos.x).toBeGreaterThan(3000);
     sim.leaveDungeon(tankPid);
-    // ...but once it is freed (the empty-instance reaper's job), the lockout
-    // bars every fresh claim until the reset.
+    // ...and once it is freed (the empty-instance reaper's job), the still-locked
+    // tank walks into a fresh claim too: no lockout bars the door, it only makes
+    // them a loot-less helper (loot/locked_helper_loot.ts) until the reset.
     freeInstance(sim.ctx, cleared);
     sim.enterDungeon('nythraxis_boss_arena', tankPid);
-    expect(tank.pos.x).toBeLessThan(3000); // still locked before the reset
+    expect(tank.pos.x).toBeGreaterThan(3000);
+    const lockouts = sim.players.get(tankPid)!.raidLockouts;
+    const arenaClaim = { dungeonId: 'nythraxis_boss_arena', difficulty: 'normal' } as const;
+    expect(holdsClaimLockout(lockouts, arenaClaim, sim.ctx.lockoutNowMs())).toBe(true); // still locked before the reset
 
     now = reset + 1; // just past the daily reset boundary
-    sim.enterDungeon('nythraxis_boss_arena', tankPid);
-    expect(tank.pos.x).toBeGreaterThan(3000); // lockout lifted, re-entry allowed
+    expect(holdsClaimLockout(lockouts, arenaClaim, sim.ctx.lockoutNowMs())).toBe(false); // lockout lifted
   });
 
   it('the kill locks EVERY raid member, even one who never entered the arena', () => {
@@ -2889,7 +2893,7 @@ describe('Nythraxis raid encounter', () => {
     expect(sim.players.get(wingPid)!.raidLockouts.get('nythraxis_boss_arena')).toBe(reset);
   });
 
-  it('a heroic kill locks the :heroic key only; the normal raid stays open that day', () => {
+  it('a heroic kill locks the :heroic key only; a normal run that day is loot-eligible', () => {
     const now = Date.UTC(2025, 5, 29, 16, 0, 0);
     const reset = nextRaidResetMs(now);
     const sim = makeWorld(
@@ -2925,11 +2929,14 @@ describe('Nythraxis raid encounter', () => {
     for (let i = 0; i < 40; i++) sim.tick();
     expect(heroicInst.partyKey).toBeNull(); // the heroic claim actually freed
 
-    // Heroic re-entry is still barred by the daily lockout...
-    sim.setDungeonDifficulty('heroic', tankPid);
-    sim.enterDungeon('nythraxis_boss_arena', tankPid);
-    expect(tank.pos.x).toBeLessThan(3000);
-    // ...but the NORMAL raid is open the same day (independent lockout key).
+    // A heroic rerun would make the tank a loot-less helper (the daily
+    // lockout is held)...
+    const nowMs = sim.ctx.lockoutNowMs();
+    const heroicClaim = { dungeonId: 'nythraxis_boss_arena', difficulty: 'heroic' } as const;
+    const normalClaim = { dungeonId: 'nythraxis_boss_arena', difficulty: 'normal' } as const;
+    expect(holdsClaimLockout(meta.raidLockouts, heroicClaim, nowMs)).toBe(true);
+    // ...but a NORMAL run the same day is loot-eligible (independent lockout key).
+    expect(holdsClaimLockout(meta.raidLockouts, normalClaim, nowMs)).toBe(false);
     sim.setDungeonDifficulty('normal', tankPid);
     sim.enterDungeon('nythraxis_boss_arena', tankPid);
     expect(tank.pos.x).toBeGreaterThan(3000);

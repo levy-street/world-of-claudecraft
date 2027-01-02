@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Anéis de Fenda',
-    desc: 'Os anéis de Fenda pessoais, cunhados para cada campeão do grupo que vence a primeira conquista de uma Fenda classificada. Cada personagem só pode ter o seu.',
+    desc: 'Os anéis de Fenda das primeiras corridas de Fenda. Estes anéis não são mais cunhados; a página honra os campeões que os guardam.',
   },
   conquerors_ignivar: {
     name: 'Crisol da Última Chama',

@@ -17,6 +17,7 @@
 
 import { QUESTS } from '../data';
 import { countAcrossGrades, materialGradeIds } from '../professions/material_grades';
+import { bandForgeStepMet } from '../rift/band_forge_quests';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import {
@@ -223,6 +224,14 @@ export function onInventoryChangedForQuests(ctx: SimContext, meta: PlayerMeta): 
     });
     if (changed) checkQuestReady(ctx, qp, meta);
   }
+  // The Riftforged Band's crafting steps latch off the bags and the forged rank.
+  creditDiscreteQuestObjectives(
+    ctx,
+    meta,
+    (objective) =>
+      objective.type === 'event' &&
+      bandForgeStepMet(objective.eventId, meta, (id) => ctx.countItem(id, meta.entityId)),
+  );
 }
 
 export function checkQuestReady(ctx: SimContext, qp: QuestProgress, meta: PlayerMeta): void {

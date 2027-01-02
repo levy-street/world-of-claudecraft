@@ -12,6 +12,7 @@
 
 import { clearRiftRegion, resolveMovement, setRiftRegion } from '../colliders';
 import { delveChestItemsForTier } from '../content/delves/lockpick_tiers';
+import { riftBossAliasName } from '../content/rift/rift_boss_aliases';
 import { HOARD_MIN_LEVEL, HOARD_SUGGESTED_PLAYERS } from '../content/treasure_maps';
 import {
   DUNGEON_FLOOR_Y,
@@ -33,6 +34,7 @@ import {
   grantRiftClearEmbers,
 } from '../professions/masterwrought_materials';
 import { cancelProfessionSessionOnDisplacement } from '../professions/session_teardown';
+import { isInOrAidingWorldPvpFight } from '../pvp/world_pvp_engaged';
 import { shadowActionsLocked } from '../shadow_action_lock';
 import type { SimContext } from '../sim_context';
 import {
@@ -66,12 +68,13 @@ import {
   spawnHoardRewardChest,
 } from './hoard_reward_chest';
 import { rollHoardReward } from './hoard_reward_roll';
+import { riftMemberFloorAt } from './member_floor';
 import {
   RIFT_LOOT_RECOVERY_GRACE,
   RIFT_MIN_LEVEL,
   sealNaturalRiftPortalForRecovery,
 } from './portals';
-import { addRiftClearGearLoot, addRiftProgressionLoot } from './progression';
+import { addRiftClearGearLoot } from './progression';
 import { claimRiftFirstClear, markRiftEventActive } from './race';
 import {
   RIFT_RANK_MECHANIC_BUDGET,
@@ -83,8 +86,11 @@ import {
   riftRoleDamageMultiplier,
   riftRoleHealthMultiplier,
 } from './ranks';
+import { clearRiftBossKit, riftBossKitViewFor, tickRiftBossKits } from './rift_boss_kit';
 import { generateRiftFloor, isSetPieceRift, riftLiftAt } from './rift_gen';
 import { riftLockpickAbort, tickRiftLockpick } from './rift_lockpick';
+import { awardRiftFirstClearRewards } from './riftforged_rewards';
+import { riftOccupancyFull, riftPlayerCap } from './roster_cap';
 import type { RiftInstance, RiftRoller } from './types';
 import { isRiftEntranceTemplate } from './vault_seed';
 
@@ -322,10 +328,20 @@ export function riftStateEventFor(ctx: SimContext, pid: number): RiftStateEvent 
  * `from` by something other than the rift exit (a spirit release or an /unstuck
  * to a graveyard). ClientWorld mirrors its floor from these events alone, so
  * without the exit a ghost running back from a rift kept the rift map, minimap,
- * and floor tracker the whole way. A no-op for a position on no member floor. */
-export function emitRiftDeparture(ctx: SimContext, pid: number, from: Vec3): void {
-  const inst = riftInstanceAtPos(ctx, from);
-  if (inst?.memberIds.has(pid)) emitRiftState(ctx, pid, inst, false);
+ * and floor tracker the whole way. A no-op for a position on no member floor.
+ *
+ * With `to` (a move that has already landed, the resurrection teleport) it also
+ * emits the active floor when `to` is on a different member floor than `from`:
+ * a ghost at the graveyard rezzed back beside its corpse otherwise stood on the
+ * floor with the client's riftFloor null, and the client turns movement
+ * prediction off on a rift floor it cannot see (src/game/self_motion_gate.ts),
+ * so every step waited a server round trip. Same floor at both ends: nothing. */
+export function emitRiftDeparture(ctx: SimContext, pid: number, from: Vec3, to?: Vec3): void {
+  const left = riftMemberFloorAt(ctx, pid, from);
+  const arrived = to ? riftMemberFloorAt(ctx, pid, to) : null;
+  if (left === arrived) return;
+  if (left) emitRiftState(ctx, pid, left, false);
+  if (arrived) emitRiftState(ctx, pid, arrived, true);
 }
 
 /** Detach `p` from the rift floor they stand on ahead of a teleport somewhere
@@ -354,6 +370,20 @@ export function detachFromRift(
   p.riftSlideDirZ = 0;
   if (inst.memberIds.has(p.id)) deliver(buildRiftStateEvent(ctx, p.id, inst, false));
   return { x: inst.returnPos.x, z: inst.returnPos.z, facing: inst.returnFacing ?? 0 };
+}
+
+/** The kit fight on the floor a player stands on (offline IWorld read). */
+export function riftBossKitViewForPlayer(ctx: SimContext, pid: number) {
+  const player = ctx.entities.get(pid);
+  const inst = player ? riftInstanceAtPos(ctx, player.pos) : null;
+  return riftBossKitViewFor(inst && inst.partyKey !== null ? inst : null);
+}
+
+/** The pending lethal death zones on the floor a player stands on. */
+export function riftBossDeathZonesForPlayer(ctx: SimContext, pid: number) {
+  const player = ctx.entities.get(pid);
+  const inst = player ? riftInstanceAtPos(ctx, player.pos) : null;
+  return inst && inst.partyKey !== null ? inst.bossDeathZones : [];
 }
 
 export function hoardBossCueViewsForPlayer(ctx: SimContext, pid: number) {
@@ -402,6 +432,7 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
   inst.orbId = null;
   inst.orbActive = false;
   delete inst.hoardBoss;
+  clearRiftBossKit(ctx, inst);
 
   // Every rank is stat-scaled: a spawn-time stat transform plus the per-entity
   // mechanic multipliers, mirroring instances/difficulty.ts. C takes the
@@ -423,6 +454,9 @@ function spawnRiftFloor(ctx: SimContext, inst: RiftInstance): void {
       ctx.groundPos(origin.x + spawn.x, origin.z + spawn.z),
     );
     if (spawn.name) mob.name = spawn.name;
+    // A ranked rift's boss wears his rift-only name; a vault keeps the old one
+    // (content/rift/rift_boss_aliases.ts). Display only: the id is unchanged.
+    if (spawn.boss && !inst.vault) mob.name = riftBossAliasName(mob.templateId) ?? mob.name;
     // Mechanic damage/heal numbers are read from the base MOBS table at fire
     // time, so the template transform cannot reach them; the per-entity
     // multipliers apply AFTER each rng draw (draw order identical across ranks).
@@ -610,6 +644,7 @@ function freeRiftFloorEntities(ctx: SimContext, inst: RiftInstance): void {
   inst.orbId = null;
   inst.orbActive = false;
   delete inst.hoardBoss;
+  clearRiftBossKit(ctx, inst);
   clearRiftBossDeathZones(ctx, inst);
 }
 
@@ -673,6 +708,16 @@ export function enterRift(
         r.meta.entityId,
         `Only adventurers of level ${minLevel} or higher may enter this rift.`,
       );
+    }
+    return;
+  }
+  // No stepping out of a world PvP fight through a rift, and no healer of one
+  // either (maintainer decision). Portal path only, like the level gate; a
+  // ghost is not fighting, so a corpse run is never blocked here.
+  if (portal && !r.e.dead && isInOrAidingWorldPvpFight(ctx, r.e)) {
+    if (ctx.time >= (r.e.riftDeniedAt ?? -Infinity) + 4) {
+      r.e.riftDeniedAt = ctx.time;
+      ctx.error(r.meta.entityId, 'You cannot enter a rift while fighting other players.');
     }
     return;
   }
@@ -946,6 +991,19 @@ export function enterRift(
     reconcileHoardParty(ctx, inst, (pid) => evictHoardEntrant(ctx, inst, pid), r.meta.entityId);
   if (hoardRosterFull(inst, r.meta.entityId, r.meta.characterId)) {
     ctx.error(r.meta.entityId, 'This hoard has already admitted five adventurers.');
+    return;
+  }
+  // Every rift is a five-player encounter: never more than five inside at once. A
+  // dead member keeps their slot (their corpse is still on the floor), so a
+  // released ghost can always make the corpse run and a raid cannot swap a fresh
+  // player in for everyone who dies.
+  if (
+    riftOccupancyFull(riftPlayerCap(inst.vault !== null), riftOccupants(ctx, inst), r.meta.entityId)
+  ) {
+    if (ctx.time >= (r.e.riftDeniedAt ?? -Infinity) + 4) {
+      r.e.riftDeniedAt = ctx.time;
+      ctx.error(r.meta.entityId, 'This rift can hold only five adventurers at a time.');
+    }
     return;
   }
   inst.memberIds.add(r.meta.entityId);
@@ -1746,14 +1804,15 @@ function completeRiftClear(ctx: SimContext, inst: RiftInstance, boss: Entity | n
 
   if (claim.event) {
     if (boss) {
-      addRiftProgressionLoot(
+      // The Riftforged Band first-clear reward (riftforged_rewards.ts): essence,
+      // gem rolls and a Rift Core per winner, then a pattern and a vault gear
+      // roll on the corpse. The Upgrader multiplier scales the coin only.
+      awardRiftFirstClearRewards(
         ctx,
         boss,
-        claim.event.eventId,
         claim.event.tier,
         participants,
         inst.upgrade?.rewards.lootMultiplier,
-        inst.upgrade?.rewards.craftingMaterialBias,
       );
     }
     // Masterwrought (phase 04): A/S first-clear cores (daily-gated per
@@ -1818,6 +1877,16 @@ export function riftInstanceInCombat(ctx: SimContext, inst: RiftInstance): boole
     if (m && !m.dead && m.inCombat) return true;
   }
   return false;
+}
+
+/** Who holds an occupancy slot on a run: every player on its live floor plus
+ * every member who is dead (a released ghost's corpse still lies inside). */
+function riftOccupants(ctx: SimContext, inst: RiftInstance): number[] {
+  const out = instancePlayerIds(ctx, inst);
+  for (const pid of inst.memberIds) {
+    if (ctx.entities.get(pid)?.dead && !out.includes(pid)) out.push(pid);
+  }
+  return out;
 }
 
 export function instancePlayerIds(ctx: SimContext, inst: RiftInstance): number[] {
@@ -1987,7 +2056,10 @@ export function liftRiftEntities(ctx: SimContext): void {
     const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
     const lift = (id: number): void => {
       const e = ctx.entities.get(id);
-      if (e) e.pos.y = DUNGEON_FLOOR_Y + riftLiftAt(floor, e.pos.x - origin.x, e.pos.z - origin.z);
+      if (!e) return;
+      // A kit-lifted body (Zhyra on the ceiling) keeps its height over the tier.
+      const tier = DUNGEON_FLOOR_Y + riftLiftAt(floor, e.pos.x - origin.x, e.pos.z - origin.z);
+      e.pos.y = tier + (e.riftKitLift ?? 0);
     };
     for (const id of inst.mobIds) lift(id);
     for (const id of inst.objectIds) lift(id);
@@ -2091,6 +2163,7 @@ export function updateRiftInstances(ctx: SimContext): void {
   tickHoardLightningStrikes(ctx);
   tickHoardAddCasts(ctx);
   tickHoardGoblins(ctx);
+  tickRiftBossKits(ctx);
   if (ctx.tickCount % 20 !== 0) return; // once a second
   for (const inst of ctx.riftInstances) {
     if (inst.partyKey === null) continue;

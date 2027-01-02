@@ -205,7 +205,9 @@ describe('profile page Reliquary pair + Curator rank lines', () => {
     // 532 with nightwing_chimera on Horizons mounts; 533 with wobbles_slime.
     // Halloween adds the broom and five title deeds
     // across the existing collection pages (six additional completion slots).
-    expect(catalogTotal).toBe(551);
+    // 556 with the locked-out helper title chain (PR 4840): five title deeds.
+    // Riftforged Band progression adds one Legendary ring completion slot: 557.
+    expect(catalogTotal).toBe(557);
     // The Warfare Season 2 Vanguard Gallery is class-personal and sits outside
     // completion, so it moves nothing here.
   });
@@ -348,7 +350,7 @@ describe('U+00B7 stays out of every middot-joined English surface', () => {
     // relics on live pages, so the sweep below demonstrably walks the strings
     // the middot join was built for.
     expect(ITEMS.kingsbane_last_oath.name).toBe('Thronebane, Last Oath of Thornpeak');
-    expect(ITEMS.voidsong_dirk.name).toBe('Voidsong, Dirk of the Sundered Veil');
+    expect(ITEMS.voidsong_dirk.name).toBe('Voidsong, Grace of the Sundered Veil');
     const cataloguedItemIds = new Set(
       RELIQUARY_PAGES.flatMap((page) =>
         page.relics.flatMap((relic) => (relic.kind === 'item' ? [relic.itemId] : [])),

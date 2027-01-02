@@ -18,7 +18,7 @@ import { ownEntry } from '../../known_item';
 import { installPromptDialog, type PromptDialogHandle } from '../../prompt_dialog';
 import { type InkMapChoice, inkMapPickerModel } from './ink_map_picker_view';
 
-type InkPickerWorld = Pick<IWorld, 'inventory' | 'treasureMap' | 'useItem'>;
+type InkPickerWorld = Pick<IWorld, 'inventory' | 'treasureMap' | 'treasureMapStatus' | 'useItem'>;
 
 export interface InkMapPickOptions {
   /** The bag copy the player clicked, forwarded so the sim spends from it. */
@@ -39,7 +39,13 @@ function mapName(choice: InkMapChoice): string {
 
 function choiceNote(world: InkPickerWorld, choice: InkMapChoice): string {
   if (!choice.read) {
-    return t('hudChrome.treasureMap.inkPickerUnread', { count: formatNumber(choice.count, NUM0) });
+    const setAside = world.treasureMapStatus().setAside[choice.rarity] !== undefined;
+    return t(
+      setAside
+        ? 'hudChrome.treasureMap.inkPickerSetAside'
+        : 'hudChrome.treasureMap.inkPickerUnread',
+      { count: formatNumber(choice.count, NUM0) },
+    );
   }
   const site = world.treasureMap ? TREASURE_SITES_BY_ID[world.treasureMap.siteId] : undefined;
   return t('hudChrome.treasureMap.inkPickerRead', {

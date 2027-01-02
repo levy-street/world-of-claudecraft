@@ -484,6 +484,8 @@ const questStringsEn = {
       // (src/sim/world_quest_reward_mail.ts). {items} is a list of item names.
       worldQuestRewardMailed: 'Your bags are full. Your reward was sent to your mailbox: {items}.',
       treasureMapRead: 'You study the {map}. The X lies somewhere in {zone}.',
+      treasureMapSwitched:
+        'You set your other map aside and follow the {map}. The X lies somewhere in {zone}. You can switch maps again in {time}.',
       treasureMapUpgraded: 'The map is redrawn in finer ink: it is now a {map}.',
       treasureVaultOpened: 'The ground gives way. A buried hoard lies open before you.',
       treasureVaultLooted: 'The hoard holds {money} and {items}.',

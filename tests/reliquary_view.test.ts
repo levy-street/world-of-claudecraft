@@ -1884,7 +1884,9 @@ describe('outside-completion exclusion (nearly strip and tracker default)', () =
   // default scan resolves the flag off the authored catalog by id (its input
   // carries ids only), so a synthetic stand-in could not exercise that lookup.
   // BOTH flag reasons are exercised, because the skip is truthiness on the
-  // flag and a reason-scoped regression would otherwise ship on one arm.
+  // flag and a reason-scoped regression would otherwise ship on one arm: the
+  // vault and the Riftbound bands are retired, and the tracker arm below adds
+  // the personal Forgebreaker page.
   const vault = RELIQUARY_PAGES_BY_ID.horizons_vault_of_ages;
   const riftbound = RELIQUARY_PAGES_BY_ID.horizons_riftbound;
   const vaultIds = (): string[] =>
@@ -1915,11 +1917,11 @@ describe('outside-completion exclusion (nearly strip and tracker default)', () =
   });
 
   it('a 1/3-owned riftbound page never reaches the nearly strip either', () => {
-    // The realistic ownership shape for the class-personal page: a character
-    // holds exactly ONE band. Remaining 2 is inside the nearly window, so only
+    // The realistic ownership shape for the retired band page: a veteran
+    // holds at most ONE band. Remaining 2 is inside the nearly window, so only
     // the flag skip can be keeping it off, and the positive control beside it
     // proves the same build still ranks an unflagged page.
-    expect(riftbound.excludeFromCompletion).toBe('personal');
+    expect(riftbound.excludeFromCompletion).toBe('retired');
     expect(bandIds().length).toBe(3);
     const model = buildReliquaryView(
       input({
@@ -1935,19 +1937,25 @@ describe('outside-completion exclusion (nearly strip and tracker default)', () =
     expect(model.progress.owned).toBe(1);
   });
 
-  it('the tracker default scan skips both flagged pages; a deliberate pin still tracks one', () => {
+  it('the tracker default scan skips every flagged page; a deliberate pin still tracks one', () => {
     const completion = (pageId: string) =>
       pageId === 'horizons_vault_of_ages'
         ? { owned: 3, total: 4, complete: false }
-        : pageId === 'horizons_riftbound'
+        : pageId === 'horizons_riftbound' || pageId === 'professions_forgebreaker'
           ? { owned: 2, total: 3, complete: false }
           : { owned: 4, total: 5, complete: false };
-    // Default (nothing pinned): both flagged pages would rank ABOVE the
+    expect(RELIQUARY_PAGES_BY_ID.professions_forgebreaker.excludeFromCompletion).toBe('personal');
+    // Default (nothing pinned): all three flagged pages would rank ABOVE the
     // control by remaining, so their absence can only be the flag skip; the
     // control page proves the scan itself is live.
     const view = buildReliquaryTrackerViewInto(makeReliquaryTrackerView(), {
       pinned: new Set(),
-      pageIds: ['horizons_vault_of_ages', 'horizons_riftbound', 'ctrl_page'],
+      pageIds: [
+        'horizons_vault_of_ages',
+        'horizons_riftbound',
+        'professions_forgebreaker',
+        'ctrl_page',
+      ],
       completion,
       ownershipSig: () => 1,
       collapsed: false,
@@ -1958,7 +1966,12 @@ describe('outside-completion exclusion (nearly strip and tracker default)', () =
     // skip, so a pinned flagged page still tracks.
     const pinned = buildReliquaryTrackerViewInto(makeReliquaryTrackerView(), {
       pinned: new Set(['horizons_vault_of_ages']),
-      pageIds: ['horizons_vault_of_ages', 'horizons_riftbound', 'ctrl_page'],
+      pageIds: [
+        'horizons_vault_of_ages',
+        'horizons_riftbound',
+        'professions_forgebreaker',
+        'ctrl_page',
+      ],
       completion,
       ownershipSig: () => 1,
       enabled: true,
@@ -2953,9 +2966,11 @@ describe('reliquarySourceLineText', () => {
     expect(reliquarySourceLineText({ kind: 'activity', activityId: 'masterwork_craft' })).toBe(
       'Earned by crafting a masterwork',
     );
-    expect(reliquarySourceLineText({ kind: 'activity', activityId: 'rift_first_clear' })).toBe(
-      "Awarded to every member of the party that wins a ranked Rift's first clear",
-    );
+    // The retired first-clear activity (the Riftbound band drop the
+    // Riftforged Band rework removed) is no longer an authored activity id, so
+    // it renders no line (the empty string) rather than a sentence naming a
+    // door that is gone.
+    expect(reliquarySourceLineText({ kind: 'activity', activityId: 'rift_first_clear' })).toBe('');
   });
 
   it('renders a line for EVERY pinned activity id (the key table cannot drift)', () => {
@@ -3167,8 +3182,9 @@ describe('reliquaryRarityFraction / reliquaryPageRarityFraction (the render gate
     expect(
       reliquaryPageRarityFraction({ totalEligible: 0, found: {}, illuminated: {} }, 'x'),
     ).toBeNull();
-    // The personal Riftbound page can never illuminate, so it is permanently
-    // absent from the map: the gate answers null, never a zero line.
+    // The retired Riftbound page can never illuminate (a veteran holds at most
+    // one band), so it is permanently absent from the map: the gate answers
+    // null, never a zero line.
     expect(reliquaryPageRarityFraction(aggregate, 'horizons_riftbound')).toBeNull();
   });
 

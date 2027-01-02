@@ -10,7 +10,9 @@ import {
 
 // All assets are constructed beneath HoardBossFx's actionable preparation gate.
 // No live-frame producers, materials, particles, lights or scene attachments.
-const PROFILE = [
+/** The curled crest cross-section (z across the wave, y up); the ranked-rift
+ *  Undertow sweeps it round a ring (rift_kit_tide_fx.ts). */
+export const HOARD_TIDE_CREST_PROFILE = [
   [-1, 0],
   [-0.88, 0.45],
   [-0.64, 1.2],
@@ -35,10 +37,10 @@ function crestGeometry(foam: boolean): THREE.BufferGeometry {
   const colors: number[] = [];
   const indices: number[] = [];
   const columns = 2;
-  const rows = foam ? 4 : PROFILE.length;
+  const rows = foam ? 4 : HOARD_TIDE_CREST_PROFILE.length;
   for (let x = 0; x <= columns; x++) {
     for (let j = 0; j < rows; j++) {
-      const [z, y] = PROFILE[foam ? j + 5 : j];
+      const [z, y] = HOARD_TIDE_CREST_PROFILE[foam ? j + 5 : j];
       const ripple = Math.sin((x * Math.PI) / columns) * Math.sin((j + 1) * 0.8) * 0.065;
       positions.push(x / columns, y + (y > 0 ? ripple : 0), z * HOARD_TIDE_WAVE_HALF_DEPTH);
       const high = y / 4.3;

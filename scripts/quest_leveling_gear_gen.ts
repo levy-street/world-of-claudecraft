@@ -52,6 +52,7 @@ import {
   QUEST_REWARD_SPEC_WEIGHTS,
   specStatWeights,
 } from '../src/sim/quests/quest_reward_choice';
+import { isBandForgeQuest } from '../src/sim/rift/band_forge_quests';
 import type { CoreStats, EquipSlot, ItemDef, PlayerClass, QuestDef } from '../src/sim/types';
 import { MAX_LEVEL } from '../src/sim/types';
 
@@ -421,6 +422,8 @@ function zoneLevel(q: QuestDef): number {
 function eligible(q: QuestDef): boolean {
   if (q.retired || q.repeatable) return false;
   if (PROVING_SHORE_QUESTS[q.id]) return false;
+  // The band crafting quests pay XP and money beside the ring (owner call, 2027-01-02).
+  if (isBandForgeQuest(q.id)) return false;
   if (touchesRaid(q)) return false;
   const lvl = sourceLevel(q);
   return lvl === undefined || lvl <= MAX_LEVEL;

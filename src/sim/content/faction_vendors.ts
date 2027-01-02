@@ -54,17 +54,24 @@
 // quartermaster sells them for its own marks, gated on the best standing.
 
 import type { FactionId, StandingTier } from '../factions';
-import { STANDING_THRESHOLDS } from '../factions';
+import { STANDING_THRESHOLDS, standingTierForReputation } from '../factions';
 import { DRIFTHAVEN_NPC_PLACEMENTS_BY_ID } from '../painted_towns';
 import type { ItemDef, NpcDef } from '../types';
+import { CARTOGRAPHERS_INK_CURRENCY_COST } from './treasure_maps';
 
 export interface FactionVendorGate {
   /** Absent on an allied row: any quartermaster sells it, gated on the best standing. */
   readonly factionId?: FactionId;
   readonly standingTier: StandingTier;
   readonly requiredStanding: number;
-  /** Marks of the selling faction the row costs. */
+  /** Marks of the selling faction the row costs, before any standing discount. Read the
+   *  price a given buyer pays off resolveFactionVendorRowGate, never from here. */
   readonly currencyCost: number;
+  /** Marks off the price by the buyer's standing with the faction whose marks pay for the
+   *  row (an allied row: the selling quartermaster's, never the best standing that unlocks
+   *  it). Each tier names its whole discount (they do not add up); a tier not listed pays
+   *  full price. */
+  readonly standingDiscounts?: Readonly<Partial<Record<StandingTier, number>>>;
 }
 
 /** Mark cost per standing tier for gear, bags and weapons. */
@@ -80,6 +87,12 @@ const MARKS: Readonly<Record<StandingTier, number>> = Object.freeze({
 const FORMULA_MARKS = 50;
 /** Trusted-tier toys (the glider, the target dummy, the battle standard). */
 const TOY_MARKS = 40;
+/** Cartographer's Ink gets cheaper as the buyer's standing with the selling faction rises. */
+const INK_STANDING_DISCOUNTS: Readonly<Partial<Record<StandingTier, number>>> = Object.freeze({
+  proven: 10,
+  vanguard: 20,
+  champion: 30,
+});
 /** The Champion mount (the Viridian Valestrider): the ladder's headline reward. */
 const MOUNT_MARKS = 500;
 
@@ -87,12 +100,14 @@ function gate(
   factionId: FactionId | undefined,
   standingTier: StandingTier,
   currencyCost: number = MARKS[standingTier],
+  standingDiscounts?: FactionVendorGate['standingDiscounts'],
 ): FactionVendorGate {
   return Object.freeze({
     ...(factionId ? { factionId } : {}),
     standingTier,
     requiredStanding: STANDING_THRESHOLDS[standingTier],
     currencyCost,
+    ...(standingDiscounts ? { standingDiscounts } : {}),
   });
 }
 
@@ -150,7 +165,12 @@ export const FACTION_VENDOR_GATES: Readonly<Record<string, FactionVendorGate>> =
   forgewall_gorget: gate('automatons', 'champion'),
 
   // Allied rows: every quartermaster, its own marks, the best standing.
-  cartographers_ink: gate(undefined, 'recognized', 60),
+  cartographers_ink: gate(
+    undefined,
+    'recognized',
+    CARTOGRAPHERS_INK_CURRENCY_COST,
+    INK_STANDING_DISCOUNTS,
+  ),
   allied_hearthstone: gate(undefined, 'vanguard', 100),
   allied_vanguard_duffel: gate(undefined, 'vanguard', 120),
 });
@@ -159,12 +179,19 @@ export interface FactionVendorRowGateState {
   readonly locked: boolean;
   readonly requirement?: FactionVendorGate;
   readonly currentStanding?: number;
+  /** Marks this buyer pays, standing discount applied. The one price: the buy path charges
+   *  it and the vendor window shows it. */
+  readonly currencyCost?: number;
 }
 
-/** Check if an item has a faction standing requirement and whether the player meets it. */
+/** Check if an item has a faction standing requirement and whether the player meets it.
+ *  `sellerFactionId` is the quartermaster selling the row: an allied row unlocks on the best
+ *  standing with any faction, but its standing discount reads the seller's standing alone
+ *  (the faction whose marks pay), so no seller means full price. */
 export function resolveFactionVendorRowGate(
   itemId: string,
   factions: Readonly<Record<FactionId, number>> | undefined,
+  sellerFactionId?: FactionId,
 ): FactionVendorRowGateState {
   if (!Object.hasOwn(FACTION_VENDOR_GATES, itemId)) {
     return { locked: false };
@@ -174,7 +201,12 @@ export function resolveFactionVendorRowGate(
     ? (factions?.[requirement.factionId] ?? 0)
     : Math.max(0, ...(Object.values(factions ?? {}) as number[]));
   const locked = currentStanding < requirement.requiredStanding;
-  return { locked, requirement, currentStanding };
+  const paidWith = requirement.factionId ?? sellerFactionId;
+  const discountStanding = paidWith ? (factions?.[paidWith] ?? 0) : 0;
+  const discount =
+    requirement.standingDiscounts?.[standingTierForReputation(discountStanding)] ?? 0;
+  const currencyCost = Math.max(0, requirement.currencyCost - discount);
+  return { locked, requirement, currentStanding, currencyCost };
 }
 
 // Coin value per standing tier, in copper (50s, 1g50, 3g50, 8g, 15g). Rows are

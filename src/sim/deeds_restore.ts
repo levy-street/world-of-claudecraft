@@ -15,7 +15,9 @@ import {
   setActiveTitle,
   unionLegacyMilestones,
 } from './deeds';
+import { completeForgedBandQuests } from './quests/band_forge_backfill';
 import { restoreReliquaryState, seedAccountLedgerSelf } from './reliquary';
+import { restoreBandDeeds } from './rift/riftforged_deeds';
 import { refillGourdlightMarks } from './seasonal/gourdlight_deed_marks';
 import type { CharacterState, PlayerMeta } from './sim';
 import type { SimContext } from './sim_context';
@@ -50,7 +52,9 @@ export function restoreBookOfDeeds(meta: PlayerMeta, player: Entity, s: Characte
 
 /**
  * Book of Deeds retro-on-join, after the saved state is fully restored: seed
- * the discovery ledger from current holdings, apply the retro fallbacks a
+ * the discovery ledger from current holdings, complete and pay (XP and money,
+ * once per rank) the band crafting quests of ranks already forged
+ * (quests/band_forge_backfill.ts), apply the retro fallbacks a
  * predicate cannot express (proof inferences plus the stranded-deed heals),
  * then evaluate every predicate against the loaded state (a pure function of
  * that state and the catalog: no rng, so join order cannot fork the draw
@@ -73,6 +77,8 @@ export function restoreBookOfDeeds(meta: PlayerMeta, player: Entity, s: Characte
 export function runBookOfDeedsJoinRetro(ctx: SimContext, meta: PlayerMeta, player: Entity): void {
   seedItemDiscovery(ctx, meta);
   refillGourdlightMarks(meta);
+  restoreBandDeeds(ctx, meta);
+  completeForgedBandQuests(ctx, meta);
   retroFallbackGrants(ctx, meta, player);
   evaluateDeedsFor(ctx, meta, player, true);
   ctx.deedDirtyPids.delete(player.id);

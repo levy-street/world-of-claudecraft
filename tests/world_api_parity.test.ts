@@ -173,6 +173,7 @@ export const IWORLD_MEMBERS = [
   { name: 'worldQuestRerollCycle', kind: 'data' },
   { name: 'clueHunt', kind: 'data' },
   { name: 'treasureMap', kind: 'data' },
+  { name: 'treasureMapStatus', kind: 'method' },
   { name: 'alliedHearthstoneAttunement', kind: 'data' },
   // --- commands + read-returning methods ---
   { name: 'canRerollWorldQuest', kind: 'method' },
@@ -239,6 +240,7 @@ export const IWORLD_MEMBERS = [
   { name: 'buyBackItem', kind: 'method' },
   { name: 'upgradeRiftItem', kind: 'method' },
   { name: 'socketRiftGem', kind: 'method' },
+  { name: 'riftBandForge', kind: 'method' },
   { name: 'partyTradeMsRemaining', kind: 'method' },
   { name: 'equipBag', kind: 'method' },
   { name: 'unequipBag', kind: 'method' },
@@ -523,6 +525,7 @@ export const IWORLD_MEMBERS = [
   { name: 'riftFloor', kind: 'data' }, // active procedural rift floor (null outside)
   { name: 'riftCollisionToken', kind: 'data' }, // per-Sim rift collision registry key
   { name: 'riftBossDeathZones', kind: 'method' }, // live lethal zones on the boss floor
+  { name: 'riftBossKit', kind: 'method' }, // live ranked-rift boss kit fight
   { name: 'hoardBossCues', kind: 'method' }, // live Buried Hoard boss telegraphs
   { name: 'riftEventMsRemaining', kind: 'method' }, // ms until the rift event stops admitting parties
   { name: 'dungeonDifficulty', kind: 'method' }, // read-returning
@@ -1031,9 +1034,12 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     // Riding ranks (PR 4390) add one method over the release: 466/140/329.
     // The portrait menu's unappliedDungeonDifficulty (method, PR 4625) adds one
     // more: 471/140/331.
-    expect(IWORLD_MEMBERS.length).toBe(471);
+    // The treasure map switch timer's treasureMapStatus (method): 472/140/332.
+    // The ranked-rift boss kit view riftBossKit (method) adds one more: 473/140/333.
+    // The Riftforged Band Forge's riftBandForge (method): 472/140/332.
+    expect(IWORLD_MEMBERS.length).toBe(474);
     expect(DATA_MEMBERS.length).toBe(140);
-    expect(METHOD_MEMBERS.length).toBe(331);
+    expect(METHOD_MEMBERS.length).toBe(334);
   });
   it('has no duplicate member names', () => {
     const names = IWORLD_MEMBERS.map((m) => m.name);
@@ -1401,7 +1407,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'revivePet',
       'ridingTrained',
       'ridingTrainingTier',
+      'riftBandForge',
       'riftBossDeathZones',
+      'riftBossKit',
       'riftCollisionToken',
       'riftEventMsRemaining',
       'riftFloor',
@@ -1480,6 +1488,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'tradeSetOffer',
       'trainRecipe',
       'treasureMap',
+      'treasureMapStatus',
       'trickOrTreat',
       'trickOrTreatedToday',
       'turnInQuest',
@@ -1912,7 +1921,9 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'revivePet',
       'ridingTrained',
       'ridingTrainingTier',
+      'riftBandForge',
       'riftBossDeathZones',
+      'riftBossKit',
       'riftEventMsRemaining',
       'rotateWorldQuestPuzzleTile',
       'salvageItem',
@@ -1978,6 +1989,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'tradeRequest',
       'tradeSetOffer',
       'trainRecipe',
+      'treasureMapStatus',
       'trickOrTreat',
       'turnInQuest',
       'unappliedDungeonDifficulty',
@@ -2203,6 +2215,7 @@ const FACET_INVENTORY = [
   'buyBackItem',
   'upgradeRiftItem',
   'socketRiftGem',
+  'riftBandForge',
   'partyTradeMsRemaining',
   'equipBag',
   'unequipBag',
@@ -2260,6 +2273,7 @@ const FACET_QUESTS = [
   'canRerollWorldQuest',
   'rerollWorldQuest',
   'treasureMap',
+  'treasureMapStatus',
   'clueHunt',
   'abandonClueHunt',
   'alliedHearthstoneAttunement',
@@ -2515,6 +2529,7 @@ const FACET_DUNGEONS = [
   'riftFloor',
   'riftCollisionToken',
   'riftBossDeathZones',
+  'riftBossKit',
   'hoardBossCues',
   'riftEventMsRemaining',
   'dungeonDifficulty',
@@ -2887,8 +2902,11 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the facet
     // adds resting (data) and sitOnSeat (the seating facet's method).
     // Plus Lantern Hall's guildContracts and buyGuildCosmetic, the riding
     // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625).
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(471);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(471);
+    // On the v0.45.9 hotfix line: treasureMapStatus and riftBossKit (473).
+    // ranks method (PR 4390) and unappliedDungeonDifficulty (PR 4625), and the
+    // Riftforged Band Forge's riftBandForge.
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(474);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(474);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

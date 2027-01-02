@@ -602,7 +602,7 @@ describe('dungeon finder view core', () => {
     expect(soloView.board.listings.map((l) => l.id)).toEqual([7, 8]);
   });
 
-  it('hides premade listings for a dungeon the viewer is locked out of (#2030)', () => {
+  it('shows premade listings for a dungeon the viewer holds the loot lockout for: they join as a helper (#2030 retired)', () => {
     const heroicListing = {
       id: 8,
       activityId: 'hollow_crypt_heroic',
@@ -629,7 +629,7 @@ describe('dungeon finder view core', () => {
         }),
       ),
     );
-    expect(locked.board.listings).toEqual([]);
+    expect(locked.board.listings.map((l) => l.id)).toEqual([8]);
   });
 
   it('keeps a listing visible for withdraw when the viewer applied before going locked (#2030)', () => {

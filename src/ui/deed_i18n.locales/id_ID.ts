@@ -44,6 +44,52 @@ export const table: DeedLocaleTable = {
     name: 'Penguasa Rift',
     desc: 'Bersihkan Rift peringkat S, tingkat tersulit yang bisa dimunculkan portal Rift.',
   },
+  dgn_helper_helper: {
+    name: 'Penolong',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 10 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    title: 'Sang Penolong',
+  },
+  dgn_helper_assistant: {
+    name: 'Asisten',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 25 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    title: 'Sang Asisten',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Penjaga Sumpah',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 50 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    title: 'Sang Penjaga Sumpah',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Pembawa Cahaya',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 100 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    title: 'Sang Pembawa Cahaya',
+  },
+  dgn_helper_selfless: {
+    name: 'Tanpa Pamrih',
+    desc: 'Bantu sebuah kelompok mengalahkan bos terakhir dungeon atau raid sebanyak 250 kali saat kamu sudah memegang kunci jarahan perjalanan itu.',
+    title: 'Sang Tanpa Pamrih',
+  },
+  dgn_riftforged: {
+    name: 'Tempaan Rift',
+    desc: 'Tempa Cincin Tempaan Rift pertamamu.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Terikat pada Yang Di Seberang',
+    desc: 'Tingkatkan Cincin Tempaan Rift-mu menjadi Cincin Transendensi yang legendaris.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Resonansi Sempurna',
+    desc: 'Isi keempat soket Cincin Transendensi dengan permata peringkat SS atau lebih tinggi.',
+  },
+  dgn_transcendence: {
+    name: 'Transendensi',
+    desc: 'Isi keempat soket Cincin Transendensi dengan permata peringkat SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Mahaguru Rift',
+    desc: 'Raih Tempaan Rift, Terikat pada Yang Di Seberang, Resonansi Sempurna, dan Transendensi.',
+    title: 'Mahaguru Rift',
+  },
   pvp_honor_sergeant: {
     name: 'Pemecah Barisan',
     desc: 'Raih 10.000 kehormatan seumur hidupmu. Membelanjakannya tidak akan pernah menghilangkan pangkat ini.',

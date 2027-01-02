@@ -49,6 +49,52 @@ export const table: DeedLocaleTable = {
     name: 'リフトの君主',
     desc: 'Sランクのリフトを攻略する。リフトポータルが出現させうる最高難度の階級だ。',
   },
+  dgn_helper_helper: {
+    name: '助っ人',
+    desc: 'その攻略の戦利品ロックがかかった状態で、ダンジョンまたはレイドの最終ボスを倒すグループを10回手伝う。',
+    title: '助っ人',
+  },
+  dgn_helper_assistant: {
+    name: '補佐役',
+    desc: 'その攻略の戦利品ロックがかかった状態で、ダンジョンまたはレイドの最終ボスを倒すグループを25回手伝う。',
+    title: '補佐役',
+  },
+  dgn_helper_oathkeeper: {
+    name: '誓いの守り手',
+    desc: 'その攻略の戦利品ロックがかかった状態で、ダンジョンまたはレイドの最終ボスを倒すグループを50回手伝う。',
+    title: '誓いの守り手',
+  },
+  dgn_helper_lightbearer: {
+    name: '光を掲げる者',
+    desc: 'その攻略の戦利品ロックがかかった状態で、ダンジョンまたはレイドの最終ボスを倒すグループを100回手伝う。',
+    title: '光を掲げる者',
+  },
+  dgn_helper_selfless: {
+    name: '無私なる者',
+    desc: 'その攻略の戦利品ロックがかかった状態で、ダンジョンまたはレイドの最終ボスを倒すグループを250回手伝う。',
+    title: '無私なる者',
+  },
+  dgn_riftforged: {
+    name: 'リフト鍛造',
+    desc: '初めてのリフト鍛造の指輪を鍛え上げる。',
+  },
+  dgn_bound_to_the_beyond: {
+    name: '彼方との絆',
+    desc: 'リフト鍛造の指輪を伝説の超越の指輪へと強化する。',
+  },
+  dgn_flawless_resonance: {
+    name: '完璧なる共鳴',
+    desc: '超越の指輪の4つのソケットすべてに、ランクSS以上の宝石をはめ込む。',
+  },
+  dgn_transcendence: {
+    name: '超越',
+    desc: '超越の指輪の4つのソケットすべてに、ランクSSSの宝石をはめ込む。',
+  },
+  dgn_master_of_the_rift: {
+    name: 'リフトの覇者',
+    desc: '「リフト鍛造」「彼方との絆」「完璧なる共鳴」「超越」をすべて達成する。',
+    title: 'リフトの覇者',
+  },
   col_reliquary_rank_2: {
     name: '戦利品の守り手',
     desc: '聖遺物庫でキュレーターランク2に到達する（固有の聖遺物10種を収蔵）。',

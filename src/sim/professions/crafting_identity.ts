@@ -3,6 +3,7 @@
 // craftingIdentityFor (Modularity: a natural existing seam, moved verbatim).
 import type { CraftingIdentityView } from '../../world_api';
 import { repeatBlockedQuestIds } from '../quests/quest_commands';
+import { bandProgressView } from '../rift/band_quest_data';
 import type { SimContext } from '../sim_context';
 import { archetypeStateFor, requiredAmendsProgress } from './archetype';
 import { craftSkillsFor } from './wheel';
@@ -13,6 +14,7 @@ export function craftingIdentityFor(ctx: SimContext, pid: number): CraftingIdent
   return {
     version: 1,
     synced: true,
+    ...(meta?.highestBandRank && bandProgressView(meta)),
     craftSkills: craftSkillsFor(ctx, pid),
     activeArchetype: state.activeArchetype,
     pairedMajor: state.pairedMajor,

@@ -90,6 +90,11 @@ export type Leaves<T, D extends number = 5> = [D] extends [never]
     : '';
 
 export const en = {
+  riftwalk: {
+    name: 'Riftwalk',
+    description:
+      'Cast Riftwalk to return to the Rift Forge in the Watch Meadow on the Farshore. Keep the band equipped and stay out of combat. 10 sec cast. 15 min cooldown.',
+  },
   referralCards: referralCardStrings,
   meta: { builtOn: 'Built {date}' },
   realmTypes: { normal: 'Normal', pvp: 'PvP', rp: 'RP', rpPvp: 'RP-PvP' },
@@ -215,8 +220,8 @@ export const en = {
       },
       raid: { label: 'Enter raid', description: 'Enter the Nythraxis arena directly.' },
       raidreset: {
-        label: 'Reset raid lockout',
-        description: 'Clear the current raid lockouts.',
+        label: 'Reset raid loot lockouts',
+        description: 'Clear the current raid loot lockouts.',
       },
       bot: {
         label: 'Spawn social bot',
@@ -1123,12 +1128,14 @@ export const en = {
       hoardStepBack: 'You climb back out through the hoard entrance.',
       hoardNotYours: 'This hoard was dug up by another party.',
       hoardEntrantsFull: 'This hoard has already admitted five adventurers.',
+      riftOccupancyFull: 'This rift can hold only five adventurers at a time.',
       portalOpens: 'A {tier}-rank rift tears open in {zone}!',
       portalSealed: 'The {tier}-rank rift in {zone} has been sealed.',
       portalCollapses: 'The {tier}-rank rift in {zone} collapses.',
       lootRecoveryNotice:
         "The rift's entrance will hold a while yet: should your party fall, you may still walk back for what you earned.",
       levelGate: 'Only adventurers of level {level} or higher may enter this rift.',
+      pvpCombatEntry: 'You cannot enter a rift while fighting other players.',
       deadEntry: 'You cannot enter a rift while dead.',
       deadEntryCombat:
         'Your party is still in combat. The dead may re-enter once the fighting stops.',
@@ -1149,6 +1156,17 @@ export const en = {
       forgeEnchanted: 'Rift enchant completed for {name}.',
       forgeSocketed: 'Rift gem socketed for {name}.',
       forgeGemReplaced: 'Rift gem replaced for {name}: {gem} destroyed.',
+      // Riftforged Band Forge success lines (src/sim/rift/riftforged_forge.ts),
+      // re-localized via the sim.rift.band* rules in sim_i18n.ts.
+      bandForged: 'Rift band forged: {name}.',
+      bandGemInserted: 'Rift gem inserted into {name}: {gem}.',
+      bandGemRemoved: 'Rift gem removed from {name}: {gem}.',
+      bandRankUp: 'Rift band ranked up: {name} is now rank {rank}.',
+      bandGemTransmuted: 'Rift gem transmuted: {gem} into {result}.',
+      bandPatternBought: 'Rift pattern purchased: {name}.',
+      bandPatternLearned: 'Rift transmute pattern learned: {name}.',
+      // The full-bags first-clear spoils delivery (src/sim/rift/rift_reward_delivery.ts).
+      spoilsMailed: 'Your bags were full, so the ravens carried your rift spoils to your mailbox.',
       // Boss lethal death-zone detonation log lines (src/sim/mob/locomotion.ts).
       // Each fires at the moment a telegraphed zone expires. Emitted in English
       // by the sim; re-localized via the sim.rift.detonate* rules in sim_i18n.ts.
@@ -1324,6 +1342,103 @@ export const en = {
           sanctum: 'Sanctum',
           rift: 'Rift',
         },
+      },
+      // The ranked-rift boss kits (src/sim/rift/rift_boss_kit/). The sim emits the
+      // English; src/ui/rift_boss_kit_i18n.ts maps it back here by exact text, and
+      // tests/rift_boss_kit_i18n.test.ts pins every English value below to the sim
+      // literal it localizes. `name` is keyed by RIFT_KIT_NAMES
+      // (content/rift/rift_boss_kit_tuning.ts) and carries every kit name except
+      // Chain Lightning and Undertow, which the shared rift mechanic rows in
+      // sim_i18n.ts already translate.
+      kit: {
+        name: {
+          selfMirror: 'Mirror of the Self',
+          reflectionCollapse: 'Collapsing Reflection',
+          reflectionBlow: 'Mirrored Blow',
+          voidShards: 'Void Shards',
+          tether: 'Lightning Tether',
+          tetherOverload: 'Tether Overload',
+          undertowWave: 'Breaking Wave',
+          corruption: 'Abyssal Corruption',
+          corruptionDetonate: 'Abyssal Rupture',
+          purify: 'Purify',
+          duel: "Riftsunder's Challenge",
+          champion: "Champion's Fury",
+          humbled: 'Humbled',
+          scorn: "Durgan's Scorn",
+          softEnrage: 'Rift Fury',
+          heart: 'Frozen Heart',
+          heartShatter: 'Heart Shatter',
+          heartPass: 'Pass the Heart',
+          rimeBreath: 'Rime Breath',
+          rimeNova: 'Rime Nova',
+          echo: 'Frozen Echo',
+          ambush: 'Ceiling Ambush',
+          ambushSplash: 'Venom Splash',
+          threads: 'Silken Snare',
+          pounce: 'Silk Pounce',
+          skeleton: 'Skeletal Curse',
+          boneClaw: 'Claw',
+          boneWall: 'Bone Wall',
+          boneBurst: 'Burst',
+          divide: 'Grave Divide',
+          divideSkeleton: 'Restless Bones',
+          heat: 'Forge Heat',
+          discharge: 'Heat Discharge',
+          overheat: 'Overheated',
+          eruption: 'Forge Eruption',
+          emberRain: 'Cinder Hail',
+          forgeBlast: 'Forge Blast',
+          charge: 'Riftsunder Charge',
+          dazed: 'Dazed',
+          skyStrike: 'Skyfall',
+          corruptionPool: 'Corrupted Pool',
+          tentacle: 'Abyssal Lash',
+          heartHurl: 'Hurled Heart',
+        },
+        // Boss yells (yell-channel chat from kitYell in src/sim/rift/rift_boss_kit/).
+        yell: {
+          tideUndertow: 'The deep pulls you home!',
+          tideCorruption: 'The abyss festers in you.',
+          stormTether: 'Bound by the storm!',
+          arcaneReflections: 'Face the void within you.',
+          bruteDuel: 'You two! Fight for my amusement!',
+          bruteChampion: 'Ha! A worthy champion. Come, then!',
+          frostHeart: 'Carry my heart, if you can bear the cold.',
+          venomAmbush: 'Look up, little flies.',
+          venomThreads: 'Mind the silk.',
+          necroSkeleton: 'Shed that tiresome flesh.',
+          necroDivide: 'Half of you belong to me already.',
+          emberEruption: 'The forge floor breaks!',
+          bruteCharge: 'Nowhere to run!',
+          bruteDazed: 'Graah! My head!',
+          bruteSolo: 'Only one of you? No one to pit you against. Shame.',
+          emberRain: 'Into the shelter, or burn!',
+          bruteScorn: 'Cowards! You waste my time.',
+        },
+        // The personal log lines the kits emit.
+        log: {
+          corruptionMarked: 'Abyssal Corruption seeps into you. Purify it before it ruptures!',
+          reflectionGroup:
+            'Your reflection steps out of the void beside you. It takes half damage from you: trade targets with your allies!',
+          reflectionSolo:
+            'Your reflection steps out of the void beside you. Strike it down before it collapses into you!',
+          duelDraw: 'The challenge ends in a draw.',
+          duelWon: "You win the challenge! Champion's Fury burns in you.",
+          softEnrage: 'The rift feeds its master. Rift Fury grows!',
+          heartCarried: 'A Frozen Heart beats in your chest. Pass it on before it shatters!',
+          skeletonCursed:
+            'Your flesh falls away. Use your bone bar: Claw the adds, wall an ally, or Burst him.',
+          shadesMend: 'The Grave Shades sink into Ossenth and mend his bones.',
+          corruptionRupture:
+            'The abyss ruptures inside you! Purify now or it will keep tearing at you.',
+          duelSolo:
+            "Riftsunder's Challenge needs two players in the room. Alone, you are spared the duel.",
+          duelThrown: 'A thrown duel! You are both Humbled, and Durgan grows scornful.',
+        },
+        // Tholaris's void reflection of a player (Mirror of the Self): the sim names it
+        // "Reflection of <player>"; src/ui/rift_boss_alias_name.ts re-localizes it.
+        reflectionOf: 'Reflection of {name}',
       },
     },
     delve: {

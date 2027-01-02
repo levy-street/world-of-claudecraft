@@ -160,11 +160,15 @@ describe('buildTrainView', () => {
     // recipe_fenshadow_maul at skillReq 50; the sixth fix round
     // output-excluded the chipped tusk and the 11l QA the bogiron nugget, so
     // the weaponcrafting and armorcrafting rung-25 rows are gone), 23 rows
-    // to 24.
+    // to 24. RE-MEASURED for the Riftforged Band rows: the two
+    // trainer-taught jewelcrafting forge rows (recipe_riftforged_band_frame and
+    // recipe_bezel_clasp, both skillReq 50, src/sim/content/rift/
+    // band_recipes.ts) lock here too, 24 rows to 26.
     const view = buildTrainView('forgemistress_darva', deps());
     const locked = view.rows.filter((row) => row.state === 'locked');
     expect(locked.map((row) => row.recipeId).sort()).toEqual([
       'recipe_arcanite_war_axe',
+      'recipe_bezel_clasp',
       'recipe_burnished_thorium_amulet',
       'recipe_duskforged_billet',
       'recipe_elderwood_battle_staff',
@@ -181,6 +185,7 @@ describe('buildTrainView', () => {
       'recipe_ironlink_spaulders',
       'recipe_ironshod_maul',
       'recipe_prismglass_setting',
+      'recipe_riftforged_band_frame',
       'recipe_riveted_iron_signet',
       'recipe_thorium_warblade',
       'recipe_thoriumscale_cuirass',

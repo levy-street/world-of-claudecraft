@@ -1209,9 +1209,12 @@ describe('two-pool capacity through the real gates and the real taxonomy', () =>
     // 117 -> 118 with the World PvP trophy skull (pvp/world_pvp_trophy.ts): a
     // keepsake no recipe consumes, ruled IN so its stack keeps per-victim
     // provenance through the material-source machinery.
+    // 118 -> 169 with the Rift Forge currency (rift/rift_vault_materials.ts):
+    // Rift Essence plus the 50 rift gems, kind tool, admitted by name so they
+    // stack in the Materials Vault like any other material.
     const lazy = materialItemIds();
-    expect(lazy.size).toBe(118);
-    expect(MATERIAL_ITEM_IDS.size).toBe(118);
+    expect(lazy.size).toBe(169);
+    expect(MATERIAL_ITEM_IDS.size).toBe(169);
     expect(lazy.size).toBe(MATERIAL_ITEM_IDS.size);
     for (const id of lazy) expect(MATERIAL_ITEM_IDS.has(id), id).toBe(true);
     for (const id of MATERIAL_ITEM_IDS) expect(lazy.has(id), id).toBe(true);

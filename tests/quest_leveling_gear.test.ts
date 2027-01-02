@@ -38,11 +38,20 @@ const WORLD_BOSS_ENCOUNTER_QUESTS = new Set([
   'q_socketwrights_due',
 ]);
 
+const BAND_FORGE_QUESTS = new Set([
+  'q_band_forge_c',
+  'q_band_forge_b',
+  'q_band_forge_a',
+  'q_band_forge_s',
+]);
+
 function levelingQuest(q: QuestDef): boolean {
   if (q.retired || q.repeatable) return false;
   // The tutorial island keeps its own rewards (owner call, 2026-10-07).
   if (PROVING_SHORE_QUESTS[q.id]) return false;
   if (WORLD_BOSS_ENCOUNTER_QUESTS.has(q.id)) return false;
+  // The band crafting quests pay XP and money beside the ring (owner call, 2027-01-02).
+  if (BAND_FORGE_QUESTS.has(q.id)) return false;
   const raid = q.objectives.some(
     (o) =>
       (o.type === 'kill' && raidMobs.has(o.targetMobId)) ||

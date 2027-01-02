@@ -531,18 +531,82 @@ describe('the pooled particle cloud (Vfx)', () => {
   const anchorAt = (id: number, _frac: number, out?: THREE.Vector3) =>
     (out ?? new THREE.Vector3()).set(id === PLAYER ? 0 : id * 3, 1, 0);
 
-  function cloud() {
+  function cloud(resolve = anchorAt) {
     installCastVfxCanvasStub();
     const scene = new THREE.Scene();
-    const vfx = new Vfx(scene, anchorAt);
+    const vfx = new Vfx(scene, resolve);
     const probe = vfx as unknown as {
       activeCount: number;
+      pos: Float32Array;
+      vel: Float32Array;
+      life: Float32Array;
       projectiles: unknown[];
       drainLifeVfx: { slots: { active: boolean }[] };
       paladinSpellFx: Record<string, (...args: unknown[]) => unknown>;
     };
     return { scene, vfx, probe };
   }
+
+  function graceFloor() {
+    return { groundYAt: vi.fn(() => 3), decalXZ: vi.fn(), ringAt: vi.fn() };
+  }
+
+  it.each([
+    [1, 16],
+    [0, 8],
+  ])('places Echo at the recipient’s feet at quality %s', (quality, count) => {
+    const { vfx, probe } = cloud((id, frac) => new THREE.Vector3(id * 3, 3 + frac * 3, -7));
+    vfx.setQuality(quality);
+    const floor = graceFloor();
+    const gate = { ready: vi.fn(() => true) };
+    vfx.spellHealGlow(MOB, 'voidsong_echo', floor, gate);
+    expect(gate.ready).toHaveBeenCalledWith(CAST_VFX_ENGINE);
+    expect(floor.groundYAt).toHaveBeenCalledWith(MOB * 3, -7);
+    expect(floor.decalXZ).toHaveBeenCalledExactlyOnceWith(
+      MOB * 3,
+      -7,
+      1.32,
+      0xffbb49,
+      'rune',
+      1.14,
+    );
+    expect(floor.ringAt).toHaveBeenCalledExactlyOnceWith(
+      MOB * 3,
+      3.08,
+      -7,
+      1.64,
+      1.34,
+      0xac52ff,
+      2.6,
+      false,
+    );
+    expect(probe.activeCount).toBe(count);
+    expect(Math.max(...probe.life)).toBeCloseTo(1.38);
+    for (let i = 2; i < count; i++) {
+      const radius = Math.hypot(probe.pos[i * 3] - MOB * 3, probe.pos[i * 3 + 2] + 7);
+      expect(radius).toBeCloseTo(0.56 + 0.14 * ((i - 2) % 4));
+      expect(probe.pos[i * 3 + 1]).toBeGreaterThan(3);
+      expect(probe.pos[i * 3 + 1]).toBeLessThan(3.5);
+      expect(probe.vel[i * 3 + 1]).toBeGreaterThan(1);
+    }
+  });
+
+  it('keeps the ground clear for cold pools, muted Echo and ordinary healing', () => {
+    const { vfx, probe } = cloud();
+    const floor = graceFloor();
+    const gate = { ready: vi.fn(() => false) };
+    vfx.spellHealGlow(PLAYER, 'voidsong_echo', floor, gate);
+    expect(probe.activeCount).toBe(16);
+    gate.ready.mockReturnValue(true);
+    vfx.spellHealGlow(PLAYER, 'flash_heal', floor, gate);
+    expect(probe.activeCount).toBe(38);
+    setSpellEffectsEnabled(false);
+    vfx.spellHealGlow(PLAYER, 'voidsong_echo', floor, gate);
+    expect(gate.ready).toHaveBeenCalledTimes(1);
+    expect(floor.ringAt).not.toHaveBeenCalled();
+    expect(floor.decalXZ).not.toHaveBeenCalled();
+    expect(probe.activeCount).toBe(38);
+  });
 
   /** Every spell emitter, called with `id` in the caster's slot. The five
    *  paladin arms that delegate to the paladin controller are observed there. */
@@ -576,6 +640,7 @@ describe('the pooled particle cloud (Vfx)', () => {
     ['paladinDawnfall', (v, id) => v.paladinDawnfall(id, 6), 'dawnfall'],
     ['paladinDawnfallImpact', (v, id) => v.paladinDawnfallImpact(id), 'dawnfallTarget'],
     ['spellNova', (v, id) => v.spellNova(id, 'fire')],
+    ['Echo of Grace', (v, id) => v.spellHealGlow(id, 'voidsong_echo', graceFloor())],
     ['spellHealGlow', (v, id) => v.spellHealGlow(id)],
     ['spellBuffSwirl', (v, id) => v.spellBuffSwirl(id)],
     ['spellCastSparkle', (v, id) => v.spellCastSparkle(id, 'arcane', 1)],

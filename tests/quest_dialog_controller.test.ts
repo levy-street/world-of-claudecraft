@@ -484,12 +484,16 @@ describe('QuestDialogController', () => {
     expect(banker.interact).toHaveBeenCalledTimes(1);
     expect(banker.element.style.display).not.toBe('block');
 
-    // The Riftwright (riftForge flag) takes the same short-circuit: the sim's
-    // interact emits the window-opening event, identical on every host.
+    // The Riftwright now offers quests alongside the authoritative Forge route.
     const forgeId = Object.values(NPCS).find((definition) => definition.riftForge)?.id;
     if (!forgeId) throw new Error('rift forge fixture not found');
-    const forge = harness(npc(22, forgeId));
+    const maelis = npc(22, forgeId);
+    maelis.questIds = ['q_band_fracture'];
+    const forge = harness(maelis);
     forge.controller.open(22);
+    expect(forge.element.querySelector('[data-quest="q_band_fracture"]')).not.toBeNull();
+    expect(forge.interact).not.toHaveBeenCalled();
+    forge.element.querySelector<HTMLButtonElement>('[data-rift-forge]')?.click();
     expect(forge.targetEntity).toHaveBeenCalledWith(22);
     expect(forge.interact).toHaveBeenCalledTimes(1);
     expect(forge.element.style.display).not.toBe('block');

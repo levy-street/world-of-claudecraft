@@ -14,7 +14,8 @@
 // Math.random/Date.now, host-agnostic so it runs offline, on the server, and
 // in the headless RL env unchanged.
 
-import { bagPools, canAddItem, consumeOneScratch } from '../bags';
+import type { PoolCapacity } from '../bag_pools';
+import { bagPools, canAddItem, consumeOneScratch, fitsAll } from '../bags';
 import { ENCHANT_FAMILY_CAST_DURATION_SEC } from '../content/professions';
 import { RIFT_ESSENCE_ITEM_ID } from '../content/rift/items';
 import { ITEMS } from '../data';
@@ -25,11 +26,13 @@ import { recordTrackedChange } from '../item_tracking';
 import { removePreferFungible } from '../items';
 import { forceDismount } from '../mounts';
 import { riftSalvageYield } from '../rift/progression';
+import { returnRiftforgedBandGems, riftforgedGemReturnStacks } from '../rift/riftforged_disposal';
 import type { Rng } from '../rng';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import {
   type Entity,
+  type InvSlot,
   type ItemDef,
   type ItemInstancePayload,
   isConsuming,
@@ -159,7 +162,7 @@ export function resolveSalvage(
     if (isItemLocked(victim)) return { ok: false, itemId, reason: 'locked' };
     const fitItemId = victim?.rift ? RIFT_ESSENCE_ITEM_ID : materialItemId;
     const fitCount = victim?.rift ? riftSalvageYield(victim) : maxSalvageYield(def);
-    if (!canAddItem(scratch, bagPools(meta.bags), fitItemId, fitCount)) {
+    if (!salvagePayoutFits(scratch, bagPools(meta.bags), itemId, victim, fitItemId, fitCount)) {
       return { ok: false, itemId, reason: 'no_bag_space' };
     }
   }
@@ -217,6 +220,10 @@ export function resolveSalvage(
   // materialItemId/count, so the hub's "You receive:" line would repeat what
   // that line already says (#2430).
   ctx.addItem(materialItemId, count, pid, { silent: true, callerLogs: true });
+  // A Riftforged Band salvages like ordinary epic armor (nothing extra) and
+  // returns every socketed gem; the capacity gate above pre-fit them. Draws
+  // nothing, after the single salvageYield draw.
+  if (meta) returnRiftforgedBandGems(ctx, meta, itemId, [consumedInstance]);
   if (meta) {
     // The lifetime salvage counter (soc_first_salvage /
     // soc_salvage_50). Bumped strictly AFTER the single salvageYield rng
@@ -224,6 +231,25 @@ export function resolveSalvage(
     ctx.bumpDeedStat(meta, 'salvagesPerformed', 1);
   }
   return { ok: true, itemId, materialItemId, count };
+}
+
+/** The capacity model both salvage gates share: the payout must fit after the
+ *  victim leaves. A Riftforged Band victim also pre-fits its returned gems
+ *  (riftforged_disposal.ts), so they land in the bags; every other victim
+ *  keeps the single-item check unchanged. Each gate passes its own two-pool
+ *  split in (bagPools at the call site), so the wiring stays visible at both
+ *  grant boundaries (tests/pool_wiring_pins.test.ts). */
+function salvagePayoutFits(
+  scratch: InvSlot[],
+  pools: PoolCapacity,
+  itemId: string,
+  victim: ItemInstancePayload | undefined,
+  fitItemId: string,
+  fitCount: number,
+): boolean {
+  const gems = riftforgedGemReturnStacks(itemId, [victim]);
+  if (gems.length === 0) return canAddItem(scratch, pools, fitItemId, fitCount);
+  return fitsAll(scratch, pools, [{ itemId: fitItemId, count: fitCount }, ...gems]);
 }
 
 /** Pre-consume admission for a salvage cast start. No side effects, no rng. */
@@ -250,7 +276,7 @@ export function evaluateSalvageAdmission(
   if (isItemLocked(victim)) return { ok: false, itemId, reason: 'locked' };
   const fitItemId = victim?.rift ? RIFT_ESSENCE_ITEM_ID : materialItemId;
   const fitCount = victim?.rift ? riftSalvageYield(victim) : maxSalvageYield(def);
-  if (!canAddItem(scratch, bagPools(meta.bags), fitItemId, fitCount)) {
+  if (!salvagePayoutFits(scratch, bagPools(meta.bags), itemId, victim, fitItemId, fitCount)) {
     return { ok: false, itemId, reason: 'no_bag_space' };
   }
   return null;

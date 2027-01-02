@@ -110,12 +110,6 @@ export const RELIQUARY_STORE_SOURCE_ID = 'woc_store' as const;
  *   and grants the HARVEST_COMPONENT_SPECIMENS items on a signed jackpot roll.
  * - masterwork_craft: src/sim/professions/crafting.ts writes masterwork:first on
  *   the first lifetime masterwork proc, from ANY of the gear crafts.
- * - rift_first_clear: src/sim/rift/progression.ts addRiftProgressionLoot mints
- *   one class-matched Riftbound band per participant for the party that wins a
- *   ranked rift's first-clear race (src/sim/rift/runs.ts completeRiftClear
- *   gates the call on claim.won AND claim.event, so a dev portal never mints).
- *   The hint is rank-agnostic on purpose: every ranked tier, C included, mints
- *   the rings on its event's first clear.
  * - buried_hoard: src/sim/treasure_vault.ts payOne rolls one piece off the fallen
  *   keeper's table (content/hoard_loot.ts rollHoardBossDrop) when an entrant
  *   opens the hoard's reward chest. The piece is never on the keeper's own mob
@@ -130,7 +124,6 @@ export const RELIQUARY_STORE_SOURCE_ID = 'woc_store' as const;
 export const RELIQUARY_ACTIVITY_SOURCE_IDS = [
   'corpse_harvest',
   'masterwork_craft',
-  'rift_first_clear',
   'buried_hoard',
   // src/sim/referral_rewards.ts grants the completed-card and inviter reins.
   'referral_cards',
@@ -173,12 +166,12 @@ export interface ReliquaryPageDef {
   secondaryClearSource?: { kind: 'deed_stat'; stat: string };
   /** Outside-completion flag, rule 7 (docs/design/reliquary.md), carrying its
    *  REASON so the chrome can name it:
-   *  - 'retired': the retired shelf (Vault of Ages). The content stays a
-   *    VISIBLE, labeled page rather than a silent delete, but its slots can no
-   *    longer be won.
-   *  - 'personal': per-character class-personal grants no one can complete.
-   *    The Riftbound bands are minted one per character, bound and personal, so
-   *    a single character can never hold more than one of the three.
+   *  - 'retired': the retired shelf (Vault of Ages, Riftbound). The content
+   *    stays a VISIBLE, labeled page rather than a silent delete, but its
+   *    slots can no longer be won.
+   *  - 'personal': per-character class-personal grants no one can complete
+   *    (the Forgebreaker quest craft, the class-locked Vanguard Gallery), so
+   *    a single character can never fill the whole page.
    *  Either way completion math must not count the page: both sides of every
    *  completion pair skip it together (owned AND total, the account-skin
    *  precedent: weapon skins already sit outside the character pair the same
@@ -549,6 +542,13 @@ export const RELIQUARY_HORIZON_TITLES = [
   'feat_pumpkin_hunter',
   // Gourdlight Eve's whole-event meta (round 12): the Gourdsworn, same locked rule.
   'feat_gourdlight_eve_complete',
+  // The locked-out helper title chain (loot/locked_helper_loot.ts), same locked rule.
+  'dgn_helper_helper',
+  'dgn_helper_assistant',
+  'dgn_helper_oathkeeper',
+  'dgn_helper_lightbearer',
+  'dgn_helper_selfless',
+  'dgn_master_of_the_rift',
 ] as const;
 
 // Profession lifetime mark ids (Phase 7). Prefer existing visited namespaces
@@ -1874,12 +1874,11 @@ export const RELIQUARY_PAGES: readonly ReliquaryPageDef[] = freezePageTable([
     // pays from that pool), and the two S-only legendary rolls
     // (addRiftClearGearLoot rolls each independently on an S clear alone).
     //
-    // The three first-clear Riftbound bands are deliberately NOT here: they
-    // live on horizons_riftbound instead. shellForClass maps each class to
-    // exactly ONE band, the mint stamps boundTo + personalFor, and trade, mail,
-    // and market all refuse bound instances, so no character can ever hold more
-    // than one of the three. Three slots on this page would make its completion
-    // unreachable and dead-end the Conquerors shelf deed behind it.
+    // The three legacy Riftbound bands are deliberately NOT here: they live on
+    // the retired horizons_riftbound page instead. The first-clear race no
+    // longer mints them (docs/design/riftforged-band.md), so three slots on
+    // this page would make its completion unreachable and dead-end the
+    // Conquerors shelf deed behind it.
     relics: items(
       ...RIFT_RARE_ITEM_IDS.map((id) => [id, RIFT_RARE_SOURCES[id]] as const),
       ...RIFT_EPIC_ITEM_IDS.map((id) => [id, fromRift('B')] as const),
@@ -2068,24 +2067,25 @@ export const RELIQUARY_PAGES: readonly ReliquaryPageDef[] = freezePageTable([
     ),
   },
 
-  // ---- Riftbound (Phase 21): the class-personal bands, outside completion ----
-  // The showcase page for the three first-clear bands. A character is minted
-  // exactly ONE of them (shellForClass in src/sim/rift/progression.ts picks by
-  // class) and the instance is bound and personal, so no one can ever fill all
-  // three slots: the page is excludeFromCompletion 'personal' and its slots
-  // sit outside both completion pairs while the page still shows a player the
-  // whole family and their own band inside it. Spread from the live array in
-  // array order, exactly as the Rift page carried them.
+  // ---- Riftbound (Phase 21): the retired first-clear bands, outside completion ----
+  // The three class-matched bands the first Rift races minted, one per winning
+  // champion. The Riftforged Band rework (docs/design/riftforged-band.md)
+  // retired that drop: nothing mints a Riftbound band any more (the crafted
+  // Riftforged Band replaces it), while the legacy shells keep loading and
+  // working for the characters who hold one. Rule 7 (docs/design/reliquary.md)
+  // keeps the page as a visible, labeled retired page in the Vault of Ages
+  // shape: excludeFromCompletion 'retired' and deliberately SOURCELESS, because
+  // a hint would name a door that no longer exists (tests/reliquary_content.test.ts
+  // holds every retired page to zero hints). Spread from the live array in
+  // array order, exactly as the Rift page once carried them.
   {
     id: 'horizons_riftbound',
     shelf: 'horizons',
     name: 'Riftbound',
-    desc: "The personal Riftbound bands, minted for every champion in the party that wins a ranked Rift's first clear. A character can only ever hold their own.",
+    desc: 'The Riftbound bands of the first Rift races. These bands are no longer minted; the page honors the champions who keep them.',
     clearSource: { kind: 'none' },
-    excludeFromCompletion: 'personal',
-    relics: items(
-      ...RIFT_GEAR_ITEM_IDS.map((id) => [id, fromActivity('rift_first_clear')] as const),
-    ),
+    excludeFromCompletion: 'retired',
+    relics: items(...RIFT_GEAR_ITEM_IDS),
   },
 
   // ---- Crucible of the Last Spring (the Ignivar raid, per boss room) ----

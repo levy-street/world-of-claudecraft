@@ -1408,4 +1408,50 @@ export const table: DeedLocaleTable = {
     desc: "Kabak Işığı Gecesi'nin tamamını yap: Yaşlı Sırıtan Saman'ı devir, tüm Perili Kabakları bul, Hester'ın tüm işlerini bitir, her kapıyı çal ve üç kasabanın her birinde bir kasabalıyı korkut.",
     title: 'Kabağa Yeminli',
   },
+  dgn_helper_helper: {
+    name: 'Yardımcı',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 10 kez yardım et.',
+    title: 'Yardımsever',
+  },
+  dgn_helper_assistant: {
+    name: 'Yardımcı Eller',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 25 kez yardım et.',
+    title: 'Yardımcı',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Yeminli',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 50 kez yardım et.',
+    title: 'Yemin Bekçisi',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Işıktaşıyan',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 100 kez yardım et.',
+    title: 'Işıktaşıyan',
+  },
+  dgn_helper_selfless: {
+    name: 'Özverili',
+    desc: 'O koşunun ganimet kilidine zaten sahipken bir grubun bir zindan ya da akının son patronunu yenmesine 250 kez yardım et.',
+    title: 'Özverili',
+  },
+  dgn_riftforged: {
+    name: 'Yarıkta Dövülmüş',
+    desc: 'İlk Yarıkta Dövülmüş Halkanı döv.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Ötesine Bağlı',
+    desc: "Yarıkta Dövülmüş Halkanı efsanevi Aşkınlık Yüzüğü'ne yükselt.",
+  },
+  dgn_flawless_resonance: {
+    name: 'Kusursuz Rezonans',
+    desc: "Aşkınlık Yüzüğü'nün dört yuvasının hepsini SS ya da daha yüksek dereceli mücevherlerle doldur.",
+  },
+  dgn_transcendence: {
+    name: 'Aşkınlık',
+    desc: "Aşkınlık Yüzüğü'nün dört yuvasının hepsini SSS dereceli mücevherlerle doldur.",
+  },
+  dgn_master_of_the_rift: {
+    name: 'Yarığın Efendisi',
+    desc: 'Yarıkta Dövülmüş, Ötesine Bağlı, Kusursuz Rezonans ve Aşkınlık yiğitliklerini kazan.',
+    title: 'Yarığın Efendisi',
+  },
 };

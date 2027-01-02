@@ -1,3 +1,4 @@
+import { extraActionLocksSpellbook } from '../sim/extra_action';
 import type { IWorld } from '../world_api';
 import { shadowControlsActive } from './shadow_controls';
 // Composition glue between the pad placement mode, the Hud's ground-aim
@@ -58,6 +59,10 @@ export function padGroundAimCallbacks(deps: PadGroundAimWiringDeps): {
   return {
     isTemporaryBarActive: () => {
       const world = deps.world();
+      // Ossenth's skeleton form swaps the bar for its own three buttons.
+      if (world.player && !world.player.dead && extraActionLocksSpellbook(world.player)) {
+        return true;
+      }
       return !!world.worldQuestLog && shadowControlsActive(world as Pick<IWorld, 'worldQuestLog'>);
     },
     onTemporaryBarSlot: (slot) => deps.hud.pressSlot?.(slot),

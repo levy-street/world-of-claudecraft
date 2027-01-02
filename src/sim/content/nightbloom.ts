@@ -30,7 +30,7 @@ export const NIGHTBLOOM_ZONE: ZoneDef = {
   id: 'nightbloom',
   name: 'The Nightbloom',
   riftPortalEligible: true,
-  riftTierWeights: { A: 0.4, S: 0.6 },
+  riftTierWeights: { B: 0.1, A: 0.55, S: 0.35 },
   zMin: 1260,
   zMax: 1820,
   xMin: -540,

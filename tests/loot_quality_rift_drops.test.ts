@@ -1,11 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BUILTIN_WORLD, ITEMS, MOBS } from '../src/sim/data';
 import { createMob } from '../src/sim/entity';
-import {
-  addRiftClearGearLoot,
-  addRiftProgressionLoot,
-  createRiftGearInstance,
-} from '../src/sim/rift/progression';
+import { addRiftClearGearLoot, createRiftGearInstance } from '../src/sim/rift/progression';
+import { awardRiftFirstClearRewards } from '../src/sim/rift/riftforged_rewards';
 import { Sim } from '../src/sim/sim';
 import type { ItemInstancePayload, LootSlot } from '../src/sim/types';
 import { expectDefined } from './helpers/defined';
@@ -76,49 +73,36 @@ describe('Rift reward source quality', () => {
     },
   );
 
-  it('rolls personal class rings independently, excludes essence and gems, and preserves the minted copy on pickup', () => {
+  it('rolls the first-clear vault gear once after its selection, never the pattern, and keeps winner spoils out of the corpse', () => {
     const { sim, owner, mage, rogue, boss, existing } = setup();
-    let tierDraws = 0;
-    const int = vi
-      .spyOn(sim.ctx.rng, 'int')
-      .mockImplementation((min, max) => (max === 9999 ? [0, 9000, 9999][tierDraws++] : min));
-    addRiftProgressionLoot(sim.ctx, boss, 'natural-rift-test', 'S', [owner, mage, rogue]);
+    const calls: string[] = [];
+    vi.spyOn(sim.ctx.rng, 'next').mockImplementation(() => {
+      calls.push('selection');
+      return 0; // the pattern group's first pattern
+    });
+    vi.spyOn(sim.ctx.rng, 'chance').mockImplementation(() => {
+      calls.push('selection');
+      return true;
+    });
+    vi.spyOn(sim.ctx.rng, 'int').mockImplementation((min, max) => {
+      calls.push(max === 9999 ? 'tier' : max === 1000 ? 'allocation' : 'selection');
+      return max === 9999 ? 9999 : min;
+    });
+    awardRiftFirstClearRewards(sim.ctx, boss, 'S', [owner, mage, rogue]);
     const slots = expectDefined(boss.loot).items;
     expect(slots.slice(0, 2)).toEqual(existing);
-    const rings = slots.slice(2).filter((s) => s.instance?.rift);
-    expect(rings.map((s) => s.itemId)).toEqual([
-      'riftbound_band_of_might',
-      'riftbound_band_of_insight',
-      'riftbound_band_of_guile',
+    const added = slots.slice(2);
+    // One pattern and one Sovereign hoard piece; essence, gems and the Core
+    // went to the winners' bags, never the corpse.
+    expect(added.map((s) => s.itemId)).toEqual([
+      'pattern_rift_transmute_amber',
+      expect.stringMatching(/^legendary_/),
     ]);
-    expect(rings.map((s) => s.instance?.lootQuality?.tier)).toEqual([undefined, 1, 4]);
-    expect(tierDraws).toBe(3);
-    expect(
-      slots
-        .slice(2)
-        .filter((s) => !s.instance?.rift)
-        .every((s) => !s.instance),
-    ).toBe(true);
-    const generated = structuredClone(rings);
-    int.mockClear();
-    for (const pid of [owner, mage, rogue]) sim.lootCorpse(boss.id, pid);
-    const guids: unknown[] = [];
-    for (const ring of generated) {
-      const recipient = expectDefined(ring.personalFor)[0];
-      const meta = expectDefined(sim.players.get(recipient));
-      const received = meta.inventory.find((s) => s.itemId === ring.itemId);
-      // Every Rift band is an epic one-per-slot copy, so pickup adds the
-      // tracked identity on top; the rest of the minted band (rift block,
-      // quality, binding) must arrive exactly as generated.
-      const { guid, provenance, ...rest } = expectDefined(received?.instance);
-      expect(ring.instance?.guid).toBeUndefined();
-      expect(rest).toEqual(ring.instance);
-      expect(guid).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
-      expect(provenance).toMatchObject({ by: meta.name, source: `mob:${boss.templateId}` });
-      guids.push(guid);
-    }
-    expect(new Set(guids).size).toBe(generated.length);
-    expect(int).not.toHaveBeenCalled();
+    expect(added.every((s) => !s.personalFor)).toBe(true);
+    expect(added[0].instance?.lootQuality).toBeUndefined();
+    expect(added[1].instance?.lootQuality?.tier).toBe(4);
+    expect(calls.filter((c) => c === 'tier')).toHaveLength(1);
+    expect(calls.indexOf('tier')).toBeGreaterThan(calls.lastIndexOf('selection'));
   });
 
   it.each(['dev', 'affix', 'owned', 'dummy'] as const)(
@@ -130,10 +114,10 @@ describe('Rift reward source quality', () => {
       if (source === 'owned') boss.ownerId = owner;
       if (source === 'dummy')
         boss.templateId = expectDefined(Object.values(MOBS).find((m) => m.dummy)).id;
-      vi.spyOn(sim.ctx.rng, 'chance').mockReturnValue(false);
+      vi.spyOn(sim.ctx.rng, 'chance').mockReturnValue(true);
       const int = vi.spyOn(sim.ctx.rng, 'int').mockImplementation((min) => min);
       addRiftClearGearLoot(sim.ctx, boss, 20);
-      addRiftProgressionLoot(sim.ctx, boss, 'excluded-rift-test', 'S', [owner]);
+      awardRiftFirstClearRewards(sim.ctx, boss, 'S', [owner]);
       expect(int.mock.calls.some(([min, max]) => min === 0 && max === 9999)).toBe(false);
       expect(
         expectDefined(boss.loot)

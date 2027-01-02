@@ -50,12 +50,17 @@ import {
   VARKHUL_BOSS_ID,
 } from '../ignivar_raid_ids';
 import { updateIgnivarRaidProgression } from '../ignivar_raid_progression';
+import { claimLockoutId, HELPER_ENTRY_TEXT } from '../loot/locked_helper_loot';
 import { placeOnPatrolPoint, stampDungeonPatrol } from '../mob/patrol';
 import { tickTrashKits } from '../mob/trash_kit';
 import { dungeonDoorPos } from '../moved_objects';
 import { PLAYER_BODY_RADIUS } from '../pathfind';
 import { cancelProfessionSessionOnDisplacement } from '../professions/session_teardown';
-import { DAILY_LOCKOUT_RAID_ROOMS, isRaidRoom, WEEKLY_LOCKOUT_RAID_ROOMS } from '../raid_rooms';
+import {
+  DAILY_LOCKOUT_RAID_ROOMS,
+  heroicLockoutId,
+  WEEKLY_LOCKOUT_RAID_ROOMS,
+} from '../raid_rooms';
 import type { InstanceSlot, Party, PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
 import { arenaQueueLeave } from '../social/arena';
@@ -94,7 +99,7 @@ import { tickIgnivarLavaHazard } from './ignivar_lava_hazard';
 import { emitFirstRaidBossRoomWelcome } from './raid_boss_room_welcome';
 import {
   durableMemberKey,
-  finalBossAlive,
+  earnedClaimLockout,
   isClearedReturnRoom,
   raidReturnRoute,
 } from './raid_return';
@@ -319,17 +324,12 @@ function ignivarGateOpenTo(ctx: SimContext, source: InstanceSlot, destinationId:
 export const DEFAULT_RAID_LOCKOUT_MS = 24 * 60 * 60 * 1000;
 export const DEFAULT_WEEKLY_RAID_LOCKOUT_MS = 7 * 24 * 60 * 60 * 1000;
 
-// Difficulty-scoped lockout key: heroic clears lock beside the normal key, so
-// the two difficulties never consume each other's daily lockout.
-export function heroicLockoutId(dungeonId: string): string {
-  return `${dungeonId}:heroic`;
-}
-
-// The raid boss rooms and their reset boundaries live in the dependency-free
-// leaf src/sim/raid_rooms.ts (character select classifies lockout ids through
-// it without this module's instance machinery); re-exported here so every
-// existing consumer and test keeps its import.
-export { DAILY_LOCKOUT_RAID_ROOMS, WEEKLY_LOCKOUT_RAID_ROOMS };
+// The raid boss rooms, their reset boundaries, and the difficulty-scoped heroic
+// lockout key live in the dependency-free leaf src/sim/raid_rooms.ts (character
+// select classifies lockout ids through it without this module's instance
+// machinery); re-exported here so every existing consumer and test keeps its
+// import.
+export { DAILY_LOCKOUT_RAID_ROOMS, heroicLockoutId, WEEKLY_LOCKOUT_RAID_ROOMS };
 
 // The reset boundary a final-boss kill in this dungeon locks until: the weekly
 // boundary for the raid rooms above, the realm-daily boundary everywhere else.
@@ -594,13 +594,8 @@ export function enterDungeon(
       deny(r.meta.entityId, 'This live raid claim cannot be replaced safely.');
       return false;
     }
-    if (
-      difficulty === 'heroic' &&
-      isRaidLocked(ctx, r.meta, heroicLockoutId(dungeonId), !options.preflightOnly)
-    ) {
-      deny(r.meta.entityId, `You are locked to Heroic ${dungeon.name}.`);
-      return false;
-    }
+    // No lockout refuses this arm either: a locked dev tester walks into the
+    // replacement claim as a helper, like any other door (locked_helper_loot.ts).
     devReplacementSlot = inst;
     devReplacementEnteredBy = [
       ...new Set(familyClaims.flatMap((claim) => [...claim.enteredBy])),
@@ -626,63 +621,13 @@ export function enterDungeon(
     for (const claim of familyClaims) freeInstance(ctx, claim);
     inst = undefined;
   }
-  const corpseRunClaim = defeatedNythraxisCorpseRunClaim(ctx, key, r.e);
-  const returningForLoot = inst !== undefined && corpseRunClaim === inst;
-  // The cleared-run door exception, the heroic idiom extended to every raid
-  // boss room (weekly and daily): the live claim this kill's own lock came
-  // from stays re-enterable for loot and corpse runs once its final boss is
-  // down. raidReturnKeys holds exactly that kill's participants who actually
-  // entered, on the DURABLE key, so a relog after a wipe cannot strand a
-  // raider outside their own cleared claim; a player locked by an EARLIER run
-  // still cannot walk into someone else's cleared claim, and a claim whose
-  // boss is up is a fresh farm no locked player may join.
-  const returningToClearedClaim =
-    isRaidRoom(dungeonId) &&
-    inst !== undefined &&
-    !finalBossAlive(ctx, inst) &&
-    inst.raidReturnKeys.has(durableMemberKey(ctx, r.meta.entityId));
-  // The raid rooms keep their at-the-door lockout, scoped to the difficulty
-  // actually being entered: the live claim's when one exists, else the current
-  // selection. A loot-eligible ghost may return to its party's defeated live
-  // claim for the normal corpse-run resurrection, but the lockout still bars
-  // every fresh claim.
-  if (DAILY_LOCKOUT_RAID_ROOMS.has(dungeonId) || WEEKLY_LOCKOUT_RAID_ROOMS.has(dungeonId)) {
-    const doorDifficulty = inst?.difficulty ?? difficulty;
-    const lockId = doorDifficulty === 'heroic' ? heroicLockoutId(dungeonId) : dungeonId;
-    if (
-      isRaidLocked(ctx, r.meta, lockId, !options.preflightOnly) &&
-      !returningForLoot &&
-      !returningToClearedClaim
-    ) {
-      deny(
-        r.meta.entityId,
-        doorDifficulty === 'heroic'
-          ? `You are locked to Heroic ${dungeon.name}.`
-          : `You are locked to ${dungeon.name}.`,
-      );
-      return false;
-    }
-  }
-  // A locked player may walk back into a LIVE heroic claim only when its final
-  // boss is already down AND that kill is the one their lock came from (the
-  // claim's clearedBy set), or when the stricter Nythraxis corpse-run proof above
-  // binds them to that exact defeated claim. Anything else bars the door. Without the
-  // boss-alive arm, one unlocked member (a fresh recruit, or a camper the kill
-  // never locked) could claim a fresh heroic instance and ferry the whole
-  // locked party into another full run; without the clearedBy arm, a player
-  // locked by an EARLIER run could walk into someone else's cleared claim and
-  // loot its epics through the tapper's-party corpse rights.
-  if (
-    inst &&
-    inst.difficulty === 'heroic' &&
-    !returningForLoot &&
-    !returningToClearedClaim &&
-    isRaidLocked(ctx, r.meta, heroicLockoutId(dungeonId), !options.preflightOnly) &&
-    (finalBossAlive(ctx, inst) || !inst.clearedBy.has(r.meta.entityId))
-  ) {
-    deny(r.meta.entityId, `You are locked to Heroic ${dungeon.name}.`);
-    return false;
-  }
+  // No lockout bars the door any more (loot/locked_helper_loot.ts): a player
+  // already holding this run's heroic, Nythraxis or Crucible lockout walks in
+  // as a HELPER, fights, earns kill credit (and, on the final boss beside a
+  // player who can still loot, a share of its gold), and rolls on no item. The corpse gate (isCorpseLootBarred) is what keeps a locked player
+  // off the items, including
+  // the leftovers of a cleared claim they never helped clear, so the old
+  // cleared-run and corpse-run door exceptions have nothing left to except.
   // Party ids are intentionally ephemeral. During a reset cooldown, every durable
   // owner may re-enter only the exact replacement claim created by that reset.
   // Reforming the group or joining a friend's pre-created claim cannot rotate the
@@ -717,17 +662,6 @@ export function enterDungeon(
       : null;
   if (options.preflightOnly && !inst) return false;
   if (!inst) {
-    // Heroic five-mans lock on the KILL: a locked player can still corpse-run
-    // back into a cleared live claim (gated on the boss being down, above), but
-    // cannot claim a fresh heroic run until the daily reset. Normal claims are
-    // never gated.
-    if (
-      difficulty === 'heroic' &&
-      isRaidLocked(ctx, r.meta, heroicLockoutId(dungeonId), !options.preflightOnly)
-    ) {
-      deny(r.meta.entityId, `You are locked to Heroic ${dungeon.name}.`);
-      return false;
-    }
     inst =
       devReplacementSlot ??
       (ignivarSourceClaim
@@ -798,9 +732,22 @@ export function enterDungeon(
   // before reaching the royal door. Keep that spirit released through the outer
   // transition and resurrect only after it reaches its defeated arena claim.
   const passingThroughNythraxisCrypt =
-    dungeonId === 'nythraxis_crypt' && corpseRunClaim !== undefined;
+    dungeonId === 'nythraxis_crypt' && defeatedNythraxisCorpseRunClaim(ctx, key, r.e) !== undefined;
   if (p.ghost && !passingThroughNythraxisCrypt) resurrectOnInstanceReentry(ctx, r.meta, p, p.pos);
   ctx.emit({ type: 'log', text: dungeon.enterText, color: '#b9f', pid: r.meta.entityId });
+  // A locked player is in as a helper (loot/locked_helper_loot.ts): say so at the
+  // door, so the missing need/greed window later is never a surprise. A player
+  // this claim's own final-boss kill locked is no helper in it (coming back for
+  // loot or a corpse run), and an expired entry is pruned here, as the old door
+  // gate did (isRaidLocked), so the saved map does not keep dead entries.
+  const claimLockId = claimLockoutId(inst);
+  if (
+    claimLockId !== null &&
+    isRaidLocked(ctx, r.meta, claimLockId) &&
+    !earnedClaimLockout(ctx, inst, r.meta.entityId)
+  ) {
+    ctx.emit({ type: 'log', text: HELPER_ENTRY_TEXT, color: '#b9f', pid: r.meta.entityId });
+  }
   // Stepping through the moongate is a Chronicle task.
   if (dungeonId === 'drowned_temple') ctx.markVisited(r.meta, 'dungeon:drowned_temple');
   // The walk-in castles record their visit deeds on entry (markVisited draws
@@ -844,7 +791,13 @@ export function nythraxisInstanceSealed(ctx: SimContext, inst: InstanceSlot): bo
 function isDefeatedNythraxisParticipant(ctx: SimContext, inst: InstanceSlot, pid: number): boolean {
   for (const id of inst.mobIds) {
     const boss = ctx.entities.get(id);
-    if (boss?.templateId === NYTHRAXIS_BOSS_ID && boss.dead && boss.lootRecipientIds?.includes(pid))
+    // Helpers fought the kill too (loot/locked_helper_loot.ts): their ghost
+    // passes through the crypt to the arena like any participant's.
+    if (
+      boss?.templateId === NYTHRAXIS_BOSS_ID &&
+      boss.dead &&
+      (boss.lootRecipientIds?.includes(pid) || boss.lootHelperIds?.includes(pid))
+    )
       return true;
   }
   return false;
@@ -1258,9 +1211,9 @@ export function resetDungeonInstances(
   // can run a cleared dungeon again without touching the difficulty toggle. It is
   // rate-limited, not free: the rebuild stamps the five-minute cooldown below (raid
   // rooms included, see reset_cooldown_policy.ts), so the NEXT reset waits, and
-  // heroic and raid lockouts are read, never moved, so a locked tier still refuses
-  // it. A claim nobody has entered since it was made is already fresh; rebuilding it
-  // again would only charge the cooldown (the "change difficulty, then Reset" flow
+  // heroic and raid lockouts are never moved by it (a locked player reruns the
+  // rebuilt claim as an item-less helper). A claim nobody has entered since it
+  // was made is already fresh; rebuilding it again would only charge the cooldown (the "change difficulty, then Reset" flow
   // the door and chat prompts describe), so the explicit reset leaves it alone. A
   // difficulty selection (`transitionOnly`) resets only the claims whose difficulty
   // differs from the new selection, never a matching one.
@@ -1338,29 +1291,9 @@ export function resetDungeonInstances(
   ) {
     return blocked('cooldown', 'Instances can only be reset once every 5 minutes.');
   }
-  if (selected === 'heroic') {
-    const locked = resettable.find((inst) =>
-      isRaidLocked(ctx, r.meta, heroicLockoutId(inst.dungeonId)),
-    );
-    if (locked) {
-      return blocked('lockout', `You are locked to Heroic ${DUNGEONS[locked.dungeonId].name}.`);
-    }
-  } else {
-    // The raid rooms ALSO gate a fresh NORMAL claim on their own weekly/daily
-    // lockout (a normal kill there pays Heroic-Mark-style rewards, unlike an
-    // ordinary five-man); no other dungeon carries one, so this is a no-op
-    // for every claim outside DAILY_LOCKOUT_RAID_ROOMS/WEEKLY_LOCKOUT_RAID_ROOMS,
-    // mirroring the at-the-door check in enterDungeon above.
-    const locked = resettable.find(
-      (inst) =>
-        (DAILY_LOCKOUT_RAID_ROOMS.has(inst.dungeonId) ||
-          WEEKLY_LOCKOUT_RAID_ROOMS.has(inst.dungeonId)) &&
-        isRaidLocked(ctx, r.meta, inst.dungeonId),
-    );
-    if (locked) {
-      return blocked('lockout', `You are locked to ${DUNGEONS[locked.dungeonId].name}.`);
-    }
-  }
+  // No lockout refuses the rebuild: a locked player runs the fresh claim as a
+  // loot-less helper (loot/locked_helper_loot.ts), exactly as at the door, so
+  // the five-minute cooldown above is the only rate limit a reset needs.
 
   for (const inst of resettable) {
     if (inst.mobIds.some((id) => ctx.entities.get(id)?.lootable)) {
@@ -1392,8 +1325,8 @@ export function resetDungeonInstances(
     claimInstance(ctx, inst, key, difficulty);
     if (inst.exitId === null) throw new Error('Dungeon reset replacement claim has no identity.');
     // A raid room switching tier skips the five-minute cooldown and its
-    // per-member locks: its own daily/weekly lockout (checked above) is the
-    // rate limit, and the cooldown only ever stranded a raid that wanted to
+    // per-member locks: its own daily/weekly lockout makes a rerun an
+    // item-less helper run, and the cooldown only ever stranded a raid that wanted to
     // switch tier again. A same-difficulty rebuild always pays it (see
     // reset_cooldown_policy.ts).
     if (!resetCooldownApplies(inst.dungeonId, difficulty === previousDifficulty)) continue;

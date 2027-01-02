@@ -4,8 +4,13 @@ import type { SimContext } from '../src/sim/sim_context';
 import type { Entity } from '../src/sim/types';
 
 function ctx(): SimContext {
+  // corpseInteractionAvailability also reads the locked-helper bar
+  // (loot/locked_helper_loot.ts): no player metas, no instance claims.
   return {
     partyOf: () => null,
+    players: new Map(),
+    instances: [],
+    lockoutNowMs: () => 0,
   } as unknown as SimContext;
 }
 

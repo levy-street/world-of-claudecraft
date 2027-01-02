@@ -1414,4 +1414,50 @@ export const table: DeedLocaleTable = {
     desc: 'Zvládni celý Svátek dýňových světel: poraz Starého Slamoškleba, najdi všechny strašidelné dýně, splň každou Hesteřinu pochůzku, zaklepej na všechny dveře a vystraš jednoho obyvatele v každém ze tří měst.',
     title: 'Dýním přísežný',
   },
+  dgn_helper_helper: {
+    name: 'Pomocník',
+    desc: 'Pomoz skupině 10krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    title: 'Pomocník',
+  },
+  dgn_helper_assistant: {
+    name: 'Asistent',
+    desc: 'Pomoz skupině 25krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    title: 'Asistent',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Strážce přísahy',
+    desc: 'Pomoz skupině 50krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    title: 'Strážce přísahy',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Světlonoš',
+    desc: 'Pomoz skupině 100krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    title: 'Světlonoš',
+  },
+  dgn_helper_selfless: {
+    name: 'Nezištný',
+    desc: 'Pomoz skupině 250krát porazit posledního bosse dungeonu nebo raidu, zatímco už máš na ten běh uzamčení kořisti.',
+    title: 'Nezištný',
+  },
+  dgn_riftforged: {
+    name: 'Trhlinou kovaný',
+    desc: 'Vykovej svůj první Trhlinou kovaný prsten.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Spjatý s onou stranou',
+    desc: 'Vylepši svůj Trhlinou kovaný prsten na legendární Prsten transcendence.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Bezchybná rezonance',
+    desc: 'Zaplň všechny čtyři objímky Prstenu transcendence drahokamy stupně SS nebo vyššího.',
+  },
+  dgn_transcendence: {
+    name: 'Úplná transcendence',
+    desc: 'Zaplň všechny čtyři objímky Prstenu transcendence drahokamy stupně SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Mistr trhliny',
+    desc: 'Získej skutky Trhlinou kovaný, Spjatý s onou stranou, Bezchybná rezonance a Úplná transcendence.',
+    title: 'Mistr trhliny',
+  },
 };

@@ -32,7 +32,7 @@ import {
   resetSpiritBombRaidPull,
 } from '../combat/priest/spirit_bomb_raid';
 import { resetLongCooldownsForRaidWipe } from '../combat/raid_wipe_cooldowns';
-import { resurrectionArrivalAnchor } from '../combat/resurrection_offer';
+import { resurrectionDestination } from '../combat/resurrection_offer';
 import { DUNGEONS, ITEMS, MOBS, NPCS, QUESTS } from '../data';
 import * as deedsMod from '../deeds';
 import { dungeonInstanceAt } from '../dungeon_floor';
@@ -893,13 +893,12 @@ function willBeInNythraxisRoomAfterResurrection(
   if (entity.kind !== 'player' || !entity.dead) return false;
   const offer = ctx.pendingResurrections.get(entity.id);
   if (!offer || ctx.time >= offer.expiresAt) return false;
-  // The one arrival-destination rule lives in resurrection_offer.ts: the live
-  // caster anchors only while within the offer's reach of the body, else the
-  // cast-time fallback. Deriving it here keeps this prediction in lockstep with
-  // where the accept will actually place the player.
-  const destination =
-    resurrectionArrivalAnchor(ctx, offer, entity)?.pos ?? offer.fallbackDestination;
-  return dist2d(destination, boss.spawnPos) <= NYTHRAXIS_ROOM_RADIUS;
+  // The one arrival-destination rule lives in resurrection_offer.ts (the live
+  // in-reach caster, else the cast-time fallback, else the body; null when the
+  // accept would raise nobody). Deriving it here keeps this prediction in
+  // lockstep with where the accept will actually place the player.
+  const destination = resurrectionDestination(ctx, offer, entity);
+  return destination !== null && dist2d(destination, boss.spawnPos) <= NYTHRAXIS_ROOM_RADIUS;
 }
 
 export function nythraxisRoomMetas(ctx: SimContext, boss: Entity): PlayerMeta[] {

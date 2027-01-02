@@ -331,6 +331,8 @@ describe('the tentacles in the fight', () => {
     expect(mobs).toHaveLength(1);
     expect(mobs[0].maxHp).toBe(tentacleHealth(entry.boss.maxHp, 1));
     expect(mobs[0].hp).toBe(mobs[0].maxHp);
+    // A vault keeps the template's name: the rift's "Depthmaw Tentacle" is ranked-only.
+    expect(mobs[0].name).toBe('Tentacle of the Maw');
     expect(entry.inst.mobIds).toContain(mobs[0].id);
     expect(entry.boss.summonedIds).toContain(mobs[0].id);
     expect(Math.hypot(mobs[0].pos.x - risen[0].x, mobs[0].pos.z - risen[0].z)).toBeLessThan(0.01);

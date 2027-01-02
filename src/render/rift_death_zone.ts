@@ -46,6 +46,7 @@ import { CryptFinaleFx } from './hollow_crypt/crypt_finale_fx';
 import { CryptTrashFx } from './hollow_crypt/crypt_trash_fx';
 import { MorthenFx } from './hollow_crypt/morthen_fx';
 import { MorthenRiteFx } from './hollow_crypt/morthen_rite_fx';
+import { RiftBossKitFx } from './rift_boss_kit_fx';
 import {
   deathZonePlan,
   deathZonePulseSpeed,
@@ -144,6 +145,8 @@ export class RiftDeathZoneVisuals {
   private hoardCocoon: HoardCocoonFx = NOOP_FX;
   private hoardGoblinCoins: HoardGoblinCoinsFx = NOOP_FX;
   private hoardMimicCoins: HoardMimicCoinsFx = NOOP_FX;
+  // The ranked-rift boss kits (Tholaris, Ixavor, Krellun, Durgan): rift_boss_kit_fx.ts.
+  private riftKitFx: RiftBossKitFx | null = null;
   // Dungeon trash telegraphs (the Hollow Crypt's cleaves, breaths, rings, bursts).
   private cryptTrash: CryptTrashFx = NOOP_FX;
   // The Sunken Bastion's trash and boss floor telegraphs.
@@ -219,6 +222,8 @@ export class RiftDeathZoneVisuals {
     this.sanctumFx.dispose();
     this.sanctumBosses.dispose();
     this.trashEngine.dispose();
+    this.riftKitFx?.dispose();
+    this.riftKitFx = null;
     this.hoardBossFx = NOOP_FX;
     this.hoardDressing = NOOP_FX;
     this.hoardAccents = NOOP_FX;
@@ -321,6 +326,7 @@ export class RiftDeathZoneVisuals {
         compileGate,
         reducedMotion,
       );
+      this.riftKitFx = new RiftBossKitFx(scene, groundY, world, compileGate, reducedMotion, shake);
       return;
     }
     this.deathBursts = new DeathBurstFx(scene, groundY, world, compileGate);
@@ -459,6 +465,7 @@ export class RiftDeathZoneVisuals {
     this.hoardBoulder.sync(hoardCues);
     this.hoardCocoon.sync(hoardCues);
     this.hoardMimicCoins.sync(hoardCues);
+    this.riftKitFx?.sync(this.world?.riftBossKit() ?? null);
     const seen = new Set<string>();
     for (const z of zones) {
       const key = `${z.x.toFixed(1)}:${z.z.toFixed(1)}:${z.radius.toFixed(1)}`;
@@ -500,6 +507,7 @@ export class RiftDeathZoneVisuals {
     this.hoardCocoon.update(dt);
     this.hoardGoblinCoins.update(dt);
     this.hoardMimicCoins.update(dt);
+    this.riftKitFx?.update(dt);
     this.cryptTrash.update(dt);
     this.bastionFx.update(dt);
     this.templeFx.update(dt);

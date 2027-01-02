@@ -61,7 +61,9 @@ describe('rift band tooltip: lines', () => {
   it("a gem's tooltip states the socket bonus its colour grants", () => {
     for (const gemId of RIFT_GEM_IDS) {
       const html = riftGemTooltipLines(ITEMS[gemId]);
-      expect(html).toContain(t('hudChrome.itemTooltip.riftGemSocket'));
+      // The legacy gems are the Riftforged Band's A-rank secondary gems: the
+      // Riftforged lines lead, and one extra line says a legacy band takes it.
+      expect(html).toContain(t('hudChrome.itemTooltip.riftforgedGemLegacyBand'));
       expect(html).toContain(
         t('itemUi.tooltip.stat', {
           value: String(RIFT_GEM_RATING),
@@ -71,6 +73,10 @@ describe('rift band tooltip: lines', () => {
     }
     expect(riftGemTooltipLines(ITEMS.rift_essence)).toBe('');
     expect(riftGemTooltipLines(ITEMS.seal_of_the_forgewall)).toBe('');
+    // A new (non-legacy) gem reads the Riftforged lines without the legacy line.
+    const amber = riftGemTooltipLines(ITEMS.rift_gem_amber_b);
+    expect(amber).toContain(t('hudChrome.itemTooltip.riftforgedGemRank', { rank: 'B' }));
+    expect(amber).not.toContain(t('hudChrome.itemTooltip.riftforgedGemLegacyBand'));
   });
 });
 
