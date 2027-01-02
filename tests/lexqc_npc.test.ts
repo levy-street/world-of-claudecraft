@@ -6,7 +6,10 @@ import { npcLookFor } from '../src/render/characters/npc_looks';
 import { isBlocked } from '../src/sim/colliders';
 import { LEXQC_ENTITY_ID, LEXQC_NPC_ID } from '../src/sim/content/highwatch_lexqc';
 import { ITEMS, NPCS } from '../src/sim/data';
+import { spawnLexqc } from '../src/sim/highwatch_lexqc';
 import { Sim } from '../src/sim/sim';
+import type { SimContext } from '../src/sim/sim_context';
+import type { NpcDef, WorldContent } from '../src/sim/types';
 import { WORLD_SEED } from '../src/sim/world_seed';
 import { elapsedText } from '../src/ui/duration_text';
 import { serverUptimeLine } from '../src/ui/hud/quest/server_uptime_view';
@@ -27,6 +30,26 @@ describe('LexQc in the Highwatch square', () => {
     expect(lexqc.pos.z).toBeCloseTo(665.79, 2);
     expect(lexqc.facing).toBeCloseTo(-2.124, 3);
     expect(isBlocked(WORLD_SEED, lexqc.pos.x, lexqc.pos.z, 0.5)).toBe(false);
+  });
+
+  it('spawns only from a dynamic record, and never twice', () => {
+    const entities = new Map<number, { id: number }>();
+    const ctx = {
+      entities,
+      groundPos: (x: number, z: number) => ({ x, y: 0, z }),
+      addEntity: (e: { id: number }) => entities.set(e.id, e),
+    } as unknown as SimContext;
+    const world = (npcs: Record<string, NpcDef>) => ({ npcs }) as unknown as WorldContent;
+    const def = NPCS[LEXQC_NPC_ID];
+    spawnLexqc(ctx, world({}));
+    spawnLexqc(ctx, world({ [LEXQC_NPC_ID]: { ...def, dynamic: undefined } }));
+    expect(entities.size).toBe(0);
+    spawnLexqc(ctx, world({ [LEXQC_NPC_ID]: def }));
+    const first = entities.get(LEXQC_ENTITY_ID);
+    expect(first).toBeDefined();
+    spawnLexqc(ctx, world({ [LEXQC_NPC_ID]: def }));
+    expect([...entities.values()]).toEqual([first]);
+    expect(entities.get(LEXQC_ENTITY_ID)).toBe(first);
   });
 
   it('wears real items in the slots they belong to, as a shaman', () => {
