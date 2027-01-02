@@ -16231,6 +16231,8 @@ export type TranslationKeyFlat =
   | 'hudChrome.mobInspect.money'
   | 'hudChrome.mobInspect.noDrops'
   | 'hudChrome.mobInspect.normalOnly'
+  | 'hudChrome.mobInspect.notOwned'
+  | 'hudChrome.mobInspect.personalLoot'
   | 'hudChrome.mobInspect.questOnly'
   | 'hudChrome.mobInspect.rangeTo'
   | 'hudChrome.mobInspect.rare'

@@ -4947,6 +4947,8 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.mobInspect.rangeTo': 'до',
   'hudChrome.mobInspect.sharedRolls':
     'Бросков за убийство: {count}, один предмет не выпадает дважды',
+  'hudChrome.mobInspect.personalLoot': 'Каждый игрок получает добычу отдельно',
+  'hudChrome.mobInspect.notOwned': 'Только если у вас нет предмета: {item}',
   'hudChrome.targetFrame.unlock': 'Переместить рамку цели',
   'hudChrome.targetFrame.lock': 'Закрепить рамку цели',
   'hudChrome.playerFrame.unlock': 'Переместить рамку игрока',

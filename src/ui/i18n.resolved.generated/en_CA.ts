@@ -5118,7 +5118,9 @@ export const en_CA: EnTranslations = {
       "normalOnly": "Normal difficulty only",
       "money": "Coins",
       "rangeTo": "to",
-      "sharedRolls": "Rolled {count} times per kill, never the same item twice"
+      "sharedRolls": "Rolled {count} times per kill, never the same item twice",
+      "personalLoot": "Every player rolls for their own loot",
+      "notOwned": "Only if you do not own {item}"
     },
     "playerTooltip": {
       "guild": "<{guild}>",

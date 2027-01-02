@@ -146,6 +146,35 @@ describe('Sim.mobInspectInfo (the live read)', () => {
     expect([plainInfo.ccImmune, plainInfo.slowImmune]).toEqual([false, false]);
   });
 
+  it('reports the Nythraxis encounter immunity, except for the two controllable adds', () => {
+    const { sim, pid } = setup();
+    const read = (templateId: string, id: number) => {
+      const t = MOBS[templateId];
+      sim.entities.set(id, createMob(id, t, t.maxLevel, sim.groundPos(12, 0)));
+      const info = expectDefined(sim.mobInspectInfo(id, pid));
+      return [info.ccImmune, info.slowImmune];
+    };
+    // No template slowImmune: only the encounter rule in Sim.applyAura blocks slows.
+    expect(MOBS.nythraxis_skeleton_warrior.slowImmune === true).toBe(false);
+    expect(read('nythraxis_skeleton_warrior', 9010)).toEqual([true, true]);
+    expect(read('nythraxis_heroic_warrior_add', 9011)).toEqual([true, true]);
+    expect(read('nythraxis_heroic_priest_add', 9012)).toEqual([false, false]);
+    expect(read('nythraxis_heroic_rogue_add', 9013)).toEqual([false, false]);
+  });
+
+  it('answers for an unrostered summoned add in the viewer own instance only', () => {
+    const { sim, pid, mob } = setup();
+    placeInDungeon(sim, pid);
+    const me = expectDefined(sim.entities.get(pid));
+    mob.pos = { ...me.pos, x: me.pos.x + 2 };
+    mob.summonedAdd = true;
+    expect(sim.mobInspectInfo(mob.id, pid)?.mobId).toBe(mob.id);
+    // A stranger standing on the same floor is not a member of the claim.
+    const other = sim.addPlayer('mage', 'Bravo');
+    expectDefined(sim.entities.get(other)).pos = { ...me.pos };
+    expect(sim.mobInspectInfo(mob.id, other)).toBeNull();
+  });
+
   it('reads the LIVE entity, not the template (instance tuning rewrites the spawn)', () => {
     const { sim, pid, mob } = setup();
     mob.maxHp = 12345;

@@ -5118,7 +5118,9 @@ export const ru_RU: EnTranslations = {
       "normalOnly": "Только обычная сложность",
       "money": "Монеты",
       "rangeTo": "до",
-      "sharedRolls": "Бросков за убийство: {count}, один предмет не выпадает дважды"
+      "sharedRolls": "Бросков за убийство: {count}, один предмет не выпадает дважды",
+      "personalLoot": "Каждый игрок получает добычу отдельно",
+      "notOwned": "Только если у вас нет предмета: {item}"
     },
     "playerTooltip": {
       "guild": "<{guild}>",

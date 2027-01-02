@@ -4668,6 +4668,8 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
   'hudChrome.mobInspect.money': '錢幣',
   'hudChrome.mobInspect.rangeTo': '至',
   'hudChrome.mobInspect.sharedRolls': '每次擊殺擲骰 {count} 次，同一物品不會掉落兩次',
+  'hudChrome.mobInspect.personalLoot': '每名玩家單獨擲取戰利品',
+  'hudChrome.mobInspect.notOwned': '僅限未擁有{item}時',
   'hudChrome.targetFrame.unlock': '移動目標框',
   'hudChrome.targetFrame.lock': '鎖定目標框',
   'hudChrome.playerFrame.unlock': '移動玩家框',

@@ -5118,7 +5118,9 @@ export const ko_KR: EnTranslations = {
       "normalOnly": "일반 난이도 전용",
       "money": "주화",
       "rangeTo": "~",
-      "sharedRolls": "처치할 때마다 {count}번 굴림, 같은 아이템은 두 번 나오지 않음"
+      "sharedRolls": "처치할 때마다 {count}번 굴림, 같은 아이템은 두 번 나오지 않음",
+      "personalLoot": "전리품은 플레이어마다 따로 굴림",
+      "notOwned": "{item} 미보유 시에만"
     },
     "playerTooltip": {
       "guild": "<{guild}>",

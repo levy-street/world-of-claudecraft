@@ -3151,6 +3151,8 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.mobInspect.money': '硬貨',
   'hudChrome.mobInspect.rangeTo': '～',
   'hudChrome.mobInspect.sharedRolls': '1回の撃破で{count}回抽選、同じアイテムは2度出ない',
+  'hudChrome.mobInspect.personalLoot': '戦利品はプレイヤーごとに個別に抽選される',
+  'hudChrome.mobInspect.notOwned': '{item}を持っていない場合のみ',
   'hudChrome.targetFrame.unlock': 'ターゲットフレームを移動',
   'hudChrome.targetFrame.lock': 'ターゲットフレームを固定',
   'hudChrome.playerFrame.unlock': 'プレイヤーフレームを移動',

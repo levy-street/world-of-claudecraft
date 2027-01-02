@@ -6311,9 +6311,6 @@ export class Sim {
   private isNythraxisControlAura(kind: AuraKind): boolean {
     return nythraxis.isNythraxisControlAura(this.ctx, kind);
   }
-  private isNythraxisRaidEnemy(target: Entity): boolean {
-    return nythraxis.isNythraxisRaidEnemy(target);
-  }
   // L1 loot distribution moved to loot/loot_roll.ts (behind SimContext). Sim keeps a
   // thin delegate for partyLootCandidatesForMob because dead_party_loot.test.ts reaches
   // it via cast; the strategy resolvers it used have no other caller and moved fully.
@@ -6846,8 +6843,7 @@ export class Sim {
     )
       return;
     if (
-      this.isNythraxisRaidEnemy(target) &&
-      !nythraxis.isNythraxisControllableAdd(target) && // priest + stalker are meant to be CC'd
+      nythraxis.isNythraxisControlImmune(target) && // priest + stalker are meant to be CC'd
       this.isNythraxisControlAura(aura.kind) &&
       aura.sourceId !== target.id &&
       !isUnbreakableControlAura(aura)

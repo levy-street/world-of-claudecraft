@@ -1324,7 +1324,7 @@ const MONOLITHS: MonolithRow[] = [
     // LOWERED by the mob inspect window: the disenchantResult event assembly moved beside
     // its result type (professions/enchanting.ts), paying for the mobInspectInfo delegate.
     // wc -l, exact count.
-    ceiling: 11406,
+    ceiling: 11402,
     seam: 'a sim system module behind SimContext (src/sim/CLAUDE.md)',
   },
   {

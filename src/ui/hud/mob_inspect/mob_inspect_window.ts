@@ -141,6 +141,8 @@ function dropRowHtml(row: MobInspectDropRow, deps: MobInspectWindowDeps): string
     );
   }
   if (row.normalOnly) notes.push(t('hudChrome.mobInspect.normalOnly'));
+  const gate = row.unlessOwned ? ITEMS[row.unlessOwned] : undefined;
+  if (gate) notes.push(t('hudChrome.mobInspect.notOwned', { item: itemDisplayName(gate) }));
   const note = notes.length
     ? `<span class="mob-inspect-drop-note ui-muted">${esc(notes.join(' · '))}</span>`
     : '';
@@ -174,8 +176,11 @@ function lootTableHtml(table: MobInspectLootTable, deps: MobInspectWindowDeps): 
 
 function dropsHtml(m: MobInspectModel, deps: MobInspectWindowDeps): string {
   const base = lootTableHtml(m.loot, deps);
+  const personal = m.worldBoss
+    ? `<div class="mob-inspect-group-label ui-meta">${esc(t('hudChrome.mobInspect.personalLoot'))}</div>`
+    : '';
   let html =
-    `<section class="mob-inspect-section ui-card"><h3 class="mob-inspect-heading ui-h">${esc(t('hudChrome.mobInspect.dropsHeading'))}</h3>` +
+    `<section class="mob-inspect-section ui-card"><h3 class="mob-inspect-heading ui-h">${esc(t('hudChrome.mobInspect.dropsHeading'))}</h3>${personal}` +
     (base ||
       `<div class="mob-inspect-empty ui-muted">${esc(t('hudChrome.mobInspect.noDrops'))}</div>`) +
     `</section>`;

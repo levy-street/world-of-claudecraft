@@ -19,6 +19,7 @@
 // coin base where authored, plus the boss's heroic-only append. NOT modeled:
 // the post-roll quality upgrade (rollEnemyLootQuality), which changes a
 // dropped copy's grade, never whether or what drops.
+// A world boss uses a different, per-player roller (world_boss_loot_core.ts).
 // Also NOT modeled: the class-lock gate (loot/class_locked_drop.ts), which at
 // kill time hands the share of a soulbound class-locked row nobody eligible can
 // use to the rest of its group. It depends on who is at the kill, so the window
@@ -44,6 +45,7 @@ import { type TranslationKey, t } from '../../i18n';
 import { type TargetRank, targetRankView } from '../../target_rank_view';
 import { buildMobToDungeon } from '../loot_explorer/loot_explorer_view';
 import { rollGroupClusters } from './roll_group_odds_core';
+import { worldBossLootTable } from './world_boss_loot_core';
 
 export type MobInspectStatsState = 'live' | 'pending' | 'unavailable';
 
@@ -66,6 +68,8 @@ export interface MobInspectDropRow {
   readonly chance: number;
   readonly questId: string | null;
   readonly normalOnly: boolean;
+  /** The item that blocks this row for a player who already keeps it. */
+  readonly unlessOwned?: string;
 }
 
 export interface MobInspectCoinRow {
@@ -259,7 +263,9 @@ export function buildMobInspectModel(input: MobInspectInput): MobInspectModel | 
     statsState,
     stats: info ? liveStats(info, input.viewerLevel) : null,
     traits: mobInspectTraits(template, info),
-    loot: mobLootTable(template.loot),
+    loot: template.worldBoss
+      ? worldBossLootTable(template.loot, input.viewerLevel)
+      : mobLootTable(template.loot),
     heroicLoot: heroicEntries ? mobLootTable(heroicEntries, true) : null,
   };
 }

@@ -5118,7 +5118,9 @@ export const ja_JP: EnTranslations = {
       "normalOnly": "ノーマル難易度のみ",
       "money": "硬貨",
       "rangeTo": "～",
-      "sharedRolls": "1回の撃破で{count}回抽選、同じアイテムは2度出ない"
+      "sharedRolls": "1回の撃破で{count}回抽選、同じアイテムは2度出ない",
+      "personalLoot": "戦利品はプレイヤーごとに個別に抽選される",
+      "notOwned": "{item}を持っていない場合のみ"
     },
     "playerTooltip": {
       "guild": "<{guild}>",

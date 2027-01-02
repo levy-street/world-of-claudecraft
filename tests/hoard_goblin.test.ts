@@ -64,6 +64,13 @@ describe('the Coinsack Scurrier', () => {
     expect(goblin!.hp).toBe(goblin!.maxHp);
   });
 
+  it('can be inspected from inside its room, though it is off the mob list', () => {
+    const { sim, inst, goblin } = hoard();
+    expect(sim.mobInspectInfo(goblin!.id)?.maxHp).toBe(goblin!.maxHp);
+    inst.memberIds.delete(sim.player.id);
+    expect(sim.mobInspectInfo(goblin!.id)).toBeNull();
+  });
+
   it('is sized for the fixed rarity budget and paid at the room chest rate', () => {
     // A lone reader at level 20: about 15 seconds of steady damage.
     expect(hoardGoblinHealth(20, 'common')).toBe(1200);

@@ -5118,7 +5118,9 @@ export const en_XA: EnTranslations = {
       "normalOnly": "[Ñóŕɱáļ ðíƒƒíçúļţý óñļý]",
       "money": "[Çóíñš]",
       "rangeTo": "[ţó]",
-      "sharedRolls": "[Ŕóļļéð {count} ţíɱéš þéŕ ķíļļ, ñéʋéŕ ţĥé šáɱé íţéɱ ţŵíçé]"
+      "sharedRolls": "[Ŕóļļéð {count} ţíɱéš þéŕ ķíļļ, ñéʋéŕ ţĥé šáɱé íţéɱ ţŵíçé]",
+      "personalLoot": "[Éʋéŕý þļáýéŕ ŕóļļš ƒóŕ ţĥéíŕ óŵñ ļóóţ]",
+      "notOwned": "[Óñļý íƒ ýóú ðó ñóţ óŵñ {item}]"
     },
     "playerTooltip": {
       "guild": "[<{guild}>]",

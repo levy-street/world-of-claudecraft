@@ -16,13 +16,37 @@
 
 import type { MobInspectInfo } from '../../world_api';
 import { MOBS } from '../data';
+import { isNythraxisControlImmune } from '../encounters/nythraxis';
+import { instanceAt, instanceKeyFor } from '../instances/dungeons';
 import { sameHarvestScope } from '../professions/corpse_harvest_scope';
+import { riftInstanceAtPos } from '../rift/runs';
 import type { SimContext } from '../sim_context';
-import { dist2d, PLAYER_INTEREST_DROP_RADIUS } from '../types';
+import { dist2d, type Entity, PLAYER_INTEREST_DROP_RADIUS } from '../types';
 
 /** How far away a mob may be inspected: the interest drop edge, so a mob an
  *  online client still renders always answers and nothing past it ever does. */
 export const MOB_INSPECT_RANGE = PLAYER_INTEREST_DROP_RADIUS;
+
+/** Instance mobs the harvest scope refuses because they are deliberately left
+ *  off the instance's mob roster: a hoard room's goblin (rift/hoard_goblin.ts)
+ *  and hatched or summoned adds. They still need the viewer to be a member
+ *  standing in that same instance. */
+function unrosteredInstanceMob(ctx: SimContext, viewer: Entity, mob: Entity): boolean {
+  const room = instanceAt(ctx, mob.pos);
+  if (room) {
+    return (
+      mob.summonedAdd === true &&
+      instanceAt(ctx, viewer.pos) === room &&
+      instanceKeyFor(ctx, viewer.id) === room.partyKey
+    );
+  }
+  const rift = riftInstanceAtPos(ctx, mob.pos);
+  return (
+    rift?.hoardGoblin?.id === mob.id &&
+    rift.memberIds.has(viewer.id) &&
+    riftInstanceAtPos(ctx, viewer.pos) === rift
+  );
+}
 
 export function mobInspectInfo(
   ctx: SimContext,
@@ -33,9 +57,10 @@ export function mobInspectInfo(
   if (!r) return null;
   const mob = ctx.entities.get(mobId);
   if (mob?.kind !== 'mob' || mob.ownerId !== null) return null;
-  if (!sameHarvestScope(ctx, r.e.id, mob)) return null;
+  if (!sameHarvestScope(ctx, r.e.id, mob) && !unrosteredInstanceMob(ctx, r.e, mob)) return null;
   // Positive sense, so a non-finite distance can never read as in range.
   if (!(dist2d(r.e.pos, mob.pos) <= MOB_INSPECT_RANGE)) return null;
+  const encounterImmune = isNythraxisControlImmune(mob);
   return {
     mobId: mob.id,
     templateId: mob.templateId,
@@ -45,10 +70,11 @@ export function mobInspectInfo(
     weaponMax: mob.weapon.max,
     attackSpeed: mob.weapon.speed,
     armor: mob.stats.armor,
-    // The same template-OR-entity rule Sim.applyAura gates control and slow
+    // The same encounter-OR-template-OR-entity rule Sim.applyAura gates control and slow
     // auras on: a promoted dungeon miniboss gains both flags at spawn
     // (instances/dungeon_spawn_miniboss.ts) while its template has neither.
-    ccImmune: MOBS[mob.templateId]?.ccImmune === true || mob.ccImmune === true,
-    slowImmune: MOBS[mob.templateId]?.slowImmune === true || mob.slowImmune === true,
+    ccImmune: encounterImmune || MOBS[mob.templateId]?.ccImmune === true || mob.ccImmune === true,
+    slowImmune:
+      encounterImmune || MOBS[mob.templateId]?.slowImmune === true || mob.slowImmune === true,
   };
 }

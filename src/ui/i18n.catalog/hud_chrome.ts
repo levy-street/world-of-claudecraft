@@ -6518,6 +6518,10 @@ export const hudChromeStrings = {
     // skips an item an earlier roll already won, so up to {count} different
     // items drop. The chances shown are per kill.
     sharedRolls: 'Rolled {count} times per kill, never the same item twice',
+    // A world boss: each contributor gets an independent roll of the table.
+    personalLoot: 'Every player rolls for their own loot',
+    // A keepsake row that is skipped for a player who already has {item}.
+    notOwned: 'Only if you do not own {item}',
   },
   // The player mouseover tooltip (player_tooltip_view.ts): the classic
   // <Guild> line and the chosen specialization with its role, both slots

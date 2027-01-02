@@ -5118,7 +5118,9 @@ export const zh_CN: EnTranslations = {
       "normalOnly": "仅限普通难度",
       "money": "钱币",
       "rangeTo": "至",
-      "sharedRolls": "每次击杀掷骰 {count} 次，同一物品不会掉落两次"
+      "sharedRolls": "每次击杀掷骰 {count} 次，同一物品不会掉落两次",
+      "personalLoot": "每名玩家单独掷取战利品",
+      "notOwned": "仅限未拥有{item}时"
     },
     "playerTooltip": {
       "guild": "<{guild}>",

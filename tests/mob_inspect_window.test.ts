@@ -8,8 +8,9 @@
 // the menu wires Inspect and the raid markers to their actions.
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MOBS } from '../src/sim/data';
+import { ITEMS, MOBS } from '../src/sim/data';
 import { CTX_MENU_PICKER_CLASS } from '../src/ui/bag_item_action_menu';
+import { itemDisplayName } from '../src/ui/entity_i18n';
 import {
   MobInspectWindow,
   type MobInspectWindowDeps,
@@ -122,6 +123,23 @@ describe('MobInspectWindow', () => {
     const rendered = el.querySelectorAll('.mob-inspect-drop[data-item-id]');
     expect(rendered.length).toBe(itemRows);
     expect(deps.attachTooltip).toHaveBeenCalledTimes(itemRows);
+  });
+
+  it('labels a world boss table as personal loot and names its ownership gates', () => {
+    const { w, el, deps } = rig(() => null);
+    const boss = Object.values(MOBS).find((m) => m.worldBoss && m.loot.some((e) => e.unlessOwned));
+    if (!boss) throw new Error('content has a world boss with an ownership-gated row');
+    const gated = boss.loot.find((e) => e.unlessOwned)?.itemId as string;
+    deps.subject = (id) => ({ id, templateId: boss.id, level: 20, maxHp: 1 });
+    w.open(5);
+    const personal = t('hudChrome.mobInspect.personalLoot');
+    expect(el.textContent).toContain(personal);
+    expect(el.querySelector(`[data-item-id="${gated}"]`)?.textContent).toContain(
+      t('hudChrome.mobInspect.notOwned', { item: itemDisplayName(ITEMS[gated]) }),
+    );
+    deps.subject = (id) => ({ id, templateId: 'forest_wolf', level: 6, maxHp: 1 });
+    w.open(6);
+    expect(el.textContent).not.toContain(personal);
   });
 
   it('closes through the X button and restores the opener focus', () => {

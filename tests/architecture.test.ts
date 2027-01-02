@@ -519,6 +519,7 @@ const UI_PURE_CORES = [
   'src/ui/hud/mob_inspect/mob_inspect_view.ts',
   'src/ui/hud/mob_inspect/mob_target_menu_view.ts',
   'src/ui/hud/mob_inspect/roll_group_odds_core.ts',
+  'src/ui/hud/mob_inspect/world_boss_loot_core.ts',
   'src/ui/hud/vendor/vendor_view.ts',
   'src/ui/hud/vendor/heroic_vendor_view.ts',
   'src/ui/hud/vendor/crucible_vendor_view.ts',

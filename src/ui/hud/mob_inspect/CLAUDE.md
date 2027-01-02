@@ -25,6 +25,11 @@ full loot table with per-kill drop chances.
   Such a cluster renders as one box labeled with its roll count; every row's
   chance is per kill. `tests/roll_group_odds_core.test.ts` pins that every
   shipped table enumerates exactly (no estimate ever reaches the window).
+- `world_boss_loot_core.ts`: the table for a world boss, which never uses `rollLoot`.
+  It mirrors `rollWorldBossLoot` (`src/sim/world_boss.ts`) for the viewer: no coins,
+  `maxPlayerLevel` rows by the viewer's level, one gear item across all groups, and the
+  ownership gates as notes. `tests/world_boss_loot_core.test.ts` compares it with the
+  production roller for every shipped world boss.
 - `mob_inspect_window.ts`: the cold painter. It rebuilds on open, once when the
   live read settles (guarded by a per-open generation, so a late answer for an
   earlier mob never paints), and on `relocalize()`.
@@ -35,7 +40,7 @@ full loot table with per-kill drop chances.
 
 ## The live stat read is the one IWorld dependency
 Health, weapon damage, swing time, armor and the crowd-control / slow
-immunities (template OR spawn flag, the rule combat applies) come ONLY from
+immunities (encounter rule, template OR spawn flag, as combat applies them) come ONLY from
 `IWorld.mobInspectInfo`, never from the template: instance tuning (heroic and
 normal dungeon retunes, rift ranks) rewrites the template before `createMob`
 stamps the spawn, so a template-derived number would be wrong for exactly the
