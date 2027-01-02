@@ -430,6 +430,13 @@ export function isNythraxisControllableAdd(target: Entity): boolean {
   );
 }
 
+/** Whether the encounter shrugs off every control AND slow aura for this unit:
+ *  the boss and its adds, except the two meant to be controlled. Read by
+ *  Sim.applyAura and by the mob inspect read (mob/inspection.ts). */
+export function isNythraxisControlImmune(target: Entity): boolean {
+  return isNythraxisRaidEnemy(target) && !isNythraxisControllableAdd(target);
+}
+
 // ----- skeleton-warrior add AI (consumed by mob retarget on Sim) ------------------
 
 export function findNythraxisBossForAdd(ctx: SimContext, add: Entity): Entity | null {

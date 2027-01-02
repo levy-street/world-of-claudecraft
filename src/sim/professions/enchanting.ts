@@ -94,6 +94,7 @@ import {
   type ItemDef,
   type ItemInstancePayload,
   isConsuming,
+  type SimEvent,
   type SUNDER_CAST_ID,
 } from '../types';
 import { vaultDrawStock } from '../vault_craft_gate';
@@ -392,6 +393,24 @@ export interface DisenchantResult {
     | 'throttled'
     | 'no_bag_space'
     | 'busy';
+}
+
+/** The player event reporting one settled disenchant (Sim.disenchantItem emits it). */
+export function disenchantResultEvent(
+  result: DisenchantResult,
+  pid: number | undefined,
+): Extract<SimEvent, { type: 'disenchantResult' }> {
+  return {
+    type: 'disenchantResult',
+    ok: result.ok,
+    itemId: result.itemId,
+    materialItemId: result.materialItemId,
+    count: result.count,
+    secondaryItemId: result.secondaryItemId,
+    secondaryCount: result.secondaryCount,
+    reason: result.reason,
+    pid,
+  };
 }
 
 // Exported for professions/sundering.ts, which consumes copies under the same

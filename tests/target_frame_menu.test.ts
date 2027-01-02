@@ -7,7 +7,11 @@
 import { describe, expect, it } from 'vitest';
 import { buddyTemplateId } from '../src/sim/content/buddy_mobs';
 import type { Entity } from '../src/sim/types';
-import { buddyMenuHtml, targetFrameMenuKind } from '../src/ui/hud/target_frame_menu';
+import {
+  buddyMenuHtml,
+  isRaidMarkable,
+  targetFrameMenuKind,
+} from '../src/ui/hud/target_frame_menu';
 
 const ME = 1;
 
@@ -27,33 +31,43 @@ function unit(partial: Partial<Entity>): Entity {
 
 describe('targetFrameMenuKind', () => {
   it('opens the social menu for another player, and nothing for yourself', () => {
-    expect(targetFrameMenuKind(unit({ kind: 'player', id: 7 }), ME, false)).toBe('player');
-    expect(targetFrameMenuKind(unit({ kind: 'player', id: ME }), ME, false)).toBeNull();
+    expect(targetFrameMenuKind(unit({ kind: 'player', id: 7 }), ME)).toBe('player');
+    expect(targetFrameMenuKind(unit({ kind: 'player', id: ME }), ME)).toBeNull();
   });
 
   it('opens the pet menu for your own pet and the buddy menu for your own buddy', () => {
     const pet = unit({ ownerId: ME, templateId: 'pet_wolf', hostile: false });
-    expect(targetFrameMenuKind(pet, ME, false)).toBe('pet');
+    expect(targetFrameMenuKind(pet, ME)).toBe('pet');
     const buddy = unit({ ownerId: ME, templateId: buddyTemplateId('horse'), hostile: false });
-    expect(targetFrameMenuKind(buddy, ME, false)).toBe('buddy');
+    expect(targetFrameMenuKind(buddy, ME)).toBe('buddy');
   });
 
   it('offers nothing for someone else’s pet or buddy', () => {
     const theirPet = unit({ ownerId: 9, templateId: 'pet_wolf', hostile: false });
-    expect(targetFrameMenuKind(theirPet, ME, true)).toBeNull();
+    expect(targetFrameMenuKind(theirPet, ME)).toBeNull();
     const theirBuddy = unit({
       ownerId: 9,
       templateId: buddyTemplateId('forgemaw'),
       hostile: false,
     });
-    expect(targetFrameMenuKind(theirBuddy, ME, true)).toBeNull();
+    expect(targetFrameMenuKind(theirBuddy, ME)).toBeNull();
   });
 
-  it('offers the raid marker only for a live wild hostile mob, and only in a party', () => {
-    expect(targetFrameMenuKind(unit({}), ME, true)).toBe('marker');
-    expect(targetFrameMenuKind(unit({}), ME, false)).toBeNull();
-    expect(targetFrameMenuKind(unit({ dead: true }), ME, true)).toBeNull();
-    expect(targetFrameMenuKind(unit({ hostile: false }), ME, true)).toBeNull();
+  it('opens the mob menu for any unowned mob: live, dead or friendly', () => {
+    expect(targetFrameMenuKind(unit({}), ME)).toBe('mob');
+    expect(targetFrameMenuKind(unit({ dead: true }), ME)).toBe('mob');
+    expect(targetFrameMenuKind(unit({ hostile: false }), ME)).toBe('mob');
+    expect(targetFrameMenuKind(unit({ kind: 'npc', hostile: false }), ME)).toBeNull();
+  });
+});
+
+describe('isRaidMarkable', () => {
+  it('allows markers only on a live wild hostile mob, and only in a party', () => {
+    expect(isRaidMarkable(unit({}), true)).toBe(true);
+    expect(isRaidMarkable(unit({}), false)).toBe(false);
+    expect(isRaidMarkable(unit({ dead: true }), true)).toBe(false);
+    expect(isRaidMarkable(unit({ hostile: false }), true)).toBe(false);
+    expect(isRaidMarkable(unit({ ownerId: 9 }), true)).toBe(false);
   });
 });
 
