@@ -8802,7 +8802,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'entities.npcs.guild_recruiter_mira_fairweather.title': 'Вербовщица гильдии',
   'entities.npcs.lexqc.title': 'Завсегдатай Хайвотча',
   'entities.npcs.lexqc.greeting': 'Давно я тут стою, {className}. Поневоле начинаешь считать.',
-  'hudChrome.serverUptime.line': 'Сервер работает уже {uptime}.',
+  'hudChrome.serverUptime.line': 'Время работы сервера: {uptime}.',
   'hudChrome.serverUptime.justStarted': 'Сервер запустился меньше минуты назад.',
   'entities.npcs.guildmaster_hesper_dunmore.greeting':
     'Добро пожаловать в Зал Фонаря, {className}. Тобиас вывешивает контракты недели на доску, Гаррик меняет наши печати на почести, которые не стыдно носить, а Мира найдёт тебе отряд к любой двери под горой. Принеси трофей, и он повиснет в зале за моей спиной.',

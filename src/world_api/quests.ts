@@ -40,7 +40,8 @@ export interface IWorldQuests {
   worldQuestCycle: string;
   /** Authoritative epoch-ms boundary at which the current rotation is replaced. */
   worldQuestExpiresAtMs: number;
-  /** Latest authoritative simulation time used by session-bound World Quest deadlines. */
+  /** Latest authoritative simulation time, zero at realm boot: session-bound World Quest
+   *  deadlines, and the uptime an `uptimeTeller` NPC speaks. */
   readonly worldQuestTime?: number;
   worldQuestLog: ReadonlyMap<string, WorldQuestProgress>;
   /** The weekly emissary's pick for this character (null while none is taken). */

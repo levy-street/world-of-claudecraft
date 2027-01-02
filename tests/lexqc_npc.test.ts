@@ -34,7 +34,17 @@ describe('LexQc in the Highwatch square', () => {
     expect(look?.cls).toBe('shaman');
     expect(look?.gear?.weaponStowed).toBe(true);
     const worn = Object.entries(look?.gear?.equipped ?? {});
-    expect(worn).toHaveLength(8);
+    // the character's own gear: the likeness is exactly these items
+    expect(Object.fromEntries(worn)).toEqual({
+      helmet: 'cryptplate_helm',
+      shoulder: 'crownforged_warspaulders',
+      chest: 'deathlord_warplate',
+      gloves: 'crownforged_gauntlets',
+      waist: 'gravescale_girdle',
+      legs: 'heroic_deathlord_legguards',
+      feet: 'deathlord_sabatons',
+      mainhand: 'heroic_wyrmfang_greatblade',
+    });
     for (const [slot, itemId] of worn) expect(ITEMS[itemId]?.slot, itemId).toBe(slot);
   });
 });

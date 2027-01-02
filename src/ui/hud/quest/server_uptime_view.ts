@@ -3,8 +3,8 @@
 //
 // The clock is the sim's own (IWorld.worldQuestTime): it starts at zero when a realm process
 // boots and every snapshot carries it, so online this is the server's uptime and offline the
-// running world's age. It is sim time, so a stall the server loop discards is not counted:
-// far below the whole minutes shown here.
+// running world's age. It is sim time: loading before the first tick and any stall the
+// server loop discards are not counted, so it can only run behind the process's wall clock.
 import type { NpcDef } from '../../../sim/types';
 import type { IWorld } from '../../../world_api';
 import { elapsedText } from '../../duration_text';

@@ -611,6 +611,8 @@ export class CharacterVisual {
   private wocHelmHidden = false;
   private wocDressed = false;
   private wocDefaultDressed = false;
+  /** Dressed once in worn items that nothing diffs per frame (an NPC in its own gear). */
+  private wocDressedOnce = false;
   private wocFarParts: ReadonlySet<string> | null = null;
   /** The armor files the far parts are drawn from (their tier is the bake's material). */
   private wocFarFiles: readonly WocArmorFile[] = [];
@@ -669,13 +671,17 @@ export class CharacterVisual {
    *  bit: a visibility flip per named part, nothing rebuilt (woc_parts_core.ts
    *  owns the rule, including the per-slot fallback for an unmapped item). A
    *  no-op on any other rig and on a repeat of the last-applied set, so the
-   *  renderer calls it every frame. Returns whether anything changed. */
+   *  renderer calls it every frame. `once` marks a body nobody will call again for (an
+   *  NPC in its own gear): its update heals a failed atlas instead. Returns whether
+   *  anything changed. */
   setWocEquipment(
     equipped: Readonly<Partial<Record<EquipSlot, string>>> | null | undefined,
     helmHidden: boolean,
+    once = false,
   ): boolean {
     const manifest = this.def.wocCharacter;
     if (!manifest || this.disposed) return false;
+    this.wocDressedOnce = once;
     let changed = !this.wocDressed || this.wocDefaultDressed || helmHidden !== this.wocHelmHidden;
     for (let i = 0; i < WOC_DRESSABLE_EQUIP_SLOTS.length; i++) {
       const id = equipped?.[WOC_DRESSABLE_EQUIP_SLOTS[i]] ?? null;
@@ -1882,11 +1888,11 @@ export class CharacterVisual {
       this.wocBirthDressed = true;
       this.redressWoc();
     }
-    // A body in its default kit is dressed once and never diffed again (an NPC: the
+    // A body in its default kit (or an NPC in its own gear) is dressed once and never diffed again (an NPC: the
     // renderer's worn-set diff, which heals a failed under-armor atlas for a player every
     // frame, is the players'): its failed atlas is asked for again from here, on the same
     // cooldown, so the wrong cloth never stays for as long as the body is in view.
-    if (this.wocDefaultDressed) this.wocAtlas.retryFailed();
+    if (this.wocDefaultDressed || this.wocDressedOnce) this.wocAtlas.retryFailed();
     // The head went live (or a file of it failed): the body draws from this frame on.
     if (this.wocHeadAwaited) this.syncWocHeadWait();
     // A glow edge re-mounts only when nothing outranks it (a surface response

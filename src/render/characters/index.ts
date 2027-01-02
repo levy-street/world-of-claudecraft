@@ -213,13 +213,14 @@ export function createCharacterVisual(
       visual.setBodyScale(wocBodyScaleOf(e.modularAppearance));
     }
     // ...and an NPC its authored one, in its class kit with the head bare, so no
-    // helm or hood ever covers the face. Nothing diffs an NPC per frame
+    // helm or hood ever covers the face (a player's likeness wears its own gear instead,
+    // helm and all: NpcLookDef.gear). Nothing diffs an NPC per frame
     // (live_look_diff.ts dresses players only): its look never changes.
     if (npcLook) {
       visual.setWocHeadLook(npcLook.app);
       visual.setBodyScale(wocBodyScaleOf(npcLook.app));
       if (npcGear) {
-        visual.setWocEquipment(npcGear.equipped, false);
+        visual.setWocEquipment(npcGear.equipped, false, true);
         if (npcGear.weaponStowed) visual.setWeaponStowed(true);
       } else {
         visual.setWocDefaultEquipment(true);

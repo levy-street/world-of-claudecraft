@@ -6694,7 +6694,7 @@ export const ru_RU: EnTranslations = {
       "replaceConfirmAccept": "Заменить"
     },
     "serverUptime": {
-      "line": "Сервер работает уже {uptime}.",
+      "line": "Время работы сервера: {uptime}.",
       "justStarted": "Сервер запустился меньше минуты назад."
     },
     "training": {
