@@ -879,6 +879,7 @@ import {
 } from './temporal_hourglass_visual';
 import { buildTerrain, hasTerrainSplatAssets, type TerrainView } from './terrain';
 import { applyTerrainDetailShed } from './terrain_detail_shed_core';
+import { createTerrainOcclusionCull, type TerrainOcclusionCull } from './terrain_occlusion_cull';
 import { refreshTextureAnisotropy } from './texture_anisotropy';
 import { runTexturePrepLane } from './texture_prep_lane';
 import { sweepMaterialTextures, sweepObjectTextures } from './texture_prewarm';
@@ -4114,6 +4115,30 @@ export class Renderer {
   // groups are static and matrix-frozen, so the bounds never move.
   private zoneFeatureGroups: ZoneFeatureEntry[] = [];
 
+  // Static scenery behind a hill, hidden for the main draw only
+  // (terrain_occlusion_cull.ts). Built on the first outdoor frame;
+  // ?terrainocc=off is the A/B arm.
+  private terrainOcclusion: TerrainOcclusionCull | null = null;
+
+  private beginTerrainOcclusion(terrainFar: number): void {
+    if (this.fogState !== 'outdoor' || this.editorCam !== null || !isBuiltinWorldActive()) return;
+    // Under the arrival cover everything draws, so its first uploads stay hidden.
+    if (renderLayerDisabled('terrainocc') || arrivalCoverActive()) return;
+    this.terrainOcclusion ??= createTerrainOcclusionCull(
+      () => this.terrainView.group,
+      () => [
+        this.terrainView.group,
+        this.farTerrainView.group,
+        this.waterView.group,
+        this.foliage.group,
+        ...this.zoneFeatureGroups.map((entry) => entry.group),
+      ],
+      this.terrainView.groundResidency(this.camera.position).grid,
+    );
+    const sun = this.webgl.shadowMap.enabled ? this.sun : null;
+    this.terrainOcclusion.begin(this.camera, terrainFar, sun);
+  }
+
   private attachZoneFeature(
     view: {
       group: THREE.Group;
@@ -4493,6 +4518,7 @@ export class Renderer {
       prewarm: this.lastPrewarmStats,
       castVfx: this.castVfxReadiness.snapshot(),
       entryDetailHorizon: this.entryDetailHorizon.snapshot(),
+      terrainOcclusion: this.terrainOcclusion?.stats() ?? null,
       gpuQueue: this.backgroundGpuWork.stats(),
       gpuPrep: { budget: this.gpuPrepBudget.snapshot(), events: gpuPrepEventsSnapshot() },
       gpuTimer: this.gpuTimerProbe?.snapshot() ?? GPU_TIMER_UNAVAILABLE,
@@ -11601,8 +11627,10 @@ export class Renderer {
     if (underworld) this.underworld.mask();
     let presented = false;
     try {
+      if (present) this.beginTerrainOcclusion(fogFar);
       presented = presentFrame(host, dt, present);
     } finally {
+      this.terrainOcclusion?.end();
       if (underworld) this.underworld.unmask();
     }
     if (presented) this.presentedFrameCount++;

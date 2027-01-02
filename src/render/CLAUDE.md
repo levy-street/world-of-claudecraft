@@ -143,6 +143,21 @@ Everything else is a sibling module in one of these families:
   reference view, so a one-off giant keeps its whole group to the horizon with nothing
   to write anywhere. Never on a collider-backed family (the distance rule alone), never
   a per-family distance table.
+- **Terrain occlusion cull:** `terrain_occlusion_cull.ts` (over the pure
+  `terrain_horizon_core.ts`) hides static scenery standing wholly behind a hill. It
+  brackets the live `presentFrame` only, `begin` then `end` in a `finally`, so no
+  owner, reveal gate, prewarm or capture ever sees a culled scene (it clears `layers`,
+  not `visible`, so children stay their own candidates), and stands down under the
+  arrival cover. A mesh that no longer matches
+  its measurement is drawn until remeasured; one that draws a changing subset of
+  another's instances names it under `OCCLUSION_PLACEMENTS_KEY`. Vertices rewritten in
+  place are measured afresh, never from the stored `boundingBox`; pooled detail batches (`frustumCulled = false`)
+  never qualify. A new static
+  scenery group joins by being in the renderer's `beginTerrainOcclusion` roots; never
+  add entities, markers, VFX or interactables. Occluders come from the DRAWN chunk
+  vertices, so unbuilt, holed or undrawn ground hides nothing. `?terrainocc=off` is the
+  A/B arm. Tests: `terrain_horizon_core.test.ts` (including the line-of-sight safety
+  property) and `terrain_occlusion_cull.test.ts`.
 - **Low coconut batches:** `jungle_features.ts` builds coconut parts through
   `static_instance_cells.ts` before zone attach, preparation and shadow registration.
   `GFX.coconutCellSize` controls the build-time grid (`?gfxo=coconutCellSize:0`

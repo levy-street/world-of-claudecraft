@@ -12,6 +12,8 @@
 //                 drawn and shadowed every frame, which is the A/B arm for
 //                 pricing the cull on a machine whose driver hates the extra
 //                 sphere tests more than it hates the draws
+//   terrainocc  - the terrain occlusion cull (terrain_occlusion_cull.ts); off
+//                 draws the scenery standing behind hills again, the A/B arm
 //   worndetail  - the whole triplanar surface-detail family layer (worn_stone)
 //   ebdetail    - the Eastbrook town triplanar-over-atlas layer only
 //   bladegrass  - the near-field blade-grass carpet

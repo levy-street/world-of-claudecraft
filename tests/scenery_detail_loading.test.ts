@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { SCENERY_DETAIL_BANDS } from '../src/render/gfx';
 import { SceneryDetailSession } from '../src/render/scenery_detail';
 import { sceneryFullDistance, sceneryReduction } from '../src/render/scenery_detail_core';
+import { OCCLUSION_PLACEMENTS_KEY } from '../src/render/terrain_occlusion_cull';
 
 const queue = { run: async <T>(work: () => T | Promise<T>): Promise<T> => work() };
 
@@ -76,6 +77,8 @@ describe('higher preset scenery loading', () => {
       for (const child of children) {
         expect(child.material).toBe(material);
         expect(child.receiveShadow).toBe(true);
+        // The terrain occlusion cull bounds a repacked child by its owner.
+        expect(child.userData[OCCLUSION_PLACEMENTS_KEY]).toBe(mesh);
       }
       const args = [null, mesh, null, null, mesh.geometry, null, null] as unknown as Parameters<
         typeof mesh.onBeforeShadow
