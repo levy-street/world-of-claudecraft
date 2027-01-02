@@ -10,7 +10,7 @@ import { devHoardDestination, enterDevHoard } from '../src/sim/dev/hoard_travel'
 import { RIFT_RANK_BASE_LEVEL } from '../src/sim/rift/ranks';
 import { generateRiftFloor, riftLiftAt } from '../src/sim/rift/rift_gen';
 import { riftInstanceAtPos } from '../src/sim/rift/runs';
-import type { RiftInstance } from '../src/sim/rift/types';
+import type { RiftFloorPlan, RiftInstance } from '../src/sim/rift/types';
 import { Sim } from '../src/sim/sim';
 import type { Entity } from '../src/sim/types';
 
@@ -151,23 +151,83 @@ describe('Muster Grapnel in a rift', () => {
   });
 });
 
-describe('Muster Grapnel on rift ice', () => {
-  /** Both party members on an ice-slide floor, its mobs dead. */
-  function iceRoom() {
-    const { sim, h, a } = party();
-    let seed = 1;
-    while (!generateRiftFloor(seed, 20, 0).iceZone) seed++;
-    sim.enterRift(seed, 20, h.id);
-    const inst = riftInstanceAtPos(sim.ctx, h.pos);
-    if (!inst) throw new Error('missing room');
-    for (const id of inst.mobIds) {
-      const mob = sim.entities.get(id);
-      if (mob && !mob.dead) sim.ctx.handleDeath(mob, h);
+/** Both party members on the first generated floor that `has` the feature, mobs dead. */
+function floorWith(has: (floor: RiftFloorPlan) => boolean) {
+  const { sim, h, a } = party();
+  let seed = 1;
+  while (!has(generateRiftFloor(seed, 20, 0))) {
+    if (++seed > 2000) throw new Error('no such floor in the search');
+  }
+  sim.enterRift(seed, 20, h.id);
+  const inst = riftInstanceAtPos(sim.ctx, h.pos);
+  if (!inst) throw new Error('missing room');
+  for (const id of inst.mobIds) {
+    const mob = sim.entities.get(id);
+    if (mob && !mob.dead) sim.ctx.handleDeath(mob, h);
+  }
+  inst.memberIds.add(a.id);
+  const floor = generateRiftFloor(inst.seed, inst.baseLevel, inst.floorIndex);
+  return { sim, h, a, inst, floor, origin: riftInstanceOrigin(inst.slot, inst.floorIndex) };
+}
+
+describe('Muster Grapnel past the rift hazards', () => {
+  it('never throws an ally out through the way-out beacon, in flight or on landing', () => {
+    // Facing 0 lands the ally on the thrower's far side; PI would land on the beacon.
+    for (const facing of [0, Math.PI]) {
+      const { sim, h, a, inst } = floorWith((f) => !f.iceZone && !f.gate);
+      const beacon = sim.entities.get(inst.beaconId ?? -1);
+      if (!beacon) throw new Error('no beacon');
+      place(sim, h, beacon.pos.x + 2.6, beacon.pos.z);
+      place(sim, a, beacon.pos.x - 5, beacon.pos.z);
+      h.facing = facing;
+      a.hp = 1;
+      expectHauled(sim, h, a);
+      expect(a.hp).toBeGreaterThan(100);
+      expect(riftInstanceAtPos(sim.ctx, a.pos)).toBe(inst);
     }
-    inst.memberIds.add(a.id);
-    const ice = generateRiftFloor(inst.seed, inst.baseLevel, inst.floorIndex).iceZone;
+  });
+
+  it('heals an ally hauled to a thrower pressed against a closed gate', () => {
+    const { sim, h, a, inst, floor, origin } = floorWith((f) => f.gate !== null && !f.iceZone);
+    const gate = floor.gate;
+    if (!gate) throw new Error('no gate');
+    expect(inst.gateOpen).toBe(false);
+    const face = origin.z + gate.z - gate.hd - 0.6;
+    const laneX = origin.x + gate.x + 3; // clear of the props on the centre line
+    place(sim, h, laneX, face);
+    place(sim, a, laneX, face - 6);
+    h.facing = 0;
+    a.hp = 1;
+    expectHauled(sim, h, a);
+    expect(a.hp).toBeGreaterThan(100);
+    expect(a.pos.z).toBeLessThan(origin.z + gate.z - gate.hd);
+  });
+
+  it('carries an ally over a rolling boulder that would have bowled them aside', () => {
+    const { sim, h, a, inst, floor, origin } = floorWith((f) => f.rollers.length > 0);
+    const boulder = sim.entities.get(inst.rollerIds[0]);
+    const lane = floor.rollers[0];
+    if (!boulder) throw new Error('no boulder');
+    const z = origin.z + (lane.z0 + lane.z1) / 2;
+    boulder.pos = sim.ctx.groundPos(origin.x + lane.x, z);
+    place(sim, a, origin.x + lane.x, z);
+    place(sim, h, origin.x + lane.x, z - 9);
+    a.hp = 1;
+    expect(throwAt(sim, h, a)).toEqual([]);
+    sim.tick();
+    expect(a.leap).toBeTruthy();
+    expect(a.riftRollerUntil ?? 0).toBe(0);
+    fly(sim, a);
+    expect(a.hp).toBeGreaterThan(100);
+    expect(gap(h, a)).toBeLessThan(3);
+  });
+});
+
+describe('Muster Grapnel on rift ice', () => {
+  function iceRoom() {
+    const { sim, h, a, floor, origin } = floorWith((f) => f.iceZone !== null);
+    const ice = floor.iceZone;
     if (!ice) throw new Error('no ice');
-    const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
     return { sim, h, a, ice: { ...ice, x: origin.x + ice.x, z: origin.z + ice.z } };
   }
 

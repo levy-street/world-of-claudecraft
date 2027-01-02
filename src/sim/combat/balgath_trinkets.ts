@@ -28,10 +28,10 @@ import {
 import { isDelvePos } from '../data';
 import { shareInstanceSpace } from '../instances/shared_instance';
 import { forceDismount } from '../mounts';
-import { riftPlayerLift } from '../rift/runs';
+import { riftHaulLandingBarred, riftPlayerLift } from '../rift/runs';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
-import { type Aura, type Entity, MELEE_RANGE } from '../types';
+import { type Aura, type Entity, MELEE_RANGE, type Vec3 } from '../types';
 import { isStunned } from './cc';
 import { summonGuardian } from './guardians';
 import { sweptLanding } from './heroic_leap';
@@ -379,7 +379,11 @@ function throwGrapnel(
   // Armed in the lift-free frame the movement step flies it in, or a haul off a rift's
   // raised deck drops on its first tick (heroic_leap.ts armHeroicLeap has the full story).
   const feetY = target.pos.y - riftPlayerLift(ctx, target);
-  const landing = sweptLanding(ctx, target, aim, feetY, !isDelvePos(target.pos.x));
+  const sweep = (to: Vec3) => sweptLanding(ctx, target, to, feetY, !isDelvePos(target.pos.x));
+  let landing = sweep(aim);
+  // Your side can be a rift's way out or the far side of its closed gate. The ground
+  // under your own feet never is.
+  if (riftHaulLandingBarred(ctx, landing)) landing = sweep(p.pos);
   target.chargeTargetId = null;
   target.chargePath = [];
   target.leap = {

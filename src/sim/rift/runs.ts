@@ -1152,6 +1152,30 @@ function evictHoardEntrant(ctx: SimContext, inst: RiftInstance, pid: number): vo
 
 // ---- Per-tick drivers -------------------------------------------------------
 
+/**
+ * Whether a haul (the Muster Grapnel) must not set a body down at `pos`: inside the
+ * walk-in radius of a way out or down, which would carry it off the floor, or past a
+ * closed gate, whose clamp would cut the flight short of its landing.
+ */
+export function riftHaulLandingBarred(ctx: SimContext, pos: Vec3): boolean {
+  const inst = riftInstanceAtPos(ctx, pos);
+  if (!inst) return false;
+  const near = (id: number | null, radius: number): boolean => {
+    const e = id === null ? undefined : ctx.entities.get(id);
+    return e !== undefined && dist2d(pos, e.pos) < radius;
+  };
+  if (near(inst.beaconId, BEACON_TRIGGER_RADIUS)) return true;
+  if (near(inst.exitId, PORTAL_TRIGGER_RADIUS)) return true;
+  if (inst.descentOpen && near(inst.descentId, PORTAL_TRIGGER_RADIUS)) return true;
+  const gate = floorForInstance(inst).gate;
+  if (!gate || inst.gateOpen) return false;
+  const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
+  return (
+    Math.abs(pos.x - origin.x - gate.x) < gate.hw &&
+    pos.z - origin.z > gate.z - gate.hd - PLAYER_BODY_R
+  );
+}
+
 export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
   if (p.kind !== 'player') return;
 
@@ -1160,10 +1184,14 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
     if (!inst) return;
     const origin = riftInstanceOrigin(inst.slot, inst.floorIndex);
     const floor = floorForInstance(inst);
+    // A body another player is hauling through the air (the Muster Grapnel) is not
+    // walking: it passes over the ways out and down, and neither starts an ice slide
+    // nor keeps one it was in.
+    const hauled = p.hauledTick === ctx.tickCount;
 
     // Way out: the entry beacon returns you to the overworld any time, so a run
     // is never a dead end (too hard / stuck / lost).
-    if (inst.beaconId !== null) {
+    if (inst.beaconId !== null && !hauled) {
       const beacon = ctx.entities.get(inst.beaconId);
       if (beacon && dist2d(p.pos, beacon.pos) < BEACON_TRIGGER_RADIUS) {
         leaveRift(ctx, p.id);
@@ -1171,7 +1199,7 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
       }
     }
     // Exit portal -> leave.
-    if (inst.exitId !== null) {
+    if (inst.exitId !== null && !hauled) {
       const exit = ctx.entities.get(inst.exitId);
       if (exit && dist2d(p.pos, exit.pos) < PORTAL_TRIGGER_RADIUS) {
         leaveRift(ctx, p.id);
@@ -1179,7 +1207,7 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
       }
     }
     // Open descent -> go deeper.
-    if (inst.descentOpen && inst.descentId !== null) {
+    if (inst.descentOpen && inst.descentId !== null && !hauled) {
       const desc = ctx.entities.get(inst.descentId);
       if (desc && dist2d(p.pos, desc.pos) < PORTAL_TRIGGER_RADIUS) {
         descendRift(ctx, p.id);
@@ -1193,9 +1221,6 @@ export function updateRiftTriggers(ctx: SimContext, p: Entity): void {
     // reach solid ground at the sheet's edge. `runDespawnDecay` snapshotted prevPos
     // = this tick's pre-move pos, so `pos - prevPos` is the drive this tick, and the
     // glide advances from prevPos each tick (discarding further steering input).
-    // A body another player is hauling through the air (the Muster Grapnel) is not
-    // driving on the ice: it neither starts a slide nor keeps one it was in.
-    const hauled = p.hauledTick === ctx.tickCount;
     if (floor.iceZone && !hauled) {
       const onIce = inIceZone(floor.iceZone, p.pos.x - origin.x, p.pos.z - origin.z);
       const sliding = (p.riftSlideDirX ?? 0) !== 0 || (p.riftSlideDirZ ?? 0) !== 0;
@@ -1911,7 +1936,7 @@ function tickRiftRollers(
     // and chipped; the cooldown makes one pass cost one hit, not one per tick.
     for (const pid of instancePlayerIds(ctx, inst)) {
       const p = ctx.entities.get(pid);
-      if (!p || p.dead || p.jumping) continue;
+      if (!p || p.dead || p.jumping || p.leap?.landingHeal) continue;
       if (dist2d(p.pos, e.pos) >= lane.r + PLAYER_BODY_R) continue;
       if (ctx.time < (p.riftRollerUntil ?? 0)) continue;
       p.riftRollerUntil = ctx.time + ROLLER_HIT_COOLDOWN;
