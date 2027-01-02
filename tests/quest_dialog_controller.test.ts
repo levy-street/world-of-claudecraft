@@ -394,6 +394,17 @@ describe('QuestDialogController', () => {
     }
   });
 
+  it('Lex tells the uptime under the greeting, and no other NPC does', () => {
+    const uptime = (templateId: string) => {
+      const talk = harness(npc(10, templateId), 'none', {}, { worldQuestTime: 7_260 });
+      talk.controller.open(10);
+      expect(talk.element.style.display, templateId).toBe('block');
+      return talk.element.querySelector('[data-server-uptime]')?.textContent ?? null;
+    };
+    expect(uptime('lexqc')).toBe('"The server has been up for 2 hours and 1 minute."');
+    expect(uptime('captain_thessaly')).toBeNull();
+  });
+
   it('a clue hand-over at an ordinary quest giver renders the row and the click sends the interact', () => {
     // The 2026-09-22 playtest bug: the fenwitch salt hunt's first step is a
     // hand-over of one cooking salt at Mother Sedge, an ORDINARY quest giver.

@@ -247,6 +247,45 @@ describe('a world NPC on its WOC body', () => {
   });
 });
 
+describe('an NPC that is a player likeness (NpcLookDef.gear)', () => {
+  it('Lex wears the gear with the helm on, blade sheathed and nothing else in hand', async () => {
+    const { body, frame, manifest, looks, diff } = await world();
+    manifest.VISUALS.player_shaman = manifest.VISUALS[KEY];
+    const e = npc('lexqc');
+    const v = body(e);
+    const dressed = v as unknown as {
+      wocWornItems: (string | null)[];
+      weaponItemId: string | null;
+      offhandItemId: string | null;
+      bareWhenUnarmed: boolean;
+      stow: { attached: boolean };
+    };
+    const gear = looks.npcLookFor('lexqc')?.gear?.equipped;
+    expect(dressed.wocWornItems).toContain('deathlord_warplate');
+    expect(dressed.wocWornItems).toContain(gear?.helmet);
+    expect(diff.diffWornArmor(e, v)).toBe(false);
+    frame(v);
+    frame(v);
+    expect(drawn(v, 'Helm')).toBe(true);
+    // the equipped greatblade on the back, and no class default standing in off hand
+    expect(dressed.weaponItemId).toBe('heroic_wyrmfang_greatblade');
+    expect(dressed.stow.attached).toBe(true);
+    expect(dressed.offhandItemId).toBeNull();
+    expect(dressed.bareWhenUnarmed).toBe(true);
+  });
+
+  it('calls the under-armor atlas retry from its own frame too', async () => {
+    const { body, frame, manifest } = await world();
+    manifest.VISUALS.player_shaman = manifest.VISUALS[KEY];
+    const v = body(npc('lexqc'));
+    const atlas = (v as unknown as { wocAtlas: { retryFailed(): void } }).wocAtlas;
+    const retry = vi.spyOn(atlas, 'retryFailed');
+    frame(v);
+    frame(v);
+    expect(retry).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('a pooled NPC body', () => {
   // The pool hands a body its gate alone (PooledVisualLifecycle.take), and the zone
   // prewarm seeds NPC bodies that never met the renderer's queue at all. One taken before

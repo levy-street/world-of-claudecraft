@@ -6693,6 +6693,10 @@ export const nl_NL: EnTranslations = {
       "replaceConfirmCostItem": "{name} x{count}",
       "replaceConfirmAccept": "Vervangen"
     },
+    "serverUptime": {
+      "line": "The server has been up for {uptime}.",
+      "justStarted": "The server came up less than a minute ago."
+    },
     "training": {
       "title": "Opleiding: {name}",
       "close": "Sluit opleiding",
@@ -27409,6 +27413,11 @@ export const nl_NL: EnTranslations = {
         "name": "Mira Fairweather",
         "title": "Gildewerver",
         "greeting": "Zoek je een groep? Elke crypte, elk bastion en elke tempel op deze kaart staat op mijn lijst. Vertel waar je heen gaat."
+      },
+      "lexqc": {
+        "name": "Lex",
+        "title": "Highwatch Regular",
+        "greeting": "Been standing here a good while, {className}. You start to keep count."
       },
       "farmer_jessica": {
         "name": "Landbouwer Jessica",

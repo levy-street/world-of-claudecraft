@@ -6693,6 +6693,10 @@ export const zh_TW: EnTranslations = {
       "replaceConfirmCostItem": "{name} {count} 個",
       "replaceConfirmAccept": "替換"
     },
+    "serverUptime": {
+      "line": "伺服器已經運行了{uptime}。",
+      "justStarted": "伺服器啟動還不到一分鐘。"
+    },
     "training": {
       "title": "訓練：{name}",
       "close": "關閉訓練",
@@ -27409,6 +27413,11 @@ export const zh_TW: EnTranslations = {
         "name": "米拉·費爾韋瑟",
         "title": "公會招募官",
         "greeting": "在找隊伍嗎？這張地圖上的每座墓穴、堡壘和神殿都在我的名單上。告訴我你要去哪兒。"
+      },
+      "lexqc": {
+        "name": "Lex",
+        "title": "高望常客",
+        "greeting": "我在這兒站了很久了，{className}。站久了，就會開始數日子。"
       },
       "farmer_jessica": {
         "name": "農婦潔西卡",

@@ -8800,6 +8800,10 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
     'Ищешь отряд? У каждого склепа, бастиона и храма на этой карте есть имя в моём списке. Скажи, куда держишь путь.',
   'entities.npcs.guild_recruiter_mira_fairweather.name': 'Мира Фэйрвезер',
   'entities.npcs.guild_recruiter_mira_fairweather.title': 'Вербовщица гильдии',
+  'entities.npcs.lexqc.title': 'Завсегдатай Хайвотча',
+  'entities.npcs.lexqc.greeting': 'Давно я тут стою, {className}. Поневоле начинаешь считать.',
+  'hudChrome.serverUptime.line': 'Время работы сервера: {uptime}.',
+  'hudChrome.serverUptime.justStarted': 'Сервер запустился меньше минуты назад.',
   'entities.npcs.guildmaster_hesper_dunmore.greeting':
     'Добро пожаловать в Зал Фонаря, {className}. Тобиас вывешивает контракты недели на доску, Гаррик меняет наши печати на почести, которые не стыдно носить, а Мира найдёт тебе отряд к любой двери под горой. Принеси трофей, и он повиснет в зале за моей спиной.',
   'entities.npcs.guildmaster_hesper_dunmore.name': 'Геспер Данмор',

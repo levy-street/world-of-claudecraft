@@ -1,14 +1,14 @@
 {
   "version": 2,
   "meta": {
-    "id": "live-42722-5ac5a288-c5a98e78-157d-421e9565-e4972e75",
+    "id": "live-42822-de8a1212-c3eaf4c2-157d-421e9565-e4972e75",
     "name": "Live world",
     "description": "",
     "createdAt": 0,
     "updatedAt": 0,
     "seed": 20061,
     "parentId": "",
-    "overworldBase": "42722-5ac5a288-c5a98e78",
+    "overworldBase": "42822-de8a1212-c3eaf4c2",
     "overworldRevision": "157d-421e9565-e4972e75"
   },
   "content": {
@@ -5949,6 +5949,20 @@
           "writ_of_the_hollow_grin",
           "reins_emberbristle_broom"
         ],
+        "dynamic": true
+      },
+      "lexqc": {
+        "id": "lexqc",
+        "name": "Lex",
+        "title": "Highwatch Regular",
+        "pos": {
+          "x": 8.04,
+          "z": 665.79
+        },
+        "facing": -2.124,
+        "color": 3108784,
+        "questIds": [],
+        "greeting": "Been standing here a good while, $C. You start to keep count.",
         "dynamic": true
       }
     },

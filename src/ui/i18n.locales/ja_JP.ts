@@ -6973,6 +6973,11 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
     '仲間を探してる？この地図にある墓所も砦も神殿も、みんな私のリストに名前があるわ。どこへ行くのか教えて。',
   'entities.npcs.guild_recruiter_mira_fairweather.name': 'ミラ・フェアウェザー',
   'entities.npcs.guild_recruiter_mira_fairweather.title': 'ギルドの募集係',
+  'entities.npcs.lexqc.title': 'ハイウォッチの常連',
+  'entities.npcs.lexqc.greeting':
+    'ここにはずいぶん長く立っているよ、{className}。そのうち数えるようになるものさ。',
+  'hudChrome.serverUptime.line': 'サーバーは{uptime}稼働し続けているよ。',
+  'hudChrome.serverUptime.justStarted': 'サーバーが起動してから、まだ1分も経っていないよ。',
   'entities.npcs.guildmaster_hesper_dunmore.greeting':
     '燈火の館へようこそ、{className}。今週の契約はトバイアスが掲示板に貼っている。ギャリックは我らの印章を身につける価値のある栄誉と交換し、ミラは山の下のどの扉へ向かう仲間でも見つけてくれる。戦利品を持ち帰れば、私の後ろの広間に飾られるだろう。',
   'entities.npcs.guildmaster_hesper_dunmore.name': 'ヘスパー・ダンモア',

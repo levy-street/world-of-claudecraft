@@ -6693,6 +6693,10 @@ export const ru_RU: EnTranslations = {
       "replaceConfirmCostItem": "{name}: {count}",
       "replaceConfirmAccept": "Заменить"
     },
+    "serverUptime": {
+      "line": "Время работы сервера: {uptime}.",
+      "justStarted": "Сервер запустился меньше минуты назад."
+    },
     "training": {
       "title": "Обучение: {name}",
       "close": "Закрыть обучение",
@@ -27409,6 +27413,11 @@ export const ru_RU: EnTranslations = {
         "name": "Мира Фэйрвезер",
         "title": "Вербовщица гильдии",
         "greeting": "Ищешь отряд? У каждого склепа, бастиона и храма на этой карте есть имя в моём списке. Скажи, куда держишь путь."
+      },
+      "lexqc": {
+        "name": "Lex",
+        "title": "Завсегдатай Хайвотча",
+        "greeting": "Давно я тут стою, {className}. Поневоле начинаешь считать."
       },
       "farmer_jessica": {
         "name": "Фермер Джессика",

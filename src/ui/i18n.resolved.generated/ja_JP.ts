@@ -6693,6 +6693,10 @@ export const ja_JP: EnTranslations = {
       "replaceConfirmCostItem": "{name} {count}個",
       "replaceConfirmAccept": "置き換える"
     },
+    "serverUptime": {
+      "line": "サーバーは{uptime}稼働し続けているよ。",
+      "justStarted": "サーバーが起動してから、まだ1分も経っていないよ。"
+    },
     "training": {
       "title": "訓練：{name}",
       "close": "訓練を閉じる",
@@ -27409,6 +27413,11 @@ export const ja_JP: EnTranslations = {
         "name": "ミラ・フェアウェザー",
         "title": "ギルドの募集係",
         "greeting": "仲間を探してる？この地図にある墓所も砦も神殿も、みんな私のリストに名前があるわ。どこへ行くのか教えて。"
+      },
+      "lexqc": {
+        "name": "Lex",
+        "title": "ハイウォッチの常連",
+        "greeting": "ここにはずいぶん長く立っているよ、{className}。そのうち数えるようになるものさ。"
       },
       "farmer_jessica": {
         "name": "農婦ジェシカ",

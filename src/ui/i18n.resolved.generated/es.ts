@@ -6693,6 +6693,10 @@ export const es: EnTranslations = {
       "replaceConfirmCostItem": "{name} x{count}",
       "replaceConfirmAccept": "Reemplazar"
     },
+    "serverUptime": {
+      "line": "The server has been up for {uptime}.",
+      "justStarted": "The server came up less than a minute ago."
+    },
     "training": {
       "title": "Formación: {name}",
       "close": "Cerrar entrenamiento",
@@ -27409,6 +27413,11 @@ export const es: EnTranslations = {
         "name": "Mira Fairweather",
         "title": "Reclutadora de Hermandad",
         "greeting": "¿Buscas grupo? Cada cripta, bastión y templo de este mapa tiene un nombre en mi lista. Dime adónde te diriges."
+      },
+      "lexqc": {
+        "name": "Lex",
+        "title": "Highwatch Regular",
+        "greeting": "Been standing here a good while, {className}. You start to keep count."
       },
       "farmer_jessica": {
         "name": "Granjera Jessica",

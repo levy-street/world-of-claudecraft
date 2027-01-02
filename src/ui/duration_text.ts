@@ -8,7 +8,7 @@
 //
 // DOM-free (registered in tests/architecture.test.ts UI_PURE_CORES).
 
-import { formatDuration, formatNumber } from './i18n';
+import { formatDuration, formatList, formatNumber } from './i18n';
 
 const unit = (value: number, unitName: 'day' | 'hour' | 'minute'): string =>
   formatNumber(value, { style: 'unit', unit: unitName, unitDisplay: 'long' });
@@ -22,4 +22,17 @@ export function durationText(seconds: number): string {
   if (s >= 3_600) return unit(Math.floor(s / 3_600), 'hour');
   if (s >= 60) return unit(Math.floor(s / 60), 'minute');
   return formatDuration(s);
+}
+
+/** An elapsed time in days, hours and whole minutes ("2 days, 14 hours, and 16
+ *  minutes"), zero parts left out. Never rounds up: the time has not passed yet. */
+export function elapsedText(seconds: number): string {
+  const minutes = Math.max(0, Math.floor(seconds / 60));
+  const parts: string[] = [];
+  const days = Math.floor(minutes / 1_440);
+  const hours = Math.floor((minutes % 1_440) / 60);
+  if (days > 0) parts.push(unit(days, 'day'));
+  if (hours > 0) parts.push(unit(hours, 'hour'));
+  if (minutes % 60 > 0 || parts.length === 0) parts.push(unit(minutes % 60, 'minute'));
+  return formatList(parts);
 }

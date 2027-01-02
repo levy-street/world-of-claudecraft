@@ -9,25 +9,125 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "es_ES": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "fr_FR": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "fr_CA": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
-  "zh_CN": [],
-  "zh_TW": [],
-  "ko_KR": [],
-  "ja_JP": [],
-  "pt_BR": [],
-  "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "it_IT": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "de_DE": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "zh_CN": [
+    "entities.npcs.lexqc.name"
+  ],
+  "zh_TW": [
+    "entities.npcs.lexqc.name"
+  ],
+  "ko_KR": [
+    "entities.npcs.lexqc.name"
+  ],
+  "ja_JP": [
+    "entities.npcs.lexqc.name"
+  ],
+  "pt_BR": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "ru_RU": [
+    "entities.npcs.lexqc.name"
+  ],
+  "cs_CZ": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "nl_NL": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "pl_PL": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "id_ID": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "tr_TR": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "sv_SE": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "vi_VN": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ],
+  "da_DK": [
+    "entities.npcs.lexqc.greeting",
+    "entities.npcs.lexqc.name",
+    "entities.npcs.lexqc.title",
+    "hudChrome.serverUptime.justStarted",
+    "hudChrome.serverUptime.line"
+  ]
 };

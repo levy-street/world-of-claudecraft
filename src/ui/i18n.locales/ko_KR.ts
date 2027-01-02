@@ -6926,6 +6926,11 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
     '동료를 찾나요? 이 지도에 있는 모든 묘지와 요새와 신전이 내 명단에 있어요. 어디로 가는지 말해 줘요.',
   'entities.npcs.guild_recruiter_mira_fairweather.name': '미라 페어웨더',
   'entities.npcs.guild_recruiter_mira_fairweather.title': '길드 모집관',
+  'entities.npcs.lexqc.title': '하이워치 단골',
+  'entities.npcs.lexqc.greeting':
+    '여기 꽤 오래 서 있었지, {className}. 그러다 보면 날을 세게 되더군.',
+  'hudChrome.serverUptime.line': '서버가 켜진 지 {uptime} 지났어.',
+  'hudChrome.serverUptime.justStarted': '서버가 켜진 지 아직 1분도 안 됐어.',
   'entities.npcs.guildmaster_hesper_dunmore.greeting':
     '등불 회관에 온 것을 환영하네, {className}. 이번 주 계약은 토바이어스가 게시판에 붙여 두었고, 개릭은 우리 인장을 걸칠 만한 명예와 바꿔 주지. 미라는 산 아래 어느 문으로 가든 동료를 찾아 줄 걸세. 전리품을 가져오면 내 뒤의 전당에 걸리게 될 거야.',
   'entities.npcs.guildmaster_hesper_dunmore.name': '헤스퍼 던모어',

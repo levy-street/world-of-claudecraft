@@ -6693,6 +6693,10 @@ export const vi_VN: EnTranslations = {
       "replaceConfirmCostItem": "{name} x{count}",
       "replaceConfirmAccept": "Thay Thế"
     },
+    "serverUptime": {
+      "line": "The server has been up for {uptime}.",
+      "justStarted": "The server came up less than a minute ago."
+    },
     "training": {
       "title": "Đào tạo: {name}",
       "close": "Đóng đào tạo",
@@ -27409,6 +27413,11 @@ export const vi_VN: EnTranslations = {
         "name": "Mira Fairweather",
         "title": "Người Tuyển Quân Bang Hội",
         "greeting": "Tìm nhóm ư? Mỗi hầm mộ, pháo đài, đền trên bản đồ đều có tên trong danh sách tôi. Nói nơi bạn muốn tới đi."
+      },
+      "lexqc": {
+        "name": "Lex",
+        "title": "Highwatch Regular",
+        "greeting": "Been standing here a good while, {className}. You start to keep count."
       },
       "farmer_jessica": {
         "name": "Nông Dân Jessica",

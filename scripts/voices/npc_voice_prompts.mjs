@@ -1219,6 +1219,9 @@ export const VOICE_ALIAS = {
   contract_clerk_tobias_wren: 'bursar_fernando',
   guild_quartermaster_garrick_holt: 'heroic_quartermaster',
   guild_recruiter_mira_fairweather: 'watcher_maren',
+  // Lex in the Highwatch square (src/sim/content/highwatch_lexqc.ts): a ROLE match, the
+  // Fenbridge provisioner's plain working baritone.
+  lexqc: 'provisioner_hale',
   // The Proving Shore four (src/sim/content/proving_shore.ts, the tutorial
   // island). Like Warmarshal Draven Kole above, these are ROLE matches rather
   // than the same character recurring under a suffixed id: each borrows the

@@ -4748,6 +4748,8 @@ export interface NpcDef {
   // A seasonal event's keeper (src/sim/seasonal/): her nameplate shows her own
   // title rather than the role her small shop would otherwise classify as.
   seasonalKeeper?: true;
+  // Tells the realm's uptime under the greeting (src/ui/hud/quest/server_uptime_view.ts).
+  uptimeTeller?: true;
   greeting: string;
   /** Authored patrol route; sanitized in map_doc sanitizeNpc. */
   route?: NpcRoute;

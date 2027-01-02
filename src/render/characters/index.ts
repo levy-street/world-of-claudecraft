@@ -147,8 +147,12 @@ export function createCharacterVisual(
   // props take the place of the class's own hands.
   // A Studio-authored rig pick keeps that rig's own hands and head too.
   const npcLook = formKey || authoredRigOverride(e) ? null : npcLookFor(e.templateId, e.kind);
+  // A player's likeness (NpcLookDef.gear) keeps the class hands and holds its own items.
+  const npcGear = npcLook?.gear;
   const weaponOverride = npcLook
-    ? npcHeldProps(npcLook.props)
+    ? npcGear
+      ? null
+      : npcHeldProps(npcLook.props)
     : !formKey && key === 'player_mech' && e.kind === 'player'
       ? mechHeldWeaponOverride(e.templateId as PlayerClass)
       : null;
@@ -182,15 +186,15 @@ export function createCharacterVisual(
     const born: AssembleOptions = {
       ...opts,
       wocHead: wocHeadApp ?? null,
-      bareWhenUnarmed: e.kind === 'player',
+      bareWhenUnarmed: e.kind === 'player' || npcGear !== undefined,
     };
     const visual = new CharacterVisual(
       key,
       e.color,
       formKey ? 0 : (e.skin ?? 0),
-      formKey ? null : e.mainhandItemId,
+      formKey ? null : (npcGear?.equipped.mainhand ?? e.mainhandItemId),
       weaponOverride,
-      formKey ? null : e.offhandItemId,
+      formKey ? null : (npcGear?.equipped.offhand ?? e.offhandItemId),
       look,
       localPlayer ? born : { ...born, wocArmorDetail: 'crowd' },
     );
@@ -209,12 +213,18 @@ export function createCharacterVisual(
       visual.setBodyScale(wocBodyScaleOf(e.modularAppearance));
     }
     // ...and an NPC its authored one, in its class kit with the head bare, so no
-    // helm or hood ever covers the face. Nothing diffs an NPC per frame
+    // helm or hood ever covers the face (a player's likeness wears its own gear instead,
+    // helm and all: NpcLookDef.gear). Nothing diffs an NPC per frame
     // (live_look_diff.ts dresses players only): its look never changes.
     if (npcLook) {
       visual.setWocHeadLook(npcLook.app);
       visual.setBodyScale(wocBodyScaleOf(npcLook.app));
-      visual.setWocDefaultEquipment(true);
+      if (npcGear) {
+        visual.setWocEquipment(npcGear.equipped, false, true);
+        if (npcGear.weaponStowed) visual.setWeaponStowed(true);
+      } else {
+        visual.setWocDefaultEquipment(true);
+      }
     }
     return visual;
   } catch (err) {

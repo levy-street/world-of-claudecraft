@@ -601,6 +601,7 @@ const NPC_IDS = [
   'contract_clerk_tobias_wren', // the Highwatch guild's contract clerk (zone 3)
   'guild_quartermaster_garrick_holt', // the Highwatch guild's quartermaster (zone 3)
   'guild_recruiter_mira_fairweather', // the Highwatch guild's recruiter (zone 3)
+  'lexqc', // the uptime teller in the Highwatch square (zone 3)
   // The farmer NPCs (the farming go-live), one per farming hub, in the same
   // tier order as the corresponding FARM_PATCHES rows.
   'farmer_jessica', // Eastbrook allotments (zone 1, tier 1)
