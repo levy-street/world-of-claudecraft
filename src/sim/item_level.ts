@@ -79,6 +79,7 @@ import {
 import { lootQualityItemLevelBonus } from './loot_quality/core';
 import { COLLECTION_PERFECTING_SOURCE_INCREASE } from './professions/perfecting_bonus';
 import { RIFT_BAND_SHELLS, riftBandItemLevel } from './rift/band_ladder';
+import { RIFTFORGED_BAND_ITEM_ID, riftforgedBandItemLevel } from './rift/riftforged_band';
 import type { ItemDef, ItemInstancePayload } from './types';
 
 export {
@@ -144,9 +145,9 @@ export const RIFT_CLEAR_LOOT_SOURCE_LEVEL = HEROIC_LOOT_SOURCE_LEVEL; // 25
 // the raid loot source level, so they land at item level 37 (27 + legendary 10).
 // This is a deliberate exception to "a rift never mints above its own tier": the
 // maintainer's call is that the S legendaries ARE top-of-game gear, gated behind
-// a 0.3% roll on the hardest rank of content whose portals spawn a handful of
-// times a day server-wide. They are NOT flagged as raid drops (itemFromRaid stays
-// false); only the source level is shared.
+// a 2.3% roll (RIFT_LEGENDARY_CHANCE_S) on the hardest rank of content whose
+// portals spawn a handful of times a day server-wide. They are NOT flagged as
+// raid drops (itemFromRaid stays false); only the source level is shared.
 export const RIFT_LEGENDARY_LOOT_SOURCE_LEVEL = NYTHRAXIS_RAID_LOOT_SOURCE_LEVEL; // 27
 
 // itemScore weights: how many armor points and how much weapon DPS count as one
@@ -476,16 +477,21 @@ export function itemLevel(item: ItemDef): number | undefined {
 }
 
 /** Display a copy's earned tier without repricing static budgets or cosmetic
- *  promotion. Only the new collections earn three item levels when Perfected;
+ *  promotion. Only the new collections earn item levels when Perfected
+ *  (COLLECTION_PERFECTING_SOURCE_INCREASE);
  *  their partial ranks and the 17 legacy Masterwrought items keep the base tier. */
 export function itemInstanceLevel(
   item: ItemDef,
   instance?: ItemInstancePayload,
 ): number | undefined {
+  // A Riftforged Band copy reads its rank and socketed gems (the static shell
+  // registers no source, like the legacy band shells).
   const level =
-    instance?.rift && RIFT_BAND_SHELLS[item.id]
-      ? riftBandItemLevel(instance.rift.tier, instance.rift.upgradeLevel)
-      : itemLevel(item);
+    instance?.riftBand && item.id === RIFTFORGED_BAND_ITEM_ID
+      ? riftforgedBandItemLevel(instance.riftBand)
+      : instance?.rift && RIFT_BAND_SHELLS[item.id]
+        ? riftBandItemLevel(instance.rift.tier, instance.rift.upgradeLevel)
+        : itemLevel(item);
   if (level === undefined) return undefined;
   const perfected =
     instance?.perfected === true && crucibleCollectionForItem(item.id)

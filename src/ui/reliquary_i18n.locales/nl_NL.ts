@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Riftbanden',
-    desc: 'De persoonlijke Riftbanden, geslagen voor elke kampioen in de groep die de eerste voltooiing van een gerangschikte Rift wint. Een personage kan alleen het zijne bezitten.',
+    desc: 'De Riftbanden van de eerste Rift-races. Deze banden worden niet langer geslagen; de pagina eert de kampioenen die ze bewaren.',
   },
   conquerors_ignivar: {
     name: 'Smeltkroes van de Laatste Bron',

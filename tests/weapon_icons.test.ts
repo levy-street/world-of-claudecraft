@@ -120,7 +120,12 @@ describe('painted weapon inventory icons', () => {
     // + the membership weapon batch (membership-weapon-2026-10-14): 20.
     // Integration 45 replaces the former shared faction batch with three painted batches.
     // The feral staff retains its original separate painting batch.
-    expect(weaponBatches).toHaveLength(25);
+    expect(weaponBatches).toHaveLength(26);
+    const voidsongBatch = weaponBatches.find(
+      ({ batchId }) => batchId === 'voidsong-mace-2026-12-13',
+    );
+    expect(voidsongBatch?.itemIds).toEqual(['voidsong_dirk']);
+    expect(voidsongBatch?.provenanceRecord).toBe('docs/achievements/voidsong-mace-2026-12-13/');
     const historicalBatch = weaponBatches.find(
       ({ batchId }) => batchId === 'placeholder-art-completion-weapons-2026-08-09',
     );
@@ -354,6 +359,7 @@ describe('painted weapon inventory icons', () => {
     expect(historicalBatch?.itemIds).toEqual(
       expected.filter(
         (id) =>
+          id !== 'voidsong_dirk' &&
           !replacementWeaponIds.includes(id) &&
           !integrationWeaponIds.includes(id) &&
           !masterwroughtWeaponIds.includes(id) &&
@@ -382,7 +388,7 @@ describe('painted weapon inventory icons', () => {
         .sort(),
     ).toEqual(expected);
 
-    for (const batch of [historicalBatch, replacementBatch]) {
+    for (const batch of [historicalBatch, replacementBatch, voidsongBatch]) {
       expect(batch?.source).toBe('OpenAI built-in image generation');
       expect(batch?.owner).toBe('World of ClaudeCraft');
       expect(batch?.license).toContain('project asset');

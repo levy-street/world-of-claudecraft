@@ -40,13 +40,13 @@ import {
 const REPO_ROOT = path.join(__dirname, '..');
 const EVIDENCE_ROOT = path.join(REPO_ROOT, 'docs/screenshots/fenbridge-rebuild/assets');
 const INTAKE_ROOT = path.join(REPO_ROOT, 'docs/design/fenbridge-rebuild/img2threejs');
-// package.json is a fingerprint input, so the v0.45.4 version bump requires
+// package.json is a fingerprint input, so the v0.45.9 version bump requires
 // size-preserving reminting. Only sourceFingerprint metadata and sha256 pins
 // changed; geometry and texture payloads remain byte-identical.
 const EXPECTED_SOURCE_FINGERPRINT =
-  '1424f6161de44490cd308deaaaeb7d6fd2c5d81befa90d73babd393ad96ae2fe';
+  'f914d4133fe64696780b480b7af998cc492e5307d99af77b1ecc1a437d606a25';
 const EXPECTED_SUPPORT_FINGERPRINT =
-  'ce9c07dde16bbddf7d44b29bcddd2ac4efc5e0d993c7ea93d42a85037314d38b';
+  '25b16c52c2e2364b27ca3f890e89950563e73e4ca3ec2db7252405bab0ecd71a';
 
 interface ExpectedArtifact {
   bytes: number;
@@ -58,85 +58,85 @@ interface ExpectedArtifact {
 const EXPECTED_ARTIFACTS: Readonly<Record<string, ExpectedArtifact>> = {
   warden_gatehouse: {
     bytes: 141_848,
-    sha256: 'e83d45d068515abd9d31f05edbb84cc8e7134f5749ccb0352a5887c682488972',
+    sha256: '874f20c5f9f6e180e0c844463252454d3a18a3d73a44ffcf8ac2b24bd7eb8311',
     triangles: 8_766,
     primitiveTriangles: [8_695, 71],
   },
   crooked_reed_inn: {
     bytes: 149_080,
-    sha256: '7a6182c3fba847d520aabc0d4f9f88d9293aaf6a3fb0041b87ed2bcd63ae7c8a',
+    sha256: '7e6b759993470d183546baf3763164921307a8ff0beb969cc369a3389c8621de',
     triangles: 8_949,
     primitiveTriangles: [8_807, 142],
   },
   lantern_chapel: {
     bytes: 107_392,
-    sha256: '1784169134315c46cf88496bd5984f828602b54f22c259a7ccdbe89fc7bba952',
+    sha256: '12f05236da8b49361a03ae3f3c0aa2a901fd3201f40dfe90320b6defc71199d9',
     triangles: 6_671,
     primitiveTriangles: [6_486, 185],
   },
   moonwort_apothecary: {
     bytes: 104_468,
-    sha256: 'bae5da35e57e33851e71c84c418eec31e647fcd2eb29f38ab4c88324173b2eb6',
+    sha256: '9ae6988045bf3f42a4fe659dd6ada5378d6dab51cb4f5b1719d5a2d0e0171d96',
     triangles: 6_086,
     primitiveTriangles: [6_017, 69],
   },
   gilded_strongbox: {
     bytes: 69_908,
-    sha256: 'c0299cec60898157ec174232a71303e0355d6e8f2b5c6179ea7cf9960502c077',
+    sha256: '6a5ae13993cc41507adcd621c32325d9063cdbf2e5a1c3d275c6024d3d56d347',
     triangles: 4_133,
     primitiveTriangles: [4_033, 100],
   },
   hesk_tannery: {
     bytes: 198_908,
-    sha256: 'db15103bccdf3a04e966365990450a18699a4fa7169203d6a274dc41d5ebf043',
+    sha256: '20e04feb57223f3486e9f8956b80c46a7e6dad44801bb1a5bad639f539a8ea9f',
     triangles: 12_740,
     primitiveTriangles: [12_581, 159],
   },
   scout_lodge: {
     bytes: 110_556,
-    sha256: 'ebaa1927e1ac95f9d8b1745f06375ab29a27ee414e72c2b2ebe1fac4cb30d448',
+    sha256: '84e8e432b23072286a4cd27090b455fa795e41444cad276375dccb8bf28472f4',
     triangles: 6_507,
     primitiveTriangles: [6_431, 76],
   },
   mirelight_cistern: {
     bytes: 48_940,
-    sha256: 'ab938d6ab58e81594fec315f84e3f764783f3a023eb76e881dfc63e93888f30b',
+    sha256: 'b05ce00b87a5fa9e9ed921af16576032afe90d19feacc8655fe1f23fba06b69f',
     triangles: 2_388,
     primitiveTriangles: [2_328, 60],
   },
   provision_stall: {
     bytes: 26_332,
-    sha256: '1413698c9d49ef1bc9a0c69ce5b55574c8ec2d3981d7de2c57931c91b6cc5d39',
+    sha256: 'e9bc3a0674b08b7921bdb3065024b6aa5a62befc8f7e6c664e094ff372c7aec9',
     triangles: 1_304,
     primitiveTriangles: [1_280, 24],
   },
   palisade_wing: {
     bytes: 15_680,
-    sha256: 'e8a657bc4ad5f0356472787e21d3c35d3d662f5dab7b873288769cc16d3e8293',
+    sha256: 'e267c6b769a001a2c75c52636109a6533decce9370a8db3529adff2660e091ce',
     triangles: 766,
     primitiveTriangles: [766],
   },
   gate_arch: {
     bytes: 24_276,
-    sha256: 'e783cbeb800dfac13fab31e4fb56f89592aea9b6291084fb88b0abdcf72ae7c3',
+    sha256: '9a45926a87336c4dac30098fa464c7b431f59dc57b0d866e93c0b0acdf2fc4cd',
     triangles: 1_216,
     primitiveTriangles: [1_192, 24],
   },
   boardwalk: {
     bytes: 9_264,
-    sha256: '2754de243be0515af81e9391a77f1fed5981c83adc8ae2199a14f45f7a90ebe8',
+    sha256: 'e2d2b1e099be7514aabe3841faee181f5311c96bcb7e8661008aeffcd3519661',
     triangles: 376,
     primitiveTriangles: [376],
   },
   muster_board: {
     bytes: 17_480,
-    sha256: '19dbb4fa9fec2409c9877364094a88bbbe45a1b47e55fa4ac41b62c72366f392',
+    sha256: '919996dc43a86874f71b9b4e284b5b7e822566c49de6a8de5ebe0a3634df0781',
     triangles: 760,
     primitiveTriangles: [736, 24],
   },
   muster_order: {
     bytes: 6_888,
-    sha256: '866c19e58faf0246b558ea34c3333ae8a5d987a4989b7e0c8f829504d42f1081',
+    sha256: 'b287989a6a8e86b9b34c4c3b36f3377ac9f64b7fc05c7596df8eb06b9e030201',
     triangles: 204,
     primitiveTriangles: [204],
   },

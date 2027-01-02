@@ -91,23 +91,32 @@ describe('ordered reference gear selection', () => {
     ).toEqual({ chest: chest.id, ring1: first.id, ring2: second.id });
   });
 
-  it('holds the legendary crafted sub-cap and leaves only truly uncoverable slots empty', () => {
+  it('wears two crafted legends and holds the Masterwrought cap, leaving only uncoverable slots empty', () => {
+    // The legendary sub-cap equals the two-piece Masterwrought cap, so both
+    // legends equip and a third Masterwrought piece falls back to plain gear.
     const chest = { ...armor('legendary_chest', 'chest', true), quality: 'legendary' as const };
     const waist = { ...armor('legendary_waist', 'waist', true), quality: 'legendary' as const };
-    const fallback = armor('plain_waist', 'waist');
-    const items = { [chest.id]: chest, [waist.id]: waist, [fallback.id]: fallback };
+    const feet = armor('masterwrought_feet', 'feet', true);
+    const fallback = armor('plain_feet', 'feet');
+    const items = {
+      [chest.id]: chest,
+      [waist.id]: waist,
+      [feet.id]: feet,
+      [fallback.id]: fallback,
+    };
     expect(
       selectLegalGear(
         'mage',
         'fire',
         [
           ['chest', [chest]],
-          ['waist', [waist, fallback]],
-          ['feet', []],
+          ['waist', [waist]],
+          ['feet', [feet, fallback]],
+          ['helmet', []],
         ],
         (id) => items[id],
       ),
-    ).toEqual({ chest: chest.id, waist: fallback.id });
+    ).toEqual({ chest: chest.id, waist: waist.id, feet: fallback.id });
   });
 
   it('falls back past class-illegal armor and spec-illegal offhand weapons', () => {

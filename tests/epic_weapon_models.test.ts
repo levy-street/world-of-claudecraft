@@ -2,8 +2,8 @@
 // two shield designs. Which items draw them, the shape their files must keep for the attach
 // path to seat them, and the fit each design takes.
 //
-// A weapon draws the set one rarity below its own, so LEGENDARY items draw this one (the two
-// forge legendaries keep the models made for them). There are few legendary weapons, so most
+// A weapon draws the set one rarity below its own, so LEGENDARY items draw this one (Voidsong
+// and the forge legendaries keep their own models). There are few legendary weapons, so most
 // of the set's finishes are drawn by nothing yet. Common, uncommon and rare weapons draw the
 // field set (tests/field_weapon_models.test.ts), epic weapons the rare set
 // (tests/rare_weapon_models.test.ts).
@@ -261,17 +261,12 @@ describe('which items draw the epic set', () => {
   const epicItems = Object.entries(ITEM_WEAPON_VARIANTS).filter(([, key]) => isEpicKey(key));
   /** The finishes an item draws. The rest of the set is in the tree and drawn by nothing
    *  yet: the owner is choosing what they go on. */
-  const USED = [
-    'dagger_epic_dragonfang_ivory_violet',
-    'staff_epic_hexwood_basin_turquoise',
-    'sword_epic_deathless_crucible_heart',
-  ];
+  const USED = ['staff_epic_hexwood_basin_turquoise', 'sword_epic_deathless_crucible_heart'];
 
-  it('is drawn by the three legendary weapons that are not forge legendaries', () => {
+  it('is drawn by the legendary staff and sword', () => {
     expect(epicItems.sort(([a], [b]) => a.localeCompare(b))).toEqual([
       ['deathless_heartwood', 'staff_epic_hexwood_basin_turquoise'],
       ['kingsbane_last_oath', 'sword_epic_deathless_crucible_heart'],
-      ['voidsong_dirk', 'dagger_epic_dragonfang_ivory_violet'],
     ]);
     expect(epicItems.map(([, key]) => key).sort()).toEqual(USED);
     // every finish of the set is a file, used or not: no stray file, none missing
@@ -305,8 +300,17 @@ describe('which items draw the epic set', () => {
     }
   });
 
-  // The two Ignivar forge legendaries were designed on their own and keep those models.
-  it('leaves the forge legendaries on the models made for them', () => {
+  it('attaches Voidsong through the one-hand mace grip and preloads its model', () => {
+    const key = 'hammer_legendary_voidsong';
+    const item = ITEMS.voidsong_dirk;
+    expect(item.kind === 'weapon' && weaponHand(item)).toBe('onehand');
+    expect(weaponTypeForItem(item.id)).toBe('mace');
+    expect(KAYKIT_WEAPON_ACCESSORY[key]).toBe('VAR_MACE');
+    expect(WEAPON_GRIP_OVERRIDES[key]).toEqual({ rot: [0, 180, 0] });
+    expect(manifestUrls()).toContain(model(key));
+  });
+
+  it('leaves Voidsong and the forge legendaries on the models made for them', () => {
     const legendary = Object.values(ITEMS)
       .filter((item) => item.quality === 'legendary' && !item.heroicOf)
       .filter((item) => item.kind === 'weapon' || isShieldItem(item))
@@ -317,7 +321,7 @@ describe('which items draw the epic set', () => {
       ['kingsbane_last_oath', 'sword_epic_deathless_crucible_heart'],
       ['varkhul_emberward', 'varkhul_emberward'],
       ['varkhul_forgebreaker', 'hammer_varkhul'],
-      ['voidsong_dirk', 'dagger_epic_dragonfang_ivory_violet'],
+      ['voidsong_dirk', 'hammer_legendary_voidsong'],
     ]);
   });
 

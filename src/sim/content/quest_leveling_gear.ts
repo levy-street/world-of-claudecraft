@@ -474,7 +474,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     stats: { armor: 24, sta: 1, int: 2 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, chest budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, chest budget 3.
   hedgerow_robe: {
     id: 'hedgerow_robe',
     name: 'Hedgerow Robe',
@@ -482,10 +482,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 26, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 23, sta: 1, int: 2, spi: 1 },
     sellValue: 200,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, legs budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, legs budget 2.
   hedgerow_leggings: {
     id: 'hedgerow_leggings',
     name: 'Hedgerow Leggings',
@@ -493,10 +493,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 23, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 21, sta: 1, int: 2 },
     sellValue: 180,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, feet budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, feet budget 2.
   hedgerow_slippers: {
     id: 'hedgerow_slippers',
     name: 'Hedgerow Slippers',
@@ -504,10 +504,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 17, sta: 1, int: 2 },
+    stats: { armor: 19, sta: 1, int: 2 },
     sellValue: 130,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, helmet budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, helmet budget 3.
   hedgerow_hood: {
     id: 'hedgerow_hood',
     name: 'Hedgerow Hood',
@@ -515,10 +515,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 22, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 25, sta: 1, int: 2, spi: 1 },
     sellValue: 170,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, gloves budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, gloves budget 2.
   hedgerow_gloves: {
     id: 'hedgerow_gloves',
     name: 'Hedgerow Gloves',
@@ -526,10 +526,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 16, sta: 1, int: 2 },
+    stats: { armor: 19, sta: 1, int: 2 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, shoulder budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, shoulder budget 2.
   hedgerow_mantle: {
     id: 'hedgerow_mantle',
     name: 'Hedgerow Mantle',
@@ -537,10 +537,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 22, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 20, sta: 1, int: 2 },
     sellValue: 150,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, waist budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, waist budget 2.
   hedgerow_sash: {
     id: 'hedgerow_sash',
     name: 'Hedgerow Sash',
@@ -548,10 +548,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 21, sta: 1, int: 2 },
+    stats: { armor: 19, sta: 1, int: 2 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, chest budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, chest budget 3.
   hedgerow_jerkin: {
     id: 'hedgerow_jerkin',
     name: 'Hedgerow Jerkin',
@@ -559,10 +559,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 45, agi: 2, sta: 1 },
+    stats: { armor: 40, agi: 2, sta: 1 },
     sellValue: 200,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, legs budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, legs budget 2.
   hedgerow_breeches: {
     id: 'hedgerow_breeches',
     name: 'Hedgerow Breeches',
@@ -570,10 +570,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 41, agi: 2, sta: 1 },
+    stats: { armor: 36, agi: 1, sta: 1 },
     sellValue: 180,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, feet budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, feet budget 2.
   hedgerow_boots: {
     id: 'hedgerow_boots',
     name: 'Hedgerow Boots',
@@ -581,10 +581,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 29, agi: 1, sta: 1 },
+    stats: { armor: 33, agi: 1, sta: 1 },
     sellValue: 130,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, helmet budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, helmet budget 3.
   hedgerow_cap: {
     id: 'hedgerow_cap',
     name: 'Hedgerow Cap',
@@ -592,10 +592,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 38, agi: 2, sta: 1 },
+    stats: { armor: 43, agi: 2, sta: 1 },
     sellValue: 170,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, gloves budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, gloves budget 2.
   hedgerow_grips: {
     id: 'hedgerow_grips',
     name: 'Hedgerow Grips',
@@ -603,10 +603,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 28, agi: 1, sta: 1 },
+    stats: { armor: 32, agi: 1, sta: 1 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, shoulder budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, shoulder budget 2.
   hedgerow_shoulderpads: {
     id: 'hedgerow_shoulderpads',
     name: 'Hedgerow Shoulderpads',
@@ -614,10 +614,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 38, agi: 2, sta: 1 },
+    stats: { armor: 34, agi: 1, sta: 1 },
     sellValue: 150,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, waist budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, waist budget 2.
   hedgerow_belt: {
     id: 'hedgerow_belt',
     name: 'Hedgerow Belt',
@@ -625,10 +625,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 36, agi: 1, sta: 1 },
+    stats: { armor: 32, agi: 1, sta: 1 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, chest budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, chest budget 3.
   hedgerow_tunic: {
     id: 'hedgerow_tunic',
     name: 'Hedgerow Tunic',
@@ -636,10 +636,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 45, str: 2, sta: 1 },
+    stats: { armor: 40, str: 2, sta: 1 },
     sellValue: 200,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, legs budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, legs budget 2.
   hedgerow_legwraps: {
     id: 'hedgerow_legwraps',
     name: 'Hedgerow Legwraps',
@@ -647,10 +647,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 41, str: 2, sta: 1 },
+    stats: { armor: 36, str: 1, sta: 1 },
     sellValue: 180,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, feet budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, feet budget 2.
   hedgerow_treads: {
     id: 'hedgerow_treads',
     name: 'Hedgerow Treads',
@@ -658,10 +658,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 29, str: 1, sta: 1 },
+    stats: { armor: 33, str: 1, sta: 1 },
     sellValue: 130,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, helmet budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, helmet budget 3.
   hedgerow_headguard: {
     id: 'hedgerow_headguard',
     name: 'Hedgerow Headguard',
@@ -669,10 +669,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 38, str: 2, sta: 1 },
+    stats: { armor: 43, str: 2, sta: 1 },
     sellValue: 170,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, gloves budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, gloves budget 2.
   hedgerow_handwraps: {
     id: 'hedgerow_handwraps',
     name: 'Hedgerow Handwraps',
@@ -680,10 +680,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 28, str: 1, sta: 1 },
+    stats: { armor: 32, str: 1, sta: 1 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, shoulder budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, shoulder budget 2.
   hedgerow_shoulderguards: {
     id: 'hedgerow_shoulderguards',
     name: 'Hedgerow Shoulderguards',
@@ -691,10 +691,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 38, str: 2, sta: 1 },
+    stats: { armor: 34, str: 1, sta: 1 },
     sellValue: 150,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, waist budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, waist budget 2.
   hedgerow_waistguard: {
     id: 'hedgerow_waistguard',
     name: 'Hedgerow Waistguard',
@@ -702,10 +702,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 36, str: 1, sta: 1 },
+    stats: { armor: 32, str: 1, sta: 1 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, chest budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, chest budget 3.
   hedgerow_hauberk: {
     id: 'hedgerow_hauberk',
     name: 'Hedgerow Hauberk',
@@ -713,10 +713,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 68, str: 2, sta: 1 },
+    stats: { armor: 59, str: 2, sta: 1 },
     sellValue: 200,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, legs budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, legs budget 2.
   hedgerow_legguards: {
     id: 'hedgerow_legguards',
     name: 'Hedgerow Legguards',
@@ -724,10 +724,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 61, str: 2, sta: 1 },
+    stats: { armor: 53, str: 1, sta: 1 },
     sellValue: 180,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, feet budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, feet budget 2.
   hedgerow_sabatons: {
     id: 'hedgerow_sabatons',
     name: 'Hedgerow Sabatons',
@@ -735,10 +735,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 44, str: 1, sta: 1 },
+    stats: { armor: 50, str: 1, sta: 1 },
     sellValue: 130,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, helmet budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, helmet budget 3.
   hedgerow_helm: {
     id: 'hedgerow_helm',
     name: 'Hedgerow Helm',
@@ -746,10 +746,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 58, str: 2, sta: 1 },
+    stats: { armor: 65, str: 2, sta: 1 },
     sellValue: 170,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, gloves budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, gloves budget 2.
   hedgerow_gauntlets: {
     id: 'hedgerow_gauntlets',
     name: 'Hedgerow Gauntlets',
@@ -757,10 +757,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 41, str: 1, sta: 1 },
+    stats: { armor: 47, str: 1, sta: 1 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, shoulder budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, shoulder budget 2.
   hedgerow_pauldrons: {
     id: 'hedgerow_pauldrons',
     name: 'Hedgerow Pauldrons',
@@ -768,10 +768,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 57, str: 2, sta: 1 },
+    stats: { armor: 51, str: 1, sta: 1 },
     sellValue: 150,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, waist budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, waist budget 2.
   hedgerow_girdle: {
     id: 'hedgerow_girdle',
     name: 'Hedgerow Girdle',
@@ -779,10 +779,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 53, str: 1, sta: 1 },
+    stats: { armor: 47, str: 1, sta: 1 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, chest budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, chest budget 3.
   hedgerow_chainmail: {
     id: 'hedgerow_chainmail',
     name: 'Hedgerow Chainmail',
@@ -790,10 +790,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 68, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 59, sta: 1, int: 2, spi: 1 },
     sellValue: 200,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, legs budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, legs budget 2.
   hedgerow_chausses: {
     id: 'hedgerow_chausses',
     name: 'Hedgerow Chausses',
@@ -801,10 +801,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 61, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 53, sta: 1, int: 2 },
     sellValue: 180,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, feet budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, feet budget 2.
   hedgerow_greaves: {
     id: 'hedgerow_greaves',
     name: 'Hedgerow Greaves',
@@ -812,10 +812,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 44, sta: 1, int: 2 },
+    stats: { armor: 50, sta: 1, int: 2 },
     sellValue: 130,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, helmet budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, helmet budget 3.
   hedgerow_coif: {
     id: 'hedgerow_coif',
     name: 'Hedgerow Coif',
@@ -823,10 +823,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 58, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 65, sta: 1, int: 2, spi: 1 },
     sellValue: 170,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, gloves budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, gloves budget 2.
   hedgerow_handguards: {
     id: 'hedgerow_handguards',
     name: 'Hedgerow Handguards',
@@ -834,10 +834,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 41, sta: 1, int: 2 },
+    stats: { armor: 47, sta: 1, int: 2 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, shoulder budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, shoulder budget 2.
   hedgerow_spaulders: {
     id: 'hedgerow_spaulders',
     name: 'Hedgerow Spaulders',
@@ -845,10 +845,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 57, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 51, sta: 1, int: 2 },
     sellValue: 150,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, waist budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, waist budget 2.
   hedgerow_cord: {
     id: 'hedgerow_cord',
     name: 'Hedgerow Cord',
@@ -856,10 +856,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 53, sta: 1, int: 2 },
+    stats: { armor: 47, sta: 1, int: 2 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, chest budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, chest budget 3.
   hedgerow_vest: {
     id: 'hedgerow_vest',
     name: 'Hedgerow Vest',
@@ -867,10 +867,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 45, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 40, sta: 1, int: 2, spi: 1 },
     sellValue: 200,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, legs budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, legs budget 2.
   hedgerow_trousers: {
     id: 'hedgerow_trousers',
     name: 'Hedgerow Trousers',
@@ -878,10 +878,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 41, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 36, sta: 1, int: 2 },
     sellValue: 180,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, feet budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, feet budget 2.
   hedgerow_moccasins: {
     id: 'hedgerow_moccasins',
     name: 'Hedgerow Moccasins',
@@ -889,10 +889,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 29, sta: 1, int: 2 },
+    stats: { armor: 33, sta: 1, int: 2 },
     sellValue: 130,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, helmet budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, helmet budget 3.
   hedgerow_cowl: {
     id: 'hedgerow_cowl',
     name: 'Hedgerow Cowl',
@@ -900,10 +900,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 38, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 43, sta: 1, int: 2, spi: 1 },
     sellValue: 170,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 7, gloves budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, gloves budget 2.
   hedgerow_mitts: {
     id: 'hedgerow_mitts',
     name: 'Hedgerow Mitts',
@@ -911,10 +911,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 28, sta: 1, int: 2 },
+    stats: { armor: 32, sta: 1, int: 2 },
     sellValue: 140,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, shoulder budget 3.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, shoulder budget 2.
   hedgerow_epaulets: {
     id: 'hedgerow_epaulets',
     name: 'Hedgerow Epaulets',
@@ -922,10 +922,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 38, sta: 1, int: 2, spi: 1 },
+    stats: { armor: 34, sta: 1, int: 2 },
     sellValue: 150,
   },
-  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 9, waist budget 2.
+  // Hedgerow (the Eastbrook hedges and the Mirefen edge): item level 8, waist budget 2.
   hedgerow_cinch: {
     id: 'hedgerow_cinch',
     name: 'Hedgerow Cinch',
@@ -933,7 +933,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 36, sta: 1, int: 2 },
+    stats: { armor: 32, sta: 1, int: 2 },
     sellValue: 140,
   },
   // Bogwalker (Mirefen Marsh): item level 13, chest budget 5.
@@ -944,8 +944,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 42, sta: 2, int: 4, spi: 1 },
-    sellValue: 350,
+    stats: { armor: 43, sta: 2, int: 4, spi: 1 },
+    sellValue: 236,
   },
   // Bogwalker (Mirefen Marsh): item level 13, legs budget 5.
   bogwalker_leggings: {
@@ -955,8 +955,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 38, sta: 2, int: 4, spi: 1 },
-    sellValue: 315,
+    stats: { armor: 39, sta: 2, int: 4, spi: 1 },
+    sellValue: 212,
   },
   // Bogwalker (Mirefen Marsh): item level 13, feet budget 3.
   bogwalker_slippers: {
@@ -967,7 +967,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 28, sta: 1, int: 2, spi: 1 },
-    sellValue: 228,
+    sellValue: 153,
   },
   // Bogwalker (Mirefen Marsh): item level 13, helmet budget 4.
   bogwalker_hood: {
@@ -977,8 +977,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 36, sta: 1, int: 3, spi: 1 },
-    sellValue: 298,
+    stats: { armor: 37, sta: 1, int: 3, spi: 1 },
+    sellValue: 200,
   },
   // Bogwalker (Mirefen Marsh): item level 13, gloves budget 4.
   bogwalker_gloves: {
@@ -989,7 +989,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 30, sta: 1, int: 3, spi: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, shoulder budget 4.
   bogwalker_mantle: {
@@ -1000,7 +1000,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 32, sta: 1, int: 3, spi: 1 },
-    sellValue: 263,
+    sellValue: 177,
   },
   // Bogwalker (Mirefen Marsh): item level 13, waist budget 4.
   bogwalker_sash: {
@@ -1011,7 +1011,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 30, sta: 1, int: 3, spi: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, chest budget 5.
   bogwalker_jerkin: {
@@ -1022,7 +1022,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 73, agi: 3, sta: 2 },
-    sellValue: 350,
+    sellValue: 236,
   },
   // Bogwalker (Mirefen Marsh): item level 13, legs budget 5.
   bogwalker_breeches: {
@@ -1033,7 +1033,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 66, agi: 3, sta: 2 },
-    sellValue: 315,
+    sellValue: 212,
   },
   // Bogwalker (Mirefen Marsh): item level 13, feet budget 3.
   bogwalker_boots: {
@@ -1044,7 +1044,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 48, agi: 2, sta: 1 },
-    sellValue: 228,
+    sellValue: 153,
   },
   // Bogwalker (Mirefen Marsh): item level 13, helmet budget 4.
   bogwalker_cap: {
@@ -1055,7 +1055,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 62, agi: 3, sta: 1 },
-    sellValue: 298,
+    sellValue: 200,
   },
   // Bogwalker (Mirefen Marsh): item level 13, gloves budget 4.
   bogwalker_grips: {
@@ -1066,7 +1066,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 51, agi: 3, sta: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, shoulder budget 4.
   bogwalker_shoulderpads: {
@@ -1077,7 +1077,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 55, agi: 3, sta: 1 },
-    sellValue: 263,
+    sellValue: 177,
   },
   // Bogwalker (Mirefen Marsh): item level 13, waist budget 4.
   bogwalker_belt: {
@@ -1088,7 +1088,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 51, agi: 3, sta: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, chest budget 5.
   bogwalker_tunic: {
@@ -1099,7 +1099,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 73, str: 2, agi: 1, sta: 2 },
-    sellValue: 350,
+    sellValue: 236,
   },
   // Bogwalker (Mirefen Marsh): item level 13, legs budget 5.
   bogwalker_legwraps: {
@@ -1110,7 +1110,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 66, str: 2, agi: 1, sta: 2 },
-    sellValue: 315,
+    sellValue: 212,
   },
   // Bogwalker (Mirefen Marsh): item level 13, feet budget 3.
   bogwalker_treads: {
@@ -1121,7 +1121,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 48, str: 2, sta: 1 },
-    sellValue: 228,
+    sellValue: 153,
   },
   // Bogwalker (Mirefen Marsh): item level 13, helmet budget 4.
   bogwalker_headguard: {
@@ -1132,7 +1132,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 62, str: 2, agi: 1, sta: 1 },
-    sellValue: 298,
+    sellValue: 200,
   },
   // Bogwalker (Mirefen Marsh): item level 13, gloves budget 4.
   bogwalker_handwraps: {
@@ -1143,7 +1143,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 51, str: 2, agi: 1, sta: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, shoulder budget 4.
   bogwalker_shoulderguards: {
@@ -1154,7 +1154,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 55, str: 2, agi: 1, sta: 1 },
-    sellValue: 263,
+    sellValue: 177,
   },
   // Bogwalker (Mirefen Marsh): item level 13, waist budget 4.
   bogwalker_waistguard: {
@@ -1165,7 +1165,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 51, str: 2, agi: 1, sta: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, chest budget 5.
   bogwalker_hauberk: {
@@ -1176,7 +1176,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 110, str: 2, agi: 1, sta: 2 },
-    sellValue: 350,
+    sellValue: 236,
   },
   // Bogwalker (Mirefen Marsh): item level 13, legs budget 5.
   bogwalker_legguards: {
@@ -1187,7 +1187,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 99, str: 2, agi: 1, sta: 2 },
-    sellValue: 315,
+    sellValue: 212,
   },
   // Bogwalker (Mirefen Marsh): item level 13, feet budget 3.
   bogwalker_sabatons: {
@@ -1198,7 +1198,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 72, str: 2, sta: 1 },
-    sellValue: 228,
+    sellValue: 153,
   },
   // Bogwalker (Mirefen Marsh): item level 13, helmet budget 4.
   bogwalker_helm: {
@@ -1209,7 +1209,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 94, str: 2, agi: 1, sta: 1 },
-    sellValue: 298,
+    sellValue: 200,
   },
   // Bogwalker (Mirefen Marsh): item level 13, gloves budget 4.
   bogwalker_gauntlets: {
@@ -1220,7 +1220,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 77, str: 2, agi: 1, sta: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, shoulder budget 4.
   bogwalker_pauldrons: {
@@ -1231,7 +1231,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 83, str: 2, agi: 1, sta: 1 },
-    sellValue: 263,
+    sellValue: 177,
   },
   // Bogwalker (Mirefen Marsh): item level 13, waist budget 4.
   bogwalker_girdle: {
@@ -1242,7 +1242,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 77, str: 2, agi: 1, sta: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, chest budget 5.
   bogwalker_chainmail: {
@@ -1253,7 +1253,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 110, sta: 2, int: 4, spi: 1 },
-    sellValue: 350,
+    sellValue: 236,
   },
   // Bogwalker (Mirefen Marsh): item level 13, legs budget 5.
   bogwalker_chausses: {
@@ -1264,7 +1264,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 99, sta: 2, int: 4, spi: 1 },
-    sellValue: 315,
+    sellValue: 212,
   },
   // Bogwalker (Mirefen Marsh): item level 13, feet budget 3.
   bogwalker_greaves: {
@@ -1275,7 +1275,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 72, sta: 1, int: 2, spi: 1 },
-    sellValue: 228,
+    sellValue: 153,
   },
   // Bogwalker (Mirefen Marsh): item level 13, helmet budget 4.
   bogwalker_coif: {
@@ -1286,7 +1286,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 94, sta: 1, int: 3, spi: 1 },
-    sellValue: 298,
+    sellValue: 200,
   },
   // Bogwalker (Mirefen Marsh): item level 13, gloves budget 4.
   bogwalker_handguards: {
@@ -1297,7 +1297,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 77, sta: 1, int: 3, spi: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, shoulder budget 4.
   bogwalker_spaulders: {
@@ -1308,7 +1308,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 83, sta: 1, int: 3, spi: 1 },
-    sellValue: 263,
+    sellValue: 177,
   },
   // Bogwalker (Mirefen Marsh): item level 13, waist budget 4.
   bogwalker_cord: {
@@ -1319,7 +1319,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 77, sta: 1, int: 3, spi: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, chest budget 5.
   bogwalker_vest: {
@@ -1330,7 +1330,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 73, sta: 2, int: 4, spi: 1 },
-    sellValue: 350,
+    sellValue: 236,
   },
   // Bogwalker (Mirefen Marsh): item level 13, legs budget 5.
   bogwalker_trousers: {
@@ -1341,7 +1341,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 66, sta: 2, int: 4, spi: 1 },
-    sellValue: 315,
+    sellValue: 212,
   },
   // Bogwalker (Mirefen Marsh): item level 13, feet budget 3.
   bogwalker_moccasins: {
@@ -1352,7 +1352,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 48, sta: 1, int: 2, spi: 1 },
-    sellValue: 228,
+    sellValue: 153,
   },
   // Bogwalker (Mirefen Marsh): item level 13, helmet budget 4.
   bogwalker_cowl: {
@@ -1363,7 +1363,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 62, sta: 1, int: 3, spi: 1 },
-    sellValue: 298,
+    sellValue: 200,
   },
   // Bogwalker (Mirefen Marsh): item level 13, gloves budget 4.
   bogwalker_mitts: {
@@ -1374,7 +1374,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 51, sta: 1, int: 3, spi: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
   // Bogwalker (Mirefen Marsh): item level 13, shoulder budget 4.
   bogwalker_epaulets: {
@@ -1385,7 +1385,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 55, sta: 1, int: 3, spi: 1 },
-    sellValue: 263,
+    sellValue: 177,
   },
   // Bogwalker (Mirefen Marsh): item level 13, waist budget 4.
   bogwalker_cinch: {
@@ -1396,9 +1396,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 51, sta: 1, int: 3, spi: 1 },
-    sellValue: 245,
+    sellValue: 165,
   },
-  // Thornspire (Thornpeak Heights): item level 17, chest budget 7.
+  // Thornspire (Thornpeak Heights): item level 16, chest budget 6.
   thornspire_robe: {
     id: 'thornspire_robe',
     name: 'Thornspire Robe',
@@ -1406,8 +1406,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 55, sta: 2, int: 5, spi: 2 },
-    sellValue: 600,
+    stats: { armor: 53, sta: 2, int: 5, spi: 1 },
+    sellValue: 286,
   },
   // Thornspire (Thornpeak Heights): item level 17, legs budget 6.
   thornspire_leggings: {
@@ -1417,8 +1417,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 50, sta: 2, int: 5, spi: 1 },
-    sellValue: 540,
+    stats: { armor: 51, sta: 2, int: 5, spi: 1 },
+    sellValue: 288,
   },
   // Thornspire (Thornpeak Heights): item level 17, feet budget 4.
   thornspire_slippers: {
@@ -1428,8 +1428,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 36, sta: 1, int: 3, spi: 1 },
-    sellValue: 390,
+    stats: { armor: 37, sta: 1, int: 3, spi: 1 },
+    sellValue: 208,
   },
   // Thornspire (Thornpeak Heights): item level 17, helmet budget 6.
   thornspire_hood: {
@@ -1439,8 +1439,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 47, sta: 2, int: 5, spi: 1 },
-    sellValue: 510,
+    stats: { armor: 48, sta: 2, int: 5, spi: 1 },
+    sellValue: 272,
   },
   // Thornspire (Thornpeak Heights): item level 17, gloves budget 5.
   thornspire_gloves: {
@@ -1451,7 +1451,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 39, sta: 2, int: 4, spi: 1 },
-    sellValue: 420,
+    sellValue: 224,
   },
   // Thornspire (Thornpeak Heights): item level 17, shoulder budget 5.
   thornspire_mantle: {
@@ -1462,7 +1462,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 42, sta: 2, int: 4, spi: 1 },
-    sellValue: 450,
+    sellValue: 240,
   },
   // Thornspire (Thornpeak Heights): item level 17, waist budget 5.
   thornspire_sash: {
@@ -1473,9 +1473,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 39, sta: 2, int: 4, spi: 1 },
-    sellValue: 420,
+    sellValue: 224,
   },
-  // Thornspire (Thornpeak Heights): item level 17, chest budget 7.
+  // Thornspire (Thornpeak Heights): item level 16, chest budget 6.
   thornspire_jerkin: {
     id: 'thornspire_jerkin',
     name: 'Thornspire Jerkin',
@@ -1483,8 +1483,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 96, agi: 5, sta: 2 },
-    sellValue: 600,
+    stats: { armor: 90, agi: 4, sta: 2 },
+    sellValue: 286,
   },
   // Thornspire (Thornpeak Heights): item level 17, legs budget 6.
   thornspire_breeches: {
@@ -1495,7 +1495,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 86, agi: 4, sta: 2 },
-    sellValue: 540,
+    sellValue: 288,
   },
   // Thornspire (Thornpeak Heights): item level 17, feet budget 4.
   thornspire_boots: {
@@ -1506,7 +1506,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 62, agi: 3, sta: 1 },
-    sellValue: 390,
+    sellValue: 208,
   },
   // Thornspire (Thornpeak Heights): item level 17, helmet budget 6.
   thornspire_cap: {
@@ -1517,7 +1517,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 82, agi: 4, sta: 2 },
-    sellValue: 510,
+    sellValue: 272,
   },
   // Thornspire (Thornpeak Heights): item level 17, gloves budget 5.
   thornspire_grips: {
@@ -1528,7 +1528,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 67, agi: 3, sta: 2 },
-    sellValue: 420,
+    sellValue: 224,
   },
   // Thornspire (Thornpeak Heights): item level 17, shoulder budget 5.
   thornspire_shoulderpads: {
@@ -1539,7 +1539,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 72, agi: 3, sta: 2 },
-    sellValue: 450,
+    sellValue: 240,
   },
   // Thornspire (Thornpeak Heights): item level 17, waist budget 5.
   thornspire_belt: {
@@ -1550,9 +1550,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 67, agi: 3, sta: 2 },
-    sellValue: 420,
+    sellValue: 224,
   },
-  // Thornspire (Thornpeak Heights): item level 17, chest budget 7.
+  // Thornspire (Thornpeak Heights): item level 16, chest budget 6.
   thornspire_tunic: {
     id: 'thornspire_tunic',
     name: 'Thornspire Tunic',
@@ -1560,8 +1560,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 96, str: 4, agi: 1, sta: 2 },
-    sellValue: 600,
+    stats: { armor: 90, str: 3, agi: 1, sta: 2 },
+    sellValue: 286,
   },
   // Thornspire (Thornpeak Heights): item level 17, legs budget 6.
   thornspire_legwraps: {
@@ -1572,7 +1572,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 86, str: 3, agi: 1, sta: 2 },
-    sellValue: 540,
+    sellValue: 288,
   },
   // Thornspire (Thornpeak Heights): item level 17, feet budget 4.
   thornspire_treads: {
@@ -1583,7 +1583,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 62, str: 2, agi: 1, sta: 1 },
-    sellValue: 390,
+    sellValue: 208,
   },
   // Thornspire (Thornpeak Heights): item level 17, helmet budget 6.
   thornspire_headguard: {
@@ -1594,7 +1594,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 82, str: 3, agi: 1, sta: 2 },
-    sellValue: 510,
+    sellValue: 272,
   },
   // Thornspire (Thornpeak Heights): item level 17, gloves budget 5.
   thornspire_handwraps: {
@@ -1605,7 +1605,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 67, str: 2, agi: 1, sta: 2 },
-    sellValue: 420,
+    sellValue: 224,
   },
   // Thornspire (Thornpeak Heights): item level 17, shoulder budget 5.
   thornspire_shoulderguards: {
@@ -1616,7 +1616,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 72, str: 2, agi: 1, sta: 2 },
-    sellValue: 450,
+    sellValue: 240,
   },
   // Thornspire (Thornpeak Heights): item level 17, waist budget 5.
   thornspire_waistguard: {
@@ -1627,9 +1627,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 67, str: 2, agi: 1, sta: 2 },
-    sellValue: 420,
+    sellValue: 224,
   },
-  // Thornspire (Thornpeak Heights): item level 17, chest budget 7.
+  // Thornspire (Thornpeak Heights): item level 16, chest budget 6.
   thornspire_hauberk: {
     id: 'thornspire_hauberk',
     name: 'Thornspire Hauberk',
@@ -1637,8 +1637,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 144, str: 4, agi: 1, sta: 2 },
-    sellValue: 600,
+    stats: { armor: 135, str: 3, agi: 1, sta: 2 },
+    sellValue: 286,
   },
   // Thornspire (Thornpeak Heights): item level 17, legs budget 6.
   thornspire_legguards: {
@@ -1649,7 +1649,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 129, str: 3, agi: 1, sta: 2 },
-    sellValue: 540,
+    sellValue: 288,
   },
   // Thornspire (Thornpeak Heights): item level 17, feet budget 4.
   thornspire_sabatons: {
@@ -1660,7 +1660,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 94, str: 2, agi: 1, sta: 1 },
-    sellValue: 390,
+    sellValue: 208,
   },
   // Thornspire (Thornpeak Heights): item level 17, helmet budget 6.
   thornspire_helm: {
@@ -1671,7 +1671,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 122, str: 3, agi: 1, sta: 2 },
-    sellValue: 510,
+    sellValue: 272,
   },
   // Thornspire (Thornpeak Heights): item level 17, gloves budget 5.
   thornspire_gauntlets: {
@@ -1682,7 +1682,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 101, str: 2, agi: 1, sta: 2 },
-    sellValue: 420,
+    sellValue: 224,
   },
   // Thornspire (Thornpeak Heights): item level 17, shoulder budget 5.
   thornspire_pauldrons: {
@@ -1693,7 +1693,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 108, str: 2, agi: 1, sta: 2 },
-    sellValue: 450,
+    sellValue: 240,
   },
   // Thornspire (Thornpeak Heights): item level 17, waist budget 5.
   thornspire_girdle: {
@@ -1704,9 +1704,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 101, str: 2, agi: 1, sta: 2 },
-    sellValue: 420,
+    sellValue: 224,
   },
-  // Thornspire (Thornpeak Heights): item level 17, chest budget 7.
+  // Thornspire (Thornpeak Heights): item level 16, chest budget 6.
   thornspire_chainmail: {
     id: 'thornspire_chainmail',
     name: 'Thornspire Chainmail',
@@ -1714,8 +1714,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 144, sta: 2, int: 5, spi: 2 },
-    sellValue: 600,
+    stats: { armor: 135, sta: 2, int: 5, spi: 1 },
+    sellValue: 286,
   },
   // Thornspire (Thornpeak Heights): item level 17, legs budget 6.
   thornspire_chausses: {
@@ -1726,7 +1726,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 129, sta: 2, int: 5, spi: 1 },
-    sellValue: 540,
+    sellValue: 288,
   },
   // Thornspire (Thornpeak Heights): item level 17, feet budget 4.
   thornspire_greaves: {
@@ -1737,7 +1737,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 94, sta: 1, int: 3, spi: 1 },
-    sellValue: 390,
+    sellValue: 208,
   },
   // Thornspire (Thornpeak Heights): item level 17, helmet budget 6.
   thornspire_coif: {
@@ -1748,7 +1748,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 122, sta: 2, int: 5, spi: 1 },
-    sellValue: 510,
+    sellValue: 272,
   },
   // Thornspire (Thornpeak Heights): item level 17, gloves budget 5.
   thornspire_handguards: {
@@ -1759,7 +1759,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 101, sta: 2, int: 4, spi: 1 },
-    sellValue: 420,
+    sellValue: 224,
   },
   // Thornspire (Thornpeak Heights): item level 17, shoulder budget 5.
   thornspire_spaulders: {
@@ -1770,7 +1770,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 108, sta: 2, int: 4, spi: 1 },
-    sellValue: 450,
+    sellValue: 240,
   },
   // Thornspire (Thornpeak Heights): item level 17, waist budget 5.
   thornspire_cord: {
@@ -1781,9 +1781,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 101, sta: 2, int: 4, spi: 1 },
-    sellValue: 420,
+    sellValue: 224,
   },
-  // Thornspire (Thornpeak Heights): item level 17, chest budget 7.
+  // Thornspire (Thornpeak Heights): item level 16, chest budget 6.
   thornspire_vest: {
     id: 'thornspire_vest',
     name: 'Thornspire Vest',
@@ -1791,8 +1791,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 96, sta: 2, int: 5, spi: 2 },
-    sellValue: 600,
+    stats: { armor: 90, sta: 2, int: 5, spi: 1 },
+    sellValue: 286,
   },
   // Thornspire (Thornpeak Heights): item level 17, legs budget 6.
   thornspire_trousers: {
@@ -1803,7 +1803,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 86, sta: 2, int: 5, spi: 1 },
-    sellValue: 540,
+    sellValue: 288,
   },
   // Thornspire (Thornpeak Heights): item level 17, feet budget 4.
   thornspire_moccasins: {
@@ -1814,7 +1814,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 62, sta: 1, int: 3, spi: 1 },
-    sellValue: 390,
+    sellValue: 208,
   },
   // Thornspire (Thornpeak Heights): item level 17, helmet budget 6.
   thornspire_cowl: {
@@ -1825,7 +1825,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 82, sta: 2, int: 5, spi: 1 },
-    sellValue: 510,
+    sellValue: 272,
   },
   // Thornspire (Thornpeak Heights): item level 17, gloves budget 5.
   thornspire_mitts: {
@@ -1836,7 +1836,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 67, sta: 2, int: 4, spi: 1 },
-    sellValue: 420,
+    sellValue: 224,
   },
   // Thornspire (Thornpeak Heights): item level 17, shoulder budget 5.
   thornspire_epaulets: {
@@ -1847,7 +1847,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 72, sta: 2, int: 4, spi: 1 },
-    sellValue: 450,
+    sellValue: 240,
   },
   // Thornspire (Thornpeak Heights): item level 17, waist budget 5.
   thornspire_cinch: {
@@ -1858,7 +1858,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 67, sta: 2, int: 4, spi: 1 },
-    sellValue: 420,
+    sellValue: 224,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, chest budget 7.
   hollowveil_robe: {
@@ -1868,8 +1868,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 62, sta: 2, int: 5, spi: 2 },
-    sellValue: 1357,
+    stats: { armor: 63, sta: 2, int: 5, spi: 2 },
+    sellValue: 1059,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, legs budget 7.
   hollowveil_leggings: {
@@ -1879,8 +1879,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 56, sta: 2, int: 5, spi: 2 },
-    sellValue: 1221,
+    stats: { armor: 57, sta: 2, int: 5, spi: 2 },
+    sellValue: 953,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, feet budget 5.
   hollowveil_slippers: {
@@ -1890,8 +1890,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 40, sta: 2, int: 4, spi: 1 },
-    sellValue: 882,
+    stats: { armor: 41, sta: 2, int: 4, spi: 1 },
+    sellValue: 688,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, helmet budget 6.
   hollowveil_hood: {
@@ -1902,7 +1902,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 53, sta: 2, int: 5, spi: 1 },
-    sellValue: 1154,
+    sellValue: 900,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, gloves budget 5.
   hollowveil_gloves: {
@@ -1912,8 +1912,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 43, sta: 2, int: 4, spi: 1 },
-    sellValue: 950,
+    stats: { armor: 44, sta: 2, int: 4, spi: 1 },
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, shoulder budget 5.
   hollowveil_mantle: {
@@ -1923,8 +1923,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 46, sta: 2, int: 4, spi: 1 },
-    sellValue: 1018,
+    stats: { armor: 47, sta: 2, int: 4, spi: 1 },
+    sellValue: 794,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, waist budget 5.
   hollowveil_sash: {
@@ -1934,8 +1934,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 43, sta: 2, int: 4, spi: 1 },
-    sellValue: 950,
+    stats: { armor: 44, sta: 2, int: 4, spi: 1 },
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, chest budget 7.
   hollowveil_jerkin: {
@@ -1946,7 +1946,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 107, agi: 5, sta: 2 },
-    sellValue: 1357,
+    sellValue: 1059,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, legs budget 7.
   hollowveil_breeches: {
@@ -1957,7 +1957,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 97, agi: 5, sta: 2 },
-    sellValue: 1221,
+    sellValue: 953,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, feet budget 5.
   hollowveil_boots: {
@@ -1968,7 +1968,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 70, agi: 3, sta: 2 },
-    sellValue: 882,
+    sellValue: 688,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, helmet budget 6.
   hollowveil_cap: {
@@ -1979,7 +1979,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 91, agi: 4, sta: 2 },
-    sellValue: 1154,
+    sellValue: 900,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, gloves budget 5.
   hollowveil_grips: {
@@ -1990,7 +1990,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 75, agi: 3, sta: 2 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, shoulder budget 5.
   hollowveil_shoulderpads: {
@@ -2001,7 +2001,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 81, agi: 3, sta: 2 },
-    sellValue: 1018,
+    sellValue: 794,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, waist budget 5.
   hollowveil_belt: {
@@ -2012,7 +2012,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 75, agi: 3, sta: 2 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, chest budget 7.
   hollowveil_tunic: {
@@ -2023,7 +2023,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 107, str: 4, agi: 1, sta: 2 },
-    sellValue: 1357,
+    sellValue: 1059,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, legs budget 7.
   hollowveil_legwraps: {
@@ -2034,7 +2034,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 97, str: 4, agi: 1, sta: 2 },
-    sellValue: 1221,
+    sellValue: 953,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, feet budget 5.
   hollowveil_treads: {
@@ -2045,7 +2045,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 70, str: 2, agi: 1, sta: 2 },
-    sellValue: 882,
+    sellValue: 688,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, helmet budget 6.
   hollowveil_headguard: {
@@ -2056,7 +2056,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 91, str: 3, agi: 1, sta: 2 },
-    sellValue: 1154,
+    sellValue: 900,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, gloves budget 5.
   hollowveil_handwraps: {
@@ -2067,7 +2067,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 75, str: 2, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, shoulder budget 5.
   hollowveil_shoulderguards: {
@@ -2078,7 +2078,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 81, str: 2, agi: 1, sta: 2 },
-    sellValue: 1018,
+    sellValue: 794,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, waist budget 5.
   hollowveil_waistguard: {
@@ -2089,7 +2089,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 75, str: 2, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, chest budget 7.
   hollowveil_hauberk: {
@@ -2100,7 +2100,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 161, str: 4, agi: 1, sta: 2 },
-    sellValue: 1357,
+    sellValue: 1059,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, legs budget 7.
   hollowveil_legguards: {
@@ -2111,7 +2111,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 145, str: 4, agi: 1, sta: 2 },
-    sellValue: 1221,
+    sellValue: 953,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, feet budget 5.
   hollowveil_sabatons: {
@@ -2122,7 +2122,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 105, str: 2, agi: 1, sta: 2 },
-    sellValue: 882,
+    sellValue: 688,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, helmet budget 6.
   hollowveil_helm: {
@@ -2133,7 +2133,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 137, str: 3, agi: 1, sta: 2 },
-    sellValue: 1154,
+    sellValue: 900,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, gloves budget 5.
   hollowveil_gauntlets: {
@@ -2144,7 +2144,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 113, str: 2, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, shoulder budget 5.
   hollowveil_pauldrons: {
@@ -2155,7 +2155,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 121, str: 2, agi: 1, sta: 2 },
-    sellValue: 1018,
+    sellValue: 794,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, waist budget 5.
   hollowveil_girdle: {
@@ -2166,7 +2166,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 113, str: 2, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, chest budget 7.
   hollowveil_chainmail: {
@@ -2177,7 +2177,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 161, sta: 2, int: 5, spi: 2 },
-    sellValue: 1357,
+    sellValue: 1059,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, legs budget 7.
   hollowveil_chausses: {
@@ -2188,7 +2188,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 145, sta: 2, int: 5, spi: 2 },
-    sellValue: 1221,
+    sellValue: 953,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, feet budget 5.
   hollowveil_greaves: {
@@ -2199,7 +2199,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 105, sta: 2, int: 4, spi: 1 },
-    sellValue: 882,
+    sellValue: 688,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, helmet budget 6.
   hollowveil_coif: {
@@ -2210,7 +2210,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 137, sta: 2, int: 5, spi: 1 },
-    sellValue: 1154,
+    sellValue: 900,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, gloves budget 5.
   hollowveil_handguards: {
@@ -2221,7 +2221,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 113, sta: 2, int: 4, spi: 1 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, shoulder budget 5.
   hollowveil_spaulders: {
@@ -2232,7 +2232,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 121, sta: 2, int: 4, spi: 1 },
-    sellValue: 1018,
+    sellValue: 794,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, waist budget 5.
   hollowveil_cord: {
@@ -2243,7 +2243,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 113, sta: 2, int: 4, spi: 1 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, chest budget 7.
   hollowveil_vest: {
@@ -2254,7 +2254,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 107, sta: 2, int: 5, spi: 2 },
-    sellValue: 1357,
+    sellValue: 1059,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, legs budget 7.
   hollowveil_trousers: {
@@ -2265,7 +2265,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 97, sta: 2, int: 5, spi: 2 },
-    sellValue: 1221,
+    sellValue: 953,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, feet budget 5.
   hollowveil_moccasins: {
@@ -2276,7 +2276,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 70, sta: 2, int: 4, spi: 1 },
-    sellValue: 882,
+    sellValue: 688,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, helmet budget 6.
   hollowveil_cowl: {
@@ -2287,7 +2287,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 91, sta: 2, int: 5, spi: 1 },
-    sellValue: 1154,
+    sellValue: 900,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, gloves budget 5.
   hollowveil_mitts: {
@@ -2298,7 +2298,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 75, sta: 2, int: 4, spi: 1 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, shoulder budget 5.
   hollowveil_epaulets: {
@@ -2309,7 +2309,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 81, sta: 2, int: 4, spi: 1 },
-    sellValue: 1018,
+    sellValue: 794,
   },
   // Hollowveil (the Veiled Hollow and the Frostveil Reach): item level 19, waist budget 5.
   hollowveil_cinch: {
@@ -2320,7 +2320,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 75, sta: 2, int: 4, spi: 1 },
-    sellValue: 950,
+    sellValue: 741,
   },
   // Trailwarden (the frontier trails): item level 20, chest budget 8.
   trailwarden_robe: {
@@ -2330,8 +2330,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 65, sta: 3, int: 6, spi: 2 },
-    sellValue: 1385,
+    stats: { armor: 66, sta: 3, int: 6, spi: 2 },
+    sellValue: 1286,
   },
   // Trailwarden (the frontier trails): item level 20, legs budget 7.
   trailwarden_leggings: {
@@ -2341,8 +2341,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 59, sta: 2, int: 5, spi: 2 },
-    sellValue: 1246,
+    stats: { armor: 60, sta: 2, int: 5, spi: 2 },
+    sellValue: 1157,
   },
   // Trailwarden (the frontier trails): item level 20, feet budget 5.
   trailwarden_slippers: {
@@ -2352,8 +2352,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'feet',
     quality: 'uncommon',
-    stats: { armor: 42, sta: 2, int: 4, spi: 1 },
-    sellValue: 900,
+    stats: { armor: 43, sta: 2, int: 4, spi: 1 },
+    sellValue: 836,
   },
   // Trailwarden (the frontier trails): item level 20, helmet budget 7.
   trailwarden_hood: {
@@ -2363,8 +2363,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 55, sta: 2, int: 5, spi: 2 },
-    sellValue: 1177,
+    stats: { armor: 56, sta: 2, int: 5, spi: 2 },
+    sellValue: 1093,
   },
   // Trailwarden (the frontier trails): item level 20, gloves budget 5.
   trailwarden_gloves: {
@@ -2375,7 +2375,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 46, sta: 2, int: 4, spi: 1 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, shoulder budget 6.
   trailwarden_mantle: {
@@ -2385,8 +2385,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 49, sta: 2, int: 5, spi: 1 },
-    sellValue: 1038,
+    stats: { armor: 50, sta: 2, int: 5, spi: 1 },
+    sellValue: 964,
   },
   // Trailwarden (the frontier trails): item level 20, waist budget 5.
   trailwarden_sash: {
@@ -2397,7 +2397,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 46, sta: 2, int: 4, spi: 1 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, chest budget 8.
   trailwarden_jerkin: {
@@ -2408,7 +2408,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 113, agi: 5, sta: 3 },
-    sellValue: 1385,
+    sellValue: 1286,
   },
   // Trailwarden (the frontier trails): item level 20, legs budget 7.
   trailwarden_breeches: {
@@ -2419,7 +2419,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 102, agi: 5, sta: 2 },
-    sellValue: 1246,
+    sellValue: 1157,
   },
   // Trailwarden (the frontier trails): item level 20, feet budget 5.
   trailwarden_boots: {
@@ -2430,7 +2430,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 73, agi: 3, sta: 2 },
-    sellValue: 900,
+    sellValue: 836,
   },
   // Trailwarden (the frontier trails): item level 20, helmet budget 7.
   trailwarden_cap: {
@@ -2441,7 +2441,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 96, agi: 5, sta: 2 },
-    sellValue: 1177,
+    sellValue: 1093,
   },
   // Trailwarden (the frontier trails): item level 20, gloves budget 5.
   trailwarden_grips: {
@@ -2452,7 +2452,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 79, agi: 3, sta: 2 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, shoulder budget 6.
   trailwarden_shoulderpads: {
@@ -2463,7 +2463,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 85, agi: 4, sta: 2 },
-    sellValue: 1038,
+    sellValue: 964,
   },
   // Trailwarden (the frontier trails): item level 20, waist budget 5.
   trailwarden_belt: {
@@ -2474,7 +2474,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 79, agi: 3, sta: 2 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, chest budget 8.
   trailwarden_tunic: {
@@ -2485,7 +2485,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 113, str: 4, agi: 1, sta: 3 },
-    sellValue: 1385,
+    sellValue: 1286,
   },
   // Trailwarden (the frontier trails): item level 20, legs budget 7.
   trailwarden_legwraps: {
@@ -2496,7 +2496,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 102, str: 4, agi: 1, sta: 2 },
-    sellValue: 1246,
+    sellValue: 1157,
   },
   // Trailwarden (the frontier trails): item level 20, feet budget 5.
   trailwarden_treads: {
@@ -2507,7 +2507,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 73, str: 2, agi: 1, sta: 2 },
-    sellValue: 900,
+    sellValue: 836,
   },
   // Trailwarden (the frontier trails): item level 20, helmet budget 7.
   trailwarden_headguard: {
@@ -2518,7 +2518,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 96, str: 4, agi: 1, sta: 2 },
-    sellValue: 1177,
+    sellValue: 1093,
   },
   // Trailwarden (the frontier trails): item level 20, gloves budget 5.
   trailwarden_handwraps: {
@@ -2529,7 +2529,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 79, str: 2, agi: 1, sta: 2 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, shoulder budget 6.
   trailwarden_shoulderguards: {
@@ -2540,7 +2540,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 85, str: 3, agi: 1, sta: 2 },
-    sellValue: 1038,
+    sellValue: 964,
   },
   // Trailwarden (the frontier trails): item level 20, waist budget 5.
   trailwarden_waistguard: {
@@ -2551,7 +2551,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 79, str: 2, agi: 1, sta: 2 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, chest budget 8.
   trailwarden_hauberk: {
@@ -2562,7 +2562,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 169, str: 4, agi: 1, sta: 3 },
-    sellValue: 1385,
+    sellValue: 1286,
   },
   // Trailwarden (the frontier trails): item level 20, legs budget 7.
   trailwarden_legguards: {
@@ -2573,7 +2573,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 152, str: 4, agi: 1, sta: 2 },
-    sellValue: 1246,
+    sellValue: 1157,
   },
   // Trailwarden (the frontier trails): item level 20, feet budget 5.
   trailwarden_sabatons: {
@@ -2584,7 +2584,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 110, str: 2, agi: 1, sta: 2 },
-    sellValue: 900,
+    sellValue: 836,
   },
   // Trailwarden (the frontier trails): item level 20, helmet budget 7.
   trailwarden_helm: {
@@ -2595,7 +2595,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 144, str: 4, agi: 1, sta: 2 },
-    sellValue: 1177,
+    sellValue: 1093,
   },
   // Trailwarden (the frontier trails): item level 20, gloves budget 5.
   trailwarden_gauntlets: {
@@ -2606,7 +2606,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 118, str: 2, agi: 1, sta: 2 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, shoulder budget 6.
   trailwarden_pauldrons: {
@@ -2617,7 +2617,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 127, str: 3, agi: 1, sta: 2 },
-    sellValue: 1038,
+    sellValue: 964,
   },
   // Trailwarden (the frontier trails): item level 20, waist budget 5.
   trailwarden_girdle: {
@@ -2628,7 +2628,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 118, str: 2, agi: 1, sta: 2 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, chest budget 8.
   trailwarden_chainmail: {
@@ -2639,7 +2639,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 169, sta: 3, int: 6, spi: 2 },
-    sellValue: 1385,
+    sellValue: 1286,
   },
   // Trailwarden (the frontier trails): item level 20, legs budget 7.
   trailwarden_chausses: {
@@ -2650,7 +2650,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 152, sta: 2, int: 5, spi: 2 },
-    sellValue: 1246,
+    sellValue: 1157,
   },
   // Trailwarden (the frontier trails): item level 20, feet budget 5.
   trailwarden_greaves: {
@@ -2661,7 +2661,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 110, sta: 2, int: 4, spi: 1 },
-    sellValue: 900,
+    sellValue: 836,
   },
   // Trailwarden (the frontier trails): item level 20, helmet budget 7.
   trailwarden_coif: {
@@ -2672,7 +2672,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 144, sta: 2, int: 5, spi: 2 },
-    sellValue: 1177,
+    sellValue: 1093,
   },
   // Trailwarden (the frontier trails): item level 20, gloves budget 5.
   trailwarden_handguards: {
@@ -2683,7 +2683,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 118, sta: 2, int: 4, spi: 1 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, shoulder budget 6.
   trailwarden_spaulders: {
@@ -2694,7 +2694,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 127, sta: 2, int: 5, spi: 1 },
-    sellValue: 1038,
+    sellValue: 964,
   },
   // Trailwarden (the frontier trails): item level 20, waist budget 5.
   trailwarden_cord: {
@@ -2705,7 +2705,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 118, sta: 2, int: 4, spi: 1 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, chest budget 8.
   trailwarden_vest: {
@@ -2716,7 +2716,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 113, sta: 3, int: 6, spi: 2 },
-    sellValue: 1385,
+    sellValue: 1286,
   },
   // Trailwarden (the frontier trails): item level 20, legs budget 7.
   trailwarden_trousers: {
@@ -2727,7 +2727,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 102, sta: 2, int: 5, spi: 2 },
-    sellValue: 1246,
+    sellValue: 1157,
   },
   // Trailwarden (the frontier trails): item level 20, feet budget 5.
   trailwarden_moccasins: {
@@ -2738,7 +2738,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 73, sta: 2, int: 4, spi: 1 },
-    sellValue: 900,
+    sellValue: 836,
   },
   // Trailwarden (the frontier trails): item level 20, helmet budget 7.
   trailwarden_cowl: {
@@ -2749,7 +2749,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 96, sta: 2, int: 5, spi: 2 },
-    sellValue: 1177,
+    sellValue: 1093,
   },
   // Trailwarden (the frontier trails): item level 20, gloves budget 5.
   trailwarden_mitts: {
@@ -2760,7 +2760,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 79, sta: 2, int: 4, spi: 1 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Trailwarden (the frontier trails): item level 20, shoulder budget 6.
   trailwarden_epaulets: {
@@ -2771,7 +2771,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 85, sta: 2, int: 5, spi: 1 },
-    sellValue: 1038,
+    sellValue: 964,
   },
   // Trailwarden (the frontier trails): item level 20, waist budget 5.
   trailwarden_cinch: {
@@ -2782,7 +2782,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 79, sta: 2, int: 4, spi: 1 },
-    sellValue: 969,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, chest budget 8.
   highgale_robe: {
@@ -2792,8 +2792,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'chest',
     quality: 'uncommon',
-    stats: { armor: 68, sta: 3, int: 6, spi: 2 },
-    sellValue: 1357,
+    stats: { armor: 69, sta: 3, int: 6, spi: 2 },
+    sellValue: 1286,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, legs budget 7.
   highgale_leggings: {
@@ -2803,8 +2803,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'legs',
     quality: 'uncommon',
-    stats: { armor: 62, sta: 2, int: 5, spi: 2 },
-    sellValue: 1221,
+    stats: { armor: 63, sta: 2, int: 5, spi: 2 },
+    sellValue: 1157,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, feet budget 5.
   highgale_slippers: {
@@ -2815,7 +2815,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 45, sta: 2, int: 4, spi: 1 },
-    sellValue: 882,
+    sellValue: 836,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, helmet budget 7.
   highgale_hood: {
@@ -2825,8 +2825,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'helmet',
     quality: 'uncommon',
-    stats: { armor: 58, sta: 2, int: 5, spi: 2 },
-    sellValue: 1154,
+    stats: { armor: 59, sta: 2, int: 5, spi: 2 },
+    sellValue: 1093,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, gloves budget 6.
   highgale_gloves: {
@@ -2836,8 +2836,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'gloves',
     quality: 'uncommon',
-    stats: { armor: 48, sta: 2, int: 5, spi: 1 },
-    sellValue: 950,
+    stats: { armor: 49, sta: 2, int: 5, spi: 1 },
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, shoulder budget 6.
   highgale_mantle: {
@@ -2847,8 +2847,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'uncommon',
-    stats: { armor: 51, sta: 2, int: 5, spi: 1 },
-    sellValue: 1018,
+    stats: { armor: 52, sta: 2, int: 5, spi: 1 },
+    sellValue: 964,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, waist budget 6.
   highgale_sash: {
@@ -2858,8 +2858,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'waist',
     quality: 'uncommon',
-    stats: { armor: 48, sta: 2, int: 5, spi: 1 },
-    sellValue: 950,
+    stats: { armor: 49, sta: 2, int: 5, spi: 1 },
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, chest budget 8.
   highgale_jerkin: {
@@ -2870,7 +2870,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 119, agi: 5, sta: 3 },
-    sellValue: 1357,
+    sellValue: 1286,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, legs budget 7.
   highgale_breeches: {
@@ -2881,7 +2881,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 107, agi: 5, sta: 2 },
-    sellValue: 1221,
+    sellValue: 1157,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, feet budget 5.
   highgale_boots: {
@@ -2892,7 +2892,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 77, agi: 3, sta: 2 },
-    sellValue: 882,
+    sellValue: 836,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, helmet budget 7.
   highgale_cap: {
@@ -2903,7 +2903,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 101, agi: 5, sta: 2 },
-    sellValue: 1154,
+    sellValue: 1093,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, gloves budget 6.
   highgale_grips: {
@@ -2914,7 +2914,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 83, agi: 4, sta: 2 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, shoulder budget 6.
   highgale_shoulderpads: {
@@ -2925,7 +2925,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 89, agi: 4, sta: 2 },
-    sellValue: 1018,
+    sellValue: 964,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, waist budget 6.
   highgale_belt: {
@@ -2936,7 +2936,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 83, agi: 4, sta: 2 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, chest budget 8.
   highgale_tunic: {
@@ -2947,7 +2947,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 119, str: 4, agi: 1, sta: 3 },
-    sellValue: 1357,
+    sellValue: 1286,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, legs budget 7.
   highgale_legwraps: {
@@ -2958,7 +2958,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 107, str: 4, agi: 1, sta: 2 },
-    sellValue: 1221,
+    sellValue: 1157,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, feet budget 5.
   highgale_treads: {
@@ -2969,7 +2969,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 77, str: 2, agi: 1, sta: 2 },
-    sellValue: 882,
+    sellValue: 836,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, helmet budget 7.
   highgale_headguard: {
@@ -2980,7 +2980,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 101, str: 4, agi: 1, sta: 2 },
-    sellValue: 1154,
+    sellValue: 1093,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, gloves budget 6.
   highgale_handwraps: {
@@ -2991,7 +2991,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 83, str: 3, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, shoulder budget 6.
   highgale_shoulderguards: {
@@ -3002,7 +3002,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 89, str: 3, agi: 1, sta: 2 },
-    sellValue: 1018,
+    sellValue: 964,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, waist budget 6.
   highgale_waistguard: {
@@ -3013,7 +3013,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 83, str: 3, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, chest budget 8.
   highgale_hauberk: {
@@ -3024,7 +3024,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 178, str: 4, agi: 1, sta: 3 },
-    sellValue: 1357,
+    sellValue: 1286,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, legs budget 7.
   highgale_legguards: {
@@ -3035,7 +3035,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 160, str: 4, agi: 1, sta: 2 },
-    sellValue: 1221,
+    sellValue: 1157,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, feet budget 5.
   highgale_sabatons: {
@@ -3046,7 +3046,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 116, str: 2, agi: 1, sta: 2 },
-    sellValue: 882,
+    sellValue: 836,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, helmet budget 7.
   highgale_helm: {
@@ -3057,7 +3057,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 151, str: 4, agi: 1, sta: 2 },
-    sellValue: 1154,
+    sellValue: 1093,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, gloves budget 6.
   highgale_gauntlets: {
@@ -3068,7 +3068,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 124, str: 3, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, shoulder budget 6.
   highgale_pauldrons: {
@@ -3079,7 +3079,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 133, str: 3, agi: 1, sta: 2 },
-    sellValue: 1018,
+    sellValue: 964,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, waist budget 6.
   highgale_girdle: {
@@ -3090,7 +3090,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 124, str: 3, agi: 1, sta: 2 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, chest budget 8.
   highgale_chainmail: {
@@ -3101,7 +3101,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 178, sta: 3, int: 6, spi: 2 },
-    sellValue: 1357,
+    sellValue: 1286,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, legs budget 7.
   highgale_chausses: {
@@ -3112,7 +3112,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 160, sta: 2, int: 5, spi: 2 },
-    sellValue: 1221,
+    sellValue: 1157,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, feet budget 5.
   highgale_greaves: {
@@ -3123,7 +3123,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 116, sta: 2, int: 4, spi: 1 },
-    sellValue: 882,
+    sellValue: 836,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, helmet budget 7.
   highgale_coif: {
@@ -3134,7 +3134,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 151, sta: 2, int: 5, spi: 2 },
-    sellValue: 1154,
+    sellValue: 1093,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, gloves budget 6.
   highgale_handguards: {
@@ -3145,7 +3145,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 124, sta: 2, int: 5, spi: 1 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, shoulder budget 6.
   highgale_spaulders: {
@@ -3156,7 +3156,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 133, sta: 2, int: 5, spi: 1 },
-    sellValue: 1018,
+    sellValue: 964,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, waist budget 6.
   highgale_cord: {
@@ -3167,7 +3167,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 124, sta: 2, int: 5, spi: 1 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, chest budget 8.
   highgale_vest: {
@@ -3178,7 +3178,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'uncommon',
     stats: { armor: 119, sta: 3, int: 6, spi: 2 },
-    sellValue: 1357,
+    sellValue: 1286,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, legs budget 7.
   highgale_trousers: {
@@ -3189,7 +3189,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'uncommon',
     stats: { armor: 107, sta: 2, int: 5, spi: 2 },
-    sellValue: 1221,
+    sellValue: 1157,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, feet budget 5.
   highgale_moccasins: {
@@ -3200,7 +3200,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'feet',
     quality: 'uncommon',
     stats: { armor: 77, sta: 2, int: 4, spi: 1 },
-    sellValue: 882,
+    sellValue: 836,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, helmet budget 7.
   highgale_cowl: {
@@ -3211,7 +3211,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'uncommon',
     stats: { armor: 101, sta: 2, int: 5, spi: 2 },
-    sellValue: 1154,
+    sellValue: 1093,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, gloves budget 6.
   highgale_mitts: {
@@ -3222,7 +3222,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'uncommon',
     stats: { armor: 83, sta: 2, int: 5, spi: 1 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, shoulder budget 6.
   highgale_epaulets: {
@@ -3233,7 +3233,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'uncommon',
     stats: { armor: 89, sta: 2, int: 5, spi: 1 },
-    sellValue: 1018,
+    sellValue: 964,
   },
   // Highgale (the Galecrest and the outer reaches): item level 21, waist budget 6.
   highgale_cinch: {
@@ -3244,7 +3244,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'waist',
     quality: 'uncommon',
     stats: { armor: 83, sta: 2, int: 5, spi: 1 },
-    sellValue: 950,
+    sellValue: 900,
   },
   // Breakwater (the shattered coast of the Great Break): item level 10, shoulder budget 4.
   breakwater_mantle: {
@@ -3254,8 +3254,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 24, sta: 1, int: 3, spi: 1 },
-    sellValue: 577,
+    stats: { armor: 25, sta: 1, int: 3, spi: 1 },
+    sellValue: 794,
   },
   // Breakwater (the shattered coast of the Great Break): item level 10, shoulder budget 4.
   breakwater_shoulderpads: {
@@ -3266,7 +3266,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 42, agi: 3, sta: 1 },
-    sellValue: 577,
+    sellValue: 794,
   },
   // Breakwater (the shattered coast of the Great Break): item level 10, shoulder budget 4.
   breakwater_shoulderguards: {
@@ -3277,7 +3277,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 42, str: 2, agi: 1, sta: 1 },
-    sellValue: 577,
+    sellValue: 794,
   },
   // Breakwater (the shattered coast of the Great Break): item level 10, shoulder budget 4.
   breakwater_pauldrons: {
@@ -3288,7 +3288,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 63, str: 2, agi: 1, sta: 1 },
-    sellValue: 577,
+    sellValue: 794,
   },
   // Breakwater (the shattered coast of the Great Break): item level 10, shoulder budget 4.
   breakwater_spaulders: {
@@ -3299,7 +3299,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 63, sta: 1, int: 3, spi: 1 },
-    sellValue: 577,
+    sellValue: 794,
   },
   // Breakwater (the shattered coast of the Great Break): item level 10, shoulder budget 4.
   breakwater_epaulets: {
@@ -3310,9 +3310,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 42, sta: 1, int: 3, spi: 1 },
-    sellValue: 577,
+    sellValue: 794,
   },
-  // Gravebell (the Hollow Crypt bell tower of Sexton Marrow): item level 12, feet budget 4.
+  // Gravebell (the Hollow Crypt bell tower of Sexton Marrow): item level 11, feet budget 4.
   gravebell_treads: {
     id: 'gravebell_treads',
     name: 'Gravebell Treads',
@@ -3320,10 +3320,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'feet',
     quality: 'rare',
-    stats: { armor: 44, str: 2, agi: 1, sta: 1 },
-    sellValue: 500,
+    stats: { armor: 40, str: 2, agi: 1, sta: 1 },
+    sellValue: 618,
   },
-  // Gravebell (the Hollow Crypt bell tower of Sexton Marrow): item level 12, feet budget 4.
+  // Gravebell (the Hollow Crypt bell tower of Sexton Marrow): item level 11, feet budget 4.
   gravebell_greaves: {
     id: 'gravebell_greaves',
     name: 'Gravebell Greaves',
@@ -3331,10 +3331,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'feet',
     quality: 'rare',
-    stats: { armor: 66, sta: 1, int: 3, spi: 1 },
-    sellValue: 500,
+    stats: { armor: 61, sta: 1, int: 3, spi: 1 },
+    sellValue: 618,
   },
-  // Gravebell (the Hollow Crypt bell tower of Sexton Marrow): item level 12, feet budget 4.
+  // Gravebell (the Hollow Crypt bell tower of Sexton Marrow): item level 11, feet budget 4.
   gravebell_moccasins: {
     id: 'gravebell_moccasins',
     name: 'Gravebell Moccasins',
@@ -3342,8 +3342,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'feet',
     quality: 'rare',
-    stats: { armor: 44, sta: 1, int: 3, spi: 1 },
-    sellValue: 500,
+    stats: { armor: 40, sta: 1, int: 3, spi: 1 },
+    sellValue: 618,
   },
   // Cryptbound (the Hollow Crypt, where Morthen raised the dead): item level 13, chest budget 7.
   cryptbound_tunic: {
@@ -3354,7 +3354,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'rare',
     stats: { armor: 73, str: 4, agi: 1, sta: 2 },
-    sellValue: 769,
+    sellValue: 1059,
   },
   // Cryptbound (the Hollow Crypt, where Morthen raised the dead): item level 13, chest budget 7.
   cryptbound_chainmail: {
@@ -3365,9 +3365,9 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'rare',
     stats: { armor: 110, sta: 2, int: 5, spi: 2 },
-    sellValue: 769,
+    sellValue: 1059,
   },
-  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 16, legs budget 8.
+  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 15, legs budget 8.
   oathbroken_leggings: {
     id: 'oathbroken_leggings',
     name: 'Oathbroken Leggings',
@@ -3375,10 +3375,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'legs',
     quality: 'rare',
-    stats: { armor: 47, sta: 3, int: 6, spi: 2 },
-    sellValue: 990,
+    stats: { armor: 45, sta: 3, int: 6, spi: 2 },
+    sellValue: 1100,
   },
-  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 16, legs budget 8.
+  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 15, legs budget 8.
   oathbroken_breeches: {
     id: 'oathbroken_breeches',
     name: 'Oathbroken Breeches',
@@ -3386,10 +3386,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'legs',
     quality: 'rare',
-    stats: { armor: 81, agi: 5, sta: 3 },
-    sellValue: 990,
+    stats: { armor: 76, agi: 5, sta: 3 },
+    sellValue: 1100,
   },
-  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 16, legs budget 8.
+  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 15, legs budget 8.
   oathbroken_legwraps: {
     id: 'oathbroken_legwraps',
     name: 'Oathbroken Legwraps',
@@ -3397,10 +3397,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'legs',
     quality: 'rare',
-    stats: { armor: 81, str: 4, agi: 1, sta: 3 },
-    sellValue: 990,
+    stats: { armor: 76, str: 4, agi: 1, sta: 3 },
+    sellValue: 1100,
   },
-  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 16, legs budget 8.
+  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 15, legs budget 8.
   oathbroken_legguards: {
     id: 'oathbroken_legguards',
     name: 'Oathbroken Legguards',
@@ -3408,10 +3408,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'legs',
     quality: 'rare',
-    stats: { armor: 122, str: 4, agi: 1, sta: 3 },
-    sellValue: 990,
+    stats: { armor: 114, str: 4, agi: 1, sta: 3 },
+    sellValue: 1100,
   },
-  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 16, legs budget 8.
+  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 15, legs budget 8.
   oathbroken_chausses: {
     id: 'oathbroken_chausses',
     name: 'Oathbroken Chausses',
@@ -3419,10 +3419,10 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'mail',
     slot: 'legs',
     quality: 'rare',
-    stats: { armor: 122, sta: 3, int: 6, spi: 2 },
-    sellValue: 990,
+    stats: { armor: 114, sta: 3, int: 6, spi: 2 },
+    sellValue: 1100,
   },
-  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 16, legs budget 8.
+  // Oathbroken (the Sunken Bastion of the fallen Knight-Commander Olen): item level 15, legs budget 8.
   oathbroken_trousers: {
     id: 'oathbroken_trousers',
     name: 'Oathbroken Trousers',
@@ -3430,8 +3430,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'leather',
     slot: 'legs',
     quality: 'rare',
-    stats: { armor: 81, sta: 3, int: 6, spi: 2 },
-    sellValue: 990,
+    stats: { armor: 76, sta: 3, int: 6, spi: 2 },
+    sellValue: 1100,
   },
   // Seamist (the fog-bound halls of the Sunken Bastion): item level 16, legs budget 8.
   seamist_legwraps: {
@@ -3442,7 +3442,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 81, str: 4, agi: 1, sta: 3 },
-    sellValue: 990,
+    sellValue: 1000,
   },
   // Seamist (the fog-bound halls of the Sunken Bastion): item level 16, legs budget 8.
   seamist_chausses: {
@@ -3453,95 +3453,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 122, sta: 3, int: 6, spi: 2 },
-    sellValue: 990,
-  },
-  // Warmonger (Warlord Drogmar's ogre war camp): item level 20, feet budget 7.
-  warmonger_treads: {
-    id: 'warmonger_treads',
-    name: 'Warmonger Treads',
-    kind: 'armor',
-    armorType: 'leather',
-    slot: 'feet',
-    quality: 'rare',
-    stats: { armor: 73, str: 4, agi: 1, sta: 2 },
-    sellValue: 1400,
-  },
-  // Warmonger (Warlord Drogmar's ogre war camp): item level 20, feet budget 7.
-  warmonger_greaves: {
-    id: 'warmonger_greaves',
-    name: 'Warmonger Greaves',
-    kind: 'armor',
-    armorType: 'mail',
-    slot: 'feet',
-    quality: 'rare',
-    stats: { armor: 110, sta: 2, int: 5, spi: 2 },
-    sellValue: 1400,
-  },
-  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
-  sparkglass_leggings: {
-    id: 'sparkglass_leggings',
-    name: 'Sparkglass Leggings',
-    kind: 'armor',
-    armorType: 'cloth',
-    slot: 'legs',
-    quality: 'rare',
-    stats: { armor: 62, sta: 4, int: 8, spi: 3 },
-    sellValue: 2250,
-  },
-  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
-  sparkglass_breeches: {
-    id: 'sparkglass_breeches',
-    name: 'Sparkglass Breeches',
-    kind: 'armor',
-    armorType: 'leather',
-    slot: 'legs',
-    quality: 'rare',
-    stats: { armor: 107, agi: 7, sta: 4 },
-    sellValue: 2250,
-  },
-  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
-  sparkglass_legwraps: {
-    id: 'sparkglass_legwraps',
-    name: 'Sparkglass Legwraps',
-    kind: 'armor',
-    armorType: 'leather',
-    slot: 'legs',
-    quality: 'rare',
-    stats: { armor: 107, str: 5, agi: 2, sta: 4 },
-    sellValue: 2250,
-  },
-  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
-  sparkglass_legguards: {
-    id: 'sparkglass_legguards',
-    name: 'Sparkglass Legguards',
-    kind: 'armor',
-    armorType: 'mail',
-    slot: 'legs',
-    quality: 'rare',
-    stats: { armor: 160, str: 5, agi: 2, sta: 4 },
-    sellValue: 2250,
-  },
-  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
-  sparkglass_chausses: {
-    id: 'sparkglass_chausses',
-    name: 'Sparkglass Chausses',
-    kind: 'armor',
-    armorType: 'mail',
-    slot: 'legs',
-    quality: 'rare',
-    stats: { armor: 160, sta: 4, int: 8, spi: 3 },
-    sellValue: 2250,
-  },
-  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
-  sparkglass_trousers: {
-    id: 'sparkglass_trousers',
-    name: 'Sparkglass Trousers',
-    kind: 'armor',
-    armorType: 'leather',
-    slot: 'legs',
-    quality: 'rare',
-    stats: { armor: 107, sta: 4, int: 8, spi: 3 },
-    sellValue: 2250,
+    sellValue: 1000,
   },
   // Stillhymn (the Drowned Temple choir of Choirmother Selthe): item level 19, feet budget 7.
   stillhymn_treads: {
@@ -3576,6 +3488,94 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     stats: { armor: 70, sta: 2, int: 5, spi: 2 },
     sellValue: 1100,
   },
+  // Warmonger (Warlord Drogmar's ogre war camp): item level 20, feet budget 7.
+  warmonger_treads: {
+    id: 'warmonger_treads',
+    name: 'Warmonger Treads',
+    kind: 'armor',
+    armorType: 'leather',
+    slot: 'feet',
+    quality: 'rare',
+    stats: { armor: 73, str: 4, agi: 1, sta: 2 },
+    sellValue: 1207,
+  },
+  // Warmonger (Warlord Drogmar's ogre war camp): item level 20, feet budget 7.
+  warmonger_greaves: {
+    id: 'warmonger_greaves',
+    name: 'Warmonger Greaves',
+    kind: 'armor',
+    armorType: 'mail',
+    slot: 'feet',
+    quality: 'rare',
+    stats: { armor: 110, sta: 2, int: 5, spi: 2 },
+    sellValue: 1207,
+  },
+  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
+  sparkglass_leggings: {
+    id: 'sparkglass_leggings',
+    name: 'Sparkglass Leggings',
+    kind: 'armor',
+    armorType: 'cloth',
+    slot: 'legs',
+    quality: 'rare',
+    stats: { armor: 63, sta: 4, int: 8, spi: 3 },
+    sellValue: 2160,
+  },
+  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
+  sparkglass_breeches: {
+    id: 'sparkglass_breeches',
+    name: 'Sparkglass Breeches',
+    kind: 'armor',
+    armorType: 'leather',
+    slot: 'legs',
+    quality: 'rare',
+    stats: { armor: 107, agi: 7, sta: 4 },
+    sellValue: 2160,
+  },
+  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
+  sparkglass_legwraps: {
+    id: 'sparkglass_legwraps',
+    name: 'Sparkglass Legwraps',
+    kind: 'armor',
+    armorType: 'leather',
+    slot: 'legs',
+    quality: 'rare',
+    stats: { armor: 107, str: 5, agi: 2, sta: 4 },
+    sellValue: 2160,
+  },
+  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
+  sparkglass_legguards: {
+    id: 'sparkglass_legguards',
+    name: 'Sparkglass Legguards',
+    kind: 'armor',
+    armorType: 'mail',
+    slot: 'legs',
+    quality: 'rare',
+    stats: { armor: 160, str: 5, agi: 2, sta: 4 },
+    sellValue: 2160,
+  },
+  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
+  sparkglass_chausses: {
+    id: 'sparkglass_chausses',
+    name: 'Sparkglass Chausses',
+    kind: 'armor',
+    armorType: 'mail',
+    slot: 'legs',
+    quality: 'rare',
+    stats: { armor: 160, sta: 4, int: 8, spi: 3 },
+    sellValue: 2160,
+  },
+  // Sparkglass (the crystal lair of Kazzix the Shardlord): item level 21, legs budget 11.
+  sparkglass_trousers: {
+    id: 'sparkglass_trousers',
+    name: 'Sparkglass Trousers',
+    kind: 'armor',
+    armorType: 'leather',
+    slot: 'legs',
+    quality: 'rare',
+    stats: { armor: 107, sta: 4, int: 8, spi: 3 },
+    sellValue: 2160,
+  },
   // Pearlglow (the moonlit sanctum of the Drowned Temple): item level 21, helmet budget 10.
   pearlglow_headguard: {
     id: 'pearlglow_headguard',
@@ -3585,7 +3585,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'rare',
     stats: { armor: 101, str: 5, agi: 2, sta: 3 },
-    sellValue: 2125,
+    sellValue: 2040,
   },
   // Pearlglow (the moonlit sanctum of the Drowned Temple): item level 21, helmet budget 10.
   pearlglow_coif: {
@@ -3596,7 +3596,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'helmet',
     quality: 'rare',
     stats: { armor: 151, sta: 3, int: 8, spi: 2 },
-    sellValue: 2125,
+    sellValue: 2040,
   },
   // Sealkeeper (the restored warden seal): item level 21, gloves budget 8.
   sealkeeper_gloves: {
@@ -3606,8 +3606,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'gloves',
     quality: 'rare',
-    stats: { armor: 48, sta: 3, int: 6, spi: 2 },
-    sellValue: 1750,
+    stats: { armor: 49, sta: 3, int: 6, spi: 2 },
+    sellValue: 1680,
   },
   // Sealkeeper (the restored warden seal): item level 21, gloves budget 8.
   sealkeeper_grips: {
@@ -3618,7 +3618,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'rare',
     stats: { armor: 83, agi: 5, sta: 3 },
-    sellValue: 1750,
+    sellValue: 1680,
   },
   // Sealkeeper (the restored warden seal): item level 21, gloves budget 8.
   sealkeeper_handwraps: {
@@ -3629,7 +3629,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'rare',
     stats: { armor: 83, str: 4, agi: 1, sta: 3 },
-    sellValue: 1750,
+    sellValue: 1680,
   },
   // Sealkeeper (the restored warden seal): item level 21, gloves budget 8.
   sealkeeper_gauntlets: {
@@ -3640,7 +3640,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'rare',
     stats: { armor: 124, str: 4, agi: 1, sta: 3 },
-    sellValue: 1750,
+    sellValue: 1680,
   },
   // Sealkeeper (the restored warden seal): item level 21, gloves budget 8.
   sealkeeper_handguards: {
@@ -3651,7 +3651,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'rare',
     stats: { armor: 124, sta: 3, int: 6, spi: 2 },
-    sellValue: 1750,
+    sellValue: 1680,
   },
   // Sealkeeper (the restored warden seal): item level 21, gloves budget 8.
   sealkeeper_mitts: {
@@ -3662,7 +3662,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'gloves',
     quality: 'rare',
     stats: { armor: 83, sta: 3, int: 6, spi: 2 },
-    sellValue: 1750,
+    sellValue: 1680,
   },
   // Fetterbound (the Gravewyrm Sanctum, where Korgath was bound): item level 23, legs budget 12.
   fetterbound_leggings: {
@@ -3673,7 +3673,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 68, sta: 4, int: 9, spi: 3 },
-    sellValue: 2200,
+    sellValue: 1938,
   },
   // Fetterbound (the Gravewyrm Sanctum, where Korgath was bound): item level 23, legs budget 12.
   fetterbound_breeches: {
@@ -3684,7 +3684,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 117, agi: 8, sta: 4 },
-    sellValue: 2200,
+    sellValue: 1938,
   },
   // Fetterbound (the Gravewyrm Sanctum, where Korgath was bound): item level 23, legs budget 12.
   fetterbound_legwraps: {
@@ -3695,7 +3695,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 117, str: 6, agi: 2, sta: 4 },
-    sellValue: 2200,
+    sellValue: 1938,
   },
   // Fetterbound (the Gravewyrm Sanctum, where Korgath was bound): item level 23, legs budget 12.
   fetterbound_legguards: {
@@ -3706,7 +3706,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 175, str: 6, agi: 2, sta: 4 },
-    sellValue: 2200,
+    sellValue: 1938,
   },
   // Fetterbound (the Gravewyrm Sanctum, where Korgath was bound): item level 23, legs budget 12.
   fetterbound_chausses: {
@@ -3717,7 +3717,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 175, sta: 4, int: 9, spi: 3 },
-    sellValue: 2200,
+    sellValue: 1938,
   },
   // Fetterbound (the Gravewyrm Sanctum, where Korgath was bound): item level 23, legs budget 12.
   fetterbound_trousers: {
@@ -3728,7 +3728,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'legs',
     quality: 'rare',
     stats: { armor: 117, sta: 4, int: 9, spi: 3 },
-    sellValue: 2200,
+    sellValue: 1938,
   },
   // Shroudcaller (the necromancer halls of the Gravewyrm Sanctum): item level 23, chest budget 13.
   shroudcaller_tunic: {
@@ -3739,7 +3739,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'rare',
     stats: { armor: 130, str: 7, agi: 2, sta: 4 },
-    sellValue: 2444,
+    sellValue: 2154,
   },
   // Shroudcaller (the necromancer halls of the Gravewyrm Sanctum): item level 23, chest budget 13.
   shroudcaller_chainmail: {
@@ -3750,7 +3750,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'rare',
     stats: { armor: 195, sta: 4, int: 10, spi: 3 },
-    sellValue: 2444,
+    sellValue: 2154,
   },
   // Wyrmshadow (the Gravewyrm Sanctum, lair of Korzul): item level 23, chest budget 13.
   wyrmshadow_tunic: {
@@ -3761,7 +3761,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'rare',
     stats: { armor: 130, str: 7, agi: 2, sta: 4 },
-    sellValue: 2444,
+    sellValue: 2154,
   },
   // Wyrmshadow (the Gravewyrm Sanctum, lair of Korzul): item level 23, chest budget 13.
   wyrmshadow_chainmail: {
@@ -3772,7 +3772,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'rare',
     stats: { armor: 195, sta: 4, int: 10, spi: 3 },
-    sellValue: 2444,
+    sellValue: 2154,
   },
   // Wyrmshadow (the Gravewyrm Sanctum, lair of Korzul): item level 23, chest budget 13.
   wyrmshadow_vest: {
@@ -3783,7 +3783,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'chest',
     quality: 'rare',
     stats: { armor: 130, sta: 4, int: 10, spi: 3 },
-    sellValue: 2444,
+    sellValue: 2154,
   },
   // Cinderbrood (the lair of the Maw Matriarch): item level 23, shoulder budget 10.
   cinderbrood_shoulderpads: {
@@ -3794,7 +3794,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cinderbrood (the lair of the Maw Matriarch): item level 23, shoulder budget 10.
   cinderbrood_shoulderguards: {
@@ -3805,7 +3805,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cinderbrood (the lair of the Maw Matriarch): item level 23, shoulder budget 10.
   cinderbrood_pauldrons: {
@@ -3816,7 +3816,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cinderbrood (the lair of the Maw Matriarch): item level 23, shoulder budget 10.
   cinderbrood_spaulders: {
@@ -3827,7 +3827,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cinderbrood (the lair of the Maw Matriarch): item level 23, shoulder budget 10.
   cinderbrood_epaulets: {
@@ -3838,7 +3838,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Hoarfrost (the Rimemane Tyrant's frozen den): item level 23, shoulder budget 10.
   hoarfrost_mantle: {
@@ -3848,8 +3848,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Hoarfrost (the Rimemane Tyrant's frozen den): item level 23, shoulder budget 10.
   hoarfrost_shoulderpads: {
@@ -3860,7 +3860,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Hoarfrost (the Rimemane Tyrant's frozen den): item level 23, shoulder budget 10.
   hoarfrost_shoulderguards: {
@@ -3871,7 +3871,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Hoarfrost (the Rimemane Tyrant's frozen den): item level 23, shoulder budget 10.
   hoarfrost_pauldrons: {
@@ -3882,7 +3882,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Hoarfrost (the Rimemane Tyrant's frozen den): item level 23, shoulder budget 10.
   hoarfrost_spaulders: {
@@ -3893,7 +3893,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Hoarfrost (the Rimemane Tyrant's frozen den): item level 23, shoulder budget 10.
   hoarfrost_epaulets: {
@@ -3904,7 +3904,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Blackmere (the black waters of the Meredark): item level 23, shoulder budget 10.
   blackmere_mantle: {
@@ -3914,8 +3914,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Blackmere (the black waters of the Meredark): item level 23, shoulder budget 10.
   blackmere_shoulderpads: {
@@ -3926,7 +3926,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Blackmere (the black waters of the Meredark): item level 23, shoulder budget 10.
   blackmere_shoulderguards: {
@@ -3937,7 +3937,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Blackmere (the black waters of the Meredark): item level 23, shoulder budget 10.
   blackmere_pauldrons: {
@@ -3948,7 +3948,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Blackmere (the black waters of the Meredark): item level 23, shoulder budget 10.
   blackmere_spaulders: {
@@ -3959,7 +3959,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Blackmere (the black waters of the Meredark): item level 23, shoulder budget 10.
   blackmere_epaulets: {
@@ -3970,7 +3970,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Reedhush (the Croaker's reed ponds): item level 23, shoulder budget 10.
   reedhush_mantle: {
@@ -3980,8 +3980,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Reedhush (the Croaker's reed ponds): item level 23, shoulder budget 10.
   reedhush_shoulderpads: {
@@ -3992,7 +3992,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Reedhush (the Croaker's reed ponds): item level 23, shoulder budget 10.
   reedhush_shoulderguards: {
@@ -4003,7 +4003,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Reedhush (the Croaker's reed ponds): item level 23, shoulder budget 10.
   reedhush_pauldrons: {
@@ -4014,7 +4014,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Reedhush (the Croaker's reed ponds): item level 23, shoulder budget 10.
   reedhush_spaulders: {
@@ -4025,7 +4025,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Reedhush (the Croaker's reed ponds): item level 23, shoulder budget 10.
   reedhush_epaulets: {
@@ -4036,7 +4036,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cairnking (the barrow of the Barrow King): item level 23, shoulder budget 10.
   cairnking_mantle: {
@@ -4046,8 +4046,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Cairnking (the barrow of the Barrow King): item level 23, shoulder budget 10.
   cairnking_shoulderpads: {
@@ -4058,7 +4058,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cairnking (the barrow of the Barrow King): item level 23, shoulder budget 10.
   cairnking_shoulderguards: {
@@ -4069,7 +4069,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cairnking (the barrow of the Barrow King): item level 23, shoulder budget 10.
   cairnking_pauldrons: {
@@ -4080,7 +4080,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cairnking (the barrow of the Barrow King): item level 23, shoulder budget 10.
   cairnking_spaulders: {
@@ -4091,7 +4091,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Cairnking (the barrow of the Barrow King): item level 23, shoulder budget 10.
   cairnking_epaulets: {
@@ -4102,7 +4102,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Palehunt (the woods of the Pale Huntsman): item level 23, shoulder budget 10.
   palehunt_mantle: {
@@ -4112,8 +4112,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Palehunt (the woods of the Pale Huntsman): item level 23, shoulder budget 10.
   palehunt_shoulderpads: {
@@ -4124,7 +4124,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Palehunt (the woods of the Pale Huntsman): item level 23, shoulder budget 10.
   palehunt_shoulderguards: {
@@ -4135,7 +4135,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Palehunt (the woods of the Pale Huntsman): item level 23, shoulder budget 10.
   palehunt_pauldrons: {
@@ -4146,7 +4146,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Palehunt (the woods of the Pale Huntsman): item level 23, shoulder budget 10.
   palehunt_spaulders: {
@@ -4157,7 +4157,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Palehunt (the woods of the Pale Huntsman): item level 23, shoulder budget 10.
   palehunt_epaulets: {
@@ -4168,7 +4168,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Jadeshrine (the shrine of the sunken idol): item level 23, shoulder budget 10.
   jadeshrine_mantle: {
@@ -4178,8 +4178,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Jadeshrine (the shrine of the sunken idol): item level 23, shoulder budget 10.
   jadeshrine_shoulderpads: {
@@ -4190,7 +4190,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Jadeshrine (the shrine of the sunken idol): item level 23, shoulder budget 10.
   jadeshrine_shoulderguards: {
@@ -4201,7 +4201,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Jadeshrine (the shrine of the sunken idol): item level 23, shoulder budget 10.
   jadeshrine_pauldrons: {
@@ -4212,7 +4212,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Jadeshrine (the shrine of the sunken idol): item level 23, shoulder budget 10.
   jadeshrine_spaulders: {
@@ -4223,7 +4223,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Jadeshrine (the shrine of the sunken idol): item level 23, shoulder budget 10.
   jadeshrine_epaulets: {
@@ -4234,7 +4234,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Gildhedge (the topiary Fountain Court): item level 23, shoulder budget 10.
   gildhedge_mantle: {
@@ -4244,8 +4244,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Gildhedge (the topiary Fountain Court): item level 23, shoulder budget 10.
   gildhedge_shoulderpads: {
@@ -4256,7 +4256,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Gildhedge (the topiary Fountain Court): item level 23, shoulder budget 10.
   gildhedge_shoulderguards: {
@@ -4267,7 +4267,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Gildhedge (the topiary Fountain Court): item level 23, shoulder budget 10.
   gildhedge_pauldrons: {
@@ -4278,7 +4278,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Gildhedge (the topiary Fountain Court): item level 23, shoulder budget 10.
   gildhedge_spaulders: {
@@ -4289,7 +4289,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Gildhedge (the topiary Fountain Court): item level 23, shoulder budget 10.
   gildhedge_epaulets: {
@@ -4300,7 +4300,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Saltwrack (the shipwreck graveyard of the Wreck Warden): item level 23, shoulder budget 10.
   saltwrack_mantle: {
@@ -4310,8 +4310,8 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     armorType: 'cloth',
     slot: 'shoulder',
     quality: 'rare',
-    stats: { armor: 56, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    stats: { armor: 57, sta: 3, int: 8, spi: 2 },
+    sellValue: 1615,
   },
   // Saltwrack (the shipwreck graveyard of the Wreck Warden): item level 23, shoulder budget 10.
   saltwrack_shoulderpads: {
@@ -4322,7 +4322,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, agi: 7, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Saltwrack (the shipwreck graveyard of the Wreck Warden): item level 23, shoulder budget 10.
   saltwrack_shoulderguards: {
@@ -4333,7 +4333,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Saltwrack (the shipwreck graveyard of the Wreck Warden): item level 23, shoulder budget 10.
   saltwrack_pauldrons: {
@@ -4344,7 +4344,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, str: 5, agi: 2, sta: 3 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Saltwrack (the shipwreck graveyard of the Wreck Warden): item level 23, shoulder budget 10.
   saltwrack_spaulders: {
@@ -4355,7 +4355,7 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 146, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
   // Saltwrack (the shipwreck graveyard of the Wreck Warden): item level 23, shoulder budget 10.
   saltwrack_epaulets: {
@@ -4366,6 +4366,6 @@ export const QUEST_LEVELING_GEAR_ITEMS: Record<string, ItemDef> = {
     slot: 'shoulder',
     quality: 'rare',
     stats: { armor: 98, sta: 3, int: 8, spi: 2 },
-    sellValue: 1833,
+    sellValue: 1615,
   },
 };

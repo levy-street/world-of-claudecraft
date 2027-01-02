@@ -129,6 +129,17 @@ describe('the veil palettes', () => {
         keepColor: 0,
         band: 1,
       },
+      'void-reflection': {
+        tint: 0x34176e,
+        deep: 0x05010e,
+        rim: 0xb98cff,
+        rimStrength: 1.9,
+        opacity: 0.9,
+        rise: 1.1,
+        shimmer: 0.012,
+        keepColor: 0.12,
+        band: 0.35,
+      },
     };
     expect(SPIRIT_VEIL_PALETTES).toEqual(expected);
     expect(SPIRIT_VEIL_LOOK).toBe(SPIRIT_VEIL_PALETTES.spirit);
@@ -143,6 +154,7 @@ describe('the veil palettes', () => {
       'stealth-other': { castsShadow: false, weaponVfx: false },
       moonkin: { castsShadow: true, weaponVfx: true },
       'soul-rend': { castsShadow: false, weaponVfx: true },
+      'void-reflection': { castsShadow: true, weaponVfx: false },
     });
   });
 });

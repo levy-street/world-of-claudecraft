@@ -365,6 +365,7 @@ export const KAYKIT_WEAPON_ACCESSORY: Record<string, string> = {
   wand_epic_deathless_royal_amethyst: 'VAR_WAND',
   wand_epic_deathless_storm_crystal: 'VAR_WAND',
   ...KAYKIT_SHIELD_ACCESSORIES,
+  hammer_legendary_voidsong: 'VAR_MACE',
   balgath_barrowmaul_hammer: 'VAR_HAMMER',
   shardpike_spear: 'VAR_POLEARM',
   craterglass_stave: 'VAR_STAFF', // Craterglass Stave (Balgath world-boss drop)

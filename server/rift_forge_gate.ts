@@ -21,6 +21,13 @@
 // must stand at the Riftwright) lives in the sim (src/sim/rift/forge_gate.ts)
 // so the offline world, the headless env, and the server all enforce it; this
 // gate only decides whether the wire reaches the sim at all.
+//
+// The switch pauses the FORGE only (legacy upgrade/socket and every
+// Riftforged Band op: forge, insert, remove, rank up, transmute, pattern
+// purchase). It does not stop the rest of the band economy: first-clear
+// essence, gem and Core grants, gem disenchant, pattern learning, and band
+// discard/salvage/disenchant keep running, since none of them rides a forge
+// token (the band is never vendor-sold).
 
 import type { CommandName } from '../src/world_api';
 
@@ -28,6 +35,7 @@ import type { CommandName } from '../src/world_api';
 export const RIFT_FORGE_WIRE_COMMANDS = [
   'rift_upgrade_item',
   'rift_socket_gem',
+  'rift_band_forge',
 ] as const satisfies readonly CommandName[];
 
 const RIFT_FORGE_CMD_SET: ReadonlySet<string> = new Set(RIFT_FORGE_WIRE_COMMANDS);

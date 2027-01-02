@@ -6,6 +6,7 @@
 // instead of a misleading "none in bags". Pure (esc + the locale table only);
 // registered in tests/architecture.test.ts UI_PURE_CORES.
 
+import { RIFTFORGED_BAND_ITEM_ID } from '../../../sim/rift/riftforged_band';
 import { esc } from '../../esc';
 import { formatNumber, t } from '../../i18n';
 
@@ -20,4 +21,16 @@ export function itemInBagsLine(count: number, worn = false): string {
         })
       : t('abilityUi.actionBar.itemNoneInBags');
   return `<div class="tt-sub">${esc(text)}</div>`;
+}
+
+/** On an action button, the S band's shortcut names its travel power. */
+export function riftwalkName(id: string): string | null {
+  return id === RIFTFORGED_BAND_ITEM_ID ? t('riftwalk.name') : null;
+}
+
+export function riftwalkTip(id: string): string | null {
+  const name = riftwalkName(id);
+  return name
+    ? `<div class="tt-title">${esc(name)}</div><div class="tt-desc">${esc(t('riftwalk.description'))}</div>`
+    : null;
 }

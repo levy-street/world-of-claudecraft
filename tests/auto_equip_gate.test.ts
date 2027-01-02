@@ -130,13 +130,23 @@ describe('autoEquipFamilyConflict', () => {
     expect(autoEquipFamilyConflict(MW_B, MW_B.id, state, lookup)).toBe(false);
   });
 
-  it('refuses at the Masterwrought LEGENDARY sub-cap, read off the incoming copy', () => {
+  it('lets a second legendary in beside a worn one, the sub-cap equalling the worn cap', () => {
     // One legendary Masterwrought piece is already worn; the incoming copy is
-    // legendary by its ROLL, so the sub-cap must count it.
+    // legendary by its ROLL. MASTERWROUGHT_LEGENDARY_CAP equals the two-piece
+    // worn cap, so a second legend is allowed.
     const state = worn({ ring1: MW_A.id }, [{ itemId: MW_B.id, count: 1, instance: promoted }], {
       ring1: promoted,
     });
-    expect(autoEquipFamilyConflict(MW_B, MW_B.id, state, lookup)).toBe(true);
+    expect(autoEquipFamilyConflict(MW_B, MW_B.id, state, lookup)).toBe(false);
+  });
+
+  it('refuses a third legendary copy at the worn cap, read off the incoming copy', () => {
+    const state = worn(
+      { ring1: MW_A.id, ring2: MW_B.id },
+      [{ itemId: MW_C.id, count: 1, instance: promoted }],
+      { ring1: promoted, ring2: promoted },
+    );
+    expect(autoEquipFamilyConflict(MW_C, MW_C.id, state, lookup)).toBe(true);
   });
 
   it('declines rather than displacing: a worn conflict is never exempted as a swap target', () => {

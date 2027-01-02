@@ -906,7 +906,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1014,
-      "state": "92c7f3a6",
+      "state": "09b26c00",
       "events": "d41b4889",
       "rng": {
         "draws": 0,
@@ -993,7 +993,13 @@
             },
             {
               "count": 1,
-              "itemId": "rift_essence"
+              "itemId": "rift_essence",
+              "materialSources": [
+                {
+                  "count": 1,
+                  "source": {}
+                }
+              ]
             }
           ],
           "lifetimeHonor": 150,
@@ -1136,7 +1142,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1014,
-      "state": "5fba77a1",
+      "state": "7386f373",
       "events": "2e968515",
       "rng": {
         "draws": 0,
@@ -1223,7 +1229,13 @@
             },
             {
               "count": 1,
-              "itemId": "rift_essence"
+              "itemId": "rift_essence",
+              "materialSources": [
+                {
+                  "count": 1,
+                  "source": {}
+                }
+              ]
             }
           ],
           "lifetimeHonor": 150,
@@ -1344,7 +1356,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 1014,
-      "state": "5fba77a1",
+      "state": "7386f373",
       "events": "741638a5",
       "rng": {
         "draws": 0,
@@ -1431,7 +1443,13 @@
             },
             {
               "count": 1,
-              "itemId": "rift_essence"
+              "itemId": "rift_essence",
+              "materialSources": [
+                {
+                  "count": 1,
+                  "source": {}
+                }
+              ]
             }
           ],
           "lifetimeHonor": 150,

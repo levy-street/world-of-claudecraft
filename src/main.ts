@@ -1522,6 +1522,7 @@ async function startGame(
       dailyRewardsEnabled: NATIVE_APP ? await walletCapabilityReady : true,
       devCommandsEnabled: import.meta.env.DEV,
       constrainedMemory: GFX.constrainedMemory,
+      online: online !== null,
     });
     setThornhollowPrewarmHooks({
       startPreview: () => battlegroundAssetPrewarm.startPreview(),
@@ -4794,7 +4795,7 @@ async function startGame(
   await nextPaint();
   entryDiagnostics.checkpoint('prewarm-start', {
     ...renderEntryDiagnostics(),
-    prewarmEntry: 'initial',
+    prewarmEntry: 'prepare-zones',
   });
   try {
     await loadSpanAsync('prepare-zone', () =>

@@ -9,25 +9,85 @@
 // Reproducibility is checked by tests/i18n_resolved_equivalence.test.ts.
 
 export const pending: Record<string, readonly string[]> = {
-  "es": [],
-  "es_ES": [],
-  "fr_FR": [],
-  "fr_CA": [],
+  "es": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "es_ES": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "fr_FR": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "fr_CA": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
   "en_CA": [],
-  "it_IT": [],
-  "de_DE": [],
+  "it_IT": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "de_DE": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
   "zh_CN": [],
   "zh_TW": [],
   "ko_KR": [],
   "ja_JP": [],
-  "pt_BR": [],
+  "pt_BR": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
   "ru_RU": [],
-  "cs_CZ": [],
-  "nl_NL": [],
-  "pl_PL": [],
-  "id_ID": [],
-  "tr_TR": [],
-  "sv_SE": [],
-  "vi_VN": [],
-  "da_DK": []
+  "cs_CZ": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "nl_NL": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "pl_PL": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "id_ID": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "tr_TR": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "sv_SE": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "vi_VN": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ],
+  "da_DK": [
+    "hudChrome.auraEffect.riftKit.skeleton",
+    "hudChrome.extraAction.tooltip.rift_bone_burst",
+    "sim.rift.kit.log.skeletonCursed"
+  ]
 };

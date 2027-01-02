@@ -41,7 +41,7 @@ import {
   resolveMaterialSourceTransferSelection,
 } from './material_source_transfer_selection';
 import type { MaterialComposition } from './material_sources';
-import { sanitizeRiftGearInstance } from './rift/progression';
+import { rebuildRiftSlotOnLoad } from './rift/rift_copy_load';
 import type { SimContext } from './sim_context';
 import { isStackProvenanceItemId } from './stack_provenance_ids';
 import { cloneInvSlot, dist2d, type Entity, INTERACT_RANGE, type InvSlot } from './types';
@@ -856,11 +856,7 @@ export function sanitizeBankState(
       // bounded keys; a refusal drops the instance silently, the equip arm's
       // anti-tamper rule. ownerId absent (a sink-less unit caller) skips the
       // rebuild rather than rebuilding against a wrong owner.
-      if (cleaned.instance?.rift && ownerId !== undefined) {
-        const rebuilt = sanitizeRiftGearInstance(cleaned.itemId, cleaned.instance, ownerId);
-        if (rebuilt) cleaned.instance = rebuilt;
-        else delete cleaned.instance;
-      }
+      if (ownerId !== undefined) rebuildRiftSlotOnLoad(cleaned, ownerId);
       // The same load-side payload bound the carried bags and the equipment
       // map take (item_instance_load.ts), applied to the clone above rather
       // than to the stored row, which this function never owns.

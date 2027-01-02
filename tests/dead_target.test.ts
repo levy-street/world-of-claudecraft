@@ -77,6 +77,10 @@ describe('Targeting.targetEntity with a dead pet', () => {
       stopFollow,
       isHostileTo: (_a: Entity, b: Entity) => b.kind === 'mob' && b.hostile === true,
       partyOf: () => null,
+      // Read by corpseInteractionAvailability's locked-helper bar.
+      players: new Map(),
+      instances: [],
+      lockoutNowMs: () => 0,
     } as unknown as SimContext;
     return { ctx, entities };
   }

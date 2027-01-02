@@ -40,7 +40,10 @@ function mountSheet(): HTMLElement {
   return ui;
 }
 
-afterEach(() => cleanup());
+afterEach(() => {
+  document.body.classList.remove('mobile-touch');
+  cleanup();
+});
 
 describe('desktop paperdoll: gear rows stay above the model stage', () => {
   it('hit-tests every socket and unequip chip to its own row, left column included', async () => {
@@ -60,5 +63,38 @@ describe('desktop paperdoll: gear rows stay above the model stage', () => {
       }
     }
     expect(misses).toEqual([]);
+  });
+});
+
+describe('Riftwalk on touch screens', () => {
+  it.each([
+    [430, 860],
+    [860, 430],
+  ])('keeps the spell clear of Unequip at %i x %i', async (width, height) => {
+    await page.viewport(width, height);
+    document.body.classList.add('mobile-touch');
+    const ui = mountSheet();
+    const row = ui.querySelector<HTMLElement>('#equip-slot-ring1')!;
+    row.querySelector('.item-icon')!.outerHTML =
+      '<span class="equip-quality-socket"><img class="item-icon ui-socket" alt=""><button class="ui-icon-btn equip-riftwalk"></button></span>';
+    const spell = row.querySelector<HTMLElement>('.equip-riftwalk')!;
+    spell.scrollIntoView({ block: 'center' });
+    const rect = spell.getBoundingClientRect();
+    expect(rect.width).toBeGreaterThanOrEqual(40);
+    expect(rect.height).toBeGreaterThanOrEqual(40);
+    for (const dy of [-18, 0, 18]) {
+      const hit = document.elementFromPoint(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2 + dy,
+      );
+      expect(hit?.closest('.equip-riftwalk'), dy + ' ' + hit?.outerHTML.slice(0, 130)).toBe(spell);
+    }
+    const remove = row.querySelector<HTMLElement>('.equip-unequip-btn')!;
+    const chip = remove.getBoundingClientRect();
+    expect(
+      document
+        .elementFromPoint(chip.left + chip.width / 2, chip.top + chip.height / 2)
+        ?.closest('.equip-unequip-btn'),
+    ).toBe(remove);
   });
 });

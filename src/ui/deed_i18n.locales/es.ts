@@ -1487,6 +1487,52 @@ export const table: DeedLocaleTable = {
     desc: 'Completa toda la Noche de las Calabazas: derrota al Viejo Thatchgrin, encuentra todas las Calabazas embrujadas, completa cada recado de Hester, llama a todas las puertas y asusta a un vecino en cada uno de los tres pueblos.',
     title: 'el Juramentado de las Calabazas',
   },
+  dgn_helper_helper: {
+    name: 'Ayudante',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 10 veces teniendo ya el bloqueo de botín de esa incursión.',
+    title: 'el Ayudante',
+  },
+  dgn_helper_assistant: {
+    name: 'Asistente',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 25 veces teniendo ya el bloqueo de botín de esa incursión.',
+    title: 'el Asistente',
+  },
+  dgn_helper_oathkeeper: {
+    name: 'Guardajuramentos',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 50 veces teniendo ya el bloqueo de botín de esa incursión.',
+    title: 'el Guardajuramentos',
+  },
+  dgn_helper_lightbearer: {
+    name: 'Portador de la Luz',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 100 veces teniendo ya el bloqueo de botín de esa incursión.',
+    title: 'el Portador de la Luz',
+  },
+  dgn_helper_selfless: {
+    name: 'Abnegado',
+    desc: 'Ayuda a un grupo a derrotar al jefe final de una mazmorra o banda 250 veces teniendo ya el bloqueo de botín de esa incursión.',
+    title: 'el Abnegado',
+  },
+  dgn_riftforged: {
+    name: 'Forjado en la Brecha',
+    desc: 'Forja tu primer Anillo Forjado en la Brecha.',
+  },
+  dgn_bound_to_the_beyond: {
+    name: 'Ligado al Más Allá',
+    desc: 'Mejora tu Anillo Forjado en la Brecha hasta el legendario Anillo de Trascendencia.',
+  },
+  dgn_flawless_resonance: {
+    name: 'Resonancia Impecable',
+    desc: 'Llena las cuatro ranuras del Anillo de Trascendencia con gemas de rango SS o superior.',
+  },
+  dgn_transcendence: {
+    name: 'Trascendencia',
+    desc: 'Llena las cuatro ranuras del Anillo de Trascendencia con gemas de rango SSS.',
+  },
+  dgn_master_of_the_rift: {
+    name: 'Maestro de la Brecha',
+    desc: 'Consigue Forjado en la Brecha, Ligado al Más Allá, Resonancia Impecable y Trascendencia.',
+    title: 'Maestro de la Brecha',
+  },
 };
 
 // es_ES rides this base table plus the delve-vocabulary override layer

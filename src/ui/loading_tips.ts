@@ -9,6 +9,7 @@ const LOADING_TIP_KEYS: TranslationKey[] = [
   'loading.tips.dungeons',
   'loading.tips.market',
   'loading.tips.guilds',
+  'loading.tips.chat',
   'loading.tips.professions',
   'loading.tips.loadouts',
   'loading.tips.pvp',

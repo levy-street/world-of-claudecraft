@@ -41,7 +41,7 @@ import { localizeSimAuraName } from '../ui/sim_i18n';
 import { type IWorld, OVERHEAD_EMOTES } from '../world_api';
 import { castBarState } from './cast_bar';
 import { anyCharacterRigDrawing, entityHasNoBody } from './entity_gate_stand_in_core';
-import { mobDisplayName, npcDisplayName, objectDisplayName } from './entity_labels';
+import { npcDisplayName, objectDisplayName } from './entity_labels';
 import { interiorHidesNameplate } from './interior_camera';
 import {
   createNameplateCanvasState,
@@ -936,7 +936,7 @@ export class NameplatePainter {
       ? entityDisplayName(entity)
       : entity.ownerId !== null
         ? (localizeSimAuraName(entity.name) ?? entity.name)
-        : mobDisplayName(entity.templateId);
+        : entityDisplayName(entity);
     state.name = entity.dead ? t('worldContent.corpseName', { name: mobName }) : mobName;
     state.nameColor = '#fff';
     state.level = entity.dead

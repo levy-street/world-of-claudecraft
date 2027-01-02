@@ -8,6 +8,7 @@ import {
   wireStreamerLinks,
 } from '../src/sim/account_flair';
 import type { AccountLedger } from '../src/sim/account_ledger';
+import { clampChatText } from '../src/sim/chat_item_link';
 import { verifyChallenge } from '../src/sim/client_challenge';
 import { damageTakenWithin } from '../src/sim/combat/damage_history';
 import { wireParkedMana } from '../src/sim/combat/form_auto_unshift';
@@ -63,6 +64,7 @@ import { loadRiftWorldState, serializeRiftWorldState } from '../src/sim/rift/per
 import type { CharacterState, InstanceSlot, MailSave, PetState, PlayerMeta } from '../src/sim/sim';
 import { MAX_CHAT_MESSAGE_LEN, Sim } from '../src/sim/sim';
 import { drainBgOutcomes } from '../src/sim/social/battleground_outcomes';
+import { chatItemLinksFor } from '../src/sim/social/chat_item_links_field';
 import { RAID_MAX } from '../src/sim/social/party';
 import {
   parseTalentAllocation,
@@ -100,6 +102,7 @@ import {
   type StableTimerWireVersion,
 } from '../src/world_api';
 import { sameAppearance } from '../src/world_api/appearance';
+import { accountAdmissionsFor } from './account_admission';
 import { AccountBuddiesService } from './account_buddies_service';
 import { ownedWeaponSkinLoadout } from './account_cosmetics_live';
 import { AccountCosmeticsService } from './account_cosmetics_service';
@@ -156,6 +159,8 @@ import {
   type DetectionCalibrationSnapshot,
 } from './calibration_snapshot';
 import { characterBlobBytesP99 } from './character_blob_size';
+import { CharacterDepartures } from './character_departures';
+import { saveCharacterSnapshot, saveDepartingCharacter } from './character_final_save';
 import { RESTORE_ITEM_MAX_COUNT } from './character_professions';
 import { acknowledgeSessionSaveEffects } from './character_save_acknowledge';
 import { applyCharacterSaveFixups } from './character_save_fixups';
@@ -433,6 +438,7 @@ import { runPeriodicSaveFlush } from './periodic_save_flush';
 import * as presence from './presence_privacy';
 import { decodeReferralAction } from './referral_command';
 import { ReferralGameAdapter } from './referral_game_adapter';
+import { saveShutdownCharacters } from './shutdown_lifecycle';
 import { VaultGameServices, type VaultMailSaveCapture } from './vault_game_services';
 import { dispatchVehicleCommand } from './vehicle_command_wire';
 import { dispatchWeeklyRewardCommand } from './weekly_reward_open';
@@ -491,7 +497,7 @@ import {
   wireAura,
 } from './snapshot_timer_wire';
 import type { Presence, PresenceStatus, SocialActor, SocialTransport } from './social';
-import { SocialService } from './social';
+import { logSocialErr, SocialService } from './social';
 import { PgSocialDb } from './social_db';
 import { broadcastSocialPositions } from './social_positions';
 import { idleSpectatorBody } from './spectate_body';
@@ -536,7 +542,8 @@ import type { CharacterSaveArgs } from './woc_market';
 import { activeWorldBossIdsWireJson, writeWorldBossWireFields } from './world_boss_wire';
 import * as objectCmds from './world_object_commands';
 import {
-  forfeitWorldPvpFightOnSessionDeparture,
+  forfeitOnLeavingFrame,
+  forfeitSessionWorldFight,
   holdWorldFightSession,
   worldFightHoldsBody,
 } from './world_pvp_departure';
@@ -561,9 +568,6 @@ const WIRE_CACHE_SWEEP_TICKS = 1200;
 const EVENT_RADIUS = 90;
 const AUTOSAVE_SECONDS = 30;
 const SAVE_CONCURRENCY = 4;
-const LEAVE_SAVE_MAX_ATTEMPTS = 5;
-const LEAVE_SAVE_RETRY_BASE_MS = 250;
-const LEAVE_SAVE_RETRY_MAX_MS = 4000;
 // Queue depth past which the shared market serial writer warns (rate-limited
 // to once a minute): the observable form of the accepted dirty-book-autosave
 // coupling documented at the writer's declaration.
@@ -1409,10 +1413,6 @@ interface SnapshotAnchor {
   stableTimerWire: boolean;
 }
 
-function logSocialErr(err: unknown): void {
-  console.error('social command failed:', err);
-}
-
 export class GameServer {
   sim: Sim;
   clients = new Map<number, ClientSession>(); // by pid
@@ -1532,6 +1532,7 @@ export class GameServer {
   private lastWireSweepTick = 0;
   private interval: NodeJS.Timeout | null = null;
   private draining = false;
+  private readonly departures = new CharacterDepartures();
   private holderTierInterval: NodeJS.Timeout | null = null;
   private keepaliveInterval: NodeJS.Timeout | null = null;
   // Wall-clock ms at which the keepalive sweep last ran, so a sweep can tell whether
@@ -2001,7 +2002,7 @@ export class GameServer {
       jail: (moderator, target, minutes) => this.jailSession(moderator, target, minutes),
       unjail: (moderator, target) => this.unjailSession(moderator, target),
       realmMotd: (actor, command) => this.realmMotd.handle(actor, command),
-      ...gmToolsHost(this.sim, this.clients, (t, c) => this.broadcastSystem(t, c)),
+      ...gmToolsHost(this.sim, this.clients, (t, c) => this.broadcastSystem(t, c), this.social),
     };
   }
 
@@ -2285,7 +2286,7 @@ export class GameServer {
       presenceSubject: (id) => this.sessionByCharacterId(id),
       locationOf: (id) => {
         const s = this.sessionByCharacterId(id);
-        return s ? this.presenceOf(s) : null;
+        return s && !s.left ? this.presenceOf(s) : null;
       },
       deliver: (id, events) => {
         const s = this.sessionByCharacterId(id);
@@ -3145,6 +3146,7 @@ export class GameServer {
         appearance?: Record<string, unknown> | null;
       } = {},
   ): ClientSession | { error: string } {
+    if (this.draining) return { error: 'The realm is temporarily unavailable.' };
     // Cap live characters per account; planJoin handles GM and linkdead exceptions.
     const sameCharacter = this.sessionsByCharacterId.get(characterId) ?? null;
     const { plan, linkdeadOthers } = planAccountJoin({
@@ -3645,6 +3647,7 @@ export class GameServer {
     ws: WebSocket,
     opts: { withMarket?: boolean } = {},
   ): boolean {
+    if (this.draining) return false; // The final sweep owns these sessions now.
     // A late close/error from a socket that a resume already replaced must
     // not tear down the live session riding the new socket.
     if (session.ws !== ws) return false;
@@ -3656,9 +3659,7 @@ export class GameServer {
     session.linkdead = true;
     session.graceUntil = Date.now() + LINKDEAD_GRACE_MS;
     this.botDetector.setTrackingConnection(session.botTrackingContext, false);
-    // Forfeit a live world fight, then stop held movement (a linkdead body can still die).
-    forfeitWorldPvpFightOnSessionDeparture(this.sim, session.pid, !session.escrowQuarantined);
-    stopDisconnectedPlayerInput(this.sim, session.pid);
+    stopDisconnectedPlayerInput(this.sim, session.pid); // no forfeit: world_pvp_departure.ts
     // Safety flush so a process crash during the grace window loses nothing.
     void this.saveCharacter(session, { withMarket: opts.withMarket ?? true }).catch((err) =>
       console.error(`linkdead save failed for ${session.name}:`, err),
@@ -3713,6 +3714,7 @@ export class GameServer {
     clientError: string,
     leaveReason: string,
   ): Promise<void> {
+    if (this.departures.sealed) return Promise.resolve();
     this.send(session, { t: 'error', error: clientError });
     try {
       session.ws.close();
@@ -3722,10 +3724,14 @@ export class GameServer {
     return this.leave(session, leaveReason);
   }
 
-  async leave(session: ClientSession, _reason: string): Promise<void> {
+  leave(session: ClientSession, _reason: string): Promise<void> {
+    return this.departures.run(session, () => this.finishLeave(session));
+  }
+
+  private async finishLeave(session: ClientSession): Promise<void> {
     if (session.left || !this.clients.has(session.pid)) return;
     const departingPresence = presence.copyPresenceSubject(session);
-    forfeitWorldPvpFightOnSessionDeparture(this.sim, session.pid, !session.escrowQuarantined);
+    forfeitSessionWorldFight(this.sim, session);
     this.sim.leaveVehicle(session.pid);
     if (session.spectating) this.exitSpectate(session, false);
     if (session.jailVisit) this.exitJailVisit(session, false);
@@ -3818,38 +3824,21 @@ export class GameServer {
     // already disconnected, so there is no one to show their own notice to.
   }
 
-  private async saveCharacterOnLeave(session: ClientSession): Promise<void> {
-    for (let attempt = 1; attempt <= LEAVE_SAVE_MAX_ATTEMPTS; attempt++) {
-      try {
-        // Flush the character AND the World Market together: a Market escrow
-        // straddles both (item out of bags, into a listing), and the autosave
-        // timer only persists the market every 30s. Without this, a crash right
-        // after the leave-flush of bags would tear the escrow in half (item lost
-        // or duplicated). saveCharacter(withMarket) writes both in one transaction.
-        await this.saveCharacter(session, { withMarket: true, final: true });
-        return;
-      } catch (err) {
-        if (attempt === LEAVE_SAVE_MAX_ATTEMPTS) {
-          console.error(`save on leave failed after ${attempt} attempts for ${session.name}:`, err);
-          // This session will never save again, so any guild books it
-          // dirtied are permanently unflushable: the live book is ahead of
-          // durable truth with no session left to converge it, and the
-          // disband guard (which scans session marks) loses sight of it the
-          // moment this session tears down. Reconcile now, exactly like the
-          // fence-out arm (Guild Bank Phase 3 QA).
-          if (session.dirtyGuildBanks.size > 0) {
-            this.revertOwnGuildBookOps(session, [...session.dirtyGuildBanks.keys()]);
-          }
-          return;
+  private saveCharacterOnLeave(session: ClientSession): Promise<void> {
+    return saveDepartingCharacter(
+      session.name,
+      () => this.saveCharacter(session, { withMarket: true, final: true }),
+      () => session.escrowQuarantined,
+      (error) => {
+        this.departures.recordFailure(error);
+        // Preserve the existing ordinary departure cleanup policy. During a
+        // shutdown retain the entity and lease instead of discarding unsaved RAM.
+        if (this.draining) throw error;
+        if (session.dirtyGuildBanks.size > 0) {
+          this.revertOwnGuildBookOps(session, [...session.dirtyGuildBanks.keys()]);
         }
-        const retryMs = Math.min(
-          LEAVE_SAVE_RETRY_BASE_MS * 2 ** (attempt - 1),
-          LEAVE_SAVE_RETRY_MAX_MS,
-        );
-        console.error(`save on leave failed for ${session.name}; retrying in ${retryMs}ms:`, err);
-        await new Promise<void>((resolve) => setTimeout(resolve, retryMs));
-      }
-    }
+      },
+    );
   }
 
   /** A post-mutation ledger projection failure makes the live character
@@ -4450,36 +4439,17 @@ export class GameServer {
     }
   }
 
-  private async saveAllSnapshot(reason: string): Promise<void> {
-    const sessions = [...this.clients.values()];
-    let next = 0;
-    const worker = async () => {
-      for (;;) {
-        const session = sessions[next++];
-        if (!session) return;
-        await this.saveCharacterWithBackgroundPermit(session).catch((err) =>
-          console.error(`${reason} failed for ${session.name}:`, err),
-        );
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(SAVE_CONCURRENCY, sessions.length) }, worker));
-    // SHUTDOWN gets a second pass over whoever is still dirty. A guild book
-    // whose escrow replay stalled on another officer's not-yet-durable work
-    // keeps its mark and resolves on the session's NEXT save, and at shutdown
-    // there is otherwise no next save: the residue would go durable unrecorded
-    // and heal only if the realm came back with both officers online. One
-    // extra pass is enough because the first pass made every other session's
-    // work durable. The 30 s autosave sweep does not need it (its next tick is
-    // the retry) and must not pay for it.
-    if (reason !== 'shutdown') return;
-    const stillDirty = sessions.filter((s) => s.dirtyGuildBanks.size > 0);
-    for (const session of stillDirty) {
-      // FINAL: there is no pass three, so a refusal here resolves now rather
-      // than waiting for a retry that will never come.
-      await this.saveCharacterWithBackgroundPermit(session, { final: true }).catch((err) =>
-        console.error(`${reason} retry failed for ${session.name}:`, err),
-      );
-    }
+  private saveAllSnapshot(reason: string): Promise<void> {
+    return saveCharacterSnapshot(
+      [...this.clients.values()],
+      reason,
+      SAVE_CONCURRENCY,
+      (session, final) => this.saveCharacterWithBackgroundPermit(session, { final }),
+    );
+  }
+
+  saveForShutdown(): Promise<void> {
+    return saveShutdownCharacters(this.departures, () => this.saveAll('shutdown'));
   }
 
   // The World Market is shared global state, persisted as a single JSONB blob.
@@ -5515,14 +5485,13 @@ export class GameServer {
     );
   }
 
-  // Force-close every live session for the account. A bearer token is a reusable
-  // wire credential, not a per-socket identity: an earlier revision tried to spare
-  // the caller's own session by comparing the live socket's auth token against the
-  // request's bearer token, but a stolen/shared token authenticates identically on
-  // both, so that comparison could just as easily spare an attacker's connection.
-  // Kick unconditionally; a legitimate caller's own other tab reconnects with the
-  // fresh credentials the same as any other client would.
+  // Cancel pending admissions before closing every live session for this account.
+  // Never spare a socket by bearer equality: a stolen/shared token authenticates
+  // identically on both the caller's connection and an attacker's connection.
+  // Kick unconditionally; legitimate tabs reconnect with fresh credentials.
+  // The process-local fence also catches stale token reads still in flight.
   disconnectAccount(accountId: number, reason: string): void {
+    accountAdmissionsFor(this).invalidate(accountId);
     for (const session of [...this.clients.values()]) {
       if (session.accountId !== accountId) continue;
       void this.kickSession(session, reason, 'moderation action');
@@ -5971,6 +5940,7 @@ export class GameServer {
       if (!holdWorldFightSession(this, session)) void this.leave(session, 'logout');
       return;
     }
+    if (msg.t === 'leaving') return void forfeitOnLeavingFrame(sim, session); // deliberate page close
     if (msg.t === 'input') {
       if (!this.consumeLane(session, 'movement', receivedAtMs / 1000)) return;
       if (session.spectating) return;
@@ -6523,9 +6493,9 @@ export class GameServer {
         // silence as any other no-op.
         break;
       case 'rift_upgrade_item':
-      case 'rift_socket_gem': {
-        // The forge pair answers the commandOutcome ack with the sim verdict
-        // (server/rift_forge_dispatch.ts): the forge window awaits it.
+      case 'rift_socket_gem':
+      case 'rift_band_forge': {
+        // The forge window awaits the sim verdict for each of these commands.
         const forged = dispatchRiftCommand(sim, msg, pid);
         if (forged) this.sendCommandOutcome(session, msg, forged.ok);
         break;
@@ -6845,23 +6815,7 @@ export class GameServer {
           if (!match) break;
           const body = match[1];
           this.rememberChatChannel(session, { channel });
-          const route = gm
-            ? this.social.guildChat(this.actorFor(session), body)
-            : this.social.officerChat(this.actorFor(session), body);
-          void route
-            .then((sent) => {
-              if (sent) {
-                gameMetricsCounters().chatMessage();
-                this.chatLog.log({
-                  accountId: session.accountId,
-                  characterId: session.characterId,
-                  characterName: session.name,
-                  channel,
-                  message: body.trim().slice(0, MAX_CHAT_MESSAGE_LEN),
-                });
-              }
-            })
-            .catch((err) => console.error(`${channel} chat failed:`, err));
+          this.sendGuildChat(session, pid, channel, body);
           break;
         }
         // /r: reply to whoever last whispered you
@@ -9294,25 +9248,7 @@ export class GameServer {
       switch (session.rememberedChat.channel) {
         case 'guild':
         case 'officer': {
-          const channel = session.rememberedChat.channel;
-          const route =
-            channel === 'guild'
-              ? this.social.guildChat(this.actorFor(session), body)
-              : this.social.officerChat(this.actorFor(session), body);
-          void route
-            .then((sent) => {
-              if (sent) {
-                gameMetricsCounters().chatMessage();
-                this.chatLog.log({
-                  accountId: session.accountId,
-                  characterId: session.characterId,
-                  characterName: session.name,
-                  channel,
-                  message: body.trim().slice(0, MAX_CHAT_MESSAGE_LEN),
-                });
-              }
-            })
-            .catch((err) => console.error(`${channel} chat failed:`, err));
+          this.sendGuildChat(session, pid, session.rememberedChat.channel, body);
           return null;
         }
         case 'whisper':
@@ -9348,6 +9284,35 @@ export class GameServer {
       }
     }
     return sent;
+  }
+
+  /** One route for /g, /o and a line sticky to either: resolve the sender's item
+   *  links (exact copies from their own bags) and log what the guild saw. */
+  private sendGuildChat(
+    session: ClientSession,
+    pid: number,
+    channel: 'guild' | 'officer',
+    body: string,
+  ): void {
+    const links = chatItemLinksFor(this.sim.meta(pid), body);
+    const actor = this.actorFor(session);
+    const route =
+      channel === 'guild'
+        ? this.social.guildChat(actor, body, links)
+        : this.social.officerChat(actor, body, links);
+    void route
+      .then((sent) => {
+        if (!sent) return;
+        gameMetricsCounters().chatMessage();
+        this.chatLog.log({
+          accountId: session.accountId,
+          characterId: session.characterId,
+          characterName: session.name,
+          channel,
+          message: clampChatText(body.trim(), MAX_CHAT_MESSAGE_LEN),
+        });
+      })
+      .catch((err) => console.error(`${channel} chat failed:`, err));
   }
 
   /** Every sticky-channel write advances the fence the async General path checks. */

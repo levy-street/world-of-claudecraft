@@ -1,14 +1,14 @@
 {
   "version": 2,
   "meta": {
-    "id": "live-42722-5ac5a288-c5a98e78-157d-421e9565-e4972e75",
+    "id": "live-42924-9b01d6a4-6a772fb4-157d-421e9565-e4972e75",
     "name": "Live world",
     "description": "",
     "createdAt": 0,
     "updatedAt": 0,
     "seed": 20061,
     "parentId": "",
-    "overworldBase": "42722-5ac5a288-c5a98e78",
+    "overworldBase": "42924-9b01d6a4-6a772fb4",
     "overworldRevision": "157d-421e9565-e4972e75"
   },
   "content": {
@@ -442,6 +442,11 @@
       {
         "id": "drakelands",
         "name": "The Drakelands",
+        "riftPortalEligible": true,
+        "riftTierWeights": {
+          "A": 0.35,
+          "S": 0.65
+        },
         "zMin": 1820,
         "zMax": 2420,
         "xMin": 180,
@@ -532,6 +537,11 @@
       {
         "id": "frostveil",
         "name": "The Frostveil Reach",
+        "riftPortalEligible": true,
+        "riftTierWeights": {
+          "A": 0.35,
+          "S": 0.65
+        },
         "zMin": 1440,
         "zMax": 1960,
         "levelRange": [17, 20],
@@ -608,6 +618,11 @@
       {
         "id": "amberfall",
         "name": "The Amberfall",
+        "riftPortalEligible": true,
+        "riftTierWeights": {
+          "A": 0.35,
+          "S": 0.65
+        },
         "zMin": 1820,
         "zMax": 2380,
         "xMin": -540,
@@ -705,9 +720,7 @@
         "name": "The Willowfen",
         "riftPortalEligible": true,
         "riftTierWeights": {
-          "B": 0.1,
-          "A": 0.55,
-          "S": 0.35
+          "C": 1
         },
         "zMin": 180,
         "zMax": 700,
@@ -869,8 +882,9 @@
         "name": "The Nightbloom",
         "riftPortalEligible": true,
         "riftTierWeights": {
-          "A": 0.4,
-          "S": 0.6
+          "B": 0.1,
+          "A": 0.55,
+          "S": 0.35
         },
         "zMin": 1260,
         "zMax": 1820,
@@ -957,8 +971,9 @@
         "name": "The Wraithwood",
         "riftPortalEligible": true,
         "riftTierWeights": {
-          "A": 0.35,
-          "S": 0.65
+          "B": 0.1,
+          "A": 0.55,
+          "S": 0.35
         },
         "zMin": 1260,
         "zMax": 1820,
@@ -1040,8 +1055,9 @@
         "name": "The Palmreach",
         "riftPortalEligible": true,
         "riftTierWeights": {
-          "A": 0.4,
-          "S": 0.6
+          "B": 0.55,
+          "A": 0.35,
+          "S": 0.1
         },
         "zMin": 700,
         "zMax": 1260,
@@ -1130,8 +1146,9 @@
         "name": "The Evergarden",
         "riftPortalEligible": true,
         "riftTierWeights": {
+          "B": 0.55,
           "A": 0.35,
-          "S": 0.65
+          "S": 0.1
         },
         "zMin": 700,
         "zMax": 1260,
@@ -1318,8 +1335,7 @@
         "name": "The Farshore",
         "riftPortalEligible": true,
         "riftTierWeights": {
-          "C": 0.7,
-          "B": 0.3
+          "C": 1
         },
         "zMin": -180,
         "zMax": 180,
@@ -5125,8 +5141,17 @@
         },
         "facing": 3.141592653589793,
         "color": 8011658,
-        "questIds": [],
-        "greeting": "A Riftbound band remembers the break that made it, $C. Bring me the band, and the essence the breaks shed, and I will teach it to remember more."
+        "questIds": [
+          "q_band_fracture",
+          "q_band_recover_c",
+          "q_band_tempered",
+          "q_band_recover_b",
+          "q_band_beyond",
+          "q_band_recover_a",
+          "q_band_heart",
+          "q_band_recover_s"
+        ],
+        "greeting": "The breaks leave more than ruin behind, $C. At level 20 you can take my trials. Win the race at each rank and return for its Core. Start with a Band Frame from a jewelcrafter. Each upgrade takes a Core and a Rift Setting from a scribe. Open the Forge to reclaim a missing Core. Keep the band in your bags while I work."
       },
       "wayfarer_bryn": {
         "id": "wayfarer_bryn",

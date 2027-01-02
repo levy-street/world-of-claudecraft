@@ -1490,6 +1490,43 @@ describe('guilds', () => {
     expect(h.tx.eventsFor(3)).toHaveLength(0); // Gimel is not in the guild
   });
 
+  it('guild and officer chat carry the item links the game server resolved', async () => {
+    await h.svc.guildCreate(h.actor(1), 'Knights');
+    await h.svc.guildInvite(h.actor(1), 'Bet');
+    await h.svc.guildAccept(h.actor(2));
+    await h.svc.guildPromote(h.actor(1), 'Bet');
+    const link = { itemId: 'redbrook_blade', ref: '0123abcd', instance: { name: 'Dawnsplitter' } };
+    h.tx.clear();
+    expect(await h.svc.guildChat(h.actor(1), 'see [[i:redbrook_blade@0123abcd]]', [link])).toBe(
+      true,
+    );
+    expect(await h.svc.officerChat(h.actor(1), 'and [[i:redbrook_blade@0123abcd]]', [link])).toBe(
+      true,
+    );
+    const lines = h.tx.eventsFor(2).filter((e) => e.type === 'chat');
+    expect(lines.map((e) => e.type === 'chat' && e.itemLinks)).toEqual([[link], [link]]);
+    // no links resolved: the key is omitted, the pre-link event shape
+    h.tx.clear();
+    expect(await h.svc.guildChat(h.actor(1), 'plain')).toBe(true);
+    expect('itemLinks' in h.tx.eventsFor(2).find((e) => e.type === 'chat')!).toBe(false);
+    // a token the 200-character clamp cut off takes its link with it
+    h.tx.clear();
+    const long = `${'a'.repeat(190)} [[i:redbrook_blade@0123abcd]]`;
+    expect(await h.svc.guildChat(h.actor(1), long, [link])).toBe(true);
+    const cut = h.tx.eventsFor(2).find((e) => e.type === 'chat')!;
+    expect(cut.type === 'chat' && cut.text).toBe('a'.repeat(190));
+    expect('itemLinks' in cut).toBe(false);
+    // the officer arm is its own copy of the same rules
+    h.tx.clear();
+    expect(await h.svc.officerChat(h.actor(1), long, [link])).toBe(true);
+    const officerCut = h.tx.eventsFor(2).find((e) => e.type === 'chat')!;
+    expect(officerCut.type === 'chat' && officerCut.text).toBe('a'.repeat(190));
+    expect('itemLinks' in officerCut).toBe(false);
+    h.tx.clear();
+    expect(await h.svc.officerChat(h.actor(1), 'plain')).toBe(true);
+    expect('itemLinks' in h.tx.eventsFor(2).find((e) => e.type === 'chat')!).toBe(false);
+  });
+
   it('the snapshot carries each friend and roster member activeTitle (deed id or null)', async () => {
     await h.svc.guildCreate(h.actor(1), 'Knights');
     await h.svc.guildInvite(h.actor(1), 'Bet');

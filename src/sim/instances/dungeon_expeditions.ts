@@ -130,7 +130,8 @@ export function expeditionAdmission(
     player.level > activity.maxLevel
   )
     return false;
-  // The shared door preflight also checks attunement, difficulty lockouts,
+  // The shared door preflight also checks attunement (a difficulty lockout no
+  // longer refuses: the recruit joins as a loot/locked_helper_loot.ts helper),
   // reset ownership, raid composition and chained-room seals/checkpoints.
   return enterDungeon(ctx, claim.dungeonId, pid, false, {
     finderClaim: claim,

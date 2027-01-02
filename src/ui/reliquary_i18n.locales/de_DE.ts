@@ -160,7 +160,7 @@ export const table: ReliquaryLocaleTable = {
   },
   horizons_riftbound: {
     name: 'Rissbande',
-    desc: 'Die persönlichen Rissbande, geprägt für jeden Champion der Gruppe, die den ersten Durchgang eines gewerteten Risses gewinnt. Ein Charakter kann immer nur das eigene besitzen.',
+    desc: 'Die Rissbande der ersten Risswettläufe. Diese Bande werden nicht mehr geprägt; die Seite ehrt die Champions, die sie bewahren.',
   },
   conquerors_ignivar: {
     name: 'Schmelztiegel der Letzten Quelle',
