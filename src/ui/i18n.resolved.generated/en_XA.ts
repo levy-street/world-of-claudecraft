@@ -6693,6 +6693,10 @@ export const en_XA: EnTranslations = {
       "replaceConfirmCostItem": "[{name} ẋ{count}]",
       "replaceConfirmAccept": "[Ŕéþļáçé]"
     },
+    "serverUptime": {
+      "line": "[Ţĥé šéŕʋéŕ ĥáš ƀééñ úþ ƒóŕ {uptime}.]",
+      "justStarted": "[Ţĥé šéŕʋéŕ çáɱé úþ ļéšš ţĥáñ á ɱíñúţé áĝó.]"
+    },
     "training": {
       "title": "[Ţŕáíñíñĝ: {name}]",
       "close": "[Çļóšé ţŕáíñíñĝ]",
@@ -27409,6 +27413,11 @@ export const en_XA: EnTranslations = {
         "name": "[Ɱíŕá Ƒáíŕŵéáţĥéŕ]",
         "title": "[Ĝúíļð Ŕéçŕúíţéŕ]",
         "greeting": "[Ļóóķíñĝ ƒóŕ á þáŕţý? Éʋéŕý çŕýþţ, ƀášţíóñ áñð ţéɱþļé óñ ţĥíš ɱáþ ĥáš á ñáɱé óñ ɱý ļíšţ. Ţéļļ ɱé ŵĥéŕé ýóú áŕé ĥéáðéð.]"
+      },
+      "lexqc": {
+        "name": "[ĻéẋɊç]",
+        "title": "[Ĥíĝĥŵáţçĥ Ŕéĝúļáŕ]",
+        "greeting": "[Ɓééñ šţáñðíñĝ ĥéŕé á ĝóóð ŵĥíļé, {className}. Ýóú šţáŕţ ţó ķééþ çóúñţ.]"
       },
       "farmer_jessica": {
         "name": "[Ƒáŕɱéŕ Ĵéššíçá]",

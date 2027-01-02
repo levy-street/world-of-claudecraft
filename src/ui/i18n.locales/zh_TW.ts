@@ -8333,6 +8333,10 @@ export const zh_TW: Partial<Record<TranslationKey, string>> = {
     '在找隊伍嗎？這張地圖上的每座墓穴、堡壘和神殿都在我的名單上。告訴我你要去哪兒。',
   'entities.npcs.guild_recruiter_mira_fairweather.name': '米拉·費爾韋瑟',
   'entities.npcs.guild_recruiter_mira_fairweather.title': '公會招募官',
+  'entities.npcs.lexqc.title': '高望常客',
+  'entities.npcs.lexqc.greeting': '我在這兒站了很久了，{className}。站久了，就會開始數日子。',
+  'hudChrome.serverUptime.line': '伺服器已經運行了{uptime}。',
+  'hudChrome.serverUptime.justStarted': '伺服器啟動還不到一分鐘。',
   'entities.npcs.guildmaster_hesper_dunmore.greeting':
     '歡迎來到燈火大廳，{className}。托拜厄斯把本週的契約貼在告示板上，加里克用我們的印章換取值得佩戴的榮譽，米拉能為你找到前往山下任何一扇門的隊伍。帶回一件戰利品，它就會掛在我身後的大廳裡。',
   'entities.npcs.guildmaster_hesper_dunmore.name': '赫斯珀·鄧莫爾',

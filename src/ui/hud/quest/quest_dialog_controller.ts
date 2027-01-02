@@ -48,6 +48,7 @@ import { hearthstoneAttuneRowFaction } from './hearthstone_attune_row_core';
 import { masterCraftTarget } from './master_craft_core';
 import { PROF_INTRO_QUEST_ID, professionIntroHintVisible } from './prof_intro_hint_core';
 import { questRewardChoiceHtml, questRewardChoiceModel } from './quest_reward_choice_view';
+import { serverUptimeLine } from './server_uptime_view';
 import { seasonalTownsfolkRows, seasonalTownsfolkRowsSig } from './trick_or_treat_row_view';
 
 /** One string per offerable-row set, for cheap open-dialog change detection
@@ -550,6 +551,10 @@ export class QuestDialogController {
         ? this.deps.text.npcGreeting(definition.id, world.cfg.playerClass, world.player.name)
         : t('questUi.dialog.greetingFallback');
     html += `<div class="qd-text">"${esc(greeting)}"</div>`;
+    const uptimeLine = serverUptimeLine(definition, world);
+    if (uptimeLine) {
+      html += `<div class="qd-text" data-server-uptime="1">"${esc(uptimeLine)}"</div>`;
+    }
     if (guideView?.rows) {
       for (const [answer, key] of [
         ['join', guideView.rows.joinKey],

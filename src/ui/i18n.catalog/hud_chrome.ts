@@ -9382,6 +9382,12 @@ export const hudChromeStrings = {
     replaceConfirmCostItem: '{name} x{count}',
     replaceConfirmAccept: 'Replace',
   },
+  // What LexQc says under the greeting (hud/quest/server_uptime_view.ts). {uptime} is a
+  // localized duration, for example: 2 days, 14 hours, and 16 minutes.
+  serverUptime: {
+    line: 'The server has been up for {uptime}.',
+    justStarted: 'The server came up less than a minute ago.',
+  },
   // Recipe training window (Professions 2.0): a station master
   // teaches trainer-acquisition recipes for a tier-priced copper fee
   // (src/sim/professions/training.ts). Recipe result names resolve through

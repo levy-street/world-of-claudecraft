@@ -6693,6 +6693,10 @@ export const tr_TR: EnTranslations = {
       "replaceConfirmCostItem": "{name} x{count}",
       "replaceConfirmAccept": "Değiştir"
     },
+    "serverUptime": {
+      "line": "The server has been up for {uptime}.",
+      "justStarted": "The server came up less than a minute ago."
+    },
     "training": {
       "title": "Eğitim: {name}",
       "close": "Eğitimi kapat",
@@ -27409,6 +27413,11 @@ export const tr_TR: EnTranslations = {
         "name": "Mira Fairweather",
         "title": "Lonca Görevlisi",
         "greeting": "Grup mu arıyorsun? Bu haritadaki her mahzenin, kalenin ve tapınağın adı listemde var. Nereye gittiğini söyle."
+      },
+      "lexqc": {
+        "name": "LexQc",
+        "title": "Highwatch Regular",
+        "greeting": "Been standing here a good while, {className}. You start to keep count."
       },
       "farmer_jessica": {
         "name": "Çiftçi Jessica",

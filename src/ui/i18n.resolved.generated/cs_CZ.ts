@@ -6693,6 +6693,10 @@ export const cs_CZ: EnTranslations = {
       "replaceConfirmCostItem": "{name} x{count}",
       "replaceConfirmAccept": "Nahradit"
     },
+    "serverUptime": {
+      "line": "The server has been up for {uptime}.",
+      "justStarted": "The server came up less than a minute ago."
+    },
     "training": {
       "title": "Školení: {name}",
       "close": "Zavřít trénink",
@@ -27409,6 +27413,11 @@ export const cs_CZ: EnTranslations = {
         "name": "Mira Fairweather",
         "title": "Cechovní náborářka",
         "greeting": "Hledáš skupinu? Každá krypta, bašta a chrám na této mapě má jméno na mém seznamu. Řekni mi, kam míříš."
+      },
+      "lexqc": {
+        "name": "LexQc",
+        "title": "Highwatch Regular",
+        "greeting": "Been standing here a good while, {className}. You start to keep count."
       },
       "farmer_jessica": {
         "name": "Farmářka Jessica",

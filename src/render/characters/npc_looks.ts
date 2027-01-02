@@ -16,8 +16,9 @@
 //   silver plate a warrior, the gold plate a paladin, and the fur and bare chest
 //   kit a warrior. A priest only where the NPC is one by name or by nature
 //   (Brother Aldric, Vicar Creel, the Pale Keeper).
-// - Bare headed, always: the dressing leaves every NPC's head slot empty, so no
-//   helm or hood ever covers the authored face and hair.
+// - Bare headed: the dressing leaves an NPC's head slot empty, so no helm or hood
+//   covers the authored face and hair. The one exception is a row with `gear` (a
+//   player's likeness), which wears what that player wore, helm included.
 // - Colours are the stored HSL the builder writes, and they were SOLVED, never
 //   copied: the same value draws brighter on these heads than it did on the old
 //   bodies, so each skin and hair colour is the one whose render lands on the
@@ -47,7 +48,7 @@
 // that wear a look are exactly the escortees, the muster's soldiers and the
 // humanoid enemies.
 
-import type { EntityKind, PlayerClass } from '../../sim/types';
+import type { EntityKind, EquipSlot, PlayerClass } from '../../sim/types';
 import {
   type ModularAppearance,
   NEUTRAL_HEAD_SHAPE,
@@ -129,11 +130,21 @@ export type NpcFace = Pick<
 > &
   Partial<Pick<ModularAppearance, 'headShape' | 'bodyScale'>>;
 
+/** What a likeness wears: item ids by equip slot, the helm shown. */
+export interface NpcGear {
+  equipped: Readonly<Partial<Record<EquipSlot, string>>>;
+  /** The held weapons ride on the back, as the player's sheathe key puts them. */
+  weaponStowed: boolean;
+}
+
 export interface NpcLookDef {
   /** The class whose WOC body, kit and clips the NPC wears. */
   cls: PlayerClass;
   app: NpcFace;
   props: NpcPropSet;
+  /** Worn items, for an NPC that is a player's likeness: dressed and armed by the
+   *  player's own rules in place of the class kit, bare head and `props`. */
+  gear?: NpcGear;
 }
 
 /** A resolved look: the class, the normalized appearance its head and body
@@ -142,6 +153,7 @@ export interface NpcLook {
   readonly cls: PlayerClass;
   readonly app: ModularAppearance;
   readonly props: NpcPropSet;
+  readonly gear?: NpcGear;
 }
 
 // --- authoring helpers -------------------------------------------------------
@@ -3242,6 +3254,33 @@ export const NPC_LOOKS: Record<string, NpcLookDef> = {
     },
     props: 'axe',
   },
+  // LexQc (Highwatch, content/highwatch_lexqc.ts): a player's likeness. That character had
+  // no authored face, so this is the creator's default one (what such a player draws), in
+  // the gear the character wore, helm on and greatblade sheathed.
+  lexqc: {
+    cls: 'shaman',
+    app: {
+      gender: 'male',
+      ...head('swept', 'boxed', 'relaxed', 'default', 'default', 'default'),
+      ...skin(27, 0.46, 0.68),
+      ...hair(26, 0.5, 0.24),
+      ...eyes(28, 0.42, 0.18),
+    },
+    props: 'none',
+    gear: {
+      equipped: {
+        helmet: 'cryptplate_helm',
+        shoulder: 'crownforged_warspaulders',
+        chest: 'deathlord_warplate',
+        gloves: 'crownforged_gauntlets',
+        waist: 'gravescale_girdle',
+        legs: 'heroic_deathlord_legguards',
+        feet: 'deathlord_sabatons',
+        mainhand: 'heroic_wyrmfang_greatblade',
+      },
+      weaponStowed: true,
+    },
+  },
   // The world-quest caravans' drivers (world_quest_caravan_driver.ts): the person on the
   // wagon's bench, drawn by the wagon, never an entity of their own, so no kind asks.
   // Tobin, the Eastbrook freight driver: a weathered carter with a moustache.
@@ -3388,7 +3427,9 @@ export function npcLookFor(templateId: string, kind: EntityKind = 'npc'): NpcLoo
   let look = id === templateId ? undefined : resolved.get(id);
   if (look === undefined) {
     const def = NPC_LOOKS[id];
-    look = def ? { cls: def.cls, app: normalizeAppearance(def.app), props: def.props } : null;
+    look = def
+      ? { cls: def.cls, app: normalizeAppearance(def.app), props: def.props, gear: def.gear }
+      : null;
     resolved.set(id, look);
   }
   resolved.set(templateId, look);

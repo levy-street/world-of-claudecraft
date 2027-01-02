@@ -6693,6 +6693,10 @@ export const id_ID: EnTranslations = {
       "replaceConfirmCostItem": "{name} x{count}",
       "replaceConfirmAccept": "Ganti"
     },
+    "serverUptime": {
+      "line": "The server has been up for {uptime}.",
+      "justStarted": "The server came up less than a minute ago."
+    },
     "training": {
       "title": "Pelatihan: {name}",
       "close": "Tutup pelatihan",
@@ -27409,6 +27413,11 @@ export const id_ID: EnTranslations = {
         "name": "Mira Fairweather",
         "title": "Perekrut Guild",
         "greeting": "Mencari kelompok? Setiap kripta, benteng, dan kuil di peta ini punya nama di daftarku. Katakan ke mana tujuanmu."
+      },
+      "lexqc": {
+        "name": "LexQc",
+        "title": "Highwatch Regular",
+        "greeting": "Been standing here a good while, {className}. You start to keep count."
       },
       "farmer_jessica": {
         "name": "Petani Jessica",
