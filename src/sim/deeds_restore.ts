@@ -52,7 +52,9 @@ export function restoreBookOfDeeds(meta: PlayerMeta, player: Entity, s: Characte
 
 /**
  * Book of Deeds retro-on-join, after the saved state is fully restored: seed
- * the discovery ledger from current holdings, apply the retro fallbacks a
+ * the discovery ledger from current holdings, complete and pay (XP and money,
+ * once per rank) the band crafting quests of ranks already forged
+ * (quests/band_forge_backfill.ts), apply the retro fallbacks a
  * predicate cannot express (proof inferences plus the stranded-deed heals),
  * then evaluate every predicate against the loaded state (a pure function of
  * that state and the catalog: no rng, so join order cannot fork the draw

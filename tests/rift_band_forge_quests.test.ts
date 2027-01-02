@@ -10,6 +10,7 @@ import {
   BAND_QUEST_IDS,
   BAND_RECOVERY_QUEST_IDS,
 } from '../src/sim/rift/band_quest_data';
+import { RIFTFORGED_BAND_ITEM_ID } from '../src/sim/rift/riftforged_band';
 import { awardRiftFirstClearRewards } from '../src/sim/rift/riftforged_rewards';
 import { Sim } from '../src/sim/sim';
 import type { RiftTier } from '../src/sim/types';
@@ -224,6 +225,18 @@ describe('Riftforged Band crafting quests', () => {
     const { meta } = login(saved);
     expect(meta.copper - saved.copper).toBe(31500);
     for (const rank of RANKS) expect(meta.questsDone.has(BAND_FORGE_QUEST_IDS[rank])).toBe(true);
+  });
+
+  it('pays an owner who has since lost the ring', () => {
+    const saved = legacySave('A');
+    saved.inventory = saved.inventory.filter((slot) => slot.itemId !== RIFTFORGED_BAND_ITEM_ID);
+    const { meta } = login(saved);
+    expect(meta.bandLost).toBe(true);
+    expect(meta.copper - saved.copper).toBe(6500);
+    expect(meta.lifetimeXp - saved.lifetimeXp!).toBe(13000);
+    for (const rank of ['C', 'B', 'A'] as const) {
+      expect(meta.questsDone.has(BAND_FORGE_QUEST_IDS[rank]), rank).toBe(true);
+    }
   });
 
   it('leaves a forged quest still in the log for the player to hand in', () => {

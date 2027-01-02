@@ -3420,8 +3420,8 @@ export class Sim {
     }
     if (!opts?.bot) this.postOffice.announcePurchaseParcels(meta);
     // Book of Deeds retro-on-join, after the saved state is fully restored
-    // (deeds_restore.ts): the discovery seed, the retro fallbacks, the full
-    // evaluator pass (retro: true events), and the account ledger self seed.
+    // (deeds_restore.ts): discovery seed, band crafting quest payout, retro fallbacks,
+    // full evaluator pass (retro: true events), and the account ledger self seed.
     runBookOfDeedsJoinRetro(this.ctx, meta, player);
     // A boss pet left pending by a logout reveals now when the player stands
     // outside; inside, the 1 Hz sweep reveals it on the way out.
