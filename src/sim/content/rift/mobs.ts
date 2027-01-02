@@ -625,7 +625,7 @@ const TRASH: Record<string, MobTemplate> = {
     loot: trashLoot(140, 'bonelord_mantle'),
     scale: 1.15,
     color: 0xcfc8b0,
-    cleave: { radius: 7, mult: 0.5, name: 'Sweeping Arc' },
+    cleave: { radius: 3.5, mult: 0.25, name: 'Sweeping Arc' },
   },
   rift_marrow_troll: {
     id: 'rift_marrow_troll',
@@ -836,7 +836,7 @@ const TRASH: Record<string, MobTemplate> = {
     loot: trashLoot(160, 'pactbound_vestments'),
     scale: 1.25,
     color: 0xc23a1a,
-    cleave: { radius: 7, mult: 0.5, name: 'Pitsteel Sweep' },
+    cleave: { radius: 3.5, mult: 0.25, name: 'Pitsteel Sweep' },
     smolder: { chance: 0.25, perTick: 8, interval: 2, duration: 8, name: 'Searing Brand' },
   },
   rift_pact_acolyte: {
