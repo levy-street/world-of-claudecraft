@@ -7935,6 +7935,9 @@ export interface Entity extends ClientMirroredEntityFields {
   // landing area hit until touchdown. Absent until first use so unrelated entity
   // snapshots and deterministic traces do not gain inert state.
   leap?: HeroicLeapFlight | null;
+  // The sim tick another player's haul last moved this body (combat/heroic_leap.ts),
+  // landing tick included: rift ice never reads that motion as the body's own push-off.
+  hauledTick?: number;
   // Valkyr's Calling owns movement through a visible ascent, forward flight,
   // and descent. Optional so unrelated entities and old wire payloads remain
   // byte-compatible until the ability is first used.

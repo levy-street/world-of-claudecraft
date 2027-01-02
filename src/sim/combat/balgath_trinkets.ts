@@ -25,12 +25,13 @@ import {
   type TrinketUse,
   trinketCooldownKey,
 } from '../content/trinkets';
-import { DUNGEON_X_THRESHOLD } from '../data';
-import { instanceInfoAt } from '../instances/dungeons';
+import { isDelvePos } from '../data';
+import { shareInstanceSpace } from '../instances/shared_instance';
 import { forceDismount } from '../mounts';
+import { riftHaulLandingBarred, riftPlayerLift } from '../rift/runs';
 import type { PlayerMeta } from '../sim';
 import type { SimContext } from '../sim_context';
-import { type Aura, type Entity, MELEE_RANGE } from '../types';
+import { type Aura, type Entity, MELEE_RANGE, type Vec3 } from '../types';
 import { isStunned } from './cc';
 import { summonGuardian } from './guardians';
 import { sweptLanding } from './heroic_leap';
@@ -326,14 +327,8 @@ function grapnelRefusal(
   if (Math.hypot(target.pos.x - p.pos.x, target.pos.z - p.pos.z) > use.range)
     return 'Out of range.';
   if (!ctx.hasLineOfSight(p, target)) return 'Line of sight.';
-  // Never across an instance wall: both in the open world, or both in the same slot.
-  const inside = p.pos.x > DUNGEON_X_THRESHOLD;
-  if (inside !== target.pos.x > DUNGEON_X_THRESHOLD) return 'Out of range.';
-  if (inside) {
-    const a = instanceInfoAt(ctx, p.pos);
-    const b = instanceInfoAt(ctx, target.pos);
-    if (!a || !b || a.slot !== b.slot || a.dungeonId !== b.dungeonId) return 'Out of range.';
-  }
+  // Never across an instance wall: both in the open world, or both in the same claim.
+  if (!shareInstanceSpace(ctx, p, target)) return 'Out of range.';
   const meta = ctx.players.get(target.id);
   // A body another mode owns stays where it is: a vehicle seat, a ship's deck, a leap or
   // a climb already under way, a braced pike, a mount race or riding lesson, a body that
@@ -381,11 +376,18 @@ function throwGrapnel(
     z: p.pos.z + rightZ * GRAPNEL_SIDE + Math.cos(p.facing) * GRAPNEL_AHEAD,
   };
   if (target.mountKey) forceDismount(ctx, target);
-  const landing = sweptLanding(ctx, target, aim);
+  // Armed in the lift-free frame the movement step flies it in, or a haul off a rift's
+  // raised deck drops on its first tick (heroic_leap.ts armHeroicLeap has the full story).
+  const feetY = target.pos.y - riftPlayerLift(ctx, target);
+  const sweep = (to: Vec3) => sweptLanding(ctx, target, to, feetY, !isDelvePos(target.pos.x));
+  let landing = sweep(aim);
+  // Your side can be a rift's way out or the far side of its closed gate. The ground
+  // under your own feet never is.
+  if (riftHaulLandingBarred(ctx, landing)) landing = sweep(p.pos);
   target.chargeTargetId = null;
   target.chargePath = [];
   target.leap = {
-    from: { ...target.pos },
+    from: { ...target.pos, y: feetY },
     to: landing,
     elapsed: 0,
     duration: use.flight,
